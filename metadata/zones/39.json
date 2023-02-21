@@ -1,0 +1,38 @@
+{ // Dynamis - Valkurm
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "dynamis",
+    "maps": [
+        {
+            "bg": "39.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                // { "marker": "dynamis_hourglass",             "x": 1209, "y": 908, "tooltip": "Time Extension 1 - Goblin Statue", },
+                // { "marker": "dynamis_hourglass",             "x": 1092, "y": 1121, "tooltip": "Time Extension 2 - Adamantking Image", },
+                // { "marker": "dynamis_hourglass",             "x": 1254, "y": 1058, "tooltip": "Time Extension 3 - Avatar Idol", },
+                // { "marker": "dynamis_hourglass",             "x": 1132, "y": 949, "tooltip": "Time Extension 4 - Warchief Tombstone", },
+                // { "marker": "dynamis_hourglass",             "x": 789, "y": 1045, "tooltip": "Time Extension 5 - Warchief Tombstone", },
+                // { "marker": "dynamis_hourglass",             "x": 661, "y": 1023, "tooltip": "Time Extension 5 - Goblin Statue", },
+                // { "marker": "dynamis_hourglass",             "x": 571, "y": 943, "tooltip": "Time Extension 5 - Avatar Idol", },
+                // { "marker": "dynamis_hourglass",             "x": 541, "y": 825, "tooltip": "Time Extension 5 - Adamantking Image", },
+
+                // { "marker": "pop",                           "x": 915, "y": 1083, "tooltip": "Arch Cirrate Christelle (Creeper\"s Juju)", },
+                // { "marker": "pop",                           "x": 443, "y": 916, "tooltip": "Lost Fairy Ring (Nightmare Log)", },
+                // { "marker": "pop",                           "x": 861, "y": 894, "tooltip": "Lost Nant\"ina (Nightmare Bud)", },
+                // { "marker": "pop",                           "x": 688, "y": 927, "tooltip": "Lost Stcemqestcint (Nightmare Water)", },
+                // { "marker": "pop",                           "x": 1296, "y": 750, "tooltip": "Fairy Ring (Absorbent Moss)", },
+                // { "marker": "pop",                           "x": 1264, "y": 865, "tooltip": "Nant\"ina (Redolent Root)", },
+                // { "marker": "pop",                           "x": 1285, "y": 1000,"tooltip": "Stcemqestcint (Odorless Fungus)", },
+
+                { "marker": "dynamis_threshold",            "x": 964, "y": 936, "click": "transition", "zone": 103, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\267\\118.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

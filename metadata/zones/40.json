@@ -1,0 +1,40 @@
+{ // Dynamis - Buburimu
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "dynamis",
+    "maps": [
+        {
+            "bg": "40.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                // { "marker": "dynamis_hourglass",             "x": 1060, "y": 963, "tooltip": "Time Extension 3 - Goblin Statue", },
+                // { "marker": "dynamis_hourglass",             "x": 1123, "y": 923, "tooltip": "Time Extension 1 - Adamantking Image", },
+                // { "marker": "dynamis_hourglass",             "x": 1045, "y": 1047, "tooltip": "Time Extension 2 - Avatar Idol", },
+                // { "marker": "dynamis_hourglass",             "x": 919, "y": 925, "tooltip": "Time Extension 4 - Warchief Tombstone", },
+                // { "marker": "dynamis_hourglass",             "x": 785, "y": 919, "tooltip": "Time Extension 5 - Warchief Tombstone", },
+                // { "marker": "dynamis_hourglass",             "x": 1245, "y": 877, "tooltip": "Time Extension 5 - Goblin Statue", },
+                // { "marker": "dynamis_hourglass",             "x": 1265, "y": 950, "tooltip": "Time Extension 5 - Adamantking Image", },
+                // { "marker": "dynamis_hourglass",             "x": 1281, "y": 1040, "tooltip": "Time Extension 5 - Avatar Idol", },
+
+                // { "marker": "pop",                           "x": 857, "y": 890, "tooltip": "Arch Apocalyptic Beast (Revelatory Juju)", },
+                // { "marker": "pop",                           "x": 1381, "y": 1023, "tooltip": "Lost Stihi (Nightmare shank)", },
+                // { "marker": "pop",                           "x": 1391, "y": 1226, "tooltip": "Lost Barong (Nightmare roast)", },
+                // { "marker": "pop",                           "x": 567, "y": 859, "tooltip": "Lost Alklha (Nightmare loin)", },
+                // { "marker": "pop",                           "x": 732, "y": 1229, "tooltip": "Lost Aitvaras (Nightmare chop)", },
+                // { "marker": "pop",                           "x": 1109, "y": 816, "tooltip": "Stihi (Shadescale skull)", },
+                // { "marker": "pop",                           "x": 936, "y": 1100, "tooltip": "Barong (Shadescale femur)", },
+                // { "marker": "pop",                           "x": 1228, "y": 935, "tooltip": "Alklha (Shadescale talon)", },
+                // { "marker": "pop",                           "x": 1275, "y": 986, "tooltip": "Aitvaras (Shadescale heart)", },
+
+                { "marker": "dynamis_threshold",             "x": 1142, "y": 1110, "click": "transition", "zone": 118, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\267\\119.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

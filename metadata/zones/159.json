@@ -1,0 +1,135 @@
+{ // Temple of Uggalepih
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 788, "y": 272, },  
+        "right": { "x": 1255, "y": 272, },  
+    },
+    "maps": [
+        {
+            "bg": "159_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "map_buttons": {
+                "left": { "x": 405, "y": 1760, },  
+                "right": { "x": 872, "y": 1760, },  
+            },
+            "markers": [
+                { "marker": "voidwatch_rift",                "x": 1417, "y": 784, },
+                { "marker": "voidwatch_rift",                "x": 1152, "y": 1168, },
+
+                { "marker": "unity_junction",                "x": 1298, "y": 1040, },
+
+                { "marker": "survival_guide",                "x": 768, "y": 777, },
+
+                // Yhoator Jungle
+                { "marker": "zone_1",                        "x": 1155, "y": 781, "click": "transition", "zone": 124, },
+                { "marker": "zone_2",                        "x": 769, "y": 662, "click": "transition", "zone": 124, },
+                { "marker": "zone_4",                        "x": 1310, "y": 377, "click": "transition", "zone": 124, },
+
+                { "marker": "map_to_a",                      "x": 650, "y": 1411, "click": "transition", "zone": 159, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\7.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\96.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "159_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "coffer", "x": 648, "y": 862, }, // "world": { "x": -219.944, "y": 30.638, "z": -0.8, }, 
+                { "marker": "coffer", "x": 936, "y": 855, }, // "world": { "x": -130.001, "y": 32.935, "z": 0, }, 
+                { "marker": "coffer", "x": 648, "y": 1024, }, // "world": { "x": -220.044, "y": -19.961, "z": 0, }, 
+                { "marker": "coffer", "x": 1032, "y": 1011, }, // "world": { "x": -99.999, "y": -15.989, "z": 0, }, 
+                { "marker": "coffer", "x": 959, "y": 1057, }, // "world": { "x": -122.91, "y": -30.315, "z": -0.079, }, 
+                { "marker": "coffer", "x": 872, "y": 1110, }, // "world": { "x": -149.978, "y": -46.935, "z": 0, }, 
+                { "marker": "coffer", "x": 947, "y": 1238, }, // "world": { "x": -126.637, "y": -86.835, "z": -0.951, }, 
+                { "marker": "coffer", "x": 1195, "y": 1280, }, // "world": { "x": -49.102, "y": -100.02, "z": 0.453, }, 
+                { "marker": "coffer", "x": 1143, "y": 873, }, // "world": { "x": -65.184, "y": 27.081, "z": 0.022, }, 
+                { "marker": "coffer", "x": 1331, "y": 1413, }, // "world": { "x": 20.002, "y": -143.061, "z": -2.011, }, 
+
+                { "marker": "voidwatch_rift",                "x": 870, "y": 1024, },
+
+                { "marker": "unity_junction",                "x": 761, "y": 896, },
+                { "marker": "unity_junction",                "x": 1033, "y": 1151, },
+
+                { "marker": "unity_arrival",                 "x": 1152, "y": 698, },
+
+                { "marker": "geomagnetic_fount",             "x": 1016, "y": 1012, },
+
+                // Yhoator Jungle
+                { "marker": "zone_3",                        "x": 1157, "y": 680, "click": "transition", "zone": 124, },
+                // Den of Rancor
+                { "marker": "zone_3",                        "x": 1534, "y": 871, "click": "transition", "zone": 160, },
+                { "marker": "zone_to_4",                     "x": 750, "y": 1156, "click": "transition", "zone": 160, },
+                { "marker": "zone_2",                        "x": 1293, "y": 955, "click": "transition", "zone": 160, },
+
+                { "marker": "map_from_a",                    "x": 1372, "y": 1413, "click": "transition", "zone": 159, "map": 1, },
+                { "marker": "map_c",                         "x": 1183, "y": 1284, "click": "transition", "zone": 159, "map": 4, },
+                { "marker": "map_d",                         "x": 1295, "y": 1284, "click": "transition", "zone": 159, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\8.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\97.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "159_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                // Yhoator Jungle
+                { "marker": "zone_5",                        "x": 743, "y": 943, "click": "transition", "zone": 124, },
+                // Den of Rancor
+                { "marker": "zone_1",                        "x": 1423, "y": 1204, "click": "transition", "zone": 160, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\9.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\98.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "159_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                { "marker": "map_c",                         "x": 947, "y": 1158, "click": "transition", "zone": 159, "map": 2, },
+                { "marker": "map_d",                         "x": 1106, "y": 1163, "click": "transition", "zone": 159, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\10.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\99.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,43 @@
+{ // Pashhow Marshlands [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "maps": [
+        {
+            "bg": "90.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "voidwatch_rift",     "x": 689, "y": 1239, },
+                { "marker": "voidwatch_rift",     "x": 1224, "y": 983, },
+                { "marker": "voidwatch_rift",     "x": 1464, "y": 662, },
+
+                { "marker": "campaign_fort",      "x": 1414, "y": 722, },
+
+                { "marker": "telepoint",          "x": 1286, "y": 1149, },
+
+                { "marker": "survival_guide",     "x": 1463, "y": 1329, },
+
+                // Grauberg (S)
+                { "marker": "zone_1",             "x": 858, "y": 1456, "click": "transition", "zone": 89, },
+                { "marker": "zone_2",             "x": 1075, "y": 1476, "click": "transition", "zone": 89, },
+                // Rolanberry Fields
+                { "marker": "zone",               "x": 1496, "y": 500, "click": "transition", "zone": 91, },
+                // Pashhow Marshlands (S)
+                { "marker": "maw_past_left",      "x": 1390, "y": 1056, "click": "transition", "zone": 109, },
+                // Beadeaux (S)
+                { "marker": "zone",               "x": 1503, "y": 1368, "click": "transition", "zone": 92, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\42.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\41.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

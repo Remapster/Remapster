@@ -1,0 +1,44 @@
+{ // North Gustaberg
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "106.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "voidwatch_rift",     "x": 1632, "y": 959, },
+                { "marker": "voidwatch_rift",     "x": 734, "y": 1343, },
+                { "marker": "voidwatch_rift",     "x": 1440, "y": 827, },
+
+                { "marker": "outpost",            "x": 518, "y": 1274, },
+                { "marker": "geomagnetic_fount",  "x": 452, "y": 1028, },
+
+                { "marker": "maw_abyssea_right",  "x": 936, "y": 834, "click": "transition", "zone": 254, },
+
+                { "marker": "maw_present_right",  "x": 1377, "y": 923, "click": "transition", "zone": 88, },
+
+                // South Gustaberg
+                { "marker": "zone_1",             "x": 990, "y": 1437, "click": "transition", "zone": 107, },
+                { "marker": "zone_2",             "x": 633, "y": 1581, "click": "transition", "zone": 107, },
+                // Dangruf Wadi
+                { "marker": "zone",               "x": 384, "y": 1047, "click": "transition", "zone": 191, },
+                // Konschtat Highlands
+                { "marker": "zone",               "x": 576, "y": 809, "click": "transition", "zone": 108, },
+                // Palborough Mines
+                { "marker": "zone",               "x": 1410, "y": 386, "click": "transition", "zone": 143, },
+                // Oldton Movalpolis
+                { "marker": "zone_1",             "x": 1359, "y": 696, "click": "transition", "zone": 11, },
+                { "marker": "zone_2",             "x": 1489, "y": 747, "click": "transition", "zone": 11, },
+                // Port Bastok
+                { "marker": "zone",               "x": 1526, "y": 1092, "click": "transition", "zone": 236, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\30.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

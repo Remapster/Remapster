@@ -1,0 +1,115 @@
+{ // Castle Zvahl Baileys [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "map_buttons": {
+        "left": { "x": 832, "y": 340, },  
+        "right": { "x": 1217, "y": 340, },  
+    },
+    "maps": [
+        {
+            "bg": "138_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "survival_guide",            "x": 1235, "y": 1064, },
+
+                { "marker": "map_a",                         "x": 695, "y": 974, "click": "transition", "zone": 138, "map": 2, },
+                { "marker": "map_b",                         "x": 696, "y": 1016, "click": "transition", "zone": 138, "map": 2, },
+                { "marker": "zone",                          "x": 1373, "y": 1059, "click": "transition", "zone": 137, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\65.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\64.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "138_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+
+                { "marker": "map_a",                         "x": 1155, "y": 974, "click": "transition", "zone": 138, "map": 1, },
+                { "marker": "map_b",                         "x": 1155, "y": 1016, "click": "transition", "zone": 138, "map": 1, },
+                { "marker": "map_c",                         "x": 993, "y": 797, "click": "transition", "zone": 138, "map": 3, },
+                { "marker": "map_d",                         "x": 993, "y": 1192, "click": "transition", "zone": 138, "map": 3, },
+                { "marker": "drop_e",                        "x": 1087, "y": 1154, "click": "transition", "zone": 138, "map": 3, },
+                { "marker": "drop_f",                        "x": 1087, "y": 830, "click": "transition", "zone": 138, "map": 3, },
+                { "marker": "drop_g",                        "x": 897, "y": 830, "click": "transition", "zone": 138, "map": 3, },
+                { "marker": "drop_h",                        "x": 897, "y": 1154, "click": "transition", "zone": 138, "map": 3, },
+                
+                { "marker": "zone",                          "x": 751, "y": 999, "click": "transition", "zone": 155, },],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\66.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\65.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "138_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+
+                { "marker": "map_c",                         "x": 993, "y": 797, "click": "transition", "zone": 138, "map": 2, },
+                { "marker": "map_d",                         "x": 993, "y": 1192, "click": "transition", "zone": 138, "map": 2, },
+                { "marker": "land_e",                        "x": 1087, "y": 1154, "click": "transition", "zone": 138, "map": 2, },
+                { "marker": "land_f",                        "x": 1087, "y": 830, "click": "transition", "zone": 138, "map": 2, },
+                { "marker": "land_g",                        "x": 897, "y": 830, "click": "transition", "zone": 138, "map": 2, },
+                { "marker": "land_h",                        "x": 897, "y": 1154, "click": "transition", "zone": 138, "map": 2, },
+                { "marker": "drop_i",                        "x": 993, "y": 998, "click": "transition", "zone": 138, "map": 4, },
+                { "marker": "map_to_j",                      "x": 1216, "y": 771, "click": "transition", "zone": 138, "map": 4, "transition": "Teleport from", },
+                { "marker": "map_to_k",                      "x": 771, "y": 771, "click": "transition", "zone": 138, "map": 4, "transition": "Teleport from", },
+                { "marker": "map_to_l",                      "x": 771, "y": 1216, "click": "transition", "zone": 138, "map": 4, "transition": "Teleport from", },
+                { "marker": "map_to_m",                      "x": 1216, "y": 1216, "click": "transition", "zone": 138, "map": 4, "transition": "Teleport from", },],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\67.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\66.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "138_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                
+                { "marker": "teleporter_j",                  "x": 1033, "y": 951, "click": "transition", "zone": 138, "map": 3, },
+                { "marker": "teleporter_k",                  "x": 948, "y": 951, "click": "transition", "zone": 138, "map": 3, },
+                { "marker": "teleporter_l",                  "x": 948, "y": 1041, "click": "transition", "zone": 138, "map": 3, },
+                { "marker": "teleporter_m",                  "x": 1033, "y": 1041, "click": "transition", "zone": 138, "map": 3, },
+                { "marker": "land_i",                        "x": 993, "y": 998, "click": "transition", "zone": 138, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\68.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\67.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

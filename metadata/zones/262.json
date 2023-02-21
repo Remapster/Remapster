@@ -1,0 +1,85 @@
+{ // Foret de Hennetiel
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "262.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [ 
+
+                { "marker": "harvesting",                  "x": 755, "y": 613, },
+                { "marker": "harvesting",                  "x": 806, "y": 611, },
+                { "marker": "harvesting",                  "x": 823, "y": 697, },
+                { "marker": "harvesting",                  "x": 766, "y": 793, },
+                { "marker": "harvesting",                  "x": 1017, "y": 697, },
+                { "marker": "harvesting",                  "x": 948, "y": 910, },
+                { "marker": "harvesting",                  "x": 791, "y": 986, },
+                { "marker": "harvesting",                  "x": 756, "y": 1059, },
+                { "marker": "harvesting",                  "x": 654, "y": 1162, },
+                { "marker": "harvesting",                  "x": 780, "y": 1157, },
+                { "marker": "harvesting",                  "x": 794, "y": 1256, },
+                { "marker": "harvesting",                  "x": 981, "y": 1234, },
+                { "marker": "harvesting",                  "x": 957, "y": 1132, },
+                { "marker": "harvesting",                  "x": 1073, "y": 1132, },
+                { "marker": "harvesting",                  "x": 1092, "y": 1244, },
+                { "marker": "harvesting",                  "x": 1034, "y": 1348, },
+                { "marker": "harvesting",                  "x": 1247, "y": 1194, },
+                { "marker": "harvesting",                  "x": 1295, "y": 1186, },
+                { "marker": "harvesting",                  "x": 1254, "y": 1096, },
+                { "marker": "harvesting",                  "x": 1329, "y": 920, },
+                { "marker": "harvesting",                  "x": 1338, "y": 970, },
+                { "marker": "harvesting",                  "x": 1171, "y": 907, },
+                { "marker": "harvesting",                  "x": 1125, "y": 857, },
+
+                { "marker": "lost_article",                "x": 990, "y": 765, },
+                { "marker": "lost_article",                "x": 1081, "y": 868, },
+                { "marker": "lost_article",                "x": 1247, "y": 1026, },
+                { "marker": "lost_article",                "x": 730, "y": 1218, },
+                { "marker": "lost_article",                "x": 609, "y": 1023, },
+
+                { "marker": "rieve_colonization",          "x": 602, "y": 1060, },
+                { "marker": "rieve_colonization",          "x": 888, "y": 1220, },
+                { "marker": "rieve_colonization",          "x": 1182, "y": 1278, },
+                { "marker": "rieve_colonization",          "x": 1050, "y": 865, },
+                { "marker": "rieve_colonization",          "x": 889, "y": 734, },
+
+                { "marker": "rieve_lair",                  "x": 794, "y": 1093, },
+                { "marker": "rieve_lair",                  "x": 991, "y": 1313, },
+                { "marker": "rieve_lair",                  "x": 924, "y": 961, },
+                { "marker": "rieve_lair",                  "x": 1211, "y": 932, },
+
+                { "marker": "watercraft",                  "x": 746, "y": 874, },
+                { "marker": "watercraft",                  "x": 837, "y": 945, },
+                { "marker": "watercraft",                  "x": 914, "y": 1015, },
+                { "marker": "watercraft",                  "x": 939, "y": 1109, },
+                { "marker": "watercraft",                  "x": 1103, "y": 940, },
+                { "marker": "watercraft",                  "x": 1232, "y": 1178, },
+
+                { "marker": "waypoint_fs",                 "x": 1231, "y": 835, },
+                { "marker": "waypoint_1",                  "x": 943, "y": 787, },
+                { "marker": "waypoint_2",                  "x": 1327, "y": 1301, },
+                { "marker": "waypoint_3",                  "x": 1006, "y": 1134, },
+                { "marker": "waypoint_4",                  "x": 723, "y": 1093, },
+
+                { "marker": "homepoint_1",                 "x": 769, "y": 1261, },
+
+                // Dho Gates
+                { "marker": "zone_1",                      "x": 394, "y": 855, "click": "transition", "zone": 272, "map": 1, },  
+                { "marker": "zone_2",                      "x": 423, "y": 1266, "click": "transition", "zone": 272, "map": 1, },  
+                { "marker": "zone_to_3",                   "x": 1037, "y": 1373, "click": "transition", "zone": 272, "map": 2, "transition": "Teleport from", },  
+
+                // Sih Gates
+                { "marker": "zone_1",                      "x": 1735, "y": 725, "click": "transition", "zone": 268, "map": 1, },  
+                { "marker": "zone_2",                      "x": 1802, "y": 831, "click": "transition", "zone": 268, "map": 1, },  
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\293\\0.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

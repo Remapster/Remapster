@@ -1,0 +1,167 @@
+{ // Arrapago Remnants
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 340, },  
+        "right": { "x": 1217, "y": 340, },  
+    },
+    "maps": [
+        {
+            "bg": "74_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "assault_seal",                  "x": 965, "y": 816, "click": "transition", "zone": 72, "map": 2, },
+
+                { "marker": "teleporter_a",                  "x": 834, "y": 964, "click": "transition", "zone": 74, "map": 2, },
+                { "marker": "teleporter_b",                  "x": 834, "y": 1220, "click": "transition", "zone": 74, "map": 2, },
+                { "marker": "teleporter_c",                  "x": 1091, "y": 1220, "click": "transition", "zone": 74, "map": 2, },
+                { "marker": "teleporter_d",                  "x": 1091, "y": 964, "click": "transition", "zone": 74, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\15.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\10\\121.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "74_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "map_to_a",                      "x": 895, "y": 895, "click": "transition", "zone": 74, "map": 1, },
+                { "marker": "map_to_b",                      "x": 895, "y": 1151, "click": "transition", "zone": 74, "map": 1, },
+                { "marker": "map_to_c",                      "x": 1155, "y": 1151, "click": "transition", "zone": 74, "map": 1, },
+                { "marker": "map_to_d",                      "x": 1155, "y": 895, "click": "transition", "zone": 74, "map": 1, },
+
+                { "marker": "teleporter_e",                  "x": 1026, "y": 1030, "click": "transition", "zone": 74, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\16.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\10\\122.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "74_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "map_to_e",                      "x": 962, "y": 1093, "click": "transition", "zone": 74, "map": 2, },
+
+                { "marker": "teleporter_f",                  "x": 962, "y": 1030, "click": "transition", "zone": 74, "map": 4, },
+                { "marker": "teleporter_g",                  "x": 962, "y": 1162, "click": "transition", "zone": 74, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\17.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\10\\123.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "74_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                { "marker": "map_to_f",                      "x": 1027, "y": 964, "click": "transition", "zone": 74, "map": 3, },
+                { "marker": "map_to_g",                      "x": 1027, "y": 1095, "click": "transition", "zone": 74, "map": 3, },
+
+                { "marker": "teleporter_h",                  "x": 1093, "y": 903, "click": "transition", "zone": 74, "map": 5, },
+                { "marker": "teleporter_i",                  "x": 962, "y": 1158, "click": "transition", "zone": 74, "map": 5, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\18.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\10\\124.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "74_5.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 5,
+            "markers": [
+                { "marker": "map_to_h",                      "x": 1093, "y": 899, "click": "transition", "zone": 74, "map": 4, },
+                { "marker": "map_to_i",                      "x": 961, "y": 1158, "click": "transition", "zone": 74, "map": 4, },
+
+                { "marker": "teleporter_j",                  "x": 1030, "y": 1029, "click": "transition", "zone": 74, "map": 6, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\19.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\10\\125.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "74_6.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 6,
+            "markers": [
+                { "marker": "map_to_j",                      "x": 1032, "y": 936, "click": "transition", "zone": 74, "map": 5, },
+
+                { "marker": "teleporter_k",                  "x": 1029, "y": 807, "click": "transition", "zone": 74, "map": 7, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\20.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\10\\126.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "74_7.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 7,
+            "markers": [
+                { "marker": "map_to_k",                      "x": 1026, "y": 869, "click": "transition", "zone": 74, "map": 6, },
+                { "marker": "teleporter",                    "x": 961, "y": 937, "click": "transition", "zone": 72, "map": 2, },
+                { "marker": "teleporter",                    "x": 1096, "y": 937, "click": "transition", "zone": 72, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\21.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\10\\127.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

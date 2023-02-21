@@ -1,0 +1,95 @@
+{ // Tavnazian Safehold
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 333, },  
+        "right": { "x": 1217, "y": 333, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "26_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "homepoint_3",                   "x": 1260, "y": 900, },
+
+                { "marker": "map_b",                         "x": 1061, "y": 1054, "click": "transition", "zone": 26, "map": 2, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\107.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\4\\3.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "26_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "auctionhouse",                  "x": 725, "y": 1304, },
+                { "marker": "moogle_nomad",                  "x": 725, "y": 1019, },
+
+                { "marker": "homepoint_1",                   "x": 1084, "y": 808, "w512_x": 1099, "w1024_x": 1099, },
+
+                { "marker": "survival_guide",                "x": 1068, "y": 831, "w512_x": 1063, "w1024_x": 1063, },
+
+                // maps
+                { "marker": "map_a",                         "x": 1054, "y": 1111, "click": "transition", "zone": 26, "map": 3, }, 
+                { "marker": "map_b",                         "x": 1112, "y": 1199, "click": "transition", "zone": 26, "map": 1, }, 
+
+                // Misareaux Coast
+                { "marker": "zone_1",                        "x": 837, "y": 641, "click": "transition", "zone": 25, }, 
+                { "marker": "zone_2",                        "x": 837, "y": 788, "click": "transition", "zone": 25, }, 
+
+                // Lufaise Meadows
+                { "marker": "zone_1",                        "x": 1219, "y": 643, "click": "transition", "zone": 24, }, 
+                { "marker": "zone_2",                        "x": 1219, "y": 791, "click": "transition", "zone": 24, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\108.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\4\\4.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 3,
+            "bg": "26_3.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "homepoint_2",                   "x": 1068, "y": 1040, },
+
+                // Dynamis - Tavnazia
+                { "marker": "dynamis_hieroglyphics",         "x": 1035, "y": 1113, "click": "transition", "zone": 42, "map": 3, },
+                // Sealion's Den
+                { "marker": "zone",                          "x": 1022, "y": 1294, "click": "transition", "zone": 32, },
+                // Phomiuna Aqueducts
+                { "marker": "zone",                          "x": 1114, "y": 807, "click": "transition", "zone": 27, },
+                // maps
+                { "marker": "map_a",                         "x": 978, "y": 1052, "click": "transition", "zone": 26, "map": 2, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\109.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\4\\5.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

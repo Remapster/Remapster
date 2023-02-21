@@ -1,0 +1,74 @@
+{ // Marjami Ravine
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "266.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "mining",                      "x": 667, "y": 1117, },
+                { "marker": "mining",                      "x": 927, "y": 1487, },
+                { "marker": "mining",                      "x": 1155, "y": 1202, },
+                { "marker": "mining",                      "x": 1194, "y": 1113, },
+                { "marker": "mining",                      "x": 1476, "y": 1125, },
+                { "marker": "mining",                      "x": 1650, "y": 1133, },
+                { "marker": "mining",                      "x": 1498, "y": 938, },
+
+                { "marker": "lost_article",                "x": 649, "y": 748, },
+                { "marker": "lost_article",                "x": 1077, "y": 1186, },
+                { "marker": "lost_article",                "x": 1453, "y": 1189, },
+                { "marker": "lost_article",                "x": 1487, "y": 1572, },
+
+                { "marker": "climbing",                    "x": 537, "y": 1024, },
+                { "marker": "climbing",                    "x": 613, "y": 756, },
+                { "marker": "climbing",                    "x": 895, "y": 1282, },
+                { "marker": "climbing",                    "x": 666, "y": 1457, },
+                { "marker": "climbing",                    "x": 675, "y": 1336, },
+                { "marker": "climbing",                    "x": 1183, "y": 1358, },
+                { "marker": "climbing",                    "x": 1417, "y": 1286, },
+                { "marker": "climbing",                    "x": 1563, "y": 1357, },
+                { "marker": "climbing",                    "x": 1441, "y": 969, },
+                { "marker": "climbing",                    "x": 1380, "y": 848, },
+                { "marker": "climbing",                    "x": 1442, "y": 729, },
+                { "marker": "climbing",                    "x": 866, "y": 848, },
+
+                { "marker": "rieve_colonization",          "x": 547, "y": 953, },
+                { "marker": "rieve_colonization",          "x": 738, "y": 1211, },
+                { "marker": "rieve_colonization",          "x": 861, "y": 1371, },
+                { "marker": "rieve_colonization",          "x": 1187, "y": 1435, },
+                { "marker": "rieve_colonization",          "x": 1360, "y": 1352, },
+                { "marker": "rieve_colonization",          "x": 1385, "y": 996, },
+                { "marker": "rieve_colonization",          "x": 1591, "y": 1155, },
+
+                { "marker": "rieve_lair",                  "x": 379, "y": 926, },
+                { "marker": "rieve_lair",                  "x": 696, "y": 946, },
+                { "marker": "rieve_lair",                  "x": 638, "y": 1318, },
+                { "marker": "rieve_lair",                  "x": 1338, "y": 1517, },
+                { "marker": "rieve_lair",                  "x": 1161, "y": 1070, },
+
+                { "marker": "waypoint_fs",                 "x": 1598, "y": 862, },
+                { "marker": "waypoint_1",                  "x": 1541, "y": 1248, },
+                { "marker": "waypoint_2",                  "x": 1035, "y": 999, },
+                { "marker": "waypoint_3",                  "x": 515, "y": 1329, },
+                { "marker": "waypoint_4",                  "x": 503, "y": 803, },
+
+                { "marker": "homepoint_1",                 "x": 986, "y": 846, },
+
+                // Doh Gates
+                { "marker": "zone_1",                      "x": 1682, "y": 694, "click": "transition", "zone": 272, "map": 1, },  
+
+                // Woh Gates
+                { "marker": "zone_1",                      "x": 303, "y": 684,  "click": "transition", "zone": 273, "map": 1, },  
+                { "marker": "zone_to_2",                   "x": 781, "y": 1441, "click": "transition", "zone": 273, "map": 2, "transition": "Teleport from", },  
+
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\302\\78.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

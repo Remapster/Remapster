@@ -1,0 +1,128 @@
+{ // Halvung
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 340, },  
+        "right": { "x": 1217, "y": 340, },  
+    },
+    "maps": [
+        {
+            "bg": "62_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "mining", "x": 1094, "y": 656, }, // "world": { "x": 63.57, "y": 270.2455, "z": -12.9905, }, 
+                { "marker": "mining", "x": 1102, "y": 782, }, // "world": { "x": 68.513, "y": 191.556, "z": -10.772, }, 
+                { "marker": "mining", "x": 1152, "y": 542, }, // "world": { "x": 99.7425, "y": 341.3245, "z": -0.999, }, 
+                { "marker": "mining", "x": 1180, "y": 853, }, // "world": { "x": 117.425, "y": 146.647, "z": -10.403, }, 
+                { "marker": "mining", "x": 1215, "y": 1064, }, // "world": { "x": 139.606, "y": 15.05, "z": 10.292, }, 
+                { "marker": "mining", "x": 1233, "y": 594, }, // "world": { "x": 150.575, "y": 308.6975, "z": -1.7145, }, 
+                { "marker": "mining", "x": 1251, "y": 743, }, // "world": { "x": 162.031, "y": 215.599, "z": -10.902, }, 
+                { "marker": "mining", "x": 1261, "y": 557, }, // "world": { "x": 168.38, "y": 332.076, "z": -1.756, }, 
+                { "marker": "mining", "x": 1265, "y": 941, }, // "world": { "x": 170.745, "y": 91.99, "z": 3.442, }, 
+                { "marker": "mining", "x": 1317, "y": 793, }, // "world": { "x": 202.83, "y": 184.35, "z": -6.09, }, 
+                { "marker": "mining", "x": 1321, "y": 697, }, // "world": { "x": 205.708, "y": 244.649, "z": -6.42, }, 
+                { "marker": "mining", "x": 1354, "y": 743, }, // "world": { "x": 226.012, "y": 215.825, "z": -6.2, }, 
+                { "marker": "mining", "x": 1358, "y": 699, }, // "world": { "x": 228.74, "y": 243.411, "z": -6.307, }, 
+                { "marker": "mining", "x": 1357, "y": 841, }, // "world": { "x": 228.203, "y": 154.503, "z": -6.233, }, 
+                { "marker": "mining", "x": 1424, "y": 724, }, // "world": { "x": 270.026, "y": 227.3985, "z": 2.9615, }, 
+
+                { "marker": "survival_guide",            "x": 1798, "y": 702, },
+
+                // Mount Zhayolm
+                { "marker": "zone_1",                        "x": 1252, "y": 867, "click": "transition", "zone": 61, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+                { "marker": "zone_2",                        "x": 1095, "y": 884, "click": "transition", "zone": 61, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+                { "marker": "zone_3",                        "x": 836, "y": 1136, "click": "transition", "zone": 61, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+                { "marker": "zone_4",                        "x": 710, "y": 931, "click": "transition", "zone": 61, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+                { "marker": "zone_9",                        "x": 453, "y": 1374, "click": "transition", "zone": 61, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+                // Aydeewa Subterrane
+                { "marker": "zone_1",                        "x": 964, "y": 1810, "click": "transition", "zone": 68, "map": 3, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                // Wajaom Woodlands
+                { "marker": "zone",                          "x": 1227, "y": 1706, "click": "transition", "zone": 51, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+                // Bhaflau Thickets
+                { "marker": "zone_2",                        "x": 1872, "y": 676, "click": "transition", "zone": 52, "map": 1, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+
+                { "marker": "map_to_a",                      "x": 206, "y": 860, "click": "transition", "zone": 62, "map": 2, },
+                { "marker": "map_to_b",                      "x": 848, "y": 423, "click": "transition", "zone": 62, "map": 2, },
+                { "marker": "map_to_c",                      "x": 635, "y": 800, "click": "transition", "zone": 62, "map": 2, },
+                { "marker": "map_to_d",                      "x": 965, "y": 740, "click": "transition", "zone": 62, "map": 2, },
+                { "marker": "map_e",                         "x": 1612, "y": 614, "click": "transition", "zone": 62, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\49.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\3\\109.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "62_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                // Mount Zhayolm
+                { "marker": "zone_5",                        "x": 617, "y": 872, "click": "transition", "zone": 61, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+                { "marker": "zone_6",                        "x": 477, "y": 1186, "click": "transition", "zone": 61, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+                { "marker": "zone_8",                        "x": 813, "y": 854, "click": "transition", "zone": 61, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+
+                { "marker": "map_from_a",                    "x": 741, "y": 1257, "click": "transition", "zone": 62, "map": 1, },
+                { "marker": "map_from_b",                    "x": 1433, "y": 808, "click": "transition", "zone": 62, "map": 1, },
+                { "marker": "map_from_c",                    "x": 1194, "y": 1313, "click": "transition", "zone": 62, "map": 1, },
+                { "marker": "map_from_d",                    "x": 1528, "y": 1126, "click": "transition", "zone": 62, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\50.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\3\\110.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "62_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "map_e",                         "x": 1366, "y": 580, "click": "transition", "zone": 62, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\127.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "62_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                // Bhaflau Thickets
+                { "marker": "zone_1",                        "x": 865, "y": 1163, "click": "transition", "zone": 52, "map": 2, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+                // Mount Zhayolm
+                { "marker": "zone_7",                        "x": 915, "y": 799, "click": "transition", "zone": 61, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\7.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\6\\55.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

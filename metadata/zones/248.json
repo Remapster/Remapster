@@ -1,0 +1,35 @@
+{ // Selbina
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "248.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "weaver",                        "x": 967, "y": 921, },
+                { "marker": "fisherman",                     "x": 746, "y": 1075, },
+                { "marker": "inn",                           "x": 1421, "y": 1029, },
+
+                { "marker": "magicshop",                     "x": 1044, "y": 1128, },
+                { "marker": "magicshop",                     "x": 1008, "y": 1132, },
+                { "marker": "itemshop",                      "x": 836, "y": 1244, },
+                { "marker": "moogle_nomad",                  "x": 1236, "y": 1168, },
+
+                { "marker": "protowaypoint",                 "x": 924, "y": 1248, },
+                { "marker": "homepoint_1",                   "x": 1139, "y": 1041, },
+
+                { "marker": "ferry",                         "x": 1226, "y": 1263, "click": "transition", "zone": 249, },
+                { "marker": "verdical_conflux",              "x": 1056, "y": 928, "click": "transition", "zone": 298, "map": 19, },
+                { "marker": "zone",                          "x": 1085, "y": 758, "click": "transition", "zone": 103, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\80.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

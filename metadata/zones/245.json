@@ -1,0 +1,44 @@
+{ // Lower Jeuno
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "245.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "auctionhouse",              "x": 1185, "y": 925, },
+                { "marker": "residential",               "x": 1329, "y": 512, },
+                { "marker": "chocobostables",            "x": 951, "y": 1484, },
+
+                { "marker": "inn",                       "x": 1303, "y": 841, },
+                { "marker": "restaurant",                "x": 1151, "y": 1064, },
+                { "marker": "garmentsshop",              "x": 1119, "y": 1182, },
+                { "marker": "magicshop",                 "x": 1189, "y": 1182, },
+                { "marker": "jewelryshop",               "x": 1064, "y": 1282, },
+                
+                { "marker": "gobbiebox",                 "x": 1214, "y": 788, },
+
+                { "marker": "protowaypoint",             "x": 1040, "y": 931, },
+
+                { "marker": "homepoint_1",               "x": 837, "y": 1419, },
+                { "marker": "homepoint_2",               "x": 1209, "y": 659, },
+
+                // Upper Jeuno
+                { "marker": "zone",                      "x": 1084, "y": 567, "click": "transition", "zone": 244, }, 
+
+                // Port Jeuno
+                { "marker": "zone",                      "x": 1403, "y": 754, "click": "transition", "zone": 246, }, 
+
+                // Rolanberry Fields
+                { "marker": "zone",                      "x": 761, "y": 1484, "click": "transition", "zone": 110, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\18\\77.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

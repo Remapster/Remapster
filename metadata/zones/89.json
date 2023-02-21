@@ -1,0 +1,46 @@
+{ // Grauberg [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "maps": [
+        {
+            "bg": "89.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "harvesting", "x": 931, "y": 1399, }, // "world": { "x": 40.395, "y": -313.137, "z": -16.458, }, 
+                { "marker": "harvesting", "x": 1063, "y": 1373, }, // "world": { "x": 205.724, "y": -281.248, "z": -15.962, }, 
+                { "marker": "harvesting", "x": 1098, "y": 1396, }, // "world": { "x": 249.687, "y": -309.275, "z": -2.796, }, 
+                { "marker": "harvesting", "x": 1150, "y": 1418, }, // "world": { "x": 314.531, "y": -337.111, "z": 10.516, }, 
+                { "marker": "harvesting", "x": 1185, "y": 1378, }, // "world": { "x": 358.72, "y": -287.35, "z": 0.5, }, 
+                { "marker": "harvesting", "x": 1285, "y": 1470, }, // "world": { "x": 482.951, "y": -401.927, "z": 39.9, }, 
+
+                { "marker": "voidwatch_rift",                "x": 488, "y": 1788, },
+                { "marker": "voidwatch_rift",                "x": 832, "y": 1460, },
+                { "marker": "voidwatch_rift",                "x": 953, "y": 924, },
+                { "marker": "voidwatch_arrival",             "x": 378, "y": 1847, },
+
+                { "marker": "survival_guide",     "x": 1531, "y": 534, },
+
+                { "marker": "campaign_fort",                 "x": 1156, "y": 1062, },
+
+                // North Gustaberg
+                { "marker": "zone",                          "x": 326, "y": 1856, "click": "transition", "zone": 88},
+                // Pashhow Marshlands
+                { "marker": "zone_1",                        "x": 1287, "y": 399, "click": "transition", "zone": 90},
+                { "marker": "zone_2",                        "x": 1497, "y": 448, "click": "transition", "zone": 90},
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\41.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\40.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,47 @@
+{ // Lufaise Meadows
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "24.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "logging", "x": 913, "y": 795, }, // "world": { "x": -218.855, "y": 286.809, "z": -16.142, }, 
+                { "marker": "logging", "x": 918, "y": 771, }, // "world": { "x": -212.218, "y": 316.257, "z": -16.399, }, 
+                { "marker": "logging", "x": 1163, "y": 1069, }, // "world": { "x": 93.994, "y": -55.871, "z": -9.035, }, 
+                { "marker": "logging", "x": 1184, "y": 1032, }, // "world": { "x": 120.026, "y": -9.43, "z": -8.607, }, 
+
+                { "marker": "unity_junction",         "x": 1406, "y": 1139, },
+                { "marker": "unity_junction",         "x": 1248, "y": 1095, },
+                { "marker": "unity_junction",         "x": 954, "y": 930, },
+
+                { "marker": "unity_arrival",          "x": 1414, "y": 1083, },
+
+                { "marker": "voidwatch_rift",         "x": 1033, "y": 1178, },
+                { "marker": "voidwatch_rift",         "x": 763, "y": 989, },
+                { "marker": "voidwatch_rift",         "x": 901, "y": 924, },
+
+                { "marker": "survival_guide",         "x": 645, "y": 1069, },
+
+                // Valkurm Dunes
+                { "marker": "swirling_vortex",        "x": 1439, "y": 1034, "click": "transition", "zone": 103, "transition": "Teleport to", },
+                // Misareaux Coast
+                { "marker": "zone",                   "x": 658, "y": 771, "click": "transition", "zone": 25, },
+                // Tavnazian Safehold
+                { "marker": "zone_1",                 "x": 581, "y": 1054, "click": "transition", "zone": 26, "map": 2, },
+                { "marker": "zone_2",                 "x": 767, "y": 1182, "click": "transition", "zone": 26, "map": 2, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\283\\105.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\4\\1.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

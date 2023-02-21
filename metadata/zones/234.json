@@ -1,0 +1,50 @@
+{ // Bastok Mines
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "234.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+
+                { "marker": "chocobostables",            "x": 1230, "y": 1250, },
+                { "marker": "auctionhouse",              "x": 1090, "y": 968, },
+                { "marker": "residential",               "x": 1550, "y": 1000, },
+
+                { "marker": "alchemist",                 "x": 1584, "y": 903, },
+
+                { "marker": "armorshop",                 "x": 1290, "y": 549, },
+                { "marker": "weaponshop",                "x": 1290, "y": 614, },
+                { "marker": "inn",                       "x": 1290, "y": 436, },
+                
+                { "marker": "gobbiebox",                 "x": 1335, "y": 1095, },
+                { "marker": "synergyfurnace",            "x": 1233, "y": 1032, },
+                { "marker": "synergyfurnace",            "x": 939, "y": 827, },
+
+                { "marker": "survival_guide",            "x": 1152, "y": 1200, "w512_x": 1162, "w1024_x": 1162, },
+
+                { "marker": "homepoint_1",               "x": 1213, "y": 968, },
+                { "marker": "homepoint_2",               "x": 1466, "y": 1018, },
+                { "marker": "homepoint_3",               "x": 1366, "y": 829, },
+
+                // Bastok Markets
+                { "marker": "zone",                      "x": 755, "y": 537, "click": "transition", "zone": 235, }, 
+                // Zeruhn Mines
+                { "marker": "zone",                      "x": 486, "y": 877, "click": "transition", "zone": 172, }, 
+                // South Gustaberg
+                { "marker": "zone",                      "x": 1042, "y": 1355, "click": "transition", "zone": 107, }, 
+                // Dynamis - Bastok
+                { "marker": "dynamis_hieroglyphics",     "x": 1415, "y": 1042, "click": "transition", "zone": 186, }, 
+                // Dynamis - Bastok [D]
+                { "marker": "dynamis_d_hourglass",       "x": 1116, "y": 1208, "w512_x": 1111, "w1024_x": 1111, "click": "transition", "zone": 295, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\64.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

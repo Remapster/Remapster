@@ -1,0 +1,330 @@
+{ // Temenos
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 335, },  
+        "right": { "x": 1217, "y": 335, },  
+    },
+    "maps": [
+        // NORTH
+        {
+            "bg": "37_1.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": -123.17, "y_offset": 438.06, "x1": 300, "y1": 350, "z1": -10000, "x2": 425, "y2": 500, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_a",                      "x": 1143, "y": 1390, "click": "transition", "zone": 37, "map": 27, },
+                { "marker": "teleporter_b",                  "x": 919, "y": 1395, "click": "transition", "zone": 37, "map": 2, },
+            ],
+        },
+        {
+            "bg": "37_2.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": -11.44, "y_offset": 442.36, "x1": 150, "y1": 350, "z1": -10000, "x2": 250, "y2": 525, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_b",                      "x": 919, "y": 1437, "click": "transition", "zone": 37, "map": 1, },
+                { "marker": "teleporter_c",                  "x": 1143, "y": 1442, "click": "transition", "zone": 37, "map": 3, },
+            ],
+        },
+        {
+            "bg": "37_3.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 100.31, "y_offset": 417.80, "x1": -25, "y1": 350, "z1": -10000, "x2": 100, "y2": 450, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_c",                      "x": 1139, "y": 1240, "click": "transition", "zone": 37, "map": 2, },
+                { "marker": "teleporter_d",                  "x": 915, "y": 1245, "click": "transition", "zone": 37, "map": 4, },
+            ],
+        },
+        {
+            "bg": "37_4.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 212.25, "y_offset": 421.76, "x1": -175, "y1": 350, "z1": -10000, "x2": -50, "y2": 450, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_d",                      "x": 915, "y": 1273, "click": "transition", "zone": 37, "map": 3, },
+                { "marker": "teleporter_e",                  "x": 1139, "y": 1278, "click": "transition", "zone": 37, "map": 5, },
+            ],
+        },
+        {
+            "bg": "37_5.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 324.38, "y_offset": 422.17, "x1": -350, "y1": 350, "z1": -10000, "x2": -225, "y2": 450, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_e",                      "x": 1139, "y": 1273, "click": "transition", "zone": 37, "map": 4, },
+                { "marker": "teleporter_f",                  "x": 915, "y": 1278, "click": "transition", "zone": 37, "map": 6, },
+            ],
+        },
+        {
+            "bg": "37_6.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 436.19, "y_offset": 423.53, "x1": -500, "y1": 350, "z1": -10000, "x2": -375, "y2": 450, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_f",                      "x": 915, "y": 1283, "click": "transition", "zone": 37, "map": 5, },
+                { "marker": "teleporter_g",                  "x": 1139, "y": 1288, "click": "transition", "zone": 37, "map": 7, },
+            ],
+        },
+        {
+            "bg": "37_7.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 548.25, "y_offset": 435.80, "x1": -650, "y1": 350, "z1": -10000, "x2": -550, "y2": 475, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_g",                      "x": 1139, "y": 1383, "click": "transition", "zone": 37, "map": 6, },
+            ],
+        },
+        // EAST
+        {
+            "bg": "37_8.png", // 1
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": -123.17, "y_offset": 240.93, "x1": 300, "y1": 50, "z1": -10000, "x2": 425, "y2": 225, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_a",                      "x": 1143, "y": 1390, "click": "transition", "zone": 37, "map": 27, },
+                { "marker": "teleporter_b",                  "x": 919, "y": 1395, "click": "transition", "zone": 37, "map": 9, },
+            ],
+        },
+        {
+            "bg": "37_9.png", // 2
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": -11.44, "y_offset": 246.36, "x1": 150, "y1": 50, "z1": -10000, "x2": 250, "y2": 250, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_b",                      "x": 919, "y": 1437, "click": "transition", "zone": 37, "map": 8, },
+                { "marker": "teleporter_c",                  "x": 1143, "y": 1442, "click": "transition", "zone": 37, "map": 10, },
+            ],
+        },
+        {
+            "bg": "37_10.png", // 3
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 100.31, "y_offset": 221.80, "x1": -25, "y1": 50, "z1": -10000, "x2": 100, "y2": 175, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_c",                      "x": 1139, "y": 1240, "click": "transition", "zone": 37, "map": 9, },
+                { "marker": "teleporter_d",                  "x": 915, "y": 1245, "click": "transition", "zone": 37, "map": 11, },
+            ],
+        },
+        {
+            "bg": "37_11.png", // 4
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 212.25, "y_offset": 225.91, "x1": -175, "y1": 50, "z1": -10000, "x2": -50, "y2": 175, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_d",                      "x": 915, "y": 1273, "click": "transition", "zone": 37, "map": 10, },
+                { "marker": "teleporter_e",                  "x": 1139, "y": 1278, "click": "transition", "zone": 37, "map": 12, },
+            ],
+        },
+        {
+            "bg": "37_12.png", // 5
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 324.38, "y_offset": 226.16, "x1": -350, "y1": 50, "z1": -10000, "x2": -225, "y2": 175, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_e",                      "x": 1139, "y": 1273, "click": "transition", "zone": 37, "map": 11, },
+                { "marker": "teleporter_f",                  "x": 915, "y": 1278, "click": "transition", "zone": 37, "map": 13, },
+            ],
+        },
+        {
+            "bg": "37_13.png", // 6
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 436.19, "y_offset": 227.53, "x1": -500, "y1": 50, "z1": -10000, "x2": -375, "y2": 175, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_f",                      "x": 915, "y": 1283, "click": "transition", "zone": 37, "map": 12, },
+                { "marker": "teleporter_g",                  "x": 1139, "y": 1288, "click": "transition", "zone": 37, "map": 14, },
+            ],
+        },
+        {
+            "bg": "37_14.png", // 7
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 548.25, "y_offset": 239.80, "x1": -650, "y1": 50, "z1": -10000, "x2": -550, "y2": 200, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_g",                      "x": 1139, "y": 1383, "click": "transition", "zone": 37, "map": 13, },
+            ],
+        },
+        // WEST
+        {
+            "bg": "37_15.png", // 1
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": -123.17, "y_offset": 44.91, "x1": 300, "y1": -225, "z1": -10000, "x2": 425, "y2": -50, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_a",                      "x": 1143, "y": 1390, "click": "transition", "zone": 37, "map": 27, },
+                { "marker": "teleporter_b",                  "x": 919, "y": 1395, "click": "transition", "zone": 37, "map": 16, },
+            ],
+        },
+        {
+            "bg": "37_16.png", // 2
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": -11.44, "y_offset": 50.36, "x1": 150, "y1": -225, "z1": -10000, "x2": 250, "y2": -25, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_b",                      "x": 919, "y": 1437, "click": "transition", "zone": 37, "map": 15, },
+                { "marker": "teleporter_c",                  "x": 1143, "y": 1442, "click": "transition", "zone": 37, "map": 17, },
+            ],
+        },
+        {
+            "bg": "37_17.png", // 3
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 100.31, "y_offset": 25.80, "x1": -25, "y1": -225, "z1": -10000, "x2": 100, "y2": -100, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_c",                      "x": 1139, "y": 1240, "click": "transition", "zone": 37, "map": 16, },
+                { "marker": "teleporter_d",                  "x": 915, "y": 1245, "click": "transition", "zone": 37, "map": 18, },
+            ],
+        },
+        {
+            "bg": "37_18.png", // 4
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 212.25, "y_offset": 29.93, "x1": -175, "y1": -225, "z1": -10000, "x2": -50, "y2": -100, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_d",                      "x": 915, "y": 1273, "click": "transition", "zone": 37, "map": 17, },
+                { "marker": "teleporter_e",                  "x": 1139, "y": 1278, "click": "transition", "zone": 37, "map": 19, },
+            ],
+        },
+        {
+            "bg": "37_19.png", // 5
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 324.38, "y_offset": 30.16, "x1": -350, "y1": -225, "z1": -10000, "x2": -225, "y2": -100, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_e",                      "x": 1139, "y": 1273, "click": "transition", "zone": 37, "map": 18, },
+                { "marker": "teleporter_f",                  "x": 915, "y": 1278, "click": "transition", "zone": 37, "map": 20, },
+            ],
+        },
+        {
+            "bg": "37_20.png", // 6
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 436.19, "y_offset": 28.03, "x1": -500, "y1": -225, "z1": -10000, "x2": -375, "y2": -100, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_f",                      "x": 915, "y": 1283, "click": "transition", "zone": 37, "map": 19, },
+                { "marker": "teleporter_g",                  "x": 1139, "y": 1288, "click": "transition", "zone": 37, "map": 21, },
+            ],
+        },
+        {
+            "bg": "37_21.png", // 7
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 548.25, "y_offset": 43.80, "x1": -650, "y1": -225, "z1": -10000, "x2": -550, "y2": -75, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_g",                      "x": 1139, "y": 1383, "click": "transition", "zone": 37, "map": 20, },
+            ],
+        },
+        // Central
+        {
+            "bg": "37_22.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": -68.00, "y_offset": -179.36, "x1": 175, "y1": -525, "z1": -10000, "x2": 375, "y2": -375, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_a",                      "x": 1139, "y": 1383, "click": "transition", "zone": 37, "map": 27, },
+            ],
+        },
+        {
+            "bg": "37_23.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 128.25, "y_offset": -193.86, "x1": -100, "y1": -575, "z1": -10000, "x2": 100, "y2": -375, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_a",                      "x": 1137, "y": 1500, "click": "transition", "zone": 37, "map": 27, },
+            ],
+        },
+        {
+            "bg": "37_24.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 324.31, "y_offset": -179.76, "x1": -375, "y1": -550, "z1": -10000, "x2": -175, "y2": -375, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_a",                      "x": 938, "y": 1362, "click": "transition", "zone": 37, "map": 27, },
+            ],
+        },
+        {
+            "bg": "37_25.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": 518.00, "y_offset": -178.14, "x1": -650, "y1": -600, "z1": -10000, "x2": -450, "y2": -325, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_a",                      "x": 1122, "y": 1850, "click": "transition", "zone": 37, "map": 27, },
+            ],
+        },
+        {
+            "bg": "37_26.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": -263.44, "y_offset": -193.89, "x1": 450, "y1": -575, "z1": -10000, "x2": 650, "y2": -350, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "map_to_a",                      "x": 1141, "y": 1496, "click": "transition", "zone": 37, "map": 27, },
+            ],
+        },
+        // Entry
+        {
+            "bg": "37_27.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                { "scale": 0.70, "x_offset": -277.75, "y_offset": 156.43, "x1": 525, "y1": -50, "z1": -10000, "x2": 625, "y2": 125, "z2": 10000, },
+            ],
+            "markers": [
+                { "marker": "zone",                          "x": 1026, "y": 1326, "click": "transition", "zone": 33, },
+            ],
+        },
+    ],
+}

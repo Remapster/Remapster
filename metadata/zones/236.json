@@ -1,0 +1,37 @@
+{ // Port Bastok
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "236.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+ 
+                { "marker": "residential",               "x": 1216, "y": 1670, },
+                { "marker": "airship",                   "x": 950, "y": 970, },
+
+                { "marker": "restaurant",                "x": 530, "y": 800, },
+                { "marker": "itemshop",                  "x": 632, "y": 1050, },
+
+                { "marker": "synergyfurnace",            "x": 1209, "y": 971, },
+
+                { "marker": "homepoint_1",               "x": 1491, "y": 806, },
+                { "marker": "homepoint_2",               "x": 1216, "y": 1593, },
+                { "marker": "homepoint_3",               "x": 682, "y": 800, },
+
+                // Bastok Markets
+                { "marker": "zone",                      "x": 470, "y": 1480, "click": "transition", "zone": 235, }, 
+
+                // North Gustaberg
+                { "marker": "zone",                      "x": 1663, "y": 726, "click": "transition", "zone": 106, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\66.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

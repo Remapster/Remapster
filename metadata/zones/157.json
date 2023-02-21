@@ -1,0 +1,166 @@
+{ // Middle Delkfutt"s Tower
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 772, "y": 342, },  
+        "right": { "x": 1282, "y": 342, },  
+    },
+    "legend": {
+        "x": 220,
+        "y": 1500,
+    },
+    "maps": [
+        {
+            "bg": "157_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                { "marker": "grounds_tome",              "x": 1012, "y": 1220, },
+
+                { "marker": "zone_1",                    "x": 657, "y": 636, "click": "transition", "zone": 184, "map": 3, },
+                { "marker": "zone_from_2",               "x": 1509, "y": 971, "click": "transition", "zone": 184, "map": 3, "transition": "Teleport to", },
+                { "marker": "zone_3",                    "x": 654, "y": 1452, "click": "transition", "zone": 184, "map": 3, },
+                { "marker": "map_g",                     "x": 1222, "y": 832, "click": "transition", "zone": 157, "map": 2, },
+                { "marker": "land_h",                    "x": 1023, "y": 773, "click": "transition", "zone": 157, "map": 2, },
+                
+                { "marker": "seed_fragment",             "x": 823, "y": 797, },
+                { "marker": "seed_afterglow",            "x": 1024, "y": 1284, },
+
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\87.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "157_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 5,
+            "markers": [
+                { "marker": "grounds_tome",              "x": 1007, "y": 1219, },
+
+                { "marker": "map_g",                     "x": 1222, "y": 832, "click": "transition", "zone": 157, "map": 1, },
+                { "marker": "drop_h",                    "x": 1023, "y": 773, "click": "transition", "zone": 157, "map": 1, },
+                { "marker": "map_i",                     "x": 1034, "y": 1199, "click": "transition", "zone": 157, "map": 3, },
+
+                { "marker": "seed_afterglow",            "x": 827, "y": 842, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\88.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "157_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 6,
+            "markers": [
+                { "marker": "grounds_tome",              "x": 1007, "y": 1219, },
+
+                { "marker": "map_i",                     "x": 1034, "y": 1249, "click": "transition", "zone": 157, "map": 2, },
+                { "marker": "map_j",                     "x": 1246, "y": 1244, "click": "transition", "zone": 157, "map": 4, },
+                { "marker": "map_to_k",                  "x": 1030, "y": 771, "click": "transition", "zone": 157, "map": 4, "transition": "Teleport from", },
+                { "marker": "map_l",                     "x": 819, "y": 1244, "click": "transition", "zone": 157, "map": 4, },
+                { "marker": "map_m",                     "x": 1251, "y": 814, "click": "transition", "zone": 157, "map": 4, },
+
+                { "marker": "seed_afterglow",            "x": 772, "y": 1032, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\89.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "157_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 7,
+            "markers": [
+                { "marker": "grounds_tome",              "x": 793, "y": 797, },
+
+                { "marker": "map_j",                     "x": 1246, "y": 1244, "click": "transition", "zone": 157, "map": 3, },
+                { "marker": "map_from_k",                "x": 1030, "y": 771, "click": "transition", "zone": 157, "map": 3, "transition": "Teleport to", },
+                { "marker": "map_l",                     "x": 819, "y": 1244, "click": "transition", "zone": 157, "map": 3, },
+                { "marker": "map_m",                     "x": 1251, "y": 814, "click": "transition", "zone": 157, "map": 3, },
+                { "marker": "map_n",                     "x": 833, "y": 835, "click": "transition", "zone": 157, "map": 5, },
+                { "marker": "land_o",                    "x": 1028, "y": 1286, "click": "transition", "zone": 157, "map": 5, },
+
+                { "marker": "chest",                     "x": 984, "y": 1080, },
+
+                { "marker": "seed_afterglow",            "x": 1020, "y": 1135, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\90.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "157_5.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 8,
+            "markers": [
+                { "marker": "chest", "x": 1217, "y": 1222, }, // "world": { "x": -359.633, "y": -39.286, "z": -111.424, }, 
+                { "marker": "chest", "x": 1036, "y": 896, }, // "world": { "x": -416.369, "y": 62.454, "z": -112, }, 
+                { "marker": "chest", "x": 1006, "y": 1099, }, // "world": { "x": -425.616, "y": -0.879, "z": -111.424, }, 
+                { "marker": "chest", "x": 755, "y": 919, }, // "world": { "x": -504.196, "y": 55.353, "z": -112, }, 
+
+                { "marker": "grounds_tome",              "x": 793, "y": 797, },
+
+                { "marker": "map_n",                     "x": 833, "y": 835, "click": "transition", "zone": 157, "map": 4, },
+                { "marker": "drop_o",                    "x": 1028, "y": 1286, "click": "transition", "zone": 157, "map": 4, },
+                { "marker": "map_p",                     "x": 1222, "y": 837, "click": "transition", "zone": 157, "map": 6, },
+                { "marker": "map_q",                     "x": 1221, "y": 1223, "click": "transition", "zone": 157, "map": 6, },
+                { "marker": "map_r",                     "x": 832, "y": 1222, "click": "transition", "zone": 157, "map": 6, },
+
+                { "marker": "seed_afterglow",            "x": 1124, "y": 1007, },
+
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\91.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "157_6.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 9,
+            "markers": [
+                { "marker": "chest", "x": 1280, "y": 1029, }, // "world": { "x": -339.909, "y": 20.816, "z": -127.601, }, 
+                { "marker": "chest", "x": 1024, "y": 776, }, // "world": { "x": -420.058, "y": 99.913, "z": -127.601, }, 
+                { "marker": "chest", "x": 1093, "y": 1031, }, // "world": { "x": -398.356, "y": 20.397, "z": -127.424, }, 
+                { "marker": "chest", "x": 768, "y": 1031, }, // "world": { "x": -499.848, "y": 20.397, "z": -127.601, }, 
+
+                { "marker": "grounds_tome",              "x": 784, "y": 1209, },
+
+                { "marker": "map_p",                     "x": 1222, "y": 837, "click": "transition", "zone": 157, "map": 5, },
+                { "marker": "map_q",                     "x": 1221, "y": 1223, "click": "transition", "zone": 157, "map": 5, },
+                { "marker": "map_r",                     "x": 832, "y": 1222, "click": "transition", "zone": 157, "map": 5, },
+                
+                { "marker": "zone_4",                    "x": 405, "y": 670, "click": "transition", "zone": 158, "map": 1, },
+
+                { "marker": "seed_afterglow",            "x": 935, "y": 1026, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\17\\92.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

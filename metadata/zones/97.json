@@ -1,0 +1,45 @@
+{ // Meriphataud Mountains [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "maps": [
+        {
+            "bg": "97.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "voidwatch_rift",               "x": 670, "y": 543, },
+                { "marker": "voidwatch_rift",               "x": 479, "y": 608, },
+                { "marker": "voidwatch_rift",               "x": 1057, "y": 1440, },
+
+                { "marker": "maw_past_left",                "x": 1377, "y": 801, "click": "transition", "zone": 119, },
+
+                { "marker": "survival_guide",               "x": 1483, "y": 1032, },
+
+                { "marker": "campaign_fort",                "x": 622, "y": 639, },
+
+                // Sauromuge Champaign
+                { "marker": "zone",                         "x": 513, "y": 447, "click": "transition", "zone": 98, }, 
+
+                // Castle Oztroja
+                { "marker": "zone",                         "x": 1533, "y": 1068, "click": "transition", "zone": 99, }, 
+
+                // Fort Karugo-Narugo
+                { "marker": "zone_1",                       "x": 405, "y": 865, "click": "transition", "zone": 96, }, 
+                { "marker": "zone_2",                       "x": 405, "y": 962, "click": "transition", "zone": 96, }, 
+                { "marker": "zone_3",                       "x": 429, "y": 1341, "click": "transition", "zone": 96, }, 
+                { "marker": "zone_4",                       "x": 1322, "y": 1492, "click": "transition", "zone": 96, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\53.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\52.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,56 @@
+{ // Misareaux Coast
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "25.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "logging", "x": 669, "y": 925, }, // "world": { "x": -323.737, "y": 203.954, "z": -32.938, }, 
+                { "marker": "logging", "x": 697, "y": 976, }, // "world": { "x": -288.729, "y": 140.837, "z": -32.055, }, 
+                { "marker": "logging", "x": 720, "y": 949, }, // "world": { "x": -260.17, "y": 174.636, "z": -32.656, }, 
+                { "marker": "logging", "x": 758, "y": 968, }, // "world": { "x": -213.362, "y": 150.466, "z": -32.315, }, 
+
+                { "marker": "unity_junction",         "x": 750, "y": 993, },
+                { "marker": "unity_junction",         "x": 875, "y": 1073, },
+                { "marker": "unity_junction",         "x": 1166, "y": 1362, },
+
+                { "marker": "unity_arrival",          "x": 732, "y": 892, },
+
+                { "marker": "voidwatch_rift",         "x": 1142, "y": 910, },
+                { "marker": "voidwatch_rift",         "x": 1282, "y": 987, },
+                { "marker": "voidwatch_rift",         "x": 1342, "y": 1338, },
+
+                { "marker": "homepoint_1",            "x": 866, "y": 648, },
+                { "marker": "survival_guide",         "x": 879, "y": 879, },
+
+                // Escha Ru"Aun
+                { "marker": "undulating_confluence",  "x": 899, "y": 620, "click": "transition", "zone": 289, "transition": "Teleport to", },
+                // Qufim Island
+                { "marker": "swirling_vortex",        "x": 847, "y": 893, "click": "transition", "zone": 126, "transition": "Teleport to", },
+                // Lufaise Meadows
+                { "marker": "zone",                   "x": 1446, "y": 852, "click": "transition", "zone": 24, },
+                // Tavnazian Safehold
+                { "marker": "zone_1",                 "x": 1402, "y": 1051, "click": "transition", "zone": 26, "map": 2, },
+                { "marker": "zone_2",                 "x": 1482, "y": 1275, "click": "transition", "zone": 26, "map": 2, },
+                // Sacrarium
+                { "marker": "zone",                   "x": 968, "y": 444, "click": "transition", "zone": 28, },
+                // Riverne - Site #A01
+                { "marker": "zone",                   "x": 438, "y": 765, "click": "transition", "zone": 30, "transition": "Teleport to", },
+                // Riverne - Site #B01
+                { "marker": "zone",                   "x": 438, "y": 802, "click": "transition", "zone": 29, "transition": "Teleport to", },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\283\\106.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\4\\2.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

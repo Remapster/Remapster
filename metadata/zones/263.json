@@ -1,0 +1,63 @@
+{ // Yorcia Weald
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "263.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "harvesting",                             "x": 903, "y": 776, }, 
+                { "marker": "harvesting",                             "x": 986, "y": 775, }, 
+                { "marker": "harvesting",                             "x": 965, "y": 894, }, 
+                { "marker": "harvesting",                             "x": 1031, "y": 985, }, 
+                { "marker": "harvesting",                             "x": 1331, "y": 879, }, 
+                { "marker": "harvesting",                             "x": 1299, "y": 1227, }, 
+                { "marker": "harvesting",                             "x": 1163, "y": 1227, }, 
+
+                { "marker": "logging",                                "x": 995, "y": 790, }, 
+                { "marker": "logging",                                "x": 1188, "y": 942, }, 
+                { "marker": "logging",                                "x": 979, "y": 888, }, 
+                { "marker": "logging",                                "x": 1290, "y": 1050, }, 
+                { "marker": "logging",                                "x": 1051, "y": 1252, }, 
+                { "marker": "logging",                                "x": 1210, "y": 1339, }, 
+                { "marker": "logging",                                "x": 1201, "y": 1291, }, 
+                { "marker": "logging",                                "x": 1350, "y": 1426, }, 
+
+                { "marker": "lost_article",                           "x": 1013, "y": 820, },
+                { "marker": "lost_article",                           "x": 975, "y": 1205, },
+
+                { "marker": "rieve_lair",                             "x": 1099, "y": 717, },
+                { "marker": "rieve_lair",                             "x": 1349, "y": 716, },
+                { "marker": "rieve_lair",                             "x": 832, "y": 897, },
+                { "marker": "rieve_lair",                             "x": 1417, "y": 1154, },
+                { "marker": "rieve_lair",                             "x": 1316, "y": 1420, },
+
+                { "marker": "rieve_colonization",                     "x": 1104, "y": 823, },
+                { "marker": "rieve_colonization",                     "x": 943, "y": 965, },
+                { "marker": "rieve_colonization",                     "x": 1078, "y": 1246, },
+                { "marker": "rieve_colonization",                     "x": 1236, "y": 1217, },
+
+                { "marker": "waypoint_fs",                            "x": 1330, "y": 977, },
+                { "marker": "waypoint_1",                               "x": 995, "y": 853, },
+                { "marker": "waypoint_2",                               "x": 1119, "y": 1317, },
+                { "marker": "waypoint_3",                               "x": 790, "y": 1033, },
+
+                { "marker": "homepoint_1",                            "x": 652, "y": 1168, },
+
+                // Cirdas Caverns
+                { "marker": "zone_1",                                 "x": 1489, "y": 976, "click": "transition", "zone": 270, "map": 1, }, 
+                { "marker": "zone_to_2",                              "x": 1066, "y": 1475, "click": "transition", "zone": 270, "map": 2, "transition": "Teleport from", }, 
+
+                // Woh Gates
+                { "marker": "zone",                                  "x": 677, "y": 896, "click": "transition", "zone": 273, "map": 1, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\302\\66.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

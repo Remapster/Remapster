@@ -1,0 +1,124 @@
+{ // The Eldieme Necropolis
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 340, },  
+        "right": { "x": 1217, "y": 340, },  
+    },
+    "maps": [
+        {
+            "bg": "195_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 15,
+            "markers": [
+                { "marker": "chest", "x": 1066, "y": 880, }, // "world": { "x": 261.094, "y": 100.014, "z": -33.25, }, 
+                { "marker": "chest", "x": 806, "y": 880, }, // "world": { "x": 98.908, "y": 100.046, "z": -33.25, }, 
+                { "marker": "chest", "x": 806, "y": 1136, }, // "world": { "x": 98.894, "y": -60, "z": -33.25, }, 
+                { "marker": "chest", "x": 1066, "y": 1136, }, // "world": { "x": 260.965, "y": -59.905, "z": -33.25, }, 
+                { "marker": "chest", "x": 936, "y": 1122, }, // "world": { "x": 179.926, "y": -51.239, "z": -32, }, 
+                { "marker": "chest", "x": 1050, "y": 1008, }, // "world": { "x": 251.208, "y": 20.054, "z": -32, }, 
+                
+                // { "marker": "coffer", "x": 902, "y": 782, }, // "world": { "x": 159.011, "y": 161.005, "z": -27.999, }, 
+                // { "marker": "coffer", "x": 936, "y": 894, }, // "world": { "x": 179.864, "y": 91.1, "z": -32, }, 
+                // { "marker": "coffer", "x": 822, "y": 1008, }, // "world": { "x": 108.749, "y": 19.951, "z": -32, }, 
+                // { "marker": "coffer", "x": 711, "y": 1041, }, // "world": { "x": 39.264, "y": -0.712, "z": -28, }, 
+
+                { "marker": "coffer",                        "x": 894, "y": 766 },
+                { "marker": "coffer",                        "x": 928, "y": 876, },
+                { "marker": "coffer",                        "x": 810, "y": 994, },
+                { "marker": "coffer",                        "x": 700, "y": 1032, },
+
+                { "marker": "grounds_tome",                  "x": 1325, "y": 1176 },
+
+                { "marker": "survival_guide",                "x": 1295, "y": 1183, },
+
+                { "marker": "drop_a",                        "x": 929, "y": 992, "click": "transition", "zone": 195, "map": 2, },
+                { "marker": "drop_b",                        "x": 929, "y": 802, "click": "transition", "zone": 195, "map": 2, },
+                { "marker": "drop_c",                        "x": 737, "y": 992, "click": "transition", "zone": 195, "map": 2, },
+                { "marker": "drop_d",                        "x": 929, "y": 1182, "click": "transition", "zone": 195, "map": 2, },
+                { "marker": "map_to_f",                      "x": 1246, "y": 1183, "click": "transition", "zone": 195, "map": 3, },
+
+                { "marker": "zone_1",                        "x": 1309, "y": 1226, "click": "transition", "zone": 105, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\24.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "195_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 16,
+            "markers": [
+                { "marker": "chest", "x": 1507, "y": 1320, }, // "world": { "x": 171.927, "y": 20.008, "z": -7.999, }, 
+                { "marker": "chest", "x": 402, "y": 552, }, // "world": { "x": -518.83, "y": 500.082, "z": -8, }, 
+                { "marker": "chest", "x": 573, "y": 552, }, // "world": { "x": -411.948, "y": 499.879, "z": 8, }, 
+                { "marker": "chest", "x": 531, "y": 864, }, // "world": { "x": -438.279, "y": 304.854, "z": 0.35, }, 
+
+                // { "marker": "coffer", "x": 1512, "y": 1513, }, // "world": { "x": 174.753, "y": -100.369, "z": -0.418, }, 
+                // { "marker": "coffer", "x": 1712, "y": 1241, }, // "world": { "x": 299.967, "y": 69.413, "z": 0, }, 
+                // { "marker": "coffer", "x": 1712, "y": 1399, }, // "world": { "x": 300.082, "y": -29.448, "z": 0, }, 
+                // { "marker": "coffer", "x": 1533, "y": 1146, }, // "world": { "x": 188.319, "y": 128.702, "z": -0.59, }, 
+                // { "marker": "coffer", "x": 614, "y": 816, }, // "world": { "x": -386.548, "y": 335.046, "z": -3, }, 
+                { "marker": "coffer",                        "x": 1695, "y": 1247, },
+                { "marker": "coffer",                        "x": 1695, "y": 1388, },
+                { "marker": "coffer",                        "x": 1511, "y": 1144, },
+                { "marker": "coffer",                        "x": 1495, "y": 1510, },
+                { "marker": "coffer",                        "x": 605, "y": 812, },
+
+                { "marker": "voidwatch_rift",                "x": 1212, "y": 1276, }, 
+                { "marker": "voidwatch_rift",                "x": 1504, "y": 1120, }, 
+                { "marker": "voidwatch_rift",                "x": 1284, "y": 828, }, 
+                
+                { "marker": "geomantic_reservoir",           "x": 1232, "y": 1376, }, 
+
+                { "marker": "land_a",                        "x": 1502, "y": 1317, "click": "transition", "zone": 195, "map": 1, },
+                { "marker": "land_b",                        "x": 1502, "y": 1120, "click": "transition", "zone": 195, "map": 1, },
+                { "marker": "land_c",                        "x": 1311, "y": 1317, "click": "transition", "zone": 195, "map": 1, },
+                { "marker": "land_d",                        "x": 1502, "y": 1508, "click": "transition", "zone": 195, "map": 1, },
+
+                { "marker": "map_e",                         "x": 1555, "y": 1511, "click": "transition", "zone": 195, "map": 3, },
+
+                { "marker": "zone_2",                        "x": 1760, "y": 840, "click": "transition", "zone": 105, },
+                { "marker": "zone_3",                        "x": 1307, "y": 1084, "click": "transition", "zone": 105, },
+                { "marker": "zone_4",                        "x": 736, "y": 1152, "click": "transition", "zone": 105, },
+                { "marker": "zone_5",                        "x": 964, "y": 932, "click": "transition", "zone": 105, },
+                { "marker": "zone_7",                        "x": 530, "y": 481, "click": "transition", "zone": 105, },
+                { "marker": "zone_8",                        "x": 338, "y": 1187, "click": "transition", "zone": 105, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\116.DAT",
+                    "type": 2
+                },
+                {
+                    "dat": "ROM\\18\\25.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "195_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 17,
+            "markers": [
+                { "marker": "map_e",                         "x": 868, "y": 866, "click": "transition", "zone": 195, "map": 2, },
+                { "marker": "map_from_f",                    "x": 1207, "y": 800, "click": "transition", "zone": 195, "map": 1, },
+                
+                { "marker": "zone_6",                        "x": 1314, "y": 1196, "click": "transition", "zone": 105, },
+
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\23.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

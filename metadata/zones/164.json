@@ -1,0 +1,98 @@
+{ // Garlaige Citadel [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "map_buttons": {
+        "left": { "x": 832, "y": 335, },  
+        "right": { "x": 1217, "y": 335, },  
+    },
+    "maps": [
+        {
+            "bg": "164_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "voidwatch_rift",                "x": 1056, "y": 864, },
+                { "marker": "voidwatch_rift",                "x": 928, "y": 1120, },
+
+                { "marker": "survival_guide",            "x": 859, "y": 884, },
+
+                { "marker": "zone_1",                        "x": 870, "y": 825, "click": "transition", "zone": 98, },
+                { "marker": "map_a",                         "x": 1251, "y": 849, "click": "transition", "zone": 164, "map": 2, },
+                { "marker": "map_b",                         "x": 930, "y": 912, "click": "transition", "zone": 164, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\73.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\72.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "164_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "voidwatch_rift",                "x": 928, "y": 1056, },
+
+                { "marker": "zone_2",                        "x": 1187, "y": 656, "click": "transition", "zone": 98, },
+                { "marker": "map_a",                         "x": 927, "y": 697, "click": "transition", "zone": 164, "map": 1, },
+                { "marker": "map_c",                         "x": 896, "y": 1249, "click": "transition", "zone": 164, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\74.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\73.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "164_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "map_c",                         "x": 672, "y": 955, "click": "transition", "zone": 164, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\75.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\74.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "164_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                { "marker": "map_b",                         "x": 984, "y": 741, "click": "transition", "zone": 164, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\76.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\75.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

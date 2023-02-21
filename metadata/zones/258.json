@@ -1,0 +1,25 @@
+{ // Rala Waterways
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "258.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "zone_1",                        "x": 230, "y": 686, "click": "transition", "zone": 256, },
+                { "marker": "zone_2",                        "x": 962, "y": 748, "click": "transition", "zone": 256, },
+                { "marker": "zone_3",                        "x": 833, "y": 1453, "click": "transition", "zone": 256, },
+                { "marker": "zone_4",                        "x": 1451, "y": 620, "click": "transition", "zone": 257, },
+                // { "marker": "zone_5",                        "x": 1737, "y": 1260, "click": "transition", "zone": 257, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\292\\110.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

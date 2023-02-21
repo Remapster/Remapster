@@ -1,0 +1,47 @@
+{ // Beaucidine Glacier
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "111.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "unity_junction",            "x": 1216, "y": 924, },
+                { "marker": "unity_junction",            "x": 1344, "y": 994, },
+                { "marker": "unity_junction",            "x": 1383, "y": 1190, },
+                
+                { "marker": "unity_arrival",             "x": 1122, "y": 1167, },
+
+                { "marker": "survival_guide",            "x": 1015, "y": 1158, },
+
+                // Dynamis - Beaucedine
+                { "marker": "dynamis_hieroglyphics",     "x": 800, "y": 1356, "click": "transition", "zone": 134, }, 
+
+                // Fei'Yin
+                { "marker": "zone",                      "x": 1257, "y": 444, "click": "transition", "zone": 204, }, 
+                // Xarcabard
+                { "marker": "zone",                      "x": 689, "y": 786, "click": "transition", "zone": 112, }, 
+                // Ranguemont Pass
+                { "marker": "zone",                      "x": 569, "y": 1326, "click": "transition", "zone": 166, }, 
+                // Batallia Downs
+                { "marker": "zone",                      "x": 1071, "y": 1481, "click": "transition", "zone": 105, }, 
+                // Pso'xja
+                { "marker": "zone_1",                    "x": 1238, "y": 1051, "click": "transition", "zone": 9, "map": 1, }, 
+                { "marker": "zone_2",                    "x": 1077, "y": 1317, "click": "transition", "zone": 9, "map": 3, }, 
+                { "marker": "zone_3",                    "x": 1109, "y": 931, "click": "transition", "zone": 9, "map": 5, }, 
+                { "marker": "zone_4",                    "x": 884, "y": 1218, "click": "transition", "zone": 9, "map": 9, }, 
+                { "marker": "zone_5",                    "x": 757, "y": 928, "click": "transition", "zone": 9, "map": 12, }, 
+                { "marker": "zone_6",                    "x": 1013, "y": 1090, "click": "transition", "zone": 9, "map": 16, }, 
+
+                
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\35.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

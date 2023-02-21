@@ -1,0 +1,89 @@
+{ // Morimar Basalt Fields
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "265.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "mining",                      "x": 915, "y": 743, },
+                { "marker": "mining",                      "x": 787, "y": 819, },
+                { "marker": "mining",                      "x": 966, "y": 846, },
+                { "marker": "mining",                      "x": 763, "y": 975, },
+                { "marker": "mining",                      "x": 987, "y": 953, },
+                { "marker": "mining",                      "x": 665, "y": 1192, },
+                { "marker": "mining",                      "x": 810, "y": 1312, },
+                { "marker": "mining",                      "x": 986, "y": 1180, },
+                { "marker": "mining",                      "x": 1028, "y": 1305, },
+                { "marker": "mining",                      "x": 1127, "y": 1264, },
+                { "marker": "mining",                      "x": 1244, "y": 1331, },
+                { "marker": "mining",                      "x": 1253, "y": 1375, },
+                { "marker": "mining",                      "x": 1217, "y": 1190, },
+                { "marker": "mining",                      "x": 1125, "y": 1119, },
+                { "marker": "mining",                      "x": 993, "y": 1062, },
+                { "marker": "mining",                      "x": 1184, "y": 950, },
+                { "marker": "mining",                      "x": 1203, "y": 1039, },
+                { "marker": "mining",                      "x": 1285, "y": 923, },
+                { "marker": "mining",                      "x": 1223, "y": 869, },
+                { "marker": "mining",                      "x": 1239, "y": 751, },
+
+                { "marker": "lost_article",               "x": 694, "y": 918, },
+                { "marker": "lost_article",               "x": 778, "y": 967, },
+                { "marker": "lost_article",               "x": 1144, "y": 874, },
+                { "marker": "lost_article",               "x": 1216, "y": 1070, },
+                { "marker": "lost_article",               "x": 1215, "y": 1171, },
+                { "marker": "lost_article",               "x": 1109, "y": 1295, },
+                { "marker": "lost_article",               "x": 1362, "y": 1193, },
+
+                { "marker": "climbing",                    "x": 907, "y": 795, },
+                { "marker": "climbing",                    "x": 814, "y": 903, },
+                { "marker": "climbing",                    "x": 852, "y": 935, },
+                { "marker": "climbing",                    "x": 879, "y": 967, },
+                { "marker": "climbing",                    "x": 951, "y": 887, },
+                { "marker": "climbing",                    "x": 980, "y": 824, },
+                { "marker": "climbing",                    "x": 1165, "y": 1371, },
+                { "marker": "climbing",                    "x": 1194, "y": 1344, },
+
+                { "marker": "watercraft",                  "x": 657, "y": 816, },
+
+                { "marker": "rieve_colonization",          "x": 971, "y": 1251, },
+                { "marker": "rieve_colonization",          "x": 923, "y": 1364, },
+                { "marker": "rieve_colonization",          "x": 829, "y": 1205, },
+                { "marker": "rieve_colonization",          "x": 729, "y": 1138, },
+                { "marker": "rieve_colonization",          "x": 1117, "y": 1075, },
+                { "marker": "rieve_colonization",          "x": 1020, "y": 982, },
+                { "marker": "rieve_colonization",          "x": 830, "y": 757, },
+
+                { "marker": "rieve_lair",                  "x": 629, "y": 1145, },
+                { "marker": "rieve_lair",                  "x": 749, "y": 748, },
+                { "marker": "rieve_lair",                  "x": 946, "y": 911, },
+                { "marker": "rieve_lair",                  "x": 970, "y": 1144, },
+                { "marker": "rieve_lair",                  "x": 1177, "y": 853, },
+
+                { "marker": "waypoint_fs",                 "x": 1372, "y": 1289, },
+                { "marker": "waypoint_1",                  "x": 1311, "y": 998, },
+                { "marker": "waypoint_2",                  "x": 1106, "y": 769, },
+                { "marker": "waypoint_3",                  "x": 1157, "y": 1283, },
+                { "marker": "waypoint_4",                  "x": 758, "y": 1027, },
+                { "marker": "waypoint_5",                  "x": 955, "y": 785, },
+
+                { "marker": "homepoint_1",                 "x": 685, "y": 701, },
+
+                // Moh Gates
+                { "marker": "zone_1",                      "x": 1455, "y": 1405, "click": "transition", "zone": 269, "map": 1, },  
+                { "marker": "zone_to_2",                   "x": 998, "y": 629, "click": "transition", "zone": 269, "map": 2, "transition": "Teleport from", },  
+
+                // Woh Gates
+                { "marker": "zone",                        "x": 621, "y": 1341,  "click": "transition", "zone": 273, "map": 1, },  
+
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\293\\1.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

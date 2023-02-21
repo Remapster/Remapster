@@ -1,0 +1,85 @@
+{ // Bhaflau Thickets
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 816, "y": 335, },  
+        "right": { "x": 1248, "y": 335, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "52_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "harvesting", "x": 916, "y": 981, }, // "world": { "x": 146.059, "y": 338.636, "z": -16.499, }, 
+                { "marker": "harvesting", "x": 937, "y": 991, }, // "world": { "x": 172.61, "y": 325.926, "z": -18, }, 
+                { "marker": "harvesting", "x": 939, "y": 839, }, // "world": { "x": 175.034, "y": 515.783, "z": -36.249, }, 
+                { "marker": "harvesting", "x": 941, "y": 1001, }, // "world": { "x": 177.026, "y": 313.23, "z": -18.207, }, 
+                { "marker": "harvesting", "x": 968, "y": 950, }, // "world": { "x": 211.644, "y": 377.011, "z": -17.999, }, 
+                { "marker": "harvesting", "x": 993, "y": 862, }, // "world": { "x": 242.654, "y": 486.744, "z": -31.83, }, 
+                { "marker": "harvesting", "x": 1033, "y": 929, }, // "world": { "x": 292.001, "y": 402.706, "z": -20.297, }, 
+                { "marker": "harvesting", "x": 1033, "y": 845, }, // "world": { "x": 292.814, "y": 508.026, "z": -28.262, }, 
+                { "marker": "harvesting", "x": 1067, "y": 892, }, // "world": { "x": 335.562, "y": 448.904, "z": -25.114, }, 
+                { "marker": "harvesting", "x": 1069, "y": 937, }, // "world": { "x": 336.927, "y": 393.128, "z": -18.188, }, 
+
+                // Wajaom Woodlands
+                { "marker": "zone",               "x": 1043, "y": 1311, "click": "transition", "zone": 51, "map": 0, },
+                // Al Zahbi
+                { "marker": "zone",               "x": 1198, "y": 1287, "click": "transition", "zone": 48, "map": 0, },
+                // Aht Urhgan Whitegate
+                { "marker": "zone",               "x": 1517, "y": 981, "click": "transition", "zone": 50, "map": 0, },
+                // Aydeewa Subterrane
+                { "marker": "zone_1",             "x": 884, "y": 883, "click": "transition", "zone": 68, "map": 0, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                { "marker": "zone_2",             "x": 1201, "y": 889, "click": "transition", "zone": 68, "map": 0, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                // Azadaal Undersea Ruins
+                { "marker": "zone_2",             "x": 813, "y": 751, "click": "transition", "zone": 72, "map": 8, },
+                // Halvung
+                { "marker": "zone_2",             "x": 734, "y": 1008, "click": "transition", "zone": 62, "map": 1, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\20.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\3\\80.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "52_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "homepoint_1",                   "x": 1105, "y": 1098, },
+                
+                // Azadaal Undersea Ruins
+                { "marker": "zone_1",             "x": 824, "y": 689, "click": "transition", "zone": 72, "map": 6, },
+                // Halvung
+                { "marker": "zone_1",             "x": 728, "y": 647, "click": "transition", "zone": 62, "map": 4, "color": { "red": 200, "green": 150, "blue": 40, "alpha": 220, }, },
+                // Jade Sepulcher
+                { "marker": "zone",               "x": 1083, "y": 1096, "click": "transition", "zone": 67, "map": 0, },
+                // Mamook
+                { "marker": "zone_from_1",        "x": 894, "y": 787, "click": "transition", "zone": 65, "map": 1, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                { "marker": "zone_2",             "x": 1144, "y": 1201, "click": "transition", "zone": 65, "map": 1, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                // Mamool Ja Training Grounds
+                { "marker": "zone",               "x": 1046, "y": 1375, "click": "transition", "zone": 66, "map": 0, },
+                // Aht Urhgan Whitegate
+                { "marker": "zone",               "x": 813, "y": 1396, "click": "transition", "zone": 50, "map": 0, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\284\\21.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\3\\81.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

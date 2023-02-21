@@ -1,0 +1,42 @@
+{ // Upper Jeuno
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "244.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "auctionhouse",              "x": 792, "y": 1206, },
+                { "marker": "residential",               "x": 1267, "y": 1533, },
+                { "marker": "chocobostables",            "x": 1049, "y": 829, },
+
+                { "marker": "itemshop",                  "x": 998, "y": 684, },
+                { "marker": "weaponshop",                "x": 1162, "y": 902, },
+                { "marker": "armorshop",                 "x": 1214, "y": 1018, },
+                { "marker": "medicine",                  "x": 914, "y": 1270, },
+                
+                { "marker": "gobbiebox",                 "x": 1123, "y": 1214, },
+
+                { "marker": "homepoint_1",               "x": 771, "y": 680, },
+                { "marker": "homepoint_2",               "x": 1191, "y": 1357, },
+                { "marker": "homepoint_3",               "x": 922, "y": 1165, },
+
+                // Lower Jeuno
+                { "marker": "zone",                      "x": 1027, "y": 1465, "click": "transition", "zone": 245, }, 
+
+                // Ru"Lude Gardens
+                { "marker": "zone",                      "x": 1329, "y": 1285, "click": "transition", "zone": 243, }, 
+
+                // Batallia Downs
+                { "marker": "zone",                      "x": 751, "y": 608, "click": "transition", "zone": 105, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\18\\76.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

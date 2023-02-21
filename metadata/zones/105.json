@@ -1,0 +1,54 @@
+{ // Batallia Downs
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "105.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [ 
+                { "marker": "unity_junction",           "x": 581, "y": 643, },
+                { "marker": "unity_junction",           "x": 1333, "y": 842, },
+                { "marker": "unity_junction",           "x": 957, "y": 1091, },
+                { "marker": "voidwatch_rift",           "x": 830, "y": 996, },
+                { "marker": "voidwatch_rift",           "x": 1151, "y": 1187, },
+                { "marker": "voidwatch_rift",           "x": 1310, "y": 1269, },
+                
+                { "marker": "unity_arrival",             "x": 1440, "y": 1079, },
+
+                { "marker": "survival_guide",            "x": 1034, "y": 601, "w512_x": 1024, "w1024_x": 1024, "w1024_y": 591, },
+
+                // Upper Jeuno
+                { "marker": "zone",                      "x": 1697, "y": 1249, "click": "transition", "zone": 244, }, 
+
+                // Eldieme Necropolis
+                { "marker": "zone_1",                    "x": 1196, "y": 1306, "click": "transition", "zone": 195, "map": 1, }, 
+                { "marker": "zone_2",                    "x": 1136, "y": 863, "click": "transition", "zone": 195, "map": 2, }, 
+                { "marker": "zone_3",                    "x": 995, "y": 982, "click": "transition", "zone": 195, "map": 2, }, 
+                { "marker": "zone_4",                    "x": 904, "y": 1050, "click": "transition", "zone": 195, "map": 2, }, 
+                { "marker": "zone_5",                    "x": 922, "y": 872, "click": "transition", "zone": 195, "map": 2, }, 
+                { "marker": "zone_6",                    "x": 1220, "y": 1452, "click": "transition", "zone": 195, "map": 3, }, 
+                { "marker": "zone_7",                    "x": 737, "y": 708, "click": "transition", "zone": 195, "map": 2, }, 
+                { "marker": "zone_8",                    "x": 554, "y": 852, "click": "transition", "zone": 195, "map": 2, }, 
+
+                // Rolanberry Fields
+                { "marker": "zone",                      "x": 1477, "y": 1593, "click": "transition", "zone": 110, }, 
+
+                // Jugner Forest
+                { "marker": "zone",                      "x": 697, "y": 1160, "click": "transition", "zone": 104, }, 
+
+                // Beaucedine Glacier
+                { "marker": "zone",                      "x": 631, "y": 563, "click": "transition", "zone": 111, }, 
+
+                // maw
+                { "marker": "maw_present_right",         "x": 1049, "y": 620, "w512_x": 1059, "w1024_x": 1059, "w1024_y": 630, "click": "transition", "zone": 84, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\29.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,40 @@
+{ // West Ronfaure
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "100.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "voidwatch_rift",        "x": 993, "y": 1281, },
+                { "marker": "voidwatch_rift",        "x": 975, "y": 1024, },
+                { "marker": "voidwatch_rift",        "x": 961, "y": 776, },
+
+                { "marker": "geomagnetic_fount",     "x": 684, "y": 976, },
+                // Northern San d"Oria
+                { "marker": "zone_2",                "x": 1131, "y": 685, "click": "transition", "zone": 231, },
+                { "marker": "zone_3",                "x": 1131, "y": 655, "click": "transition", "zone": 231, },
+                // Southern San d"Oria
+                { "marker": "zone_1",                "x": 1192, "y": 749, "click": "transition", "zone": 230, },
+                // East Ronfaure
+                { "marker": "zone",                  "x": 1282, "y": 885, "click": "transition", "zone": 101, },
+                { "marker": "zone",                  "x": 1370, "y": 1150, "click": "transition", "zone": 101, },
+                // La Theine Plateau
+                { "marker": "zone",                  "x": 796, "y": 1577, "click": "transition", "zone": 102, },
+                // Bostaunieux Oubliette
+                { "marker": "zone_to",               "x": 639, "y": 976, "click": "transition", "zone": 167, "map": 2, },
+                // Ghelsba Outpost
+                { "marker": "zone",                  "x": 601, "y": 508, "click": "transition", "zone": 140, },
+
+                { "marker": "outpost",               "x": 880, "y": 1166, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\24.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

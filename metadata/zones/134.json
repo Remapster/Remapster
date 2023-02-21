@@ -1,0 +1,23 @@
+{ // Dynamis - Beaucidine
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "dynamis",
+    "maps": [
+        {
+            "bg": "134.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                // Beaucidine Glacier
+                { "marker": "dynamis_threshold",             "x": 800, "y": 1356, "click": "transition", "zone": 111, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\267\\116.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

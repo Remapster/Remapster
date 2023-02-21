@@ -1,0 +1,81 @@
+{ // Dho Gates
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 800, "y": 333, },  
+        "right": { "x": 1238, "y": 333, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "272_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "mining",                                 "x": 1356, "y": 587, }, 
+                { "marker": "mining",                                 "x": 1508, "y": 684, }, 
+                { "marker": "mining",                                 "x": 1133, "y": 664, }, 
+                { "marker": "mining",                                 "x": 1282, "y": 809, }, 
+                { "marker": "mining",                                 "x": 1199, "y": 906, }, 
+                { "marker": "mining",                                 "x": 1368, "y": 919, }, 
+                { "marker": "mining",                                 "x": 1011, "y": 921, }, 
+                { "marker": "mining",                                 "x": 1085, "y": 1042, }, 
+                { "marker": "mining",                                 "x": 889, "y": 811, }, 
+                { "marker": "mining",                                 "x": 816, "y": 967, }, 
+                { "marker": "mining",                                 "x": 1140, "y": 1250, }, 
+                { "marker": "mining",                                 "x": 1175, "y": 1253, }, 
+                { "marker": "mining",                                 "x": 1284, "y": 1126, }, 
+                { "marker": "mining",                                 "x": 1006, "y": 1421, }, 
+                { "marker": "mining",                                 "x": 1180, "y": 1498, }, 
+                { "marker": "mining",                                 "x": 1412, "y": 1559, }, 
+
+                { "marker": "lost_article",                           "x": 842, "y": 947, },
+                { "marker": "lost_article",                           "x": 1034, "y": 1088, },
+                { "marker": "lost_article",                           "x": 1282, "y": 1171, },
+
+                { "marker": "rieve_colonization",                     "x": 1084, "y": 864, },
+                { "marker": "rieve_colonization",                     "x": 1243, "y": 1223, },
+
+                { "marker": "climbing",                               "x": 733, "y": 1080, },
+                { "marker": "climbing",                               "x": 633, "y": 1239, },
+
+                // Cirdas Caverns
+                { "marker": "zone",                                   "x": 1451, "y": 480, "click": "transition", "zone": 270, "map": 1, }, 
+
+                // Marjami Ravine
+                { "marker": "zone",                                   "x": 790, "y": 797, "click": "transition", "zone": 266, }, 
+
+                // Foret de Hennetiel
+                { "marker": "zone_1",                                 "x": 1569, "y": 752, "click": "transition", "zone": 262, }, 
+                { "marker": "zone_2",                                 "x": 1477, "y": 1158, "click": "transition", "zone": 262, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\302\\79.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "272_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "questionmarks",                          "x": 1227, "y": 1168, },
+
+                // Foret de Hennetiel
+                { "marker": "zone_from_3",                            "x": 842, "y": 573, "click": "transition", "zone": 262, "transition": "Teleport to", }, 
+
+                // Ra"Kaznar Inner Courts
+                { "marker": "zone_to",                                "x": 866, "y": 1314, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport from", }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\302\\80.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

@@ -1,0 +1,273 @@
+{ // Arrapago Reef
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 816, "y": 338, },  
+        "right": { "x": 1248, "y": 338, },  
+    },
+    //, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220}
+    "maps": [
+        {
+            "id": 1,
+            "bg": "54_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "voidwatch_rift",       "x": 1196, "y": 1280, },
+                { "marker": "voidwatch_rift",       "x": 936, "y": 979, },
+                //{ "marker": "voidwatch_rift",       "x": 55, "y": 55, },
+                { "marker": "survival_guide",       "x": 1083, "y": 1444, },
+
+                // Caedarva Mire
+                { "marker": "zone_1",               "x": 1108, "y": 1525, "click": "transition", "zone": 79, "map": 1, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+                { "marker": "zone_6",               "x": 1334, "y": 799, "click": "transition", "zone": 79, "map": 1, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+
+                { "marker": "map_a",                "x": 585, "y": 974, "click": "transition", "zone": 54, "map": 2, },
+                { "marker": "map_b",                "x": 795, "y": 1276, "click": "transition", "zone": 54, "map": 2, },
+                { "marker": "map_k",                "x": 1232, "y": 1000, "click": "transition", "zone": 54, "map": 6, "transition": "Iron Gate (Lamian Fang Key) to", },
+                { "marker": "map_l",                "x": 1247, "y": 1213, "click": "transition", "zone": 54, "map": 6, "transition": "Iron Gate (Lamian Fang Key) to", },
+                { "marker": "map_m",                "x": 1183, "y": 1108, "click": "transition", "zone": 54, "map": 6, "transition": "Iron Gate (Lamian Fang Key) to", },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\23.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\3\\83.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 10,
+            "bg": "54_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                // Aht Urhgan Whitegate
+                { "marker": "zone",                "x": 920, "y": 532, "click": "transition", "zone": 50, "transition": "Runic Portal to", },
+                // Ilrusi Atoll
+                { "marker": "assault_seal",         "x": 959, "y": 551, "click": "transition", "zone": 55, },
+
+                { "marker": "map_a",                "x": 1263, "y": 1066, "click": "transition", "zone": 54, "map": 1, },
+                { "marker": "map_b",                "x": 1434, "y": 1457, "click": "transition", "zone": 54, "map": 1, },
+                { "marker": "map_c",                "x": 507, "y": 1331, "click": "transition", "zone": 54, "map": 3, },
+                { "marker": "map_d",                "x": 1000, "y": 1415, "click": "transition", "zone": 54, "map": 7, "transition": "Iron Gate (Lamian Fang Key) to", },
+                { "marker": "map_e",                "x": 975, "y": 1318, "click": "transition", "zone": 54, "map": 7, "transition": "Iron Gate (Lamian Fang Key) to", },
+                { "marker": "map_f",                "x": 815, "y": 1253, "click": "transition", "zone": 54, "map": 7, "transition": "Iron Gate (Lamian Fang Key) to", },
+                { "marker": "map_g",                "x": 724, "y": 1384, "click": "transition", "zone": 54, "map": 7, "transition": "Iron Gate (Lamian Fang Key) to", },
+                { "marker": "map_i",                "x": 1117, "y": 1429, "click": "transition", "zone": 54, "map": 8, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\124.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\4\\119.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 11,
+            "bg": "54_3.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                // Caedarva Mire
+                { "marker": "zone_5",              "x": 723, "y": 736, "click": "transition", "zone": 79, "map": 2, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+                { "marker": "zone_2",              "x": 988, "y": 1498, "click": "transition", "zone": 79, "map": 2, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+
+                { "marker": "map_c",               "x": 1331, "y": 1177, "click": "transition", "zone": 54, "map": 2, },
+                { "marker": "map_h",               "x": 1131, "y": 1390, "click": "transition", "zone": 54, "map": 9, },
+
+                { "marker": "map_n",               "x": 744, "y": 982, "click": "transition", "zone": 54, "map": 10, "transition": "Iron Gate (Lamian Fang Key) to", },
+                { "marker": "map_o",               "x": 809, "y": 1056, "click": "transition", "zone": 54, "map": 10, "transition": "Iron Gate (Lamian Fang Key) to", },
+                { "marker": "map_p",               "x": 739, "y": 1075, "click": "transition", "zone": 54, "map": 10, "transition": "Iron Gate (Lamian Fang Key) to", },
+
+            ],
+            "dats": [
+                {
+                    "type": 1,
+                    "dat": "ROM\\284\\125.DAT"
+                },
+                {
+                    "type": 1,
+                    "dat": "ROM4\\4\\120.DAT"
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "54_4.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_j",               "x": 1056, "y": 645, "click": "transition", "zone": 54, "map": 8, },
+
+                // Lamia Reprisal
+                // { "marker": "zone",                "x": 1064, "y": 1051, "click": "transition", "zone": 57, },
+
+                // Talacca Cove
+                { "marker": "zone",                "x": 853, "y": 1420, "click": "transition", "zone": 57, },
+            ],
+            "dats": [
+                {
+                    "type": 1,
+                    "dat": "ROM\\284\\24.DAT"
+                },
+                {
+                    "type": 1,
+                    "dat": "ROM4\\3\\84.DAT"
+                }
+            ],
+        },
+        {
+            "id": 3,
+            "bg": "54_5.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                // Caedarva Mire
+                { "marker": "zone_4",               "x": 1037, "y": 759, "click": "transition", "zone": 79, "map": 2, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+                { "marker": "zone_3",               "x": 1038, "y": 1298, "click": "transition", "zone": 79, "map": 2, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+            ],
+            "dats": [
+                {
+                    "type": 1,
+                    "dat": "ROM\\284\\25.DAT"
+                },
+                {
+                    "type": 1,
+                    "dat": "ROM4\\3\\85.DAT"
+                }
+            ],
+        },
+        {
+            "id": 4,
+            "bg": "54_6.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_k",               "x": 994, "y": 933, "click": "transition", "zone": 54, "map": 1, },
+                { "marker": "map_l",               "x": 1056, "y": 1191, "click": "transition", "zone": 54, "map": 1, },
+                { "marker": "map_m",               "x": 991, "y": 1011, "click": "transition", "zone": 54, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "type": 1,
+                    "dat": "ROM\\284\\118.DAT"
+                },
+                {
+                    "type": 1,
+                    "dat": "ROM4\\4\\113.DAT"
+                }
+            ],
+        },
+        {
+            "id": 5,
+            "bg": "54_7.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_e",               "x": 1185, "y": 894, "click": "transition", "zone": 54, "map": 2, "transition": "Unlocked Iron Gate to", },
+                { "marker": "map_f",               "x": 1051, "y": 864, "click": "transition", "zone": 54, "map": 2, "transition": "Unlocked Iron Gate to", },
+                { "marker": "map_g",               "x": 881, "y": 992, "click": "transition", "zone": 54, "map": 2, "transition": "Unlocked Iron Gate to", },
+                { "marker": "map_d",               "x": 1188, "y": 1033, "click": "transition", "zone": 54, "map": 2, "transition": "Unlocked Iron Gate to", },
+            ],
+            "dats": [
+                {
+                    "type": 1,
+                    "dat": "ROM\\284\\119.DAT"
+                },
+                {
+                    "type": 1,
+                    "dat": "ROM4\\4\\114.DAT"
+                }
+            ],
+        },
+        {
+            "id": 6,
+            "bg": "54_8.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_i",               "x": 1192, "y": 812, "click": "transition", "zone": 54, "map": 2, },
+                { "marker": "map_j",               "x": 867, "y": 1178, "click": "transition", "zone": 54, "map": 4, },
+            ],            
+            "dats": [
+                {
+                    "type": 1,
+                    "dat": "ROM\\284\\120.DAT"
+                },
+                {
+                    "type": 1,
+                    "dat": "ROM4\\4\\115.DAT"
+                }
+            ],
+        },
+        {
+            "id": 8,
+            "bg": "54_9.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                // Caedarva Mire
+                { "marker": "zone_2",              "x": 932, "y": 1202, "click": "transition", "zone": 79, "map": 2, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+
+                { "marker": "map_h",               "x": 1115, "y": 1066, "click": "transition", "zone": 54, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "type": 1,
+                    "dat": "ROM\\284\\121.DAT"
+                },
+                {
+                    "type": 1,
+                    "dat": "ROM4\\4\\116.DAT"
+                }
+            ],
+        },
+        {
+            "id": 7,
+            "bg": "54_10.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_n",               "x": 1064, "y": 938, "click": "transition", "zone": 54, "map": 3, "transition": "Unlocked Iron Gate to", },
+                { "marker": "map_o",               "x": 1180, "y": 1061, "click": "transition", "zone": 54, "map": 3, "transition": "Unlocked Iron Gate to", },
+                { "marker": "map_p",               "x": 1062, "y": 1100, "click": "transition", "zone": 54, "map": 3, "transition": "Unlocked Iron Gate to", },
+            ],
+            "dats": [
+                {
+                    "type": 1,
+                    "dat": "ROM\\284\\122.DAT"
+                },
+                {
+                    "type": 1,
+                    "dat": "ROM4\\4\\117.DAT"
+                }
+            ],
+        },
+        {
+            "id": 9,
+            "bg": "54_11.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+           ],
+            "dats": [
+                {
+                    "type": 1,
+                    "dat": "ROM\\284\\123.DAT"
+                },
+                {
+                    "type": 1,
+                    "dat": "ROM4\\4\\118.DAT"
+                }
+            ],
+        },
+   ],
+}

@@ -1,0 +1,167 @@
+{ // Sea Serpent Grotto
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "176_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "map_buttons": {
+                "left": { "x": 1215, "y": 239, },  
+                "right": { "x": 1676, "y": 239, },  
+            },
+            "markers": [
+                { "marker": "chest", "x": 1575, "y": 1407, }, // "world": { "x": 189.673, "y": 30.161, "z": 18.999, }, 
+                { "marker": "chest", "x": 1523, "y": 1367, }, // "world": { "x": 173.566, "y": 42.832, "z": 20.431, }, 
+                
+                { "marker": "survival_guide",             "x": 1673, "y": 432, },
+
+                // Yuhtunga Jungle
+                { "marker": "zone",                          "x": 1771, "y": 420, "click": "transition", "zone": 123, },
+                // Norg
+                { "marker": "zone",                          "x": 777, "y": 349, "click": "transition", "zone": 252, },
+
+                { "marker": "map_to_a",                      "x": 1692, "y": 1311, "click": "transition", "zone": 176, "map": 2, },
+                { "marker": "map_b",                         "x": 1294, "y": 1827, "click": "transition", "zone": 176, "map": 5, },
+                { "marker": "map_s",                         "x": 1869, "y": 1824, "click": "transition", "zone": 176, "map": 2, },
+                { "marker": "map_g",                         "x": 1155, "y": 1797, "click": "transition", "zone": 176, "map": 4, },
+                { "marker": "map_m",                         "x": 1060, "y": 1445, "click": "transition", "zone": 176, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\30.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\119.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "176_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "map_buttons": {
+                "left": { "x": 832, "y": 247, },  
+                "right": { "x": 1217, "y": 247, },  
+            },
+            "markers": [
+                { "marker": "chest", "x": 1388, "y": 1280, }, // "world": { "x": 413.783, "y": -60.001, "z": 8.448, }, 
+                { "marker": "chest", "x": 993, "y": 1083, }, // "world": { "x": 290.249, "y": 1.592, "z": 8.469, }, 
+                { "marker": "chest", "x": 1132, "y": 1025, }, // "world": { "x": 333.903, "y": 19.769, "z": 18.404, }, 
+                { "marker": "chest", "x": 1006, "y": 756, }, // "world": { "x": 294.336, "y": 103.706, "z": 18.301, }, 
+                { "marker": "chest", "x": 1010, "y": 489, }, // "world": { "x": 295.728, "y": 187.175, "z": 25.854, }, 
+                { "marker": "chest", "x": 1000, "y": 419, }, // "world": { "x": 292.495, "y": 209.096, "z": 28.2, }, 
+                { "marker": "chest", "x": 896, "y": 532, }, // "world": { "x": 259.991, "y": 173.653, "z": 28.488, }, 
+                { "marker": "chest", "x": 875, "y": 933, }, // "world": { "x": 253.479, "y": 48.403, "z": 8.156, }, 
+                { "marker": "chest", "x": 661, "y": 768, }, // "world": { "x": 186.575, "y": 99.976, "z": 8.57, }, 
+
+                { "marker": "map_from_a",                    "x": 743, "y": 949, "click": "transition", "zone": 176, "map": 1, },
+                { "marker": "map_s",                         "x": 953, "y": 1415, "click": "transition", "zone": 176, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\31.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\120.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "176_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "map_buttons": {
+                "left": { "x": 832, "y": 320, },  
+                "right": { "x": 1217, "y": 320, },  
+            },
+            "markers": [
+                { "marker": "coffer", "x": 928, "y": 1308, }, // "world": { "x": -184.862, "y": -108.86, "z": 17.989, }, 
+                { "marker": "coffer", "x": 1101, "y": 896, }, // "world": { "x": -130.961, "y": 19.947, "z": 29.207, }, 
+                { "marker": "coffer", "x": 1178, "y": 1170, }, // "world": { "x": -106.972, "y": -65.469, "z": 19.055, }, 
+                { "marker": "coffer", "x": 982, "y": 1257, }, // "world": { "x": -168.173, "y": -92.826, "z": 18.653, }, 
+                { "marker": "coffer", "x": 1102, "y": 1037, }, // "world": { "x": -130.746, "y": -24.084, "z": 20.058, }, 
+                { "marker": "coffer", "x": 916, "y": 778, }, // "world": { "x": -188.832, "y": 56.939, "z": 19.446, }, 
+                { "marker": "coffer", "x": 815, "y": 788, }, // "world": { "x": -220.245, "y": 53.843, "z": 18.466, }, 
+                { "marker": "coffer", "x": 597, "y": 1196, }, // "world": { "x": -288.582, "y": -73.885, "z": 17.787, }, 
+                { "marker": "coffer", "x": 793, "y": 1170, }, // "world": { "x": -227.255, "y": -65.473, "z": 10, }, 
+                { "marker": "coffer", "x": 688, "y": 1386, }, // "world": { "x": -259.927, "y": -133.028, "z": 8.705, }, 
+                { "marker": "coffer", "x": 380, "y": 1293, }, // "world": { "x": -356.233, "y": -104.03, "z": 15.475, }, 
+
+                { "marker": "geomagnetic_fount",             "x": 1312, "y": 664, },
+                { "marker": "map_m",                         "x": 1670, "y": 895, "click": "transition", "zone": 176, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\32.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\121.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "176_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "map_buttons": {
+                "left": { "x": 832, "y": 320, },  
+                "right": { "x": 1217, "y": 320, },  
+            },
+            "markers": [
+                { "marker": "unity_junction",                "x": 496, "y": 1136, },
+                { "marker": "unity_junction",                "x": 1316, "y": 964, },
+                { "marker": "unity_junction",                "x": 1152, "y": 1276, },
+                
+                { "marker": "unity_arrival",                 "x": 1526, "y": 656, },
+
+                { "marker": "map_g",                         "x": 1687, "y": 541, "click": "transition", "zone": 176, "map": 1, },
+                { "marker": "map_to_c",                      "x": 1540, "y": 1070, "click": "transition", "zone": 176, "map": 5, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\33.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\122.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "176_5.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 5,
+            "map_buttons": {
+                "left": { "x": 832, "y": 320, },  
+                "right": { "x": 1217, "y": 320, },  
+            },
+            "markers": [
+                { "marker": "map_b",                         "x": 1029, "y": 636, "click": "transition", "zone": 176, "map": 1, },
+                { "marker": "map_from_c",                    "x": 760, "y": 1066, "click": "transition", "zone": 176, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\34.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\123.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,41 @@
+{ // Eastern Altepa Desert
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "114.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "outpost",                       "x": 752, "y": 1236, }, 
+
+                { "marker": "telepoint",                     "x": 912, "y": 830, },
+
+                { "marker": "unity_arrival",                 "x": 1324, "y": 1045, },
+
+                // Western Altepa Desert
+                { "marker": "zone_1",                        "x": 1187, "y": 818, "click": "transition", "zone": 125, },
+                { "marker": "zone_2",                        "x": 673, "y": 1159, "click": "transition", "zone": 125, },
+
+                
+
+                // Quicksand Caves
+                // { "marker": "zone_1",                        "x": 1374, "y": 911, "click": "transition", "zone": 208, "map": 1, },
+                // { "marker": "zone_2",                        "x": 1009, "y": 1043, "click": "transition", "zone": 208, "map": 1, },
+                // { "marker": "zone_3",                        "x": 965, "y": 1072, "click": "transition", "zone": 208, "map": 1, },
+                // { "marker": "zone_4",                        "x": 985, "y": 1233, "click": "transition", "zone": 208, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\282\\122.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\83.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

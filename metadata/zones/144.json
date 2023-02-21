@@ -1,0 +1,45 @@
+{ // Waughroon Shrine
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 335, },  
+        "right": { "x": 1217, "y": 335, },  
+    },
+    "maps": [
+        {
+            "bg": "144_1.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+              { "scale": 0.80, "x_offset": 399, "y_offset": -79.70, "x1": -425, "y1": -300, "z1": -10000, "x2": -300, "y2": -225, "z2": 10000, }
+            ],
+            "markers": [
+              { "marker": "bcnm",                              "x": 1030, "y": 1028, "click": "transition", "zone": 144, "map": 2, },
+              
+              { "marker": "zone_1",                            "x": 839, "y": 1024, "click": "transition", "zone": 143, "map": 3, },
+            ],
+        },
+        {
+            "bg": "144_2.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+              { "scale": 0.80, "x_offset": 299.54, "y_offset": 23.83, "x1": -300, "y1": -175, "z1": -10000, "x2": -175, "y2": -100, "z2": 10000, },
+              { "scale": 0.80, "x_offset": 139.48, "y_offset": 143.48, "x1": -100, "y1": -25, "z1": -10000, "x2": 75, "y2": 50, "z2": 10000, },
+              { "scale": 0.80, "x_offset": -20.43, "y_offset": 248.03, "x1": 100, "y1": 100, "z1": -10000, "x2": 275, "y2": 125, "z2": 10000, },
+            ],
+            "markers": [ ],
+        },
+        {
+            "bg": "144_3.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+              { "scale": 0.80, "x_offset": -143.99, "y_offset": 345.32, "x1": 300, "y1": 225, "z1": -10000, "x2": 400, "y2": 350, "z2": 10000, },
+            ],
+            "markers": [
+              { "marker": "zone_from_2",                        "x": 1024, "y": 946, "click": "transition", "zone": 143, "map": 3, },
+            ],
+        },
+    ],
+}

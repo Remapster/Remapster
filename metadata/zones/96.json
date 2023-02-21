@@ -1,0 +1,81 @@
+{ // Fort Karugo-Narugo [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "map_buttons": {
+        "left": { "x": 832, "y": 340, },  
+        "right": { "x": 1217, "y": 340, },  
+    },
+    "maps": [
+        {
+            "bg": "96_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "logging", "x": 576, "y": 1602, }, // "world": { "x": -521.214, "y": -560.295, "z": -13, }, 
+                { "marker": "logging", "x": 678, "y": 1633, }, // "world": { "x": -392.821, "y": -599.909, "z": -21.748, }, 
+                { "marker": "logging", "x": 1504, "y": 1148, }, // "world": { "x": 638.955, "y": 6.815, "z": 2.343, }, 
+                { "marker": "logging", "x": 1514, "y": 1156, }, // "world": { "x": 651.475, "y": -3.022, "z": 3.371, }, 
+                { "marker": "logging", "x": 1563, "y": 1151, }, // "world": { "x": 712.77, "y": 3.157, "z": 3, }, 
+                { "marker": "logging", "x": 1567, "y": 1090, }, // "world": { "x": 717.546, "y": 79.003, "z": 19, }, 
+
+                { "marker": "voidwatch_rift",                "x": 1348, "y": 1016, },
+                { "marker": "voidwatch_rift",                "x": 1152, "y": 1348, },
+                { "marker": "voidwatch_rift",                "x": 472, "y": 1492, },
+
+                { "marker": "survival_guide",                "x": 1093, "y": 667, },
+
+                { "marker": "map_a",                         "x": 859, "y": 1062, "click": "transition", "zone": 96, "map": 2, },
+                { "marker": "map_b",                         "x": 781, "y": 1180, "click": "transition", "zone": 96, "map": 2, },
+                { "marker": "map_c",                         "x": 879, "y": 1249, "click": "transition", "zone": 96, "map": 2, },
+                { "marker": "map_d",                         "x": 944, "y": 1206, "click": "transition", "zone": 96, "map": 2, },
+                { "marker": "map_e",                         "x": 1001, "y": 1119, "click": "transition", "zone": 96, "map": 2, },
+                { "marker": "map_f",                         "x": 990, "y": 1175, "click": "transition", "zone": 96, "map": 2, },
+
+                // Meriphataud Mountains
+                { "marker": "zone_1",                        "x": 1158, "y": 513, "click": "transition", "zone": 97, },
+                { "marker": "zone_2",                        "x": 1185, "y": 706, "click": "transition", "zone": 97, },
+                { "marker": "zone_3",                        "x": 1150, "y": 871, "click": "transition", "zone": 97, },
+                { "marker": "zone_4",                        "x": 1671, "y": 1060, "click": "transition", "zone": 97, },
+                // West Sarutabaruta
+                { "marker": "zone",                          "x": 513, "y": 1781, "click": "transition", "zone": 95, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\51.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\50.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "96_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "campaign_fort",                 "x": 1030, "y": 1030, },
+
+                { "marker": "map_a",                         "x": 758, "y": 625, "click": "transition", "zone": 96, "map": 1, },
+                { "marker": "map_b",                         "x": 475, "y": 1090, "click": "transition", "zone": 96, "map": 1, },
+                { "marker": "map_c",                         "x": 768, "y": 1466, "click": "transition", "zone": 96, "map": 1, },
+                { "marker": "map_d",                         "x": 1231, "y": 1417, "click": "transition", "zone": 96, "map": 1, },
+                { "marker": "map_e",                         "x": 1470, "y": 973, "click": "transition", "zone": 96, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\52.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\51.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

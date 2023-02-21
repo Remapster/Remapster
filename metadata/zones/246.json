@@ -1,0 +1,43 @@
+{ // Port Jeuno
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "246.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "auctionhouse",              "x": 1088, "y": 1102, },
+                { "marker": "residential",               "x": 544, "y": 1027, },
+                { "marker": "chocobostables",            "x": 1358, "y": 1124, },
+                { "marker": "airship",                   "x": 993, "y": 927, },
+                { "marker": "airship",                   "x": 1201, "y": 927, },
+                { "marker": "airship",                   "x": 993, "y": 1132, },
+                { "marker": "airship",                   "x": 1201, "y": 1132, },
+
+                { "marker": "itemshop",                  "x": 841, "y": 1208, },
+
+                { "marker": "synergyfurnace",            "x": 1164, "y": 1001, },
+                { "marker": "synergyfurnace",            "x": 1009, "y": 996, },
+
+                { "marker": "homepoint_1",               "x": 1335, "y": 996, },
+                { "marker": "homepoint_2",               "x": 720, "y": 1037, },
+
+                // Lower Jeuno
+                { "marker": "zone",                      "x": 708, "y": 1181, "click": "transition", "zone": 245, }, 
+
+                // Qufim
+                { "marker": "zone",                      "x": 715, "y": 674, "click": "transition", "zone": 126, }, 
+
+                // Sauromugue Champaign
+                { "marker": "zone",                      "x": 1409, "y": 1026, "click": "transition", "zone": 120, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\18\\78.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

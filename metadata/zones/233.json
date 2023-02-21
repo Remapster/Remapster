@@ -1,0 +1,23 @@
+{ // Chateau d"Oraguille
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "233.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                // Northern San d"Oria
+                { "marker": "zone",                      "x": 1091, "y": 1230, "click": "transition", "zone": 231, }, 
+                // Bostaunieux Oubliette
+                { "marker": "zone",                      "x": 1133, "y": 1077, "click": "transition", "zone": 167, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\18\\62.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

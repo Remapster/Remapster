@@ -1,0 +1,35 @@
+{ // Xarcabard
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "112.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [ 
+                { "marker": "unity_junction",                         "x": 1185, "y": 1155, },
+                { "marker": "unity_junction",                         "x": 1149, "y": 1014, },
+                { "marker": "unity_junction",                         "x": 1139, "y": 871, },
+
+                { "marker": "unity_arrival",                          "x": 1324, "y": 1169, },
+
+                // Castle Zvahl Baileys
+                { "marker": "zone",                                   "x": 476, "y": 958, "click": "transition", "zone": 161, }, 
+                // Beaucedine Glacier
+                { "marker": "zone",                                   "x": 1396, "y": 1174, "click": "transition", "zone": 111, }, 
+                // Uleguerand Range
+                { "marker": "zone",                                   "x": 794, "y": 767, "click": "transition", "zone": 5, }, 
+                // Dynamis - Xarcabard
+                { "marker": "dynamis_hieroglyphics",                  "x": 1322, "y": 1178, "click": "transition", "zone": 135,  },
+
+                { "marker": "outpost",                                "x": 1023, "y": 1128, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\17\\36.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

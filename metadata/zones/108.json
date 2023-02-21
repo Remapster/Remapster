@@ -1,0 +1,50 @@
+{ // Konschtat Highlands
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "108.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "chocobonpc",                "x": 1230, "y": 819, },
+
+                { "marker": "geomagnetci_fount",         "x": 1500, "y": 660, },
+
+                { "marker": "unity_junction",            "x": 772, "y": 604, },
+                { "marker": "unity_junction",            "x": 960, "y": 990, },
+                { "marker": "unity_junction",            "x": 928, "y": 1215, },
+                { "marker": "voidwatch_rift",            "x": 924, "y": 480, },
+                { "marker": "voidwatch_rift",            "x": 1341, "y": 1056, },
+                { "marker": "voidwatch_rift",            "x": 1184, "y": 1376, },
+
+                { "marker": "unity_arrival",             "x": 934, "y": 839, },
+
+                { "marker": "promyvion",                 "x": 1135, "y": 880, "click": "transition", "zone": 14, "map": 2, },
+                { "marker": "undulating_confluence",               "x": 1200, "y": 944, },
+                { "marker": "maw_abyssea_left",          "x": 1101, "y": 1520, "click": "transition", "zone": 15, },
+
+                { "marker": "telepoint",                 "x": 1200, "y": 816, },
+                { "marker": "survival_guide",            "x": 846, "y": 395, },
+
+                // Valkurm Dunes
+                { "marker": "zone",                      "x": 892, "y": 300, "click": "transition", "zone": 103, }, 
+                
+                // Pashhow Marshlands
+                { "marker": "zone",                      "x": 1442, "y": 408, "click": "transition", "zone": 109, }, 
+                
+                // Gusgen Mines
+                { "marker": "zone",                      "x": 1587, "y": 880, "click": "transition", "zone": 196, "map": 1, }, 
+                
+                // North Gustaberg
+                { "marker": "zone",                      "x": 1125, "y": 1616, "click": "transition", "zone": 106, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\32.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

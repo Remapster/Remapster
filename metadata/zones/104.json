@@ -1,0 +1,75 @@
+{ // Jugner Forest
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "104.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "logging", "x": 755, "y": 812, }, // "world": { "x": -375.776, "y": 265.413, "z": -2.479, }, 
+                { "marker": "logging", "x": 767, "y": 815, }, // "world": { "x": -361.487, "y": 260.862, "z": 0.955, }, 
+                { "marker": "logging", "x": 767, "y": 870, }, // "world": { "x": -361.104, "y": 192.3545, "z": 0.12525, }, 
+                { "marker": "logging", "x": 769, "y": 805, }, // "world": { "x": -359.0025, "y": 274.2645, "z": -0.4565, }, 
+                { "marker": "logging", "x": 806, "y": 1169, }, // "world": { "x": -312.027, "y": -181.046, "z": -0.251, }, 
+                { "marker": "logging", "x": 808, "y": 1131, }, // "world": { "x": -310.207, "y": -133.936, "z": -1.021, }, 
+                { "marker": "logging", "x": 829, "y": 1153, }, // "world": { "x": -283.216, "y": -161.81, "z": -8.276, }, 
+                { "marker": "logging", "x": 852, "y": 1126, }, // "world": { "x": -254.882, "y": -127.219, "z": -0.892, }, 
+                { "marker": "logging", "x": 1189, "y": 764, }, // "world": { "x": 166.288, "y": 325.607, "z": -0.429, }, 
+                { "marker": "logging", "x": 1189, "y": 793, }, // "world": { "x": 166.359, "y": 288.858, "z": -0.131, }, 
+                { "marker": "logging", "x": 1201, "y": 781, }, // "world": { "x": 181.752, "y": 303.702, "z": -1.926, }, 
+                { "marker": "logging", "x": 1209, "y": 797, }, // "world": { "x": 190.731, "y": 283.439, "z": -0.328, }, 
+                { "marker": "logging", "x": 1218, "y": 742, }, // "world": { "x": 201.896, "y": 352.711, "z": -0.464, }, 
+                { "marker": "logging", "x": 1241, "y": 1387, }, // "world": { "x": 231.605, "y": -454.103, "z": -9.362, }, 
+                { "marker": "logging", "x": 1245, "y": 757, }, // "world": { "x": 236.693, "y": 333.902, "z": 0.924, }, 
+                { "marker": "logging", "x": 1250, "y": 1371, }, // "world": { "x": 242.888, "y": -433.149, "z": -7.612, }, 
+                { "marker": "logging", "x": 1253, "y": 1415, }, // "world": { "x": 245.702, "y": -489.239, "z": -8.694, }, 
+                { "marker": "logging", "x": 1261, "y": 744, }, // "world": { "x": 256.6, "y": 349.891, "z": -1.132, }, 
+                { "marker": "logging", "x": 1267, "y": 1352, }, // "world": { "x": 263.964, "y": -410.469, "z": -7.661, }, 
+                { "marker": "logging", "x": 1282, "y": 812, }, // "world": { "x": 282.077, "y": 264.735, "z": 0.233, }, 
+                { "marker": "logging", "x": 1307, "y": 1412, }, // "world": { "x": 313.204, "y": -485.07, "z": -16.092, }, 
+                { "marker": "logging", "x": 1309, "y": 1431, }, // "world": { "x": 315.953, "y": -509.135, "z": -16.525, }, 
+                { "marker": "logging", "x": 1321, "y": 1369, }, // "world": { "x": 331.033, "y": -430.928, "z": -16.324, }, 
+
+                
+                { "marker": "unity_junction",               "x": 1126, "y": 1169, },
+                { "marker": "unity_junction",               "x": 1112, "y": 746, },
+                { "marker": "unity_junction",               "x": 1309, "y": 1431, },
+
+                { "marker": "unity_arrival",                "x": 1106, "y": 1020, },
+
+                { "marker": "voidwatch_rift",               "x": 793, "y": 1115, },
+                { "marker": "voidwatch_rift",               "x": 1124, "y": 931, },
+                { "marker": "voidwatch_rift",               "x": 1269, "y": 592, },
+
+                { "marker": "voidwatch_arrival",            "x": 620, "y": 1376, },
+
+                { "marker": "outpost",                      "x": 1105, "y": 1049, },
+
+                { "marker": "geomagnetic_fount",            "x": 912, "y": 624, },
+
+                // Davoi
+                { "marker": "zone",                         "x": 863, "y": 1631, "click": "transition", "zone": 149, },
+                // La Theine Plateau
+                { "marker": "zone",                         "x": 487, "y": 1360, "click": "transition", "zone": 102, },
+                // Carpenters" Landing
+                { "marker": "zone_1",                       "x": 626, "y": 751, "click": "transition", "zone": 2, },
+                { "marker": "zone_2",                       "x": 1401, "y": 1023, "click": "transition", "zone": 2, },
+                // King Ranperre"s Tomb
+                { "marker": "zone",                         "x": 807, "y": 642, "click": "transition", "zone": 190, },
+                // Batallia Downs
+                { "marker": "zone",                         "x": 1589, "y": 580, "click": "transition", "zone": 105, },
+
+                { "marker": "maw_abyssea_left",             "x": 1245, "y": 1023, "click": "transition", "zone": 217, },
+
+                { "marker": "maw_present_right",            "x": 965, "y": 1456, "click": "transition", "zone": 82, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\28.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,43 @@
+{ // Promyvion - Dem
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "18.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "memory_receptacle",             "x": 994, "y": 577, },
+                { "marker": "memory_receptacle",             "x": 850, "y": 852, },
+                { "marker": "memory_receptacle",             "x": 549, "y": 842, },
+                { "marker": "memory_receptacle",             "x": 940, "y": 957, },
+                { "marker": "memory_receptacle",             "x": 485, "y": 1034, },
+                { "marker": "memory_receptacle",             "x": 588, "y": 1425, },
+                { "marker": "memory_receptacle",             "x": 940, "y": 1231, },
+                { "marker": "memory_receptacle",             "x": 868, "y": 1725, },
+                { "marker": "memory_receptacle",             "x": 859, "y": 1471, },
+                { "marker": "memory_receptacle",             "x": 1115, "y": 1418, },
+                { "marker": "memory_receptacle",             "x": 1252, "y": 1534, },
+
+                { "marker": "promyvion_exit",                "x": 800, "y": 383, },
+                { "marker": "promyvion_exit",                "x": 614, "y": 1093, },
+                { "marker": "promyvion_exit",                "x": 1062, "y": 1602, },
+                { "marker": "promyvion_exit",                "x": 1631, "y": 702, },
+
+                { "marker": "promyvion_exit",                "x": 1325, "y": 1220, "click": "transition", "zone": 14, "map": 2, },
+                { "marker": "zone",                          "x": 1088, "y": 1012, "click": "transition", "zone": 19, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\102.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\126.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,49 @@
+{ // West Sarutabaruta
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "115.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "harvesting", "x": 675, "y": 772, }, // "world": { "x": -435.645, "y": 354.3315, "z": -28.2785, }, 
+                { "marker": "harvesting", "x": 710, "y": 762, }, // "world": { "x": -391.835, "y": 366.977, "z": -28.0325, }, 
+                { "marker": "harvesting", "x": 739, "y": 886, }, // "world": { "x": -356.123, "y": 212.243, "z": -20.537, }, 
+                { "marker": "harvesting", "x": 897, "y": 741, }, // "world": { "x": -159.075, "y": 394.371, "z": -16.103, }, 
+
+
+                { "marker": "voidwatch_rift",     "x": 1025, "y": 608, },
+                { "marker": "voidwatch_rift",     "x": 1120, "y": 1407, },
+                { "marker": "voidwatch_rift",     "x": 671, "y": 1341, },
+
+                { "marker": "geomagnetic_fount",  "x": 805, "y": 536, },
+                
+                // Port Windurst
+                { "marker": "zone",               "x": 1180, "y": 1313, "click": "transition", "zone": 240, },
+                // Windurst Waters
+                { "marker": "zone",               "x": 1278, "y": 1110, "click": "transition", "zone": 238, "map": 1, },
+                // East Sarutabaruta
+                { "marker": "zone_1",             "x": 1428, "y": 541, "click": "transition", "zone": 116, },
+                { "marker": "zone_2",             "x": 1531, "y": 993, "click": "transition", "zone": 116, },
+                // Giddeus
+                { "marker": "zone",               "x": 712, "y": 1016, "click": "transition", "zone": 145, },
+                // Outer Horutoto Ruins
+                { "marker": "zone_1",             "x": 713, "y": 415, "click": "transition", "zone": 194, },
+                { "marker": "zone_2",             "x": 569, "y": 1393, "click": "transition", "zone": 194, },
+                // Inner Horutoto Ruins
+                { "marker": "zone_3",             "x": 1393, "y": 805, "click": "transition", "zone": 192, },
+
+                { "marker": "maw_present_right",  "x": 1025, "y": 1169, "click": "transition", "zone": 95, },
+
+                { "marker": "outpost",            "x": 1023, "y": 807, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\17\\39.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

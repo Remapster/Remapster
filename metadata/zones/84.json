@@ -1,0 +1,53 @@
+{ // Batallia Downs [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "maps": [
+        {
+            "bg": "84.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [ 
+                { "marker": "voidwatch_rift",               "x": 830, "y": 996, },
+                { "marker": "voidwatch_rift",               "x": 1151, "y": 1187, },
+                { "marker": "voidwatch_rift",               "x": 1310, "y": 1269, },
+
+                { "marker": "survival_guide",               "x": 764, "y": 1090, },
+
+                { "marker": "campaign_fort",             "x": 1276, "y": 948, }, 
+
+                // Eldieme Necropolis
+                { "marker": "zone_1",                    "x": 1196, "y": 1306, "click": "transition", "zone": 175, "map": 1, }, 
+                { "marker": "zone_2",                    "x": 1136, "y": 863, "click": "transition", "zone": 175, "map": 2, }, 
+                { "marker": "zone_3",                    "x": 995, "y": 982, "click": "transition", "zone": 175, "map": 2, }, 
+                { "marker": "zone_4",                    "x": 904, "y": 1050, "click": "transition", "zone": 175, "map": 2, }, 
+                { "marker": "zone_5",                    "x": 922, "y": 872, "click": "transition", "zone": 175, "map": 2, }, 
+                { "marker": "zone_6",                    "x": 1220, "y": 1452, "click": "transition", "zone": 175, "map": 3, }, 
+                { "marker": "zone_7",                    "x": 737, "y": 708, "click": "transition", "zone": 175, "map": 2, }, 
+                { "marker": "zone_8",                    "x": 554, "y": 852, "click": "transition", "zone": 175, "map": 2, }, 
+
+                // Rolanberry Fields
+                { "marker": "zone",                      "x": 1477, "y": 1593, "click": "transition", "zone": 91, }, 
+
+                // Jugner Forest
+                { "marker": "zone",                      "x": 697, "y": 1160, "click": "transition", "zone": 82, }, 
+
+                // Beaucedine Glacier
+                { "marker": "zone",                      "x": 631, "y": 563, "click": "transition", "zone": 136, }, 
+
+                // maw
+                { "marker": "maw_past_right",            "x": 1049, "y": 620, "click": "transition", "zone": 105, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\36.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\35.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

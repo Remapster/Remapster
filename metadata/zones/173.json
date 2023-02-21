@@ -1,0 +1,143 @@
+{
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 340, },  
+        "right": { "x": 1217, "y": 340, },  
+    },
+    "maps": [
+        {
+            "bg": "173_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "excavating", "x": 598, "y": 1063, }, // "world": { "x": 61.89, "y": 90.298, "z": 0.012, }, 
+
+                // Zehrun Mines
+                { "marker": "zone",                          "x": 1860, "y": 864, "click": "transition", "zone": 172, },
+                { "marker": "map_a",                         "x": 141, "y": 1217, "click": "transition", "zone": 173, "map": 2, },
+                { "marker": "map_b",                         "x": 322, "y": 1350, "click": "transition", "zone": 173, "map": 4, },
+                { "marker": "map_h",                         "x": 368, "y": 1033, "click": "transition", "zone": 173, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\121.DAT",
+                    "type": 2
+                },
+                {
+                    "dat": "ROM\\283\\21.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\110.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "173_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "survival_guide",            "x": 438, "y": 1161, },
+                { "marker": "excavating", "x": 1206, "y": 1150, }, // "world": { "x": -223.228, "y": -16.983, "z": -2.33, }, 
+                
+                // Eastern Altepa Desert
+                { "marker": "zone",                          "x": 321, "y": 1074, "click": "transition", "zone": 114, },
+                
+                { "marker": "map_a",                         "x": 1777, "y": 957, "click": "transition", "zone": 173, "map": 1, },
+                { "marker": "map_c",                         "x": 1376, "y": 1248, "click": "transition", "zone": 173, "map": 4, },
+                { "marker": "map_d",                         "x": 958, "y": 950, "click": "transition", "zone": 173, "map": 5, },
+                { "marker": "map_e",                         "x": 1238, "y": 963, "click": "transition", "zone": 173, "map": 3, },
+                { "marker": "map_f",                         "x": 1429, "y": 860, "click": "transition", "zone": 173, "map": 3, },
+                { "marker": "map_g",                         "x": 1624, "y": 849, "click": "transition", "zone": 173, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\22.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\111.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "173_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "excavating", "x": 891, "y": 1091, }, // "world": { "x": -184.039, "y": 79.053, "z": -7.08, }, 
+                { "marker": "excavating", "x": 959, "y": 910, }, // "world": { "x": -162.855, "y": 135.52, "z": -7.433, }, 
+                { "marker": "excavating", "x": 1441, "y": 1038, }, // "world": { "x": -12.104, "y": 95.735, "z": -6.361, },
+
+                { "marker": "map_e",                         "x": 771, "y": 1261, "click": "transition", "zone": 173, "map": 2, },
+                { "marker": "map_f",                         "x": 1054, "y": 1163, "click": "transition", "zone": 173, "map": 2, },
+                { "marker": "map_g",                         "x": 1135, "y": 1159, "click": "transition", "zone": 173, "map": 2, },
+                { "marker": "map_h",                         "x": 1540, "y": 1029, "click": "transition", "zone": 173, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\23.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\112.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "173_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                { "marker": "excavating", "x": 756, "y": 1105, }, // "world": { "x": -146.129, "y": -82.968, "z": -0.971, }, 
+                { "marker": "excavating", "x": 897, "y": 937, }, // "world": { "x": -102.172, "y": -30.428, "z": -1.953, }, 
+                { "marker": "excavating", "x": 1421, "y": 934, }, // "world": { "x": 61.417, "y": -29.337, "z": 0.342, }, 
+
+                { "marker": "map_b",                         "x": 1159, "y": 796, "click": "transition", "zone": 173, "map": 1, },
+                { "marker": "map_c",                         "x": 647, "y": 889, "click": "transition", "zone": 173, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\24.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\113.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "173_5.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 5,
+            "markers": [
+                { "marker": "excavating", "x": 1044, "y": 1311, }, // "world": { "x": -343.873, "y": 90.243, "z": -7.293, }, 
+                
+                // Western Altepa Desert
+                { "marker": "zone",                          "x": 426, "y": 506, "click": "transition", "zone": 125, },
+                
+                { "marker": "map_d",                         "x": 1184, "y": 1484, "click": "transition", "zone": 173, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\25.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\114.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

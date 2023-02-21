@@ -1,0 +1,45 @@
+{ // Attohwa Chasm
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "7.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [ 
+                { "marker": "excavating", "x": 616, "y": 1159, }, // "world": { "x": -559.629, "y": -88.864, "z": -13.114, }, 
+                { "marker": "excavating", "x": 801, "y": 1033, }, // "world": { "x": -328.481, "y": 68.2, "z": -12, }, 
+                { "marker": "excavating", "x": 789, "y": 1035, }, // "world": { "x": -343.76, "y": 66.061, "z": -12.232, }, 
+                { "marker": "excavating", "x": 764, "y": 803, }, // "world": { "x": -375.399, "y": 356.472, "z": -3.264, }, 
+                { "marker": "excavating", "x": 761, "y": 814, }, // "world": { "x": -378.857, "y": 342.842, "z": -3.72, }, 
+
+                { "marker": "unity_junction",                "x": 579, "y": 992, }, // Ethereal Junction
+                { "marker": "unity_junction",                "x": 863, "y": 1148, }, // Ethereal Junction
+                { "marker": "unity_junction",                "x": 770, "y": 895, }, // Ethereal Junction
+                { "marker": "unity_arrival",                 "x": 807, "y": 954, },
+
+                { "marker": "voidwatch_rift",                "x": 1088, "y": 1183, }, // Planar Rift
+                { "marker": "voidwatch_rift",                "x": 1409, "y": 1248, }, // Planar Rift
+                { "marker": "voidwatch_rift",                "x": 1348, "y": 894, }, // Planar Rift
+
+                { "marker": "homepoint_1",                   "x": 896, "y": 814, }, // Home Point #1
+                { "marker": "geomagnetic_fount",             "x": 1288, "y": 1068, },
+
+                // Maze of Shakhrami
+                { "marker": "zone",                          "x": 910, "y": 1311, "click": "transition", "zone": 198, },
+                // Bonyard Gully
+                { "marker": "zone",                          "x": 973, "y": 812, "click": "transition", "zone": 8, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\283\\79.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\103.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

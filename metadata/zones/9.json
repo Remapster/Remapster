@@ -1,0 +1,566 @@
+{ // Pso'Xja
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 340, },  
+        "right": { "x": 1217, "y": 340, },  
+    },
+    "maps": [
+        {
+            "bg": "9_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "zone_1",                    "x": 1377, "y": 898, "click": "transition", "zone": 111, }, 
+                { "marker": "map_a",                     "x": 1025, "y": 1027, "click": "transition", "zone": 9, "map": 2, "transition": "Elevator to", }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\80.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\104.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_2.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 8,
+                    "y_offset": 105,
+                    "x1": 260,
+                    "z1": 1,
+                    "y1": -120,
+                    "x2": 360,
+                    "z2": 10000,
+                    "y2": 0,
+                },
+            ],
+            "markers": [
+                { "marker": "map_a",                     "x": 1025, "y": 1027, "click": "transition", "zone": 9, "map": 1, "transition": "Elevator to", }, 
+                { "marker": "zone_from_1",               "x": 1154, "y": 894, "click": "transition", "zone": 111, "transition": "Teleport to", }, 
+            ],
+        },
+        {
+            "bg": "9_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "overlays": [
+                { "overlay": "9_3_routes",                "layer": "routes" },
+            ],
+            "markers": [
+                { "marker": "zone_2",                    "x": 1283, "y": 820, "click": "transition", "zone": 111, }, 
+                { "marker": "map_b",                     "x": 1026, "y": 1027, "click": "transition", "zone": 9, "map": 4, "transition": "Elevator to", }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\81.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\105.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_4.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 73,
+                    "y_offset": -7,
+                    "x1": 90,
+                    "z1": 17,
+                    "y1": -360,
+                    "x2": 185,
+                    "z2": 10000,
+                    "y2": -290
+                },
+            ],
+            "markers": [
+                { "marker": "zone_from_2",                    "x": 895, "y": 894, "click": "transition", "zone": 111, "transition": "Teleport to", }, 
+                { "marker": "map_b",                     "x": 1026, "y": 1027, "click": "transition", "zone": 9, "map": 3, "transition": "Elevator to", }, 
+            ],
+        },
+        {
+            "bg": "9_5.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "zone_3",                    "x": 763, "y": 1271, "click": "transition", "zone": 111, }, 
+                { "marker": "map_c",                     "x": 1058, "y": 864, "click": "transition", "zone": 9, "map": 6, }, 
+                { "marker": "map_d",                     "x": 1187, "y": 1055, "click": "transition", "zone": 9, "map": 6, }, 
+                { "marker": "map_e",                     "x": 996, "y": 1185, "click": "transition", "zone": 9, "map": 6, }, 
+                { "marker": "map_f",                     "x": 865, "y": 1055, "click": "transition", "zone": 9, "map": 6, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\82.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\106.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_6.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                { "marker": "map_c",                     "x": 1058, "y": 864, "click": "transition", "zone": 9, "map": 5, }, 
+                { "marker": "map_d",                     "x": 1187, "y": 1055, "click": "transition", "zone": 9, "map": 5, }, 
+                { "marker": "map_e",                     "x": 996, "y": 1185, "click": "transition", "zone": 9, "map": 5, }, 
+                { "marker": "map_f",                     "x": 865, "y": 1055, "click": "transition", "zone": 9, "map": 5, }, 
+                { "marker": "map_g",                     "x": 1026, "y": 1027, "click": "transition", "zone": 9, "map": 7, "transition": "Elevator to", }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\83.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\107.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_7.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [ 
+                {
+                    "scale": 0.4,
+                    "x_offset": 24,
+                    "y_offset": 249,
+                    "x1": 200,
+                    "z1": 17,
+                    "y1": 240,
+                    "x2": 320,
+                    "z2": 10000,
+                    "y2": 350
+                },
+            ],
+            "markers": [
+                { "marker": "zone_from_3",               "x": 1161, "y": 1157, "click": "transition", "zone": 111, "transition": "Teleport to", },
+                { "marker": "map_g",                     "x": 1026, "y": 1027, "click": "transition", "zone": 9, "map": 6, "transition": "Elevator to", },
+            ],
+        },
+        {
+            "bg": "9_8.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 5,
+            "markers": [
+                { "marker": "chest", "x": 1054, "y": 1190, }, // "world": { "x": -329.944, "y": -271.769, "z": 0.247, }, 
+
+                { "marker": "map_h",                     "x": 889, "y": 862, "click": "transition", "zone": 9, "map": 9, },
+                { "marker": "map_i",                     "x": 1026, "y": 1027, "click": "transition", "zone": 9, "map": 11, "transition": "Elevator to", },
+                { "marker": "map_j",                     "x": 1097, "y": 1008, "click": "transition", "zone": 9, "map": 9, },
+                { "marker": "drop_k",                    "x": 990, "y": 1185, "click": "transition", "zone": 9, "map": 9, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\84.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\108.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_9.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 6,
+            "markers": [
+                { "marker": "chest", "x": 849, "y": 987, }, // "world": { "x": -393, "y": -208, "z": 16, }, 
+                { "marker": "chest", "x": 849, "y": 1076, }, // "world": { "x": -392.95, "y": -236.012, "z": 16, }, 
+                { "marker": "chest", "x": 988, "y": 1066, }, // "world": { "x": -349.409, "y": -232.783, "z": 16, }, 
+                { "marker": "chest", "x": 892, "y": 984, }, // "world": { "x": -379.409, "y": -207.245, "z": 16, }, 
+
+                { "marker": "map_h",                     "x": 889, "y": 862, "click": "transition", "zone": 9, "map": 8, },
+                { "marker": "map_j",                     "x": 1097, "y": 1008, "click": "transition", "zone": 9, "map": 8, },
+                { "marker": "map_m",                     "x": 958, "y": 862, "click": "transition", "zone": 9, "map": 10, },
+
+                { "marker": "land_k",                    "x": 990, "y": 1185, "click": "transition", "zone": 9, "map": 8, },
+                { "marker": "drop_l",                    "x": 1056, "y": 1185, "click": "transition", "zone": 9, "map": 10, },
+
+                { "marker": "zone_4",                    "x": 1357, "y": 1151, "click": "transition", "zone": 111, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\85.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\109.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_10.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 7,
+            "markers": [
+                { "marker": "chest", "x": 1082, "y": 1208, }, // "world": { "x": -322.799, "y": -276.97, "z": 32, }, 
+                { "marker": "chest", "x": 995, "y": 865, }, // "world": { "x": -349.915, "y": -169.891, "z": 32.247, }, 
+                { "marker": "chest", "x": 953, "y": 1079, }, // "world": { "x": -362.928, "y": -236.722, "z": 32, }, 
+                { "marker": "chest", "x": 867, "y": 1057, }, // "world": { "x": -389.971, "y": -229.97, "z": 32.247, }, 
+
+                { "marker": "map_m",                     "x": 928, "y": 862, "click": "transition", "zone": 9, "map": 9, },
+
+                { "marker": "land_l",                    "x": 1056, "y": 1185, "click": "transition", "zone": 9, "map": 9, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\86.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\110.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_11.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 264,
+                    "y_offset": 41,
+                    "x1": -360,
+                    "z1": 35,
+                    "y1": -265,
+                    "x2": -290,
+                    "z2": 10000,
+                    "y2": -170
+                },
+            ],
+            "markers": [
+                { "marker": "map_i",                     "x": 1026, "y": 1027, "click": "transition", "zone": 9, "map": 8, "transition": "Elevator to", },
+
+                { "marker": "zone_4",                    "x": 1153, "y": 894, "click": "transition", "zone": 111, },
+            ],
+        },
+        {
+            "bg": "9_12.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 12,
+            "markers": [
+                { "marker": "zone_5",                    "x": 1088, "y": 1380, "click": "transition", "zone": 111, },
+
+                { "marker": "map_n",                     "x": 964, "y": 894, "click": "transition", "zone": 9, "map": 15, },
+                { "marker": "map_o",                     "x": 1091, "y": 896, "click": "transition", "zone": 9, "map": 15, },
+
+                { "marker": "drop_p",                    "x": 929, "y": 1058, "click": "transition", "zone": 9, "map": 13, },
+                { "marker": "drop_q",                    "x": 1120, "y": 1058, "click": "transition", "zone": 9, "map": 13, },
+
+                { "marker": "map_r",                     "x": 845, "y": 997, "click": "transition", "zone": 9, "map": 15, },
+                { "marker": "map_s",                     "x": 1205, "y": 997, "click": "transition", "zone": 9, "map": 15, },
+
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\91.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\115.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_13.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 13,
+            "markers": [
+                { "marker": "land_p",                    "x": 929, "y": 1058, "click": "transition", "zone": 9, "map": 12, },
+                { "marker": "land_q",                    "x": 1120, "y": 1058, "click": "transition", "zone": 9, "map": 12, },
+
+                { "marker": "drop_t",                    "x": 867, "y": 926, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "drop_u",                    "x": 800, "y": 864, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "drop_v",                    "x": 1251, "y": 926, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "drop_w",                    "x": 1185, "y": 864, "click": "transition", "zone": 9, "map": 14, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\92.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\116.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_14.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 14,
+            "markers": [
+                { "marker": "land_t",                    "x": 867, "y": 926, "click": "transition", "zone": 9, "map": 13, },
+                { "marker": "land_u",                    "x": 800, "y": 864, "click": "transition", "zone": 9, "map": 13, },
+                { "marker": "land_v",                    "x": 1251, "y": 926, "click": "transition", "zone": 9, "map": 13, },
+                { "marker": "land_w",                    "x": 1185, "y": 864, "click": "transition", "zone": 9, "map": 13, },
+
+                { "marker": "drop_x",                    "x": 799, "y": 737, "click": "transition", "zone": 9, "map": 15, },
+                { "marker": "drop_y",                    "x": 928, "y": 737, "click": "transition", "zone": 9, "map": 15, },
+                { "marker": "drop_z",                    "x": 996, "y": 737, "click": "transition", "zone": 9, "map": 15, },
+                { "marker": "drop_aa",                   "x": 1058, "y": 737, "click": "transition", "zone": 9, "map": 15, },
+                { "marker": "drop_bb",                   "x": 1183, "y": 737, "click": "transition", "zone": 9, "map": 15, },
+                { "marker": "drop_cc",                   "x": 1252, "y": 800, "click": "transition", "zone": 9, "map": 15, },
+                { "marker": "drop_dd",                   "x": 927, "y": 800, "click": "transition", "zone": 9, "map": 15, },
+                { "marker": "drop_ee",                   "x": 1121, "y": 800, "click": "transition", "zone": 9, "map": 15, },
+
+                { "marker": "map_ff",                    "x": 919, "y": 1069, "click": "transition", "zone": 9, "map": 15, },
+                { "marker": "map_gg",                    "x": 1128, "y": 1069, "click": "transition", "zone": 9, "map": 15, },
+
+                { "marker": "zone_5",                    "x": 833, "y": 1155, "click": "transition", "zone": 111, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\93.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\117.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_15.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 15,
+            "markers": [
+
+                { "marker": "map_n",                     "x": 964, "y": 904, "click": "transition", "zone": 9, "map": 12, },
+                { "marker": "map_o",                     "x": 1091, "y": 904, "click": "transition", "zone": 9, "map": 12, },
+                { "marker": "map_r",                     "x": 774, "y": 992, "click": "transition", "zone": 9, "map": 12, },
+                { "marker": "map_s",                     "x": 1230, "y": 997, "click": "transition", "zone": 9, "map": 12, },
+
+                { "marker": "land_x",                    "x": 799, "y": 737, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "land_y",                    "x": 928, "y": 737, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "land_z",                    "x": 996, "y": 737, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "land_aa",                   "x": 1058, "y": 737, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "land_bb",                   "x": 1183, "y": 737, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "land_cc",                   "x": 1252, "y": 800, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "land_dd",                   "x": 927, "y": 800, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "land_ee",                   "x": 1121, "y": 800, "click": "transition", "zone": 9, "map": 14, },
+
+                { "marker": "map_ff",                    "x": 919, "y": 1069, "click": "transition", "zone": 9, "map": 14, },
+                { "marker": "map_gg",                    "x": 1128, "y": 1069, "click": "transition", "zone": 9, "map": 14, },
+
+                { "marker": "zone_1",                    "x": 770, "y": 1048, "click": "transition", "zone": 22, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\94.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\118.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "9_16.png",
+            "width": 2048,
+            "height": 2048,
+            "id": [8,9],
+            "overlays": [
+                { "overlay": "9_16_routes",                "layer": "routes" },
+            ],
+            "markers": [
+                { "marker": "zone_6",                    "x": 895, "y": 1381, "click": "transition", "zone": 111, },
+
+                { "marker": "map_hh",                    "x": 865, "y": 912, "click": "transition", "zone": 9, "map": 16, },
+                { "marker": "map_hh",                    "x": 1185, "y": 1147, "click": "transition", "zone": 9, "map": 16, },
+                { "marker": "map_ii",                    "x": 1122, "y": 1147, "click": "transition", "zone": 9, "map": 16, },
+                { "marker": "map_ii",                    "x": 1140, "y": 932, "click": "transition", "zone": 9, "map": 16, },
+
+                { "marker": "map_jj",                    "x": 930, "y": 912, "click": "transition", "zone": 9, "map": 17, },
+                { "marker": "map_kk",                    "x": 1140, "y": 867, "click": "transition", "zone": 9, "map": 17, },
+
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\87.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM\\283\\88.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM\\283\\89.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM\\283\\90.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM\\283\\95.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\111.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\112.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\113.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\114.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\119.DAT",
+                    "type": 1
+                },
+            ],
+        },
+        {
+            "bg": "9_17.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 88,
+                    "y_offset": 136,
+                    "x1": 82,
+                    "z1": -10000,
+                    "y1": 42,
+                    "x2": 135,
+                    "z2": 1,
+                    "y2": 78
+                },
+            ],
+            "overlays": [
+                { "overlay": "9_17_routes",                "layer": "routes" },
+            ],
+            "markers": [
+                { "marker": "map_kk",                    "x": 1140, "y": 867, "click": "transition", "zone": 9, "map": 16, },
+                { "marker": "map_jj",                    "x": 1140, "y": 932, "click": "transition", "zone": 9, "map": 16, },
+
+                { "marker": "map_ll",                    "x": 993, "y": 957, "click": "transition", "zone": 9, "map": 18, },
+            ],
+        },
+        {
+            "bg": "9_18.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 136,
+                    "y_offset": 88,
+                    "x1": -40,
+                    "z1": -10000,
+                    "y1": -80,
+                    "x2": 15,
+                    "z2": 1,
+                    "y2": -40
+                },
+            ],
+            "overlays": [
+                { "overlay": "9_18_routes",                "layer": "routes" },
+            ],
+            "markers": [
+                { "marker": "map_ll",                    "x": 993, "y": 957, "click": "transition", "zone": 9, "map": 17, },
+
+                { "marker": "map_mm",                    "x": 1140, "y": 867, "click": "transition", "zone": 9, "map": 19, },
+                { "marker": "map_nn",                    "x": 1140, "y": 932, "click": "transition", "zone": 9, "map": 19, },
+            ],
+        },
+        {
+            "bg": "9_19.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 136,
+                    "y_offset": 136,
+                    "x1": -40,
+                    "z1": -10000,
+                    "y1": 10,
+                    "x2": 15,
+                    "z2": 1,
+                    "y2": 80,
+                },
+            ],
+            "overlays": [
+                { "overlay": "9_19_routes",                "layer": "routes" },
+            ],
+            "markers": [
+                { "marker": "map_mm",                    "x": 1140, "y": 867, "click": "transition", "zone": 9, "map": 18, },
+                { "marker": "map_nn",                    "x": 1140, "y": 932, "click": "transition", "zone": 9, "map": 18, },
+
+                { "marker": "map_oo",                    "x": 1025, "y": 1027, "click": "transition", "zone": 9, "map": 20, },
+            ],
+        },
+        {
+            "bg": "9_20.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 136,
+                    "y_offset": 136,
+                    "x1": -65,
+                    "z1": 1,
+                    "y1": -30,
+                    "x2": 30,
+                    "z2": 10000,
+                    "y2": 65,
+                },
+            ],
+            "overlays": [
+                { "overlay": "9_20_routes",                "layer": "routes" },
+            ],
+            "markers": [
+                { "marker": "map_oo",                    "x": 1025, "y": 1027, "click": "transition", "zone": 9, "map": 19, },
+
+                { "marker": "homepoint_1",               "x": 901, "y": 1048, },
+           ],
+        },
+   ],
+}

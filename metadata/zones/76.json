@@ -1,0 +1,123 @@
+{ // Silver Sea Remnants
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 340, },  
+        "right": { "x": 1217, "y": 340, },  
+    },
+    "maps": [
+        {
+            "bg": "76_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                // Alzadaal Undersea Ruins
+                { "marker": "assault_seal",                  "x": 1024, "y": 752, "click": "transition", "zone": 72, "map": 4, },
+
+                { "marker": "teleporter_a",                  "x": 1022, "y": 975, "click": "transition", "zone": 76, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\27.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\11\\5.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "76_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                // , "click": "transition", "zone": 76, "map": 
+                { "marker": "map_to_a",                      "x": 1022, "y": 911, "click": "transition", "zone": 76, "map": 1, },
+
+                { "marker": "teleporter_b",                  "x": 962, "y": 778, "click": "transition", "zone": 76, "map": 3, },
+                { "marker": "teleporter_c",                  "x": 896, "y": 1168, "click": "transition", "zone": 76, "map": 3, },
+                { "marker": "teleporter_d",                  "x": 1152, "y": 1168, "click": "transition", "zone": 76, "map": 3, },
+                { "marker": "teleporter_e",                  "x": 1088, "y": 778, "click": "transition", "zone": 76, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\28.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\11\\6.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "76_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                
+                { "marker": "map_to_b",                      "x": 962, "y": 778, "click": "transition", "zone": 76, "map": 2, },
+                { "marker": "map_to_c",                      "x": 896, "y": 1168, "click": "transition", "zone": 76, "map": 2, },
+                { "marker": "map_to_d",                      "x": 1152, "y": 1168, "click": "transition", "zone": 76, "map": 2, },
+                { "marker": "map_to_e",                      "x": 1088, "y": 778, "click": "transition", "zone": 76, "map": 2, },
+
+                { "marker": "teleporter_f",                  "x": 829, "y": 908, "click": "transition", "zone": 76, "map": 4, },
+                { "marker": "teleporter_g",                  "x": 1223, "y": 908, "click": "transition", "zone": 76, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\29.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\11\\7.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "76_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                { "marker": "map_to_f",                      "x": 827, "y": 936, "click": "transition", "zone": 76, "map": 3, },
+                { "marker": "map_to_g",                      "x": 1227, "y": 936, "click": "transition", "zone": 76, "map": 3, },
+
+                { "marker": "teleporter_h",                  "x": 1024, "y": 1074, "click": "transition", "zone": 76, "map": 5, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\30.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\11\\8.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "76_5.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 5,
+            "markers": [
+                { "marker": "map_to_h",                      "x": 1030, "y": 1003, "click": "transition", "zone": 76, "map": 4, },
+
+                { "marker": "teleporter",                    "x": 962, "y": 1068, "click": "transition", "zone": 72, "map": 4, },
+                { "marker": "teleporter",                    "x": 1092, "y": 1068, "click": "transition", "zone": 72, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\31.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

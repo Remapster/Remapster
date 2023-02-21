@@ -1,0 +1,45 @@
+{ // Promyvion - Holla
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "16.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "memory_receptacle",             "x": 1114, "y": 714, },
+                { "marker": "memory_receptacle",             "x": 703, "y": 599, },
+                { "marker": "memory_receptacle",             "x": 578, "y": 660, },
+                { "marker": "memory_receptacle",             "x": 545, "y": 901, },
+                { "marker": "memory_receptacle",             "x": 776, "y": 1006, },
+                { "marker": "memory_receptacle",             "x": 712, "y": 1117, },
+                { "marker": "memory_receptacle",             "x": 895, "y": 1372, },
+                { "marker": "memory_receptacle",             "x": 1150, "y": 1114, },
+                { "marker": "memory_receptacle",             "x": 1611, "y": 743, },
+                { "marker": "memory_receptacle",             "x": 1213, "y": 557, },
+                { "marker": "memory_receptacle",             "x": 1397, "y": 452, },
+
+                { "marker": "promyvion_exit",                "x": 886, "y": 863, },
+                { "marker": "promyvion_exit",                "x": 949, "y": 1059, },
+                { "marker": "promyvion_exit",                "x": 1342, "y": 1567, },
+                { "marker": "promyvion_exit",                "x": 1410, "y": 674, },
+
+                // Hall of Transferrence
+                { "marker": "promyvion_exit",                "x": 1277, "y": 922, "click": "transition", "zone": 14, "map": 1, },
+                // Spire of Holla
+                { "marker": "zone",                          "x": 1442, "y": 1073, "click": "transition", "zone": 17, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\101.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\125.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

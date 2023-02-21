@@ -1,0 +1,290 @@
+{ // Alzadaal Undersea Ruins
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 335, },  
+        "right": { "x": 1217, "y": 335, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "72_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+
+                { "marker": "teleporter_g",             "x": 986, "y": 1105, "click": "transition", "zone": 72, "map": 6, "transition": "Teleport to", },
+                { "marker": "teleporter_e",             "x": 1070, "y": 1105, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport to", },
+                { "marker": "map_to_c",                 "x": 1030, "y": 1142, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport from", },
+                // Zhayolm Remnants
+                { "marker": "assault_seal",             "x": 1031, "y": 963, "click": "transition", "zone": 73, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\99.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\4\\31.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "72_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+
+                { "marker": "teleporter_h",             "x": 986, "y": 946, "w1024_y": 966, "click": "transition", "zone": 72, "map": 7, "transition": "Teleport to", },
+                { "marker": "teleporter_e",             "x": 1068, "y": 946, "w1024_y": 966, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport to", },
+                { "marker": "map_to_b",                 "x": 1025, "y": 902, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport from", },
+                // Arrapago Remnants
+                { "marker": "assault_seal",             "x": 1028, "y": 1098, "click": "transition", "zone": 74, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\100.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\4\\32.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 3,
+            "bg": "72_3.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+
+                { "marker": "teleporter_f",             "x": 1070, "y": 1105, "click": "transition", "zone": 72, "map": 8, "transition": "Teleport to", },
+                { "marker": "teleporter_e",             "x": 986, "y": 1105, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport to", },
+                { "marker": "map_to_a",                 "x": 1025, "y": 1158, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport from", },
+                // Bhaflau Remnants
+                { "marker": "assault_seal",             "x": 1026, "y": 966, "click": "transition", "zone": 75, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\101.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\4\\33.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 4,
+            "bg": "72_4.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "teleporter_j",             "x": 1068, "y": 946, "w1024_y": 966, "click": "transition", "zone": 72, "map": 9, "transition": "Teleport to", },
+                { "marker": "teleporter_e",             "x": 986, "y": 946, "w1024_y": 966, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport to", },
+                { "marker": "map_to_d",                 "x": 1022, "y": 899, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport from", },
+                // Silver Sea Remnants
+                { "marker": "assault_seal",             "x": 1027, "y": 1100, "click": "transition", "zone": 76, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\102.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\4\\34.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 5,
+            "bg": "72_5.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "unity_junction",           "x": 812, "y": 940, },
+                { "marker": "unity_junction",           "x": 811, "y": 1242, },
+                { "marker": "unity_junction",           "x": 1111, "y": 1239, },
+                { "marker": "unity_arrival",            "x": 857, "y": 1092, },
+
+                { "marker": "assault_seal",             "x": 1180, "y": 1105, "click": "transition", "zone": 50, },
+
+                // Aht Urhgan Whitegate
+                { "marker": "zone",                     "x": 1351, "y": 1061, "click": "transition", "zone": 50, "transition": "Runic Portal to", },
+                { "marker": "zone",                     "x": 1351, "y": 1129, "click": "transition", "zone": 50, "transition": "Runic Portal to", },
+
+                { "marker": "teleporter_d",             "x": 1025, "y": 1030, "click": "transition", "zone": 72, "map": 4, "transition": "Teleport to", },
+                { "marker": "teleporter_c",             "x": 901, "y": 1158, "click": "transition", "zone": 72, "map": 1, "transition": "Teleport to", },
+                { "marker": "teleporter_b",             "x": 901, "y": 1030, "click": "transition", "zone": 72, "map": 2, "transition": "Teleport to", },
+                { "marker": "teleporter_a",             "x": 1025, "y": 1158, "click": "transition", "zone": 72, "map": 3, "transition": "Teleport to", },
+                { "marker": "map_to_e",                 "x": 830, "y": 1092, "tooltip": "Arrival from Remnants.", },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\103.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\4\\35.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 6,
+            "bg": "72_6.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_to_g",                 "x": 933, "y": 1021, "click": "transition", "zone": 72, "map": 1, "transition": "Teleport from", },
+                { "marker": "teleporter_b",             "x": 980, "y": 980, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport to", },
+                // Bhaflau Thickets
+                { "marker": "zone_1",                   "x": 1099, "y": 1089, "click": "transition", "zone": 52, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\0.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\5\\59.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 7,
+            "bg": "72_7.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_to_h",                 "x": 935, "y": 1021, "click": "transition", "zone": 72, "map": 2, "transition": "Teleport from", },
+                { "marker": "teleporter_c",             "x": 980, "y": 988, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport to", },
+                // Caedarva Mire
+                { "marker": "zone_1",                   "x": 1101, "y": 965, "click": "transition", "zone": 79, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\1.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\5\\60.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 8,
+            "bg": "72_8.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_to_f",                 "x": 1117, "y": 1031, "click": "transition", "zone": 72, "map": 3, "transition": "Teleport from", },
+                { "marker": "teleporter_a",             "x": 1072, "y": 989, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport to", },
+                // Bhaflau Thickets
+                { "marker": "zone_2",                   "x": 843, "y": 1089, "click": "transition", "zone": 52, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\2.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\5\\61.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 9,
+            "bg": "72_9.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_to_j",                 "x": 1022, "y": 1123, "click": "transition", "zone": 72, "map": 4, "transition": "Teleport from", },
+                { "marker": "teleporter_d",             "x": 1069, "y": 1080, "click": "transition", "zone": 72, "map": 5, "transition": "Teleport to", },
+                { "marker": "teleporter_k",             "x": 978, "y": 1080, "click": "transition", "zone": 72, "map": 10, "transition": "Teleport to", },
+                // Caedarva Mire
+                { "marker": "zone_5",                   "x": 1091, "y": 903, "click": "transition", "zone": 79, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\3.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\5\\62.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 10,
+            "bg": "72_10.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "teleporter_j",             "x": 1069, "y": 1080, "click": "transition", "zone": 72, "map": 9, "transition": "Teleport to", },
+                { "marker": "teleporter_l",             "x": 978, "y": 1080, "click": "transition", "zone": 72, "map": 11, "transition": "Teleport to", },
+                { "marker": "map_to_k",                 "x": 1030, "y": 1131, "tooltip": "Teleport from » Alzadaal Undersea Ruins - 9 & 11", },
+                // Caedarva Mire
+                { "marker": "zone_4",                   "x": 900, "y": 915, "click": "transition", "zone": 79, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\4.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\5\\63.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 11,
+            "bg": "72_11.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "teleporter_k",             "x": 982, "y": 982, "click": "transition", "zone": 72, "map": 10, "transition": "Teleport to", },
+                { "marker": "map_to_l",                 "x": 1033, "y": 926, "click": "transition", "zone": 72, "map": 10, "transition": "Teleport from", },
+                // Mount Zhayolm
+                { "marker": "zone_1",                   "x": 964, "y": 1207, "click": "transition", "zone": 61, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\5.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\5\\64.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 12,
+            "bg": "72_12.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                // Caedarva Mire
+                { "marker": "zone_2",                   "x": 848, "y": 710, "click": "transition", "zone": 79, "map": 2, },
+                { "marker": "zone_3",                   "x": 1352, "y": 1105, "click": "transition", "zone": 79, "map": 1, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\285\\6.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

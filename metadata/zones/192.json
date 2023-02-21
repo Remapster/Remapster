@@ -1,0 +1,88 @@
+{
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 795, "y": 272, },  
+        "right": { "x": 1249, "y": 272, },  
+    },
+    "maps": [
+        {
+            "bg": "192_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "survival_guide",            "x": 1172, "y": 867, },
+
+                { "marker": "zone_5",                        "x": 1100, "y": 869, "click": "transition", "zone": 116, },
+                { "marker": "map_a",                         "x": 925, "y": 954, "click": "transition", "zone": 192, "map": 2, },
+                { "marker": "map_b",                         "x": 925, "y": 1167, "click": "transition", "zone": 192, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\18.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "192_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "chest", "x": 603, "y": 1432, }, // "world": { "x": -177.956, "y": -220.058, "z": -0.002, }, 
+                
+                { "marker": "map_a",                         "x": 1380, "y": 903, "click": "transition", "zone": 192, "map": 1, },
+                { "marker": "map_b",                         "x": 1380, "y": 1084, "click": "transition", "zone": 192, "map": 1, },
+                { "marker": "map_c",                         "x": 438, "y": 1317, "click": "transition", "zone": 192, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\45.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "192_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "zone_3",                        "x": 1194, "y": 996, "click": "transition", "zone": 115, },
+
+                { "marker": "map_c",                         "x": 1054, "y": 1319, "click": "transition", "zone": 192, "map": 2, },
+                { "marker": "map_d",                         "x": 997, "y": 944, "click": "transition", "zone": 192, "map": 4, },
+                { "marker": "map_e",                         "x": 1061, "y": 944, "click": "transition", "zone": 192, "map": 4, },
+                { "marker": "map_to_f",                      "x": 1064, "y": 1149, "click": "transition", "zone": 192, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\46.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "192_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                // Toraimarai Canal
+                { "marker": "zone",                          "x": 1064, "y": 615, "click": "transition", "zone": 169, },
+                
+                { "marker": "map_d",                         "x": 998, "y": 982, "click": "transition", "zone": 192, "map": 3, },
+                { "marker": "map_e",                         "x": 1065, "y": 982, "click": "transition", "zone": 192, "map": 3, },
+                { "marker": "teleporter_f",                  "x": 1060, "y": 804, "click": "transition", "zone": 192, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\49.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

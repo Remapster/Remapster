@@ -1,0 +1,108 @@
+{ // Cirdas Caverns
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 840, "y": 255, },  
+        "right": { "x": 1207, "y": 255, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "270_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "mining",                                 "x": 971, "y": 466, },
+                { "marker": "mining",                                 "x": 1034, "y": 435, },
+                { "marker": "mining",                                 "x": 1256, "y": 435, },
+                { "marker": "mining",                                 "x": 1254, "y": 544, },
+                { "marker": "mining",                                 "x": 918, "y": 549, },
+                { "marker": "mining",                                 "x": 777, "y": 706, },
+                { "marker": "mining",                                 "x": 1057, "y": 759, },
+                { "marker": "mining",                                 "x": 1040, "y": 775, },
+                { "marker": "mining",                                 "x": 1499, "y": 756, },
+                { "marker": "mining",                                 "x": 1519, "y": 773, },
+                { "marker": "mining",                                 "x": 1589, "y": 706, },
+                { "marker": "mining",                                 "x": 678, "y": 825, },
+                { "marker": "mining",                                 "x": 658, "y": 846, },
+                { "marker": "mining",                                 "x": 730, "y": 884, },
+                { "marker": "mining",                                 "x": 523, "y": 1035, },
+                { "marker": "mining",                                 "x": 608, "y": 1077, },
+                { "marker": "mining",                                 "x": 970, "y": 1232, },
+                { "marker": "mining",                                 "x": 1250, "y": 836, },
+                { "marker": "mining",                                 "x": 1654, "y": 981, },
+                { "marker": "mining",                                 "x": 1377, "y": 1083, },
+                { "marker": "mining",                                 "x": 1285, "y": 1104, },
+                { "marker": "mining",                                 "x": 1311, "y": 1297, },
+                { "marker": "mining",                                 "x": 1758, "y": 1335, },
+                { "marker": "mining",                                 "x": 1426, "y": 1597, },
+                { "marker": "mining",                                 "x": 1454, "y": 1621, },
+                { "marker": "mining",                                 "x": 1204, "y": 1473, },
+
+                { "marker": "lost_article",                           "x": 970, "y": 1385, },
+
+                { "marker": "rieve_lair",                             "x": 899, "y": 866, },
+                { "marker": "rieve_lair",                             "x": 1220, "y": 671, },
+                { "marker": "rieve_lair",                             "x": 988, "y": 1432, },
+                { "marker": "rieve_lair",                             "x": 1215, "y": 1284, },
+
+                { "marker": "rieve_colonization",                     "x": 672, "y": 1198, },
+                { "marker": "rieve_colonization",                     "x": 1058, "y": 1305, },
+                { "marker": "rieve_colonization",                     "x": 1243, "y": 1195, },
+                { "marker": "rieve_colonization",                     "x": 1599, "y": 1028, },
+                { "marker": "rieve_colonization",                     "x": 801, "y": 998, },
+                { "marker": "rieve_colonization",                     "x": 1167, "y": 774, },
+
+                { "marker": "climbing",                               "x": 582, "y": 513, },
+                { "marker": "climbing",                               "x": 537, "y": 1692, },
+                { "marker": "climbing",                               "x": 1091, "y": 1216, },
+                { "marker": "climbing",                               "x": 1082, "y": 1181, },
+                { "marker": "climbing",                               "x": 995, "y": 988, },
+
+                { "marker": "watercraft",                             "x": 1182, "y": 901, },
+
+                // Yorcia Weald
+                { "marker": "zone_1",                                 "x": 1254, "y": 922, "click": "transition", "zone": 263, "map": 1, }, 
+
+                // Sih Gates
+                { "marker": "zone",                                   "x": 1581, "y": 1731, "click": "transition", "zone": 268, "map": 1, }, 
+
+                // Moh Gates
+                { "marker": "zone",                                   "x": 1765, "y": 557, "click": "transition", "zone": 269, "map": 1, }, 
+
+                // Dho Gates
+                { "marker": "zone",                                   "x": 606, "y": 1766, "click": "transition", "zone": 272, "map": 1, }, 
+
+                // Woh Gates
+                { "marker": "zone",                                   "x": 565, "y": 395, "click": "transition", "zone": 273, "map": 1, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\293\\6.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "270_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "questionmarks",                          "x": 816, "y": 1199, },
+
+                // Ra"Kaznar Inner Courts
+                { "marker": "zone_to",                                "x": 989, "y": 764, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport from", }, 
+
+                // Yorcia Weald
+                { "marker": "zone_from_2",                            "x": 721, "y": 1423, "click": "transition", "zone": 263, "map": 1, "transition": "Teleport to", }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\293\\7.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

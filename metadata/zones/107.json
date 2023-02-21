@@ -1,0 +1,42 @@
+{ // South Gustaberg
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "107.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [ 
+                { "marker": "unity_junction",            "x": 607, "y": 896, },
+                { "marker": "unity_junction",            "x": 859, "y": 1088, },
+                { "marker": "unity_junction",            "x": 902, "y": 897, },
+                { "marker": "voidwatch_rift",            "x": 1346, "y": 928, },
+                { "marker": "voidwatch_rift",            "x": 1508, "y": 1152, },
+                { "marker": "voidwatch_rift",            "x": 1226, "y": 1247, },
+
+                { "marker": "unity_arrival",             "x": 664, "y": 856, },
+
+                { "marker": "maw_abyssea_left",          "x": 1297, "y": 1280, "click": "transition", "zone": 218, },
+
+                // Bastok Mines
+                { "marker": "zone",                      "x": 1483, "y": 949, "click": "transition", "zone": 234, }, 
+
+                // Bastok Markets
+                { "marker": "zone",                      "x": 1230, "y": 836, "click": "transition", "zone": 235, }, 
+
+                // Dangruf Wadi
+                { "marker": "zone",                      "x": 459, "y": 1203, "click": "transition", "zone": 191, }, 
+
+                // North Gustaberg
+                { "marker": "zone_1",                    "x": 1018, "y": 623, "click": "transition", "zone": 106, }, 
+                { "marker": "zone_2",                    "x": 665, "y": 775, "click": "transition", "zone": 106, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\17\\31.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

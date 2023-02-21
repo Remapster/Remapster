@@ -1,0 +1,53 @@
+{ // "La Theine Plateau"
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "102.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "chocobonpc",                "x": 1392, "y": 975, },
+
+                { "marker": "unity_junction",            "x": 1120, "y": 1120, },
+                { "marker": "unity_junction",            "x": 810, "y": 1121, },
+                { "marker": "unity_junction",            "x": 925, "y": 1028, },
+                { "marker": "voidwatch_rift",            "x": 1536, "y": 991, },
+                { "marker": "voidwatch_rift",            "x": 1184, "y": 1472, },
+                { "marker": "voidwatch_rift",            "x": 672, "y": 640, },
+
+                { "marker": "unity_arrival",             "x": 1026, "y": 992, },
+                { "marker": "geomagnetic_fount",         "x": 1016, "y": 1280, },
+
+                // Hall of Transferrence
+                { "marker": "promyvion",                 "x": 1296, "y": 1040, "click": "transition", "zone": 14, "map": 1, },
+                { "marker": "undulating_confluence",               "x": 1360, "y": 1104, },
+                { "marker": "maw_abyssea_left",          "x": 586, "y": 478, "click": "transition", "zone": 132, },
+                
+                { "marker": "telepoint",                 "x": 1356, "y": 976, },
+                { "marker": "survival_guide",            "x": 1644, "y": 1006, },
+
+                
+                // Jugner Forest
+                { "marker": "zone",                      "x": 1717, "y": 1016, "click": "transition", "zone": 104, }, 
+                
+                // Valkurm Dunes
+                { "marker": "zone",                      "x": 1159, "y": 1638, "click": "transition", "zone": 103, }, 
+                
+                // West Ronfaure
+                { "marker": "zone",                      "x": 591, "y": 406, "click": "transition", "zone": 100, }, 
+                
+                // Ordelle"s Caves
+                { "marker": "zone_1",                    "x": 976, "y": 859, "click": "transition", "zone": 193, "map": 1, }, 
+                { "marker": "zone_2",                    "x": 815, "y": 889, "click": "transition", "zone": 193, "map": 2, }, 
+                { "marker": "zone_3",                    "x": 1080, "y": 1265, "click": "transition", "zone": 193, "map": 3, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\26.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

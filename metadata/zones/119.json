@@ -1,0 +1,43 @@
+{ // Meriphataud Mountains
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "119.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "unity_junction",               "x": 1165, "y": 1129, },
+                { "marker": "unity_junction",               "x": 841, "y": 1111, },
+                { "marker": "unity_junction",               "x": 1436, "y": 1409, },
+                { "marker": "voidwatch_rift",               "x": 670, "y": 543, },
+                { "marker": "voidwatch_rift",               "x": 479, "y": 608, },
+                { "marker": "voidwatch_rift",               "x": 1057, "y": 1440, },
+                
+                { "marker": "unity_arrival",                "x": 771, "y": 1473, },
+                { "marker": "geomagnetic_fount",            "x": 928, "y": 984, },
+
+                { "marker": "outpost",                      "x": 659, "y": 686, },
+                { "marker": "maw_present_left",                  "x": 1377, "y": 801, "click": "transition", "zone": 97, },
+
+                // Sauromuge Champaign
+                { "marker": "zone",                         "x": 513, "y": 447, "click": "transition", "zone": 120, }, 
+
+                // The Sanctuary of Zi"Tah
+                { "marker": "zone",                         "x": 1600, "y": 454, "click": "transition", "zone": 121, }, 
+
+                // Castle Oztroja
+                { "marker": "zone",                         "x": 1500, "y": 1068, "click": "transition", "zone": 151, }, 
+
+                // Tahrongi Canyon
+                { "marker": "zone",                         "x": 794, "y": 1557, "click": "transition", "zone": 117, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\43.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

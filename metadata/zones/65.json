@@ -1,0 +1,85 @@
+{ // Mamook
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 816, "y": 335, },  
+        "right": { "x": 1248, "y": 335, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "65_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "logging", "x": 657, "y": 1082, }, // "world": { "x": -211.39, "y": -196.026, "z": 13.457, }, 
+                { "marker": "logging", "x": 1060, "y": 1032, }, // "world": { "x": 40.262, "y": -165.215, "z": 13.757, }, 
+                { "marker": "logging", "x": 1243, "y": 1293, }, // "world": { "x": 154.679, "y": -328.038, "z": 13.627, }, 
+                { "marker": "logging", "x": 1339, "y": 1225, }, // "world": { "x": 214.878, "y": -285.525, "z": 13.883, }, 
+                { "marker": "logging", "x": 1384, "y": 1146, }, // "world": { "x": 243.243, "y": -236.196, "z": 13.635, }, 
+
+                { "marker": "voidwatch_rift",       "x": 1504, "y": 1066, },
+                { "marker": "voidwatch_rift",       "x": 1303, "y": 1073, },
+                { "marker": "voidwatch_rift",       "x": 1107, "y": 903, },
+
+                { "marker": "survival_guide",       "x": 1341, "y": 934, },
+
+                // Wajaom Woodlands
+                { "marker": "zone_1",               "x": 1349, "y": 842, "click": "transition", "zone": 51, "map": 1, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                { "marker": "zone_2",               "x": 1545, "y": 1314, "click": "transition", "zone": 51, "map": 1, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                { "marker": "zone_3",               "x": 1681, "y": 1123, "click": "transition", "zone": 51, "map": 1, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+
+                // Bhaflau Thickets
+                { "marker": "zone_to_1",            "x": 245, "y": 446, "click": "transition", "zone": 52, "map": 2, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                { "marker": "zone_2",               "x": 752, "y": 1247, "click": "transition", "zone": 52, "map": 2, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+
+                { "marker": "map_from_a",           "x": 1224, "y": 1460, "click": "transition", "zone": 65, "map": 3, },
+                { "marker": "map_b",                "x": 1286, "y": 1546, "click": "transition", "zone": 65, "map": 3, },
+                { "marker": "map_to_c",             "x": 608, "y": 1200, "click": "transition", "zone": 65, "map": 3, },
+                { "marker": "map_d",                "x": 902, "y": 745, "click": "transition", "zone": 65, "map": 2, "transition": "Mahogany Door", },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\61.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\3\\121.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "65_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_d",                "x": 1127, "y": 678, "click": "transition", "zone": 65, "map": 1, "transition": "Mahogany Door", },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\62.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 3,
+            "bg": "65_3.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_to_a",             "x": 1363, "y": 1109, "click": "transition", "zone": 65, "map": 1, },
+                { "marker": "map_b",                "x": 1410, "y": 1119, "click": "transition", "zone": 65, "map": 1, },
+                { "marker": "map_from_c",           "x": 683, "y": 773, "click": "transition", "zone": 65, "map": 1, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\284\\126.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

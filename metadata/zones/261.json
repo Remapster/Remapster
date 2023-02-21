@@ -1,0 +1,107 @@
+{ // Ceizak Battlegrounds
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "261.png",
+            "width": 2048,
+            "height": 2048,
+            "overlays": [
+                { "overlay": "261_delve",                "layer": "delve" },
+            ],
+            "markers": [
+                { "marker": "geomantic_reservoir",                     "x": 700, "y": 1024, },
+
+
+                { "marker": "logging",                     "x": 712, "y": 982, },
+                { "marker": "logging",                     "x": 705, "y": 1003, },
+                { "marker": "logging",                     "x": 691, "y": 1097, },
+                { "marker": "logging",                     "x": 669, "y": 1096, },
+                { "marker": "logging",                     "x": 741, "y": 1246, },
+                { "marker": "logging",                     "x": 935, "y": 1312, },
+                { "marker": "logging",                     "x": 975, "y": 1306, },
+                { "marker": "logging",                     "x": 967, "y": 1330, },
+                { "marker": "logging",                     "x": 1060, "y": 1257, },
+                { "marker": "logging",                     "x": 1065, "y": 1285, },
+                { "marker": "logging",                     "x": 1088, "y": 1243, },
+                { "marker": "logging",                     "x": 1093, "y": 1287, },
+                { "marker": "logging",                     "x": 1116, "y": 1349, },
+                { "marker": "logging",                     "x": 1131, "y": 1359, },
+                { "marker": "logging",                     "x": 1111, "y": 1372, },
+                { "marker": "logging",                     "x": 1180, "y": 1231, },
+                { "marker": "logging",                     "x": 1226, "y": 971, },
+                { "marker": "logging",                     "x": 1067, "y": 874, },
+                { "marker": "logging",                     "x": 1088, "y": 840, },
+                { "marker": "logging",                     "x": 1091, "y": 774, },
+
+                { "marker": "harvesting",                  "x": 710, "y": 809, },
+                { "marker": "harvesting",                  "x": 654, "y": 944, },
+                { "marker": "harvesting",                  "x": 606, "y": 1157, },
+                { "marker": "harvesting",                  "x": 693, "y": 1201, },
+                { "marker": "harvesting",                  "x": 804, "y": 884, },
+                { "marker": "harvesting",                  "x": 911, "y": 864, },
+                { "marker": "harvesting",                  "x": 964, "y": 947, },
+                { "marker": "harvesting",                  "x": 942, "y": 1039, },
+                { "marker": "harvesting",                  "x": 822, "y": 1086, },
+                { "marker": "harvesting",                  "x": 818, "y": 1173, },
+                { "marker": "harvesting",                  "x": 676, "y": 1334, },
+                { "marker": "harvesting",                  "x": 838, "y": 1328, },
+                { "marker": "harvesting",                  "x": 837, "y": 1421, },
+                { "marker": "harvesting",                  "x": 1088, "y": 1441, },
+                { "marker": "harvesting",                  "x": 1081, "y": 1267, },
+                { "marker": "harvesting",                  "x": 1055, "y": 856, },
+                { "marker": "harvesting",                  "x": 1082, "y": 853, },
+                { "marker": "harvesting",                  "x": 1010, "y": 800, },
+                { "marker": "harvesting",                  "x": 1125, "y": 1164, },
+                { "marker": "harvesting",                  "x": 1173, "y": 1343, },
+                { "marker": "harvesting",                  "x": 704, "y": 988, },
+
+                { "marker": "lost_article",                "x": 742, "y": 835, },
+                { "marker": "lost_article",                "x": 840, "y": 1029, },
+                { "marker": "lost_article",                "x": 696, "y": 1335, },
+                { "marker": "lost_article",                "x": 957, "y": 1313, },
+                { "marker": "lost_article",                "x": 957, "y": 975, },
+                { "marker": "lost_article",                "x": 1082, "y": 740, },
+                { "marker": "lost_article",                "x": 1166, "y": 1328, },
+
+                { "marker": "rieve_colonization",          "x": 834, "y": 887, },
+                { "marker": "rieve_colonization",          "x": 851, "y": 1169, },
+                { "marker": "rieve_colonization",          "x": 957, "y": 996, },
+                { "marker": "rieve_colonization",          "x": 1153, "y": 1077, },
+
+                { "marker": "rieve_lair",                  "x": 715, "y": 904, },
+                { "marker": "rieve_lair",                  "x": 775, "y": 1089, },
+                { "marker": "rieve_lair",                  "x": 1001, "y": 837, },
+                { "marker": "rieve_lair",                  "x": 1224, "y": 833, },
+                { "marker": "rieve_lair",                  "x": 1068, "y": 1351, },
+
+                { "marker": "waypoint_fs",                 "x": 1350, "y": 885, "tooltip": "Waypoint - Frontier Station", },
+                { "marker": "waypoint_1",                  "x": 1061, "y": 1127, },
+                { "marker": "waypoint_2",                  "x": 1030, "y": 900, },
+                { "marker": "waypoint_3",                  "x": 715, "y": 1228, },
+
+                { "marker": "homepoint_1",                 "x": 1001, "y": 782, },
+
+                // Western Adoulin
+                { "marker": "zone",                        "x": 1547, "y": 884, "click": "transition", "zone": 256, },  
+
+                // Yahse Hunting Grounds
+                { "marker": "zone_1",                      "x": 825, "y": 667,  "click": "transition", "zone": 260, },  
+                { "marker": "zone_2",                      "x": 1050, "y": 667, "click": "transition", "zone": 260, },  
+                { "marker": "zone_3",                      "x": 1340, "y": 667, "click": "transition", "zone": 260, },  
+
+                // Sih Gates
+                { "marker": "zone_1",                      "x": 591, "y": 1295, "click": "transition", "zone": 268, "map": 1, },  
+                { "marker": "zone_to_2",                   "x": 874, "y": 1638, "click": "transition", "zone": 268, "map": 2, "transition": "Teleport from", },  
+                { "marker": "zone_3",                      "x": 979, "y": 1454, "click": "transition", "zone": 268, "map": 1, },  
+
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\292\\127.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

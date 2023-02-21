@@ -1,0 +1,98 @@
+{ // Castle Zvahl Keep
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 335, },  
+        "right": { "x": 1217, "y": 335, },  
+    },
+    "maps": [
+        {
+            "bg": "162_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "chest",                         "x": 948, "y": 884, },
+                { "marker": "chest",                         "x": 948, "y": 1270, },
+                { "marker": "chest",                         "x": 1008, "y": 904, },
+
+                { "marker": "geomagnetic_fount",             "x": 980, "y": 1052, },
+
+                { "marker": "zone",                          "x": 1286, "y": 995, "click": "transition", "zone": 161, "map": 2 },
+                { "marker": "map_a",                         "x": 1013, "y": 812, "click": "transition", "zone": 162, "map": 2 },
+                { "marker": "map_b",                         "x": 1012, "y": 1308, "click": "transition", "zone": 162, "map": 2 },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\107.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "162_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "chest",                         "x": 1008, "y": 904, },
+                { "marker": "chest",                         "x": 950, "y": 849, },
+                { "marker": "chest",                         "x": 920, "y": 1276, },
+                { "marker": "chest",                         "x": 918, "y": 1238, },
+                { "marker": "chest",                         "x": 1015, "y": 1113, },
+                
+                { "marker": "map_a",                         "x": 1013, "y": 812, "click": "transition", "zone": 162, "map": 1 },
+                { "marker": "map_b",                         "x": 1012, "y": 1308, "click": "transition", "zone": 162, "map": 1 },
+                { "marker": "map_c",                         "x": 687, "y": 1062, "click": "transition", "zone": 162, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\108.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "162_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "chest",                         "x": 932, "y": 1057, },
+                { "marker": "chest",                         "x": 998, "y": 995, },
+                
+                { "marker": "map_c",                         "x": 1114, "y": 1062, "click": "transition", "zone": 162, "map": 2, },
+                { "marker": "map_d",                         "x": 829, "y": 933, "click": "transition", "zone": 162, "map": 4, },
+                { "marker": "teleporter",                    "x": 1001, "y": 1059, "click": "transition", "zone": 162, "map": 2, },
+                { "marker": "teleporter",                    "x": 1039, "y": 1015, },
+                { "marker": "teleporter",                    "x": 1039, "y": 1101, },
+                { "marker": "teleporter_e",                  "x": 948, "y": 1101, "click": "transition", "zone": 162, "map": 4, },
+                { "marker": "teleporter",                    "x": 948, "y": 1015, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\109.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "162_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                { "marker": "homepoint_1",                   "x": 905, "y": 918, },
+                { "marker": "teleporter_e",                  "x": 1121, "y": 938, "click": "transition", "zone": 162, "map": 3, },
+                { "marker": "zone",                          "x": 843, "y": 936, "click": "transition", "zone": 165, "map": 1, },
+                { "marker": "map_d",                         "x": 1194, "y": 932, "click": "transition", "zone": 162, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\110.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

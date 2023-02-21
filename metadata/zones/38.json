@@ -1,0 +1,218 @@
+{
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 644, "y": 200, },  
+        "right": { "x": 1400, "y": 200, },  
+    },
+    "maps": [
+        {
+            "bg": "38_1.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.25,
+                    "z1": -10000,
+                    "y1": -700,
+                    "x1": 550,
+                    "y_offset": 3,
+                    "x_offset": 3,
+                    "z2": 10000,
+                    "y2": -560,
+                    "x2": 700
+                },
+            ],
+            "markers": [
+                { "marker": "swirling_vortex",               "x": 1225, "y": 1224, },
+                // Al'Taieu
+                { "marker": "promyvion_exit",                "x": 1304, "y": 1304, "click": "transition", "zone": 33, },
+            ],
+        },
+        {
+            "bg": "38_2.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.25,
+                    "z1": -10000,
+                    "y1": -700,
+                    "x1": -700,
+                    "y_offset": 1,
+                    "x_offset": 254,
+                    "z2": 10000,
+                    "y2": -560,
+                    "x2": -550
+                },
+            ],
+            "markers": [
+                { "marker": "swirling_vortex",               "x": 829, "y": 1207, },
+                // Al'Taieu
+                { "marker": "promyvion_exit",                "x": 752, "y": 1288, "click": "transition", "zone": 33, },
+            ],
+        },
+        {
+            "bg": "38_3.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.25,
+                    "z1": -10000,
+                    "y1": -120,
+                    "x1": 150,
+                    "y_offset": 205,
+                    "x_offset": 21,
+                    "z2": 10000,
+                    "y2": 700,
+                    "x2": 700
+                },
+            ],
+            "markers": [
+                { "marker": "memory_receptacle",             "x": 970, "y": 1491, "tooltip": "Travel to next floor", },
+                { "marker": "memory_receptacle",             "x": 731, "y": 929, "tooltip": "Travel to next floor", },
+                { "marker": "memory_receptacle",             "x": 651, "y": 610, "tooltip": "Travel to next floor", },
+                { "marker": "memory_receptacle",             "x": 1214, "y": 371, "tooltip": "Travel to next floor", },
+                { "marker": "chest",                         "x": 1289, "y": 929, "color": {"alpha": 220, }, "click": "transition", "zone": 38, "map": 1, "transition": "Collect reward and return to", },
+            ],
+        },
+        {
+            "bg": "38_4.png",
+            "width": 2048,
+            "height": 2048,
+            "map_buttons": {
+                "left": { "x": 644, "y": 150, },  
+                "right": { "x": 1400, "y": 150, },  
+            },
+            "bounds": [
+                {
+                "scale": 0.25,
+                "z1": -10000,
+                "y1": -120,
+                "x1": -700,
+                "y_offset": 198,
+                "x_offset": 242,
+                "z2": 10000,
+                "y2": 700,
+                "x2": -150
+                },
+            ],
+            "markers": [
+                { "marker": "memory_receptacle",             "x": 1136, "y": 1427, "tooltip": "Travel to next floor", },
+                { "marker": "memory_receptacle",             "x": 1373, "y": 864, "tooltip": "Travel to next floor", },
+                { "marker": "memory_receptacle",             "x": 1457, "y": 542, "tooltip": "Travel to next floor", },
+                { "marker": "memory_receptacle",             "x": 897, "y": 302, "tooltip": "Travel to next floor", },
+                { "marker": "chest",                         "x": 816, "y": 864, "color": {"alpha": 220, }, "click": "transition", "zone": 38, "map": 2, "transition": "Collect reward and return to", },
+            ],
+        },
+        {
+            "bg": "38_5.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.25,
+                    "z1": -10000,
+                    "y1": -560,
+                    "x1": 50,
+                    "y_offset": 21,
+                    "x_offset": 35,
+                    "z2": 10000,
+                    "y2": -230,
+                    "x2": 700
+                },
+                {
+                    "scale": 0.25,
+                    "z1": -10000,
+                    "y1": -700,
+                    "x1": 50,
+                    "y_offset": 21,
+                    "x_offset": 35,
+                    "z2": 10000,
+                    "y2": -560,
+                    "x2": 550
+                },
+            ],
+            "markers": [
+                { "marker": "memory_receptacle",             "x": 1087, "y": 1220, "tooltip": "Travel to next floor", },
+                { "marker": "memory_receptacle",             "x": 516, "y": 1053, "tooltip": "Travel to next floor", },
+                { "marker": "memory_receptacle",             "x": 839, "y": 734, "tooltip": "Travel to next floor", },
+                { "marker": "chest",                         "x": 1334, "y": 821, "color": {"alpha": 220, }, "click": "transition", "zone": 38, "map": 1, "transition": "Collect reward and return to", },
+            ],
+        },
+        {
+            "bg": "38_6.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.25,
+                    "z1": -10000,
+                    "y1": -560,
+                    "x1": -700,
+                    "y_offset": 22,
+                    "x_offset": 220,
+                    "z2": 10000,
+                    "y2": -230,
+                    "x2": -50
+                },
+                {
+                    "scale": 0.25,
+                    "z1": -10000,
+                    "y1": -700,
+                    "x1": -550,
+                    "y_offset": 22,
+                    "x_offset": 220,
+                    "z2": 10000,
+                    "y2": -560,
+                    "x2": -50
+                },
+            ],
+            "markers": [
+                { "marker": "memory_receptacle",             "x": 961, "y": 1214, "tooltip": "Travel to next floor", },
+                { "marker": "memory_receptacle",             "x": 1519, "y": 1056, "tooltip": "Travel to next floor", },
+                { "marker": "memory_receptacle",             "x": 1200, "y": 735, "tooltip": "Travel to next floor", },
+                { "marker": "chest",                         "x": 720, "y": 816, "color": {"alpha": 220, }, "click": "transition", "zone": 38, "map": 2, "transition": "Collect reward and return to", },
+            ],
+        },
+        {
+            "bg": "38_7.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.25,
+                    "z1": -10000,
+                    "y1": 0,
+                    "x1": -150,
+                    "y_offset": 167,
+                    "x_offset": 134,
+                    "z2": 10000,
+                    "y2": 700,
+                    "x2": 150
+                },
+            ],
+            "markers": [ ],
+        },
+        {
+            "bg": "38_8.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.25,
+                    "z1": -10000,
+                    "y1": -230,
+                    "x1": -150,
+                    "y_offset": 92,
+                    "x_offset": 133,
+                    "z2": 10000,
+                    "y2": 0,
+                    "x2": 150
+                },
+            ],
+            "markers": [ ],
+        },
+    ],
+}

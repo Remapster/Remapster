@@ -1,0 +1,35 @@
+{ // Xarcabard [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "maps": [
+        {
+            "bg": "137.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 0,
+            "markers": [ 
+                { "marker": "campaign_fort",                 "x": 1007, "y": 1126, },
+
+                { "marker": "verdical_conflux",              "x": 1060, "y": 1160, "click": "transition", "zone": 182, "w512_x": 1067, "w1024_x": 1067, },
+
+                { "marker": "homepoint",                     "x": 1037, "y": 1163, "w512_x": 1027, "w1024_x": 1027, },
+                
+                // Castle Zvahl Baileys (S)
+                { "marker": "zone",                                   "x": 476, "y": 958, "click": "transition", "zone": 138, }, 
+                // Beaucedine Glacier (S)
+                { "marker": "zone",                                   "x": 1396, "y": 1174, "click": "transition", "zone": 136, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\285\\64.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\63.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

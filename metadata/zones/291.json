@@ -1,0 +1,135 @@
+{ // Reisenjima
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 750, "y": 335, },  
+        "right": { "x": 1300, "y": 335, },  
+    },
+    "maps": [
+        {
+            "bg": "291_1.png",
+            "id": 1,
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+              { "marker": "geas_fete_pop",               "x": 676, "y": 1346, },
+              { "marker": "geas_fete_pop",               "x": 715, "y": 1063, },
+              { "marker": "geas_fete_pop",               "x": 881, "y": 906, },
+              { "marker": "geas_fete_pop",               "x": 801, "y": 804, },
+              { "marker": "geas_fete_pop",               "x": 859, "y": 681, },
+              { "marker": "geas_fete_pop",               "x": 961, "y": 742, },
+              { "marker": "geas_fete_pop",               "x": 1055, "y": 644, },
+              { "marker": "geas_fete_pop",               "x": 1086, "y": 664, },
+              { "marker": "geas_fete_pop",               "x": 1233, "y": 683, },
+              { "marker": "geas_fete_pop",               "x": 1313, "y": 877, },
+
+              { "marker": "undulating_confluence",       "x": 786, "y": 1550, "tooltip": "Dimensional Portal", },
+              { "marker": "eschan_portal_1",             "x": 802, "y": 1525, "tooltip": "Ethereal Ingress 1", },
+              { "marker": "eschan_portal_2",             "x": 870, "y": 1087, "tooltip": "Ethereal Ingress 2", },
+              { "marker": "eschan_portal_3",             "x": 755, "y": 828, "tooltip": "Ethereal Ingress 3", },
+              { "marker": "eschan_portal_4",             "x": 732, "y": 670, "tooltip": "Ethereal Ingress 4", },
+              { "marker": "eschan_portal_5",             "x": 1276, "y": 665, "tooltip": "Ethereal Ingress 5", },
+              { "marker": "eschan_portal_6",             "x": 1373, "y": 1063, "tooltip": "Ethereal Ingress 6", },
+
+              { "marker": "zone",                        "x": 1403, "y": 1111, "click": "transition", "zone": 293, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\342\\69.DAT",
+                    "type": 1
+                }
+            ]
+        },
+        {
+            "bg": "291_2.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+              {
+                "scale": 0.4,
+                "x_offset": -119.758,
+                "y_offset": -255.672,
+                "x1": 550,
+                "y1": -1000,
+                "z1": -10000,
+                "x2": 700,
+                "y2": -900,
+                "z2": 10000,
+              },
+            ],
+            "markers": [
+
+                { "marker": "eschan_portal_7",           "x": 1092, "y": 872, "tooltip": "Ethereal Ingress 7", },
+            ],
+        },
+        {
+            "bg": "291_3.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+              {
+                "scale": 0.4,
+                "x_offset": 277.822,
+                "y_offset": 206.132,
+                "x1": -400,
+                "y1": 200,
+                "z1": -10000,
+                "x2": -355,
+                "y2": 240,
+                "z2": 10000,
+              },
+            ],
+            "markers": [
+
+                { "marker": "eschan_portal_8",         "x": 1044, "y": 972, "tooltip": "Ethereal Ingress 8", },
+            ],
+        },
+        {
+            "bg": "291_4.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+              {
+                "scale": 0.4,
+                "x_offset": 374.932,
+                "y_offset": -295.825,
+                "x1": -650,
+                "y1": -1100,
+                "z1": -10000,
+                "x2": -550,
+                "y2": -1000,
+                "z2": 10000,
+              },
+            ],
+            "markers": [
+                { "marker": "geas_fete_pop",               "x": 1116, "y": 924, },
+                { "marker": "geas_fete_pop",               "x": 1036, "y": 928, },
+                { "marker": "geas_fete_pop",               "x": 1040, "y": 992, },
+
+                { "marker": "eschan_portal_9",         "x": 1144, "y": 1040, "tooltip": "Ethereal Ingress 9", },
+            ],
+        },
+        {
+            "bg": "291_5.png",
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+              {
+                "scale": 0.4,
+                "x_offset": 274.655,
+                "y_offset": -212.321,
+                "x1": -400,
+                "y1": -850,
+                "z1": -10000,
+                "x2": -340,
+                "y2": -780,
+                "z2": 10000,
+              },
+            ],
+            "markers": [
+
+                { "marker": "eschan_portal_10",         "x": 952, "y": 972, "tooltip": "Ethereal Ingress 10", },
+            ],
+        },
+   ],
+}

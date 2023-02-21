@@ -1,0 +1,74 @@
+{ // Windurst Waters
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 1297, "y": 245, },  
+        "right": { "x": 1650, "y": 245, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "238_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "residential",               "x": 1479, "y": 1530, },
+
+                { "marker": "culinarian",                "x": 503, "y": 1103, },
+
+                { "marker": "itemshop",                  "x": 1015, "y": 1025, },
+                { "marker": "inn",                       "x": 765, "y": 1358, },
+                { "marker": "restaurant",                "x": 828, "y": 1231, },
+
+                { "marker": "synergyfurnace",            "x": 1559, "y": 1366, },
+
+                { "marker": "homepoint_1",               "x": 858, "y": 891, },
+                { "marker": "homepoint_2",               "x": 1402, "y": 1357, },
+                { "marker": "homepoint_4",               "x": 666, "y": 1139, },
+
+                // West Sarutabaruta
+                { "marker": "zone",                      "x": 830, "y": 481, "click": "transition", "zone": 115, }, 
+
+                // Windurst Walls
+                { "marker": "zone",                      "x": 1611, "y": 1153, "click": "transition", "zone": 239, },
+
+                { "marker": "map_a",                     "x": 852, "y": 1610, "click": "transition", "zone": 238, "map": 2, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\69.DAT",
+                    "type": 2
+                },
+                {
+                    "dat": "ROM\\18\\84.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "238_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "hatter",                    "x": 1020, "y": 859, },
+                { "marker": "magicshop",                 "x": 931, "y": 859, },
+
+                { "marker": "synergyfurnace",            "x": 904, "y": 993, },
+                
+                { "marker": "homepoint_3",               "x": 1231, "y": 1040, },
+
+                // Port Windurst
+                { "marker": "zone",                      "x": 904, "y": 1320, "click": "transition", "zone": 240, }, 
+
+                { "marker": "map_a",                     "x": 1079, "y": 654, "click": "transition", "zone": 238, "map": 1, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\18\\85.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

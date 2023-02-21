@@ -1,0 +1,49 @@
+{ // Valkurm Dunes
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "103.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "unity_junction",            "x": 576, "y": 1057, },
+                { "marker": "unity_junction",            "x": 542, "y": 768, },
+                { "marker": "unity_junction",            "x": 1439, "y": 1091, },
+                { "marker": "voidwatch_rift",            "x": 804, "y": 1060, },
+                { "marker": "voidwatch_rift",            "x": 1441, "y": 868, },
+                { "marker": "voidwatch_rift",            "x": 1384, "y": 1024, },
+                
+                { "marker": "unity_arrival",             "x": 916, "y": 1084, },
+
+                { "marker": "maw_abyssea_left",          "x": 1159, "y": 1120, "click": "transition", "zone": 216, },
+
+                // Dynamis - Valkurm
+                { "marker": "dynamis_hieroglyphics",     "x": 944, "y": 908, "w512_x": 920, "w1024_x": 920, "w1024_y": 903, "click": "transition", "zone": 39, }, 
+                
+                { "marker": "outpost",                   "x": 975, "y": 942, },
+
+                // La Theine
+                { "marker": "zone",                      "x": 1481, "y": 638, "click": "transition", "zone": 102, }, 
+                
+                // Konschtat Highlands
+                { "marker": "zone",                      "x": 1613, "y": 1426, "click": "transition", "zone": 108, }, 
+                
+                // Lufaise Meadows
+                { "marker": "swirling_vortex",           "x": 1216, "y": 1159, "click": "transition", "zone": 24, "transition": "Teleport to", }, 
+                
+                // Gustav Tunnel
+                { "marker": "zone",                      "x": 338, "y": 1020, "click": "transition", "zone": 212, "map": 1, }, 
+                
+                // Selbina
+                { "marker": "zone",                      "x": 901, "y": 1192, "click": "transition", "zone": 248, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\27.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

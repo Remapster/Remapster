@@ -1,0 +1,68 @@
+{ // East Ronfaure
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "101.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "logging", "x": 957, "y": 963, }, // "world": { "x": 196.373, "y": 35.752, "z": -40.003, }, 
+                { "marker": "logging", "x": 968, "y": 879, }, // "world": { "x": 209.782, "y": 141.166, "z": -49.787, }, 
+                { "marker": "logging", "x": 1000, "y": 863, }, // "world": { "x": 250.523, "y": 161.705, "z": -49.5, }, 
+                { "marker": "logging", "x": 1028, "y": 968, }, // "world": { "x": 284.853, "y": 29.429, "z": -39.629, }, 
+                { "marker": "logging", "x": 1045, "y": 1085, }, // "world": { "x": 305.741, "y": -116.309, "z": -29.948, }, 
+                { "marker": "logging", "x": 1060, "y": 838, }, // "world": { "x": 325.402, "y": 192.153, "z": -49.033, }, 
+                { "marker": "logging", "x": 1073, "y": 911, }, // "world": { "x": 341.363, "y": 101.801, "z": -47.123, }, 
+                { "marker": "logging", "x": 1081, "y": 1030, }, // "world": { "x": 351.158, "y": -47.33, "z": -30.835, }, 
+                { "marker": "logging", "x": 1084, "y": 958, }, // "world": { "x": 354.529, "y": 42.323, "z": -39.894, }, 
+                { "marker": "logging", "x": 1088, "y": 1145, }, // "world": { "x": 360.099, "y": -191.274, "z": -19.5, }, 
+                { "marker": "logging", "x": 1109, "y": 1137, }, // "world": { "x": 386.498, "y": -181.709, "z": -20.311, }, 
+                { "marker": "logging", "x": 1116, "y": 1278, }, // "world": { "x": 394.596, "y": -357.89, "z": -10.089, }, 
+                { "marker": "logging", "x": 1122, "y": 997, }, // "world": { "x": 402.134, "y": -6.029, "z": -39.517, }, 
+                { "marker": "logging", "x": 1129, "y": 863, }, // "world": { "x": 411.102, "y": 160.998, "z": -49.699, }, 
+                { "marker": "logging", "x": 1140, "y": 972, }, // "world": { "x": 425.535, "y": 25.342, "z": -37.472, }, 
+                { "marker": "logging", "x": 1153, "y": 1007, }, // "world": { "x": 441.81, "y": -18.469, "z": -34.947, }, 
+                { "marker": "logging", "x": 1154, "y": 1137, }, // "world": { "x": 442.906, "y": -181.535, "z": -19.848, }, 
+                { "marker": "logging", "x": 1167, "y": 1332, }, // "world": { "x": 458.255, "y": -425.381, "z": -10.012, }, 
+                { "marker": "logging", "x": 1170, "y": 1225, }, // "world": { "x": 462.036, "y": -290.81, "z": -19.882, }, 
+                { "marker": "logging", "x": 1184, "y": 1309, }, // "world": { "x": 479.695, "y": -396.656, "z": -10.026, }, 
+                { "marker": "logging", "x": 1188, "y": 1260, }, // "world": { "x": 485.11, "y": -335.118, "z": -16.273, }, 
+                { "marker": "logging", "x": 1193, "y": 873, }, // "world": { "x": 490.698, "y": 148.541, "z": -48.511, }, 
+                { "marker": "logging", "x": 1208, "y": 1167, }, // "world": { "x": 510.034, "y": -218.85, "z": -20.435, }, 
+                { "marker": "logging", "x": 1211, "y": 1138, }, // "world": { "x": 514.089, "y": -182.812, "z": -19.911, }, 
+                { "marker": "logging", "x": 1225, "y": 943, }, // "world": { "x": 531.105, "y": 61.704, "z": -40.381, }, 
+
+
+                { "marker": "unity_arrival",         "x": 941, "y": 1184, },
+
+                { "marker": "unity_junction",        "x": 991, "y": 1121, },
+                { "marker": "unity_junction",        "x": 1252, "y": 1294, },
+                { "marker": "unity_junction",        "x": 1218, "y": 1025, },
+
+                { "marker": "voidwatch_rift",        "x": 948, "y": 1244, },
+                { "marker": "voidwatch_rift",        "x": 1149, "y": 741, },
+                { "marker": "voidwatch_rift",        "x": 1031, "y": 698, },
+
+                // Ranguemont Pass
+                { "marker": "zone",                  "x": 1516, "y": 488, "click": "transition", "zone": 166, },
+                // Southern San d"Oria
+                { "marker": "zone",                  "x": 856, "y": 767, "click": "transition", "zone": 230, },
+                // King Ranperre"s Tomb
+                { "marker": "zone",                  "x": 987, "y": 1547, "click": "transition", "zone": 190, },
+                { "marker": "zone_to",               "x": 1367, "y": 1478, "click": "transition", "zone": 190, },
+                // West Ronfaure
+                { "marker": "zone",                  "x": 730, "y": 885, "click": "transition", "zone": 100, },
+                { "marker": "zone",                  "x": 748, "y": 1161, "click": "transition", "zone": 100, },
+
+                { "marker": "maw_present_left",      "x": 1064, "y": 590, "click": "transition", "zone": 81, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\25.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,79 @@
+{ // Ghelsba Outpost
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 450, "y": 338, },  
+        "right": { "x": 895, "y": 338, },  
+    },
+    "maps": [
+        {
+            "bg": "140_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "logging", "x": 1037, "y": 1240, }, // "world": { "x": -27.182, "y": 65.124, "z": -0.38, }, 
+                { "marker": "logging", "x": 1048, "y": 1214, }, // "world": { "x": -20.304, "y": 81.28, "z": -0.275, }, 
+                { "marker": "logging", "x": 1067, "y": 1256, }, // "world": { "x": -8.22, "y": 55.144, "z": -0.202, }, 
+                { "marker": "logging", "x": 1068, "y": 1236, }, // "world": { "x": -7.436, "y": 67.797, "z": -0.568, }, 
+                { "marker": "logging", "x": 1071, "y": 1341, }, // "world": { "x": -5.814, "y": 1.814, "z": -0.012, }, 
+                { "marker": "logging", "x": 1073, "y": 1276, }, // "world": { "x": -4.152, "y": 42.191, "z": -0.016, }, 
+                { "marker": "logging", "x": 1076, "y": 1188, }, // "world": { "x": -2.576, "y": 97.617, "z": 0, }, 
+                { "marker": "logging", "x": 1076, "y": 1378, }, // "world": { "x": -2.496, "y": -21.35, "z": -0.374, }, 
+                { "marker": "logging", "x": 1080, "y": 1322, }, // "world": { "x": 0.22, "y": 13.612, "z": 0, }, 
+                { "marker": "logging", "x": 1085, "y": 1212, }, // "world": { "x": 3.029, "y": 82.753, "z": -0.016, }, 
+                { "marker": "logging", "x": 1098, "y": 1268, }, // "world": { "x": 11.311, "y": 47.594, "z": 0.035, }, 
+                { "marker": "logging", "x": 1110, "y": 1369, }, // "world": { "x": 18.655, "y": -15.905, "z": -0.289, }, 
+                { "marker": "logging", "x": 1118, "y": 1258, }, // "world": { "x": 23.524, "y": 53.766, "z": -0.759, }, 
+
+                { "marker": "map_a",                         "x": 928, "y": 936, "click": "transition", "zone": 140, "map": 2, },
+                { "marker": "map_b",                         "x": 1002, "y": 794, "click": "transition", "zone": 140, "map": 2, },
+                { "marker": "map_c",                         "x": 1116, "y": 863, "click": "transition", "zone": 140, "map": 2, },
+
+                // Fort Ghelsba
+                { "marker": "zone",                          "x": 1060, "y": 1046, "click": "transition", "zone": 141, "map": 1, },
+                // West Ronfaure
+                { "marker": "zone",                          "x": 1248, "y": 1443, "click": "transition", "zone": 100, },
+                // Yughott Grotto
+                { "marker": "zone_1",                        "x": 1152, "y": 1371, "click": "transition", "zone": 142, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\51.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "140_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 15,
+            "bounds": [
+                {
+                    "scale": 0.2,
+                    "x_offset": 136,
+                    "y_offset": 168,
+                    "x1": -95,
+                    "y1": 240,
+                    "z1": -15,
+                    "x2": 16.5,
+                    "y2": 335,
+                    "z2": 0,
+                },
+            ],
+            "markers": [
+
+                { "marker": "map_a",                         "x": 928, "y": 936, "click": "transition", "zone": 140, "map": 1, },
+                { "marker": "map_b",                         "x": 1002, "y": 794, "click": "transition", "zone": 140, "map": 1, },
+                { "marker": "map_c",                         "x": 1116, "y": 863, "click": "transition", "zone": 140, "map": 1, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\17\\52.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

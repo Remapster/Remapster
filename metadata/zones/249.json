@@ -1,0 +1,34 @@
+{ // Mhaura
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "249.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "ferry",                    "x": 1349, "y": 1192, "click": "transition", "zone": 248, },
+                { "marker": "ferry",                    "x": 1429, "y": 1192, "click": "transition", "zone": 50, },
+
+                { "marker": "inn",                      "x": 1280, "y": 980, },
+
+                { "marker": "goldsmith",                "x": 831, "y": 910, },
+                { "marker": "blacksmith",               "x": 620, "y": 1331, },
+
+                { "marker": "ambuscade",                "x": 934, "y": 1111, },
+
+                { "marker": "protowaypoint",            "x": 1158, "y": 996, },
+                { "marker": "homepoint_1",              "x": 983, "y": 1001, },
+
+                // Buburimu Peninsula
+                { "marker": "zone",                     "x": 1029, "y": 736, "click": "transition", "zone": 118, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\18\\81.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

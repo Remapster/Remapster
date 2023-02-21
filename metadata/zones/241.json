@@ -1,0 +1,46 @@
+{ // Windurst Woods
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "241.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+
+                { "marker": "auctionhouse",              "x": 1310, "y": 1609, },
+                { "marker": "residential",               "x": 591, "y": 1030, },
+                { "marker": "chocobostables",            "x": 1478, "y": 1410, },
+
+                { "marker": "weaver",                    "x": 789, "y": 1489, },
+                { "marker": "boneworker",                "x": 1000, "y": 1525, },
+
+                { "marker": "itemshop",                  "x": 1091, "y": 1758, },
+                { "marker": "medicine",                  "x": 1167, "y": 939, },
+
+                { "marker": "gobbiebox",                 "x": 922, "y": 964, },
+
+                { "marker": "homepoint_1",               "x": 1053, "y": 1153, },
+                { "marker": "homepoint_2",               "x": 1367, "y": 1331, },
+                { "marker": "homepoint_3",               "x": 730, "y": 953, },
+                { "marker": "homepoint_4",               "x": 1261, "y": 1597, },
+                { "marker": "homepoint_5",               "x": 885, "y": 1616, },
+
+                // Port Windurst
+                { "marker": "zone",                      "x": 612, "y": 1475, "click": "transition", "zone": 240, }, 
+
+                // Windurst Walls
+                { "marker": "zone",                      "x": 832, "y": 667, "click": "transition", "zone": 239, }, 
+
+                // East Sarutabaruta
+                { "marker": "zone",                      "x": 1542, "y": 1278, "click": "transition", "zone": 116, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\18\\72.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

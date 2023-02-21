@@ -1,0 +1,95 @@
+{ // Sih Gates
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 871, "y": 333, },  
+        "right": { "x": 1175, "y": 333, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "268_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "mining",                                 "x": 921, "y": 706, },
+                { "marker": "mining",                                 "x": 880, "y": 877, },
+                { "marker": "mining",                                 "x": 886, "y": 978, },
+                { "marker": "mining",                                 "x": 919, "y": 1164, },
+                { "marker": "mining",                                 "x": 934, "y": 1276, },
+                { "marker": "mining",                                 "x": 1132, "y": 1293, },
+                { "marker": "mining",                                 "x": 1187, "y": 1348, },
+                { "marker": "mining",                                 "x": 1360, "y": 1236, },
+                { "marker": "mining",                                 "x": 1311, "y": 1085, },
+                { "marker": "mining",                                 "x": 1412, "y": 973, },
+                { "marker": "mining",                                 "x": 1206, "y": 982, },
+                { "marker": "mining",                                 "x": 1003, "y": 930, },
+                { "marker": "mining",                                 "x": 1123, "y": 890, },
+                { "marker": "mining",                                 "x": 1176, "y": 772, },
+
+                { "marker": "harvesting",                             "x": 683, "y": 751, },
+                { "marker": "harvesting",                             "x": 712, "y": 757, },
+                { "marker": "harvesting",                             "x": 978, "y": 712, },
+                { "marker": "harvesting",                             "x": 850, "y": 1113, },
+                { "marker": "harvesting",                             "x": 876, "y": 1109, },
+                { "marker": "harvesting",                             "x": 732, "y": 1226, },
+                { "marker": "harvesting",                             "x": 909, "y": 1249, },
+                { "marker": "harvesting",                             "x": 938, "y": 1188, },
+                { "marker": "harvesting",                             "x": 1173, "y": 1304, },
+                { "marker": "harvesting",                             "x": 1198, "y": 1255, },
+                { "marker": "harvesting",                             "x": 1318, "y": 1156, },
+                { "marker": "harvesting",                             "x": 1459, "y": 1020, },
+                { "marker": "harvesting",                             "x": 1386, "y": 952, },
+                { "marker": "harvesting",                             "x": 1144, "y": 840, },
+
+                { "marker": "lost_article",                           "x": 1090, "y": 893, },
+                { "marker": "lost_article",                           "x": 1185, "y": 1055, },
+                { "marker": "lost_article",                           "x": 1285, "y": 1362, },
+
+                { "marker": "rieve_colonization",                     "x": 1138, "y": 1090, },
+                { "marker": "rieve_colonization",                     "x": 1084, "y": 829, },
+
+                { "marker": "climbing",                               "x": 879, "y": 1142, },
+                { "marker": "climbing",                               "x": 942, "y": 1217, },
+
+                // Ceizak Battlegrounds
+                { "marker": "zone_1",                                 "x": 877, "y": 558,  "click": "transition", "zone": 261, },   
+                { "marker": "zone_3",                                 "x": 1260, "y": 649, "click": "transition", "zone": 261, },  
+
+                // Cirdas Caverns
+                { "marker": "zone",                                   "x": 421, "y": 636, "click": "transition", "zone": 270, "map": 1, }, 
+
+                // Foret de Hennetiel
+                { "marker": "zone_1",                                 "x": 810, "y": 1423, "click": "transition", "zone": 262, }, 
+                { "marker": "zone_2",                                 "x": 983, "y": 1391, "click": "transition", "zone": 262, }, 
+            ],
+            "dats":  [
+                {
+                    "dat": "ROM\\293\\2.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "268_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "questionmarks",                          "x": 837, "y": 1201, },
+
+                // Ra"Kaznar Inner Courts
+                { "marker": "zone_to",                                "x": 1040, "y": 907, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport from", }, 
+
+                // Ceizak Battlegrounds
+                { "marker": "zone_from_2",                            "x": 973, "y": 965, "click": "transition", "zone": 261, "map": 1, "transition": "Teleport to", }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\293\\3.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

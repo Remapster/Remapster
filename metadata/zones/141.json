@@ -1,0 +1,35 @@
+{ // Fort Ghelsba
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "id": 1,
+            "bg": "141.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "chest", "x": 1060, "y": 989, }, // "world": { "x": 62.583, "y": 21.578, "z": -61.584, }, 
+                { "marker": "chest", "x": 1244, "y": 947, }, // "world": { "x": 177.589, "y": 47.83, "z": -84.118, }, 
+                { "marker": "chest", "x": 1143, "y": 857, }, // "world": { "x": 114.363, "y": 104.614, "z": -45.114, }, 
+                { "marker": "chest", "x": 1225, "y": 802, }, // "world": { "x": 165.383, "y": 139.055, "z": -32, }, 
+                { "marker": "chest", "x": 1190, "y": 1188, }, // "world": { "x": 143.69, "y": -102.603, "z": -45.584, }, 
+
+
+                { "marker": "survival_guide",                "x": 731, "y": 1013, },
+
+                // Ghelsba Outpost
+                { "marker": "zone",                          "x": 635, "y": 1015, "click": "transition", "zone": 140, "map": 1, },
+                // Yughott Grotto
+                { "marker": "zone_2",                        "x": 1021, "y": 1290, "click": "transition", "zone": 142, "map": 1, },
+                { "marker": "zone_3",                        "x": 1404, "y": 840, "click": "transition", "zone": 142, "map": 1, },
+                { "marker": "zone_4",                        "x": 1391, "y": 1015, "click": "transition", "zone": 142, "map": 2, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\17\\53.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

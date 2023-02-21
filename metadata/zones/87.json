@@ -1,0 +1,29 @@
+{ // Bastok Markets [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "maps": [
+        {
+            "bg": "87.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "homepoint_1",               "x": 758, "y": 1161, },
+
+                { "marker": "survival_guide",            "x": 906, "y": 528, },
+
+                { "marker": "zone",                      "x": 949, "y": 408, "click": "transition", "zone": 88, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\39.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\38.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,70 @@
+{ // Bostaunieux Obliette
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 275, },  
+        "right": { "x": 1217, "y": 275, },  
+    },
+    "maps": [
+        {
+            "bg": "167_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 15,
+            "markers": [
+                // Chateau d'Oraguille
+                { "marker": "zone",                          "x": 1023, "y": 759, "click": "transition", "zone": 233, },
+                
+                { "marker": "drop_a",                         "x": 642, "y": 965, "click": "transition", "zone": 167, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\112.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "167_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 16,
+            "markers": [
+                { "marker": "unity_junction",                "x": 796, "y": 988, },
+                { "marker": "unity_junction",                "x": 1260, "y": 1296, },
+                { "marker": "unity_junction",                "x": 1256, "y": 872, },
+
+                { "marker": "unity_arrival",                 "x": 547, "y": 1184, }, 
+
+                { "marker": "survival_guide",                "x": 1143, "y": 791, "w2048_x": 1148, }, 
+                
+                // West Ronfaure
+                { "marker": "zone_from",                     "x": 673, "y": 1252, "click": "transition", "zone": 100, },
+                
+                { "marker": "land_a",                        "x": 1120, "y": 801, "w2048_x": 1115, "click": "transition", "zone": 167, "map": 1, },
+                { "marker": "map_b",                         "x": 866, "y": 1177, "click": "transition", "zone": 167, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\113.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "167_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 17,
+            "markers": [
+                { "marker": "map_b",                         "x": 866, "y": 1121, "click": "transition", "zone": 167, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\114.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

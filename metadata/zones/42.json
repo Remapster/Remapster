@@ -1,0 +1,61 @@
+{ // Dynamis - Tavnazia
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "dynamis",
+    "map_buttons": {
+        "left": { "x": 832, "y": 333, },  
+        "right": { "x": 1217, "y": 333, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "42_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_b",                     "x": 1061, "y": 1054, "click": "transition", "zone": 42, "map": 2, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\267\\121.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "42_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+
+                // maps
+                { "marker": "map_a",                     "x": 1054, "y": 1111, "click": "transition", "zone": 42, "map": 3, }, 
+                { "marker": "map_b",                     "x": 1112, "y": 1199, "click": "transition", "zone": 42, "map": 1, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\267\\122.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 3,
+            "bg": "42_3.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                // Tavnazian Safehold
+                { "marker": "dynamis_threshold",         "x": 1035, "y": 1113, "click": "transition", "zone": 26, "map": 3, }, 
+                { "marker": "map_a",                     "x": 978, "y": 1052, "click": "transition", "zone": 42, "map": 2, }, 
+           ],
+            "dats": [
+                {
+                    "dat": "ROM\\267\\123.DAT",
+                    "type": 1
+                }
+            ],
+        },
+   ],
+}

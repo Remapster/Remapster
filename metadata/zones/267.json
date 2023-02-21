@@ -1,0 +1,47 @@
+{ // Kamihr Drifts
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "267.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "rieve_colonization",          "x": 767, "y": 874, },
+                { "marker": "rieve_colonization",          "x": 1003, "y": 1074, },
+                { "marker": "rieve_colonization",          "x": 1215, "y": 1175, },
+                { "marker": "rieve_colonization",          "x": 1097, "y": 1289, },
+
+                { "marker": "rieve_lair",                  "x": 993, "y": 880, },
+                { "marker": "rieve_lair",                  "x": 1063, "y": 797, },
+                { "marker": "rieve_lair",                  "x": 1120, "y": 1049, },
+                { "marker": "rieve_lair",                  "x": 991, "y": 1215, },
+                { "marker": "rieve_lair",                  "x": 1125, "y": 1444, },
+
+                { "marker": "waypoint_fs",                    "x": 1371, "y": 1303 },
+                { "marker": "waypoint_1",                    "x": 990, "y": 1141, },
+                { "marker": "waypoint_2",                    "x": 1031, "y": 1310, },
+                { "marker": "waypoint_3",                    "x": 1034, "y": 957, },
+                { "marker": "waypoint_4",                    "x": 844, "y": 791, },
+
+                { "marker": "homepoint_1",                 "x": 1188, "y": 836, },
+
+                // Outer Ra"Kaznar
+                { "marker": "zone",                        "x": 790, "y": 1036,  "click": "transition", "zone": 274, "map": 1, },
+
+                // Leafallia
+                { "marker": "zone",                        "x": 810, "y": 1426,  "click": "transition", "zone": 281, },
+
+                // Woh Gates
+                { "marker": "zone",                        "x": 1401, "y": 1453,  "click": "transition", "zone": 273, "map": 1, },  
+
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\307\\19.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

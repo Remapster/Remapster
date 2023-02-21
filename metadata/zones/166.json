@@ -1,0 +1,25 @@
+{ // Ranguemont Pass
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "166.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "survival_guide",             "x": 790, "y": 1437, }, 
+                
+                // East Ronfaure
+                { "marker": "zone",               "x": 864, "y": 1582, "click": "transition", "zone": 101, },
+                // Beaucedine Glacier
+                { "marker": "zone",               "x": 1574, "y": 542, "click": "transition", "zone": 111, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\111.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

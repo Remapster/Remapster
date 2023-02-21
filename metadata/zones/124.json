@@ -1,0 +1,71 @@
+{ // Yhoator Jungle
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "124.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "logging", "x": 654, "y": 1172, }, // "world": { "x": -472.137, "y": -224.905, "z": 0.661, }, 
+                { "marker": "logging", "x": 656, "y": 1101, }, // "world": { "x": -469.513, "y": -136.747, "z": 1.481, }, 
+                { "marker": "logging", "x": 664, "y": 1122, }, // "world": { "x": -459.799, "y": -162.191, "z": 0.362, }, 
+                { "marker": "logging", "x": 665, "y": 1254, }, // "world": { "x": -458.48, "y": -327.581, "z": 0.855, }, 
+                { "marker": "logging", "x": 666, "y": 1218, }, // "world": { "x": -457.91, "y": -282.931, "z": 0.219, }, 
+                { "marker": "logging", "x": 725, "y": 1005, }, // "world": { "x": -384.176, "y": -16.097, "z": 2.696, }, 
+                { "marker": "logging", "x": 730, "y": 962, }, // "world": { "x": -377.89, "y": 36.99, "z": 0.23, }, 
+                { "marker": "logging", "x": 733, "y": 940, }, // "world": { "x": -373.44, "y": 64.697, "z": 2.991, }, 
+                { "marker": "logging", "x": 759, "y": 979, }, // "world": { "x": -341.286, "y": 16.386, "z": 4.744, }, 
+                { "marker": "logging", "x": 787, "y": 979, }, // "world": { "x": -305.919, "y": 16.102, "z": 2.113, }, 
+                { "marker": "logging", "x": 822, "y": 947, }, // "world": { "x": -262.2095, "y": 56.463, "z": 4.646, }, 
+                { "marker": "logging", "x": 891, "y": 942, }, // "world": { "x": -175.928, "y": 62.958, "z": 0, }, 
+                { "marker": "logging", "x": 918, "y": 957, }, // "world": { "x": -141.997, "y": 43.667, "z": 8.634, }, 
+                { "marker": "logging", "x": 943, "y": 961, }, // "world": { "x": -111.119, "y": 38.538, "z": 10.306, }, 
+                { "marker": "logging", "x": 958, "y": 973, }, // "world": { "x": -92.006, "y": 23.846, "z": -0.083, }, 
+                { "marker": "logging", "x": 1003, "y": 1058, }, // "world": { "x": -36.545, "y": -82.424, "z": -3.437, }, 
+                { "marker": "logging", "x": 1014, "y": 1027, }, // "world": { "x": -22.87, "y": -44.01, "z": 0.25, }, 
+                { "marker": "logging", "x": 1014, "y": 1065, }, // "world": { "x": -22.719, "y": -90.699, "z": 7.038, }, 
+                { "marker": "logging", "x": 1028, "y": 1060, }, // "world": { "x": -5.442, "y": -84.789, "z": -3.153, }, 
+
+                { "marker": "harvesting", "x": 1144, "y": 1079, }, // "world": { "x": 140.242, "y": -108.471, "z": 12.319, }, 
+                { "marker": "harvesting", "x": 1119, "y": 1455, }, // "world": { "x": 108.884, "y": -579.216, "z": 8.263, }, 
+
+                { "marker": "unity_junction",                "x": 1051, "y": 892, },
+                { "marker": "unity_junction",                "x": 1208, "y": 1314, },
+                { "marker": "unity_junction",                "x": 839, "y": 1310, },
+                { "marker": "unity_arrival",                 "x": 1227, "y": 909, },
+
+                { "marker": "telepoint",                     "x": 804, "y": 1116, },
+
+                { "marker": "outpost",                       "x": 1184, "y": 1056, },
+
+                // Yuhtunga Jungle
+                { "marker": "zone_1",                        "x": 687, "y": 844, "click": "transition", "zone": 123, },
+                { "marker": "zone_2",                        "x": 639, "y": 945, "click": "transition", "zone": 123, },
+                { "marker": "zone_3",                        "x": 547, "y": 1204, "click": "transition", "zone": 123, },
+                { "marker": "zone_4",                        "x": 624, "y": 1393, "click": "transition", "zone": 123, },
+                // Ifrit"s Cauldron
+                { "marker": "zone_1",                        "x": 930, "y": 757, "click": "transition", "zone": 205, "map": 4, },
+                { "marker": "zone_2",                        "x": 1125, "y": 697, "click": "transition", "zone": 205, "map": 1, },
+                // Temple of Uggalepih
+                { "marker": "zone_1",                        "x": 1266, "y": 1519, "click": "transition", "zone": 159, "map": 1, },
+                { "marker": "zone_2",                        "x": 1077, "y": 1424, "click": "transition", "zone": 159, "map": 1, },
+                { "marker": "zone_3",                        "x": 1031, "y": 1424, "click": "transition", "zone": 159, "map": 2, },
+                { "marker": "zone_4",                        "x": 1338, "y": 1172, "click": "transition", "zone": 159, "map": 1, },
+                { "marker": "zone_5",                        "x": 1338, "y": 1126, "click": "transition", "zone": 159, "map": 3, },
+                // Den of Rancor
+                { "marker": "zone",                          "x": 1402, "y": 938, "click": "transition", "zone": 160, "map": 7, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\282\\126.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\87.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,104 @@
+{ // Maze of Shakrami
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 273, },  
+        "right": { "x": 1217, "y": 273, },  
+    },
+    "maps": [
+        {
+            "bg": "198_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 15,
+            "markers": [
+                { "marker": "chest", "x": 918, "y": 1025, }, // "world": { "x": -36.474, "y": -70.48, "z": 0.063, }, 
+                { "marker": "chest", "x": 1393, "y": 825, }, // "world": { "x": 260.698, "y": 54.472, "z": -1.274, }, 
+                { "marker": "chest", "x": 1612, "y": 960, }, // "world": { "x": 397.238, "y": -29.854, "z": -0.351, }, 
+
+                { "marker": "excavating", "x": 788, "y": 948, }, // "world": { "x": -117.322, "y": -22.471, "z": 0.901, }, 
+                { "marker": "excavating", "x": 800, "y": 969, }, // "world": { "x": -109.76, "y": -35.497, "z": 0.277, }, 
+                { "marker": "excavating", "x": 824, "y": 957, }, // "world": { "x": -95.072, "y": -27.887, "z": 0.407, }, 
+                { "marker": "excavating", "x": 886, "y": 888, }, // "world": { "x": -56.496, "y": 14.833, "z": -4.04, }, 
+                { "marker": "excavating", "x": 917, "y": 898, }, // "world": { "x": -37.038, "y": 8.707, "z": -4.16, }, 
+                { "marker": "excavating", "x": 1108, "y": 820, }, // "world": { "x": 82.317, "y": 57.508, "z": 0.939, }, 
+                { "marker": "excavating", "x": 1173, "y": 866, }, // "world": { "x": 123.376, "y": 28.916, "z": 0.949, }, 
+                { "marker": "excavating", "x": 1249, "y": 1058, }, // "world": { "x": 170.729, "y": -91.409, "z": 0.117, }, 
+                { "marker": "excavating", "x": 1350, "y": 861, }, // "world": { "x": 233.929, "y": 31.796, "z": 0.307, }, 
+                { "marker": "excavating", "x": 1352, "y": 1084, }, // "world": { "x": 235.017, "y": -107.491, "z": -0.918, }, 
+                { "marker": "excavating", "x": 1384, "y": 1182, }, // "world": { "x": 255.11, "y": -169.03, "z": 0.364, }, 
+                { "marker": "excavating", "x": 1385, "y": 1144, }, // "world": { "x": 255.75, "y": -144.886, "z": -0.179, }, 
+                { "marker": "excavating", "x": 1625, "y": 983, }, // "world": { "x": 405.577, "y": -44.539, "z": -0.284, }, 
+
+                { "marker": "voidwatch_rift",                "x": 504, "y": 1080, },
+                { "marker": "voidwatch_rift",                "x": 1176, "y": 1040, },
+
+                { "marker": "survival_guide",                "x": 419, "y": 1182, },
+
+                // Tahrongi Canyon
+                { "marker": "zone",                          "x": 304, "y": 1192, "click": "transition", "zone": 117, },
+                // Attohwa Chasm
+                { "marker": "zone",                          "x": 740, "y": 580, "click": "transition", "zone": 7, },
+                // Buburimu Peninsula
+                { "marker": "zone",                          "x": 1794, "y": 1325, "click": "transition", "zone": 118, },
+
+                { "marker": "map_a",                         "x": 683, "y": 1128, "click": "transition", "zone": 198, "map": 2, },
+                { "marker": "map_b",                         "x": 740, "y": 1060, "click": "transition", "zone": 198, "map": 2, },
+                { "marker": "map_c",                         "x": 1054, "y": 1058, "click": "transition", "zone": 198, "map": 2, },
+                { "marker": "map_d",                         "x": 929, "y": 732, "click": "transition", "zone": 198, "map": 2, },
+                { "marker": "map_e",                         "x": 1060, "y": 666, "click": "transition", "zone": 198, "map": 2, },
+                { "marker": "map_f",                         "x": 1181, "y": 1187, "click": "transition", "zone": 198, "map": 2, },
+                { "marker": "map_g",                         "x": 1259, "y": 865, "click": "transition", "zone": 198, "map": 2, },
+                { "marker": "map_h",                         "x": 1575, "y": 1207, "click": "transition", "zone": 198, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\32.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "198_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 16,
+            "markers": [
+                { "marker": "chest", "x": 1440, "y": 1133, }, // "world": { "x": 290.287, "y": -138.06, "z": 20.238, }, 
+                { "marker": "chest", "x": 1178, "y": 895, }, // "world": { "x": 125.956, "y": 10.593, "z": 19.805, }, 
+                { "marker": "chest", "x": 888, "y": 943, }, // "world": { "x": -54.923, "y": -19.13, "z": 18.781, }, 
+                { "marker": "chest", "x": 832, "y": 1077, }, // "world": { "x": -90.151, "y": -103.097, "z": 15.67, }, 
+                { "marker": "chest", "x": 768, "y": 982, }, // "world": { "x": -130.046, "y": -43.97, "z": 19.263, }, 
+                { "marker": "chest", "x": 883, "y": 1011, }, // "world": { "x": -58.153, "y": -62.085, "z": 20, }, 
+                { "marker": "chest", "x": 935, "y": 997, }, // "world": { "x": -25.615, "y": -52.841, "z": 19.763, }, 
+                { "marker": "chest", "x": 977, "y": 1177, }, // "world": { "x": 0.785, "y": -165.362, "z": 20, }, 
+                { "marker": "chest", "x": 1328, "y": 1014, }, // "world": { "x": 219.757, "y": -63.968, "z": 18.799, }, 
+                { "marker": "chest", "x": 1360, "y": 1023, }, // "world": { "x": 239.982, "y": -69.393, "z": 20.322, }, 
+                { "marker": "chest", "x": 1322, "y": 1142, }, // "world": { "x": 216.466, "y": -144.039, "z": 20.2, }, 
+                { "marker": "chest", "x": 1347, "y": 1221, }, // "world": { "x": 231.585, "y": -193.004, "z": 20, }, 
+                { "marker": "chest", "x": 1410, "y": 1307, }, // "world": { "x": 270.951, "y": -247.144, "z": 20, }, 
+
+                { "marker": "voidwatch_rift",                "x": 952, "y": 640, },
+
+                { "marker": "map_a",                         "x": 591, "y": 1130, "click": "transition", "zone": 198, "map": 1, },
+                { "marker": "map_b",                         "x": 753, "y": 1082, "click": "transition", "zone": 198, "map": 1, },
+                { "marker": "map_c",                         "x": 983, "y": 1062, "click": "transition", "zone": 198, "map": 1, },
+                { "marker": "map_d",                         "x": 931, "y": 815, "click": "transition", "zone": 198, "map": 1, },
+                { "marker": "map_e",                         "x": 1065, "y": 751, "click": "transition", "zone": 198, "map": 1, },
+                { "marker": "map_f",                         "x": 1257, "y": 1194, "click": "transition", "zone": 198, "map": 1, },
+                { "marker": "map_g",                         "x": 1334, "y": 863, "click": "transition", "zone": 198, "map": 1, },
+                { "marker": "map_h",                         "x": 1575, "y": 1111, "click": "transition", "zone": 198, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\33.DAT",
+                    "type": 2
+                },
+                {
+                    "dat": "ROM\\18\\119.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

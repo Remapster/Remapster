@@ -1,0 +1,66 @@
+{ // Bibiki Bay
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 723, "y": 254, },  
+        "right": { "x": 1325, "y": 254, },  
+    },
+    "legend": {
+        "x": 220,
+        "y": 1500,
+    },
+    "maps": [
+        {
+            "bg": "4_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "unity_junction",               "x": 1138, "y": 794, },
+                { "marker": "unity_junction",               "x": 831, "y": 1022, },
+                { "marker": "unity_junction",               "x": 961, "y": 1216, },
+
+                { "marker": "unity_arrival",                "x": 1185, "y": 767, },
+
+                { "marker": "survival_guide",               "x": 1068, "y": 890, },
+
+                { "marker": "ferry",                        "x": 1069, "y": 924, "click": "transition", "zone": 4, "map": 2, },
+                { "marker": "zone",                         "x": 1247, "y": 759, "click": "transition", "zone": 118, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\76.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\100.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "4_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                
+                { "marker": "voidwatch_rift",               "x": 1216, "y": 1111, },
+                { "marker": "voidwatch_rift",               "x": 1092, "y": 1344, },
+                { "marker": "voidwatch_rift",               "x": 798, "y": 1132, },
+
+                { "marker": "ferry",                        "x": 999, "y": 921, "click": "transition", "zone": 4, "map": 1, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\283\\77.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\101.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

@@ -1,0 +1,55 @@
+{ // Jugner Forest [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "maps": [
+        {
+            "bg": "82.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "logging", "x": 773, "y": 824, }, // "world": { "x": -354.29, "y": 250.329, "z": -1.097, }, 
+                { "marker": "logging", "x": 776, "y": 857, }, // "world": { "x": -350.528, "y": 208.797, "z": -1.309, }, 
+                { "marker": "logging", "x": 804, "y": 1250, }, // "world": { "x": -315.343, "y": -282.008, "z": -0.267, }, 
+                { "marker": "logging", "x": 811, "y": 1260, }, // "world": { "x": -306.495, "y": -294.459, "z": -1.426, }, 
+                { "marker": "logging", "x": 1281, "y": 1410, }, // "world": { "x": 280.66, "y": -481.961, "z": -8.3, }, 
+                { "marker": "logging", "x": 1313, "y": 724, }, // "world": { "x": 321.76, "y": 375.028, "z": 0.396, }, 
+
+                { "marker": "voidwatch_rift",               "x": 793, "y": 1115, },
+                { "marker": "voidwatch_rift",               "x": 1124, "y": 931, },
+                { "marker": "voidwatch_rift",               "x": 1269, "y": 592, },
+
+                { "marker": "voidwatch_arrival",            "x": 620, "y": 1376, },
+
+                { "marker": "campaign_fort",                "x": 1079, "y": 1028, },
+                
+                { "marker": "telepoint",                    "x": 961, "y": 1150, },
+
+                { "marker": "survival_guide",               "x": 899, "y": 1422, },
+
+                // Vunkerl Inlet (S)
+                { "marker": "zone_1",                       "x": 1604, "y": 769, "click": "transition", "zone": 83, },
+                { "marker": "zone_2",                       "x": 1531, "y": 1153, "click": "transition", "zone": 83, },
+                { "marker": "zone_3",                       "x": 1243, "y": 1525, "click": "transition", "zone": 83, },
+                // East Ronfaure (S)
+                { "marker": "zone",                         "x": 759, "y": 665, "click": "transition", "zone": 81, },
+                // Batallia Downs
+                { "marker": "zone",                         "x": 1598, "y": 590, "click": "transition", "zone": 84, },
+                // La Vaule (S)
+                { "marker": "zone",                         "x": 863, "y": 1608, "click": "transition", "zone": 85, },
+
+                { "marker": "maw_past_right",               "x": 965, "y": 1456, "click": "transition", "zone": 104, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\34.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\33.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,26 @@
+{ // Lavaule [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "maps": [
+        {
+            "bg": "85.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                
+                { "marker": "campaign_fort",                "x": 1417, "y": 1168, },
+
+                // Jugner Forest (S)
+                { "marker": "zone",                         "x": 1320, "y": 759, "click": "transition", "zone": 82, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\37.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

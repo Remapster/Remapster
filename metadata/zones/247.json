@@ -1,0 +1,26 @@
+{ // Rabao
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "247.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "homepoint_1",                   "x": 802, "y": 1333, },
+                { "marker": "homepoint_2",                   "x": 828, "y": 736, },
+                { "marker": "survival_guide",                "x": 884, "y": 1392, },
+
+                // Odyssey - Sheol
+                { "marker": "verdical_conflux",       "x": 896, "y": 704, "click": "transition", "zone": 279, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\68.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

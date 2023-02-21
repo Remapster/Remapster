@@ -1,0 +1,84 @@
+{ // Ru"Aun Gardens
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "130.png",
+            "width": 2048,
+            "height": 2048,
+            "overlays": [
+                { "overlay": "130_teleports",                "layer": "routes" },
+            ],
+            "markers": [
+                { "marker": "coffer", "x": 779, "y": 807, }, // "world": { "x": -306.824, "y": 230.783, "z": -23.999, }, 
+                { "marker": "coffer", "x": 946, "y": 696, }, // "world": { "x": -98.092, "y": 369.754, "z": -24, }, 
+                { "marker": "coffer", "x": 905, "y": 635, }, // "world": { "x": -149.167, "y": 446.421, "z": -40.2, }, 
+                { "marker": "coffer", "x": 1084, "y": 662, }, // "world": { "x": 75.417, "y": 412.146, "z": -24, }, 
+                { "marker": "coffer", "x": 1252, "y": 692, }, // "world": { "x": 285.52, "y": 375.324, "z": -2.6, }, 
+                { "marker": "coffer", "x": 1387, "y": 968, }, // "world": { "x": 454.22, "y": 29.944, "z": -40.2, }, 
+                { "marker": "coffer", "x": 1327, "y": 1099, }, // "world": { "x": 378.977, "y": -133.852, "z": -8, }, 
+                { "marker": "coffer", "x": 1261, "y": 1185, }, // "world": { "x": 295.992, "y": -241.582, "z": -24, }, 
+                { "marker": "coffer", "x": 1127, "y": 1130, }, // "world": { "x": 128.749, "y": -173.096, "z": -34, }, 
+                { "marker": "coffer", "x": 921, "y": 1131, }, // "world": { "x": -128.639, "y": -173.254, "z": -34, }, 
+                { "marker": "coffer", "x": 722, "y": 1207, }, // "world": { "x": -377.675, "y": -268.597, "z": -40.2, }, 
+                { "marker": "coffer", "x": 684, "y": 937, }, // "world": { "x": -425.5, "y": 69.185, "z": -36, }, 
+
+                { "marker": "voidwatch_rift",                "x": 1325, "y": 795, },
+                { "marker": "voidwatch_rift",                "x": 930, "y": 643, },
+                { "marker": "voidwatch_rift",                "x": 1099, "y": 1359, },
+
+                { "marker": "pincerstone",                   "x": 1147, "y": 722, },
+                { "marker": "pincerstone",                   "x": 1240, "y": 791, },
+                { "marker": "pincerstone",                   "x": 1315, "y": 1025, },
+                { "marker": "pincerstone",                   "x": 1279, "y": 1134, },
+                { "marker": "pincerstone",                   "x": 1063, "y": 1290, },
+                { "marker": "pincerstone",                   "x": 984, "y": 1290, },
+                { "marker": "pincerstone",                   "x": 767, "y": 1135, },
+                { "marker": "pincerstone",                   "x": 733, "y": 1026, },
+                { "marker": "pincerstone",                   "x": 808, "y": 791, },
+                { "marker": "pincerstone",                   "x": 901, "y": 723, },
+
+                { "marker": "survival_guide",                "x": 1034, "y": 1466, },
+
+                { "marker": "homepoint_1",                   "x": 1028, "y": 571, },
+                { "marker": "homepoint_2",                   "x": 774, "y": 1330, },
+                { "marker": "homepoint_3",                   "x": 625, "y": 858, },
+                { "marker": "homepoint_4",                   "x": 1424, "y": 866, },
+                { "marker": "homepoint_5",                   "x": 1268, "y": 1334, },
+
+                { "marker": "zone",                          "x": 1021, "y": 1675, "click": "transition", "zone": 251, },
+
+                // The Shrine of Ru'Avitau
+                { "marker": "zone_1",                        "x": 1024, "y": 1121, "click": "transition", "zone": 178, "map": 1, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                { "marker": "zone_2",                        "x": 938, "y": 1118, "click": "transition", "zone": 178, "map": 2, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                { "marker": "zone_3",                        "x": 763, "y": 1075, "click": "transition", "zone": 178, "map": 1, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                { "marker": "zone_4",                        "x": 863, "y": 770, "click": "transition", "zone": 178, "map": 1, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                { "marker": "zone_5",                        "x": 1184, "y": 771, "click": "transition", "zone": 178, "map": 1, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                { "marker": "zone_6",                        "x": 1283, "y": 1074, "click": "transition", "zone": 178, "map": 1, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+                { "marker": "zone_7",                        "x": 1111, "y": 1118, "click": "transition", "zone": 178, "map": 2, "color": { "red": 50, "green": 150, "blue": 100, "alpha": 220, }, },
+
+                // Ve'Lugannon Palace
+                { "marker": "zone_1",                        "x": 937, "y": 1365, "click": "transition", "zone": 177, "map": 1, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                { "marker": "zone_2",                        "x": 706, "y": 1213, "click": "transition", "zone": 177, "map": 1, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                { "marker": "zone_3",                        "x": 637, "y": 991, "click": "transition", "zone": 177, "map": 1, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                { "marker": "zone_4",                        "x": 713, "y": 763, "click": "transition", "zone": 177, "map": 1, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                { "marker": "zone_5",                        "x": 901, "y": 623, "click": "transition", "zone": 177, "map": 1, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                { "marker": "zone_6",                        "x": 1146, "y": 622, "click": "transition", "zone": 177, "map": 1, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                { "marker": "zone_7",                        "x": 1338, "y": 764, "click": "transition", "zone": 177, "map": 1, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                { "marker": "zone_8",                        "x": 1411, "y": 991, "click": "transition", "zone": 177, "map": 1, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                { "marker": "zone_9",                        "x": 1338, "y": 1217, "click": "transition", "zone": 177, "map": 1, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+                { "marker": "zone_10",                        "x": 1113, "y": 1366, "click": "transition", "zone": 177, "map": 1, "color": { "red": 120, "green": 170, "blue": 230, "alpha": 220, }, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\1.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\90.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

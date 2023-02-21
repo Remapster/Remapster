@@ -1,0 +1,44 @@
+{ // Sauromogue Champaign
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "120.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [ 
+                { "marker": "unity_junction",            "x": 1532, "y": 865, },
+                { "marker": "unity_junction",            "x": 836, "y": 990, },
+                { "marker": "unity_junction",            "x": 1247, "y": 1117, },
+                { "marker": "voidwatch_rift",            "x": 864, "y": 825, },
+                { "marker": "voidwatch_rift",            "x": 1126, "y": 768, },
+                { "marker": "voidwatch_rift",            "x": 1460, "y": 1254, },
+
+                { "marker": "unity_arrival",             "x": 1303, "y": 781, },
+                
+                // Port Jeuno
+                { "marker": "zone",                      "x": 460, "y": 707, "click": "transition", "zone": 246, }, 
+                
+                // Rolanberry Fields
+                { "marker": "zone",                      "x": 420, "y": 978, "click": "transition", "zone": 110, }, 
+
+                // Meriphataud Mountains
+                { "marker": "zone",                      "x": 1480, "y": 1449, "click": "transition", "zone": 119, }, 
+
+                // Garliage Citadel
+                { "marker": "zone_1",                    "x": 942, "y": 1358, "click": "transition", "zone": 200, "map": 1, }, 
+                { "marker": "zone_2",                    "x": 1249, "y": 1361, "click": "transition", "zone": 200, "map": 2, }, 
+
+                // maw
+                { "marker": "maw_present_left",          "x": 1330, "y": 1184, "w1024_y": 1179, "click": "transition", "zone": 98, }, 
+                { "marker": "survival_guide",            "x": 1330, "y": 1228, "w1024_y": 1238, "click": "transition", "zone": 97, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\44.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

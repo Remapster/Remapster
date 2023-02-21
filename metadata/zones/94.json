@@ -1,0 +1,58 @@
+{ // Windurst Waters [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "map_buttons": {
+        "left": { "x": 1297, "y": 245, },  
+        "right": { "x": 1650, "y": 245, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "94_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "homepoint_1",               "x": 857, "y": 890, },
+
+                { "marker": "survival_guide",            "x": 774, "y": 621, },
+
+                { "marker": "campaign_fort",             "x": 783, "y": 1016, },
+
+                // West Sarutabaruta
+                { "marker": "zone",                      "x": 830, "y": 481, "click": "transition", "zone": 95, }, 
+
+                { "marker": "map_a",                     "x": 852, "y": 1610, "click": "transition", "zone": 94, "map": 2, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\48.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\47.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "94_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "map_a",                     "x": 1079, "y": 654, "click": "transition", "zone": 94, "map": 1, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\49.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\48.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

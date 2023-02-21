@@ -1,0 +1,45 @@
+{ // Al Zahbi
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "48.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "chocobostables",            "x": 786, "y": 1095, },
+                { "marker": "residential",               "x": 1282, "y": 1405, },
+
+                { "marker": "blacksmith",                "x": 1048, "y": 1082, },
+                { "marker": "culinarian",                "x": 1319, "y": 1116, },
+                { "marker": "carpenter",                 "x": 844, "y": 1279, },
+                { "marker": "weaver",                    "x": 1335, "y": 1276, },
+                { "marker": "boneworker",                "x": 891, "y": 1360, },
+                { "marker": "goldsmith",                 "x": 1138, "y": 1353, },
+                { "marker": "tanner",                    "x": 836, "y": 1447, },
+
+                { "marker": "garmentsshop",              "x": 1353, "y": 854, },
+                { "marker": "weaponshop",                "x": 1277, "y": 854, },
+                { "marker": "magicshop",                 "x": 1274, "y": 1048, },
+                { "marker": "itemshop",                  "x": 1348, "y": 1048, },
+
+                // Bhaflau Thickets
+                { "marker": "zone",                                   "x": 869, "y": 649, "click": "transition", "zone": 52, }, 
+                // Wajaom Woodlands
+                { "marker": "zone",                                   "x": 637, "y": 872, "click": "transition", "zone": 51, }, 
+                // Aht Urhgan Whitegate
+                { "marker": "zone",                                   "x": 1541, "y": 962, "click": "transition", "zone": 50, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\284\\17.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\3\\77.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

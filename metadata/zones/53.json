@@ -1,0 +1,36 @@
+{ // Nashmau
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "53.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "ferry",                        "x": 926, "y": 1282, "click": "transition", "zone": 50, },
+
+                { "marker": "garmentsshop",                 "x": 798, "y": 801, },
+                { "marker": "weaponshop",                   "x": 1112, "y": 752, },
+                { "marker": "magicshop",                    "x": 1075, "y": 906, },
+
+                { "marker": "homepoint_1",                  "x": 896, "y": 1041, },
+                { "marker": "survival_guide",               "x": 896, "y": 1069, },
+
+                // Caedarva Mire
+                { "marker": "zone",                                   "x": 810, "y": 886, "click": "transition", "zone": 79, "map": 1, }, 
+                { "marker": "zone",                                   "x": 1107, "y": 1037, "click": "transition", "zone": 79, "map": 1, }, 
+                { "marker": "zone",                                   "x": 1012, "y": 685, "click": "transition", "zone": 79, "map": 1, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\22.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\3\\82.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

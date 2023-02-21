@@ -1,0 +1,95 @@
+{ // Outer Ra"Kaznar
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "id": 1,
+            "bg": "274_1.png",
+            "width": 2048,
+            "height": 2048,
+            "map_buttons": {
+                "left": { "x": 1077, "y": 1823, },  
+                "right": { "x": 1602, "y": 1823, },  
+            },
+            "markers": [
+
+                { "marker": "rieve_lair",                    "x": 998, "y": 740, },
+                { "marker": "rieve_lair",                    "x": 1250, "y": 740, },
+                { "marker": "rieve_lair",                    "x": 1250, "y": 995, },
+                { "marker": "rieve_lair",                    "x": 998, "y": 995, },
+
+                { "marker": "mining",                        "x": 705, "y": 1079, },
+                { "marker": "mining",                        "x": 1298, "y": 341, },
+                { "marker": "mining",                        "x": 1455, "y": 374, },
+
+                { "marker": "drop_a",                        "x": 1509, "y": 1061, "click": "transition", "zone": 274, "map": 2, },
+                { "marker": "drop_b",                        "x": 1442, "y": 1316, "click": "transition", "zone": 274, "map": 2, },
+                { "marker": "drop_c",                        "x": 807, "y": 1251, "click": "transition", "zone": 274, "map": 2, },
+                { "marker": "drop_d",                        "x": 681, "y": 1063, "click": "transition", "zone": 274, "map": 2, },
+                { "marker": "drop_e",                        "x": 932, "y": 421, "click": "transition", "zone": 274, "map": 2, },
+                { "marker": "drop_f",                        "x": 1322, "y": 355, "click": "transition", "zone": 274, "map": 2, },
+
+                { "marker": "map_to_g",                      "x": 1126, "y": 929, "click": "transition", "zone": 274, "map": 2, "transition": "Elevator from", }, 
+                { "marker": "map_to_h",                      "x": 1058, "y": 868, "click": "transition", "zone": 274, "map": 2, "transition": "Elevator from", }, 
+                { "marker": "map_to_i",                      "x": 1126, "y": 806, "click": "transition", "zone": 274, "map": 2, "transition": "Elevator from", }, 
+                { "marker": "map_to_j",                      "x": 1187, "y": 868, "click": "transition", "zone": 274, "map": 2, "transition": "Elevator from", }, 
+
+                // Kamihr Drifts
+                { "marker": "zone",                          "x": 1847, "y": 862, "click": "transition", "zone": 267, "map": 1, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\311\\108.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "274_2.png",
+            "width": 2048,
+            "height": 2048,
+            "map_buttons": {
+                "left": { "x": 778, "y": 261, },  
+                "right": { "x": 1293, "y": 261, },  
+            },
+            "markers": [
+
+                { "marker": "rieve_colonization",            "x": 832, "y": 798, },
+                { "marker": "rieve_colonization",            "x": 1313, "y": 824, },
+                { "marker": "rieve_colonization",            "x": 800, "y": 1278, },
+                { "marker": "rieve_colonization",            "x": 1273, "y": 1303, },
+
+                { "marker": "mining",                        "x": 860, "y": 583, },
+                { "marker": "mining",                        "x": 1249, "y": 509, },
+                { "marker": "mining",                        "x": 1421, "y": 1231, },
+                { "marker": "mining",                        "x": 711, "y": 1441, },
+                { "marker": "mining",                        "x": 1364, "y": 1528, },
+
+                { "marker": "land_a",                        "x": 1441, "y": 1249, "click": "transition", "zone": 274, "map": 1, },
+                { "marker": "land_b",                        "x": 1373, "y": 1501, "click": "transition", "zone": 274, "map": 1, },
+                { "marker": "land_c",                        "x": 739, "y": 1439, "click": "transition", "zone": 274, "map": 1, },
+                { "marker": "land_d",                        "x": 610, "y": 1247, "click": "transition", "zone": 274, "map": 1, },
+                { "marker": "land_e",                        "x": 862, "y": 612, "click": "transition", "zone": 274, "map": 1, },
+                { "marker": "land_f",                        "x": 1249, "y": 550, "click": "transition", "zone": 274, "map": 1, },
+
+                { "marker": "map_from_g",                    "x": 1056, "y": 1122, "click": "transition", "zone": 274, "map": 1, "transition": "Elevator to", }, 
+                { "marker": "map_from_h",                    "x": 991, "y": 1056, "click": "transition", "zone": 274, "map": 1, "transition": "Elevator to", }, 
+                { "marker": "map_from_i",                    "x": 1056, "y": 992, "click": "transition", "zone": 274, "map": 1, "transition": "Elevator to", },
+
+                // Ra"Kaznar Inner Court 
+                { "marker": "zone",                          "x": 1112, "y": 1056, "click": "transition", "zone": 276, "map": 1, "transition": "Elevator to", }, 
+
+                // Woh Gates
+                { "marker": "zone",                          "x": 1627, "y": 1054, "click": "transition", "zone": 273, "map": 1, }, 
+
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\311\\109.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

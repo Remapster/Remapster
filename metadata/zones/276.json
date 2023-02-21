@@ -1,0 +1,95 @@
+{ // Ra"Kaznar Inner Court
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "id": 1,
+            "bg": "276_1.png",
+            "width": 2048,
+            "height": 2048,
+            "map_buttons": {
+                "left": { "x": 853, "y": 1846, },  
+                "right": { "x": 1433, "y": 1846, },  
+            },
+            "markers": [
+                // Outer Ra"Kaznar
+                { "marker": "zone",                "x": 1118, "y": 888, "click": "transition", "zone": 274, "map": 2, },
+
+                { "marker": "map_a",               "x": 1621, "y": 509, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport to", },
+                { "marker": "map_b",               "x": 1363, "y": 448, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport to", },
+                { "marker": "map_c",               "x": 465, "y": 444, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport to", },
+                { "marker": "map_d",               "x": 445, "y": 765, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport to", },
+                { "marker": "map_e",               "x": 404, "y": 1168, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport to", },
+                { "marker": "map_f",               "x": 600, "y": 1357, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport to", },
+                { "marker": "map_g",               "x": 731, "y": 1346, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport to", },
+                { "marker": "map_h",               "x": 1552, "y": 1346, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport to", },
+                { "marker": "map_i",               "x": 1453, "y": 1148, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport to", },
+                { "marker": "map_j",               "x": 1427, "y": 1015, "click": "transition", "zone": 276, "map": 2, "transition": "Teleport to", },
+
+                // Moh Gates
+                { "marker": "zone_from",           "x": 919, "y": 254, "click": "transition", "zone": 269, "map": 2, "transition": "Teleport to", },
+
+                // Woh Gates
+                { "marker": "zone_from",           "x": 471, "y": 960, "click": "transition", "zone": 273, "map": 2, "transition": "Teleport to", },
+
+                // Sih Gates
+                { "marker": "zone_from",           "x": 1689, "y": 771, "click": "transition", "zone": 268, "map": 2, "transition": "Teleport to", },
+
+                // Dho Gates
+                { "marker": "zone_from",           "x": 1108, "y": 1535, "click": "transition", "zone": 272, "map": 2, "transition": "Teleport to", },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\318\\101.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "276_2.png",
+            "width": 2048,
+            "height": 2048,
+            "map_buttons": {
+                "left": { "x": 744, "y": 259, },  
+                "right": { "x": 1310, "y": 259, },  
+            },
+            "markers": [
+                { "marker": "rieve_colonization",       "x": 1402, "y": 777, },
+                { "marker": "rieve_colonization",       "x": 793, "y": 743, },
+                { "marker": "rieve_colonization",       "x": 770, "y": 1361, },
+                { "marker": "rieve_colonization",       "x": 1376, "y": 1387, },
+
+                { "marker": "rieve_lair",               "x": 1054, "y": 716, },
+                { "marker": "rieve_lair",               "x": 604, "y": 712, },
+                { "marker": "rieve_lair",               "x": 475, "y": 1043, },
+                { "marker": "rieve_lair",               "x": 979, "y": 1420, },
+
+                { "marker": "homepoint_1",              "x": 1181, "y": 1068, },
+
+                // Cirdas Caverns
+                { "marker": "zone_from",                "x": 1278, "y": 1001, "click": "transition", "zone": 270, "map": 2, "transition": "Teleport to", },
+
+                // Ra"Kaznar Turris
+                { "marker": "zone",                     "x": 1140, "y": 1072, "click": "transition", "zone": 277, "map": 1, },
+
+                { "marker": "map_a",                    "x": 1660, "y": 685, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport to", },
+                { "marker": "map_b",                    "x": 1402, "y": 618, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport to", },
+                { "marker": "map_c",                    "x": 508, "y": 620, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport to", },
+                { "marker": "map_d",                    "x": 525, "y": 941, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport to", },
+                { "marker": "map_e",                    "x": 439, "y": 1303, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport to", },
+                { "marker": "map_f",                    "x": 633, "y": 1496, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport to", },
+                { "marker": "map_g",                    "x": 762, "y": 1518, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport to", },
+                { "marker": "map_h",                    "x": 1597, "y": 1514, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport to", },
+                { "marker": "map_i",                    "x": 1453, "y": 1324, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport to", },
+                { "marker": "map_j",                    "x": 1472, "y": 1195, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport to", },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\318\\102.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

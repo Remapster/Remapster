@@ -1,0 +1,24 @@
+{ // Qulun Dome
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "148.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "zone_1",                        "x": 676, "y": 868, "click": "transition", "zone": 147, "map": 2, },
+                { "marker": "zone_to_2",                     "x": 1367, "y": 934, "click": "transition", "zone": 147, "map": 2, },
+                { "marker": "zone_from_3",                   "x": 1185, "y": 979, "click": "transition", "zone": 147, "map": 2, },
+
+                { "marker": "mute",                          "x": 1253, "y": 942, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\65.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

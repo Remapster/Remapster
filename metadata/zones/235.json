@@ -1,0 +1,53 @@
+{ // Bastok Markets
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "235.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+
+                { "marker": "auctionhouse",              "x": 630, "y": 1050, },
+                { "marker": "residential",               "x": 1300, "y": 700, },
+                { "marker": "residential",               "x": 1300, "y": 970, },
+
+                { "marker": "goldsmith",                 "x": 1015, "y": 1000, },
+
+                { "marker": "weaponshop",                "x": 800, "y": 1340, },
+                { "marker": "armorshop",                 "x": 740, "y": 1395, },
+                { "marker": "itemshop",                  "x": 680, "y": 1450, },
+                { "marker": "jewelryshop",               "x": 1235, "y": 1052, },
+                { "marker": "magicshop",                 "x": 1000, "y": 680, },
+                { "marker": "musicshop",                 "x": 1445, "y": 1290, },
+                
+                { "marker": "gobbiebox",                 "x": 1098, "y": 914, },
+                { "marker": "synergyfurnace",            "x": 844, "y": 940, },
+                { "marker": "synergyfurnace",            "x": 1088, "y": 1306, },
+
+                { "marker": "homepoint_1",               "x": 595, "y": 1329, },
+                { "marker": "homepoint_2",               "x": 647, "y": 938, },
+                { "marker": "homepoint_3",               "x": 1091, "y": 748, },
+                { "marker": "homepoint_4",               "x": 1085, "y": 1052, },
+
+                // South Gustaberg
+                { "marker": "zone",                      "x": 486, "y": 1482, "click": "transition", "zone": 107, }, 
+
+                // Bastok Markets
+                { "marker": "zone",                      "x": 1052, "y": 1628, "click": "transition", "zone": 234, }, 
+
+                // Port Bastok
+                { "marker": "zone",                      "x": 950, "y": 410, "click": "transition", "zone": 236, }, 
+                
+                // Metalworks
+                { "marker": "zone",                      "x": 1029, "y": 826, "click": "transition", "zone": 237, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\65.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

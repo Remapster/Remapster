@@ -1,0 +1,134 @@
+{ // Caedarva Mire
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 816, "y": 333, },  
+        "right": { "x": 1248, "y": 333, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "79_1.png",
+            "width": 2048,
+            "height": 2048,
+            "map_buttons": {
+                "left": { "x": 426, "y": 1829, },  
+                "right": { "x": 856, "y": 1829, },  
+            },
+            "markers": [
+                { "marker": "logging", "x": 1130, "y": 915, }, // "world": { "x": 175.217, "y": -186.769, "z": -11, }, 
+                { "marker": "logging", "x": 1345, "y": 1032, }, // "world": { "x": 443.342, "y": -332.972, "z": -10.943, }, 
+
+                { "marker": "voidwatch_rift",       "x": 1187, "y": 1162, },
+                { "marker": "voidwatch_rift",       "x": 1208, "y": 1354, },
+                { "marker": "voidwatch_rift",       "x": 743, "y": 1367, },
+
+                { "marker": "assault_seal",         "x": 1355, "y": 1174, },
+                
+                { "marker": "homepoint_1",          "x": 632, "y": 1165, },
+
+                // Aht Urhgan Whitegate
+                { "marker": "zone",                 "x": 1407, "y": 1158, "click": "transition", "zone": 50, "transition": "Runic Portal to", },
+                // Arrapago Reef
+                { "marker": "zone_1",               "x": 1083, "y": 811, "click": "transition", "zone": 54, "map": 1, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+                { "marker": "zone_6",               "x": 1390, "y": 654, "click": "transition", "zone": 54, "map": 1, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+                // Alzadaal Undersea Ruins
+                { "marker": "zone_3",               "x": 645, "y": 1393, "click": "transition", "zone": 72, "map": 12, },
+                { "marker": "zone_4",               "x": 1276, "y": 1327, "click": "transition", "zone": 72, "map": 10, },
+                // Hazhalm Testing Grounds
+                { "marker": "zone",                 "x": 555, "y": 1229, "click": "transition", "zone": 78, },
+                // Talacca Cove
+                { "marker": "zone",                 "x": 626, "y": 1111, "click": "transition", "zone": 57, },
+                // Nashmau
+                { "marker": "zone",                 "x": 816, "y": 1327, "click": "transition", "zone": 53, },
+                { "marker": "zone",                 "x": 975, "y": 1134, "click": "transition", "zone": 53, },
+                { "marker": "zone",                 "x": 992, "y": 1327, "click": "transition", "zone": 53, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\114.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\4\\46.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "79_2.png",
+            "width": 2048,
+            "height": 2048,
+            "map_buttons": {
+                "left": { "x": 995, "y": 1748, },  
+                "right": { "x": 1430, "y": 1748, },  
+            },
+            "markers": [
+                { "marker": "logging", "x": 934, "y": 1185, }, // "world": { "x": -597.552, "y": -121.253, "z": 2.99, }, 
+                { "marker": "logging", "x": 962, "y": 1043, }, // "world": { "x": -562.612, "y": 56.605, "z": -7.343, }, 
+                { "marker": "logging", "x": 1016, "y": 1093, }, // "world": { "x": -494.911, "y": -6.408, "z": -8.994, }, 
+                
+                { "marker": "survival_guide",       "x": 877, "y": 786, },
+
+                { "marker": "assault_seal",         "x": 1140, "y": 1118, },
+
+                // Aht Urhgan Whitegate
+                { "marker": "zone",                 "x": 1188, "y": 1121, "click": "transition", "zone": 50, "transition": "Runic Portal to", },
+                // Arrapago Reef
+                { "marker": "zone_2",               "x": 984, "y": 992, "click": "transition", "zone": 54, "map": 9, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+                { "marker": "zone_3",               "x": 814, "y": 1133, "click": "transition", "zone": 54, "map": 5, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+                { "marker": "zone_4",               "x": 848, "y": 987, "click": "transition", "zone": 54, "map": 5, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+                { "marker": "zone_5",               "x": 904, "y": 782, "click": "transition", "zone": 54, "map": 3, "color": { "red": 120, "green": 120, "blue": 220, "alpha": 220, }, },
+                //Alzadaal Undersea Ruins
+                { "marker": "zone_1",               "x": 961, "y": 1305, "click": "transition", "zone": 72, "map": 7, },
+                { "marker": "zone_2",               "x": 1129, "y": 1348, "click": "transition", "zone": 72, "map": 12, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\115.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\4\\47.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 3,
+            "bg": "79_3.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [ ],
+            "dats": [
+                {
+                    "dat": "ROM\\284\\116.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 4,
+            "bg": "79_4.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "unity_junction",               "x": 953, "y": 1029, },
+                { "marker": "unity_junction",               "x": 1026, "y": 930, },
+                { "marker": "unity_junction",               "x": 1164, "y": 945, },
+
+                { "marker": "unity_arrival",                "x": 1006, "y": 1084, },
+
+                //Alzadaal Undersea Ruins
+                { "marker": "zone_5",               "x": 1001, "y": 1103, "click": "transition", "zone": 72, "map": 9, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\284\\117.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

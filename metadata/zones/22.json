@@ -1,0 +1,45 @@
+{ // Promyvion - Vahzl
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "22.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "memory_receptacle",             "x": 1150, "y": 1029, },
+                { "marker": "memory_receptacle",             "x": 964, "y": 1541, },
+                { "marker": "memory_receptacle",             "x": 1401, "y": 1362, },
+                { "marker": "memory_receptacle",             "x": 1283, "y": 1226, },
+                { "marker": "memory_receptacle",             "x": 1423, "y": 1027, },
+                { "marker": "memory_receptacle",             "x": 1585, "y": 1082, },
+                { "marker": "memory_receptacle",             "x": 1727, "y": 900, },
+                { "marker": "memory_receptacle",             "x": 1729, "y": 505, },
+                { "marker": "memory_receptacle",             "x": 1218, "y": 900, },
+                { "marker": "memory_receptacle",             "x": 813, "y": 612, },
+                { "marker": "memory_receptacle",             "x": 765, "y": 780, },
+
+                { "marker": "promyvion_exit",                "x": 959, "y": 962, },
+                { "marker": "promyvion_exit",                "x": 947, "y": 630, },
+                { "marker": "promyvion_exit",                "x": 1482, "y": 907, },
+                { "marker": "promyvion_exit",                "x": 1537, "y": 1430, },
+
+                // Pso'xja
+                { "marker": "promyvion_exit",                "x": 1023, "y": 1152, "click": "transition", "zone": 9, "map": 15, },
+                // Spire of Vahzl
+                { "marker": "zone",                          "x": 805, "y": 1085, "click": "transition", "zone": 23, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\104.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\4\\0.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

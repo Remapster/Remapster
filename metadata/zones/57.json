@@ -1,0 +1,20 @@
+{
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "57.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [ 
+                // Arrapago Reef
+                { "marker": "zone",                          "x": 1196, "y": 762, "click": "transition", "zone": 54, "map": 4, },
+                // Caedarva Mire
+                { "marker": "zone",                          "x": 859, "y": 1296, "click": "transition", "zone": 79, "map": 1, },
+                //bf?
+                { "marker": "zone_to",                       "x": 961, "y": 604, "tooltip": "From Battlefield", },
+            ],
+        },
+    ],
+}

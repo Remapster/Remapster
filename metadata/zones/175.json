@@ -1,0 +1,93 @@
+{ // The Eldieme Necropolis [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "map_buttons": {
+        "left": { "x": 832, "y": 340, },  
+        "right": { "x": 1217, "y": 340, },  
+    },
+    "maps": [
+        {
+            "bg": "175_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "survival_guide",            "x": 1308, "y": 1183, },
+                
+                { "marker": "drop_a",                        "x": 929, "y": 802, "click": "transition", "zone": 175, "map": 2, },
+                { "marker": "drop_b",                        "x": 737, "y": 992, "click": "transition", "zone": 175, "map": 2, },
+                { "marker": "drop_c",                        "x": 929, "y": 1182, "click": "transition", "zone": 175, "map": 2, },
+                { "marker": "map_to_e",                      "x": 1246, "y": 1183, "click": "transition", "zone": 175, "map": 3, },
+
+                { "marker": "zone_1",                        "x": 1309, "y": 1226, "click": "transition", "zone": 84, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\80.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\79.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "175_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "voidwatch_rift",                "x": 1212, "y": 1276, }, 
+                { "marker": "voidwatch_rift",                "x": 1504, "y": 1120, }, 
+                { "marker": "voidwatch_rift",                "x": 1284, "y": 828, }, 
+
+                { "marker": "land_a",                        "x": 1502, "y": 1120, "click": "transition", "zone": 175, "map": 1, },
+                { "marker": "land_b",                        "x": 1311, "y": 1317, "click": "transition", "zone": 175, "map": 1, },
+                { "marker": "land_c",                        "x": 1502, "y": 1508, "click": "transition", "zone": 175, "map": 1, },
+
+                { "marker": "map_d",                         "x": 1555, "y": 1511, "click": "transition", "zone": 175, "map": 3, },
+
+                { "marker": "zone_2",                        "x": 1760, "y": 840, "click": "transition", "zone": 84, },
+                { "marker": "zone_3",                        "x": 1307, "y": 1084, "click": "transition", "zone": 84, },
+                { "marker": "zone_4",                        "x": 736, "y": 1152, "click": "transition", "zone": 84, },
+                { "marker": "zone_5",                        "x": 964, "y": 932, "click": "transition", "zone": 84, },
+                { "marker": "zone_7",                        "x": 530, "y": 481, "click": "transition", "zone": 84, },
+                { "marker": "zone_8",                        "x": 338, "y": 1187, "click": "transition", "zone": 84, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\81.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\80.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "175_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "map_d",                         "x": 868, "y": 866, "click": "transition", "zone": 175, "map": 2, },
+                { "marker": "map_from_e",                    "x": 1207, "y": 800, "click": "transition", "zone": 175, "map": 1, },
+                
+                { "marker": "zone_6",                        "x": 1314, "y": 1196, "click": "transition", "zone": 84, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\82.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\81.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

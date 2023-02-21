@@ -1,0 +1,144 @@
+{ // Gusgen Mines
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 270, },  
+        "right": { "x": 1217, "y": 270, },  
+    },
+    "maps": [
+        {
+            "bg": "196_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "chest", "x": 937, "y": 877, }, // "world": { "x": -14.13, "y": -85.554, "z": -39.999, }, 
+                { "marker": "chest", "x": 1053, "y": 843, }, // "world": { "x": 58.307, "y": -52.149, "z": -39.959, }, 
+
+                { "marker": "mining", "x": 917, "y": 986, }, // "world": { "x": -26.623, "y": -141.508, "z": -60.805, }, 
+                { "marker": "mining", "x": 921, "y": 1031, }, // "world": { "x": -24.341, "y": -169.115, "z": -60.806, }, 
+                { "marker": "mining", "x": 941, "y": 917, }, // "world": { "x": -12.087, "y": -85.6435, "z": -40.068, }, 
+                { "marker": "mining", "x": 1074, "y": 1038, }, // "world": { "x": 71.523, "y": -174.06, "z": -60.258, }, 
+                { "marker": "mining", "x": 1109, "y": 1119, }, // "world": { "x": 92.931, "y": -224.312, "z": -60.659, }, 
+
+                { "marker": "voidwatch_rift",                "x": 776, "y": 928, },
+
+                { "marker": "survival_guide",                "x": 1056, "y": 1193, },
+
+                { "marker": "lever",                         "x": 954, "y": 855, },
+                { "marker": "lever",                         "x": 992, "y": 855, },
+                { "marker": "lever",                         "x": 1030, "y": 855, },
+
+                // Konschtat Highlands
+                { "marker": "zone",                          "x": 1018, "y": 1313, "click": "transition", "zone": 108, },
+                // Oldton Movalpolis
+                { "marker": "zone",                          "x": 1131, "y": 1191, "click": "transition", "zone": 11, },
+
+                { "marker": "map_a",                         "x": 954, "y": 732, "click": "transition", "zone": 196, "map": 2, },
+                { "marker": "map_b",                         "x": 994, "y": 732, "click": "transition", "zone": 196, "map": 2, },
+                { "marker": "map_c",                         "x": 1034, "y": 732, "click": "transition", "zone": 196, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\26.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "196_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 15,
+            "markers": [
+                { "marker": "chest", "x": 1186, "y": 1049, }, // "world": { "x": 141.517, "y": 29.685, "z": -41.565, }, 
+                { "marker": "chest", "x": 1207, "y": 744, }, // "world": { "x": 154.561, "y": 220.13, "z": -41.685, }, 
+                { "marker": "chest", "x": 1002, "y": 789, }, // "world": { "x": 25.952, "y": 191.905, "z": -40.1, }, 
+                { "marker": "chest", "x": 854, "y": 695, }, // "world": { "x": -66.074, "y": 250.589, "z": -39.829, }, 
+                { "marker": "chest", "x": 740, "y": 1107, }, // "world": { "x": -137.702, "y": -6.666, "z": -41.291, }, 
+                { "marker": "chest", "x": 950, "y": 914, }, // "world": { "x": -6.105, "y": 113.459, "z": -34.1, }, 
+                { "marker": "chest", "x": 953, "y": 896, }, // "world": { "x": -4.463, "y": 125.082, "z": -20, }, 
+                { "marker": "chest", "x": 1035, "y": 833, }, // "world": { "x": 47.06, "y": 164.572, "z": -20.199, }, 
+                { "marker": "chest", "x": 1050, "y": 860, }, // "world": { "x": 56.098, "y": 147.475, "z": -19.823, }, 
+                { "marker": "chest", "x": 1041, "y": 893, }, // "world": { "x": 50.596, "y": 126.625, "z": -19.842, }, 
+
+                { "marker": "mining", "x": 741, "y": 855, }, // "world": { "x": -137.089, "y": 150.613, "z": -40.658, }, 
+                { "marker": "mining", "x": 857, "y": 690, }, // "world": { "x": -64.416, "y": 253.775, "z": -40.104, }, 
+                { "marker": "mining", "x": 1004, "y": 997, }, // "world": { "x": 27.651, "y": 62.101, "z": -40.074, }, 
+                { "marker": "mining", "x": 1010, "y": 783, }, // "world": { "x": 31.35, "y": 195.396, "z": -41.101, }, 
+                { "marker": "mining", "x": 1121, "y": 761, }, // "world": { "x": 100.512, "y": 209.397, "z": -41.629, }, 
+                { "marker": "mining", "x": 1193, "y": 1056, }, // "world": { "x": 145.349, "y": 24.71, "z": -40.45, }, 
+
+                { "marker": "voidwatch_rift",                "x": 1216, "y": 1120, },
+
+                { "marker": "lever",                         "x": 954, "y": 859, },
+                { "marker": "lever",                         "x": 992, "y": 859, },
+                { "marker": "lever",                         "x": 1030, "y": 859, },
+
+                { "marker": "map_a",                         "x": 954, "y": 1167, "click": "transition", "zone": 196, "map": 1, },
+                { "marker": "map_b",                         "x": 994, "y": 1167, "click": "transition", "zone": 196, "map": 1, },
+                { "marker": "map_c",                         "x": 1034, "y": 1167, "click": "transition", "zone": 196, "map": 1, },
+                { "marker": "map_d",                         "x": 954, "y": 760, "click": "transition", "zone": 196, "map": 3, },
+                { "marker": "map_e",                         "x": 994, "y": 760, "click": "transition", "zone": 196, "map": 3, },
+                { "marker": "map_f",                         "x": 1034, "y": 760, "click": "transition", "zone": 196, "map": 3, },
+
+                { "marker": "map_g",                         "x": 706, "y": 737, "click": "transition", "zone": 196, "map": 4, },
+                { "marker": "drop_j",                        "x": 1185, "y": 755, "click": "transition", "zone": 196, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\27.DAT",
+                    "type": 2
+                },
+                {
+                    "dat": "ROM\\18\\117.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "196_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 16,
+            "markers": [
+                { "marker": "mining", "x": 743, "y": 1029, }, // "world": { "x": -145.42, "y": 326.76, "z": -28.425, }, 
+                { "marker": "mining", "x": 1225, "y": 1205, }, // "world": { "x": 155.746, "y": 216.857, "z": -20.678, }, 
+
+                { "marker": "voidwatch_rift",                "x": 1024, "y": 840, },
+                { "marker": "map_d",                         "x": 928, "y": 1244, "click": "transition", "zone": 196, "map": 2, },
+                { "marker": "map_e",                         "x": 992, "y": 1244, "click": "transition", "zone": 196, "map": 2, },
+                { "marker": "map_f",                         "x": 1060, "y": 1244, "click": "transition", "zone": 196, "map": 2, },
+                { "marker": "land_j",                        "x": 1125, "y": 1129, "click": "transition", "zone": 196, "map": 2, },
+                { "marker": "drop_h",                        "x": 735, "y": 1002, "click": "transition", "zone": 196, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\28.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "196_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 17,
+            "markers": [ 
+                { "marker": "mining", "x": 940, "y": 987, }, // "world": { "x": -172.555, "y": 303.216, "z": -0.33, }, 
+                { "marker": "mining", "x": 942, "y": 869, }, // "world": { "x": -171.214, "y": 376.661, "z": -0.1, }, 
+                { "marker": "mining", "x": 958, "y": 1115, }, // "world": { "x": -161.341, "y": 222.992, "z": -24.382, }, 
+                { "marker": "mining", "x": 1044, "y": 1061, }, // "world": { "x": -107.372, "y": 256.981, "z": -0.38, }, 
+
+                { "marker": "map_g",                         "x": 939, "y": 1124, "click": "transition", "zone": 196, "map": 2, },
+                { "marker": "land_h",                         "x": 997, "y": 928, "click": "transition", "zone": 196, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\29.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,79 @@
+{ // Moh Gates
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 816, "y": 333, },  
+        "right": { "x": 1248, "y": 333, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "269_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "mining",                                 "x": 953, "y": 625, },
+                { "marker": "mining",                                 "x": 956, "y": 682, },
+                { "marker": "mining",                                 "x": 857, "y": 795, },
+                { "marker": "mining",                                 "x": 856, "y": 880, },
+                { "marker": "mining",                                 "x": 1037, "y": 843, },
+                { "marker": "mining",                                 "x": 837, "y": 1373, },
+                { "marker": "mining",                                 "x": 996, "y": 1392, },
+                { "marker": "mining",                                 "x": 1125, "y": 1071, },
+                { "marker": "mining",                                 "x": 1227, "y": 981, },
+                { "marker": "mining",                                 "x": 1292, "y": 846, },
+                { "marker": "mining",                                 "x": 1325, "y": 846, },
+                { "marker": "mining",                                 "x": 1330, "y": 804, },
+                { "marker": "mining",                                 "x": 1425, "y": 822, },
+
+                { "marker": "lost_article",                           "x": 967, "y": 799, },
+                { "marker": "lost_article",                           "x": 1273, "y": 832, },
+                { "marker": "lost_article",                           "x": 830, "y": 1319, },
+                { "marker": "lost_article",                           "x": 1089, "y": 1180, },
+
+                { "marker": "rieve_colonization",                     "x": 896, "y": 1037, },
+                { "marker": "rieve_colonization",                     "x": 1109, "y": 870, },
+
+                { "marker": "climbing",                               "x": 1043, "y": 1340, },
+                { "marker": "climbing",                               "x": 1201, "y": 1204, },
+
+                // Cirdas Caverns
+                { "marker": "zone",                                   "x": 494, "y": 1409, "click": "transition", "zone": 270, "map": 1, }, 
+
+                // Morimar Basalt Fields
+                { "marker": "zone_1",                                 "x": 827, "y": 612, "click": "transition", "zone": 265, "map": 1, }, 
+
+                // Yahse Hunting Grounds
+                { "marker": "zone_1",                                 "x": 950, "y": 1569, "click": "transition", "zone": 260, "map": 1, }, 
+                { "marker": "zone_2",                                 "x": 1263, "y": 1385, "click": "transition", "zone": 260, "map": 1, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\293\\4.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "id": 2,
+            "bg": "269_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "questionmarks",                          "x": 927, "y": 1222, },
+
+                // Morimar Basalt Fields
+                { "marker": "zone_from_2",                            "x": 672, "y": 1153, "click": "transition", "zone": 265, "map": 1, "transition": "Teleport to", }, 
+
+                // Ra"Kaznar Inner Courts
+                { "marker": "zone_to",                                "x": 1120, "y": 768, "click": "transition", "zone": 276, "map": 1, "transition": "Teleport from", }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\293\\5.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

@@ -1,0 +1,63 @@
+{ // Oldton Movalpolis
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "11.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "chest", "x": 926, "y": 895, }, // "world": { "x": -140.636, "y": 200.498, "z": 7.999, }, 
+                { "marker": "chest", "x": 929, "y": 965, }, // "world": { "x": -138.897, "y": 157.084, "z": 8, }, 
+                { "marker": "chest", "x": 772, "y": 1165, }, // "world": { "x": -236.521, "y": 32.003, "z": 12.001, }, 
+                { "marker": "chest", "x": 1099, "y": 1047, }, // "world": { "x": -32.31, "y": 105.692, "z": 12.001, }, 
+                { "marker": "chest", "x": 1119, "y": 1110, }, // "world": { "x": -19.717, "y": 66.538, "z": 7.973, }, 
+                { "marker": "chest", "x": 1259, "y": 1369, }, // "world": { "x": 67.304, "y": -95.506, "z": 15.973, }, 
+                { "marker": "chest", "x": 1402, "y": 1355, }, // "world": { "x": 156.833, "y": -86.775, "z": 14, }, 
+                { "marker": "chest", "x": 1468, "y": 1338, }, // "world": { "x": 197.942, "y": -76.187, "z": 7.995, }, 
+                { "marker": "chest", "x": 1449, "y": 1285, }, // "world": { "x": 186.486, "y": -42.94, "z": 8, }, 
+                { "marker": "chest", "x": 1011, "y": 1275, }, // "world": { "x": -87.437, "y": -37.08, "z": 22.927, }, 
+                { "marker": "chest", "x": 924, "y": 1618, }, // "world": { "x": -141.654, "y": -251, "z": 8, }, 
+                { "marker": "chest", "x": 922, "y": 1713, }, // "world": { "x": -142.762, "y": -310.777, "z": 8, }, 
+
+                { "marker": "mining", "x": 625, "y": 740, }, // "world": { "x": -328.808, "y": 297.294, "z": -2.267, }, 
+                { "marker": "mining", "x": 732, "y": 1047, }, // "world": { "x": -261.965, "y": 105.879, "z": 0.17, }, 
+                { "marker": "mining", "x": 867, "y": 870, }, // "world": { "x": -177.497, "y": 216.203, "z": 2.548, }, 
+                { "marker": "mining", "x": 886, "y": 868, }, // "world": { "x": -165.574, "y": 217.462, "z": 6.665, }, 
+                { "marker": "mining", "x": 932, "y": 1126, }, // "world": { "x": -136.898, "y": 56.038, "z": 6.974, }, 
+                { "marker": "mining", "x": 939, "y": 1450, }, // "world": { "x": -132.136, "y": -146.5315, "z": 12.4515, }, 
+                { "marker": "mining", "x": 981, "y": 1057, }, // "world": { "x": -105.935, "y": 99.428, "z": 7.78, }, 
+                { "marker": "mining", "x": 993, "y": 1059, }, // "world": { "x": -98.912, "y": 98.006, "z": 7.446, }, 
+                { "marker": "mining", "x": 1102, "y": 1242, }, // "world": { "x": -30.6395, "y": -16.1495, "z": 13.416, }, 
+                { "marker": "mining", "x": 1108, "y": 1442, }, // "world": { "x": -26.873, "y": -141.367, "z": 11.378, }, 
+
+                { "marker": "survival_guide",             "x": 732, "y": 1302, }, 
+                { "marker": "geomagnetic_fount",          "x": 1436, "y": 1372, }, 
+
+                // Gusgen Mines
+                { "marker": "zone",                          "x": 540, "y": 452, "click": "transition", "zone": 196, },
+                // Newton Movalpolis
+                { "marker": "zone_1",                        "x": 1309, "y": 995, "click": "transition", "zone": 12, },
+                { "marker": "zone_2",                        "x": 1374, "y": 1180, "click": "transition", "zone": 12, },
+                { "marker": "zone_3",                        "x": 1568, "y": 1269, "click": "transition", "zone": 12, },
+                { "marker": "zone_4",                        "x": 1504, "y": 1468, "click": "transition", "zone": 12, },
+                { "marker": "zone_5",                        "x": 1287, "y": 1505, "click": "transition", "zone": 12, },
+                { "marker": "zone_6",                        "x": 1187, "y": 1572, "click": "transition", "zone": 12, },
+                // North Gustaberg
+                { "marker": "zone_1",                        "x": 632, "y": 1376, "click": "transition", "zone": 106, },
+                { "marker": "zone_2",                        "x": 579, "y": 1635, "click": "transition", "zone": 106, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\96.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\3\\120.DAT",
+                    "type": 1
+                }
+            ],
+        },
+    ],
+}

@@ -1,0 +1,112 @@
+{ // Garlaige Citadel
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 335, },  
+        "right": { "x": 1217, "y": 335, },  
+    },
+    "maps": [
+        {
+            "bg": "200_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "voidwatch_rift",                "x": 1056, "y": 864, },
+                { "marker": "voidwatch_rift",                "x": 928, "y": 1120, },
+                
+                { "marker": "survival_guide",                "x": 859, "y": 890, },
+
+                { "marker": "zone_1",                        "x": 870, "y": 825, "click": "transition", "zone": 120, },
+                { "marker": "map_a",                         "x": 1178, "y": 1122, "click": "transition", "zone": 200, "map": 2, },
+                { "marker": "map_b",                         "x": 930, "y": 912, "click": "transition", "zone": 200, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\42.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "200_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "coffer", "x": 1128, "y": 1216, }, // "world": { "x": -20.193, "y": 85.064, "z": 5.144, }, 
+                { "marker": "coffer", "x": 867, "y": 1256, }, // "world": { "x": -183.168, "y": 59.951, "z": -3.25, }, 
+                { "marker": "coffer", "x": 956, "y": 744, }, // "world": { "x": -127.756, "y": 379.906, "z": 0, }, 
+                { "marker": "coffer", "x": 1127, "y": 877, }, // "world": { "x": -20.57, "y": 296.848, "z": -3.25, }, 
+                { "marker": "coffer", "x": 1192, "y": 749, }, // "world": { "x": 20.042, "y": 376.955, "z": -9.25, }, 
+
+                { "marker": "chest", "x": 899, "y": 789, }, // "world": { "x": -163.053, "y": 351.988, "z": 0, }, 
+                { "marker": "chest", "x": 1025, "y": 1128, }, // "world": { "x": -84.561, "y": 139.762, "z": 5.269, }, 
+                { "marker": "chest", "x": 1060, "y": 1210, }, // "world": { "x": -62.448, "y": 88.577, "z": 0, }, 
+                { "marker": "chest", "x": 963, "y": 1173, }, // "world": { "x": -122.826, "y": 112.01, "z": 0, }, 
+                { "marker": "chest", "x": 808, "y": 1083, }, // "world": { "x": -220.049, "y": 167.949, "z": 0, }, 
+                { "marker": "chest", "x": 1183, "y": 1009, }, // "world": { "x": 14.274, "y": 214.198, "z": 6, }, 
+                { "marker": "chest", "x": 1147, "y": 877, }, // "world": { "x": -7.949, "y": 296.822, "z": -0.143, }, 
+                { "marker": "chest", "x": 1019, "y": 872, }, // "world": { "x": -88.405, "y": 299.916, "z": 4.784, }, 
+                { "marker": "chest", "x": 932, "y": 827, }, // "world": { "x": -142.4, "y": 328.437, "z": 0, }, 
+
+                { "marker": "voidwatch_rift",                "x": 928, "y": 1056, },
+
+                { "marker": "zone_2",                        "x": 1187, "y": 656, "click": "transition", "zone": 120, },
+                { "marker": "map_a",                         "x": 808, "y": 991, "click": "transition", "zone": 200, "map": 1, },
+                { "marker": "map_c",                         "x": 995, "y": 1236, "click": "transition", "zone": 200, "map": 3, },
+                { "marker": "map_d",                         "x": 901, "y": 1253, "click": "transition", "zone": 200, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\43.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "200_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "coffer", "x": 984, "y": 1080, }, // "world": { "x": 9.831, "y": 10.208, "z": 5.781, }, 
+                { "marker": "coffer", "x": 1128, "y": 931, }, // "world": { "x": 100.057, "y": 103.2, "z": -3.25, }, 
+
+                { "marker": "map_c",                         "x": 801, "y": 951, "click": "transition", "zone": 200, "map": 2, },
+                { "marker": "map_d",                         "x": 675, "y": 951, "click": "transition", "zone": 200, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\44.DAT",
+                    "type": 2
+                },
+                {
+                    "dat": "ROM\\18\\120.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "200_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 16,
+            "markers": [
+                { "marker": "chest", "x": 852, "y": 925, }, // "world": { "x": -352.798, "y": 266.998, "z": 15.602, }, 
+                { "marker": "unity_junction",                "x": 828, "y": 892, },
+                { "marker": "unity_junction",                "x": 1140, "y": 828, },
+                { "marker": "unity_junction",                "x": 992, "y": 968, },
+                { "marker": "unity_arrival",                "x": 928, "y": 828, },
+
+                { "marker": "map_b",                         "x": 984, "y": 741, "click": "transition", "zone": 200, "map": 1, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\34.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,55 @@
+{ // Western Adoulin
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "256.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "auctionhouse",           "x": 640, "y": 1320, }, 
+                { "marker": "residential",            "x": 950, "y": 1580, },
+
+                { "marker": "coalition_pioneers",     "x": 590, "y": 940, },
+                { "marker": "coalition_couriers",     "x": 920, "y": 890, },
+                { "marker": "coalition_mummers",      "x": 800, "y": 1350, },
+                { "marker": "coalition_inventors",    "x": 1300, "y": 1220, },
+
+                { "marker": "magicshop",              "x": 1130, "y": 705, },
+                
+                { "marker": "gobbiebox",              "x": 1039, "y": 1332, },
+
+                { "marker": "waypoint_1",             "x": 974, "y": 1042, },
+                { "marker": "waypoint_2",             "x": 602, "y": 1061, },
+                { "marker": "waypoint_3",             "x": 889, "y": 1280, },
+                { "marker": "waypoint_4",             "x": 1254, "y": 1181, },
+                { "marker": "waypoint_5",             "x": 743, "y": 1264, },
+                { "marker": "waypoint_6",             "x": 967, "y": 1418, },
+                { "marker": "waypoint_7",             "x": 1515, "y": 1144, },
+                { "marker": "waypoint_8",             "x": 1003, "y": 500, },
+                { "marker": "waypoint_9",             "x": 1119, "y": 615, },
+
+                { "marker": "homepoint_1",            "x": 685, "y": 1126, },
+                { "marker": "homepoint_2",            "x": 1058, "y": 1548, },
+
+                // Ceizak Battlegrounds
+                { "marker": "zone",                   "x": 422, "y": 1107, "click": "transition", "zone": 261, },       
+                
+                // Eastern Adoulin
+                { "marker": "zone",                   "x": 1735, "y": 1091, "click": "transition", "zone": 257, },  
+
+                // Rala Waterways
+                { "marker": "zone_1",                 "x": 711, "y": 652, "click": "transition", "zone": 258, },  
+                { "marker": "zone_2",                 "x": 1448, "y": 1001, "click": "transition", "zone": 258, },  
+                { "marker": "zone_3",                 "x": 1200, "y": 1498, "click": "transition", "zone": 258, },             
+
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\292\\108.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

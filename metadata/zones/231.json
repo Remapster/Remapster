@@ -1,0 +1,50 @@
+{ // Northern San d"Oria
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "231.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "residential",               "x": 1650, "y": 1300, },
+
+                { "marker": "carpenter",                 "x": 580, "y": 350, },
+                { "marker": "blacksmith",                "x": 560, "y": 700, },
+
+                { "marker": "weaponshop",                "x": 580, "y": 550, },
+                { "marker": "inn",                       "x": 700, "y": 1120, },
+                { "marker": "furniture",                 "x": 880, "y": 1120, },
+
+                { "marker": "synergyfurnace",            "x": 819, "y": 517, },
+                { "marker": "synergyfurnace",            "x": 819, "y": 437, },
+
+                { "marker": "survival_guide",            "x": 670, "y": 950, "w512_x": 675, "w1024_x": 675, "w1024_y": 940, },
+
+                { "marker": "homepoint_1",               "x": 635, "y": 1000, "w1024_y": 1010, },
+                { "marker": "homepoint_2",               "x": 1248, "y": 911, },
+                { "marker": "homepoint_3",               "x": 1439, "y": 1185, },
+                { "marker": "homepoint_4",               "x": 788, "y": 592, },
+
+                // Southern San d"Oria
+                { "marker": "zone",                      "x": 1218, "y": 1373, "click": "transition", "zone": 230, }, 
+
+                // Port San d"Oria
+                { "marker": "zone",                      "x": 843, "y": 324, "click": "transition", "zone": 232, }, 
+
+                //Chateau d"Oraguille
+                { "marker": "zone",                      "x": 1218, "y": 728, "click": "transition", "zone": 233, }, 
+
+                // West Ronfaure
+                { "marker": "zone_2",                    "x": 359, "y": 1078, "click": "transition", "zone": 100, },  
+                { "marker": "zone_3",                    "x": 445, "y": 883, "click": "transition", "zone": 100, },       
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\60.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

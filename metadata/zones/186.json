@@ -1,0 +1,22 @@
+{ // Dynamis - Bastok
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "dynamis",
+    "maps": [
+        {
+            "bg": "186.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                // Bastok Mines
+                { "marker": "dynamis_threshold",     "x": 1465, "y": 1011, "click": "transition", "zone": 234, },   
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\267\\113.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

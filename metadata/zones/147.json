@@ -1,0 +1,91 @@
+{ // Bedeaux
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 380, "y": 338, },  
+        "right": { "x": 850, "y": 338, },  
+    },
+    "maps": [
+        {
+            "id": 1,
+            "bg": "147_1.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "chest", "x": 1219, "y": 1030, }, // "world": { "x": 81.814, "y": 1.523, "z": -3.25, }, 
+                { "marker": "chest", "x": 1284, "y": 820, }, // "world": { "x": 122.451, "y": 132.482, "z": -2.468, }, 
+                { "marker": "chest", "x": 1343, "y": 907, }, // "world": { "x": 159.081, "y": 78.207, "z": -3.275, }, 
+                { "marker": "chest", "x": 1329, "y": 983, }, // "world": { "x": 150.931, "y": 30.893, "z": -2.969, }, 
+                { "marker": "chest", "x": 1492, "y": 1123, }, // "world": { "x": 252.52, "y": -56.725, "z": -3, }, 
+                { "marker": "chest", "x": 1346, "y": 1125, }, // "world": { "x": 161.465, "y": -58.075, "z": -3, }, 
+                { "marker": "chest", "x": 1527, "y": 959, }, // "world": { "x": 274.491, "y": 45.577, "z": -3.249, }, 
+                { "marker": "chest", "x": 1524, "y": 832, }, // "world": { "x": 272.33, "y": 125.156, "z": -3.338, }, 
+                { "marker": "chest", "x": 1361, "y": 753, }, // "world": { "x": 170.554, "y": 174.293, "z": -3, }, 
+                { "marker": "chest", "x": 1260, "y": 688, }, // "world": { "x": 107.592, "y": 215.188, "z": -3, }, 
+                { "marker": "chest", "x": 1220, "y": 844, }, // "world": { "x": 82.216, "y": 117.415, "z": -3.196, }, 
+                { "marker": "chest", "x": 1125, "y": 897, }, // "world": { "x": 22.898, "y": 84.606, "z": -2.981, }, 
+
+                { "marker": "mute",                          "x": 809, "y": 1124, },
+                { "marker": "afflictor",                     "x": 745, "y": 1242, },
+                { "marker": "afflictor",                     "x": 831, "y": 1246, },
+
+                { "marker": "survival_guide",                "x": 666, "y": 853, },
+
+                { "marker": "zone",                          "x": 554, "y": 863, "click": "transition", "zone": 109, },
+
+                { "marker": "map_a",                         "x": 997, "y": 901, "click": "transition", "zone": 147, "map": 2, },
+                { "marker": "map_b",                         "x": 737, "y": 969, "click": "transition", "zone": 147, "map": 2, },
+                { "marker": "map_c",                         "x": 1386, "y": 772, "click": "transition", "zone": 147, "map": 2, },
+                { "marker": "map_to_d",                      "x": 1475, "y": 1058, "click": "transition", "zone": 147, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\62.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "id": 15,
+            "bg": "147_2.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "coffer", "x": 1435, "y": 914, }, // "world": { "x": 216.974, "y": 68.79, "z": 39.702, }, 
+                { "marker": "coffer", "x": 1680, "y": 928, }, // "world": { "x": 369.956, "y": 59.954, "z": 24.075, }, 
+                { "marker": "coffer", "x": 1751, "y": 878, }, // "world": { "x": 414.43, "y": 91.361, "z": 23.859, }, 
+                { "marker": "coffer", "x": 1696, "y": 783, }, // "world": { "x": 380.187, "y": 150.749, "z": 24.019, }, 
+                { "marker": "coffer", "x": 1618, "y": 865, }, // "world": { "x": 330.943, "y": 99.591, "z": 24.244, }, 
+                { "marker": "coffer", "x": 1498, "y": 785, }, // "world": { "x": 256.112, "y": 149.514, "z": 39.805, }, 
+                { "marker": "coffer", "x": 1388, "y": 871, }, // "world": { "x": 187.398, "y": 95.752, "z": 39.999, }, 
+                { "marker": "coffer", "x": 1361, "y": 984, }, // "world": { "x": 170.601, "y": 25.066, "z": 39.831, }, 
+
+                { "marker": "geomagnetic_fount",             "x": 928, "y": 843, "w2048_y": 837, },
+
+                { "marker": "mute",                          "x": 928, "y": 877, "w2048_y": 882, },
+                { "marker": "mute",                          "x": 1375, "y": 1000, },
+                { "marker": "mute",                          "x": 1764, "y": 869, },
+                { "marker": "mute",                          "x": 1698, "y": 805, },
+                { "marker": "afflictor",                     "x": 864, "y": 998, },
+                { "marker": "afflictor",                     "x": 1635, "y": 869, },
+                { "marker": "afflictor",                     "x": 1697, "y": 934, },
+                { "marker": "afflictor",                     "x": 1503, "y": 802, },
+                
+                { "marker": "map_a",                         "x": 1042, "y": 905, "click": "transition", "zone": 147, "map": 1, },
+                { "marker": "map_b",                         "x": 785, "y": 969, "click": "transition", "zone": 147, "map": 1, },
+                { "marker": "map_c",                         "x": 1326, "y": 755, "click": "transition", "zone": 147, "map": 1, },
+                { "marker": "map_from_d",                    "x": 1471, "y": 1008, "click": "transition", "zone": 147, "map": 1, },
+
+                { "marker": "zone_1",                        "x": 1125, "y": 935, "click": "transition", "zone": 148, },
+                { "marker": "zone_from_2",                   "x": 1632, "y": 999, "click": "transition", "zone": 148, },
+                { "marker": "zone_to_3",                     "x": 1499, "y": 984, "click": "transition", "zone": 148, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\63.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

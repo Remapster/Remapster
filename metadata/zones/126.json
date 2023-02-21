@@ -1,0 +1,44 @@
+{ // Qufim Island
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "126.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "unity_junction",            "x": 896, "y": 963, },
+                { "marker": "unity_junction",            "x": 1136, "y": 1006, },
+                { "marker": "unity_junction",            "x": 926, "y": 851, },
+                { "marker": "voidwatch_rift",            "x": 1144, "y": 904, },
+                { "marker": "voidwatch_rift",            "x": 1082, "y": 829, },
+                { "marker": "voidwatch_rift",            "x": 928, "y": 724, },
+
+                { "marker": "unity_arrival",             "x": 1174, "y": 1039, },
+                
+                { "marker": "outpost",                   "x": 828, "y": 786, },
+
+                { "marker": "homepoint_1",               "x": 859, "y": 950, "w1024_y": 945, },
+
+                { "marker": "undulating_confluence",     "x": 851, "y": 964, "w512_x": 846, "w1024_x": 846, "click": "transition", "zone": 288, },
+
+                // Misareaux Coast
+                { "marker": "swirling_vortex",           "x": 682, "y": 746, "click": "transition", "zone": 25, "transition": "Teleport to", },
+                // Behemoth"s Dominion
+                { "marker": "zone",                      "x": 429, "y": 642, "click": "transition", "zone": 127, },
+                // Port Jeuno
+                { "marker": "zone",                      "x": 1134, "y": 1463, "click": "transition", "zone": 246, }, 
+                // Lower Delkfutt"s Tower 
+                { "marker": "zone",                      "x": 762, "y": 765, "click": "transition", "zone": 184, }, 
+                // Dynamis - Qufim
+                { "marker": "dynamis_hieroglyphics",     "x": 1035, "y": 892, "click": "transition", "zone": 41, }, 
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\47.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

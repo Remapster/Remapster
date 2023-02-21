@@ -1,0 +1,39 @@
+{ // Riverne Site B01
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "29.png",
+            "id": [1, 2],
+            "width": 2048,
+            "height": 2048,
+            "markers": [ 
+                { "marker": "homepoint_1",                   "x": 672, "y": 1036, }, // Home Point #1
+                { "marker": "geomagnetic_fount",             "x": 428, "y": 1328, },
+
+                // Monarch Linn
+                { "marker": "zone",                          "x": 655, "y": 1097, "click": "transition", "zone": 31, },
+                // Misareaux Coast
+                { "marker": "zone",                          "x": 1764, "y": 1105, "click": "transition", "zone": 25, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\283\\114.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\4\\10.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM\\283\\115.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\4\\11.DAT",
+                    "type": 1
+                }
+            ],
+        },
+   ],
+}

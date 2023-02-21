@@ -1,0 +1,137 @@
+{ // The Boyahda Tree
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 782, "y": 335, },  
+        "right": { "x": 1267, "y": 335, },  
+    },
+    "legend": {
+        "x": 220,
+        "y": 1500,
+    },
+    "maps": [
+        {
+            "bg": "153_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "coffer", "x": 539, "y": 493, }, // "world": { "x": 28.477, "y": 145.925, "z": 6.335, }, 
+                { "marker": "coffer", "x": 247, "y": 704, }, // "world": { "x": -62.707, "y": 80.017, "z": 8.787, }, 
+                { "marker": "coffer", "x": 127, "y": 730, }, // "world": { "x": -100.194, "y": 71.802, "z": 7.716, }, 
+                { "marker": "coffer", "x": 532, "y": 653, }, // "world": { "x": 26.121, "y": 95.937, "z": 6.102, }, 
+                { "marker": "coffer", "x": 666, "y": 786, }, // "world": { "x": 68.144, "y": 54.531, "z": 6.428, }, 
+                { "marker": "coffer", "x": 794, "y": 876, }, // "world": { "x": 108.235, "y": 26.143, "z": 7.085, }, 
+                { "marker": "coffer", "x": 884, "y": 876, }, // "world": { "x": 136.094, "y": 26.152, "z": 10.6, }, 
+                { "marker": "coffer", "x": 1013, "y": 752, }, // "world": { "x": 176.461, "y": 65.105, "z": 8.172, }, 
+                { "marker": "coffer", "x": 1039, "y": 1128, }, // "world": { "x": 184.816, "y": -52.454, "z": 5.867, }, 
+                { "marker": "coffer", "x": 1092, "y": 1482, }, // "world": { "x": 201.244, "y": -163.229, "z": 8.791, }, 
+                { "marker": "coffer", "x": 1282, "y": 1196, }, // "world": { "x": 260.65, "y": -73.685, "z": 8.445, }, 
+                { "marker": "coffer", "x": 1136, "y": 908, }, // "world": { "x": 215.152, "y": 16.315, "z": 8.21, }, 
+                { "marker": "coffer", "x": 1252, "y": 880, }, // "world": { "x": 251.26, "y": 24.927, "z": 5.078, }, 
+                { "marker": "coffer", "x": 1254, "y": 1019, }, // "world": { "x": 251.809, "y": -18.487, "z": 6.141, }, 
+
+                { "marker": "unity_junction",                "x": 512, "y": 740, },
+
+                { "marker": "voidwatch_rift",                "x": 1465, "y": 1043, },
+                { "marker": "voidwatch_rift",                "x": 832, "y": 652, },
+
+                { "marker": "geomagnetic_fount",             "x": 528, "y": 540, },
+
+                { "marker": "map_a",                         "x": 207, "y": 898, "click": "transition", "zone": 153, "map": 2, },
+                { "marker": "map_to_b",                      "x": 822, "y": 1156, "click": "transition", "zone": 153, "map": 2, },
+                { "marker": "map_to_f",                      "x": 517, "y": 851, "click": "transition", "zone": 153, "map": 2, },
+
+                // The Sanctuary of Zi"Tah
+                { "marker": "zone_1",                        "x": 1666, "y": 1154, "click": "transition", "zone": 121, },
+                { "marker": "zone_2",                        "x": 1539, "y": 734, "click": "transition", "zone": 121, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\2.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\91.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "153_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "unity_junction",                "x": 1122, "y": 1326, },
+                { "marker": "unity_arrival",                 "x": 1304, "y": 780, },
+
+                { "marker": "voidwatch_rift",                "x": 787, "y": 905, },
+
+                { "marker": "homepoint_1",                   "x": 1241, "y": 1526, },
+
+                { "marker": "map_a",                         "x": 673, "y": 772, "click": "transition", "zone": 153, "map": 1, },
+                { "marker": "map_from_b",                    "x": 1368, "y": 1028, "click": "transition", "zone": 153, "map": 1, },
+                { "marker": "map_from_c",                    "x": 675, "y": 1030, "click": "transition", "zone": 153, "map": 3, },
+                { "marker": "map_d",                         "x": 895, "y": 1349, "click": "transition", "zone": 153, "map": 3, },
+                { "marker": "map_from_f",                    "x": 1021, "y": 682, "click": "transition", "zone": 153, "map": 1, },
+                // Cloister of Storms
+                { "marker": "zone",                          "x": 1287, "y": 1564, "click": "transition", "zone": 202, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\3.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\92.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "153_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "unity_junction",                "x": 811, "y": 743, },
+
+                { "marker": "map_to_c",                      "x": 1130, "y": 640, "click": "transition", "zone": 153, "map": 2, },
+                { "marker": "map_d",                         "x": 1288, "y": 922, "click": "transition", "zone": 153, "map": 2, },
+                { "marker": "map_e",                         "x": 766, "y": 457, "click": "transition", "zone": 153, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\283\\4.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\93.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "153_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                { "marker": "map_e",                         "x": 1019, "y": 1373, "click": "transition", "zone": 153, "map": 3, },
+                // Dragon"s Aery
+                { "marker": "zone",                          "x": 1152, "y": 670, "click": "transition", "zone": 154, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\283\\5.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\94.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

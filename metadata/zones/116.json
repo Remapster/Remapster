@@ -1,0 +1,41 @@
+{ // East Sarutabaruta
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "116.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "unity_arrival",      "x": 1314, "y": 1016, },
+
+                { "marker": "unity_junction",     "x": 1315, "y": 1183, },
+                { "marker": "unity_junction",     "x": 825, "y": 1106, },
+                { "marker": "unity_junction",     "x": 1139, "y": 935, },
+
+                { "marker": "voidwatch_rift",     "x": 930, "y": 1356, },
+                { "marker": "voidwatch_rift",     "x": 1044, "y": 796, },
+                { "marker": "voidwatch_rift",     "x": 1215, "y": 578, },
+
+                // Tahrongi Canyon
+                { "marker": "zone",               "x": 1286, "y": 475, "click": "transition", "zone": 117, },
+                // Windurst Woods
+                { "marker": "zone",               "x": 905, "y": 1439, "click": "transition", "zone": 241, },
+                // West Sarutabaruta
+                { "marker": "zone_1",             "x": 671, "y": 541, "click": "transition", "zone": 115, },
+                { "marker": "zone_2",             "x": 675, "y": 893, "click": "transition", "zone": 115, },
+                // Outer Horutoto Ruins
+                { "marker": "zone_6",             "x": 811, "y": 367, "click": "transition", "zone": 194, },
+                { "marker": "zone_4",             "x": 1333, "y": 1463, "click": "transition", "zone": 194, },
+                // Inner Horutoto Ruins
+                { "marker": "zone_5",             "x": 1460, "y": 957, "click": "transition", "zone": 192, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\40.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

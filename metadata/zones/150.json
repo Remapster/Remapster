@@ -1,0 +1,37 @@
+{ // Monastic Cavern
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "150.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "coffer", "x": 975, "y": 1125, }, // "world": { "x": 9.376, "y": -223.188, "z": -1.345, }, 
+                { "marker": "coffer", "x": 1130, "y": 938, }, // "world": { "x": 106.335, "y": -106.411, "z": -0.829, }, 
+                { "marker": "coffer", "x": 1057, "y": 917, }, // "world": { "x": 60.765, "y": -93.267, "z": -0.333, }, 
+                { "marker": "coffer", "x": 981, "y": 1000, }, // "world": { "x": 12.823, "y": -144.714, "z": -0.39, }, 
+                { "marker": "coffer", "x": 1020, "y": 1002, }, // "world": { "x": 37.379, "y": -146.255, "z": -0.687, }, 
+                { "marker": "coffer", "x": 996, "y": 978, }, // "world": { "x": 22.771, "y": -130.966, "z": -1.363, }, 
+                { "marker": "coffer", "x": 988, "y": 915, }, // "world": { "x": 17.613, "y": -91.632, "z": -1.386, }, 
+                { "marker": "coffer", "x": 856, "y": 996, }, // "world": { "x": -65.136, "y": -142.362, "z": -0.739, }, 
+                { "marker": "coffer", "x": 850, "y": 1067, }, // "world": { "x": -68.553, "y": -186.57, "z": -1.002, }, 
+                { "marker": "coffer", "x": 926, "y": 1053, }, // "world": { "x": -21.343, "y": -177.934, "z": -0.797, }, 
+
+                { "marker": "geomagnetic_fount",             "x": 960, "y": 1267, },
+
+                { "marker": "zone_1",                        "x": 1430, "y": 801, "click": "transition", "zone": 149, },
+                { "marker": "zone_2",                        "x": 1057, "y": 1327, "click": "transition", "zone": 149, },
+                { "marker": "zone_3",                        "x": 929, "y": 867, "click": "transition", "zone": 149, },
+                { "marker": "zone_4",                        "x": 1124, "y": 1032, "click": "transition", "zone": 149, },
+                { "marker": "zone_5",                        "x": 1256, "y": 1125, "click": "transition", "zone": 149, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\67.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

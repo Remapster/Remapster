@@ -1,0 +1,123 @@
+{ // Upper Delkfutt"s Tower
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 772, "y": 342, },  
+        "right": { "x": 1282, "y": 342, },  
+    },
+    "legend": {
+        "x": 220,
+        "y": 1500,
+    },
+    "maps": [
+        {
+            "bg": "158_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "chest", "x": 768, "y": 1030, }, // "world": { "x": -380.06, "y": 20.603, "z": -143.601, }, 
+                { "marker": "chest", "x": 917, "y": 1098, }, // "world": { "x": -333.356, "y": -0.481, "z": -144.016, }, 
+                { "marker": "chest", "x": 1182, "y": 864, }, // "world": { "x": -250.738, "y": 72.633, "z": -144.019, }, 
+                { "marker": "chest", "x": 1280, "y": 1034, }, // "world": { "x": -220.087, "y": 19.37, "z": -143.601, }, 
+
+                { "marker": "grounds_tome",              "x": 881, "y": 850, },
+
+                { "marker": "zone_4",                    "x": 405, "y": 670, "click": "transition", "zone": 157, "map": 6, },
+
+                { "marker": "map_s",                     "x": 836, "y": 1217, "click": "transition", "zone": 158, "map": 2, },
+                { "marker": "map_t",                     "x": 1218, "y": 1217, "click": "transition", "zone": 158, "map": 2, },
+
+                { "marker": "seed_fragment",             "x": 790, "y": 835, },
+                { "marker": "seed_afterglow",            "x": 834, "y": 1254, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\93.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "158_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+
+                { "marker": "map_s",                     "x": 836, "y": 1207, "click": "transition", "zone": 158, "map": 1, },
+                { "marker": "map_t",                     "x": 1218, "y": 1217, "click": "transition", "zone": 158, "map": 1, },
+                { "marker": "map_u",                     "x": 1219, "y": 836, "click": "transition", "zone": 158, "map": 3, },
+
+                { "marker": "seed_afterglow",            "x": 1024, "y": 912, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\94.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "158_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "grounds_tome",              "x": 838, "y": 1241, },
+
+                { "marker": "homepoint_1",               "x": 818, "y": 1202, },
+                { "marker": "map_u",                     "x": 1219, "y": 836, "click": "transition", "zone": 158, "map": 2, },
+
+                { "marker": "seed_afterglow",            "x": 1020, "y": 923, },
+
+                { "marker": "zone_5",                    "x": 772, "y": 1273, "click": "transition", "zone": 179, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\95.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "158_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "dats": [
+                {
+                    "dat": "ROM\\18\\101.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "158_5.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 5,
+            "dats": [
+                {
+                    "dat": "ROM\\18\\102.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "158_5.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 6,
+            "markers": [
+                { "marker": "grounds_tome",              "x": 1067, "y": 989, },
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\18\\103.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

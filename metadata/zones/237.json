@@ -1,0 +1,29 @@
+{ // Metalworks
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "237.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                
+                { "marker": "blacksmith",                "x": 600, "y": 950, },
+
+                { "marker": "restaurant",                "x": 1000, "y": 1150, },
+
+                { "marker": "homepoint_1",               "x": 1168, "y": 1084, },
+                { "marker": "homepoint_2",               "x": 774, "y": 1014, },
+
+                // Bastok Markets
+                { "marker": "zone",                      "x": 983, "y": 1026, "click": "transition", "zone": 235, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\67.DAT",
+                    "type": 2
+                }
+            ]
+        },
+    ],
+}

@@ -1,0 +1,58 @@
+{ // Dangruf Wadi
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "191.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "chest", "x": 608, "y": 934, }, // "world": { "x": -499.709, "y": 215.97, "z": 3.262, }, 
+                { "marker": "chest", "x": 1221, "y": 1065, }, // "world": { "x": -117.128, "y": 134.104, "z": 3.97, }, 
+                { "marker": "chest", "x": 1311, "y": 807, }, // "world": { "x": -60.745, "y": 295.362, "z": 3.063, }, 
+                { "marker": "chest", "x": 1309, "y": 614, }, // "world": { "x": -62.183, "y": 416.434, "z": 3.215, }, 
+                { "marker": "chest", "x": 948, "y": 754, }, // "world": { "x": -287.324, "y": 328.969, "z": 3.538, }, 
+                { "marker": "chest", "x": 971, "y": 747, }, // "world": { "x": -273.053, "y": 332.914, "z": 4.406, }, 
+                { "marker": "chest", "x": 1248, "y": 487, }, // "world": { "x": -100.291, "y": 495.744, "z": 3.277, }, 
+                { "marker": "chest", "x": 1308, "y": 377, }, // "world": { "x": -62.243, "y": 564.12, "z": 0.228, }, 
+                { "marker": "chest", "x": 1078, "y": 365, }, // "world": { "x": -206.223, "y": 571.662, "z": 3.874, }, 
+                { "marker": "chest", "x": 1012, "y": 357, }, // "world": { "x": -247.736, "y": 576.783, "z": 3.743, }, 
+                { "marker": "chest", "x": 1025, "y": 471, }, // "world": { "x": -239.459, "y": 505.813, "z": 4, }, 
+                { "marker": "chest", "x": 1090, "y": 469, }, // "world": { "x": -198.482, "y": 506.684, "z": 4, }, 
+                { "marker": "chest", "x": 985, "y": 543, }, // "world": { "x": -264.091, "y": 460.409, "z": 3.255, }, 
+                { "marker": "chest", "x": 867, "y": 665, }, // "world": { "x": -337.859, "y": 384.203, "z": 3.228, }, 
+                { "marker": "chest", "x": 736, "y": 743, }, // "world": { "x": -419.957, "y": 335.875, "z": 3.876, }, 
+
+                { "marker": "voidwatch_rift",                "x": 1156, "y": 1544, },
+                { "marker": "voidwatch_rift",                "x": 1236, "y": 980, },
+                { "marker": "voidwatch_rift",                "x": 1004, "y": 472, },
+
+                { "marker": "geyser",                        "x": 1299, "y": 431, },
+                { "marker": "geyser",                        "x": 1207, "y": 1073, },
+                { "marker": "geyser",                        "x": 1077, "y": 1135, },
+
+                { "marker": "survival_guide",                "x": 1369, "y": 1278, },
+
+                // South Gustaberg
+                { "marker": "zone",                          "x": 1464, "y": 1284, "click": "transition", "zone": 107, },
+                // North Gustaberg (Zeikt Creek)
+                { "marker": "zone",                          "x": 1386, "y": 346, "click": "transition", "zone": 106, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\18\\14.DAT",
+                    "type": 2
+                },
+                {
+                    "dat": "ROM\\18\\9.DAT",
+                    "type": 2
+                },
+                {
+                    "dat": "ROM\\18\\10.DAT",
+                    "type": 2
+                }
+            ],
+        },
+    ],
+}

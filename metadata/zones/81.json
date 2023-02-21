@@ -1,0 +1,45 @@
+{ // East Ronfaure [S]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "shadowreign",
+    "maps": [
+        {
+            "bg": "81.png",
+            "width": 2048,
+            "height": 2048,
+            "markers": [
+                { "marker": "logging", "x": 980, "y": 952, }, // "world": { "x": 222.991, "y": 44.056, "z": -40.415, }, 
+                { "marker": "logging", "x": 1078, "y": 893, }, // "world": { "x": 345.419, "y": 117.994, "z": -50.323, }, 
+                { "marker": "logging", "x": 1081, "y": 1025, }, // "world": { "x": 350.243, "y": -46.766, "z": -31.12, }, 
+                { "marker": "logging", "x": 1085, "y": 954, }, // "world": { "x": 354.731, "y": 41.963, "z": -40.341, }, 
+                { "marker": "logging", "x": 1163, "y": 1002, }, // "world": { "x": 452.671, "y": -18.765, "z": -35.452, }, 
+                { "marker": "logging", "x": 1226, "y": 938, }, // "world": { "x": 531.209, "y": 62.02, "z": -40.911, }, 
+
+                { "marker": "voidwatch_rift",        "x": 948, "y": 1244, },
+                { "marker": "voidwatch_rift",        "x": 1149, "y": 741, },
+                { "marker": "voidwatch_rift",        "x": 1031, "y": 698, },
+
+                { "marker": "campaign_fort",         "x": 1047, "y": 1075, },
+
+                { "marker": "survival_guide",        "x": 1329, "y": 1471, },
+
+                // Southern San d"Oria
+                { "marker": "zone",                  "x": 856, "y": 767, "click": "transition", "zone": 80, },
+                // Jugner Forest (S)
+                { "marker": "zone",                  "x": 1367, "y": 1478, "click": "transition", "zone": 82, },
+
+                { "marker": "maw_past_left",         "x": 1064, "y": 590, "click": "transition", "zone": 101, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\33.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM5\\5\\32.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

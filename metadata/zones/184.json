@@ -1,0 +1,110 @@
+{ // Lower Delkfutt"s Tower
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 772, "y": 342, },  
+        "right": { "x": 1282, "y": 342, },  
+    },
+    "legend": {
+        "x": 220,
+        "y": 1500,
+    },
+    "maps": [
+        {
+            "bg": "184_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "grounds_tome",              "x": 1010, "y": 1248, "w512_x": 995, "w1024_x": 995, "w2048_x": 1000, }, 
+                { "marker": "survival_guide",            "x": 1040, "y": 1248, "w512_x": 1055, "w1024_x": 1055, "w2048_x": 1055, }, 
+
+                // Qufim Island
+                { "marker": "zone",                      "x": 1022, "y": 1453, "click": "transition", "zone": 126, }, 
+
+                { "marker": "map_a",                     "x": 702, "y": 834, "click": "transition", "zone": 184, "map": 2, },
+                { "marker": "map_b",                     "x": 703, "y": 1223, "click": "transition", "zone": 184, "map": 2, },
+                { "marker": "map_c",                     "x": 690, "y": 1029, "click": "transition", "zone": 184, "map": 4, }, 
+                { "marker": "land_d",                    "x": 1284, "y": 1029, "click": "transition", "zone": 184, "map": 2, }, 
+
+                { "marker": "questionmarks",             "x": 1171, "y": 696, "tooltip": "llusory Pot", },
+
+                { "marker": "seed_fragment",             "x": 1021, "y": 1314, },
+                { "marker": "seed_afterglow",            "x": 1205, "y": 1330, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\84.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "184_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "grounds_tome",              "x": 1135, "y": 887, },
+
+                { "marker": "voidwatch_rift",            "x": 794, "y": 699, },
+
+                { "marker": "map_a",                     "x": 702, "y": 834, "click": "transition", "zone": 184, "map": 1, },
+                { "marker": "map_b",                     "x": 703, "y": 1223, "click": "transition", "zone": 184, "map": 1, },
+                { "marker": "drop_d",                    "x": 1284, "y": 1029, "click": "transition", "zone": 184, "map": 1, }, 
+                { "marker": "map_e",                     "x": 1217, "y": 1222, "click": "transition", "zone": 184, "map": 3, },
+                { "marker": "land_f",                    "x": 1023, "y": 1288, "click": "transition", "zone": 184, "map": 3, }, 
+
+                { "marker": "seed_afterglow",            "x": 1024, "y": 924, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\85.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "184_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "grounds_tome",              "x": 1294, "y": 939, },
+
+                { "marker": "voidwatch_rift",            "x": 1168, "y": 778, },
+
+                { "marker": "zone_1",                    "x": 657, "y": 636, "click": "transition", "zone": 157, "map": 1, },
+                { "marker": "zone_to_2",                 "x": 1283, "y": 1025, "click": "transition", "zone": 157, "map": 1, "transition": "Teleport from", },
+                { "marker": "zone_3",                    "x": 810, "y": 1242, "click": "transition", "zone": 157, "map": 1, },
+                { "marker": "map_e",                     "x": 1217, "y": 1222, "click": "transition", "zone": 184, "map": 2, },
+                { "marker": "drop_f",                    "x": 1022, "y": 1283, "click": "transition", "zone": 184, "map": 2, }, 
+
+                { "marker": "seed_afterglow",            "x": 1087, "y": 1085, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\17\\86.DAT",
+                    "type": 2
+                }
+            ],
+        },
+        {
+            "bg": "184_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 15,
+            "markers": [
+                { "marker": "voidwatch_rift",            "x": 897, "y": 1155, },
+
+                { "marker": "map_c",                     "x": 690, "y": 1029, "click": "transition", "zone": 184, "map": 1, }, 
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\17\\96.DAT",
+                    "type": 2
+                }
+            ]
+        },
+   ],
+}

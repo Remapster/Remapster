@@ -1,0 +1,481 @@
+{ // Walk of Echoes [P2]
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "style": "woe",
+    "map_buttons": {
+        "left": { "x": 325, "y": 241, },  
+        "right": { "x": 645, "y": 241, },  
+    },
+    "maps": [
+        {
+            "bg": "279_1.png", // A-1
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 40.575,
+                    "y_offset": 225.13,
+                    "x1": 100,
+                    "y1": 0,
+                    "z1": -10000,
+                    "x2": 400,
+                    "y2": 400,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "translocator",                  "x": 836, "y": 1288, },
+
+                // junction: "x": 1236, "y": 1016, 
+
+                { "marker": "zone_to",                       "x": 774, "y": 1444, "click": "transition", "zone": 247, },
+                { "marker": "verdical_conflux_1",            "x": 846, "y": 1103, "click": "transition", "zone": 279, "map": 2, },
+            ],
+        },
+        {
+            "bg": "279_2.png", // A-2
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 209,
+                    "y_offset": -97.5,
+                    "x1": -450,
+                    "y1": -800,
+                    "z1": -10000,
+                    "x2": -50,
+                    "y2": -400,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+
+                //junction "x": 1256, "y": 792, 
+                { "marker": "verdical_conflux_1",            "x": 1424, "y": 1332, "click": "transition", "zone": 279, "map": 1, },
+                { "marker": "verdical_conflux_2",            "x": 976, "y": 628, "click": "transition", "zone": 279, "map": 3, },
+            ],
+        },
+        {
+            "bg": "279_3.png", // A-3
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 12.5,
+                    "y_offset": -115.5,
+                    "x1": 100,
+                    "y1": -750,
+                    "z1": -10000,
+                    "x2": 450,
+                    "y2": -500,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "translocator",                  "x": 1176, "y": 996, },
+
+
+                // halo: "w_x": 244.1190032959, "w_y": -587.71197509766, "w_z": 0, 
+                // junction: "x": 580, "y": 836, 
+
+                { "marker": "verdical_conflux_2",            "x": 929, "y": 1249, "click": "transition", "zone": 279, "map": 2, },
+                { "marker": "verdical_conflux_3",            "x": 1316, "y": 996, "click": "transition", "zone": 279, "map": 4, },
+            ],
+        },
+        {
+            "bg": "279_4.png", // A-4
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 174,
+                    "y_offset": 40,
+                    "x1": -350,
+                    "y1": -350,
+                    "z1": -10000,
+                    "x2": 50,
+                    "y2": -50,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+
+                //junction: "x": 1144, "y": 1004, 
+                { "marker": "verdical_conflux_3",            "x": 944, "y": 1216, "click": "transition", "zone": 279, "map": 3, },
+                { "marker": "verdical_conflux_4",            "x": 1264, "y": 1280, "click": "transition", "zone": 279, "map": 5, },
+            ],
+        },
+        {
+            "bg": "279_5.png", // A-5
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.8,
+                    "x_offset": 468,
+                    "y_offset": 39,
+                    "x1": -550,
+                    "y1": -250,
+                    "z1": -10000,
+                    "x2": -300,
+                    "y2": 50,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "translocator",                  "x": 1055, "y": 1728, },
+
+                //halo: "w_x": -435.84298706055, "w_y": -107.82599639893, "w_z": 14, 
+                //junction: "x": 1152, "y": 996, 
+
+                { "marker": "verdical_conflux_4",            "x": 672, "y": 440, "click": "transition", "zone": 279, "map": 4, },
+                { "marker": "verdical_conflux_5",            "x": 1440, "y": 440, "click": "transition", "zone": 279, "map": 6, },
+            ],
+        },
+        {
+            "bg": "279_6.png", // A-6
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 352,
+                    "y_offset": 374,
+                    "x1": -700,
+                    "y1": 450,
+                    "z1": -10000,
+                    "x2": -400,
+                    "y2": 900,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                // junction: "x": 880, "y": 1036, 
+                { "marker": "verdical_conflux_5",            "x": 768, "y": 1008, "click": "transition", "zone": 279, "map": 5, },
+                { "marker": "verdical_conflux_6",            "x": 1152, "y": 752, "click": "transition", "zone": 279, "map": 7, },
+            ],
+        },
+        {
+            "bg": "279_7.png", // A-7
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 221.827,
+                    "y_offset": 400.995,
+                    "x1": -400,
+                    "y1": 400,
+                    "z1": -10000,
+                    "x2": 0,
+                    "y2": 800,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                // halo: "w_x": -233.47099304199, "w_y": 561.70501708984, "w_z": 0, 
+                // junction: "x": 1424, "y": 1372, 
+                { "marker": "verdical_conflux_6",            "x": 752, "y": 1352, "click": "transition", "zone": 279, "map": 6, },
+                { "marker": "verdical_conflux",              "x": 1456, "y": 1288, "click": "transition", "zone": 247, "transition": "Otherworldly Conflux", },
+            ],
+        },
+        {
+            "bg": "279_8.png", // B-1
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": -150.5,
+                    "y_offset": -140,
+                    "x1": 500,
+                    "y1": -1000,
+                    "z1": -10000,
+                    "x2": 850,
+                    "y2": -500,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "translocator",                  "x": 976, "y": 1416, },
+
+                { "marker": "zone_to",                       "x": 916, "y": 1640, "click": "transition", "zone": 247, },
+                { "marker": "verdical_conflux_1",            "x": 1040, "y": 928, "click": "transition", "zone": 279, "map": 9, },
+
+                //junction: "x": 1192, "y": 712, 
+                //halo: "w_x": 763.44097900391, "w_y": -556.46997070312, "w_z": 72, 
+            ],
+        },
+        {
+            "bg": "279_9.png", // B-2
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 357,
+                    "y_offset": -137,
+                    "x1": -750,
+                    "y1": -800,
+                    "z1": -10000,
+                    "x2": -450,
+                    "y2": -500,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "verdical_conflux_1",            "x": 616, "y": 1336, "click": "transition", "zone": 279, "map": 8, },
+                { "marker": "verdical_conflux_2",            "x": 872, "y": 952, "click": "transition", "zone": 279, "map": 10, },
+
+                //junction: "x": 904, "y": 1112, 
+            ],
+        },
+        {
+            "bg": "279_10.png", // B-3
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 9,
+                    "y_offset": 382,
+                    "x1": 50,
+                    "y1": 450,
+                    "z1": -10000,
+                    "x2": 450,
+                    "y2": 850,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "translocator",                  "x": 736, "y": 1264, },
+                { "marker": "verdical_conflux_2",            "x": 648, "y": 1012, "click": "transition", "zone": 279, "map": 9, },
+                { "marker": "verdical_conflux_3",            "x": 1352, "y": 688, "click": "transition", "zone": 279, "map": 11, },
+
+                //halo: "w_x": 348.29098510742, "w_y": 651.85498046875, "w_z": 36, 
+                //junction: "x": 1236, "y": 968, 
+            ],
+        },
+        {
+            "bg": "279_11.png", // B-4
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": -140.873,
+                    "y_offset": 360.502,
+                    "x1": 450,
+                    "y1": 400,
+                    "z1": -10000,
+                    "x2": 800,
+                    "y2": 800,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "verdical_conflux_3",            "x": 536, "y": 644, "click": "transition", "zone": 279, "map": 10, },
+                { "marker": "verdical_conflux_4",            "x": 1304, "y": 1156, "click": "transition", "zone": 279, "map": 12, },
+
+                // junction: "x": 1168, "y": 572, 
+            ],
+        },
+        {
+            "bg": "279_12.png", // B-5
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 32.666,
+                    "y_offset": 33.921,
+                    "x1": 50,
+                    "y1": -500,
+                    "z1": -10000,
+                    "x2": 500,
+                    "y2": 0,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "verdical_conflux_4",            "x": 1156, "y": 592, "click": "transition", "zone": 279, "map": 11, },
+                { "marker": "verdical_conflux_5",            "x": 708, "y": 1168, "click": "transition", "zone": 279, "map": 13, },
+                { "marker": "verdical_conflux",              "x": 1408, "y": 1360, "click": "transition", "zone": 247, "transition": "Otherworldly Conflux", },
+
+                // halo: "w_x": 210.72700500488, "w_y": -173.33500671387, "w_z": 90, 
+                //junction: "x": 860, "y": 1004, 
+            ],
+        },
+        {
+            "bg": "279_13.png", // B-6
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 400.674,
+                    "y_offset": 222.164,
+                    "x1": -800,
+                    "y1": 100,
+                    "z1": -10000,
+                    "x2": -400,
+                    "y2": 400,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "translocator",                  "x": 1452, "y": 752, },
+                { "marker": "verdical_conflux_5",            "x": 1604, "y": 1136, "click": "transition", "zone": 279, "map": 12, },
+
+                // junction: "x": 1496, "y": 988, 
+                //halo: "w_x": -634.17498779297, "w_y": 210.24699401855, "w_z": 18, 
+            ],
+        },
+        {
+            "bg": "279_14.png", // C-1
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": -121.5,
+                    "y_offset": 231,
+                    "x1": 400,
+                    "y1": 50,
+                    "z1": -10000,
+                    "x2": 800,
+                    "y2": 400,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "translocator",                  "x": 708, "y": 1096, },
+                
+                // junction: "x": 1340, "y": 968, 
+                // junction: "x": 1264, "y": 1064, 
+                // circle: "w_x": 722.38000488281, "w_y": 210.47200012207, "w_z": 18, 
+
+                { "marker": "zone_to",                       "x": 495, "y": 1018, "click": "transition", "zone": 247, },
+                { "marker": "verdical_conflux_1",            "x": 1052, "y": 760, "click": "transition", "zone": 279, "map": 15, },
+            ],
+        },
+        {
+            "bg": "279_15.png", // C-2
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 407.712,
+                    "y_offset": -7.745,
+                    "x1": -800,
+                    "y1": -500,
+                    "z1": -10000,
+                    "x2": -600,
+                    "y2": -250,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "translocator",                  "x": 1020, "y": 1012, },
+
+                // halo: "w_x": -729.57800292969, "w_y": -425.7080078125, "w_z": 0.40000000596046, 
+                // junction: "x": 1044, "y": 1312, 
+                
+                { "marker": "verdical_conflux_1",            "x": 856, "y": 1284, "click": "transition", "zone": 279, "map": 14, },
+                { "marker": "verdical_conflux_2",            "x": 1188, "y": 1284, "click": "transition", "zone": 279, "map": 16, },
+            ],
+        },
+        {
+            "bg": "279_16.png", // C-3
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": -144,
+                    "y_offset": 62,
+                    "x1": 500,
+                    "y1": -400,
+                    "z1": -10000,
+                    "x2": 800,
+                    "y2": 50,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "verdical_conflux_2",            "x": 920, "y": 944, "click": "transition", "zone": 279, "map": 15, },
+                { "marker": "verdical_conflux_3",            "x": 1000, "y": 1328, "click": "transition", "zone": 279, "map": 17, },
+                // junction "x": 912, "y": 1224,     
+                // halo: "w_x": 641.49298095703, "w_y": -241.56700134277, "w_z": 36, 
+            ],
+        },
+        {
+            "bg": "279_17.png", // C-4
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 231.225,
+                    "y_offset": 225.267,
+                    "x1": -400,
+                    "y1": 100,
+                    "z1": -10000,
+                    "x2": -100,
+                    "y2": 400,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [
+                { "marker": "verdical_conflux_3",            "x": 724, "y": 1228, "click": "transition", "zone": 279, "map": 16, },
+                { "marker": "verdical_conflux",              "x": 1272, "y": 1188, "click": "transition", "zone": 247, "transition": "Otherworldly Conflux", },
+
+                // halo: "w_x": -196.49699401855, "w_y": 291.41198730469, "w_z": 6.25, 
+                //junction: "x": 1252, "y": 920, 
+            ],
+        },
+        {
+            "bg": "279_18.png", // Gaol?
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 129.0,
+                    "y_offset": 136.0,
+                    "x1": -50,
+                    "y1": -40,
+                    "z1": -10000,
+                    "x2": 40,
+                    "y2": 50,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [ ],
+        },
+        {
+            "bg": "279_19.png", // Gaol?
+            "width": 2048,
+            "height": 2048,
+            "bounds": [
+                {
+                    "scale": 0.4,
+                    "x_offset": 407.092,
+                    "y_offset": 74.663,
+                    "x1": -800,
+                    "y1": -250,
+                    "z1": -10000,
+                    "x2": -600,
+                    "y2": 0,
+                    "z2": 10000,
+                },
+            ],
+            "markers": [ ],
+        },
+    ],
+}

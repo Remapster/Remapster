@@ -1,0 +1,45 @@
+{ // Al'Taieu
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "33.png",
+            "id": 1,
+            "width": 2048,
+            "height": 2048,
+            "markers": [ 
+
+                // Apollyon - West
+                { "marker": "swirling_vortex",               "x": 570, "y": 731, "w1024_x": 560, "click": "transition", "zone": 38, "map": 2, },
+                // Apollyon - East
+                { "marker": "swirling_vortex",               "x": 1461, "y": 730, "w1024_x": 1451, "w1024_y": 720, "click": "transition", "zone": 38, "map": 1, },
+                // Temenos
+                { "marker": "zone",                          "x": 1042, "y": 448, "click": "transition", "zone": 37, },
+                // La Theine Plateau
+                { "marker": "zone",                          "x": 1377, "y": 478, "click": "transition", "zone": 102, "transition": "Teleport to", },
+                // Tahrongi Canyon
+                { "marker": "zone",                          "x": 1656, "y": 938, "click": "transition", "zone": 117, "transition": "Teleport to", },
+                // Sealion"s Den
+                { "marker": "zone",                          "x": 757, "y": 1740, "click": "transition", "zone": 32, "transition": "Teleport to", },
+                // Konschtat Highlands
+                { "marker": "zone",                          "x": 362, "y": 921, "click": "transition", "zone": 108, "transition": "Teleport to", },
+                // Grand Palace of Hu'Xzol
+                { "marker": "zone",                          "x": 1277, "y": 1757, "click": "transition", "zone": 34, },
+
+                { "marker": "homepoint_1",                   "x": 1030, "y": 521, }, // Home Point #1
+                { "marker": "homepoint_2",                   "x": 598, "y": 730, "w1024_x": 608, }, // Home Point #2
+                { "marker": "homepoint_3",                   "x": 1479, "y": 760, }, // Home Point #3
+           ],
+           "dats": [
+                {
+                    "dat": "ROM\\283\\118.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM3\\4\\14.DAT",
+                    "type": 1
+                }
+            ]
+        },
+   ],
+}

@@ -1,0 +1,48 @@
+{ // Western Altepa Desert
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "maps": [
+        {
+            "bg": "125.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                { "marker": "survival_guide",             "x": 1456, "y": 919, }, 
+                
+                { "marker": "unity_arrival",                 "x": 1193, "y": 947, },
+
+                // Rabao
+                { "marker": "zone",                          "x": 1454, "y": 612, "click": "transition", "zone": 247, },
+                // Korroloka Tunnel
+                { "marker": "zone",                          "x": 1691, "y": 1041, "click": "transition", "zone": 173, },
+                // Eastern Altepa Desert
+                { "marker": "zone_1",                        "x": 1442, "y": 980, "click": "transition", "zone": 114, },
+                { "marker": "zone_2",                        "x": 1079, "y": 1332, "click": "transition", "zone": 114, },
+                // Kuftal Tunnel
+                { "marker": "zone",                          "x": 1106, "y": 540, "click": "transition", "zone": 174, },
+                // Quicksand Caves
+                // { "marker": "zone_3",                        "x": 912, "y": 725, "click": "transition", "zone": 208, "map": 7, },
+                // { "marker": "zone_8",                        "x": 848, "y": 765, "click": "transition", "zone": 208, "map": 7, },
+                // { "marker": "zone_9",                        "x": 734, "y": 893, "click": "transition", "zone": 208, "map": 8, },
+                // { "marker": "zone_12",                       "x": 844, "y": 1089, "click": "transition", "zone": 208, "map": 4, },
+                // { "marker": "zone_13",                       "x": 407, "y": 1226, "click": "transition", "zone": 208, "map": 5, },
+                // { "marker": "zone_14",                       "x": 443, "y": 1358, "click": "transition", "zone": 208, "map": 6, },
+                // { "marker": "zone_5",                        "x": 525, "y": 1588, "click": "transition", "zone": 208, "map": 5, },
+                // { "marker": "zone_11",                       "x": 1043, "y": 1170, "click": "transition", "zone": 208, "map": 2, },
+                // { "marker": "zone_4",                        "x": 1264, "y": 1184, "click": "transition", "zone": 208, "map": 3, },
+                // { "marker": "zone_10",                       "x": 1344, "y": 930, "click": "transition", "zone": 208, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\282\\127.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM2\\16\\88.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}

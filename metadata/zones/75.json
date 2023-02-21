@@ -1,0 +1,115 @@
+{ // Bhaflau Remnants 
+    "min_zoom": 0.2,
+    "max_zoom": 5,
+    "map_buttons": {
+        "left": { "x": 832, "y": 340, },  
+        "right": { "x": 1217, "y": 340, },  
+    },
+    "maps": [
+        {
+            "bg": "75_1.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 1,
+            "markers": [
+                // Alzadaal Undersea Ruins
+                { "marker": "assault_seal",                  "x": 1024, "y": 1450, "click": "transition", "zone": 72, "map": 3, },
+
+                { "marker": "teleporter_a",                  "x": 1024, "y": 1218, "click": "transition", "zone": 75, "map": 2, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\22.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\11\\0.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "75_2.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 2,
+            "markers": [
+                { "marker": "map_to_a",                      "x": 1024, "y": 1290, "click": "transition", "zone": 75, "map": 1, },
+
+                { "marker": "teleporter_b",                  "x": 902, "y": 1028, "click": "transition", "zone": 75, "map": 3, },
+                { "marker": "teleporter_c",                  "x": 958, "y": 1420, "click": "transition", "zone": 75, "map": 3, },
+                { "marker": "teleporter_d",                  "x": 1090, "y": 1420, "click": "transition", "zone": 75, "map": 3, },
+                { "marker": "teleporter_e",                  "x": 1152, "y": 1028, "click": "transition", "zone": 75, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\23.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\11\\1.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "75_3.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 3,
+            "markers": [
+                { "marker": "map_to_b",                      "x": 900, "y": 902, "click": "transition", "zone": 75, "map": 2, },
+                { "marker": "map_to_c",                      "x": 964, "y": 1285, "click": "transition", "zone": 75, "map": 2, },
+                { "marker": "map_to_d",                      "x": 1092, "y": 1285, "click": "transition", "zone": 75, "map": 2, },
+                { "marker": "map_to_e",                      "x": 1155, "y": 902, "click": "transition", "zone": 75, "map": 2, },
+
+                { "marker": "teleporter_f",                  "x": 833, "y": 1160, "click": "transition", "zone": 75, "map": 4, },
+                { "marker": "teleporter_g",                  "x": 1224, "y": 1160, "click": "transition", "zone": 75, "map": 4, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\24.DAT",
+                    "type": 1
+                },
+                {
+                    "dat": "ROM4\\11\\2.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "75_4.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 4,
+            "markers": [
+                { "marker": "map_to_f",                      "x": 829, "y": 1196, "click": "transition", "zone": 75, "map": 3, },
+                { "marker": "map_to_g",                      "x": 1228, "y": 1196, "click": "transition", "zone": 75, "map": 3, },
+                { "marker": "teleporter_h",                  "x": 1030, "y": 1072, "click": "transition", "zone": 75, "map": 5, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\25.DAT",
+                    "type": 1
+                }
+            ],
+        },
+        {
+            "bg": "75_5.png",
+            "width": 2048,
+            "height": 2048,
+            "id": 5,
+            "markers": [
+                { "marker": "map_to_h",                      "x": 1028, "y": 1198, "click": "transition", "zone": 75, "map": 4, },
+                { "marker": "teleporter",                    "x": 962, "y": 1132, "click": "transition", "zone": 72, "map": 3, },
+                { "marker": "teleporter",                    "x": 1093, "y": 1132, "click": "transition", "zone": 72, "map": 3, },
+            ],
+            "dats": [
+                {
+                    "dat": "ROM\\285\\26.DAT",
+                    "type": 1
+                }
+            ]
+        },
+    ],
+}
