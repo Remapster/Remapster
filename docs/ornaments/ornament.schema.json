@@ -1,0 +1,479 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AkadenTK/Remapster/docs/ornaments/ornament.schema.json",
+  "title": "Remapster ornaments",
+  "description": "Labels and ornaments drawn over a generated map: one map file per zone map, plus theme files. See docs/ornaments/format.md.",
+  "oneOf": [
+    { "$ref": "#/$defs/mapFile" },
+    { "$ref": "#/$defs/themeFile" }
+  ],
+  "$defs": {
+    "mapFile": {
+      "type": "object",
+      "required": ["format", "zone", "map", "generated", "manual", "overrides"],
+      "additionalProperties": false,
+      "properties": {
+        "$schema": { "type": "string" },
+        "format": { "const": "remapster-ornaments/1" },
+        "zone": { "type": "integer", "minimum": 0, "description": "Game zone id." },
+        "map": { "type": "integer", "minimum": 1, "description": "Remapster floor number: 1-based index into metadata/zones/<zone>.json maps[], and the _<n> suffix of the image." },
+        "map_id": { "type": "integer", "minimum": 0, "description": "Client map record map_id (0 in single-map zones). The record gives the projection." },
+        "projection": {
+          "description": "Copy of the client map record, written by the generator so readers can project world anchors without the DLL. map units: px = scale/5 * x - off_x, py = -scale/5 * y - off_y.",
+          "type": "object",
+          "required": ["scale", "off_x", "off_y"],
+          "additionalProperties": false,
+          "properties": {
+            "scale": { "type": "number" },
+            "off_x": { "type": "number" },
+            "off_y": { "type": "number" },
+            "source": { "type": "string" }
+          }
+        },
+        "theme": { "type": "string", "description": "Theme id (themes/<id>.json). Defaults to the zone's margin style, or 'default'." },
+        "generator": {
+          "type": "object",
+          "description": "Written by the generator: what produced the generated[] list.",
+          "additionalProperties": false,
+          "properties": {
+            "tool": { "type": "string" },
+            "version": { "type": "string" },
+            "rules": { "type": "string", "description": "Rules file and revision, e.g. docs/ornaments/ornament-rules.yaml@<git sha>." },
+            "client": { "type": "string", "description": "Client data the run read (DAT table date or version)." },
+            "date": { "type": "string", "format": "date" },
+            "orphans": { "type": "array", "items": { "type": "string" }, "description": "Override ids whose generated ornament no longer exists." }
+          }
+        },
+        "generated": {
+          "type": "array",
+          "description": "Owned by the generator: rewritten wholesale on every run. Do not edit by hand; use overrides.",
+          "items": { "allOf": [{ "$ref": "#/$defs/ornament" }, { "properties": { "source": { "$ref": "#/$defs/generatedSource" } } }] }
+        },
+        "manual": {
+          "type": "array",
+          "description": "Owned by people. The generator never touches these.",
+          "items": { "allOf": [{ "$ref": "#/$defs/ornament" }, { "properties": { "source": { "$ref": "#/$defs/manualSource" } } }] }
+        },
+        "overrides": {
+          "type": "object",
+          "description": "Owned by people. Key: id of a generated ornament. Value: a JSON merge patch (RFC 7386) applied after each run: move, retext, restyle or hide.",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": { "$ref": "#/$defs/patch" }
+        }
+      }
+    },
+
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.:#@-]+$",
+      "description": "Stable id. Generated: '<rule id>:<data key>' (the data key comes from the client data, e.g. a RID box id). Manual: 'm:<slug>'."
+    },
+
+    "generatedSource": {
+      "type": "object",
+      "required": ["kind", "rule"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "generated" },
+        "rule": { "type": "string", "description": "Rule id in ornament-rules.yaml." },
+        "key": { "type": "string", "description": "The data record the ornament came from (RID id, entity id, seam pair...)." },
+        "confidence": { "enum": ["high", "medium", "low"] }
+      }
+    },
+    "manualSource": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "manual" },
+        "author": { "type": "string" },
+        "from": { "type": "string", "description": "Where it was taken from, e.g. 'art:img/maps/151_1.png' for labels copied off the hand-drawn map." },
+        "note": { "type": "string" }
+      }
+    },
+
+    "vec2": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "world": {
+      "type": "object",
+      "description": "Game position in Windower axes: x east, y north, z height (raw client value, negative is up). z picks the floor/height layer when a map has several; omit when unknown.",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number" } }
+    },
+    "anchor": {
+      "description": "Where the ornament is tied to the map. world for anything with a game position; map (map units, 0-512, origin top-left) only for map furniture.",
+      "oneOf": [
+        { "type": "object", "required": ["world"], "additionalProperties": false, "properties": { "world": { "$ref": "#/$defs/world" } } },
+        { "type": "object", "required": ["map"], "additionalProperties": false, "properties": { "map": { "$ref": "#/$defs/vec2" } } }
+      ]
+    },
+
+    "text": {
+      "description": "A string is English literal text. {key, args} looks up a string table (zone names come from the client, EN and JP). {en, ja, ...} gives literal text per language.",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["key"],
+          "additionalProperties": false,
+          "properties": {
+            "key": { "type": "string", "pattern": "^[a-z0-9_.]+$" },
+            "args": { "type": "object", "additionalProperties": { "oneOf": [{ "type": "string" }, { "type": "number" }, { "$ref": "#/$defs/text" }] } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["en"],
+          "propertyNames": { "pattern": "^[a-z]{2}$" },
+          "additionalProperties": { "type": "string" }
+        }
+      ]
+    },
+
+    "label": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "$ref": "#/$defs/text" },
+        "sub": { "$ref": "#/$defs/text", "description": "Smaller line below, e.g. '(Map #1)', '(Fourth Floor)'." },
+        "pre": { "$ref": "#/$defs/text", "description": "Smaller line above, e.g. 'Sea Route to'." },
+        "offset": { "$ref": "#/$defs/vec2", "description": "Label reference point relative to the anchor, map units." },
+        "align": { "enum": ["left", "center", "right"], "description": "Which part of the text block sits on the reference point (horizontal)." },
+        "valign": { "enum": ["top", "middle", "bottom"] },
+        "rotate": { "type": "number", "description": "Degrees clockwise." },
+        "wrap": { "type": "number", "description": "Wrap width in map units. Literal line breaks (\\n) always break." },
+        "path": { "type": "array", "items": { "$ref": "#/$defs/vec2" }, "description": "Set text on this polyline (offsets from the anchor), for rivers and curved sea names." }
+      }
+    },
+    "leader": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "points": { "type": "array", "items": { "$ref": "#/$defs/vec2" }, "description": "Bend points from the anchor towards the label, offsets in map units. Empty: straight to the label." },
+        "shape": { "enum": ["straight", "elbow", "curve"] },
+        "attach": { "enum": ["auto", "left", "right", "top", "bottom"], "description": "Side of the text block the line ends on." },
+        "start": { "enum": ["none", "dot", "square", "ring", "arrow"], "description": "Mark at the anchor end." }
+      }
+    },
+    "arrow": {
+      "type": "object",
+      "description": "Free arrow beside an exit label. Give from/to offsets, or angle+length (+gap from the anchor).",
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/$defs/vec2" },
+        "to": { "$ref": "#/$defs/vec2" },
+        "angle": { "type": "number", "description": "Degrees clockwise from east (map up is north)." },
+        "length": { "type": "number" },
+        "gap": { "type": "number" },
+        "count": { "type": "integer", "minimum": 1, "description": "Parallel arrows for wide exits (Ceizak to Yahse)." }
+      }
+    },
+    "glyph": {
+      "type": "object",
+      "required": ["symbol"],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": { "type": "string", "description": "Key in the theme's symbols." },
+        "rotate": { "type": "number" },
+        "scale": { "type": "number" }
+      }
+    },
+
+    "common": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "$ref": "#/$defs/type" },
+        "source": { "type": "object" },
+        "style": { "type": "string", "pattern": "^[a-z0-9_.]+$", "description": "Theme style key, e.g. 'label.exit.field'. Defaults to the type's default style." },
+        "layer": { "type": "string", "description": "Toggle layer. Defaults from the style." },
+        "min_zoom": { "type": "number", "description": "Hide below this Remapster zoom (texture width / 2048)." },
+        "max_zoom": { "type": "number" },
+        "priority": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Declutter: when two ornaments collide, the lower priority hides first." },
+        "collide": { "type": "boolean", "description": "false: never hidden by declutter (furniture, exits)." },
+        "hidden": { "type": "boolean" },
+        "link": {
+          "type": "object",
+          "description": "Destination for exits and floor links. The label is clickable like a transition marker. On a zone-line exit it replaces the runtime `zone` marker icon for the same destination (owner decision 2026-12-14); validate.py requires it there.",
+          "additionalProperties": false,
+          "properties": { "zone": { "type": "integer" }, "map": { "type": "integer", "minimum": 1 } }
+        },
+        "comment": { "type": "string" }
+      }
+    },
+
+    "type": {
+      "enum": [
+        "parchment", "edge", "grid", "banner", "floor_stack", "compass", "nation_header", "legend", "backdrop", "context",
+        "exit", "passage_stub", "floor_link", "callout", "door", "building", "place", "region", "water_name", "relief_name",
+        "one_way", "pictogram", "terrain_stamp", "note", "route"
+      ]
+    },
+
+    "ornament": {
+      "allOf": [
+        { "$ref": "#/$defs/common" },
+        { "type": "object", "required": ["id", "type", "source"] },
+        {
+          "oneOf": [
+            { "$ref": "#/$defs/o_parchment" }, { "$ref": "#/$defs/o_edge" }, { "$ref": "#/$defs/o_grid" },
+            { "$ref": "#/$defs/o_banner" }, { "$ref": "#/$defs/o_floor_stack" }, { "$ref": "#/$defs/o_compass" },
+            { "$ref": "#/$defs/o_nation_header" }, { "$ref": "#/$defs/o_legend" }, { "$ref": "#/$defs/o_image" },
+            { "$ref": "#/$defs/o_labelled" }, { "$ref": "#/$defs/o_passage_stub" }, { "$ref": "#/$defs/o_glyph" },
+            { "$ref": "#/$defs/o_terrain_stamp" }, { "$ref": "#/$defs/o_note" }, { "$ref": "#/$defs/o_route" }
+          ]
+        }
+      ]
+    },
+
+    "commonKeys": {
+      "description": "Keys every ornament may carry; each o_* lists them so additionalProperties can be false.",
+      "enum": ["id", "type", "source", "style", "layer", "min_zoom", "max_zoom", "priority", "collide", "hidden", "link", "comment"]
+    },
+
+    "o_parchment": {
+      "type": "object",
+      "properties": { "type": { "const": "parchment" }, "texture": { "type": "string", "description": "Theme symbol key for the paper texture; default from the theme." }, "seed": { "type": "integer", "description": "Stain/blotch layout seed so a map keeps its look across renders." } },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["texture", "seed"] }] }
+    },
+    "o_edge": {
+      "type": "object",
+      "properties": { "type": { "const": "edge" }, "edge": { "enum": ["torn", "clean"] }, "seed": { "type": "integer" } },
+      "required": ["edge"],
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["edge", "seed"] }] }
+    },
+    "o_grid": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "grid" },
+        "cell": { "type": "number", "default": 32 }, "origin": { "type": "number", "default": 16 },
+        "cols": { "type": "integer", "default": 15 }, "rows": { "type": "integer", "default": 15 }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["cell", "origin", "cols", "rows"] }] }
+    },
+    "o_banner": {
+      "type": "object",
+      "required": ["anchor", "title"],
+      "properties": {
+        "type": { "const": "banner" }, "anchor": { "$ref": "#/$defs/anchor" },
+        "title": { "$ref": "#/$defs/text" }, "subtitle": { "$ref": "#/$defs/text" },
+        "width": { "type": "number", "description": "Ribbon width in map units; default fits the title." }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "title", "subtitle", "width"] }] }
+    },
+    "o_floor_stack": {
+      "type": "object",
+      "required": ["anchor", "levels", "current"],
+      "properties": {
+        "type": { "const": "floor_stack" }, "anchor": { "$ref": "#/$defs/anchor" },
+        "levels": { "type": "integer", "minimum": 1 },
+        "current": { "type": "integer", "minimum": 0, "description": "0 = bottom level." }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "levels", "current"] }] }
+    },
+    "o_compass": {
+      "type": "object",
+      "required": ["anchor"],
+      "properties": { "type": { "const": "compass" }, "anchor": { "$ref": "#/$defs/anchor" }, "size": { "type": "number" }, "glyph": { "$ref": "#/$defs/glyph" } },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "size", "glyph"] }] }
+    },
+    "o_nation_header": {
+      "type": "object",
+      "required": ["anchor", "pre", "title"],
+      "properties": {
+        "type": { "const": "nation_header" }, "anchor": { "$ref": "#/$defs/anchor" },
+        "pre": { "$ref": "#/$defs/text" }, "title": { "$ref": "#/$defs/text" }, "crest": { "$ref": "#/$defs/glyph" }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "pre", "title", "crest"] }] }
+    },
+    "o_legend": {
+      "type": "object",
+      "required": ["anchor", "entries"],
+      "properties": {
+        "type": { "const": "legend" }, "anchor": { "$ref": "#/$defs/anchor" },
+        "entries": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "object", "required": ["symbol", "text"], "additionalProperties": false,
+                     "properties": { "symbol": { "type": "string" }, "text": { "$ref": "#/$defs/text" }, "sub": { "$ref": "#/$defs/text" } } }
+        }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "entries"] }] }
+    },
+    "o_image": {
+      "type": "object",
+      "description": "backdrop (thematic painting under the map) and context (ghosted geometry of a neighbouring area or of the unreachable part of the zone).",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["backdrop", "context"] },
+        "asset": { "type": "string", "description": "Image or SVG path, for hand-made art." },
+        "rect": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "x, y, w, h in map units." },
+        "geometry": {
+          "type": "object", "additionalProperties": false,
+          "description": "Generated context: draw another map's floor outline from the same collision data.",
+          "properties": { "zone": { "type": "integer" }, "map_id": { "type": "integer" }, "mode": { "enum": ["ghost", "silhouette"] } }
+        },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["asset", "rect", "geometry", "opacity"] }] }
+    },
+    "o_labelled": {
+      "type": "object",
+      "description": "Text tied to a place: exit, floor_link, callout, door, building, place, region, water_name, relief_name.",
+      "required": ["type", "anchor", "label"],
+      "properties": {
+        "type": { "enum": ["exit", "floor_link", "callout", "door", "building", "place", "region", "water_name", "relief_name"] },
+        "anchor": { "$ref": "#/$defs/anchor" },
+        "label": { "$ref": "#/$defs/label" },
+        "leader": { "$ref": "#/$defs/leader" },
+        "arrow": { "$ref": "#/$defs/arrow" },
+        "glyph": { "$ref": "#/$defs/glyph", "description": "Small icon beside the text, e.g. the down-arrow in '↓ Ramp B'." }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "label", "leader", "arrow", "glyph"] }] }
+    },
+    "o_passage_stub": {
+      "type": "object",
+      "description": "Faded double-line end of a corridor where it leaves the map (zone line, floor seam).",
+      "required": ["type", "anchor"],
+      "properties": {
+        "type": { "const": "passage_stub" }, "anchor": { "$ref": "#/$defs/anchor" },
+        "angle": { "type": "number", "description": "Direction the passage leaves in, degrees clockwise from east." },
+        "length": { "type": "number" }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "angle", "length"] }] }
+    },
+    "o_glyph": {
+      "type": "object",
+      "description": "one_way (small red arrow on a one-way drop) and pictogram (tower, watchtower, shrine drawn at a landmark).",
+      "required": ["type", "anchor", "glyph"],
+      "properties": {
+        "type": { "enum": ["one_way", "pictogram"] }, "anchor": { "$ref": "#/$defs/anchor" }, "glyph": { "$ref": "#/$defs/glyph" }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "glyph"] }] }
+    },
+    "o_terrain_stamp": {
+      "type": "object",
+      "description": "Trees, palms, mountains, grass tufts. Either explicit anchors or a scatter over a terrain class.",
+      "required": ["type", "glyph"],
+      "properties": {
+        "type": { "const": "terrain_stamp" },
+        "glyph": { "$ref": "#/$defs/glyph" },
+        "anchors": { "type": "array", "items": { "$ref": "#/$defs/world" } },
+        "scatter": {
+          "type": "object", "additionalProperties": false, "required": ["terrain"],
+          "properties": {
+            "terrain": { "type": "string", "description": "Terrain class from the collision material, e.g. 'forest', 'sand', or 'outside' for scenery beyond the walkable area." },
+            "density": { "type": "number", "description": "Stamps per 32x32 map-unit grid cell." },
+            "seed": { "type": "integer" }
+          }
+        }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["glyph", "anchors", "scatter"] }] }
+    },
+    "o_note": {
+      "type": "object",
+      "description": "Free text block, usually in the handwriting style (Oztroja passwords).",
+      "required": ["type", "anchor", "label"],
+      "properties": {
+        "type": { "const": "note" }, "anchor": { "$ref": "#/$defs/anchor" }, "label": { "$ref": "#/$defs/label" },
+        "leader": { "$ref": "#/$defs/leader" }, "target": { "$ref": "#/$defs/world", "description": "What the note points at (start of the leader)." }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "label", "leader", "target"] }] }
+    },
+    "o_route": {
+      "type": "object",
+      "description": "Dashed trail or route line, optionally named (Vahzl Trail, Tower Climb).",
+      "required": ["type", "path"],
+      "properties": {
+        "type": { "const": "route" },
+        "path": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/world" } },
+        "label": { "$ref": "#/$defs/label" },
+        "arrows": { "enum": ["none", "forward", "both"] }
+      },
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["path", "label", "arrows"] }] }
+    },
+
+    "patch": {
+      "type": "object",
+      "description": "Merge patch for a generated ornament. Any ornament key except id, type and source; null removes a key. {\"hidden\": true} hides it.",
+      "propertyNames": { "not": { "enum": ["id", "type", "source"] } }
+    },
+
+    "themeFile": {
+      "type": "object",
+      "required": ["format", "id", "styles"],
+      "additionalProperties": false,
+      "properties": {
+        "$schema": { "type": "string" },
+        "format": { "const": "remapster-ornament-theme/1" },
+        "id": { "type": "string" },
+        "extends": { "type": "string", "description": "Parent theme id. Palette, fonts, styles and symbols merge key by key." },
+        "palette": { "type": "object", "additionalProperties": { "$ref": "#/$defs/colour" } },
+        "fonts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object", "required": ["family"], "additionalProperties": false,
+            "properties": { "family": { "type": "string" }, "fallback": { "type": "array", "items": { "type": "string" } }, "file": { "type": "string" } }
+          }
+        },
+        "symbols": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object", "required": ["href"], "additionalProperties": false,
+            "properties": { "href": { "type": "string" }, "size": { "$ref": "#/$defs/vec2" }, "anchor": { "$ref": "#/$defs/vec2" } }
+          }
+        },
+        "styles": { "type": "object", "propertyNames": { "pattern": "^[a-z0-9_.]+$" }, "additionalProperties": { "$ref": "#/$defs/style" } },
+        "defaults": {
+          "type": "object", "description": "Default style key per ornament type.",
+          "propertyNames": { "$ref": "#/$defs/type" }, "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "colour": { "type": "string", "pattern": "^(#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?|@[a-z0-9_]+)$", "description": "#rrggbb[aa], or @name for a palette entry." },
+    "textStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "font": { "type": "string", "description": "Key in fonts." },
+        "size": { "type": "number", "description": "Font size in map units (512 space; x4 for the 2048 art)." },
+        "weight": { "enum": ["normal", "bold"] },
+        "italic": { "type": "boolean" },
+        "case": { "enum": ["none", "upper", "small_caps"] },
+        "letter_spacing": { "type": "number", "description": "Extra space between letters, in em." },
+        "line_height": { "type": "number", "description": "Multiple of size." },
+        "fill": { "$ref": "#/$defs/colour" },
+        "halo": { "type": "object", "additionalProperties": false, "properties": { "colour": { "$ref": "#/$defs/colour" }, "width": { "type": "number" } } },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "lineStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colour": { "$ref": "#/$defs/colour" }, "width": { "type": "number" },
+        "dash": { "type": "array", "items": { "type": "number" } }, "opacity": { "type": "number" },
+        "head_length": { "type": "number" }, "head_width": { "type": "number" }
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "extends": { "type": "string", "description": "Parent style key; keys merge." },
+        "text": { "$ref": "#/$defs/textStyle" },
+        "sub": { "$ref": "#/$defs/textStyle" },
+        "pre": { "$ref": "#/$defs/textStyle" },
+        "leader": { "$ref": "#/$defs/lineStyle" },
+        "dot": { "type": "object", "additionalProperties": false, "properties": { "shape": { "enum": ["dot", "square", "ring"] }, "size": { "type": "number" }, "fill": { "$ref": "#/$defs/colour" } } },
+        "arrow": { "$ref": "#/$defs/lineStyle" },
+        "stroke": { "$ref": "#/$defs/lineStyle", "description": "Outline for stubs, routes, frames." },
+        "symbol": { "type": "string", "description": "Default glyph symbol key." },
+        "layer": { "type": "string" },
+        "min_zoom": { "type": "number" },
+        "priority": { "type": "integer" },
+        "collide": { "type": "boolean" }
+      }
+    }
+  }
+}
