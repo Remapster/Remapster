@@ -40,7 +40,7 @@ The ornaments must not draw these a second time.
 
 | runtime feature | what it draws | effect on ornaments |
 |---|---|---|
-| transition markers (`zone`, `map_*`, `drop_*`, `land_*`, `teleporter_*`, `residential`) | clickable icon at each exit or floor link, tooltip "→ zone - floor" | Exit ornaments draw the name and arrow, not an icon. Floor-link labels are generated hidden where a `map_*` marker exists; the art only labels 12 of them. |
+| transition markers (`zone`, `map_*`, `drop_*`, `land_*`, `teleporter_*`, `residential`) | clickable icon at each exit or floor link, tooltip "→ zone - floor" | On generated maps the zone-line exit label replaces the `zone` icon and takes its click and tooltip (owner decision, see below). Floor-link labels are generated hidden where a `map_*` marker exists; the art only labels 12 of them. |
 | POI markers (shops, guilds, home points, chests...) | icons | Building callouts name the building; the icon stays a marker. |
 | margins (`metadata/margins`, `img/margins/*_<style>.png`) | the grid border strips, pinned to the screen edge when panned | The generated grid border must match the margin images per style (default, abyssea, dynamis, escha, shadowreign, woe), or the margins must be rendered from the same theme. |
 | overlays (`img/overlays`, 25 files) | toggleable route lines with names (Beaucedine "Vahzl Trail", Delkfutt "Tower Climb"), Ru'Aun teleport arrows, Delve and Sortie layers | Routes stay overlays, or move to `route` ornaments on the `routes` layer. Not part of the base art. |
@@ -156,7 +156,7 @@ Where a passage leads to another map of the same zone. The art rarely labels the
 ![password](examples/callout-password.jpg) ![lever](examples/callout-lever.jpg)
 
 Dot on the object, thin straight or bent leader, label in serif, smaller sublabel in parentheses: "Password #1 (Fourth Floor)", "Lever Combination (Second Floor)". 5 on 4 maps (Castle Oztroja and Oztroja [S]). Examples: 151_1 (1270, 1110), 151_2 (1400, 1320).
-**partial** (`callout.entity`): the object is a named entity (Oztroja has 4 "Brass Statue" entities), so its position can come from LSB or a live capture. The wording explains the puzzle and is a person's.
+**partial** (`callout.entity`): the object is a named entity (Oztroja has 4 "Brass Statue" entities), so its position comes from a live capture (own data), or from LandSandBoat at build time as fallback 2 where no capture exists yet. The wording explains the puzzle and is a person's.
 
 #### Door, gate and wall names
 
@@ -184,7 +184,7 @@ Italic serif set inside the geometry, sometimes rotated along a street: "Lion Sq
 ![region](examples/region-name.jpg) ![outpost](examples/outpost-callout.jpg)
 
 Light grey italic, two lines, no leader, inside or beside the area it names: "Secret Sands", "Gausebit Mountains", "Brutus's Field", "First Plane", "Celestial Capital". Fields, Promyvion, Apollyon, Al'Taieu. Also conquest outposts: "Outpost" in the same light italic, with a leader to a small square: 100 (700, 1190), 103 (900, 740). Example: 103 Secret Sands (215, 900).
-**manual**. Outposts are **partial**: the outpost NPCs give the position.
+**manual**. Outposts are **partial**: the outpost NPCs give the position, from a live capture or, until one exists, LandSandBoat at build time (fallback 2).
 
 #### Water names
 
@@ -265,7 +265,7 @@ A callout with a small line above the name: "Sea Route to / Purgonorgo Isle", le
 | passage stub | auto | exit.passage_stub, floor_link.passage_stub | RID box, map-id seam | n/a |
 | floor link | auto (hidden by default); names manual | floor_link.seam | map-id seam in the collision | map number |
 | elevator | partial | floor_link.elevator | RID `@` box | "Elevator"; target floor manual |
-| puzzle callout | partial | callout.entity | named entity (LSB or live) | manual |
+| puzzle callout | partial | callout.entity | named entity (live capture; LSB fallback 2) | manual |
 | door / gate / wall name | partial | door.named | RID `_` box | entity name when it names the door |
 | building callout | partial | building.door_name | RID `_` box of `Door:<name>` | entity name, often shortened |
 | street / square name | manual | | | |
@@ -289,17 +289,25 @@ The auto rules cover the furniture of every map and the exit labels (381 or more
 - **Some hand-placed exit markers are off.** Oztroja's `zone` marker sits at (672, 1057) px, 93 px west of the zone-line box (765, 1056), where the art draws the exit stub. A generator should take the RID box.
 - **The OCR scan doubles as a migration tool.** For a map being regenerated, `scan_art.py` output gives text, box and ink colour of most labels, which can seed the `manual` list instead of retyping.
 
+## Decisions
+
+The owner answered three of the open questions on 2026-12-14.
+
+1. **File layout.** One ornament file per zone map with `generated`, `manual` and `overrides` sections, stored under `metadata/ornaments/`. [`format.md`](format.md) now states this as the layout, not a proposal.
+2. **Data sources.** Aim for complete autonomy from LandSandBoat and GordianXI, using the owner's own client data and live captures. Fallback 1 is using their tools. Fallback 2 is using their data at build time without publishing anything derived from it. [`ornament-rules.yaml`](ornament-rules.yaml) has a `source_policy` block, a tier on every source, and per rule `sources` (in priority order), `fallback` and `to_remove`. Today:
+   - 8 rules need no fallback: parchment, edge, grid, nation header, legend, residential exits, exit passage stubs, elevators. Zone-line exits on single-map zones need none either.
+   - 10 rules need fallback 1, because the only collision-mesh decoder is a port of GordianXI code: banner and compass (only the free-space test), floor stack, context, zone-line exits in multi-map zones (which map the line is on), floor-link seams and stubs, water names, terrain stamps, one-way arrows. An own MZB decoder, checked against the port, removes all of them.
+   - 4 rules need fallback 2: named doors and city door names (joining a RID box to its door entity name), puzzle callouts and sea routes (entity positions where nobody has captured the zone yet). Live captures remove these.
+3. **Exit label or zone icon.** On generated maps the exit label is the click target and replaces the `zone` marker icon; never draw both. The runtime hides a `zone` marker only when an exit ornament on the same map links to the same destination within 80 map units, so unmatched markers keep their icon. See [Exits and the zone marker](format.md#exits-and-the-zone-marker).
+
 ## Open questions
 
 For the owner:
 
-1. File layout: one ornament file per map with `generated`, `manual` and `overrides` sections (proposed), or two files per map? Under `metadata/ornaments/`?
-2. Exit labels and the `zone` marker icon both mark an exit. Keep both, or make the label itself the click target and drop the icon on generated maps?
-3. Floor-link labels: keep them hidden by default and rely on the lettered `map_*` markers, as the art does?
-4. Map numbering: confirm that "Map #n" means the Remapster `maps[]` order, and whether to pin that order (zone metadata) before generating.
-5. LandSandBoat positions are GPL. Fine to read at build time for puzzle callouts, outposts and sea routes, as long as no derived data ships? Or limit generators to client data and live captures?
-6. Should runtime margins and toggles learn the new layers (`exits`, `callouts`, `labels`, `notes`...)? They need images in `metadata/ui/layers`.
-7. Outer Ra'Kaznar [U1] (275) has clean edges like a town. Intended, or should it be torn?
+1. Floor-link labels: keep them hidden by default and rely on the lettered `map_*` markers, as the art does?
+2. Map numbering: confirm that "Map #n" means the Remapster `maps[]` order, and whether to pin that order (zone metadata) before generating.
+3. Should runtime margins and toggles learn the new layers (`exits`, `callouts`, `labels`, `notes`...)? They need images in `metadata/ui/layers`.
+4. Outer Ra'Kaznar [U1] (275) has clean edges like a town. Intended, or should it be torn?
 
 For the artist:
 

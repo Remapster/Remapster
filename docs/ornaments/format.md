@@ -1,6 +1,6 @@
 # Ornament file format
 
-This is a proposal for storing the labels and ornaments that sit on top of a generated map: exit labels, callouts, banners, compass, notes. One file per zone map holds the generated ornaments and the hand-made ones side by side. Theme files hold the look.
+This is the format for the labels and ornaments that sit on top of a generated map: exit labels, callouts, banners, compass, notes. One file per zone map holds the generated ornaments and the hand-made ones side by side. Theme files hold the look.
 
 - Schema: [`ornament.schema.json`](ornament.schema.json) (JSON Schema 2020-12, covers map files and theme files).
 - Example: [`examples/151_1.json`](examples/151_1.json) reproduces the ornaments of the hand-drawn Castle Oztroja map 1, with [`examples/theme-default.json`](examples/theme-default.json) and a variant [`examples/theme-shadowreign.json`](examples/theme-shadowreign.json).
@@ -9,7 +9,15 @@ This is a proposal for storing the labels and ornaments that sit on top of a gen
 
 Nothing here is read by the addon yet.
 
-## Where the files would live
+## Decisions
+
+The owner settled three points on 2026-12-14. The rest of this page follows them.
+
+- **File layout.** One ornament file per zone map, with three sections: `generated`, `manual` and `overrides`. The files live under `metadata/ornaments/`. There is no second file per map.
+- **Data sources.** The generator aims to need nothing from LandSandBoat or GordianXI. It reads the owner's own client data with Remapster's own code, plus live captures from the game. When that is not enough yet, fallback 1 is running or porting their tools, and fallback 2 is reading their data at build time without publishing anything derived from it. [`ornament-rules.yaml`](ornament-rules.yaml) lists the sources of every rule in that order, says which rules need a fallback today, and what would remove it.
+- **Exit labels replace the zone marker.** On generated maps the exit label is the click target for a zone line and the runtime does not draw the `zone` marker icon for it. See [Exits and the zone marker](#exits-and-the-zone-marker).
+
+## Where the files live
 
 | file | owner | content |
 |---|---|---|
@@ -58,7 +66,6 @@ Manual ornaments use ids starting with `m:`.
 Options I considered and did not pick:
 
 - Inline overrides inside each generated ornament. The generator would have to merge on every run, and a bug there loses hand edits. A separate `overrides` map keeps the generator's job to "replace one array".
-- Two files per map (generated and manual). Cleaner ownership, but every edit touches two files and the example the owner asked for wanted one file. Easy to switch: the three sections split along the same line.
 - Matching overrides by position ("the exit label nearest 191, 264"). Fragile when the generator moves things; ids from the data are better.
 
 ### Coordinates
@@ -93,7 +100,7 @@ Every ornament has `id`, `type` and `source`. The rest depends on the type.
 | `priority` | 0-100. When labels collide, the lower priority hides first |
 | `collide` | `false` = never hidden by decluttering (furniture, exits) |
 | `hidden` | hide without deleting (mostly used in overrides) |
-| `link` | `{zone, map}` destination of exits and floor links, so the label can be clicked like a transition marker |
+| `link` | `{zone, map}` destination of exits and floor links. The label is clickable like a transition marker. Required on zone-line exits (see below) |
 | `comment` | free text for people |
 
 Type-specific parts:
@@ -179,6 +186,17 @@ Remapster zooms from 0.2 to 5. The art is drawn for about 1:1 at 2048. Proposed 
 
 For the static PNG and DAT exports, the renderer can skip decluttering and draw everything that is not hidden, like the art does today.
 
+## Exits and the zone marker
+
+Decided by the owner on 2026-12-14: on a generated map the exit label is the click target and replaces the runtime `zone` marker icon. Never draw both.
+
+- Every exit from `exit.zone_line` carries `link`. `validate.py` fails a zone-line exit without one, also after overrides.
+- The runtime hides a `zone` transition marker when an exit ornament on the same map links to the same zone (and the same map, when both name one) and its anchor is within 80 map units of the marker. Exit labels sit a median 48 units from the hand-placed marker, p90 71.
+- Clicking or hovering the label does what the marker did: the same tooltip ("→ zone - floor") and the same action.
+- A `zone` marker that no exit ornament matches keeps its icon. A zone line the generator missed, or one hidden by an override, stays clickable that way.
+- A manual exit that names a zone should carry `link` too, so it takes over the icon the same way.
+- Other markers are unchanged: `residential`, `map_*`, `drop_*`, `land_*` and `teleporter_*` keep their icons. Floor-link labels stay hidden where a `map_*` marker exists.
+
 ## Layers
 
 `layer` groups ornaments for Remapster's toggle column: `furniture`, `exits`, `callouts`, `labels`, `terrain`, `notes`, `routes`. These are new layer names; the toggle buttons need images in `metadata/ui/layers` before they show (the addon hides toggles without metadata).
@@ -186,4 +204,4 @@ For the static PNG and DAT exports, the renderer can skip decluttering and draw 
 ## What this does not cover
 
 - The map geometry itself (floor fill, walls, water, building fills, terrain colours). That is the SVG generator's job; ornaments draw on top.
-- Runtime markers (`metadata/zones/*.json` markers, `metadata/markers`). Ornaments complement them. The rules file says, per type, what the runtime already draws and how a rule avoids drawing it twice: exit labels without icons, floor-link labels generated hidden where `map_*` markers exist.
+- Runtime markers (`metadata/zones/*.json` markers, `metadata/markers`). Ornaments complement them. The rules file says, per type, what the runtime already draws and how a rule avoids drawing it twice: zone-line exit labels replace the `zone` icon, floor-link labels are generated hidden where `map_*` markers exist.

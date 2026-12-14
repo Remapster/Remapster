@@ -14,12 +14,17 @@
 #   scope       which maps get the rule: all | multi_map | zones [ids] | zone_kind <kind> (see zone_kinds)
 #   style       theme style key, or {by: <field>, map: {value: style}} when the style depends on the data
 #   layer       default toggle layer (the style can override)
+#   sources     the data sources the rule reads, in priority order (see source_policy); each source has a tier
+#   fallback    none, or which fallback tier the rule needs today and for what: {tier: fallback_1 | fallback_2, for: ...}
+#   to_remove   what would remove the fallback
 #   anchor      {source, how}: where the position comes from (sources below). `map` = map units, furniture only.
 #   text        {source, key, args, how}: string-table key and arguments, or `manual`
 #   placement   label/arrow/leader placement relative to the anchor. Offsets in map units (512 space).
 #   id_key      the data key in the generated id: '<rule id>:<id_key>'. Must survive a client update.
 #   instances   per_map | per_record | per_cluster
 #   double_up   what Remapster already draws at runtime for the same thing, and what the rule does about it
+#   replaces    runtime marker this ornament stands in for: {marker, match}. The runtime hides that marker and the label takes
+#               its click and tooltip.
 #   confidence  high | medium | low: how sure we are that the rule finds the right things
 #   evidence    what was checked, with numbers
 #   pitfalls[]  known exceptions and traps
@@ -32,39 +37,77 @@
 
 version: 1
 
+source_policy:
+  decided: 'Owner, 2026-12-14: aim for complete autonomy from LandSandBoat and GordianXI.'
+  tiers:
+    own: 'The owner''s own client data (retail DATs, FFXiMain.dll) read with Remapster''s own code, Remapster''s own metadata,
+          and live captures in game (Windower). Always first.'
+    fallback_1: 'Run or port LandSandBoat or GordianXI tools (code), reading the owner''s own client data.'
+    fallback_2: 'Read LandSandBoat or GordianXI data at build time. Nothing derived from it is published (LSB is GPL-3.0).'
+  order: [own, fallback_1, fallback_2]
+  today:
+    fallback_1: 'Everything that reads the collision mesh (dat_mzb): the only decoder is poc/svg/151_1/mzb.py, a Python port of
+                 GordianXI''s ZoneCollisionDecoder, DecryptZoneObjects and FindCollisionZoneDef.'
+    fallback_2: 'Entity positions not yet captured live (lsb_npc), and the join from a RID door box to its entity name (lsb_door_join).'
+  removes_all: 'An own MZB decoder written from Remapster''s own format notes and checked against the port on a few zones; and live
+                captures (or a client-side link) for doors and entities in the zones that need them.'
+
 sources:
   dat_map_record:
     file: FFXiMain.dll, the map table (ffxi-maps-navmesh skill, scripts/ffxi_maps.py records)
     gives: '(zone, map_id) -> number (table order within the zone), scale, off_x, off_y, map DAT file id'
     use: which maps exist, the projection, the "Map #n" number
+    tier: own
   dat_rid:
     file: zone model DAT (100 + zone, or 83891 + zone - 256), chunk type 0x36
     record: '0x40-byte boxes after a 0x30 header: +0x10 f32 x, height, north; +0x1C rotation; +0x28 size; +0x34 char[4] id; +0x38 char[4] linked id'
     prefixes: {z: zone line (both ends), zmr/zms: Mog House entrance, _: door, '@': lift, m: sub-area, e: event area}
     links: 'A zone line''s linked id names the arrival box in the destination zone. Ids are unique across zones:
             845 zone lines with a link in zones 0-299, 844 resolve to exactly one zone (61 of them back into the same zone), 1 missing.'
+    tier: own
   dat_mzb:
-    file: same zone model DAT, chunk type 0x1C (ZoneDef), decrypted; decoder poc/svg/151_1/mzb.py (svg-poc worktree)
+    file: same zone model DAT, chunk type 0x1C (ZoneDef), decrypted with key table 1 from FFXiMain.dll
     gives: collision triangles with placement mapId (5 bits), wall bit, terrain material, height
     use: floor outline per mapId, seams between mapIds (floor links), height per mapId (floor stack order), water
+    tier: 'data own; decoder fallback_1 (poc/svg/151_1/mzb.py in the svg-poc worktree is a port of GordianXI code)'
+    to_remove: 'Write the decoder from Remapster''s own notes on the ZoneDef layout, then diff its triangles against the port on
+                Oztroja, a field, a town and a ship before retiring the port.'
   dat_zone_name:
     file: d_msg 55465 (ROM/165/84), row = zone id (English); the Japanese client table holds the same rows
-    fallback: Windower res/zones.lua (en, ja)
+    fallback: Windower res/zones.lua (en, ja), itself extracted from the client; not LSB or GordianXI
     use: exit labels, banner titles. String key zone.name with arg zone.
+    tier: own
   dat_entity_name:
     file: entity-name list 6720 + zone (0-255), 86235 + zone (256-299)
     record: 'char name[28] + u32 id = 0x01000000 | zone << 12 | index; no positions'
     use: names of doors, gates, levers, statues, city doors (Door:"Lion Springs")
+    tier: own
+  live_capture:
+    file: 'Remapster''s debug auto-collect (settings debug.auto -> metadata/debug/auto_data.json, 68 zones so far), or a capture
+           addon logging packet 0x00E (entity id, index, x, height, north, model)'
+    gives: positions of entities that spawn near the player, keyed by entity id, so they join the DAT names exactly
+    tier: own
+    pitfalls:
+    - Needs someone to walk the zone. Entities outside the spawn range, unspawned ??? and instanced content need separate runs.
   lsb_npc:
-    file: LandSandBoat data/zones/<zone>/npcs.yaml (GPL; use at build time only, never ship derived data)
+    file: LandSandBoat data/zones/<zone>/npcs.yaml (GPL-3.0)
     gives: entity position `at` [x, height, north]; join to the DAT by name within the zone
+    tier: fallback_2
+  lsb_door_join:
+    file: LandSandBoat data/zones/<zone>/npcs.yaml, door entries (internal name = RID id such as _5k0, display name, entity id)
+    gives: 'which RID `_` box belongs to which named door entity. The client data I read has no such link: the RID id (_5k0) and the
+           entity index (Banishing Gate #1 = index 346 in zone 200) do not share a visible key.'
+    tier: fallback_2
   remapster_zone:
     file: metadata/zones/<zone>.json
-    gives: 'style (margin theme), maps[] order (Remapster map number), hand-placed transition markers (zone, map_*, drop_*, land_*)'
+    gives: 'style (margin theme), maps[] order (Remapster map number), per-map bounds boxes, hand-placed transition markers
+            (zone, map_*, drop_*, land_*)'
+    tier: own
   art_scan:
     file: output of docs/ornaments/scan_art.py
     gives: OCR'd label text, box and ink colour on the hand-drawn map; compass and banner positions
     use: seed manual ornaments when migrating a hand-drawn map; check generated placement against the art
+    tier: own
 
 zone_kinds:
   town: [26, 48, 50, 53, 80, 87, 94, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 252, 256, 257]
@@ -80,6 +123,8 @@ rules:
   furniture.parchment:
     type: parchment
     verdict: auto
+    sources: [remapster_zone]
+    fallback: none
     scope: all
     anchor: {source: none, how: whole map}
     style: {by: theme, map: {default: furniture.parchment}}
@@ -93,6 +138,8 @@ rules:
   furniture.edge:
     type: edge
     verdict: auto
+    sources: [zone_kinds, dat_rid]
+    fallback: none
     scope: all
     anchor: {source: none, how: whole map}
     text: none
@@ -107,6 +154,8 @@ rules:
   furniture.grid:
     type: grid
     verdict: auto
+    sources: [dat_map_record]
+    fallback: none
     scope: all
     anchor: {source: none, how: 'A-O x 1-15, 32-unit cells from 16 units; same as map.get_coords (66/2048 margin, 128/2048 cell)'}
     double_up: 'Remapster draws the grid border strips again at runtime (metadata/margins, img/margins/*_<style>.png) when the map is
@@ -119,6 +168,9 @@ rules:
   furniture.banner:
     type: banner
     verdict: auto
+    sources: [dat_zone_name, dat_map_record, remapster_zone, dat_mzb]
+    fallback: {tier: fallback_1, for: 'moving the banner off the floor outline (the outline comes from the ported MZB decoder). Title and subtitle need none.'}
+    to_remove: own MZB decoder (sources.dat_mzb.to_remove); until then the fixed top-centre slot plus a manual move works
     scope: all
     anchor: {source: map, how: 'Default top centre (256, 76). Move to the largest empty band (top, bottom-left, bottom-right) when the floor outline intersects the banner box.'}
     text:
@@ -141,6 +193,9 @@ rules:
   furniture.floor_stack:
     type: floor_stack
     verdict: partial
+    sources: [dat_mzb, dat_map_record]
+    fallback: {tier: fallback_1, for: floor heights per mapId}
+    to_remove: own MZB decoder
     scope: multi_map
     anchor: {source: map, how: 'right of the banner, 12 units past its right curl'}
     text: none
@@ -157,6 +212,9 @@ rules:
   furniture.compass:
     type: compass
     verdict: auto
+    sources: [dat_mzb]
+    fallback: {tier: fallback_1, for: 'the free-corner test against the floor outline'}
+    to_remove: own MZB decoder; until then the default bottom-right corner and a manual move
     scope: all
     anchor: {source: map, how: 'bottom-right (431, 435) unless the floor outline or a label is there, then bottom-left (63, 435), then top-left'}
     evidence: 'Compass on 375 of 437 maps: 302 bottom-right, 68 bottom-left, 4 top-left, 1 left. None on Promyvion (16-22),
@@ -170,6 +228,8 @@ rules:
   furniture.nation_header:
     type: nation_header
     verdict: partial
+    sources: [zone list in this rule, strings]
+    fallback: none
     scope: {zones: [100, 101, 106, 107, 115, 116, 81, 88, 95]}
     anchor: {source: map, how: 'free corner near the capital-side exit; hand-adjust'}
     text:
@@ -185,6 +245,8 @@ rules:
   furniture.legend:
     type: legend
     verdict: partial
+    sources: [dat_rid, dat_zone_name]
+    fallback: none
     scope: all
     anchor: {source: map, how: 'free corner under the banner'}
     text: {source: dat_zone_name, key: legend.entrances, args: {zone: destination}, how: '"<zone> Entrances"'}
@@ -202,6 +264,9 @@ rules:
   furniture.context:
     type: context
     verdict: partial
+    sources: [dat_mzb]
+    fallback: {tier: fallback_1, for: the ghosted floor outline}
+    to_remove: own MZB decoder
     scope: all
     anchor: {source: dat_mzb, how: 'outline of another mapId of the same zone, or of a neighbouring zone, ghosted'}
     notes: 'The data can draw any other map faded; choosing which one is the artist''s call. Rala Waterways [U] ghosts the
@@ -215,6 +280,10 @@ rules:
   exit.zone_line:
     type: exit
     verdict: auto
+    sources: [dat_rid, dat_zone_name, dat_mzb, remapster_zone]
+    fallback: {tier: fallback_1, for: 'multi-map zones only: which map a zone line is on, and the arrival map number (mapId under the box)'}
+    to_remove: 'own MZB decoder. Without it, single-map zones need nothing, and multi-map zones can use the Remapster bounds boxes
+                in metadata/zones (own data, less exact) or the map_id from a live capture standing in the zone line.'
     scope: all
     anchor: {source: dat_rid, how: 'RID boxes with prefix z and a non-empty linked id; centre (x, north, height). Keep the boxes whose
                                     floor mapId (dat_mzb, triangle under the centre) is this map''s map_id.'}
@@ -226,8 +295,12 @@ rules:
     placement: 'Label centred 48 units from the anchor along the exit direction (outward normal of the box, or from the floor
                 centroid through the box). Arrow from 23 units out, 21 long, pointing the same way. Wrap at 80 units so two-word
                 names break as in the art.'
-    double_up: 'Remapster draws a clickable `zone` marker icon at each exit (610 on the hand-drawn maps). The ornament draws the
-                text and arrow only; making the label clickable (link) could replace the icon later.'
+    double_up: 'Decided by the owner on 2026-12-14: on generated maps the exit label is the click target and replaces the `zone`
+                marker icon. Never draw both. Every exit this rule makes carries `link`. The runtime hides a `zone` transition
+                marker when an exit ornament on the same map links to the same zone (and map, when both give one) and its anchor
+                is within 80 map units of the marker (label centres sit a median 48 units from the marker, p90 71). A `zone`
+                marker that no exit ornament matches keeps its icon, so a zone line the generator missed stays clickable.'
+    replaces: {marker: zone, match: 'same link.zone (and link.map when both have one), marker within 80 map units of the anchor'}
     evidence: '844 of 845 linked zone lines resolve to one zone in the client alone. Earlier research matched all 844 LSB zone lines
                to RID boxes. OCR found 381 exit labels on 182 maps; 342 of them name a destination of a transition marker on that map.
                Label centres sit a median 194 px (2048 art; 48 map units) from the marker, p25 157, p90 283.
@@ -246,6 +319,9 @@ rules:
   exit.residential:
     type: exit
     verdict: auto
+    sources: [dat_rid, remapster_zone]
+    fallback: none
+    notes_sources: 'Towns with several maps (Windurst Waters) pick the map by the Remapster bounds boxes until the own MZB decoder exists.'
     scope: {zone_kind: town}
     anchor: {source: dat_rid, how: 'RID boxes zmr*/zms* (Mog House entrances), clustered within 40 units'}
     text: {source: strings, key: exit.residential, how: '"Residential Area"'}
@@ -260,6 +336,9 @@ rules:
   exit.passage_stub:
     type: passage_stub
     verdict: auto
+    sources: [dat_rid, dat_mzb]
+    fallback: none
+    notes_sources: 'Direction from the RID box rotation (own). The floor centroid from dat_mzb only refines it.'
     scope: all
     anchor: {source: dat_rid, how: 'same boxes as exit.zone_line'}
     placement: 'angle = exit direction; the corridor walls fade over ~6 units past the box'
@@ -274,6 +353,9 @@ rules:
   floor_link.seam:
     type: floor_link
     verdict: auto
+    sources: [dat_mzb, dat_map_record, remapster_zone]
+    fallback: {tier: fallback_1, for: the seams between mapIds}
+    to_remove: 'own MZB decoder. Meanwhile the hand-placed map_* markers in metadata/zones (own) give the positions.'
     scope: multi_map
     anchor: {source: dat_mzb, how: 'midpoint of each connected run of shared edges between floor triangles of this mapId and another
                                     mapId that has a map record'}
@@ -295,6 +377,9 @@ rules:
   floor_link.passage_stub:
     type: passage_stub
     verdict: auto
+    sources: [dat_mzb]
+    fallback: {tier: fallback_1, for: the seams between mapIds}
+    to_remove: own MZB decoder
     scope: multi_map
     anchor: {source: dat_mzb, how: 'same seams as floor_link.seam'}
     placement: 'angle = direction from this floor into the other mapId across the seam'
@@ -305,6 +390,8 @@ rules:
   floor_link.elevator:
     type: floor_link
     verdict: partial
+    sources: [dat_rid]
+    fallback: none
     scope: all
     anchor: {source: dat_rid, how: 'RID boxes with prefix @ (lifts; 16 in the client). Palborough Mines (143) has one.'}
     text: {source: strings, key: floor_link.elevator, how: '"Elevator"; sub "(Third Floor)" names the floor it reaches: manual'}
@@ -322,8 +409,12 @@ rules:
   door.named:
     type: door
     verdict: partial
+    sources: [dat_rid, dat_entity_name, live_capture, lsb_door_join]
+    fallback: {tier: fallback_2, for: 'pairing a RID _ box with its door entity name'}
+    to_remove: 'Live-capture the door entities (0x00E carries entity id and position; take the nearest RID _ box), or find the
+                link between RID ids and entity indices in the client (untested: both lists may share an order within a zone).'
     scope: all
-    anchor: {source: dat_rid, how: 'RID box with prefix _ whose id matches the door entity (earlier research: 3,531 of 3,795 LSB doors have a RID box with the same id)'}
+    anchor: {source: dat_rid, how: 'RID box with prefix _ of the door entity (earlier research: 3,531 of 3,795 LSB doors have a RID box with the same id)'}
     text: {source: dat_entity_name, how: 'entity name when it names the door: regex (Door|Gate|Wall)(\s*#\d+)?$, e.g. "Banishing Gate #1",
                                           "Cracked Wall", "Ornamented Door". Skip "Door:House", "Door Lock#n", "Switch#n".'}
     style: label.door
@@ -340,8 +431,11 @@ rules:
   callout.entity:
     type: callout
     verdict: partial
+    sources: [live_capture, dat_entity_name, lsb_npc]
+    fallback: {tier: fallback_2, for: 'positions of entities in zones without a live capture'}
+    to_remove: 'Capture runs in the zones with puzzle objects (Oztroja, Garlaige, ...): walk the zone with debug.auto on.'
     scope: all
-    anchor: {source: lsb_npc, how: 'position of a named entity (Brass Statue, ???, Lever, Torch Stand) joined by name within the zone'}
+    anchor: {source: live_capture, how: 'position of a named entity (Brass Statue, ???, Lever, Torch Stand) by entity id; lsb_npc joined by name within the zone as fallback 2'}
     text: manual
     style: {by: kind, map: {password: callout.password, lever: callout.mechanism, default: callout}}
     placement: 'dot on the entity, straight leader to a label 55 units to the free side; sub line in parentheses'
@@ -357,8 +451,11 @@ rules:
   callout.sea_route:
     type: callout
     verdict: partial
+    sources: [live_capture, dat_entity_name, lsb_npc]
+    fallback: {tier: fallback_2, for: 'the ferry NPC position where no capture exists'}
+    to_remove: capture the ferry NPCs (Bibiki Bay, Selbina, Mhaura, Whitegate, Nashmau)
     scope: all
-    anchor: {source: lsb_npc, how: 'ferry/boat NPC or dock door position'}
+    anchor: {source: live_capture, how: 'ferry/boat NPC or dock door position; lsb_npc as fallback 2'}
     text: {source: dat_zone_name, key: callout.route_to, args: {zone: destination}, how: 'pre "Sea Route to", text = destination; destination manual'}
     style: callout.sea_route
     evidence: 'Bibiki Bay "Sea Route to Purgonorgo Isle"; OCR keyword "route to" on 2 maps.'
@@ -369,6 +466,9 @@ rules:
   building.door_name:
     type: building
     verdict: partial
+    sources: [dat_rid, dat_entity_name, live_capture, lsb_door_join]
+    fallback: {tier: fallback_2, for: 'pairing a RID _ box with its Door:<name> entity'}
+    to_remove: same as door.named; city doors are easy to capture since every town is visited anyway
     scope: {zone_kind: town}
     anchor: {source: dat_rid, how: 'RID _ box of a city door entity named Door:<name> (Door:"Lion Springs", Door:Chocobo Stables)'}
     text: {source: dat_entity_name, how: 'the part after "Door:" without quotes; often shorter than the art ("Lion Springs" vs
@@ -390,6 +490,9 @@ rules:
   water_name.polygon:
     type: water_name
     verdict: partial
+    sources: [dat_mzb]
+    fallback: {tier: fallback_1, for: the water areas}
+    to_remove: own MZB decoder
     scope: all
     anchor: {source: dat_mzb, how: 'water terrain material: largest open area of each water body (sea) or its medial axis (river)'}
     text: manual
@@ -405,6 +508,9 @@ rules:
   terrain_stamp.scatter:
     type: terrain_stamp
     verdict: partial
+    sources: [dat_mzb]
+    fallback: {tier: fallback_1, for: terrain classes and model placements}
+    to_remove: own MZB decoder
     scope: {zone_kind: field_or_dungeon}
     anchor: {source: dat_mzb, how: 'UNVERIFIED: MZB placements of tree and rock models, or terrain material of the floor (grass, sand, snow)'}
     text: none
@@ -417,9 +523,12 @@ rules:
   one_way.drop:
     type: one_way
     verdict: partial
+    sources: [dat_mzb]
+    fallback: {tier: fallback_1, for: floor height steps}
+    to_remove: own MZB decoder
     scope: {zone_kind: field_or_dungeon}
     anchor: {source: dat_mzb, how: 'UNVERIFIED candidate: shared floor edges of the same mapId where the height step is above the climb
-                                    height (about 2 yalms) one way and walkable the other; or navmesh off-mesh links'}
+                                    height (about 2 yalms) one way and walkable the other. (LSB navmesh off-mesh links would be fallback 2; not planned.)'}
     placement: 'small red arrow pointing down the drop'
     double_up: 'Remapster drop_*/land_* markers (49 each) mark drops that change map. One-way arrows in the art mark drops inside one map.'
     evidence: 'Small red arrows seen on Davoi, Jugner Forest [S], Crawlers'' Nest, Sea Serpent Grotto, Temple of Uggalepih, Uleguerand,

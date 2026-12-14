@@ -195,7 +195,7 @@
         "hidden": { "type": "boolean" },
         "link": {
           "type": "object",
-          "description": "Destination for exits and floor links. Remapster can make the label clickable like a transition marker.",
+          "description": "Destination for exits and floor links. The label is clickable like a transition marker. On a zone-line exit it replaces the runtime `zone` marker icon for the same destination (owner decision 2026-12-14); validate.py requires it there.",
           "additionalProperties": false,
           "properties": { "zone": { "type": "integer" }, "map": { "type": "integer", "minimum": 1 } }
         },

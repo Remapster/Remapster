@@ -92,6 +92,11 @@ def main(paths):
             errors += report(f'{p}: {o["id"]} after override', ORNAMENT.iter_errors(m))
             merged.append(m)
         merged += d['manual']
+        # Owner decision 2026-12-14: a zone-line exit label replaces the `zone` marker icon, so it must say where it goes.
+        for o in merged:
+            if o['type'] == 'exit' and o.get('source', {}).get('rule') == 'exit.zone_line' and not o.get('link'):
+                print(f'{p}: {o["id"]}: zone-line exit without link (it replaces the zone marker, so it must be clickable)')
+                errors += 1
         tid = d.get('theme', 'default')
         if tid not in themes:
             print(f'{p}: theme {tid} not given on the command line; style keys not checked')
