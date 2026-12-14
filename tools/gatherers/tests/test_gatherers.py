@@ -5,7 +5,7 @@ from tools.gatherers.dat import RidBox
 
 ZONE_RULES = rules.parse({'version': 1, 'icons': {
     k: {'gather': 'dat_rid', 'match': [{'source': 'dat_rid', 'name': {'type': 'regex', 'value': '^z[0-9a-z]{3}$'}}]}
-    for k in gatherers.ZONELINE_KEYS}})
+    for k in ('zone',)}})
 
 
 def box(zone, bid, link, x=0.0, n=0.0):
@@ -34,20 +34,17 @@ class ZoneLines(unittest.TestCase):
             box(1, 'zmr0', 'zmr1'), box(1, 'zmr1', ''),  # Mog House: same zone
         ]), zones=(1, 2, 3))
 
-    def test_two_way_and_clustered(self):
+    def test_exits_clustered_and_only_zone_key(self):
         out, _ = gatherers.zonelines(1, ZONE_RULES, self.links, FakeAtlas())
-        keys = sorted((m.key, m.dest_zone) for m in out)
-        self.assertEqual(keys, [('zone', 2), ('zone_to', 3)])
-        two_way = next(m for m in out if m.key == 'zone')
-        self.assertEqual(two_way.world[0], 2.5)
+        self.assertEqual([(m.key, m.dest_zone) for m in out], [('zone', 2)])  # no marker for the 3 -> 1 arrival
+        self.assertEqual(out[0].world[0], 2.5)
 
-    def test_one_way_departure(self):
+    def test_one_way_departure_is_plain_zone(self):
         out, _ = gatherers.zonelines(3, ZONE_RULES, self.links, FakeAtlas())
-        self.assertEqual([(m.key, m.dest_zone) for m in out], [('zone_from', 1)])
+        self.assertEqual([(m.key, m.dest_zone) for m in out], [('zone', 1)])
 
-    def test_only_selected_keys(self):
-        out, _ = gatherers.zonelines(1, {'zone': ZONE_RULES['zone']}, self.links, FakeAtlas())
-        self.assertEqual([m.key for m in out], ['zone'])
+    def test_rule_not_selected(self):
+        self.assertEqual(gatherers.zonelines(1, {}, self.links, FakeAtlas()), ([], []))
 
     def test_cluster_radius(self):
         groups = gatherers.cluster([(0, 0, 0, 'a'), (10, 0, 0, 'b'), (100, 0, 0, 'c')])

@@ -3,13 +3,13 @@
 Per zone and map, markers of one family pair up greedily by distance (closest first, up to `pair_radius`):
 
     matched  paired, within `tolerance` px
-    moved    paired, farther than `tolerance`
-    missing  hand-placed, no generated partner
-    new      generated, no hand-placed partner
+    moved    paired, farther than `tolerance`; at merge the hand-placed position wins (owner, 2026-12-14)
+    missing  hand-placed, no generated partner; kept as is
+    new      generated, no hand-placed partner; the only markers a merge would add
 
 Families: every zone-line key (zone, zone_N, zone_to[_N], zone_from[_N]) is one family and also pairs on
-the destination zone; any other key is its own family. Numbers and one-way direction on zone lines are
-editorial, so a key difference inside the zone family is reported but does not stop a match.
+the destination zone; any other key is its own family. One-way direction and numbers on zone lines are
+editorial and hand-picked, so a generated `zone` pairs with any of them and the key difference is not reported.
 """
 import logging
 import math
@@ -120,7 +120,9 @@ def render(title, run_info, zones, gatherer_keys, tolerance, pair_radius):
     lines = [f'# {title}', '']
     lines += [f'- {k}: {v}' for k, v in run_info.items()]
     lines += [f'- matched: within {tolerance} px of a hand-placed marker of the same family (2048 px maps); '
-              f'moved: paired but farther, up to {pair_radius} px', '']
+              f'moved: paired but farther, up to {pair_radius} px',
+              '- merge rule (owner, 2026-12-14): a hand-placed marker keeps its position and key; only `new` '
+              'markers would be added. Zone-line direction and numbers are hand-picked.', '']
 
     lines += ['## Totals by gatherer and tier', '',
               'Missing markers have no tier: they are counted on the gatherer\'s `all` row.', '',
@@ -173,7 +175,8 @@ def render(title, run_info, zones, gatherer_keys, tolerance, pair_radius):
     lines += ['', '## Details', '']
     for zid, name, pairs, doc in zones:
         lines += [f'### {zid} {name}', '']
-        interesting = [p for p in pairs if p.status != 'matched' or p.hand['marker'] != p.gen['marker']]
+        interesting = [p for p in pairs if p.status != 'matched' or
+                       (family(p.key) != 'zone' and p.hand['marker'] != p.gen['marker'])]
         matched = [p for p in pairs if p.status == 'matched']
         lines.append(f'{len(matched)} matched' + (f' (median {_median([p.distance for p in matched]):.0f} px)'
                                                    if matched else '') + '.')

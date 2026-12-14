@@ -6,7 +6,7 @@ Two gatherers exist so far:
 
 | gatherer | icon keys | names from | positions from |
 |---|---|---|---|
-| `zonelines` | `zone`, `zone_from`, `zone_to` | RID boxes in the zone model DAT | the same RID boxes (client only) |
+| `zonelines` | `zone` | RID boxes in the zone model DAT | the same RID boxes (client only) |
 | `travel` | `homepoint*`, `survival_guide`, `waypoint*`, `protowaypoint`, `unity_junction`, `eschan_portal*`, `verdical_conflux*`, `geomagnetic_fount` | entity-name DATs | live captures; LandSandBoat only with `--allow-lsb` |
 
 The `verdical_conflux` keys are spelled that way on purpose. Don't rename them.
@@ -57,7 +57,7 @@ LSB-derived output must never be committed. `--allow-lsb` refuses an `--out` ins
 
 ## What is client-only today
 
-- Zone lines: fully client-only. A RID `z` box whose linked id names a box in another zone is an exit, and that zone is the destination. Boxes of one exit within 30 yalms of each other merge into one marker. When the destination has no box linking back, the exit is `zone_from` (one-way out), and the box it lands on gets `zone_to` (one-way in) with `zone` set to where it comes from. The RID cannot see one-way lines that the server enforces: West Ronfaure and Bostaunieux Oubliette have boxes both ways, so those stay `zone`. The numbered keys (`zone_1`...) are editorial, and the gatherer only emits the base keys.
+- Zone lines: fully client-only. A RID `z` box whose linked id names a box in another zone is an exit, and that zone is the destination. Boxes of one exit within 30 yalms of each other merge into one marker. Every exit gets the key `zone`: one-way direction (`zone_to`, `zone_from`) and the numbers (`zone_1`...) are editorial and hand-picked (owner, 2026-12-14). The RID could not decide direction anyway, since it misses one-way lines the server enforces (West Ronfaure and Bostaunieux Oubliette have boxes both ways).
 - Travel network: names and ids are client-only, positions are not. Retail DATs have no NPC positions, so every travel entity needs a live capture, or LSB at build time. The DAT also lists all five Home Point slots in 67 zones whether they exist or not. Only a capture (or LSB) shows which slots are real.
 
 ## Live capture format
@@ -123,18 +123,18 @@ Markers that project off the map image or have no known floor go to `unplaced` w
 
 `maps[]` has the same order and length as the zone file's `maps[]`. A marker entry starts with the fields the runtime reads from `metadata/zones` (`marker`, `x`, `y`, and `click`/`zone`/`map` for transitions). The provenance fields after them are ignored by the runtime. `map` is the destination floor, set when the destination zone has several maps and the landing box picks one. `inputs.client_tables` is the date of the client's `VTABLE.DAT` and stands in for the client version. Each entry sits on its own line, so a re-run diffs per marker.
 
-Remapster does not read these files yet. Merging them at runtime is a later step.
+Remapster does not read these files yet. Merging them is a later step, and it follows the owner's rule (2026-12-14): a hand-placed marker keeps its position and key. A generated marker only adds what has no hand-placed partner (the report's `new`). The report's pairing is how a merge tells the two apart.
 
 ## Validation report
 
 `report.md` compares generated markers with the hand-placed ones of the same icon family, zone and map. Pairs form greedily by distance:
 
 - matched: within `--tolerance` px (2048 space)
-- moved: paired, but farther away (up to `--pair-radius`)
+- moved: paired, but farther away (up to `--pair-radius`). The hand-placed position wins at merge.
 - missing: hand-placed, no generated partner
 - new: generated, no hand-placed partner
 
-All zone-line keys form one family and also pair on the destination zone. A matched pair whose keys differ (`zone_1` against `zone`) is listed so number and direction differences stay visible. Unplaced entities are listed per zone with the reason.
+All zone-line keys form one family and also pair on the destination zone. Because zone-line numbers and direction are hand-picked, a generated `zone` pairs with `zone_1`, `zone_to` or `zone_from` without being flagged. Outside that family, a matched pair whose keys differ is listed. Unplaced entities are listed per zone with the reason.
 
 Zone-line "moved" results are mostly the art's convention: the icon sits at the edge of the drawn path, up to about 60 yalms from the trigger box. In towns that is 100-200 px.
 

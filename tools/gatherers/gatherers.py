@@ -1,6 +1,6 @@
 """The gatherers: each turns rules + data into Marker candidates for one zone.
 
-    zonelines  zone, zone_from, zone_to       RID `z` boxes; destination from the box's link id (own)
+    zonelines  zone                           RID `z` boxes; destination from the box's link id (own)
     travel     home points, survival guides,  DAT entity names (own) + the position layer
                waypoints, Unity junctions, Eschan portals, veridical confluxes, geomagnetic founts
 """
@@ -16,7 +16,7 @@ log = logging.getLogger(__name__)
 TRAVEL_KEYS = ('homepoint', 'homepoint_*', 'survival_guide', 'waypoint', 'waypoint_*', 'protowaypoint',
                'unity_junction', 'eschan_portal', 'eschan_portal_*', 'verdical_conflux', 'verdical_conflux_*',
                'geomagnetic_fount')
-ZONELINE_KEYS = ('zone', 'zone_from', 'zone_to')
+ZONELINE_KEYS = ('zone',)  # zone_N, zone_to*, zone_from* are editorial (owner, 2026-12-14)
 CLUSTER_YALMS = 30  # boxes of one exit to the same zone closer than this become one marker
 
 
@@ -94,48 +94,36 @@ def cluster(points, radius=CLUSTER_YALMS):
 
 
 def zonelines(zone, selected, links, atlas):
-    """Exits of `zone`: two-way (zone), one-way out (zone_from), one-way in (zone_to)."""
+    """One `zone` marker per exit of `zone` into another zone.
+
+    One-way direction (zone_to, zone_from) and the zone_N numbers are editorial (owner, 2026-12-14): the
+    gatherer emits only `zone`, for every departure box, and never a marker for an arrival box.
+    """
     out, unplaced = [], []
-    want = {k: selected[k] for k in ZONELINE_KEYS if k in selected}
-    if not want:
+    rule = selected.get('zone')
+    if rule is None:
         return out, unplaced
-
-    def accepted(key, box):
-        return key in want and rules_mod.match_rid(want[key], zone, [box])
-
     exits = defaultdict(list)
     for box, target in links.departures.get(zone, ()):
-        key = 'zone' if links.has_exit(target.zone, zone) else 'zone_from'
-        if accepted(key, box):
-            exits[(key, target.zone)].append((box.x, box.north, box.height, (box, target)))
-    arrivals = defaultdict(list)
-    for src, deps in links.departures.items():
-        for box, target in deps:
-            if target.zone == zone and not links.has_exit(zone, src) and accepted('zone_to', target):
-                arrivals[src].append((target.x, target.north, target.height, (box, target)))
-
-    for (key, dst), pts in sorted(exits.items()):
+        if rules_mod.match_rid(rule, zone, [box]):
+            exits[target.zone].append((box.x, box.north, box.height, (box, target)))
+    for dst, pts in sorted(exits.items()):
         for g in cluster(pts):
-            out.append(_zoneline_marker(key, dst, g, atlas, arrive=lambda pair: pair[1]))
-    for src, pts in sorted(arrivals.items()):
-        for g in cluster(pts):
-            out.append(_zoneline_marker('zone_to', src, g, atlas, arrive=None))
+            out.append(_zoneline_marker(dst, g, atlas))
     return out, unplaced
 
 
-def _zoneline_marker(key, other_zone, group, atlas, arrive):
+def _zoneline_marker(dest, group, atlas):
     n = len(group)
     x, north, height = (sum(p[i] for p in group) / n for i in range(3))
     pairs = [p[3] for p in group]
     ref = ', '.join(sorted(f'{b.id}->{t.zone}/{t.id}' for b, t in pairs))
     dest_map = None
-    if arrive:  # the map the player lands on, for multi-map destinations
-        t = arrive(pairs[0])
-        dz = atlas.zone(other_zone)
-        if len(dz.maps) > 1:
-            dest_map, _ = dz.choose_map(t.x, t.north, t.height)
-    return Marker(key, 'zonelines', (x, north, height), 'own', 'dat_rid', ref,
-                  dest_zone=other_zone, dest_map=dest_map)
+    dz = atlas.zone(dest)
+    if len(dz.maps) > 1:  # the map the player lands on
+        t = pairs[0][1]
+        dest_map, _ = dz.choose_map(t.x, t.north, t.height)
+    return Marker('zone', 'zonelines', (x, north, height), 'own', 'dat_rid', ref, dest_zone=dest, dest_map=dest_map)
 
 
 # ---------------------------------------------------------------------------------------- travel network

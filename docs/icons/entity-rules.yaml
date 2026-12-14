@@ -57,6 +57,7 @@
 #                 live_capture         Windower capture (x, y, z with z = height)
 #                 manual               keep the hand-placed marker
 #   destination rid_link: the zone a transition leads to is the zone holding the box named by the RID box's linked id
+#   decided     an owner decision that overrides what the data alone would give
 #   instances   per_entity      one marker per matched entity
 #               per_cluster     merge entities that stand together (counters, guards, vendors)
 #               spawn_pool      one marker per possible spawn spot, not per entity
@@ -2840,469 +2841,536 @@ icons:
     - 'Departure box: a RID "z" box whose linked id names a box in another zone, which is the destination. Mog House boxes
       (zmr*, zms*) link inside their own zone and are skipped.'
     - 'The RID calls a line two-way when the destination has a box linking back. Some lines that are one-way in game
-      (West Ronfaure -> Bostaunieux Oubliette) have boxes both ways, so one-way keys stay editorial.'
+      (West Ronfaure -> Bostaunieux Oubliette) have boxes both ways. The gatherer therefore emits only `zone`, one per exit.'
     - Teleports drawn with zone_* keys (Adoulin fields "Teleport from/to") have no RID box.
+    decided: 'Owner, 2026-12-14: at merge a hand-placed marker keeps its position (the art draws exits at the path edge,
+              up to ~60 yalms from the box) and its key (zone_N, zone_to, zone_from). Generated `zone` markers only add exits
+              that have no hand-placed marker.'
 
   zone_1:
     kind: static
     category: transition
     layer: null
     label: null
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_10:
     kind: static
     category: transition
     layer: null
     label: null
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_2:
     kind: static
     category: transition
     layer: null
     label: null
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_3:
     kind: static
     category: transition
     layer: null
     label: null
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_4:
     kind: static
     category: transition
     layer: null
     label: null
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_5:
     kind: static
     category: transition
     layer: null
     label: null
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_6:
     kind: static
     category: transition
     layer: null
     label: null
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_7:
     kind: static
     category: transition
     layer: null
     label: null
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_8:
     kind: static
     category: transition
     layer: null
     label: null
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_9:
     kind: static
     category: transition
     layer: null
     label: null
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     confidence: high
     pitfalls: ['One-way zone line (departure side): the destination zone has no RID box linking back. Rare; see `zone`.']
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from_1:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from_10:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from_2:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from_3:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from_4:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from_5:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from_6:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from_7:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from_8:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_from_9:
     kind: static
     category: transition
     layer: null
     label: One-way to
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     confidence: high
     pitfalls: ['One-way zone line (arrival side): another zone''s line lands on a box here and this zone has no line back.
                 The marker''s `zone` is the zone you arrive from.']
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to_1:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to_10:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to_2:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to_3:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to_4:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to_5:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to_6:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to_7:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to_8:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'
 
   zone_to_9:
     kind: static
     category: transition
     layer: null
     label: One-way from
-    gather: dat_rid
+    gather: none
     status: [unused]
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [manual]}
+    position: {primary: manual, fallback: [dat_rid]}
     destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
+    decided: 'Owner, 2026-12-14: one-way direction and zone_N numbers are editorial and hand-picked. The gatherer emits
+              only `zone`; hand-placed keys and positions win at merge.'

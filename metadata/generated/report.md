@@ -7,6 +7,7 @@
 - LSB commit: not used
 - zones with output: 192
 - matched: within 40 px of a hand-placed marker of the same family (2048 px maps); moved: paired but farther, up to 250 px
+- merge rule (owner, 2026-12-14): a hand-placed marker keeps its position and key; only `new` markers would be added. Zone-line direction and numbers are hand-picked.
 
 ## Totals by gatherer and tier
 
@@ -14,8 +15,8 @@ Missing markers have no tier: they are counted on the gatherer's `all` row.
 
 | gatherer | tier | generated | matched | moved | new | missing | unplaced |
 |---|---|---|---|---|---|---|---|
-| zonelines | own | 715 | 315 | 257 | 143 | - | - |
-| zonelines | all | 715 | 315 | 257 | 143 | 102 | 22 |
+| zonelines | own | 714 | 315 | 256 | 143 | - | - |
+| zonelines | all | 714 | 315 | 256 | 143 | 103 | 22 |
 | travel | all | 0 | 0 | 0 | 0 | 533 | 831 |
 
 ## By icon
@@ -77,18 +78,18 @@ Hand-placed keys count under their own key (`zone_1`); generated ones under the 
 | `waypoint_8` | travel | 0 | - | 0 | 0 | 0 | 2 | 2 |
 | `waypoint_9` | travel | 0 | - | 0 | 0 | 0 | 2 | 2 |
 | `waypoint_fs` | travel | 0 | - | 0 | 0 | 0 | 7 | 7 |
-| `zone` | zonelines | 713 | own | 315 | 256 | 142 | 45 | 22 |
+| `zone` | zonelines | 714 | own | 315 | 256 | 143 | 46 | 22 |
 | `zone_1` | zonelines | 0 | - | 0 | 0 | 0 | 7 | 0 |
 | `zone_2` | zonelines | 0 | - | 0 | 0 | 0 | 7 | 0 |
 | `zone_3` | zonelines | 0 | - | 0 | 0 | 0 | 5 | 0 |
 | `zone_4` | zonelines | 0 | - | 0 | 0 | 0 | 4 | 0 |
 | `zone_5` | zonelines | 0 | - | 0 | 0 | 0 | 5 | 0 |
 | `zone_6` | zonelines | 0 | - | 0 | 0 | 0 | 1 | 0 |
-| `zone_from` | zonelines | 1 | own | 0 | 0 | 1 | 6 | 0 |
+| `zone_from` | zonelines | 0 | - | 0 | 0 | 0 | 6 | 0 |
 | `zone_from_1` | zonelines | 0 | - | 0 | 0 | 0 | 1 | 0 |
 | `zone_from_2` | zonelines | 0 | - | 0 | 0 | 0 | 5 | 0 |
 | `zone_from_3` | zonelines | 0 | - | 0 | 0 | 0 | 2 | 0 |
-| `zone_to` | zonelines | 1 | own | 0 | 1 | 0 | 7 | 0 |
+| `zone_to` | zonelines | 0 | - | 0 | 0 | 0 | 7 | 0 |
 | `zone_to_2` | zonelines | 0 | - | 0 | 0 | 0 | 5 | 0 |
 | `zone_to_3` | zonelines | 0 | - | 0 | 0 | 0 | 1 | 0 |
 | `zone_to_4` | zonelines | 0 | - | 0 | 0 | 0 | 1 | 0 |
@@ -457,7 +458,7 @@ Hand-placed keys count under their own key (`zone_1`); generated ones under the 
 | 265 | Morimar Basalt Fields | travel | 0 | 0 | 0 | 7 | 0 | 11 |
 | 266 | Marjami Ravine | zonelines | 2 | 0 | 2 | 1 | 0 | 0 |
 | 266 | Marjami Ravine | travel | 0 | 0 | 0 | 6 | 0 | 10 |
-| 267 | Kamihr Drifts | zonelines | 2 | 1 | 1 | 1 | 0 | 0 |
+| 267 | Kamihr Drifts | zonelines | 1 | 1 | 0 | 2 | 0 | 0 |
 | 267 | Kamihr Drifts | travel | 0 | 0 | 0 | 6 | 0 | 10 |
 | 268 | Sih Gates | zonelines | 5 | 0 | 5 | 2 | 0 | 0 |
 | 268 | Sih Gates | travel | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -495,8 +496,6 @@ Hand-placed keys count under their own key (`zone_1`); generated ones under the 
 | missing | 1 | `unity_junction` (1210, 1273) | - | - | - |
 | missing | 1 | `unity_junction` (1150, 1346) | - | - | - |
 | missing | 1 | `unity_junction` (1188, 1216) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (750, 1331) -> 104 | `zone` (752, 1312) -> 104 | 19 | own dat_rid z022->104/z2wb |
-| matched (key differs) | 1 | `zone_2` (1058, 1522) -> 104 | `zone` (1089, 1520) -> 104 | 31 | own dat_rid z020->104/z2w9 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -531,9 +530,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | missing | 2 | `homepoint_5` (848, 1103) | - | - | - |
 | new | 2 | - | `zone` (864, 1104) -> 6 | - | own dat_rid z05a->6/z069 |
 | new | 2 | - | `zone` (1168, 959) -> 6 | - | own dat_rid z05c->6/z06b |
-| matched (key differs) | 2 | `zone_3` (1340, 910) -> 6 | `zone` (1360, 899) -> 6 | 23 | own dat_rid z054->6/z063 |
-| matched (key differs) | 2 | `zone_2` (1301, 1082) -> 6 | `zone` (1312, 1104) -> 6 | 25 | own dat_rid z052->6/z061 |
-| matched (key differs) | 2 | `zone_4` (1096, 718) -> 6 | `zone` (1072, 705) -> 6 | 27 | own dat_rid z056->6/z065 |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -592,7 +588,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | moved | 1 | `zone_3` (1568, 1269) -> 12 | `zone` (1547, 1312) -> 12 | 48 | own dat_rid z0ba->12/z0c5 |
 | missing | 1 | `geomagnetic_fount` (1436, 1372) | - | - | - |
 | missing | 1 | `survival_guide` (732, 1302) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (632, 1376) -> 106 | `zone` (660, 1376) -> 106 | 28 | own dat_rid z0b2->106/z2yf |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture).
 
@@ -604,13 +599,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guid
 |---|---|---|---|---|---|
 | moved | 1 | `zone_to_2` (1349, 741) -> 13 | `zone` (1338, 788) -> 13 | 48 | own dat_rid z0ce->13/z0d3 |
 | missing | 1 | `homepoint_1` (1696, 1116) | - | - | - |
-| matched (key differs) | 1 | `zone_2` (645, 1031) -> 11 | `zone` (638, 1023) -> 11 | 11 | own dat_rid z0c2->11/z0b9 |
-| matched (key differs) | 1 | `zone_1` (548, 801) -> 11 | `zone` (566, 799) -> 11 | 18 | own dat_rid z0c0->11/z0b7 |
-| matched (key differs) | 1 | `zone_4` (653, 1187) -> 11 | `zone` (671, 1184) -> 11 | 18 | own dat_rid z0c6->11/z0bd |
-| matched (key differs) | 1 | `zone_5` (578, 1259) -> 11 | `zone` (574, 1282) -> 11 | 23 | own dat_rid z0c8->11/z0bf |
-| matched (key differs) | 1 | `zone_3` (783, 1127) -> 11 | `zone` (758, 1119) -> 11 | 26 | own dat_rid z0c4->11/z0bb |
-| matched (key differs) | 1 | `zone_6` (383, 1382) -> 11 | `zone` (414, 1376) -> 11 | 32 | own dat_rid z0ca->11/z0bh |
-| matched (key differs) | 1 | `zone_1` (1746, 1121) -> 13 | `zone` (1717, 1119) -> 13 | 29 | own dat_rid z0cc->13/z0d1 |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture).
 
@@ -659,7 +647,6 @@ Unplaced: `verdical_conflux_1` x1 (no position from live_capture); `verdical_con
 | missing | 1 | `unity_junction` (1406, 1139) | - | - | - |
 | missing | 1 | `unity_junction` (1248, 1095) | - | - | - |
 | missing | 1 | `unity_junction` (954, 930) | - | - | - |
-| matched (key differs) | 1 | `zone_2` (767, 1182) -> 26 | `zone` (767, 1200) -> 26 | 18 | own dat_rid z0o4->26/z0q3 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -679,7 +666,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | missing | 1 | `unity_junction` (1166, 1362) | - | - | - |
 | missing | 1 | `zone` (438, 802) -> 29 | - | - | - |
 | missing | 1 | `zone` (438, 765) -> 30 | - | - | - |
-| matched (key differs) | 1 | `zone_1` (1402, 1051) -> 26 | `zone` (1410, 1072) -> 26 | 22 | own dat_rid z0p2->26/z0q5 |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -867,17 +853,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | missing | 1 | `unity_junction` (1202, 1194) | - | - | - |
 | missing | 1 | `unity_junction` (1143, 1084) | - | - | - |
 | missing | 1 | `zone` (1676, 1100) -> 50 | - | - | - |
-| matched (key differs) | 1 | `zone_1` (460, 1576) -> 65 | `zone` (465, 1576) -> 65 | 5 | own dat_rid z1fs->65/z1t3 |
-| matched (key differs) | 1 | `zone_3` (690, 1559) -> 65 | `zone` (672, 1552) -> 65 | 19 | own dat_rid z1fq->65/z1t1 |
-| matched (key differs) | 1 | `zone_9` (786, 1427) -> 68 | `zone` (788, 1424) -> 68 | 4 | own dat_rid z1f6->68/z1w7 |
-| matched (key differs) | 1 | `zone_1` (1105, 791) -> 68 | `zone` (1104, 800) -> 68 | 9 | own dat_rid z1f8->68/z1w9 |
-| matched (key differs) | 1 | `zone_3` (927, 1331) -> 68 | `zone` (917, 1328) -> 68 | 10 | own dat_rid z1f4->68/z1w5 |
-| matched (key differs) | 1 | `zone_2` (1151, 1246) -> 68 | `zone` (1136, 1237) -> 68 | 17 | own dat_rid z1f2->68/z1w3 |
-| matched (key differs) | 1 | `zone_6` (532, 1134) -> 68 | `zone` (512, 1136) -> 68 | 20 | own dat_rid z1fc->68/z1wd |
-| matched (key differs) | 1 | `zone_10` (1429, 1204) -> 68 | `zone` (1408, 1200) -> 68 | 21 | own dat_rid z1f0->68/z1w1 |
-| matched (key differs) | 1 | `zone_5` (857, 895) -> 68 | `zone` (848, 875) -> 68 | 22 | own dat_rid z1fa->68/z1wb |
-| matched (key differs) | 1 | `zone_4` (731, 1209) -> 68 | `zone` (720, 1184) -> 68 | 27 | own dat_rid z1fe->68/z1wf |
-| matched (key differs) | 1 | `zone_7` (757, 1280) -> 68 | `zone` (789, 1265) -> 68 | 35 | own dat_rid z1fg->68/z1wh |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -895,11 +870,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | missing | 2 | `homepoint_1` (1105, 1098) | - | - | - |
 | missing | 2 | `zone` (813, 1396) -> 50 | - | - | - |
 | missing | 2 | `zone` (1046, 1375) -> 66 | - | - | - |
-| matched (key differs) | 1 | `zone_2` (734, 1008) -> 62 | `zone` (767, 1008) -> 62 | 33 | own dat_rid z1gc->62/z1q5 |
-| matched (key differs) | 1 | `zone_1` (884, 883) -> 68 | `zone` (897, 912) -> 68 | 32 | own dat_rid z1g4->68/z1wn |
-| matched (key differs) | 2 | `zone_1` (728, 647) -> 62 | `zone` (738, 624) -> 62 | 25 | own dat_rid z1ge->62/z1q7 |
-| matched (key differs) | 2 | `zone_2` (1144, 1201) -> 65 | `zone` (1159, 1199) -> 65 | 15 | own dat_rid z1g8->65/z1t7 |
-| matched (key differs) | 2 | `zone_from_1` (894, 787) -> 65 | `zone` (912, 802) -> 65 | 23 | own dat_rid z1ga->65/z1t9 |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture).
 
@@ -928,8 +898,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | missing | 3 | `zone_2` (988, 1498) -> 79 | - | - | - |
 | missing | 9 | `zone_2` (932, 1202) -> 79 | - | - | - |
 | new | 9 | - | `zone` (1312, 1478) -> 79 | - | own dat_rid z1i4->79/z27b |
-| matched (key differs) | 3 | `zone_5` (723, 736) -> 79 | `zone` (762, 736) -> 79 | 39 | own dat_rid z1ia->79/z27h |
-| matched (key differs) | 5 | `zone_4` (1037, 759) -> 79 | `zone` (1024, 794) -> 79 | 37 | own dat_rid z1i8->79/z27f |
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
@@ -954,15 +922,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture).
 | missing | 1 | `zone` (1444, 739) -> 50 | - | - | - |
 | new | 1 | - | `zone` (482, 976) -> 64 | - | own dat_rid z1pi->64/z1s1 |
 | new | 1 | - | `zone` (484, 912) -> 64 | - | own dat_rid z1pk->64/z1s3 |
-| matched (key differs) | 1 | `zone_2` (1429, 1007) -> 62 | `zone` (1424, 1015) -> 62 | 9 | own dat_rid z1p2->62/z1qb |
-| matched (key differs) | 1 | `zone_9` (782, 1216) -> 62 | `zone` (784, 1206) -> 62 | 10 | own dat_rid z1p8->62/z1qh |
-| matched (key differs) | 1 | `zone_6` (607, 1175) -> 62 | `zone` (598, 1167) -> 62 | 12 | own dat_rid z1pe->62/z1qn |
-| matched (key differs) | 1 | `zone_1` (1633, 889) -> 62 | `zone` (1617, 878) -> 62 | 19 | own dat_rid z1p0->62/z1q9 |
-| matched (key differs) | 1 | `zone_4` (984, 952) -> 62 | `zone` (1003, 944) -> 62 | 21 | own dat_rid z1p6->62/z1qf |
-| matched (key differs) | 1 | `zone_8` (850, 768) -> 62 | `zone` (848, 789) -> 62 | 21 | own dat_rid z1pa->62/z1qj |
-| matched (key differs) | 1 | `zone_7` (529, 1266) -> 62 | `zone` (527, 1239) -> 62 | 27 | own dat_rid z1pg->62/z1qp |
-| matched (key differs) | 1 | `zone_5` (581, 806) -> 62 | `zone` (592, 780) -> 62 | 28 | own dat_rid z1pc->62/z1ql |
-| matched (key differs) | 1 | `zone_3` (1175, 1079) -> 62 | `zone` (1169, 1108) -> 62 | 30 | own dat_rid z1p4->62/z1qd |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -975,17 +934,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | moved | 1 | `zone` (1227, 1706) -> 51 | `zone` (1187, 1696) -> 51 | 41 | own dat_rid z1q0->51/z1fp |
 | moved | 1 | `zone_2` (1872, 676) -> 52 | `zone` (1827, 672) -> 52 | 45 | own dat_rid z1q4->52/z1gd |
 | missing | 1 | `survival_guide` (1798, 702) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (1252, 867) -> 61 | `zone` (1245, 864) -> 61 | 8 | own dat_rid z1q8->61/z1p1 |
-| matched (key differs) | 1 | `zone_2` (1095, 884) -> 61 | `zone` (1088, 894) -> 61 | 12 | own dat_rid z1qa->61/z1p3 |
-| matched (key differs) | 1 | `zone_3` (836, 1136) -> 61 | `zone` (832, 1149) -> 61 | 14 | own dat_rid z1qc->61/z1p5 |
-| matched (key differs) | 1 | `zone_9` (453, 1374) -> 61 | `zone` (448, 1405) -> 61 | 31 | own dat_rid z1qg->61/z1p9 |
-| matched (key differs) | 1 | `zone_4` (710, 931) -> 61 | `zone` (675, 928) -> 61 | 35 | own dat_rid z1qe->61/z1p7 |
-| matched (key differs) | 1 | `zone_1` (964, 1810) -> 68 | `zone` (960, 1795) -> 68 | 16 | own dat_rid z1q2->68/z1wp |
-| matched (key differs) | 2 | `zone_8` (813, 854) -> 61 | `zone` (814, 859) -> 61 | 5 | own dat_rid z1qi->61/z1pb |
-| matched (key differs) | 2 | `zone_6` (477, 1186) -> 61 | `zone` (509, 1184) -> 61 | 32 | own dat_rid z1qm->61/z1pf |
-| matched (key differs) | 2 | `zone_5` (617, 872) -> 61 | `zone` (608, 835) -> 61 | 38 | own dat_rid z1qk->61/z1pd |
-| matched (key differs) | 4 | `zone_1` (865, 1163) -> 52 | `zone` (872, 1131) -> 52 | 33 | own dat_rid z1q6->52/z1gf |
-| matched (key differs) | 4 | `zone_7` (915, 799) -> 61 | `zone` (928, 829) -> 61 | 33 | own dat_rid z1qo->61/z1ph |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1000,7 +948,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | moved | 1 | `zone_1` (1349, 842) -> 51 | `zone` (1344, 894) -> 51 | 52 | own dat_rid z1t2->51/z1ft |
 | moved | 1 | `zone_2` (752, 1247) -> 52 | `zone` (800, 1248) -> 52 | 48 | own dat_rid z1t6->52/z1g9 |
 | missing | 1 | `survival_guide` (1341, 934) | - | - | - |
-| matched (key differs) | 1 | `zone_to_1` (245, 446) -> 52 | `zone` (256, 448) -> 52 | 11 | own dat_rid z1t8->52/z1gb |
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
@@ -1027,15 +974,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture).
 | missing | 2 | `unity_junction` (1288, 1156) | - | - | - |
 | missing | 2 | `zone_2` (1059, 1316) -> 51 | - | - | - |
 | new | 7 | - | `zone` (1056, 800) -> 51 | - | own dat_rid z1w2->51/z1f3 |
-| matched (key differs) | 1 | `zone_1` (814, 868) -> 52 | `zone` (836, 864) -> 52 | 22 | own dat_rid z1wm->52/z1g5 |
-| matched (key differs) | 2 | `zone_5` (800, 856) -> 51 | `zone` (800, 893) -> 51 | 37 | own dat_rid z1wa->51/z1fb |
-| matched (key differs) | 3 | `zone_8` (940, 993) -> 51 | `zone` (962, 992) -> 51 | 22 | own dat_rid z1wi->51/z1fj |
-| matched (key differs) | 3 | `zone_7` (1241, 995) -> 51 | `zone` (1215, 992) -> 51 | 26 | own dat_rid z1wg->51/z1fh |
-| matched (key differs) | 3 | `zone_1` (671, 809) -> 62 | `zone` (672, 832) -> 62 | 23 | own dat_rid z1wo->62/z1q3 |
-| matched (key differs) | 4 | `zone_3` (1171, 1127) -> 51 | `zone` (1138, 1126) -> 51 | 33 | own dat_rid z1w4->51/z1f5 |
-| matched (key differs) | 4 | `zone_4` (865, 1046) -> 51 | `zone` (864, 1013) -> 51 | 33 | own dat_rid z1we->51/z1ff |
-| matched (key differs) | 6 | `zone_10` (1054, 1156) -> 51 | `zone` (1024, 1152) -> 51 | 30 | own dat_rid z1w0->51/z1f1 |
-| matched (key differs) | 7 | `zone_9` (745, 1280) -> 51 | `zone` (713, 1281) -> 51 | 32 | own dat_rid z1w6->51/z1f7 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1050,14 +988,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | missing | 5 | `unity_junction` (1111, 1239) | - | - | - |
 | missing | 5 | `zone` (1351, 1061) -> 50 | - | - | - |
 | missing | 5 | `zone` (1351, 1129) -> 50 | - | - | - |
-| matched (key differs) | 6 | `zone_1` (1099, 1089) -> 52 | `zone` (1120, 1088) -> 52 | 21 | own dat_rid z20c->52/z1gj |
-| matched (key differs) | 7 | `zone_1` (1101, 965) -> 79 | `zone` (1120, 960) -> 79 | 20 | own dat_rid z208->79/z27t |
-| matched (key differs) | 8 | `zone_2` (843, 1089) -> 52 | `zone` (864, 1088) -> 52 | 21 | own dat_rid z20a->52/z1gh |
-| matched (key differs) | 9 | `zone_5` (1091, 903) -> 79 | `zone` (1056, 896) -> 79 | 36 | own dat_rid z202->79/z27n |
-| matched (key differs) | 10 | `zone_4` (900, 915) -> 79 | `zone` (896, 928) -> 79 | 14 | own dat_rid z200->79/z27l |
-| matched (key differs) | 11 | `zone_1` (964, 1207) -> 61 | `zone` (960, 1184) -> 61 | 23 | own dat_rid z20e->61/z1pn |
-| matched (key differs) | 12 | `zone_3` (1352, 1105) -> 79 | `zone` (1344, 1120) -> 79 | 17 | own dat_rid z204->79/z27p |
-| matched (key differs) | 12 | `zone_2` (848, 710) -> 79 | `zone` (864, 704) -> 79 | 17 | own dat_rid z206->79/z27r |
 
 Unplaced: `unity_junction` x3 (no position from live_capture).
 
@@ -1076,17 +1006,6 @@ Unplaced: `unity_junction` x3 (no position from live_capture).
 | missing | 4 | `unity_junction` (953, 1029) | - | - | - |
 | missing | 4 | `unity_junction` (1026, 930) | - | - | - |
 | missing | 4 | `unity_junction` (1164, 945) | - | - | - |
-| matched (key differs) | 1 | `zone_6` (1390, 654) -> 54 | `zone` (1372, 656) -> 54 | 18 | own dat_rid z278->54/z1i3 |
-| matched (key differs) | 1 | `zone_1` (1083, 811) -> 54 | `zone` (1104, 798) -> 54 | 25 | own dat_rid z276->54/z1i1 |
-| matched (key differs) | 1 | `zone_4` (1276, 1327) -> 72 | `zone` (1264, 1347) -> 72 | 23 | own dat_rid z27k->72/z201 |
-| matched (key differs) | 1 | `zone_3` (645, 1393) -> 72 | `zone` (624, 1379) -> 72 | 25 | own dat_rid z27o->72/z205 |
-| matched (key differs) | 2 | `zone_4` (848, 987) -> 54 | `zone` (848, 993) -> 54 | 6 | own dat_rid z27e->54/z1i9 |
-| matched (key differs) | 2 | `zone_2` (984, 992) -> 54 | `zone` (1008, 991) -> 54 | 24 | own dat_rid z27a->54/z1i5 |
-| matched (key differs) | 2 | `zone_5` (904, 782) -> 54 | `zone` (898, 816) -> 54 | 35 | own dat_rid z27g->54/z1ib |
-| matched (key differs) | 2 | `zone_3` (814, 1133) -> 54 | `zone` (834, 1104) -> 54 | 35 | own dat_rid z27c->54/z1i7 |
-| matched (key differs) | 2 | `zone_2` (1129, 1348) -> 72 | `zone` (1122, 1328) -> 72 | 21 | own dat_rid z27q->72/z207 |
-| matched (key differs) | 2 | `zone_1` (961, 1305) -> 72 | `zone` (930, 1296) -> 72 | 32 | own dat_rid z27s->72/z209 |
-| matched (key differs) | 4 | `zone_5` (1001, 1103) -> 72 | `zone` (993, 1104) -> 72 | 8 | own dat_rid z27m->72/z203 |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture); `zone` x1 (floor unknown).
 
@@ -1135,7 +1054,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture).
 | moved | 1 | `zone_2` (531, 914) -> 82 | `zone` (593, 905) -> 82 | 63 | own dat_rid z2b2->82/z2a7 |
 | moved | 1 | `zone_1` (674, 459) -> 82 | `zone` (738, 468) -> 82 | 65 | own dat_rid z2b0->82/z2a5 |
 | missing | 1 | `survival_guide` (639, 890) | - | - | - |
-| matched (key differs) | 1 | `zone_3` (555, 1323) -> 82 | `zone` (529, 1318) -> 82 | 26 | own dat_rid z2b4->82/z2a9 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
@@ -1152,11 +1070,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture).
 | missing | 1 | `survival_guide` (764, 1090) | - | - | - |
 | missing | 1 | `zone` (1477, 1593) -> 91 | - | - | - |
 | new | 1 | - | `zone` (1472, 1247) -> 91 | - | own dat_rid z2c2->91/z2j3 |
-| matched (key differs) | 1 | `zone_8` (554, 852) -> 175 | `zone` (559, 847) -> 175 | 7 | own dat_rid z2ck->175/z4vf |
-| matched (key differs) | 1 | `zone_6` (1220, 1452) -> 175 | `zone` (1218, 1444) -> 175 | 8 | own dat_rid z2c8->175/z4v3 |
-| matched (key differs) | 1 | `zone_4` (904, 1050) -> 175 | `zone` (881, 1039) -> 175 | 25 | own dat_rid z2cg->175/z4vb |
-| matched (key differs) | 1 | `zone_1` (1196, 1306) -> 175 | `zone` (1222, 1286) -> 175 | 33 | own dat_rid z2c6->175/z4v1 |
-| matched (key differs) | 1 | `zone_3` (995, 982) -> 175 | `zone` (1007, 945) -> 175 | 39 | own dat_rid z2cc->175/z4v7 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
@@ -1197,8 +1110,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture).
 | status | map | hand-placed | generated | distance | source |
 |---|---|---|---|---|---|
 | missing | 1 | `survival_guide` (1531, 534) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (1287, 399) -> 90 | `zone` (1290, 406) -> 90 | 8 | own dat_rid z2h2->90/z2i1 |
-| matched (key differs) | 1 | `zone_2` (1497, 448) -> 90 | `zone` (1506, 481) -> 90 | 34 | own dat_rid z2h4->90/z2i3 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `verdical_conflux` x1 (no position from live_capture).
 
@@ -1209,8 +1120,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `verdical_conflux
 | status | map | hand-placed | generated | distance | source |
 |---|---|---|---|---|---|
 | missing | 1 | `survival_guide` (1463, 1329) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (858, 1456) -> 89 | `zone` (851, 1451) -> 89 | 9 | own dat_rid z2i0->89/z2h3 |
-| matched (key differs) | 1 | `zone_2` (1075, 1476) -> 89 | `zone` (1069, 1483) -> 89 | 9 | own dat_rid z2i2->89/z2h5 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `verdical_conflux` x1 (no position from live_capture).
 
@@ -1224,8 +1133,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `verdical_conflux
 | missing | 1 | `survival_guide` (1090, 1748) | - | - | - |
 | missing | 1 | `zone` (1789, 464) -> 98 | - | - | - |
 | new | 1 | - | `zone` (1414, 673) -> 98 | - | own dat_rid z2j4->98/z2q3 |
-| matched (key differs) | 1 | `zone_2` (805, 1696) -> 171 | `zone` (814, 1689) -> 171 | 11 | own dat_rid z2j6->171/z4r1 |
-| matched (key differs) | 1 | `zone_1` (499, 1491) -> 171 | `zone` (486, 1458) -> 171 | 35 | own dat_rid z2j8->171/z4r3 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
@@ -1269,7 +1176,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture).
 | moved | 1 | `zone_2` (1185, 706) -> 97 | `zone` (1105, 692) -> 97 | 81 | own dat_rid z2o6->97/z2p5 |
 | moved | 1 | `zone_1` (1158, 513) -> 97 | `zone` (1076, 527) -> 97 | 83 | own dat_rid z2o8->97/z2p7 |
 | missing | 1 | `survival_guide` (1093, 667) | - | - | - |
-| matched (key differs) | 1 | `zone_4` (1671, 1060) -> 97 | `zone` (1648, 1055) -> 97 | 24 | own dat_rid z2o2->97/z2p1 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
@@ -1281,10 +1187,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture).
 |---|---|---|---|---|---|
 | moved | 1 | `zone` (513, 447) -> 98 | `zone` (532, 495) -> 98 | 52 | own dat_rid z2p8->98/z2q1 |
 | missing | 1 | `survival_guide` (1483, 1032) | - | - | - |
-| matched (key differs) | 1 | `zone_4` (1322, 1492) -> 96 | `zone` (1328, 1506) -> 96 | 15 | own dat_rid z2p0->96/z2o3 |
-| matched (key differs) | 1 | `zone_3` (429, 1341) -> 96 | `zone` (404, 1360) -> 96 | 31 | own dat_rid z2p2->96/z2o5 |
-| matched (key differs) | 1 | `zone_1` (405, 865) -> 96 | `zone` (373, 850) -> 96 | 35 | own dat_rid z2p6->96/z2o9 |
-| matched (key differs) | 1 | `zone_2` (405, 962) -> 96 | `zone` (372, 976) -> 96 | 36 | own dat_rid z2p4->96/z2o7 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
@@ -1297,8 +1199,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture).
 | missing | 1 | `survival_guide` (1437, 1374) | - | - | - |
 | missing | 1 | `zone` (420, 978) -> 91 | - | - | - |
 | new | 1 | - | `zone` (689, 860) -> 91 | - | own dat_rid z2q2->91/z2j5 |
-| matched (key differs) | 1 | `zone_2` (1249, 1361) -> 164 | `zone` (1267, 1336) -> 164 | 31 | own dat_rid z2q6->164/z4k3 |
-| matched (key differs) | 1 | `zone_1` (942, 1358) -> 164 | `zone` (973, 1366) -> 164 | 32 | own dat_rid z2q4->164/z4k1 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
@@ -1322,9 +1222,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture).
 | moved | 1 | `zone` (601, 508) -> 140 | `zone` (656, 493) -> 140 | 57 | own dat_rid z2s8->140/z3w1 |
 | moved | 1 | `zone_1` (1192, 749) -> 230 | `zone` (1153, 767) -> 230 | 43 | own dat_rid z2s0->230/z6e3 |
 | missing | 1 | `geomagnetic_fount` (684, 976) | - | - | - |
-| matched (key differs) | 1 | `zone_to` (639, 976) -> 167 | `zone` (675, 977) -> 167 | 36 | own dat_rid z2se->167/z4n3 |
-| matched (key differs) | 1 | `zone_2` (1131, 685) -> 231 | `zone` (1122, 688) -> 231 | 9 | own dat_rid z2s2->231/z6f3 |
-| matched (key differs) | 1 | `zone_3` (1131, 655) -> 231 | `zone` (1106, 656) -> 231 | 25 | own dat_rid z2sa->231/z6f9 |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture).
 
@@ -1341,7 +1238,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guid
 | missing | 1 | `unity_junction` (991, 1121) | - | - | - |
 | missing | 1 | `unity_junction` (1252, 1294) | - | - | - |
 | missing | 1 | `unity_junction` (1218, 1025) | - | - | - |
-| matched (key differs) | 1 | `zone_to` (1367, 1478) -> 190 | `zone` (1329, 1469) -> 190 | 39 | own dat_rid z2t8->190/z5a3 |
 
 Unplaced: `unity_junction` x3 (no position from live_capture).
 
@@ -1357,9 +1253,6 @@ Unplaced: `unity_junction` x3 (no position from live_capture).
 | missing | 1 | `unity_junction` (1120, 1120) | - | - | - |
 | missing | 1 | `unity_junction` (810, 1121) | - | - | - |
 | missing | 1 | `unity_junction` (925, 1028) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (976, 859) -> 193 | `zone` (976, 874) -> 193 | 15 | own dat_rid z2u8->193/z5d3 |
-| matched (key differs) | 1 | `zone_3` (1080, 1265) -> 193 | `zone` (1071, 1242) -> 193 | 25 | own dat_rid z2ua->193/z5d5 |
-| matched (key differs) | 1 | `zone_2` (815, 889) -> 193 | `zone` (803, 912) -> 193 | 26 | own dat_rid z2u6->193/z5d1 |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1393,7 +1286,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | missing | 1 | `unity_junction` (1126, 1169) | - | - | - |
 | missing | 1 | `unity_junction` (1112, 746) | - | - | - |
 | missing | 1 | `unity_junction` (1309, 1431) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (626, 751) -> 2 | `zone` (625, 752) -> 2 | 1 | own dat_rid z2wa->2/z023 |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1413,13 +1305,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guid
 | missing | 1 | `zone` (1697, 1249) -> 244 | - | - | - |
 | new | 1 | - | `zone` (1472, 1251) -> 110 | - | own dat_rid z2x2->110/z323 |
 | new | 1 | - | `zone` (1482, 1088) -> 244 | - | own dat_rid z2x4->244/z6s1 |
-| matched (key differs) | 1 | `zone_6` (1220, 1452) -> 195 | `zone` (1218, 1444) -> 195 | 8 | own dat_rid z2xk->195/z5ff |
-| matched (key differs) | 1 | `zone_2` (1136, 863) -> 195 | `zone` (1130, 854) -> 195 | 11 | own dat_rid z2xc->195/z5f7 |
-| matched (key differs) | 1 | `zone_3` (995, 982) -> 195 | `zone` (980, 972) -> 195 | 18 | own dat_rid z2xe->195/z5f9 |
-| matched (key differs) | 1 | `zone_5` (922, 872) -> 195 | `zone` (918, 854) -> 195 | 18 | own dat_rid z2xa->195/z5f5 |
-| matched (key differs) | 1 | `zone_7` (737, 708) -> 195 | `zone` (714, 694) -> 195 | 27 | own dat_rid z2x8->195/z5f3 |
-| matched (key differs) | 1 | `zone_4` (904, 1050) -> 195 | `zone` (908, 1012) -> 195 | 38 | own dat_rid z2xg->195/z5fb |
-| matched (key differs) | 1 | `zone_8` (554, 852) -> 195 | `zone` (532, 820) -> 195 | 39 | own dat_rid z2xm->195/z5f1 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1433,8 +1318,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | moved | 1 | `zone_1` (990, 1437) -> 107 | `zone` (993, 1375) -> 107 | 62 | own dat_rid z2y2->107/z2z5 |
 | moved | 1 | `zone` (384, 1047) -> 191 | `zone` (434, 1063) -> 191 | 52 | own dat_rid z2ya->191/z5b3 |
 | missing | 1 | `geomagnetic_fount` (452, 1028) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (1359, 696) -> 11 | `zone` (1361, 723) -> 11 | 27 | own dat_rid z2ye->11/z0b3 |
-| matched (key differs) | 1 | `zone_2` (1489, 747) -> 11 | `zone` (1457, 755) -> 11 | 33 | own dat_rid z2yc->11/z0b1 |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture).
 
@@ -1500,8 +1383,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guid
 | missing | 1 | `zone` (1527, 351) -> 245 | - | - | - |
 | new | 1 | - | `zone` (1421, 672) -> 120 | - | own dat_rid z324->120/z3c3 |
 | new | 1 | - | `zone` (1392, 565) -> 245 | - | own dat_rid z326->245/z6t1 |
-| matched (key differs) | 1 | `zone_2` (805, 1696) -> 197 | `zone` (814, 1689) -> 197 | 11 | own dat_rid z328->197/z5h1 |
-| matched (key differs) | 1 | `zone_1` (499, 1491) -> 197 | `zone` (486, 1458) -> 197 | 35 | own dat_rid z32a->197/z5h3 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1518,12 +1399,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | missing | 1 | `unity_junction` (1216, 924) | - | - | - |
 | missing | 1 | `unity_junction` (1344, 994) | - | - | - |
 | missing | 1 | `unity_junction` (1383, 1190) | - | - | - |
-| matched (key differs) | 1 | `zone_2` (1077, 1317) -> 9 | `zone` (1072, 1313) -> 9 | 6 | own dat_rid z33a->9/z093 |
-| matched (key differs) | 1 | `zone_1` (1238, 1051) -> 9 | `zone` (1215, 1040) -> 9 | 25 | own dat_rid z338->9/z091 |
-| matched (key differs) | 1 | `zone_4` (884, 1218) -> 9 | `zone` (863, 1200) -> 9 | 28 | own dat_rid z33e->9/z097 |
-| matched (key differs) | 1 | `zone_5` (757, 928) -> 9 | `zone` (752, 895) -> 9 | 33 | own dat_rid z33i->9/z09b |
-| matched (key differs) | 1 | `zone_6` (1013, 1090) -> 9 | `zone` (1008, 1055) -> 9 | 35 | own dat_rid z33g->9/z099 |
-| matched (key differs) | 1 | `zone_3` (1109, 931) -> 9 | `zone` (1104, 895) -> 9 | 36 | own dat_rid z33c->9/z095 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1606,7 +1481,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guid
 | missing | 1 | `unity_junction` (1315, 1183) | - | - | - |
 | missing | 1 | `unity_junction` (825, 1106) | - | - | - |
 | missing | 1 | `unity_junction` (1139, 935) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (671, 541) -> 115 | `zone` (684, 543) -> 115 | 13 | own dat_rid z384->115/z377 |
 
 Unplaced: `unity_junction` x3 (no position from live_capture).
 
@@ -1670,8 +1544,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guid
 | missing | 1 | `unity_junction` (1247, 1117) | - | - | - |
 | missing | 1 | `zone` (420, 978) -> 110 | - | - | - |
 | new | 1 | - | `zone` (672, 863) -> 110 | - | own dat_rid z3c2->110/z325 |
-| matched (key differs) | 1 | `zone_2` (1249, 1361) -> 200 | `zone` (1267, 1336) -> 200 | 31 | own dat_rid z3c8->200/z5k3 |
-| matched (key differs) | 1 | `zone_1` (942, 1358) -> 200 | `zone` (973, 1366) -> 200 | 32 | own dat_rid z3c6->200/z5k1 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1685,9 +1557,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | missing | 1 | `unity_junction` (1338, 1472) | - | - | - |
 | missing | 1 | `unity_junction` (1311, 1306) | - | - | - |
 | missing | 1 | `unity_junction` (1346, 1117) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (1443, 1568) -> 153 | `zone` (1435, 1553) -> 153 | 17 | own dat_rid z3d2->153/z491 |
-| matched (key differs) | 1 | `zone_2` (1291, 1466) -> 153 | `zone` (1303, 1485) -> 153 | 22 | own dat_rid z3d4->153/z493 |
-| matched (key differs) | 1 | `zone_to` (1175, 1230) -> 154 | `zone` (1142, 1233) -> 154 | 33 | own dat_rid z3d6->154/z4a3 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1715,11 +1584,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | missing | 1 | `unity_junction` (767, 1420) | - | - | - |
 | missing | 1 | `zone_4` (1464, 787) -> 205 | - | - | - |
 | missing | 1 | `zone_5` (1495, 844) -> 205 | - | - | - |
-| matched (key differs) | 1 | `zone_2` (1183, 1071) -> 124 | `zone` (1184, 1072) -> 124 | 1 | own dat_rid z3f6->124/z3g3 |
-| matched (key differs) | 1 | `zone_1` (1183, 1005) -> 124 | `zone` (1184, 1008) -> 124 | 3 | own dat_rid z3f4->124/z3g1 |
-| matched (key differs) | 1 | `zone_3` (1201, 1330) -> 124 | `zone` (1184, 1328) -> 124 | 17 | own dat_rid z3f8->124/z3g5 |
-| matched (key differs) | 1 | `zone_4` (1201, 1457) -> 124 | `zone` (1177, 1454) -> 124 | 24 | own dat_rid z3fa->124/z3g7 |
-| matched (key differs) | 1 | `zone_3` (1430, 699) -> 205 | `zone` (1424, 704) -> 205 | 8 | own dat_rid z3fc->205/z5p7 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1734,16 +1598,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | missing | 1 | `unity_junction` (1051, 892) | - | - | - |
 | missing | 1 | `unity_junction` (1208, 1314) | - | - | - |
 | missing | 1 | `unity_junction` (839, 1310) | - | - | - |
-| matched (key differs) | 1 | `zone_2` (639, 945) -> 123 | `zone` (640, 944) -> 123 | 1 | own dat_rid z3g2->123/z3f7 |
-| matched (key differs) | 1 | `zone_3` (547, 1204) -> 123 | `zone` (552, 1203) -> 123 | 5 | own dat_rid z3g4->123/z3f9 |
-| matched (key differs) | 1 | `zone_4` (624, 1393) -> 123 | `zone` (640, 1392) -> 123 | 16 | own dat_rid z3g6->123/z3fb |
-| matched (key differs) | 1 | `zone_1` (1266, 1519) -> 159 | `zone` (1264, 1494) -> 159 | 25 | own dat_rid z3gc->159/z4f1 |
-| matched (key differs) | 1 | `zone_2` (1077, 1424) -> 159 | `zone` (1076, 1398) -> 159 | 26 | own dat_rid z3ge->159/z4f3 |
-| matched (key differs) | 1 | `zone_3` (1031, 1424) -> 159 | `zone` (1030, 1398) -> 159 | 26 | own dat_rid z3gg->159/z4f5 |
-| matched (key differs) | 1 | `zone_4` (1338, 1172) -> 159 | `zone` (1302, 1172) -> 159 | 36 | own dat_rid z3gi->159/z4f9 |
-| matched (key differs) | 1 | `zone_5` (1338, 1126) -> 159 | `zone` (1302, 1126) -> 159 | 36 | own dat_rid z3gk->159/z4f7 |
-| matched (key differs) | 1 | `zone_2` (1125, 697) -> 205 | `zone` (1108, 715) -> 205 | 25 | own dat_rid z3ga->205/z5p1 |
-| matched (key differs) | 1 | `zone_1` (930, 757) -> 205 | `zone` (942, 785) -> 205 | 30 | own dat_rid z3g8->205/z5p3 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1767,7 +1621,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | new | 1 | - | `zone` (1104, 772) -> 208 | - | own dat_rid z3hm->208/z5sh |
 | new | 1 | - | `zone` (1264, 1164) -> 208 | - | own dat_rid z3ha->208/z5s5 |
 | new | 1 | - | `zone` (1299, 926) -> 208 | - | own dat_rid z3hk->208/z5sf |
-| matched (key differs) | 1 | `zone_1` (1442, 980) -> 114 | `zone` (1423, 946) -> 114 | 39 | own dat_rid z3h0->114/z363 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -1839,14 +1692,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | new | 1 | - | `zone` (1024, 536) -> 180 | - | own dat_rid zlm2->180/z505 |
 | new | 1 | - | `zone` (1292, 1361) -> 180 | - | own dat_rid z3my->180/z501 |
 | new | 1 | - | `zone` (1457, 851) -> 180 | - | own dat_rid zlm0->180/z503 |
-| matched (key differs) | 1 | `zone_1` (937, 1365) -> 177 | `zone` (951, 1339) -> 177 | 30 | own dat_rid z3m6->177/z4x1 |
-| matched (key differs) | 1 | `zone_10` (1113, 1366) -> 177 | `zone` (1097, 1339) -> 177 | 31 | own dat_rid z3m8->177/z4x3 |
-| matched (key differs) | 1 | `zone_6` (1283, 1074) -> 178 | `zone` (1278, 1074) -> 178 | 5 | own dat_rid z3mc->178/z4y7 |
-| matched (key differs) | 1 | `zone_3` (763, 1075) -> 178 | `zone` (771, 1074) -> 178 | 8 | own dat_rid z3mu->178/z4yd |
-| matched (key differs) | 1 | `zone_4` (863, 770) -> 178 | `zone` (868, 777) -> 178 | 9 | own dat_rid z3mo->178/z4yb |
-| matched (key differs) | 1 | `zone_5` (1184, 771) -> 178 | `zone` (1179, 779) -> 178 | 9 | own dat_rid z3mi->178/z4y9 |
-| matched (key differs) | 1 | `zone_2` (938, 1118) -> 178 | `zone` (948, 1108) -> 178 | 14 | own dat_rid z3m2->178/z4y3 |
-| matched (key differs) | 1 | `zone_7` (1111, 1118) -> 178 | `zone` (1100, 1108) -> 178 | 15 | own dat_rid z3m4->178/z4y5 |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture).
 
@@ -1962,11 +1807,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `homepoint_1` 
 
 2 matched (median 24 px).
 
-| status | map | hand-placed | generated | distance | source |
-|---|---|---|---|---|---|
-| matched (key differs) | 1 | `zone_1` (839, 1024) -> 143 | `zone` (862, 1026) -> 143 | 23 | own dat_rid z400->143/z3z3 |
-| matched (key differs) | 3 | `zone_from_2` (1024, 946) -> 143 | `zone` (1024, 971) -> 143 | 25 | own dat_rid z402->143/z3z5 |
-
 ### 145 Giddeus
 
 0 matched.
@@ -1990,7 +1830,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | moved | 2 | `zone_1` (1125, 935) -> 148 | `zone` (1037, 928) -> 148 | 88 | own dat_rid z436->148/z445 |
 | missing | 1 | `survival_guide` (666, 853) | - | - | - |
 | missing | 2 | `geomagnetic_fount` (928, 843) | - | - | - |
-| matched (key differs) | 2 | `zone_to_3` (1499, 984) -> 148 | `zone` (1504, 1021) -> 148 | 37 | own dat_rid z434->148/z443 |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture).
 
@@ -2013,11 +1852,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guid
 | moved | 1 | `zone` (1322, 761) -> 104 | `zone` (1311, 832) -> 104 | 72 | own dat_rid z450->104/z2w7 |
 | missing | 1 | `geomagnetic_fount` (1140, 1004) | - | - | - |
 | missing | 1 | `survival_guide` (1316, 848) | - | - | - |
-| matched (key differs) | 1 | `zone_2` (1051, 1419) -> 150 | `zone` (1052, 1412) -> 150 | 7 | own dat_rid z458->150/z467 |
-| matched (key differs) | 1 | `zone_3` (921, 958) -> 150 | `zone` (925, 965) -> 150 | 8 | own dat_rid z456->150/z465 |
-| matched (key differs) | 1 | `zone_4` (1107, 1084) -> 150 | `zone` (1109, 1092) -> 150 | 8 | own dat_rid z45a->150/z469 |
-| matched (key differs) | 1 | `zone_1` (1417, 861) -> 150 | `zone` (1406, 861) -> 150 | 11 | own dat_rid z452->150/z461 |
-| matched (key differs) | 1 | `zone_5` (1245, 1206) -> 150 | `zone` (1245, 1218) -> 150 | 12 | own dat_rid z454->150/z463 |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture).
 
@@ -2046,7 +1880,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture).
 | missing | 1 | `geomagnetic_fount` (944, 1056) | - | - | - |
 | missing | 1 | `survival_guide` (798, 1045) | - | - | - |
 | missing | 6 | `zone_2` (1001, 941) -> 152 | - | - | - |
-| matched (key differs) | 7 | `zone_1` (872, 1254) -> 152 | `zone` (887, 1248) -> 152 | 16 | own dat_rid z472->152/z481 |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture); `zone` x1 (floor unknown).
 
@@ -2071,7 +1904,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guid
 | missing | 2 | `homepoint_1` (1241, 1526) | - | - | - |
 | missing | 2 | `unity_junction` (1122, 1326) | - | - | - |
 | missing | 3 | `unity_junction` (811, 743) | - | - | - |
-| matched (key differs) | 1 | `zone_2` (1539, 734) -> 121 | `zone` (1527, 730) -> 121 | 13 | own dat_rid z492->121/z3d5 |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture); `zone` x1 (floor unknown).
 
@@ -2131,9 +1963,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | new | 2 | - | `zone` (1971, 0) -> 124 | - | own dat_rid z4f6->124/z3gl |
 | new | 3 | - | `zone` (0, 1585) -> 124 | - | own dat_rid z4f4->124/z3gh |
 | new | 3 | - | `zone` (185, 1786) -> 160 | - | own dat_rid z4fc->160/z4g3, z4fg->160/z4g7 |
-| matched (key differs) | 1 | `zone_4` (1310, 377) -> 124 | `zone` (1331, 384) -> 124 | 22 | own dat_rid z4f8->124/z3gj |
-| matched (key differs) | 1 | `zone_2` (769, 662) -> 124 | `zone` (768, 690) -> 124 | 28 | own dat_rid z4f2->124/z3gf |
-| matched (key differs) | 1 | `zone_1` (1155, 781) -> 124 | `zone` (1152, 817) -> 124 | 36 | own dat_rid z4f0->124/z3gd |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture); `zone` x1 (projects off map 2 (2721, 277)); `zone` x1 (projects off map 3 (-545, 1641)); `zone` x1 (projects off map 3 (-547, 2197)).
 
@@ -2188,8 +2017,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `homepoint_1` 
 | status | map | hand-placed | generated | distance | source |
 |---|---|---|---|---|---|
 | missing | 1 | `survival_guide` (859, 884) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (870, 825) -> 98 | `zone` (864, 832) -> 98 | 9 | own dat_rid z4k0->98/z2q5 |
-| matched (key differs) | 2 | `zone_2` (1187, 656) -> 98 | `zone` (1184, 640) -> 98 | 16 | own dat_rid z4k2->98/z2q7 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
@@ -2291,14 +2118,6 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 | status | map | hand-placed | generated | distance | source |
 |---|---|---|---|---|---|
 | missing | 1 | `survival_guide` (1308, 1183) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (1309, 1226) -> 84 | `zone` (1312, 1219) -> 84 | 8 | own dat_rid z4v0->84/z2c7 |
-| matched (key differs) | 2 | `zone_3` (1307, 1084) -> 84 | `zone` (1312, 1080) -> 84 | 6 | own dat_rid z4v6->84/z2cd |
-| matched (key differs) | 2 | `zone_4` (736, 1152) -> 84 | `zone` (736, 1160) -> 84 | 8 | own dat_rid z4va->84/z2ch |
-| matched (key differs) | 2 | `zone_7` (530, 481) -> 84 | `zone` (520, 480) -> 84 | 10 | own dat_rid z4vc->84/z2cj |
-| matched (key differs) | 2 | `zone_8` (338, 1187) -> 84 | `zone` (328, 1184) -> 84 | 10 | own dat_rid z4ve->84/z2cl |
-| matched (key differs) | 2 | `zone_5` (964, 932) -> 84 | `zone` (952, 928) -> 84 | 13 | own dat_rid z4v8->84/z2cf |
-| matched (key differs) | 2 | `zone_2` (1760, 840) -> 84 | `zone` (1760, 824) -> 84 | 16 | own dat_rid z4v4->84/z2cb |
-| matched (key differs) | 3 | `zone_6` (1314, 1196) -> 84 | `zone` (1278, 1184) -> 84 | 38 | own dat_rid z4v2->84/z2c9 |
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
@@ -2438,8 +2257,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guid
 |---|---|---|---|---|---|
 | moved | 4 | `zone` (1064, 615) -> 169 | `zone` (1056, 688) -> 169 | 73 | own dat_rid z5cc->169/z4p1 |
 | missing | 1 | `survival_guide` (1172, 867) | - | - | - |
-| matched (key differs) | 1 | `zone_5` (1100, 869) -> 116 | `zone` (1134, 864) -> 116 | 34 | own dat_rid z5c4->116/z38b |
-| matched (key differs) | 3 | `zone_3` (1194, 996) -> 115 | `zone` (1163, 992) -> 115 | 31 | own dat_rid z5ca->115/z37f |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture).
 
@@ -2475,14 +2292,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture).
 | status | map | hand-placed | generated | distance | source |
 |---|---|---|---|---|---|
 | missing | 1 | `survival_guide` (1295, 1183) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (1309, 1226) -> 105 | `zone` (1312, 1219) -> 105 | 8 | own dat_rid z5fc->105/z2xj |
-| matched (key differs) | 2 | `zone_3` (1307, 1084) -> 105 | `zone` (1312, 1080) -> 105 | 6 | own dat_rid z5f8->105/z2xf |
-| matched (key differs) | 2 | `zone_4` (736, 1152) -> 105 | `zone` (736, 1160) -> 105 | 8 | own dat_rid z5fa->105/z2xh |
-| matched (key differs) | 2 | `zone_7` (530, 481) -> 105 | `zone` (520, 480) -> 105 | 10 | own dat_rid z5f2->105/z2x9 |
-| matched (key differs) | 2 | `zone_8` (338, 1187) -> 105 | `zone` (328, 1184) -> 105 | 10 | own dat_rid z5f0->105/z2xn |
-| matched (key differs) | 2 | `zone_5` (964, 932) -> 105 | `zone` (952, 928) -> 105 | 13 | own dat_rid z5f4->105/z2xb |
-| matched (key differs) | 2 | `zone_2` (1760, 840) -> 105 | `zone` (1760, 824) -> 105 | 16 | own dat_rid z5f6->105/z2xd |
-| matched (key differs) | 3 | `zone_6` (1314, 1196) -> 105 | `zone` (1283, 1184) -> 105 | 33 | own dat_rid z5fe->105/z2xl |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture).
 
@@ -2531,8 +2340,6 @@ Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guid
 | missing | 4 | `unity_junction` (828, 892) | - | - | - |
 | missing | 4 | `unity_junction` (1140, 828) | - | - | - |
 | missing | 4 | `unity_junction` (992, 968) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (870, 825) -> 120 | `zone` (864, 830) -> 120 | 8 | own dat_rid z5k0->120/z3c7 |
-| matched (key differs) | 2 | `zone_2` (1187, 656) -> 120 | `zone` (1184, 638) -> 120 | 18 | own dat_rid z5k2->120/z3c9 |
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
@@ -2728,7 +2535,6 @@ Unplaced: `verdical_conflux_1` x1 (no position from live_capture); `verdical_con
 | missing | 1 | `homepoint_2` (1296, 1199) | - | - | - |
 | missing | 1 | `homepoint_3` (1607, 692) | - | - | - |
 | missing | 1 | `homepoint_4` (624, 1053) | - | - | - |
-| matched (key differs) | 1 | `zone_1` (777, 1295) -> 100 | `zone` (789, 1272) -> 100 | 26 | own dat_rid z6e2->100/z2s1 |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture).
 
@@ -2747,7 +2553,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | missing | 1 | `survival_guide` (670, 950) | - | - | - |
 | missing | 1 | `zone` (1218, 728) -> 233 | - | - | - |
 | new | 1 | - | `zone` (821, 599) -> 2 | - | own dat_rid z6fa->2/z025 |
-| matched (key differs) | 1 | `zone_3` (445, 883) -> 100 | `zone` (452, 877) -> 100 | 9 | own dat_rid z6f8->100/z2sb |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture).
 
@@ -3047,8 +2852,6 @@ Unplaced: `verdical_conflux_1` x1 (no position from live_capture); `verdical_con
 | missing | 1 | `waypoint_7` (1515, 1144) | - | - | - |
 | missing | 1 | `waypoint_8` (1003, 500) | - | - | - |
 | missing | 1 | `waypoint_9` (1119, 615) | - | - | - |
-| matched (key differs) | 1 | `zone_3` (1200, 1498) -> 258 | `zone` (1193, 1498) -> 258 | 7 | own dat_rid z746->258/z761 |
-| matched (key differs) | 1 | `zone_1` (711, 652) -> 258 | `zone` (713, 659) -> 258 | 7 | own dat_rid z748->258/z763 |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `waypoint_1` x1 (no position from live_capture); `waypoint_2` x1 (no position from live_capture); `waypoint_3` x1 (no position from live_capture); `waypoint_4` x1 (no position from live_capture); `waypoint_5` x1 (no position from live_capture); `waypoint_6` x1 (no position from live_capture); `waypoint_7` x1 (no position from live_capture); `waypoint_8` x1 (no position from live_capture); `waypoint_9` x1 (no position from live_capture).
 
@@ -3084,10 +2887,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | status | map | hand-placed | generated | distance | source |
 |---|---|---|---|---|---|
 | new | 1 | - | `zone` (1718, 1261) -> 257 | - | own dat_rid z768->257/z757 |
-| matched (key differs) | 1 | `zone_3` (833, 1453) -> 256 | `zone` (822, 1453) -> 256 | 11 | own dat_rid z760->256/z747 |
-| matched (key differs) | 1 | `zone_2` (962, 748) -> 256 | `zone` (950, 749) -> 256 | 12 | own dat_rid z764->256/z74b |
-| matched (key differs) | 1 | `zone_1` (230, 686) -> 256 | `zone` (262, 685) -> 256 | 32 | own dat_rid z762->256/z749 |
-| matched (key differs) | 1 | `zone_4` (1451, 620) -> 257 | `zone` (1478, 621) -> 257 | 27 | own dat_rid z766->257/z755 |
 
 ### 260 Yahse Hunting Grounds
 
@@ -3123,9 +2922,6 @@ Unplaced: `waypoint_1` x1 (no position from live_capture); `waypoint_2` x1 (no p
 | missing | 1 | `waypoint_3` (715, 1228) | - | - | - |
 | missing | 1 | `waypoint_fs` (1350, 885) | - | - | - |
 | missing | 1 | `zone_to_2` (874, 1638) -> 268 | - | - | - |
-| matched (key differs) | 1 | `zone_2` (1050, 667) -> 260 | `zone` (1044, 668) -> 260 | 6 | own dat_rid z792->260/z783 |
-| matched (key differs) | 1 | `zone_1` (825, 667) -> 260 | `zone` (820, 700) -> 260 | 33 | own dat_rid z790->260/z781 |
-| matched (key differs) | 1 | `zone_3` (979, 1454) -> 268 | `zone` (980, 1446) -> 268 | 8 | own dat_rid z798->268/z7g1 |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `waypoint_1` x1 (no position from live_capture); `waypoint_2` x1 (no position from live_capture); `waypoint_3` x1 (no position from live_capture); `waypoint_fs` x1 (no position from live_capture).
 
@@ -3182,7 +2978,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | missing | 1 | `waypoint_5` (955, 785) | - | - | - |
 | missing | 1 | `waypoint_fs` (1372, 1289) | - | - | - |
 | missing | 1 | `zone_to_2` (998, 629) -> 269 | - | - | - |
-| matched (key differs) | 1 | `zone_1` (1455, 1405) -> 269 | `zone` (1480, 1414) -> 269 | 27 | own dat_rid z7d0->269/z7h1 |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `waypoint_1` x1 (no position from live_capture); `waypoint_2` x1 (no position from live_capture); `waypoint_3` x1 (no position from live_capture); `waypoint_4` x1 (no position from live_capture); `waypoint_5` x1 (no position from live_capture); `waypoint_fs` x1 (no position from live_capture).
 
@@ -3210,7 +3005,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 
 | status | map | hand-placed | generated | distance | source |
 |---|---|---|---|---|---|
-| moved | 1 | `zone` (810, 1426) -> 281 | `zone_to` (768, 1452) -> 281 | 49 | own dat_rid z7t0->267/z7f3 |
 | missing | 1 | `homepoint_1` (1188, 836) | - | - | - |
 | missing | 1 | `waypoint_1` (990, 1141) | - | - | - |
 | missing | 1 | `waypoint_2` (1031, 1310) | - | - | - |
@@ -3218,6 +3012,7 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | missing | 1 | `waypoint_4` (844, 791) | - | - | - |
 | missing | 1 | `waypoint_fs` (1371, 1303) | - | - | - |
 | missing | 1 | `zone` (790, 1036) -> 274 | - | - | - |
+| missing | 1 | `zone` (810, 1426) -> 281 | - | - | - |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture); `waypoint_1` x1 (no position from live_capture); `waypoint_2` x1 (no position from live_capture); `waypoint_3` x1 (no position from live_capture); `waypoint_4` x1 (no position from live_capture); `waypoint_fs` x1 (no position from live_capture).
 
@@ -3256,7 +3051,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 |---|---|---|---|---|---|
 | missing | 2 | `zone_from_2` (721, 1423) -> 263 | - | - | - |
 | missing | 2 | `zone_to` (989, 764) -> 276 | - | - | - |
-| matched (key differs) | 1 | `zone_1` (1254, 922) -> 263 | `zone` (1224, 899) -> 263 | 38 | own dat_rid z7i8->263/z7b1 |
 
 ### 272 Dho Gates
 
@@ -3267,7 +3061,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | moved | 1 | `zone_2` (1477, 1158) -> 262 | `zone` (1440, 1204) -> 262 | 59 | own dat_rid z7k0->262/z7a7 |
 | missing | 2 | `zone_from_3` (842, 573) -> 262 | - | - | - |
 | missing | 2 | `zone_to` (866, 1314) -> 276 | - | - | - |
-| matched (key differs) | 1 | `zone_1` (1569, 752) -> 262 | `zone` (1544, 732) -> 262 | 32 | own dat_rid z7k2->262/z7a5 |
 
 ### 273 Woh Gates
 
@@ -3281,7 +3074,6 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | missing | 1 | `zone` (429, 993) -> 274 | - | - | - |
 | missing | 2 | `zone_from_2` (1091, 789) -> 266 | - | - | - |
 | missing | 2 | `zone_to` (1022, 1182) -> 276 | - | - | - |
-| matched (key differs) | 1 | `zone_1` (869, 1314) -> 266 | `zone` (892, 1285) -> 266 | 37 | own dat_rid z7l4->266/z7e3 |
 
 ### 276 Ra'Kaznar Inner Court
 
@@ -3307,7 +3099,7 @@ Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no
 | status | map | hand-placed | generated | distance | source |
 |---|---|---|---|---|---|
 | missing | 1 | `homepoint_1` (1030, 1038) | - | - | - |
-| new | 1 | - | `zone_from` (1055, 1117) -> 267 | - | own dat_rid z7t0->267/z7f3 |
+| new | 1 | - | `zone` (1055, 1117) -> 267 | - | own dat_rid z7t0->267/z7f3 |
 
 Unplaced: `homepoint_1` x1 (no position from live_capture); `homepoint_2` x1 (no position from live_capture); `homepoint_3` x1 (no position from live_capture); `homepoint_4` x1 (no position from live_capture); `homepoint_5` x1 (no position from live_capture).
 
