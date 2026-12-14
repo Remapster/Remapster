@@ -1,0 +1,189 @@
+# Ornament file format
+
+This is a proposal for storing the labels and ornaments that sit on top of a generated map: exit labels, callouts, banners, compass, notes. One file per zone map holds the generated ornaments and the hand-made ones side by side. Theme files hold the look.
+
+- Schema: [`ornament.schema.json`](ornament.schema.json) (JSON Schema 2020-12, covers map files and theme files).
+- Example: [`examples/151_1.json`](examples/151_1.json) reproduces the ornaments of the hand-drawn Castle Oztroja map 1, with [`examples/theme-default.json`](examples/theme-default.json) and a variant [`examples/theme-shadowreign.json`](examples/theme-shadowreign.json).
+- Generator rules: [`ornament-rules.yaml`](ornament-rules.yaml).
+- Check files with `uv run --with jsonschema python3 -I docs/ornaments/validate.py <map files> <theme files>`. It runs the schema, then checks what a schema can't: override ids that point at nothing, overrides that break an ornament, duplicate ids and style keys missing from the theme.
+
+Nothing here is read by the addon yet.
+
+## Where the files would live
+
+| file | owner | content |
+|---|---|---|
+| `metadata/ornaments/<zone>[_<map>].json` | generator and people | one zone map: `generated`, `manual`, `overrides` |
+| `metadata/ornaments/themes/<id>.json` | artist | palette, fonts, symbols, styles |
+| `metadata/ornaments/strings/<lang>.json` | generator and translators | string table for text keys |
+| `img/ornaments/symbols/*.svg` | artist | compass, banner ribbon, crests, stamps, arrows |
+
+The file name follows the map image (`151_1.png` becomes `151_1.json`), so `map` is the Remapster map number: the 1-based index into `metadata/zones/<zone>.json` `maps[]`. `map_id` is the client's map record id, which can differ (Oztroja map 1 is map_id 1, but its map_id 15 is Remapster map 7).
+
+## Map file
+
+```jsonc
+{
+  "format": "remapster-ornaments/1",
+  "zone": 151, "map": 1, "map_id": 1,
+  "projection": { "scale": 2, "off_x": -288, "off_y": -256 },   // copied from the client map record
+  "theme": "default",
+  "generator": { "tool": "...", "rules": "docs/ornaments/ornament-rules.yaml@<sha>", "date": "...", "orphans": [] },
+  "generated": [ /* owned by the generator */ ],
+  "manual":    [ /* owned by people */ ],
+  "overrides": { "<generated id>": { /* merge patch */ } }
+}
+```
+
+### Who owns what
+
+The generator rewrites `generated` from scratch on every run and never touches `manual` or `overrides`. People never edit `generated`. To change a generated ornament, add an entry to `overrides`, keyed by its id. The renderer draws `generated` with `overrides` applied, then `manual`.
+
+An override is a JSON merge patch (RFC 7386): objects merge key by key, arrays and plain values replace, `null` deletes a key.
+
+```jsonc
+"overrides": {
+  "exit.zone_line:z470": { "label": { "offset": [-86.3, -8.0], "align": "center" } },     // move
+  "furniture.banner:map": { "subtitle": { "key": "map.subtitle.named",                     // retext
+                            "args": { "n": 1, "name": { "en": "First Floor" } } } },
+  "door.named:_4a1": { "hidden": true },                                                    // hide
+  "exit.zone_line:z472": { "style": "label.exit.field" }                                    // restyle
+}
+```
+
+Overrides survive regeneration because generated ids are stable: `<rule id>:<data key>`, where the data key comes from the client data, not from list order. A zone line is keyed by its RID box id (`exit.zone_line:z470`), a floor seam by the two mapIds and a run index (`floor_link.seam:1-2#0`), an entity by its entity id. When a run no longer produces an id that has an override, the generator keeps the override and lists the id in `generator.orphans`, so a person can delete or re-key it. Nothing is lost silently.
+
+Manual ornaments use ids starting with `m:`.
+
+Options I considered and did not pick:
+
+- Inline overrides inside each generated ornament. The generator would have to merge on every run, and a bug there loses hand edits. A separate `overrides` map keeps the generator's job to "replace one array".
+- Two files per map (generated and manual). Cleaner ownership, but every edit touches two files and the example the owner asked for wanted one file. Easy to switch: the three sections split along the same line.
+- Matching overrides by position ("the exit label nearest 191, 264"). Fragile when the generator moves things; ids from the data are better.
+
+### Coordinates
+
+Anything with a game position is anchored in world coordinates, Windower axes: `{"world": {"x": east, "y": north, "z": height}}`. `z` is optional and only needed where a map holds several height layers. The map record turns it into map units:
+
+```
+px = scale/5 * x - off_x        py = -scale/5 * y - off_y        (0..512; x4 for the 2048 art)
+```
+
+Map furniture (banner, compass, floor stack, legend, nation header) has no game position and uses `{"map": [x, y]}` in map units.
+
+Everything relative to an anchor (label offsets, leader bends, arrows) is in map units, so text keeps its size and distance from the anchor at any render size. A 2048 PNG, a 512 DAT texture and an SVG at any zoom use the same file.
+
+Map units are the 512 space of the client's map records and of the SVG `viewBox` the proof of concept writes. Remapster's marker metadata uses 2048 space; divide by 4.
+
+### Ornament fields
+
+Every ornament has `id`, `type` and `source`. The rest depends on the type.
+
+| field | meaning |
+|---|---|
+| `source` | generated: `{kind: "generated", rule, key, confidence}`. manual: `{kind: "manual", author, from, note}` |
+| `anchor` | `{world: {x, y, z?}}` or `{map: [x, y]}` |
+| `label` | `text`, `sub` (smaller line below), `pre` (smaller line above), `offset` [dx, dy] from the anchor, `align` left/center/right, `valign`, `rotate` (degrees clockwise), `wrap` (width in map units), `path` (text along a polyline, for rivers) |
+| `leader` | line from the anchor to the label: `points` (bends, relative to the anchor), `shape` straight/elbow/curve, `attach` (side of the text block), `start` none/dot/square/ring/arrow |
+| `arrow` | free arrow beside an exit label: `from`/`to`, or `angle` + `length` + `gap`; `count` for parallel arrows |
+| `glyph` | `{symbol, rotate, scale}`, a theme symbol (one-way arrow, pictogram, the arrow in "↓ Ramp B") |
+| `style` | theme style key; default per type from the theme's `defaults` |
+| `layer` | toggle layer; default from the style |
+| `min_zoom`, `max_zoom` | visible zoom range, in Remapster zoom (texture width / 2048) |
+| `priority` | 0-100. When labels collide, the lower priority hides first |
+| `collide` | `false` = never hidden by decluttering (furniture, exits) |
+| `hidden` | hide without deleting (mostly used in overrides) |
+| `link` | `{zone, map}` destination of exits and floor links, so the label can be clicked like a transition marker |
+| `comment` | free text for people |
+
+Type-specific parts:
+
+| type | parts |
+|---|---|
+| `parchment` | `texture`, `seed` |
+| `edge` | `edge` torn/clean, `seed` |
+| `grid` | `cell`, `origin`, `cols`, `rows` (defaults 32, 16, 15, 15) |
+| `banner` | `anchor`, `title`, `subtitle`, `width` |
+| `floor_stack` | `anchor`, `levels`, `current` (0 = bottom) |
+| `compass` | `anchor`, `size`, `glyph` |
+| `nation_header` | `anchor`, `pre`, `title`, `crest` |
+| `legend` | `anchor`, `entries[{symbol, text, sub}]` |
+| `backdrop`, `context` | `asset` + `rect`, or `geometry {zone, map_id, mode}` to ghost another floor from the collision data, `opacity` |
+| `exit`, `floor_link`, `callout`, `door`, `building`, `place`, `region`, `water_name`, `relief_name` | `anchor`, `label`, `leader`, `arrow`, `glyph` |
+| `passage_stub` | `anchor`, `angle`, `length` |
+| `one_way`, `pictogram` | `anchor`, `glyph` |
+| `terrain_stamp` | `glyph`, and `anchors[]` or `scatter {terrain, density, seed}` |
+| `note` | `anchor`, `label`, `leader`, `target` |
+| `route` | `path[]` (world points), `label`, `arrows` |
+
+The schema enforces these lists: an exit with a `levels` key, or a banner with a `leader`, fails validation.
+
+### Text and languages
+
+`text`, `sub`, `pre`, `title` and `subtitle` take one of three forms:
+
+```jsonc
+"Password #1"                                          // English literal
+{ "en": "Password #1", "ja": "合言葉 #1" }               // literal per language
+{ "key": "zone.name", "args": { "zone": 119 } }        // string table lookup
+```
+
+Keys resolve through `strings/<lang>.json`, which the generator fills from the client for anything the client names: `zone.name` reads the zone name table (d_msg 55465 in the English client, the same row in the Japanese one), so exit labels and banner titles come out in either language with no hand work. Fixed phrases are keys too, so a translation is one file:
+
+```jsonc
+// strings/en.json
+{ "map.subtitle": "Map #{n}", "map.subtitle.named": "Map #{n} - {name}", "map.link": "Map #{n}",
+  "map.link.sub": "(Map #{n})", "exit.residential": "Residential Area", "legend.entrances": "{zone} Entrances",
+  "callout.route_to": "Sea Route to", "floor_link.elevator": "Elevator" }
+```
+
+An argument can itself be text (`"name": {"en": "First Floor"}`), which is how a manual floor name sits inside a generated subtitle.
+
+Upper case and letter spacing are style, not text: the banner stores "Castle Oztroja" and the style makes it CASTLE OZTROJA. This keeps the string table usable for both.
+
+## Theme file
+
+```jsonc
+{
+  "format": "remapster-ornament-theme/1",
+  "id": "default",
+  "palette": { "ink": "#6e4523", "ink_light": "#977a54", "exit_field": "#9c4c36", "residential": "#5d5477" },
+  "fonts":   { "serif": { "family": "Constantia", "fallback": ["Georgia", "serif"] } },
+  "symbols": { "compass": { "href": "symbols/compass.svg", "size": [95, 125], "anchor": [47.5, 62.5] } },
+  "defaults": { "exit": "label.exit", "callout": "callout" },
+  "styles": {
+    "label.exit":       { "text": { "font": "serif", "size": 10.5, "fill": "@ink" },
+                          "arrow": { "colour": "@ink_light", "width": 0.5 }, "layer": "exits", "collide": false },
+    "label.exit.field": { "extends": "label.exit", "text": { "fill": "@exit_field" }, "arrow": { "colour": "@exit_field" } },
+    "callout.password": { "extends": "callout" }
+  }
+}
+```
+
+- `palette` names colours; styles refer to them as `@name`. A theme variant changes the palette and every style follows.
+- `extends` works on themes (shadowreign extends default and swaps the paper and ink) and on styles (`label.exit.field` extends `label.exit`).
+- A style holds one block per part: `text`, `sub`, `pre` (font, size in map units, weight, italic, case, letter spacing, line height, fill, halo, opacity), `leader`, `arrow`, `stroke` (colour, width, dash, arrow head), `dot` (shape, size, fill), and defaults for `layer`, `min_zoom`, `priority`, `collide`, `symbol`.
+- A map picks its theme with `theme`. The default is the zone's existing margin style (`metadata/zones/<zone>.json` `style`: abyssea, dynamis, escha, shadowreign, woe), so themed parchment and themed runtime margins stay in step.
+
+The style keys in [`examples/theme-default.json`](examples/theme-default.json) cover every type in the survey. The naming is `<family>.<variant>`: `label.exit`, `label.exit.field`, `label.exit.residential`, `callout.password`, `callout.building`, `label.water.sea`, `note.handwritten`. Spalose can restyle all password callouts by editing `callout.password` once.
+
+Font sizes and colours in the example theme are measured off the art (OCR box heights and ink colour) and rounded. The font families are placeholders apart from Constantia, which the runtime theme already uses; see the open questions in the survey.
+
+## Declutter and zoom
+
+Remapster zooms from 0.2 to 5. The art is drawn for about 1:1 at 2048. Proposed defaults:
+
+- Furniture, exits and stubs: `collide: false`, always drawn.
+- Everything else: drawn in `priority` order; a label whose box overlaps an already placed one hides. Callouts 60, floor links 70, place names 45, doors 40, regions 30, water and relief 20-25, notes 10.
+- `min_zoom` per style lets small text (doors, sublabels) drop out at low zoom instead of turning into noise.
+
+For the static PNG and DAT exports, the renderer can skip decluttering and draw everything that is not hidden, like the art does today.
+
+## Layers
+
+`layer` groups ornaments for Remapster's toggle column: `furniture`, `exits`, `callouts`, `labels`, `terrain`, `notes`, `routes`. These are new layer names; the toggle buttons need images in `metadata/ui/layers` before they show (the addon hides toggles without metadata).
+
+## What this does not cover
+
+- The map geometry itself (floor fill, walls, water, building fills, terrain colours). That is the SVG generator's job; ornaments draw on top.
+- Runtime markers (`metadata/zones/*.json` markers, `metadata/markers`). Ornaments complement them. The rules file says, per type, what the runtime already draws and how a rule avoids drawing it twice: exit labels without icons, floor-link labels generated hidden where `map_*` markers exist.

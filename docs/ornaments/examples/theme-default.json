@@ -1,0 +1,87 @@
+{
+  "$schema": "../ornament.schema.json",
+  "format": "remapster-ornament-theme/1",
+  "id": "default",
+  "palette": {
+    "paper": "#edcf8d",
+    "ink": "#6e4523",
+    "ink_light": "#977a54",
+    "exit_field": "#9c4c36",
+    "residential": "#5d5477",
+    "one_way": "#9c2f2a",
+    "water": "#8fa3a0",
+    "halo": "#edcf8d99"
+  },
+  "fonts": {
+    "serif": { "family": "Constantia", "fallback": ["Georgia", "serif"] },
+    "title_caps": { "family": "TBD (banner capitals)", "fallback": ["Constantia", "serif"] },
+    "uncial": { "family": "TBD (sea and strait names)", "fallback": ["serif"] },
+    "hand": { "family": "TBD (handwritten notes)", "fallback": ["cursive"] }
+  },
+  "symbols": {
+    "compass": { "href": "symbols/compass.svg", "size": [95, 125], "anchor": [47.5, 62.5] },
+    "banner.plain": { "href": "symbols/banner-plain.svg" },
+    "banner.subtitle": { "href": "symbols/banner-subtitle.svg" },
+    "floor_stack.level": { "href": "symbols/floor-diamond.svg", "size": [20, 9] },
+    "arrow.down": { "href": "symbols/arrow-down.svg", "size": [3, 4] },
+    "one_way": { "href": "symbols/one-way.svg", "size": [7, 4] },
+    "crest.sandoria": { "href": "symbols/crest-sandoria.svg", "size": [24, 24] },
+    "crest.bastok": { "href": "symbols/crest-bastok.svg", "size": [24, 24] },
+    "crest.windurst": { "href": "symbols/crest-windurst.svg", "size": [24, 24] },
+    "legend.cave_entrance": { "href": "symbols/cave-entrance.svg", "size": [10, 5] },
+    "pictogram.watchtower": { "href": "symbols/watchtower.svg", "size": [8, 10] },
+    "stamp.tree": { "href": "symbols/tree.svg", "size": [5, 6] },
+    "stamp.palm": { "href": "symbols/palm.svg", "size": [6, 6] },
+    "stamp.mountain": { "href": "symbols/mountain.svg", "size": [14, 9] }
+  },
+  "defaults": {
+    "parchment": "furniture.parchment", "edge": "furniture.edge", "grid": "furniture.grid", "banner": "furniture.banner",
+    "floor_stack": "furniture.floor_stack", "compass": "furniture.compass", "nation_header": "furniture.nation_header",
+    "legend": "furniture.legend", "backdrop": "furniture.backdrop", "context": "furniture.context",
+    "exit": "label.exit", "passage_stub": "passage_stub", "floor_link": "label.floor_link", "callout": "callout",
+    "door": "label.door", "building": "callout.building", "place": "label.place", "region": "label.region",
+    "water_name": "label.water", "relief_name": "label.relief", "one_way": "glyph.one_way", "pictogram": "glyph.pictogram",
+    "terrain_stamp": "stamp", "note": "note.handwritten", "route": "route"
+  },
+  "styles": {
+    "furniture.parchment": { "layer": "furniture", "collide": false },
+    "furniture.edge": { "layer": "furniture", "collide": false },
+    "furniture.grid": { "stroke": { "colour": "@ink", "width": 0.25, "opacity": 0.45 }, "text": { "font": "serif", "size": 6, "fill": "@ink" }, "layer": "furniture", "collide": false },
+    "furniture.banner": { "symbol": "banner.plain", "text": { "font": "title_caps", "size": 9.5, "case": "upper", "fill": "@ink" }, "sub": { "font": "serif", "size": 8, "fill": "@ink_light" }, "layer": "furniture", "collide": false },
+    "furniture.floor_stack": { "symbol": "floor_stack.level", "layer": "furniture", "collide": false },
+    "furniture.compass": { "symbol": "compass", "layer": "furniture", "collide": false },
+    "furniture.nation_header": { "pre": { "font": "serif", "size": 7.5, "fill": "@ink" }, "text": { "font": "title_caps", "size": 13, "case": "upper", "fill": "@ink" }, "layer": "furniture", "collide": false },
+    "furniture.legend": { "stroke": { "colour": "@ink_light", "width": 0.4 }, "text": { "font": "serif", "size": 6.5, "fill": "@ink" }, "sub": { "font": "serif", "size": 5, "fill": "@ink_light" }, "layer": "furniture" },
+    "furniture.backdrop": { "layer": "furniture", "collide": false },
+    "furniture.context": { "stroke": { "colour": "@ink_light", "width": 0.3, "opacity": 0.5 }, "layer": "furniture", "collide": false },
+
+    "label.exit": { "text": { "font": "serif", "size": 10.5, "fill": "@ink", "line_height": 1.15 }, "sub": { "font": "serif", "size": 7, "fill": "@ink_light" }, "arrow": { "colour": "@ink_light", "width": 0.5, "head_length": 3, "head_width": 2 }, "leader": { "colour": "@ink", "width": 0.3 }, "layer": "exits", "priority": 90, "collide": false },
+    "label.exit.field": { "extends": "label.exit", "text": { "fill": "@exit_field" }, "arrow": { "colour": "@exit_field" }, "leader": { "colour": "@exit_field" } },
+    "label.exit.residential": { "extends": "label.exit", "text": { "fill": "@residential" }, "arrow": { "colour": "@residential" } },
+    "label.exit.city": { "extends": "label.exit", "text": { "size": 12 } },
+    "passage_stub": { "stroke": { "colour": "@ink", "width": 0.75 }, "layer": "exits", "collide": false },
+    "label.floor_link": { "extends": "label.exit", "text": { "size": 8 }, "sub": { "size": 6 }, "priority": 70 },
+    "label.floor_link.elevator": { "extends": "callout" },
+
+    "callout": { "text": { "font": "serif", "size": 8, "fill": "@ink" }, "sub": { "font": "serif", "size": 5.5, "fill": "@ink" }, "pre": { "font": "serif", "size": 5.5, "fill": "@ink" }, "leader": { "colour": "@ink", "width": 0.3 }, "dot": { "shape": "dot", "size": 1.6, "fill": "@ink" }, "layer": "callouts", "priority": 60 },
+    "callout.password": { "extends": "callout" },
+    "callout.mechanism": { "extends": "callout" },
+    "callout.sea_route": { "extends": "callout", "text": { "size": 9 } },
+    "callout.building": { "extends": "callout", "text": { "size": 8.5 }, "dot": { "shape": "dot", "size": 0 }, "layer": "labels", "priority": 50 },
+    "callout.outpost": { "extends": "callout", "text": { "italic": true, "fill": "@ink_light" }, "dot": { "shape": "square", "size": 1.5, "fill": "@exit_field" } },
+
+    "label.door": { "text": { "font": "serif", "size": 7, "italic": true, "fill": "@ink_light", "line_height": 1.1 }, "leader": { "colour": "@ink", "width": 0.3 }, "layer": "labels", "priority": 40 },
+    "label.place": { "text": { "font": "serif", "size": 8.5, "italic": true, "fill": "@ink" }, "layer": "labels", "priority": 45 },
+    "label.place.landmark": { "extends": "label.place", "text": { "size": 7 } },
+    "label.region": { "text": { "font": "serif", "size": 7.5, "italic": true, "fill": "@ink_light" }, "layer": "labels", "priority": 30 },
+    "label.water": { "text": { "font": "serif", "size": 7.5, "italic": true, "fill": "@ink_light" }, "layer": "labels", "priority": 25 },
+    "label.water.sea": { "text": { "font": "uncial", "size": 8, "case": "upper", "letter_spacing": 1.2, "fill": "@ink_light", "opacity": 0.8 }, "layer": "labels", "priority": 20 },
+    "label.relief": { "text": { "font": "serif", "size": 7, "italic": true, "letter_spacing": 0.5, "fill": "@ink_light" }, "layer": "labels", "priority": 20 },
+
+    "glyph.one_way": { "symbol": "one_way", "arrow": { "colour": "@one_way", "width": 0.5 }, "layer": "exits", "collide": false },
+    "glyph.pictogram": { "layer": "terrain", "collide": false },
+    "stamp": { "layer": "terrain", "collide": false },
+    "note.handwritten": { "text": { "font": "hand", "size": 6, "fill": "@ink", "line_height": 1.2 }, "leader": { "colour": "@one_way", "width": 0.3 }, "layer": "notes", "priority": 10 },
+    "route": { "stroke": { "colour": "@exit_field", "width": 0.5, "dash": [2, 1.5] }, "text": { "font": "serif", "size": 6.5, "italic": true, "fill": "@ink_light" }, "layer": "routes" }
+  }
+}
