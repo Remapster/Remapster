@@ -1,0 +1,16 @@
+{
+  "zone": 166,
+  "generator": "tools/gatherers",
+  "tiers": ["own"],
+  "inputs": {"client_tables": "2026-11-27", "captures": [], "lsb": null},
+  "maps": [
+    {"markers": [
+      {"marker": "zone", "x": 800, "y": 1479, "click": "transition", "zone": 101, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z4m0->101/z2tb", "world": {"x": -140.044, "y": -324.57, "z": 0.0}, "floor": "single map", "projection": "client map record 166/0"},
+      {"marker": "zone", "x": 1513, "y": 547, "click": "transition", "zone": 111, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z4m2->111/z331", "world": {"x": 305.885, "y": 258.022, "z": -70.47}, "floor": "single map", "projection": "client map record 166/0"}
+    ]}
+  ],
+  "unplaced": [
+    {"marker": "geomagnetic_fount", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 17457384, "index": 232, "name": "Geomagnetic Fount"}},
+    {"marker": "survival_guide", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 17457390, "index": 238, "name": "Survival Guide"}}
+  ]
+}

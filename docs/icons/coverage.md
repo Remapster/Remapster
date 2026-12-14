@@ -334,7 +334,7 @@ Retail entities with an obvious icon that Remapster places in fewer zones than e
 | `assault_seal` | Right for the five Runic Seal zones; the Salvage remnant markers have no matching entity. |
 | `campaign_fort`, `watercraft`, `inn` | No stable entity found; hand placement. |
 | shops (11 keys) | The rule finds every vendor (245 positions); splitting by stock type is not implemented and vendor names carry no role. |
-| `waypoint_N` | Number = rank of the entity index. Matches all 51 hand-placed markers, but only Yahse is confirmed against LSB `waypoint.lua`. |
+| `waypoint_N` | Number = rank of the entity index. All 51 hand-placed markers match an LSB position when LSB joins to the DAT by rank within the name (LSB ids lag by 2 in Yahse). Checked with `tools/gatherers`, 2026-12-14. |
 | `maw_abyssea_*` vs `maw_present_*` | Jugner Forest and North Gustaberg have both kinds; the zone list alone cannot tell them apart. |
 
 ## Decisions for the owner or the artist
@@ -346,5 +346,5 @@ Retail entities with an obvious icon that Remapster places in fewer zones than e
 5. `verdical_conflux_a`..`_f`: no retail conflux has a letter. Keep for future use or delete.
 6. `left`/`right` maw variants: the gatherer cannot choose; default to `left` and let the artist flip.
 7. New icons wanted? Porter Moogle, Ergon Locus, Runic Portal, Clamming Point, RoE/Unity/Trust NPCs.
-8. Whether to place `zone_*` markers from RID boxes automatically. The positions are exact; the numbering is not derivable.
+8. Whether to place `zone_*` markers from RID boxes automatically. The positions are exact; the numbering is not derivable. `tools/gatherers` now writes `zone` markers from the RID into `metadata/generated/`. Owner, 2026-12-14: one-way direction (`zone_to`, `zone_from`) and the `zone_N` numbers stay editorial and hand-picked, and at merge the hand-placed position wins.
 9. Fix the labels listed under Mismatches.

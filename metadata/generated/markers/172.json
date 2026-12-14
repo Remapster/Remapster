@@ -1,0 +1,15 @@
+{
+  "zone": 172,
+  "generator": "tools/gatherers",
+  "tiers": ["own"],
+  "inputs": {"client_tables": "2026-11-27", "captures": [], "lsb": null},
+  "maps": [
+    {"markers": [
+      {"marker": "zone", "x": 714, "y": 936, "click": "transition", "zone": 173, "map": 1, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z4s2->173/z4t1", "world": {"x": -273.927, "y": -20.256, "z": 12.872}, "floor": "single map", "projection": "bounds.json transform"},
+      {"marker": "zone", "x": 1189, "y": 898, "click": "transition", "zone": 234, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z4s0->234/z6i5", "world": {"x": 23.039, "y": 3.851, "z": -2.622}, "floor": "single map", "projection": "bounds.json transform"}
+    ]}
+  ],
+  "unplaced": [
+    {"marker": "survival_guide", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 17481856, "index": 128, "name": "Survival Guide"}}
+  ]
+}

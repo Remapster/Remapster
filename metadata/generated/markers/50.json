@@ -1,0 +1,19 @@
+{
+  "zone": 50,
+  "generator": "tools/gatherers",
+  "tiers": ["own"],
+  "inputs": {"client_tables": "2026-11-27", "captures": [], "lsb": null},
+  "maps": [
+    {"markers": [
+      {"marker": "zone", "x": 582, "y": 1088, "click": "transition", "zone": 48, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z1e0->48/z1c5", "world": {"x": -158.102, "y": 0.005, "z": 0.0}, "floor": "single map", "projection": "client map record 50/0"}
+    ]}
+  ],
+  "unplaced": [
+    {"marker": "homepoint_1", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16982054, "index": 38, "name": "Home Point #1"}},
+    {"marker": "homepoint_2", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16982055, "index": 39, "name": "Home Point #2"}},
+    {"marker": "homepoint_3", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16982056, "index": 40, "name": "Home Point #3"}},
+    {"marker": "homepoint_4", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16982057, "index": 41, "name": "Home Point #4"}},
+    {"marker": "homepoint_5", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16982058, "index": 42, "name": "Home Point #5"}},
+    {"marker": "survival_guide", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16982643, "index": 627, "name": "Survival Guide"}}
+  ]
+}
