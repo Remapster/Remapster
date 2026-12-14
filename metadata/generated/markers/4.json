@@ -1,0 +1,18 @@
+{
+  "zone": 4,
+  "generator": "tools/gatherers",
+  "tiers": ["own"],
+  "inputs": {"client_tables": "2026-11-27", "captures": [], "lsb": null},
+  "maps": [
+    {"markers": [
+      {"marker": "zone", "x": 1211, "y": 742, "click": "transition", "zone": 118, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z040->118/z3a9", "world": {"x": 673.803, "y": 911.899, "z": -24.869}, "floor": "bounds.json (list order)", "projection": "client map record 4/1"}
+    ]},
+    {"markers": []}
+  ],
+  "unplaced": [
+    {"marker": "survival_guide", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16794047, "index": 447, "name": "Survival Guide"}},
+    {"marker": "unity_junction", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16794044, "index": 444, "name": "Ethereal Junction"}},
+    {"marker": "unity_junction", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16794045, "index": 445, "name": "Ethereal Junction"}},
+    {"marker": "unity_junction", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16794046, "index": 446, "name": "Ethereal Junction"}}
+  ]
+}

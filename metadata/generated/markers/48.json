@@ -1,0 +1,20 @@
+{
+  "zone": 48,
+  "generator": "tools/gatherers",
+  "tiers": ["own"],
+  "inputs": {"client_tables": "2026-11-27", "captures": [], "lsb": null},
+  "maps": [
+    {"markers": [
+      {"marker": "zone", "x": 703, "y": 870, "click": "transition", "zone": 51, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z1c0->51/z1fl", "world": {"x": -120.19, "y": 67.981, "z": -1.369}, "floor": "single map", "projection": "client map record 48/0"},
+      {"marker": "zone", "x": 870, "y": 704, "click": "transition", "zone": 52, "map": 1, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z1c2->52/z1g7", "world": {"x": -68.008, "y": 120.009, "z": -1.091}, "floor": "single map", "projection": "client map record 48/0"},
+      {"marker": "zone", "x": 1479, "y": 960, "click": "transition", "zone": 50, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z1c4->50/z1e1", "world": {"x": 122.109, "y": 40.005, "z": -5.16}, "floor": "single map", "projection": "client map record 48/0"}
+    ]}
+  ],
+  "unplaced": [
+    {"marker": "homepoint_1", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16974377, "index": 553, "name": "Home Point #1"}},
+    {"marker": "homepoint_2", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16974378, "index": 554, "name": "Home Point #2"}},
+    {"marker": "homepoint_3", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16974379, "index": 555, "name": "Home Point #3"}},
+    {"marker": "homepoint_4", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16974380, "index": 556, "name": "Home Point #4"}},
+    {"marker": "homepoint_5", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 16974381, "index": 557, "name": "Home Point #5"}}
+  ]
+}

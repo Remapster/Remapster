@@ -45,16 +45,18 @@
 #     helm_type     HARVESTING | LOGGING | MINING | EXCAVATION (lsb_helm_points)
 #     container     CHEST | COFFER (lsb_treasure_points)
 #     notes         short free text for this matcher
-#   position    {primary, fallback[]} position sources, best first:
+#   position    {primary, fallback[]} position sources, best first. The owner's policy orders them: live captures and
+#               client data (own) first, LSB (fallback_2, build time only) last. tools/gatherers enforces that order.
 #                 lsb_npc_at           `at` of the LSB npcs.yaml entry joined by NAME within the zone
 #                 lsb_helm_points      helm data.lua spawn pool (retail-captured)
 #                 lsb_treasure_points  treasure.lua spawn pool
 #                 lsb_waypoint_table   scripts/globals/waypoint.lua destinations and comments
 #                 lsb_unity_table      scripts/globals/unity.lua destinations
-#                 lsb_zoneline         data/zones/<zone>/zone.yaml zonelines.<id>.from
+#                 lsb_zoneline         data/zones/<zone>/zone.yaml zonelines.<id>.from (unused: the RID has every LSB zone line)
 #                 dat_rid              RID box centre (x, height, z) from the zone model DAT
 #                 live_capture         Windower capture (x, y, z with z = height)
 #                 manual               keep the hand-placed marker
+#   destination rid_link: the zone a transition leads to is the zone holding the box named by the RID box's linked id
 #   instances   per_entity      one marker per matched entity
 #               per_cluster     merge entities that stand together (counters, guards, vendors)
 #               spawn_pool      one marker per possible spawn spot, not per entity
@@ -89,6 +91,7 @@ sources:
   live:
     api: 'windower.ffxi.get_mob_array(); packet 0x00E (id, index, x, height, y, model, name when mask bit 3)'
     npc_filter: 'spawn_type 2 or 34, is_npc'
+    file: 'metadata/captures/*.json, format remapster-capture/1 (tools/gatherers/README.md); joined to the DAT by entity id'
     has_position: true
 
 icons:
@@ -150,7 +153,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: Ethereal Ingress}
       zones: [292]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: medium
     pitfalls: [Reisenjima Henge only.]
@@ -168,7 +171,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Ethereal Ingress #1'}
       zones: [291]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -185,7 +188,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Ethereal Ingress #10'}
       zones: [291]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -199,7 +202,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Eschan Portal #11'}
       zones: [288, 289]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -213,7 +216,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Eschan Portal #12'}
       zones: [288, 289]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -227,7 +230,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Eschan Portal #13'}
       zones: [288, 289]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -241,7 +244,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Eschan Portal #14'}
       zones: [288, 289]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -255,7 +258,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Eschan Portal #15'}
       zones: [288, 289]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -272,7 +275,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Ethereal Ingress #2'}
       zones: [291]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -289,7 +292,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Ethereal Ingress #3'}
       zones: [291]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -306,7 +309,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Ethereal Ingress #4'}
       zones: [291]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -323,7 +326,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Ethereal Ingress #5'}
       zones: [291]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -340,7 +343,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Ethereal Ingress #6'}
       zones: [291]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -357,7 +360,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Ethereal Ingress #7'}
       zones: [291]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -374,7 +377,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Ethereal Ingress #8'}
       zones: [291]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -391,7 +394,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Ethereal Ingress #9'}
       zones: [291]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
 
@@ -420,7 +423,7 @@ icons:
     match:
     - source: dat_name
       name: {type: exact, value: Geomagnetic Fount}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -468,7 +471,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Home Point #1'}
       zones: [137]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -485,7 +488,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Home Point #1'}
       lsb: {script: HomePoint#1, model: [51]}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -502,7 +505,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Home Point #2'}
       lsb: {script: HomePoint#2, model: [51]}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -519,7 +522,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Home Point #3'}
       lsb: {script: HomePoint#3, model: [51]}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -536,7 +539,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Home Point #4'}
       lsb: {script: HomePoint#4, model: [51]}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -553,7 +556,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: 'Home Point #5'}
       lsb: {script: HomePoint#5, model: [51]}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -717,9 +720,14 @@ icons:
     match:
     - source: dat_name
       name: {type: exact, value: Proto-Waypoint}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [245]
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
+    pitfalls:
+    - Lower Jeuno's unnumbered "Waypoint" is drawn with this icon; the hand-placed marker sits on its LSB position (0 px).
 
   rune_of_transfer:
     kind: entity
@@ -747,7 +755,7 @@ icons:
     - source: dat_name
       name: {type: exact, value: Survival Guide}
       lsb: {script: Survival_Guide}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -838,7 +846,7 @@ icons:
     match:
     - source: dat_name
       name: {type: exact, value: Ethereal Junction}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -853,7 +861,7 @@ icons:
     match:
     - source: dat_name
       name: {type: exact, value: Veridical Conflux}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -868,7 +876,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #00$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -884,7 +892,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #01$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -900,7 +908,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #10$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -916,7 +924,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #11$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -932,7 +940,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #12$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -948,7 +956,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #13$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -964,7 +972,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #14$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -980,7 +988,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #15$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -996,7 +1004,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #02$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -1012,7 +1020,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #03$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -1028,7 +1036,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #04$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -1044,7 +1052,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #05$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -1060,7 +1068,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #06$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -1076,7 +1084,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #07$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -1092,7 +1100,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #08$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -1108,7 +1116,7 @@ icons:
     match:
     - source: dat_name
       name: {type: regex, value: '^ ?Veridical Conflux #09$'}
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
     instances: per_entity
     confidence: high
     pitfalls:
@@ -1137,17 +1145,10 @@ icons:
     category: travel
     layer: travel
     label: Waypoint
-    gather: entity
+    gather: none
     status: [unused]
-    match:
-    - source: dat_name
-      name: {type: exact, value: Waypoint}
-      zones: [245]
-    position: {primary: lsb_npc_at, fallback: [live_capture]}
-    instances: per_entity
-    confidence: medium
     pitfalls:
-    - Unused in zone files. Lower Jeuno has one unnumbered Waypoint.
+    - Unused in zone files. Lower Jeuno's one unnumbered Waypoint is drawn with `protowaypoint`, which now matches it.
 
   waypoint_1:
     kind: entity
@@ -1164,7 +1165,7 @@ icons:
       name: {type: exact, value: Waypoint}
       zones: [260, 261, 262, 263, 265, 266, 267]
       number: {from: index_order, pick: 2}
-    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at, lsb_waypoint_table]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -1185,7 +1186,7 @@ icons:
       name: {type: exact, value: Waypoint}
       zones: [260, 261, 262, 263, 265, 266, 267]
       number: {from: index_order, pick: 3}
-    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at, lsb_waypoint_table]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -1206,7 +1207,7 @@ icons:
       name: {type: exact, value: Waypoint}
       zones: [260, 261, 262, 263, 265, 266, 267]
       number: {from: index_order, pick: 4}
-    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at, lsb_waypoint_table]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -1227,7 +1228,7 @@ icons:
       name: {type: exact, value: Waypoint}
       zones: [260, 261, 262, 263, 265, 266, 267]
       number: {from: index_order, pick: 5}
-    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at, lsb_waypoint_table]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -1248,7 +1249,7 @@ icons:
       name: {type: exact, value: Waypoint}
       zones: [260, 261, 262, 263, 265, 266, 267]
       number: {from: index_order, pick: 6}
-    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at, lsb_waypoint_table]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -1269,7 +1270,7 @@ icons:
       name: {type: exact, value: Waypoint}
       zones: [260, 261, 262, 263, 265, 266, 267]
       number: {from: index_order, pick: 7}
-    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at, lsb_waypoint_table]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -1290,7 +1291,7 @@ icons:
       name: {type: exact, value: Waypoint}
       zones: [260, 261, 262, 263, 265, 266, 267]
       number: {from: index_order, pick: 8}
-    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at, lsb_waypoint_table]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -1311,7 +1312,7 @@ icons:
       name: {type: exact, value: Waypoint}
       zones: [260, 261, 262, 263, 265, 266, 267]
       number: {from: index_order, pick: 9}
-    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at, lsb_waypoint_table]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -1332,7 +1333,7 @@ icons:
       name: {type: exact, value: Waypoint}
       zones: [260, 261, 262, 263, 265, 266, 267]
       number: {from: index_order, pick: 10}
-    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at, lsb_waypoint_table]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -1349,7 +1350,7 @@ icons:
       name: {type: exact, value: Waypoint}
       zones: [260, 261, 262, 263, 265, 266, 267]
       number: {from: index_order, pick: 1}
-    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    position: {primary: live_capture, fallback: [lsb_npc_at, lsb_waypoint_table]}
     instances: per_entity
     confidence: medium
     pitfalls:
@@ -2831,11 +2832,16 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline]}
+    position: {primary: dat_rid}
+    destination: rid_link
     instances: per_entity
     confidence: high
     pitfalls:
-    - Zone line. Position from the RID "z" box; destination from LSB zone.yaml.
+    - 'Departure box: a RID "z" box whose linked id names a box in another zone, which is the destination. Mog House boxes
+      (zmr*, zms*) link inside their own zone and are skipped.'
+    - 'The RID calls a line two-way when the destination has a box linking back. Some lines that are one-way in game
+      (West Ronfaure -> Bostaunieux Oubliette) have boxes both ways, so one-way keys stay editorial.'
+    - Teleports drawn with zone_* keys (Adoulin fields "Teleport from/to") have no RID box.
 
   zone_1:
     kind: static
@@ -2846,7 +2852,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
 
@@ -2859,7 +2866,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
 
@@ -2872,7 +2880,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
 
@@ -2885,7 +2894,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
 
@@ -2898,7 +2908,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
 
@@ -2911,7 +2922,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
 
@@ -2924,7 +2936,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
 
@@ -2937,7 +2950,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
 
@@ -2950,7 +2964,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
 
@@ -2963,7 +2978,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
 
@@ -2976,10 +2992,11 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline]}
+    position: {primary: dat_rid}
+    destination: rid_link
     instances: per_entity
     confidence: high
-    pitfalls: [One-way zone line (departure side).]
+    pitfalls: ['One-way zone line (departure side): the destination zone has no RID box linking back. Rare; see `zone`.']
 
   zone_from_1:
     kind: static
@@ -2990,7 +3007,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3004,7 +3022,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3017,7 +3036,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3030,7 +3050,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3044,7 +3065,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3058,7 +3080,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3072,7 +3095,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3086,7 +3110,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3100,7 +3125,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3114,7 +3140,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3127,10 +3154,12 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline]}
+    position: {primary: dat_rid}
+    destination: rid_link
     instances: per_entity
     confidence: high
-    pitfalls: [One-way zone line (arrival side).]
+    pitfalls: ['One-way zone line (arrival side): another zone''s line lands on a box here and this zone has no line back.
+                The marker''s `zone` is the zone you arrive from.']
 
   zone_to_1:
     kind: static
@@ -3141,7 +3170,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3155,7 +3185,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3168,7 +3199,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3181,7 +3213,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3194,7 +3227,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3208,7 +3242,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3222,7 +3257,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3236,7 +3272,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3250,7 +3287,8 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.
 
@@ -3264,6 +3302,7 @@ icons:
     match:
     - source: dat_rid
       name: {type: regex, value: '^z[0-9a-z]{3}$'}
-    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    position: {primary: dat_rid, fallback: [manual]}
+    destination: rid_link
     instances: per_entity
     notes: Numbered one-way zone line; number is editorial.

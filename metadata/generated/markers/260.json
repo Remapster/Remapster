@@ -1,0 +1,21 @@
+{
+  "zone": 260,
+  "generator": "tools/gatherers",
+  "tiers": ["own"],
+  "inputs": {"client_tables": "2026-11-27", "captures": [], "lsb": null},
+  "maps": [
+    {"markers": [
+      {"marker": "zone", "x": 680, "y": 1086, "click": "transition", "zone": 269, "map": 1, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z786->269/z7h5", "world": {"x": -540.0, "y": -117.5, "z": 4.534}, "floor": "single map", "projection": "bounds.json transform"},
+      {"marker": "zone", "x": 808, "y": 1349, "click": "transition", "zone": 261, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z780->261/z791", "world": {"x": -379.572, "y": -446.0, "z": -2.908}, "floor": "single map", "projection": "bounds.json transform"},
+      {"marker": "zone", "x": 1018, "y": 656, "click": "transition", "zone": 269, "map": 1, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z788->269/z7h3", "world": {"x": -117.0, "y": 419.984, "z": 4.194}, "floor": "single map", "projection": "bounds.json transform"},
+      {"marker": "zone", "x": 1032, "y": 1316, "click": "transition", "zone": 261, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z782->261/z793", "world": {"x": -100.208, "y": -405.0, "z": -2.908}, "floor": "single map", "projection": "bounds.json transform"},
+      {"marker": "zone", "x": 1320, "y": 1349, "click": "transition", "zone": 261, "rule": "zone", "gatherer": "zonelines", "tier": "own", "source": "dat_rid", "ref": "z784->261/z795", "world": {"x": 260.446, "y": -446.0, "z": -2.454}, "floor": "single map", "projection": "bounds.json transform"}
+    ]}
+  ],
+  "unplaced": [
+    {"marker": "waypoint_1", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 17842697, "index": 521, "name": "Waypoint"}},
+    {"marker": "waypoint_2", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 17842698, "index": 522, "name": "Waypoint"}},
+    {"marker": "waypoint_3", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 17842699, "index": 523, "name": "Waypoint"}},
+    {"marker": "waypoint_fs", "gatherer": "travel", "reason": "no position from live_capture", "entity": {"id": 17842696, "index": 520, "name": "Waypoint"}}
+  ]
+}
