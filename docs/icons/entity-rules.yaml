@@ -1,0 +1,3269 @@
+# Remapster icon -> entity matching rules.
+#
+# One entry per marker key (metadata/markers/<key>.json, metadata/markers/transitions/<key>.json),
+# plus keys used in metadata/zones/*.json without metadata and images without metadata.
+# Human-readable summary, evidence and hit counts: docs/icons/coverage.md.
+#
+# Schema (every field an entry can have):
+#
+#   kind        entity  an in-game entity exists and its position can be gathered
+#               static  a drawn map feature with no entity (zone lines, drops, labels)
+#               mixed   the icon marks a place (building, dock, link); entities near it help place it
+#   category    travel | service | shop | guild | conquest | gathering | treasure | content
+#               | mechanism | quest | transition
+#   layer       the marker metadata `layer` (null when the metadata has none or is missing)
+#   label       the metadata `tooltip`, or `transition` text for transition markers
+#   gather      how a gatherer gets positions for this key:
+#                 entity     match entities (match[]) and read positions (position)
+#                 dat_rid    read boxes from the zone RID chunk; no entity involved
+#                 lsb_table  read a position table in LSB Lua (see position sources)
+#                 none       hand placement only
+#   status      optional list: missing_metadata | missing_image | unused (no zone file uses the key)
+#   match[]     alternatives; an entity that satisfies any one gets the icon. Fields:
+#     source        dat_name             retail zone entity-name DAT (see sources.dat_name)
+#                   lsb_npc              LSB data/zones/<zone>/npcs.yaml, matched on display_name
+#                                        (or script when there is no display_name)
+#                   lsb_script           LSB npcs.yaml entries filtered by their script file
+#                                        scripts/zones/<Zone>/npcs/<script>.lua (lsb.calls / lsb.header)
+#                   lsb_helm_points      LSB scripts/globals/hobbies/helm/data.lua `points` (needs helm_type)
+#                   lsb_treasure_points  LSB scripts/globals/treasure.lua `posTable` (needs container)
+#                   dat_rid              RID boxes (chunk type 0x36) in the zone model DAT; name = box id
+#                   live                 Windower get_mob_array() / packet 0x00E only
+#     name          {type, value}. type: exact | prefix | regex | empty. Case-sensitive, no trimming.
+#                   regex is Python/PCRE syntax and is matched with search().
+#     zones         only these zone ids
+#     zones_exclude never these zone ids
+#     number        {from: index_order, pick: n}: sort the zone's matching entities by index and take
+#                   the n-th (1-based). Used where the name carries no number (Waypoint).
+#     lsb           filters applied to the LSB entry once it is joined by name within the zone:
+#                     script  exact LSB script name
+#                     model   list of render.look.model values
+#                     status  list of LSB status values
+#                     calls   any of these strings must appear in the NPC's Lua script
+#                     header  regex the NPC's Lua script must contain (LSB file header comment)
+#                     stock   shop subtype to derive from the shop stock list (not yet resolved)
+#     helm_type     HARVESTING | LOGGING | MINING | EXCAVATION (lsb_helm_points)
+#     container     CHEST | COFFER (lsb_treasure_points)
+#     notes         short free text for this matcher
+#   position    {primary, fallback[]} position sources, best first:
+#                 lsb_npc_at           `at` of the LSB npcs.yaml entry joined by NAME within the zone
+#                 lsb_helm_points      helm data.lua spawn pool (retail-captured)
+#                 lsb_treasure_points  treasure.lua spawn pool
+#                 lsb_waypoint_table   scripts/globals/waypoint.lua destinations and comments
+#                 lsb_unity_table      scripts/globals/unity.lua destinations
+#                 lsb_zoneline         data/zones/<zone>/zone.yaml zonelines.<id>.from
+#                 dat_rid              RID box centre (x, height, z) from the zone model DAT
+#                 live_capture         Windower capture (x, y, z with z = height)
+#                 manual               keep the hand-placed marker
+#   instances   per_entity      one marker per matched entity
+#               per_cluster     merge entities that stand together (counters, guards, vendors)
+#               spawn_pool      one marker per possible spawn spot, not per entity
+#               per_dock | per_destination   one marker per dock / warp destination
+#   confidence  high | medium | low: how sure we are that the rule picks the right entities
+#   pitfalls[]  known exceptions and traps
+#   notes       short free text
+#
+# Axes: LSB and RID store [x, height, z]. Windower (x, y, z) = (LSB x, LSB z, LSB height).
+# Joins: LSB ids lag retail in some zones (off by one in La Theine, Konschtat, Tahrongi...).
+# Always join LSB to the DAT by name within the zone, never by id alone.
+
+version: 1
+
+sources:
+  dat_name:
+    file_id: {zone_0_255: '6720 + zone', zone_256_299: '86235 + zone', subzone_1000_1032: '66911 + zone'}
+    record: 'char name[28] + u32 id; id = 0x01000000 | zone << 12 | index; record 0 is "none"'
+    has_position: false
+  dat_rid:
+    file_id: {zone_0_255: '100 + zone', zone_256_299: '83891 + (zone - 256)'}
+    chunk: 'type 0x36 inside the chunk container; a zone DAT can hold more than one'
+    record: '0x40-byte entries after a 0x30 header: +0x10 f32 x, height, z; +0x1C f32 rotation x, y, z; +0x28 f32 size x, y, z; +0x34 char[4] id; +0x38 char[4] linked id'
+    id_prefixes: {z: zone line, _: door / door-like entity, m: sub-area, e: event area, f: unknown (Escha), '@': lift}
+    has_position: true
+  lsb:
+    repo: https://github.com/LandSandBoat/server (branch base)
+    files: [data/zones/<zone>/npcs.yaml, data/zones/<zone>/zone.yaml, scripts/zones/<Zone>/npcs/<script>.lua,
+            scripts/globals/hobbies/helm/data.lua, scripts/globals/treasure.lua, scripts/globals/waypoint.lua,
+            scripts/globals/unity.lua, scripts/data/guild_shops.lua]
+    has_position: true
+  live:
+    api: 'windower.ffxi.get_mob_array(); packet 0x00E (id, index, x, height, y, model, name when mask bit 3)'
+    npc_filter: 'spawn_type 2 or 34, is_npc'
+    has_position: true
+
+icons:
+
+  airship:
+    kind: mixed
+    category: travel
+    layer: services
+    label: Airship Dock
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^Door:(Departures Entrance|Arrivals Exit)$'}
+    position: {primary: lsb_npc_at, fallback: [dat_rid, manual]}
+    instances: per_dock
+    confidence: low
+    pitfalls:
+    - Icon marks the dock building; doors are the nearest named entities.
+
+  bivouac:
+    kind: entity
+    category: travel
+    layer: travel
+    label: null
+    gather: entity
+    status: [missing_image, unused]
+    match:
+    - source: dat_name
+      name: {type: regex, value: ^Bivouac#(\d) Administrator$}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Unused in zone files; metadata names bivouac.png but only img/markers/big/bivouac.png exists.
+
+  climbing:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Climbing Hook
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Scalable Area}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - About two entities per climb (both ends); Remapster marks 32 spots for 64 entities. Decide whether both ends get a marker.
+
+  eschan_portal:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Ethereal Ingress}
+      zones: [292]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls: [Reisenjima Henge only.]
+
+  eschan_portal_1:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 1
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #1'}
+      zones: [288, 289]
+    - source: dat_name
+      name: {type: exact, value: 'Ethereal Ingress #1'}
+      zones: [291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_10:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 10
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #10'}
+      zones: [288, 289]
+    - source: dat_name
+      name: {type: exact, value: 'Ethereal Ingress #10'}
+      zones: [291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_11:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 11
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #11'}
+      zones: [288, 289]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_12:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 12
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #12'}
+      zones: [288, 289]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_13:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 13
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #13'}
+      zones: [288, 289]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_14:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 14
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #14'}
+      zones: [288, 289]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_15:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 15
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #15'}
+      zones: [288, 289]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_2:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 2
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #2'}
+      zones: [288, 289]
+    - source: dat_name
+      name: {type: exact, value: 'Ethereal Ingress #2'}
+      zones: [291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_3:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 3
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #3'}
+      zones: [288, 289]
+    - source: dat_name
+      name: {type: exact, value: 'Ethereal Ingress #3'}
+      zones: [291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_4:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 4
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #4'}
+      zones: [288, 289]
+    - source: dat_name
+      name: {type: exact, value: 'Ethereal Ingress #4'}
+      zones: [291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_5:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 5
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #5'}
+      zones: [288, 289]
+    - source: dat_name
+      name: {type: exact, value: 'Ethereal Ingress #5'}
+      zones: [291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_6:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 6
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #6'}
+      zones: [288, 289]
+    - source: dat_name
+      name: {type: exact, value: 'Ethereal Ingress #6'}
+      zones: [291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_7:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 7
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #7'}
+      zones: [288, 289]
+    - source: dat_name
+      name: {type: exact, value: 'Ethereal Ingress #7'}
+      zones: [291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_8:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 8
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #8'}
+      zones: [288, 289]
+    - source: dat_name
+      name: {type: exact, value: 'Ethereal Ingress #8'}
+      zones: [291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  eschan_portal_9:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Eschan Portal 9
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Eschan Portal #9'}
+      zones: [288, 289]
+    - source: dat_name
+      name: {type: exact, value: 'Ethereal Ingress #9'}
+      zones: [291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  ferry:
+    kind: mixed
+    category: travel
+    layer: travel
+    label: Ferry Docks
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: ^z}
+      notes: zone line into the ship zone
+    position: {primary: dat_rid, fallback: [manual]}
+    instances: per_dock
+    confidence: low
+    pitfalls:
+    - The dock is a place, not an NPC. Ticket NPCs differ per port. Pick the RID zone line whose LSB destination is a ship zone.
+
+  geomagnetic_fount:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Geomagnetic Fount
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Geomagnetic Fount}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - LSB gives model 52 (hidden) though it is visible in retail; do not filter on model.
+
+  geomagnetic_reservoir:
+    kind: entity
+    category: travel
+    layer: null
+    label: null
+    gather: entity
+    status: [missing_metadata]
+    match:
+    - source: dat_name
+      name: {type: exact, value: Geomantic Reservoir}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Two spellings are used in zone files and neither has metadata or art.
+
+  geomantic_reservoir:
+    kind: entity
+    category: travel
+    layer: null
+    label: null
+    gather: entity
+    status: [missing_metadata]
+    match:
+    - source: dat_name
+      name: {type: exact, value: Geomantic Reservoir}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Two spellings are used in zone files and neither has metadata or art.
+
+  homepoint:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Homepoint 1
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Home Point #1'}
+      zones: [137]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Used once (Xarcabard [S]); same entity as homepoint_1.
+    notes: Duplicate of homepoint_1 with the unnumbered art. Owner to decide whether to keep it.
+
+  homepoint_1:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Homepoint 1
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Home Point #1'}
+      lsb: {script: HomePoint#1, model: [51]}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - The DAT lists all 5 slots in 67 zones, used or not. A slot is real only if LSB has `at` for it or it is seen live.
+    - LSB ids can lag retail by one or more indexes; match LSB to the DAT by name within the zone, not by id.
+
+  homepoint_2:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Homepoint 2
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Home Point #2'}
+      lsb: {script: HomePoint#2, model: [51]}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - The DAT lists all 5 slots in 67 zones, used or not. A slot is real only if LSB has `at` for it or it is seen live.
+    - LSB ids can lag retail by one or more indexes; match LSB to the DAT by name within the zone, not by id.
+
+  homepoint_3:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Homepoint 3
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Home Point #3'}
+      lsb: {script: HomePoint#3, model: [51]}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - The DAT lists all 5 slots in 67 zones, used or not. A slot is real only if LSB has `at` for it or it is seen live.
+    - LSB ids can lag retail by one or more indexes; match LSB to the DAT by name within the zone, not by id.
+
+  homepoint_4:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Homepoint 4
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Home Point #4'}
+      lsb: {script: HomePoint#4, model: [51]}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - The DAT lists all 5 slots in 67 zones, used or not. A slot is real only if LSB has `at` for it or it is seen live.
+    - LSB ids can lag retail by one or more indexes; match LSB to the DAT by name within the zone, not by id.
+
+  homepoint_5:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Homepoint 5
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: 'Home Point #5'}
+      lsb: {script: HomePoint#5, model: [51]}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - The DAT lists all 5 slots in 67 zones, used or not. A slot is real only if LSB has `at` for it or it is seen live.
+    - LSB ids can lag retail by one or more indexes; match LSB to the DAT by name within the zone, not by id.
+
+  maw_abyssea_left:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Cavernous Maw - Abyssea
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Cavernous Maw}
+      zones: [102, 103, 104, 106, 107, 108, 112, 117, 118, 126, 15, 45, 132, 215, 216, 217, 218, 253, 254, 255]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Jugner Forest and North Gustaberg hold both an Abyssea maw and a past maw; tell them apart by LSB script folder note or by position.
+    - left/right is art direction only; the data cannot pick it.
+
+  maw_abyssea_right:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Cavernous Maw - Abyssea
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Cavernous Maw}
+      zones: [102, 103, 104, 106, 107, 108, 112, 117, 118, 126, 15, 45, 132, 215, 216, 217, 218, 253, 254, 255]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Jugner Forest and North Gustaberg hold both an Abyssea maw and a past maw; tell them apart by LSB script folder note or by position.
+    - left/right is art direction only; the data cannot pick it.
+
+  maw_past_left:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Cavernous Maw - Shadowreign Era
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Cavernous Maw}
+      zones: [81, 82, 84, 88, 89, 90, 91, 95, 97, 98, 137]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Placed in [S] zones. left/right is art direction only.
+
+  maw_past_right:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Cavernous Maw - Shadowreign Era
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Cavernous Maw}
+      zones: [81, 82, 84, 88, 89, 90, 91, 95, 97, 98, 137]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Placed in [S] zones. left/right is art direction only.
+
+  maw_present_left:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Cavernous Maw - Present
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Cavernous Maw}
+      zones: [101, 104, 105, 106, 109, 110, 115, 119, 120]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Placed in present-day zones that link to [S]. Shares zones 104 and 106 with maw_abyssea_*. left/right is art direction only.
+
+  maw_present_right:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Cavernous Maw - Present
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Cavernous Maw}
+      zones: [101, 104, 105, 106, 109, 110, 115, 119, 120]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Placed in present-day zones that link to [S]. Shares zones 104 and 106 with maw_abyssea_*. left/right is art direction only.
+
+  pincerstone:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Undulating Confluence
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Pincerstone}
+      zones: [130]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Tooltip says "Undulating Confluence"; probably a copy-paste.
+
+  promyvion:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Shattered Crystal
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Shattered Telepoint}
+      zones: [102, 108, 117]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - '"Shattered Telepoint" also exists in 82, 90, 97, 112, 114, 124 where it is not a Promyvion entrance.'
+    - LSB ids can lag retail by one or more indexes; match LSB to the DAT by name within the zone, not by id.
+
+  promyvion_exit:
+    kind: entity
+    category: travel
+    layer: null
+    label: Return to previous floor
+    gather: entity
+    match:
+    - source: lsb_npc
+      name: {type: regex, value: '^NPC\[[0-9a-f]+\]$'}
+      zones: [16, 18, 20, 22]
+      lsb: {status: [normal]}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: low
+    pitfalls:
+    - Promyvion floor exits have no DAT name ("" or a hidden NPC). Only 2 of 22 markers sit on an LSB NPC; capture live.
+
+  protowaypoint:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Proto-Waypoint
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Proto-Waypoint}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  rune_of_transfer:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Rune of Transfer
+    gather: entity
+    status: [unused]
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^Rune of Transfer( #\d)?$'}
+      zones: [77]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls: [Unused in zone files.]
+
+  survival_guide:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Survival Guide
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Survival Guide}
+      lsb: {script: Survival_Guide}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - LSB ids can lag retail by one or more indexes; match LSB to the DAT by name within the zone, not by id.
+
+  swirling_vortex:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Swirling Vortex
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Swirling Vortex}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  telepoint:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Telepoint
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Telepoint}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - LSB ids can lag retail by one or more indexes; match LSB to the DAT by name within the zone, not by id. In 102/108/117 LSB is shifted by one, so id-joined names point at the Dimensional Portal.
+
+  translocator:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Translocator
+    gather: entity
+    match:
+    - source: live
+      name: {type: exact, value: Translocator}
+      zones: [279]
+    position: {primary: live_capture, fallback: [manual]}
+    instances: per_entity
+    confidence: low
+    pitfalls:
+    - No "Translocator" name in any retail DAT list (zone 279 or sub-zones 1000+). The in-game name is unknown.
+
+  undulating_confluence:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Undulating Confluence
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Undulating Confluence}
+    - source: dat_name
+      name: {type: exact, value: Dimensional Portal}
+      zones: [102, 108, 117, 291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Remapster reuses this icon for the crag Dimensional Portals that lead to Reisenjima.
+    - LSB ids can lag retail by one or more indexes; match LSB to the DAT by name within the zone, not by id.
+
+  unity_arrival:
+    kind: static
+    category: travel
+    layer: null
+    label: null
+    gather: lsb_table
+    status: [missing_metadata]
+    position: {primary: lsb_unity_table, fallback: [manual]}
+    instances: per_destination
+    confidence: medium
+    pitfalls:
+    - 'No entity: it is where a Unity warp drops you. LSB scripts/globals/unity.lua lists destination x,y,z per warp.'
+
+  unity_junction:
+    kind: entity
+    category: travel
+    layer: spawns
+    label: Ethereal Junction
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Ethereal Junction}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Image is unitynm_v2.png and layer is spawns although the label is the warp.
+
+  verdical_conflux:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Veridical Conflux}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - 'Unnumbered confluxes: Grauberg [S], Pashhow [S], Xarcabard [S], Walk of Echoes, Rabao, Selbina.'
+
+  verdical_conflux_00:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 00
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #00$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_1:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 1
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #01$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_10:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 10
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #10$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_11:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 11
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #11$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_12:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 12
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #12$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_13:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 13
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #13$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_14:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 14
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #14$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_15:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 15
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #15$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_2:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 2
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #02$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_3:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 3
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #03$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_4:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 4
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #04$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_5:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 5
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #05$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_6:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 6
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #06$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_7:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 7
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #07$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_8:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 8
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #08$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+
+  verdical_conflux_9:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Verdical Conflux 9
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^ ?Veridical Conflux #09$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 'Walk of Echoes (182) spells some with a leading space. #00 exists only in Attohwa, Misareaux and Vunkerl.'
+    - Key spelling "verdical" is intentional.
+  verdical_conflux_a: {kind: entity, category: travel, layer: travel, label: Verdical Conflux A, gather: none, status: [unused], pitfalls: ['Metadata and image exist, no zone uses it, and no DAT name has a letter suffix.']}
+  verdical_conflux_b: {kind: entity, category: travel, layer: travel, label: Verdical Conflux B, gather: none, status: [unused], pitfalls: ['Metadata and image exist, no zone uses it, and no DAT name has a letter suffix.']}
+  verdical_conflux_c: {kind: entity, category: travel, layer: travel, label: Verdical Conflux C, gather: none, status: [unused], pitfalls: ['Metadata and image exist, no zone uses it, and no DAT name has a letter suffix.']}
+  verdical_conflux_d: {kind: entity, category: travel, layer: travel, label: Verdical Conflux D, gather: none, status: [unused], pitfalls: ['Metadata and image exist, no zone uses it, and no DAT name has a letter suffix.']}
+  verdical_conflux_e: {kind: entity, category: travel, layer: travel, label: Verdical Conflux E, gather: none, status: [unused], pitfalls: ['Metadata and image exist, no zone uses it, and no DAT name has a letter suffix.']}
+  verdical_conflux_f: {kind: entity, category: travel, layer: travel, label: Verdical Conflux F, gather: none, status: [unused], pitfalls: ['Metadata and image exist, no zone uses it, and no DAT name has a letter suffix.']}
+
+  watercraft:
+    kind: mixed
+    category: travel
+    layer: travel
+    label: Watercraft
+    gather: none
+    position: {primary: manual}
+    confidence: low
+    pitfalls:
+    - Adoulin boats; no DAT name found for the boat or its operator. Owner to name the entity.
+
+  waypoint:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Waypoint
+    gather: entity
+    status: [unused]
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [245]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Unused in zone files. Lower Jeuno has one unnumbered Waypoint.
+
+  waypoint_1:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Waypoint 1
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [256, 257]
+      number: {from: index_order, pick: 1}
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+      number: {from: index_order, pick: 2}
+    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Number = rank of the entity index among Waypoints in the zone (cities from 1, field zones skip Frontier Station). Verified against LSB waypoint.lua for Yahse; check other zones.
+
+  waypoint_2:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Waypoint 2
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [256, 257]
+      number: {from: index_order, pick: 2}
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+      number: {from: index_order, pick: 3}
+    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Number = rank of the entity index among Waypoints in the zone (cities from 1, field zones skip Frontier Station). Verified against LSB waypoint.lua for Yahse; check other zones.
+
+  waypoint_3:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Waypoint 3
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [256, 257]
+      number: {from: index_order, pick: 3}
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+      number: {from: index_order, pick: 4}
+    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Number = rank of the entity index among Waypoints in the zone (cities from 1, field zones skip Frontier Station). Verified against LSB waypoint.lua for Yahse; check other zones.
+
+  waypoint_4:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Waypoint 4
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [256, 257]
+      number: {from: index_order, pick: 4}
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+      number: {from: index_order, pick: 5}
+    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Number = rank of the entity index among Waypoints in the zone (cities from 1, field zones skip Frontier Station). Verified against LSB waypoint.lua for Yahse; check other zones.
+
+  waypoint_5:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Waypoint 5
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [256, 257]
+      number: {from: index_order, pick: 5}
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+      number: {from: index_order, pick: 6}
+    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Number = rank of the entity index among Waypoints in the zone (cities from 1, field zones skip Frontier Station). Verified against LSB waypoint.lua for Yahse; check other zones.
+
+  waypoint_6:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Waypoint 6
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [256, 257]
+      number: {from: index_order, pick: 6}
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+      number: {from: index_order, pick: 7}
+    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Number = rank of the entity index among Waypoints in the zone (cities from 1, field zones skip Frontier Station). Verified against LSB waypoint.lua for Yahse; check other zones.
+
+  waypoint_7:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Waypoint 7
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [256, 257]
+      number: {from: index_order, pick: 7}
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+      number: {from: index_order, pick: 8}
+    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Number = rank of the entity index among Waypoints in the zone (cities from 1, field zones skip Frontier Station). Verified against LSB waypoint.lua for Yahse; check other zones.
+
+  waypoint_8:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Waypoint 8
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [256, 257]
+      number: {from: index_order, pick: 8}
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+      number: {from: index_order, pick: 9}
+    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Number = rank of the entity index among Waypoints in the zone (cities from 1, field zones skip Frontier Station). Verified against LSB waypoint.lua for Yahse; check other zones.
+
+  waypoint_9:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Waypoint 9
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [256, 257]
+      number: {from: index_order, pick: 9}
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+      number: {from: index_order, pick: 10}
+    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Number = rank of the entity index among Waypoints in the zone (cities from 1, field zones skip Frontier Station). Verified against LSB waypoint.lua for Yahse; check other zones.
+
+  waypoint_fs:
+    kind: entity
+    category: travel
+    layer: travel
+    label: Frontrer Station
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Waypoint}
+      zones: [260, 261, 262, 263, 265, 266, 267]
+      number: {from: index_order, pick: 1}
+    position: {primary: lsb_npc_at, fallback: [lsb_waypoint_table, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - The name carries no number. In field zones the lowest-index Waypoint is Frontier Station (LSB waypoint.lua).
+
+  auctionhouse:
+    kind: entity
+    category: service
+    layer: services
+    label: Auction House
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Auction Counter}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: high
+    pitfalls:
+    - Several counters per house; cluster within ~15 yalms into one marker. LSB model 50/52 (hidden).
+
+  chocobonpc:
+    kind: entity
+    category: service
+    layer: services
+    label: Chocobo Porter
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.rentalChocobo.renterOnTrigger]}
+      zones_exclude: [26, 48, 50, 53, 230, 231, 232, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 252, 256, 257]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Field renters (La Theine, Konschtat, Tahrongi) and Norg.
+
+  chocobostables:
+    kind: mixed
+    category: service
+    layer: services
+    label: Chocobo Stables
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.rentalChocobo.renterOnTrigger], header: Chocobo Renter|Chocobo Stable Clerk}
+      zones: [26, 48, 50, 53, 230, 231, 232, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 252, 256, 257]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: medium
+    pitfalls:
+    - Also "Door:Chocobo Stables" in 6 cities marks the stable door.
+
+  coalition_couriers:
+    kind: mixed
+    category: service
+    layer: guilds
+    label: Couriers' Coalition
+    gather: lsb_table
+    position: {primary: lsb_waypoint_table, fallback: [manual]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - LSB Waypoint.lua comments give "Couriers' Coalition" positions in Adoulin; couriers has none there.
+
+  coalition_inventors:
+    kind: mixed
+    category: service
+    layer: guilds
+    label: Inventors' Coalition
+    gather: lsb_table
+    position: {primary: lsb_waypoint_table, fallback: [manual]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - LSB Waypoint.lua comments give "Inventor's Coalition" positions in Adoulin; couriers has none there.
+
+  coalition_mummers:
+    kind: mixed
+    category: service
+    layer: guilds
+    label: Mummers' Coalition
+    gather: lsb_table
+    position: {primary: lsb_waypoint_table, fallback: [manual]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - LSB Waypoint.lua comments give "Mummer's Coalition" positions in Adoulin; couriers has none there.
+
+  coalition_peacekeepers:
+    kind: mixed
+    category: service
+    layer: guilds
+    label: Peacekeepers' Coalition
+    gather: lsb_table
+    position: {primary: lsb_waypoint_table, fallback: [manual]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - LSB Waypoint.lua comments give "Peacekeeper's Coalition" positions in Adoulin; couriers has none there.
+
+  coalition_pioneers:
+    kind: mixed
+    category: service
+    layer: guilds
+    label: Pioneers' Coalition
+    gather: lsb_table
+    position: {primary: lsb_waypoint_table, fallback: [manual]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - LSB Waypoint.lua comments give "Pioneer's Coalition" positions in Adoulin; couriers has none there.
+
+  coalition_scouts:
+    kind: mixed
+    category: service
+    layer: guilds
+    label: Scouts' Coalition
+    gather: lsb_table
+    position: {primary: lsb_waypoint_table, fallback: [manual]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - LSB Waypoint.lua comments give "Scout's Coalition" positions in Adoulin; couriers has none there.
+
+  colosseum:
+    kind: static
+    category: service
+    layer: services
+    label: The Colosseum
+    gather: none
+    position: {primary: manual}
+    pitfalls: [Building label in Whitegate.]
+
+  field_manual:
+    kind: entity
+    category: service
+    layer: services
+    label: Field Manual
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Field Manual}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Remapster places only 1; auto_data.json has 15 live captures.
+
+  gobbiebox:
+    kind: entity
+    category: service
+    layer: services
+    label: Gobbie Mystery Box
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Treasure Coffer}
+      zones: [26, 48, 50, 53, 230, 231, 232, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 252, 256, 257]
+      lsb: {model: [962, 968]}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - 'City "Treasure Coffer" (LSB model 962/968) is the Gobbie Mystery Box. Same name as dungeon coffers: the zone decides.'
+
+  grounds_tome:
+    kind: entity
+    category: service
+    layer: services
+    label: Grounds Tome
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Grounds Tome}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Remapster places it in 4 of the 30 zones that have one.
+
+  inn:
+    kind: mixed
+    category: service
+    layer: services
+    label: Inn
+    gather: none
+    position: {primary: manual}
+    confidence: low
+    pitfalls:
+    - Inns are buildings; the innkeeper name carries no role.
+
+  moogle_ephemeral:
+    kind: entity
+    category: service
+    layer: services
+    label: Ephemeral Moogle
+    gather: entity
+    status: [unused]
+    match:
+    - source: dat_name
+      name: {type: exact, value: Ephemeral Moogle}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls: [Unused in zone files.]
+
+  moogle_magian:
+    kind: entity
+    category: service
+    layer: null
+    label: null
+    gather: entity
+    status: [missing_metadata, unused]
+    match:
+    - source: dat_name
+      name: {type: exact, value: Magian Moogle}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Image only (moogle_magian_v2.png); no metadata.
+
+  moogle_nomad:
+    kind: entity
+    category: service
+    layer: services
+    label: Nomad Moogle
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Nomad Moogle}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  pit:
+    kind: static
+    category: service
+    layer: services
+    label: The Pit
+    gather: none
+    position: {primary: manual}
+    pitfalls: [Building label in Whitegate.]
+
+  residential:
+    kind: static
+    category: service
+    layer: services
+    label: Mog House
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^zm[rs][0-9a-z]$'}
+    position: {primary: dat_rid}
+    instances: per_cluster
+    confidence: high
+    pitfalls:
+    - Mog House entrances are zone-line boxes, not entities. zmrq is the shared exit; skip it. Cluster adjacent boxes.
+
+  synergyfurnace:
+    kind: entity
+    category: service
+    layer: services
+    label: Synergy Furnace
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Synergy Furnace}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: high
+    pitfalls:
+    - Furnaces stand in groups next to Synergy Engineer/Enthusiast; cluster them.
+
+  armorshop:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Armor Shop
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: armor}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  furniture:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Furniture Shop
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: furnishings}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  garmentsshop:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Garments Shop
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: clothing}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  hatter:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Hatter
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: headgear}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  itemshop:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Item Shop
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: general goods}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  jewelryshop:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Jeweler
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: accessories}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  magicshop:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Magic Shop
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: scrolls}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  medicine:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Medicine Shop
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: medicine}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  musicshop:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Music Shop
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: instruments}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  restaurant:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Restaurant
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: food}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  weaponshop:
+    kind: mixed
+    category: shop
+    layer: shops
+    label: Weapon Shop
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.shop.general, xi.shop.nation, xi.shop.handleRegionalShop], stock: weapons}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Vendor names carry no role. Subtype comes from the stock list (Windower res/items.lua categories).
+    - Icon marks the shop; several vendors share one. Cluster per building.
+
+  alchemist:
+    kind: mixed
+    category: guild
+    layer: guilds
+    label: Alchemists' Guild
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.guildShops.onTrigger], header: 'Guild Merchant( NPC)?: (Alchemy) Guild'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: medium
+    pitfalls:
+    - Icon marks the guild hall; the guild merchant stands inside. Header spelling varies.
+
+  blacksmith:
+    kind: mixed
+    category: guild
+    layer: guilds
+    label: Blacksmiths' Guild
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.guildShops.onTrigger], header: 'Guild Merchant( NPC)?: (Smithing|Blacksmithing) Guild'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: medium
+    pitfalls:
+    - Icon marks the guild hall; the guild merchant stands inside. Header spelling varies.
+
+  boneworker:
+    kind: mixed
+    category: guild
+    layer: guilds
+    label: Boneworkers' Guild
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.guildShops.onTrigger], header: 'Guild Merchant( NPC)?: (Bonecrafting) Guild'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: medium
+    pitfalls:
+    - Icon marks the guild hall; the guild merchant stands inside. Header spelling varies.
+
+  carpenter:
+    kind: mixed
+    category: guild
+    layer: guilds
+    label: Carpenters' Guild
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.guildShops.onTrigger], header: 'Guild Merchant( NPC)?: (Woodworking) Guild'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: medium
+    pitfalls:
+    - Icon marks the guild hall; the guild merchant stands inside. Header spelling varies.
+
+  culinarian:
+    kind: mixed
+    category: guild
+    layer: guilds
+    label: Culinarians' Guild
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.guildShops.onTrigger], header: 'Guild Merchant( NPC)?: (Cooking) Guild'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: medium
+    pitfalls:
+    - Icon marks the guild hall; the guild merchant stands inside. Header spelling varies.
+
+  fisherman:
+    kind: mixed
+    category: guild
+    layer: guilds
+    label: Fisherman's Guild
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.guildShops.onTrigger], header: 'Guild Merchant( NPC)?: (Fishing) Guild'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: medium
+    pitfalls:
+    - Icon marks the guild hall; the guild merchant stands inside. Header spelling varies.
+
+  goldsmith:
+    kind: mixed
+    category: guild
+    layer: guilds
+    label: Goldsmiths' Guild
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.guildShops.onTrigger], header: 'Guild Merchant( NPC)?: (Goldsmithing) Guild'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: medium
+    pitfalls:
+    - Icon marks the guild hall; the guild merchant stands inside. Header spelling varies.
+
+  tanner:
+    kind: mixed
+    category: guild
+    layer: guilds
+    label: Leatherworkers' Guild
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.guildShops.onTrigger], header: 'Guild Merchant( NPC)?: (Leathercrafting) Guild'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: medium
+    pitfalls:
+    - Icon marks the guild hall; the guild merchant stands inside. Header spelling varies.
+
+  weaver:
+    kind: mixed
+    category: guild
+    layer: guilds
+    label: Weavers' Guild
+    gather: entity
+    match:
+    - source: lsb_script
+      lsb: {calls: [xi.guildShops.onTrigger], header: 'Guild Merchant( NPC)?: (Clothcraft|Clothcrafting) Guild'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: medium
+    pitfalls:
+    - Icon marks the guild hall; the guild merchant stands inside. Header spelling varies.
+
+  campaign_fort:
+    kind: mixed
+    category: conquest
+    layer: spawns
+    label: Campaign Fort
+    gather: none
+    position: {primary: manual}
+    confidence: low
+    pitfalls:
+    - '[S] campaign strongholds. Nearby names vary (Rampart Gate, Fortification, ", C.A." guards). No stable entity found.'
+
+  outpost:
+    kind: entity
+    category: conquest
+    layer: travel
+    label: Outpost
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: ', (R\.K|I\.M|W\.W)\.$'}
+      lsb: {header: Outpost Conquest Guards}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: high
+    pitfalls:
+    - 'Three nation guards stand on one spot; cluster them. "Border Conquest Guards" use the same suffixes at zone lines: filter by the LSB header.'
+
+  excavating:
+    kind: entity
+    category: gathering
+    layer: null
+    label: null
+    gather: entity
+    status: [missing_metadata]
+    match:
+    - source: dat_name
+      name: {type: exact, value: Excavation Point}
+    - {source: lsb_helm_points, helm_type: EXCAVATION}
+    position: {primary: lsb_helm_points, fallback: [lsb_npc_at, live_capture]}
+    instances: spawn_pool
+    confidence: high
+    pitfalls:
+    - A zone has a few point entities that move among a fixed pool of spots. Markers are the pool, not the entities.
+    - Adoulin zones are not in helm data.lua; their LSB npcs.yaml `at` gives one spot per entity.
+
+  harvesting:
+    kind: entity
+    category: gathering
+    layer: gathering
+    label: Harvesting Point
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Harvesting Point}
+    - {source: lsb_helm_points, helm_type: HARVESTING}
+    position: {primary: lsb_helm_points, fallback: [lsb_npc_at, live_capture]}
+    instances: spawn_pool
+    confidence: high
+    pitfalls:
+    - A zone has a few point entities that move among a fixed pool of spots. Markers are the pool, not the entities.
+    - Adoulin zones are not in helm data.lua; their LSB npcs.yaml `at` gives one spot per entity.
+
+  logging:
+    kind: entity
+    category: gathering
+    layer: gathering
+    label: Logging Point
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Logging Point}
+    - {source: lsb_helm_points, helm_type: LOGGING}
+    position: {primary: lsb_helm_points, fallback: [lsb_npc_at, live_capture]}
+    instances: spawn_pool
+    confidence: high
+    pitfalls:
+    - A zone has a few point entities that move among a fixed pool of spots. Markers are the pool, not the entities.
+    - Adoulin zones are not in helm data.lua; their LSB npcs.yaml `at` gives one spot per entity.
+
+  mining:
+    kind: entity
+    category: gathering
+    layer: gathering
+    label: Mining Point
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Mining Point}
+    - {source: lsb_helm_points, helm_type: MINING}
+    position: {primary: lsb_helm_points, fallback: [lsb_npc_at, live_capture]}
+    instances: spawn_pool
+    confidence: high
+    pitfalls:
+    - A zone has a few point entities that move among a fixed pool of spots. Markers are the pool, not the entities.
+    - Adoulin zones are not in helm data.lua; their LSB npcs.yaml `at` gives one spot per entity.
+
+  chest:
+    kind: entity
+    category: treasure
+    layer: treasures
+    label: Chest
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Treasure Chest}
+    - {source: lsb_treasure_points, container: CHEST}
+    position: {primary: lsb_treasure_points, fallback: [live_capture]}
+    instances: spawn_pool
+    confidence: high
+    pitfalls: [One chest per zone moves among the pool.]
+
+  coffer:
+    kind: entity
+    category: treasure
+    layer: treasures
+    label: Coffer
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Treasure Coffer}
+      zones_exclude: [26, 48, 50, 53, 230, 231, 232, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 252, 256, 257]
+    - {source: lsb_treasure_points, container: COFFER}
+    position: {primary: lsb_treasure_points, fallback: [live_capture]}
+    instances: spawn_pool
+    confidence: high
+    pitfalls:
+    - '[S], [U] and open-field zones also list "Treasure Coffer" (campaign/skirmish/other). Only treasure.lua zones are dungeon coffers.'
+
+  ambuscade:
+    kind: entity
+    category: content
+    layer: dungeons
+    label: Ambuscade Entrance
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Ambuscade Tome}
+      zones: [249]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  assault_seal:
+    kind: entity
+    category: content
+    layer: travel
+    label: Assault Seal
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Runic Seal}
+      zones: [52, 54, 61, 72, 79]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: low
+    pitfalls:
+    - Remapster also uses it in the Salvage remnants (73-76), which have no Runic Seal. Their entity is unknown (Gilded Gateway?).
+
+  bcnm:
+    kind: entity
+    category: content
+    layer: spawns
+    label: Burning Circle
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Burning Circle}
+    position: {primary: lsb_npc_at, fallback: [dat_rid, live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Used once (Waughroon Shrine). The DAT names Burning Circle in 139, 144, 146, 206 only.
+
+  dynamis_d_hourglass:
+    kind: entity
+    category: content
+    layer: dungeons
+    label: Hourglass
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^Enigmatic Footprints #[12]$'}
+      zones: [230, 234, 239, 243]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_cluster
+    confidence: low
+    pitfalls:
+    - Nearest named entity to all 4 markers; confirm in game.
+
+  dynamis_hieroglyphics:
+    kind: entity
+    category: content
+    layer: dungeons
+    label: Heiroglyphics
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Hieroglyphics}
+    - source: dat_name
+      name: {type: exact, value: Trail Markings}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Field entrances are "Hieroglyphics", city/Beaucedine/Xarcabard entrances are "Trail Markings". Tooltip spells it "Heiroglyphics".
+  dynamis_hourglass: {kind: entity, category: content, layer: spawns, label: Hourglass, gather: none, status: [unused], pitfalls: [Unused in zone files; target entity unknown.]}
+
+  dynamis_threshold:
+    kind: entity
+    category: content
+    layer: dungeons
+    label: Somnial Threshold
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Somnial Threshold}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+
+  martello:
+    kind: entity
+    category: content
+    layer: null
+    label: null
+    gather: entity
+    status: [missing_metadata]
+    match:
+    - source: dat_name
+      name: {type: regex, value: '^[A-Z]{2}-\d{2} Martello$'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - 8 per Abyssea zone. "Pulse Martello" is a different thing.
+
+  memory_receptacle:
+    kind: entity
+    category: content
+    layer: null
+    label: Memory Receptacle
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Memory Receptacle}
+    position: {primary: live_capture, fallback: [lsb_npc_at]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - LSB has no positions for them. Remapster also places some in Apollyon (38), which has no Memory Receptacle in the DAT.
+
+  protocrystal:
+    kind: entity
+    category: content
+    layer: dungeons
+    label: protocrystal
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: ^(Fire|Ice|Wind|Earth|Lightning|Water) Protocrystal$}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls: [Uses homepoint_1 art.]
+
+  rieve_colonization:
+    kind: entity
+    category: content
+    layer: spawns
+    label: Colonization Rieve
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: ^(Knotted Root|Bedrock Crag|Broadleaf Palm|Grimy Boulders|Icy Palisade|Monolithic Boulder)$}
+      zones: [260, 261, 262, 263, 265, 266, 267, 268, 269, 270, 272, 273]
+    position: {primary: live_capture, fallback: [dat_rid]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - LSB has no position for these ids. The obstacles look like `_xxx` door entities, so RID "_" boxes are the likely static source (unverified link).
+    - img/markers/big/ has per-obstacle art (root, bedrock, palm, ice, monolithicboulder, barrier); the entity name picks it.
+    - Many LSB copies are `_xxx` door-style NPCs with no DAT name.
+
+  rieve_lair:
+    kind: entity
+    category: content
+    layer: spawns
+    label: Lair Rieve
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: regex, value: ^(Wasp Nest|Nesting Hippogryph|Bibliomaniac\'s Lair)$}
+    position: {primary: lsb_npc_at, fallback: [dat_rid, live_capture]}
+    instances: per_entity
+    confidence: low
+    pitfalls:
+    - Only "Wasp Nest" is in metadata entity.names. Most lair markers do not sit on a named entity.
+
+  voidwatch_arrival:
+    kind: static
+    category: content
+    layer: null
+    label: null
+    gather: none
+    status: [missing_metadata]
+    position: {primary: manual}
+    pitfalls: ['No metadata; arrival spot, no entity.']
+
+  voidwatch_rift:
+    kind: entity
+    category: content
+    layer: spawns
+    label: Planar Rift
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Planar Rift}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Each rift has a "Riftworn Pyxis" on the same spot; do not emit it twice.
+
+  afflictor:
+    kind: entity
+    category: mechanism
+    layer: mechanisms
+    label: The Afflictor
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: The Afflictor}
+      zones: [147]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+
+  geyser:
+    kind: entity
+    category: mechanism
+    layer: mechanisms
+    label: Active Geyser
+    gather: entity
+    match:
+    - source: lsb_npc
+      name: {type: exact, value: blank}
+      zones: [191]
+    position: {primary: dat_rid, fallback: [lsb_npc_at, live_capture]}
+    instances: per_entity
+    confidence: low
+    pitfalls:
+    - Dangruf Wadi geysers have an empty DAT name (LSB "blank"). This is the only "" rule with evidence; confirm with a capture.
+
+  lever:
+    kind: entity
+    category: mechanism
+    layer: mechanisms
+    label: Lever
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Lever}
+      zones: [196]
+    position: {primary: lsb_npc_at, fallback: [dat_rid, live_capture]}
+    instances: per_entity
+    confidence: high
+
+  mute:
+    kind: entity
+    category: mechanism
+    layer: mechanisms
+    label: The Mute
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: The Mute}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+
+  straneapparatus:
+    kind: entity
+    category: mechanism
+    layer: null
+    label: null
+    gather: entity
+    status: [missing_metadata, unused]
+    match:
+    - source: dat_name
+      name: {type: exact, value: Strange Apparatus}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Image only (straneapparatus_v2.png, spelling as in repo); no metadata.
+
+  geas_fete_pop:
+    kind: entity
+    category: quest
+    layer: spawns
+    label: ???
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: '???'}
+      zones: [288, 289, 291]
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Escha/Reisenjima ???. Other ??? in those zones exist (quests).
+
+  lost_article:
+    kind: entity
+    category: quest
+    layer: quests
+    label: Lost Article
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Lost Article}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: spawn_pool
+    confidence: medium
+    pitfalls:
+    - One entity per zone; Remapster has ~4 markers per zone, so it likely moves.
+
+  pop:
+    kind: entity
+    category: quest
+    layer: spawns
+    label: ???
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: '???'}
+      zones: [15, 45, 132, 215, 216, 217, 218, 253, 254, 255]
+      lsb: {calls: [xi.abyssea.qmOnTrigger]}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - Abyssea NM pop ???. Remapster places them in 2 zones only.
+
+  questionmarks:
+    kind: entity
+    category: quest
+    layer: null
+    label: ???
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: '???'}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: low
+    pitfalls:
+    - Fallback after pop / geas_fete_pop. 1775 "???" entities in retail; most are quest or cutscene triggers. Emit only on request.
+
+  seed_afterglow:
+    kind: entity
+    category: quest
+    layer: quests
+    label: Seed Afterglow
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Seed Afterglow}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+    pitfalls:
+    - 21 entities in 4 zones; LSB has few positions.
+
+  seed_fragment:
+    kind: entity
+    category: quest
+    layer: quests
+    label: Seed Fragment
+    gather: entity
+    match:
+    - source: dat_name
+      name: {type: exact, value: Seed Fragment}
+    position: {primary: lsb_npc_at, fallback: [live_capture]}
+    instances: per_entity
+    confidence: medium
+  drop_a: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_aa: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_b: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_bb: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_c: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_cc: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_d: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_dd: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_e: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_ee: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_f: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_ff: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_g: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_gg: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_h: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_hh: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_i: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_ii: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_j: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_jj: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_k: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_kk: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_l: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_ll: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_m: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_mm: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_n: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_nn: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_o: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_oo: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_p: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_pp: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_q: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_qq: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_r: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_rr: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_s: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_ss: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_t: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_tt: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_u: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_uu: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_v: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_vv: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_w: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_ww: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_x: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_xx: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_y: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_yy: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  drop_z: {kind: static, category: transition, layer: null, label: Drop to, gather: none, notes: Drop-down spot; no entity or RID box.}
+  drop_zz: {kind: static, category: transition, layer: null, label: Drop to, gather: none, status: [unused], notes: Drop-down spot; no entity or RID box.}
+  land_a: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_aa: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_b: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_bb: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_c: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_cc: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_d: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_dd: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_e: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_ee: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_f: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_ff: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_g: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_gg: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_h: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_hh: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_i: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_ii: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_j: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_jj: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_k: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_kk: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_l: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_ll: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_m: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_mm: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_n: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_nn: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_o: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_oo: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_p: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_pp: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_q: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_qq: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_r: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_rr: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_s: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_ss: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_t: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_tt: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_u: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_uu: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_v: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_vv: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_w: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_ww: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_x: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_xx: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_y: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_yy: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  land_z: {kind: static, category: transition, layer: null, label: Land from, gather: none, notes: Landing spot of a drop.}
+  land_zz: {kind: static, category: transition, layer: null, label: Land from, gather: none, status: [unused], notes: Landing spot of a drop.}
+  map_a: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_aa: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_b: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_bb: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_c: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_cc: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_d: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_dd: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_e: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_ee: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_f: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_ff: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_from_a: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_aa: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_b: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_bb: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_c: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_cc: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_d: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_dd: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_e: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_ee: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_f: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_ff: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_g: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_gg: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_h: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_hh: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_i: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_ii: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_j: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_jj: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_k: {kind: static, category: transition, layer: null, label: One-way to, gather: none, notes: One-way floor link (departure).}
+  map_from_kk: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_l: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_ll: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_m: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_mm: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_n: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_nn: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_o: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_oo: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_p: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_pp: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_q: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_qq: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_r: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_rr: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_s: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_ss: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_t: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_tt: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_u: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_uu: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_v: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_vv: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_w: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_ww: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_x: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_xx: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_y: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_yy: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_z: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_from_zz: {kind: static, category: transition, layer: null, label: One-way to, gather: none, status: [unused], notes: One-way floor link (departure).}
+  map_g: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_gg: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_h: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_hh: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_i: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_ii: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_j: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_jj: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_k: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_kk: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_l: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_ll: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_m: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_mm: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_n: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_nn: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_o: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_oo: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_p: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_pp: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_q: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_qq: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_r: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_rr: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_s: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_ss: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_t: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_to_a: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_aa: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_b: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_bb: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_c: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_cc: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_d: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_dd: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_e: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_ee: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_f: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_ff: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_g: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_gg: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_h: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_hh: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_i: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_ii: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_j: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_jj: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_k: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_kk: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_l: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_ll: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_m: {kind: static, category: transition, layer: null, label: One-way from, gather: none, notes: One-way floor link (arrival).}
+  map_to_mm: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_n: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_nn: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_o: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_oo: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_p: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_pp: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_q: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_qq: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_r: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_rr: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_s: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_ss: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_t: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_tt: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_u: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_uu: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_v: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_vv: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_w: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_ww: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_x: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_xx: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_y: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_yy: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_z: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_to_zz: {kind: static, category: transition, layer: null, label: One-way from, gather: none, status: [unused], notes: One-way floor link (arrival).}
+  map_tt: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_u: {kind: static, category: transition, layer: null, label: null, gather: none, notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_uu: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_v: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_vv: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_w: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_ww: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_x: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_xx: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_y: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_yy: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_z: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+  map_zz: {kind: static, category: transition, layer: null, label: null, gather: none, status: [unused], notes: Floor/map link inside a zone; the letter pairs both ends. RID "m" boxes may be the triggers (unverified).}
+
+  teleporter:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Generic "Teleport to" link. Doors and lamps behind it are RID "_" boxes or LSB door NPCs, but the link target is editorial.
+
+  teleporter_a:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_b:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_c:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_d:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_e:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_f:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_g:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_h:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_i:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_j:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_k:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_l:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  teleporter_m:
+    kind: mixed
+    category: transition
+    layer: null
+    label: Teleport to
+    gather: none
+    position: {primary: manual, fallback: [dat_rid]}
+    pitfalls:
+    - Letter pairs a source and a destination; the pairing is editorial. Positions sit on RID "_" boxes or `_xxx` door NPCs.
+
+  zone:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline]}
+    instances: per_entity
+    confidence: high
+    pitfalls:
+    - Zone line. Position from the RID "z" box; destination from LSB zone.yaml.
+
+  zone_1:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+
+  zone_10:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+
+  zone_2:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+
+  zone_3:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+
+  zone_4:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+
+  zone_5:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+
+  zone_6:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+
+  zone_7:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+
+  zone_8:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+
+  zone_9:
+    kind: static
+    category: transition
+    layer: null
+    label: null
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered zone line; the number pairs it with the target map and is editorial. Position from RID "z" boxes.
+
+  zone_from:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline]}
+    instances: per_entity
+    confidence: high
+    pitfalls: [One-way zone line (departure side).]
+
+  zone_from_1:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_from_10:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_from_2:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_from_3:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_from_4:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_from_5:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_from_6:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_from_7:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_from_8:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_from_9:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way to
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_to:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline]}
+    instances: per_entity
+    confidence: high
+    pitfalls: [One-way zone line (arrival side).]
+
+  zone_to_1:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_to_10:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_to_2:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_to_3:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_to_4:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_to_5:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_to_6:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_to_7:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_to_8:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
+
+  zone_to_9:
+    kind: static
+    category: transition
+    layer: null
+    label: One-way from
+    gather: dat_rid
+    status: [unused]
+    match:
+    - source: dat_rid
+      name: {type: regex, value: '^z[0-9a-z]{3}$'}
+    position: {primary: dat_rid, fallback: [lsb_zoneline, manual]}
+    instances: per_entity
+    notes: Numbered one-way zone line; number is editorial.
