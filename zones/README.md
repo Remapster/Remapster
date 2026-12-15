@@ -4,13 +4,14 @@ One directory per zone, with fixed file names, so tools and people find a zone's
 
 ```
 zones/<zone>/                zone-wide files (npcs.json, icons.json: names reserved)
-zones/<zone>/map<N>/         per-map files; N is Remapster's 1-based map number (151_1 is zones/151/map1)
+zones/<zone>/map<N>/         per-map files; N is Remapster's 1-based map number (151_1 is zones/151/map1);
+                             L<k> below is the 0-based level (0 is the lowest floor)
   frame.json                 the map frame: record, transform, bounds, grids, levels
-  heightmap.L<k>.webp .json  height per level, 8-bit; the sidecar holds min and max in yalm
+  heightmap.L<k>.webp .json  height per level, 8-bit gray stored as RGBA; the sidecar holds that level's min and max in yalm
   walkable.geojson           walkable pieces, interiors, water, unreached components (map units)
   edges.geojson              outline and inner edges
   features.geojson           doors, zone lines, lifts, sub-area boxes, markers
-  stairs.geojson             stair regions found in the texture map
+  stairs.geojson             stair regions found in the texture render (colour or visual depth)
   brief.md                   generated facts for the drawing agent
   texturemap.L<k>.webp .json textured top-down render per level        not in git (Square Enix data)
   texturemap.full.webp .json the same with no cut                       not in git
@@ -23,6 +24,8 @@ zones/<zone>/map<N>/         per-map files; N is Remapster's 1-based map number 
 Rules:
 
 - **Map directories.** Every per-map file goes in `map<N>/`, even for a zone with one map.
-- **Images.** Every stored image is lossless WebP. Images over 16383 px a side are tiled as `<name>.<row>_<col>.webp`. Each image has a sidecar `<name>.json` that gives its frame and resolution.
+- **Images.** Every image here is lossless WebP. Any image over 16383 px a side (in practice the texture maps at scale 3 and below) is tiled as `<name>.<row>_<col>.webp`, for example `texturemap.L0.0_1.webp`, and its sidecar lists the tiles. Every image has a sidecar `<name>.json` with its frame and resolution, and for a height map that level's min and max height in yalm.
+- **Levels.** A level with no floor gets no file of any kind.
+- **Committed**: `frame.json`, the geojsons, `brief.md`, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg`. Stages write them deterministically, so a rerun leaves no diff. Nothing here shows Spalose's art.
 - **Caches.** Collision triangles, Recast spans and check output stay in `build/mapgen/<map>/`, not here.
 - **Existing files stay where they are for now:** `metadata/zones`, `metadata/ornaments`, `metadata/mapgen` and `img/maps`.

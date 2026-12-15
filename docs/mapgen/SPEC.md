@@ -1,6 +1,6 @@
 # Map generation pipeline: spec v2
 
-Status: draft v2, 2026-12-14, for review. Nothing in this version is built yet. It replaces [SPEC-v1.md](SPEC-v1.md), which was built as steps 1-5 and produced [Lower Jeuno attempt 1](reports/245-attempt-1.md).
+Status: draft v2, revised after review round 1, 2026-12-14. Nothing in this version is built yet. It replaces [SPEC-v1.md](SPEC-v1.md), which was built as steps 1-5 and produced [Lower Jeuno attempt 1](reports/245-attempt-1.md).
 
 ## 0. Why v2
 
@@ -21,7 +21,7 @@ Height becomes part of the look. Higher floors are lighter, lower floors darker,
 2. A drawing a reader would take for one of Spalose's maps: simplified ruled walls, clear crossings, stairs where there are stairs, and height read from light and dark.
 3. Every drawing is checked against measured data, so it stays true to the game.
 4. The build-time rules of v1 hold:
-   - What ships is the SVG.
+   - What ships is the SVG. Today the addon loads PNGs from `img/maps`. Rasterising `map.svg` into those PNGs is a later, separate step, and so is any runtime change.
    - Recast is fetched at build time, never vendored.
    - GordianXI-derived decoders (MIT) run only at build time inside `tools/`, marked with their origin.
    - Nothing from LandSandBoat is used.
@@ -74,8 +74,15 @@ Unchanged from [v1 section 3](SPEC-v1.md#3-conventions): map keys (`245`, `151_1
 
 **Grids.** A grid of size G covers the whole 512 frame, and pixel (i, j) is centred at map units ((i + 0.5)·512/G, (j + 0.5)·512/G). Two sizes are used:
 
-- **Height grid** `G_d`. The height map uses it. It is 2048, or 4096 when the record's scale is 2 or less, so that a pixel is at most 0.5 yalm. For 245 (scale 4) that is 2048, at 3.2 px per yalm.
-- **Texture grid** `G_t = G_d · m`. The texture map uses it. The factor `m` is the smallest power of two with at least 12 px per yalm. For 245 that is m = 4: 8192 px, at 12.8 px per yalm, so a 0.3-yalm tread is about 4 px wide. The largest allowed `G_t` is 32768; anything over 16383 px is tiled (section 5).
+- **Height grid** `G_d`. The height map uses it. It is the smallest power of two from 2048 up with a pixel of at most 0.45 yalm:
+
+  | scale | records | `G_d` | `G_t` |
+  |---|---|---|---|
+  | 4 | 170 (245) | 2048 | 8192 |
+  | 3 | 1 | 2048 | 16384, tiled |
+  | 2 | 421 | 4096 | 16384, tiled |
+  | 1 | 89 | 8192 | 32768, tiled |
+- **Texture grid** `G_t = G_d · m`. The texture map uses it. The factor `m` is the smallest power of two with at least 12 px per yalm. For 245 that is m = 4: 8192 px, at 12.8 px per yalm, so a 0.3-yalm tread is about 4 px wide. The largest allowed `G_t` is 32768; anything over 16383 px is tiled (section 5). Stages that read a tiled image (`stairs`, `drawcheck`, the viewer) read only the tiles they need, never the whole image: at 32768 that would be 3.2 GB of RGB.
 
 ## 4. Zone directory layout
 
@@ -88,14 +95,14 @@ zones/
     npcs.json, icons.json, ...     zone-wide files (none are written by mapgen yet; names reserved)
     map1/
       frame.json                   the map's frame: record, transform, bounds, grids, levels, tiers
-      heightmap.L0.webp .json      8-bit height per level (height grid), min and max in the sidecar
+      heightmap.L0.webp .json      8-bit height per level (height grid), that level's min and max in the sidecar
       heightmap.L1.webp .json
       walkable.geojson             pieces, interiors, water and unreached components per level, in map units
       edges.geojson                outline and inner edges with their side (rise, drop, water, void)
       features.geojson             doors, zone lines (exits), lifts, sub-area boxes, markers
       stairs.geojson               stair regions found in the texture map (section 8)
       brief.md                     generated facts for the agent
-      texturemap.L0.webp  .json    textured top-down render per level (texture grid)   [not in git]
+      texturemap.L0.webp  .json    textured top-down render per level (texture grid), tiled as texturemap.L0.<row>_<col>.webp above 16383 px   [not in git]
       texturemap.full.webp .json   the same with no cut (roofs)                         [not in git]
       gamemap.webp      .json      the client's own map, decoded                       [not in git]
       drawing.svg                  the agent's drawing
@@ -105,6 +112,8 @@ zones/
 
 **Rules:**
 
+- **Indexes.** `map<N>` is 1-based (Remapster's map number). `L<k>` is 0-based (level 0 is the lowest floor). A level with no floor gets no file of any kind.
+- **Committed**: `frame.json`, the four geojsons, `brief.md`, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg`. Stages write them deterministically (sorted keys, fixed float rounding, the same WebP settings), so a rerun on unchanged input leaves no diff.
 - **Per-map files** go in `map<N>/`, always, even for a one-map zone, so no tool needs a special case. **Zone-wide files** go in the zone root.
 - **Caches stay in `build/mapgen/<map>/`**: collision triangles, Recast spans, reach, R0 renders, check outputs. They are not part of `zones/`. A stage reads its inputs from `zones/` or `build/`, and writes named outputs to `zones/` and caches to `build/`.
 - **No manifest.** The fixed names and the sidecars carry everything. A manifest is added only if a zone ever needs files outside the list.
@@ -117,16 +126,18 @@ zones/
   Moving them is a later, separate change.
 - **Ignored by git:** `zones/*/map*/texturemap*` and `zones/*/map*/gamemap*` (Q1). Both are renders of Square Enix data, and both can be rebuilt from the DATs.
 - **The shipped SVG** is `zones/<zone>/map<N>/map.svg` (Q3). `img/svg/` is not used; it holds nothing yet.
+- **Not in `zones/`**: anything that shows Spalose's art. `check` writes its comparisons to `build/` only.
 
 ## 5. Image formats
 
-**Every stored image is lossless WebP**, 8 bits per channel, with a sidecar JSON. Nothing is stored lossy, and no other image format is stored. Walkability and climb checks do not use a stored image: they read the bake data (`walkable.geojson`, the Recast spans and reach in `build/`) directly.
+**Every image in `zones/` is lossless WebP**, 8 bits per channel, with a sidecar JSON. Nothing is stored lossy. Caches and previews in `build/` (R0, `check` images, previews) may be PNG or NumPy files; they are not stored data. Walkability and climb checks do not use a stored image: they read the bake data (`walkable.geojson`, the Recast spans and reach in `build/`) directly.
 
 - **Pictures** (texture map, game map, previews): RGB or RGBA.
-- **Height map**: grayscale with alpha, one file per level.
-  - The value is `h = min + v / 255 · (max − min)`, where `min` and `max` are the map's lowest and highest floor in yalm, both recorded in the sidecar.
+- **Height map**: one file per level, stored as RGBA with R = G = B (WebP has no grayscale) and converted back on read.
+  - The value is `h = min + v / 255 · (max − min)`, where `min` and `max` are **that level's** lowest and highest floor in yalm, both recorded in the sidecar.
   - Alpha 0 is nodata (no floor of that level).
-  - For 245 (−10.8 to +15.0 yalm) one step is 0.1 yalm. That is enough for shading and for the agent to read heights; nothing else uses the height map.
+  - For 245 one step is about 0.1 yalm; a field level spanning 150 yalm gets 0.6-yalm steps.
+  - The 8-bit file is the data of record, and the agent reads it. `stairs` (for `up`) and `compose` (for shading) read the float rasters in `build/` when they exist, and the 8-bit file otherwise.
 - **Size.** A WebP side is at most 16383 px. Above that, the image is split into tiles named `<name>.<row>_<col>.webp`, each at most 8192 px on a side. The sidecar lists the tiles. Tiles that hold no content are not written.
 
 **Sidecar.** Every image has `<name>.json` next to it:
@@ -146,7 +157,7 @@ zones/
 
 The sidecar alone is enough to re-project the image into world or map units later.
 
-`tools/mapgen/imgio.py` is the only code that reads and writes these files. It holds `write_image`, `read_image` and `read_height`, with tiling, and it round-trips exactly.
+`tools/mapgen/imgio.py` is the only code that reads and writes these files. It holds `write_image`, `read_image` (whole or a window, from tiles) and `read_height`, and it round-trips exactly. It saves with Pillow's `lossless=True` and `exact=True`, since pixels under alpha 0 are otherwise not kept, and with `method=1`. At 8192² method 0 took 1.7 s against 7.6 s for method 4, for a file about a quarter bigger.
 
 ## 6. Data stages
 
@@ -159,11 +170,11 @@ The data stages make the files the agent reads and the checks use. Most are v1's
 | `bake`, `reach` | as v1 6.3 | (cache) |
 | `walkable` | as v1 6.4, without line classes (the agent picks them) | `walkable.geojson`, `edges.geojson` |
 | `features` | as v1 6.6, including the exit ornaments in `metadata/ornaments/<map>.json` | `features.geojson` |
-| `heights` | v1 6.5, written as 8-bit WebP per level with min and max in the sidecar. The hillshade is computed in `compose`, not stored. | `heightmap.L<k>.webp` |
+| `heights` | v1 6.5, written as 8-bit WebP per level with min and max in the sidecar, only for levels that have floor in `walkable.geojson`. The float rasters stay in `build/`. The hillshade is computed in `compose`, not stored. | `heightmap.L<k>.webp` |
 | `texture` | **new**, section 7 | `texturemap.L<k>.webp`, `texturemap.full.webp` |
-| `stairs` | **new**, section 8, from the texture map only; replaces v1 6.7 `steps` | `stairs.geojson` |
+| `stairs` | **new**, section 8, from the texture map only. It replaces v1 6.7 `steps` once it passes its 245 test; until then `steps` stays the stair source. | `stairs.geojson` |
 | `refs` | game map as WebP. Spalose's art goes to `build/` only, for `check`. | `gamemap.webp` |
-| `brief` | generated facts for the agent (section 9.1) | `brief.md` |
+| `brief` | generated facts for the agent (section 9.1), from the data stages only | `brief.md` |
 | `render` (R0) | as v1 6.9 R0, a debug view in `build/` only | (cache) |
 
 `all` runs these stages in this order: frame, collision, bake, reach, features, walkable, heights, texture, stairs, refs, brief. The agent comes next, then `drawcheck`, `compose` and `check`.
@@ -176,11 +187,13 @@ The texture map is a top-down render of the zone's own meshes and textures. It s
 - `mmb.py` is a GordianXI-derived port of the zone mesh decoder, build-time only, with an origin header and the MIT notice. It includes the heuristics that [v1 6.9](SPEC-v1.md#r1-and-r2-stretch-what-the-mmb-decoder-really-is) describes.
 - Mesh placement comes from the `0x1C` ZoneDef object list.
 - Textures come from `0x20`: DXT1/DXT3 through Pillow's `bcn` decoder, plus palette bitmaps.
-- Lighting is vertex colour × texture, with alpha below 0.5 discarded. No extra light is added: height shading is ours, and comes later in `compose`.
+- **Sub-area DATs are rendered too**, so shops have a picture. Their meshes are already in zone space, as `collision.load_zone` finds for their collision. 245's sub-area 86 alone has 45 meshes and 14 textures.
+- Lighting is vertex colour × texture, with alpha below 0.5 discarded. No extra light is added: height shading is ours, and comes later in `compose`. The probe checks whether vertex colours need a ×2 (in many formats of that era 0x80 means 1.0). One render is looked at before anything else is built on it.
 
 **Projection.**
 - Orthographic, looking straight down, on the texture grid `G_t` (section 3).
 - Depth is world height; the higher surface wins. Face culling is off.
+- Besides the colour, `texture` writes the render's own depth, the **visual mesh's height**, to `build/mapgen/<map>/texture/L<k>.depth.npy`. The visual mesh has real steps where the collision is a ramp, so `stairs` can use it (section 8).
 
 **Cut per level.**
 - v1's cut surface: the level's height raster, filled outside the floor from the nearest floor, smoothed over 2 yalm, plus `cut_above` (3.0 yalm). Everything above it is dropped.
@@ -189,75 +202,105 @@ The texture map is a top-down render of the zone's own meshes and textures. It s
 - One file per level; levels with no floor get no file.
 
 **Rendering.**
-- moderngl on a headless EGL context, drawn in tiles of 8192 px, each written straight to WebP.
+- moderngl on a headless EGL context, drawn in tiles of 8192 px, each written straight to WebP. EGL works on the build machine, with a maximum texture size of 32768.
 - If EGL is missing, the stage fails with a clear message (Q8).
 - Runtime target: under 3 minutes for 245 at 8192 px.
 
-**Probe first.** The first build step reports how many of 245's 226 meshes decode by each path (direct, alternate offset, scan, failed), and how many of its 98 textures decode. Rendering goes ahead if at least 95% of meshes decode by the direct or alternate path. Below that, the probe's numbers go to the owner before any more work.
+**Probe first.** The first texture step reports:
+- how many of 245's 226 zone meshes and 13 sub-areas' meshes decode by each path (direct, alternate offset, scan, failed);
+- how many of the 98 zone textures and the sub-area textures decode;
+- **the share of level-0 walkable pixels covered by textured fragments.**
+
+Rendering is accepted when at least 95% of meshes decode by the direct or alternate path **and** at least 98% of level-0 walkable pixels are textured. Counting meshes alone is not enough, since 5% of failures could be the street's ground.
+
+**Fallback.** When the gate is missed:
+- `texture` renders what decodes and writes the footprints of failed meshes to the brief.
+- `agent-in` gets R0 (`build/`, as WebP) as the picture where the texture map has holes.
+- `steps.py` stays the stair source (section 8).
+- The probe's numbers go to the owner with the fallback in place, so work does not stop.
 
 **Tests.**
 - A synthetic textured quad renders at the right place and size.
 - The level-0 cut drops a synthetic roof.
-- On 245, the render covers the walkable area, and the treads of the stairwell at the Upper Jeuno exit show as periodic stripes (section 8).
+- On 245, the render covers the walkable area, and the treads of the stairwell at the Upper Jeuno exit show as periodic stripes in colour or depth (section 8).
 
 ## 8. Stairs
 
-**Stairs are found in the texture map only.** FFXI collision often makes visible stairs a plain slope, so neither the collision nor the height map can tell stairs from a ramp. The texture map shows the treads. Anything that is not found as stairs is drawn as plain floor: a ramp gets no treads.
+**Stairs are found in the texture render only**, not in the collision or the collision height map. FFXI collision often makes visible stairs a plain slope. The texture render shows the treads in two ways: the colour, and the visual mesh's own depth. Anything that is not found as stairs is drawn as plain floor: a ramp gets no treads.
 
-**Detection.** Run per level on `texturemap.L<k>`, inside that level's walkable area from `walkable.geojson`:
+**Detection.** Run per level, inside that level's walkable area from `walkable.geojson`, on two signals:
+- the luminance of `texturemap.L<k>`;
+- the visual depth `L<k>.depth.npy` (section 7).
 
-1. Compute the local stripe strength and direction on the luminance, in windows of 2 × 2 yalm stepped by 0.5 yalm. Use a structure tensor for the direction and a 1D autocorrelation across the stripes for the period. A window is a **stripe window** when:
+Risers are vertical, so they are invisible from straight above. Many treads share one texture and one vertex colour, so the colour may show nothing where the depth still steps.
+
+1. **Stripe windows.** In windows of 4 × 4 yalm, stepped by 1 yalm, compute the stripe direction with a structure tensor and the period with a 1D autocorrelation across the stripes, on each signal. A window is a stripe window when, on either signal:
    - its autocorrelation peaks at a lag between 0.25 and 1.2 yalm, with a value of at least 0.35;
    - its stripes run in one direction: coherence at least 0.6, so a square paving grid does not count.
-2. Group neighbouring stripe windows with the same direction (within 15°) and period (within 25%) into regions of at least 2 yalm² holding at least 3 periods along the stripes' normal.
-3. For each region, record:
+
+   The 4-yalm window holds at least 3.3 periods at the longest lag.
+2. **Regions.** Group neighbouring stripe windows with the same direction (within 15°) and period (within 25%) into regions of at least 2 yalm². A region must hold at least 3 periods along the stripes' normal.
+3. **Record.** For each region:
    - its polygon, the minimum rotated rectangle of the windows;
    - the tread direction;
    - the period `tread_yalm`;
    - `treads`, the region's length across the stripes divided by the period;
+   - which signal found it (`colour`, `depth` or both);
    - the score.
 
-**Climb direction.** This is not part of detection. Once a region is found, `up` is read from the height map at its two ends, as the direction towards the higher end. It is left empty when the ends differ by less than 0.2 yalm.
+**Climb direction.** This is not part of detection. Once a region is found, `up` is read from the height raster at its two ends, as the direction towards the higher end. It is left empty when the ends differ by less than 0.2 yalm.
 
 **False positives.** Striped paving, railings seen from above and roof tiles can look like treads.
 - Detection runs only inside walkable floor, which keeps roofs out.
 - The coherence rule drops grids.
-- Regions are listed in the brief with their scores, and the agent confirms each one against the texture map before drawing treads. It may skip one with a note.
+- Depth stripes are much harder to fake than colour ones.
+- Regions are listed in the brief with their scores, and the agent confirms each one before drawing treads.
 
-**Output.** `stairs.geojson` holds features of kind `stairs`: the polygon, `treads`, `tread_yalm`, `direction` (map degrees across the treads), `up`, `level` and `score`.
+**Output.** `stairs.geojson` holds features of kind `stairs`: the polygon, `treads`, `tread_yalm`, `direction` (map degrees across the treads), `up`, `level`, `signal` and `score`.
 
-v1's riser-triangle `steps` stage is removed. Any rise taller than `climb` is still an edge in `edges.geojson`, not a step.
+**Steps.** v1's riser-triangle `steps` stage stays the stair source until `stairs` passes its 245 test (below). Then it is removed. Any rise taller than `climb` is still an edge in `edges.geojson`, not a step.
 
 **Tests.**
-- Synthetic textures on a flat floor: stripes give one region with the right period, direction and count. A square tile grid gives nothing. Plain texture gives nothing. Stripes outside the walkable area give nothing.
-- On 245, the stairwell at the Upper Jeuno exit and the flights down to the sunken middle are found, with tread counts within ±2 of attempt 1's flights.
+- Synthetic, on a flat floor:
+  - colour stripes give one region with the right period, direction and count;
+  - a stepped depth with plain colour gives the same region;
+  - a square tile grid gives nothing;
+  - plain texture with flat depth gives nothing;
+  - stripes outside the walkable area give nothing.
+- On 245:
+  - the stairwell at the Upper Jeuno exit and the flights down to the sunken middle are found, with tread counts within ±2 of attempt 1's flights;
+  - at least one flight whose collision is a smooth slope is found. Step 4 picks it by comparing the visual depth with the collision height, and names it in the test.
 
 ## 9. The agent's drawing contract
 
 ### 9.1 Inputs
 
-The agent works in a sandbox folder, `build/mapgen/<map>/agent-in/`. The `agent-in` stage fills it with copies of exactly these files, so what the agent can see is defined by the folder, not by trust:
+The agent works in a sandbox folder, `build/mapgen/<map>/agent-in/`. The `agent-in` stage fills it with exactly these files, so what the agent can see is defined by the folder, not by trust. Large files are hardlinked, not copied: there are up to about 400 MB of texture maps per map. Symlinks are not used, since they would point outside the sandbox.
 
 | file | why |
 |---|---|
 | `PROMPT.md` (from `tools/mapgen/agent/`) | the contract below, the same for every map |
+| `view.py` (from `tools/mapgen/agent/`) | the viewer: crops of the texture map, game map and height map (9.3) |
 | `frame.json`, `brief.md` | the map, its levels and height ranges, doors, exits, stair regions with scores, warnings |
-| `texturemap.*`, `gamemap.webp` | what the place looks like, and the game's own map |
+| `texturemap.*`, `gamemap.webp` | what the place looks like, and the game's own map (which also names places and shops) |
 | `heightmap.*`, `walkable.geojson`, `edges.geojson`, `features.geojson`, `stairs.geojson` | the measured data to draw from |
 | `style/` (copy of `docs/style/style-sheet.md`, `tokens.json`, `tokens.css`, `assets/stencils/`) | the drawing vocabulary |
-| `ornaments.json` (copy of `metadata/ornaments/<map>.json`), `docs/ornaments/format.md` | existing labels (the generated exits) and the label format |
+| `exits.json` | the generated exit and passage-stub ornaments only, taken from `metadata/ornaments/<map>.json`, plus `docs/ornaments/format.md` |
 | `drawing.svg`, `labels.json` | its previous work, if any |
 
-**The agent never gets Spalose's map.**
-- No file from `img/maps/`, no `art.png`, and no `check` output that shows the art (overlay, diff) goes into `agent-in`.
+**The agent never gets Spalose's art, or anything derived from it.**
+- No file from `img/maps/`, no `art.png`, and no `check` output (overlay, diff, report) goes into `agent-in`.
+- From the ornament file, `exits.json` takes only entries whose rule starts with `exit.`. It takes no `manual` entries, no `overrides` and no `mapgen.agent` labels.
+  - The attempt-1 agent placed its 10 `mapgen.agent` labels in `metadata/ornaments/245.json` by looking at the art, so build step 1 removes them. Git history keeps them.
+- `brief.md` is written from the data stages only. It never includes the findings in `metadata/mapgen/<map>.json`, the Lower Jeuno facts of this spec or v1, or anything from attempt 1's report.
 - `drawcheck` output never mentions the art.
-- `agent-in/MANIFEST.txt` lists every file with its hash. The run's report records that no art was present (criterion L11).
+- `agent-in/MANIFEST.txt` lists every file with its hash. Criterion L11 checks it, and also greps every text file in `agent-in` for `mapgen.agent`, `img/maps`, `art.png`, `Spalose` and the word "art" (whole word, any case).
 
-**Helper scripts.** The agent may write and run its own throwaway scripts inside `agent-in/scratch/`, for example to simplify a polygon from `walkable.geojson` with shapely. It writes nothing anywhere else except its two outputs.
+**Helper scripts.** The agent may write and run its own throwaway scripts inside `agent-in/scratch/`, for example to simplify a polygon from `walkable.geojson` with shapely. It writes nothing anywhere else except its outputs in `agent-in/out/`.
 
 ### 9.2 What it draws
 
-The agent writes `drawing.svg` and `labels.json` (into `agent-in/out/`; `agent-out` copies them to `zones/<zone>/map<N>/` once `drawcheck` passes).
+The agent writes `drawing.svg` and `labels.json` into `agent-in/out/`. `agent-out` copies them to `zones/<zone>/map<N>/` once `drawcheck` passes.
 
 `drawing.svg` uses `viewBox="0 0 512 512"` in map units. It holds these top-level groups, in this order, each with a fixed id:
 
@@ -270,8 +313,8 @@ The agent writes `drawing.svg` and `labels.json` (into `agent-in/out/`; `agent-o
 | `buildings` | building blocks and outlined blocks (`rm-m-building`, with or without `rm-f-building`) |
 | `walls` | the edges of the floor: `rm-m-wall_built` in towns and dungeons; `rm-m-wall` (natural edges, wobbled later by `compose`) and `rm-m-water_edge` in fields |
 | `walls-hidden` | level-0 edges under upper floors, dashed |
-| `doors` | doors as thin lines across a gap in the wall (`rm-m-step`); exits are left open |
-| `stairs` | treads (`rm-m-step`), or the `stairs` stencil, on each `stairs` region it confirms in the texture map; nothing elsewhere |
+| `doors` | the `door` stencil on a gap in the wall; exits are left open |
+| `stairs` | stylised treads (`rm-m-step`) or the `stairs` stencil, on stair regions it confirms; nothing elsewhere |
 | `decorations` | stencils from `tokens.json` only (`<use href="#rm-<name>">`) |
 
 **Order of work.** This is the order PROMPT.md asks for, and the order `drawcheck` reports in:
@@ -286,14 +329,21 @@ The agent writes `drawing.svg` and `labels.json` (into `agent-in/out/`; `agent-o
 8. Decorations.
 9. Labels.
 
-**Simplification.** This is the point of v2.
-- Walls are drawn as the art would rule them: straight runs, clean corners, one line where the data has a ragged band.
+**Simplification.** This is the point of v2. It is also the reference `drawcheck` measures against (9.3).
+- Walls are drawn as a cartographer would rule them: straight runs, clean corners, one line where the data has a ragged band.
 - In towns and dungeons, runs within 10° of the street's main axes are drawn on those axes.
 - A nook or bump may be left out when it is under 1.5 yalm deep or under 2 yalm wide.
-- Railings, posts, planters and kerbs are not walls.
+- Holes in the floor under 9 yalm² (posts, planters, kerbs, railing bases) are not walls and are left out.
 - Fields keep the natural shape, with nooks under 1.5 yalm smoothed.
 
-**Labels.** `labels.json` holds ornament entries in the existing format, without `source`, as in v1 8.2. `compose` writes them into the `generated` section of `metadata/ornaments/<map>.json` with the rule `mapgen.agent`. The agent does not repeat the generated exit labels. It may set `leader`, and `compose` draws leaders.
+**Stairs are stylised.**
+- Drawn treads are at least 2 map units apart. A flight of 20 treads 0.3 yalm apart is drawn with as many treads as fit at that spacing, since every tread at a 2-px stroke would be a solid block.
+- In towns the agent may skip a flight of 4 or fewer treads, with a `<desc>` note in the `stairs` group.
+
+**Labels.**
+- `labels.json` holds ornament entries in the existing format, without `source`, as in v1 8.2. `compose` writes them into the `generated` section of `metadata/ornaments/<map>.json` with the rule `mapgen.agent`.
+- A label's text must come from a file in `agent-in`: a name printed on `gamemap.webp` (the client map names 245's shops, squares and bridges), a zone name, or a name in the brief. Each entry says where in a `note`: for example `"note": "gamemap: printed at (248, 330)"`.
+- The agent does not repeat the exit labels in `exits.json`. It may set `leader`, and `compose` draws leaders.
 
 **What it must not do:**
 - read any file outside `agent-in/`;
@@ -302,75 +352,107 @@ The agent writes `drawing.svg` and `labels.json` (into `agent-in/out/`; `agent-o
 - invent stencils;
 - draw shading, the grid or labels into the SVG (`compose` does those);
 - draw a floor where the data has none, except as `context`;
-- draw treads where the texture map shows none;
-- write anything other than its two outputs and its scratch files.
+- draw treads where neither the texture map nor `stairs.geojson` shows stairs;
+- write a label whose name it cannot point to in `agent-in`;
+- write anything other than its outputs and its scratch files.
 
-### 9.3 `drawcheck`: how freehand is kept on the data
+### 9.3 Seeing the map, and `drawcheck`
 
-`python -m tools.mapgen drawcheck <map>` checks `agent-in/out/drawing.svg` and `labels.json` against the data. It writes `agent-in/drawcheck.json` and a short `drawcheck.md` the agent reads.
+**The viewer.** A model's image input shrinks an 8192-px texture map to about 1.5k px, which throws away the detail the render pays for. So the agent works region by region:
 
-The output has no picture of the art and no art-based number. **Errors** stop `agent-out` and `compose`. **Warnings** go to the report.
+- `python agent-in/view.py <source> <u0> <v0> <size> [--level k] [--over walkable,drawing]` writes a crop of at most 1024 px to `agent-in/views/`.
+  - `<source>` is `texture`, `gamemap`, `height` or `preview`.
+  - The crop has map-unit ticks on its border, and can overlay the walkable outline and the agent's current drawing.
+- PROMPT.md asks for a pass over the map in tiles of 64 map units, then closer views where needed.
+
+**`drawcheck`.** `python -m tools.mapgen drawcheck <map>` checks `agent-in/out/drawing.svg` and `labels.json` against the data. It writes `agent-in/drawcheck.json` and a short `drawcheck.md`, with a viewer crop for every error location.
+
+There are no pictures of the art and no art-based numbers. **Errors** stop `agent-out` and `compose`. **Warnings** go to the report.
 
 **Structure (errors):**
 - The SVG parses, and has only the groups of 9.2, in that order.
 - Ids are unique.
 - No `<image>`, `<foreignObject>`, script or external reference.
 - Every class is in `tokens.css`; every `<use>` names a token stencil.
-- The labels pass `docs/ornaments/validate.py`.
+- The labels pass `docs/ornaments/validate.py`, and each has its source `note`.
 
-**Geometry.** The drawing is rasterised per level on the height grid and compared with the walkable area from `walkable.geojson`, which comes from the bake. Its walls are sampled every 0.5 map units. Tolerances are in yalm, converted with the frame's `s`.
+**Geometry.** The drawing is compared per level with the walkable area of kind `walkable` in `walkable.geojson`. That area comes from the bake; `interior` and `unreached` features are not counted. Walls (`walls` and `walls-hidden`) are sampled every 0.5 map units. Tolerances are in yalm, converted with the frame's `s`.
+
+Two shapes are derived from the walkable area, so a simplified drawing passes and a trace is not required:
+- the **core**: the walkable area eroded by 0.5 yalm;
+- the **reference outline**: the walkable area closed at 1.5 yalm, with holes under 9 yalm² filled. These are the same nook and post rules the agent is given in 9.2.
 
 | check | measure | error when |
 |---|---|---|
-| coverage | share of walkable area (per level) inside the drawn floor of that level | under 0.97 |
-| spill | drawn floor outside walkable grown by 0.75 yalm, as a share of drawn floor | over 0.02 |
+| coverage | share of the core (per level) inside the drawn floor of that level | under 0.97 |
+| spill | drawn floor outside the walkable area grown by 0.75 yalm, as a share of drawn floor | over 0.02 |
 | no roofs | largest connected piece of that spill | over 4 yalm² |
-| walls on the edge | distance from sampled wall points to the walkable boundary | p95 over 1.0 yalm or max over 2.5 yalm |
-| edge covered | distance from the walkable boundary to the nearest drawn wall or exit gap | p95 over 2.0 yalm |
+| walls on the edge | distance from sampled wall points (`walls` and `walls-hidden`) to the walkable boundary | p95 over 1.0 yalm or max over 2.5 yalm |
+| edge covered | distance from the reference outline to the nearest drawn wall or exit gap | p95 over 1.5 yalm |
 | exits | every zone-line box touches drawn floor, with no wall across it | any fails |
-| doors | every door box lies within 1 yalm of a door line or a wall gap | any fails |
+| doors | every door box lies within 1 yalm of a `door` stencil or a wall gap | any fails |
 | markers | hand-placed home points, waypoints and survival guides inside drawn floor (0.5 yalm slack) | any fails |
 | levels | level-0 walls under a drawn upper floor are in `walls-hidden`, not `walls` | any over 2 yalm long |
-| stairs | drawn treads lie inside a `stairs` region (1 yalm slack) with direction within 15°; a region left without treads needs a `<desc>` note in the `stairs` group saying why | any fails |
-| tread count | drawn treads per region against `treads`; regions left undrawn | warning when off by more than 25%, or undrawn |
+| stairs | drawn treads lie inside a stair region (1 yalm slack), with direction within 15° | any fails |
+| tread count | drawn treads per region against `min(treads, length across the treads / 2 map units)`; regions left undrawn without a `<desc>` note | warning when off by more than 25%, or undrawn |
+| over-detail | wall vertices per 100 yalm of wall, and the share of wall segments shorter than 1 yalm | warning over 40 per 100 yalm, or over 10% |
 | labels | no label box crosses a `walls` line (v1's rule) | any fails |
 
-**The thresholds are a first guess.** Build step 5 checks them on 245 before they are final (Q6).
+**The thresholds are first guesses.** Build step 2 calibrates them on 245 before anything else is built (Q6). A review simulation on attempt 1's data gave these results:
+- With the core and the reference outline, simplified drawings pass easily: core coverage 0.979 to 1.000, edge covered p95 0.55 to 0.73 yalm.
+- Against the raw area, a ruled drawing fails: level-1 coverage 0.70, edge covered p95 7.4 yalm.
 
-**The agent's loop** is the same as v1's, without the art:
-1. Draw.
+**The agent's loop**, without the art:
+1. Draw, region by region, from viewer crops.
 2. Run `drawcheck` and fix every error.
-3. Run `compose` and look at `map.png` next to `texturemap.L0` and `gamemap`.
+3. Run `compose --preview` (section 11). Look at the preview crops beside the texture map and game map crops of the same region.
 4. Revise.
 
 It stops after 3 rounds or when a round changes nothing.
 
 ## 10. Height shading
 
-`compose` draws the shading from the height maps. The agent does not draw it, and cannot override it (Q4). Three parts, in the `shading` layer, all clipped to the agent's drawn floor of the matching level:
+`compose` draws the shading from the height rasters (section 5). The agent does not draw it, and cannot override it (Q4). There are three parts, in the `shading` layer, all clipped to the agent's drawn floor of the matching level.
 
-1. **Tone by height.**
-   - Each level's floor is tinted from dark to light as height rises, over the map's walkable height range (5th to 95th percentile, both levels together).
-   - Towns and dungeons use 5 flat bands. These are isobands of the height map, simplified to 0.5 yalm, so terraces read as flat steps.
-   - Fields use 12 bands, which read as a smooth gradient.
-   - Colours: `shading.height.low` (darker, near the ink shadow) to `shading.height.high` (lighter, near the paper's light). Both are blended with multiply.
-   - The strength comes from `shading.height.opacity`.
-2. **Drop shadow from the edge.** The case where paths are not clear-cut.
-   - It applies along every drawn wall with lower floor or ground on one side: `edges.geojson` side `drop`, or `rise` seen from the lower floor. It also applies where the floor itself falls away steeply with no wall: more than 0.5 yalm per yalm over 2 yalm in the height map, starting from the top of the fall.
-   - The lower side gets a shadow at full strength on the edge, fading to transparent over `w = clamp(1.5 · Δh, 1, 8)` yalm.
-   - Its opacity is `shading.drop.opacity · min(1, Δh / 6)`, where Δh is the height difference across the edge.
-   - Drawn as a blurred stroke clipped to the lower side, the way v1 drew `edge_glow`. This is what Spalose's later outdoor maps do on cliff faces.
-3. **Hillshade**, fields only, as the style sheet has it now.
+### 1. Tone by height
 
-**New tokens** in `docs/style/tokens.json`. Their values are first guesses, to tune on 245, and Spalose is asked about them:
-- `shading.height` {`low`, `high`, `bands_town` 5, `bands_field` 12, `opacity` 0.35};
-- `shading.drop` {`colour`, `opacity` 0.45, `width_per_yalm` 1.5, `min_yalm` 1, `max_yalm` 8}.
+Each floor is tinted from dark to light as height rises, over the map's walkable height range: the 5th to 95th percentile, all levels together.
+
+- **Towns and dungeons.** The drawn floor is split into regions by the agent's walls. Each region gets one flat tone, from its median height, quantised to 5 bands. The tone edges are then the agent's ruled walls, not the raw collision. A region whose height spread covers more than one band (a long ramp, a sloping square) uses isobands inside it.
+- **Fields.** Isobands with 12 bands, simplified to 0.5 yalm, read as a smooth gradient.
+- **Colours.**
+  - `shading.height.high` is about white, so under multiply the highest floor is left untinted.
+  - `shading.height.low` is a dark warm brown near the ink shadow.
+  - The strength comes from `shading.height.opacity`.
+
+### 2. Drop shadow, for edges that are not clear-cut
+
+As Spalose's later outdoor maps do on cliff faces, the lower side gets a shadow at full strength on the edge, fading to transparent over `w = clamp(1.5 · Δh, 1, 8)` yalm. Its opacity is `shading.drop.opacity · min(1, Δh / 6)`, where Δh is the height difference across the edge. It is drawn as a blurred stroke clipped to the lower side, the way v1 drew `edge_glow`.
+
+It applies to:
+- **steep falls with no drawn wall**: more than 0.5 yalm per yalm over 2 yalm in the height raster, starting from the top of the fall, outside stair regions;
+- **natural edges** (`rm-m-wall`) with lower ground beside them, in fields.
+
+Built walls (`rm-m-wall_built`) in towns and dungeons get the tone step only, no shadow. A token switch, `shading.drop.built`, turns shadows on for them if Spalose wants it (Q13).
+
+### 3. Hillshade
+
+Fields only, as the style sheet has it now.
+
+### New tokens
+
+These go in `docs/style/tokens.json`. Their values are first guesses, to tune on 245, and Spalose is asked about them:
+- `shading.height` {`low`, `high` (about `#ffffff`), `bands_town` 5, `bands_field` 12, `opacity` 0.35};
+- `shading.drop` {`colour`, `opacity` 0.45, `width_per_yalm` 1.5, `min_yalm` 1, `max_yalm` 8, `built` false}.
 
 This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno predates his height details, so it looks flat, while his later maps do not. The change is flagged to Spalose in `docs/style/README.md`, as Q12 was in v1.
 
-**Tests.**
-- Two terraces: the higher one renders lighter, sampled in `map.png`.
-- A 6-yalm drop: the shadow is at full strength on the edge and zero at 9 yalm.
+### Tests
+
+- Two terraces split by a drawn wall: the higher one renders lighter, and the tone edge lies on the drawn wall.
+- A 6-yalm natural drop in a field: the shadow is at full strength on the edge and zero at 8 yalm.
+- The same drop as a built wall in a town: no shadow, a tone step only.
+- A stair region is not shadowed.
 - A flat map gets one band and no shadow.
 
 ## 11. `compose`
@@ -396,41 +478,51 @@ It writes the v1 layer contract (style sheet layers, each with `.gen` and, for o
 Then:
 - the shading of section 10 goes into `shading.gen`;
 - natural `rm-m-wall` lines get the token wobble in fields (v1's deterministic wobble, seeded by zone, map and element id);
-- labels are drawn with leaders and `\n` line breaks (attempt-1 problems 5 and 11 fixed);
+- labels are drawn with leaders and `\n` line breaks (attempt-1 problem 5);
 - the grid uses the ornament defaults.
 
 The `.art` copy-through and the hide hook are kept from v1 9.4, unchanged, and so is the G10 test. They now read the previous `zones/<zone>/map<N>/map.svg`.
 
+**Preview.** `compose --preview <map>` is what the agent runs.
+- It reads `agent-in/out/` and the files in `agent-in`.
+- It writes only `agent-in/preview/map.png`, and the viewer's `preview` source reads it.
+- It skips the `.art` copy-through and the hide hook, since those are people's hand work.
+- It never writes to `zones/` or `metadata/`.
+
 ## 12. What happens to the attempt-1 tooling
 
 **Kept.** These stay as they are or nearly:
-- `frame`, `collision`, `bake` and `recast/`, `reach`, `features`, `refs`, `render` (R0 as a debug view);
+- `frame`, `collision`, `bake` and `recast/`, `reach`, `features`, `refs`, `render` (R0 as a debug view, and the texture fallback);
 - `params`, `bundle`, `structure`, `regress`, `THIRD_PARTY.md`;
 - the exit ornaments and the ornament file mechanics;
 - from `draw.py`: the wobble, label and stencil helpers, now used by `compose`;
-- from `assemble.py`: `carry_over`, `apply_hidden`, `merge_patch`, now in `compose`.
+- from `assemble.py`: `carry_over`, `apply_hidden`, `merge_patch`, `layer_ids` and `GEN_GROUPS`, now in `compose`.
 
 **Changed:**
-- `walkable`: no default line classes; it writes the mask and the geojson to `zones/`.
-- `heights`: 8-bit WebP per level through `imgio`.
-- `check`: section 13.
+- `walkable`: no default line classes; it writes the geojson to `zones/`.
+- `heights`: 8-bit WebP per level through `imgio`, only for levels with floor.
+- `check`: section 13. It imports the layer contract from `compose` and drops its `stylecheck` path.
 - `PROMPT.md`: rewritten for 9.
 - The bundle: caches only.
 
-**Added:** `imgio`, `texture` (with `mmb.py`), `stairs`, `brief`, `agent-in` and `agent-out`, `drawcheck`, `compose`, `zones/README.md`.
+**Added:** `imgio`, `texture` (with `mmb.py`), `stairs`, `brief`, `agent-in` and `agent-out`, `agent/view.py`, `drawcheck`, `compose` (with `--preview`), `zones/README.md`.
 
-**Removed:**
-- `candidates.py` and the classes and candidate brief;
-- `stylecheck.py`, `agent/style.schema.json`, `agent/classes.json`;
-- `metadata/mapgen/245.style.json`;
-- the drawing half of `assemble.py` (fills, edges, candidates, steps, stencils from a style file);
-- `steps.py` (replaced by `stairs`).
+**Removed**, in this order, so nothing breaks in between:
+1. `check.py`'s imports of `assemble.GEN_GROUPS` and `layer_ids`, and its G10 and `stylecheck` paths, move to `compose` first (build step 5).
+2. Then go:
+   - the drawing half of `assemble.py` (fills, edges, candidates, steps, stencils from a style file);
+   - `candidates.py` and the classes and candidate brief;
+   - `stylecheck.py`, `agent/style.schema.json`, `agent/classes.json`;
+   - `metadata/mapgen/245.style.json`.
+3. `steps.py` goes only after `stairs` passes its 245 test (section 8).
 
-Their tests go with them; the tests of kept code stay. The agent's labels in `metadata/ornaments/245.json` stay as data until `compose` rewrites them.
+Their tests go with them; the tests of kept code stay.
+
+The attempt-1 agent's 10 `mapgen.agent` labels are removed from `metadata/ornaments/245.json` in build step 1 (9.1). The findings in `metadata/mapgen/245.json` stay where they are, for people and for `check`, and never go into `agent-in`.
 
 ## 13. Check and success criteria for Lower Jeuno attempt 2
 
-`check` reads the data, `map.svg` and Spalose's art. Spalose's art is used only here and in review. It reports:
+`check` reads the data, `map.svg` and Spalose's art. Spalose's art is used only here and in review. It writes to `build/` only. It reports:
 
 - **The drawing against the data**: the `drawcheck` numbers.
 - **The drawing against the art**: the edge metric of v1 10.1 over the agent's `walls`, and the IoU of the floor.
@@ -438,7 +530,8 @@ Their tests go with them; the tests of kept code stay. The agent's labels in `me
   - When it is consistent, the metric is judged at that offset, and the zero-shift numbers are reported beside it.
 - **The drawing against the game map**: the shift, reported only (v1 step 1).
 - **Containment, structure, interiors**: as v1.
-- **Height order**: for every pair of drawn floors that touch across a wall with Δh over `climb`, whether the higher one is lighter in `map.png`.
+- **Height order**: for every pair of drawn floor regions that touch across a wall with Δh over `climb`, the luminance of each in `map.png`. It is sampled at least `w` + 1 yalm from the shared edge, so the drop shadow is not measured.
+- **Simplicity**: wall vertices per 100 yalm, the share of wall segments shorter than 1 yalm, and in towns the share of wall length within 2° of the two main axes. It is computed by the same code on the drawing and on attempt 1's `edges.geojson`. Attempt 1 had 265 vertices per 100 yalm, and 93% of its segments were shorter than 1 yalm.
 
 | # | criterion | pass |
 |---|---|---|
@@ -449,11 +542,11 @@ Their tests go with them; the tests of kept code stay. The agent's labels in `me
 | L5 | no roofs | no spill piece over 4 yalm²; the reviewer finds no roof |
 | L6 | interiors | 13 sub-area bakes reach floor; interiors drawn faint, not as street |
 | L7 | crossings read as crossings | each level-1 crossbar drawn in `floor-L1` with the street edge under it in `walls-hidden`; the reviewer agrees they read as bands across the street |
-| L8 | stairs | treads only on stair regions (drawcheck); the stairwells and flights of attempt 1 are drawn as stairs; the reviewer finds no stairs missed or invented on the texture map |
-| L9 | height reads | the height-order check passes for every pair; the reviewer sees the walkway and crossbars lighter than the sunken middle |
+| L8 | stairs | treads only on stair regions (drawcheck); the stairwells (the Upper Jeuno exit and the flights down to the sunken middle) are drawn as stairs; the reviewer finds no stairwell missed or invented |
+| L9 | height reads | for each pair: lighter when the two are in different bands, otherwise not darker; the reviewer sees the walkway and crossbars lighter than the sunken middle |
 | L10 | hand work survives | the G10 unit test, and a run on 245 with a test path in `buildings.art` |
-| L11 | the agent never saw the art | `agent-in/MANIFEST.txt` has no art file |
-| L12 | simpler than attempt 1 | drawn wall length ≤ 60% of attempt 1's edge length (7,372 px), with L1 and L2 holding |
+| L11 | the agent never saw the art | `agent-in/MANIFEST.txt` has no art file, and the grep of 9.1 finds nothing |
+| L12 | simpler than attempt 1 | at most 40 wall vertices per 100 yalm and at most 10% of segments under 1 yalm; in towns at least 60% of wall length within 2° of the main axes; L1 and L2 holding |
 | L13 | human review | the owner (and Spalose if available) fills the checklist |
 
 The runtime target is under 10 minutes on one machine for the data stages of 245, the texture render included.
@@ -462,14 +555,27 @@ L1 may miss and the run still be useful. The report must then name the regions t
 
 ## 14. Build order
 
-Each step ends with something that runs, is tested and is looked at.
+Each step ends with something that runs, is tested and is looked at. The riskiest question comes first: can a freehand drawing stay on the data without being a trace?
 
-1. **Zones layout and image formats.** `zones/README.md`, the `.gitignore` rules, `imgio.py` with round-trip tests (lossless WebP, the height map's min and max, tiling at 16384+). `frame`, `walkable`, `features` and `heights` write to `zones/245/map1/`. Regress still passes, since the geometry is unchanged.
-2. **Texture map.** The MMB probe on 245 and its numbers. If they pass, `texture` renders per level at `G_t`. Look at the stairwells, crossbars and railings.
-3. **Stairs.** `stairs` on the texture map with its synthetic tests, and the 245 comparison with attempt 1's flights. `steps.py` goes.
-4. **Compose and shading.** `compose`, with the v1 hand-work code moved into it, height tone and drop shadow, the new tokens flagged to Spalose, leaders and `\n` in labels. Tested on a hand-made `drawing.svg` for a synthetic map. `assemble`'s drawing half, `candidates` and `stylecheck` go.
-5. **Agent contract.** `PROMPT.md` v2, `agent-in` and `agent-out`, `brief`, `drawcheck` with its tests. Check the tolerances on 245 against a quick hand-made drawing before the agent runs.
-6. **Lower Jeuno attempt 2.** A fresh agent given only `agent-in`, then `drawcheck`, `compose`, `check`, and the report against 13. `map.svg` is not committed until the owner has reviewed it.
+1. **Zones layout and image formats.**
+   - `zones/README.md`, the `.gitignore` rules, and `imgio.py` with round-trip tests: lossless WebP with `exact`, gray as RGBA, height min and max per level, tiling at 16384 and above, windowed reads.
+   - `frame`, `walkable`, `features` and `heights` write to `zones/245/map1/`.
+   - The attempt-1 `mapgen.agent` labels leave `metadata/ornaments/245.json`.
+   - Regress still passes, since the geometry is unchanged.
+2. **`drawcheck` calibration, and the MMB probe.**
+   - `drawcheck` with its tests, run on 245 against a scripted simplified drawing (closing, Douglas-Peucker, axis snap). The scripted drawing is a test fixture for calibrating the tolerances, never the agent's drawing.
+   - The simplicity measures of section 13.
+   - The MMB probe of section 7 runs in the same step, since it is the other gate.
+3. **Texture map.** `texture` renders per level at `G_t`, with sub-areas and the depth raster, or the fallback of section 7. Look at the stairwells, crossbars and railings.
+4. **Stairs.** `stairs` on colour and depth, with its synthetic tests and the 245 tests. `steps.py` goes once they pass.
+5. **Compose and shading.**
+   - `compose` and `compose --preview`, with the v1 hand-work code and the layer contract moved in.
+   - Height tone and drop shadow, with the new tokens flagged to Spalose.
+   - Leaders and `\n` in labels.
+   - Tested on a hand-made `drawing.svg` for a synthetic map.
+   - `assemble`'s drawing half, `candidates` and `stylecheck` go, in the order of section 12.
+6. **Agent contract.** `PROMPT.md` v2, `view.py`, `agent-in` and `agent-out` with the manifest and the grep, and `brief`.
+7. **Lower Jeuno attempt 2.** A fresh agent given only `agent-in`, then `drawcheck`, `compose`, `check`, and the report against section 13. `map.svg` is not committed until the owner has reviewed it.
 
 ## 15. Open questions (with defaults)
 
@@ -480,13 +586,17 @@ Each step ends with something that runs, is tested and is looked at.
 | Q3 | Where does the shipped SVG live? | `zones/<zone>/map<N>/map.svg`. `img/svg/` is dropped before anything is committed there. |
 | Q4 | Who draws the shading: the agent or `compose`? | `compose`, from the height maps by fixed rules. It is the same on every run, and it cannot drift. |
 | Q5 | Are the height maps committed? They are measured from Square Enix collision, but they are our measurements, not their art. | Yes, as data, like the walkable shapes the SVG already ships. |
-| Q6 | Are the `drawcheck` tolerances (9.3) right? | First guesses. Step 5 tests them on 245 with a hand-made drawing, and the review of attempt 2 settles them. |
+| Q6 | Are the `drawcheck` tolerances (9.3) right? | First guesses, measured against the core and the reference outline. Build step 2 calibrates them on 245 with a scripted simplified drawing, and the review of attempt 2 settles them. |
 | Q7 | One-map zones: `map1/` or the zone root? The owner's example put `map.svg` at the zone root. | `map1/` always, so no tool branches. |
-| Q8 | No GPU or EGL on the build machine? | `texture` fails with a clear message. A software fallback (OSMesa) is added only if needed. |
-| Q9 | Stair false positives: striped paving or railings inside walkable floor. Is the agent's confirmation enough, or should the brief drop low-score regions? | The agent confirms each region; the brief lists all of them with scores. Revisit after attempt 2's stair review. |
+| Q8 | No GPU or EGL on the build machine? | `texture` fails with a clear message. EGL works on the current build machine; OSMesa is not installed, and is added only if needed. |
+| Q9 | Stair false positives: striped paving or railings inside walkable floor. Is the agent's confirmation enough, or should the brief drop low-score regions? | The agent confirms each region, and the brief lists all of them with scores and signal. Revisit after attempt 2's stair review. |
 | Q10 | Height tone across the zone or per map? | Per map, over its own walkable range, so each map uses the full scale. |
 | Q11 | May the agent run its own helper scripts? | Yes, inside `agent-in/scratch/` only, and it names them in its notes. |
 | Q12 | Does furniture (the title banner, the compass) come from the agent? | No. It comes from the ornament defaults or from people. PROMPT.md says so. |
+
+| Q13 | Where does the drop shadow apply? The owner asked for it on edges that are not clear-cut. | Steep falls with no drawn wall, and natural edges in fields. Built walls in towns get the tone step only; the token `shading.drop.built` turns shadows on for them. |
+| Q14 | Where do label names come from? | Text printed on the game map (the client map of 245 names its shops, squares and bridges), zone names, and names in the brief. The agent notes the source of each. A data source for names, such as NPC and shop names from the client's own files, is a later addition. Until then, people add what the game map does not name. |
+| Q15 | What happens to attempt 1's art-derived labels and findings? | The 10 `mapgen.agent` labels leave `metadata/ornaments/245.json` in build step 1; git history keeps them. The findings stay in `metadata/mapgen/245.json` for people and `check`, and never go into `agent-in`. |
 
 These v1 decisions stand:
 - Q3, Q4 and Q13 (build-time decoders and Recast);
@@ -502,4 +612,33 @@ Q1 changes (Q3 above). Q2 and Q9 fall away with the drawing path.
 
 ## Review responses
 
-None yet.
+Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.
+
+- **B1.** Applied. Coverage is measured on the core, and edge covered against the reference outline, which uses the same nook and post rules the agent is given. Edge covered is tightened to p95 ≤ 1.5 yalm. An over-detail warning is added, with its numbers taken from attempt 1 (265 vertices per 100 yalm).
+- **B2.** Applied. `agent-in` gets `exits.json` (exit rules only) instead of the ornament file. Attempt 1's agent labels are removed in build step 1. The brief never carries the findings. L11 adds the grep.
+- **M1.** Applied as `compose --preview`.
+- **M2.** Applied: `view.py` ships in `agent-in`, `drawcheck` writes crops at its error locations, and PROMPT.md works in 64-unit tiles.
+- **M3.** Applied: treads are stylised at 2 map units or more, the tread count compares against that, short town flights may be skipped, and L8 covers the stairwells.
+- **M4.** Applied: `texture` writes the visual mesh's depth and detection runs on colour or depth. The window is 4 yalm, and a 245 test covers a flight whose collision is smooth. This keeps the owner's rule: the depth comes from the texture render's own meshes, not from the collision or its height map.
+- **M5.** Applied: an area gate (98% of level-0 walkable pixels textured), a written fallback (render what decodes, R0 as the picture, `steps.py` kept), and sub-area meshes rendered.
+- **M6.** Applied, and listed as Q13.
+- **M7.** Applied: flat tone per region split by the agent's walls in towns, isobands only inside regions whose spread covers more than one band, and in fields.
+- **M8.** Applied. L9 is "lighter across bands, otherwise not darker", sampled clear of the shadow. L12 is now vertex density, short-segment share and axis share, computed by one piece of code for both attempts.
+- **M9.** Applied: `drawcheck` calibration and the MMB probe are build step 2.
+- **M10.** **Partly disagreed.** The review says the game map has no shop names. It has them: the client map of 245 (`ref/game.png`, the third panel of the attempt-1 side-by-side) prints Holy Owen's Square, the Chamber of Commerce and Industry, the Lower Auction House, Neptune's Spire Inn, Market Bridge and the shops. The owner lists the game map as an agent input, so its printed names are a legitimate source. The agent must cite the source of every label (9.2), and a data source for names is listed as Q14.
+- **Minors 1-15.** Applied:
+  1. The shadow test expects zero at 8 yalm.
+  2. The grid table covers scales 1-4, with 0.45 yalm per pixel at most.
+  3. Height min and max are per level, and the float rasters are used when present.
+  4. `imgio` writes RGBA gray, `exact`, `method=1`.
+  5. The format rule is scoped to `zones/`.
+  6. Tiles are read by window.
+  7. `agent-in` uses hardlinks.
+  8. The probe checks the vertex-colour scale.
+  9. Walls-on-the-edge covers `walls-hidden`, only kind `walkable` counts, and doors use the `door` stencil.
+  10. The committed files are listed, with deterministic writes.
+  11. Removals are ordered.
+  12. No files for levels without floor.
+  13. `shading.height.high` is about white.
+  14. `zones/README.md` is updated.
+  15. Rasterising for the addon is named as a later step.
