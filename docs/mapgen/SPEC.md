@@ -275,7 +275,7 @@ Risers are vertical, so they are invisible from straight above. Many treads shar
 
 ### 9.1 Inputs
 
-The agent works in a sandbox folder, `build/mapgen/<map>/agent-in/`. The `agent-in` stage fills it with exactly these files, so what the agent can see is defined by the folder, not by trust. Large files are hardlinked, not copied: there are up to about 400 MB of texture maps per map. Symlinks are not used, since they would point outside the sandbox. Every file `agent-in` places is made read-only, so a scratch script cannot change an original in `zones/` through a hardlink. Only `out/`, `scratch/`, `views/` and `preview/` are writable.
+The agent works in a sandbox folder, `build/mapgen/<map>/agent-in/`. The `agent-in` stage fills it with exactly these files, so what the agent can see is defined by the folder, not by trust. Large files are hardlinked, not copied: there are up to about 400 MB of texture maps per map. Symlinks are not used, since they would point outside the sandbox. Every file `agent-in` places is made read-only, so a scratch script cannot change an original in `zones/` through a hardlink. A hardlink shares the inode, so the original becomes read-only too. Every writer (`imgio` and the geojson and JSON writers) therefore writes a temporary file and renames it over the target, which works on a read-only file in a writable folder. Only `out/`, `scratch/`, `views/` and `preview/` are writable.
 
 | file | why |
 |---|---|
@@ -296,7 +296,7 @@ The agent works in a sandbox folder, `build/mapgen/<map>/agent-in/`. The `agent-
 - `drawcheck` output never mentions the art.
 - `agent-in/MANIFEST.txt` lists every file with its hash. Criterion L11 checks two things:
   - **Copied documents** (`PROMPT.md`, `view.py`, `style/`, `format.md`) are pinned by their git blob hash, and must match the committed versions. These sanctioned inputs talk about the art by design, so they are not grepped, but nothing map-specific can slip into them.
-  - **Files generated for the map** (`brief.md`, `exits.json`, `frame.json`, the geojsons, the sidecars, and `drawcheck.*` when present) are grepped for `mapgen.agent`, `img/maps`, `art.png`, `Spalose` and the word "art" (whole word, any case). Any hit fails.
+  - **Files generated for the map** (`brief.md`, `exits.json`, `frame.json` without its check settings, the geojsons, the sidecars, and `drawcheck.*` when present) are grepped for `mapgen.agent`, `img/maps`, `art.png`, `Spalose` and the word "art" (whole word, any case). Any hit fails. "Whole word" counts `_` as part of a word, so a key like `art_style` would not match; that is why `agent-in` drops `params.art_style` and the other check settings from its copy of `frame.json`.
 
 **Helper scripts.** The agent may write and run its own throwaway scripts inside `agent-in/scratch/`, for example to simplify a polygon from `walkable.geojson` with shapely. It writes nothing anywhere else except its outputs in `agent-in/out/`.
 
@@ -422,11 +422,11 @@ It stops after 3 rounds or when a round changes nothing.
 Each floor is tinted from dark to light as height rises, over the map's walkable height range: the 5th to 95th percentile, all levels together.
 
 - **Towns and dungeons.** Tone regions are built from the drawn floor, so levels joined by stairs do not merge into one region:
-  1. Close gaps narrower than 2 yalm between the agent's walls.
-  2. Subtract the walls, buffered by 0.25 yalm, and the stair polygons.
+  1. Close gaps narrower than 2 yalm between the agent's walls. This may also close a door or exit gap, which only affects tone. The closing works on a copy: it never writes back into the walls or doors.
+  2. Subtract the walls, buffered by 0.25 yalm, and the stair polygons, each clipped to the drawn floor first.
   3. The connected parts that are left are the regions.
 
-  Each region gets one flat tone, from its median height, quantised to 5 bands. The tone edges are then the agent's ruled walls, not the raw collision. Each stair polygon gets a linear tone ramp along `up`, between the tones of the regions on either side. A region whose height spread still covers more than one band (a long ramp, a sloping square) uses isobands inside it.
+  Each region gets one flat tone, from its median height, quantised to 5 bands. The tone edges are then the agent's ruled walls, not the raw collision. Each stair polygon gets a linear tone ramp along `up`, between the tones of the regions on either side. When a stair touches one region or more than two, or has an empty `up`, the ramp's end tones come from the height raster at the stair's two ends instead. A region whose height spread still covers more than one band (a long ramp, a sloping square) uses isobands inside it.
 - **Fields.** Isobands with 12 bands, simplified to 0.5 yalm, read as a smooth gradient.
 - **Colours.**
   - `shading.height.high` is about white, so under multiply the highest floor is left untinted.
@@ -551,7 +551,7 @@ The attempt-1 agent's 10 `mapgen.agent` labels are removed from `metadata/orname
 | L5 | no roofs | no spill piece over 4 yalm²; the reviewer finds no roof |
 | L6 | interiors | 13 sub-area bakes reach floor; interiors drawn faint, not as street |
 | L7 | crossings read as crossings | each level-1 crossbar drawn in `floor-L1` with the street edge under it in `walls-hidden`; the reviewer agrees they read as bands across the street |
-| L8 | stairs | treads only on stair regions (drawcheck); the stairwells (the Upper Jeuno exit and the flights down to the sunken middle) are drawn as stairs; the reviewer finds no stairwell missed or invented |
+| L8 | stairs | treads inside stair regions, or outside with a note that the reviewer accepts (drawcheck); the stairwells (the Upper Jeuno exit and the flights down to the sunken middle) are drawn as stairs; the reviewer finds no stairwell missed or invented |
 | L9 | height reads | for each pair: lighter when the two are in different bands, otherwise not darker; the reviewer sees the walkway and crossbars lighter than the sunken middle |
 | L10 | hand work survives | the G10 unit test, and a run on 245 with a test path in `buildings.art` |
 | L11 | the agent never saw the art | `agent-in/MANIFEST.txt` has no art file, the copied documents match their pinned hashes, and the grep of the generated files (9.1) finds nothing |
@@ -661,3 +661,10 @@ Round 2 (`v2-round-2.md`, verdict revise). Every finding was applied as suggeste
 - **N7.** Files placed in `agent-in` are read-only.
 - **N8.** Q2's sizes are corrected.
 - **N9.** The Q table is joined.
+
+Round 3 (`v2-round-3.md`, verdict approve). The five minors were folded in during build step 1:
+- **m1.** L8 allows treads outside a stair region with a note the reviewer accepts.
+- **m2.** All writers write a temporary file and rename it, so a read-only hardlinked original can still be replaced. `imgio` does this from step 1.
+- **m3.** Stair polygons are clipped to the drawn floor. A stair that does not sit between exactly two regions, or has no `up`, takes its end tones from the height raster.
+- **m4.** `agent-in` copies `frame.json` without its check settings, and the grep's whole-word rule is written down.
+- **m5.** Wall-gap closing works on a copy and never changes the walls or doors.
