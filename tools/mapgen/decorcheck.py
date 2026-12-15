@@ -265,10 +265,12 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
 
 
 def _ids(path):
+    """The ids of the drawing's elements, not its top-level groups (both files have a `decorations` group)."""
     if not os.path.exists(path):
         return []
     root = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
-    return [el.get('id') for el in root.iter() if isinstance(el.tag, str) and el.get('id')]
+    groups = {g.get('id') for g in root if isinstance(g.tag, str)}
+    return [el.get('id') for el in root.iter() if isinstance(el.tag, str) and el.get('id') not in groups | {None}]
 
 
 def report_md(res):

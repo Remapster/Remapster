@@ -16,7 +16,7 @@ from tools.mapgen.tests import test_sandbox as TS
 HAVE_RSVG = shutil.which('rsvg-convert') is not None
 ROOM = 'M150,40 L200,40 L200,100 L150,100 Z'
 DRAWING = TS.DRAWING.replace('<g id="walls">', f'<g id="interiors"><path id="room.5" class="rm-m-detail" d="{ROOM}"/>'
-                             '</g>\n<g id="walls">')
+                             '</g>\n<g id="walls">').replace('</svg>', '<g id="decorations"/>\n</svg>')
 DECOR = TC.HEAD + '''
 <g id="landmarks"><rect id="fountain" class="rm-f-water_city rm-m-water_edge" x="90" y="60" width="10" height="10"/></g>
 <g id="decorations">

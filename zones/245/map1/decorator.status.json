@@ -1,9 +1,49 @@
 {
  "format": "remapster-status/1",
  "role": "decorator",
- "state": "not started",
+ "state": "pass 1 drawn, awaiting the owner's eye check",
  "approvals": [],
  "decisions": [],
- "findings": [],
- "history": []
+ "findings": [
+  {
+   "id": "othon-waag-deeg",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "applies_to": {
+    "sub_area": [
+     458,
+     461
+    ]
+   },
+   "text": "The game map joins Othon's Garments and Waag-Deeg's Magic Shop with one bracketed leader; Othon's is put on 458 (upper) and Waag-Deeg's on 461 (lower), a guess."
+  },
+  {
+   "id": "auction-vs-chamber",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "applies_to": {
+    "sub_area": 464
+   },
+   "text": "Room 464 is taken as the Lower Auction House (two booths; the game map's leader ends at its door); the rest of the gold block is the Chamber of Commerce and Industry, whose leader ends on the square at the block's corner."
+  },
+  {
+   "id": "raised-pieces",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "What floor.0.89733def and floor.0.b0ceb4d7 (under walkway P9) and the curved pieces in rooms 460 and 463 are is unclear; drawn as a hatched slope and half-round counters."
+  },
+  {
+   "id": "place-labels",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "Holy Owen's Square has a leader (the square is too small for its name) and Market Bridge sits beside the street, as the game map prints them."
+  }
+ ],
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-15",
+   "what": "pass 1: 3 decorcheck rounds (rounds 1 and 2 failed only on a decorcheck bug, the drawing's empty decorations group counted as a reused id; fixed, round 3 passed with the files unchanged), 5 previews; 39 decor elements, 10 labels; taken out with agent-out; report docs/mapgen/reports/245-decor-1.md"
+  }
+ ]
 }
