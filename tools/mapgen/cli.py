@@ -6,7 +6,8 @@ numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and sk
 `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `texprobe <map>` runs the texture
 map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's drawing (SPEC 9.3). `agent-in <map>` fills
 the agent's sandbox build/mapgen/<map>/agent-in/ (SPEC 9.1) and `agent-out <map>` copies its drawing to zones/
-once drawcheck passes. Writes under build/mapgen/ and zones/, plus the generated section of
+once drawcheck passes. `drawsheet <map> <name> [--against map.png ...]` writes the owner's review sheet for the
+composed map into build/mapgen/<map>/<name>/. Writes under build/mapgen/ and zones/, plus the generated section of
 metadata/ornaments/<map>.json for maps with a settings file.
 """
 import argparse
@@ -132,7 +133,7 @@ def main(argv=None):
         return extract.main(argv[1:])
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'agent-in', 'agent-out',
-                                                'gallery', 'extract'], help='extract: see `extract -h` (SPEC 16)')
+                                                'gallery', 'extract', 'drawsheet'], help='extract: see `extract -h` (SPEC 16)')
     p.add_argument('maps', nargs='*', help='map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FFXI install folder (read-only)')
@@ -140,6 +141,7 @@ def main(argv=None):
     p.add_argument('--preview', action='store_true', help='compose: write only the agent preview, agent-in/preview/map.png')
     p.add_argument('--no-labels', action='store_true', help='compose: draw no labels, exits included, and leave the '
                    'ornament file alone (the walkable drawing step)')
+    p.add_argument('--against', nargs='*', default=[], help='drawsheet: earlier map.png files to set beside it')
     p.add_argument('--force', action='store_true', help='agent-in: discard work in agent-in/out')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
@@ -161,6 +163,13 @@ def main(argv=None):
             print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "drawcheck.md")}')
             ok &= r['passed']
         return 0 if ok else 1
+    if a.stage == 'drawsheet':
+        from . import drawsheet
+        if len(a.maps) != 2:
+            p.error('drawsheet <map> <name>')
+        for path in drawsheet.build(Bundle(a.maps[0]), a.maps[1], a.against):
+            print(path)
+        return 0
     if a.stage in ('agent-in', 'agent-out'):
         from . import sandbox
         for m in a.maps:
