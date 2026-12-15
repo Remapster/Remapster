@@ -18,7 +18,19 @@ DEFAULTS = {
     'frame_margin': 0.0,   # floor whose projected centroid is off the 512 frame by more than this is dropped
     'bounds_margin_yalm': 16.0,
     'grid': 2048,
-    'reach': 'off',        # step 1 has no bake; 'on' arrives with the Recast step
+    'reach': None,         # on | off; None = off for zones with three or more map records (Q10), else on
+    # Recast bake (SPEC 6.3), in yalms
+    'cell_size': 0.25,
+    'cell_height': 0.1,
+    'agent_height': 2.0,
+    'climb': 1.0,
+    'wade': None,          # water spans passable; None = on in fields, off in towns and dungeons
+    'max_drop': 0.0,       # one-way drops up to this height; 0 = off
+    'min_piece': 4.0,      # m.u.^2: smaller level regions take their neighbour's level
+    'min_unreached': 25.0,  # m.u.^2: smallest unreached floor component listed
+    'min_wall': 0.5,       # m.u.^2: smallest wall-between-floors component cut from the fill
+    'min_inner_edge': 1.0,  # map units: shorter inner-edge lines are dropped
+    'cut_above': 3.0,      # yalms above the cut surface that the level renders keep
     'theme_kind': None,    # town | field | dungeon; None = from ZONE_KIND
     'art_style': None,     # line | field | dark; None = from ART_STYLE
     'client_style': 'auto',  # mask style for the client map; auto = dark if the map's border is dark, else line
@@ -57,4 +69,13 @@ def effective(map_key, zone, n_records, repo='.'):
     params['theme_kind'] = 'town' if zone in TOWNS else ('dungeon' if n_records >= 3 else 'field')
     params['art_style'] = ART_STYLE.get(zone, 'line')
     params.update(load_settings(map_key, repo).get('params', {}))
+    if params['reach'] is None:
+        params['reach'] = 'off' if n_records >= 3 else 'on'
+    if params['wade'] is None:
+        params['wade'] = params['theme_kind'] == 'field'
     return params
+
+
+def cell_u2(params, s):
+    """Area of one bake cell in m.u.^2 at map scale s (map units per yalm)."""
+    return (params['cell_size'] * s) ** 2

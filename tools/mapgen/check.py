@@ -5,7 +5,6 @@ constants. Added: interiors and water left out of the main metric, a POC-compara
 client map as a second reference, containment of zone lines and hand-placed markers, the SVG layer check, and
 report.md. Needs rsvg-convert on PATH.
 """
-import json
 import math
 import os
 import subprocess
@@ -25,6 +24,8 @@ from . import collision
 from .assemble import GEN_GROUPS, layer_ids
 from .bundle import polygons, union
 from .frame import project
+from . import structure as ST
+from .params import load_settings
 from .walkable import floor_mask, poc_polygon
 
 WALL_LUM = 90         # wall strokes are about (67, 34, 5); parchment, grid and lettering are lighter
@@ -223,9 +224,10 @@ def compare(geo, image, style):
 # ---- containment -------------------------------------------------------------------------------------------------
 
 def box_polygon(frame, box):
-    """A RID box's footprint in map units: size[0] along x, size[2] along north, rotated by rot_y about the centre."""
+    """A RID box's footprint in map units: size[0] along x, size[2] along north, rotated about the centre. rot_y
+    turns about the client's down axis, so about up the angle is -rot_y (as reach.Box)."""
     hw, hd = box.size[0] / 2, box.size[2] / 2
-    c, s = math.cos(box.rot_y), math.sin(box.rot_y)
+    c, s = math.cos(-box.rot_y), math.sin(-box.rot_y)
     pts = []
     for dx, dn in ((-hw, -hd), (hw, -hd), (hw, hd), (-hw, hd)):
         x, n = box.x + dx * c - dn * s, box.north + dx * s + dn * c
@@ -309,27 +311,45 @@ def build(bundle, client, repo='.', baselines=None):
     frame = bundle.frame()
     params = frame['params']
     feats = bundle.read_features('geometry', 'walkable.geojson')
+    edges = bundle.read_features('geometry', 'edges.geojson')
+    summary = bundle.read_json('geometry', 'summary.json')
     walk = union(feats, {'walkable'})
     interiors = union(feats, {'interior'})
     allfloor = union(feats, {'walkable', 'interior', 'water'})
     tris = collision.load(bundle.path('collision.npz'))
     size = frame['grid']
-    result = {'map': bundle.map, 'zone': frame['zone'], 'map_id': frame['map_id'], 'record': frame['record']}
+    result = {'map': bundle.map, 'zone': frame['zone'], 'map_id': frame['map_id'], 'record': frame['record'],
+              'reach': params['reach'], 'wade': params['wade']}
 
     geo = fill_mask(walk, size)
-    art = None
+    art = walls = None
     if bundle.exists('ref', 'art.png'):
         art = np.asarray(Image.open(bundle.path('ref', 'art.png')).convert('RGBA'))
         result['art'], art_floor, walls = compare(geo, art, params['art_style'])
         result['art_all_floor'], _, _ = compare(fill_mask(poc_polygon(tris, frame), size), art, params['art_style'])
+        result['art_edges'] = ST.edge_metrics(edges, walls, render_svg, size, EDGE_CAP,
+                                              result['art']['best_edge_shift'])
+        result['g5_outside_u2'] = ST.enclosed_outside(geo, walls, size)
     game = np.asarray(Image.open(bundle.path('ref', 'game.png')).convert('RGBA'))
     result['client'], _, _ = compare(geo, game, client_style(game, params['client_style']))
 
     zl, mk = containment(frame, client, shapely.union_all([walk, interiors]), tris, floor_mask(tris, params), repo)
     result['zone_lines'], result['markers'] = zl, mk
-    result['interiors'] = sorted({f['properties']['sub_area'] for f in feats if f['properties']['kind'] == 'interior'})
-    result['pieces'] = sum(f['properties']['kind'] == 'walkable' for f in feats)
-    result['water_u2'] = round(sum(f['geometry'].area for f in feats if f['properties']['kind'] == 'water'), 1)
+    result['levels'] = summary['levels']
+    result['pieces'] = summary['pieces']
+    result['interiors'] = ST.interiors_check(summary, feats)
+    result['unreached'] = summary['unreached']
+    result['water'] = ST.water_rows(summary, feats)
+    result['overlaps'] = ST.overlaps(feats, edges)
+    result['triangles'] = summary['triangles']
+    result['edge_lengths'] = ST.edge_lengths(edges)
+    result['inner_edges_u'] = summary['inner_edges_u']
+    if bundle.exists('nav', 'reach.json'):
+        seeds = bundle.read_json('nav', 'reach.json')['main']['seeds']
+        result['seeds'] = seeds
+        result['seed_fallback'] = bundle.read_json('nav', 'reach.json')['main'].get('fallback')
+        result['unseeded'] = [sd['id'] for sd in seeds if not sd['spans']]
+    result['findings'] = load_settings(bundle.map, repo).get('findings', {})
     levels = sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'}) or [0]
     svg_path = bundle.path('out', f'{bundle.map}.svg')
     result['svg_missing_ids'] = svg_layers_ok(svg_path, levels, repo) if os.path.exists(svg_path) else ['<no svg>']
@@ -341,7 +361,7 @@ def build(bundle, client, repo='.', baselines=None):
         'markers': all(m['ok'] for m in mk),
         'svg': not result['svg_missing_ids'],
     }
-    # The client-map shift gate is off until build step 1 shows it is stable (SPEC 10.2); it is reported only.
+    # The client-map shift gate is off (SPEC 10, metric 2: noisy on cities); it is reported only.
     result['gate'] = gate
     result['gate_enforced'] = ['zone_lines', 'markers', 'svg']
     result['passed'] = all(gate[k] for k in result['gate_enforced'])
@@ -349,7 +369,8 @@ def build(bundle, client, repo='.', baselines=None):
         result['baseline'] = baselines[bundle.map]
     bundle.write_json(result, 'check', 'check.json')
 
-    # Images: overlay (walkable red, interiors blue, water green over the art) and diff, cropped to the content.
+    # Images: overlay (walkable red, interiors blue, water green over the art), diff, and the structure images
+    # (levels, unreached, water, inner edges, RID boxes) over the art and over the R0 render.
     base = art if art is not None else game
     over = Image.fromarray(base)
     for geom, colour in ((walk, '#e0102a'), (interiors, '#1060f0'), (union(feats, {'water'}), '#10a040')):
@@ -363,41 +384,117 @@ def build(bundle, client, repo='.', baselines=None):
         diff[art_floor & ~geo] = (30, 90, 220)
         diff[walls & ~geo] = (20, 20, 20)
         save_cropped(Image.fromarray(diff), bundle.path('check', 'diff.png'), box)
+    boxes = client.rid_boxes(frame['zone'])
+    sbox = crop_box(geo | fill_mask(union(feats, {'walkable', 'interior', 'water', 'unreached'}), size))
+    for name, under in (('structure.png', base), ('structure_r0.png', bundle.path('render', 'R0_full.png'))):
+        if isinstance(under, str):
+            if not os.path.exists(under):
+                continue
+            under = np.asarray(Image.open(under).convert('RGBA'))
+        img = render_svg(ST.structure_svg(feats, edges, boxes, frame, summary, under[::4, ::4]), size)
+        white = Image.new('RGBA', (size, size), (255, 255, 255, 255))
+        save_cropped(Image.alpha_composite(white, Image.fromarray(img)), bundle.path('check', name), sbox, 1600)
     with open(bundle.path('check', 'report.md'), 'w') as fh:
         fh.write(report(bundle, frame, result))
-    bundle.log('check', t0, passed=result['passed'],
-               within4=result.get('art', {}).get('share_within_4px'), client_shift=shift)
+    bundle.log('check', t0, passed=result['passed'], within4=result.get('art', {}).get('share_within_4px'),
+               edges_within4=(result.get('art_edges', {}).get('all') or {}).get('share_within_4px'),
+               client_shift=shift)
     return result
 
 
 def _fmt(m, keys=('share_within_4px', 'edge_p90', 'share_beyond_24px', 'iou', 'best_edge_shift')):
-    return ' | '.join(str(m.get(k, '')) for k in keys)
+    return ' | '.join(str(m.get(k, '')) for k in keys) if m else ' | ' * (len(keys) - 1)
+
+
+def _g(name, value, target, ok):
+    return f'| {name} | {value} | {target} | {ok} |'
 
 
 def report(bundle, frame, r):
-    lines = [f'# {bundle.map} (zone {frame["zone"]}, map_id {frame["map_id"]}), build step 1, '
+    p = frame['params']
+    lines = [f'# {bundle.map} (zone {frame["zone"]}, map_id {frame["map_id"]}), build step 2, '
              f'{time.strftime("%Y-%m-%d")}', '',
              f'Record: scale {frame["record"]["scale"]}, off {frame["record"]["off_x"]}/{frame["record"]["off_y"]}. '
-             f'Theme kind: {frame["params"]["theme_kind"]}. Reach: {frame["params"]["reach"]}. '
-             f'Check passed: **{r["passed"]}**.', '',
-             '| geometry vs | within 4 px | p90 px | beyond 24 px | IoU | best edge shift |', '|---|---|---|---|---|---|']
+             f'Theme kind: {p["theme_kind"]}. Reach: {p["reach"]}. Wade: {p["wade"]}. '
+             f'Check passed: **{r["passed"]}**.', '']
+    e = r.get('art_edges', {})
+    ea, eb = e.get('all') or {}, e.get('all at best shift') or {}
+    crossings = [o for o in r['overlaps'] if o['kind'] == 'crossing']
+    lines += ['## Results', '', '| # | value | target | pass |', '|---|---|---|---|',
+              _g('G1 edges on the art walls', f'within 4 px {ea.get("share_within_4px")}, p90 {ea.get("edge_p90")}, '
+                 f'beyond 24 px {ea.get("share_beyond_24px")} (at the art\'s best shift {r.get("art", {}).get("best_edge_shift")}: '
+                 f'{eb.get("share_within_4px")})', '≥ 0.60, ≤ 8, ≤ 0.05',
+                 'pass' if ea and ea['share_within_4px'] >= 0.6 and (ea['edge_p90'] or 99) <= 8
+                 and ea['share_beyond_24px'] <= 0.05 else 'miss'),
+              _g('G2 client-map shift (reported)', r['client']['best_edge_shift'], '±4 px', 'not gated'),
+              _g('G3 zone lines touch walkable', ', '.join(f'{z["id"]} {z["distance"]}' for z in r['zone_lines']
+                                                          if z['tested']), f'≤ {ZONE_SLACK}',
+                 'pass' if r['gate']['zone_lines'] else 'FAIL'),
+              _g('G4 markers inside', ', '.join(f'{m["marker"]} {m["distance"]}' for m in r['markers']) or 'none',
+                 f'≤ {MARKER_SLACK}', 'pass' if r['gate']['markers'] else 'FAIL'),
+              _g('G5 walkable outside the art\'s walls', f'{r.get("g5_outside_u2")} m.u.²', 'reviewer', 'review'),
+              _g('G6 interiors separate', f'{sum(i["ok"] for i in r["interiors"])}/{len(r["interiors"])} ok',
+                 'all', 'pass' if all(i['ok'] for i in r['interiors']) else 'miss'),
+              _g('G7 crossings', f'{len(crossings)}: ' + ', '.join(f'{o["cover"]} {o["id"]}' for o in crossings),
+                 'each a level piece or a bridge candidate', 'step 4 (agent)'),
+              _g('G8 R0 render', 'render/R0_L0.png', 'street visible under crossbars', 'review'),
+              _g('G11 findings', f'{len(r["findings"])} answered', '5 items', 'see Findings'), '']
+    lines += ['| geometry vs | within 4 px | p90 px | beyond 24 px | IoU | best edge shift |',
+              '|---|---|---|---|---|---|']
     if 'art' in r:
-        lines.append(f'| art, walkable only ({r["art"]["style"]}) | {_fmt(r["art"])} |')
+        lines.append(f'| art, walkable fill edge ({r["art"]["style"]}) | {_fmt(r["art"])} |')
         lines.append(f'| art, all floor in one union (POC-comparable) | {_fmt(r["art_all_floor"])} |')
+        for k, v in e.items():
+            if v:
+                lines.append(f'| art, edge lines: {k} ({v["px"]} px) | {_fmt(v)} |')
     lines.append(f'| client map, walkable ({r["client"]["style"]}) | {_fmt(r["client"])} |')
     b = r.get('baseline')
     if b:
         lines.append(f'| baseline: {b["source"]} | {_fmt(b)} |')
-    lines += ['', f'Pieces: {r["pieces"]}. Interiors: {len(r["interiors"])} {r["interiors"]}. '
-                  f'Water: {r["water_u2"]} m.u.².', '',
-              '## Containment', '', '| what | at (map units) | distance | ok |', '|---|---|---|---|']
+    t = r['triangles']
+    lines += ['', f'Floor triangles in the frame: {t["floor"]}, kept {t["kept"]}, dropped {t["dropped"]} '
+                  f'(unreached or under half their samples on reached floor), off frame {t["off_frame"]}.', '',
+              '## Levels and pieces', '', '| level | h | area m.u.² | pieces |', '|---|---|---|---|']
+    lines += [f'| {lv["level"]} | {lv["h"]} | {lv["area_u2"]} | {lv["pieces"]} |' for lv in r['levels']]
+    lines += ['', 'Pieces over 2 m.u.²:', '', '| piece | level | area m.u.² | h | bbox (map units) |',
+              '|---|---|---|---|---|']
+    lines += [f'| P{pc["piece"]} | {pc["level"]} | {pc["area_u2"]} | {pc["h"]} | {pc["bbox"]} |'
+              for pc in r['pieces'] if pc['area_u2'] >= 2]
+    lines += ['', '## Overlaps over level 0', '', '| cover | kind | overlap m.u.² | cover m.u.² | h | at |',
+              '|---|---|---|---|---|---|']
+    lines += [f'| {"P" + str(o["piece"]) if o["cover"] == "piece" else "U" + str(o["component"])} ({o["id"]}) | '
+              f'{o["kind"]} | {o["overlap_u2"]} | {o["cover_u2"]} | {o["h"]} | {o["at"]} |' for o in r['overlaps']]
+    lines += ['', '## Unreached components', '', '| component | area m.u.² | h | bbox |', '|---|---|---|---|']
+    lines += [f'| U{u["component"]} | {u["area_u2"]} | {u["h"]} | {u["bbox"]} |' for u in r['unreached']]
+    lines += ['', '## Water', '', '| component | area m.u.² | h | touches in 3D | drawn | guard |',
+              '|---|---|---|---|---|---|']
+    lines += [f'| W{w["component"]} | {w["area_u2"]} | {w["h"]} | {w["touches"]} | {w["drawn"]} | '
+              f'{"WARN" if w["guard"] else ""} |' for w in r['water']]
+    lines += ['', '## Interiors (G6)', '', '| sub-area | reached spans | triangles kept | area m.u.² | h | '
+                                            '2D overlap with street m.u.² | same floor as street m.u.² | ok |',
+                                            '|---|---|---|---|---|---|---|---|']
+    lines += [f'| {i["sub_area"]} | {i["reached_spans"]} | {i["kept"]}/{i["triangles"]} | {i["area_u2"]} | {i["h"]} | '
+              f'{i["overlap_2d_u2"]} | {i["same_floor_u2"]} | {i["ok"]} |' for i in r['interiors']]
+    if r.get('seeds'):
+        lines += ['', '## Seeds', '', 'RID boxes that seed the main bake, with the floor they seed (box centre h in '
+                  'brackets). Unseeded: ' + (', '.join(r['unseeded']) or 'none') + '.'
+                  + (f' Fallback: {r["seed_fallback"]}.' if r.get('seed_fallback') else ''), '',
+                  ', '.join(f'{sd["id"]} {sd["h"]} ({sd["box_h"]})' for sd in r['seeds'])]
+    lines += ['', '## Containment', '', '| what | at (map units) | distance | ok |', '|---|---|---|---|']
     lines += [f'| zone line {z["id"]} → {z["link"] or "-"} (floor map_id {z["floor_map_id"]}) | {z["at"]} | '
               f'{z["distance"]} | {z["ok"] if z["tested"] else "other floor"} |' for z in r['zone_lines']]
     lines += [f'| marker {m["marker"]} | {m["at"]} | {m["distance"]} | {m["ok"]} |' for m in r['markers']]
+    lines += ['', '## Edges', '', f'Inner edge length (map units): {r["inner_edges_u"]}.', '',
+              '| kind/side/class | length (map units) |', '|---|---|']
+    lines += [f'| {k} | {v} |' for k, v in r['edge_lengths'].items()]
+    lines += ['', '## Findings', '']
+    lines += [f'- **{k}**: {v}' for k, v in r['findings'].items()] or ['None recorded in metadata/mapgen.']
     lines += ['', '## Gate', '', '| check | result | enforced |', '|---|---|---|']
     lines += [f'| {k} | {v} | {k in r["gate_enforced"]} |' for k, v in r['gate'].items()]
     if r['svg_missing_ids']:
         lines += ['', f'Missing SVG ids: {", ".join(r["svg_missing_ids"])}']
     lines += ['', 'Images: `overlay.png` (walkable red, interiors blue, water green), `diff.png` (grey both, red '
-                  'geometry only, blue art only, black art walls), `../out/' + bundle.map + '.png`.', '']
+                  'geometry only, blue art only, black art walls), `structure.png` and `structure_r0.png` (levels '
+                  'red/blue/purple, unreached grey, water cyan, inner edges green, hidden edges orange dashed, RID '
+                  'boxes: z orange, doors black, m green), `../render/R0_*.png`, `../out/' + bundle.map + '.png`.', '']
     return '\n'.join(lines)

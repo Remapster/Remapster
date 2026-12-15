@@ -1,0 +1,303 @@
+"""Synthetic tests for the bake, flood, walkable edges, heights and the R0 render (SPEC.md 6.3-6.5, 6.9)."""
+import tempfile
+import unittest
+
+import numpy as np
+import shapely
+from shapely.geometry import LineString, Point
+
+from tools.mapgen import heights, raster, reach, render, walkable
+from tools.mapgen.reach import Box
+from tools.mapgen.tests.soup import HAVE_RECAST, Soup, box, frame, run, spans_at
+
+
+def door(x, n, h, rot=0.0, bid='_0'):
+    """A door box 2.4 wide, 3.1 tall, 0.2 deep, centred 1.55 above its floor."""
+    return box('_', x, n, h + 1.55, 2.4, 3.1, 0.2, rot, bid=bid)
+
+
+def kinds(b, kind):
+    return [f for f in b.read_features('geometry', 'walkable.geojson') if f['properties']['kind'] == kind]
+
+
+def edges(b, kind=None):
+    return [e for e in b.read_features('geometry', 'edges.geojson') if kind is None or e['properties']['kind'] == kind]
+
+
+@unittest.skipUnless(HAVE_RECAST, 'Recast not fetched (python -m tools.mapgen build-recast)')
+class FloodTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = self.tmp.name
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_bridge_over_street(self):
+        # street along n at h 0; a bridge across it along x at h 6 with ramps down at both ends, on posts
+        s = Soup().floor(10, 0, 20, 40, 0)
+        s.floor(0, 18, 10, 22, 0, h1=6).floor(10, 18, 20, 22, 6).floor(20, 18, 30, 22, 6, h1=0)
+        s.floor(-2, 16, 0, 24, 0).floor(30, 16, 32, 24, 0)
+        b = run(self.root, s, [box('e', 15, 5, 1), box('e', 1, 20, 1, bid='e1')])
+        fh, reached, level, _ = spans_at(b, 15, 20)
+        np.testing.assert_allclose(fh, [0.0, 6.0], atol=0.06)
+        self.assertEqual(reached, [True, True])
+        self.assertEqual(level, [0, 1])
+        _, _, ramp_level, _ = spans_at(b, 5, 20)          # the ramp lies over nothing: level 0
+        self.assertEqual(ramp_level, [0])
+
+    def test_roof_with_no_access_is_unreached(self):
+        s = Soup().floor(0, 0, 30, 30, 0).block(10, 10, 20, 20, 0, 4)
+        b = run(self.root, s, [box('e', 3, 3, 1)])
+        fh, reached, _, _ = spans_at(b, 15, 15)
+        np.testing.assert_allclose(fh, [0.0, 4.0], atol=0.06)   # the floor inside the box and its top
+        self.assertEqual(reached, [False, False])
+        tops = sorted(f['properties']['h'][1] for f in kinds(b, 'unreached'))
+        self.assertAlmostEqual(tops[-1], 4.0, delta=0.06)        # the roof (the boxed-in floor is the other)
+        self.assertEqual(spans_at(b, 5, 5)[1], [True])
+
+    def test_door_gap_reached_only_through_the_door(self):
+        # two rooms split by a wall at x = 15 with a closed door; the door box joins them
+        s = Soup().floor(0, 0, 30, 20, 0).wall(15, 0, 15, 20, 0, 4)
+        seed = box('e', 5, 10, 1)
+        b = run(self.root, s, [seed])
+        self.assertEqual(spans_at(b, 25, 10)[1], [False])
+        b = run(self.root, s, [seed, door(15, 10, 0, rot=np.pi / 2)])
+        self.assertEqual(spans_at(b, 25, 10)[1], [True])
+
+    def test_thin_door_box_seeds_a_span(self):
+        s = Soup().floor(0, 0, 20, 20, 0)
+        b = run(self.root, s, [door(10, 10, 0)], stages=('bake', 'reach'))
+        seeds = b.read_json('nav', 'reach.json')['main']['seeds']
+        self.assertGreater(seeds[0]['spans'], 0)
+        self.assertAlmostEqual(seeds[0]['h'], 0.0, delta=0.06)
+
+    def test_zone_line_reached_not_crossed(self):
+        # a corridor with a zone line across it at x = 20 to 22: the box is reached, the far side is not
+        s = Soup().floor(0, 0, 40, 6, 0)
+        b = run(self.root, s, [box('e', 3, 3, 1), box('z', 21, 3, 1, 2, 4, 8, bid='z0')])
+        self.assertEqual(spans_at(b, 21, 3)[1], [True])
+        self.assertEqual(spans_at(b, 35, 3)[1], [False])
+
+    def test_zone_lines_seed_when_nothing_else_does(self):
+        s = Soup().floor(0, 0, 40, 6, 0)
+        b = run(self.root, s, [box('z', 21, 3, 1, 2, 4, 8, bid='z0')], stages=('bake', 'reach'))
+        self.assertEqual(spans_at(b, 35, 3)[1], [True])
+        self.assertEqual(b.read_json('nav', 'reach.json')['main']['fallback'], 'zone lines seed')
+
+    def test_water_beside_street_not_reached_or_crossed(self):
+        s = Soup().floor(0, 0, 10, 30, 0).floor(10, 0, 20, 30, 0, terrain=9).floor(20, 0, 30, 30, 0)
+        b = run(self.root, s, [box('e', 5, 5, 1)])
+        self.assertEqual(spans_at(b, 15, 15)[1], [False])
+        self.assertEqual(spans_at(b, 25, 15)[1], [False])
+        b = run(self.root, s, [box('e', 5, 5, 1)], wade=True)
+        self.assertEqual(spans_at(b, 25, 15)[1], [True])
+
+    def test_drop_needs_max_drop(self):
+        s = Soup().floor(0, 0, 10, 10, 2).floor(10, 0, 20, 10, 0)
+        seed = [box('e', 5, 5, 3)]
+        self.assertEqual(spans_at(run(self.root, s, seed), 15, 5)[1], [False])
+        self.assertEqual(spans_at(run(self.root, s, seed, max_drop=3.0), 15, 5)[1], [True])
+        b = run(self.root, s, [box('e', 15, 5, 1)], max_drop=3.0)   # one-way: the top is not reached from below
+        self.assertEqual(spans_at(b, 5, 5)[1], [False])
+
+    def test_one_cell_overhang_relabelled(self):
+        # a walkway at h 4 beside a street at 0, overhanging it by a quarter yalm (one cell), reached by a ramp
+        s = Soup().floor(0, 0, 10, 30, 0).floor(9.75, 0, 20, 30, 4).floor(20, 0, 30, 30, 4, h1=0)
+        s.floor(30, 0, 34, 30, 0)
+        b = run(self.root, s, [box('e', 5, 5, 1), box('e', 15, 5, 5, bid='e1')])
+        fh, reached, level, _ = spans_at(b, 9.85, 15)
+        self.assertEqual(reached, [True, True])
+        self.assertEqual(level, [0, 0])                  # the one-cell sliver takes its neighbours' level
+        self.assertEqual({f['properties']['level'] for f in kinds(b, 'walkable')}, {0})
+        self.assertGreater(b.read_json('nav', 'reach.json')['main']['relabelled'], 0)
+
+    def test_shell_floor_goes_street_stays(self):
+        # a shop shell floor at h 0 (zone DAT), the interior's own floor on the same footprint (sub-area 7),
+        # and a street in front of it
+        s = Soup().floor(0, 0, 30, 10, 0).floor(5, 10, 25, 25, 0)
+        s.floor(5, 10, 25, 25, 0, source=7).wall(5, 10, 5, 25, 0, 4, source=7).wall(25, 10, 25, 25, 0, 4, source=7)
+        m = box('m', 15, 10, 1.5, 6, 3, 4, param=7, bid='m0')
+        b = run(self.root, s, [box('e', 5, 5, 1), m])
+        self.assertEqual(spans_at(b, 15, 18)[0], [])     # the shell floor is gone from the main bake
+        walk = shapely.union_all([f['geometry'] for f in kinds(b, 'walkable')])
+        self.assertAlmostEqual(walk.area, 300, delta=6)   # the street stays whole
+        inter = kinds(b, 'interior')
+        self.assertEqual({f['properties']['sub_area'] for f in inter}, {7})
+        self.assertAlmostEqual(sum(f['geometry'].area for f in inter), 300, delta=10)
+
+
+@unittest.skipUnless(HAVE_RECAST, 'Recast not fetched (python -m tools.mapgen build-recast)')
+class EdgeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = self.tmp.name
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def inner(self, b):
+        return [e['geometry'] for e in edges(b, 'inner')]
+
+    def test_two_floors_apart_give_an_inner_edge(self):
+        s = Soup().floor(0, 0, 10, 30, 0).floor(10, 0, 20, 30, 6)
+        b = run(self.root, s, [box('e', 5, 5, 1), box('e', 15, 5, 7, bid='e1')])
+        lines = self.inner(b)
+        self.assertTrue(lines)
+        u = np.mean([np.mean([x for x, _ in ln.coords]) for ln in lines])
+        self.assertAlmostEqual(u, 10, delta=0.3)
+        self.assertEqual({e['properties']['side'] for e in edges(b, 'inner')}, {'rise'})
+
+    def test_stair_has_no_inner_edge_across_it(self):
+        s = Soup().floor(0, 0, 10, 30, 0).floor(10, 0, 20, 30, 6)
+        s.stairs(4, 12, 10, 18, 0, 6, 12)               # stairs up to the high floor at n 12-18
+        b = run(self.root, s, [box('e', 5, 5, 1)])
+        self.assertEqual(spans_at(b, 15, 25)[1], [True])  # the high floor is reached over the stairs
+        wall_line = shapely.union_all(self.inner(b))
+        self.assertGreater(wall_line.length, 15)           # along the wall
+        self.assertLess(wall_line.intersection(shapely.box(9, 13, 11, 17)).length, 0.5)   # not across the stair
+
+    def test_side_by_side_pieces_give_one_line(self):
+        s = Soup().floor(0, 0, 10, 30, 0).floor(10, 0, 20, 30, 3)
+        b = run(self.root, s, [box('e', 5, 5, 1), box('e', 15, 5, 4, bid='e1')])
+        near = [e for e in edges(b) if e['geometry'].distance(LineString([(10, 485), (10, 509)])) < 0.5]
+        self.assertTrue(near)
+        cover = shapely.union_all([e['geometry'] for e in near]).intersection(shapely.box(9, 486, 11, 508))
+        self.assertLess(cover.length, 22.0 * 1.15)        # one line along the 22-unit stretch, not two
+
+    def test_fence_between_floors_gives_one_line_and_two_fills(self):
+        s = Soup().floor(0, 0, 30, 30, 0).block(14.85, 0, 15.15, 30, 0, 1.5)
+        b = run(self.root, s, [box('e', 5, 5, 1), box('e', 25, 5, 1, bid='e1')])
+        walk = kinds(b, 'walkable')
+        self.assertEqual(len(walk), 2)
+        fence = [e['geometry'] for e in edges(b) if e['geometry'].distance(LineString([(15, 485), (15, 509)])) < 0.6]
+        cover = shapely.union_all(fence).intersection(shapely.box(13, 486, 17, 508))
+        self.assertGreater(cover.length, 18)
+        self.assertLess(cover.length, 22.0 * 1.15)
+
+    def test_corridor_keeps_its_outline_and_no_inner_edges(self):
+        s = Soup().floor(0, 0, 30, 6, 0).wall(0, 0, 30, 0, 0, 4).wall(0, 6, 30, 6, 0, 4)
+        b = run(self.root, s, [box('e', 5, 3, 1)])
+        self.assertEqual(edges(b, 'inner'), [])
+        walk = kinds(b, 'walkable')
+        self.assertEqual(len(walk), 1)
+        self.assertAlmostEqual(walk[0]['geometry'].area, 180, delta=6)
+
+    def test_water_touching_kept_water_below_left_out(self):
+        s = Soup().floor(0, 0, 10, 20, 0).floor(10, 0, 20, 20, 0, terrain=9)
+        b = run(self.root, s, [box('e', 5, 5, 1)])
+        self.assertEqual(len(kinds(b, 'water')), 1)
+        s = Soup().floor(0, 0, 10, 20, 0).floor(10, 0, 20, 20, -2, terrain=9)
+        b = run(self.root, s, [box('e', 5, 5, 1)])
+        self.assertEqual(kinds(b, 'water'), [])
+        self.assertEqual(len(b.read_json('geometry', 'summary.json')['water']), 1)
+
+    def test_outline_side_drop_and_rise(self):
+        s = Soup().floor(0, 0, 10, 20, 0).floor(10, 0, 20, 20, -4).wall(0, 0, 0, 20, 0, 4)
+        b = run(self.root, s, [box('e', 5, 5, 1)])
+        sides = {}
+        for e in edges(b, 'outline'):
+            c = e['geometry'].centroid
+            sides.setdefault(e['properties']['side'], []).append(c.x)
+        self.assertIn('drop', sides)
+        self.assertAlmostEqual(np.mean(sides['drop']), 10, delta=1)
+        self.assertIn('rise', sides)
+        self.assertAlmostEqual(np.mean(sides['rise']), 0, delta=1)
+
+
+class PureTests(unittest.TestCase):
+    def test_cover_hits_cell_centres(self):
+        tri = np.array([[[0, 0], [4, 0], [0, 4]]], float)
+        t, r, c, z = raster.cover(tri, np.array([[1.0, 1.0, 1.0]]), (8, 8))
+        self.assertEqual(len(t), 10)                      # centres (c + .5, r + .5) with c + r + 1 <= 4
+        self.assertTrue(np.allclose(z, 1.0))
+
+    def test_cover_centroid_for_small_triangles(self):
+        tri = np.array([[[1.1, 1.1], [1.3, 1.1], [1.1, 1.3]]], float)
+        t, r, c, z = raster.cover(tri, np.zeros((1, 3)), (4, 4))
+        self.assertEqual(len(t), 0)
+        t, r, c, z = raster.cover(tri, np.zeros((1, 3)), (4, 4), centroids=True)
+        self.assertEqual((r.tolist(), c.tolist()), ([1], [1]))
+
+    def test_zbuffer_keeps_highest(self):
+        t, r, c, z = np.array([0, 1]), np.array([0, 0]), np.array([0, 0]), np.array([1.0, 3.0])
+        zb, ti = raster.zbuffer(t, r, c, z, (2, 2))
+        self.assertEqual((zb[0, 0], ti[0, 0]), (3.0, 1))
+        self.assertTrue(np.isnan(zb[1, 1]))
+
+    def test_tilted_plane_gradient(self):
+        tri = np.array([[[0, 0], [64, 0], [64, 64]], [[0, 0], [64, 64], [0, 64]]], float)
+        h = np.array([[0, 8, 8], [0, 8, 0]], float)      # rises 8 yalm eastwards over 64 map units
+        r = heights.level_raster(tri, h, 512)[:200, :200]
+        row = r[100, 10:250 // 2]
+        self.assertTrue(np.all(np.diff(row[np.isfinite(row)]) > 0))
+        self.assertAlmostEqual(float(np.nanmax(r) - np.nanmin(r)), 8, delta=0.2)
+
+    def test_two_levels_give_two_rasters(self):
+        tri = np.array([[[0, 0], [64, 0], [64, 64]]], float)
+        r0 = heights.level_raster(tri, np.zeros((1, 3)), 512)
+        r1 = heights.level_raster(tri, np.full((1, 3), 6.0), 512)
+        both = np.isfinite(r0) & np.isfinite(r1)
+        self.assertTrue(both.any())
+        self.assertTrue(np.allclose((r1 - r0)[both], 6.0))
+
+    def test_hillshade_lit_from_the_north_west(self):
+        h = np.add.outer(np.arange(64.0), np.zeros(64))  # rises southwards (rows): faces south, darker
+        g = np.add.outer(np.arange(64.0)[::-1], np.zeros(64))
+        self.assertLess(heights.hillshade(h, 1.0).mean(), heights.hillshade(g, 1.0).mean())
+
+    def test_roof_dropped_by_the_cut_kept_in_full(self):
+        s = Soup().floor(0, 0, 30, 30, 0).floor(10, 10, 20, 20, 6)
+        tris = s.arrays()
+        fr = frame()
+        fr['grid'] = 512
+        sel = np.ones(len(tris['a']), bool)
+        full, _ = render.render(tris, fr, sel, None, -1, 7)
+        l0 = np.full((512, 512), np.nan, np.float32)
+        l0[482:512, 0:30] = 0.0
+        cut = render.cut_surface(l0, 1.0, 3.0)
+        cut0, zb = render.render(tris, fr, sel, cut, -1, 7)
+        roof_px = (15, 512 - 15)                          # (col, row) of the roof's centre
+        self.assertNotEqual(full[roof_px[1], roof_px[0], :3].tolist(), cut0[roof_px[1], roof_px[0], :3].tolist())
+        self.assertAlmostEqual(float(zb[roof_px[1], roof_px[0]]), 0.0, delta=0.05)
+
+    def test_box_contains_rotated(self):
+        b = Box('_0', '_', 0, 0, 0, (4, 2, 0.2), np.pi / 2)
+        self.assertTrue(b.contains(np.array([0.05]), np.array([1.9]))[0])
+        self.assertFalse(b.contains(np.array([1.9]), np.array([0.05]))[0])
+
+    def test_smooth_runs(self):
+        side = np.array(['void'] * 5 + ['rise'] + ['void'] * 5 + ['drop'] * 6, object)
+        out = walkable.smooth_runs(side, 3)
+        self.assertEqual(out.tolist(), ['void'] * 11 + ['drop'] * 6)
+
+    def test_column_levels(self):
+        s = {'i': np.array([0, 0, 0, 1]), 'j': np.array([0, 0, 0, 0]), 'y': np.array([0, 30, 31, 0]),
+             'bmin': np.zeros(3), 'ch': 0.1, 'width': 2}
+        lev = reach.column_levels(s, np.array([True, True, True, True]), 2.0)
+        self.assertEqual(lev.tolist(), [0, 1, 1, 0])
+
+    def test_flood_seed_of(self):
+        src, dst = np.array([0, 1, 3]), np.array([1, 2, 4])
+        reached, seed = reach.flood(6, src, dst, [0, 3])
+        self.assertEqual(reached.tolist(), [True, True, True, True, True, False])
+        self.assertEqual(seed.tolist(), [0, 0, 0, 3, 3, -1])
+
+    def test_span_kind(self):
+        from shapely.geometry import box as rect
+        from tools.mapgen.structure import span_kind
+        street_edges = shapely.union_all([LineString([(0, 0), (0, 20)]), LineString([(10, 0), (10, 20)])])
+        self.assertEqual(span_kind(rect(-1, 8, 11, 12), street_edges), 'crossing')    # a bar across the street
+        self.assertEqual(span_kind(rect(-1, 8, 5, 10), street_edges), 'overhang')     # an eave over one side
+        self.assertEqual(span_kind(rect(3, 8, 7, 12), street_edges), 'inside')        # a stage in the middle
+
+    def test_point_in_frame_mapping(self):
+        fr = frame()
+        cf = walkable.CellFrame({'bmin': np.array([-2.0, 0, -2.0]), 'cs': 0.25}, fr)
+        i, j = cf.cell_of(np.array([1.0]), np.array([511.0]))   # world x 1, n 1
+        self.assertEqual((int(i[0]), int(j[0])), (12, 12))
+        self.assertTrue(Point(1.1, 510.9).within(cf.mask_polygon(i, j)))
+
+
+if __name__ == '__main__':
+    unittest.main()

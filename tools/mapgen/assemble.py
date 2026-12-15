@@ -1,7 +1,9 @@
-"""The `assemble` stage, build step 1: the full layer contract of SPEC.md 9.2 with the geometry step 1 has.
+"""The `assemble` stage, build steps 1-2: the full layer contract of SPEC.md 9.2 with the geometry so far.
 
 Writes build/mapgen/<map>/out/<map>.svg and its 2048 PNG. Every layer and every `.gen` group of 9.2 is present;
-groups step 1 has no content for stay empty. Copying `.art` layers from an existing img/svg map and the hide hook
+groups with no content yet stay empty. Level pieces go to terrain.gen.walkable-L<k>, outline and inner edges to
+walls.gen.L<k>, hidden edges (level-0 edges under level-1 pieces) to walls.gen.hidden. Unreached components are not
+drawn (they become candidates in step 4). Copying `.art` layers from an existing img/svg map and the hide hook
 arrive with build step 4; step 1 never writes outside the bundle.
 """
 import json
@@ -80,6 +82,9 @@ def build(bundle, repo='.'):
             add('water.gen.edge', path(f['id'] + '.edge', 'rm-m-water_edge', poly_d(g)))
         elif p['kind'] == 'interior':
             add('walls.gen.interiors', path(f['id'], 'rm-m-detail', poly_d(g), ' stroke-opacity="0.5"'))
+        elif p['kind'] == 'hidden_edge':
+            add('walls.gen.hidden', path(f['id'], 'rm-m-detail', line_d(g),
+                                         ' fill="none" stroke-dasharray="1 0.75" stroke-opacity="0.6"'))
     for e in edges:
         p = e['properties']
         add(f'walls.gen.L{p["level"]}', path(e['id'], LINE_CSS.get(p['line_class'], 'rm-m-wall'), line_d(e['geometry'])))
@@ -87,7 +92,7 @@ def build(bundle, repo='.'):
     with open(os.path.join(repo, TOKENS_CSS)) as fh:
         css = fh.read()
     meta = {'map': frame['map'], 'zone': frame['zone'], 'map_id': frame['map_id'], **frame['record'],
-            'tool': 'tools/mapgen step-1', 'tiers': ' '.join(frame['tiers']),
+            'tool': 'tools/mapgen step-2', 'tiers': ' '.join(frame['tiers']),
             'geometry': file_hash(bundle.path('geometry', 'walkable.geojson')),
             'tokens': file_hash(os.path.join(repo, TOKENS))}
     out = ['<?xml version="1.0" encoding="UTF-8"?>',

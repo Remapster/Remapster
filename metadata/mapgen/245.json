@@ -1,0 +1,10 @@
+{
+  "params": {},
+  "findings": {
+    "west strip": "Mostly the art's offset, not floor. The art sits about (12, 2) px east and south of the game transform over the whole map (best edge shift [12, 2]; 151_1's is [0, 1]). With the art shifted back, the street's west edge lies on the art's west wall and the edge lines within 4 px go from 0.25 to 0.55. West of that wall is the water plane, behind a wall whose top is at +8.1. No block box is needed.",
+    "crossbars": "Walkable. The bands on the east side are bridges at +6 (P5, P9, P12, P13, P17, level 1) from the east walkway over the passages that go down to the lower shops at -6, to the upper shops at +6 to +8 (sub-areas 458, 459, 466). P10 and P11 are decks at street level (0) over the sunken middle (-6). U7 (+3.5 to +6.2, 37 m.u.2) is the top of a closed box by the south home point: not walkable, and the street inside it is boxed in. R0_L0 shows the street and the passages under all of them.",
+    "east walkway": "The east double band is a walkway at +6.1, about 2.5 yalm wide, beside the street at 0 and the sunken middle at -6, with a railing (+5.1 to +6.2) on its street side. Stairs join it to the street, so it is part of P0 on level 0, and the wall between them is drawn as inner edges (side rise).",
+    "water plane": "W1 (3,058 m.u.2, h -6) and W0 (2,046 m.u.2, h -4) lie west of the street behind its west wall. They touch no reached floor in 3D, so they stay out of the walkable geometry, as the art shows parchment there. Not passable (wade is off in towns).",
+    "zmru/zmrr": "A zone-line pair (zmru 3 x 10 x 12 yalm at h 9.4, zmrr 1 x 3 x 3 at h 6.7, param 215) at the north-east end of the corridor from the crossing at (288, 160), at (323, 137) map units. The floor beyond them (U3, 180 m.u.2, +5 to +6) is unreached, as past the other exits, so they work as that corridor's exit; the art draws an arrow there. The destination behind param 215 is not decoded yet."
+  }
+}

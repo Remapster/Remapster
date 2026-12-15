@@ -7,19 +7,19 @@ import argparse
 import json
 import logging
 import os
-import sys
 import time
 
 from tools.gatherers.dat import DEFAULT_ROOT, Client
 
-from . import assemble, check, frame, refs, walkable
+from . import assemble, bake, check, frame, reach, refs, walkable
+from .params import load_settings
 from .bundle import BUILD_DIR, Bundle
 
 log = logging.getLogger('mapgen')
 
-REGRESS = ['151_1', '230', '235', '245']
+REGRESS = ['151_1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
-STAGES = ['frame', 'collision', 'walkable', 'refs', 'assemble', 'check']
+STAGES = ['frame', 'collision', 'bake', 'reach', 'walkable', 'heights', 'render', 'refs', 'assemble', 'check']
 
 
 def baselines():
@@ -32,6 +32,16 @@ def run_stage(stage, bundle, client):
         return frame.build(bundle, client)
     if stage == 'collision':
         return walkable.decode(bundle, client)
+    if stage == 'bake':
+        return bake.build(bundle)
+    if stage == 'reach':
+        return reach.build(bundle, client, load_settings(bundle.map))
+    if stage == 'heights':
+        from . import heights
+        return heights.build(bundle)
+    if stage == 'render':
+        from . import render
+        return render.build(bundle)
     if stage == 'walkable':
         return walkable.build(bundle)
     if stage == 'refs':
@@ -58,14 +68,21 @@ def regress(maps, client):
         r = run_all(m, client)
         rows.append((m, r, time.time() - t0))
     keys = ('share_within_4px', 'edge_p90', 'share_beyond_24px', 'iou', 'best_edge_shift')
-    lines = ['# Regression, build step 1', '',
+    lines = ['# Regression, build step 2', '',
              '| map | row | within 4 px | p90 | beyond 24 | IoU | best edge shift |', '|---|---|---|---|---|---|---|']
     for m, r, dt in rows:
         b = r.get('baseline', {})
-        for name, src in (('walkable vs art', r.get('art', {})), ('all floor vs art', r.get('art_all_floor', {})),
+        edges = r.get('art_edges', {})
+        for name, src in (('walkable fill edge vs art', r.get('art', {})),
+                          ('edge lines vs art', edges.get('all') or {}),
+                          ('edge lines vs art, at its best shift', edges.get('all at best shift') or {}),
+                          ('all floor vs art (POC-comparable)', r.get('art_all_floor', {})),
                           ('client map', r['client']), (b.get('source', 'baseline'), b)):
             lines.append(f'| {m} | {name} | ' + ' | '.join(str(src.get(k, '')) for k in keys) + ' |')
-        lines.append(f'| {m} | passed {r["passed"]}, {dt:.0f} s | | | | | |')
+        lv = ', '.join(f'L{x["level"]} {x["area_u2"]} m.u.² ({x["pieces"]} pieces)' for x in r.get('levels', []))
+        lines.append(f'| {m} | passed {r["passed"]}, {dt:.0f} s, reach {r.get("reach")}; {lv}; unreached '
+                     f'{len(r.get("unreached", []))}, water drawn {sum(w["drawn"] for w in r.get("water", []))}/'
+                     f'{len(r.get("water", []))} | | | | | |')
     text = '\n'.join(lines) + '\n'
     path = os.path.join(BUILD_DIR, 'regress.md')
     os.makedirs(BUILD_DIR, exist_ok=True)
@@ -77,13 +94,16 @@ def regress(maps, client):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
-    p.add_argument('stage', choices=STAGES + ['all', 'regress'])
+    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast'])
     p.add_argument('maps', nargs='*', help='map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FFXI install folder (read-only)')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
+    if a.stage == 'build-recast':
+        print(bake.build_recast(force=True))
+        return 0
     client = Client(a.client)
     if a.stage == 'regress':
         return 0 if regress(a.maps or REGRESS, client) else 1

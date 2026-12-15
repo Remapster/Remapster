@@ -1,4 +1,4 @@
-import json
+import math
 import os
 import shutil
 import tempfile
@@ -6,12 +6,13 @@ import unittest
 from types import SimpleNamespace
 
 import numpy as np
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 
 from tools.gatherers.dat import DEFAULT_ROOT
 from tools.mapgen import assemble, bundle, check, collision, frame, refs, walkable
 from tools.mapgen.params import DEFAULTS
 from tools.mapgen.tests import synth
+from tools.mapgen.tests.soup import HAVE_RECAST
 
 HAVE_CLIENT = os.path.exists(os.path.join(DEFAULT_ROOT, 'VTABLE.DAT'))
 HAVE_RSVG = shutil.which('rsvg-convert') is not None
@@ -245,6 +246,98 @@ class ClientTests(unittest.TestCase):
         lum = img[..., :3].mean(axis=(0, 2))
         self.assertLess(lum[:8].min(), 20)
         self.assertLess(lum[-8:].min(), 20)
+
+
+@unittest.skipUnless(HAVE_CLIENT and HAVE_RECAST, 'needs the FFXI install and Recast (build-recast)')
+class LowerJeunoBakeTests(unittest.TestCase):
+    """SPEC 6.3 tests on 245: doors seed the right floor, zone lines are reached, every sub-area bake reaches floor,
+    the floor in front of each seeded door is walkable, and the rotation of RID boxes stops the exits."""
+
+    @classmethod
+    def setUpClass(cls):
+        from tools.gatherers.dat import Client
+        from tools.mapgen import bake, reach
+        cls.client = Client()
+        cls.tmp = tempfile.TemporaryDirectory()
+        b = bundle.Bundle('245')
+        b.root = cls.tmp.name
+        frame.build(b, cls.client)
+        walkable.decode(b, cls.client)
+        bake.build(b)
+        cls.summary = reach.build(b, cls.client, {})
+        walkable.build(b)
+        cls.b = b
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_doors_seed_their_floor(self):
+        doors = {sd['id']: sd for sd in self.summary['main']['seeds'] if sd['kind'] == '_'}
+        self.assertEqual(len(doors), 19)
+        seeded = {k: v for k, v in doors.items() if v['spans']}
+        self.assertEqual(sorted(set(doors) - set(seeded)), ['_6td', '_6te'])   # no main-bake floor near them
+        for k, v in seeded.items():
+            self.assertAlmostEqual(v['h'], v['box_h'] - 1.5, delta=0.6, msg=k)  # the floor under the box
+        for k in ('_6t2', '_6t4', '_6t6'):                                    # the three at +7.7: upper floor
+            self.assertGreater(seeded[k]['h'], 5.5)
+
+    def test_sub_area_bakes_reach_floor(self):
+        subs = {k: v for k, v in self.summary.items() if k.startswith('sa')}
+        self.assertEqual(len(subs), 13)
+        self.assertTrue(all(v['reached'] > 0 for v in subs.values()))
+
+    def test_zone_lines_reached_and_exits_stop(self):
+        from tools.mapgen import bake, reach
+        s = bake.load_spans(self.b.path('nav', 'main.spans.npz'))
+        r = reach.load(self.b)
+        x, n = reach.centres(s)
+        for rb in reach.rid_boxes(self.client, 245):
+            if rb.kind == 'z':
+                self.assertTrue(r['main_reached'][reach.box_spans(s, rb, grow=0.0)].any(), rb.id)
+        u, v = 0.8 * x + 288, -0.8 * n + 208
+        west_arc = (u > 255) & (u < 280) & (v > 130) & (v < 150)         # Upper Jeuno's ring past z6t2
+        self.assertLess(r['main_reached'][west_arc].mean(), 0.05)
+
+    def test_door_fronts_walkable(self):
+        from tools.mapgen import reach
+        walk = bundle.union(self.b.read_features('geometry', 'walkable.geojson'), {'walkable'})
+        fr = self.b.frame()
+        seeded = {sd['id'] for sd in self.summary['main']['seeds'] if sd['kind'] == '_' and sd['spans']}
+        for rb in reach.rid_boxes(self.client, 245):
+            if rb.id not in seeded:
+                continue
+            ok = False
+            for side in (-1, 1):            # one side of the door is the street, 1 yalm out
+                c, s_ = math.cos(rb.rot), math.sin(rb.rot)
+                dn = side * (rb.size[2] / 2 + 1.0)
+                pt = frame.project(fr, rb.x - dn * s_, rb.n + dn * c)
+                ok |= walk.distance(Point(*pt)) <= 0.5
+            self.assertTrue(ok, rb.id)
+
+
+@unittest.skipUnless(HAVE_CLIENT and HAVE_RECAST, 'needs the FFXI install and Recast (build-recast)')
+class ReachOffTests(unittest.TestCase):
+    """SPEC 6.4: with reach off (151_1, three or more records) the walkable union is the POC polygon."""
+
+    def test_151_1_matches_poc(self):
+        from tools.gatherers.dat import Client
+        from tools.mapgen import bake, reach
+        client = Client()
+        with tempfile.TemporaryDirectory() as tmp:
+            b = bundle.Bundle('151_1')
+            b.root = tmp
+            frame.build(b, client)
+            walkable.decode(b, client)
+            bake.build(b)
+            reach.build(b, client, {})
+            walkable.build(b)
+            fr = b.frame()
+            self.assertEqual(fr['params']['reach'], 'off')
+            poc = walkable.poc_polygon(collision.load(b.path('collision.npz')), fr)
+            walk = bundle.union(b.read_features('geometry', 'walkable.geojson'), {'walkable'})
+        self.assertLess(abs(walk.area / poc.area - 1), 0.001)
+        self.assertLess(poc.hausdorff_distance(walk), 0.2)
 
 
 if __name__ == '__main__':

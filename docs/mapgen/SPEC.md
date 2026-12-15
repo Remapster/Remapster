@@ -619,6 +619,26 @@ Each step ends with something that runs and is checked. Smallest useful slice fi
 5. **Lower Jeuno attempt 1.** Run `all`, run the agent, `check`, write the report with findings, and hand it to the owner. Commit the SVG only after review.
 6. **Stretch: R1/R2.** The MMB decode probe (6.9), then R1 if the probe is clean, then R2. Not needed for attempt 1.
 
+### 12.1 Step 2 results and changes to sections 6.3 and 6.4
+
+Built as specified, with these changes. Where they differ from 6.3 or 6.4, this list wins.
+
+- **RID box rotation.** The client turns boxes about its down axis, so in our axes (x, n, h up) the angle is `-rot_y`. With the old sign, 245's west arc leaked past z6t2 into Upper Jeuno's ring. `check` uses the same sign.
+- **Floor height** is the middle of a span's top cell, `bmin + (y - 0.5) * ch`. Recast rounds tops up, so floors read about 0.05 high.
+- **Zone-line boxes** stop the flood at their border: links inside the box are allowed, links leaving it are not. When a map has no seed boxes at all (fields such as 100), the zone-line boxes seed the flood instead.
+- **Levels** count reached dry spans below in the same column with a gap of at least the agent height. Level regions under `min_piece`, and slivers (regions with no interior span, such as one-cell overhang strips), take the level of the neighbour they share most links with.
+- **Triangles to pieces.** A triangle goes to every piece that holds at least 10% of its samples, and is kept when at least half its samples hit reached floor, so a large triangle spanning a stair joins both pieces.
+- **Reach off** (three or more records, 151_1). Every floor triangle is kept, a triangle with no span joins the nearest piece, and all floor is drawn as one union, as the POC does, then split into pieces by majority. 151_1 matches the POC polygon: area within 0.001%, Hausdorff 0.001.
+- **Wall-facing inner edges** also count a low flat-topped span (a fence top between `climb` and agent height) as the wall. They are drawn on the west or south face only, so a two-sided wall gives one line.
+- **Outline sides** probe at -0.5, 0.5 and 1.5 cells, because walls rasterize into the boundary cell. `rise` wins over `water` and `drop`.
+- **G6** compares interior floor at the street's height (same column, within `climb`) with reached street floor, not plain 2D overlap: shops under the walkway overlap the street in 2D but are a different floor.
+- **G7** classes a level-1 piece or unreached cover as a crossing when edges lie under both ends of its minimum rotated rectangle (end thirds); covers under 4 m.u.² count as overhang.
+- **G1** is also reported at the art's best shift. On 245 the art sits about (12, 2) px off the game transform over the whole map.
+
+**245 (2026-12-14).** Levels: L0 4972.7 m.u.² in 48 pieces, L1 126.4 m.u.² in 18 pieces; P0, the street, is 4557.1 m.u.² from -6 to +6.2. Eight crossings (P5, P9, P10, P11, P12, P13, P17 and U7). Nine unreached components over 25 m.u.², the largest beyond the exits. Water W1 (3058 m.u.², h -6) and W0 (2046 m.u.², h -4) touch no reached floor and are not drawn. G3 and G4 pass at distance 0, G6 13/13, G5 2213.6 m.u.² for review. G1 misses: 0.25 within 4 px, 0.55 at the art's shift. Doors `_6td` and `_6te` have no main-bake floor near them and seed nothing. The findings for the west strip, the crossbars, the east walkway, the water plane and zmru/zmrr are in `metadata/mapgen/245.json`; no block box was needed.
+
+**Regress (walkable fill edge vs art, within 4 px).** 151_1 0.9387 (POC 0.9388), 230 0.8145 (survey 0.7646), 235 0.8003 (survey 0.3259), 100 0.3362 (survey unfiltered 0.1223), 245 0.2644 (survey 0.3192). 100 takes 159 s, most of it in `walkable` over 13.8M spans.
+
 ## 13. Questions for the owner (decided)
 
 All decided. Q3 and Q4 by the owner's ruling; the owner accepted every other default as written (2026-12-14).
