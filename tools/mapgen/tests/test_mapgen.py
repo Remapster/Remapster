@@ -1,0 +1,251 @@
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from types import SimpleNamespace
+
+import numpy as np
+from shapely.geometry import LineString, Polygon, box
+
+from tools.gatherers.dat import DEFAULT_ROOT
+from tools.mapgen import assemble, bundle, check, collision, frame, refs, walkable
+from tools.mapgen.params import DEFAULTS
+from tools.mapgen.tests import synth
+
+HAVE_CLIENT = os.path.exists(os.path.join(DEFAULT_ROOT, 'VTABLE.DAT'))
+HAVE_RSVG = shutil.which('rsvg-convert') is not None
+
+
+def fake_frame(scale=4, off_x=-288, off_y=-208, map_id=0, **params):
+    return {'map': 't', 'zone': 245, 'map_id': map_id, 'remapster_map': 1, 's': scale / 5, 'grid': 2048,
+            'record': {'scale': scale, 'off_x': off_x, 'off_y': off_y, 'file_id': 0},
+            'params': {**DEFAULTS, 'theme_kind': 'town', 'art_style': 'line', **params}, 'levels': [],
+            'tiers': ['own'], 'client': {}}
+
+
+class FrameTests(unittest.TestCase):
+    def test_parse_key(self):
+        self.assertEqual(frame.parse_key('245'), (245, 1))
+        self.assertEqual(frame.parse_key('151_7'), (151, 7))
+        with self.assertRaises(ValueError):
+            frame.parse_key('245_a')
+
+    def test_bounds_are_the_frame(self):
+        (x0, x1), (n0, n1) = frame.world_bounds(4, -288, -208, 0)
+        f = fake_frame()
+        self.assertEqual([round(v, 6) for v in frame.project(f, x0, n1)], [0, 0])
+        self.assertEqual([round(v, 6) for v in frame.project(f, x1, n0)], [512, 512])
+        self.assertEqual(((x0, x1), (n0, n1)), ((-360.0, 280.0), (-380.0, 260.0)))
+
+
+class CollisionTests(unittest.TestCase):
+    def test_map_floor_bits(self):
+        self.assertEqual(collision.map_floor_of(0b101 << 3), 5)
+        self.assertEqual(collision.map_floor_of((2 << 26) | (7 << 3)), 23)
+
+    def test_decrypt_is_its_own_inverse(self):
+        table = bytes(range(256))
+        p = bytearray(os.urandom(400))
+        p[0:4] = (0x1B << 24 | 300).to_bytes(4, 'little')
+        once = bytearray(p)
+        collision.decrypt(once, table)
+        self.assertNotEqual(once, p)
+        collision.decrypt(once, table)
+        self.assertEqual(once, p)
+
+    def test_decode_axes_flags_terrain(self):
+        verts = [(0, -2, 0), (4, -2, 0), (0, -2, 4)]          # client y down: height +2
+        payload = synth.zonedef_payload([((3 << 3) | 4, verts, [(0, 1, 2, 0, 9, False), (0, 2, 1, 0, 0, True)])])
+        t = collision.decode_triangles(payload, source=7)
+        self.assertEqual(len(t['a']), 2)
+        np.testing.assert_allclose(t['b'][0], [4, 0, 2])      # (x, n, h)
+        np.testing.assert_allclose(t['c'][0], [0, 4, 2])
+        np.testing.assert_allclose(t['normal'][0], [0, 0, 1])  # up
+        self.assertEqual(t['terrain'].tolist(), [9, 0])
+        self.assertEqual(t['wall'].tolist(), [False, True])
+        self.assertEqual(t['map_id'].tolist(), [3, 3])
+        self.assertTrue(t['roofed'].all())
+        self.assertEqual(t['source'].tolist(), [7, 7])
+
+    def test_save_load_round_trip(self):
+        payload = synth.zonedef_payload([(0, [(0, 0, 0), (1, 0, 0), (0, 0, 1)], [(0, 1, 2, 0, 0, False)])])
+        t = collision.decode_triangles(payload)
+        with tempfile.TemporaryDirectory() as d:
+            collision.save(os.path.join(d, 'c.npz'), t)
+            u = collision.load(os.path.join(d, 'c.npz'))
+        for k in collision.KEYS:
+            np.testing.assert_array_equal(t[k], u[k])
+
+
+class WalkableTests(unittest.TestCase):
+    def test_union_welds_and_closes(self):
+        # two triangles of a 10 x 10 square plus a 0.3-unit notch that the 0.6 closing fills
+        sq = np.array([[[0, 0], [10, 0], [10, 10]], [[0, 0], [10, 10], [0, 10]]], float)
+        mp = walkable.union_polygon(sq, DEFAULTS)
+        self.assertEqual(len(mp.geoms), 1)
+        self.assertAlmostEqual(mp.area, 100, delta=0.5)
+
+    def test_specks_dropped(self):
+        tiny = np.array([[[0, 0], [0.5, 0], [0, 0.5]]], float)
+        self.assertTrue(walkable.union_polygon(tiny, DEFAULTS).is_empty)
+
+    def test_in_frame(self):
+        t = np.array([[[1, 1], [2, 1], [1, 2]], [[600, 1], [601, 1], [600, 2]]], float)
+        self.assertEqual(walkable.in_frame(t).tolist(), [True, False])
+
+    def test_line_classes(self):
+        self.assertEqual(walkable.default_line_class('town', 'drop'), 'wall_built')
+        self.assertEqual(walkable.default_line_class('town', 'water'), 'water_edge')
+        self.assertEqual(walkable.default_line_class('field', 'drop'), 'cliff')
+        self.assertEqual(walkable.default_line_class('dungeon'), 'wall')
+
+
+class BundleTests(unittest.TestCase):
+    def test_stable_id_ignores_start_and_direction(self):
+        a = Polygon([(0, 0), (4, 0), (4, 3), (0, 3)])
+        b = Polygon([(4, 3), (4, 0), (0, 0), (0, 3)])
+        self.assertEqual(bundle.stable_id('walkable', 0, a), bundle.stable_id('walkable', 0, b))
+        c = Polygon([(0, 0), (4, 0), (4, 3.6), (0, 3)])
+        self.assertNotEqual(bundle.stable_id('walkable', 0, a), bundle.stable_id('walkable', 0, c))
+        self.assertEqual(bundle.stable_id('edge', 0, LineString([(0, 0), (1, 1)])),
+                         bundle.stable_id('edge', 0, LineString([(1, 1), (0, 0)])))
+
+    def test_geojson_round_trip(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'g.geojson')
+            bundle.write_geojson(p, [bundle.feature('w.0.x', 'walkable', box(0, 0, 1.23456, 2), level=0)])
+            (f,) = bundle.read_geojson(p)
+        self.assertEqual(f['properties'], {'kind': 'walkable', 'level': 0})
+        self.assertAlmostEqual(f['geometry'].bounds[2], 1.235)
+
+
+class RefsTests(unittest.TestCase):
+    def test_pal8_offsets_and_orientation(self):
+        img = np.zeros((8, 8), np.uint8)
+        img[0, 0] = 1                     # top-left
+        pal = np.zeros((256, 4), np.uint8)
+        pal[:, 3] = 0x80
+        pal[1] = (10, 20, 30, 0x80)      # BGRA
+        out = refs.decode_map_dat(synth.pal8_dat(img, pal))
+        self.assertEqual(out[0, 0].tolist(), [30, 20, 10, 255])
+        self.assertEqual(out[0, 1].tolist(), [0, 0, 0, 255])
+        self.assertEqual(out[7, 7].tolist(), [0, 0, 0, 255])
+
+
+def line_art(size=512, rect=(150, 150, 350, 330), wall=3):
+    """Parchment with a cream room outlined by dark strokes, like the hand-drawn art."""
+    a = np.zeros((size, size, 4), np.uint8)
+    a[...] = (230, 205, 140, 255)
+    x0, y0, x1, y1 = rect
+    a[y0:y1, x0:x1] = (60, 30, 5, 255)
+    a[y0 + wall:y1 - wall, x0 + wall:x1 - wall] = (242, 222, 175, 255)
+    return a
+
+
+class CheckTests(unittest.TestCase):
+    def test_compare_finds_the_shift(self):
+        art = line_art()
+        geo = np.zeros((512, 512), bool)
+        geo[153 + 5:327 + 5, 153:347] = True            # the room, 5 px low
+        m, floor, walls = check.compare(geo, art, 'line')
+        dx, dy = m['best_edge_shift']               # the strokes are 3 px wide: within a px of the true shift
+        self.assertLessEqual(abs(dx), 1)
+        self.assertLessEqual(abs(dy + 5), 1)
+        geo2 = np.roll(geo, -5, axis=0)
+        m2, _, _ = check.compare(geo2, art, 'line')
+        self.assertGreater(m2['share_within_4px'], 0.95)
+
+    def test_client_masks(self):
+        img = np.zeros((512, 512, 4), np.uint8)
+        img[...] = (222, 191, 122, 255)
+        img[200:216, 120:400] = (242, 220, 170, 255)  # a street: narrow next to the median window
+        floor, walls = check.client_masks(img)
+        self.assertGreater(floor[200:216, 130:390].mean(), 0.9)
+        self.assertLess(floor.sum(), 16 * 280 * 1.2)
+        self.assertFalse(floor[300:400].any())
+        self.assertTrue(walls[198:218, 120:400].any())
+
+    def test_box_polygon_rotation(self):
+        f = fake_frame(scale=5, off_x=0, off_y=-512)       # s = 1, u = x, v = 512 - n
+        b = SimpleNamespace(x=10, north=10, size=(4, 1, 2), rot_y=np.pi / 2)
+        p = check.box_polygon(f, b)
+        minx, miny, maxx, maxy = p.bounds
+        self.assertAlmostEqual(maxx - minx, 2)            # rotated: depth along x
+        self.assertAlmostEqual(maxy - miny, 4)
+        self.assertAlmostEqual(p.centroid.x, 10)
+
+    def test_box_map_id(self):
+        payload = synth.zonedef_payload([(1 << 3, [(0, -1, 0), (2, -1, 0), (0, -1, 2)], [(0, 1, 2, 0, 0, False)]),
+                                         (2 << 3, [(0, -9, 0), (2, -9, 0), (0, -9, 2)], [(0, 1, 2, 0, 0, False)])])
+        t = collision.decode_triangles(payload)
+        floor = np.ones(len(t['a']), bool)
+        on_low = SimpleNamespace(x=0.5, north=0.5, height=-1.5, size=(2, 2, 2))
+        on_high = SimpleNamespace(x=0.5, north=0.5, height=-9.5, size=(2, 2, 2))
+        self.assertEqual(check.box_map_id(t, floor, on_low), 1)
+        self.assertEqual(check.box_map_id(t, floor, on_high), 2)
+
+
+@unittest.skipUnless(HAVE_RSVG, 'rsvg-convert not on PATH')
+class AssembleTests(unittest.TestCase):
+    def test_layer_contract(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = bundle.Bundle('t')
+            b.root = d
+            b.write_json(fake_frame(grid=256), 'frame.json')
+            b.write_features([bundle.feature('walkable.0.a', 'walkable', box(10, 10, 100, 60), level=0, piece=0),
+                              bundle.feature('interior.0.b', 'interior', box(120, 10, 150, 40), level=0, sub_area=1)],
+                             'geometry', 'walkable.geojson')
+            b.write_features([bundle.feature('edge.0.c', 'outline', box(10, 10, 100, 60).exterior, level=0, piece=0,
+                                             side='void', line_class='wall_built')], 'geometry', 'edges.geojson')
+            fr = b.frame()
+            fr['grid'] = 256
+            b.write_json(fr, 'frame.json')
+            svg = assemble.build(b)
+            self.assertEqual(check.svg_layers_ok(svg, [0]), [])
+            with open(svg) as fh:
+                text = fh.read()
+            self.assertIn('id="walkable.0.a"', text)
+            self.assertIn('class="rm-m-wall_built"', text)
+            self.assertIn('id="buildings.art"', text)
+            self.assertNotIn('id="walls.art"', text)
+
+
+@unittest.skipUnless(HAVE_CLIENT, 'no FFXI install')
+class ClientTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from tools.gatherers.dat import Client
+        cls.client = Client()
+
+    def test_records(self):
+        r, how = frame.find_record(self.client, 151, 1, frame.zone_doc(151), {})
+        self.assertEqual((r.map_id, r.scale, r.off_x, r.off_y), (1, 2, -288, -256))
+        r, how = frame.find_record(self.client, 151, 7, frame.zone_doc(151), {})
+        self.assertEqual(r.map_id, 15)
+        r, _ = frame.find_record(self.client, 245, 1, frame.zone_doc(245), {})
+        self.assertEqual((r.scale, r.off_x, r.off_y, r.file_id), (4, -288, -208, 5494))
+
+    def test_lower_jeuno_collision(self):
+        subs = sorted({b.param for b in self.client.rid_boxes(245) if b.id[:1] == 'm'})
+        self.assertEqual(subs, list(range(454, 467)))
+        t, loaded = collision.load_zone(self.client, 245, subs)
+        self.assertEqual(len(t['a']), 119963)
+        self.assertEqual(sorted(loaded), subs)
+        self.assertEqual(set(t['map_id'].tolist()), {0})
+        f = walkable.floor_mask(t, DEFAULTS)
+        self.assertEqual(int((f & (t['source'] == 0)).sum()), 11050)
+        self.assertEqual(int((f & (t['source'] > 0)).sum()), 12443)
+
+    def test_client_map_decodes(self):
+        with open(self.client.path(5494), 'rb') as fh:
+            img = refs.decode_map_dat(fh.read())
+        self.assertEqual(img.shape, (512, 512, 4))
+        # burnt frame edge on both sides: the darkest column is near each border
+        lum = img[..., :3].mean(axis=(0, 2))
+        self.assertLess(lum[:8].min(), 20)
+        self.assertLess(lum[-8:].min(), 20)
+
+
+if __name__ == '__main__':
+    unittest.main()

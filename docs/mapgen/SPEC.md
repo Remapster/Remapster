@@ -53,7 +53,7 @@ The baseline is the survey's filtered run of 245_0: 33.5% of the outline within 
 | # | Criterion | Pass | How it is measured |
 |---|---|---|---|
 | G1 | Street outline on the art's walls | within 4 px ≥ 0.60, p90 ≤ 8 px, beyond 24 px ≤ 0.05 | `check` edge metric over the walkable outline and inner edges, interiors left out (the art draws them faintly). If the west strip (G11) turns out to be real floor, expect about 0.50 and treat the miss as an art difference, named in the report. |
-| G2 | Alignment | best edge shift against the **client map** within ±4 px on both axes | `check` shift search on `ref/game.png`. The art's shift is reported, not gated. The client-map gate turns on only after build step 1 shows it is stable (10.2). |
+| G2 | Alignment | best edge shift against the **client map** within ±4 px on both axes | `check` shift search on `ref/game.png`. The art's shift is reported, not gated. Build step 1 found the client-map shift too noisy on cities, so the gate is off: the shift is reported and G4 guards the transform (section 10, metric 2). |
 | G3 | Exits reached | each RID zone-line box toward 110, 244 and 246 touches the walkable area | `check` containment |
 | G4 | Known walkable points inside | hand-placed `homepoint_1`, `homepoint_2` and `protowaypoint` from `metadata/zones/245.json` lie inside walkable or interiors, with 2 map units (8 px) of slack | `check` containment |
 | G5 | No roofs in the walkable fill | review: the reviewer finds no roof in the fill. Reported number: walkable area outside the region enclosed by the art's wall lines, interiors left out. | reviewer, with the number as a pointer |
@@ -360,6 +360,7 @@ Steps are the thin lines: height changes inside the walkable area that a player 
 
 - **In**: the client map image DAT (from the record), `img/maps/<map>.png`.
 - **Out**: `ref/game.png` (decoded, rows flipped, upscaled to 2048 with nearest neighbour) and `ref/art.png`.
+- **Decoding**: PAL8 images (flag 0xB1) have a u32 at 0x69, the BGRA palette at 0x6D and the indices at 0x46D, stored bottom-up; alpha is doubled and capped at 255. DXT3 images (0xA1) have their blocks at 0x75. remy's `ffxi_maps.py` reads the PAL8 palette and indices 4 bytes early, which shifts the image 16 px at 2048; build step 1 found and fixed this.
 - **Tests**: decode 245's map (file 5494), check 512×512 and not blank.
 
 ### 6.9 `render`: top-down render
@@ -570,6 +571,8 @@ Hand work survives by content, not by bytes: serialization can change quoting or
 
 1. **Edge distance to the art's walls** (POC `compare.py`, `line` style for 245): median, mean, p90, share within 4 px, share beyond 24 px, at zero shift and at the best shift. Over the outline and inner edges of the pieces, interiors left out. Also per edge `side` (`rise`, `drop`...), so we see which kind of edge fits.
 2. **Client map**: the same edge metric and the shift search against `ref/game.png` with the `dark` or `field` mask. This is meant to be the transform gate (G2), but the POC never measured edges against the client map. Build step 1 measures the shift on 151_1, 230 and 235. If all three land within ±2 px of the art's shift (allowing for the art's 1-2 px shadow) and the edge share is usable, the gate is on. If the result is noisy, the shift is reported only, and G4's marker containment remains the guard against a wrong transform.
+
+   **Step 1 result: the gate stays off.** Client maps have no dark strokes, so `check` uses a `client` mask (the cream fill, blue above the local parchment median). Best client-map shift at 2048: 151_1 (-3, 0), 230 (-16, -2), 235 (9, 5), 245 (16, -16), where ±16 is the search bound. 151_1 is stable; on the cities the mask also picks up icons, labels and parchment patches, and the streets are not drawn as a lighter fill. The shift is reported only.
 3. **IoU** against the art's floor mask, and geometry-only and art-only areas, interiors left out. Reported, never gated: the mask counts parchment specks as floor on 245.
 4. **G5 number**: walkable area outside the region enclosed by the art's wall lines (wall mask closed by 8 px, holes filled), interiors left out. A pointer for the reviewer, not a gate.
 5. **Containment**: each seed, each RID `z` box (G3), each hand-placed home point, waypoint or survival guide marker (G4), as distance to walkable ∪ interiors.
@@ -578,7 +581,7 @@ Hand work survives by content, not by bytes: serialization can change quoting or
 8. **SVG self-check**: the SVG parses, every layer and `.gen` group in 9.2 exists, the `terrain.gen.walkable-L*` paths match the bundle's pieces (area within 0.1%), and `.art` subtrees are C14N-equal to the previous SVG's.
 9. **Style**: the `stylecheck` result and its orphans.
 
-**Gate.** `check` exits non-zero if the client-map shift is beyond ±4 px (once that gate is on, see metric 2), if containment fails, if the SVG self-check fails or if stylecheck has errors. G1, G5 and the art shift are reported as pass or miss and do not fail the run: a miss there is a finding to review.
+**Gate.** `check` exits non-zero if containment fails, if the SVG self-check fails or if stylecheck has errors. G1, G5 and the art shift are reported as pass or miss and do not fail the run: a miss there is a finding to review.
 
 **Report** (`report.md`, about one page):
 
@@ -616,11 +619,11 @@ Each step ends with something that runs and is checked. Smallest useful slice fi
 5. **Lower Jeuno attempt 1.** Run `all`, run the agent, `check`, write the report with findings, and hand it to the owner. Commit the SVG only after review.
 6. **Stretch: R1/R2.** The MMB decode probe (6.9), then R1 if the probe is clean, then R2. Not needed for attempt 1.
 
-## 13. Open questions for the owner
+## 13. Questions for the owner (decided)
 
-Each has a recommended default. The tooling phase goes ahead with the default unless the owner says otherwise.
+All decided. Q3 and Q4 by the owner's ruling; the owner accepted every other default as written (2026-12-14).
 
-| # | Question | Recommended default |
+| # | Question | Decision |
 |---|---|---|
 | Q1 | Where do committed SVGs live? | `img/svg/<map>.svg`, next to `img/maps/`. The bundle stays in `build/`. |
 | Q2 | How is a generated element that Spalose redrew hidden? (style README question 11) | Not decided here. The hook in 9.4 supports both options. Until then: a `hidden` id list in `metadata/mapgen/<map>.json`. |

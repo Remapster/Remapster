@@ -34,6 +34,7 @@ class RidBox:
     north: float
     rot_y: float
     size: tuple
+    param: int = 0  # record-specific: the sub-area id of an `m` box
 
 
 @dataclass(frozen=True)
@@ -91,7 +92,9 @@ def parse_rid_chunk(zone, body):
         x, h, n = struct.unpack_from('<fff', body, o + 0x10)
         rot_y = struct.unpack_from('<f', body, o + 0x20)[0]
         size = struct.unpack_from('<fff', body, o + 0x28)
-        out.append(RidBox(zone, _fourcc(body[o + 0x34:o + 0x38]), _fourcc(body[o + 0x38:o + 0x3c]), x, h, n, rot_y, size))
+        param = struct.unpack_from('<i', body, o + 0x3c)[0]
+        out.append(RidBox(zone, _fourcc(body[o + 0x34:o + 0x38]), _fourcc(body[o + 0x38:o + 0x3c]), x, h, n, rot_y, size,
+                          param))
     return out
 
 
