@@ -1,13 +1,14 @@
 """The `compose` stage (SPEC.md 10, 11): the agent's drawing.svg, the height maps and the labels into map.svg.
 
 `python -m tools.mapgen compose <map>` reads zones/<zone>/map<N>/drawing.svg (the cartographer's), decor.svg and
-labels.json (the decorator's, SPEC 19) and writes map.svg and map.png beside them. decor.svg's `landmarks` and
-`decorations` go to buildings.gen.landmarks and decorations.gen.decor, above the drawing's. It writes the layer contract (every layer of the tokens with its `.gen` groups and, for owner
+labels.json (the decorator's, SPEC 19) and writes map.svg and map.png beside them. decor.svg's `landmarks`,
+`decorations` and `stairs` go to buildings.gen.landmarks, decorations.gen.decor and steps.gen.stairs (SPEC 20),
+above the drawing's. It writes the layer contract (every layer of the tokens with its `.gen` groups and, for owner
 `both`, an `.art` sublayer), moves the drawing's groups into it (table below), then adds:
 
 - the height shading of SPEC 10 in `shading.gen`: flat tone regions between the drawn walls in towns and dungeons
-  (ramps on the stair regions, isobands where a region spans more than one band), 12-band isobands in fields, a drop
-  shadow on steep falls with no drawn wall and on natural edges in fields, and the hillshade in fields;
+  (ramps on the decorator's flights, isobands where a region spans more than one band), 12-band isobands in fields,
+  a drop shadow on steep falls with no drawn wall and on natural edges in fields, and the hillshade in fields;
 - the token wobble on natural `rm-m-wall` lines in fields;
 - the grid, and the labels with leaders and line breaks: the exit ornaments of metadata/ornaments/<map>.json plus the
   agent's labels, which are written into its `generated` section with the rule `mapgen.agent`.
@@ -75,15 +76,16 @@ GEN_GROUPS = {
 # outlines (stroke-only classes) to water.gen.edge
 GROUP_MAP = {'context': 'terrain.gen.context', 'water': 'water.gen.fill', 'interiors': 'walls.gen.interiors',
              'buildings': 'buildings.gen.blocks', 'walls-hidden': 'walls.gen.hidden', 'doors': 'buildings.gen.doors',
-             'stairs': 'steps.gen.stairs', 'decorations': 'decorations.gen.stencils'}
-# decor.svg group (the decorator's, SPEC 19) -> map.svg group, above the cartographer's
-DECOR_MAP = {'landmarks': 'buildings.gen.landmarks', 'decorations': 'decorations.gen.decor'}
+             'decorations': 'decorations.gen.stencils'}
+# decor.svg group (the decorator's, SPEC 19, 20) -> map.svg group, above the cartographer's
+DECOR_MAP = {'landmarks': 'buildings.gen.landmarks', 'decorations': 'decorations.gen.decor',
+             'stairs': 'steps.gen.stairs'}
 CLOSE_GAP = 2.0           # yalm: wall ends this close to another wall or the floor edge are joined for the tone
 WALL_STRIP = 0.25         # yalm: walls buffered by this split the tone regions
 FALL_SLOPE = 0.5          # yalm per yalm, over FALL_RUN yalm: a steep fall
 FALL_RUN = 2.0
 NEAR_WALL = 1.0           # yalm: falls this close to a drawn wall are the wall's (no shadow)
-STAIR_CLEAR = 1.0         # yalm around stair regions with no shadow
+STAIR_CLEAR = 1.0         # yalm around flights with no shadow
 SIDE_PROBE = 1.5          # yalm each side of a natural edge where the heights are read
 MIN_DROP = 0.5            # yalm: smaller height differences across an edge cast no shadow
 FIELD_SIMPLIFY = 0.5      # yalm
@@ -374,7 +376,7 @@ def bridges(lines, edge, gap):
 
 def tone_regions(floor, walls, stairs, Y):
     """SPEC 10.1, towns: the drawn floor less the walls (gaps under CLOSE_GAP closed, buffered by WALL_STRIP) and
-    the stair polygons; its connected parts."""
+    the flights; its connected parts."""
     edge = floor.boundary
     joins = bridges(walls, edge, CLOSE_GAP * Y) if walls else []
     barrier = shapely.union_all(walls + joins).buffer(WALL_STRIP * Y) if walls else Polygon()
@@ -403,13 +405,8 @@ def isobands(heights, level, region, Y, simplify=0.0):
 
 
 def stair_ramp(sid, poly, up, regions, heights, level, Y, tokens, bands):
-    """A linear gradient across a stair polygon along `up`, between the tones of the two regions it joins, or from
-    the raster at its two ends. Returns (defs, path)."""
-    if up is None:
-        rect = poly.minimum_rotated_rectangle
-        c = list(rect.exterior.coords)
-        a = max(((c[i], c[i + 1]) for i in range(4)), key=lambda s: math.dist(*s))
-        up = math.degrees(math.atan2(a[1][1] - a[0][1], a[1][0] - a[0][0]))
+    """A linear gradient across a flight along its axis `up` (either way), between the tones of the two regions it
+    joins, or from the raster at its two ends. Returns (defs, path)."""
     d = np.array([math.cos(math.radians(up)), math.sin(math.radians(up))])
     pts = np.asarray(poly.exterior.coords)
     proj = pts @ d
@@ -738,13 +735,6 @@ def hidden_ids(map_key, repo='.'):
     return set(load_settings(map_key, repo).get('hidden', []))
 
 
-def stair_list(bundle):
-    if not bundle.exists('geometry', 'stairs.geojson'):
-        return []
-    return [{'id': f['id'], 'geom': f['geometry'], 'up': f['properties'].get('up'),
-             'level': f['properties'].get('level', 0)} for f in bundle.read_features('geometry', 'stairs.geojson')]
-
-
 def place_drawing(root, drawing, frame, tokens, walls_by_level):
     """Copy the drawing's groups into their map.svg groups. Elements with no id get <group>.<n>."""
     field = frame['params']['theme_kind'] == 'field'
@@ -865,7 +855,8 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     levels = drawing.levels
     sh = tokens['shading']['height']
     heights = Heights(H.level_folder(bundle), levels, sh['bands_town'] if town else sh['bands_field'])
-    stairs = stair_list(bundle)
+    from .decorcheck import flights
+    stairs = flights(os.path.join(decor_folder, 'decor.svg'), drawing.floors, frame['s'], repo)
     walls = walls_index(drawing, frame['s'])
     labels = read_labels(os.path.join(decor_folder, 'labels.json')) if with_labels else []
 

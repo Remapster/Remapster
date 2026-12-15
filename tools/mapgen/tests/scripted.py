@@ -1,8 +1,7 @@
 """A scripted simplified drawing (SPEC.md 14, build step 2): a test fixture for calibrating drawcheck's tolerances,
 never the agent's drawing. From the data only: the reference outline per level (closing, small holes filled),
 Douglas-Peucker, and runs within 10° of the main axes snapped onto them. Walls are the floor's edges less the exit
-and door gaps, hidden where they pass under a drawn upper floor; doors get the door stencil; stair regions get treads
-2 map units apart. `variant` breaks it on purpose for the negative cases of the calibration.
+and door gaps, hidden where they pass under a drawn upper floor; doors get the door stencil. `variant` breaks it on purpose for the negative cases of the calibration.
 """
 import math
 
@@ -12,7 +11,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Polygon
 
 from tools.mapgen.bundle import polygons
-from tools.mapgen.drawcheck import boundary_lines, extent_along
+from tools.mapgen.drawcheck import boundary_lines
 
 SNAP_DEG = 10.0
 
@@ -82,22 +81,6 @@ def flat_lines(geom):
     return []
 
 
-def treads(region, up, n):
-    """n lines across `region`, perpendicular to `up` (map degrees), evenly spaced along it."""
-    a = math.radians(up)
-    d = np.array([math.cos(a), math.sin(a)])
-    c = region.centroid
-    length = extent_along(region, up)
-    out = []
-    for i in range(n):
-        off = (i + 0.5) / n * length - length / 2
-        p = np.array([c.x, c.y]) + d * off
-        q = np.array([-d[1], d[0]]) * 50
-        ln = LineString([tuple(p - q), tuple(p + q)]).intersection(region)
-        out += [g for g in flat_lines(ln) if g.length > 0.2]
-    return out
-
-
 def build(data, tol=0.5, axis_snap=True, variant=None):
     """drawing.svg text for the Data of drawcheck. tol in yalm (Douglas-Peucker)."""
     Y = data.Y
@@ -135,12 +118,6 @@ def build(data, tol=0.5, axis_snap=True, variant=None):
         c, (x0, y0, x1, y1) = b.centroid, b.bounds
         walls.append(LineString([(x0 - Y, c.y), (x1 + Y, c.y)]))
         walls.append(LineString([(c.x, y0 - Y), (c.x, y1 + Y)]))
-    stairs = []
-    for r in data.stairs:
-        if r['up'] is None:
-            continue
-        n = min(r['treads'], int(extent_along(r['geom'], r['up']) / 2.0))
-        stairs += treads(r['geom'], r['up'], max(n, 1))
     shift = {'shift1': 1.0, 'shift2': 2.0, 'shift3': 3.0}.get(variant)
     body = []
     for k in sorted(floors):
@@ -154,7 +131,6 @@ def build(data, tol=0.5, axis_snap=True, variant=None):
     doors = ''.join(f'<use href="#rm-door" x="{f["geometry"].centroid.x - 3:.2f}" '      # x, y = point - anchor
                     f'y="{f["geometry"].centroid.y - 1.25:.2f}" width="6" height="2.5"/>' for f in data.doors)
     body.append(f'<g id="doors">{doors}</g>')
-    body.append(f'<g id="stairs"><path class="rm-m-step" d="{d_lines(stairs)}"/></g>')
     inner = ''.join(body)
     if shift:
         inner = shift_paths(inner, shift * Y / math.sqrt(2))

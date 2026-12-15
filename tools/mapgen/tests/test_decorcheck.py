@@ -1,14 +1,15 @@
-"""SPEC 19: the decorator's sandbox, decorcheck, agent-out and compose with decor.svg, and the preview cap of both
-roles, on the synthetic street of test_sandbox."""
+"""SPEC 19, 20: the decorator's sandbox, decorcheck (stairs included), agent-out and compose with decor.svg, and the
+preview cap of both roles, on the synthetic street of test_sandbox."""
 import json
 import os
 import shutil
 import unittest
 
+import numpy as np
 from lxml import etree
 from shapely.geometry import box
 
-from tools.mapgen import bundle, compose, decorcheck, sandbox
+from tools.mapgen import bundle, compose, decorcheck, imgio, notes, sandbox
 from tools.mapgen.bundle import feature
 from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import test_sandbox as TS
@@ -17,14 +18,27 @@ HAVE_RSVG = shutil.which('rsvg-convert') is not None
 ROOM = 'M150,40 L200,40 L200,100 L150,100 Z'
 DRAWING = TS.DRAWING.replace('<g id="walls">', f'<g id="interiors"><path id="room.5" class="rm-m-detail" d="{ROOM}"/>'
                              '</g>\n<g id="walls">').replace('</svg>', '<g id="decorations"/>\n</svg>')
-DECOR = TC.HEAD + '''
+DECOR_T = TC.HEAD + '''
 <g id="landmarks"><rect id="fountain" class="rm-f-water_city rm-m-water_edge" x="90" y="60" width="10" height="10"/></g>
 <g id="decorations">
 <rect id="planter" class="rm-m-decoration" x="60" y="50" width="10" height="10" data-explains="floor.0.planter"/>
 <path id="counter" class="rm-m-detail" d="M185,50 L185,90" data-explains="counter-note"/>
 </g>
+<g id="stairs">
+<g id="flight.east"><desc>treads seen as straight lines in the texture map</desc>{flight}</g>
+</g>
 </svg>
 '''
+
+
+def treads(xs, y0=30, y1=50):
+    """rm-m-step lines across the street at each x, from y0 to y1."""
+    return '<path class="rm-m-step" d="' + ' '.join(f'M{x},{y0} L{x},{y1}' for x in xs) + '"/>'
+
+
+# The street climbs east from x 110 to 130 (0.3 yalm per yalm, a yalm is a map unit); the flight covers it.
+GOOD_FLIGHT = treads(range(112, 130, 2))
+DECOR = DECOR_T.replace('{flight}', GOOD_FLIGHT)
 SHOP = {'id': 'shop', 'type': 'building', 'anchor': {'map': [175, 70]}, 'room': 5,
         'label': {'text': 'Shop', 'offset': [0, 30]}, 'leader': {'points': [[0, 10]]}, 'note': 'gamemap: printed at (175, 95)'}
 STREET = {'id': 'street', 'type': 'place', 'anchor': {'map': [60, 30]}, 'label': {'text': 'Street'},
@@ -51,6 +65,7 @@ class Decorator(unittest.TestCase):
         self.repo = TC.TempRepo().__enter__()
         os.symlink(os.path.join(TC.REPO, 'tools'), os.path.join(self.repo.root, 'tools'))
         self.b = b = TS.make_map(self.repo)
+        imgio.write_height(b.zone, 'heightmap.L0', TC.street(lambda x, y: np.clip((x - 110) * 0.3, 0, 6)), {'level': 0})
         b.write_features([feature('walkable.0.a', 'walkable', box(20, 20, 220, 120), level=0, piece=0, h=[0, 6]),
                           feature('interior.5', 'interior', box(150, 40, 200, 100), level=0, sub_area=5, h=[0, 0])],
                          'geometry', 'walkable.geojson')
@@ -137,6 +152,43 @@ class CheckTests(Decorator):
                     DECOR.replace('<g id="landmarks">', '<g id="floor-L0">')):     # a floorplan group
             self.assertIn('structure', [c for c, _ in self.errors(decor=bad)], bad[:60])
 
+    def test_stairs(self):
+        """A flight on the slope passes; one across the slope, on flat floor or off the floor fails; treads only in
+        flights, steps only in `stairs`."""
+        self.write()
+        r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
+        self.assertEqual([(x['id'], x['treads'], x['level']) for x in r['measures']['stairs']], [('flight.east', 9, 0)])
+        self.assertTrue(3.0 < r['measures']['stairs'][0]['rise_yalm'] < 6.0)
+        cases = [(''.join(f'<path class="rm-m-step" d="M112,{y} L128,{y}"/>' for y in range(30, 50, 2)), 'off square'),
+                 (treads(range(40, 58, 2)), 'flat floor'),
+                 (treads(range(112, 130, 2), 125, 140), 'off the drawn floor')]
+        for flight, want in cases:
+            msgs = [m for c, m in self.errors(decor=DECOR_T.replace('{flight}', flight)) if c == 'stairs']
+            self.assertTrue(any(want in m for m in msgs), (want, msgs))
+        for bad in (DECOR.replace('<g id="flight.east">', '<g>'),                          # a flight with no id
+                    DECOR.replace('<g id="stairs">', '<g id="stairs">' + treads([114])),    # a tread outside a flight
+                    DECOR.replace('class="rm-m-step"', 'class="rm-m-detail"'),            # not a step
+                    DECOR.replace('rm-m-decoration', 'rm-m-step'),                        # a step in decorations
+                    DECOR.replace('<g id="stairs">', '<g id="steps">')):
+            self.assertIn('structure', [c for c, _ in self.errors(decor=bad)], bad[-300:])
+
+    def test_floorplan_change_pending_recheck(self):
+        """SPEC 20: a change to the approved drawing recorded as pending the owner's re-check is a warning for the
+        decorator and no problem for `notes`; an unrecorded change is an error."""
+        old = sandbox.git_blob(os.path.join(self.b.zone, 'drawing.svg'))
+        self.approve('0' * 40)
+        self.assertIn('floorplan', [c for c, _ in self.errors()])
+        self.assertTrue(notes.problems(self.b))
+        path = os.path.join(self.b.zone, 'cartographer.status.json')
+        with open(path) as fh:
+            doc = json.load(fh)
+        doc['pending'] = [{'by': 'test', 'at': '2026-12-15', 'what': 'stairs removed', 'inputs': {'drawing.svg': old}}]
+        write_json(path, doc)
+        self.assertEqual(self.errors(), [])
+        r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
+        self.assertIn('pending', r['warnings'][0][1])
+        self.assertEqual(notes.problems(self.b), [])
+
     def test_approval(self):
         self.approve('0' * 40)
         self.assertIn('floorplan', [c for c, _ in self.errors()])
@@ -174,6 +226,8 @@ class ComposeTests(Decorator):
         ids = lambda gid: [e.get('id') for e in compose.by_id(root, gid)]
         self.assertEqual(ids('buildings.gen.landmarks'), ['fountain'])
         self.assertEqual(ids('decorations.gen.decor'), ['planter', 'counter'])
+        self.assertEqual(ids('steps.gen.stairs'), ['flight.east'])
+        self.assertEqual(self.b.read_json('compose', 'compose.json')['tone']['ramps'], 1)
         self.assertIn('agent:shop', [e.get('id') for e in root.iter() if e.get('id')])
 
     def test_decorator_preview(self):

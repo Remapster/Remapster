@@ -319,18 +319,6 @@ def cut_rows(bundle, edges):
             'exits_cut': {k: cut[k] for k in exits if k in cut}, 'exits_uncut': [k for k in exits if k not in cut]}
 
 
-def stair_rows(bundle):
-    """The stair regions of stairs.geojson for the report, most treads first; None before the stage has run."""
-    if not bundle.exists('geometry', 'stairs.geojson'):
-        return None
-    fs = bundle.read_features('geometry', 'stairs.geojson')
-    return [{'id': f['id'], 'level': f['properties']['level'], 'treads': f['properties']['treads'],
-             'tread_yalm': f['properties']['tread_yalm'], 'up': f['properties']['up'],
-             'signal': f['properties']['signal'], 'score': f['properties']['score'],
-             'at': [round(f['geometry'].centroid.x, 1), round(f['geometry'].centroid.y, 1)]}
-            for f in sorted(fs, key=lambda f: (-f['properties']['treads'], f['id']))]
-
-
 def ornament_rows(bundle):
     if not bundle.exists('ornaments.json'):
         return None
@@ -406,7 +394,6 @@ def build(bundle, client, repo='.', baselines=None):
     result['edge_lengths'] = ST.edge_lengths(edges)
     result['inner_edges_u'] = summary['inner_edges_u']
     result['cuts'] = cut_rows(bundle, edges)
-    result['stairs'] = stair_rows(bundle)
     result['ornaments'] = ornament_rows(bundle)
     result['agent'] = compose_rows(bundle, result['overlaps'])
     result['criteria'] = CR.measure(bundle, art, params['art_style'], result, render_svg, best_chamfer_shift,
@@ -503,9 +490,11 @@ def criteria_md(c):
     out.append('| L7 crossings | ' + '; '.join(f'{r["id"]} ({r["grid"]}) cover {r["cover"]}, hidden {r["hidden"]}, '
                                                 f'in walls {r["in_walls"]}' for r in c['L7']['rows'])
                + f' | {_pf(c["L7"]["ok"])} |')
-    t = c['L8']['treads'] or {}
-    out.append(f'| L8 stairs | {t.get("drawn")} treads, {t.get("outside")} outside the {t.get("regions")} regions; '
-               f'{len(c["L8"]["warnings"])} warnings | {_pf(c["L8"]["ok"])} |')
+    s = c['L8']
+    out.append('| L8 stairs | ' + (s['note'] if 'note' in s else
+                                   f'{len(s["flights"])} flights, {sum(f["treads"] for f in s["flights"])} treads '
+                                   f'(decorcheck); {"; ".join(s["errors"]) or "on drawn floor, across the rise"}')
+               + f' | {_pf(s["ok"])} |')
     h = c['L9']
     out.append('| L9 height reads | ' + (f'{h["ok_walls"]}/{h["walls"]} walls with a rise over climb in order; points '
                                           f'in order at w + 1 yalm {h["strict"][0]}/{h["strict"][1]}, on terraces '
@@ -637,20 +626,12 @@ def report(bundle, frame, r):
                   f'Doors with no cut: {", ".join(c["doors_uncut"]) or "none"}. '
                   f'Exit cuts: {", ".join(f"{k} {v}" for k, v in c["exits_cut"].items()) or "none"} (map units). '
                   f'Exits with no cut: {", ".join(c["exits_uncut"]) or "none"}.']
-    if r.get('stairs') is not None:
-        st = r['stairs']
-        lines += ['', '## Stairs', '', f'{len(st)} stair regions found in the texture map (SPEC 8).', '']
-        if st:
-            lines += ['| region | level | treads | tread yalm | climbs towards (map °) | signal | score | at |',
-                      '|---|---|---|---|---|---|---|---|']
-            lines += [f'| {f["id"]} | {f["level"]} | {f["treads"]} | {f["tread_yalm"]} | {f["up"]} | {f["signal"]} | '
-                      f'{f["score"]} | {f["at"]} |' for f in st]
     if r.get('ornaments'):
         lines += ['', '## Exit ornaments', '', '| id | link | style | angle | anchor (map units) |', '|---|---|---|---|---|']
         lines += [f'| {o["id"]} | {o["link"]} | {o["style"]} | {o["angle"]} | {o["at"]} |' for o in r['ornaments']]
     if ag.get('composed'):
         t = ag.get('tone') or {}
-        lines += ['', '## Compose', '', f'Tone regions {t.get("regions")}, stair ramps {t.get("ramps")}, regions in '
+        lines += ['', '## Compose', '', f'Tone regions {t.get("regions")}, ramps on flights {t.get("ramps")}, regions in '
                   f'isobands {t.get("isoband_regions")}. Drop shadow seeds per level: {ag.get("drop")}. '
                   f'Hidden ids that point at nothing: {", ".join(ag["hidden_missing"]) or "none"}.']
     if r.get('criteria'):

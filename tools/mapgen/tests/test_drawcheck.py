@@ -1,11 +1,9 @@
 """drawcheck (SPEC.md 9.3) on a synthetic map, and the scripted drawing's axis snap.
 
 The map: s = 1 (a map unit is a yalm). Level 0 is a street, x 10..110, y 10..50. Level 1 is a crossbar over it,
-x 50..54, y 5..55. An exit box sits on the east end, a door in the south edge, a home point inside, and a flight
-of 6 treads climbing east at x 70..76.
+x 50..54, y 5..55. An exit box sits on the east end, a door in the south edge and a home point inside.
 """
 import json
-import math
 import os
 import tempfile
 import unittest
@@ -36,13 +34,10 @@ def make_map(root):
                       bundle.feature('door.d1', 'door', box(29, 49.8, 31, 50.2), rid='d1'),
                       bundle.feature('marker.hand.homepoint_1.0', 'marker', Point(20, 20), marker='homepoint_1')],
                      'geometry', 'features.geojson')
-    b.write_features([bundle.feature('stairs.0.a', 'stairs', box(70, 12, 76, 20), level=0, treads=6, up=0.0,
-                                     tread_yalm=1.0, direction=0.0, signal='depth', score=0.5)],
-                     'geometry', 'stairs.geojson')
     return b
 
 
-def svg(floor0=None, floor1=None, walls='', hidden='', doors='', stairs='', extra_top='', order=None, interiors=''):
+def svg(floor0=None, floor1=None, walls='', hidden='', doors='', extra_top='', order=None, interiors=''):
     floor0 = poly_d(*STREET) if floor0 is None else floor0
     floor1 = poly_d(*CROSS) if floor1 is None else floor1
     groups = {
@@ -51,17 +46,16 @@ def svg(floor0=None, floor1=None, walls='', hidden='', doors='', stairs='', extr
         'interiors': f'<path class="rm-m-detail" d="{interiors}"/>' if interiors else '',
         'walls': f'<path class="rm-m-wall_built" d="{walls}"/>' if walls else '',
         'walls-hidden': f'<path class="rm-m-wall_built" d="{hidden}"/>' if hidden else '',
-        'doors': doors, 'stairs': stairs}
+        'doors': doors}
     body = ''.join(f'<g id="{k}">{groups[k]}</g>' for k in (order or groups))
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{extra_top}{body}</svg>'
 
 
 # the good drawing: street edges with the exit gap (x 108..110 at y 25..35 is the east end) and a door gap; the
-# crossbar's own edges; the street edge under the crossbar hidden; 3 treads (6 treads over 6 map units, 2 apart)
+# crossbar's own edges; the street edge under the crossbar hidden
 GOOD_WALLS = ('M10,10 L50,10 M54,10 L110,10 L110,24 M110,36 L110,50 L54,50 M50,50 L32,50 M28,50 L10,50 L10,10 '
               'M50,5 L54,5 L54,10 M54,50 L54,55 L50,55 L50,50 M50,10 L50,5')
 GOOD_HIDDEN = 'M50,10 L54,10 M50,50 L54,50'
-TREADS = '<path class="rm-m-step" d="M71,12 L71,20 M73,12 L73,20 M75,12 L75,20"/>'
 
 
 class Base(unittest.TestCase):
@@ -85,7 +79,7 @@ class Base(unittest.TestCase):
         return sorted({c for c, _, _ in self.check(text, labels)['errors']})
 
     def good(self, **kw):
-        args = dict(walls=GOOD_WALLS, hidden=GOOD_HIDDEN, stairs=TREADS)
+        args = dict(walls=GOOD_WALLS, hidden=GOOD_HIDDEN)
         args.update(kw)
         return svg(**args)
 
@@ -96,7 +90,6 @@ class DrawcheckTests(Base):
         self.assertEqual(r['errors'], [])
         self.assertEqual(r['warnings'], [])
         self.assertEqual(r['measures']['L0']['coverage'], 1.0)
-        self.assertEqual(r['measures']['treads']['drawn'], 3)
 
     # structure
     def test_forbidden_elements(self):
@@ -107,18 +100,18 @@ class DrawcheckTests(Base):
     def test_unknown_class_and_style(self):
         bad = self.good().replace('rm-f-floor_built', 'my-floor', 1)
         self.assertIn('structure', self.errors(bad))
-        self.assertIn('structure', self.errors(self.good().replace('<path class="rm-m-step"',
-                                                                   '<path style="stroke:red" class="rm-m-step"')))
+        self.assertIn('structure', self.errors(self.good().replace('<path class="rm-m-wall_built"',
+                                                                   '<path style="stroke:red" class="rm-m-wall_built"', 1)))
 
     def test_group_order_and_unknown_group(self):
         self.assertIn('structure', self.errors(self.good(order=['floor-L0', 'floor-L1', 'walls-hidden', 'walls',
-                                                                'doors', 'stairs'])))
+                                                                'doors'])))
         self.assertIn('structure', self.errors(self.good(extra_top='<g id="shading"/>')))
 
     def test_duplicate_ids_and_transforms(self):
-        self.assertIn('structure', self.errors(self.good().replace('id="doors"', 'id="stairs"')))
-        self.assertIn('structure', self.errors(self.good().replace('<path class="rm-m-step"',
-                                                                   '<path transform="scale(2)" class="rm-m-step"')))
+        self.assertIn('structure', self.errors(self.good().replace('id="doors"', 'id="walls"')))
+        self.assertIn('structure', self.errors(self.good().replace('<path class="rm-m-wall_built"',
+                                                                   '<path transform="scale(2)" class="rm-m-wall_built"', 1)))
 
     def test_use_must_name_a_token_stencil(self):
         self.assertIn('structure', self.errors(self.good(doors='<use href="#rm-dragon" x="30" y="50"/>')))
@@ -126,7 +119,16 @@ class DrawcheckTests(Base):
         self.assertEqual(self.errors(self.good(doors='<use href="#rm-door" x="27" y="48.75" width="6" height="2.5"/>')), [])
 
     def test_arcs_refused(self):
-        self.assertIn('structure', self.errors(self.good(stairs='<path class="rm-m-step" d="M0,0 A5,5 0 0 1 10,0"/>')))
+        self.assertIn('structure', self.errors(self.good(walls=GOOD_WALLS + ' M0,0 A5,5 0 0 1 10,0')))
+
+    def test_stairs_are_the_decorators(self):
+        """SPEC 20: a `stairs` group, a step line or the stairs stencil in drawing.svg is a structure error."""
+        treads = '<path class="rm-m-step" d="M71,12 L71,20 M73,12 L73,20"/>'
+        for bad in (self.good(extra_top='').replace('</svg>', f'<g id="stairs">{treads}</g></svg>'),
+                    self.good(doors=treads),
+                    self.good(doors='<use href="#rm-stairs" x="73" y="16" width="6" height="6"/>')):
+            r = self.check(bad)
+            self.assertTrue(any(c == 'structure' and "decorator's" in m for c, m, _ in r['errors']), r['errors'])
 
     def test_viewbox(self):
         self.assertIn('structure', self.errors(self.good().replace('0 0 512 512', '0 0 1024 1024')))
@@ -186,30 +188,6 @@ class DrawcheckTests(Base):
         t = self.good().replace('<g id="walls">', '<g id="floor-L2"><path class="rm-f-floor_built" '
                                                   'd="M200,200 L210,200 L210,210 Z"/></g><g id="walls">')
         self.assertIn('levels', self.errors(t))
-
-    # stairs
-    def test_tread_direction(self):
-        wrong = '<path class="rm-m-step" d="M70,14 L76,14 M70,16 L76,16 M70,18 L76,18"/>'
-        self.assertIn('stairs', self.errors(self.good(stairs=wrong)))
-
-    def test_treads_outside_regions_warn(self):
-        r = self.check(self.good(stairs=TREADS + '<path class="rm-m-step" d="M30,30 L30,35"/>'))
-        self.assertEqual(r['errors'], [])
-        self.assertEqual([c for c, _, _ in r['warnings']], ['stairs'])
-
-    def test_undrawn_region_warns_unless_noted(self):
-        r = self.check(self.good(stairs=''))
-        self.assertEqual([c for c, _, _ in r['warnings']], ['tread count'])
-        r = self.check(self.good(stairs='<desc>flight.0.a has 4 treads in the texture map: skipped</desc>'))
-        self.assertEqual(r['warnings'], [])
-
-    def test_tread_count_off(self):
-        one = '<path class="rm-m-step" d="M73,12 L73,20"/>'
-        self.assertEqual([c for c, _, _ in self.check(self.good(stairs=one))['warnings']], ['tread count'])
-
-    def test_stairs_stencil_counts_as_drawn(self):
-        r = self.check(self.good(stairs='<use href="#rm-stairs" x="73" y="16"/>'))
-        self.assertEqual(r['warnings'], [])
 
     def test_over_detail(self):
         zig = 'M10,10 ' + ' '.join(f'L{10 + k * 0.5},{10 + (k % 2) * 0.3}' for k in range(1, 81)) + ' M54,10 L110,10'
@@ -494,22 +472,13 @@ class SnapTests(unittest.TestCase):
         _, ang = DC.segments(DC.boundary_lines(out))
         self.assertTrue(np.all(DC.angle_off(ang, 30.0) < 0.01))
 
-    def test_treads_across_up(self):
-        ts = scripted.treads(box(0, 0, 6, 8), 0.0, 3)
-        self.assertEqual(len(ts), 3)
-        for t in ts:
-            (x0, y0), (x1, y1) = t.coords[0], t.coords[-1]
-            self.assertAlmostEqual(x0, x1)
-            self.assertAlmostEqual(abs(y1 - y0), 8)
-        self.assertAlmostEqual(math.degrees(0), 0)
-
 
 if __name__ == '__main__':
     unittest.main()
 
 
-@unittest.skipUnless(os.path.exists('zones/245/map1/walkable.geojson') and os.path.exists(
-    'zones/245/map1/stairs.geojson'), 'needs a built 245 bundle (python -m tools.mapgen all 245)')
+@unittest.skipUnless(os.path.exists('zones/245/map1/walkable.geojson'),
+                     'needs a built 245 bundle (python -m tools.mapgen all 245)')
 class LowerJeunoCalibrationTests(unittest.TestCase):
     def test_every_case_as_expected(self):
         from tools.mapgen.tests import calibrate

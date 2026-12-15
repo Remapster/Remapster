@@ -352,10 +352,16 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
     floors = {k: shapely.make_valid(g) for k, g in drawing.floors.items()}
     rows = crossings(feats, edges, result.get('overlaps', []), floors, drawing.hidden, drawing.walls, Y)
     out['L7'] = {'rows': rows, 'ok': all(r['ok'] for r in rows)}
-    out['L8'] = {'treads': dc['measures'].get('treads'), 'warnings': [m for c, m, _ in dc['warnings']
-                                                                       if c in ('stairs', 'tread count')],
-                 'stair_errors': [m for c, m, _ in dc['errors'] if c == 'stairs']}
-    out['L8']['ok'] = not out['L8']['stair_errors']
+    from . import decorcheck
+    dk = decorcheck.zone_check(bundle, repo) if folder == bundle.zone else None
+    if dk is None:
+        out['L8'] = {'ok': None, 'note': "no decor.svg: stairs are the decorator's (SPEC 20)"}
+    else:
+        out['L8'] = {'flights': dk['measures']['stairs'], 'errors': [m for c, m, _ in dk['errors'] if c == 'stairs']}
+        out['L8']['ok'] = not out['L8']['errors']
+    decor_svg = os.path.join(folder, 'decor.svg')
+    treads = ([t for _, ts in decorcheck.read_decor(decor_svg, repo).flights for t in ts]
+              if os.path.exists(decor_svg) else [])
     png = os.path.join(folder, 'map.png')
     if os.path.exists(png):
         tokens = C.load_tokens(repo)
@@ -366,7 +372,7 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
         cd = C.Drawing(path, repo)
         walls = [(ln, C.wall_level(lns, floors, Y)) for _, lns in cd.lines('walls') for ln in lns]
         L = lum(png)
-        drawn = [ln for ln, _ in walls] + list(drawing.hidden) + list(drawing.treads)
+        drawn = [ln for ln, _ in walls] + list(drawing.hidden) + treads
         rows = height_order(floors, walls, heights, L, Y, frame['params']['climb'], tokens['shading']['drop'],
                             mask=line_mask(drawn, L.shape, Y))
         tot = lambda key, j: sum(r[key][j] for r in rows)
@@ -394,8 +400,6 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
     if os.path.isdir(box):
         problems = SB.verify(box, repo, pin=False)
         out['L11'] = {'problems': problems, 'ok': not problems}
-    from . import decorcheck
-    dk = decorcheck.zone_check(bundle, repo) if folder == bundle.zone else None
     if dk is not None:                            # the decorator's layers and labels (SPEC 19)
         dbox = SB.folder_of(bundle, 'decorator')
         problems = SB.verify(dbox, repo, pin=False) if os.path.isdir(dbox) else []

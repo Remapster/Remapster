@@ -42,8 +42,6 @@ def make_map(repo, ornaments=True):
                       feature('door._1', 'door', box(219, 68, 221, 72), rid='_1'),
                       feature('marker.hand.homepoint_1.0', 'marker', Point(100, 70), marker='homepoint_1')],
                      'geometry', 'features.geojson')
-    b.write_features([feature('stairs.0.x', 'stairs', box(110, 20, 120, 120), level=0, up=0.0, treads=8,
-                              tread_yalm=1.2, signal='both', score=0.6, direction=0.0)], 'geometry', 'stairs.geojson')
     b.write_json({'levels': [{'level': 0, 'area_u2': 20000.0, 'pieces': 1, 'h': [0, 6]}], 'pieces': [],
                   'unreached': [{'component': 0, 'area_u2': 30.0, 'bbox': [300, 300, 310, 310], 'h': [9, 9]}],
                   'water': []}, 'geometry', 'summary.json')
@@ -90,7 +88,7 @@ class BriefTests(Sandbox):
     def test_facts(self):
         with open(brief.path(self.b)) as fh:
             text = fh.read()
-        for want in ('| z1 |', '| _1 |', 'homepoint_1', 'stairs.0.x', '(2.0, 4.0) map units', '--shifted',
+        for want in ('| z1 |', '| _1 |', 'homepoint_1', '(2.0, 4.0) map units', '--shifted',
                      'Kind: **town**', '1.0 map units per yalm'):
             self.assertIn(want, text)
         self.assertIsNone(sandbox.TRACES.search(text))
@@ -101,7 +99,7 @@ class AgentInTests(Sandbox):
     def test_files(self):
         man = sandbox.read_manifest(self.folder)
         for rel in ('CARTOGRAPHER.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'format.md', 'features.geojson',
-                    'stairs.geojson', 'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
+                    'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
                     'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/door.svg'):
             self.assertIn(rel, man, rel)
         self.assertTrue(man['CARTOGRAPHER.md']['blob'])

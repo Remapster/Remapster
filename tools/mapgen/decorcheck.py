@@ -7,7 +7,8 @@ decorator's rounds (sandbox.ROUNDS). `check` and agent-out run it without counti
 
 Errors:
 - structure: decor.svg follows the element rules of drawing.svg (drawcheck.validate_elements) and holds exactly the
-  groups `landmarks` and `decorations`, with no floor, wall or step class and no id of the drawing's;
+  groups `landmarks`, `decorations` and `stairs`, with no floor or wall class and no id of the drawing's; `stairs`
+  holds one <g> per flight with an id, of `rm-m-step` treads only, and no other group draws a step;
 - floorplan: the drawing beside it is the one the owner approved (the git blob in cartographer.status.json);
 - explained: every piece of floor nobody walks (extract/floor.geojson, as drawcheck reads it) is named in the
   `data-explains` of a decor element within EXPLAIN_NEAR yalm of it; a piece past an exit is explained by the exit's
@@ -15,23 +16,36 @@ Errors:
 - labels: as drawcheck (validate.py, a `note`, no box across a `walls` line), and the note starts with its source
   (SOURCES); a label with a leader is anchored on a floor region (drawn floor or a closed `interiors` shape); a label
   anchored in a room names it in `room`, and a label with `room` is anchored in that room's outline;
+- stairs (SPEC 20): every tread lies on drawn floor (floors, rooms, context; ON_FLOOR of its length within half a
+  yalm), and the level height map under it rises across it: its normal within TREAD_ANGLE of the gradient, and a
+  flight with most of its treads on floor flatter than FLAT_SLOPE is on flat floor;
 - leak: no trace of the art in the decorator's outputs, its notes or (in the sandbox) its inputs (sandbox.verify).
+
+`flights` gives compose each flight as a shape with its climbing axis and level, for the tone ramp (SPEC 10).
 """
 import json
+import math
 import os
 import re
 import time
 
+import numpy as np
 import shapely
 from lxml import etree
 from shapely.geometry import Point, box
+from shapely.ops import substring
 
 from . import drawcheck as DC
 from . import notes as N
 from .sandbox import TRACES, git_blob
 
-GROUPS = ['landmarks', 'decorations']
-FLOORPLAN = {'rm-f-floor_built', 'rm-f-floor_field', 'rm-m-wall', 'rm-m-wall_built', 'rm-m-step'}
+GROUPS = ['landmarks', 'decorations', 'stairs']
+FLOORPLAN = {'rm-f-floor_built', 'rm-f-floor_field', 'rm-m-wall', 'rm-m-wall_built'}
+STEP = 'rm-m-step'                     # treads: only in `stairs`
+TREAD_ANGLE = 15.0                     # degrees: a tread's normal this close to the height gradient under it
+TREAD_NEAR = 1.0                       # yalm round the middle of a tread where the gradient is read
+FLAT_SLOPE = 0.1                       # yalm per yalm: under this a tread is on flat floor
+ON_FLOOR = 0.9                         # share of each tread's length on drawn floor (half a yalm slack)
 SOURCES = ('gamemap:', 'brief:', 'notes:', 'zone:', 'exits:')
 EXPLAIN_NEAR = 2.0                     # yalm: a decoration this close to a piece of floor may explain it
 EXIT_NEAR = 3.0                        # yalm: a piece past an exit this close to the exit box is the exit label's
@@ -40,10 +54,11 @@ FLOOR_SLACK = 0.25                     # yalm round a floor region where a leade
 
 
 class Decor:
-    """decor.svg: its elements per group as (group, element, geometry, explains), and the structure errors."""
+    """decor.svg: its elements per group as (group, element, geometry, explains), its flights as (id, [treads]), and
+    the structure errors."""
 
     def __init__(self):
-        self.items, self.ids, self.errors = [], {}, []
+        self.items, self.flights, self.ids, self.errors = [], [], {}, []
 
 
 def element_geom(el, sizes):
@@ -85,11 +100,14 @@ def read_decor(path, repo='.'):
     for g in root:
         if not isinstance(g.tag, str) or etree.QName(g).localname != 'g' or g.get('id') not in GROUPS:
             continue
+        if g.get('id') == 'stairs':
+            read_flights(g, d)
+            continue
         for el in g.iter():
             if not isinstance(el.tag, str):
                 continue
             tag = etree.QName(el).localname
-            bad = FLOORPLAN & set(DC._cls(el))
+            bad = (FLOORPLAN | {STEP}) & set(DC._cls(el))
             if bad:
                 err(('structure', f'{el.get("id") or tag}: class {sorted(bad)[0]} draws the floorplan, which is the '
                      "cartographer's", None))
@@ -104,10 +122,126 @@ def read_decor(path, repo='.'):
     return d
 
 
+def read_flights(group, d):
+    """The `stairs` group: one <g id> per flight holding `rm-m-step` treads (straight lines), and <desc> notes."""
+    err = d.errors.append
+    for fl in group:
+        if not isinstance(fl.tag, str) or etree.QName(fl).localname in ('desc', 'title'):
+            continue
+        fid = fl.get('id')
+        if etree.QName(fl).localname != 'g' or not fid:
+            err(('structure', f'stairs: <{etree.QName(fl).localname}> {fid or ""} is not a flight; put each flight\'s '
+                 'treads in its own <g id="...">', None))
+            continue
+        treads = []
+        for el in fl.iter():
+            if el is fl or not isinstance(el.tag, str) or etree.QName(el).localname in ('desc', 'title'):
+                continue
+            if etree.QName(el).localname not in DC.SHAPES or DC._cls(el) != [STEP]:
+                err(('structure', f'{fid}: a flight holds only `{STEP}` treads', None))
+                continue
+            try:
+                treads += DC.lines_of(DC.element_rings(el))
+            except ValueError as e:
+                err(('structure', f'{fid}: {e}', None))
+        if treads:
+            d.flights.append((fid, treads))
+        else:
+            err(('structure', f'{fid}: a flight with no treads (a ramp gets no flight)', None))
+
+
+def tread_angle(t):
+    (x0, y0), (x1, y1) = t.coords[0], t.coords[-1]
+    return math.degrees(math.atan2(y1 - y0, x1 - x0)) % 180
+
+
+def flight_shape(treads, floors, Y):
+    """(polygon, up axis in map degrees mod 180, level) of a flight: its treads widened to meet, the normal of their
+    mean direction, and the highest level whose drawn floor holds half of it (else the one holding most)."""
+    a = np.radians([2 * tread_angle(t) for t in treads])
+    along = math.degrees(math.atan2(np.sin(a).mean(), np.cos(a).mean())) / 2 % 180
+    mids = [t.interpolate(0.5, normalized=True) for t in treads]
+    gaps = [min(m.distance(o) for o in mids if o is not m) for m in mids] if len(mids) > 1 else [2 * Y]
+    half = 0.55 * float(np.median(gaps))
+    geom = shapely.union_all([t.buffer(half, cap_style='flat') for t in treads])
+    share = {k: g.intersection(geom).area / geom.area for k, g in floors.items() if geom.area}
+    held = [k for k, s in share.items() if s >= 0.5]
+    level = max(held) if held else (max(share, key=share.get) if share else 0)
+    return geom, (along + 90) % 180, level
+
+
+def flights(path, floors, Y, repo='.'):
+    """decor.svg's flights for compose: [{id, geom, up, level}], [] with no decor.svg. decorcheck has checked it."""
+    if not os.path.exists(path):
+        return []
+    out = []
+    for fid, treads in read_decor(path, repo).flights:
+        geom, up, level = flight_shape(treads, floors, Y)
+        out.append({'id': fid, 'geom': geom, 'up': up, 'level': level})
+    return out
+
+
+def slope_under(heights, level, tread, Y):
+    """(slope in yalm per yalm, gradient direction in map degrees mod 180) of the plane fitted to the level's heights
+    round the middle of a tread, or None where there are too few."""
+    mid = substring(tread, 0.2, 0.8, normalized=True)
+    v, xy = heights.samples(level, mid.buffer(TREAD_NEAR * Y))
+    if v.size < 6:
+        return None
+    (a, b, _), *_ = np.linalg.lstsq(np.column_stack([xy, np.ones(len(v))]), v, rcond=None)
+    return float(math.hypot(a, b) * Y), math.degrees(math.atan2(b, a)) % 180
+
+
+def stair_rows(decor, drawing, bundle, Y, E):
+    """SPEC 20: each flight on drawn floor, across the height gradient, not on flat floor. Returns the rows."""
+    from . import compose as C
+    from .heights import level_folder
+    floors = {k: shapely.make_valid(g) for k, g in drawing.floors.items()}
+    held = shapely.union_all([*floors.values(), drawing.interiors, *drawing.context]).buffer(0.5 * Y)
+    heights = C.Heights(level_folder(bundle), sorted(floors) or [0], 5)
+    rows = []
+    for fid, treads in decor.flights:
+        geom, up, level = flight_shape(treads, floors, Y)
+        off_floor, flat, offs = [], 0, []
+        for t in treads:
+            if t.intersection(held).length < ON_FLOOR * t.length:
+                off_floor.append(DC._at(t))
+            s = slope_under(heights, level, t, Y)
+            if s is None or s[0] < FLAT_SLOPE:
+                flat += 1
+                continue
+            offs.append((float(DC.angle_off(tread_angle(t) + 90, s[1], 180.0)), DC._at(t)))
+        if off_floor:
+            E('stairs', f'{fid}: {len(off_floor)} of {len(treads)} treads lie off the drawn floor', off_floor[0])
+        if flat > len(treads) / 2:
+            E('stairs', f'{fid}: {flat} of {len(treads)} treads are on flat floor (the level-{level} height map rises '
+              f'less than {FLAT_SLOPE} yalm per yalm under them): no stairs there', DC._at(geom))
+        worst = max(offs, default=(0.0, None))
+        if worst[0] > TREAD_ANGLE:
+            E('stairs', f'{fid}: treads run {worst[0]:.0f}° off square to the height gradient (max {TREAD_ANGLE:.0f})',
+              worst[1])
+        v, xy = heights.samples(level, geom)
+        rise = None
+        if v.size:
+            t = xy @ np.array([math.cos(math.radians(up)), math.sin(math.radians(up))])
+            lo, hi = np.percentile(t, 20), np.percentile(t, 80)
+            rise = round(abs(float(np.median(v[t >= hi]) - np.median(v[t <= lo]))), 2)
+        rows.append({'id': fid, 'level': level, 'treads': len(treads), 'at': DC._at(geom), 'rise_yalm': rise,
+                     'flat_treads': flat, 'worst_off_deg': round(worst[0], 1)})
+    return rows
+
+
 def approved_blob(bundle):
     """The git blob of the drawing.svg the owner approved (cartographer.status.json), or None."""
     apps = N.status(bundle, 'cartographer').get('approvals', [])
     return apps[-1].get('inputs', {}).get('drawing.svg') if apps else None
+
+
+def pending_change(bundle):
+    """(blob, what) of a change to the approved drawing.svg recorded as pending the owner's re-check, or None."""
+    p = N.status(bundle, 'cartographer').get('pending', [])
+    blob = N.pending(bundle, 'cartographer').get('drawing.svg')
+    return (blob, p[-1].get('what', '')) if blob else None
 
 
 def unwalked(bundle, data=None):
@@ -176,11 +310,15 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     E = lambda c, msg, at=None: errors.append((c, msg, at))
     data = DC.Data(bundle)
     Y = data.Y
-    # the floorplan is the approved one, and the decorator adds to it
-    want = approved_blob(bundle)
+    # the floorplan is the approved one (or a recorded change to it pending the owner's re-check), and the decorator
+    # adds to it
+    want, change = approved_blob(bundle), pending_change(bundle)
     have = git_blob(drawing_path) if os.path.exists(drawing_path) else None
     if want is None:
         E('floorplan', "the cartographer's drawing has no owner approval in cartographer.status.json")
+    elif change and have == change[0] and have != want:
+        warnings.append(('floorplan', f'drawing.svg is a change to the approved drawing pending the owner\'s re-check: '
+                         f'{change[1]}', None))
     elif have != want:
         E('floorplan', f'drawing.svg ({(have or "missing")[:10]}) is not the approved drawing ({want[:10]})')
     drawing = DC.read_drawing(drawing_path, repo)
@@ -189,6 +327,7 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     clash = sorted(set(decor.ids) & set(_ids(drawing_path)))
     if clash:
         E('structure', f'ids of the drawing reused in decor.svg: {clash[:5]}')
+    m['stairs'] = stair_rows(decor, drawing, bundle, Y, E)
     # every piece of floor nobody walks, and every draw note, is explained
     pieces = unwalked(bundle, data)
     draw_notes = [n for n in N.notes(bundle, 'decorator') if n.get('kind') == 'draw']
@@ -289,6 +428,10 @@ def report_md(res):
               f'{", ".join(r["by"]) or "**nothing**"} |' for r in m.get('explained', [])]
     lines += ['', '## Notes', '', '| note | answered by |', '|---|---|']
     lines += [f'| {r["id"]} | {", ".join(r["by"]) or "**nothing**"} |' for r in m.get('notes', [])]
+    lines += ['', '## Stairs', '', '| flight | level | treads | at | rise (yalm) | treads on flat floor | worst angle off '
+              'the gradient (°) |', '|---|---|---|---|---|---|---|']
+    lines += [f'| {r["id"]} | {r["level"]} | {r["treads"]} | {tuple(round(v) for v in r["at"]) if r["at"] else ""} | '
+              f'{r["rise_yalm"]} | {r["flat_treads"]} | {r["worst_off_deg"]} |' for r in m.get('stairs', [])]
     lines += ['', '## Labels', '', '| label | anchor | room | leader | source |', '|---|---|---|---|---|']
     lines += [f'| {r["id"]} | {r["at"]} | {r["room"] or ""} | {"yes" if r["leader"] else ""} | {r["note"]} |'
               for r in m.get('labels', [])]

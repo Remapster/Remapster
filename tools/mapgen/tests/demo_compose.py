@@ -1,12 +1,11 @@
 """python -m tools.mapgen.tests.demo_compose <out.png>: compose --preview of a synthetic town from a hand-made
-drawing.svg (terraces split by a wall and joined by stairs, a walkway with the street edge hidden under it, a sloping
+drawing.svg and decor.svg (terraces split by a wall and joined by the decorator's stairs, a walkway with the street edge hidden under it, a sloping
 square with a sunken yard below it, a door, a building, a tree, a label with a line break and one with a leader), for looking at the shading."""
 import os
 import shutil
 import sys
 
 import numpy as np
-from shapely.geometry import box
 from tools.mapgen import compose
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.tests import test_compose as T
@@ -24,10 +23,13 @@ DRAW = T.HEAD + f'''
 <path id="wall.walkway" class="rm-m-wall_built" d="M60,40 L80,40 M60,100 L80,100"/></g>
 <g id="walls-hidden"><path id="hidden.1" class="rm-m-wall_built" d="M70,40 L70,100"/></g>
 <g id="doors"><use id="door.1" href="#rm-door" x="196" y="116" width="8" height="8"/></g>
-<g id="stairs"><path class="rm-m-step" d="M120,60 L120,80 M122,60 L122,80 M124,60 L124,80 M126,60 L126,80 M128,60 L128,80"/></g>
 <g id="decorations"><use href="#rm-tree" x="30" y="100" width="6" height="6"/></g>
 </svg>
 '''
+FLIGHT = T.decor('<g id="flight.mid"><path class="rm-m-step" d="M120,60 L120,80 M122,60 L122,80 M124,60 L124,80 '
+                 'M126,60 L126,80 M128,60 L128,80"/></g>')
+
+
 def hfn(x, y):
     h = np.where(x < 120, 0.0, 6.0)
     ramp = (x >= 120) & (x < 130) & (y >= 60) & (y <= 80)
@@ -45,7 +47,7 @@ labels = [{'id': 'sq', 'type': 'place', 'anchor': {'map': [170, 75]}, 'label': {
            'leader': {'points': [[20, 0]], 'shape': 'elbow', 'start': 'dot'}}]
 with T.TempRepo() as repo:
     b0 = Bundle(T.KEY, repo=repo.root)
-    b = repo.bundle(DRAW, {0: h, 1: T.walkway()}, stairs=[(box(120, 60, 130, 80), 0.0)], labels=labels,
+    b = repo.bundle(DRAW, {0: h, 1: T.walkway()}, decor=FLIGHT, labels=labels,
                     folder=os.path.join(b0.root, 'agent-in', 'out'))
     png = compose.build(b, repo.root, preview=True, png_size=2048)
     print(b.read_json('compose', 'preview.json'))

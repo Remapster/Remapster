@@ -26,7 +26,8 @@ from .bundle import polygons, read_geojson, union
 
 SVG_NS = 'http://www.w3.org/2000/svg'
 XLINK = '{http://www.w3.org/1999/xlink}href'
-GROUPS_FIXED = ['water', 'context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'stairs', 'decorations']
+GROUPS_FIXED = ['water', 'context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations']
+STAIRS = 'stairs are the decorator\'s (decor.svg, SPEC 20): a height change with no wall is plain floor here'
 SHAPES = {'path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse'}
 ALLOWED = SHAPES | {'g', 'use', 'desc', 'title'}
 FORBIDDEN = {'image', 'foreignObject', 'script', 'style', 'iframe', 'video', 'audio', 'a', 'text', 'filter', 'pattern',
@@ -45,7 +46,6 @@ TOL = {
     'door_near': 1.0, 'door_gap': 0.5,
     'marker_slack': 0.5,
     'hidden_inset': 0.1, 'hidden_max': 1.0,
-    'tread_slack': 1.0, 'tread_angle': 15.0, 'tread_spacing_mu': 2.0, 'tread_count_off': 0.25,
     'detail_vpm': 40.0, 'detail_short': 0.10, 'short_seg': 1.0,
     'long_seg': 8.0, 'long_min': 0.5, 'crossing_hidden': 0.5, 'label_gap': 2.0,
     'axis_deg': 2.0,
@@ -198,14 +198,11 @@ class Drawing:
     def __init__(self):
         self.floors = {}          # level -> geometry
         self.walls, self.hidden = [], []
-        self.treads = []          # LineStrings in `stairs`
-        self.stair_stencils = []  # Points of <use href="#rm-stairs">
         self.doors = []           # Points of <use href="#rm-door">
         self.interiors = Polygon()  # the closed shapes in `interiors` (shops, floor behind doors)
         self.buildings = Polygon()  # the closed shapes in `buildings`
         self.context = []           # the filled shapes in `context`
         self.water = []             # the filled shapes in `water`
-        self.desc = {}            # group id -> [desc text]
         self.groups = []
         self.errors = []
         self.wall_vertices = 0
@@ -306,6 +303,10 @@ def read_drawing(path, repo='.'):
             err(('structure', f'top-level <{tag}> outside the groups', None))
             continue
         names.append(g.get('id'))
+    if 'stairs' in names:
+        err(('structure', f'a `stairs` group: {STAIRS}', None))
+        names = [n for n in names if n != 'stairs']
+        top = [g for g in top if g.get('id') != 'stairs']
     floors = [n for n in names if n and re.fullmatch(r'floor-L\d+', n)]
     expected = sorted(floors, key=lambda n: int(n[7:])) + [n for n in GROUPS_FIXED if n in names]
     unknown = [n for n in names if n not in floors and n not in GROUPS_FIXED]
@@ -318,7 +319,6 @@ def read_drawing(path, repo='.'):
         gid = g.get('id')
         if etree.QName(g).localname != 'g':
             continue
-        d.desc[gid] = [x.text or '' for x in g.iter(f'{{{SVG_NS}}}desc')]
         for el in g.iter():
             if not isinstance(el.tag, str):
                 continue
@@ -328,9 +328,12 @@ def read_drawing(path, repo='.'):
                 if name == 'door':
                     d.doors.append(use_point(el, anchors.get(name, (0.0, 0.0))))
                 elif name == 'stairs':
-                    d.stair_stencils.append(use_point(el, anchors.get(name, (0.0, 0.0))))
+                    err(('structure', f'a stairs stencil in `{gid}`: {STAIRS}', None))
                 continue
             if tag not in SHAPES:
+                continue
+            if 'rm-m-step' in _cls(el):
+                err(('structure', f'{el.get("id") or tag} in `{gid}` is drawn as a step: {STAIRS}', None))
                 continue
             try:
                 rings = element_rings(el)
@@ -345,8 +348,6 @@ def read_drawing(path, repo='.'):
                 ls = lines_of(rings)
                 (d.walls if gid == 'walls' else d.hidden).extend(ls)
                 d.wall_vertices += sum(len(pts) for pts, _ in rings)
-            elif gid == 'stairs':
-                d.treads.extend(lines_of(rings))
             elif gid in ('interiors', 'buildings'):
                 a = area_of([r for r in rings if r[1]], True)
                 setattr(d, gid, getattr(d, gid).union(a))
@@ -413,7 +414,6 @@ class Data:
         self.doors = [f for f in ff if f['properties']['kind'] == 'door' and f['id'] not in ex_feats]
         self.markers = [f for f in ff if f['properties']['kind'] == 'marker'
                         and any(k in f['properties'].get('marker', '') for k in MARKERS_REQUIRED)]
-        self.stairs = stair_regions(bundle)
         self.axes = main_axes(shapely.union_all(list(self.ref.values())) if self.ref else Polygon())
         self.ledge = ledge_distance(bundle, self.frame['params']['climb'], Y)
         from . import structure as ST
@@ -470,16 +470,6 @@ def ledge_distance(bundle, climb, Y):
     if step is None:
         return None
     return ndimage.distance_transform_edt(~step) * (512.0 / step.shape[0]) / Y
-
-
-def stair_regions(bundle):
-    """Stair regions of stairs.geojson with `up` (map degrees, 0 east, clockwise as y runs south, or None) and
-    `treads`; none before the `stairs` stage has run."""
-    if not bundle.exists('geometry', 'stairs.geojson'):
-        return []
-    return [{'id': f['id'], 'geom': f['geometry'], 'up': f['properties'].get('up'),
-             'treads': f['properties'].get('treads', 0), 'level': f['properties'].get('level', 0)}
-            for f in bundle.read_features('geometry', 'stairs.geojson')]
 
 
 # ---- measures ----------------------------------------------------------------------------------------------------
@@ -685,39 +675,6 @@ def check(drawing, data, labels=None, repo='.'):
             if g.length / Y > t['hidden_max']:
                 E('levels', f'a {g.length / Y:.1f} yalm wall under an upper floor is in `walls`, not `walls-hidden`',
                   _at(g))
-    # stairs and tread counts
-    has_note = bool(''.join(drawing.desc.get('stairs', [])).strip())
-    counts = {r['id']: 0 for r in data.stairs}
-    outside = 0
-    for tr in drawing.treads:
-        mid = tr.interpolate(0.5, normalized=True)
-        a = math.degrees(math.atan2(tr.coords[-1][1] - tr.coords[0][1], tr.coords[-1][0] - tr.coords[0][0])) % 180
-        hit = [r for r in data.stairs if r['geom'].buffer(t['tread_slack'] * Y).contains(mid)]
-        if not hit:
-            outside += 1
-            continue
-        r = hit[0]
-        counts[r['id']] += 1
-        if r['up'] is not None:
-            off = float(angle_off(a, (r['up'] + 90) % 180, 180.0))
-            if off > t['tread_angle']:
-                E('stairs', f'tread at ({mid.x:.1f}, {mid.y:.1f}) in {r["id"]} is {off:.0f}° off across `up` '
-                  f'(max {t["tread_angle"]})', (mid.x, mid.y))
-    if outside:
-        W('stairs', f'{outside} treads outside every stair region' + ('' if has_note else
-          ' and no <desc> note in `stairs` says what shows them'), None)
-    m['treads'] = {'drawn': len(drawing.treads), 'outside': outside, 'regions': len(data.stairs)}
-    for r in data.stairs:
-        stencil = any(r['geom'].buffer(t['tread_slack'] * Y).contains(p) for p in drawing.stair_stencils)
-        across = extent_along(r['geom'], r['up'])
-        want = min(r['treads'], int(across / t['tread_spacing_mu'])) if r['up'] is not None else r['treads']
-        got = counts[r['id']]
-        if got == 0 and not stencil:
-            if not has_note:
-                W('tread count', f'{r["id"]} ({r["treads"]} treads) is not drawn and no <desc> note says why',
-                  _at(r['geom']))
-        elif not stencil and want and abs(got - want) / want > t['tread_count_off']:
-            W('tread count', f'{r["id"]}: {got} treads drawn, expected about {want}', _at(r['geom']))
     # over-detail and simplicity
     simp = simplicity(walls_all, Y, data.axes, drawing.wall_vertices or None, t['short_seg'], t['axis_deg'],
                       t['long_seg'])
@@ -779,16 +736,6 @@ def blocked(box, direction, walls, floor, Y):
     inner = box.intersection(floor)
     cut = inner.difference(walls.buffer(0.05 * Y))
     return len([g for g in pieces(cut) if g.area > 0.05 * inner.area]) > 1
-
-
-def extent_along(geom, up):
-    if up is None:
-        return 0.0
-    a = math.radians(up)
-    d = np.array([math.cos(a), math.sin(a)])
-    c = np.asarray(geom.exterior.coords) if geom.geom_type == 'Polygon' else np.asarray(geom.envelope.exterior.coords)
-    proj = c @ d
-    return float(proj.max() - proj.min())
 
 
 def _at(geom):
@@ -886,7 +833,7 @@ def report_md(res):
 
 
 GEOMETRY = ('structure', 'coverage', 'spill', 'no roofs', 'levels', 'walls on the edge', 'edge covered', 'exits', 'doors',
-            'markers', 'stairs', 'rooms')
+            'markers', 'rooms')
 
 
 def preview_check(bundle, folder, repo='.'):

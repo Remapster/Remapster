@@ -11,7 +11,7 @@ A sandbox holds:
   file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent labels);
 - a hardlink to brief.md (generated in build/mapgen/<map>/);
 - hardlinks to zones/: the role's notes (<role>.notes.json, SPEC 18), features.geojson (RID boxes and markers),
-  stairs.geojson (stair boxes found in the texture map), the game map, and the texture and height map of each
+  the game map, and the texture and height map of each
   extracted layer (zones/.../extract/, SPEC 16; a map with no extraction gets the level maps of SPEC 7 instead),
   with sidecars. Not walkable.geojson, edges.geojson or extract/floor.geojson: the floor is the checks' reference
   only (SPEC 9.1, 18);
@@ -48,7 +48,7 @@ STENCILS = 'assets/stencils'
 COMMON_DOCS = [('view.py', f'{AGENT_DIR}/view.py'),
                ('style/style-sheet.md', 'docs/style/style-sheet.md'), ('style/tokens.json', 'docs/style/tokens.json'),
                ('style/tokens.css', 'docs/style/tokens.css'), ('format.md', 'docs/ornaments/format.md')]
-LINKED = ('features.geojson', 'stairs.geojson')
+LINKED = ('features.geojson',)
 WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
 GALLERY = 'docs/mapgen/gallery'
 GALLERY_BUILD = 'build/mapgen/gallery'

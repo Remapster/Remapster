@@ -1,6 +1,6 @@
 """python -m tools.mapgen <stage> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
 
-Stages: frame, collision, bake, reach, features, walkable, heights, render, texture, stairs, refs, brief, compose, check,
+Stages: frame, collision, bake, reach, features, walkable, heights, render, texture, refs, brief, compose, check,
 all (every stage in order), and regress (all + check on the regression set, one table against the POC and survey
 numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and skips maps with no drawing;
 `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `texprobe <map>` runs the texture
@@ -26,8 +26,8 @@ log = logging.getLogger('mapgen')
 
 REGRESS = ['151_1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
-STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'stairs',
-          'refs', 'brief', 'compose', 'check']
+STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'refs',
+          'brief', 'compose', 'check']
 
 
 def baselines():
@@ -47,9 +47,6 @@ def run_stage(stage, bundle, client):
     if stage == 'features':
         from . import features
         return features.build(bundle, client)
-    if stage == 'stairs':
-        from . import stairs
-        return stairs.build(bundle)
     if stage == 'heights':
         from . import heights
         return heights.build(bundle)
@@ -83,11 +80,9 @@ def run_all(map_key, client):
 
 
 def step_note(r):
-    """Stair regions, door and exit cuts for the regress summary line."""
-    st, c = r.get('stairs'), r.get('cuts')
+    """Door and exit cuts for the regress summary line."""
+    c = r.get('cuts')
     out = ''
-    if st is not None:
-        out += f'; stair regions {len(st)}, treads {sum(f["treads"] for f in st)}'
     if c:
         n_exits = len(c['exits_cut']) + len(c['exits_uncut'])
         out += f'; doors cut {len(c["doors_cut"])}/{c["doors"]}, exits cut {len(c["exits_cut"])}/{n_exits}'
@@ -183,6 +178,10 @@ def main(argv=None):
         for m in a.maps:
             probs = notes.problems(Bundle(m))
             print(f'{m}: ' + ('notes and status files clean' if not probs else '\n  ' + '\n  '.join(probs)))
+            for role in notes.ROLES:
+                if notes.pending(Bundle(m), role):
+                    print(f'{m}: {role}: a change pending the owner\'s re-check: '
+                          f'{notes.status(Bundle(m), role)["pending"][-1].get("what", "")}')
             bad += len(probs)
         return 1 if bad else 0
     if a.stage == 'drawsheet':

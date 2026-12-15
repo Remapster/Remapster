@@ -17,7 +17,6 @@ zones/<zone>/map<N>/         per-map files; N is Remapster's 1-based map number 
   walkable.geojson           walkable pieces, interiors, water, unreached components (map units)
   edges.geojson              outline and inner edges
   features.geojson           doors, zone lines, lifts, sub-area boxes, markers
-  stairs.geojson             stair regions found in the texture render (colour or visual depth)
   texturemap.L<k>.webp .json textured top-down render per level        not in git (Square Enix data)
   texturemap.full.webp .json the same with no cut                       not in git
   gamemap.webp .json         the client's own map, decoded              not in git

@@ -10,10 +10,9 @@ import unittest
 
 import numpy as np
 from PIL import Image
-from shapely.geometry import box
 
 from tools.mapgen import compose, draw as D, imgio
-from tools.mapgen.bundle import Bundle, feature
+from tools.mapgen.bundle import Bundle
 from tools.mapgen.tests import soup
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
@@ -28,7 +27,7 @@ FLOOR = '<path id="floor.street" class="rm-f-floor_built" d="M20,20 L220,20 L220
 RING = '<path id="wall.out" class="rm-m-wall_built" d="M20,20 L220,20 L220,120 L20,120 Z"/>'
 
 # A town street in two terraces split by a built wall at x = 120, a level-1 walkway over the west terrace with the
-# street edge under it hidden, a door, a flight of steps, a tree, a building and some water.
+# street edge under it hidden, a door, a tree, a building and some water; the decorator's flight of steps.
 TERRACES = HEAD + f'''
 <g id="floor-L0">{FLOOR}</g>
 <g id="floor-L1"><path id="floor.walkway" class="rm-f-floor_built" d="M60,40 L80,40 L80,100 L60,100 Z"/></g>
@@ -41,19 +40,25 @@ TERRACES = HEAD + f'''
   <path id="wall.walkway" class="rm-m-wall_built" d="M60,40 L80,40 M60,100 L80,100"/></g>
 <g id="walls-hidden"><path id="hidden.1" class="rm-m-wall_built" d="M70,40 L70,100"/></g>
 <g id="doors"><use id="door.1" href="#rm-door" x="196" y="116" width="8" height="8"/></g>
-<g id="stairs"><desc>a short flight by the gate, seen as treads in the texture map</desc>
-  <path id="tread.1" class="rm-m-step" d="M100,30 L100,36"/></g>
 <g id="decorations"><use href="#rm-tree" x="30" y="100" width="6" height="6"/></g>
 </svg>
 '''
 
-# The same street with the terraces joined by a stair region (x 110 to 120) and no wall between them.
+
+def decor(stairs):
+    """A decor.svg (SPEC 19, 20) holding only these flights."""
+    return HEAD + f'<g id="landmarks"/><g id="decorations"/><g id="stairs">{stairs}</g></svg>'
+
+
+GATE_FLIGHT = decor('<g id="flight.gate"><desc>a short flight by the gate</desc>'
+                    '<path id="tread.1" class="rm-m-step" d="M100,30 L100,36"/></g>')
+# The same street with the terraces joined by the decorator's flight (x 110 to 118) and no wall between them.
 STAIR_JOIN = HEAD + f'''
 <g id="floor-L0">{FLOOR}</g>
 <g id="walls">{RING}</g>
-<g id="stairs"><path class="rm-m-step" d="M112,20 L112,120 M116,20 L116,120"/></g>
 </svg>
 '''
+JOIN_FLIGHT = decor('<g id="flight.join"><path class="rm-m-step" d="M112,20 L112,120 M116,20 L116,120"/></g>')
 
 # A field: the north half 6 yalm above the south half, the edge between drawn as a natural wall.
 FIELD = HEAD + '''
@@ -101,19 +106,20 @@ class TempRepo:
     def __exit__(self, *exc):
         shutil.rmtree(self.root)
 
-    def bundle(self, drawing, heights, stairs=(), theme='town', labels=None, folder=None):
+    def bundle(self, drawing, heights, decor=None, theme='town', labels=None, folder=None):
         b = Bundle(KEY, repo=self.root)
         fr = soup.frame(theme_kind=theme)
         fr['grid'] = SIZE
         b.write_json(fr, 'frame.json')
         for k, h in heights.items():
             imgio.write_height(b.zone, f'heightmap.L{k}', h, {'level': k})
-        b.write_features([feature(f'stairs.0.{i}', 'stairs', g, level=0, up=up, treads=8)
-                          for i, (g, up) in enumerate(stairs)], 'geometry', 'stairs.geojson')
         folder = folder or b.zone
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, 'drawing.svg'), 'w') as fh:
             fh.write(drawing)
+        if decor is not None:
+            with open(os.path.join(folder, 'decor.svg'), 'w') as fh:
+                fh.write(decor)
         if labels is not None:
             with open(os.path.join(folder, 'labels.json'), 'w') as fh:
                 json.dump({'labels': labels}, fh)
@@ -166,7 +172,7 @@ class ComposeTests(unittest.TestCase):
 
     def terraces(self, **kw):
         h = street(lambda x, y: np.where(x < 120, 0.0, 6.0))
-        return self.repo.bundle(TERRACES, {0: h, 1: walkway()}, **kw)
+        return self.repo.bundle(TERRACES, {0: h, 1: walkway()}, decor=GATE_FLIGHT, **kw)
 
     def test_contract_and_groups(self):
         from tools.mapgen import check
@@ -180,7 +186,7 @@ class ComposeTests(unittest.TestCase):
                           ('pond', 'water.gen.fill'), ('pond.edge', 'water.gen.edge'), ('house', 'buildings.gen.blocks'),
                           ('wall.out', 'walls.gen.L0'), ('wall.mid', 'walls.gen.L0'), ('wall.walkway', 'walls.gen.L1'),
                           ('hidden.1', 'walls.gen.hidden'), ('door.1', 'buildings.gen.doors'),
-                          ('tread.1', 'steps.gen.stairs'), ('context.0', 'terrain.gen.context'),
+                          ('flight.gate', 'steps.gen.stairs'), ('context.0', 'terrain.gen.context'),
                           ('decorations.0', 'decorations.gen.stencils'), ('grid.lines', 'grid.gen')):
             self.assertEqual(parent_id(root, el), group, el)
         self.assertEqual(by_id(root, 'walls.gen.hidden').get('stroke-dasharray'), '1 1.5')
@@ -206,7 +212,7 @@ class ComposeTests(unittest.TestCase):
     def test_terraces_joined_by_stairs(self):
         """Two flat tones and a ramp on the stairs, no isoband edge, no shadow on the stairs."""
         h = street(lambda x, y: np.clip((x - 110) * 0.6, 0, 6))
-        b = self.repo.bundle(STAIR_JOIN, {0: h}, stairs=[(box(110, 20, 120, 120), 0.0)])
+        b = self.repo.bundle(STAIR_JOIN, {0: h}, decor=JOIN_FLIGHT)
         root = parse(compose.build(b, self.repo.root))
         info = b.read_json('compose', 'compose.json')['tone']
         self.assertEqual((info['regions'], info['ramps'], info['isoband_regions']), (2, 1, 0))

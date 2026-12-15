@@ -142,7 +142,6 @@ def text(bundle, repo='.'):
     s = frame['s']
     feats = bundle.read_features('geometry', 'walkable.geojson')
     ff = bundle.read_features('geometry', 'features.geojson') if bundle.exists('geometry', 'features.geojson') else []
-    stairs = bundle.read_features('geometry', 'stairs.geojson') if bundle.exists('geometry', 'stairs.geojson') else []
     summary = bundle.read_json('geometry', 'summary.json') if bundle.exists('geometry', 'summary.json') else {}
     from tools.gatherers.cli import zone_name
     names = {}
@@ -208,20 +207,6 @@ def text(bundle, repo='.'):
                   '`buildings`), not on the marker.', '', '| marker | at (map units) |', '|---|---|']
         lines += [f'| {f["properties"].get("marker")} | {_at(f["geometry"])} |' for f in markers]
 
-    lines += ['', '## Stair regions', '', 'Found in the texture map by colour and depth (`stairs.geojson`). Confirm '
-              'each in the texture map before drawing treads; a false one may be striped paving or a railing. '
-              '`up` is the direction the flight climbs (map °, 0 east, clockwise, as y runs south). `signal` says '
-              'what found it: colour, depth or both. `score` is 0 to 1.', '']
-    if stairs:
-        lines += ['| id | level | treads | tread spacing (yalm) | up (°) | signal | score | at (map units) |',
-                  '|---|---|---|---|---|---|---|---|']
-        for f in sorted(stairs, key=lambda f: (-f['properties']['treads'], f['id'])):
-            pr = f['properties']
-            lines.append(f'| {f["id"]} | {pr["level"]} | {pr["treads"]} | {pr["tread_yalm"]} | {pr["up"]} | '
-                         f'{pr["signal"]} | {pr["score"]} | {_at(f["geometry"])} |')
-    else:
-        lines.append('None found.')
-
     trim = trim_doc(bundle)
     if trim and trim.get('layers'):
         lines += pictures(bundle, trim)
@@ -243,8 +228,8 @@ def text(bundle, repo='.'):
                   'map shows, not the trigger box in `features.geojson`. A room\'s floor includes the part nobody '
                   'reaches (behind its counter, under its furniture): see "Floor nobody walks". drawcheck wants 85% '
                   'of each room\'s floor inside such an outline. Rooms the notes exclude are not listed. Rooms that share a box sit one above the other: draw both outlines. '
-                  '`doors` lists the doors within 1 yalm of the room: follow them to see how rooms, back passages and '
-                  'stairs join.', '',
+                  '`doors` lists the doors within 1 yalm of the room: follow them to see how rooms and back passages '
+                  'join.', '',
                   '| sub-area | floor (map units²) | height (yalm) | box (map units) | layer | doors |',
                   '|---|---|---|---|---|---|']
         for sa in sorted(rooms):
@@ -275,8 +260,7 @@ def text(bundle, repo='.'):
                 to = ', '.join(f'{f["properties"]["rid"]} to {zname(f["properties"]["dest_zone"])}' for f in beyond)
                 warn.append(f'Floor past exit {to}: {u["area_u2"]} map units² at {_bbox(u["bbox"])}, height '
                             f'{u["h"]}. The way on beyond the zone line (a road, a bridge, a stairway). Not walkable '
-                            'here: draw it faintly in `context` for its whole length as the texture map shows it, '
-                            'with its treads in `stairs` (and a `<desc>`) if it is a stairway.')
+                            'here: draw it faintly in `context` for its whole length as the texture map shows it.')
                 continue
             warn.append(f'Floor no path reaches: {u["area_u2"]} map units² at {_bbox(u["bbox"])}, height {u["h"]}. '
                         'Where the pictures show it at floor height it is in "Floor nobody walks": draw it as floor. '
@@ -290,7 +274,7 @@ def text(bundle, repo='.'):
     for k, area, b, g in behind_doors(feats, door_feats, s):
         warn.append(f'Floor behind a door: {area} map units² at {_bbox(b)}, a separate piece of level 0 that doors '
                     f'{", ".join(near_ids(g, door_feats, s))} open onto (a back passage, yard or stair down). Draw it '
-                    'as one closed outline in `interiors`, with its stairs, not as street, unless the game map draws '
+                    'as one closed outline in `interiors`, not as street, unless the game map draws '
                     'it as street. No wall is needed round it.')
     lines += ['', '## Warnings', '']
     lines += [f'- {w}' for w in warn] or ['None.']

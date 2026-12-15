@@ -14,7 +14,8 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
                             "inputs": {"trim.json": "<git blob>"}}],
              "decisions": [{"at": ..., "by": ..., "text": ..., "applies_to": ...}],
              "findings": [{"id": ..., "at": ..., "by": ..., "text": ..., "applies_to": ...}],
-             "history": [{"at": ..., "by": ..., "what": ..., "commit": ...}]}
+             "history": [{"at": ..., "by": ..., "what": ..., "commit": ...}],
+             "pending": [{"at": ..., "by": ..., "what": ..., "inputs": {"drawing.svg": "<git blob>"}}]}
 
 `applies_to` names what a note is about: any of `sub_area` (an id), `box` ([u0, v0, u1, v1] map units), `feature`
 (a feature id of features.geojson) and `name`. Note kinds that tools act on:
@@ -25,7 +26,9 @@ Other kinds (`draw`, `confirm`, `note`, ...) are read by the agent and by people
 
 Notes are inputs to agents, so they pass the same leak check as the agent's sandbox (sandbox.TRACES): no Spalose art
 and no description of his map of the zone. An approval records the git blobs of the inputs it approved, so a rerun
-can tell whether they changed since (`stale`).
+can tell whether they changed since (`stale`). A change made after the approval on purpose, which the owner has
+yet to check, is recorded under `pending` with its reason and the new blobs: it is not a problem, and the decorator
+may build on it (`pending`).
 """
 import json
 import os
@@ -117,6 +120,12 @@ def stale(bundle, role):
     return out
 
 
+def pending(bundle, role):
+    """{input: blob} of the role's last pending change (recorded, awaiting the owner's re-check), {} when none."""
+    p = status(bundle, role).get('pending', [])
+    return dict(p[-1].get('inputs', {})) if p else {}
+
+
 def problems(bundle):
     """Format, leak and approval problems of a map's notes and status files; [] when clean."""
     from .sandbox import TRACES
@@ -142,7 +151,10 @@ def problems(bundle):
                     out.append(f'{rel}: note {n.get("id", "?")} lacks {", ".join(miss)}')
                 if n.get('kind') in ACTIONS and not n.get('applies_to'):
                     out.append(f'{rel}: note {n["id"]} ({n["kind"]}) says nothing about what it applies to')
+        waiting = pending(bundle, role)
         for rel, was, now in stale(bundle, role):
+            if now is not None and waiting.get(rel) == now:
+                continue                          # a recorded change, pending the owner's re-check
             out.append(f'{role}: approved input {rel} changed since its approval ({was[:10]} -> '
                        f'{(now or "missing")[:10]})')
     return out

@@ -23,8 +23,7 @@ ZONES_DIR = 'zones'
 PUBLISHED = {('frame.json',): 'frame.json',
              ('geometry', 'walkable.geojson'): 'walkable.geojson',
              ('geometry', 'edges.geojson'): 'edges.geojson',
-             ('geometry', 'features.geojson'): 'features.geojson',
-             ('geometry', 'stairs.geojson'): 'stairs.geojson'}
+             ('geometry', 'features.geojson'): 'features.geojson'}
 
 
 def zone_dir(map_key, repo='.'):
