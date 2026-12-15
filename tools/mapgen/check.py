@@ -520,6 +520,12 @@ def criteria_md(c):
                f'{d.get("short_share")} short, {d.get("axis_share")} on the axes; attempt 1 '
                f'{a1.get("vertices_per_100_yalm")}, {a1.get("short_share")}, {a1.get("axis_share")} | '
                f'{_pf(c["L12"]["ok"])} |')
+    if 'decor' in c:
+        k = c['decor']
+        out.append(f'| decorator (SPEC 19) | {k["elements"]} decor elements, {k["labels"]} labels, {k["explained"]}/'
+                   f'{k["pieces"]} pieces of floor nobody walks explained; '
+                   f'{"; ".join((k["errors"] + k["sandbox"])[:5]) or "decorcheck and its sandbox clean"} | '
+                   f'{_pf(k["ok"])} |')
     out.append('| L13 human review | owner checklist | owner |')
     if a and a.get('miss_regions'):
         out += ['', 'Where L1 misses (grid squares by off-art wall length at the judged shift):', '',

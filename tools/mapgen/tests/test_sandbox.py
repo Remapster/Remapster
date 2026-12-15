@@ -299,10 +299,10 @@ class ProcessTests(Sandbox):
     """verify enforces the process: the drawcheck round limit and no tracing scripts (attempt-4 lessons)."""
 
     def test_rounds_over_the_limit(self):
-        with open(self.path(sandbox.RUN_LOG), 'w') as fh:
+        with open(self.path(sandbox.ROLES['cartographer'].log), 'w') as fh:
             fh.write('a\n' * sandbox.ROUNDS)
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
-        with open(self.path(sandbox.RUN_LOG), 'a') as fh:
+        with open(self.path(sandbox.ROLES['cartographer'].log), 'a') as fh:
             fh.write('b\n')
         self.assertTrue(any('drawcheck runs' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
 

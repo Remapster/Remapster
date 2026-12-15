@@ -1,29 +1,34 @@
-"""The drawing agent's sandbox (SPEC.md 9.1, 9.2): `agent-in` fills build/mapgen/<map>/agent-in/ with exactly the
-files the agent may see, `agent-out` copies its drawing to zones/ once drawcheck passes, and `verify` is criterion
-L11 (the agent never saw the art).
+"""The agents' sandboxes (SPEC.md 9.1, 9.2, 19): `agent-in` fills a role's folder with exactly the files the agent may
+see, `agent-out` copies its outputs to zones/ once its check passes, and `verify` is criterion L11 (the agent never
+saw the art). Two roles draw (SPEC 18): the cartographer in build/mapgen/<map>/agent-in/, the decorator in
+build/mapgen/<map>/decor-in/ (ROLES).
 
-agent-in holds:
-- CARTOGRAPHER.md (the agent's instructions) and view.py from tools/mapgen/agent/, style/ (style-sheet.md, tokens.json, tokens.css and
-  assets/stencils/), and format.md from docs/ornaments/: copies, pinned by their git blob, which must equal the
-  committed version;
+A sandbox holds:
+- the role's instructions (CARTOGRAPHER.md or DECORATOR.md) and view.py from tools/mapgen/agent/, style/
+  (style-sheet.md, tokens.json, tokens.css and assets/stencils/), and format.md from docs/ornaments/: copies, pinned
+  by their git blob, which must equal the committed version;
 - frame.json without the check settings (`params.art_style`, `params.client_style`), exits.json (the ornament
   file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent labels);
 - a hardlink to brief.md (generated in build/mapgen/<map>/);
-- hardlinks to zones/: cartographer.notes.json (the notes for this map, SPEC 18), features.geojson (RID boxes and
-  markers), stairs.geojson (stair boxes found in the texture map), the game map, and the texture and height map of
-  each extracted layer (zones/.../extract/, SPEC 16; a map with no extraction gets the level maps of SPEC 7 instead),
-  with sidecars. Not walkable.geojson, edges.geojson or extract/floor.geojson: the floor is drawcheck's reference only
-  (SPEC 9.1, 18);
+- hardlinks to zones/: the role's notes (<role>.notes.json, SPEC 18), features.geojson (RID boxes and markers),
+  stairs.geojson (stair boxes found in the texture map), the game map, and the texture and height map of each
+  extracted layer (zones/.../extract/, SPEC 16; a map with no extraction gets the level maps of SPEC 7 instead),
+  with sidecars. Not walkable.geojson, edges.geojson or extract/floor.geojson: the floor is the checks' reference
+  only (SPEC 9.1, 18);
 - gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
   texture-map triples from build/mapgen/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
-- the previous drawing.svg and labels.json from zones/, if any.
+- the cartographer: its previous drawing.svg and labels.json from zones/, if any;
+- the decorator: the approved drawing.svg (its input, never its output), unwalked.json (the floor nobody walks, each
+  piece with its reason, box and how much of it the drawing holds, from decorcheck.unwalked_doc), and its previous
+  decor.svg and labels.json, if any.
 
 Every placed file is read-only (through a hardlink the original in zones/ too; every writer replaces files by
-rename, so that is safe). out/, scratch/, views/ and preview/ are the agent's. drawcheck writes drawcheck.json and
-drawcheck.md beside them, and appends one line per run to drawcheck.log. MANIFEST.txt lists each placed file with its
-hash; `verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the art's
-traces, and enforces the process (SPEC 9.3): at most ROUNDS drawcheck runs, and no scratch script that contours or
-vectorises a picture.
+rename, so that is safe). out/, scratch/, views/ and preview/ are the agent's. The role's check (drawcheck or
+decorcheck) writes <check>.json and <check>.md beside them and appends one line per run to <check>.log;
+`compose --preview` appends one line per run to preview.log. MANIFEST.txt lists each placed file with its hash;
+`verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the art's
+traces, and enforces the process (SPEC 9.3, 19): at most ROUNDS check runs, at most PREVIEWS previews per round, and
+no scratch script that contours or vectorises a picture or calls the checks around their logs.
 """
 import hashlib
 import json
@@ -33,30 +38,66 @@ import shutil
 import stat
 import subprocess
 import time
+from dataclasses import dataclass
 
 from .imgio import atomic_write, json_text
 
 AGENT_DIR = 'tools/mapgen/agent'
 WRITABLE = ('out', 'scratch', 'views', 'preview')
-DOCS = [('CARTOGRAPHER.md', f'{AGENT_DIR}/CARTOGRAPHER.md'), ('view.py', f'{AGENT_DIR}/view.py'),
-        ('style/style-sheet.md', 'docs/style/style-sheet.md'), ('style/tokens.json', 'docs/style/tokens.json'),
-        ('style/tokens.css', 'docs/style/tokens.css'), ('format.md', 'docs/ornaments/format.md')]
 STENCILS = 'assets/stencils'
-LINKED = ('cartographer.notes.json', 'features.geojson', 'stairs.geojson')
-WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # drawcheck's reference: never in agent-in
+COMMON_DOCS = [('view.py', f'{AGENT_DIR}/view.py'),
+               ('style/style-sheet.md', 'docs/style/style-sheet.md'), ('style/tokens.json', 'docs/style/tokens.json'),
+               ('style/tokens.css', 'docs/style/tokens.css'), ('format.md', 'docs/ornaments/format.md')]
+LINKED = ('features.geojson', 'stairs.geojson')
+WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
 GALLERY = 'docs/mapgen/gallery'
 GALLERY_BUILD = 'build/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
 EXTRACTED = 'extract'                       # zones/.../extract/: the agent-extracted layer maps (SPEC 16)
 CHECK_PARAMS = ('art_style', 'client_style')
-PREVIOUS = ('drawing.svg', 'labels.json')
-CHECK_OUT = ('drawcheck.json', 'drawcheck.md', 'drawcheck.log')
-ROUNDS = 3                                  # drawcheck runs the agent may make (CARTOGRAPHER.md, SPEC 9.3)
-RUN_LOG = 'drawcheck.log'
+ROUNDS = 3                                  # check runs the agent may make (CARTOGRAPHER.md, DECORATOR.md, SPEC 9.3)
+PREVIEWS = 3                                # `compose --preview` runs per round (SPEC 19)
+PREVIEW_LOG = 'preview.log'
+
+
+@dataclass(frozen=True)
+class Role:
+    """A drawing agent (SPEC 18): its sandbox folder under build/mapgen/<map>/, its instructions, its check (whose
+    runs are its rounds), the outputs agent-out copies to zones/ and what it gets from zones/ besides the common files:
+    `previous` (copied, its earlier outputs) and `inputs` (hardlinked, required)."""
+    name: str
+    folder: str
+    doc: str
+    check: str
+    outputs: tuple
+    inputs: tuple = ()
+
+    @property
+    def docs(self):
+        return [(self.doc, f'{AGENT_DIR}/{self.doc}')] + COMMON_DOCS
+
+    @property
+    def notes(self):
+        return f'{self.name}.notes.json'
+
+    @property
+    def log(self):
+        return f'{self.check}.log'
+
+    @property
+    def check_out(self):
+        return (f'{self.check}.json', f'{self.check}.md', self.log, PREVIEW_LOG)
+
+
+ROLES = {'cartographer': Role('cartographer', 'agent-in', 'CARTOGRAPHER.md', 'drawcheck', ('drawing.svg', 'labels.json')),
+         'decorator': Role('decorator', 'decor-in', 'DECORATOR.md', 'decorcheck', ('decor.svg', 'labels.json'),
+                           inputs=('drawing.svg',))}
 # Calls that turn a picture into outlines or polygons. A scratch script may measure a step, never trace one (SPEC 9.1).
 TRACING = re.compile(r'find_contours|marching_squares|\bcontourf?\s*\(|findContours|approxPolyDP|approximate_polygon|'
                      r'potrace|rasterio\.features|features\.shapes|vectori[sz]e|skimage\.measure|cv2|'
                      r'subdivide_polygon|\bmeasure\.label|polygonize|trace_outline|douglas|peucker|rdp\b', re.I)
+# Calls that run a check without its log: importing the pipeline's code instead of running its CLI (SPEC 19).
+BYPASS = re.compile(r'\b(?:from|import)\s+tools\b|preview_check|tools\.mapgen\.(?:drawcheck|decorcheck|compose)\b')
 TRACES = re.compile(r'mapgen\.agent|img/maps|art\.png|spalose|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
 TEXT = ('.md', '.json', '.geojson', '.txt', '.svg')
 
@@ -89,8 +130,14 @@ def committed_blob(path):
         return None
 
 
-def folder_of(bundle):
-    return os.path.join(bundle.root, 'agent-in')
+def folder_of(bundle, role='cartographer'):
+    return os.path.join(bundle.root, ROLES[role].folder)
+
+
+def role_of(folder):
+    """The role whose sandbox this is, from the instructions MANIFEST.txt lists."""
+    man = read_manifest(folder) if os.path.exists(os.path.join(folder, 'MANIFEST.txt')) else {}
+    return next((r for r in ROLES.values() if r.doc in man), ROLES['cartographer'])
 
 
 def _unlock(folder):
@@ -123,19 +170,23 @@ def exits_doc(bundle, repo='.'):
             'zone': doc.get('zone'), 'map': doc.get('map'), 'exits': keep}
 
 
-def build(bundle, repo='.', force=False, pin=True):
-    """Fill agent-in. Refuses to replace an agent-in whose out/ holds work, unless `force`. Returns the folder."""
+def build(bundle, repo='.', force=False, pin=True, role='cartographer'):
+    """Fill the role's sandbox. Refuses to replace one whose out/ holds work, unless `force`. Returns the folder."""
     t0 = time.time()
-    folder = folder_of(bundle)
+    R = ROLES[role]
+    folder = folder_of(bundle, role)
     out = os.path.join(folder, 'out')
     if os.path.isdir(out) and os.listdir(out) and not force:
         raise SystemExit(f'{out} holds work: run agent-out first, or pass --force to discard it')
+    for name in R.inputs:
+        if not os.path.exists(os.path.join(bundle.zone, name)):
+            raise SystemExit(f'{os.path.join(bundle.zone, name)}: the {R.name} needs it; run the step before')
     if os.path.exists(folder):
         _unlock(folder)
         shutil.rmtree(folder)
     os.makedirs(os.path.join(folder, 'style', 'stencils'))
     placed = {}                                   # relative path -> pinned source (repo path) or None
-    for rel, src in DOCS:
+    for rel, src in R.docs:
         shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
         placed[rel] = src
     stencils = os.path.join(repo, STENCILS)
@@ -158,6 +209,10 @@ def build(bundle, repo='.', force=False, pin=True):
         raise SystemExit(f'{brief.path(bundle)}: no brief, run the brief stage first')
     _place_link(brief.path(bundle), os.path.join(folder, 'brief.md'))
     placed['brief.md'] = None
+    if role == 'decorator':
+        from . import decorcheck
+        atomic_write(os.path.join(folder, 'unwalked.json'), json_text(decorcheck.unwalked_doc(bundle, repo)))
+        placed['unwalked.json'] = None
     extracted = os.path.join(bundle.zone, EXTRACTED)
     has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
     if has_layers:
@@ -168,10 +223,10 @@ def build(bundle, repo='.', force=False, pin=True):
     for name in sorted(os.listdir(bundle.zone)):
         if has_layers and name.startswith(('heightmap.', 'texturemap.')):
             continue                              # the level maps of SPEC 7 give way to the extracted layers
-        if name in LINKED or name.startswith(IMAGES):
+        if name in LINKED + (R.notes,) + R.inputs or name.startswith(IMAGES):
             _place_link(os.path.join(bundle.zone, name), os.path.join(folder, name))
             placed[name] = None
-        elif name in PREVIOUS:
+        elif name in R.outputs:
             shutil.copyfile(os.path.join(bundle.zone, name), os.path.join(folder, name))
             placed[name] = None
     for rel in placed:
@@ -181,8 +236,9 @@ def build(bundle, repo='.', force=False, pin=True):
     os.chmod(os.path.join(folder, 'gallery'), 0o555)
     for d in WRITABLE:
         os.makedirs(os.path.join(folder, d), exist_ok=True)
-    lines = [f'# agent-in for {bundle.map}, written by `python -m tools.mapgen agent-in`. One line per placed file: '
-             'sha256 (first 16 hex), size, path, and for copied documents the git blob of the committed version.']
+    lines = [f'# {R.folder} for {bundle.map} ({R.name}), written by `python -m tools.mapgen agent-in`. One line per '
+             'placed file: sha256 (first 16 hex), size, path, and for copied documents the git blob of the committed '
+             'version.']
     for rel in sorted(placed):
         p = os.path.join(folder, rel)
         blob = f'  blob {git_blob(p)}' if placed[rel] else ''
@@ -190,7 +246,7 @@ def build(bundle, repo='.', force=False, pin=True):
     atomic_write(os.path.join(folder, 'MANIFEST.txt'), '\n'.join(lines) + '\n')
     os.chmod(os.path.join(folder, 'MANIFEST.txt'), 0o444)
     problems = verify(folder, repo, pin=pin)
-    bundle.log('agent-in', t0, files=len(placed), problems=len(problems))
+    bundle.log('agent-in', t0, role=role, files=len(placed), problems=len(problems))
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11:\n  ' + '\n  '.join(problems))
     return folder
@@ -227,11 +283,12 @@ def read_manifest(folder):
 def verify(folder, repo='.', pin=True):
     """L11 (SPEC 9.1, 13): problems with the sandbox, [] when clean. Checks every manifest file is unchanged; copied
     documents match their pinned blob and, with `pin`, the committed version; no file outside the manifest, the
-    writable folders and drawcheck's output; no art file anywhere; and no trace of the art in the generated text
-    files (manifest files that are not pinned documents, and drawcheck's output)."""
+    writable folders and the check's output; no art file anywhere; and no trace of the art in the generated text
+    files (manifest files that are not pinned documents, and the check's output)."""
     problems = []
+    R = role_of(folder)
     man = read_manifest(folder)
-    pinned = dict(DOCS)
+    pinned = dict(R.docs)
     for rel, m in sorted(man.items()):
         p = os.path.join(folder, rel)
         if not os.path.exists(p):
@@ -262,7 +319,7 @@ def verify(folder, repo='.', pin=True):
             if name == 'art.png' or 'img/maps' in rel.replace(os.sep, '/') or name.startswith('art.'):
                 problems.append(f'{rel}: an art file in the sandbox')
             if name in WITHHELD:
-                problems.append(f'{rel}: the walkable area is drawcheck reference only, never in agent-in')
+                problems.append(f'{rel}: the floor is the checks\' reference only, never in a sandbox')
             if rel.startswith('gallery' + os.sep) and name != 'gallery.json':
                 from . import gallery as G
                 if zone is not None and G.from_zone([name], zone):
@@ -270,39 +327,92 @@ def verify(folder, repo='.', pin=True):
             top = rel.split(os.sep)[0]
             if rel in man or rel == 'MANIFEST.txt' or top in WRITABLE:
                 continue
-            if rel in CHECK_OUT:
+            if rel in R.check_out:
                 grep.append(rel)
                 continue
             problems.append(f'{rel}: not placed by agent-in')
     for rel in sorted(grep):
-        if rel == RUN_LOG:
+        if rel in (R.log, PREVIEW_LOG):
             continue
         with open(os.path.join(folder, rel), encoding='utf-8', errors='replace') as fh:
             for n, line in enumerate(fh, 1):
                 m = TRACES.search(line)
                 if m:
                     problems.append(f'{rel}:{n}: "{m.group(0)}" ({line.strip()[:80]})')
-    return problems + process_problems(folder)
+    return problems + process_problems(folder, R)
 
 
-def rounds_used(folder):
-    """drawcheck runs logged in the sandbox (one line each in drawcheck.log)."""
-    p = os.path.join(folder, RUN_LOG)
+def _log_lines(folder, name):
+    p = os.path.join(folder, name)
     if not os.path.exists(p):
-        return 0
+        return []
     with open(p) as fh:
-        return sum(1 for line in fh if line.strip())
+        return [line for line in fh if line.strip()]
 
 
-def process_problems(folder):
-    """The agent's process (SPEC 9.3): at most ROUNDS drawcheck runs, a drawcheck.json only with its log, and no
-    scratch file that contours or vectorises a picture."""
+def rounds_used(folder, role=None):
+    """Check runs logged in the sandbox (one line each in <check>.log)."""
+    return len(_log_lines(folder, (role or role_of(folder)).log))
+
+
+def previews_by_round(folder):
+    """{round: previews}: `compose --preview` runs logged in preview.log, by the round they lead up to (rounds used
+    + 1 at the time of the run)."""
+    out = {}
+    for line in _log_lines(folder, PREVIEW_LOG):
+        m = re.search(r'before round (\d+)', line)
+        k = int(m.group(1)) if m else 0
+        out[k] = out.get(k, 0) + 1
+    return out
+
+
+class RoundLimit(SystemExit):
+    """The agent has used its check rounds (ROUNDS)."""
+
+
+def count_round(folder, role):
+    """Log one run of the role's check as a round, or refuse it when all ROUNDS are used (SPEC 9.3)."""
+    R = ROLES[role]
+    used = rounds_used(folder, R)
+    if used >= ROUNDS:
+        raise RoundLimit(f'{R.check}: all {ROUNDS} rounds are used ({used} runs in {os.path.join(folder, R.log)}). '
+                         'Finish with what you have and write what is left in out/notes.md.')
+    with open(os.path.join(folder, R.log), 'a') as fh:
+        fh.write(f'{time.strftime("%Y-%m-%dT%H:%M:%S")} round {used + 1} of {ROUNDS}\n')
+
+
+class PreviewLimit(SystemExit):
+    """The agent has used its previews for this round (PREVIEWS)."""
+
+
+def count_preview(folder):
+    """Log one `compose --preview` run, or refuse it when this round's PREVIEWS are used (SPEC 19)."""
+    R = role_of(folder)
+    k = rounds_used(folder, R) + 1
+    used = previews_by_round(folder).get(k, 0)
+    if used >= PREVIEWS:
+        raise PreviewLimit(f'compose --preview: all {PREVIEWS} previews before round {k} are used '
+                           f'({os.path.join(folder, PREVIEW_LOG)}). Run {R.check} (round {k} of {ROUNDS}) or finish.')
+    with open(os.path.join(folder, PREVIEW_LOG), 'a') as fh:
+        fh.write(f'{time.strftime("%Y-%m-%dT%H:%M:%S")} preview {used + 1} of {PREVIEWS} before round {k}\n')
+
+
+def process_problems(folder, role=None):
+    """The agent's process (SPEC 9.3, 19): at most ROUNDS check runs and PREVIEWS previews per round, a check result
+    and a preview only with their logs, and no scratch file that contours or vectorises a picture or runs a check
+    around its log."""
+    R = role or role_of(folder)
     out = []
-    n = rounds_used(folder)
+    n = rounds_used(folder, R)
     if n > ROUNDS:
-        out.append(f'{RUN_LOG}: {n} drawcheck runs, the limit is {ROUNDS}')
-    if os.path.exists(os.path.join(folder, 'drawcheck.json')) and not n:
-        out.append(f'drawcheck.json without {RUN_LOG}: the run log was removed')
+        out.append(f'{R.log}: {n} {R.check} runs, the limit is {ROUNDS}')
+    if os.path.exists(os.path.join(folder, f'{R.check}.json')) and not n:
+        out.append(f'{R.check}.json without {R.log}: the run log was removed')
+    for k, m in sorted(previews_by_round(folder).items()):
+        if m > PREVIEWS:
+            out.append(f'{PREVIEW_LOG}: {m} previews before round {k}, the limit is {PREVIEWS}')
+    if os.path.exists(os.path.join(folder, 'preview', 'map.png')) and not _log_lines(folder, PREVIEW_LOG):
+        out.append(f'preview/map.png without {PREVIEW_LOG}: previews were not logged')
     scratch = os.path.join(folder, 'scratch')
     for d, dirs, files in os.walk(scratch):
         for name in sorted(files):
@@ -317,26 +427,34 @@ def process_problems(folder):
                 if m:
                     out.append(f'{rel}:{i}: "{m.group(0)}" contours or vectorises a picture, which the drawing must '
                                f'not do ({line.strip()[:80]})')
+                m = BYPASS.search(line)
+                if m:
+                    out.append(f'{rel}:{i}: "{m.group(0)}" runs the pipeline code directly; run its checks through '
+                               f'the CLI, which logs them ({line.strip()[:80]})')
     return out
 
 
-def take_out(bundle, repo='.'):
-    """agent-out: drawcheck on agent-in/out, then (no errors, sandbox clean) drawing.svg and labels.json to zones/."""
-    from . import drawcheck
+def take_out(bundle, repo='.', role='cartographer'):
+    """agent-out: the role's check on its sandbox, then (no errors, sandbox clean) its outputs to zones/."""
     t0 = time.time()
-    folder = folder_of(bundle)
-    src = os.path.join(folder, 'out', 'drawing.svg')
-    if not os.path.exists(src):
-        raise SystemExit(f'{src}: no drawing')
-    problems = verify(folder, repo, pin=False)   # before drawcheck's own run writes drawcheck.json
+    R = ROLES[role]
+    folder = folder_of(bundle, role)
+    main = os.path.join(folder, 'out', R.outputs[0])
+    if not os.path.exists(main):
+        raise SystemExit(f'{main}: nothing to take out')
+    problems = verify(folder, repo, pin=False)   # before the check's own run writes its json
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11, nothing copied:\n  ' + '\n  '.join(problems))
-    res = drawcheck.run(bundle, folder, repo, count=False)
+    if role == 'decorator':
+        from . import decorcheck as check
+    else:
+        from . import drawcheck as check
+    res = check.run(bundle, folder, repo, count=False)
     if res['errors']:
-        raise SystemExit(f'{bundle.map}: drawcheck has {len(res["errors"])} errors, see '
-                         f'{os.path.join(folder, "drawcheck.md")}; nothing copied')
+        raise SystemExit(f'{bundle.map}: {R.check} has {len(res["errors"])} errors, see '
+                         f'{os.path.join(folder, R.check + ".md")}; nothing copied')
     copied = []
-    for name in PREVIOUS:
+    for name in R.outputs:
         p = os.path.join(folder, 'out', name)
         if os.path.exists(p):
             with open(p, 'rb') as fh:
@@ -348,5 +466,5 @@ def take_out(bundle, repo='.'):
             os.chmod(tmp, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
             os.replace(tmp, dst)
             copied.append(name)
-    bundle.log('agent-out', t0, copied=','.join(copied), warnings=len(res['warnings']))
+    bundle.log('agent-out', t0, role=role, copied=','.join(copied), warnings=len(res['warnings']))
     return copied

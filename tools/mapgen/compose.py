@@ -1,7 +1,8 @@
 """The `compose` stage (SPEC.md 10, 11): the agent's drawing.svg, the height maps and the labels into map.svg.
 
-`python -m tools.mapgen compose <map>` reads zones/<zone>/map<N>/drawing.svg and labels.json and writes map.svg and
-map.png beside them. It writes the layer contract (every layer of the tokens with its `.gen` groups and, for owner
+`python -m tools.mapgen compose <map>` reads zones/<zone>/map<N>/drawing.svg (the cartographer's), decor.svg and
+labels.json (the decorator's, SPEC 19) and writes map.svg and map.png beside them. decor.svg's `landmarks` and
+`decorations` go to buildings.gen.landmarks and decorations.gen.decor, above the drawing's. It writes the layer contract (every layer of the tokens with its `.gen` groups and, for owner
 `both`, an `.art` sublayer), moves the drawing's groups into it (table below), then adds:
 
 - the height shading of SPEC 10 in `shading.gen`: flat tone regions between the drawn walls in towns and dungeons
@@ -15,8 +16,9 @@ Then, from the previous map.svg: every `.art` subtree, unknown top-level layers,
 and Inkscape's namedview are copied through, and the hide hook (`hidden` in metadata/mapgen/<map>.json) sets
 display="none" on the generated elements it lists.
 
-`--preview` reads agent-in/out/ instead, skips the copy-through and the hide hook, and writes only
-agent-in/preview/map.png: nothing in zones/ or metadata/.
+`--preview` reads a role's sandbox instead (the cartographer's agent-in/out/drawing.svg; the decorator's
+decor-in/drawing.svg with decor-in/out/decor.svg and labels.json), skips the copy-through and the hide hook, and
+writes only <sandbox>/preview/map.png: nothing in zones/ or metadata/.
 """
 import base64
 import copy
@@ -63,8 +65,8 @@ GEN_GROUPS = {
     'water': ['fill', 'edge'],
     'walls': ['L{level}', 'hidden', 'interiors'],
     'steps': ['stairs'],
-    'buildings': ['blocks', 'doors'],
-    'decorations': ['stencils'],
+    'buildings': ['blocks', 'doors', 'landmarks'],
+    'decorations': ['stencils', 'decor'],
     'grid': [],
     'labels': [],
     'ornaments': [],
@@ -74,6 +76,8 @@ GEN_GROUPS = {
 GROUP_MAP = {'context': 'terrain.gen.context', 'water': 'water.gen.fill', 'interiors': 'walls.gen.interiors',
              'buildings': 'buildings.gen.blocks', 'walls-hidden': 'walls.gen.hidden', 'doors': 'buildings.gen.doors',
              'stairs': 'steps.gen.stairs', 'decorations': 'decorations.gen.stencils'}
+# decor.svg group (the decorator's, SPEC 19) -> map.svg group, above the cartographer's
+DECOR_MAP = {'landmarks': 'buildings.gen.landmarks', 'decorations': 'decorations.gen.decor'}
 CLOSE_GAP = 2.0           # yalm: wall ends this close to another wall or the floor edge are joined for the tone
 WALL_STRIP = 0.25         # yalm: walls buffered by this split the tone regions
 FALL_SLOPE = 0.5          # yalm per yalm, over FALL_RUN yalm: a steep fall
@@ -120,10 +124,13 @@ def merge_patch(target, patch):
 
 # ---- labels ---------------------------------------------------------------------------------------------------------
 
+LOCAL_KEYS = ('note', 'room')     # labels.json keys for the checks (its source, the room it names), not the ornament's
+
+
 def agent_ornament(lab):
-    """An entry of labels.json as the ornament compose writes into `generated` (SPEC 9.2): no `note`, a generated
-    source with the rule mapgen.agent."""
-    o = {k: copy.deepcopy(v) for k, v in lab.items() if k != 'note'}
+    """An entry of labels.json as the ornament compose writes into `generated` (SPEC 9.2, 19): no `note` or `room`, a
+    generated source with the rule mapgen.agent."""
+    o = {k: copy.deepcopy(v) for k, v in lab.items() if k not in LOCAL_KEYS}
     o['id'] = lab['id'] if ':' in lab['id'] else f'agent:{lab["id"]}'
     o['source'] = {'kind': 'generated', 'rule': 'mapgen.agent', 'key': lab['id'], 'confidence': 'medium'}
     return o
@@ -766,6 +773,39 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level):
     by_id(root, 'walls.gen.hidden').attrib.update(HIDDEN_DASH)
 
 
+def read_decor(path, repo='.'):
+    """decor.svg's groups as {group: [elements]}, {} when there is none. decorcheck has checked it."""
+    if not os.path.exists(path):
+        return {}
+    root = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
+    return {g.get('id'): [c for c in g if isinstance(c.tag, str)] for g in root
+            if isinstance(g.tag, str) and g.get('id') in DECOR_MAP}
+
+
+def stencils_of(decor):
+    names = set()
+    for els in decor.values():
+        for el in els:
+            for u in el.iter(f'{SVG}use'):
+                href = u.get('href') or u.get('{%s}href' % NS['xlink']) or ''
+                if href.startswith('#rm-'):
+                    names.add(href[4:])
+    return names
+
+
+def place_decor(root, decor):
+    """The decorator's groups into their map.svg groups (DECOR_MAP). Elements with no id get decor.<group>.<n>."""
+    for gid, els in decor.items():
+        dest = by_id(root, DECOR_MAP[gid])
+        for n, el in enumerate(els):
+            if etree.QName(el).localname in ('desc', 'title'):
+                continue
+            twin = copy.deepcopy(el)
+            if not twin.get('id'):
+                twin.set('id', f'decor.{gid}.{n}')
+            dest.append(twin)
+
+
 def place_wall(root, el, lns, k, frame, tokens, field):
     """A wall into walls.gen.L<k>; natural walls in fields as the token wobble (a filled outline)."""
     dest = by_id(root, f'walls.gen.L{k}')
@@ -799,15 +839,20 @@ def render_png(svg_path, png_path, size):
     subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size), svg_path, '-o', png_path], check=True)
 
 
-def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=None, labels=True):
-    """Compose map.svg (and map.png) from the drawing. Returns the svg path, or None when there is no drawing.
-    `folder` holds drawing.svg and labels.json (default: zones/... or, with preview, agent-in/out). With
-    labels=False (the walkable drawing step, SPEC 16) no label is drawn, exits included, and the ornament file is left
-    alone."""
+def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=None, labels=True, role='cartographer'):
+    """Compose map.svg (and map.png) from the drawing and the decor. Returns the svg path, or None when there is no
+    drawing. `folder` holds drawing.svg, decor.svg and labels.json (default: zones/...; with preview, the role's
+    sandbox: agent-in/out, or decor-in for the drawing and decor-in/out for the decor and labels). With labels=False
+    (the walkable drawing step, SPEC 16) no label is drawn, exits included, and the ornament file is left alone."""
+    from .sandbox import folder_of
     with_labels = labels
     t0 = time.time()
-    agent_in = os.path.join(bundle.root, 'agent-in')
-    folder = folder or (os.path.join(agent_in, 'out') if preview else bundle.zone)
+    sandbox = folder_of(bundle, role)
+    if preview and role == 'decorator':
+        folder, decor_folder = folder or sandbox, os.path.join(folder or sandbox, 'out')
+    else:
+        folder = folder or (os.path.join(sandbox, 'out') if preview else bundle.zone)
+        decor_folder = folder
     src = os.path.join(folder, 'drawing.svg')
     if not os.path.exists(src):
         bundle.log('compose', t0, skipped='no drawing.svg')
@@ -816,18 +861,19 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     tokens = load_tokens(repo)
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
     drawing = Drawing(src, repo)
+    decor = read_decor(os.path.join(decor_folder, 'decor.svg'), repo)
     levels = drawing.levels
     sh = tokens['shading']['height']
     heights = Heights(H.level_folder(bundle), levels, sh['bands_town'] if town else sh['bands_field'])
     stairs = stair_list(bundle)
     walls = walls_index(drawing, frame['s'])
-    labels = read_labels(os.path.join(folder, 'labels.json')) if with_labels else []
+    labels = read_labels(os.path.join(decor_folder, 'labels.json')) if with_labels else []
 
     defs, tone_paths, tone_info = tone(drawing, walls, stairs, heights, frame, tokens)
     drops, drop_info = drop_shadow(drawing, walls, stairs, heights, frame, tokens)
     floor_all = shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
     defs.append(f'<clipPath id="rm-clip-floor"><path d="{D.poly_d(floor_all)}"/></clipPath>')
-    defs += [D.symbol(s, repo) for s in sorted(drawing.stencils())]
+    defs += [D.symbol(s, repo) for s in sorted(drawing.stencils() | stencils_of(decor))]
     with open(os.path.join(repo, TOKENS_CSS)) as fh:
         css = fh.read()
     meta = {'map': frame['map'], 'zone': frame['zone'], 'map_id': frame['map_id'], **frame['record'],
@@ -842,6 +888,7 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
 
     add('paper.gen.fill', '<rect id="paper.fill" class="rm-f-paper" x="0" y="0" width="512" height="512"/>')
     place_drawing(root, drawing, frame, tokens, walls)
+    place_decor(root, decor)
     if tone_paths:
         add('shading.gen.tone', f'<g id="tone" opacity="{sh["opacity"]}" clip-path="url(#rm-clip-floor)">'
             + ''.join(tone_paths) + '</g>')
@@ -871,8 +918,8 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
         missing = apply_hidden(root, hidden_ids(bundle.map, repo))
     size = png_size or (max(4096, heights.size) if preview else frame['grid'])
     if preview:
-        os.makedirs(os.path.join(agent_in, 'preview'), exist_ok=True)
-        png_path = os.path.join(agent_in, 'preview', 'map.png')
+        os.makedirs(os.path.join(sandbox, 'preview'), exist_ok=True)
+        png_path = os.path.join(sandbox, 'preview', 'map.png')
         with tempfile.TemporaryDirectory() as d:
             svg_path = os.path.join(d, 'map.svg')
             etree.ElementTree(root).write(svg_path, xml_declaration=True, encoding='UTF-8')
@@ -885,7 +932,7 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
         os.replace(tmp, svg_path)
         render_png(svg_path, os.path.join(bundle.zone, 'map.png'), size)
         out = svg_path
-    info = {'preview': preview, 'copied': copied, 'hidden_missing': missing, 'tone': tone_info, 'drop': drop_info,
+    info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()), 'copied': copied, 'hidden_missing': missing, 'tone': tone_info, 'drop': drop_info,
             'labels': len(labels), 'levels': levels, 'height_range': [round(heights.lo, 2), round(heights.hi, 2)]}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     bundle.log('compose', t0, preview=preview, levels=len(levels), regions=tone_info['regions'],

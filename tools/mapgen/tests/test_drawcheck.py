@@ -278,7 +278,7 @@ class DrawcheckTests(Base):
         for n in range(sandbox.ROUNDS):
             DC.run(self.b, self.folder, crops=False)
             self.assertEqual(sandbox.rounds_used(self.folder), n + 1)
-        with self.assertRaises(DC.RoundLimit):
+        with self.assertRaises(sandbox.RoundLimit):
             DC.run(self.b, self.folder, crops=False)
         self.assertEqual(sandbox.rounds_used(self.folder), sandbox.ROUNDS)
         DC.run(self.b, self.folder, crops=False, count=False)                # agent-out's own run

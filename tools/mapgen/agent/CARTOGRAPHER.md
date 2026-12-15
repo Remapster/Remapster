@@ -21,8 +21,8 @@ Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map
 - Do not draw landmarks: no fountain, statue, tower, arc, building, tree or counter. They are the decorator's. `buildings` is only for the thin blocks below, `decorations` stays empty. The floor under a landmark is still yours: draw it.
 - Do not draw floor where the pictures show none (a roof, the top of a wall), except faintly as `context`.
 - Do not draw treads outside a stair region without a `<desc>` saying what in the texture map shows them.
-- You have **3 rounds**: `drawcheck` runs at most 3 times. It refuses a fourth run, and a sandbox with more runs is rejected.
-- Your scripts may measure and may write the SVG from coordinates you chose. They must not turn a picture into outlines or polygons: no contouring, tracing, vectorising or line simplification of the height or texture map (`find_contours`, `marching_squares`, `contour(`, `findContours`, `approxPolyDP`, `approximate_polygon`, `potrace`, `rasterio.features`, `polygonize`, `vectorize`, Douglas-Peucker, `skimage.measure`, `cv2`). The sandbox check reads `scratch/` and rejects the drawing if a script does.
+- You have **3 rounds**: `drawcheck` runs at most 3 times, and `compose --preview` at most 3 times per round. Both refuse a run past the limit, and a sandbox with more runs is rejected.
+- Your scripts may measure and may write the SVG from coordinates you chose. They must not turn a picture into outlines or polygons: no contouring, tracing, vectorising or line simplification of the height or texture map (`find_contours`, `marching_squares`, `contour(`, `findContours`, `approxPolyDP`, `approximate_polygon`, `potrace`, `rasterio.features`, `polygonize`, `vectorize`, Douglas-Peucker, `skimage.measure`, `cv2`). The sandbox check reads `scratch/` and rejects the drawing if a script does. Scripts must not import the pipeline's code (`tools.mapgen`) either: run the checks through their commands.
 
 ## What you have
 
@@ -135,10 +135,10 @@ From the repository root:
 ```
 RUN="uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml python -m tools.mapgen"
 $RUN drawcheck <map>             # writes agent-in/drawcheck.md, with a crop in views/drawcheck/ for each error or warning with a place
-$RUN compose <map> --preview --no-labels   # writes agent-in/preview/map.png and prints a free geometry check
+$RUN compose <map> --preview --no-labels   # writes agent-in/preview/map.png and prints a free geometry check; 3 per round
 ```
 
-`drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. Each run is one of your 3 rounds, so draw the whole map before the first. Fix every error; read every warning. `compose --preview` is free: it does not count as a round, and it prints drawcheck's geometry errors (coverage, spill, walls, edges, rooms, exits, doors, stairs), without crops or warnings. Use it between rounds. drawcheck's report also lists the floor nobody walks, with how much of it you drew. Its main limits:
+`drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. Each run is one of your 3 rounds, so draw the whole map before the first. Fix every error; read every warning. `compose --preview` does not count as a round, and it prints drawcheck's geometry errors (coverage, spill, walls, edges, rooms, exits, doors, stairs), without crops or warnings. You have 3 per round: use them to look at the drawing between rounds, not to search for where a check stops failing. drawcheck's report also lists the floor nobody walks, with how much of it you drew. Its main limits:
 
 | check | limit |
 |---|---|

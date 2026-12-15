@@ -394,4 +394,15 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
     if os.path.isdir(box):
         problems = SB.verify(box, repo, pin=False)
         out['L11'] = {'problems': problems, 'ok': not problems}
+    from . import decorcheck
+    dk = decorcheck.zone_check(bundle, repo) if folder == bundle.zone else None
+    if dk is not None:                            # the decorator's layers and labels (SPEC 19)
+        dbox = SB.folder_of(bundle, 'decorator')
+        problems = SB.verify(dbox, repo, pin=False) if os.path.isdir(dbox) else []
+        out['decor'] = {'errors': [m for _, m, _ in dk['errors']], 'warnings': [m for _, m, _ in dk['warnings']],
+                        'sandbox': problems, 'elements': dk['measures']['decor_elements'],
+                        'labels': len(dk['measures']['labels']),
+                        'explained': sum(bool(r['by']) for r in dk['measures']['explained']),
+                        'pieces': len(dk['measures']['explained'])}
+        out['decor']['ok'] = not dk['errors'] and not problems
     return out

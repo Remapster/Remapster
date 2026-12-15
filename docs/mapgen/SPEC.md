@@ -776,7 +776,7 @@ Added 2026-12-15 after the owner accepted the extraction (section 16). Step 3 of
 
 ## 18. Surveyor, cartographer, decorator; notes and status files
 
-Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's agents get names: the **surveyor** gathers the floor data (texture maps, height maps, the walkable mesh, the trims: section 16), the **cartographer** designs the floorplan (floors, walls, ledges, edges, rooms in the walls: sections 9 and 17), and the **decorator** adds the flourish of the original map and the notes from people (step 5, no instructions yet). `agent/EXTRACT.md` becomes `agent/SURVEYOR.md` and `agent/PROMPT.md` becomes `agent/CARTOGRAPHER.md`.
+Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's agents get names: the **surveyor** gathers the floor data (texture maps, height maps, the walkable mesh, the trims: section 16), the **cartographer** designs the floorplan (floors, walls, ledges, edges, rooms in the walls: sections 9 and 17), and the **decorator** adds the flourish of the original map and the notes from people (step 5, section 19). `agent/EXTRACT.md` becomes `agent/SURVEYOR.md` and `agent/PROMPT.md` becomes `agent/CARTOGRAPHER.md`.
 
 **The cartographer draws floor, not just walkable floor.** A fountain's basin is floor, with no hole under it. Floor nobody walks stays in the drawing, and the decorator later says why (a hill curve, trees, a river, a counter). `drawcheck`'s target is the surveyor's floor: the walkable area plus `extract/floor.geojson`, which `extract build` (or `extract floor`) writes from the bake: unreached floor and water spans that a layer shows, within the agent height of that layer's floor surface, in pieces of 9 yalm² or more. Each piece has a level, the room that holds it and a reason (water; in a room, behind a counter or on furniture; raised, blocked or closed off; past an exit). Coverage, spill, the edge and rooms are measured on that floor; the walkable area stays for levels, exits and doors. A piece past an exit and water are allowed but not required. `drawcheck.md` lists each piece for the decorator with its reason and how much of it is drawn.
 
@@ -788,6 +788,26 @@ Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's 
 `metadata/mapgen/<map>.json` keeps only `params` (and the hide hook's `hidden`); its findings and review spots move to these files. `brief.md` is generated and moves to `build/mapgen/<map>/`. A map with an extraction keeps its level height maps (compose's tone source) in `build/mapgen/<map>/heights/`: only the layer maps are in `zones/`.
 
 **Two changes from drawing 1.** A wall on a ledge counts as on the edge: `walls on the edge` takes the smaller of the distance to the floor's edge and the distance to a height step over `climb` in any extracted layer height map. And `compose --preview` prints `drawcheck`'s geometry errors without counting a round.
+
+## 19. The decorator (pipeline step 5)
+
+Added 2026-12-15 after the owner approved cartographer pass 2 of 245 ("looks right"). The decorator adds the flourish of the game's own map on top of the approved floorplan: landmarks first, then the decorations that say why floor is not walked, then labels and leader lines. Its instructions are `agent/DECORATOR.md`.
+
+**Its own layers.** The decorator never edits `drawing.svg`. It writes `decor.svg` (groups `landmarks` and `decorations`, the element rules of 9.2, no floor, wall or step class and no id of the drawing's) and `labels.json` (9.2's labels, plus `room`, the sub-area a label names). `compose` places `landmarks` in `buildings.gen.landmarks` and `decorations` in `decorations.gen.decor`, above the cartographer's groups, and drops `note` and `room` from the ornaments it writes.
+
+**Its sandbox**, `build/mapgen/<map>/decor-in/` (`agent-in --role decorator`), holds what the cartographer's holds, with `DECORATOR.md` and `decorator.notes.json` in place of the cartographer's, and: the approved `drawing.svg` (read-only; `agent-in` refuses to build without it), and `unwalked.json`, the floor nobody walks: each piece's id, reason, box, room and drawn share, but no outline. A piece past an exit within 3 yalm of the exit's box is explained by the exit's label (`explained_by`). The surveyor's scenery notes reach it through the brief.
+
+**`decorcheck`** (`python -m tools.mapgen decorcheck <map>`), each run a round. Errors:
+- *structure*: as above;
+- *floorplan*: the sandbox's `drawing.svg` is the blob the owner approved in `cartographer.status.json`;
+- *explained*: every piece of floor nobody walks is named in the `data-explains` of a decor element within 2 yalm of it, or explained by an exit label; every `draw` note in `decorator.notes.json` is named by an element within its box;
+- *labels*: drawcheck's label errors; the `note` starts with its source (`gamemap:`, `brief:`, `notes:`, `zone:`, `exits:`); a leader ends on a floor region (drawn floor or a closed `interiors` shape, within 0.25 yalm); a label anchored in a room names it in `room`, and a label with `room` is anchored in that room as drawn;
+- *leak*: no trace of the art in `decor.svg`, `labels.json` or the notes, and the sandbox's `verify` (its inputs, its process) is clean.
+Overlapping label boxes are a warning. `agent-out --role decorator` runs it uncounted and copies `decor.svg` and `labels.json` to `zones/`. `check` runs it on `zones/` as the row "decorator" of the criteria table.
+
+**Process, both roles.** Each role has 3 rounds of its check (`drawcheck.log`, `decorcheck.log`). `compose --preview` (`--role decorator` for the decorator, which prints decorcheck's errors instead of drawcheck's geometry) runs at most 3 times per round: it logs each run to `preview.log` with the round it leads up to and refuses a fourth. `verify` fails on more than 3 previews before any round, on a `preview/map.png` with no `preview.log`, and on a scratch file that imports the pipeline's code (`tools.mapgen`, `preview_check`), which would run a check without its log. This is remy's default after cartographer pass 2 used the free check as a search (`probe_edges.py`); the owner may change `sandbox.PREVIEWS`.
+
+**Status.** `decorator.status.json` records the decorator's runs and the owner's approval, as for the other roles. The owner's approval of the cartographer's drawing records its blob, so `notes` reports it as stale if the drawing changes.
 
 ## Review responses
 

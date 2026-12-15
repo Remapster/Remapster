@@ -1,6 +1,6 @@
 """Crops of this map for looking at it closely.
 
-    python view.py <source> <u0> <v0> <size> [--layer L] [--over steps,drawing] [--shifted] [--px N]
+    python view.py <source> <u0> <v0> <size> [--layer L] [--over steps,drawing,decor] [--shifted] [--px N]
 
 <source> is one of:
   texture   the textured top-down render of layer L
@@ -14,7 +14,9 @@ The layers are the names in heightmap.<L>.webp here (the brief describes them); 
 (u0, v0) is the crop's top-left corner and <size> its side, in map units (the 512 space of drawing.svg). The crop is
 written to views/<source>-<layer>-<u0>-<v0>-<size>.png, at most 1024 px (--px), with a ruler in map units on its
 border. --over draws the height steps (blue: where the height map of the crop's layer ends or steps by more than
-1 yalm between neighbouring pixels) and/or your current drawing (out/drawing.svg, needs rsvg-convert) on top. Reads only files in this folder. Needs numpy and Pillow.
+1 yalm between neighbouring pixels), the drawing (out/drawing.svg, or the approved drawing.svg here when out/ has
+none) and/or the decor (out/decor.svg) on top; the last two need rsvg-convert. Reads only files in this folder. Needs
+numpy and Pillow.
 """
 import argparse
 import glob
@@ -118,10 +120,10 @@ def steps(img, u0, v0, size, layer, step=1.0):
     return img
 
 
-def drawing_overlay(img, u0, v0, size):
-    src = os.path.join(HERE, 'out', 'drawing.svg')
-    if not os.path.exists(src):
-        print('no out/drawing.svg yet', file=sys.stderr)
+def drawing_overlay(img, u0, v0, size, names=('out/drawing.svg', 'drawing.svg')):
+    src = next((os.path.join(HERE, n) for n in names if os.path.exists(os.path.join(HERE, n))), None)
+    if src is None:
+        print(f'no {names[0]} yet', file=sys.stderr)
         return img
     if not shutil.which('rsvg-convert'):
         print('rsvg-convert not found: no drawing overlay', file=sys.stderr)
@@ -195,7 +197,7 @@ def main(argv=None):
     p.add_argument('size', type=float)
     p.add_argument('--layer', help='the layer (texture, height, the steps overlay); default the first: '
                    + ', '.join(layers()))
-    p.add_argument('--over', default='', help='steps, drawing, or both: steps,drawing')
+    p.add_argument('--over', default='', help='steps, drawing, decor, or several: steps,drawing,decor')
     p.add_argument('--shifted', action='store_true', help='gamemap: line it up with the data')
     p.add_argument('--px', type=int, default=1024, help='largest side of the crop in px (at most 1024)')
     a = p.parse_args(argv)
@@ -241,6 +243,8 @@ def main(argv=None):
         img = steps(img, a.u0, a.v0, a.size, layer)
     if 'drawing' in over:
         img = drawing_overlay(img, a.u0, a.v0, a.size)
+    if 'decor' in over:
+        img = drawing_overlay(img, a.u0, a.v0, a.size, ('out/decor.svg',))
     img = ruler(img, a.u0, a.v0, a.size)
     os.makedirs(os.path.join(HERE, 'views'), exist_ok=True)
     tag = 'shifted' if a.shifted else (layer if a.source in ('texture', 'height') else a.source)

@@ -245,23 +245,10 @@ def use_point(el, anchor=(0.0, 0.0)):
     return Point(x, y)
 
 
-def read_drawing(path, repo='.'):
-    """Parse drawing.svg into a Drawing, collecting the structure errors (SPEC 9.3)."""
-    d = Drawing()
-    err = d.errors.append
-    try:
-        root = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
-    except (etree.XMLSyntaxError, OSError) as e:
-        err(('structure', f'drawing.svg does not parse: {e}', None))
-        return d
-    if etree.QName(root).localname != 'svg':
-        err(('structure', 'the root element is not <svg>', None))
-        return d
-    vb = [float(t) for t in re.findall(_NUM, root.get('viewBox', ''))]
-    if vb != [0, 0, 512, 512]:
-        err(('structure', f'viewBox must be "0 0 512 512", is {root.get("viewBox")!r}', None))
-    classes, anchors = css_classes(repo), stencil_anchors(repo)
-    stencils = set(anchors)
+def validate_elements(root, err, repo='.'):
+    """The element rules of SPEC 9.2 for a drawing.svg or decor.svg: allowed tags, unique ids, no events, inline
+    styles, effects or transforms (except on <use>), token stencils and token classes only. Returns {id: element}."""
+    classes, stencils = css_classes(repo), set(stencil_anchors(repo))
     ids = {}
     for el in root.iter():
         if not isinstance(el.tag, str):
@@ -289,6 +276,26 @@ def read_drawing(path, repo='.'):
         for c in _cls(el):
             if c not in classes:
                 err(('structure', f'class {c!r} on <{tag}> is not in tokens.css', None))
+    return ids
+
+
+def read_drawing(path, repo='.'):
+    """Parse drawing.svg into a Drawing, collecting the structure errors (SPEC 9.3)."""
+    d = Drawing()
+    err = d.errors.append
+    try:
+        root = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
+    except (etree.XMLSyntaxError, OSError) as e:
+        err(('structure', f'drawing.svg does not parse: {e}', None))
+        return d
+    if etree.QName(root).localname != 'svg':
+        err(('structure', 'the root element is not <svg>', None))
+        return d
+    vb = [float(t) for t in re.findall(_NUM, root.get('viewBox', ''))]
+    if vb != [0, 0, 512, 512]:
+        err(('structure', f'viewBox must be "0 0 512 512", is {root.get("viewBox")!r}', None))
+    anchors = stencil_anchors(repo)
+    validate_elements(root, err, repo)
     top = [g for g in root if isinstance(g.tag, str)]
     names = []
     for g in top:
@@ -806,8 +813,7 @@ def label_errors(labels, data, drawing, repo='.'):
         if lid in seen:
             out.append(('labels', f'duplicate label id {lid}', None))
         seen.add(lid)
-        bare = {k: v2 for k, v2 in lab.items() if k != 'note'}        # the note is drawcheck's, not the ornament's
-        for e in v.iter_errors(C.agent_ornament(bare)):
+        for e in v.iter_errors(C.agent_ornament(lab)):
             out.append(('labels', f'{lid}: {e.message}', None))
         if not str(lab.get('note', '')).strip():
             out.append(('labels', f'{lid}: no `note` saying where its name comes from', None))
@@ -893,10 +899,6 @@ def preview_check(bundle, folder, repo='.'):
     return lines
 
 
-class RoundLimit(SystemExit):
-    """The agent has used its drawcheck rounds (sandbox.ROUNDS)."""
-
-
 def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
     """Check folder/out/drawing.svg and labels.json; write folder/drawcheck.json, .md and the error crops.
 
@@ -906,13 +908,7 @@ def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
     t0 = time.time()
     folder = folder or os.path.join(bundle.root, 'agent-in')
     if count:
-        used = sandbox.rounds_used(folder)
-        if used >= sandbox.ROUNDS:
-            raise RoundLimit(f'drawcheck: all {sandbox.ROUNDS} rounds are used ({used} runs in '
-                             f'{os.path.join(folder, sandbox.RUN_LOG)}). Finish with the drawing as it is and write '
-                             'what is left in out/notes.md.')
-        with open(os.path.join(folder, sandbox.RUN_LOG), 'a') as fh:
-            fh.write(f'{time.strftime("%Y-%m-%dT%H:%M:%S")} round {used + 1} of {sandbox.ROUNDS}\n')
+        sandbox.count_round(folder, 'cartographer')
     data = Data(bundle, tol)
     drawing = read_drawing(os.path.join(folder, 'out', 'drawing.svg'), repo)
     lp = os.path.join(folder, 'out', 'labels.json')

@@ -132,13 +132,17 @@ def main(argv=None):
         from . import extract
         return extract.main(argv[1:])
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
-    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'agent-in', 'agent-out',
+    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'decorcheck', 'agent-in',
+                                                'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'notes'],
                    help='extract: see `extract -h` (SPEC 16)')
     p.add_argument('maps', nargs='*', help='map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FFXI install folder (read-only)')
-    p.add_argument('--dir', help='drawcheck: the folder holding out/drawing.svg (default build/mapgen/<map>/agent-in)')
+    p.add_argument('--dir', help='drawcheck, decorcheck: the sandbox to check (default the role\'s, under '
+                   'build/mapgen/<map>/)')
+    p.add_argument('--role', default='cartographer', choices=['cartographer', 'decorator'],
+                   help='agent-in, agent-out, compose --preview: whose sandbox (SPEC 18, 19)')
     p.add_argument('--preview', action='store_true', help='compose: write only the agent preview, agent-in/preview/map.png')
     p.add_argument('--no-labels', action='store_true', help='compose: draw no labels, exits included, and leave the '
                    'ornament file alone (the walkable drawing step)')
@@ -164,6 +168,15 @@ def main(argv=None):
             print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "drawcheck.md")}')
             ok &= r['passed']
         return 0 if ok else 1
+    if a.stage == 'decorcheck':
+        from . import decorcheck, sandbox
+        ok = True
+        for m in a.maps:
+            r = decorcheck.run(Bundle(m), a.dir)
+            folder = a.dir or sandbox.folder_of(Bundle(m), 'decorator')
+            print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "decorcheck.md")}')
+            ok &= r['passed']
+        return 0 if ok else 1
     if a.stage == 'notes':
         from . import notes
         bad = 0
@@ -183,9 +196,9 @@ def main(argv=None):
         from . import sandbox
         for m in a.maps:
             if a.stage == 'agent-in':
-                print(f'{m}: {sandbox.build(Bundle(m), force=a.force)}')
+                print(f'{m}: {sandbox.build(Bundle(m), force=a.force, role=a.role)}')
             else:
-                print(f'{m}: copied {", ".join(sandbox.take_out(Bundle(m))) or "nothing"} to zones/')
+                print(f'{m}: copied {", ".join(sandbox.take_out(Bundle(m), role=a.role)) or "nothing"} to zones/')
         return 0
     client = Client(a.client)
     if a.stage == 'regress':
@@ -203,11 +216,18 @@ def main(argv=None):
             r = run_all(m, client)
         elif a.stage == 'compose':
             from . import compose
-            r = compose.build(Bundle(m), preview=a.preview, labels=not a.no_labels)
+            if a.preview:
+                from . import sandbox
+                box = sandbox.folder_of(Bundle(m), a.role)
+                sandbox.count_preview(box)
+            r = compose.build(Bundle(m), preview=a.preview, labels=not a.no_labels, role=a.role)
             print(f'{m}: {r or "no drawing.svg, nothing composed"}')
             if a.preview and r:
-                from . import drawcheck, sandbox
-                print('\n'.join(drawcheck.preview_check(Bundle(m), sandbox.folder_of(Bundle(m)))))
+                if a.role == 'decorator':
+                    from . import decorcheck as free
+                else:
+                    from . import drawcheck as free
+                print('\n'.join(free.preview_check(Bundle(m), box)))
         else:
             r = run_stage(a.stage, Bundle(m), client)
         if a.stage in ('all', 'check'):
