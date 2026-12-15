@@ -57,3 +57,5 @@ From the repo root, with `R=(uv run -q --with numpy,shapely,scipy,pillow,pyyaml,
 "${R[@]}" agent-out 245 --role decorator && "${R[@]}" compose 245 && "${R[@]}" check 245
 "${R[@]}" drawsheet 245 decor2 --against build/mapgen/245/decor1/map.png build/mapgen/245/draw2/map.png
 ```
+
+**Approved.** The owner checked decor pass 2 and said it looks right, keeping the auction-house strip as a counter. The approval (by Akaden (owner), 2026-12-15, commit 5bb6a24, with the blobs of `decor.svg` and `labels.json`) and the counter decision are in `decorator.status.json`.
