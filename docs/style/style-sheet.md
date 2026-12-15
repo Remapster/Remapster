@@ -143,7 +143,7 @@ Order, bottom to top, with the ids the generator writes:
 | `shading` | generated | hillshade (multiply), hidden top-down render |
 | `terrain` | both | walkable fill with glow, snow, sand, lava, vegetation |
 | `water` | both | washes, water edges, ripples, waterfalls |
-| `walls` | generated | thick walkable edge |
+| `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
 | `steps` | both | thin step and ledge lines, stairs, ladders |
 | `buildings` | both | buildings, towers, huts, doors, bridges |
 | `decorations` | both | trees, tufts, rocks, mountains, dunes, cliff ticks |
@@ -158,7 +158,7 @@ The POC's `walkable` group becomes the walkable fill inside `terrain`; its `wall
 - `<g id="walls.gen">`: the generator deletes and rewrites it on every run. Edits made here are lost.
 - `<g id="walls.art">`: Spalose's. The generator copies it through unchanged and never writes into it. It sits above `.gen`.
 
-Layers marked "generated" only have `.gen`. To change a generated label or ornament, use the overrides in the map's ornament file. To replace a piece of generated geometry, draw the new one in `.art`; how to hide the generated original is not settled yet (see the open questions in the [README](README.md)). To change how every map looks, edit `tokens.json` or a stencil instead.
+Layers marked "generated" only have `.gen`. To change a generated label or ornament, use the overrides in the map's ornament file. To replace a piece of generated geometry, draw the new one in `.art`; until question 11 in the [README](README.md) is settled, hide the generated original by listing its id under `hidden` in `metadata/mapgen/<map>.json`. To change how every map looks, edit `tokens.json` or a stencil instead.
 
 Map geometry uses the `rm-m-*` classes, so a token change restyles every map on the next build without touching the paths.
 

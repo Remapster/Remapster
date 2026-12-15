@@ -1,0 +1,22 @@
+{
+  "format": "remapster-mapclasses/1",
+  "about": "The fixed list of candidate classes (SPEC.md 8.2). `assemble` draws each class as `draw` says; the agent may only pick from this list.",
+  "classes": {
+    "building":   {"draw": "buildings.gen.blocks: building fill and outline", "for": ["hole", "unreached"]},
+    "bridge":     {"draw": "buildings.gen.bridges: floor fill with the bridge outline; the level-0 edge under it becomes a hidden (dashed) edge", "for": ["unreached", "piece"]},
+    "walkway":    {"draw": "terrain.gen.walkable-L<k>: drawn as floor (the default for level-1+ pieces)", "for": ["piece", "unreached"]},
+    "interior":   {"draw": "walls.gen.interiors: faint room outline, no fill (the default for interiors)", "for": ["interior"]},
+    "cliff":      {"draw": "terrain.gen.context: mountain wash with a wall outline", "for": ["hole", "unreached"]},
+    "mountain":   {"draw": "terrain.gen.context: mountain wash", "for": ["hole", "unreached"]},
+    "rock":       {"draw": "terrain.gen.context: rock fill", "for": ["hole", "unreached"]},
+    "water":      {"draw": "water.gen.fill and water.gen.edge (the default for water features)", "for": ["water", "hole", "unreached"]},
+    "vegetation": {"draw": "terrain.gen.context: vegetation wash", "for": ["hole", "unreached"]},
+    "context":    {"draw": "terrain.gen.context: faint floor fill and outline, not walkable (neighbouring districts)", "for": ["unreached", "interior", "water"]},
+    "drop":       {"draw": "not drawn", "for": ["hole", "unreached", "piece", "interior", "water"]},
+    "unknown":    {"draw": "a plain hole, not drawn; flagged in the report", "for": ["hole", "unreached", "piece", "interior", "water"]}
+  },
+  "line_classes": ["wall", "wall_built", "water_edge", "cliff", "door", "exit"],
+  "floor_safe_stencils": ["stairs", "door", "bridge", "tuft", "ladder"],
+  "stencil_scale": [0.8, 1.25],
+  "max_stencil_floor_share": 0.1
+}

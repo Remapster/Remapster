@@ -51,6 +51,13 @@ python3 -I docs/style/build.py --png
 
 `python3 -I docs/style/measure.py` re-measures the art and prints JSON; `--crops DIR` saves each sample box so you can check what it measured.
 
+## Changes for Spalose
+
+Things the map generator changed in this folder. Each one is yours to accept or undo.
+
+- **`walls.art`** (build step 4 of the map generator, decided by the owner as Q12 of `docs/mapgen/SPEC.md`). The `walls` layer now has an `.art` sublayer like the other hand-editable layers, so you can redraw a wall by hand. `tokens.json` marks `walls` as `both` and the layer table in the style sheet says so. A redrawn wall does not hide the generated one by itself: list the generated element's id under `hidden` in `metadata/mapgen/<map>.json` (open question 11 below).
+- **`rm-mt-*` label classes.** `build.py` now also writes each label class in map units (`rm-mt-exit` is `rm-t-exit` at a quarter of the size), for text inside the 512 viewBox of a generated map. The `rm-t-*` classes are unchanged.
+
 ## Open questions for Spalose
 
 Things I guessed. Each one is a value in `tokens.json` marked `"source": "guess"` or `"by eye"`.

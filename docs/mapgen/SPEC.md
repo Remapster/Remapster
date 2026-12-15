@@ -472,7 +472,7 @@ Exactly one file: `metadata/mapgen/<map>.style.json`. It never writes SVG and ne
 
 **Classes** (fixed list in `tools/mapgen/agent/classes.json`): `building`, `bridge`, `walkway`, `interior`, `cliff`, `mountain`, `rock`, `water`, `vegetation`, `context` (drawn faint, not walkable), `drop` (not drawn), `unknown` (drawn as a plain hole, flagged in the report).
 
-**Labels**: anchors follow the ornaments format: game positions in world coordinates (Windower axes), and `map` anchors only for furniture. `assemble` writes them into the `generated` section of `metadata/ornaments/<map>.json`, with `source: {kind: "generated", rule: "mapgen.agent", key: <label id>, confidence: "agent"}`. `generated` is rewritten on every run, so agent labels live in the style file. People change them through `overrides`, as for any generated ornament.
+**Labels**: anchors follow the ornaments format: game positions in world coordinates (Windower axes), and `map` anchors only for furniture. `assemble` writes them into the `generated` section of `metadata/ornaments/<map>.json`, with `source: {kind: "generated", rule: "mapgen.agent", key: <label id>, confidence: "medium"}` (the ornament schema has no `agent` confidence; the rule `mapgen.agent` marks them). `generated` is rewritten on every run, so agent labels live in the style file. People change them through `overrides`, as for any generated ornament.
 
 ### 8.3 Allowed and not allowed
 
@@ -520,7 +520,7 @@ The agent's loop, written into PROMPT.md: write the style file, run `stylecheck`
 
 ### 9.2 Layers
 
-The style sheet's eleven layers, bottom to top, each `<g id="<layer>" inkscape:groupmode="layer" inkscape:label="<layer>">`, with `<layer>.gen` and `<layer>.art` sublayers as the style sheet defines. Generated-only layers have no `.art`; Q12 asks whether `walls` should get one. Inside `.gen` the groups are fixed:
+The style sheet's eleven layers, bottom to top, each `<g id="<layer>" inkscape:groupmode="layer" inkscape:label="<layer>">`, with `<layer>.gen` and `<layer>.art` sublayers as the style sheet defines. Generated-only layers have no `.art`; `walls` has one (Q12). Inside `.gen` the groups are fixed:
 
 | layer | `.gen` groups (ids) | from |
 |---|---|---|
@@ -654,6 +654,26 @@ Built as specified, with these changes. Where they differ from 6.4, 6.6 or 6.7, 
 **245 (2026-12-14).** Exits: z6t0 to 110 (Rolanberry Fields, `label.exit.field`), z6t2 to 244 and z6t4 to 246 (`label.exit.city`), zmru the Residential Area; four passage stubs. The ornament file validates. All four exits are cut at the corridor end, and 17 of 19 doors are cut (the two inner doors of shop 455 face no street edge). 222 step lines, 14 flights: six of 22-24 treads (down to the sunken middle at -6 and up to the walkway and bridges at +6), one of 16 down to the shops at -4, two at the Upper Jeuno stairwell (16 and 12), and five short flights of 4 at shop entrances. The flights match the treads in R0. Levels, pieces, overlaps, unreached and water are as in step 2.
 
 **Regress (walkable fill edge vs art, within 4 px; edge lines in brackets).** 151_1 0.9387 (0.8916), 230 0.8145 (0.8374), 235 0.8003 (0.7774), 100 0.3362 (0.3479), 245 0.2644 (0.2438). The fill numbers are step 2's; edge lines move by under 0.01 because the cuts leave the wall rows. Steps and flights: 151_1 61 and 1, 230 650 and 72, 235 472 and 29, 100 33 and 5, 245 222 and 14.
+
+### 12.3 Step 4 results and changes to sections 6.10, 8 and 9
+
+Built as specified, with these changes. Where they differ from 6.10, 8 or 9, this list wins.
+
+- **Candidate ids.** Holes are `hole.<level>.<hash8>` over the hole ring (holes under 1 m.u.² are specks and left out). Interiors are one candidate per sub-area, `interior.<sub_area>`, over the union of its parts, so the id holds while the sub-area exists. Unreached components, level-1+ pieces, water features and flights keep their geometry ids. Short labels are `H`, `U`, `P`, `I`, `W`, `F` plus a number, in the order kind, area (largest first), id. Each candidate carries `area_u2`, `bbox`, `default_class` (piece `walkway`, interior `interior`, water `water`), `allowed` and, for pieces and unreached, `over_street` from the G7 overlap list. Edge segments follow with kind `edge` and their line class as `default_class`.
+- **Style file.** `tools/mapgen/agent/style.schema.json` (JSON Schema 2020-12) and `classes.json` hold the contract; `PROMPT.md` is the agent's instructions. `stylecheck` also rejects a class on an edge id, a line class on a non-edge id and duplicate stencil ids, and it writes the moved orphans back into the style file. Labels go through `docs/ornaments/validate.py`; the label box uses an average glyph width of 0.5 em. Unclassed holes and unreached components are warnings and are not drawn.
+- **Agent labels** are written with `confidence: medium` (8.2).
+- **Hidden edges.** `assemble` cuts every level-0 edge where it runs under a drawn level-1+ piece or a candidate classed `bridge` (grown 0.05 units). The part under it goes to `walls.gen.hidden`, dashed, as `<edge id>.hidden`; the rest stays in `walls.gen.L0` as `<edge id>`, `<edge id>.1`... Pieces classed `drop`, `unknown` or `context` lose their outline and do not hide anything. The `hidden_edge` features of `walkable` remain for the structure image only.
+- **Lines.** `wall_built`, `building`, steps, the grid and leaders are straight strokes. `wall` in fields, `cliff` and `water_edge` everywhere are wobbled: resampled every half unit and drawn as a filled outline (`rm-f-ink`) whose offset and width follow seeded noise from the tokens, seeded by `zone * 100 + map number` and the element id. `cliff` adds `cliff-edge` stencils every `hatching.cliff.repeat_px`, turned to the side away from the walkable area. Fields get the `edge_glow` inside the walkable outline.
+- **Labels** are drawn from the ornament file, `generated` with `overrides` merged (RFC 7386), then `manual`. Text keys resolve to zone names from `metadata/zones` and the strings of the ornament format; arrows are a leader and a head. `docs/style/build.py` now writes `rm-mt-<label>` classes with the font sizes in map units, for text in the 512 viewBox. The grid uses the ornament format's defaults (cell 32, origin 16, 15 × 15).
+- **Images.** The R0 level-0 render is linked into `shading.gen.render` (hidden) as `../render/R0_L0.png`, and in fields the hillshade is copied to `out/hillshade.png` and linked. Nothing is embedded (Q6).
+- **Hand work.** Besides `.art` subtrees and unknown top-level layers, `assemble` copies `<defs>` children whose id does not start with `rm-` and the `sodipodi:namedview`. The hide hook only touches elements inside a `.gen` group. `out/assemble.json` records what was copied and the hidden ids that point at nothing; `check` lists them.
+- **Check.** The gate adds `style` (G9: no stylecheck errors), enforced. G7 is computed per crossing against the style file. G10 is the unit test; the report lists what was carried over.
+- **Q12.** `walls.art` is in `docs/style/tokens.json` and the style sheet, flagged for Spalose in `docs/style/README.md` with the new label classes.
+- **Dependencies.** `stylecheck` needs jsonschema and `assemble` needs lxml; both go in `uv run --with`.
+
+**245 (2026-12-14).** 72 candidates: 18 holes, 9 unreached, 18 level-1 pieces, 13 interiors, no water (the two water components touch no reached floor and are not in the geometry; the brief lists them) and 14 flights, plus 481 edge segments. Of the eight crossings, the seven level-1 pieces pass G7 and U7 (`unreached.0.995795fd`) waits for the agent's `bridge`. The unstyled SVG is 330 KB with the eight exit ornaments as labels; 186 level-0 edge parts are hidden under level-1 pieces. `check` passes.
+
+**Regress.** All five pass, with the step 3 numbers unchanged (fill 151_1 0.9387, 230 0.8145, 235 0.8003, 100 0.3362, 245 0.2644). Candidates: 151_1 6, 230 224, 235 114, 100 242 (206 of them holes, rocks and trees in the field), 245 72. The wobbled field walls make 100's SVG 8.9 MB, against 0.06-0.9 MB for the others. In fields the hillshade is clipped to the walkable area, because outside the floor it is fill and shows streaks. On 100 the exit labels of the zone lines inside the map (to the San d'Oria gates) overlap; their placement is a rule of 6.6 and waits for the agent or an override.
 
 ## 13. Questions for the owner (decided)
 

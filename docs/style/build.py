@@ -97,6 +97,7 @@ def build_css(t):
     for n, p in pal.items():
         out.append('.rm-c-%s{stroke:%s}' % (n, p['value']))
     out.append('/* Labels in px at 2048: rm-t-NAME */')
+    maps = ['/* The same labels in map units (512 viewBox), for generated maps: rm-mt-NAME */']
     for n, l in t['labels'].items():
         if not isinstance(l, dict):
             continue
@@ -109,6 +110,9 @@ def build_css(t):
         if 'letter_spacing_em' in l:
             r.append('letter-spacing:%sem' % fmt(l['letter_spacing_em']))
         out.append('.rm-t-%s{%s}' % (n, ';'.join(r)))
+        r[1] = 'font-size:%spx' % fmt(l['size_px'] / PX_PER_UNIT)
+        maps.append('.rm-mt-%s{%s}' % (n, ';'.join(r)))
+    out += maps
     out.append('/* Layers */')
     for layer in t['layers']:
         if layer.get('blend'):

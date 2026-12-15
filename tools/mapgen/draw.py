@@ -1,0 +1,232 @@
+"""SVG drawing helpers for `assemble` (SPEC.md 8.3, 9): paths, wobble and cliff ticks from the tokens, stencil uses,
+ornament labels and the grid. Everything is in map units (512 viewBox); token sizes are px at 2048, divided by
+`px_per_map_unit`.
+
+Wobble is deterministic (SPEC 8.3: not an agent decision): a line is resampled every half map unit, offset by smooth
+noise and drawn as a filled outline whose half-width follows a second noise, the reference method of
+docs/style/build.py. The noise is seeded from zone * 100 + map number and the element id, so a regenerated map
+wobbles the same way and one moved line does not change the others.
+"""
+import math
+import os
+import random
+import re
+from xml.sax.saxutils import escape, quoteattr
+
+STENCIL_DIR = 'assets/stencils'
+SYMBOL_RE = re.compile(r'<symbol\b.*?</symbol>', re.S)
+
+
+def ring_d(coords):
+    pts = list(coords)[:-1]
+    return 'M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in pts) + ' Z'
+
+
+def poly_d(poly):
+    parts = list(poly.geoms) if hasattr(poly, 'geoms') else [poly]
+    return ' '.join(ring_d(r.coords) for p in parts if not p.is_empty for r in [p.exterior, *p.interiors])
+
+
+def line_d(line):
+    return 'M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in line.coords)
+
+
+def path(fid, cls, d, extra=''):
+    ident = f'id={quoteattr(fid)} ' if fid else ''
+    return f'<path {ident}class="{cls}" fill-rule="evenodd" d="{d}"{extra}/>'
+
+
+# ---- wobble ---------------------------------------------------------------------------------------------------------
+
+def wobble_seed(frame, fid):
+    return f'{frame["zone"] * 100 + frame["remapster_map"]}:{fid}'
+
+
+def noise(rnd, wavelength):
+    waves = [(rnd.uniform(0.6, 1.6), rnd.uniform(0, 2 * math.pi)) for _ in range(4)]
+    return lambda s: sum(math.sin(2 * math.pi * s / wavelength * f + p) for f, p in waves) / 4 * 2
+
+
+def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5):
+    """Filled outline (path d) of an open line, offset and widened by seeded noise. Token values are px at 2048."""
+    wb, k = tokens['wobble'], tokens['units']['px_per_map_unit']
+    rnd = random.Random(seed)
+    off, wid = noise(rnd, wb['offset_wavelength_px'] / k), noise(rnd, wb['width_wavelength_px'] / k)
+    dense, acc = [], 0.0
+    pts = list(coords)
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        seg = math.hypot(x1 - x0, y1 - y0)
+        n = max(1, int(seg / step))
+        for i in range(n):
+            dense.append((x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, acc + seg * i / n))
+        acc += seg
+    dense.append((pts[-1][0], pts[-1][1], acc))
+    if len(dense) < 2:
+        return ''
+    left, right = [], []
+    for i, (x, y, s) in enumerate(dense):
+        xa, ya, _ = dense[max(i - 1, 0)]
+        xb, yb, _ = dense[min(i + 1, len(dense) - 1)]
+        dx, dy = xb - xa, yb - ya
+        ln = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / ln, dx / ln
+        o = wb['offset_amplitude_px'] / k * off(s)
+        half = (wb['width_min_px'] + (wb['width_max_px'] - wb['width_min_px']) * (wid(s) + 1) / 2) / 2 / k
+        half *= width_scale
+        left.append((x + nx * (o + half), y + ny * (o + half)))
+        right.append((x + nx * (o - half), y + ny * (o - half)))
+    ring = left + right[::-1]
+    return 'M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in ring) + ' Z'
+
+
+def wobbles(line_class, theme_kind):
+    """Tokens `wobble.applies_to`: walls on natural edges (fields), cliffs, water edges; never wall_built, steps in
+    towns and dungeons, buildings, grid or leaders."""
+    if line_class in ('water_edge', 'cliff'):
+        return True
+    return line_class == 'wall' and theme_kind == 'field'
+
+
+# ---- stencils -------------------------------------------------------------------------------------------------------
+
+def symbol(name, repo='.'):
+    """The <symbol id="rm-<name>"> element of assets/stencils/<name>.svg, as text."""
+    with open(os.path.join(repo, STENCIL_DIR, f'{name}.svg')) as fh:
+        m = SYMBOL_RE.search(fh.read())
+    return m.group(0) if m else ''
+
+
+def use(fid, name, x, y, tokens, rotate=0.0, scale=1.0, extra=''):
+    """<use> of a stencil with its anchor on (x, y), scaled and rotated about the anchor."""
+    t = tokens['stencils'][name]
+    k = tokens['units']['px_per_map_unit']
+    w, h = t['size_px'][0] * scale / k, t['size_px'][1] * scale / k
+    ax, ay = t['anchor_px'][0] * scale / k, t['anchor_px'][1] * scale / k
+    rot = f' transform="rotate({rotate:.2f} {x:.2f} {y:.2f})"' if rotate else ''
+    ident = f'id={quoteattr(fid)} ' if fid else ''
+    return (f'<use {ident}href="#rm-{name}" x="{x - ax:.2f}" y="{y - ay:.2f}" width="{w:.2f}" height="{h:.2f}"'
+            f'{rot}{extra}/>')
+
+
+def cliff_ticks(fid, line, inside, tokens, spacing_px=None):
+    """cliff-edge stencils along a line every `hatching.cliff.repeat_px`, ticks on the side away from `inside`
+    (a polygon: the walkable area, so the ticks hang on the downhill side)."""
+    k = tokens['units']['px_per_map_unit']
+    spacing = (spacing_px or tokens['hatching']['cliff']['repeat_px']) / k
+    seg_len = tokens['stencils']['cliff-edge']['size_px'][0] / k
+    out = []
+    n = int(line.length // spacing)
+    for i in range(n):
+        a = line.interpolate(i * spacing)
+        b = line.interpolate(min(i * spacing + seg_len, line.length))
+        dx, dy = b.x - a.x, b.y - a.y
+        if math.hypot(dx, dy) < 1e-6:
+            continue
+        ang = math.degrees(math.atan2(dy, dx))
+        ln = math.hypot(dx, dy)
+        nx, ny = -dy / ln, dx / ln                               # the symbol's +y after the rotation
+        from shapely.geometry import Point
+        probe = Point((a.x + b.x) / 2 + nx * 0.5, (a.y + b.y) / 2 + ny * 0.5)
+        if inside is not None and inside.contains(probe):
+            ang += 180.0
+            a = b
+        out.append(use(f'{fid}.tick{i}', 'cliff-edge', a.x, a.y, tokens, rotate=ang))
+    return out
+
+
+# ---- labels ---------------------------------------------------------------------------------------------------------
+
+STYLE_CLASS = {
+    'label.exit': ('exit', ''), 'label.exit.city': ('exit_city', ''),
+    'label.exit.field': ('exit', 'rm-f-label_exit_field'),
+    'label.exit.residential': ('exit', 'rm-f-label_residential'),
+}
+TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door', 'building': 'building',
+              'water_name': 'water', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
+              'floor_link': 'exit'}
+STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
+           'map.subtitle': 'Map #{n}'}
+
+
+def resolve_text(text, zone_name):
+    if text is None:
+        return ''
+    if isinstance(text, str):
+        return text
+    if 'en' in text:
+        return text['en']
+    key, args = text.get('key'), text.get('args', {})
+    if key == 'zone.name':
+        return zone_name(args.get('zone')) or f'Zone {args.get("zone")}'
+    if key in STRINGS:
+        return STRINGS[key].format(**{k: v for k, v in args.items() if not isinstance(v, dict)})
+    return key or ''
+
+
+def wrap(text, width, size, em=0.5):
+    if not width:
+        return [text]
+    lines, cur = [], ''
+    for word in text.split():
+        trial = f'{cur} {word}'.strip()
+        if cur and len(trial) * em * size > width:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = trial
+    return lines + ([cur] if cur else [])
+
+
+def label_svg(o, frame, tokens, zone_name):
+    """One text ornament (exit, place...) as SVG: wrapped text at anchor + offset, plus its arrow."""
+    from .frame import project
+    a = o.get('anchor', {})
+    if 'world' in a:
+        x, y = project(frame, a['world']['x'], a['world']['y'])
+    elif 'map' in a:
+        x, y = a['map']
+    else:
+        return ''
+    k = tokens['units']['px_per_map_unit']
+    lb = o.get('label') or {}
+    name, fill = STYLE_CLASS.get(o.get('style'), (TYPE_CLASS.get(o['type'], 'area'), ''))
+    size = tokens['labels'][name]['size_px'] / k
+    dx, dy = lb.get('offset', [0, 0])
+    cx, cy = x + dx, y + dy
+    lines = wrap(resolve_text(lb.get('text'), zone_name), lb.get('wrap'), size)
+    sub = resolve_text(lb.get('sub'), zone_name)
+    anchor = {'left': 'start', 'right': 'end'}.get(lb.get('align'), 'middle')
+    total = len(lines) + (1 if sub else 0)
+    top = {'top': cy + size * 0.8, 'bottom': cy - size * (total - 1) - size * 0.2}.get(
+        lb.get('valign'), cy - size * (total - 1) / 2 + size * 0.35)
+    rot = f' transform="rotate({lb["rotate"]} {cx:.2f} {cy:.2f})"' if lb.get('rotate') else ''
+    cls = f'rm-mt-{name}' + (f' {fill}' if fill else '')
+    spans = ''.join(f'<tspan x="{cx:.2f}" y="{top + i * size * 1.05:.2f}">{escape(t)}</tspan>'
+                    for i, t in enumerate(lines))
+    if sub:
+        sub_size = tokens['labels'][name].get('sub_size_px', tokens['labels'][name]['size_px'] * 0.67) / k
+        spans += (f'<tspan x="{cx:.2f}" y="{top + len(lines) * size * 1.05:.2f}" '
+                  f'style="font-size:{sub_size:.2f}px">{escape(sub)}</tspan>')
+    out = [f'<text id={quoteattr(o["id"])} class="{cls}" text-anchor="{anchor}"{rot}>{spans}</text>']
+    arrow = o.get('arrow')
+    if arrow and 'angle' in arrow:
+        t = math.radians(arrow['angle'])
+        ux, uy = math.cos(t), math.sin(t)
+        g, ln = arrow.get('gap', 0.0), arrow.get('length', 10.0)
+        x0, y0, x1, y1 = x + ux * g, y + uy * g, x + ux * (g + ln), y + uy * (g + ln)
+        hx, hy = -uy, ux
+        head = [(x1 + ux * 2.0, y1 + uy * 2.0), (x1 + hx * 1.2, y1 + hy * 1.2), (x1 - hx * 1.2, y1 - hy * 1.2)]
+        out.append(f'<g id={quoteattr(o["id"] + ".arrow")}>'
+                   f'<path class="rm-m-leader" d="M{x0:.2f},{y0:.2f} L{x1:.2f},{y1:.2f}"/>'
+                   f'<path class="rm-f-label" d="M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in head) + ' Z"/></g>')
+    return ''.join(out)
+
+
+# ---- grid -----------------------------------------------------------------------------------------------------------
+
+def grid_lines(cell=32.0, origin=16.0, cols=15, rows=15):
+    """Grid lines in map units, the ornament format's defaults (cell, origin, cols, rows)."""
+    ends = origin + cols * cell, origin + rows * cell
+    out = [f'M{origin + i * cell:.1f},{origin:.1f} L{origin + i * cell:.1f},{ends[1]:.1f}' for i in range(cols + 1)]
+    out += [f'M{origin:.1f},{origin + j * cell:.1f} L{ends[0]:.1f},{origin + j * cell:.1f}' for j in range(rows + 1)]
+    return ' '.join(out)

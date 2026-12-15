@@ -1,8 +1,10 @@
 """python -m tools.mapgen <stage> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
 
-Stages: frame, collision, bake, reach, features, walkable, heights, steps, render, refs, assemble, check, all (every
-stage in order), and regress (all + check on the regression set, one table against the POC and survey numbers).
-Writes under build/mapgen/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings file.
+Stages: frame, collision, bake, reach, features, walkable, heights, steps, render, refs, candidates, assemble, check,
+all (every stage in order), and regress (all + check on the regression set, one table against the POC and survey
+numbers). `stylecheck <map>` checks the agent's style file metadata/mapgen/<map>.style.json against the candidates
+(SPEC 8.3) and exits 1 on errors. Writes under build/mapgen/, plus the generated section of
+metadata/ornaments/<map>.json for maps with a settings file, and the orphans moved in a style file.
 """
 import argparse
 import json
@@ -20,8 +22,8 @@ log = logging.getLogger('mapgen')
 
 REGRESS = ['151_1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
-STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'steps', 'render', 'refs', 'assemble',
-          'check']
+STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'steps', 'render', 'refs',
+          'candidates', 'assemble', 'check']
 
 
 def baselines():
@@ -41,6 +43,9 @@ def run_stage(stage, bundle, client):
     if stage == 'features':
         from . import features
         return features.build(bundle, client)
+    if stage == 'candidates':
+        from . import candidates
+        return candidates.build(bundle)
     if stage == 'steps':
         from . import steps
         return steps.build(bundle)
@@ -114,7 +119,7 @@ def regress(maps, client):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
-    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast'])
+    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'stylecheck', 'build-recast'])
     p.add_argument('maps', nargs='*', help='map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FFXI install folder (read-only)')
@@ -129,6 +134,18 @@ def main(argv=None):
         return 0 if regress(a.maps or REGRESS, client) else 1
     if not a.maps:
         p.error('give at least one map key')
+    if a.stage == 'stylecheck':
+        from . import stylecheck
+        ok = True
+        for m in a.maps:
+            r = stylecheck.run(Bundle(m))
+            if r is None:
+                print(f'{m}: no style file {stylecheck.style_path(m)}')
+                ok = False
+                continue
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+            ok &= not r['errors']
+        return 0 if ok else 1
     ok = True
     for m in a.maps:
         if a.stage == 'all':

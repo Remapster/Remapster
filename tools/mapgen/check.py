@@ -345,11 +345,35 @@ def ornament_rows(bundle):
     frame = bundle.frame()
     rows = []
     for o in bundle.read_json('ornaments.json')['generated']:
-        w = o['anchor']['world']
-        u, v = project(frame, w['x'], w['y'])
+        a = o['anchor']
+        u, v = project(frame, a['world']['x'], a['world']['y']) if 'world' in a else (a['map']['x'], a['map']['y'])
         rows.append({'id': o['id'], 'link': (o.get('link') or {}).get('zone', '-'), 'style': o.get('style', '-'),
                      'angle': o.get('arrow', {}).get('angle', o.get('angle')), 'at': [round(u, 1), round(v, 1)]})
     return rows
+
+
+def agent_rows(bundle, overlaps, repo='.'):
+    """Candidates by kind, the stylecheck result (G9), G7 per crossing, the hide hook's dangling ids and what
+    assemble carried over from the previous SVG (G10)."""
+    from . import stylecheck as SC
+    if not bundle.exists('agent', 'candidates.geojson'):
+        return None
+    kinds = {}
+    for c in bundle.read_features('agent', 'candidates.geojson'):
+        kinds[c['properties']['kind']] = kinds.get(c['properties']['kind'], 0) + 1
+    style = SC.load_style(bundle.map, repo)
+    sc = SC.run(bundle, repo, write=False) if style is not None else None
+    classes = (style or {}).get('classes', {})
+    g7 = []
+    for o in overlaps:
+        if o['kind'] != 'crossing':
+            continue
+        cls = classes.get(o['id'], {}).get('class')
+        g7.append({'id': o['id'], 'cover': o['cover'], 'class': cls,
+                   'ok': o['cover'] == 'piece' or cls == 'bridge'})
+    asm = bundle.read_json('out', 'assemble.json') if bundle.exists('out', 'assemble.json') else {}
+    return {'candidates': kinds, 'style': style is not None, 'stylecheck': sc, 'g7': g7,
+            'hidden_missing': asm.get('hidden_missing', []), 'copied': asm.get('copied')}
 
 
 def unseeded_doors(reach_summary):
@@ -405,6 +429,7 @@ def build(bundle, client, repo='.', baselines=None):
     result['cuts'] = cut_rows(bundle, edges)
     result['steps'] = step_rows(bundle)
     result['ornaments'] = ornament_rows(bundle)
+    result['agent'] = agent_rows(bundle, result['overlaps'], repo)
     if bundle.exists('nav', 'reach.json'):
         rj = bundle.read_json('nav', 'reach.json')
         seeds = rj['main']['seeds']
@@ -422,10 +447,11 @@ def build(bundle, client, repo='.', baselines=None):
         'zone_lines': all(z['ok'] for z in zl),
         'markers': all(m['ok'] for m in mk),
         'svg': not result['svg_missing_ids'],
+        'style': not ((result['agent'] or {}).get('stylecheck') or {}).get('errors'),
     }
     # The client-map shift gate is off (SPEC 10, metric 2: noisy on cities); it is reported only.
     result['gate'] = gate
-    result['gate_enforced'] = ['zone_lines', 'markers', 'svg']
+    result['gate_enforced'] = ['zone_lines', 'markers', 'svg', 'style']
     result['passed'] = all(gate[k] for k in result['gate_enforced'])
     if baselines and bundle.map in baselines:
         result['baseline'] = baselines[bundle.map]
@@ -474,14 +500,17 @@ def _g(name, value, target, ok):
 
 def report(bundle, frame, r):
     p = frame['params']
-    lines = [f'# {bundle.map} (zone {frame["zone"]}, map_id {frame["map_id"]}), build step 2, '
+    lines = [f'# {bundle.map} (zone {frame["zone"]}, map_id {frame["map_id"]}), build step 4, '
              f'{time.strftime("%Y-%m-%d")}', '',
              f'Record: scale {frame["record"]["scale"]}, off {frame["record"]["off_x"]}/{frame["record"]["off_y"]}. '
              f'Theme kind: {p["theme_kind"]}. Reach: {p["reach"]}. Wade: {p["wade"]}. '
              f'Check passed: **{r["passed"]}**.', '']
     e = r.get('art_edges', {})
     ea, eb = e.get('all') or {}, e.get('all at best shift') or {}
-    crossings = [o for o in r['overlaps'] if o['kind'] == 'crossing']
+    ag = r.get('agent') or {}
+    g7 = ag.get('g7', [])
+    sc = ag.get('stylecheck')
+    copied = ag.get('copied') or {}
     lines += ['## Results', '', '| # | value | target | pass |', '|---|---|---|---|',
               _g('G1 edges on the art walls', f'within 4 px {ea.get("share_within_4px")}, p90 {ea.get("edge_p90")}, '
                  f'beyond 24 px {ea.get("share_beyond_24px")} (at the art\'s best shift {r.get("art", {}).get("best_edge_shift")}: '
@@ -497,9 +526,15 @@ def report(bundle, frame, r):
               _g('G5 walkable outside the art\'s walls', f'{r.get("g5_outside_u2")} m.u.²', 'reviewer', 'review'),
               _g('G6 interiors separate', f'{sum(i["ok"] for i in r["interiors"])}/{len(r["interiors"])} ok',
                  'all', 'pass' if all(i['ok'] for i in r['interiors']) else 'miss'),
-              _g('G7 crossings', f'{len(crossings)}: ' + ', '.join(f'{o["cover"]} {o["id"]}' for o in crossings),
-                 'each a level piece or a bridge candidate', 'step 4 (agent)'),
+              _g('G7 crossings', f'{len(g7)}: ' + ', '.join(f'{o["cover"]} {o["id"]}'
+                                                            + (f' ({o["class"]})' if o['class'] else '') for o in g7),
+                 'each a level piece or a bridge candidate', 'pass' if all(o['ok'] for o in g7) else 'agent'),
               _g('G8 R0 render', 'render/R0_L0.png', 'street visible under crossbars', 'review'),
+              _g('G9 stylecheck', 'no style file' if not ag.get('style') else
+                 f'{len(sc["errors"])} errors, {len(sc["warnings"])} warnings, {len(sc["orphans"])} orphans',
+                 '0 errors', 'agent' if not ag.get('style') else 'pass' if r['gate']['style'] else 'FAIL'),
+              _g('G10 hand work', f'previous SVG: .art copied from {", ".join(copied.get("art", [])) or "none"}, '
+                 f'layers kept {", ".join(copied.get("layers", [])) or "none"}', 'C14N-equal', 'unit test'),
               _g('G11 findings', f'{len(r["findings"])} answered', '5 items', 'see Findings'), '']
     lines += ['| geometry vs | within 4 px | p90 px | beyond 24 px | IoU | best edge shift |',
               '|---|---|---|---|---|---|']
@@ -567,6 +602,12 @@ def report(bundle, frame, r):
     if r.get('ornaments'):
         lines += ['', '## Exit ornaments', '', '| id | link | style | angle | anchor (map units) |', '|---|---|---|---|---|']
         lines += [f'| {o["id"]} | {o["link"]} | {o["style"]} | {o["angle"]} | {o["at"]} |' for o in r['ornaments']]
+    if ag:
+        lines += ['', '## Agent candidates', '', 'Candidates by kind: '
+                  + ', '.join(f'{k} {v}' for k, v in sorted(ag['candidates'].items())) + '. '
+                  f'Hidden ids that point at nothing: {", ".join(ag["hidden_missing"]) or "none"}.']
+        if sc:
+            lines += [''] + [f'- error: {x}' for x in sc['errors']] + [f'- warning: {x}' for x in sc['warnings']]
     lines += ['', '## Findings', '']
     lines += [f'- **{k}**: {v}' for k, v in r['findings'].items()] or ['None recorded in metadata/mapgen.']
     lines += ['', '## Gate', '', '| check | result | enforced |', '|---|---|---|']

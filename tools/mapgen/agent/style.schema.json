@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "remapster-mapstyle/1",
+  "title": "Map style file (metadata/mapgen/<map>.style.json), written by the styling agent (SPEC.md 8.2)",
+  "type": "object",
+  "required": ["format", "map"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "remapster-mapstyle/1"},
+    "map": {"type": "string", "pattern": "^[0-9]+(_[0-9]+)?$"},
+    "classes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["class"],
+        "additionalProperties": false,
+        "properties": {
+          "class": {"enum": ["building", "bridge", "walkway", "interior", "cliff", "mountain", "rock", "water",
+                             "vegetation", "context", "drop", "unknown"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "segments": {
+      "type": "object",
+      "additionalProperties": {"enum": ["wall", "wall_built", "water_edge", "cliff", "door", "exit"]}
+    },
+    "stencils": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "stencil", "at"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^t[0-9]{3,}$"},
+          "stencil": {"type": "string"},
+          "at": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "rotate": {"type": "number"},
+          "scale": {"type": "number", "minimum": 0.8, "maximum": 1.25},
+          "for": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "labels": {"type": "array", "items": {"type": "object", "required": ["id", "type"]}},
+    "orphans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "where"],
+        "properties": {
+          "id": {"type": "string"},
+          "where": {"enum": ["classes", "segments", "stencils"]},
+          "decision": {}
+        }
+      }
+    },
+    "notes": {"type": "string"}
+  }
+}

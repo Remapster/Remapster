@@ -389,11 +389,17 @@ def exit_ornaments(frame, feats, client, repo='.'):
 
 
 def write_ornaments(bundle, frame, feats, client, repo='.', write_repo=True):
-    """Rewrite the `generated` section of the map's ornament file; keep `manual` and `overrides`. The committed file,
-    metadata/ornaments/<map>.json, is written only for maps with a settings file (maps being generated, 245 today)
-    or an ornament file already; every map gets the bundle copy ornaments.json, so regress never writes into the
-    repo for the other maps."""
+    """The exit ornaments into the map's ornament file (see save_ornaments)."""
     gen = exit_ornaments(frame, feats, client, repo)
+    save_ornaments(bundle, frame, gen, client.tables_date, repo, write_repo)
+    return gen
+
+
+def save_ornaments(bundle, frame, gen, client_date, repo='.', write_repo=True):
+    """Rewrite the `generated` section of the map's ornament file; keep `manual` and `overrides`, and list override
+    ids the run no longer makes in `generator.orphans`. The committed file, metadata/ornaments/<map>.json, is written
+    only for maps with a settings file (maps being generated, 245 today) or an ornament file already; every map gets
+    the bundle copy ornaments.json, so regress never writes into the repo for the other maps."""
     path = os.path.join(repo, ORNAMENTS_DIR, f'{bundle.map}.json')
     committed = write_repo and (os.path.exists(path) or os.path.exists(settings_path(bundle.map, repo)))
     if os.path.exists(path):
@@ -406,12 +412,10 @@ def write_ornaments(bundle, frame, feats, client, repo='.', write_repo=True):
                'theme': zone_doc(frame['zone'], repo).get('style') or 'default',
                'generator': {}, 'generated': [], 'manual': [], 'overrides': {}}
     ids = {o['id'] for o in gen}
-    old_orphans = doc.get('generator', {}).get('orphans', [])
-    doc['generator'] = {'tool': 'tools/mapgen features (build step 3)', 'version': '3',
-                        'rules': 'docs/ornaments/ornament-rules.yaml', 'client': client.tables_date,
+    doc['generator'] = {'tool': 'tools/mapgen (build step 4)', 'version': '4',
+                        'rules': 'docs/ornaments/ornament-rules.yaml', 'client': client_date,
                         'date': time.strftime('%Y-%m-%d'),
-                        'orphans': sorted({k for k in doc.get('overrides', {}) if k not in ids} | set(
-                            o for o in old_orphans if o not in ids))}   # exits only until build step 4
+                        'orphans': sorted(k for k in doc.get('overrides', {}) if k not in ids)}
     doc['generated'] = gen
     bundle.write_json(doc, 'ornaments.json')
     if committed:
@@ -419,4 +423,4 @@ def write_ornaments(bundle, frame, feats, client, repo='.', write_repo=True):
         with open(path, 'w') as fh:
             json.dump(doc, fh, indent=2, ensure_ascii=False)
             fh.write('\n')
-    return gen
+    return doc

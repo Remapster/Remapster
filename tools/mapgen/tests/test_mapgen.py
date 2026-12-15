@@ -209,7 +209,8 @@ class AssembleTests(unittest.TestCase):
             self.assertIn('id="walkable.0.a"', text)
             self.assertIn('class="rm-m-wall_built"', text)
             self.assertIn('id="buildings.art"', text)
-            self.assertNotIn('id="walls.art"', text)
+            self.assertIn('id="walls.art"', text)                            # Q12
+            self.assertNotIn('id="paper.art"', text)
 
 
 @unittest.skipUnless(HAVE_CLIENT, 'no FFXI install')
