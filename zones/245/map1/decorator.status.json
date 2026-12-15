@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "decorator",
- "state": "approved",
+ "state": "pending review",
  "approvals": [
   {
    "by": "Akaden (owner)",
@@ -77,6 +77,250 @@
    "by": "decorator",
    "at": "2026-12-15",
    "text": "Holy Owen's Square has a leader (the square is too small for its name) and Market Bridge sits beside the street, as the game map prints them."
+  },
+  {
+   "id": "stairs flight.court-ne",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "flight: rise -5.2 to 0.0 yalm (ground); straight lines across, close and even (about 25 real treads) between the drawn side walls; the north stair out of the sunken court. Broad and moderately steep: 5 treads 4.8 long, 2.0 apart",
+   "applies_to": {
+    "box": [
+     252,
+     248,
+     261,
+     259
+    ]
+   }
+  },
+  {
+   "id": "stairs flight.court-sw",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "flight: rise -5.5 to 0.0 (ground); straight lines across, close and even, between side walls; the south stair out of the sunken court. The twin of court-ne: 5 treads 5.0 long, 2.0 apart",
+   "applies_to": {
+    "box": [
+     220,
+     301,
+     231,
+     312
+    ]
+   }
+  },
+  {
+   "id": "stairs flight.walk-ne",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "flight: rise 0.0 to 6.0 (upper); straight lines across, close and even, a narrow flight beside the east walkway up to its north-east end. Narrow and steep: 4 treads 2.1 long, 2.0 apart",
+   "applies_to": {
+    "box": [
+     285,
+     213,
+     292,
+     221
+    ]
+   }
+  },
+  {
+   "id": "stairs flight.walk-mid",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "flight: rise 0.0 to 6.0 (upper); straight lines across, close and even; street up to the walkway by the Meadhouse. Narrow and steep: 4 treads 2.2 long, 2.0 apart",
+   "applies_to": {
+    "box": [
+     256,
+     262,
+     263,
+     271
+    ]
+   }
+  },
+  {
+   "id": "stairs flight.walk-sw",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "flight: rise 0.0 to 6.0 (upper); straight lines across, close and even (a crate at its top); street up to the walkway by Gems by Kshama. Narrow and steep: 4 treads 2.2 long, 2.0 apart",
+   "applies_to": {
+    "box": [
+     234,
+     298,
+     242,
+     310
+    ]
+   }
+  },
+  {
+   "id": "stairs flight.walk-merchant",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "flight: rise 0.0 to 6.0 (upper); straight lines across, close and even; street up to the walk by the Merchant's House. Narrow and steep: 4 treads 2.2 long, 2.0 apart",
+   "applies_to": {
+    "box": [
+     213,
+     337,
+     220,
+     347
+    ]
+   }
+  },
+  {
+   "id": "stairs flight.tower-north",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "flight: rise 1.0 to 5.0 (upper; hidden under the arc band in ground); straight plank lines across the whole neck; the tower steps up to the Residential Area bridge. Broad and shallow: 5 treads 5.2 long, 2.9 apart",
+   "applies_to": {
+    "box": [
+     304,
+     152,
+     317,
+     167
+    ]
+   }
+  },
+  {
+   "id": "stairs flight.tenshodo-passage",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "flight: rise -4.0 to 0.1 (ground); straight lines across, close and even; the back passage from Neptune's Spire Inn down to the Tenshodo landing. Narrow and steep: 3 treads 2.3 long, 2.0 apart, kept although short because it is the only way down",
+   "applies_to": {
+    "box": [
+     316,
+     227,
+     322,
+     235
+    ]
+   }
+  },
+  {
+   "id": "stairs flight.upper-jeuno",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "flight, partly in context past exit z6t2: rise 1.4 to 6.5 (both layers); straight lines across, close and even, fanning round the curve in upper. Broad and shallow (about 0.25 yalm per yalm): 9 treads 2.5 to 3.5 long, 3 to 4.7 apart, each square to the curve; spacing uneven where treads were moved off spots the height map is not square",
+   "applies_to": {
+    "box": [
+     275,
+     149,
+     298,
+     168
+    ]
+   }
+  },
+  {
+   "id": "stairs ramp.upper-jeuno-high",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "no treads, context past exit z6t2: rise 13.8 to 19.1 (ground); dotted lines across every 10 map units or so, which reads as treads, but the height map is banked across the band and rises only about 0.2 yalm per yalm along it, so a square tread runs 30 to 80 degrees off the gradient (decorcheck round 1 failed one at 82). Left plain; compose shades it",
+   "applies_to": {
+    "box": [
+     256,
+     121,
+     275,
+     149
+    ]
+   }
+  },
+  {
+   "id": "stairs flight.port-jeuno",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "flight in context past exit z6t4: the stairway falls from 5.8 by the tower to -4.7 at (368, 188); dotted (broken) lines across about every 11 map units, plank lines across its first metres. Treads from +5.5 to +1.6, short of the ring arch at (340, 185): broad and shallow, 6 treads 3.0 to 3.5 long, 2.5 to 4.7 apart, square to the curve. Under and past the arch (box [338, 183, 369, 190], +0.8 to -4.7) left plain: the fall is about 0.15 yalm per yalm and treads there failed the angle check (60 and 48 degrees off); the first metres from the zone line (310 to 315) are flat",
+   "applies_to": {
+    "box": [
+     316,
+     175,
+     337,
+     186
+    ]
+   }
+  },
+  {
+   "id": "stairs tenshodo-hall",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "a flight (straight lines across, rise -6.4 to -4.4), already drawn in pass 2 as the decoration stairs.tenshodo (explaining floor.0.2d51a0c1); not repeated in the stairs group, so compose does not shade it as a flight. Open question for the owner: move its treads into a stairs flight",
+   "applies_to": {
+    "box": [
+     303,
+     236,
+     311,
+     246
+    ]
+   }
+  },
+  {
+   "id": "stairs ramp.square-tower",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "ramp: rise 0.0 to 1.0; nothing across in the texture map, flat green and grey paving. Not drawn",
+   "applies_to": {
+    "box": [
+     286,
+     173,
+     305,
+     200
+    ]
+   }
+  },
+  {
+   "id": "stairs ramp.meadhouse-dais",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "ramp: rise 0.1 to 1.8 in room 462; a curved dais edge and tables, nothing across. Not drawn",
+   "applies_to": {
+    "box": [
+     268,
+     251,
+     280,
+     262
+    ]
+   }
+  },
+  {
+   "id": "stairs ramp.tenshodo-walkway",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "ramp: rise -4.0 to -3.5 from the Tenshodo hall to Aldo's Room; plain floor with lamp light. Not drawn",
+   "applies_to": {
+    "box": [
+     302,
+     246,
+     320,
+     258
+    ]
+   }
+  },
+  {
+   "id": "stairs ramp.under-merchant-walk",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "ramp: rise 0.0 to 2.7 under the walk by the Merchant's House; plain street, nothing across. Already hatched in pass 2 as ramp.under-walk",
+   "applies_to": {
+    "box": [
+     213,
+     322,
+     224,
+     337
+    ]
+   }
+  },
+  {
+   "id": "stairs ramp.rolanberry-gate",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "ramp or edge: rise 0.0 to 2.3 along pillar and platform edges; plank lines along the gatehouse platforms, nothing across. Not drawn",
+   "applies_to": {
+    "box": [
+     181,
+     349,
+     210,
+     379
+    ]
+   }
+  },
+  {
+   "id": "stairs other-rises",
+   "by": "decorator",
+   "at": "2026-12-15",
+   "text": "other rises the height-map scan found are not stairs: the fountain plinth (the fountain landmark), the raised beds and hedge in Holy Owen's Square (kerbs along them), counters and crates in the lower shops 460, 461, 463, counters and lamp booths in the upper shops 458, 459, the gutters by the sunken court (water), small rises in rooms 454, 455, 464, 465, and the bridge to the Residential Area (flat along it)"
   }
  ],
  "history": [
@@ -95,6 +339,22 @@
    "at": "2026-12-15",
    "what": "approved decor pass 2 (\"looks right\"), the auction-house strip kept as a counter",
    "commit": "5bb6a24"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-15",
+   "what": "pass 3, stairs moved to the decorator (SPEC 20): 10 flights in the new stairs group (49 treads), 7 ramps and other rises recorded as findings; pass 2's landmarks, decorations and labels unchanged. 2 decorcheck rounds (round 1: two treads on the banked context stairways off the gradient), 2 previews; taken out with agent-out; report docs/mapgen/reports/245-decor-3.md"
+  }
+ ],
+ "pending": [
+  {
+   "by": "Claude (pipeline)",
+   "at": "2026-12-15",
+   "what": "decor pass 3 (the stairs, SPEC 20), awaiting the owner's eye check of docs/mapgen/reports/245-decor-3.md",
+   "inputs": {
+    "decor.svg": "38b6ce11dc2b0a8cb14451c57471ddd9be8b449c",
+    "labels.json": "4bd286aa3744d5bf80e63c8fdd3ab4da613bafa9"
+   }
   }
  ]
 }
