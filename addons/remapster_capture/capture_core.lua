@@ -22,6 +22,20 @@ function core.accepts_type(spawn_type, include_mobs)
     return core.NPC_TYPES[spawn_type] == true or (include_mobs and spawn_type == core.MOB_TYPE)
 end
 
+-- The fields of an incoming 0x00E (NPC update) packet that the capture uses, or nil for a packet too
+-- short to hold them. `data` is the whole packet with its 4-byte header, so the offsets are those of
+-- Windower's packets/fields.lua: id 0x04, index 0x08, mask 0x0A, look 0x30-0x33, model short 0x32.
+function core.parse_npc_update(data)
+    if type(data) ~= 'string' or #data < 0x34 then
+        return nil
+    end
+    local i1, i2, i3, i4 = data:byte(0x05, 0x08)
+    local x1, x2 = data:byte(0x09, 0x0A)
+    local l1, l2, l3, l4 = data:byte(0x31, 0x34)
+    return {id = i1 + i2 * 0x100 + i3 * 0x10000 + i4 * 0x1000000, index = x1 + x2 * 0x100, mask = data:byte(0x0B),
+            model = l3 + l4 * 0x100, look = string.format('%02x%02x%02x%02x', l1, l2, l3, l4)}
+end
+
 function core.iso(t)
     return os.date('!%Y-%m-%dT%H:%M:%SZ', t)
 end
