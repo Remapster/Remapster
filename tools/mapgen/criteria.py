@@ -179,11 +179,31 @@ def lum(png):
     return rgb @ np.array([0.299, 0.587, 0.114])
 
 
-def lum_at(L, x, y, r=1):
+def lum_at(L, x, y, r=1, mask=None):
+    """Mean luminance of the (2r+1)² window at map point (x, y), leaving out pixels where `mask` is True (near a
+    drawn line, whose ink would be read as the floor's tone); None when nothing is left."""
     k = L.shape[0] / 512.0
     c, rr = int(x * k), int(y * k)
-    win = L[max(rr - r, 0):rr + r + 1, max(c - r, 0):c + r + 1]
+    sl = (slice(max(rr - r, 0), rr + r + 1), slice(max(c - r, 0), c + r + 1))
+    win = L[sl]
+    if mask is not None:
+        win = win[~mask[sl]]
     return float(win.mean()) if win.size else None
+
+
+def line_mask(lines, shape, Y, near=1.0):
+    """True where a pixel of an image `shape` (covering 512 map units) is within `near` yalm of any of `lines`."""
+    from PIL import ImageDraw
+    k = shape[0] / 512.0
+    im = Image.new('1', (shape[1], shape[0]), 0)
+    dr = ImageDraw.Draw(im)
+    for ln in lines:
+        for g in getattr(ln, 'geoms', [ln]):
+            dr.line([(x * k, y * k) for x, y in g.coords], fill=1, width=1)
+    ink = np.asarray(im, dtype=bool)
+    if not ink.any():
+        return np.zeros(shape, dtype=bool)
+    return ndimage.distance_transform_edt(~ink) <= near * Y * k
 
 
 def top_level(floors, pt):
@@ -193,7 +213,8 @@ def top_level(floors, pt):
 
 def side_sample(floors, heights, p, n, h_near, k, Y, D, climb):
     """Walk out from the wall along n to D map units in SAMPLE_STEP-yalm steps while the point stays on level k's
-    tone and within climb of h_near; (strict point at D or None, farthest such point or None)."""
+    tone and within climb of h_near; (strict point at D or None, the terrace's centre or None). A terrace narrower
+    than D is judged at its centre, half way to the farthest such point, away from the line at its far side."""
     far, t = None, 1.0 * Y
     while t <= D + 1e-9:
         q = shapely.Point(p.x + n[0] * t, p.y + n[1] * t)
@@ -202,15 +223,20 @@ def side_sample(floors, heights, p, n, h_near, k, Y, D, climb):
         far = q
         t += SAMPLE_STEP * Y
     strict = far if far is not None and t > D else None
-    return strict, far
+    centre = None
+    if far is not None:
+        h = (t - SAMPLE_STEP * Y) / 2
+        centre = shapely.Point(p.x + n[0] * max(h, Y), p.y + n[1] * max(h, Y))
+    return strict, centre
 
 
-def height_order(floors, walls, heights, L, Y, climb, drop):
+def height_order(floors, walls, heights, L, Y, climb, drop, mask=None):
     """L9 along each drawn wall (SPEC 13): at points every SAMPLE_STEP yalm, the floor 1 yalm to each side (on the
     level map.png shows there); where the rise is over `climb`, the luminance of each side at w + 1 yalm out (w the
     drop-shadow width for that rise), on the same terrace. ok: in different bands the higher side is lighter, else
-    it is not darker (LUM_SLACK). Points where a side is narrower than w + 1 are judged at the farthest point of that
-    terrace instead and counted apart (`near`). One row per wall with judged points."""
+    it is not darker (LUM_SLACK). Points where a side is narrower than w + 1 are judged at the centre of that terrace
+    instead and counted apart (`near`). Pixels where `mask` is True (within 1 yalm of a drawn line) are not read;
+    a point with nothing left to read is skipped. One row per wall with judged points."""
     rows = []
     for i, (ln, k_wall) in enumerate(walls):
         strict_ok = strict_n = near_ok = near_n = 0
@@ -245,15 +271,21 @@ def height_order(floors, walls, heights, L, Y, climb, drop):
             same = heights.band(hi[2]) == heights.band(lo[2])
 
             def judge(pa, pb):
-                la, lb = lum_at(L, pa.x, pa.y), lum_at(L, pb.x, pb.y)
+                la, lb = lum_at(L, pa.x, pa.y, mask=mask), lum_at(L, pb.x, pb.y, mask=mask)
+                if la is None or lb is None:
+                    return None
                 return la >= lb - LUM_SLACK if same else la > lb
 
             if hi[0] is not None and lo[0] is not None:
-                strict_n += 1
-                strict_ok += judge(hi[0], lo[0])
+                ok = judge(hi[0], lo[0])
+                if ok is not None:
+                    strict_n += 1
+                    strict_ok += ok
             elif hi[1] is not None and lo[1] is not None:
-                near_n += 1
-                near_ok += judge(hi[1], lo[1])
+                ok = judge(hi[1], lo[1])
+                if ok is not None:
+                    near_n += 1
+                    near_ok += ok
             if dh > dh_max:
                 dh_max, where = dh, p
         if strict_n or near_n:
@@ -329,7 +361,10 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
         heights = C.Heights(bundle.zone, lv, sh['bands_town'] if town else sh['bands_field'])
         cd = C.Drawing(path, repo)
         walls = [(ln, C.wall_level(lns, floors, Y)) for _, lns in cd.lines('walls') for ln in lns]
-        rows = height_order(floors, walls, heights, lum(png), Y, frame['params']['climb'], tokens['shading']['drop'])
+        L = lum(png)
+        drawn = [ln for ln, _ in walls] + list(drawing.hidden) + list(drawing.treads)
+        rows = height_order(floors, walls, heights, L, Y, frame['params']['climb'], tokens['shading']['drop'],
+                            mask=line_mask(drawn, L.shape, Y))
         tot = lambda key, j: sum(r[key][j] for r in rows)
         out['L9'] = {'walls': len(rows), 'ok_walls': sum(r['ok'] for r in rows),
                      'strict': [tot('strict', 0), tot('strict', 1)], 'near': [tot('near', 0), tot('near', 1)],

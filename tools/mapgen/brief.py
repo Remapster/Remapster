@@ -21,6 +21,38 @@ def _bbox(b):
     return f'({b[0]:.0f}, {b[1]:.0f}) to ({b[2]:.0f}, {b[3]:.0f})'
 
 
+def crossing_pieces(feats, edges):
+    """{piece number: True} for the upper pieces that cross the street (structure.overlaps kind crossing)."""
+    from . import structure as ST
+    out = {}
+    for o in ST.overlaps(feats, edges):
+        if o['kind'] == 'crossing' and o['cover'] == 'piece':
+            out[o['piece']] = True
+    return out
+
+
+def behind_doors(feats, doors, Y, min_area=20.0):
+    """Level-0 pieces other than the largest, of at least `min_area` map units², that a door box touches (within 1
+    yalm): floor reached through a door, such as a passage behind a row of shops. [(piece, area, bbox)]."""
+    by = {}
+    for f in feats:
+        p = f['properties']
+        if p['kind'] == 'walkable' and p['level'] == 0:
+            by.setdefault(p['piece'], []).append(f['geometry'])
+    if len(by) < 2:
+        return []
+    import shapely
+    geoms = {k: shapely.union_all(v) for k, v in by.items()}
+    main = max(geoms, key=lambda k: geoms[k].area)
+    boxes = shapely.union_all([d['geometry'] for d in doors]).buffer(Y) if doors else None
+    out = []
+    for k, g in sorted(geoms.items()):
+        if k == main or g.area < min_area or boxes is None or not g.intersects(boxes):
+            continue
+        out.append((k, round(g.area, 1), g.bounds))
+    return out
+
+
 def zone_title(frame, repo):
     from tools.gatherers.cli import zone_name
     return zone_name(repo, frame['zone']) or f'Zone {frame["zone"]}'
@@ -67,11 +99,15 @@ def text(bundle, repo='.'):
                      + (f'{h["min"]} to {h["max"]}' if h else f'{lv["h"][0]} to {lv["h"][1]}') + ' |')
     big = [pc for pc in summary.get('pieces', []) if pc['level'] > 0 and pc['area_u2'] >= 2]
     if big:
+        edges = bundle.read_features('geometry', 'edges.geojson') if bundle.exists('geometry', 'edges.geojson') else []
+        cross = crossing_pieces(feats, edges)
         lines += ['', 'Upper-level pieces over 2 map units² (walkways, bridges, crossbars; the street edge under '
-                  'each goes in `walls-hidden`):', '', '| piece | level | area | height | box (map units) |',
-                  '|---|---|---|---|---|']
-        lines += [f'| P{pc["piece"]} | {pc["level"]} | {pc["area_u2"]} | {pc["h"]} | {_bbox(pc["bbox"])} |'
-                  for pc in sorted(big, key=lambda pc: -pc['area_u2'])]
+                  'each goes in `walls-hidden`). A piece that **crosses** the street is a bar over it: draw it in '
+                  '`floor-L1` as a plain bar from wall to wall, and the street\'s walls under it in `walls-hidden` '
+                  'all the way across.', '', '| piece | level | area | height | box (map units) | crosses the street |',
+                  '|---|---|---|---|---|---|']
+        lines += [f'| P{pc["piece"]} | {pc["level"]} | {pc["area_u2"]} | {pc["h"]} | {_bbox(pc["bbox"])} | '
+                  f'{"yes" if cross.get(pc["piece"]) else ""} |' for pc in sorted(big, key=lambda pc: -pc['area_u2'])]
 
     exits = sorted((f for f in ff if f['properties']['kind'] == 'zone_line'), key=lambda f: f['id'])
     lines += ['', '## Exits', '', 'Zone lines. Leave the wall open across each exit that leads out (drawcheck '
@@ -88,7 +124,9 @@ def text(bundle, repo='.'):
     markers = sorted((f for f in ff if f['properties']['kind'] == 'marker'), key=lambda f: f['id'])
     if markers:
         lines += ['', '## Markers', '', 'Points the drawn floor must hold (home points, waypoints, survival guides) '
-                  'and other placed icons.', '', '| marker | at (map units) |', '|---|---|']
+                  'and other placed icons. A shop marker stands where the shopkeeper is, often inside or behind the '
+                  'shop: anchor a shop\'s label on the shop as you draw it (its outline in `interiors` or its block in '
+                  '`buildings`), not on the marker.', '', '| marker | at (map units) |', '|---|---|']
         lines += [f'| {f["properties"].get("marker")} | {_at(f["geometry"])} |' for f in markers]
 
     lines += ['', '## Stair regions', '', 'Found in the texture map by colour and depth (`stairs.geojson`). Confirm '
@@ -108,8 +146,9 @@ def text(bundle, repo='.'):
     warn = []
     for u in summary.get('unreached', []):
         if u['area_u2'] >= 20:
-            warn.append(f'Floor no path reaches (roof, ledge or closed area): {u["area_u2"]} map units² at '
-                        f'{_bbox(u["bbox"])}, height {u["h"]}. Not walkable: draw it only as `context` if at all.')
+            warn.append(f'Floor no path reaches (roof, ledge, bridge or road beyond an exit): {u["area_u2"]} map '
+                        f'units² at {_bbox(u["bbox"])}, height {u["h"]}. Not walkable: if the game map draws it (a '
+                        'bridge, an approach), draw it faintly in `context`; otherwise leave it out.')
     for w in summary.get('water', []):
         if w.get('touches'):        # water no floor touches is hidden under the town (drains, a cistern): not listed
             warn.append(f'Water: {w["area_u2"]} map units² at {_bbox(w["bbox"])}, height {w["h"]}. Draw it in '
@@ -118,6 +157,10 @@ def text(bundle, repo='.'):
     if interiors:
         warn.append(f'{len(interiors)} shop interiors: the `sub_area` boxes in `features.geojson`. Draw each as a '
                     'faint outline in `interiors` where the texture map shows the room, not as street.')
+    for k, area, b in behind_doors(feats, [f for f in ff if f['properties']['kind'] == 'door'], s):
+        warn.append(f'Floor behind a door: {area} map units² at {_bbox(b)}, a separate piece of level 0 that a door '
+                    'opens onto (a back passage or yard). Draw it faintly in `interiors` with the shops, not as '
+                    'street, unless the game map draws it as street.')
     lines += ['', '## Warnings', '']
     lines += [f'- {w}' for w in warn] or ['None.']
 

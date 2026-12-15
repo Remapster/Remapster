@@ -18,21 +18,21 @@ Level 0 is the lowest floor. Each level is a separate `floor-L<k>` group.
 | 0 | 4972.7 | 48 | -6.0 to 10.944 |
 | 1 | 126.4 | 18 | -2.683 to 9.317 |
 
-Upper-level pieces over 2 map units² (walkways, bridges, crossbars; the street edge under each goes in `walls-hidden`):
+Upper-level pieces over 2 map units² (walkways, bridges, crossbars; the street edge under each goes in `walls-hidden`). A piece that **crosses** the street is a bar over it: draw it in `floor-L1` as a plain bar from wall to wall, and the street's walls under it in `walls-hidden` all the way across.
 
-| piece | level | area | height | box (map units) |
-|---|---|---|---|---|
-| P5 | 1 | 22.4 | [5.6, 6.6] | (255, 208) to (272, 230) |
-| P9 | 1 | 19.9 | [6.0, 6.1] | (221, 326) to (226, 333) |
-| P12 | 1 | 19.0 | [6.0, 6.1] | (218, 332) to (223, 337) |
-| P11 | 1 | 18.7 | [0.0, 0.0] | (225, 298) to (232, 303) |
-| P10 | 1 | 18.6 | [0.0, 0.0] | (249, 256) to (256, 262) |
-| P13 | 1 | 6.9 | [6.2, 6.2] | (239, 287) to (246, 297) |
-| P17 | 1 | 4.3 | [6.2, 6.2] | (228, 310) to (232, 316) |
-| P27 | 1 | 2.7 | [0.2, 0.2] | (220, 300) to (225, 309) |
-| P22 | 1 | 2.6 | [6.2, 6.2] | (265, 248) to (268, 252) |
-| P25 | 1 | 2.1 | [6.2, 6.2] | (236, 300) to (242, 309) |
-| P52 | 1 | 2.1 | [6.2, 6.2] | (234, 308) to (237, 310) |
+| piece | level | area | height | box (map units) | crosses the street |
+|---|---|---|---|---|---|
+| P5 | 1 | 22.4 | [5.6, 6.6] | (255, 208) to (272, 230) | yes |
+| P9 | 1 | 19.9 | [6.0, 6.1] | (221, 326) to (226, 333) | yes |
+| P12 | 1 | 19.0 | [6.0, 6.1] | (218, 332) to (223, 337) | yes |
+| P11 | 1 | 18.7 | [0.0, 0.0] | (225, 298) to (232, 303) | yes |
+| P10 | 1 | 18.6 | [0.0, 0.0] | (249, 256) to (256, 262) | yes |
+| P13 | 1 | 6.9 | [6.2, 6.2] | (239, 287) to (246, 297) | yes |
+| P17 | 1 | 4.3 | [6.2, 6.2] | (228, 310) to (232, 316) | yes |
+| P27 | 1 | 2.7 | [0.2, 0.2] | (220, 300) to (225, 309) |  |
+| P22 | 1 | 2.6 | [6.2, 6.2] | (265, 248) to (268, 252) |  |
+| P25 | 1 | 2.1 | [6.2, 6.2] | (236, 300) to (242, 309) |  |
+| P52 | 1 | 2.1 | [6.2, 6.2] | (234, 308) to (237, 310) |  |
 
 ## Exits
 
@@ -77,7 +77,7 @@ Zone lines. Leave the wall open across each exit that leads out (drawcheck check
 
 ## Markers
 
-Points the drawn floor must hold (home points, waypoints, survival guides) and other placed icons.
+Points the drawn floor must hold (home points, waypoints, survival guides) and other placed icons. A shop marker stands where the shopkeeper is, often inside or behind the shop: anchor a shop's label on the shop as you draw it (its outline in `interiors` or its block in `buildings`), not on the marker.
 
 | marker | at (map units) |
 |---|---|
@@ -118,16 +118,19 @@ Found in the texture map by colour and depth (`stairs.geojson`). Confirm each in
 
 ## Warnings
 
-- Floor no path reaches (roof, ledge or closed area): 429.1 map units² at (172, 316) to (209, 392), height [0.0, 1.0]. Not walkable: draw it only as `context` if at all.
-- Floor no path reaches (roof, ledge or closed area): 256.5 map units² at (311, 173) to (369, 189), height [-10.8, 0.4]. Not walkable: draw it only as `context` if at all.
-- Floor no path reaches (roof, ledge or closed area): 210.8 map units² at (256, 121) to (289, 161), height [3.8, 13.0]. Not walkable: draw it only as `context` if at all.
-- Floor no path reaches (roof, ledge or closed area): 179.9 map units² at (322, 97) to (347, 137), height [5.0, 6.2]. Not walkable: draw it only as `context` if at all.
-- Floor no path reaches (roof, ledge or closed area): 95.6 map units² at (191, 357) to (202, 378), height [0.0, 0.0]. Not walkable: draw it only as `context` if at all.
-- Floor no path reaches (roof, ledge or closed area): 41.7 map units² at (229, 340) to (238, 349), height [6.1, 6.1]. Not walkable: draw it only as `context` if at all.
-- Floor no path reaches (roof, ledge or closed area): 41.2 map units² at (184, 352) to (195, 369), height [0.0, 0.0]. Not walkable: draw it only as `context` if at all.
-- Floor no path reaches (roof, ledge or closed area): 37.4 map units² at (215, 324) to (223, 336), height [3.5, 6.2]. Not walkable: draw it only as `context` if at all.
-- Floor no path reaches (roof, ledge or closed area): 31.2 map units² at (199, 362) to (207, 378), height [15.0, 16.7]. Not walkable: draw it only as `context` if at all.
+- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 429.1 map units² at (172, 316) to (209, 392), height [0.0, 1.0]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
+- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 256.5 map units² at (311, 173) to (369, 189), height [-10.8, 0.4]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
+- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 210.8 map units² at (256, 121) to (289, 161), height [3.8, 13.0]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
+- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 179.9 map units² at (322, 97) to (347, 137), height [5.0, 6.2]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
+- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 95.6 map units² at (191, 357) to (202, 378), height [0.0, 0.0]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
+- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 41.7 map units² at (229, 340) to (238, 349), height [6.1, 6.1]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
+- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 41.2 map units² at (184, 352) to (195, 369), height [0.0, 0.0]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
+- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 37.4 map units² at (215, 324) to (223, 336), height [3.5, 6.2]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
+- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 31.2 map units² at (199, 362) to (207, 378), height [15.0, 16.7]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
 - 13 shop interiors: the `sub_area` boxes in `features.geojson`. Draw each as a faint outline in `interiors` where the texture map shows the room, not as street.
+- Floor behind a door: 66.1 map units² at (314, 220) to (325, 238), a separate piece of level 0 that a door opens onto (a back passage or yard). Draw it faintly in `interiors` with the shops, not as street, unless the game map draws it as street.
+- Floor behind a door: 63.4 map units² at (250, 300) to (262, 318), a separate piece of level 0 that a door opens onto (a back passage or yard). Draw it faintly in `interiors` with the shops, not as street, unless the game map draws it as street.
+- Floor behind a door: 63.3 map units² at (302, 246) to (320, 258), a separate piece of level 0 that a door opens onto (a back passage or yard). Draw it faintly in `interiors` with the shops, not as street, unless the game map draws it as street.
 
 ## The game map
 

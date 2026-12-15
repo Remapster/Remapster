@@ -1,7 +1,7 @@
 """`drawcheck` (SPEC.md 9.3): the agent's drawing.svg and labels.json against the data. Our own code.
 
 python -m tools.mapgen drawcheck <map> [--dir D] checks D/out/drawing.svg and D/out/labels.json (D defaults to
-build/mapgen/<map>/agent-in) and writes D/drawcheck.json, D/drawcheck.md and a crop for every error location in
+build/mapgen/<map>/agent-in) and writes D/drawcheck.json, D/drawcheck.md and a crop for every error or warning location in
 D/views/drawcheck/. Errors stop agent-out and compose; warnings go to the report. Nothing here reads Spalose's art.
 
 Geometry is compared per level with the walkable area (kind `walkable`) of walkable.geojson, through two derived shapes,
@@ -45,7 +45,7 @@ TOL = {
     'hidden_inset': 0.1, 'hidden_max': 1.0,
     'tread_slack': 1.0, 'tread_angle': 15.0, 'tread_spacing_mu': 2.0, 'tread_count_off': 0.25,
     'detail_vpm': 40.0, 'detail_short': 0.10, 'short_seg': 1.0,
-    'long_seg': 8.0, 'long_min': 0.5, 'crossing_hidden': 0.5,
+    'long_seg': 8.0, 'long_min': 0.5, 'crossing_hidden': 0.5, 'label_gap': 2.0,
     'axis_deg': 2.0,
     'sample_mu': 0.5, 'seam': 1.0,
 }
@@ -198,6 +198,8 @@ class Drawing:
         self.treads = []          # LineStrings in `stairs`
         self.stair_stencils = []  # Points of <use href="#rm-stairs">
         self.doors = []           # Points of <use href="#rm-door">
+        self.interiors = Polygon()  # the closed shapes in `interiors` (shops, floor behind doors)
+        self.buildings = Polygon()  # the closed shapes in `buildings`
         self.desc = {}            # group id -> [desc text]
         self.groups = []
         self.errors = []
@@ -333,6 +335,9 @@ def read_drawing(path, repo='.'):
                 d.wall_vertices += sum(len(pts) for pts, _ in rings)
             elif gid == 'stairs':
                 d.treads.extend(lines_of(rings))
+            elif gid in ('interiors', 'buildings'):
+                a = area_of([r for r in rings if r[1]], True)
+                setattr(d, gid, getattr(d, gid).union(a))
     return d
 
 
@@ -477,17 +482,18 @@ def check(drawing, data, labels=None, repo='.'):
     wall_geom = shapely.union_all(walls_all) if walls_all else MultiLineString()
     floors = drawing.floors
     all_floor = shapely.union_all(list(floors.values())) if floors else Polygon()
-    # coverage, spill, roofs
+    # coverage, spill, roofs; level 0 floor left out because it is drawn in `interiors` (shops, back passages) counts
     for k in data.levels:
         core, f = data.core[k], floors.get(k, Polygon())
-        cov = core.intersection(f).area / core.area if core.area else 1.0
+        held = f.union(drawing.interiors) if k == 0 else f
+        cov = core.intersection(held).area / core.area if core.area else 1.0
         spill = f.difference(data.ref[k].union(data.walk[k]).buffer(t['spill_grow'] * Y))
         share = spill.area / f.area if f.area else 0.0
         big = max(pieces(spill), key=lambda g: g.area, default=None)
         roof = big.area / (Y * Y) if big is not None else 0.0
         m[f'L{k}'] = {'coverage': round(cov, 4), 'spill_share': round(share, 4), 'largest_spill_yalm2': round(roof, 2)}
         if cov < t['coverage_min']:
-            miss = core.difference(f)
+            miss = core.difference(held)
             big_miss = max(pieces(miss), key=lambda g: g.area, default=None)
             E('coverage', f'L{k}: {cov:.3f} of the core is drawn (want {t["coverage_min"]})',
               _at(big_miss))
@@ -612,6 +618,15 @@ def check(drawing, data, labels=None, repo='.'):
     # labels
     if labels is not None:
         errors += label_errors(labels, data, drawing, repo)
+        drawn = shapely.union_all([all_floor, drawing.interiors, drawing.buildings])
+        for lab in labels:
+            a = (lab.get('anchor') or {}).get('map')
+            if not a or drawn.is_empty:
+                continue
+            gap = drawn.distance(Point(a)) / Y
+            if gap > t['label_gap']:
+                W('label anchor', f'{lab.get("id", "?")}: its anchor ({a[0]}, {a[1]}) is {gap:.1f} yalm from anything '
+                  f'drawn (max {t["label_gap"]}): anchor it on what it names', (float(a[0]), float(a[1])))
     m['main_axis_deg'] = round(data.axes, 1)
     return {'errors': errors, 'warnings': warnings, 'measures': m}
 
@@ -752,8 +767,8 @@ def run(bundle, folder=None, repo='.', tol=None, crops=True):
     for key in ('errors', 'warnings'):
         for i, (c, msg, at) in enumerate(raw[key]):
             f = {'check': c, 'message': msg, 'at': list(at) if at else None}
-            if crops and at and key == 'errors':
-                rel = os.path.join('views', 'drawcheck', f'{i:02d}-{c.replace(" ", "-")}.png')
+            if crops and at:
+                rel = os.path.join('views', 'drawcheck', f'{key[0]}{i:02d}-{c.replace(" ", "-")}.png')
                 os.makedirs(os.path.join(folder, 'views', 'drawcheck'), exist_ok=True)
                 crop(drawing, data, at, os.path.join(folder, rel))
                 f['crop'] = rel

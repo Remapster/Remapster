@@ -404,6 +404,12 @@ The agent writes `drawing.svg` and `labels.json` into `agent-in/out/`. `agent-ou
 - **Hidden walls under bridges.** The street edge under every upper floor is drawn all the way across in `walls-hidden` (`drawcheck` warning `crossings`, from the L7 measure).
 - **Thin buildings are blocks.** A building with less than 2 yalm of floor round it is one block in `buildings`, not two walls with floor between.
 
+**Amended for attempt 4** (the attempt-3 report's ranked fixes; the rules of attempt 3 stand).
+- **Crossbars and channels.** The brief marks each upper piece that crosses the street (`structure.overlaps`, kind `crossing`). The agent draws such a piece as a plain bar in `floor-L1`, square to the street. Each of a sunken channel's two long walls is one line end to end; under a bar it goes on in `walls-hidden` instead of breaking.
+- **Bridges and approaches in `context`.** What the game map draws outside the walkable floor (a bridge, an approach beyond an exit) goes faintly in `context`, in the game map's shape. The brief's unreached-floor warnings say so.
+- **Floor behind doors.** The brief lists level-0 pieces other than the largest, of at least 20 map units², that a door box touches (within 1 yalm): back passages and yards. They go faintly in `interiors`, not in `floor-L0`, unless the game map draws them as street. `drawcheck` counts closed shapes in `interiors` as covering level 0.
+- **Labels on what they name.** Shop markers stand where the shopkeeper is. A shop's label is anchored on the shop as drawn. `drawcheck` warns (`label anchor`) when an anchor is more than 2 yalm from drawn floor, `interiors` or `buildings`.
+
 ### 9.3 Seeing the map, and `drawcheck`
 
 **The viewer.** A model's image input shrinks an 8192-px texture map to about 1.5k px, which throws away the detail the render pays for. So the agent works region by region:
@@ -446,6 +452,7 @@ Two shapes are derived from the walkable area, so a simplified drawing passes an
 | tread count | drawn treads per region against `min(treads, length across the treads / 2 map units)`; regions left undrawn without a `<desc>` note | warning when off by more than 25%, or undrawn |
 | over-detail | wall vertices per 100 yalm of wall, and the share of wall segments shorter than 1 yalm | warning over 40 per 100 yalm, or over 10% |
 | labels | no label box crosses a `walls` line (v1's rule) | any fails |
+| label anchor | a label's anchor lies within 2 yalm of drawn floor, `interiors` or `buildings` (attempt 4) | warning |
 
 **Calibration (build step 2, 245).** `python -m tools.mapgen.tests.calibrate 245` runs drawcheck on a scripted simplified drawing (`tools/mapgen/tests/scripted.py`: reference outline, Douglas-Peucker, runs within 10° of the main axis snapped onto it, walls less the exit and door gaps) and on broken variants. Its report is `build/mapgen/245/calib/report.md`. The table above holds the calibrated values; two changed from the first guesses:
 - **spill grow 0.75 → 1.0 yalm.** A drawing simplified at 1.0 yalm left a 5.0 yalm² spill piece on a narrow level-1 crossbar at 0.75, failing "no roofs". At 1.0 the piece is 1.35 yalm².
@@ -462,6 +469,8 @@ The over-detail limits (40 vertices per 100 yalm, 10% of segments under 1 yalm) 
 4. Revise.
 
 It stops after 3 rounds or when a round changes nothing.
+
+Amended for attempt 4: `drawcheck` writes a crop for every finding with a place, warnings included (`views/drawcheck/e00-*.png` for errors, `w00-*.png` for warnings), so a `crossings` or `label anchor` warning comes with a picture.
 
 **As built (build step 6).**
 - **`refs`** also writes `gamemap.webp` at the client map's own size (512 px for 245) with a sidecar whose `shift` is the measured offset: (1, 16) px at 2048 for 245, (0.25, 4.0) map units. It is measured against the client map only (`check.compare` of the walkable edge against its walls), never the art. A viewer lines the game map up with the data by sampling it at (u + dx, v + dy).
@@ -482,6 +491,8 @@ It stops after 3 rounds or when a round changes nothing.
 - Committed: `gallery.json`, each pair as `<map>-<id>.webp`, and `contact.webp` with every pair and caption. The height map is our measurement (Q5), and the art is the project's.
 - Not committed: `<map>-<id>.texture.png`, the same pair with the texture map crop in front. It is a Square Enix render, so it stays in `build/mapgen/gallery/`. `agent-in` copies it when it exists.
 - **Never from the target zone.** `agent-in` copies `gallery.json` and the pairs and triples of every spot whose zone is not the one being drawn. `verify` fails on a gallery file whose name starts with the target zone. For 245 there are no 245 spots at all: the first gallery uses 230, 235 and 100.
+
+Amended for attempt 4: the gallery grows to 11 spots, adding a terrace with fanned steps and a row of market stalls from 235. Zones 236, 244 and 246 were built for it, but Spalose's art for them is drawn at another scale and place than the data (its Port Jeuno docks are much narrower than the data's and sit further east), so a crop at the same spot does not show the same place. They give no spots. A crossbar over a sunken channel has no aligned example in the zones built so far.
 
 ## 10. Height shading
 
@@ -659,6 +670,7 @@ L1 may miss and the run still be useful. The report must then name the regions t
 - **L1.** The quadrants split the drawn wall pixels at their median x and y. The check names the grid squares whose walls carry the most length beyond 4 px.
 - **L7.** The crossing piece is shrunk by 0.25 yalm before the street edge under it is taken, because the bar's own sides run along street edges. That edge counts as hidden within 1 yalm of `walls-hidden`.
 - **L9.** Tone regions turned out to be the wrong unit. On 245 the street is one region whose median height hides the sunken middle, and the level-1 pieces are too small to sample. So L9 samples along each drawn wall every yalm instead, 1 yalm to each side, on the level `map.png` shows there. Where the rise is over `climb`, each side's luminance is read at w + 1 yalm out on the same terrace. Points on terraces narrower than that are read at the terrace's far side and counted apart. A wall passes when 80% of its points are in order.
+  - Amended for attempt 4: a narrow terrace is read at its centre, half way to its far side, because its far side is often the next wall's ink. Pixels within 1 yalm of any drawn line (walls, hidden walls, treads) are left out of every reading; a point with nothing left is skipped.
 - **L10.** This is a scripted run, recorded in the attempt-2 report.
 
 `drawcheck` now places a `<use>` at x, y plus the stencil's anchor, then applies its rotate and translate. Before, it read x, y alone, and the agent's correct door stencils went uncounted. The result is in [reports/245-attempt-2.md](reports/245-attempt-2.md).
@@ -687,6 +699,7 @@ Each step ends with something that runs, is tested and is looked at. The riskies
 6. **Agent contract.** `PROMPT.md` v2, `view.py`, `agent-in` and `agent-out` with the manifest and the grep, and `brief`.
 7. **Lower Jeuno attempt 2.** A fresh agent given only `agent-in`, then `drawcheck`, `compose`, `check`, and the report against section 13. `map.svg` is not committed until the owner has reviewed it.
 8. **Lower Jeuno attempt 3.** The amendments of sections 0, 9.1, 9.2, 9.5, 10.2 and 13, then a fresh agent as in step 7, with the report against section 13 beside attempt 2.
+9. **Lower Jeuno attempt 4.** The attempt-4 amendments of sections 9.2, 9.3, 9.5 and 13, then a fresh agent as in step 7, with the report against section 13 beside attempt 3.
 
 ## 15. Open questions (decided)
 

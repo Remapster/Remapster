@@ -154,6 +154,30 @@ class HeightOrder(unittest.TestCase):
         self.assertGreater(rows[0]['near'][1], 50)
         self.assertTrue(rows[0]['ok'])
 
+    def test_narrow_terrace_judged_at_its_centre(self):
+        # a dark band on the outer half of each narrow side (the far wall's ink) must not be read
+        L = np.zeros((512, 512))
+        L[:, :50], L[:, 50:] = 220, 150
+        L[:, 45:47] = 0
+        L[:, 53:55] = 255
+        rows = CR.height_order({0: box(45, 0, 55, 100)}, self.WALL, FakeHeights(), L, 1.0, 0.5, self.DROP)
+        self.assertTrue(rows[0]['ok'])
+
+    def test_masked_pixels_are_not_read(self):
+        L = np.zeros((512, 512))
+        L[:, :50], L[:, 50:] = 150, 220               # wrong way round: fails unless masked
+        mask = np.zeros((512, 512), dtype=bool)
+        mask[:, :] = True
+        self.assertEqual(CR.height_order({0: box(0, 0, 100, 100)}, self.WALL, FakeHeights(), L, 1.0, 0.5,
+                                         self.DROP, mask=mask), [])
+
+    def test_line_mask(self):
+        m = CR.line_mask([LineString([(10, 10), (10, 90)])], (512, 512), 1.0)
+        self.assertTrue(m[50, 10] and m[50, 11])
+        self.assertFalse(m[50, 12])
+        self.assertFalse(CR.line_mask([], (512, 512), 1.0).any())
+        self.assertIsNone(CR.lum_at(np.ones((512, 512)), 50, 50, mask=np.ones((512, 512), dtype=bool)))
+
 
 if __name__ == '__main__':
     unittest.main()

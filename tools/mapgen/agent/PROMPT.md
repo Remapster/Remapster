@@ -77,8 +77,10 @@ A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`, wh
 
 - Level 0 is the lowest floor. Each level has its own group. An upper level (a walkway, a bridge, a crossbar over a street) goes in `floor-L1` and so on, drawn as its own shape over the street.
 - The street's edge that runs under an upper floor goes in `walls-hidden`, not `walls`. Draw it all the way across: `compose` dashes it, so the bridge reads as crossing over the street.
-- Where the floor drops into a sunken channel or court (the height map steps down, the texture map shows a kerb or wall), draw the channel's walls as their own long lines in `walls`.
-- Shop interiors (the `sub_area` boxes) are not street: outline them faintly in `interiors`. Floor the brief lists as unreached (roofs, closed ledges) is not walkable: leave it out, or draw it faintly as `context`.
+- Where the floor drops into a sunken channel or court (the height map steps down, the texture map shows a kerb or wall), draw the channel's walls as their own long lines in `walls`. Each of the channel's two long walls is one line from end to end. Where a bar crosses the channel, the wall goes on under it in `walls-hidden`; do not break it into pieces between the bars.
+- A bar the brief marks as crossing the street is a plain bar in `floor-L1` from one side to the other, square to the street, the width the texture map shows. Do not trace its outline step by step.
+- Shop interiors (the `sub_area` boxes) are not street: outline them faintly in `interiors`. Floor the brief lists as behind a door (a back passage or yard behind shops) goes faintly in `interiors` too, as one closed outline, unless the game map draws it as street. Leave it out of `floor-L0`.
+- Floor the brief lists as unreached is not walkable. What the game map draws outside the floor (a bridge, an approach road beyond an exit, a gatehouse) goes faintly in `context`, in the shape the game map gives it. Leave out the rest (roofs, closed ledges).
 - A building with only a thin band of floor round it (under 2 yalm) is one block in `buildings`, not two walls with floor between.
 
 ### Simplify
@@ -123,6 +125,7 @@ You may write throwaway scripts in `scratch/`, for example to measure where a st
 - A name must come from this folder: text printed on the game map, a zone name, or a name in the brief.
 - `\n` breaks a line. A `leader` runs from the anchor through `points` to the text, for names set beside what they name.
 - Do not repeat the exit labels in `exits.json`.
+- Anchor a label on what it names: a shop's label on the shop's outline in `interiors` or its block in `buildings`, a place's label on its floor. Shop markers in the brief stand where the shopkeeper is, which is often behind the shop front. `drawcheck` warns when an anchor is more than 2 yalm from anything drawn.
 - No label box may cross a `walls` line.
 
 ## Order of work
@@ -143,7 +146,7 @@ From the repository root:
 
 ```
 RUN="uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml python -m tools.mapgen"
-$RUN drawcheck <map>             # writes agent-in/drawcheck.md, with a crop in views/drawcheck/ for each error
+$RUN drawcheck <map>             # writes agent-in/drawcheck.md, with a crop in views/drawcheck/ for each error or warning with a place
 $RUN compose <map> --preview     # writes agent-in/preview/map.png
 ```
 

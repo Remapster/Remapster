@@ -42,12 +42,13 @@ def make_map(root):
     return b
 
 
-def svg(floor0=None, floor1=None, walls='', hidden='', doors='', stairs='', extra_top='', order=None):
+def svg(floor0=None, floor1=None, walls='', hidden='', doors='', stairs='', extra_top='', order=None, interiors=''):
     floor0 = poly_d(*STREET) if floor0 is None else floor0
     floor1 = poly_d(*CROSS) if floor1 is None else floor1
     groups = {
         'floor-L0': f'<path class="rm-f-floor_built" d="{floor0}"/>' if floor0 else '',
         'floor-L1': f'<path class="rm-f-floor_built" d="{floor1}"/>' if floor1 else '',
+        'interiors': f'<path class="rm-m-detail" d="{interiors}"/>' if interiors else '',
         'walls': f'<path class="rm-m-wall_built" d="{walls}"/>' if walls else '',
         'walls-hidden': f'<path class="rm-m-wall_built" d="{hidden}"/>' if hidden else '',
         'doors': doors, 'stairs': stairs}
@@ -222,6 +223,28 @@ class DrawcheckTests(unittest.TestCase):
         self.assertIn('labels', self.errors(self.good(), [{**ok, 'anchor': {'map': [80, 10]}}]))
         self.assertIn('labels', self.errors(self.good(), [ok, ok]))
 
+    def test_label_anchor_far_from_drawing(self):
+        far = {'id': 'shop', 'type': 'place', 'anchor': {'map': [80, 60]}, 'label': {'text': 'Shop'}, 'note': 'brief'}
+        r = self.check(self.good(), [far])
+        self.assertIn('label anchor', [c for c, _, _ in r['warnings']])
+        near = {**far, 'anchor': {'map': [80, 51.5]}}
+        self.assertNotIn('label anchor', [c for c, _, _ in self.check(self.good(), [near])['warnings']])
+
+    def test_floor_in_interiors_counts_as_covered(self):
+        cut = poly_d(10, 10, 100, 50)
+        self.assertIn('coverage', self.errors(self.good(floor0=cut)))
+        r = self.check(self.good(floor0=cut, interiors=poly_d(100, 10, 110, 50)))
+        self.assertNotIn('coverage', [c for c, _, _ in r['errors']])
+        self.assertEqual(r['measures']['L0']['coverage'], 1.0)
+
+    def test_interiors_and_buildings_read_as_shapes(self):
+        p = os.path.join(self.folder, 'out', 'drawing.svg')
+        with open(p, 'w') as fh:
+            fh.write(self.good(interiors=poly_d(20, 20, 30, 30) + ' M40,40 L45,45'))
+        d = DC.read_drawing(p)
+        self.assertAlmostEqual(d.interiors.area, 100.0)
+        self.assertTrue(d.buildings.is_empty)
+
     # the run
     def test_run_writes_report_and_crops(self):
         with open(os.path.join(self.folder, 'out', 'drawing.svg'), 'w') as fh:
@@ -232,6 +255,13 @@ class DrawcheckTests(unittest.TestCase):
         self.assertFalse(r['passed'])
         cov = [e for e in r['errors'] if e['check'] == 'coverage'][0]
         self.assertTrue(os.path.exists(os.path.join(self.folder, cov['crop'])))
+        with open(os.path.join(self.folder, 'out', 'labels.json'), 'w') as fh:
+            json.dump([{'id': 'shop', 'type': 'place', 'anchor': {'map': [80, 60]}, 'label': {'text': 'Shop'},
+                        'note': 'brief'}], fh)
+        r = DC.run(self.b, self.folder)
+        far = [w for w in r['warnings'] if w['check'] == 'label anchor'][0]
+        self.assertTrue(far['crop'].startswith(os.path.join('views', 'drawcheck', 'w')))
+        self.assertTrue(os.path.exists(os.path.join(self.folder, far['crop'])))
         with open(os.path.join(self.folder, 'drawcheck.json')) as fh:
             self.assertEqual(json.load(fh)['passed'], False)
         with open(os.path.join(self.folder, 'drawcheck.md')) as fh:
