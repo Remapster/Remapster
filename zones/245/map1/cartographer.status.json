@@ -1,16 +1,42 @@
 {
  "format": "remapster-status/1",
  "role": "cartographer",
- "state": "pass 2",
+ "state": "pass 2 drawn, awaiting the owner's eye check",
  "approvals": [],
  "decisions": [],
- "findings": [],
+ "findings": [
+  {
+   "id": "crossings 460/465",
+   "by": "cartographer",
+   "at": "2026-12-15",
+   "applies_to": {
+    "box": [
+     226,
+     288,
+     246,
+     318
+    ]
+   },
+   "text": "Thin upper pieces over the entries of shops 460 and 465 are left undrawn: unsure whether they are an upper floor or an overhang."
+  },
+  {
+   "id": "water gutters",
+   "by": "cartographer",
+   "at": "2026-12-15",
+   "text": "The two water pieces straddle the street's north-west wall; drawn just inside it (about 60% of each)."
+  }
+ ],
  "history": [
   {
    "by": "cartographer",
    "at": "2026-12-15",
    "what": "walkable drawing 1: 3 drawcheck rounds, 3 errors left (the fountain basin as floor, walls on the edge, edge covered); not taken out",
    "commit": "038e09a"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-15",
+   "what": "pass 2: 3 drawcheck rounds, passed (0 errors, 6 warnings: treads outside regions, 5 crossings); taken out with agent-out; report docs/mapgen/reports/245-draw-2.md"
   }
  ]
 }
