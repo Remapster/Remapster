@@ -56,6 +56,11 @@ python3 -I docs/style/build.py --png
 Things the map generator changed in this folder. Each one is yours to accept or undo.
 
 - **`walls.art`** (build step 4 of the map generator, decided by the owner as Q12 of `docs/mapgen/SPEC.md`). The `walls` layer now has an `.art` sublayer like the other hand-editable layers, so you can redraw a wall by hand. `tokens.json` marks `walls` as `both` and the layer table in the style sheet says so. A redrawn wall does not hide the generated one by itself: list the generated element's id under `hidden` in `metadata/mapgen/<map>.json` (open question 11 below).
+- **Height shading** (build step 5 of the map generator, section 10 of `docs/mapgen/SPEC.md`). This changes the rule that towns are flat. Your Lower Jeuno predates your height details and looks flat; your later maps do not. The generator now tints every floor from dark to light as it rises, multiplied over the floor fill:
+  - In towns and dungeons, each area between the drawn walls gets one flat tone from its median height, in 5 bands, and stairs get a ramp between the two tones they join. Fields get 12 bands, so they read as a smooth gradient.
+  - A drop shadow falls on the low side of steep drops that have no drawn wall, and of natural edges in fields: full strength on the edge, fading out over 1.5 yalm per yalm of drop (1 to 8 yalm), at 0.45 times min(1, drop / 6 yalm). Built walls in towns get the tone step only.
+  - New tokens, all guesses to tune on Lower Jeuno: `shading.height` (`low` #5a3a1a, `high` #ffffff, `bands_town` 5, `bands_field` 12, `opacity` 0.35) and `shading.drop` (`colour` ink, `opacity` 0.45, `width_per_yalm` 1.5, `min_yalm` 1, `max_yalm` 8, `built` false). Set `built` to true if you want the shadow on built walls too.
+  - The `shading` layer moved from under `terrain` to just above it, so the tone multiplies over the floor fill instead of hiding under it. The hillshade (fields) moves with it.
 - **`rm-mt-*` label classes.** `build.py` now also writes each label class in map units (`rm-mt-exit` is `rm-t-exit` at a quarter of the size), for text inside the 512 viewBox of a generated map. The `rm-t-*` classes are unchanged.
 
 ## Open questions for Spalose
@@ -74,3 +79,4 @@ Things I guessed. Each one is a value in `tokens.json` marked `"source": "guess"
 10. **Hatching.** The art uses washes, not hatching. Are the water, cliff, mountain and forest patterns useful (for print, or as a base you paint over), or should they go?
 11. **Hiding generated geometry.** If you redraw part of a generated map in an `.art` layer, how should the generated original be hidden? Options: a list of hidden ids in the map's ornament file, or the generator noticing that you deleted a `.gen` element and remembering it. The owner and you should pick.
 12. **Label colours.** I took them from the ornament theme. My own sampling is within 18 levels per channel. If you have the exact values, they go in one place: `tokens.json`.
+13. **Height tone and drop shadow.** Do you want them at all? If so, how strong, how many bands in towns, and should built walls cast a shadow (`shading.drop.built`)? See "Height shading" above.

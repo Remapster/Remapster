@@ -1,5 +1,5 @@
-"""SVG drawing helpers for `assemble` (SPEC.md 8.3, 9): paths, wobble and cliff ticks from the tokens, stencil uses,
-ornament labels and the grid. Everything is in map units (512 viewBox); token sizes are px at 2048, divided by
+"""SVG drawing helpers for `compose` (SPEC.md 11): paths, the token wobble, stencil symbols, ornament labels with
+leaders, and the grid. Everything is in map units (512 viewBox); token sizes are px at 2048, divided by
 `px_per_map_unit`.
 
 Wobble is deterministic (SPEC 8.3: not an agent decision): a line is resampled every half map unit, offset by smooth
@@ -25,10 +25,6 @@ def ring_d(coords):
 def poly_d(poly):
     parts = list(poly.geoms) if hasattr(poly, 'geoms') else [poly]
     return ' '.join(ring_d(r.coords) for p in parts if not p.is_empty for r in [p.exterior, *p.interiors])
-
-
-def line_d(line):
-    return 'M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in line.coords)
 
 
 def path(fid, cls, d, extra=''):
@@ -79,14 +75,6 @@ def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5):
     return 'M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in ring) + ' Z'
 
 
-def wobbles(line_class, theme_kind):
-    """Tokens `wobble.applies_to`: walls on natural edges (fields), cliffs, water edges; never wall_built, steps in
-    towns and dungeons, buildings, grid or leaders."""
-    if line_class in ('water_edge', 'cliff'):
-        return True
-    return line_class == 'wall' and theme_kind == 'field'
-
-
 # ---- stencils -------------------------------------------------------------------------------------------------------
 
 def symbol(name, repo='.'):
@@ -94,44 +82,6 @@ def symbol(name, repo='.'):
     with open(os.path.join(repo, STENCIL_DIR, f'{name}.svg')) as fh:
         m = SYMBOL_RE.search(fh.read())
     return m.group(0) if m else ''
-
-
-def use(fid, name, x, y, tokens, rotate=0.0, scale=1.0, extra=''):
-    """<use> of a stencil with its anchor on (x, y), scaled and rotated about the anchor."""
-    t = tokens['stencils'][name]
-    k = tokens['units']['px_per_map_unit']
-    w, h = t['size_px'][0] * scale / k, t['size_px'][1] * scale / k
-    ax, ay = t['anchor_px'][0] * scale / k, t['anchor_px'][1] * scale / k
-    rot = f' transform="rotate({rotate:.2f} {x:.2f} {y:.2f})"' if rotate else ''
-    ident = f'id={quoteattr(fid)} ' if fid else ''
-    return (f'<use {ident}href="#rm-{name}" x="{x - ax:.2f}" y="{y - ay:.2f}" width="{w:.2f}" height="{h:.2f}"'
-            f'{rot}{extra}/>')
-
-
-def cliff_ticks(fid, line, inside, tokens, spacing_px=None):
-    """cliff-edge stencils along a line every `hatching.cliff.repeat_px`, ticks on the side away from `inside`
-    (a polygon: the walkable area, so the ticks hang on the downhill side)."""
-    k = tokens['units']['px_per_map_unit']
-    spacing = (spacing_px or tokens['hatching']['cliff']['repeat_px']) / k
-    seg_len = tokens['stencils']['cliff-edge']['size_px'][0] / k
-    out = []
-    n = int(line.length // spacing)
-    for i in range(n):
-        a = line.interpolate(i * spacing)
-        b = line.interpolate(min(i * spacing + seg_len, line.length))
-        dx, dy = b.x - a.x, b.y - a.y
-        if math.hypot(dx, dy) < 1e-6:
-            continue
-        ang = math.degrees(math.atan2(dy, dx))
-        ln = math.hypot(dx, dy)
-        nx, ny = -dy / ln, dx / ln                               # the symbol's +y after the rotation
-        from shapely.geometry import Point
-        probe = Point((a.x + b.x) / 2 + nx * 0.5, (a.y + b.y) / 2 + ny * 0.5)
-        if inside is not None and inside.contains(probe):
-            ang += 180.0
-            a = b
-        out.append(use(f'{fid}.tick{i}', 'cliff-edge', a.x, a.y, tokens, rotate=ang))
-    return out
 
 
 # ---- labels ---------------------------------------------------------------------------------------------------------
@@ -144,6 +94,7 @@ STYLE_CLASS = {
 TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door', 'building': 'building',
               'water_name': 'water', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
               'floor_link': 'exit'}
+GLYPH_EM = 0.5            # average glyph width, in font sizes
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
            'map.subtitle': 'Map #{n}'}
 
@@ -163,22 +114,28 @@ def resolve_text(text, zone_name):
     return key or ''
 
 
-def wrap(text, width, size, em=0.5):
-    if not width:
-        return [text]
-    lines, cur = [], ''
-    for word in text.split():
-        trial = f'{cur} {word}'.strip()
-        if cur and len(trial) * em * size > width:
-            lines.append(cur)
-            cur = word
-        else:
-            cur = trial
-    return lines + ([cur] if cur else [])
+def wrap(text, width, size, em=GLYPH_EM):
+    """Lines of a label: literal line breaks (\\n) always break, then each paragraph wraps at `width` map units."""
+    out = []
+    for para in text.split('\n'):
+        if not width:
+            out.append(para)
+            continue
+        lines, cur = [], ''
+        for word in para.split():
+            trial = f'{cur} {word}'.strip()
+            if cur and len(trial) * em * size > width:
+                lines.append(cur)
+                cur = word
+            else:
+                cur = trial
+        out += lines + [cur]
+    return out
 
 
-def label_svg(o, frame, tokens, zone_name):
-    """One text ornament (exit, place...) as SVG: wrapped text at anchor + offset, plus its arrow."""
+def label_layout(o, frame, tokens, zone_name):
+    """Where a text ornament goes: anchor, font class, size, lines, sub line, text anchor, first baseline and the
+    text block's box (x0, y0, x1, y1), all in map units. None without an anchor."""
     from .frame import project
     a = o.get('anchor', {})
     if 'world' in a:
@@ -186,7 +143,7 @@ def label_svg(o, frame, tokens, zone_name):
     elif 'map' in a:
         x, y = a['map']
     else:
-        return ''
+        return None
     k = tokens['units']['px_per_map_unit']
     lb = o.get('label') or {}
     name, fill = STYLE_CLASS.get(o.get('style'), (TYPE_CLASS.get(o['type'], 'area'), ''))
@@ -195,21 +152,96 @@ def label_svg(o, frame, tokens, zone_name):
     cx, cy = x + dx, y + dy
     lines = wrap(resolve_text(lb.get('text'), zone_name), lb.get('wrap'), size)
     sub = resolve_text(lb.get('sub'), zone_name)
+    sub_size = tokens['labels'][name].get('sub_size_px', tokens['labels'][name]['size_px'] * 0.67) / k
     anchor = {'left': 'start', 'right': 'end'}.get(lb.get('align'), 'middle')
     total = len(lines) + (1 if sub else 0)
     top = {'top': cy + size * 0.8, 'bottom': cy - size * (total - 1) - size * 0.2}.get(
         lb.get('valign'), cy - size * (total - 1) / 2 + size * 0.35)
-    rot = f' transform="rotate({lb["rotate"]} {cx:.2f} {cy:.2f})"' if lb.get('rotate') else ''
-    cls = f'rm-mt-{name}' + (f' {fill}' if fill else '')
+    w = max([len(t) * GLYPH_EM * size for t in lines] + [len(sub) * GLYPH_EM * sub_size if sub else 0])
+    x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
+    y0 = top - size * 0.8
+    return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'name': name, 'fill': fill, 'size': size, 'lines': lines, 'sub': sub,
+            'sub_size': sub_size, 'anchor': anchor, 'top': top, 'rotate': lb.get('rotate'),
+            'box': (x0, y0, x0 + w, y0 + total * size * 1.05)}
+
+
+def label_box(o, frame, tokens, zone_name):
+    """The text block of a label as a shapely polygon (rotated with the label), or None."""
+    import shapely.affinity
+    from shapely.geometry import box
+    lay = label_layout(o, frame, tokens, zone_name)
+    if lay is None:
+        return None
+    r = box(*lay['box'])
+    if lay['rotate']:
+        r = shapely.affinity.rotate(r, lay['rotate'], origin=(lay['cx'], lay['cy']))
+    return r
+
+
+def leader_svg(o, lay):
+    """The leader of SPEC 9.2: from the anchor through `points` (offsets from the anchor) to the side of the text
+    block (`attach`, auto by default), straight, elbow or curve, with a mark at the anchor (`start`)."""
+    ld = o.get('leader')
+    if ld is None:
+        return ''
+    x, y = lay['x'], lay['y']
+    pts = [(x, y)] + [(x + p[0], y + p[1]) for p in ld.get('points', [])]
+    x0, y0, x1, y1 = lay['box']
+    gap = lay['size'] * 0.2
+    lx, ly = pts[-1]
+    side = ld.get('attach', 'auto')
+    if side == 'auto':
+        side = ('left' if lx < x0 else 'right' if lx > x1 else 'top' if ly < y0 else 'bottom')
+    mid_y = min(max(ly, y0 + lay['size'] * 0.5), y1 - lay['size'] * 0.5) if y1 - y0 > lay['size'] else (y0 + y1) / 2
+    end = {'left': (x0 - gap, mid_y), 'right': (x1 + gap, mid_y),
+           'top': (min(max(lx, x0), x1), y0 - gap), 'bottom': (min(max(lx, x0), x1), y1 + gap)}[side]
+    shape = ld.get('shape', 'straight')
+    if shape in ('elbow', 'curve'):
+        corner = (lx, end[1]) if side in ('left', 'right') else (end[0], ly)
+        if math.dist(corner, pts[-1]) < 1e-6 or math.dist(corner, end) < 1e-6:
+            d = 'M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in pts + [end])
+        elif shape == 'elbow':
+            d = 'M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in pts + [corner, end])
+        else:
+            d = ('M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in pts)
+                 + f' Q{corner[0]:.2f},{corner[1]:.2f} {end[0]:.2f},{end[1]:.2f}')
+    else:
+        d = 'M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in pts + [end])
+    out = [f'<path class="rm-m-leader" d="{d}"/>']
+    start, r = ld.get('start', 'none'), 0.6
+    if start == 'dot':
+        out.append(f'<circle class="rm-f-label" cx="{x:.2f}" cy="{y:.2f}" r="{r}"/>')
+    elif start == 'ring':
+        out.append(f'<circle class="rm-m-leader" cx="{x:.2f}" cy="{y:.2f}" r="{r * 1.5}"/>')
+    elif start == 'square':
+        out.append(f'<rect class="rm-f-label" x="{x - r:.2f}" y="{y - r:.2f}" width="{2 * r}" height="{2 * r}"/>')
+    elif start == 'arrow':
+        nx, ny = pts[1] if len(pts) > 1 else end
+        ln = math.hypot(nx - x, ny - y) or 1.0
+        ux, uy = (nx - x) / ln, (ny - y) / ln
+        head = [(x, y), (x + ux * 2.0 - uy * 1.2, y + uy * 2.0 + ux * 1.2), (x + ux * 2.0 + uy * 1.2, y + uy * 2.0 - ux * 1.2)]
+        out.append('<path class="rm-f-label" d="M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in head) + ' Z"/>')
+    return f'<g id={quoteattr(o["id"] + ".leader")}>' + ''.join(out) + '</g>'
+
+
+def label_svg(o, frame, tokens, zone_name):
+    """One text ornament (exit, place...) as SVG: its lines at anchor + offset, its leader and its arrow."""
+    lay = label_layout(o, frame, tokens, zone_name)
+    if lay is None:
+        return ''
+    x, y, cx, cy, size, top = lay['x'], lay['y'], lay['cx'], lay['cy'], lay['size'], lay['top']
+    fill = lay['fill']
+    rot = f' transform="rotate({lay["rotate"]} {cx:.2f} {cy:.2f})"' if lay['rotate'] else ''
+    cls = f'rm-mt-{lay["name"]}' + (f' {fill}' if fill else '')
     # .rm-mt-* sets fill after .rm-f-* in tokens.css, so the colour of a styled exit goes inline to win
     colour = f' style="fill:{tokens["palette"][fill[5:]]["value"]}"' if fill else ''
     spans = ''.join(f'<tspan x="{cx:.2f}" y="{top + i * size * 1.05:.2f}">{escape(t)}</tspan>'
-                    for i, t in enumerate(lines))
-    if sub:
-        sub_size = tokens['labels'][name].get('sub_size_px', tokens['labels'][name]['size_px'] * 0.67) / k
-        spans += (f'<tspan x="{cx:.2f}" y="{top + len(lines) * size * 1.05:.2f}" '
-                  f'style="font-size:{sub_size:.2f}px">{escape(sub)}</tspan>')
-    out = [f'<text id={quoteattr(o["id"])} class="{cls}" text-anchor="{anchor}"{colour}{rot}>{spans}</text>']
+                    for i, t in enumerate(lay['lines']))
+    if lay['sub']:
+        spans += (f'<tspan x="{cx:.2f}" y="{top + len(lay["lines"]) * size * 1.05:.2f}" '
+                  f'style="font-size:{lay["sub_size"]:.2f}px">{escape(lay["sub"])}</tspan>')
+    out = [leader_svg(o, lay),
+           f'<text id={quoteattr(o["id"])} class="{cls}" text-anchor="{lay["anchor"]}"{colour}{rot}>{spans}</text>']
     arrow = o.get('arrow')
     if arrow and 'angle' in arrow:
         t = math.radians(arrow['angle'])

@@ -624,11 +624,12 @@ def _at(geom):
 
 def label_errors(labels, data, drawing, repo='.'):
     """Labels pass validate.py (as written into `generated`), carry a source `note`, and cross no `walls` line."""
-    from . import stylecheck as SC
+    from . import compose as C
+    from .draw import label_box
     out = []
-    v = SC.ornament_validator(os.path.realpath(os.path.join(repo, SC.VALIDATE)))
-    tokens = SC.load_tokens(repo)
-    names = SC.zone_namer(repo)
+    v = C.ornament_validator(os.path.realpath(os.path.join(repo, C.VALIDATE)))
+    tokens = C.load_tokens(repo)
+    names = C.zone_namer(repo)
     walls = shapely.union_all(drawing.walls) if drawing.walls else None
     seen = set()
     for lab in labels:
@@ -637,11 +638,11 @@ def label_errors(labels, data, drawing, repo='.'):
             out.append(('labels', f'duplicate label id {lid}', None))
         seen.add(lid)
         bare = {k: v2 for k, v2 in lab.items() if k != 'note'}        # the note is drawcheck's, not the ornament's
-        for e in v.iter_errors(SC.agent_ornament(bare)):
+        for e in v.iter_errors(C.agent_ornament(bare)):
             out.append(('labels', f'{lid}: {e.message}', None))
         if not str(lab.get('note', '')).strip():
             out.append(('labels', f'{lid}: no `note` saying where its name comes from', None))
-        r = SC.label_box(lab, data.frame, tokens, names)
+        r = label_box(lab, data.frame, tokens, names)
         if r is not None and walls is not None and r.intersects(walls):
             out.append(('labels', f'{lid}: its box crosses a `walls` line', _at(r)))
     return out

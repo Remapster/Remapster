@@ -491,6 +491,16 @@ This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno p
 - A stair region is not shadowed.
 - A flat map gets one band and no shadow.
 
+**As built (build step 5).** `compose.py` follows the rules above, with these details:
+- **Layer order.** The floor fill is opaque, so a multiplied layer under `terrain` would never show. `shading` moved to just above `terrain` in `tokens.json`; the change is flagged to Spalose with the new tokens.
+- **Closing gaps** joins each wall end to the nearest other wall, or to the drawn floor's edge, when it is under 2 yalm away. A morphological closing does not bridge two walls that end in line, which is the usual door gap.
+- **Regions** are grown back by the 0.25-yalm wall strip, clipped to the floor, and painted lightest first, so the tone edge falls on the wall's centre line under the stroke. Upper levels are painted after lower ones and cover them.
+- **A flat map** (5th and 95th percentile under 0.001 yalm apart) is all in the top band, so it is untinted.
+- **The drop shadow is a raster** at the height grid, one image per level in `shading.gen.drop`, not a blurred stroke. The falls are found in the raster, so they have no line to stroke. The profile is the one above: `opacity · min(1, Δh/6)` on the edge, falling linearly to zero at `w`. A pixel takes the shadow of its nearest seed, only if it lies at least Δh/2 below that seed's top, inside the drawn floor of its level and not under a higher drawn floor.
+  - A steep-fall seed is the first pixel, going down, whose ground 2 yalm on is more than 1 yalm lower and whose next pixel is already lower at that slope. Its Δh is the lowest ground within 8 yalm down the fall. Seeds within 1 yalm of a drawn wall or a stair region are dropped.
+  - On a natural edge the heights are read 1.5 yalm either side, every pixel along the line; a difference of 0.5 yalm or more makes a seed.
+- **Tests** (`tests/test_compose.py`) run all six cases above on hand-made `drawing.svg` files for a synthetic map, plus a steep fall with no wall, the layer contract, the hide hook, G10, the labels and the preview.
+
 ## 11. `compose`
 
 `python -m tools.mapgen compose <map>` builds `map.svg` and `map.png` from:
@@ -524,6 +534,15 @@ The `.art` copy-through and the hide hook are kept from v1 9.4, unchanged, and s
 - It writes only `agent-in/preview/map.png`, and the viewer's `preview` source reads it.
 - It skips the `.art` copy-through and the hide hook, since those are people's hand work.
 - It never writes to `zones/` or `metadata/`.
+
+**As built (build step 5).**
+- The `.gen` groups are those of the table: `paper.gen.fill`; `terrain.gen.walkable-L<k>`, `.context`; `shading.gen.tone`, `.drop`, `.hillshade`; `water.gen.fill`, `.edge`; `walls.gen.L<k>`, `.hidden`, `.interiors`; `steps.gen.stairs`; `buildings.gen.blocks`, `.doors`; `decorations.gen.stencils`. v1's `paper.gen.edge`, `shading.gen.render`, `steps.gen.steps` and `buildings.gen.bridges` are gone; `check` reads the contract from `compose.GEN_GROUPS`.
+- A wall goes to the level whose drawn floor (grown by 0.5 yalm) holds most of it and whose edge is nearest. Stroke-only water shapes go to `water.gen.edge`. Hidden walls are dashed by their group. Shapes the agent left without an id get `<group>.<n>`, so the hide hook can name them.
+- `compose` refuses a drawing with `drawcheck` structure errors. Geometry errors are `agent-out`'s gate.
+- A map with no `drawing.svg` is skipped, so `all` and `regress` still run on every map; `check` then reports no `map.svg` and passes its SVG gate.
+- `map.png` is rendered at the frame's grid beside `map.svg` and ignored by git. The preview is rendered at 4096 px, or the height grid if larger.
+- Labels: `\n` always breaks a line, then each line wraps at `wrap`. A leader runs from the anchor through its `points` to the side of the text block (`attach`, or the nearest side), straight, as an elbow (level into the text) or as a curve, with the `start` mark. The agent's labels go into the ornament file's `generated` section without their `note`; with no ornament file they are drawn only.
+- The run's facts (what was carried over, dangling hidden ids, tone regions, ramps, shadow seeds) go to `build/mapgen/<map>/compose/compose.json` (`preview.json` for a preview).
 
 ## 12. What happens to the attempt-1 tooling
 

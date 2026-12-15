@@ -19,6 +19,7 @@ zones/<zone>/map<N>/         per-map files; N is Remapster's 1-based map number 
   drawing.svg                the agent's drawing
   labels.json                the agent's labels (ornament entries)
   map.svg                    the composed map, committed after review
+  map.png                    map.svg rendered by compose                not in git (rebuilt)
 ```
 
 Rules:

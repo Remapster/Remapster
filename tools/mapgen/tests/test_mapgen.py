@@ -9,7 +9,7 @@ import numpy as np
 from shapely.geometry import LineString, Point, Polygon, box
 
 from tools.gatherers.dat import DEFAULT_ROOT
-from tools.mapgen import assemble, bundle, check, collision, features, frame, heights, refs, walkable
+from tools.mapgen import bundle, check, collision, features, frame, heights, refs, walkable
 from tools.mapgen.params import DEFAULTS
 from tools.mapgen.tests import synth
 from tools.mapgen.tests.soup import HAVE_RECAST
@@ -185,31 +185,6 @@ class CheckTests(unittest.TestCase):
         on_high = SimpleNamespace(x=0.5, north=0.5, height=-9.5, size=(2, 2, 2))
         self.assertEqual(check.box_map_id(t, floor, on_low), 1)
         self.assertEqual(check.box_map_id(t, floor, on_high), 2)
-
-
-@unittest.skipUnless(HAVE_RSVG, 'rsvg-convert not on PATH')
-class AssembleTests(unittest.TestCase):
-    def test_layer_contract(self):
-        with tempfile.TemporaryDirectory() as d:
-            b = bundle.Bundle('900', repo=d)
-            b.write_json(fake_frame(grid=256), 'frame.json')
-            b.write_features([bundle.feature('walkable.0.a', 'walkable', box(10, 10, 100, 60), level=0, piece=0),
-                              bundle.feature('interior.0.b', 'interior', box(120, 10, 150, 40), level=0, sub_area=1)],
-                             'geometry', 'walkable.geojson')
-            b.write_features([bundle.feature('edge.0.c', 'outline', box(10, 10, 100, 60).exterior, level=0, piece=0,
-                                             side='void', line_class='wall_built')], 'geometry', 'edges.geojson')
-            fr = b.frame()
-            fr['grid'] = 256
-            b.write_json(fr, 'frame.json')
-            svg = assemble.build(b)
-            self.assertEqual(check.svg_layers_ok(svg, [0]), [])
-            with open(svg) as fh:
-                text = fh.read()
-            self.assertIn('id="walkable.0.a"', text)
-            self.assertIn('class="rm-m-wall_built"', text)
-            self.assertIn('id="buildings.art"', text)
-            self.assertIn('id="walls.art"', text)                            # Q12
-            self.assertNotIn('id="paper.art"', text)
 
 
 @unittest.skipUnless(HAVE_CLIENT, 'no FFXI install')

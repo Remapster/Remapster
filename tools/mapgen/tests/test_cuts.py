@@ -73,14 +73,6 @@ class CutTests(unittest.TestCase):
 
 
 class PureTests(unittest.TestCase):
-    def test_dense_treads_thinned_for_drawing(self):
-        from tools.mapgen.assemble import MIN_TREAD_U, shown_treads
-        treads = [{'id': f't{k}', 'geometry': LineString([(0.3 * k, 0), (0.3 * k, 4)])} for k in range(10)]
-        shown = shown_treads(treads, 0.0)
-        self.assertEqual(shown, {'t0', 't4', 't8'})                       # 1.2 apart, the first >= MIN_TREAD_U
-        self.assertGreaterEqual(1.2, MIN_TREAD_U)
-        self.assertEqual(shown_treads(treads, 180.0), {'t9', 't5', 't1'})  # counted from the bottom of the flight
-
     def test_hand_placed_marker_wins(self):
         hand = [{'marker': 'zone', 'x': 100, 'y': 100, 'zone': 110}, {'marker': 'homepoint_1', 'x': 500, 'y': 500}]
         gen = [{'marker': 'zone', 'x': 180, 'y': 130, 'zone': 110, 'ref': 'z1->110/z2'},

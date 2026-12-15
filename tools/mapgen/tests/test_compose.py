@@ -1,0 +1,448 @@
+"""Build step 5: compose on a synthetic map from hand-made drawing.svg files (SPEC 10, 11), the label helpers, and
+G10 (hand work survives a regeneration)."""
+import base64
+import io
+import json
+import os
+import shutil
+import tempfile
+import unittest
+
+import numpy as np
+from PIL import Image
+from shapely.geometry import box
+
+from tools.mapgen import compose, draw as D, imgio
+from tools.mapgen.bundle import Bundle, feature
+from tools.mapgen.tests import soup
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+HAVE_RSVG = shutil.which('rsvg-convert') is not None
+KEY = '900'               # a map key no real map uses
+SIZE = 1024               # height grid: 2 px per map unit; the soup frame has 1 map unit per yalm
+with open(os.path.join(REPO, 'docs', 'style', 'tokens.json')) as _fh:
+    TOKENS = json.load(_fh)
+
+HEAD = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
+FLOOR = '<path id="floor.street" class="rm-f-floor_built" d="M20,20 L220,20 L220,120 L20,120 Z"/>'
+RING = '<path id="wall.out" class="rm-m-wall_built" d="M20,20 L220,20 L220,120 L20,120 Z"/>'
+
+# A town street in two terraces split by a built wall at x = 120, a level-1 walkway over the west terrace with the
+# street edge under it hidden, a door, a flight of steps, a tree, a building and some water.
+TERRACES = HEAD + f'''
+<g id="floor-L0">{FLOOR}</g>
+<g id="floor-L1"><path id="floor.walkway" class="rm-f-floor_built" d="M60,40 L80,40 L80,100 L60,100 Z"/></g>
+<g id="water"><path id="pond" class="rm-f-water_city" d="M150,30 L170,30 L170,40 L150,40 Z"/>
+  <path id="pond.edge" class="rm-m-water_edge" d="M150,30 L170,30 L170,40 L150,40 Z"/></g>
+<g id="context"><path class="rm-f-floor_built" d="M220,60 L260,60 L260,80 L220,80 Z"/></g>
+<g id="interiors"/>
+<g id="buildings"><path id="house" class="rm-m-building rm-f-building" d="M190,90 L210,90 L210,110 L190,110 Z"/></g>
+<g id="walls">{RING}<path id="wall.mid" class="rm-m-wall_built" d="M120,20 L120,120"/>
+  <path id="wall.walkway" class="rm-m-wall_built" d="M60,40 L80,40 M60,100 L80,100"/></g>
+<g id="walls-hidden"><path id="hidden.1" class="rm-m-wall_built" d="M70,40 L70,100"/></g>
+<g id="doors"><use id="door.1" href="#rm-door" x="196" y="116" width="8" height="8"/></g>
+<g id="stairs"><desc>a short flight by the gate, seen as treads in the texture map</desc>
+  <path id="tread.1" class="rm-m-step" d="M100,30 L100,36"/></g>
+<g id="decorations"><use href="#rm-tree" x="30" y="100" width="6" height="6"/></g>
+</svg>
+'''
+
+# The same street with the terraces joined by a stair region (x 110 to 120) and no wall between them.
+STAIR_JOIN = HEAD + f'''
+<g id="floor-L0">{FLOOR}</g>
+<g id="walls">{RING}</g>
+<g id="stairs"><path class="rm-m-step" d="M112,20 L112,120 M116,20 L116,120"/></g>
+</svg>
+'''
+
+# A field: the north half 6 yalm above the south half, the edge between drawn as a natural wall.
+FIELD = HEAD + '''
+<g id="floor-L0"><path class="rm-f-floor_field" d="M20,20 L220,20 L220,120 L20,120 Z"/></g>
+<g id="walls"><path id="cliff" class="rm-m-wall" d="M20,70 L220,70"/></g>
+</svg>
+'''
+
+PLAIN = HEAD + f'''
+<g id="floor-L0">{FLOOR}</g>
+<g id="walls">{RING}</g>
+</svg>
+'''
+
+
+def grid_xy():
+    c = (np.arange(SIZE) + 0.5) * 512 / SIZE
+    return np.meshgrid(c, c)
+
+
+def street(fn):
+    """Heights fn(x, y) on the street rectangle, NaN off it."""
+    x, y = grid_xy()
+    h = fn(x, y).astype(np.float32)
+    h[~((x >= 20) & (x <= 220) & (y >= 20) & (y <= 120))] = np.nan
+    return h
+
+
+def walkway():
+    x, y = grid_xy()
+    return np.where((x >= 60) & (x <= 80) & (y >= 40) & (y <= 100), 10.0, np.nan).astype(np.float32)
+
+
+class TempRepo:
+    """A repo root in a temp dir: docs, assets and metadata/zones linked from the real repo."""
+    def __enter__(self):
+        self.root = tempfile.mkdtemp()
+        for part in ('docs', 'assets'):
+            os.symlink(os.path.join(REPO, part), os.path.join(self.root, part))
+        os.makedirs(os.path.join(self.root, 'metadata', 'mapgen'))
+        os.makedirs(os.path.join(self.root, 'metadata', 'ornaments'))
+        os.symlink(os.path.join(REPO, 'metadata', 'zones'), os.path.join(self.root, 'metadata', 'zones'))
+        return self
+
+    def __exit__(self, *exc):
+        shutil.rmtree(self.root)
+
+    def bundle(self, drawing, heights, stairs=(), theme='town', labels=None, folder=None):
+        b = Bundle(KEY, repo=self.root)
+        fr = soup.frame(theme_kind=theme)
+        fr['grid'] = SIZE
+        b.write_json(fr, 'frame.json')
+        for k, h in heights.items():
+            imgio.write_height(b.zone, f'heightmap.L{k}', h, {'level': k})
+        b.write_features([feature(f'stairs.0.{i}', 'stairs', g, level=0, up=up, treads=8)
+                          for i, (g, up) in enumerate(stairs)], 'geometry', 'stairs.geojson')
+        folder = folder or b.zone
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, 'drawing.svg'), 'w') as fh:
+            fh.write(drawing)
+        if labels is not None:
+            with open(os.path.join(folder, 'labels.json'), 'w') as fh:
+                json.dump({'labels': labels}, fh)
+        return b
+
+    def settings(self, **parts):
+        with open(os.path.join(self.root, 'metadata', 'mapgen', f'{KEY}.json'), 'w') as fh:
+            json.dump(parts, fh)
+
+    def ornaments(self, doc):
+        with open(os.path.join(self.root, 'metadata', 'ornaments', f'{KEY}.json'), 'w') as fh:
+            json.dump(doc, fh)
+
+
+def parse(path):
+    from lxml import etree
+    return etree.parse(path).getroot()
+
+
+def by_id(root, i):
+    return compose.by_id(root, i)
+
+
+def parent_id(root, i):
+    return by_id(root, i).getparent().get('id')
+
+
+def image_of(el):
+    href = el.get('href')
+    return np.asarray(Image.open(io.BytesIO(base64.b64decode(href.split(',', 1)[1]))))
+
+
+def tone_fills(root):
+    return [p.get('fill') for p in by_id(root, 'tone')]
+
+
+def lum(png, u, v):
+    img = np.asarray(Image.open(png).convert('RGB'), float)
+    k = img.shape[0] / 512
+    return float(img[int(v * k), int(u * k)].mean())
+
+
+@unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+class ComposeTests(unittest.TestCase):
+    def setUp(self):
+        self.repo = TempRepo().__enter__()
+
+    def tearDown(self):
+        self.repo.__exit__()
+
+    def terraces(self, **kw):
+        h = street(lambda x, y: np.where(x < 120, 0.0, 6.0))
+        return self.repo.bundle(TERRACES, {0: h, 1: walkway()}, **kw)
+
+    def test_contract_and_groups(self):
+        from tools.mapgen import check
+        b = self.terraces()
+        svg = compose.build(b, self.repo.root)
+        self.assertEqual(svg, os.path.join(b.zone, 'map.svg'))
+        self.assertTrue(os.path.exists(os.path.join(b.zone, 'map.png')))
+        self.assertEqual(check.svg_layers_ok(svg, [0, 1], self.repo.root), [])
+        root = parse(svg)
+        for el, group in (('floor.street', 'terrain.gen.walkable-L0'), ('floor.walkway', 'terrain.gen.walkable-L1'),
+                          ('pond', 'water.gen.fill'), ('pond.edge', 'water.gen.edge'), ('house', 'buildings.gen.blocks'),
+                          ('wall.out', 'walls.gen.L0'), ('wall.mid', 'walls.gen.L0'), ('wall.walkway', 'walls.gen.L1'),
+                          ('hidden.1', 'walls.gen.hidden'), ('door.1', 'buildings.gen.doors'),
+                          ('tread.1', 'steps.gen.stairs'), ('context.0', 'terrain.gen.context'),
+                          ('decorations.0', 'decorations.gen.stencils'), ('grid.lines', 'grid.gen')):
+            self.assertEqual(parent_id(root, el), group, el)
+        self.assertEqual(by_id(root, 'walls.gen.hidden').get('stroke-dasharray'), '1 1.5')
+        self.assertIsNotNone(root.find('.//{http://www.w3.org/2000/svg}symbol[@id="rm-door"]'))
+        layers = [el.get('id') for el in root if compose.is_layer(el)]
+        self.assertEqual(layers.index('shading'), layers.index('terrain') + 1)        # tone over the floor fill
+
+    def test_terraces_split_by_a_wall(self):
+        """The higher terrace is lighter and the tone edge lies on the drawn wall; a built wall casts no shadow."""
+        b = self.terraces()
+        svg = compose.build(b, self.repo.root)
+        png = os.path.join(b.zone, 'map.png')
+        west, east = lum(png, 100, 106), lum(png, 160, 106)
+        self.assertGreater(east, west + 10)
+        self.assertAlmostEqual(lum(png, 117.5, 106), west, delta=2)
+        self.assertAlmostEqual(lum(png, 122.5, 106), east, delta=2)
+        root = parse(svg)
+        self.assertEqual(len(by_id(root, 'shading.gen.drop')), 0)
+        info = b.read_json('compose', 'compose.json')
+        self.assertEqual(info['tone']['isoband_regions'], 0)
+        self.assertEqual(info['tone']['regions'], 3)                     # two terraces and the walkway
+
+    def test_terraces_joined_by_stairs(self):
+        """Two flat tones and a ramp on the stairs, no isoband edge, no shadow on the stairs."""
+        h = street(lambda x, y: np.clip((x - 110) * 0.6, 0, 6))
+        b = self.repo.bundle(STAIR_JOIN, {0: h}, stairs=[(box(110, 20, 120, 120), 0.0)])
+        root = parse(compose.build(b, self.repo.root))
+        info = b.read_json('compose', 'compose.json')['tone']
+        self.assertEqual((info['regions'], info['ramps'], info['isoband_regions']), (2, 1, 0))
+        flat = [p for p in by_id(root, 'tone') if not p.get('fill').startswith('url')]
+        self.assertEqual(sorted(p.get('fill') for p in flat),
+                         sorted([compose.tone_colour(TOKENS, 0, 5), compose.tone_colour(TOKENS, 4, 5)]))
+        grad = root.find('.//{http://www.w3.org/2000/svg}linearGradient')
+        stops = [s.get('stop-color') for s in grad]
+        self.assertEqual(stops, [compose.tone_colour(TOKENS, 0, 5), compose.tone_colour(TOKENS, 4, 5)])
+        self.assertLess(float(grad.get('x1')), float(grad.get('x2')))          # dark at the foot, up is east
+        self.assertEqual(len(by_id(root, 'shading.gen.drop')), 0)
+
+    def test_field_drop(self):
+        """A 6-yalm natural drop in a field: shadow full on the edge, half at 4 yalm, zero at 8, none uphill."""
+        h = street(lambda x, y: np.where(y < 70, 6.0, 0.0))
+        b = self.repo.bundle(FIELD, {0: h}, theme='field')
+        root = parse(compose.build(b, self.repo.root))
+        a = image_of(by_id(root, 'drop.L0'))[..., 3].astype(float) / 255
+        k = SIZE / 512
+        col = int(120 * k)
+        full = TOKENS['shading']['drop']['opacity']
+        self.assertAlmostEqual(a[int(70.3 * k), col], full, delta=0.03)
+        self.assertAlmostEqual(a[int(74.3 * k), col], full / 2, delta=0.04)
+        self.assertEqual(a[int(78.3 * k), col], 0)
+        self.assertEqual(a[int(69 * k), col], 0)
+        self.assertEqual(by_id(root, 'cliff').get('class'), 'rm-f-ink')          # wobbled natural wall
+        self.assertGreater(len(set(tone_fills(root))), 1)                        # isobands
+        self.assertIsNotNone(by_id(root, 'hillshade'))
+
+    def test_steep_fall_without_a_wall(self):
+        h = street(lambda x, y: np.where(x < 120, 6.0, 0.0))
+        b = self.repo.bundle(PLAIN, {0: h})
+        root = parse(compose.build(b, self.repo.root))
+        a = image_of(by_id(root, 'drop.L0'))[..., 3]
+        k = SIZE / 512
+        self.assertGreater(a[int(70 * k), int(121 * k)], 0.8 * 255 * TOKENS['shading']['drop']['opacity'])
+        self.assertEqual(a[int(70 * k), int(117 * k)], 0)                       # the high side
+        self.assertEqual(a[int(70 * k), int(130 * k)], 0)                       # past w = 8 yalm
+
+    def test_flat_map(self):
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.full(x.shape, 3.0))})
+        root = parse(compose.build(b, self.repo.root))
+        self.assertEqual(set(tone_fills(root)), {'#ffffff'})
+        self.assertEqual(len(by_id(root, 'shading.gen.drop')), 0)
+
+    def test_hide_hook(self):
+        self.repo.settings(hidden=['wall.mid', 'house', 'nothing.here'])
+        b = self.terraces()
+        root = parse(compose.build(b, self.repo.root))
+        for i in ('wall.mid', 'house'):
+            self.assertEqual(by_id(root, i).get('display'), 'none')
+            self.assertEqual(by_id(root, i).get('{urn:remapster}hidden'), '1')
+        self.assertIsNone(by_id(root, 'wall.out').get('display'))
+        self.assertEqual(b.read_json('compose', 'compose.json')['hidden_missing'], ['nothing.here'])
+
+    def test_hand_work_survives(self):
+        """G10: a path in buildings.art, a custom top-level layer, a hand def and the namedview survive, C14N-equal."""
+        from lxml import etree
+        ns = compose.NS
+        b = self.terraces()
+        svg = compose.build(b, self.repo.root)
+        root = parse(svg)
+        art = by_id(root, 'buildings.art')
+        etree.SubElement(art, f'{{{ns["svg"]}}}path', id='hand.1', d='M1,1 L5,5', style='stroke:#123')
+        sub = etree.SubElement(art, f'{{{ns["svg"]}}}g', id='hand.g')
+        etree.SubElement(sub, f'{{{ns["svg"]}}}text', x='3', y='4').text = 'drawn by hand'
+        custom = etree.Element(f'{{{ns["svg"]}}}g', {'id': 'my-notes', f'{{{ns["inkscape"]}}}groupmode': 'layer',
+                                                    f'{{{ns["inkscape"]}}}label': 'notes'})
+        etree.SubElement(custom, f'{{{ns["svg"]}}}circle', cx='10', cy='10', r='2')
+        by_id(root, 'water').addnext(custom)
+        etree.SubElement(root.find('svg:defs', ns), f'{{{ns["svg"]}}}linearGradient', id='hand-grad')
+        root.insert(0, etree.Element(f'{{{ns["sodipodi"]}}}namedview', id='nv', pagecolor='#fff'))
+        by_id(root, 'wall.mid').set('d', 'M0,0 L1,1')                           # an edit inside .gen is lost
+        etree.ElementTree(root).write(svg, xml_declaration=True, encoding='UTF-8')
+        before = {i: etree.tostring(by_id(root, i), method='c14n') for i in ('buildings.art', 'my-notes')}
+        for _ in range(2):                                                    # two regenerations from map.svg
+            new = parse(compose.build(b, self.repo.root))
+            for i, c in before.items():
+                self.assertEqual(etree.tostring(by_id(new, i), method='c14n'), c, i)
+            layers = [el.get('id') for el in new if compose.is_layer(el)]
+            self.assertEqual(layers.index('my-notes'), layers.index('water') + 1)
+            self.assertEqual(layers.count('my-notes'), 1)
+            self.assertIsNotNone(by_id(new, 'hand-grad'))
+            self.assertIsNotNone(new.find('sodipodi:namedview', ns))
+            self.assertNotEqual(by_id(new, 'wall.mid').get('d'), 'M0,0 L1,1')
+        copied = b.read_json('compose', 'compose.json')['copied']
+        self.assertEqual(copied['layers'], ['my-notes'])
+        self.assertIn('buildings', copied['art'])
+
+    def ornament_doc(self):
+        return {'format': 'remapster-ornaments/1', 'zone': 1, 'map': 1, 'generator': {'client': 'x'},
+                'generated': [{'id': 'exit:z1', 'type': 'exit', 'anchor': {'map': [20, 60]}, 'label': {'text': 'Out'},
+                               'source': {'kind': 'generated', 'rule': 'exit.zone_line'}},
+                              {'id': 'agent:old', 'type': 'place', 'anchor': {'map': [50, 50]},
+                               'label': {'text': 'Old'}, 'source': {'kind': 'generated', 'rule': 'mapgen.agent'}}],
+                'manual': [], 'overrides': {'exit:z1': {'label': {'text': 'Way out'}}}}
+
+    def test_labels_into_generated(self):
+        self.repo.settings()
+        self.repo.ornaments(self.ornament_doc())
+        labels = [{'id': 'square', 'type': 'place', 'anchor': {'map': [160, 60]},
+                   'label': {'text': 'Upper\nTerrace'}, 'note': 'gamemap: printed at (160, 60)'}]
+        b = self.terraces(labels=labels)
+        root = parse(compose.build(b, self.repo.root))
+        with open(os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')) as fh:
+            doc = json.load(fh)
+        self.assertEqual([o['id'] for o in doc['generated']], ['exit:z1', 'agent:square'])
+        agent = doc['generated'][1]
+        self.assertNotIn('note', agent)
+        self.assertEqual(agent['source']['rule'], 'mapgen.agent')
+        self.assertEqual(parent_id(root, 'agent:square'), 'labels.gen')
+        self.assertEqual([t.text for t in by_id(root, 'agent:square')], ['Upper', 'Terrace'])
+        self.assertEqual(''.join(by_id(root, 'exit:z1').itertext()), 'Way out')       # override merged
+        compose.build(b, self.repo.root)
+        with open(os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')) as fh:
+            self.assertEqual(len(json.load(fh)['generated']), 2)
+
+    def test_preview_writes_only_the_preview(self):
+        self.repo.settings(hidden=['wall.mid'])
+        self.repo.ornaments(self.ornament_doc())
+        orn = os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')
+        with open(orn) as fh:
+            before = fh.read()
+        b0 = Bundle(KEY, repo=self.repo.root)
+        out = os.path.join(b0.root, 'agent-in', 'out')
+        b = self.repo.bundle(TERRACES, {0: street(lambda x, y: np.where(x < 120, 0.0, 6.0)), 1: walkway()},
+                             labels=[{'id': 'sq', 'type': 'place', 'anchor': {'map': [160, 60]},
+                                      'label': {'text': 'Sq'}, 'note': 'brief'}], folder=out)
+        png = compose.build(b, self.repo.root, preview=True, png_size=1024)
+        self.assertEqual(png, os.path.join(b.root, 'agent-in', 'preview', 'map.png'))
+        self.assertEqual(Image.open(png).size, (1024, 1024))
+        self.assertFalse(os.path.exists(os.path.join(b.zone, 'map.svg')))
+        self.assertFalse(os.path.exists(os.path.join(b.zone, 'map.png')))
+        with open(orn) as fh:
+            self.assertEqual(fh.read(), before)
+
+    def test_structure_errors_stop_compose(self):
+        b = self.repo.bundle(PLAIN.replace('<g id="walls">', '<g id="walls"><image href="x.png"/>'),
+                             {0: street(lambda x, y: np.zeros(x.shape))})
+        with self.assertRaises(SystemExit):
+            compose.build(b, self.repo.root)
+
+    def test_no_drawing_no_map(self):
+        b = Bundle(KEY, repo=self.repo.root)
+        b.write_json(soup.frame(), 'frame.json')
+        self.assertIsNone(compose.build(b, self.repo.root))
+
+
+class LabelTests(unittest.TestCase):
+    def setUp(self):
+        self.fr = soup.frame()
+
+    def test_line_breaks(self):
+        self.assertEqual(D.wrap('Upper\nJeuno', None, 8), ['Upper', 'Jeuno'])
+        self.assertEqual(D.wrap('Port of Jeuno\nAirship', 30, 8), ['Port of', 'Jeuno', 'Airship'])
+        o = {'id': 'a', 'type': 'place', 'anchor': {'map': [100, 100]}, 'label': {'text': 'Two\nlines'}}
+        s = D.label_svg(o, self.fr, TOKENS, lambda z: '')
+        self.assertEqual(s.count('<tspan'), 2)
+        lay = D.label_layout(o, self.fr, TOKENS, lambda z: '')
+        self.assertAlmostEqual(lay['box'][3] - lay['box'][1], 2 * lay['size'] * 1.05)
+
+    def test_leaders(self):
+        o = {'id': 'shop', 'type': 'building', 'anchor': {'map': [100, 100]},
+             'label': {'text': 'Shop', 'offset': [40, -20], 'align': 'left'},
+             'leader': {'points': [[10, 0]], 'shape': 'elbow', 'start': 'dot'}}
+        s = D.label_svg(o, self.fr, TOKENS, lambda z: '')
+        self.assertIn('id="shop.leader"', s)
+        self.assertIn('<circle class="rm-f-label" cx="100.00" cy="100.00"', s)
+        lay = D.label_layout(o, self.fr, TOKENS, lambda z: '')
+        x0 = lay['box'][0]
+        d = s.split('class="rm-m-leader" d="')[1].split('"')[0]
+        pts = [tuple(map(float, p.split(','))) for p in d[1:].split(' L')]
+        self.assertEqual(pts[:2], [(100.0, 100.0), (110.0, 100.0)])
+        self.assertEqual(pts[2][0], 110.0)                                      # elbow: up, then level into the text
+        self.assertEqual(pts[2][1], pts[3][1])
+        self.assertLess(pts[3][0], x0)                                          # ends left of the text block
+        straight = D.label_svg({**o, 'leader': {}}, self.fr, TOKENS, lambda z: '')
+        self.assertEqual(straight.split('class="rm-m-leader" d="')[1].split('"')[0].count('L'), 1)
+        self.assertNotIn('.leader', D.label_svg({k: v for k, v in o.items() if k != 'leader'}, self.fr, TOKENS,
+                                                lambda z: ''))
+
+    def test_arrow_and_style(self):
+        o = {'id': 'exit:a', 'type': 'exit', 'style': 'label.exit', 'anchor': {'map': [100, 100]},
+             'label': {'text': 'Upper Jeuno town', 'wrap': 12, 'offset': [5, 0], 'align': 'left'},
+             'arrow': {'angle': 270, 'gap': 2, 'length': 10}}
+        s = D.label_svg(o, self.fr, TOKENS, lambda z: '')
+        self.assertIn('class="rm-mt-exit"', s)
+        self.assertIn('text-anchor="start"', s)
+        self.assertGreaterEqual(s.count('<tspan'), 2)
+        self.assertIn('M100.00,98.00 L100.00,88.00', s)                         # 270 degrees points up the map
+        field = D.label_svg({**o, 'style': 'label.exit.field'}, self.fr, TOKENS, lambda z: '')
+        self.assertIn(f'style="fill:{TOKENS["palette"]["label_exit_field"]["value"]}"', field)
+
+    def test_label_box(self):
+        o = {'id': 'a', 'type': 'place', 'anchor': {'map': [100, 100]}, 'label': {'text': 'Square', 'align': 'left'}}
+        r = D.label_box(o, self.fr, TOKENS, lambda z: '')
+        self.assertAlmostEqual(r.bounds[0], 100.0)
+        self.assertIsNone(D.label_box({**o, 'anchor': {}}, self.fr, TOKENS, lambda z: ''))
+
+    def test_agent_ornament(self):
+        o = compose.agent_ornament({'id': 'sq', 'type': 'place', 'note': 'brief', 'label': {'text': 'Sq'}})
+        self.assertEqual(o['id'], 'agent:sq')
+        self.assertNotIn('note', o)
+        self.assertEqual(o['source']['rule'], 'mapgen.agent')
+
+    def test_merge_patch(self):
+        self.assertEqual(compose.merge_patch({'a': 1, 'b': {'c': 2, 'd': 3}}, {'b': {'c': None, 'e': 4}, 'f': 5}),
+                         {'a': 1, 'b': {'d': 3, 'e': 4}, 'f': 5})
+        self.assertEqual(compose.merge_patch({'a': [1]}, {'a': [2]}), {'a': [2]})
+
+
+class DrawTests(unittest.TestCase):
+    def test_wobble_deterministic_and_seeded(self):
+        fr = soup.frame()
+        coords = [(0, 0), (40, 0), (40, 30)]
+        a = D.wobble_d(coords, TOKENS, D.wobble_seed(fr, 'edge.0.x'))
+        self.assertEqual(a, D.wobble_d(coords, TOKENS, D.wobble_seed(fr, 'edge.0.x')))
+        self.assertNotEqual(a, D.wobble_d(coords, TOKENS, D.wobble_seed(fr, 'edge.0.y')))
+        self.assertNotEqual(a, D.wobble_d(coords, TOKENS, D.wobble_seed({**fr, 'zone': 2}, 'edge.0.x')))
+        k = TOKENS['units']['px_per_map_unit']
+        reach = (TOKENS['wobble']['offset_amplitude_px'] * 2 + TOKENS['wobble']['width_max_px']) / k
+        pts = [tuple(map(float, p.split(','))) for p in a[1:-2].split(' L')]
+        self.assertTrue(all(-reach <= y <= 30 + reach and -reach <= x <= 40 + reach for x, y in pts))
+        self.assertTrue(any(abs(y) > 1e-3 for x, y in pts if 1 < x < 39))
+
+    def test_resolve_text(self):
+        names = {245: 'Lower Jeuno'}.get
+        self.assertEqual(D.resolve_text({'key': 'zone.name', 'args': {'zone': 245}}, names), 'Lower Jeuno')
+        self.assertEqual(D.resolve_text({'key': 'zone.name', 'args': {'zone': 9}}, names), 'Zone 9')
+        self.assertEqual(D.resolve_text({'key': 'map.link', 'args': {'n': 2}}, names), 'Map #2')
+        self.assertEqual(D.resolve_text({'en': 'Bridge'}, names), 'Bridge')
+        self.assertEqual(D.resolve_text(None, names), '')
+
+    def test_mask_polygons(self):
+        m = np.zeros((8, 8), bool)
+        m[2:4, 1:5] = True
+        g = compose.mask_polygons(m, 8)
+        self.assertAlmostEqual(g.area, 2 * 4 * 64 * 64)
+        self.assertEqual(g.bounds, (64.0, 128.0, 320.0, 256.0))

@@ -21,7 +21,7 @@ from shapely.geometry import Point, Polygon
 from tools.gatherers.maps import load_lenient
 
 from . import collision
-from .assemble import GEN_GROUPS, layer_ids
+from .compose import gen_ids
 from .bundle import polygons, union
 from .frame import project
 from . import structure as ST
@@ -293,15 +293,9 @@ def save_cropped(img, path, box, max_w=1200):
 
 
 def svg_layers_ok(svg_path, levels, repo='.'):
-    """SPEC 10.8, step-1 part: every layer and fixed .gen group exists."""
+    """Every layer and fixed .gen group of the contract (compose.GEN_GROUPS) exists in the SVG."""
     ids = {el.get('id') for el in ET.parse(svg_path).iter() if el.get('id')}
-    missing = []
-    for lid, owner in layer_ids(repo):
-        want = [lid, f'{lid}.gen'] + ([f'{lid}.art'] if owner == 'both' else [])
-        for g in GEN_GROUPS[lid]:
-            want += [f'{lid}.gen.{g.format(level=l)}' for l in levels] if '{level}' in g else [f'{lid}.gen.{g}']
-        missing += [w for w in want if w not in ids]
-    return missing
+    return [w for w in gen_ids(levels, repo) if w not in ids]
 
 
 # ---- stage -------------------------------------------------------------------------------------------------------
@@ -350,28 +344,15 @@ def ornament_rows(bundle):
     return rows
 
 
-def agent_rows(bundle, overlaps, repo='.'):
-    """Candidates by kind, the stylecheck result (G9), G7 per crossing, the hide hook's dangling ids and what
-    assemble carried over from the previous SVG (G10)."""
-    from . import stylecheck as SC
-    if not bundle.exists('agent', 'candidates.geojson'):
-        return None
-    kinds = {}
-    for c in bundle.read_features('agent', 'candidates.geojson'):
-        kinds[c['properties']['kind']] = kinds.get(c['properties']['kind'], 0) + 1
-    style = SC.load_style(bundle.map, repo)
-    sc = SC.run(bundle, repo, write=False) if style is not None else None
-    classes = (style or {}).get('classes', {})
-    g7 = []
-    for o in overlaps:
-        if o['kind'] != 'crossing':
-            continue
-        cls = classes.get(o['id'], {}).get('class')
-        g7.append({'id': o['id'], 'cover': o['cover'], 'class': cls,
-                   'ok': o['cover'] == 'piece' or cls == 'bridge'})
-    asm = bundle.read_json('out', 'assemble.json') if bundle.exists('out', 'assemble.json') else {}
-    return {'candidates': kinds, 'style': style is not None, 'stylecheck': sc, 'g7': g7,
-            'hidden_missing': asm.get('hidden_missing', []), 'copied': asm.get('copied')}
+def compose_rows(bundle, overlaps):
+    """G7 per crossing (a level piece over the street), and what compose carried over from the previous map.svg and
+    the hide hook's dangling ids (G10); None before compose has run."""
+    g7 = [{'id': o['id'], 'cover': o['cover'], 'ok': o['cover'] == 'piece'} for o in overlaps if o['kind'] == 'crossing']
+    if not bundle.exists('compose', 'compose.json'):
+        return {'g7': g7, 'composed': False}
+    info = bundle.read_json('compose', 'compose.json')
+    return {'g7': g7, 'composed': True, 'hidden_missing': info.get('hidden_missing', []), 'copied': info.get('copied'),
+            'tone': info.get('tone'), 'drop': info.get('drop')}
 
 
 def unseeded_doors(reach_summary):
@@ -427,7 +408,7 @@ def build(bundle, client, repo='.', baselines=None):
     result['cuts'] = cut_rows(bundle, edges)
     result['stairs'] = stair_rows(bundle)
     result['ornaments'] = ornament_rows(bundle)
-    result['agent'] = agent_rows(bundle, result['overlaps'], repo)
+    result['agent'] = compose_rows(bundle, result['overlaps'])
     if bundle.exists('nav', 'reach.json'):
         rj = bundle.read_json('nav', 'reach.json')
         seeds = rj['main']['seeds']
@@ -436,8 +417,9 @@ def build(bundle, client, repo='.', baselines=None):
         result['unseeded'] = unseeded_doors(rj)
     result['findings'] = load_settings(bundle.map, repo).get('findings', {})
     levels = sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'}) or [0]
-    svg_path = bundle.path('out', f'{bundle.map}.svg')
-    result['svg_missing_ids'] = svg_layers_ok(svg_path, levels, repo) if os.path.exists(svg_path) else ['<no svg>']
+    svg_path = os.path.join(bundle.zone, 'map.svg')
+    result['svg'] = os.path.exists(svg_path)
+    result['svg_missing_ids'] = svg_layers_ok(svg_path, levels, repo) if result['svg'] else []
 
     shift = result['client']['best_edge_shift']
     gate = {
@@ -445,11 +427,10 @@ def build(bundle, client, repo='.', baselines=None):
         'zone_lines': all(z['ok'] for z in zl),
         'markers': all(m['ok'] for m in mk),
         'svg': not result['svg_missing_ids'],
-        'style': not ((result['agent'] or {}).get('stylecheck') or {}).get('errors'),
     }
     # The client-map shift gate is off (SPEC 10, metric 2: noisy on cities); it is reported only.
     result['gate'] = gate
-    result['gate_enforced'] = ['zone_lines', 'markers', 'svg', 'style']
+    result['gate_enforced'] = ['zone_lines', 'markers', 'svg']
     result['passed'] = all(gate[k] for k in result['gate_enforced'])
     if baselines and bundle.map in baselines:
         result['baseline'] = baselines[bundle.map]
@@ -498,7 +479,7 @@ def _g(name, value, target, ok):
 
 def report(bundle, frame, r):
     p = frame['params']
-    lines = [f'# {bundle.map} (zone {frame["zone"]}, map_id {frame["map_id"]}), build step 4, '
+    lines = [f'# {bundle.map} (zone {frame["zone"]}, map_id {frame["map_id"]}), build step 5, '
              f'{time.strftime("%Y-%m-%d")}', '',
              f'Record: scale {frame["record"]["scale"]}, off {frame["record"]["off_x"]}/{frame["record"]["off_y"]}. '
              f'Theme kind: {p["theme_kind"]}. Reach: {p["reach"]}. Wade: {p["wade"]}. '
@@ -507,7 +488,6 @@ def report(bundle, frame, r):
     ea, eb = e.get('all') or {}, e.get('all at best shift') or {}
     ag = r.get('agent') or {}
     g7 = ag.get('g7', [])
-    sc = ag.get('stylecheck')
     copied = ag.get('copied') or {}
     lines += ['## Results', '', '| # | value | target | pass |', '|---|---|---|---|',
               _g('G1 edges on the art walls', f'within 4 px {ea.get("share_within_4px")}, p90 {ea.get("edge_p90")}, '
@@ -524,14 +504,10 @@ def report(bundle, frame, r):
               _g('G5 walkable outside the art\'s walls', f'{r.get("g5_outside_u2")} m.u.²', 'reviewer', 'review'),
               _g('G6 interiors separate', f'{sum(i["ok"] for i in r["interiors"])}/{len(r["interiors"])} ok',
                  'all', 'pass' if all(i['ok'] for i in r['interiors']) else 'miss'),
-              _g('G7 crossings', f'{len(g7)}: ' + ', '.join(f'{o["cover"]} {o["id"]}'
-                                                            + (f' ({o["class"]})' if o['class'] else '') for o in g7),
-                 'each a level piece or a bridge candidate', 'pass' if all(o['ok'] for o in g7) else 'agent'),
+              _g('G7 crossings', f'{len(g7)}: ' + ', '.join(f'{o["cover"]} {o["id"]}' for o in g7),
+                 'each a level piece', 'pass' if all(o['ok'] for o in g7) else 'agent'),
               _g('G8 R0 render', 'render/R0_L0.png', 'street visible under crossbars', 'review'),
-              _g('G9 stylecheck', 'no style file' if not ag.get('style') else
-                 f'{len(sc["errors"])} errors, {len(sc["warnings"])} warnings, {len(sc["orphans"])} orphans',
-                 '0 errors', 'agent' if not ag.get('style') else 'pass' if r['gate']['style'] else 'FAIL'),
-              _g('G10 hand work', f'previous SVG: .art copied from {", ".join(copied.get("art", [])) or "none"}, '
+              _g('G10 hand work', 'no map.svg yet' if not ag.get('composed') else f'previous map.svg: .art copied from {", ".join(copied.get("art", [])) or "none"}, '
                  f'layers kept {", ".join(copied.get("layers", [])) or "none"}', 'C14N-equal', 'unit test'),
               _g('G11 findings', f'{len(r["findings"])} answered', '5 items', 'see Findings'), '']
     lines += ['| geometry vs | within 4 px | p90 px | beyond 24 px | IoU | best edge shift |',
@@ -600,12 +576,11 @@ def report(bundle, frame, r):
     if r.get('ornaments'):
         lines += ['', '## Exit ornaments', '', '| id | link | style | angle | anchor (map units) |', '|---|---|---|---|---|']
         lines += [f'| {o["id"]} | {o["link"]} | {o["style"]} | {o["angle"]} | {o["at"]} |' for o in r['ornaments']]
-    if ag:
-        lines += ['', '## Agent candidates', '', 'Candidates by kind: '
-                  + ', '.join(f'{k} {v}' for k, v in sorted(ag['candidates'].items())) + '. '
+    if ag.get('composed'):
+        t = ag.get('tone') or {}
+        lines += ['', '## Compose', '', f'Tone regions {t.get("regions")}, stair ramps {t.get("ramps")}, regions in '
+                  f'isobands {t.get("isoband_regions")}. Drop shadow seeds per level: {ag.get("drop")}. '
                   f'Hidden ids that point at nothing: {", ".join(ag["hidden_missing"]) or "none"}.']
-        if sc:
-            lines += [''] + [f'- error: {x}' for x in sc['errors']] + [f'- warning: {x}' for x in sc['warnings']]
     lines += ['', '## Findings', '']
     lines += [f'- **{k}**: {v}' for k, v in r['findings'].items()] or ['None recorded in metadata/mapgen.']
     lines += ['', '## Gate', '', '| check | result | enforced |', '|---|---|---|']
@@ -615,5 +590,5 @@ def report(bundle, frame, r):
     lines += ['', 'Images: `overlay.png` (walkable red, interiors blue, water green), `diff.png` (grey both, red '
                   'geometry only, blue art only, black art walls), `structure.png` and `structure_r0.png` (levels '
                   'red/blue/purple, unreached grey, water cyan, inner edges green, hidden edges orange dashed, RID '
-                  'boxes: z orange, doors black, m green), `../render/R0_*.png`, `../out/' + bundle.map + '.png`.', '']
+                  'boxes: z orange, doors black, m green), `../render/R0_*.png`, and map.png beside map.svg once composed.', '']
     return '\n'.join(lines)

@@ -1,11 +1,11 @@
 """python -m tools.mapgen <stage> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
 
-Stages: frame, collision, bake, reach, features, walkable, heights, render, texture, stairs, refs, candidates, assemble, check,
+Stages: frame, collision, bake, reach, features, walkable, heights, render, texture, stairs, refs, compose, check,
 all (every stage in order), and regress (all + check on the regression set, one table against the POC and survey
-numbers). `texprobe <map>` runs the texture map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's
-drawing (SPEC 9.3). `stylecheck <map>` checks the agent's style file metadata/mapgen/<map>.style.json against the candidates
-(SPEC 8.3) and exits 1 on errors. Writes under build/mapgen/, plus the generated section of
-metadata/ornaments/<map>.json for maps with a settings file, and the orphans moved in a style file.
+numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and skips maps with no drawing;
+`compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `texprobe <map>` runs the texture
+map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's drawing (SPEC 9.3). Writes under build/mapgen/
+and zones/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings file.
 """
 import argparse
 import json
@@ -15,7 +15,7 @@ import time
 
 from tools.gatherers.dat import DEFAULT_ROOT, Client
 
-from . import assemble, bake, check, frame, reach, refs, walkable
+from . import bake, check, frame, reach, refs, walkable
 from .params import load_settings
 from .bundle import BUILD_DIR, Bundle
 
@@ -24,7 +24,7 @@ log = logging.getLogger('mapgen')
 REGRESS = ['151_1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
 STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'stairs',
-          'refs', 'candidates', 'assemble', 'check']
+          'refs', 'compose', 'check']
 
 
 def baselines():
@@ -44,9 +44,6 @@ def run_stage(stage, bundle, client):
     if stage == 'features':
         from . import features
         return features.build(bundle, client)
-    if stage == 'candidates':
-        from . import candidates
-        return candidates.build(bundle)
     if stage == 'stairs':
         from . import stairs
         return stairs.build(bundle)
@@ -63,8 +60,9 @@ def run_stage(stage, bundle, client):
         return walkable.build(bundle)
     if stage == 'refs':
         return refs.build(bundle, client)
-    if stage == 'assemble':
-        return assemble.build(bundle)
+    if stage == 'compose':
+        from . import compose
+        return compose.build(bundle)
     if stage == 'check':
         return check.build(bundle, client, baselines=baselines())
     raise ValueError(stage)
@@ -123,11 +121,12 @@ def regress(maps, client):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
-    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'stylecheck', 'build-recast', 'texprobe', 'drawcheck'])
+    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck'])
     p.add_argument('maps', nargs='*', help='map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FFXI install folder (read-only)')
     p.add_argument('--dir', help='drawcheck: the folder holding out/drawing.svg (default build/mapgen/<map>/agent-in)')
+    p.add_argument('--preview', action='store_true', help='compose: write only the agent preview, agent-in/preview/map.png')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
@@ -148,18 +147,6 @@ def main(argv=None):
         return 0 if regress(a.maps or REGRESS, client) else 1
     if not a.maps:
         p.error('give at least one map key')
-    if a.stage == 'stylecheck':
-        from . import stylecheck
-        ok = True
-        for m in a.maps:
-            r = stylecheck.run(Bundle(m))
-            if r is None:
-                print(f'{m}: no style file {stylecheck.style_path(m)}')
-                ok = False
-                continue
-            print(json.dumps(r, indent=1, ensure_ascii=False))
-            ok &= not r['errors']
-        return 0 if ok else 1
     if a.stage == 'texprobe':
         from . import texture
         for m in a.maps:
@@ -169,6 +156,10 @@ def main(argv=None):
     for m in a.maps:
         if a.stage == 'all':
             r = run_all(m, client)
+        elif a.stage == 'compose':
+            from . import compose
+            r = compose.build(Bundle(m), preview=a.preview)
+            print(f'{m}: {r or "no drawing.svg, nothing composed"}')
         else:
             r = run_stage(a.stage, Bundle(m), client)
         if a.stage in ('all', 'check'):
