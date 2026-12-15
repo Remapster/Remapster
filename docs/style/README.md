@@ -1,0 +1,69 @@
+# Map style: stencils and style sheet
+
+Remapster is moving to SVG maps generated from the game's own data. Scripts produce the exact shapes; this folder says how to ink them so they look like Spalose's parchment maps. It is a draft for Spalose to edit. Nothing here is read by the addon yet.
+
+| file | what it is |
+|---|---|
+| [`preview.png`](preview.png) | **Look at this first.** Every colour, line weight, fill, pattern, label size and stencil on one sheet, next to crops of the hand-drawn maps. |
+| [`style-sheet.md`](style-sheet.md) | The rules in words: line weights, palette, fills, shading, labels, layers, stencils. |
+| [`tokens.json`](tokens.json) | The same rules as data. Scripts read this; it is the one place to change a value. |
+| [`tokens.css`](tokens.css) | CSS classes built from the tokens (`rm-s-*`, `rm-m-*`, `rm-f-*`, `rm-c-*`, `rm-t-*`). Generated. |
+| [`../../assets/stencils/`](../../assets/stencils/) | One SVG per stencil (tree, palm, compass...), `patterns.svg` for hatching, and `stencils.svg` with everything (generated). |
+| [`preview.svg`](preview.svg) | Source of the preview. Generated. |
+| [`build.py`](build.py) | Rebuilds `tokens.css`, the style block in every stencil, `stencils.svg`, the reference crops in `ref/` and the preview. |
+| [`measure.py`](measure.py), [`measured.json`](measured.json) | How the colours and line widths were measured off `img/maps`, and the result. |
+
+## What to look at first
+
+1. `preview.png`, top to bottom. The reference crops at the top are the real art; everything below should feel like it belongs on the same paper.
+2. The stencils at the bottom of the sheet, each next to a crop of where the art uses it. The ones without a crop are not in the art at all, and I drew them to match.
+3. The open questions below. They are the places I guessed.
+
+## Editing in Inkscape
+
+**Colours, line widths, fonts, sizes.** Change them in `tokens.json` (any text editor), then rebuild. Don't recolour a stencil in Inkscape: the colour would be written into that one file, and the next palette change would miss it.
+
+**A stencil's shape.** Open `assets/stencils/<name>.svg`. The drawing you see is a clone (`<use>`) of the symbol, so edit the symbol itself:
+
+1. Select the drawing and Edit > Clone > Unlink Clone (Shift+Alt+D). It becomes an ordinary group with the same paths and classes (tested with Inkscape 1.4).
+2. Redraw it as you like.
+3. Object > Objects to Symbol on the group. In Edit > XML Editor (Ctrl+Shift+X), delete the old `<symbol id="rm-...">`, then give the new symbol the id `rm-<name>`, `viewBox="0 0 w h"` and `rm:anchor="x y"` copied from the old one. The build checks all three.
+
+For a small tweak (moving one point, changing a class), editing the symbol's attributes directly in the XML Editor is quicker.
+
+Keep the classes on the paths (`rm-f-tree`, `rm-s-detail`...); they are what ties the colours to the tokens. Keep the viewBox: it is the size in px on a 2048 map. If you change the size or anchor, change `stencils.<name>` in `tokens.json` to match.
+
+**A new stencil.** Copy the closest file, rename it and its symbol id, draw, and add an entry under `stencils` in `tokens.json`.
+
+**Using the stencils while drawing maps.** Copy `assets/stencils/stencils.svg` into Inkscape's symbols folder (Edit > Preferences > System shows where; on Linux `~/.config/inkscape/symbols/`). They then show in Object > Symbols (Ctrl+Shift+Y) and can be dragged onto a map.
+
+**Layers.** In a generated map, draw only in the `.art` sublayers (`walls.art`, `decorations.art`...). The generator rewrites every `.gen` sublayer on each run. See [Layers](style-sheet.md#layers).
+
+## Rebuilding
+
+From the repo root, with Python 3, Pillow and numpy:
+
+```
+python3 -I docs/style/build.py --png
+```
+
+`--png` renders `preview.png` with `rsvg-convert`. The preview uses Crimson Pro and Uncial Antiqua (free, from Google Fonts); install them first or the labels fall back to another serif. The build stops with a message if a stencil and the tokens disagree.
+
+`python3 -I docs/style/measure.py` re-measures the art and prints JSON; `--crops DIR` saves each sample box so you can check what it measured.
+
+## Open questions for Spalose
+
+Things I guessed. Each one is a value in `tokens.json` marked `"source": "guess"` or `"by eye"`.
+
+1. **Fonts.** What are the label, banner and sea-name faces? I matched Crimson Pro (semibold) and Uncial Antiqua by eye. And the handwriting face for notes?
+2. **Hillshade.** The art has none. I set a faint one (18%, light from the north-west) for fields only. Keep it, change the strength, or drop it?
+3. **Snow, sand, lava.** The art uses the same ochre floor in snow and desert zones, and no map shows lava. Should generated maps add colour for these, or stay monochrome like the art?
+4. **Edge glow width.** About 20 px by eye. Is there a set width, and does it change between zones (Valkurm has almost none, Beaucedine a lot)?
+5. **Wobble.** 1.2 px offset, 3-5 px width, by eye. Too much, too little?
+6. **Ink shadow.** I read a soft shadow down and to the right under lines and labels. Is that a layer effect you use, and with what offset and blur?
+7. **Water edges.** Ponds have a thin dark edge, open sea none. Is 2 px at 60% right for ponds and rivers? Ripple colour `#5f6a4c` is invented.
+8. **Stencils not in the art:** conifer, rock, cliff-edge ticks, hut, ladder, ripple, crystal. Wanted at all, and if so, how should they look?
+9. **Compass light half.** The lit side of the compass points is `#c9a46a`, a guess.
+10. **Hatching.** The art uses washes, not hatching. Are the water, cliff, mountain and forest patterns useful (for print, or as a base you paint over), or should they go?
+11. **Hiding generated geometry.** If you redraw part of a generated map in an `.art` layer, how should the generated original be hidden? Options: a list of hidden ids in the map's ornament file, or the generator noticing that you deleted a `.gen` element and remembering it. The owner and you should pick.
+12. **Label colours.** I took them from the ornament theme. My own sampling is within 18 levels per channel. If you have the exact values, they go in one place: `tokens.json`.
