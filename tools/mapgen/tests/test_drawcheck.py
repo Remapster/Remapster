@@ -120,7 +120,7 @@ class DrawcheckTests(unittest.TestCase):
     def test_use_must_name_a_token_stencil(self):
         self.assertIn('structure', self.errors(self.good(doors='<use href="#rm-dragon" x="30" y="50"/>')))
         self.assertIn('structure', self.errors(self.good(doors='<use href="other.svg#rm-door" x="30" y="50"/>')))
-        self.assertEqual(self.errors(self.good(doors='<use href="#rm-door" x="30" y="50"/>')), [])
+        self.assertEqual(self.errors(self.good(doors='<use href="#rm-door" x="27" y="48.75" width="6" height="2.5"/>')), [])
 
     def test_arcs_refused(self):
         self.assertIn('structure', self.errors(self.good(stairs='<path class="rm-m-step" d="M0,0 A5,5 0 0 1 10,0"/>')))
@@ -170,7 +170,7 @@ class DrawcheckTests(unittest.TestCase):
     def test_door_gap_or_stencil(self):
         shut = GOOD_WALLS.replace('L32,50 M28,50', 'L28,50')
         self.assertEqual(self.errors(self.good(walls=shut)), ['doors'])
-        self.assertEqual(self.errors(self.good(walls=shut, doors='<use href="#rm-door" x="30" y="50"/>')), [])
+        self.assertEqual(self.errors(self.good(walls=shut, doors='<use href="#rm-door" x="27" y="48.75" width="6" height="2.5"/>')), [])
 
     def test_marker_inside(self):
         hole = poly_d(10, 10, 110, 50) + ' ' + poly_d(18, 18, 22, 22)
@@ -240,6 +240,35 @@ class DrawcheckTests(unittest.TestCase):
     def test_scripted_drawing_passes(self):
         r = self.check(scripted.build(self.data, 0.5))
         self.assertEqual([c for c, _, _ in r['errors']], [])
+
+
+class UsePointTests(unittest.TestCase):
+    """A <use> places its stencil at x, y plus the anchor (PROMPT: x, y is the point minus anchor_px / 4)."""
+
+    def el(self, **attrs):
+        from lxml import etree
+        return etree.Element('use', {k: str(v) for k, v in attrs.items()})
+
+    def test_anchor_added(self):
+        p = DC.use_point(self.el(x=296.05, y=208.83), (3.0, 1.25))
+        self.assertAlmostEqual(p.x, 299.05)
+        self.assertAlmostEqual(p.y, 210.08)
+
+    def test_rotate_about_the_anchor_keeps_the_point(self):
+        p = DC.use_point(self.el(x=296.05, y=208.83, transform='rotate(120 299.05 210.08)'), (3.0, 1.25))
+        self.assertAlmostEqual(p.x, 299.05)
+        self.assertAlmostEqual(p.y, 210.08)
+
+    def test_rotate_elsewhere_and_translate(self):
+        p = DC.use_point(self.el(x=10, y=0, transform='rotate(90 0 0)'))
+        self.assertAlmostEqual(p.x, 0.0)
+        self.assertAlmostEqual(p.y, 10.0)
+        p = DC.use_point(self.el(x=1, y=2, transform='translate(5, 6)'))
+        self.assertEqual((p.x, p.y), (6.0, 8.0))
+
+    def test_door_anchor_from_tokens(self):
+        repo = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+        self.assertEqual(DC.stencil_anchors(repo)['door'], (3.0, 1.25))
 
 
 class MeasureTests(unittest.TestCase):

@@ -147,8 +147,8 @@ def build(data, tol=0.5, axis_snap=True, variant=None):
         body.append(f'<g id="floor-L{k}"><path class="rm-f-floor_built" d="{d_poly(floors[k])}"/></g>')
     body.append(f'<g id="walls"><path class="rm-m-wall_built" d="{d_lines(walls)}"/></g>')
     body.append(f'<g id="walls-hidden"><path class="rm-m-wall_built" d="{d_lines(hidden)}"/></g>')
-    doors = ''.join(f'<use href="#rm-door" x="{f["geometry"].centroid.x:.2f}" y="{f["geometry"].centroid.y:.2f}"/>'
-                    for f in data.doors)
+    doors = ''.join(f'<use href="#rm-door" x="{f["geometry"].centroid.x - 3:.2f}" '      # x, y = point - anchor
+                    f'y="{f["geometry"].centroid.y - 1.25:.2f}" width="6" height="2.5"/>' for f in data.doors)
     body.append(f'<g id="doors">{doors}</g>')
     body.append(f'<g id="stairs"><path class="rm-m-step" d="{d_lines(stairs)}"/></g>')
     inner = ''.join(body)

@@ -21,6 +21,7 @@ from shapely.geometry import Point, Polygon
 from tools.gatherers.maps import load_lenient
 
 from . import collision
+from . import criteria as CR
 from .compose import gen_ids
 from .bundle import polygons, union
 from .frame import project
@@ -338,7 +339,7 @@ def ornament_rows(bundle):
     rows = []
     for o in bundle.read_json('ornaments.json')['generated']:
         a = o['anchor']
-        u, v = project(frame, a['world']['x'], a['world']['y']) if 'world' in a else (a['map']['x'], a['map']['y'])
+        u, v = project(frame, a['world']['x'], a['world']['y']) if 'world' in a else tuple(a['map'])   # vec2 in the schema
         rows.append({'id': o['id'], 'link': (o.get('link') or {}).get('zone', '-'), 'style': o.get('style', '-'),
                      'angle': o.get('arrow', {}).get('angle', o.get('angle')), 'at': [round(u, 1), round(v, 1)]})
     return rows
@@ -409,6 +410,8 @@ def build(bundle, client, repo='.', baselines=None):
     result['stairs'] = stair_rows(bundle)
     result['ornaments'] = ornament_rows(bundle)
     result['agent'] = compose_rows(bundle, result['overlaps'])
+    result['criteria'] = CR.measure(bundle, art, params['art_style'], result, render_svg, best_chamfer_shift,
+                                    art_masks, repo)
     if bundle.exists('nav', 'reach.json'):
         rj = bundle.read_json('nav', 'reach.json')
         seeds = rj['main']['seeds']
@@ -469,6 +472,67 @@ def build(bundle, client, repo='.', baselines=None):
     return result
 
 
+def _pf(ok):
+    return {True: 'pass', False: 'miss', None: 'n/a'}[ok]
+
+
+def _s(s):
+    return f'within 4 px {s["within_4px"]}, p90 {s["p90"]}, beyond 24 px {s["beyond_24px"]}' if s else 'none'
+
+
+def criteria_md(c):
+    """SPEC 13's table for the drawing in zones/.../ (L10 and L13 are the unit test and the owner's review)."""
+    out = ['', '## Criteria for the drawing (SPEC 13)', '', '| # | value | pass |', '|---|---|---|']
+    a = c.get('L1')
+    if a:
+        out.append(f'| L1 walls on the art walls | judged at {a["judged_at"]} (best shift {a["shift"]}, quadrants '
+                   f'{a["quadrant_shifts"]}, consistent {a["consistent"]}): {_s(a["judged"])}; at zero shift '
+                   f'{_s(a["zero"])}; floor IoU {a["iou_zero"]} at zero, {a["iou_shift"]} at the shift | '
+                   f'{_pf(a["ok"])} |')
+    out.append(f'| L2 drawcheck geometry | failed: {", ".join(c["L2"]["failed"]) or "none"} | {_pf(c["L2"]["ok"])} |')
+    out.append(f'| L3 exits | {", ".join(c["L3"]["exits"])}; {"; ".join(c["L3"]["errors"]) or "all touch floor"} | '
+               f'{_pf(c["L3"]["ok"])} |')
+    out.append(f'| L4 known points | {", ".join(c["L4"]["markers"])}; {"; ".join(c["L4"]["errors"]) or "all inside"} '
+               f'| {_pf(c["L4"]["ok"])} |')
+    out.append(f'| L5 no roofs | largest spill piece yalm² {c["L5"]["largest_spill_yalm2"]} (max {CR.ROOF_MAX}) | '
+               f'{_pf(c["L5"]["ok"])} |')
+    out.append(f'| L6 interiors | {c["L6"]["reached"]}/{c["L6"]["sub_areas"]} bakes reach floor, '
+               f'{c["L6"]["drawn_shapes"]} interior lines drawn | {_pf(c["L6"]["ok"])} |')
+    out.append('| L7 crossings | ' + '; '.join(f'{r["id"]} ({r["grid"]}) cover {r["cover"]}, hidden {r["hidden"]}, '
+                                                f'in walls {r["in_walls"]}' for r in c['L7']['rows'])
+               + f' | {_pf(c["L7"]["ok"])} |')
+    t = c['L8']['treads'] or {}
+    out.append(f'| L8 stairs | {t.get("drawn")} treads, {t.get("outside")} outside the {t.get("regions")} regions; '
+               f'{len(c["L8"]["warnings"])} warnings | {_pf(c["L8"]["ok"])} |')
+    h = c['L9']
+    out.append('| L9 height reads | ' + (f'{h["ok_walls"]}/{h["walls"]} walls with a rise over climb in order; points '
+                                          f'in order at w + 1 yalm {h["strict"][0]}/{h["strict"][1]}, on terraces '
+                                          f'narrower than that {h["near"][0]}/{h["near"][1]}' if 'walls' in h
+                                          else h['note']) + f' | {_pf(h["ok"])} |')
+    out.append('| L10 hand work survives | unit test G10, and a run with a test path in buildings.art | see report |')
+    if 'L11' in c:
+        out.append(f'| L11 the agent never saw the art | {"; ".join(c["L11"]["problems"][:5]) or "sandbox verify clean"} '
+                   f'| {_pf(c["L11"]["ok"])} |')
+    d, a1 = c['L12']['drawing'], c['L12']['attempt_1']
+    out.append(f'| L12 simpler than attempt 1 | drawing {d.get("vertices_per_100_yalm")} vertices per 100 yalm, '
+               f'{d.get("short_share")} short, {d.get("axis_share")} on the axes; attempt 1 '
+               f'{a1.get("vertices_per_100_yalm")}, {a1.get("short_share")}, {a1.get("axis_share")} | '
+               f'{_pf(c["L12"]["ok"])} |')
+    out.append('| L13 human review | owner checklist | owner |')
+    if a and a.get('miss_regions'):
+        out += ['', 'Where L1 misses (grid squares by off-art wall length at the judged shift):', '',
+                '| grid | walls | wall px | within 4 px | share of the miss |', '|---|---|---|---|---|']
+        out += [f'| {g["grid"]} | {g["walls"]} | {g["px"]} | {g["within_4px"]} | {g["share_of_miss"]} |'
+                for g in a['miss_regions']]
+    if h.get('misses'):
+        out += ['', 'Walls whose sides read out of height order (L9):', '',
+                '| wall | level | largest rise yalm | at | in order at w + 1 | in order, narrow terrace |',
+                '|---|---|---|---|---|---|']
+        out += [f'| {r["wall"]} | {r["level"]} | {r["dh_max"]} | {r["grid"]} {r["at"]} | {r["strict"][0]}/{r["strict"][1]} '
+                f'| {r["near"][0]}/{r["near"][1]} |' for r in h['misses']]
+    return out
+
+
 def _fmt(m, keys=('share_within_4px', 'edge_p90', 'share_beyond_24px', 'iou', 'best_edge_shift')):
     return ' | '.join(str(m.get(k, '')) for k in keys) if m else ' | ' * (len(keys) - 1)
 
@@ -479,7 +543,7 @@ def _g(name, value, target, ok):
 
 def report(bundle, frame, r):
     p = frame['params']
-    lines = [f'# {bundle.map} (zone {frame["zone"]}, map_id {frame["map_id"]}), build step 5, '
+    lines = [f'# {bundle.map} (zone {frame["zone"]}, map_id {frame["map_id"]}), build step 7, '
              f'{time.strftime("%Y-%m-%d")}', '',
              f'Record: scale {frame["record"]["scale"]}, off {frame["record"]["off_x"]}/{frame["record"]["off_y"]}. '
              f'Theme kind: {p["theme_kind"]}. Reach: {p["reach"]}. Wade: {p["wade"]}. '
@@ -581,6 +645,8 @@ def report(bundle, frame, r):
         lines += ['', '## Compose', '', f'Tone regions {t.get("regions")}, stair ramps {t.get("ramps")}, regions in '
                   f'isobands {t.get("isoband_regions")}. Drop shadow seeds per level: {ag.get("drop")}. '
                   f'Hidden ids that point at nothing: {", ".join(ag["hidden_missing"]) or "none"}.']
+    if r.get('criteria'):
+        lines += criteria_md(r['criteria'])
     lines += ['', '## Findings', '']
     lines += [f'- **{k}**: {v}' for k, v in r['findings'].items()] or ['None recorded in metadata/mapgen.']
     lines += ['', '## Gate', '', '| check | result | enforced |', '|---|---|---|']

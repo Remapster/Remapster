@@ -620,6 +620,15 @@ The runtime target is under 10 minutes on one machine for the data stages of 245
 
 L1 may miss and the run still be useful. The report must then name the regions that cause the miss. A miss on L2 is never acceptable: the drawing must stay on the data.
 
+**As built (build step 7).** `tools/mapgen/criteria.py` measures L1 to L9, L11 and L12 for any `drawing.svg` in `zones/`, and `check` adds them to its report. The rules that needed a choice:
+
+- **L1.** The quadrants split the drawn wall pixels at their median x and y. The check names the grid squares whose walls carry the most length beyond 4 px.
+- **L7.** The crossing piece is shrunk by 0.25 yalm before the street edge under it is taken, because the bar's own sides run along street edges. That edge counts as hidden within 1 yalm of `walls-hidden`.
+- **L9.** Tone regions turned out to be the wrong unit. On 245 the street is one region whose median height hides the sunken middle, and the level-1 pieces are too small to sample. So L9 samples along each drawn wall every yalm instead, 1 yalm to each side, on the level `map.png` shows there. Where the rise is over `climb`, each side's luminance is read at w + 1 yalm out on the same terrace. Points on terraces narrower than that are read at the terrace's far side and counted apart. A wall passes when 80% of its points are in order.
+- **L10.** This is a scripted run, recorded in the attempt-2 report.
+
+`drawcheck` now places a `<use>` at x, y plus the stencil's anchor, then applies its rotate and translate. Before, it read x, y alone, and the agent's correct door stencils went uncounted. The result is in [reports/245-attempt-2.md](reports/245-attempt-2.md).
+
 ## 14. Build order
 
 Each step ends with something that runs, is tested and is looked at. The riskiest question comes first: can a freehand drawing stay on the data without being a trace?

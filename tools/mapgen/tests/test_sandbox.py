@@ -23,7 +23,7 @@ HAVE_GIT = shutil.which('git') is not None
 DRAWING = TC.HEAD + '''
 <g id="floor-L0"><path class="rm-f-floor_built" d="M20,20 L220,20 L220,120 L20,120 Z"/></g>
 <g id="walls"><path id="wall.out" class="rm-m-wall_built" d="M20,60 L20,20 L220,20 L220,120 L20,120 L20,80"/></g>
-<g id="doors"><use href="#rm-door" x="219.5" y="69" width="6" height="2.5"/></g>
+<g id="doors"><use href="#rm-door" x="217" y="68.75" width="6" height="2.5"/></g>
 </svg>
 '''
 

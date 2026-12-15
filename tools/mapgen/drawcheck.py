@@ -212,16 +212,28 @@ def css_classes(repo='.'):
         return set(re.findall(r'\.(rm-[A-Za-z0-9_-]+)', fh.read()))
 
 
-def stencil_names(repo='.'):
+def stencil_anchors(repo='.'):
+    """{name: (ax, ay)}: each stencil's anchor in map units (anchor_px / 4), the offset from a <use>'s x, y to the
+    point it is placed at."""
     with open(os.path.join(repo, TOKENS)) as fh:
-        return {k for k in json.load(fh)['stencils'] if k != 'note'}
+        st = json.load(fh)['stencils']
+    return {k: tuple(a / 4 for a in v.get('anchor_px', (0, 0))) for k, v in st.items() if k != 'note'}
 
 
-def use_point(el):
-    x, y = float(el.get('x', 0)), float(el.get('y', 0))
-    m = re.search(rf'translate\(\s*({_NUM})[ ,]+({_NUM})', el.get('transform', ''))
-    if m:
-        x, y = x + float(m.group(1)), y + float(m.group(2))
+def use_point(el, anchor=(0.0, 0.0)):
+    """The point a <use> places its stencil at: x, y plus the anchor, then its transform (translate, and rotate
+    about a centre, which leaves the point where it is when the centre is the anchor)."""
+    x, y = float(el.get('x', 0)) + anchor[0], float(el.get('y', 0)) + anchor[1]
+    tf = el.get('transform', '')
+    for kind, args in reversed(re.findall(r'(translate|rotate)\s*\(([^)]*)\)', tf)):
+        v = [float(t) for t in re.findall(_NUM, args)]
+        if kind == 'translate':
+            x, y = x + v[0], y + (v[1] if len(v) > 1 else 0.0)
+        elif v:
+            cx, cy = (v[1], v[2]) if len(v) >= 3 else (0.0, 0.0)
+            a = math.radians(v[0])
+            dx, dy = x - cx, y - cy
+            x, y = cx + dx * math.cos(a) - dy * math.sin(a), cy + dx * math.sin(a) + dy * math.cos(a)
     return Point(x, y)
 
 
@@ -240,7 +252,8 @@ def read_drawing(path, repo='.'):
     vb = [float(t) for t in re.findall(_NUM, root.get('viewBox', ''))]
     if vb != [0, 0, 512, 512]:
         err(('structure', f'viewBox must be "0 0 512 512", is {root.get("viewBox")!r}', None))
-    classes, stencils = css_classes(repo), stencil_names(repo)
+    classes, anchors = css_classes(repo), stencil_anchors(repo)
+    stencils = set(anchors)
     ids = {}
     for el in root.iter():
         if not isinstance(el.tag, str):
@@ -298,9 +311,9 @@ def read_drawing(path, repo='.'):
             if tag == 'use':
                 name = (el.get('href') or el.get(XLINK) or '')[4:]
                 if name == 'door':
-                    d.doors.append(use_point(el))
+                    d.doors.append(use_point(el, anchors.get(name, (0.0, 0.0))))
                 elif name == 'stairs':
-                    d.stair_stencils.append(use_point(el))
+                    d.stair_stencils.append(use_point(el, anchors.get(name, (0.0, 0.0))))
                 continue
             if tag not in SHAPES:
                 continue
