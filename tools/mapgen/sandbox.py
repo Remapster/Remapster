@@ -249,6 +249,7 @@ def verify(folder, repo='.', pin=True):
         with open(os.path.join(folder, 'frame.json')) as fh:
             zone = json.load(fh).get('zone')
     for d, dirs, files in os.walk(folder):
+        dirs[:] = [x for x in dirs if x != '__pycache__']   # Python's bytecode of view.py, imported by a scratch script
         for name in files:
             rel = os.path.relpath(os.path.join(d, name), folder)
             if name == 'art.png' or 'img/maps' in rel.replace(os.sep, '/') or name.startswith('art.'):

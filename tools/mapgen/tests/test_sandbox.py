@@ -283,6 +283,13 @@ class ProcessTests(Sandbox):
             fh.write('b\n')
         self.assertTrue(any('drawcheck runs' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
 
+    def test_bytecode_cache_is_not_a_stray_file(self):
+        os.chmod(self.folder, 0o755)
+        os.makedirs(self.path('__pycache__'))
+        with open(self.path('__pycache__', 'view.cpython-313.pyc'), 'wb') as fh:
+            fh.write(b'\0')
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
     def test_removed_log(self):
         with open(self.path('drawcheck.json'), 'w') as fh:
             fh.write('{}')
