@@ -296,6 +296,8 @@ class DrawTests(unittest.TestCase):
         self.assertIn('id="exit:a.arrow"', s)
         self.assertIn('M100.00,98.00 L100.00,88.00', s)                     # 270 degrees points up the map
         self.assertNotIn('.arrow', D.label_svg({**o, 'arrow': None}, fr, TOKENS, lambda z: ''))
+        field = D.label_svg({**o, 'style': 'label.exit.field'}, fr, TOKENS, lambda z: '')
+        self.assertIn(f'style="fill:{TOKENS["palette"]["label_exit_field"]["value"]}"', field)
 
 
 C14N = dict(method='c14n')

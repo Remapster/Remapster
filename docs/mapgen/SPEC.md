@@ -675,6 +675,10 @@ Built as specified, with these changes. Where they differ from 6.10, 8 or 9, thi
 
 **Regress.** All five pass, with the step 3 numbers unchanged (fill 151_1 0.9387, 230 0.8145, 235 0.8003, 100 0.3362, 245 0.2644). Candidates: 151_1 6, 230 224, 235 114, 100 242 (206 of them holes, rocks and trees in the field), 245 72. The wobbled field walls make 100's SVG 8.9 MB, against 0.06-0.9 MB for the others. In fields the hillshade is clipped to the walkable area, because outside the floor it is fill and shows streaks. On 100 the exit labels of the zone lines inside the map (to the San d'Oria gates) overlap; their placement is a rule of 6.6 and waits for the agent or an override.
 
+### 12.4 Step 5: Lower Jeuno attempt 1
+
+Run on 2026-12-14; the report with every G criterion, the agent's decisions and the ranked problems is `docs/mapgen/reports/245-attempt-1.md`. `check` passes; G1 misses (0.24 within 4 px, 0.55 at the art's shift), G7 is open on U8 (a closed box the agent rightly did not call a bridge), and G12 waits for the owner. The agent's style file is `metadata/mapgen/245.style.json`. `img/svg/245.svg` is not committed until the owner has reviewed.
+
 ## 13. Questions for the owner (decided)
 
 All decided. Q3 and Q4 by the owner's ruling; the owner accepted every other default as written (2026-12-14).

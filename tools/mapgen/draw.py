@@ -201,13 +201,15 @@ def label_svg(o, frame, tokens, zone_name):
         lb.get('valign'), cy - size * (total - 1) / 2 + size * 0.35)
     rot = f' transform="rotate({lb["rotate"]} {cx:.2f} {cy:.2f})"' if lb.get('rotate') else ''
     cls = f'rm-mt-{name}' + (f' {fill}' if fill else '')
+    # .rm-mt-* sets fill after .rm-f-* in tokens.css, so the colour of a styled exit goes inline to win
+    colour = f' style="fill:{tokens["palette"][fill[5:]]["value"]}"' if fill else ''
     spans = ''.join(f'<tspan x="{cx:.2f}" y="{top + i * size * 1.05:.2f}">{escape(t)}</tspan>'
                     for i, t in enumerate(lines))
     if sub:
         sub_size = tokens['labels'][name].get('sub_size_px', tokens['labels'][name]['size_px'] * 0.67) / k
         spans += (f'<tspan x="{cx:.2f}" y="{top + len(lines) * size * 1.05:.2f}" '
                   f'style="font-size:{sub_size:.2f}px">{escape(sub)}</tspan>')
-    out = [f'<text id={quoteattr(o["id"])} class="{cls}" text-anchor="{anchor}"{rot}>{spans}</text>']
+    out = [f'<text id={quoteattr(o["id"])} class="{cls}" text-anchor="{anchor}"{colour}{rot}>{spans}</text>']
     arrow = o.get('arrow')
     if arrow and 'angle' in arrow:
         t = math.radians(arrow['angle'])
