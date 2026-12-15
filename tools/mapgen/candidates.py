@@ -2,7 +2,7 @@
 
 Sources: holes in the walkable pieces (pillars, planters, fountains, buildings standing in a square), unreached
 components (roofs, crossbars, out-of-reach platforms, neighbouring districts), level-1+ pieces (walkways and
-crossbars), interiors (one per sub-area), water features, stair flights, and the edge segments (ids and default
+crossbars), interiors (one per sub-area), water features, stair regions (`stairs`, kind `flight` here), and the edge segments (ids and default
 classes only; they are not drawn as labelled shapes).
 
 Writes agent/candidates.geojson, agent/candidates.png (the level-0 render and the art side by side, candidates
@@ -49,7 +49,7 @@ def holes(feats, min_area=MIN_HOLE):
     return out
 
 
-def collect(feats, edges, steps):
+def collect(feats, edges, stairs):
     """The candidate features, unlabelled, in a fixed order: kind, then area (largest first), then id."""
     crossing = {o['id']: o['kind'] for o in ST.overlaps(feats, edges)}
     out = []
@@ -78,11 +78,10 @@ def collect(feats, edges, steps):
     for sa, fs in sorted(by_sa.items()):
         out.append(feature(f'interior.{sa}', 'interior', shapely.union_all([f['geometry'] for f in fs]), level=0,
                            sub_area=sa, h=fs[0]['properties'].get('h')))
-    for f in steps:
+    for f in stairs:
         p = f['properties']
-        if p['kind'] == 'flight':
-            out.append(feature(f['id'], 'flight', f['geometry'], level=p['level'], h=p.get('h'), count=p['count'],
-                               up=p['up']))
+        out.append(feature(f['id'], 'flight', f['geometry'], level=p['level'], treads=p['treads'], up=p['up'],
+                           direction=p['direction'], tread_yalm=p['tread_yalm'], signal=p['signal'], score=p['score']))
     rank = {k: i for i, k in enumerate(KINDS)}
     out.sort(key=lambda f: (rank[f['properties']['kind']], -round(f['geometry'].area, 3), f['id']))
     counters = {}
@@ -99,6 +98,12 @@ def collect(feats, edges, steps):
         out.append(feature(e['id'], 'edge', e['geometry'], level=p['level'], side=p.get('side'),
                            edge_kind=p['kind'], default_class=p['line_class']))
     return out
+
+
+def flight_note(p):
+    """A stair region in the brief: its treads, climb, signal and score, for the agent to confirm (SPEC 8)."""
+    up = f'up {p["up"]}°' if p['up'] is not None else f'flat, across {p["direction"]}°'
+    return f'{p["treads"]} treads of {p["tread_yalm"]} yalm, {up}, {p["signal"]} {p["score"]}'
 
 
 def allowed_classes(kind, classes=None):
@@ -216,7 +221,7 @@ def brief(bundle, frame, cands, summary):
     for k in KINDS:
         for c in by.get(k, []):
             p = c['properties']
-            extra = p.get('sub_area') or (f'{p["count"]} steps, up {p["up"]}°' if k == 'flight' else '')
+            extra = p.get('sub_area') or (flight_note(p) if k == 'flight' else '')
             lines.append(f'| {p["label"]} | `{c["id"]}` | {k}{" " + str(extra) if extra else ""} | {p["area_u2"]} | '
                          f'{p.get("h") or ""} | {p.get("over_street") or ""} | {p.get("default_class") or "-"} | '
                          f'{", ".join(p["allowed"]) or "stencil"} | {p["bbox"]} |')
@@ -238,8 +243,8 @@ def build(bundle):
     frame = bundle.frame()
     feats = bundle.read_features('geometry', 'walkable.geojson')
     edges = bundle.read_features('geometry', 'edges.geojson')
-    steps = bundle.read_features('geometry', 'steps.geojson') if bundle.exists('geometry', 'steps.geojson') else []
-    cands = collect(feats, edges, steps)
+    stairs = bundle.read_features('geometry', 'stairs.geojson') if bundle.exists('geometry', 'stairs.geojson') else []
+    cands = collect(feats, edges, stairs)
     bundle.write_features(cands, 'agent', 'candidates.geojson')
     labelled = [c for c in cands if c['properties']['kind'] != 'edge']
     write_image(bundle, frame, labelled, feats, bundle.path('agent', 'candidates.png'))

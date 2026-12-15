@@ -1,4 +1,4 @@
-"""Build step 3 tests: features, exit ornaments, door and exit cuts, steps and flights (SPEC.md 6.4 step 6, 6.6, 6.7)."""
+"""Features, exit ornaments, door and exit cuts (SPEC-v1.md 6.4 step 6, 6.6), and thinning drawn treads."""
 import math
 import tempfile
 import unittest
@@ -6,7 +6,7 @@ import unittest
 from shapely.geometry import LineString, Polygon
 
 from tools.mapgen import features as F
-from tools.mapgen import steps, walkable
+from tools.mapgen import walkable
 from tools.mapgen.check import unseeded_doors
 from tools.mapgen.tests.soup import HAVE_RECAST, Soup, box, frame, run
 
@@ -14,69 +14,6 @@ from tools.mapgen.tests.soup import HAVE_RECAST, Soup, box, frame, run
 def door(x, n, h, rot=0.0, bid='_0'):
     """A door box 2.4 wide (local x), 3.1 tall, 0.2 deep (local n), centred 1.55 above its floor."""
     return box('_', x, n, h + 1.55, 2.4, 3.1, 0.2, rot, bid=bid)
-
-
-def feats(b, kind=None, name='steps.geojson'):
-    return [f for f in b.read_features('geometry', name) if kind is None or f['properties']['kind'] == kind]
-
-
-@unittest.skipUnless(HAVE_RECAST, 'Recast not fetched (python -m tools.mapgen build-recast)')
-class StepTests(unittest.TestCase):
-    STAGES = ('bake', 'reach', 'walkable', 'heights', 'steps')
-
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.root = self.tmp.name
-
-    def tearDown(self):
-        self.tmp.cleanup()
-
-    def test_staircase_is_one_flight_climbing_east(self):
-        # floor at 0, ten steps of 0.3 over x 10..20 (treads 1 yalm), landing at 3
-        s = Soup().floor(0, 0, 10, 6, 0).stairs(10, 0, 20, 6, 0, 3, 10).floor(20, 0, 30, 6, 3)
-        b = run(self.root, s, [box('e', 3, 3, 1)], stages=self.STAGES)
-        fl = feats(b, 'flight')
-        self.assertEqual(len(fl), 1)
-        p = fl[0]['properties']
-        self.assertIn(p['count'], (9, 10))
-        self.assertLess(steps.angle_diff(p['up'], 0.0, 360), 10)          # map angle 0 = east
-        self.assertAlmostEqual(p['h'][0], 0.0, delta=0.1)
-        self.assertAlmostEqual(p['h'][1], 3.0, delta=0.1)
-        for f in feats(b, 'step'):
-            self.assertEqual(f['properties']['flight'], fl[0]['id'])
-            self.assertGreater(f["geometry"].length, 3.5)      # across the 6-yalm width, less 1 px (1 yalm here) a side
-
-    def test_ramp_gives_no_steps(self):
-        s = Soup().floor(0, 0, 10, 6, 0).floor(10, 0, 20, 6, 0, h1=3).floor(20, 0, 30, 6, 3)
-        b = run(self.root, s, [box('e', 3, 3, 1)], stages=self.STAGES)
-        self.assertEqual(feats(b), [])
-
-    def test_tall_riser_is_an_inner_edge_not_a_step(self):
-        # a 1.5-yalm ledge: too tall to walk up, so it is an inner edge and gives no step line
-        s = Soup().floor(0, 0, 10, 10, 0).floor(10, 0, 20, 10, 1.5).wall(10, 0, 10, 10, 0, 1.5)
-        b = run(self.root, s, [box('e', 3, 3, 1), box('e', 15, 5, 2.5, bid='e1')], stages=self.STAGES)
-        self.assertEqual(feats(b, 'step'), [])
-        inner = [e for e in b.read_features('geometry', 'edges.geojson') if e['properties']['kind'] == 'inner']
-        self.assertGreater(sum(e['geometry'].length for e in inner), 8.0)
-
-    def test_fields_keep_only_flights(self):
-        # one loose step and a flight; with loose_steps off (fields) only the flight's treads stay
-        s = Soup().floor(0, 0, 10, 6, 0).stairs(10, 0, 20, 6, 0, 3, 10).floor(20, 0, 30, 6, 3)
-        s.floor(0, 8, 30, 14, 0).floor(15, 8, 30, 14, 0.4).wall(15, 8, 15, 14, 0, 0.4)
-        s.floor(-2, 0, 0, 14, 0)
-        b = run(self.root, s, [box('e', 3, 3, 1)], stages=self.STAGES, loose_steps=True)
-        self.assertTrue([f for f in feats(b, 'step') if not f['properties']['flight']])    # the 0.4 ledge
-        with tempfile.TemporaryDirectory() as root:
-            b = run(root, s, [box('e', 3, 3, 1)], stages=self.STAGES, loose_steps=False)
-            st = feats(b, 'step')
-        self.assertTrue(st)
-        self.assertTrue(all(f['properties']['flight'] for f in st))
-
-    def test_low_kerb_is_dropped(self):
-        # a 0.2 riser only 0.6 yalm long is shorter than min_step_len
-        s = Soup().floor(0, 0, 20, 10, 0).floor(10, 4, 10.6, 4.6, 0.2).wall(10, 4, 10, 4.6, 0, 0.2)
-        b = run(self.root, s, [box('e', 3, 3, 1)], stages=self.STAGES)
-        self.assertEqual(feats(b, 'step'), [])
 
 
 @unittest.skipUnless(HAVE_RECAST, 'Recast not fetched (python -m tools.mapgen build-recast)')
@@ -129,26 +66,13 @@ class CutTests(unittest.TestCase):
         self.assertEqual(len(sides), 2)
         zf = [f for f in b.read_features('geometry', 'features.geojson') if f['id'] == 'zone_line.z1'][0]
         self.assertEqual(zf['properties']['dest_zone'], 2)
-        self.assertLess(steps.angle_diff(zf['properties']['angle'], 0.0, 360), 1)   # out to the east
+        self.assertLess(min(zf['properties']['angle'] % 360, -zf['properties']['angle'] % 360), 1)   # out to the east
         orn = b.read_json('ornaments.json')['generated']
         self.assertEqual([o['id'] for o in orn], ['exit.zone_line:z1', 'exit.passage_stub:z1'])
         self.assertEqual(orn[0]['link'], {'zone': 2})
 
 
 class PureTests(unittest.TestCase):
-    def test_flights_group_parallel_close_lines(self):
-        lines = [LineString([(k, 0), (k, 6)]) for k in range(4)]
-        self.assertEqual(steps.flights(lines, 1.5), [[0, 1, 2, 3]])
-        self.assertEqual(steps.flights([LineString([(2 * k, 0), (2 * k, 6)]) for k in range(4)], 1.5), [])
-        self.assertEqual(steps.flights(lines[:2], 1.5), [])
-
-    def test_flights_need_overlap_and_parallel(self):
-        shifted = [LineString([(k, 10 * k), (k, 10 * k + 6)]) for k in range(4)]     # no overlap along the steps
-        self.assertEqual(steps.flights(shifted, 1.5), [])
-        fan = [LineString([(0, 0), (6 * math.cos(math.radians(30 * k)), 6 * math.sin(math.radians(30 * k)))])
-               for k in range(4)]
-        self.assertEqual(steps.flights(fan, 1.5), [])
-
     def test_dense_treads_thinned_for_drawing(self):
         from tools.mapgen.assemble import MIN_TREAD_U, shown_treads
         treads = [{'id': f't{k}', 'geometry': LineString([(0.3 * k, 0), (0.3 * k, 4)])} for k in range(10)]
@@ -156,10 +80,6 @@ class PureTests(unittest.TestCase):
         self.assertEqual(shown, {'t0', 't4', 't8'})                       # 1.2 apart, the first >= MIN_TREAD_U
         self.assertGreaterEqual(1.2, MIN_TREAD_U)
         self.assertEqual(shown_treads(treads, 180.0), {'t9', 't5', 't1'})  # counted from the bottom of the flight
-
-    def test_climb_angle(self):
-        self.assertAlmostEqual(steps.climb_angle(1.0, 0.0, 1), 0.0)
-        self.assertAlmostEqual(steps.climb_angle(0.0, 1.0, -1), 270.0)
 
     def test_hand_placed_marker_wins(self):
         hand = [{'marker': 'zone', 'x': 100, 'y': 100, 'zone': 110}, {'marker': 'homepoint_1', 'x': 500, 'y': 500}]

@@ -9,7 +9,7 @@ import numpy as np
 from shapely.geometry import LineString, Point, Polygon, box
 
 from tools.gatherers.dat import DEFAULT_ROOT
-from tools.mapgen import assemble, bundle, check, collision, features, frame, heights, refs, steps, walkable
+from tools.mapgen import assemble, bundle, check, collision, features, frame, heights, refs, walkable
 from tools.mapgen.params import DEFAULTS
 from tools.mapgen.tests import synth
 from tools.mapgen.tests.soup import HAVE_RECAST
@@ -267,7 +267,6 @@ class LowerJeunoBakeTests(unittest.TestCase):
         features.build(b, cls.client, write_repo=False)
         walkable.build(b)
         heights.build(b)
-        steps.build(b)
         cls.b = b
 
     @classmethod
@@ -331,12 +330,6 @@ class LowerJeunoBakeTests(unittest.TestCase):
         self.assertEqual(sorted(doors - cut), ['_6td', '_6te'])          # inner doors of shop 455: no street edge
         self.assertTrue({'z6t0', 'z6t2', 'z6t4', 'zmru'} <= cut)
         self.assertTrue(any(e['properties']['kind'] == 'inner' for e in edges if e['properties'].get('cut')))
-
-    def test_stairs_are_flights(self):
-        fl = [f for f in self.b.read_features('geometry', 'steps.geojson') if f['properties']['kind'] == 'flight']
-        big = [f for f in fl if f['properties']['count'] >= 13]
-        self.assertGreaterEqual(len(big), 8)                             # down to the shops, up to the walkway
-        self.assertTrue(all(f['properties']['h'][1] - f['properties']['h'][0] >= 2.5 for f in big))
 
     def test_door_fronts_walkable(self):
         from tools.mapgen import reach

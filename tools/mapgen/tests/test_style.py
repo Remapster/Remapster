@@ -446,7 +446,7 @@ class LowerJeunoStyleTests(unittest.TestCase):
         b = Bundle('245', REPO)
         feats = b.read_features('geometry', 'walkable.geojson')
         cands = C.collect(feats, b.read_features('geometry', 'edges.geojson'),
-                          b.read_features('geometry', 'steps.geojson'))
+                          b.read_features('geometry', 'stairs.geojson'))
         kinds = {}
         for c in cands:
             kinds[c['properties']['kind']] = kinds.get(c['properties']['kind'], 0) + 1
@@ -455,7 +455,7 @@ class LowerJeunoStyleTests(unittest.TestCase):
         self.assertGreater(kinds['hole'], 0)
         self.assertEqual(len({c['id'] for c in cands}), len(cands))         # ids unique
         self.assertEqual(cands, C.collect(feats, b.read_features('geometry', 'edges.geojson'),
-                                          b.read_features('geometry', 'steps.geojson')))
+                                          b.read_features('geometry', 'stairs.geojson')))
         svg = assemble.build(b, REPO, write_repo=False)
         levels = sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'})
         self.assertEqual(check.svg_layers_ok(svg, levels, REPO), [])

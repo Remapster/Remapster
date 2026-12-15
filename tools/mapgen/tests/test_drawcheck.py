@@ -36,8 +36,9 @@ def make_map(root):
                       bundle.feature('door.d1', 'door', box(29, 49.8, 31, 50.2), rid='d1'),
                       bundle.feature('marker.hand.homepoint_1.0', 'marker', Point(20, 20), marker='homepoint_1')],
                      'geometry', 'features.geojson')
-    b.write_features([bundle.feature('flight.0.a', 'flight', box(70, 12, 76, 20), level=0, count=6, up=0.0,
-                                     h=[0, 2])], 'geometry', 'steps.geojson')
+    b.write_features([bundle.feature('stairs.0.a', 'stairs', box(70, 12, 76, 20), level=0, treads=6, up=0.0,
+                                     tread_yalm=1.0, direction=0.0, signal='depth', score=0.5)],
+                     'geometry', 'stairs.geojson')
     return b
 
 
@@ -313,7 +314,7 @@ if __name__ == '__main__':
 
 
 @unittest.skipUnless(os.path.exists('zones/245/map1/walkable.geojson') and os.path.exists(
-    'build/mapgen/245/geometry/steps.geojson'), 'needs a built 245 bundle (python -m tools.mapgen all 245)')
+    'zones/245/map1/stairs.geojson'), 'needs a built 245 bundle (python -m tools.mapgen all 245)')
 class LowerJeunoCalibrationTests(unittest.TestCase):
     def test_every_case_as_expected(self):
         from tools.mapgen.tests import calibrate

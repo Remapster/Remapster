@@ -356,19 +356,13 @@ class Data:
 
 
 def stair_regions(bundle):
-    """Stair regions with `up` (map degrees, 0 east, clockwise as y runs south) and `treads`: stairs.geojson in zones/
-    when the `stairs` stage has run, else the `steps` flights (the fallback of SPEC 7)."""
-    p = os.path.join(bundle.zone, 'stairs.geojson')
-    if os.path.exists(p):
-        from .bundle import read_geojson
-        return [{'id': f['id'], 'geom': f['geometry'], 'up': f['properties'].get('up'),
-                 'treads': f['properties'].get('treads', 0), 'level': f['properties'].get('level', 0)}
-                for f in read_geojson(p)]
-    if not bundle.exists('geometry', 'steps.geojson'):
+    """Stair regions of stairs.geojson with `up` (map degrees, 0 east, clockwise as y runs south, or None) and
+    `treads`; none before the `stairs` stage has run."""
+    if not bundle.exists('geometry', 'stairs.geojson'):
         return []
-    return [{'id': f['id'], 'geom': f['geometry'], 'up': f['properties']['up'], 'treads': f['properties']['count'],
-             'level': f['properties']['level']}
-            for f in bundle.read_features('geometry', 'steps.geojson') if f['properties']['kind'] == 'flight']
+    return [{'id': f['id'], 'geom': f['geometry'], 'up': f['properties'].get('up'),
+             'treads': f['properties'].get('treads', 0), 'level': f['properties'].get('level', 0)}
+            for f in bundle.read_features('geometry', 'stairs.geojson')]
 
 
 # ---- measures ----------------------------------------------------------------------------------------------------

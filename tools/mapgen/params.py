@@ -31,8 +31,6 @@ DEFAULTS = {
     'min_wall': 0.5,       # m.u.^2: smallest wall-between-floors component cut from the fill
     'min_inner_edge': 1.0,  # map units: shorter inner-edge lines are dropped
     'cut_above': 3.0,      # yalms above the cut surface that the level renders keep
-    'min_step_len': 1.0,   # yalms: shorter step lines are dropped (kerbs, planters)
-    'loose_steps': None,   # step lines outside a flight: None = kept except in fields (rocks and tree bases there)
     'theme_kind': None,    # town | field | dungeon; None = from ZONE_KIND
     'art_style': None,     # line | field | dark; None = from ART_STYLE
     'client_style': 'auto',  # mask style for the client map; auto = dark if the map's border is dark, else line
@@ -75,8 +73,6 @@ def effective(map_key, zone, n_records, repo='.'):
         params['reach'] = 'off' if n_records >= 3 else 'on'
     if params['wade'] is None:
         params['wade'] = params['theme_kind'] == 'field'
-    if params['loose_steps'] is None:
-        params['loose_steps'] = params['theme_kind'] != 'field'
     return params
 
 

@@ -325,18 +325,16 @@ def cut_rows(bundle, edges):
             'exits_cut': {k: cut[k] for k in exits if k in cut}, 'exits_uncut': [k for k in exits if k not in cut]}
 
 
-def step_rows(bundle):
-    if not bundle.exists('geometry', 'steps.geojson'):
+def stair_rows(bundle):
+    """The stair regions of stairs.geojson for the report, most treads first; None before the stage has run."""
+    if not bundle.exists('geometry', 'stairs.geojson'):
         return None
-    fs = bundle.read_features('geometry', 'steps.geojson')
-    steps = [f for f in fs if f['properties']['kind'] == 'step']
-    flights = [f for f in fs if f['properties']['kind'] == 'flight']
-    return {'steps': len(steps), 'step_u': round(sum(f['geometry'].length for f in steps), 1),
-            'loose': sum(1 for f in steps if not f['properties'].get('flight')),
-            'flights': [{'id': f['id'], 'level': f['properties']['level'], 'count': f['properties']['count'],
-                         'up': f['properties']['up'], 'h': f['properties']['h'],
-                         'at': [round(f['geometry'].centroid.x, 1), round(f['geometry'].centroid.y, 1)]}
-                        for f in sorted(flights, key=lambda f: -f['properties']['count'])]}
+    fs = bundle.read_features('geometry', 'stairs.geojson')
+    return [{'id': f['id'], 'level': f['properties']['level'], 'treads': f['properties']['treads'],
+             'tread_yalm': f['properties']['tread_yalm'], 'up': f['properties']['up'],
+             'signal': f['properties']['signal'], 'score': f['properties']['score'],
+             'at': [round(f['geometry'].centroid.x, 1), round(f['geometry'].centroid.y, 1)]}
+            for f in sorted(fs, key=lambda f: (-f['properties']['treads'], f['id']))]
 
 
 def ornament_rows(bundle):
@@ -427,7 +425,7 @@ def build(bundle, client, repo='.', baselines=None):
     result['edge_lengths'] = ST.edge_lengths(edges)
     result['inner_edges_u'] = summary['inner_edges_u']
     result['cuts'] = cut_rows(bundle, edges)
-    result['steps'] = step_rows(bundle)
+    result['stairs'] = stair_rows(bundle)
     result['ornaments'] = ornament_rows(bundle)
     result['agent'] = agent_rows(bundle, result['overlaps'], repo)
     if bundle.exists('nav', 'reach.json'):
@@ -591,14 +589,14 @@ def report(bundle, frame, r):
                   f'Doors with no cut: {", ".join(c["doors_uncut"]) or "none"}. '
                   f'Exit cuts: {", ".join(f"{k} {v}" for k, v in c["exits_cut"].items()) or "none"} (map units). '
                   f'Exits with no cut: {", ".join(c["exits_uncut"]) or "none"}.']
-    if r.get('steps') is not None:
-        st = r['steps']
-        lines += ['', '## Steps', '', f'{st["steps"]} step lines ({st["step_u"]} map units), {st["loose"]} outside '
-                  f'flights; {len(st["flights"])} flights.', '']
-        if st['flights']:
-            lines += ['| flight | level | steps | climbs towards (map °) | h | at |', '|---|---|---|---|---|---|']
-            lines += [f'| {f["id"]} | {f["level"]} | {f["count"]} | {f["up"]} | {f["h"]} | {f["at"]} |'
-                      for f in st['flights']]
+    if r.get('stairs') is not None:
+        st = r['stairs']
+        lines += ['', '## Stairs', '', f'{len(st)} stair regions found in the texture map (SPEC 8).', '']
+        if st:
+            lines += ['| region | level | treads | tread yalm | climbs towards (map °) | signal | score | at |',
+                      '|---|---|---|---|---|---|---|---|']
+            lines += [f'| {f["id"]} | {f["level"]} | {f["treads"]} | {f["tread_yalm"]} | {f["up"]} | {f["signal"]} | '
+                      f'{f["score"]} | {f["at"]} |' for f in st]
     if r.get('ornaments'):
         lines += ['', '## Exit ornaments', '', '| id | link | style | angle | anchor (map units) |', '|---|---|---|---|---|']
         lines += [f'| {o["id"]} | {o["link"]} | {o["style"]} | {o["angle"]} | {o["at"]} |' for o in r['ornaments']]

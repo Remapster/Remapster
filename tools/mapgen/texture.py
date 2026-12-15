@@ -160,9 +160,9 @@ def render(placed, textures, frame, size, view=(0.0, 0.0, 512.0), cut=None, ctx=
     rgb[~covered] = BACKGROUND
     height = np.where(covered, d[..., 0], np.nan).astype(np.float32)
     textured = covered & (d[..., 1] > 0.5)
-    for t in gl_tex.values():
-        t.release()
-    fbo.release()
+    del d
+    for t in list(gl_tex.values()) + [colour, data, depth, fbo, prog] + ([ct] if cut is not None else []):
+        t.release()                                   # a tile's buffers are 1.2 GiB at 8192 px
     if own:
         ctx.release()
     return rgb, height, textured

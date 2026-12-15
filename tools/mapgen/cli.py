@@ -1,6 +1,6 @@
 """python -m tools.mapgen <stage> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
 
-Stages: frame, collision, bake, reach, features, walkable, heights, steps, render, texture, refs, candidates, assemble, check,
+Stages: frame, collision, bake, reach, features, walkable, heights, render, texture, stairs, refs, candidates, assemble, check,
 all (every stage in order), and regress (all + check on the regression set, one table against the POC and survey
 numbers). `texprobe <map>` runs the texture map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's
 drawing (SPEC 9.3). `stylecheck <map>` checks the agent's style file metadata/mapgen/<map>.style.json against the candidates
@@ -23,8 +23,8 @@ log = logging.getLogger('mapgen')
 
 REGRESS = ['151_1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
-STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'steps', 'render', 'texture', 'refs',
-          'candidates', 'assemble', 'check']
+STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'stairs',
+          'refs', 'candidates', 'assemble', 'check']
 
 
 def baselines():
@@ -47,9 +47,9 @@ def run_stage(stage, bundle, client):
     if stage == 'candidates':
         from . import candidates
         return candidates.build(bundle)
-    if stage == 'steps':
-        from . import steps
-        return steps.build(bundle)
+    if stage == 'stairs':
+        from . import stairs
+        return stairs.build(bundle)
     if stage == 'heights':
         from . import heights
         return heights.build(bundle)
@@ -79,11 +79,11 @@ def run_all(map_key, client):
 
 
 def step_note(r):
-    """Steps, flights, door and exit cuts for the regress summary line."""
-    st, c = r.get('steps'), r.get('cuts')
+    """Stair regions, door and exit cuts for the regress summary line."""
+    st, c = r.get('stairs'), r.get('cuts')
     out = ''
-    if st:
-        out += f'; steps {st["steps"]}, flights {len(st["flights"])}'
+    if st is not None:
+        out += f'; stair regions {len(st)}, treads {sum(f["treads"] for f in st)}'
     if c:
         n_exits = len(c['exits_cut']) + len(c['exits_uncut'])
         out += f'; doors cut {len(c["doors_cut"])}/{c["doors"]}, exits cut {len(c["exits_cut"])}/{n_exits}'

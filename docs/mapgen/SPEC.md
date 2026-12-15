@@ -173,7 +173,7 @@ The data stages make the files the agent reads and the checks use. Most are v1's
 | `features` | as v1 6.6, including the exit ornaments in `metadata/ornaments/<map>.json` | `features.geojson` |
 | `heights` | v1 6.5, written as 8-bit WebP per level with min and max in the sidecar, only for levels that have floor in `walkable.geojson`. The float rasters stay in `build/`. The hillshade is computed in `compose`, not stored. | `heightmap.L<k>.webp` |
 | `texture` | **new**, section 7 | `texturemap.L<k>.webp`, `texturemap.full.webp` |
-| `stairs` | **new**, section 8, from the texture map only. It replaces v1 6.7 `steps` once it passes its 245 test; until then `steps` stays the stair source. | `stairs.geojson` |
+| `stairs` | **new**, section 8, from the texture map only. It replaced v1 6.7 `steps`, removed in build step 4. | `stairs.geojson` |
 | `refs` | game map as WebP. Spalose's art goes to `build/` only, for `check`. | `gamemap.webp` |
 | `brief` | generated facts for the agent (section 9.1), from the data stages only | `brief.md` |
 | `render` (R0) | as v1 6.9 R0, a debug view in `build/` only | (cache) |
@@ -226,7 +226,7 @@ Rendering is accepted when at least 95% of meshes decode by the direct or altern
 **Fallback.** When the gate is missed:
 - `texture` renders what decodes and writes the footprints of failed meshes to the brief.
 - `agent-in` gets R0 (`build/`, as WebP) as the picture where the texture map has holes.
-- `steps.py` stays the stair source (section 8). The `stairs` stage then writes `stairs.geojson` from the `steps` flights: the flight's polygon, `treads` = its count, `up`, and `signal: "collision"`. So the brief, `drawcheck` and `compose` read the same file either way.
+- Stairs come from what does render. `steps.py`, the collision stair source this fallback first kept, was removed in build step 4 after 245 passed the gate and the `stairs` tests; a map that misses the gate goes to the owner before its stairs are trusted.
 - The probe's numbers go to the owner with the fallback in place, so work does not stop.
 
 **Tests.**
@@ -268,7 +268,7 @@ Risers are vertical, so they are invisible from straight above. Many treads shar
 
 **Output.** `stairs.geojson` holds features of kind `stairs`: the polygon, `treads`, `tread_yalm`, `direction` (map degrees across the treads), `up`, `level`, `signal` and `score`.
 
-**Steps.** v1's riser-triangle `steps` stage stays the stair source until `stairs` passes its 245 test (below). Then it is removed. Any rise taller than `climb` is still an edge in `edges.geojson`, not a step.
+**Steps.** v1's riser-triangle `steps` stage was removed in build step 4, once `stairs` passed its tests. Any rise taller than `climb` is still an edge in `edges.geojson`, not a step.
 
 **Tests.**
 - Synthetic, on a flat floor:
@@ -280,6 +280,19 @@ Risers are vertical, so they are invisible from straight above. Many treads shar
 - On 245:
   - the stairwell at the Upper Jeuno exit and the flights down to the sunken middle are found, with tread counts within ±2 of attempt 1's flights;
   - at least one flight whose collision is a smooth slope is found. Step 4 picks it by comparing the visual depth with the collision height, and names it in the test.
+
+**As built (build step 4).** `stairs.py` follows the steps above, with these details the first 245 runs called for:
+- A window's pixels are its walkable floor where the visual depth is within 0.5 yalm of the collision height (`NEAR_FLOOR`; railings, lamps and café tables drop out, treads over a smooth slope stay), joined to the window's centre through neighbours less than 0.6 yalm apart (`MAX_STEP`; a flight without the street above its side wall or the pit below it). At least 40% of the window must be left.
+- The autocorrelation is taken on the first difference of the profile: risers become a spike train and stripes stay stripes, while a ramp, a lighting gradient and the bend where a flight meets flat floor drop out. The peak must also stand 0.2 above the lowest value before it.
+- A depth window must climb at least 0.1 yalm per period (v1's `MIN_RISE`), so relief on flat paving is not a flight.
+- Window directions lean towards a flight's sides, up to 10°. Each region searches 10° either side for the direction whose mean profile across it is sharpest.
+- The tread count is the number of rises in the region's median depth profile, one per tread as v1 counted step lines, and the rectangle runs from half a period before the first rise to half a period after the last. A colour-only region keeps the span of its stripes and counts length over period.
+- A depth region's rises must be one height: their spread (std over mean) at most 0.2 (`EVEN_RISE`). Rock ledges on West Ronfaure's cliffs step irregularly and are dropped (90 of 97 regions there); every flight on 245 and 230 has rises within 0.2, most within 0.05. Even spacing is not required: flights with a mid landing have one long gap.
+- A window stops at the spread and coherence tests before its profile is built, and the autocorrelation is computed for all lags at once. 245 takes 5 s; a scale-1 field (West Ronfaure, 32768 px, a few hundred thousand windows) takes minutes.
+- Regions with the same direction and period within 2 yalm of each other are joined (`MERGE_GAP`): a wide flight around a plinth, the pieces of the curved west bridge.
+- The polygon is the rectangle along the stripes, not a minimum rotated rectangle, so its length across is the flight's.
+
+**Result on 245.** 12 regions in 5 s, no false positives. Each is one of attempt 1's 14 flights, with the same climbing direction and a tread count within 2: the Upper Jeuno stairwell 16 (attempt 1: 16), the six flights down to the sunken middle 24, 24, 24, 24, 24 and 21 (24, 24, 24, 23, 24 and 22), the flight at (319, 231) 16 (16), the curved west bridge 14 (12) and three 4-tread flights. The planked bridges and the paving give no region. Missed: two 4-tread flights, one among café tables at (263, 226) where the window coherence stays under 0.6, and one with 0.11-yalm rises at (274, 203). **245 has no flight whose collision is a smooth slope inside its walkable area**: along every region, the collision and the visual depth both put all of the rise in steps. The bridges whose planks might hide a ramp are not walkable on level 0. The smooth-slope flight the test names is on Southern San d'Oria (230) instead: the wide flight west of the central plaza at map (214, 262), whose collision is one even 4-yalm ramp and whose visual mesh is nearly one too, found with 16 treads. A synthetic flight tests the case as well.
 
 ## 9. The agent's drawing contract
 
@@ -537,7 +550,7 @@ The `.art` copy-through and the hide hook are kept from v1 9.4, unchanged, and s
    - `candidates.py` and the classes and candidate brief;
    - `stylecheck.py`, `agent/style.schema.json`, `agent/classes.json`;
    - `metadata/mapgen/245.style.json`.
-3. `steps.py` goes only after `stairs` passes its 245 test (section 8).
+3. `steps.py` goes only after `stairs` passes its 245 test (section 8). Done in build step 4.
 
 Their tests go with them; the tests of kept code stay.
 

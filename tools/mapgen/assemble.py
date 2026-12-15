@@ -10,7 +10,7 @@ Writes build/mapgen/<map>/out/<map>.svg and its 2048 PNG:
 - walls: edges per level with their line class (straight in towns and dungeons, wobbled on natural edges, cliff
   ticks on the downhill side), the level-0 edges under level-1+ pieces and candidates classed bridge moved to
   walls.gen.hidden (dashed), interiors as faint outlines
-- steps: step lines and flights (dense treads thinned); buildings: blocks, bridges, doors; decorations: stencils
+- steps: stair regions with a line per tread (dense treads thinned); buildings: blocks, bridges, doors; decorations: stencils
 - grid lines; labels and their arrows from the ornament file (generated with overrides, then manual), with the
   agent's labels written into its `generated` section first
 
@@ -235,19 +235,20 @@ def draw_edges(content, edges, frame, tokens, seg_class, upper, walk, dropped):
                     D.cliff_ticks(fid, part, walk, tokens)) + '</g>')
 
 
-def draw_steps(content, steps):
-    for f in steps:
+def draw_steps(content, stairs):
+    """Each stair region as a group of its box (hidden) and one line per tread, dense treads hidden."""
+    from .stairs import tread_lines
+    for f in stairs:
         p = f['properties']
-        if p['kind'] == 'flight':
-            treads = [g for g in steps if g['properties']['kind'] == 'step' and g['properties'].get('flight') == f['id']]
-            shown = shown_treads(treads, p['up'])
-            content.add('steps.gen.stairs', f'<g id={quoteattr(f["id"])} rm:count="{p["count"]}" rm:up="{p["up"]}">'
-                        + D.path(f['id'] + '.box', 'rm-m-detail', D.poly_d(f['geometry']), ' display="none"')
-                        + ''.join(D.path(g['id'], 'rm-m-step', D.line_d(g['geometry']),
-                                         '' if g['id'] in shown else ' display="none"') for g in treads)
-                        + '</g>')
-        elif not p.get('flight'):
-            content.add('steps.gen.steps', D.path(f['id'], 'rm-m-step', D.line_d(f['geometry'])))
+        treads = [{'id': f'{f["id"]}.t{k}', 'geometry': g}
+                  for k, g in enumerate(tread_lines(f['geometry'], p['direction'], p['treads']))]
+        shown = shown_treads(treads, p['up'] if p['up'] is not None else p['direction'])
+        up = '' if p['up'] is None else f' rm:up="{p["up"]}"'
+        content.add('steps.gen.stairs', f'<g id={quoteattr(f["id"])} rm:count="{p["treads"]}"{up}>'
+                    + D.path(f['id'] + '.box', 'rm-m-detail', D.poly_d(f['geometry']), ' display="none"')
+                    + ''.join(D.path(g['id'], 'rm-m-step', D.line_d(g['geometry']),
+                                     '' if g['id'] in shown else ' display="none"') for g in treads)
+                    + '</g>')
 
 
 def draw_stencils(content, style, tokens):
@@ -406,7 +407,7 @@ def build(bundle, repo='.', previous=None, write_repo=True):
             style = SC.load_style(bundle.map, repo)        # orphans moved out
     feats = bundle.read_features('geometry', 'walkable.geojson')
     edges = bundle.read_features('geometry', 'edges.geojson')
-    steps = bundle.read_features('geometry', 'steps.geojson') if bundle.exists('geometry', 'steps.geojson') else []
+    stairs = bundle.read_features('geometry', 'stairs.geojson') if bundle.exists('geometry', 'stairs.geojson') else []
     levels = sorted({f['properties'].get('level', 0) for f in feats if f['properties']['kind'] == 'walkable'}) or [0]
     theme = frame['params']['theme_kind']
     town = theme in ('town', 'dungeon')
@@ -434,7 +435,7 @@ def build(bundle, repo='.', previous=None, write_repo=True):
         if p['kind'] == 'interior' and classes.get(f'interior.{p["sub_area"]}', ('interior',))[0] == 'interior':
             content.add('walls.gen.interiors', D.path(f['id'], 'rm-m-detail', D.poly_d(f['geometry']),
                                                       ' stroke-opacity="0.5"'))
-    draw_steps(content, steps)
+    draw_steps(content, stairs)
     draw_stencils(content, style, tokens)
     content.add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
     doc = ornaments_with_agent_labels(bundle, frame, style, repo)
