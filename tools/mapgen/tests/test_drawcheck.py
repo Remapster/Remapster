@@ -1,0 +1,323 @@
+"""drawcheck (SPEC.md 9.3) on a synthetic map, and the scripted drawing's axis snap.
+
+The map: s = 1 (a map unit is a yalm). Level 0 is a street, x 10..110, y 10..50. Level 1 is a crossbar over it,
+x 50..54, y 5..55. An exit box sits on the east end, a door in the south edge, a home point inside, and a flight
+of 6 treads climbing east at x 70..76.
+"""
+import json
+import math
+import os
+import tempfile
+import unittest
+
+import numpy as np
+from shapely.geometry import LineString, Point, box
+
+from tools.mapgen import bundle, drawcheck as DC
+from tools.mapgen.tests import scripted, soup
+
+STREET = (10, 10, 110, 50)
+CROSS = (50, 5, 54, 55)
+
+
+def poly_d(x0, y0, x1, y1):
+    return f'M{x0},{y0} L{x1},{y0} L{x1},{y1} L{x0},{y1} Z'
+
+
+def make_map(root):
+    b = bundle.Bundle('900', repo=root)
+    fr = soup.frame()
+    fr['record'] = {'scale': 5, 'off_x': 0, 'off_y': -512, 'file_id': 0}
+    b.write_json(fr, 'frame.json')
+    b.write_features([bundle.feature('walkable.0.a', 'walkable', box(*STREET), level=0, piece=0),
+                      bundle.feature('walkable.1.a', 'walkable', box(*CROSS), level=1, piece=0)],
+                     'geometry', 'walkable.geojson')
+    b.write_features([bundle.feature('zone_line.z1', 'zone_line', box(108, 25, 112, 35), dest_zone=2, rid='z1', dir=[1, 0]),
+                      bundle.feature('door.d1', 'door', box(29, 49.8, 31, 50.2), rid='d1'),
+                      bundle.feature('marker.hand.homepoint_1.0', 'marker', Point(20, 20), marker='homepoint_1')],
+                     'geometry', 'features.geojson')
+    b.write_features([bundle.feature('flight.0.a', 'flight', box(70, 12, 76, 20), level=0, count=6, up=0.0,
+                                     h=[0, 2])], 'geometry', 'steps.geojson')
+    return b
+
+
+def svg(floor0=None, floor1=None, walls='', hidden='', doors='', stairs='', extra_top='', order=None):
+    floor0 = poly_d(*STREET) if floor0 is None else floor0
+    floor1 = poly_d(*CROSS) if floor1 is None else floor1
+    groups = {
+        'floor-L0': f'<path class="rm-f-floor_built" d="{floor0}"/>' if floor0 else '',
+        'floor-L1': f'<path class="rm-f-floor_built" d="{floor1}"/>' if floor1 else '',
+        'walls': f'<path class="rm-m-wall_built" d="{walls}"/>' if walls else '',
+        'walls-hidden': f'<path class="rm-m-wall_built" d="{hidden}"/>' if hidden else '',
+        'doors': doors, 'stairs': stairs}
+    body = ''.join(f'<g id="{k}">{groups[k]}</g>' for k in (order or groups))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{extra_top}{body}</svg>'
+
+
+# the good drawing: street edges with the exit gap (x 108..110 at y 25..35 is the east end) and a door gap; the
+# crossbar's own edges; the street edge under the crossbar hidden; 3 treads (6 treads over 6 map units, 2 apart)
+GOOD_WALLS = ('M10,10 L50,10 M54,10 L110,10 L110,24 M110,36 L110,50 L54,50 M50,50 L32,50 M28,50 L10,50 L10,10 '
+              'M50,5 L54,5 L54,10 M54,50 L54,55 L50,55 L50,50 M50,10 L50,5')
+GOOD_HIDDEN = 'M50,10 L54,10 M50,50 L54,50'
+TREADS = '<path class="rm-m-step" d="M71,12 L71,20 M73,12 L73,20 M75,12 L75,20"/>'
+
+
+class DrawcheckTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.b = make_map(self.tmp.name)
+        self.data = DC.Data(self.b)
+        self.folder = os.path.join(self.tmp.name, 'agent-in')
+        os.makedirs(os.path.join(self.folder, 'out'))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def check(self, text, labels=None):
+        p = os.path.join(self.folder, 'out', 'drawing.svg')
+        with open(p, 'w') as fh:
+            fh.write(text)
+        return DC.check(DC.read_drawing(p), self.data, labels)
+
+    def errors(self, text, labels=None):
+        return sorted({c for c, _, _ in self.check(text, labels)['errors']})
+
+    def good(self, **kw):
+        args = dict(walls=GOOD_WALLS, hidden=GOOD_HIDDEN, stairs=TREADS)
+        args.update(kw)
+        return svg(**args)
+
+    def test_good_drawing_passes(self):
+        r = self.check(self.good())
+        self.assertEqual(r['errors'], [])
+        self.assertEqual(r['warnings'], [])
+        self.assertEqual(r['measures']['L0']['coverage'], 1.0)
+        self.assertEqual(r['measures']['treads']['drawn'], 3)
+
+    # structure
+    def test_forbidden_elements(self):
+        self.assertIn('structure', self.errors(self.good(extra_top='<image href="x.png"/>')))
+        self.assertIn('structure', self.errors(self.good(extra_top='<script>1</script>')))
+        self.assertIn('structure', self.errors(self.good(extra_top='<text>hi</text>')))
+
+    def test_unknown_class_and_style(self):
+        bad = self.good().replace('rm-f-floor_built', 'my-floor', 1)
+        self.assertIn('structure', self.errors(bad))
+        self.assertIn('structure', self.errors(self.good().replace('<path class="rm-m-step"',
+                                                                   '<path style="stroke:red" class="rm-m-step"')))
+
+    def test_group_order_and_unknown_group(self):
+        self.assertIn('structure', self.errors(self.good(order=['floor-L0', 'floor-L1', 'walls-hidden', 'walls',
+                                                                'doors', 'stairs'])))
+        self.assertIn('structure', self.errors(self.good(extra_top='<g id="shading"/>')))
+
+    def test_duplicate_ids_and_transforms(self):
+        self.assertIn('structure', self.errors(self.good().replace('id="doors"', 'id="stairs"')))
+        self.assertIn('structure', self.errors(self.good().replace('<path class="rm-m-step"',
+                                                                   '<path transform="scale(2)" class="rm-m-step"')))
+
+    def test_use_must_name_a_token_stencil(self):
+        self.assertIn('structure', self.errors(self.good(doors='<use href="#rm-dragon" x="30" y="50"/>')))
+        self.assertIn('structure', self.errors(self.good(doors='<use href="other.svg#rm-door" x="30" y="50"/>')))
+        self.assertEqual(self.errors(self.good(doors='<use href="#rm-door" x="30" y="50"/>')), [])
+
+    def test_arcs_refused(self):
+        self.assertIn('structure', self.errors(self.good(stairs='<path class="rm-m-step" d="M0,0 A5,5 0 0 1 10,0"/>')))
+
+    def test_viewbox(self):
+        self.assertIn('structure', self.errors(self.good().replace('0 0 512 512', '0 0 1024 1024')))
+
+    # geometry
+    def test_coverage(self):
+        self.assertIn('coverage', self.errors(self.good(floor0=poly_d(10, 10, 100, 50))))
+        self.assertIn('coverage', self.errors(self.good(floor1='')))
+
+    def test_small_simplification_passes(self):
+        # the floor drawn 0.4 yalm short of the edges and a little skewed: inside the core's 0.5 yalm
+        f = 'M10.4,10.4 L109.6,10.2 L109.6,49.6 L10.4,49.6 Z'
+        self.assertEqual(self.errors(self.good(floor0=f)), [])
+
+    def test_roof(self):
+        roof = poly_d(10, 10, 110, 50) + ' ' + poly_d(60, 52, 64, 56)
+        self.assertEqual(self.errors(self.good(floor0=roof)), ['no roofs'])
+        small = poly_d(10, 10, 110, 50) + ' ' + poly_d(60, 52, 61.5, 53.5)
+        self.assertEqual(self.errors(self.good(floor0=small)), [])
+
+    def test_spill_share(self):
+        wide = poly_d(10, 10, 110, 50) + ' ' + poly_d(10, 52, 110, 54)       # thin strips: no roof, but spill
+        self.assertIn('spill', self.errors(self.good(floor0=wide)))
+
+    def test_walls_off_the_edge(self):
+        shifted = 'M10,13 L110,13 M10,47 L110,47 M13,10 L13,50 M107,10 L107,24'
+        self.assertIn('walls on the edge', self.errors(self.good(walls=shifted, hidden='')))
+
+    def test_edge_covered(self):
+        self.assertIn('edge covered', self.errors(self.good(walls='M10,10 L110,10', hidden='')))
+
+    def test_exit_without_direction_uses_the_split(self):
+        from shapely.geometry import MultiLineString
+        b = box(100, 20, 110, 40)
+        floor = box(*STREET)
+        self.assertTrue(DC.blocked(b, None, MultiLineString([[(105, 15), (105, 45)]]), floor, 1.0))
+        self.assertFalse(DC.blocked(b, None, MultiLineString([[(100, 20), (110, 20)]]), floor, 1.0))
+
+    def test_exit_needs_floor_and_no_wall(self):
+        closed = GOOD_WALLS.replace('L110,24 M110,36', 'L110,36')
+        self.assertIn('exits', self.errors(self.good(walls=closed)))
+        self.assertIn('exits', self.errors(self.good(floor0=poly_d(10, 10, 100, 50))))
+
+    def test_door_gap_or_stencil(self):
+        shut = GOOD_WALLS.replace('L32,50 M28,50', 'L28,50')
+        self.assertEqual(self.errors(self.good(walls=shut)), ['doors'])
+        self.assertEqual(self.errors(self.good(walls=shut, doors='<use href="#rm-door" x="30" y="50"/>')), [])
+
+    def test_marker_inside(self):
+        hole = poly_d(10, 10, 110, 50) + ' ' + poly_d(18, 18, 22, 22)
+        self.assertIn('markers', self.errors(self.good(floor0=hole)))
+
+    def test_levels_hidden(self):
+        self.assertEqual(self.errors(self.good(walls=GOOD_WALLS + ' ' + GOOD_HIDDEN, hidden='')), ['levels'])
+
+    def test_floor_of_a_level_the_data_lacks(self):
+        t = self.good().replace('<g id="walls">', '<g id="floor-L2"><path class="rm-f-floor_built" '
+                                                  'd="M200,200 L210,200 L210,210 Z"/></g><g id="walls">')
+        self.assertIn('levels', self.errors(t))
+
+    # stairs
+    def test_tread_direction(self):
+        wrong = '<path class="rm-m-step" d="M70,14 L76,14 M70,16 L76,16 M70,18 L76,18"/>'
+        self.assertIn('stairs', self.errors(self.good(stairs=wrong)))
+
+    def test_treads_outside_regions_warn(self):
+        r = self.check(self.good(stairs=TREADS + '<path class="rm-m-step" d="M30,30 L30,35"/>'))
+        self.assertEqual(r['errors'], [])
+        self.assertEqual([c for c, _, _ in r['warnings']], ['stairs'])
+
+    def test_undrawn_region_warns_unless_noted(self):
+        r = self.check(self.good(stairs=''))
+        self.assertEqual([c for c, _, _ in r['warnings']], ['tread count'])
+        r = self.check(self.good(stairs='<desc>flight.0.a has 4 treads in the texture map: skipped</desc>'))
+        self.assertEqual(r['warnings'], [])
+
+    def test_tread_count_off(self):
+        one = '<path class="rm-m-step" d="M73,12 L73,20"/>'
+        self.assertEqual([c for c, _, _ in self.check(self.good(stairs=one))['warnings']], ['tread count'])
+
+    def test_stairs_stencil_counts_as_drawn(self):
+        r = self.check(self.good(stairs='<use href="#rm-stairs" x="73" y="16"/>'))
+        self.assertEqual(r['warnings'], [])
+
+    def test_over_detail(self):
+        zig = 'M10,10 ' + ' '.join(f'L{10 + k * 0.5},{10 + (k % 2) * 0.3}' for k in range(1, 81)) + ' M54,10 L110,10'
+        r = self.check(self.good(walls=GOOD_WALLS.replace('M10,10 L50,10', zig)))
+        self.assertIn('over-detail', [c for c, _, _ in r['warnings']])
+
+    # labels
+    def test_labels(self):
+        ok = {'id': 'square', 'type': 'place', 'anchor': {'map': [80, 30]}, 'label': {'text': 'Square'},
+              'note': 'brief: square'}
+        self.assertEqual(self.errors(self.good(), [ok]), [])
+        self.assertIn('labels', self.errors(self.good(), [{**ok, 'note': ''}]))
+        self.assertIn('labels', self.errors(self.good(), [{**ok, 'anchor': {'map': [80, 10]}}]))
+        self.assertIn('labels', self.errors(self.good(), [ok, ok]))
+
+    # the run
+    def test_run_writes_report_and_crops(self):
+        with open(os.path.join(self.folder, 'out', 'drawing.svg'), 'w') as fh:
+            fh.write(self.good(floor0=poly_d(10, 10, 100, 50)))
+        with open(os.path.join(self.folder, 'out', 'labels.json'), 'w') as fh:
+            json.dump([], fh)
+        r = DC.run(self.b, self.folder)
+        self.assertFalse(r['passed'])
+        cov = [e for e in r['errors'] if e['check'] == 'coverage'][0]
+        self.assertTrue(os.path.exists(os.path.join(self.folder, cov['crop'])))
+        with open(os.path.join(self.folder, 'drawcheck.json')) as fh:
+            self.assertEqual(json.load(fh)['passed'], False)
+        with open(os.path.join(self.folder, 'drawcheck.md')) as fh:
+            self.assertIn('# drawcheck: FAIL', fh.read())
+
+    def test_scripted_drawing_passes(self):
+        r = self.check(scripted.build(self.data, 0.5))
+        self.assertEqual([c for c, _, _ in r['errors']], [])
+
+
+class MeasureTests(unittest.TestCase):
+    def test_path_parser(self):
+        rings = DC.path_rings('m10,10 h5 v5 H10 z M0 0 L3 4')
+        self.assertEqual(rings[0], ([(10, 10), (15, 10), (15, 15), (10, 15)], True))
+        self.assertEqual(rings[1], ([(0, 0), (3, 4)], False))
+        curve = DC.path_rings('M0,0 C0,10 10,10 10,0')[0][0]
+        self.assertEqual(len(curve), 9)
+        self.assertAlmostEqual(curve[-1][0], 10)
+        self.assertAlmostEqual(max(y for _, y in curve), 7.5)
+
+    def test_evenodd_hole(self):
+        a = DC.area_of(DC.path_rings(poly_d(0, 0, 10, 10) + ' ' + poly_d(2, 2, 4, 4)))
+        self.assertAlmostEqual(a.area, 96)
+
+    def test_simplicity(self):
+        sq = [LineString([(0, 0), (10, 0), (10, 10), (0, 10), (0, 0)])]
+        m = DC.simplicity(sq, 1.0, axis=0.0)
+        self.assertEqual(m['vertices_per_100_yalm'], 12.5)
+        self.assertEqual(m['short_share'], 0.0)
+        self.assertEqual(m['axis_share'], 1.0)
+        self.assertEqual(DC.simplicity(sq, 0.8)['length_yalm'], 50.0)       # s = 0.8 map units per yalm
+
+    def test_main_axes(self):
+        from shapely import affinity
+        r = affinity.rotate(box(100, 100, 300, 140), 30, origin=(200, 120))
+        self.assertAlmostEqual(DC.main_axes(r), 30, delta=0.5)
+        self.assertAlmostEqual(DC.main_axes(affinity.rotate(r, 90, origin=(200, 120))), 30, delta=0.5)
+
+    def test_reference_outline_fills_small_holes_and_narrow_nooks(self):
+        tmp = tempfile.TemporaryDirectory()
+        try:
+            b = make_map(tmp.name)
+            g = box(*STREET).difference(box(30, 30, 32, 32)).difference(box(60, 10, 61, 20))
+            b.write_features([bundle.feature('walkable.0.a', 'walkable', g, level=0)], 'geometry', 'walkable.geojson')
+            d = DC.Data(b)
+            self.assertAlmostEqual(d.ref[0].area, box(*STREET).area, delta=0.5)   # 4 yalm² hole, 1-yalm nook
+            self.assertAlmostEqual(d.core[0].area, g.buffer(-0.5).area)
+        finally:
+            tmp.cleanup()
+
+
+class SnapTests(unittest.TestCase):
+    def test_near_axis_edges_snap(self):
+        ring = [(0, 0), (10, 0.8), (10.5, 10), (0, 10), (0, 0)]
+        out = scripted.snap_ring(ring)
+        self.assertEqual(out[0][1], out[1][1])                   # the 4.6° edge is now level
+        self.assertEqual(out[1][0], out[2][0])                   # the 3° edge is now upright
+        self.assertEqual(out[0], out[-1])
+
+    def test_snap_follows_the_main_axis(self):
+        from shapely import affinity
+        p = affinity.rotate(box(100, 100, 200, 150), 30, origin=(256, 256))
+        wobbly = affinity.rotate(p, 4, origin=p.centroid)
+        out = scripted.snap(wobbly, 30.0)
+        _, ang = DC.segments(DC.boundary_lines(out))
+        self.assertTrue(np.all(DC.angle_off(ang, 30.0) < 0.01))
+
+    def test_treads_across_up(self):
+        ts = scripted.treads(box(0, 0, 6, 8), 0.0, 3)
+        self.assertEqual(len(ts), 3)
+        for t in ts:
+            (x0, y0), (x1, y1) = t.coords[0], t.coords[-1]
+            self.assertAlmostEqual(x0, x1)
+            self.assertAlmostEqual(abs(y1 - y0), 8)
+        self.assertAlmostEqual(math.degrees(0), 0)
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+@unittest.skipUnless(os.path.exists('zones/245/map1/walkable.geojson') and os.path.exists(
+    'build/mapgen/245/geometry/steps.geojson'), 'needs a built 245 bundle (python -m tools.mapgen all 245)')
+class LowerJeunoCalibrationTests(unittest.TestCase):
+    def test_every_case_as_expected(self):
+        from tools.mapgen.tests import calibrate
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(calibrate.main('245'))

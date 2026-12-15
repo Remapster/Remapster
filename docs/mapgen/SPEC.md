@@ -189,7 +189,11 @@ The texture map is a top-down render of the zone's own meshes and textures. It s
 - Mesh placement comes from the `0x1C` ZoneDef object list.
 - Textures come from `0x20`: DXT1/DXT3 through Pillow's `bcn` decoder, plus palette bitmaps.
 - **Sub-area DATs are rendered too**, so shops have a picture. Their meshes are already in zone space, as `collision.load_zone` finds for their collision. 245's sub-area 86 alone has 45 meshes and 14 textures.
-- Lighting is vertex colour × texture, with alpha below 0.5 discarded. No extra light is added: height shading is ours, and comes later in `compose`. The probe checks whether vertex colours need a ×2 (in many formats of that era 0x80 means 1.0). One render is looked at before anything else is built on it.
+- Lighting is vertex colour × 2 × texture: the probe found 245's vertex colours centred on 0x80, which means 1.0. No extra light is added: height shading is ours, and comes later in `compose`.
+- Render state follows the client, which picks it from the submesh's flag word and the mesh name only, never from the texture's alpha:
+  - opaque by default, alpha ignored (245's street paving `ground_1` has a graded DXT3 alpha and vanished under an alpha test);
+  - alpha-tested when the mesh or placement name starts with `_` (foliage): dropped where 4 × vertex alpha × texture alpha is under 0.375, GordianXI's terrain-shader test (both alphas are half-scale as authored);
+  - blended for flag 0x8000 (decals, water): drawn last, over the colour only, so the height and the textured mask stay the opaque surface's.
 
 **Projection.**
 - Orthographic, looking straight down, on the texture grid `G_t` (section 3).
@@ -213,6 +217,8 @@ The texture map is a top-down render of the zone's own meshes and textures. It s
 - **the share of level-0 walkable pixels covered by textured fragments.**
 
 Rendering is accepted when at least 95% of meshes decode by the direct or alternate path **and** at least 98% of level-0 walkable pixels are textured. Counting meshes alone is not enough, since 5% of failures could be the street's ground.
+
+**Probe result (build step 2): go.** On 245 all 758 drawable meshes (219 of the zone's 226, the rest collision-only, plus 539 in the 13 sub-areas) decode by the direct path, all 98 zone texture sections and 177 sub-area textures decode, and 99.72% of level-0 walkable pixels are textured at 2048 px (0.5 s on the GPU). The report is `docs/mapgen/reports/245-step2.md`.
 
 **Fallback.** When the gate is missed:
 - `texture` renders what decodes and writes the footprints of failed meshes to the brief.
@@ -378,7 +384,7 @@ There are no pictures of the art and no art-based numbers. **Errors** stop `agen
 - Ids are unique.
 - No `<image>`, `<foreignObject>`, script or external reference.
 - Every class is in `tokens.css`; every `<use>` names a token stencil.
-- The labels pass `docs/ornaments/validate.py`, and each has its source `note`.
+- The labels pass `docs/ornaments/validate.py` (checked without their `note`, which the ornament schema does not have; `compose` keeps it out of the ornament file), and each has its source `note`.
 
 **Geometry.** The drawing is compared per level with the walkable area of kind `walkable` in `walkable.geojson`. That area comes from the bake; `interior` and `unreached` features are not counted. Walls (`walls` and `walls-hidden`) are sampled every 0.5 map units. Tolerances are in yalm, converted with the frame's `s`.
 
@@ -389,22 +395,26 @@ Two shapes are derived from the walkable area, so a simplified drawing passes an
 | check | measure | error when |
 |---|---|---|
 | coverage | share of the core (per level) inside the drawn floor of that level | under 0.97 |
-| spill | drawn floor outside the walkable area grown by 0.75 yalm, as a share of drawn floor | over 0.02 |
+| spill | drawn floor outside the reference outline and walkable area grown by 1.0 yalm, as a share of drawn floor | over 0.02 |
 | no roofs | largest connected piece of that spill | over 4 yalm² |
 | walls on the edge | distance from sampled wall points (`walls` and `walls-hidden`) to the walkable boundary | p95 over 1.0 yalm or max over 2.5 yalm |
 | edge covered | distance from the reference outline to the nearest drawn wall or exit gap | p95 over 1.5 yalm |
-| exits | every zone-line box touches drawn floor, with no wall across it | any fails |
+| exits | every zone-line box touches drawn floor, with no wall across it: no wall run over 1 yalm inside the box within 45° of square to the exit's direction | any fails |
 | doors | every door box lies within 1 yalm of a `door` stencil or a wall gap | any fails |
 | markers | hand-placed home points, waypoints and survival guides inside drawn floor (0.5 yalm slack) | any fails |
-| levels | level-0 walls under a drawn upper floor are in `walls-hidden`, not `walls` | any over 2 yalm long |
+| levels | level-0 walls inside a drawn upper floor (inset 0.1 yalm, so the upper floor's own edges do not count) are in `walls-hidden`, not `walls` | any over 1 yalm long |
 | stairs | drawn treads inside a stair region (1 yalm slack) have their direction within 15°; treads outside every region | error for a wrong direction; a warning for treads outside a region, which need a `<desc>` note and go on the reviewer's list for L8 |
 | tread count | drawn treads per region against `min(treads, length across the treads / 2 map units)`; regions left undrawn without a `<desc>` note | warning when off by more than 25%, or undrawn |
 | over-detail | wall vertices per 100 yalm of wall, and the share of wall segments shorter than 1 yalm | warning over 40 per 100 yalm, or over 10% |
 | labels | no label box crosses a `walls` line (v1's rule) | any fails |
 
-**The thresholds are first guesses.** Build step 2 calibrates them on 245 before anything else is built (Q6). A review simulation on attempt 1's data gave these results:
-- With the core and the reference outline, simplified drawings pass easily: core coverage 0.979 to 1.000, edge covered p95 0.55 to 0.73 yalm.
-- Against the raw area, a ruled drawing fails: level-1 coverage 0.70, edge covered p95 7.4 yalm.
+**Calibration (build step 2, 245).** `python -m tools.mapgen.tests.calibrate 245` runs drawcheck on a scripted simplified drawing (`tools/mapgen/tests/scripted.py`: reference outline, Douglas-Peucker, runs within 10° of the main axis snapped onto it, walls less the exit and door gaps) and on broken variants. Its report is `build/mapgen/245/calib/report.md`. The table above holds the calibrated values; two changed from the first guesses:
+- **spill grow 0.75 → 1.0 yalm.** A drawing simplified at 1.0 yalm left a 5.0 yalm² spill piece on a narrow level-1 crossbar at 0.75, failing "no roofs". At 1.0 the piece is 1.35 yalm².
+- **levels: inset 0.5 → 0.1 yalm, limit 2 → 1 yalm.** 245's crossbars are about 2.3 yalm across, so a 0.5-yalm inset left no room for a wall under them to show. The case is tested on a synthetic map; 245's data has only 1.1 yalm of level-0 edge under level 1.
+
+The scripted drawings pass from Douglas-Peucker 0.25 to 1.5 yalm (walls on the edge p95 0.15 to 0.82, edge covered p95 0.15 to 0.95, core coverage at least 0.974). They fail at 2.0 yalm (walls p95 1.006) and at a uniform shift of 1 yalm (walls p95 1.03, level-1 coverage 0.89). Dropping level 1, a 4×4-yalm roof and a wall across an exit each fail their check. The raw trace passes the geometry and warns as over-detail (239 vertices per 100 yalm, 93% short segments). Attempt 1's edges measure 265 and 93% with the same code, as section 13 says.
+
+The over-detail limits (40 vertices per 100 yalm, 10% of segments under 1 yalm) are L12's targets and stay warnings. Douglas-Peucker alone reaches 16 to 18 vertices per 100 yalm but keeps 11% to 16% short segments, so meeting L12 takes ruling beyond it: dropping the short jogs the nook rule (9.2) allows.
 
 **The agent's loop**, without the art:
 1. Draw, region by region, from viewer crops.
@@ -598,7 +608,7 @@ The owner accepted every default below on 2026-12-14, including `map1/` for one-
 | Q3 | Where does the shipped SVG live? | `zones/<zone>/map<N>/map.svg`. `img/svg/` is dropped before anything is committed there. |
 | Q4 | Who draws the shading: the agent or `compose`? | `compose`, from the height maps by fixed rules. It is the same on every run, and it cannot drift. |
 | Q5 | Are the height maps committed? They are measured from Square Enix collision, but they are our measurements, not their art. | Yes, as data, like the walkable shapes the SVG already ships. |
-| Q6 | Are the `drawcheck` tolerances (9.3) right? | First guesses, measured against the core and the reference outline. Build step 2 calibrates them on 245 with a scripted simplified drawing, and the review of attempt 2 settles them. |
+| Q6 | Are the `drawcheck` tolerances (9.3) right? | Calibrated in build step 2 on 245 with a scripted simplified drawing (9.3); the review of attempt 2 settles them. |
 | Q7 | One-map zones: `map1/` or the zone root? The owner's example put `map.svg` at the zone root. | `map1/` always, so no tool branches. |
 | Q8 | No GPU or EGL on the build machine? | `texture` fails with a clear message. EGL works on the current build machine; OSMesa is not installed, and is added only if needed. |
 | Q9 | Stair false positives: striped paving or railings inside walkable floor. Is the agent's confirmation enough, or should the brief drop low-score regions? | The agent confirms each region, and the brief lists all of them with scores and signal. Revisit after attempt 2's stair review. |

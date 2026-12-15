@@ -2,7 +2,8 @@
 
 Stages: frame, collision, bake, reach, features, walkable, heights, steps, render, refs, candidates, assemble, check,
 all (every stage in order), and regress (all + check on the regression set, one table against the POC and survey
-numbers). `stylecheck <map>` checks the agent's style file metadata/mapgen/<map>.style.json against the candidates
+numbers). `texprobe <map>` runs the texture map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's
+drawing (SPEC 9.3). `stylecheck <map>` checks the agent's style file metadata/mapgen/<map>.style.json against the candidates
 (SPEC 8.3) and exits 1 on errors. Writes under build/mapgen/, plus the generated section of
 metadata/ornaments/<map>.json for maps with a settings file, and the orphans moved in a style file.
 """
@@ -119,16 +120,26 @@ def regress(maps, client):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
-    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'stylecheck', 'build-recast'])
+    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'stylecheck', 'build-recast', 'texprobe', 'drawcheck'])
     p.add_argument('maps', nargs='*', help='map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FFXI install folder (read-only)')
+    p.add_argument('--dir', help='drawcheck: the folder holding out/drawing.svg (default build/mapgen/<map>/agent-in)')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
     if a.stage == 'build-recast':
         print(bake.build_recast(force=True))
         return 0
+    if a.stage == 'drawcheck':
+        from . import drawcheck
+        ok = True
+        for m in a.maps:
+            r = drawcheck.run(Bundle(m), a.dir)
+            folder = a.dir or os.path.join(BUILD_DIR, m, 'agent-in')
+            print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "drawcheck.md")}')
+            ok &= r['passed']
+        return 0 if ok else 1
     client = Client(a.client)
     if a.stage == 'regress':
         return 0 if regress(a.maps or REGRESS, client) else 1
@@ -146,6 +157,11 @@ def main(argv=None):
             print(json.dumps(r, indent=1, ensure_ascii=False))
             ok &= not r['errors']
         return 0 if ok else 1
+    if a.stage == 'texprobe':
+        from . import texture
+        for m in a.maps:
+            print(json.dumps(texture.probe(Bundle(m), client), indent=1, sort_keys=True))
+        return 0
     ok = True
     for m in a.maps:
         if a.stage == 'all':

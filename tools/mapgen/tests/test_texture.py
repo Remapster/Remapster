@@ -1,0 +1,249 @@
+"""The mesh decoder port (mmb.py) on synthetic payloads, and the texture renderer (texture.py) on synthetic quads.
+Render tests need moderngl and a headless EGL context; they are skipped without them."""
+import struct
+import unittest
+
+import numpy as np
+
+from tools.mapgen import mmb
+
+try:
+    from tools.mapgen import texture
+    texture.context().release()
+    HAVE_GL = True
+except Exception:                                    # noqa: BLE001 - no moderngl, no EGL: skip the render tests
+    HAVE_GL = False
+
+
+def xor_reference(buf, t1):
+    """The C# DecryptZoneMesh pass 1 loop, byte by byte."""
+    meta = int.from_bytes(buf[0:4], 'little')
+    n = min((meta & 0xFFFFFF) - 8, len(buf) - 8)
+    key, c = t1[buf[5] ^ 0xF0], 0
+    for i in range(n):
+        kb = key % 256
+        c += 1
+        key += c
+        buf[8 + i] ^= (((kb << 8) | kb) >> (key % 8)) & 0xFF
+        c += 1
+        key += c
+
+
+def submesh(tex, verts, idx, flags=0):
+    """A 36-byte-stride submesh record: name, counts, vertices, index header, indices, padding to 4."""
+    out = tex.encode().ljust(16, b'\0') + struct.pack('<HH', len(verts), flags)
+    for (x, y, z), (u, v) in verts:
+        out += struct.pack('<3f3f4B2f', x, y, z, 0, -1, 0, 0x40, 0x60, 0x80, 0x80, u, v)
+    out += struct.pack('<HH', len(idx), 0) + struct.pack(f'<{len(idx)}H', *idx)
+    return out + b'\0' * (-len(out) % 4)
+
+
+def mesh_payload(start, offset_at=None, offset=None, config=0, name='quad'):
+    head = bytearray(start)
+    struct.pack_into('<I', head, 4, config)
+    head[0x10:0x10 + len(name)] = name.encode()
+    struct.pack_into('<I', head, 0x20, 1)
+    if offset_at is not None:
+        struct.pack_into('<I', head, offset_at, offset)
+    quad = [((0, 0, 0), (0, 0)), ((1, 0, 0), (1, 0)), ((1, 0, 1), (1, 1)), ((0, 0, 1), (0, 1))]
+    return bytes(head) + submesh('tex01', quad, [0, 1, 2, 0, 2, 3])
+
+
+class DecoderTests(unittest.TestCase):
+    def test_xor_closed_form_matches_the_loop(self):
+        t1 = bytes((i * 37 + 11) % 256 for i in range(256))
+        rng = np.random.default_rng(3)
+        raw = bytearray(rng.integers(0, 256, 70000, dtype=np.uint8).tobytes())   # past 32 KB: 64-bit keys
+        raw[0:4] = (70000 | (6 << 24)).to_bytes(4, 'little')
+        raw[6:8] = b'\0\0'
+        a, b = bytearray(raw), bytearray(raw)
+        xor_reference(a, t1)
+        mmb.decrypt_mesh(b, t1, t1)
+        self.assertEqual(a, b)
+
+    def test_block_swap(self):
+        t2 = bytes([1] * 256)                         # key2 odd on the first block only (key1 + 9 keeps it even after)
+        buf = bytearray(8 + 32)
+        buf[0:4] = (40 | (1 << 24)).to_bytes(4, 'little')
+        buf[6:8] = b'\xff\xff'
+        buf[8:40] = bytes(range(32))
+        mmb.decrypt_mesh(buf, bytes(256), t2)
+        self.assertEqual(bytes(buf[8:16]), bytes(range(16, 24)))
+        self.assertEqual(bytes(buf[24:32]), bytes(range(0, 8)))
+
+    def test_direct_path(self):
+        m = mmb.parse_mesh(mesh_payload(0x40, 0x3C, 0x20))
+        self.assertEqual((m.name, m.path), ('quad', 'direct'))
+        s = m.submeshes[0]
+        self.assertEqual(s.texture, 'tex01')
+        self.assertEqual(s.tri.tolist(), [[0, 1, 2], [0, 2, 3]])
+        self.assertEqual(s.color[0].tolist(), [0x80, 0x60, 0x40, 0x80])      # BGRA -> RGBA
+
+    def test_alternate_and_scan_paths(self):
+        self.assertEqual(mmb.parse_mesh(mesh_payload(0x80, 0x4C, 0x60)).path, 'alternate')
+        self.assertEqual(mmb.parse_mesh(mesh_payload(0x80)).path, 'scan')
+
+    def test_collision_only_and_failed(self):
+        p = bytearray(mesh_payload(0x40, 0x3C, 0x20))
+        struct.pack_into('<I', p, 0x20, 0)
+        self.assertEqual(mmb.parse_mesh(bytes(p)).path, 'collision-only')
+        junk = bytearray(0x40) + b'\x01' * 40
+        struct.pack_into('<I', junk, 0x20, 1)
+        self.assertEqual(mmb.parse_mesh(bytes(junk)).path, 'failed')
+
+    def test_corrupt_vertex_clamped_to_median(self):
+        verts = [((0, 0, 0), (0, 0)), ((1, 0, 0), (0, 0)), ((1e9, 0, 1), (0, 0)), ((0, 0, 1), (0, 0)),
+                 ((1, 0, 1), (0, 0))]
+        head = bytearray(0x40)
+        struct.pack_into('<I', head, 0x20, 1)
+        struct.pack_into('<I', head, 0x3C, 0x20)
+        m = mmb.parse_mesh(bytes(head) + submesh('tx', verts, [0, 1, 2, 2, 3, 4]))
+        self.assertEqual(m.submeshes[0].pos[2, 0], 1.0)
+
+    def test_strips(self):
+        self.assertEqual(mmb.strip_triangles(np.array([0, 1, 2, 3]), 4).tolist(), [[0, 1, 2], [2, 1, 3]])
+        # degenerate windows are skipped and restart the parity, as the C# does
+        self.assertEqual(mmb.strip_triangles(np.array([0, 1, 2, 2, 3, 4, 5]), 6).tolist(),
+                         [[0, 1, 2], [2, 3, 4], [4, 3, 5]])
+        self.assertEqual(mmb.list_triangles(np.array([0, 1, 2, 0, 1, 9]), 3).tolist(), [[0, 1, 2]])
+
+    def test_trs(self):
+        m = mmb.trs((10, 0, 0), (0, 0, np.pi / 2), (2, 1, 1))
+        p = np.array([1.0, 0, 0]) @ m[:3, :3] + m[3, :3]
+        np.testing.assert_allclose(p, [10, 2, 0], atol=1e-9)
+        self.assertLess(np.linalg.det(mmb.trs((0, 0, 0), (0, 0, 0), (-1, 1, 1))[:3, :3]), 0)
+
+    def test_dxt1_texture(self):
+        d = bytearray(0x45 + 8)
+        d[0] = 0xA1
+        d[1:6] = b'model'
+        struct.pack_into('<ii', d, 0x15, 4, 4)
+        d[0x39:0x3D] = b'1TXD'
+        struct.pack_into('<HHI', d, 0x45, 0xF800, 0, 0)
+        name, img = mmb.decode_texture(bytes(d))
+        self.assertEqual(name, 'model')
+        self.assertEqual(img.shape, (4, 4, 4))
+        self.assertEqual(img[0, 0].tolist(), [255, 0, 0, 255])
+
+    def test_paletted_texture_rows_and_alpha(self):
+        d = bytearray(57 + 1024 + 4)
+        d[0] = 0x91
+        struct.pack_into('<ii', d, 21, 2, 2)
+        struct.pack_into('<H', d, 31, 8)
+        struct.pack_into('<I', d, 53, 0x20)
+        struct.pack_into('<I', d, 57 + 4, 0x80FF0000)          # entry 1: red, alpha 0x80
+        d[57 + 1024:57 + 1028] = bytes([1, 0, 0, 0])            # bottom row first in the file
+        _, img = mmb.decode_texture(bytes(d))
+        self.assertEqual(img[1, 0].tolist(), [255, 0, 0, 255])   # alpha doubled, bottom row
+        self.assertEqual(img[0, 0, 3], 0)
+
+    def test_templates_resolve_lod_and_tail(self):
+        t = mmb.Templates()
+        hi = mmb.Mesh('door_h', 'sec1', 'direct', [object()])
+        t.register('door_h', hi, mmb.RANK_NAME)
+        lo = mmb.Mesh('x tail', 'sec2', 'direct', [object()])
+        t.register('tail', lo, mmb.RANK_TAIL)
+        self.assertIs(t.resolve('door_l'), hi)
+        self.assertIs(t.resolve('door'), hi)
+        self.assertIs(t.resolve('TAIL'), lo)
+        self.assertIsNone(t.resolve('nothing'))
+
+    def test_render_state(self):
+        self.assertTrue(mmb.alpha_tested('_tree', 'x'))
+        self.assertTrue(mmb.alpha_tested('tree', '_x'))
+        self.assertFalse(mmb.alpha_tested('ground', 'step03'))
+        self.assertTrue(mmb.is_sky('cloud01'))
+        self.assertFalse(mmb.is_sky('sunakabe'))
+
+
+FRAME = {'s': 1.0, 'record': {'scale': 5, 'off_x': 0, 'off_y': -512}}
+
+
+def quad(x0, n0, x1, n1, h, tex='t', blend=False, alpha_test=False, rgba=(128, 128, 128, 128)):
+    """A flat quad in world x/n at height h; with this FRAME, map u = x and v = 512 - n."""
+    xnh = np.array([[x0, n0, h], [x1, n0, h], [x1, n1, h], [x0, n1, h]], float)
+    uv = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], np.float32)
+    col = np.tile(np.array(rgba, np.uint8), (4, 1))
+    return mmb.Placed(xnh, col, uv, np.array([[0, 1, 2], [0, 2, 3]]), tex, blend, 'm', 0, alpha_test)
+
+
+def solid(rgb, a=255, size=8):
+    img = np.zeros((size, size, 4), np.uint8)
+    img[..., :3] = rgb
+    img[..., 3] = a
+    return img
+
+
+@unittest.skipUnless(HAVE_GL, 'needs moderngl and a headless EGL context')
+class RenderTests(unittest.TestCase):
+    def test_textured_quad_place_and_size(self):
+        rgb, h, tex = texture.render([quad(100, 300, 200, 400, 5.0)], {'t': solid((0, 200, 0))}, FRAME, 512)
+        rows, cols = np.nonzero(~np.isnan(h))
+        self.assertEqual((cols.min(), cols.max()), (100, 199))
+        self.assertEqual((rows.min(), rows.max()), (112, 211))
+        np.testing.assert_allclose(rgb[150, 150], [0, 200, 0], atol=2)  # vertex colour 0x80 x 2 is about 1.0
+        self.assertAlmostEqual(float(h[150, 150]), 5.0, places=4)
+        self.assertTrue(tex[150, 150])
+        self.assertEqual(rgb[10, 10].tolist(), list(texture.BACKGROUND))
+
+    def test_missing_texture_draws_vertex_colour_untextured(self):
+        rgb, h, tex = texture.render([quad(10, 400, 50, 450, 0.0, tex='gone')], {}, FRAME, 512)
+        self.assertFalse(np.isnan(h[80, 30]))
+        self.assertFalse(tex[80, 30])
+
+    def test_higher_surface_wins_and_the_cut_drops_a_roof(self):
+        floor = quad(0, 0, 512, 512, 0.0, tex='f')
+        roof = quad(100, 300, 200, 400, 10.0, tex='r')
+        tx = {'f': solid((0, 0, 200)), 'r': solid((200, 0, 0))}
+        rgb, h, _ = texture.render([roof, floor], tx, FRAME, 512)
+        np.testing.assert_allclose(rgb[150, 150], [200, 0, 0], atol=2)
+        cut = np.full((512, 512), 3.0, np.float32)
+        rgb, h, _ = texture.render([roof, floor], tx, FRAME, 512, cut=cut)
+        np.testing.assert_allclose(rgb[150, 150], [0, 0, 200], atol=2)
+        self.assertAlmostEqual(float(h[150, 150]), 0.0, places=4)
+
+    def test_render_state_from_the_name_not_the_texture(self):
+        faint = {'t': solid((0, 200, 0), a=20)}
+        _, h, _ = texture.render([quad(0, 0, 100, 100, 0.0)], faint, FRAME, 256, view=(0, 412, 100))
+        self.assertTrue(np.isfinite(h).all())                           # opaque: alpha ignored
+        _, h, _ = texture.render([quad(0, 0, 100, 100, 0.0, alpha_test=True)], faint, FRAME, 256, view=(0, 412, 100))
+        self.assertTrue(np.isnan(h).all())                              # alpha-tested foliage: dropped
+
+    def test_blended_surface_tints_colour_only(self):
+        ground = quad(0, 0, 100, 100, 0.0, tex='g')
+        decal = quad(0, 0, 100, 100, 0.5, tex='d', blend=True, rgba=(128, 128, 128, 64))
+        tx = {'g': solid((0, 0, 200)), 'd': solid((200, 0, 0), a=128)}
+        rgb, h, _ = texture.render([decal, ground], tx, FRAME, 64, view=(0, 412, 100))
+        r, g, b = rgb[32, 32].tolist()
+        self.assertGreater(r, 50)
+        self.assertGreater(b, 50)
+        self.assertAlmostEqual(float(h[32, 32]), 0.0, places=4)
+
+    def test_view_window(self):
+        _, h, _ = texture.render([quad(100, 300, 200, 400, 1.0)], {}, FRAME, 100, view=(150, 162, 100))
+        rows, cols = np.nonzero(~np.isnan(h))
+        self.assertEqual((cols.min(), cols.max(), rows.min(), rows.max()), (0, 49, 0, 49))
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+def _have_245():
+    import os
+    from tools.gatherers.dat import DEFAULT_ROOT
+    return (os.path.exists('zones/245/map1/walkable.geojson') and os.path.exists('build/mapgen/245/render/cut_L0.npy')
+            and os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll')))
+
+
+@unittest.skipUnless(HAVE_GL and _have_245(), 'needs a built 245 bundle, the client install and EGL')
+class LowerJeunoProbeTests(unittest.TestCase):
+    def test_probe_gate(self):
+        from tools.gatherers.dat import Client
+        from tools.mapgen.bundle import Bundle
+        r = texture.probe(Bundle('245'), Client())
+        self.assertEqual(r['zone_meshes'], {'direct': 219, 'collision-only': 7})
+        self.assertEqual(r['zone_texture_sections'], {'sections': 98, 'decoded': 98})
+        self.assertGreaterEqual(r['mesh_share_direct_or_alternate'], texture.GATE_MESHES)
+        self.assertGreaterEqual(r['l0_walkable_textured'], texture.GATE_COVER)
+        self.assertEqual(r['verdict'], 'go')

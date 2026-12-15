@@ -1,0 +1,251 @@
+"""The texture map's renderer and its probe (SPEC.md section 7). Our own code; the decoders are in mmb.py.
+
+`render` draws placed meshes straight down with moderngl on a headless EGL context: colour is vertex colour x 2 x
+texture (vertex colour 0x80 is 1.0). Render state follows the client (mmb.alpha_tested): opaque submeshes ignore alpha;
+alpha-tested ones ('_' names, foliage) drop fragments where 4 x vertex alpha x texture alpha is under 0.375, the test of
+GordianXI's terrain shader (both alphas are half-scale as authored); blended ones (flag 0x8000: decals, water) are drawn
+after them over the colour only. The higher surface wins, and a cut raster drops everything above it. Besides the colour it returns the visual mesh's height and a
+`textured` mask (fragments whose texture decoded).
+
+`probe` (build step 2) decodes 245's zone and sub-area DATs, counts the decode paths, renders level 0 at the height grid
+and measures how much of the level-0 walkable area is covered by textured fragments. The gate: at least 95% of meshes
+by the direct or alternate path, and at least 98% of level-0 walkable pixels textured. The renders are Square Enix
+data and stay in build/ (Q1).
+"""
+import collections
+import json
+import time
+
+import numpy as np
+from PIL import Image
+
+from . import mmb
+from .bundle import union
+from .frame import grids
+
+GATE_MESHES, GATE_COVER = 0.95, 0.98
+COLOUR_SCALE = 2.0                       # vertex colour 0x80 is 1.0
+BACKGROUND = (250, 248, 240)
+
+VERT = '''
+#version 330
+uniform vec4 frame;      // s, off_x, off_y, unused
+uniform vec4 view;       // u0, v0, size (map units), unused
+uniform vec2 hrange;
+in vec3 xnh;
+in vec4 colour;
+in vec2 uv;
+out vec4 v_colour;
+out vec2 v_uv;
+out float v_h;
+out vec2 v_map;
+void main() {
+    float u = frame.x * xnh.x - frame.y;
+    float v = -frame.x * xnh.y - frame.z;
+    v_map = vec2(u, v);
+    v_colour = colour;
+    v_uv = uv;
+    v_h = xnh.z;
+    float z = 1.0 - 2.0 * clamp((xnh.z - hrange.x) / (hrange.y - hrange.x), 0.0, 1.0);
+    gl_Position = vec4((u - view.x) / view.z * 2.0 - 1.0, 1.0 - (v - view.y) / view.z * 2.0, z, 1.0);
+}
+'''
+
+FRAG = '''
+#version 330
+#define ALPHA_CUT 0.375
+uniform sampler2D tex;
+uniform sampler2D cut;
+uniform int has_tex;
+uniform int has_cut;
+uniform int mode;        // 0 opaque, 1 alpha-tested, 2 blended
+uniform float scale;
+uniform vec4 view;
+in vec4 v_colour;
+in vec2 v_uv;
+in float v_h;
+in vec2 v_map;
+layout(location = 0) out vec4 out_colour;
+layout(location = 1) out vec4 out_data;
+void main() {
+    if (has_cut == 1) {
+        vec2 c = (v_map - view.xy) / view.z;
+        if (v_h > texture(cut, vec2(c.x, c.y)).r) discard;
+    }
+    vec4 t = has_tex == 1 ? texture(tex, v_uv) : vec4(1.0);
+    // Alpha as GordianXI's terrain shader (after the client): 4 x vertex alpha x texture alpha, both half-scale.
+    float a = clamp(4.0 * v_colour.a * t.a, 0.0, 1.0);
+    if (mode == 1 && a < ALPHA_CUT) discard;
+    if (mode == 2 && a < 0.02) discard;
+    vec3 rgb = clamp(v_colour.rgb * scale * t.rgb, 0.0, 1.0);
+    out_colour = vec4(rgb, mode == 2 ? a : 1.0);
+    // A blended surface tints the colour only: alpha 0 leaves height and mask as the opaque pass wrote them.
+    out_data = vec4(v_h, float(has_tex), 1.0, mode == 2 ? 0.0 : 1.0);
+}
+'''
+
+
+def context():
+    import moderngl
+    try:
+        return moderngl.create_standalone_context(backend='egl')
+    except Exception as e:                                   # noqa: BLE001 - any EGL failure means the same thing
+        raise RuntimeError(f'texture: no headless EGL context ({e}); see SPEC.md Q8') from e
+
+
+def render(placed, textures, frame, size, view=(0.0, 0.0, 512.0), cut=None, ctx=None, scale=COLOUR_SCALE):
+    """(rgb uint8 (size, size, 3), height float32 with NaN, textured bool) of the placed submeshes over the map
+    window view = (u0, v0, side in map units). `cut` is a float32 raster over the same window (any size)."""
+    own = ctx is None
+    ctx = ctx or context()
+    prog = ctx.program(vertex_shader=VERT, fragment_shader=FRAG)
+    s, r = frame['s'], frame['record']
+    prog['frame'].value = (s, r['off_x'], r['off_y'], 0.0)
+    prog['view'].value = (view[0], view[1], view[2], 0.0)
+    hs = np.concatenate([p.xnh[:, 2] for p in placed]) if placed else np.zeros(1)
+    prog['hrange'].value = (float(hs.min()) - 1, float(hs.max()) + 1)
+    prog['scale'].value = scale
+    colour = ctx.texture((size, size), 4)
+    data = ctx.texture((size, size), 4, dtype='f4')
+    depth = ctx.depth_texture((size, size))
+    fbo = ctx.framebuffer([colour, data], depth)
+    fbo.use()
+    fbo.clear(0.0, 0.0, 0.0, 0.0, depth=1.0)       # clears both attachments: the background is painted after
+    ctx.enable(ctx.DEPTH_TEST)
+    ctx.disable(ctx.CULL_FACE)
+    if cut is not None:
+        ct = ctx.texture(cut.shape[::-1], 1, np.ascontiguousarray(cut, np.float32).tobytes(), dtype='f4')
+        ct.filter = (ctx.NEAREST, ctx.NEAREST)
+        ct.use(1)
+        prog['cut'].value = 1
+    prog['has_cut'].value = int(cut is not None)
+    prog['tex'].value = 0
+    groups = collections.defaultdict(list)
+    for p in placed:
+        groups[(2 if p.blend else int(p.alpha_test), p.texture)].append(p)
+    gl_tex = {}
+    for (mode, name), parts in sorted(groups.items()):
+        prog['mode'].value = mode
+        if mode == 2:
+            ctx.enable(ctx.BLEND)
+            ctx.blend_func = ctx.SRC_ALPHA, ctx.ONE_MINUS_SRC_ALPHA
+            ctx.depth_mask = False
+        else:
+            ctx.disable(ctx.BLEND)
+            ctx.depth_mask = True
+        img = mmb.find_texture(textures, name)
+        if img is not None:
+            if id(img) not in gl_tex:
+                t = ctx.texture(img.shape[1::-1], 4, np.ascontiguousarray(img).tobytes())
+                t.build_mipmaps()
+                t.repeat_x = t.repeat_y = True
+                gl_tex[id(img)] = t
+            gl_tex[id(img)].use(0)
+        prog['has_tex'].value = int(img is not None)
+        verts = np.concatenate([np.concatenate([p.xnh[p.tri.ravel()].astype(np.float32),
+                                                p.color[p.tri.ravel()].astype(np.float32) / 255,
+                                                p.uv[p.tri.ravel()].astype(np.float32)], axis=1) for p in parts])
+        vbo = ctx.buffer(verts.tobytes())
+        vao = ctx.vertex_array(prog, [(vbo, '3f 4f 2f', 'xnh', 'colour', 'uv')])
+        vao.render()
+        vao.release()
+        vbo.release()
+    ctx.disable(ctx.BLEND)
+    ctx.depth_mask = True
+    rgb = np.frombuffer(colour.read(), np.uint8).reshape(size, size, 4)[::-1, :, :3].copy()
+    d = np.frombuffer(data.read(), np.float32).reshape(size, size, 4)[::-1]
+    covered = d[..., 2] > 0.5
+    rgb[~covered] = BACKGROUND
+    height = np.where(covered, d[..., 0], np.nan).astype(np.float32)
+    textured = covered & (d[..., 1] > 0.5)
+    for t in gl_tex.values():
+        t.release()
+    fbo.release()
+    if own:
+        ctx.release()
+    return rgb, height, textured
+
+
+def gather(models):
+    """Placed submeshes of every DAT (zone and sub-areas), each with its own templates; plus probe counts."""
+    placed, counts, lookup = [], {}, {}
+    for source, m in models.items():
+        tm = mmb.Templates()
+        for mesh in m.meshes:
+            tm.add(mesh)
+        pl, missing = mmb.place(m, tm, source)
+        placed += pl
+        lookup.update({k: v for k, v in mmb.texture_lookup(m.textures).items() if k not in lookup})
+        counts[source] = {'meshes': dict(collections.Counter(x.path for x in m.meshes)),
+                          'textures': len(m.textures), 'textures_decoded': sum(v is not None for v in m.textures.values()),
+                          'placements': len(m.placements), 'unresolved': dict(collections.Counter(missing))}
+    return placed, lookup, counts
+
+
+def texture_sections(client, zone):
+    """(sections, decoded) of the zone DAT's 0x20 textures, names repeated or not."""
+    from tools.gatherers.dat import zone_model_file
+    from .collision import sections
+    with open(client.path(zone_model_file(zone)), 'rb') as fh:
+        dat = fh.read()
+    imgs = [mmb.decode_texture(dat[o:o + s])[1] for t, _, o, s in sections(dat) if t == mmb.SECTION_TEXTURE]
+    return len(imgs), sum(i is not None for i in imgs)
+
+
+def probe(bundle, client):
+    from .check import fill_mask
+    t0 = time.time()
+    frame = bundle.frame()
+    subs = [int(k) for k in frame['client'].get('sub_area_dats', {})]
+    models = mmb.load_zone(client, frame['zone'], subs)
+    placed, lookup, counts = gather(models)
+    g = grids(frame['s'])['height']
+    cut = np.load(bundle.path('render', 'cut_L0.npy'))
+    t1 = time.time()
+    rgb, height, textured = render(placed, lookup, frame, g, cut=cut)
+    rgb_full, _, _ = render(placed, lookup, frame, g)
+    t_render = time.time() - t1
+    walk = union([f for f in bundle.read_features('geometry', 'walkable.geojson') if f['properties']['level'] == 0],
+                 {'walkable'})
+    floor = fill_mask(walk, g)
+    covered = ~np.isnan(height)
+    tot = {'meshes': collections.Counter(), 'unresolved': 0, 'placements': 0}
+    for c in counts.values():
+        tot['meshes'].update(c['meshes'])
+        tot['unresolved'] += sum(c['unresolved'].values())
+        tot['placements'] += c['placements']
+    drawable = sum(v for k, v in tot['meshes'].items() if k != 'collision-only')
+    good = tot['meshes'].get('direct', 0) + tot['meshes'].get('alternate', 0)
+    zone_tex = texture_sections(client, frame['zone'])
+    result = {
+        'meshes': dict(tot['meshes']), 'mesh_share_direct_or_alternate': round(good / max(drawable, 1), 4),
+        'zone_meshes': counts[0]['meshes'],
+        'zone_texture_sections': {'sections': zone_tex[0], 'decoded': zone_tex[1]},
+        'sub_area_textures': {'unique_names': sum(c['textures'] for k, c in counts.items() if k),
+                              'decoded': sum(c['textures_decoded'] for k, c in counts.items() if k)},
+        'placements': tot['placements'], 'placements_unresolved': tot['unresolved'],
+        'unresolved_names': {str(k): c['unresolved'] for k, c in counts.items() if c['unresolved']},
+        'submesh_instances': len(placed),
+        'untextured_instances': sum(mmb.find_texture(lookup, p.texture) is None for p in placed),
+        'grid': g, 'render_s': round(t_render, 1),
+        'l0_walkable_px': int(floor.sum()),
+        'l0_walkable_covered': round(float((covered & floor).sum() / max(floor.sum(), 1)), 4),
+        'l0_walkable_textured': round(float((textured & floor).sum() / max(floor.sum(), 1)), 4),
+        'vertex_colour_rgb_median': float(np.median(np.concatenate([p.color[:, :3] for p in placed]))),
+    }
+    ok_m = result['mesh_share_direct_or_alternate'] >= GATE_MESHES
+    ok_c = result['l0_walkable_textured'] >= GATE_COVER
+    result['verdict'] = 'go' if ok_m and ok_c else ('partial' if ok_m or ok_c else 'fallback')
+    Image.fromarray(rgb).save(bundle.path('texture', 'probe_L0.png'))
+    Image.fromarray(rgb_full).save(bundle.path('texture', 'probe_full.png'))
+    gaps = np.zeros(rgb.shape[:2] + (4,), np.uint8)
+    gaps[floor & ~textured] = (220, 30, 30, 255)
+    gaps[floor & textured] = (40, 160, 60, 90)
+    over = Image.fromarray(rgb).convert('RGBA')
+    over.alpha_composite(Image.fromarray(gaps))
+    over.save(bundle.path('texture', 'probe_coverage.png'))
+    with open(bundle.path('texture', 'probe.json'), 'w') as fh:
+        json.dump(result, fh, indent=2, sort_keys=True)
+    bundle.log('texprobe', t0, verdict=result['verdict'], meshes=result['mesh_share_direct_or_alternate'],
+               textured=result['l0_walkable_textured'])
+    return result
