@@ -21,11 +21,16 @@ highest target floor per pixel, filled from the nearest floor and smoothed over 
   everywhere). Several cuts take the lowest.
 - `drop` removes triangles of the meshes `ids` (or of every mesh), limited to those whose centroid is in `box` and `h`.
 - `keep` spares triangles (same keys) from every drop and cut.
+- `scenery` marks meshes (`ids`) as scenery: context that renders but is not part of the place, such as the Upper
+  Jeuno rampart band at +122. It changes no pixel. The height range below never comes from geometry, so scenery cannot
+  stretch it; the tag is recorded for the later steps and in the height map's sidecar.
 A mesh id is "<source>:<placement>": source 0 is the zone DAT, otherwise the sub-area; the placement indexes the DAT's
 object list. Box is (u0, v0, u1, v1) in map units, h in yalm, up positive.
 
 Outputs (build): zones/<zone>/map<N>/extract/texturemap.<layer>.webp (texture grid, not in git) and
 heightmap.<layer>.webp (height grid, the trimmed visual mesh's height) with sidecars holding the layer's coverage.
+A height map's range is its layer's walkable floor range (the target spans) widened by PAD_BELOW and PAD_ABOVE, the
+same for every zone; heights outside it are clamped to its ends, and the sidecar records the range and what was clamped.
 Caches, views and overlays go to build/mapgen/<map>/extract/.
 """
 import argparse
@@ -52,6 +57,11 @@ TOL = 1.5                 # yalm a surface may stand over a floor span and still
 COVER_GRID = 4096         # coverage render: 0.16 yalm a pixel on 245, finer than a 0.25-yalm span
 GOAL = 0.98               # share of each layer's target floor that must be visible
 NO_CUT = 1e6
+# Height map range around a layer's walkable floor. Below: 8 yalm reaches a pit or channel bed a storey (about 6 yalm,
+# 245's street to sunken middle) under the lowest floor. Above: 16 yalm holds a two-storey building with its roof
+# (245's shops reach +11 to +14 over a +6 floor) at the map's normal zoom; anything higher (ramparts, towers) is
+# clamped to the top colour.
+PAD_BELOW, PAD_ABOVE = 8.0, 16.0
 SMOOTH_YALM = 2.0
 VIEW_PX = 1200
 TRIM = 'trim.json'
@@ -263,6 +273,17 @@ def render_layer(sc, layer, sp, frame, size, view=(0.0, 0.0, 512.0), ctx=None, c
         cut = cut_raster(layer, sp, frame)
     rgb, h, _, top = render(placed, sc.lookup, frame, size, view, window_cut(cut, view), ctx, meta=meta)
     return rgb, h, top
+
+
+def height_range(layer, sp):
+    """(floor (lo, hi), stored (lo, hi)) of a layer's height map: its target floor's range, padded."""
+    h = sp['h'][targets(layer, sp)]
+    lo, hi = (float(h.min()), float(h.max())) if len(h) else (0.0, 0.0)
+    return (round(lo, 2), round(hi, 2)), (round(lo - PAD_BELOW, 2), round(hi + PAD_ABOVE, 2))
+
+
+def scenery(layer):
+    return sorted({i for op in layer.get('ops', []) if op['op'] == 'scenery' for i in op['ids']})
 
 
 # ---- coverage ------------------------------------------------------------------------------------------------------
@@ -586,13 +607,20 @@ def build(bundle, client=None):
                 'layer': name, 'coverage': cov, 'source': src})
             gd = gr['height']
             _, h, _ = render_layer(sc, lay, sp, frame, gd, ctx=ctx, cut=cut)
+            floor, rng = height_range(lay, sp)
+            ok = np.isfinite(h)
+            n = max(int(ok.sum()), 1)
             imgio.write_height(folder, f'heightmap.{name}', h, {
                 'frame': '../frame.json', 'grid': gd, 'px_per_yalm': round(frame['s'] * gd / 512, 4), 'level': None,
-                'layer': name, 'coverage': cov, 'source': src})
+                'layer': name, 'coverage': cov, 'source': src, 'scenery': scenery(lay),
+                'range': {'floor': list(floor), 'pad_below': PAD_BELOW, 'pad_above': PAD_ABOVE,
+                          'yalm_per_step': round((rng[1] - rng[0]) / 255, 4),
+                          'clamped_below_share': round(float((h[ok] < rng[0]).sum() / n), 4),
+                          'clamped_above_share': round(float((h[ok] > rng[1]).sum() / n), 4)}}, rng)
             st, hd, vis, (rgb, _, _) = per[name]
             img = cover_picture(rgb, (0.0, 0.0, 512.0), sp, st, hd, sc, vis)
             img.resize((2048, 2048), Image.LANCZOS).save(bundle.path(OUT_DIR, f'{name}.cover.png'))
-            Image.fromarray(depth_picture(h)[0]).save(bundle.path(OUT_DIR, f'{name}.height.png'))
+            Image.fromarray(depth_picture(h, *rng)[0]).save(bundle.path(OUT_DIR, f'{name}.height.png'))
     finally:
         ctx.release()
     keep = {f'{kind}.{lay["name"]}' for lay in trim['layers'] for kind in ('texturemap', 'heightmap')}
@@ -665,7 +693,7 @@ def sheet(bundle, client=None, px=560):
             tex = Image.open(os.path.join(folder, f'texturemap.{name}.webp')).convert('RGB').resize((1400, 1400),
                                                                                                   Image.LANCZOS)
             h, side = imgio.read_height(folder, f'heightmap.{name}')
-            dp, lo, hi = depth_picture(h)
+            dp, lo, hi = depth_picture(h, side['height']['min'], side['height']['max'])
             hm = Image.fromarray(dp).resize((1400, 1400), Image.LANCZOS)
             cv = Image.open(bundle.path(OUT_DIR, f'{name}.cover.png')).convert('RGB').resize((1400, 1400), Image.LANCZOS)
             img = row([captioned(tex, f'{name}: texture map'),
@@ -689,7 +717,9 @@ def sheet(bundle, client=None, px=560):
                     rgb, h, _ = render_layer(sc, lay, sp, frame, px, v, ctx)
                     share = f', {(st[m] == "visible").mean():.0%} of its floor here visible'
                     tiles.append(captioned(ruled(Image.fromarray(rgb), v), f'{tag} {name}: texture'))
-                    tiles.append(captioned(ruled(Image.fromarray(depth_picture(h)[0]), v), f'{tag} {name}: height'))
+                    lo, hi = height_range(lay, sp)[1]
+                    tiles.append(captioned(ruled(Image.fromarray(depth_picture(h, lo, hi)[0]), v),
+                                           f'{tag} {name}: height {lo:g} to {hi:g}'))
                     tiles.append(captioned(ruled(cover_picture(rgb, v, sp, st, hd, sc, vis), v),
                                            f'{tag} {name}: cover{share}'))
                 rows.append(row(tiles))

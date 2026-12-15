@@ -751,10 +751,13 @@ Added 2026-12-15 after the owner's review of attempt 4. Missing shops, the broke
 - `cut`: drop what is above the layer's floor surface + `above` yalm (the section 7 cut), or above a fixed height `h`, everywhere or in a box;
 - `drop`: remove meshes by id, or triangles by box and height;
 - `keep`: spare meshes or triangles from every drop and cut, for context the game map shows (the fountain, the tower's arcs, the full stairways).
+- `scenery`: tag meshes as scenery, context that is not part of the place (245's Upper Jeuno rampart band at +122). Scenery renders like anything else, and the tag is kept for the drawing and ornament steps.
 
 Stacked spaces (a shop under a shop, a secret room under a back room) get their own layer, or a box cut, as the agent judges. The format is in `tools/mapgen/extract.py`.
 
 **Replay.** `extract build <map>` replays `trim.json` without the agent. It writes, per layer, `texturemap.<layer>.webp` (texture grid, not committed) and `heightmap.<layer>.webp` (height grid, the trimmed visual mesh's height; committed) in `zones/<zone>/map<N>/extract/`, with the layer's coverage in each sidecar. The `extract/` folder keeps them apart from the level maps the drawing step still reads. Coverage overlays and `cover.json` go to `build/mapgen/<map>/extract/`. `extract sheet <map>` writes the review sheet: per layer the texture map, height map and coverage, and before (the section 7 cut) and after crops of the review spots listed in `metadata/mapgen/<map>.json`.
+
+**Height range (amended 2026-12-15, owner).** A layer's height map spans its walkable floor (the target spans), from 8 yalm below its lowest floor to 16 yalm above its highest, for every zone. 8 yalm below reaches a pit or channel bed a storey under the floor; 16 yalm above holds a two-storey building with its roof at the map's normal zoom. Heights outside the range take its end values. The sidecar's `range` records the floor range, the two paddings, yalm per step and the share of pixels clamped at each end. The range comes from floor, never from geometry, so scenery cannot stretch it. On 245 this goes from 0.67 to 0.14 yalm per step in `ground`.
 
 **Done** when every layer shows at least 98% of its target floor visible, at least 98% of all reached floor is visible in some layer, and the owner's five problems are fixed or explained. Then the owner reviews (step 2).
 

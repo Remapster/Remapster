@@ -43,8 +43,21 @@ What stays hidden: 28 m.u.² of -6 passage under the stair landings at -2 in the
 ## Open questions for the owner
 
 1. **How much of the arc band to keep.** In `ground` the band is a wide paved road at up to +122 yalm, not two lines. It covers the south half of the bridge to the Residential Area (300..322, 130..165). `upper` shows that bridge whole. The other choice is to keep only the band's edge walls.
-2. **The height maps' range.** Each height map spans its own lowest to highest surface. In `ground` that is -48 (the Rolanberry field in the south-west corner) to +122 (the band): 0.67 yalm per 8-bit step, too coarse for 0.25-yalm treads. `upper` spans -48 to +12.8, 0.24 per step. Two fixes would work: clamp the stored range to the layer's floor ± a margin, or trim the field corner and the band in the height map only. I have not changed it, since it is a format decision.
+2. **The height maps' range.** Each height map spanned its own lowest to highest surface. In `ground` that was -48 (the Rolanberry field in the south-west corner) to +122 (the band): 0.67 yalm per 8-bit step, too coarse for 0.25-yalm treads. Settled by the amendment below.
 3. **Shop names.** The agent named the lower shops from their mesh names. Which one is Waag-Deeg's and which is Gems by Kshama is a guess. This matters for labels later, not for the maps.
+
+## Amendment: fixed height range and scenery (owner, 2026-12-15)
+
+The owner accepted the extraction and settled open questions 1 and 2:
+- **Height range.** A layer's height map now spans its walkable floor range, padded 8 yalm below and 16 yalm above, the same for every zone. 8 yalm below catches a pit or channel bed a storey (about 6 yalm) under the lowest floor. 16 yalm above holds a two-storey building with its roof; 245's shops reach +11 to +14 over a +6 floor. Heights outside the range are clamped to its end colours, and the sidecar's `range` records what was clamped.
+- **Scenery.** `trim.json` can now tag meshes as `scenery`. They still render, and they can never set the height range, because the range comes from walkable floor only. On 245 the `ground` layer tags the Upper Jeuno and Residential Area band and rampart (0:21 to 0:24, 0:225, 0:226), the tower ring (0:14, 0:15, 0:306) and the two stairways past the zone lines (0:19, 0:20). The agent was not rerun: the trim is unchanged apart from these tags.
+
+| layer | walkable floor | stored range | yalm per step | clamped below / above (share of drawn pixels) |
+|---|---|---|---|---|
+| ground | -6.0 to 6.05 | -14.0 to 22.05 | 0.141 (was 0.667) | 3.8% / 35.5% (above: the band; below: the field corner) |
+| upper | 3.0 to 12.85 | -5.0 to 28.85 | 0.133 (was 0.239) | 13.4% / 0% (the sunken middle and the field, shown as context) |
+
+Coverage is unchanged: 98.87% and 98.86%.
 
 ## Review sheet
 

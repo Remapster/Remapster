@@ -150,10 +150,14 @@ def read_image(folder, name, window=None):
     return out, side
 
 
-def quantise(h):
-    """Float heights (NaN = nodata) -> (RGBA uint8 with R = G = B, min, max). One level's own min and max."""
+def quantise(h, rng=None):
+    """Float heights (NaN = nodata) -> (RGBA uint8 with R = G = B, min, max). One level's own min and max, or the
+    fixed range `rng` (lo, hi), outside which heights take the end values."""
     ok = np.isfinite(h)
-    lo, hi = (float(h[ok].min()), float(h[ok].max())) if ok.any() else (0.0, 0.0)
+    if rng is not None:
+        lo, hi = rng
+    else:
+        lo, hi = (float(h[ok].min()), float(h[ok].max())) if ok.any() else (0.0, 0.0)
     lo, hi = round(lo, 3), round(hi, 3)
     t = np.where(ok, (np.nan_to_num(h) - lo) / (hi - lo), 0.0) if hi > lo else np.zeros(h.shape)
     v = np.clip(np.rint(t * 255), 0, 255).astype(np.uint8)
@@ -162,8 +166,8 @@ def quantise(h):
     return rgba, lo, hi
 
 
-def write_height(folder, name, h, meta):
-    rgba, lo, hi = quantise(h)
+def write_height(folder, name, h, meta, rng=None):
+    rgba, lo, hi = quantise(h, rng)
     return write_image(folder, name, rgba, {**meta, 'height': {'min': lo, 'max': hi, 'units': 'yalm'}})
 
 

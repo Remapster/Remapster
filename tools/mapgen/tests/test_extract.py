@@ -41,6 +41,23 @@ class SelectTests(unittest.TestCase):
         self.assertEqual(X.targets(lay, sp).tolist(), [True, False, True, False])
 
 
+class RangeTests(unittest.TestCase):
+    def test_range_is_target_floor_padded_and_scenery_does_not_move_it(self):
+        sp = join(spans([[10, 10, -6], [20, 20, 6]]), spans([[30, 30, 120]], reached=False))
+        lay = {'target': [{}], 'ops': [{'op': 'scenery', 'ids': ['0:1']}]}
+        floor, rng = X.height_range(lay, sp)
+        self.assertEqual(floor, (-6.0, 6.0))
+        self.assertEqual(rng, (-6.0 - X.PAD_BELOW, 6.0 + X.PAD_ABOVE))
+        self.assertEqual(X.scenery(lay), ['0:1'])
+
+    def test_quantise_clamps_to_a_fixed_range(self):
+        from tools.mapgen import imgio
+        rgba, lo, hi = imgio.quantise(np.array([[-50.0, 0.0, 122.0, np.nan]], np.float32), (-10.0, 10.0))
+        self.assertEqual((lo, hi), (-10.0, 10.0))
+        self.assertEqual(rgba[0, :, 0].tolist()[:3], [0, 128, 255])
+        self.assertEqual(rgba[0, 3, 3], 0)
+
+
 class TrimTests(unittest.TestCase):
     def test_drop_by_id_box_and_keep_wins(self):
         sc = scene(quad(0, 0, 100, 100, 0.0), quad(0, 0, 100, 100, 10.0))
