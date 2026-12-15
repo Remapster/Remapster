@@ -250,7 +250,7 @@ This replaces the POC flood fill, which is where Lower Jeuno failed: it kept som
 **`tools/mapgen/recast/bake.cpp`** (about 150 lines):
 
 - **In**: a binary file from Python: header (magic `RMTS`, version, counts, bounds, parameters), `float32` vertices (x, h, n, so +y is up as Recast expects), `int32` triangle indices, `uint8` area ids.
-- **Out**: a binary file of compact spans. For each span: cell i, cell j, floor height `y`, headroom `h`, area id, and the indices of its 4 neighbours (−1 for none).
+- **Out**: a binary file of compact spans. For each span: cell i, cell j, floor height `y`, headroom `h`, area id, and the indices of its 4 neighbours (−1 for none). Compaction drops non-walkable spans, so the file also holds the **obstacle spans**: for each cell, the area-0 spans of the `rcHeightfield` taken before compaction, as (cell i, cell j, bottom, top), clipped to those whose bottom lies below the highest walkable floor in the cell plus agent height plus 1 yalm. 6.4 reads wall heights from them.
 - **Build**: `python3 -m tools.mapgen build-recast` fetches a pinned Recast release into `build/third_party/recastnavigation/` and compiles with g++. No cmake. Nothing from Recast is committed.
 
 **Bakes.** One bake for the main area and one per sub-area:
@@ -318,7 +318,7 @@ This replaces the POC flood fill, which is where Lower Jeuno failed: it kept som
      - the outer outline of every piece;
      - **inner edges**, two kinds of cell border at a reached span:
        - the neighbouring column holds a reached span that is *not* linked to it and whose floor differs by more than `climb` (the wall between the east walkway and the street, and around the sunken middle);
-       - the neighbouring column holds wall geometry (area 0) that rises more than `climb` above the reached span, whatever lies beyond. This catches fences, railings and façade walls between two floors at the same height, which the closing step and the one-cell growth would otherwise bridge in the fill. Both floors keep their own fill; the wall cell is subtracted from the fill.
+       - **a wall between floors**: the neighbouring column holds an obstacle span (6.3 output) whose top rises more than `climb` above the reached span's floor, **and** within 2 cells beyond the wall column there is a reached span whose floor lies within `climb` of this span's floor. This catches fences, railings and façade walls between two floors at the same height, which the closing step and the one-cell growth would otherwise bridge in the fill. Only these wall cells are subtracted from the fill, and both floors keep their own fill. A wall with no reached floor close beyond it is not an inner edge: it stays the piece's outer outline, taken from the triangle union with its closing step as before, so outer walls keep their POC shape.
 
        The borders are chained from the span grid into lines, then `linemerge` and `simplify(SIMPLIFY_PX)`, so their accuracy is one cell (0.8 px at scale 4).
      - **Coinciding lines**: along an inner edge, piece outlines are dropped. Wherever an outline segment runs within one cell plus `CLOSE_PX` of an inner edge, the inner edge is drawn and that stretch of outline is removed. The ends of inner edges snap to the remaining outline within one cell, so lines meet without gaps or overshoots.
@@ -327,7 +327,7 @@ This replaces the POC flood fill, which is where Lower Jeuno failed: it kept som
   6. Doors and zone lines cut edges: a segment that crosses a `_` box becomes `door`, and one that crosses a `z` box becomes `exit` (drawn open, with a passage stub).
 - **Feature kinds** in `walkable.geojson`: `walkable` (with `level`, `piece`, height range), `interior` (with `sub_area`), `water`, `hidden_edge`, `unreached` (with height range, area).
 - **Tuning**: `CLOSE_PX` and `SIMPLIFY_PX` stay in map units as in the POC for attempt 1 (Q9).
-- **Tests**: two floors 6 yalm apart with no 2D overlap give an inner edge between them; two separate pieces side by side give exactly one line between them; a 0.3-yalm fence 1.5 yalm tall between two floors at the same height gives one line and two fills; the same with a stair between them gives an inner edge along the wall and none across the stair; a walkway overhanging a street by 1 yalm gives no sliver piece; water 2 yalm below a street is left out, water at street level is kept. 151_1 with `reach: off` reproduces the POC polygon (area within 0.1%, Hausdorff under 0.2 units). A 245 smoke test: pieces per level and 13 interiors.
+- **Tests**: two floors 6 yalm apart with no 2D overlap give an inner edge between them; the same with a stair between them gives an inner edge along the wall and none across the stair; two separate pieces side by side give exactly one line between them; a 0.3-yalm fence 1.5 yalm tall between two floors at the same height gives one line and two fills; a corridor bounded by walls on both sides keeps its outer outline from the union and gets no inner edges; a walkway overhanging a street by 1 yalm gives no sliver piece; water 2 yalm below a street is left out, water at street level is kept. 151_1 with `reach: off` reproduces the POC polygon (area within 0.1%, Hausdorff under 0.2 units). A 245 smoke test: pieces per level and 13 interiors.
 
 ### 6.5 `heights` and hillshade
 
@@ -650,3 +650,7 @@ Round 2. Every finding was applied as suggested:
 - **M1.** The `m`-box rule is gone. The footprint-within-`climb` rule is the only rule, it applies to floor only, and walls are always kept. The door-front test on 245 and the shell-and-street synthetic test are added.
 - **Minors 1-8.** `heights` and `refs` move earlier in the build order. Coinciding lines keep the inner edge and drop the outline, with snapping. Inner edges take the lower floor's view, and town lines are all `wall_built` except water. Borders facing a wall higher than `climb` count as inner edges, with a fence test. G7 counts only crossings. The client-map gate waits on a measurement in step 1. `wade` is on in fields, and West Ronfaure joins the regression set. Level regions are defined over spans.
 - **Q12.** The style sheet change is flagged to Spalose in build step 4.
+
+Round 3. Applied as suggested:
+
+- **M1.** The wall-facing inner edge now needs reached floor within `climb` on the far side of the wall, within 2 cells. Only those wall cells leave the fill. Outer walls stay on the triangle union, so the 151_1 promise holds. `bake.cpp` now also writes the obstacle spans from before compaction. The corridor test is added. The test list in 6.4 is also reordered so that "the same with a stair" follows the case it refers to again; round 2's insertion had separated them.
