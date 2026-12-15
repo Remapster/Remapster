@@ -2,15 +2,18 @@
 
 Writes build/mapgen/<map>/<name>/: `full.png` and `street.png` set the composed map (zones/.../map.png) beside each
 `--against` image (earlier attempts' map.png), Spalose's art and the game map; `spot-<spot>.png` does the same at
-full resolution for each review spot (the `review` notes, SPEC 18), with the extracted texture map of each layer as
-the first tiles. The art is shifted by check's measured art offset (criteria L1) and the game map by its measured
+full resolution for each review spot (the `review` notes, SPEC 18), with the extracted texture map and height map
+(grey, lighter is higher, stretched to the spot's own range) of each layer as the first tiles. The art is shifted by check's measured art offset (criteria L1) and the game map by its measured
 shift, so all panels show the same place. These images hold Square Enix-derived renders and Spalose's art: they stay
 in build/ and are never committed.
 """
 import json
 import os
 
+import numpy as np
 from PIL import Image
+
+from . import imgio
 
 from .extract import captioned, row, stack
 from .notes import review_spots
@@ -28,6 +31,18 @@ def panel(img, box, width, caption, dx=0.0, dy=0.0):
     c = shifted_crop(img, box, dx, dy).convert('RGB')
     h = int(round(width * c.height / c.width))
     return captioned(c.resize((width, h), Image.LANCZOS), caption)
+
+
+def height_panel(h, box, width, caption):
+    """A height map crop as grey, lighter is higher, stretched to the crop's 2nd to 98th percentile; no height white."""
+    k = h.shape[0] / 512.0
+    c = h[int(box[1] * k):int(box[3] * k), int(box[0] * k):int(box[2] * k)]
+    ok = np.isfinite(c)
+    lo, hi = (np.percentile(c[ok], 2), np.percentile(c[ok], 98)) if ok.any() else (0.0, 1.0)
+    g = np.where(ok, 40 + 200 * np.clip((np.nan_to_num(c) - lo) / max(hi - lo, 1e-3), 0, 1), 255).astype(np.uint8)
+    img = Image.fromarray(g).convert('RGB')
+    img = img.resize((width, int(round(width * img.height / img.width))), Image.LANCZOS)
+    return captioned(img, f'{caption} ({lo:.1f} to {hi:.1f} yalm)')
 
 
 def build(bundle, name, against=(), repo='.'):
@@ -56,10 +71,12 @@ def build(bundle, name, against=(), repo='.'):
     layers = sorted(n[len('texturemap.'):-len('.webp')] for n in os.listdir(ex)
                     if n.startswith('texturemap.') and n.endswith('.webp')) if os.path.isdir(ex) else []
     tex = {lay: Image.open(os.path.join(ex, f'texturemap.{lay}.webp')) for lay in layers}
+    hts = {lay: imgio.read_height(ex, f'heightmap.{lay}')[0] for lay in layers}
     for spot in review_spots(bundle):
         box = spot['box']
         width = 520
         tiles = [panel(im, box, width, f'texture map, {lay}') for lay, im in tex.items()]
+        tiles += [height_panel(h, box, width, f'height map, {lay}') for lay, h in hts.items()]
         tiles += [panel(im, box, width, cap, dx, dy) for im, cap, dx, dy in sources]
         rows = [row(tiles[i:i + 3]) for i in range(0, len(tiles), 3)]
         img = captioned(stack(rows), f'{spot["name"]}: {spot["why"]}; box {box} map units', h=34)
