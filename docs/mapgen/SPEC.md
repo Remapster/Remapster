@@ -216,7 +216,7 @@ Rendering is accepted when at least 95% of meshes decode by the direct or altern
 **Fallback.** When the gate is missed:
 - `texture` renders what decodes and writes the footprints of failed meshes to the brief.
 - `agent-in` gets R0 (`build/`, as WebP) as the picture where the texture map has holes.
-- `steps.py` stays the stair source (section 8).
+- `steps.py` stays the stair source (section 8). The `stairs` stage then writes `stairs.geojson` from the `steps` flights: the flight's polygon, `treads` = its count, `up`, and `signal: "collision"`. So the brief, `drawcheck` and `compose` read the same file either way.
 - The probe's numbers go to the owner with the fallback in place, so work does not stop.
 
 **Tests.**
@@ -275,16 +275,16 @@ Risers are vertical, so they are invisible from straight above. Many treads shar
 
 ### 9.1 Inputs
 
-The agent works in a sandbox folder, `build/mapgen/<map>/agent-in/`. The `agent-in` stage fills it with exactly these files, so what the agent can see is defined by the folder, not by trust. Large files are hardlinked, not copied: there are up to about 400 MB of texture maps per map. Symlinks are not used, since they would point outside the sandbox.
+The agent works in a sandbox folder, `build/mapgen/<map>/agent-in/`. The `agent-in` stage fills it with exactly these files, so what the agent can see is defined by the folder, not by trust. Large files are hardlinked, not copied: there are up to about 400 MB of texture maps per map. Symlinks are not used, since they would point outside the sandbox. Every file `agent-in` places is made read-only, so a scratch script cannot change an original in `zones/` through a hardlink. Only `out/`, `scratch/`, `views/` and `preview/` are writable.
 
 | file | why |
 |---|---|
 | `PROMPT.md` (from `tools/mapgen/agent/`) | the contract below, the same for every map |
 | `view.py` (from `tools/mapgen/agent/`) | the viewer: crops of the texture map, game map and height map (9.3) |
-| `frame.json`, `brief.md` | the map, its levels and height ranges, doors, exits, stair regions with scores, warnings |
+| `frame.json`, `brief.md` | the map, its levels and height ranges, doors, exits, stair regions with scores, warnings, and the game map's measured shift against the game transform (for 245 about (1, 16) px at 2048) |
 | `texturemap.*`, `gamemap.webp` | what the place looks like, and the game's own map (which also names places and shops) |
 | `heightmap.*`, `walkable.geojson`, `edges.geojson`, `features.geojson`, `stairs.geojson` | the measured data to draw from |
-| `style/` (copy of `docs/style/style-sheet.md`, `tokens.json`, `tokens.css`, `assets/stencils/`) | the drawing vocabulary |
+| `style/` (copies of `docs/style/style-sheet.md`, `docs/style/tokens.json` and `docs/style/tokens.css`, and of `assets/stencils/` from the repository root) | the drawing vocabulary |
 | `exits.json` | the generated exit and passage-stub ornaments only, taken from `metadata/ornaments/<map>.json`, plus `docs/ornaments/format.md` |
 | `drawing.svg`, `labels.json` | its previous work, if any |
 
@@ -294,7 +294,9 @@ The agent works in a sandbox folder, `build/mapgen/<map>/agent-in/`. The `agent-
   - The attempt-1 agent placed its 10 `mapgen.agent` labels in `metadata/ornaments/245.json` by looking at the art, so build step 1 removes them. Git history keeps them.
 - `brief.md` is written from the data stages only. It never includes the findings in `metadata/mapgen/<map>.json`, the Lower Jeuno facts of this spec or v1, or anything from attempt 1's report.
 - `drawcheck` output never mentions the art.
-- `agent-in/MANIFEST.txt` lists every file with its hash. Criterion L11 checks it, and also greps every text file in `agent-in` for `mapgen.agent`, `img/maps`, `art.png`, `Spalose` and the word "art" (whole word, any case).
+- `agent-in/MANIFEST.txt` lists every file with its hash. Criterion L11 checks two things:
+  - **Copied documents** (`PROMPT.md`, `view.py`, `style/`, `format.md`) are pinned by their git blob hash, and must match the committed versions. These sanctioned inputs talk about the art by design, so they are not grepped, but nothing map-specific can slip into them.
+  - **Files generated for the map** (`brief.md`, `exits.json`, `frame.json`, the geojsons, the sidecars, and `drawcheck.*` when present) are grepped for `mapgen.agent`, `img/maps`, `art.png`, `Spalose` and the word "art" (whole word, any case). Any hit fails.
 
 **Helper scripts.** The agent may write and run its own throwaway scripts inside `agent-in/scratch/`, for example to simplify a polygon from `walkable.geojson` with shapely. It writes nothing anywhere else except its outputs in `agent-in/out/`.
 
@@ -352,7 +354,7 @@ The agent writes `drawing.svg` and `labels.json` into `agent-in/out/`. `agent-ou
 - invent stencils;
 - draw shading, the grid or labels into the SVG (`compose` does those);
 - draw a floor where the data has none, except as `context`;
-- draw treads where neither the texture map nor `stairs.geojson` shows stairs;
+- draw treads outside a stair region without a `<desc>` note saying what in the texture map shows them;
 - write a label whose name it cannot point to in `agent-in`;
 - write anything other than its outputs and its scratch files.
 
@@ -363,6 +365,7 @@ The agent writes `drawing.svg` and `labels.json` into `agent-in/out/`. `agent-ou
 - `python agent-in/view.py <source> <u0> <v0> <size> [--level k] [--over walkable,drawing]` writes a crop of at most 1024 px to `agent-in/views/`.
   - `<source>` is `texture`, `gamemap`, `height` or `preview`.
   - The crop has map-unit ticks on its border, and can overlay the walkable outline and the agent's current drawing.
+  - For `gamemap`, `--shifted` applies the measured shift from the brief, so the game map lines up with the data. Walls and label anchors are taken from the shifted view, never from the raw one.
 - PROMPT.md asks for a pass over the map in tiles of 64 map units, then closer views where needed.
 
 **`drawcheck`.** `python -m tools.mapgen drawcheck <map>` checks `agent-in/out/drawing.svg` and `labels.json` against the data. It writes `agent-in/drawcheck.json` and a short `drawcheck.md`, with a viewer crop for every error location.
@@ -393,7 +396,7 @@ Two shapes are derived from the walkable area, so a simplified drawing passes an
 | doors | every door box lies within 1 yalm of a `door` stencil or a wall gap | any fails |
 | markers | hand-placed home points, waypoints and survival guides inside drawn floor (0.5 yalm slack) | any fails |
 | levels | level-0 walls under a drawn upper floor are in `walls-hidden`, not `walls` | any over 2 yalm long |
-| stairs | drawn treads lie inside a stair region (1 yalm slack), with direction within 15° | any fails |
+| stairs | drawn treads inside a stair region (1 yalm slack) have their direction within 15°; treads outside every region | error for a wrong direction; a warning for treads outside a region, which need a `<desc>` note and go on the reviewer's list for L8 |
 | tread count | drawn treads per region against `min(treads, length across the treads / 2 map units)`; regions left undrawn without a `<desc>` note | warning when off by more than 25%, or undrawn |
 | over-detail | wall vertices per 100 yalm of wall, and the share of wall segments shorter than 1 yalm | warning over 40 per 100 yalm, or over 10% |
 | labels | no label box crosses a `walls` line (v1's rule) | any fails |
@@ -418,7 +421,12 @@ It stops after 3 rounds or when a round changes nothing.
 
 Each floor is tinted from dark to light as height rises, over the map's walkable height range: the 5th to 95th percentile, all levels together.
 
-- **Towns and dungeons.** The drawn floor is split into regions by the agent's walls. Each region gets one flat tone, from its median height, quantised to 5 bands. The tone edges are then the agent's ruled walls, not the raw collision. A region whose height spread covers more than one band (a long ramp, a sloping square) uses isobands inside it.
+- **Towns and dungeons.** Tone regions are built from the drawn floor, so levels joined by stairs do not merge into one region:
+  1. Close gaps narrower than 2 yalm between the agent's walls.
+  2. Subtract the walls, buffered by 0.25 yalm, and the stair polygons.
+  3. The connected parts that are left are the regions.
+
+  Each region gets one flat tone, from its median height, quantised to 5 bands. The tone edges are then the agent's ruled walls, not the raw collision. Each stair polygon gets a linear tone ramp along `up`, between the tones of the regions on either side. A region whose height spread still covers more than one band (a long ramp, a sloping square) uses isobands inside it.
 - **Fields.** Isobands with 12 bands, simplified to 0.5 yalm, read as a smooth gradient.
 - **Colours.**
   - `shading.height.high` is about white, so under multiply the highest floor is left untinted.
@@ -450,6 +458,7 @@ This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno p
 ### Tests
 
 - Two terraces split by a drawn wall: the higher one renders lighter, and the tone edge lies on the drawn wall.
+- Two terraces joined only by a stair region: two flat tones and a ramp on the stairs, with no isoband edge.
 - A 6-yalm natural drop in a field: the shadow is at full strength on the edge and zero at 8 yalm.
 - The same drop as a built wall in a town: no shadow, a tone step only.
 - A stair region is not shadowed.
@@ -545,7 +554,7 @@ The attempt-1 agent's 10 `mapgen.agent` labels are removed from `metadata/orname
 | L8 | stairs | treads only on stair regions (drawcheck); the stairwells (the Upper Jeuno exit and the flights down to the sunken middle) are drawn as stairs; the reviewer finds no stairwell missed or invented |
 | L9 | height reads | for each pair: lighter when the two are in different bands, otherwise not darker; the reviewer sees the walkway and crossbars lighter than the sunken middle |
 | L10 | hand work survives | the G10 unit test, and a run on 245 with a test path in `buildings.art` |
-| L11 | the agent never saw the art | `agent-in/MANIFEST.txt` has no art file, and the grep of 9.1 finds nothing |
+| L11 | the agent never saw the art | `agent-in/MANIFEST.txt` has no art file, the copied documents match their pinned hashes, and the grep of the generated files (9.1) finds nothing |
 | L12 | simpler than attempt 1 | at most 40 wall vertices per 100 yalm and at most 10% of segments under 1 yalm; in towns at least 60% of wall length within 2° of the main axes; L1 and L2 holding |
 | L13 | human review | the owner (and Spalose if available) fills the checklist |
 
@@ -582,7 +591,7 @@ Each step ends with something that runs, is tested and is looked at. The riskies
 | # | question | default |
 |---|---|---|
 | Q1 | Is the texture map (and the decoded game map) committed? | No. Both are renders of Square Enix data: generated into `zones/`, ignored by git, rebuilt from the DATs. |
-| Q2 | Should large binaries in `zones/` use Git LFS? The repo is already 4.1 GB without it. | No LFS for now. The only committed images are the height maps: 2048² 8-bit WebP, mostly nodata in towns. Measure on 245 in step 1. Revisit if `zones/` passes 50 MB, or any one file passes 5 MB. |
+| Q2 | Should large binaries in `zones/` use Git LFS? The repo is already 4.1 GB without it. | No LFS for now. The only committed images are the height maps: 8-bit WebP at the height grid, 2048² at scale 3-4, 4096² at scale 2 and 8192² at scale 1, mostly nodata in towns. Measure on 245 in step 1. Revisit if `zones/` passes 50 MB, or any one file passes 5 MB. |
 | Q3 | Where does the shipped SVG live? | `zones/<zone>/map<N>/map.svg`. `img/svg/` is dropped before anything is committed there. |
 | Q4 | Who draws the shading: the agent or `compose`? | `compose`, from the height maps by fixed rules. It is the same on every run, and it cannot drift. |
 | Q5 | Are the height maps committed? They are measured from Square Enix collision, but they are our measurements, not their art. | Yes, as data, like the walkable shapes the SVG already ships. |
@@ -593,7 +602,6 @@ Each step ends with something that runs, is tested and is looked at. The riskies
 | Q10 | Height tone across the zone or per map? | Per map, over its own walkable range, so each map uses the full scale. |
 | Q11 | May the agent run its own helper scripts? | Yes, inside `agent-in/scratch/` only, and it names them in its notes. |
 | Q12 | Does furniture (the title banner, the compass) come from the agent? | No. It comes from the ornament defaults or from people. PROMPT.md says so. |
-
 | Q13 | Where does the drop shadow apply? The owner asked for it on edges that are not clear-cut. | Steep falls with no drawn wall, and natural edges in fields. Built walls in towns get the tone step only; the token `shading.drop.built` turns shadows on for them. |
 | Q14 | Where do label names come from? | Text printed on the game map (the client map of 245 names its shops, squares and bridges), zone names, and names in the brief. The agent notes the source of each. A data source for names, such as NPC and shop names from the client's own files, is a later addition. Until then, people add what the game map does not name. |
 | Q15 | What happens to attempt 1's art-derived labels and findings? | The 10 `mapgen.agent` labels leave `metadata/ornaments/245.json` in build step 1; git history keeps them. The findings stay in `metadata/mapgen/245.json` for people and `check`, and never go into `agent-in`. |
@@ -642,3 +650,14 @@ Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except whe
   13. `shading.height.high` is about white.
   14. `zones/README.md` is updated.
   15. Rasterising for the addon is named as a later step.
+
+Round 2 (`v2-round-2.md`, verdict revise). Every finding was applied as suggested, and nothing else changed:
+- **N1.** The L11 grep runs only on files generated for the map. Copied documents are pinned by their git blob hash instead.
+- **N2.** Tone regions exclude stair polygons, and wall gaps under 2 yalm are closed first. Stairs get a tone ramp, and a test is added.
+- **N3.** The stencil path is fixed.
+- **N4.** A tread outside a region is a warning with a note, not an error.
+- **N5.** In the fallback, `stairs.geojson` is written from the `steps` flights.
+- **N6.** The brief gives the game map's shift, and `view.py --shifted` applies it.
+- **N7.** Files placed in `agent-in` are read-only.
+- **N8.** Q2's sizes are corrected.
+- **N9.** The Q table is joined.
