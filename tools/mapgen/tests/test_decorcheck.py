@@ -172,6 +172,16 @@ class CheckTests(Decorator):
                     DECOR.replace('<g id="stairs">', '<g id="steps">')):
             self.assertIn('structure', [c for c, _ in self.errors(decor=bad)], bad[-300:])
 
+    def test_stairs_heights_from_a_layer(self):
+        """Where the level height map has no height under a flight (a stairway past an exit), the extracted layer's
+        is read; with neither, the flight is on no rising floor."""
+        ramp = lambda x, y: np.clip((x - 110) * 0.3, 0, 6)
+        imgio.write_height(self.b.zone, 'heightmap.L0', TC.street(lambda x, y: np.where(x < 100, ramp(x, y), np.nan)),
+                           {'level': 0})
+        self.assertTrue(any('flat floor' in m for c, m in self.errors() if c == 'stairs'))
+        imgio.write_height(os.path.join(self.b.zone, 'extract'), 'heightmap.ground', TC.street(ramp), {'layer': 'ground'})
+        self.assertEqual(self.errors(), [])
+
     def test_floorplan_change_pending_recheck(self):
         """SPEC 20: a change to the approved drawing recorded as pending the owner's re-check is a warning for the
         decorator and no problem for `notes`; an unrecorded change is an error."""

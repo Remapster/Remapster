@@ -252,7 +252,9 @@ FFXI collision often makes visible stairs a plain slope, so the height map alone
 
 **Record.** Each flight is a `<g id="flight.<name>">` of `rm-m-step` treads in `decor.svg`'s `stairs` group (section 19). Each candidate, flight or ramp, is a finding in `decorator.status.json` with what the decorator saw there: the rise, the texture, the decision and the styling.
 
-**Checks** (`decorcheck`, section 19): every tread lies on drawn floor; the level height map rises under each tread, with the tread's normal within 15° of its gradient (a plane fitted 1 yalm round the tread's middle); and no flight has most of its treads on floor flatter than 0.1 yalm per yalm.
+**Checks** (`decorcheck`, section 19): every tread lies on drawn floor (90% of its length within half a yalm); the height rises under each tread, with the tread's normal within 15° of the gradient; and no flight has most of its treads on floor flatter than 0.1 yalm per yalm. The gradient is a plane fitted to the strip round the tread's middle 60%, out to the next tread on either side (at most 1.5 yalm), with flat ends, refitted once without the points more than 0.2 yalm (or 2.5 median residuals) off it. The heights are the flight's level height map, or where it has none (a stairway past an exit, in `context`) the extracted layer height map that covers most of the strip.
+
+Calibrated on the 53 treads of 245's cartographer pass 2, grouped into its 12 flights. A round 1-yalm window took in the street beside narrow flights onto the walkway, and a one-tread strip saw a single step edge on the stairways past the exits, which are crowned (their edges about 0.3 yalm below their middle). With the strip above, 10 flights pass (worst tread 0.3° to 7.3° off). The two that fail are the treads past the Port Jeuno exit (24° and 31° off): the texture map shows no tread lines there, and the treads are not square to the curving path.
 
 **Steps.** v1's riser-triangle `steps` stage was removed in build step 4. Any rise taller than `climb` is still an edge in `edges.geojson`, not a step.
 

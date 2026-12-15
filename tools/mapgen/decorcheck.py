@@ -17,8 +17,10 @@ Errors:
   (SOURCES); a label with a leader is anchored on a floor region (drawn floor or a closed `interiors` shape); a label
   anchored in a room names it in `room`, and a label with `room` is anchored in that room's outline;
 - stairs (SPEC 20): every tread lies on drawn floor (floors, rooms, context; ON_FLOOR of its length within half a
-  yalm), and the level height map under it rises across it: its normal within TREAD_ANGLE of the gradient, and a
-  flight with most of its treads on floor flatter than FLAT_SLOPE is on flat floor;
+  yalm), and the height under it rises across it: its normal within TREAD_ANGLE of the gradient of a plane fitted to
+  the strip round it (its middle 60%, out to the next tread either side, at most TREAD_NEAR), and a flight with most of its
+  treads on floor flatter than FLAT_SLOPE is on flat floor. The heights are the flight's level height map, or where
+  that has none (a stairway past an exit, drawn in `context`) the extracted layer height map with most of the strip;
 - leak: no trace of the art in the decorator's outputs, its notes or (in the sandbox) its inputs (sandbox.verify).
 
 `flights` gives compose each flight as a shape with its climbing axis and level, for the tone ramp (SPEC 10).
@@ -36,6 +38,7 @@ from shapely.geometry import Point, box
 from shapely.ops import substring
 
 from . import drawcheck as DC
+from . import imgio
 from . import notes as N
 from .sandbox import TRACES, git_blob
 
@@ -43,7 +46,7 @@ GROUPS = ['landmarks', 'decorations', 'stairs']
 FLOORPLAN = {'rm-f-floor_built', 'rm-f-floor_field', 'rm-m-wall', 'rm-m-wall_built'}
 STEP = 'rm-m-step'                     # treads: only in `stairs`
 TREAD_ANGLE = 15.0                     # degrees: a tread's normal this close to the height gradient under it
-TREAD_NEAR = 1.0                       # yalm round the middle of a tread where the gradient is read
+TREAD_NEAR = 1.5                       # yalm: at most this far either side of a tread is its strip
 FLAT_SLOPE = 0.1                       # yalm per yalm: under this a tread is on flat floor
 ON_FLOOR = 0.9                         # share of each tread's length on drawn floor (half a yalm slack)
 SOURCES = ('gamemap:', 'brief:', 'notes:', 'zone:', 'exits:')
@@ -155,14 +158,19 @@ def tread_angle(t):
     return math.degrees(math.atan2(y1 - y0, x1 - x0)) % 180
 
 
+def tread_gap(treads, Y):
+    """The median distance from each tread's middle to the nearest other's (2 yalm for a lone tread)."""
+    mids = [t.interpolate(0.5, normalized=True) for t in treads]
+    gaps = [min(m.distance(o) for o in mids if o is not m) for m in mids] if len(mids) > 1 else [2 * Y]
+    return float(np.median(gaps))
+
+
 def flight_shape(treads, floors, Y):
     """(polygon, up axis in map degrees mod 180, level) of a flight: its treads widened to meet, the normal of their
     mean direction, and the highest level whose drawn floor holds half of it (else the one holding most)."""
     a = np.radians([2 * tread_angle(t) for t in treads])
     along = math.degrees(math.atan2(np.sin(a).mean(), np.cos(a).mean())) / 2 % 180
-    mids = [t.interpolate(0.5, normalized=True) for t in treads]
-    gaps = [min(m.distance(o) for o in mids if o is not m) for m in mids] if len(mids) > 1 else [2 * Y]
-    half = 0.55 * float(np.median(gaps))
+    half = 0.55 * tread_gap(treads, Y)
     geom = shapely.union_all([t.buffer(half, cap_style='flat') for t in treads])
     share = {k: g.intersection(geom).area / geom.area for k, g in floors.items() if geom.area}
     held = [k for k, s in share.items() if s >= 0.5]
@@ -181,32 +189,59 @@ def flights(path, floors, Y, repo='.'):
     return out
 
 
-def slope_under(heights, level, tread, Y):
-    """(slope in yalm per yalm, gradient direction in map degrees mod 180) of the plane fitted to the level's heights
-    round the middle of a tread, or None where there are too few."""
-    mid = substring(tread, 0.2, 0.8, normalized=True)
-    v, xy = heights.samples(level, mid.buffer(TREAD_NEAR * Y))
-    if v.size < 6:
+def samples(sources, geom):
+    """(heights, map-unit centres) under geom from the first source (Heights, level) with at least 6 there."""
+    for heights, level in sources:
+        v, xy = heights.samples(level, geom)
+        if v.size >= 6:
+            return v, xy
+    return np.zeros(0), np.zeros((0, 2))
+
+
+def slope_under(sources, strip, Y):
+    """(slope in yalm per yalm, gradient direction in map degrees mod 180) of the plane fitted to the heights under a
+    tread's strip, refitted once without outliers, or None with too few heights."""
+    v, xy = samples(sources, strip)
+    if not v.size:
         return None
-    (a, b, _), *_ = np.linalg.lstsq(np.column_stack([xy, np.ones(len(v))]), v, rcond=None)
+    A = np.column_stack([xy, np.ones(len(v))])
+    p, *_ = np.linalg.lstsq(A, v, rcond=None)
+    res = np.abs(A @ p - v)
+    keep = res <= max(0.2, 2.5 * float(np.median(res)))     # once more without seams, kerbs and rails
+    if keep.sum() >= 6:
+        p, *_ = np.linalg.lstsq(A[keep], v[keep], rcond=None)
+    a, b = p[0], p[1]
     return float(math.hypot(a, b) * Y), math.degrees(math.atan2(b, a)) % 180
 
 
 def stair_rows(decor, drawing, bundle, Y, E):
     """SPEC 20: each flight on drawn floor, across the height gradient, not on flat floor. Returns the rows."""
     from . import compose as C
+    from .extract import OUT_DIR
     from .heights import level_folder
     floors = {k: shapely.make_valid(g) for k, g in drawing.floors.items()}
     held = shapely.union_all([*floors.values(), drawing.interiors, *drawing.context]).buffer(0.5 * Y)
     heights = C.Heights(level_folder(bundle), sorted(floors) or [0], 5)
+    ex = os.path.join(bundle.zone, OUT_DIR)
+    names = sorted(n[len('heightmap.'):-len('.json')] for n in (os.listdir(ex) if os.path.isdir(ex) else [])
+                   if n.startswith('heightmap.') and n.endswith('.json'))
+    layers = []
+    for n in names:                               # the extracted layers, as Heights keyed by the layer name
+        lay = C.Heights(ex, [], 5)
+        lay.h[n], _ = imgio.read_height(ex, f'heightmap.{n}')
+        lay.size = lay.h[n].shape[0]
+        layers.append((lay, n))
     rows = []
     for fid, treads in decor.flights:
         geom, up, level = flight_shape(treads, floors, Y)
+        half = min(tread_gap(treads, Y), TREAD_NEAR * Y)
+        by_cover = lambda g: [(heights, level), *sorted(layers, key=lambda s: -s[0].samples(s[1], g)[0].size)]
         off_floor, flat, offs = [], 0, []
         for t in treads:
             if t.intersection(held).length < ON_FLOOR * t.length:
                 off_floor.append(DC._at(t))
-            s = slope_under(heights, level, t, Y)
+            strip = substring(t, 0.2, 0.8, normalized=True).buffer(half, cap_style='flat')   # middle 60%
+            s = slope_under(by_cover(strip), strip, Y)
             if s is None or s[0] < FLAT_SLOPE:
                 flat += 1
                 continue
@@ -214,13 +249,13 @@ def stair_rows(decor, drawing, bundle, Y, E):
         if off_floor:
             E('stairs', f'{fid}: {len(off_floor)} of {len(treads)} treads lie off the drawn floor', off_floor[0])
         if flat > len(treads) / 2:
-            E('stairs', f'{fid}: {flat} of {len(treads)} treads are on flat floor (the level-{level} height map rises '
-              f'less than {FLAT_SLOPE} yalm per yalm under them): no stairs there', DC._at(geom))
+            E('stairs', f'{fid}: {flat} of {len(treads)} treads are on flat floor (the height map rises less than '
+              f'{FLAT_SLOPE} yalm per yalm under them, or has no height there): no stairs there', DC._at(geom))
         worst = max(offs, default=(0.0, None))
         if worst[0] > TREAD_ANGLE:
             E('stairs', f'{fid}: treads run {worst[0]:.0f}° off square to the height gradient (max {TREAD_ANGLE:.0f})',
               worst[1])
-        v, xy = heights.samples(level, geom)
+        v, xy = samples(by_cover(geom), geom)
         rise = None
         if v.size:
             t = xy @ np.array([math.cos(math.radians(up)), math.sin(math.radians(up))])
