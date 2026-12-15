@@ -1,11 +1,13 @@
 """python -m tools.mapgen <stage> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
 
-Stages: frame, collision, bake, reach, features, walkable, heights, render, texture, stairs, refs, compose, check,
+Stages: frame, collision, bake, reach, features, walkable, heights, render, texture, stairs, refs, brief, compose, check,
 all (every stage in order), and regress (all + check on the regression set, one table against the POC and survey
 numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and skips maps with no drawing;
 `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `texprobe <map>` runs the texture
-map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's drawing (SPEC 9.3). Writes under build/mapgen/
-and zones/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings file.
+map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's drawing (SPEC 9.3). `agent-in <map>` fills
+the agent's sandbox build/mapgen/<map>/agent-in/ (SPEC 9.1) and `agent-out <map>` copies its drawing to zones/
+once drawcheck passes. Writes under build/mapgen/ and zones/, plus the generated section of
+metadata/ornaments/<map>.json for maps with a settings file.
 """
 import argparse
 import json
@@ -24,7 +26,7 @@ log = logging.getLogger('mapgen')
 REGRESS = ['151_1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
 STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'stairs',
-          'refs', 'compose', 'check']
+          'refs', 'brief', 'compose', 'check']
 
 
 def baselines():
@@ -60,6 +62,9 @@ def run_stage(stage, bundle, client):
         return walkable.build(bundle)
     if stage == 'refs':
         return refs.build(bundle, client)
+    if stage == 'brief':
+        from . import brief
+        return brief.build(bundle)
     if stage == 'compose':
         from . import compose
         return compose.build(bundle)
@@ -121,12 +126,13 @@ def regress(maps, client):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
-    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck'])
+    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'agent-in', 'agent-out'])
     p.add_argument('maps', nargs='*', help='map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FFXI install folder (read-only)')
     p.add_argument('--dir', help='drawcheck: the folder holding out/drawing.svg (default build/mapgen/<map>/agent-in)')
     p.add_argument('--preview', action='store_true', help='compose: write only the agent preview, agent-in/preview/map.png')
+    p.add_argument('--force', action='store_true', help='agent-in: discard work in agent-in/out')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
@@ -142,6 +148,14 @@ def main(argv=None):
             print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "drawcheck.md")}')
             ok &= r['passed']
         return 0 if ok else 1
+    if a.stage in ('agent-in', 'agent-out'):
+        from . import sandbox
+        for m in a.maps:
+            if a.stage == 'agent-in':
+                print(f'{m}: {sandbox.build(Bundle(m), force=a.force)}')
+            else:
+                print(f'{m}: copied {", ".join(sandbox.take_out(Bundle(m))) or "nothing"} to zones/')
+        return 0
     client = Client(a.client)
     if a.stage == 'regress':
         return 0 if regress(a.maps or REGRESS, client) else 1

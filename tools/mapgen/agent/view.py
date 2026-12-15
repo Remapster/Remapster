@@ -1,0 +1,226 @@
+"""Crops of this map for looking at it closely.
+
+    python view.py <source> <u0> <v0> <size> [--level k] [--over walkable,drawing] [--shifted] [--px N]
+
+<source> is one of:
+  texture   the textured top-down render of level k (--level full: the render with no cut, roofs included)
+  gamemap   the game's own map; --shifted lines it up with the data (always use it for walls and label anchors)
+  height    the height map of level k: dark low, light high, checkered where there is no floor
+  preview   preview/map.png, the last `compose --preview`
+
+(u0, v0) is the crop's top-left corner and <size> its side, in map units (the 512 space of drawing.svg). The crop is
+written to views/<source>-<level>-<u0>-<v0>-<size>.png, at most 1024 px (--px), with a ruler in map units on its
+border. --over draws the walkable outline (blue, from walkable.geojson, the crop's level) and/or your current drawing
+(out/drawing.svg, needs rsvg-convert) on top. Reads only files in this folder. Needs numpy and Pillow.
+"""
+import argparse
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MARGIN = 28
+
+
+def sidecar(name):
+    with open(os.path.join(HERE, f'{name}.json')) as fh:
+        return json.load(fh)
+
+
+def read_window(name, x, y, w, h):
+    """Pixels [y:y+h, x:x+w] of an image here (tiled or not), RGBA; outside the image is transparent."""
+    side = sidecar(name)
+    cols, rows = side['size']
+    out = np.zeros((h, w, 4), np.uint8)
+    tiles = side['tiles'] or [{'file': f'{name}.webp', 'x': 0, 'y': 0, 'w': cols, 'h': rows}]
+    for t in tiles:
+        x0, y0 = max(x, t['x']), max(y, t['y'])
+        x1, y1 = min(x + w, t['x'] + t['w']), min(y + h, t['y'] + t['h'])
+        if x0 >= x1 or y0 >= y1:
+            continue
+        with Image.open(os.path.join(HERE, t['file'])) as im:
+            part = np.asarray(im.crop((x0 - t['x'], y0 - t['y'], x1 - t['x'], y1 - t['y'])).convert('RGBA'))
+        out[y0 - y:y1 - y, x0 - x:x1 - x] = part
+    return out, side
+
+
+def crop_source(name, u0, v0, size, shift=(0.0, 0.0)):
+    """The map-unit square (u0, v0, size) of an image, sampled (u + dx, v + dy), at the image's own resolution."""
+    side = sidecar(name)
+    k = side['size'][0] / 512.0
+    x, y = int(math.floor((u0 + shift[0]) * k)), int(math.floor((v0 + shift[1]) * k))
+    n = max(1, int(round(size * k)))
+    arr, _ = read_window(name, x, y, n, n)
+    return arr
+
+
+def height_colours(arr):
+    """8-bit height (the level's own min to max, in the sidecar) -> dark brown (low) to pale (high); no floor
+    checkered grey."""
+    t = arr[..., 0].astype(float) / 255
+    out = np.zeros(arr.shape[:2] + (4,), np.uint8)
+    low, high = np.array([60, 35, 15]), np.array([255, 244, 214])
+    out[..., :3] = (low + (high - low) * t[..., None]).astype(np.uint8)
+    out[..., 3] = 255
+    yy, xx = np.indices(arr.shape[:2])
+    chk = ((yy // 8 + xx // 8) % 2 == 0)
+    out[arr[..., 3] == 0] = (200, 200, 200, 255)
+    out[(arr[..., 3] == 0) & chk] = (170, 170, 170, 255)
+    return out
+
+
+def outline(img, u0, v0, size, level):
+    """The walkable outline of a level (kind walkable) in blue."""
+    path = os.path.join(HERE, 'walkable.geojson')
+    with open(path) as fh:
+        feats = json.load(fh)['features']
+    k = img.width / size
+    dr = ImageDraw.Draw(img)
+    for f in feats:
+        p = f['properties']
+        if p.get('kind') != 'walkable' or p.get('level') != level:
+            continue
+        g = f['geometry']
+        polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+        for poly in polys:
+            for ring in poly:
+                dr.line([((x - u0) * k, (y - v0) * k) for x, y in ring], fill=(40, 90, 230, 255), width=2)
+
+
+def drawing_overlay(img, u0, v0, size):
+    src = os.path.join(HERE, 'out', 'drawing.svg')
+    if not os.path.exists(src):
+        print('no out/drawing.svg yet', file=sys.stderr)
+        return img
+    if not shutil.which('rsvg-convert'):
+        print('rsvg-convert not found: no drawing overlay', file=sys.stderr)
+        return img
+    with open(src) as fh:
+        text = fh.read()
+    with open(os.path.join(HERE, 'style', 'tokens.css')) as fh:
+        css = fh.read()
+    text = re.sub(r'viewBox="[^"]*"', f'viewBox="{u0} {v0} {size} {size}"', text, count=1)
+    text = re.sub(r'(<svg\b[^>]*>)', r'\1<style>' + css.replace('\\', '\\\\') + '</style>', text, count=1)
+    symbols = ''
+    stencils = os.path.join(HERE, 'style', 'stencils', 'stencils.svg')
+    if os.path.exists(stencils):
+        with open(stencils) as fh:
+            symbols = ''.join(re.findall(r'<symbol\b.*?</symbol>', fh.read(), re.S))
+            symbols = re.sub(r'\s(rm|inkscape|sodipodi):[\w-]+="[^"]*"', '', symbols)
+    text = text.replace('</svg>', f'<defs>{symbols}</defs></svg>')
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, 'c.svg'), os.path.join(d, 'c.png')
+        with open(a, 'w') as fh:
+            fh.write(text)
+        subprocess.run(['rsvg-convert', '-w', str(img.width), '-h', str(img.height), a, '-o', b], check=True)
+        over = Image.open(b).convert('RGBA')
+    faded = np.asarray(over).copy()
+    faded[..., 3] = (faded[..., 3] * 0.75).astype(np.uint8)
+    return Image.alpha_composite(img, Image.fromarray(faded))
+
+
+def nice_step(size):
+    for s in (0.5, 1, 2, 5, 10, 20, 50, 100):
+        if size / s <= 16:
+            return s
+    return 200
+
+
+def ruler(img, u0, v0, size):
+    """A margin with ticks and numbers in map units on all four sides."""
+    w = img.width
+    out = Image.new('RGBA', (w + 2 * MARGIN, w + 2 * MARGIN), (255, 255, 255, 255))
+    out.paste(img, (MARGIN, MARGIN), img)
+    dr = ImageDraw.Draw(out)
+    dr.rectangle([MARGIN - 1, MARGIN - 1, MARGIN + w, MARGIN + w], outline=(0, 0, 0, 255))
+    step = nice_step(size)
+    k = w / size
+    t = math.ceil(u0 / step) * step
+    while t <= u0 + size + 1e-9:
+        x = MARGIN + (t - u0) * k
+        dr.line([x, MARGIN - 6, x, MARGIN], fill=(0, 0, 0, 255))
+        dr.line([x, MARGIN + w, x, MARGIN + w + 6], fill=(0, 0, 0, 255))
+        lab = f'{t:g}'
+        dr.text((x - 3 * len(lab), 2), lab, fill=(0, 0, 0, 255))
+        dr.text((x - 3 * len(lab), MARGIN + w + 8), lab, fill=(0, 0, 0, 255))
+        t += step
+    t = math.ceil(v0 / step) * step
+    while t <= v0 + size + 1e-9:
+        y = MARGIN + (t - v0) * k
+        dr.line([MARGIN - 6, y, MARGIN, y], fill=(0, 0, 0, 255))
+        dr.line([MARGIN + w, y, MARGIN + w + 6, y], fill=(0, 0, 0, 255))
+        lab = f'{t:g}'
+        dr.text((1, y - 5), lab[:5], fill=(0, 0, 0, 255))
+        dr.text((MARGIN + w + 7, y - 5), lab[:5], fill=(0, 0, 0, 255))
+        t += step
+    return out
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    p.add_argument('source', choices=['texture', 'gamemap', 'height', 'preview'])
+    p.add_argument('u0', type=float)
+    p.add_argument('v0', type=float)
+    p.add_argument('size', type=float)
+    p.add_argument('--level', default='0', help='level k (texture, height, the walkable overlay); texture: full')
+    p.add_argument('--over', default='', help='walkable, drawing, or both: walkable,drawing')
+    p.add_argument('--shifted', action='store_true', help='gamemap: line it up with the data')
+    p.add_argument('--px', type=int, default=1024, help='largest side of the crop in px (at most 1024)')
+    a = p.parse_args(argv)
+    if a.size <= 0:
+        p.error('size must be positive')
+    px = min(a.px, 1024)
+    if a.source == 'texture':
+        name = 'texturemap.full' if a.level == 'full' else f'texturemap.L{a.level}'
+        arr = crop_source(name, a.u0, a.v0, a.size)
+    elif a.source == 'gamemap':
+        shift = (0.0, 0.0)
+        if a.shifted:
+            sh = sidecar('gamemap').get('shift')
+            if not sh:
+                p.error('no measured shift for this game map')
+            shift = tuple(sh['map_units'])
+        arr = crop_source('gamemap', a.u0, a.v0, a.size, shift)
+    elif a.source == 'height':
+        name = f'heightmap.L{a.level}'
+        arr = height_colours(crop_source(name, a.u0, a.v0, a.size))
+        h = sidecar(name)['height']
+        print(f'{name}: dark {h["min"]} to light {h["max"]} yalm', file=sys.stderr)
+    else:
+        path = os.path.join(HERE, 'preview', 'map.png')
+        if not os.path.exists(path):
+            p.error('no preview/map.png: run compose --preview first')
+        with Image.open(path) as im:
+            k = im.width / 512.0
+            box = tuple(int(round(t * k)) for t in (a.u0, a.v0, a.u0 + a.size, a.v0 + a.size))
+            arr = np.asarray(im.convert('RGBA').crop(box))
+    img = Image.fromarray(arr, 'RGBA')
+    out_px = min(px, max(512, img.width)) if img.width < px else px
+    img = img.resize((out_px, out_px), Image.NEAREST if img.width < out_px else Image.LANCZOS)
+    base = Image.new('RGBA', img.size, (255, 255, 255, 255))
+    img = Image.alpha_composite(base, img)
+    over = [o for o in a.over.split(',') if o]
+    if 'walkable' in over:
+        outline(img, a.u0, a.v0, a.size, 0 if a.level == 'full' else int(a.level))
+    if 'drawing' in over:
+        img = drawing_overlay(img, a.u0, a.v0, a.size)
+    img = ruler(img, a.u0, a.v0, a.size)
+    os.makedirs(os.path.join(HERE, 'views'), exist_ok=True)
+    tag = 'shifted' if a.shifted else a.level
+    out = os.path.join(HERE, 'views', f'{a.source}-{tag}-{a.u0:g}-{a.v0:g}-{a.size:g}'
+                       + (f'-{"+".join(over)}' if over else '') + '.png')
+    img.convert('RGB').save(out)
+    print(out)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

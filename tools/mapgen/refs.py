@@ -1,4 +1,8 @@
-"""The `refs` stage (SPEC.md 6.8): the client's own map image and Spalose's art, both at 2048 in the bundle.
+"""The `refs` stage (SPEC.md 6.8): the client's own map image and Spalose's art, both at 2048 in the bundle, and the
+client map as zones/<zone>/map<N>/gamemap.webp (gitignored, Square Enix data) at its own size. Its sidecar holds the
+measured shift of the client map against the game transform: the offset, in px at 2048 and in map units, at which the
+walkable area's edge best fits the client map's walls (`check.compare`, the client map only, never the art). A
+viewer lines the client map up with the data by sampling it at (u + dx, v + dy).
 
 Map image DAT layout: flag byte at 0x30, a 16-byte name, a BITMAPINFOHEADER at 0x41 (width and height at 0x45).
 Flag 0xB1 is 8-bit palettised: a u32 at 0x69 (10 in the maps checked; meaning unknown), 256 BGRA entries at 0x6D with
@@ -13,6 +17,8 @@ import time
 
 import numpy as np
 from PIL import Image
+
+from . import imgio
 
 ART_DIR = 'img/maps'
 
@@ -38,6 +44,21 @@ def art_path(map_key, repo='.'):
     return os.path.join(repo, ART_DIR, f'{map_key}.png')
 
 
+def client_shift(bundle, frame, game):
+    """[dx, dy] px at 2048 at which the walkable edge best fits the client map's walls, or None without geometry."""
+    from . import check
+    from .bundle import union
+    if not bundle.exists('geometry', 'walkable.geojson'):
+        return None
+    walk = union(bundle.read_features('geometry', 'walkable.geojson'), {'walkable'})
+    if walk.is_empty:
+        return None
+    geo = check.fill_mask(walk, 2048)
+    img = np.asarray(Image.fromarray(game).resize((2048, 2048), Image.NEAREST))
+    m, _, _ = check.compare(geo, img, check.client_style(img, frame['params']['client_style']))
+    return [int(v) for v in m['best_edge_shift']]
+
+
 def build(bundle, client, repo='.'):
     t0 = time.time()
     frame = bundle.frame()
@@ -45,6 +66,12 @@ def build(bundle, client, repo='.'):
     with open(client.path(frame['record']['file_id']), 'rb') as fh:
         game = decode_map_dat(fh.read())
     Image.fromarray(game).resize((size, size), Image.NEAREST).save(bundle.path('ref', 'game.png'))
+    shift = client_shift(bundle, frame, game)
+    imgio.write_image(bundle.zone, 'gamemap', game, {
+        'frame': 'frame.json', 'grid': game.shape[1], 'level': None, 'cut': None,
+        'shift': None if shift is None else {'px_2048': shift, 'map_units': [round(v / 4, 2) for v in shift],
+                                             'how': 'sample the game map at (u + dx, v + dy) to line it up'},
+        'source': {'tiers': ['client'], 'tool': 'tools/mapgen refs', 'file_id': frame['record']['file_id']}})
     art = art_path(bundle.map, repo)
     has_art = os.path.exists(art)
     if has_art:
@@ -52,4 +79,4 @@ def build(bundle, client, repo='.'):
         if img.size != (size, size):
             img = img.resize((size, size), Image.BICUBIC)
         img.save(bundle.path('ref', 'art.png'))
-    bundle.log('refs', t0, game=f'{game.shape[1]}x{game.shape[0]}', art=has_art)
+    bundle.log('refs', t0, game=f'{game.shape[1]}x{game.shape[0]}', art=has_art, shift=shift)

@@ -440,6 +440,18 @@ The over-detail limits (40 vertices per 100 yalm, 10% of segments under 1 yalm) 
 
 It stops after 3 rounds or when a round changes nothing.
 
+**As built (build step 6).**
+- **`refs`** also writes `gamemap.webp` at the client map's own size (512 px for 245) with a sidecar whose `shift` is the measured offset: (1, 16) px at 2048 for 245, (0.25, 4.0) map units. It is measured against the client map only (`check.compare` of the walkable edge against its walls), never the art. A viewer lines the game map up with the data by sampling it at (u + dx, v + dy).
+- **`brief`** is a stage after `refs`. It writes `brief.md` from `frame.json`, the geojsons, the height map and game map sidecars and the geometry summary: the map's kind and scale, levels with heights, upper-level pieces over 2 map units², exits with their destinations, doors, markers, stair regions with scores, warnings (unreached floor over 20 map units², water, interiors) and the game map's shift. It reads no findings, no art and no check output.
+- **`agent-in`** (`sandbox.py`) places the files of the table above. The copied documents and `style/stencils/` are pinned: `MANIFEST.txt` gives each one's git blob, and `agent-in` stops if a blob is not the committed version (commit first). The previous `drawing.svg` and `labels.json` are copied read-only into the folder's root; the agent copies them into `out/` to revise them.
+  - Files are read-only and `style/` is not writable. The root itself stays writable, because `drawcheck` writes `drawcheck.json` and `drawcheck.md` there; `verify` flags any other file the agent leaves outside its four folders.
+  - `agent-in` refuses to replace a sandbox whose `out/` holds work, unless `--force`.
+  - `verify` (criterion L11) rechecks every manifest hash and pin, looks for art files anywhere in the sandbox (`art.*`, anything under `img/maps`), and greps the generated text files and `drawcheck.*`. On 245 it finds nothing.
+- **`agent-out`** runs `drawcheck` and `verify`; with no errors it copies `out/drawing.svg` and `out/labels.json` to `zones/` by rename.
+- **`view.py`** needs numpy and Pillow, and `rsvg-convert` for `--over drawing`. `--level full` shows `texturemap.full`. A crop is shown at its source resolution up to 1024 px, and enlarged to at least 512 px; the texture map of 245 (16 px per map unit) gives 1024 px for a 64-unit tile.
+- **PROMPT.md** asks the agent for `out/notes.md`: what it was unsure of, stair regions it left out, and the scripts it wrote in `scratch/`.
+- **Not built:** the R0 fallback picture of section 7 (`agent-in` gets R0 where the texture map has holes). 245's texture map has none, so nothing calls for it yet.
+
 ## 10. Height shading
 
 `compose` draws the shading from the height rasters (section 5). The agent does not draw it, and cannot override it (Q4). There are three parts, in the `shading` layer, all clipped to the agent's drawn floor of the matching level.
