@@ -4,9 +4,11 @@ python -m tools.mapgen drawcheck <map> [--dir D] checks D/out/drawing.svg and D/
 build/mapgen/<map>/agent-in) and writes D/drawcheck.json, D/drawcheck.md and a crop for every error or warning location in
 D/views/drawcheck/. Errors stop agent-out and compose; warnings go to the report. Nothing here reads Spalose's art.
 
-Geometry is compared per level with the walkable area (kind `walkable`) of walkable.geojson, through two derived shapes,
-so a simplified drawing passes and a trace is not required: the core (the walkable area eroded by CORE yalm) and the
-reference outline (closed at CLOSE yalm, holes under HOLE yalm² filled). All tolerances are in yalm, converted with
+Geometry is compared per level with the surveyor's floor (SPEC 18: the walkable area of walkable.geojson plus the floor
+nobody walks of extract/floor.geojson, less what the cartographer's `exclude` notes take out), through two derived
+shapes, so a simplified drawing passes and a trace is not required: the core (the floor eroded by CORE yalm) and the
+reference outline (closed at CLOSE yalm, holes under HOLE yalm² filled). A wall on a ledge of the extracted height
+maps (a step over `climb`) counts as on the edge. All tolerances are in yalm, converted with
 the frame's `s` (map units per yalm). TOL holds them; build step 2 calibrated them on 245 (docs/mapgen/SPEC.md 9.3).
 """
 import json
@@ -20,7 +22,7 @@ import shapely
 from lxml import etree
 from shapely.geometry import LineString, MultiLineString, Point, Polygon
 
-from .bundle import polygons, union
+from .bundle import polygons, read_geojson, union
 
 SVG_NS = 'http://www.w3.org/2000/svg'
 XLINK = '{http://www.w3.org/1999/xlink}href'
@@ -201,6 +203,8 @@ class Drawing:
         self.doors = []           # Points of <use href="#rm-door">
         self.interiors = Polygon()  # the closed shapes in `interiors` (shops, floor behind doors)
         self.buildings = Polygon()  # the closed shapes in `buildings`
+        self.context = []           # the filled shapes in `context`
+        self.water = []             # the filled shapes in `water`
         self.desc = {}            # group id -> [desc text]
         self.groups = []
         self.errors = []
@@ -339,6 +343,8 @@ def read_drawing(path, repo='.'):
             elif gid in ('interiors', 'buildings'):
                 a = area_of([r for r in rings if r[1]], True)
                 setattr(d, gid, getattr(d, gid).union(a))
+            elif gid in ('context', 'water'):
+                getattr(d, gid).append(area_of([r for r in rings if r[1]], el.get('fill-rule', 'evenodd') != 'nonzero'))
     return d
 
 
@@ -353,37 +359,110 @@ def fill_holes(geom, max_area):
 
 
 class Data:
-    """The walkable area per level and the shapes and features drawcheck measures against."""
+    """The surveyor's floor per level (SPEC 18) and the shapes and features drawcheck measures against.
+
+    floor[k] is the walkable area (kind `walkable`) of level k plus the floor nobody reaches that the layers show
+    (extract/floor.geojson), less what the cartographer's `exclude` notes take out. Coverage, spill and the edge are
+    measured on it; the walkable area stays for levels, exits and doors. Without floor.geojson, floor is the walkable
+    area."""
 
     def __init__(self, bundle, tol=None):
+        from . import notes as N
         self.tol = t = {**TOL, **(tol or {})}
         self.frame = bundle.frame()
         self.Y = Y = self.frame['s']                      # map units per yalm
         feats = bundle.read_features('geometry', 'walkable.geojson')
+        ex_sa, ex_boxes, ex_feats = N.excluded(bundle)
+        cut = shapely.union_all([shapely.box(*b) for b in ex_boxes] or [Polygon()])
+        less = lambda g: g.difference(cut) if not cut.is_empty else g
         self.levels = sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'})
-        self.walk = {k: union([f for f in feats if f['properties']['level'] == k], {'walkable'}) for k in self.levels}
-        self.core = {k: g.buffer(-t['core'] * Y) for k, g in self.walk.items()}
-        r = t['close'] * Y / 2
-        self.ref = {k: fill_holes(g.buffer(r, join_style='mitre').buffer(-r, join_style='mitre').union(g),
-                                  t['hole'] * Y * Y) for k, g in self.walk.items()}
-        ff = bundle.read_features('geometry', 'features.geojson')
-        self.exits = [f for f in ff if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
-        self.doors = [f for f in ff if f['properties']['kind'] == 'door']
-        self.markers = [f for f in ff if f['properties']['kind'] == 'marker'
-                        and any(k in f['properties'].get('marker', '') for k in MARKERS_REQUIRED)]
-        self.rooms = {}                                   # sub-area id -> its reached floor (kind interior)
+        self.walk = {k: less(union([f for f in feats if f['properties']['level'] == k], {'walkable'}))
+                     for k in self.levels}
+        self.rooms = {}                                   # sub-area id -> its floor (kind interior and its unreached floor)
+        self.excluded = cut                               # what the notes take out: boxes and excluded rooms
         for f in feats:
             if f['properties']['kind'] == 'interior':
                 sa = f['properties'].get('sub_area')
-                self.rooms[sa] = self.rooms.get(sa, Polygon()).union(f['geometry'])
+                if sa in ex_sa:
+                    self.excluded = self.excluded.union(f['geometry'])
+                    continue
+                self.rooms[sa] = self.rooms.get(sa, Polygon()).union(less(f['geometry']))
+        self.unwalked = unwalked(bundle, ex_sa, cut, N.floor_reasons(bundle))
+        self.floor = dict(self.walk)
+        self.context = Polygon()                          # the way past exits and water: allowed, never required
+        for p in self.unwalked:
+            if p['context'] or p['water']:
+                self.context = self.context.union(p['geom'])
+            elif p['sub_area'] is not None:
+                self.rooms[p['sub_area']] = self.rooms.get(p['sub_area'], Polygon()).union(p['geom'])
+            elif p['level'] in self.floor:
+                self.floor[p['level']] = self.floor[p['level']].union(p['geom'])
+        self.core = {k: g.buffer(-t['core'] * Y) for k, g in self.floor.items()}
+        r = t['close'] * Y / 2
+        self.ref = {k: fill_holes(g.buffer(r, join_style='mitre').buffer(-r, join_style='mitre').union(g),
+                                  t['hole'] * Y * Y) for k, g in self.floor.items()}
+        ff = bundle.read_features('geometry', 'features.geojson')
+        self.exits = [f for f in ff if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
+        self.doors = [f for f in ff if f['properties']['kind'] == 'door' and f['id'] not in ex_feats]
+        self.markers = [f for f in ff if f['properties']['kind'] == 'marker'
+                        and any(k in f['properties'].get('marker', '') for k in MARKERS_REQUIRED)]
         self.stairs = stair_regions(bundle)
         self.axes = main_axes(shapely.union_all(list(self.ref.values())) if self.ref else Polygon())
+        self.ledge = ledge_distance(bundle, self.frame['params']['climb'], Y)
         from . import structure as ST
         self.feats = feats
         self.edges = (bundle.read_features('geometry', 'edges.geojson') if bundle.exists('geometry', 'edges.geojson')
                       else [])
         self.overlaps = ST.overlaps(feats, self.edges)
         self.town = self.frame['params'].get('theme_kind') in ('town', 'dungeon')
+
+
+def unwalked(bundle, ex_sa=(), cut=Polygon(), reasons=()):
+    """The surveyor's floor that nobody walks (extract/floor.geojson), less excluded rooms and boxes, as dicts with
+    id, geom, level, sub_area, context, water, area (yalm²) and reason. A `floor` note covering a piece gives its reason."""
+    from .extract import FLOOR, OUT_DIR
+    path = os.path.join(bundle.zone, OUT_DIR, FLOOR)
+    if not os.path.exists(path):
+        return []
+    Y = bundle.frame()['s']
+    out = []
+    for f in read_geojson(path):
+        pr = f['properties']
+        if pr.get('sub_area') in ex_sa:
+            continue
+        g = f['geometry'].difference(cut) if not cut.is_empty else f['geometry']
+        if g.is_empty:
+            continue
+        reason, note = pr['reason'], None
+        for at, why, nid in reasons:
+            if ('sub_area' in at and at['sub_area'] == pr.get('sub_area')) or \
+                    ('box' in at and shapely.box(*at['box']).intersection(g).area > 0.5 * g.area):
+                reason, note = why, nid
+        out.append({'id': f['id'], 'geom': g, 'level': pr['level'], 'sub_area': pr.get('sub_area'),
+                    'context': pr['context'], 'water': pr.get('water', False), 'area': round(g.area / (Y * Y), 1), 'reason': reason, 'note': note})
+    return out
+
+
+def ledge_distance(bundle, climb, Y):
+    """Distance in yalm, on the height grid, to the nearest height step over `climb` in any extracted layer height map
+    (or to the edge of what it shows): a wall drawn on a ledge is on an edge (SPEC 18). None without layers."""
+    from scipy import ndimage
+    from . import imgio
+    from .extract import OUT_DIR
+    folder = os.path.join(bundle.zone, OUT_DIR)
+    names = sorted(n[len('heightmap.'):-len('.json')] for n in (os.listdir(folder) if os.path.isdir(folder) else [])
+                   if n.startswith('heightmap.') and n.endswith('.json'))
+    step = None
+    for n in names:
+        h, _ = imgio.read_height(folder, f'heightmap.{n}')
+        f = np.where(np.isfinite(h), h, -1e4)
+        m = np.zeros(h.shape, bool)
+        m[:, 1:] |= np.abs(np.diff(f, axis=1)) > climb
+        m[1:, :] |= np.abs(np.diff(f, axis=0)) > climb
+        step = m if step is None else step | m
+    if step is None:
+        return None
+    return ndimage.distance_transform_edt(~step) * (512.0 / step.shape[0]) / Y
 
 
 def stair_regions(bundle):
@@ -493,7 +572,8 @@ def check(drawing, data, labels=None, repo='.'):
         core, f = data.core[k], floors.get(k, Polygon())
         held = f.union(drawing.interiors) if k == 0 else f
         cov = core.intersection(held).area / core.area if core.area else 1.0
-        spill = f.difference(data.ref[k].union(data.walk[k]).buffer(t['spill_grow'] * Y))
+        spill = f.difference(shapely.union_all([data.ref[k], data.floor[k], data.context, data.excluded])
+                             .buffer(t['spill_grow'] * Y))
         share = spill.area / f.area if f.area else 0.0
         big = max(pieces(spill), key=lambda g: g.area, default=None)
         roof = big.area / (Y * Y) if big is not None else 0.0
@@ -504,18 +584,24 @@ def check(drawing, data, labels=None, repo='.'):
             E('coverage', f'L{k}: {cov:.3f} of the core is drawn (want {t["coverage_min"]})',
               _at(big_miss))
         if share > t['spill_max']:
-            E('spill', f'L{k}: {share:.3f} of the drawn floor is off the walkable area (max {t["spill_max"]})', _at(big))
+            E('spill', f'L{k}: {share:.3f} of the drawn floor is off the floor (max {t["spill_max"]})', _at(big))
         if roof > t['roof_max']:
-            E('no roofs', f'L{k}: a {roof:.1f} yalm² piece of floor where nothing is walkable (max {t["roof_max"]})',
+            E('no roofs', f'L{k}: a {roof:.1f} yalm² piece of floor where the layers show no floor (max {t["roof_max"]})',
               _at(big))
     for k in floors:
         if k not in data.levels:
             E('levels', f'floor-L{k} is drawn but the data has no level {k}', _at(floors[k]))
     # walls on the edge
     edge_ref = shapely.union_all([*(b for g in data.walk.values() for b in boundary_lines(g)),
+                                  *(b for g in data.floor.values() for b in boundary_lines(g)),
                                   *(b for g in data.ref.values() for b in boundary_lines(g))] or [LineString()])
     pts = sample(walls_all, t['sample_mu'])
     dw = dist_to(pts, edge_ref) / Y
+    if data.ledge is not None and len(dw):                # a ledge (a height step over climb) is an edge too
+        g = data.ledge.shape[0]
+        xy = np.array([(p.x, p.y) for p in pts]) * g / 512.0
+        c, r = np.clip(xy[:, 0].astype(int), 0, g - 1), np.clip(xy[:, 1].astype(int), 0, g - 1)
+        dw = np.minimum(dw, data.ledge[r, c])
     if len(dw):
         m['walls_on_edge'] = {'p95': round(float(np.percentile(dw, 95)), 3), 'max': round(float(dw.max()), 3),
                               'points': len(dw)}
@@ -527,7 +613,7 @@ def check(drawing, data, labels=None, repo='.'):
     gaps = shapely.union_all([f['geometry'] for f in data.exits + data.doors] or [Polygon()]).buffer(t['door_near'] * Y)
     ref_pts, seam_skip = [], 0
     for k in data.levels:
-        others = shapely.union_all([data.walk[j] for j in data.levels if j != k] or [Polygon()])
+        others = shapely.union_all([data.floor[j] for j in data.levels if j != k] or [Polygon()])
         others = others.buffer(t['seam'] * Y) if not others.is_empty else others
         for p in sample(boundary_lines(data.ref[k]), t['sample_mu']):
             if gaps.contains(p) or (not others.is_empty and others.contains(p)):
@@ -555,7 +641,8 @@ def check(drawing, data, labels=None, repo='.'):
     if rooms:
         m['rooms'] = rooms
     if not drawing.interiors.is_empty:
-        allowed = shapely.union_all([*data.rooms.values(), data.walk.get(0, Polygon()), data.ref.get(0, Polygon())])
+        allowed = shapely.union_all([*data.rooms.values(), data.floor.get(0, Polygon()), data.ref.get(0, Polygon()),
+                                     data.excluded])
         out_i = drawing.interiors.difference(allowed.buffer(t['spill_grow'] * Y))
         share = out_i.area / drawing.interiors.area
         m['interiors_spill_share'] = round(share, 4)
@@ -642,6 +729,12 @@ def check(drawing, data, labels=None, repo='.'):
     if simp['vertices_per_100_yalm'] > t['detail_vpm'] or simp['short_share'] > t['detail_short']:
         W('over-detail', f'{simp["vertices_per_100_yalm"]} wall vertices per 100 yalm (max {t["detail_vpm"]}), '
           f'{simp["short_share"]:.0%} of segments under {t["short_seg"]} yalm (max {t["detail_short"]:.0%})', None)
+    # the floor nobody walks, listed for the decorator with its reason, and how much of it is drawn
+    held = shapely.union_all([all_floor, drawing.interiors, *drawing.context, *drawing.water])
+    m['not_walkable'] = [{'id': p['id'], 'level': p['level'], 'sub_area': p['sub_area'], 'area_yalm2': p['area'],
+                          'at': _at(p['geom']), 'reason': p['reason'], 'note': p['note'], 'context': p['context'],
+                          'drawn': round(p['geom'].intersection(held).area / p['geom'].area, 2)}
+                         for p in data.unwalked]
     # labels
     if labels is not None:
         errors += label_errors(labels, data, drawing, repo)
@@ -727,7 +820,7 @@ def label_errors(labels, data, drawing, repo='.'):
 # ---- reports and crops -------------------------------------------------------------------------------------------
 
 def crop(drawing, data, at, path, size=24.0, px=768):
-    """A crop around `at` (map units): the walkable area grey, the reference outline dashed, the drawn floor blue,
+    """A crop around `at` (map units): the surveyor's floor grey, the reference outline dashed, the drawn floor blue,
     walls red, hidden walls orange dashed. Rendered with rsvg-convert."""
     import subprocess
     import tempfile
@@ -743,7 +836,7 @@ def crop(drawing, data, at, path, size=24.0, px=768):
     def d_lines(lines):
         return ' '.join('M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in ln.coords) for ln in lines)
     w = size / px
-    body = ''.join(f'<path d="{d_of(g)}" fill="#ccc" fill-rule="evenodd"/>' for g in data.walk.values())
+    body = ''.join(f'<path d="{d_of(g)}" fill="#ccc" fill-rule="evenodd"/>' for g in data.floor.values())
     body += ''.join(f'<path d="{d_of(g)}" fill="none" stroke="#777" stroke-width="{2 * w}" '
                     f'stroke-dasharray="{6 * w}"/>' for g in data.ref.values())
     body += ''.join(f'<path d="{d_of(g)}" fill="#3a6fd8" fill-opacity="0.25" fill-rule="evenodd"/>'
@@ -773,8 +866,31 @@ def report_md(res):
                 crop_note = f' [crop]({f["crop"]})' if f.get('crop') else ''
                 lines.append(f'- **{f["check"]}**: {f["message"]}{at}{crop_note}')
             lines.append('')
+    nw = res['measures'].get('not_walkable') or []
+    if nw:
+        lines += ['## Floor nobody walks', '', 'Floor the layers show that is not walkable. It is floor: draw it '
+                  '(the way past an exit in `context`). The decorator explains each one later.', '',
+                  '| piece | level | room | yalm² | at | drawn | reason |', '|---|---|---|---|---|---|---|']
+        lines += [f'| {p["id"]} | {p["level"]} | {p["sub_area"] or ""} | {p["area_yalm2"]} | '
+                  f'{tuple(round(v) for v in p["at"]) if p["at"] else ""} | {p["drawn"]:.0%} | {p["reason"]} |'
+                  for p in nw]
+        lines.append('')
     lines += ['## Measures', '', '```json', json.dumps(res['measures'], indent=1, sort_keys=True), '```', '']
     return '\n'.join(lines)
+
+
+GEOMETRY = ('structure', 'coverage', 'spill', 'no roofs', 'levels', 'walls on the edge', 'edge covered', 'exits', 'doors',
+            'markers', 'stairs', 'rooms')
+
+
+def preview_check(bundle, folder, repo='.'):
+    """The free geometry check of `compose --preview` (SPEC 18): drawcheck's geometry errors on folder/out/drawing.svg,
+    as text lines. Not a round: nothing is logged or written, and there are no crops or warnings."""
+    res = check(read_drawing(os.path.join(folder, 'out', 'drawing.svg'), repo), Data(bundle), None, repo)
+    errs = [(c, msg, at) for c, msg, at in res['errors'] if c in GEOMETRY]
+    lines = [f'geometry check (free, not a drawcheck round): {len(errs)} errors']
+    lines += [f'- {c}: {msg}' + (f' at ({at[0]:.1f}, {at[1]:.1f})' if at else '') for c, msg, at in errs]
+    return lines
 
 
 class RoundLimit(SystemExit):

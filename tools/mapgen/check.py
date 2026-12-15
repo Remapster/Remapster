@@ -26,7 +26,6 @@ from .compose import gen_ids
 from .bundle import polygons, union
 from .frame import project
 from . import structure as ST
-from .params import load_settings
 from .walkable import floor_mask, poc_polygon
 
 WALL_LUM = 90         # wall strokes are about (67, 34, 5); parchment, grid and lettering are lighter
@@ -418,7 +417,8 @@ def build(bundle, client, repo='.', baselines=None):
         result['seeds'] = seeds
         result['seed_fallback'] = rj['main'].get('fallback')
         result['unseeded'] = unseeded_doors(rj)
-    result['findings'] = load_settings(bundle.map, repo).get('findings', {})
+    from .notes import findings
+    result['findings'] = findings(bundle)
     levels = sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'}) or [0]
     svg_path = os.path.join(bundle.zone, 'map.svg')
     result['svg'] = os.path.exists(svg_path)
@@ -650,7 +650,7 @@ def report(bundle, frame, r):
     if r.get('criteria'):
         lines += criteria_md(r['criteria'])
     lines += ['', '## Findings', '']
-    lines += [f'- **{k}**: {v}' for k, v in r['findings'].items()] or ['None recorded in metadata/mapgen.']
+    lines += [f'- **{k}**: {v}' for k, v in r['findings'].items()] or ['None recorded in the status files.']
     lines += ['', '## Gate', '', '| check | result | enforced |', '|---|---|---|']
     lines += [f'| {k} | {v} | {k in r["gate_enforced"]} |' for k, v in r['gate'].items()]
     if r['svg_missing_ids']:

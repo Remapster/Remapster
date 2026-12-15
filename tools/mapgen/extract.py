@@ -31,6 +31,7 @@ Outputs (build): zones/<zone>/map<N>/extract/texturemap.<layer>.webp (texture gr
 heightmap.<layer>.webp (height grid, the trimmed visual mesh's height) with sidecars holding the layer's coverage.
 A height map's range is its layer's walkable floor range (the target spans) widened by PAD_BELOW and PAD_ABOVE, the
 same for every zone; heights outside it are clamped to its ends, and the sidecar records the range and what was clamped.
+It also writes extract/floor.geojson, the surveyor's floor that nobody walks (SPEC 18, `survey`).
 Caches, views and overlays go to build/mapgen/<map>/extract/.
 """
 import argparse
@@ -66,6 +67,10 @@ SMOOTH_YALM = 2.0
 VIEW_PX = 1200
 TRIM = 'trim.json'
 OUT_DIR = 'extract'
+FLOOR = 'floor.geojson'     # the surveyor's floor that is not walkable (SPEC 18), next to the layer maps
+FLOOR_MIN = 9.0             # yalm²: smaller unreached pieces are furniture, posts and kerbs (drawcheck's hole size)
+EXIT_NEAR = 3.0             # yalm from an exit box: unreached floor there is the way on past the exit (the brief's rule)
+JOINED = 1.0                # yalm: floor nobody walks must lie this close to walkable floor or a room to be this place's
 
 
 # ---- data --------------------------------------------------------------------------------------------------------
@@ -111,14 +116,15 @@ def scene(bundle, client=None):
 
 
 def floor_spans(bundle):
-    """Every floor span of the main and sub-area bakes: dict of u, v (map units), h, source name, level, reached."""
+    """Every floor and water span of the main and sub-area bakes: dict of u, v (map units), h, source name, level,
+    reached (dry floor only), water, and the bake cell i, j."""
     frame = bundle.frame()
     rz = R.load(bundle)
     names = ['main'] + [f'sa{k}' for k in sorted(int(k) for k in frame['client'].get('sub_area_dats', {}))]
-    parts = {k: [] for k in ('u', 'v', 'h', 'source', 'level', 'reached')}
+    parts = {k: [] for k in ('u', 'v', 'h', 'source', 'level', 'reached', 'water', 'i', 'j')}
     for nm in names:
         s = B.load_spans(bundle.path('nav', f'{nm}.spans.npz'))
-        dry = s['area'] == 1
+        dry = (s['area'] == B.AREA_FLOOR) | (s['area'] == B.AREA_WATER)
         x, n = R.centres(s)
         u, v = project(frame, x[dry], n[dry])
         parts['u'].append(u)
@@ -126,7 +132,10 @@ def floor_spans(bundle):
         parts['h'].append(R.floor_h(s)[dry])
         parts['source'].append(np.full(dry.sum(), nm))
         parts['level'].append(rz[f'{nm}_level'][dry])
-        parts['reached'].append(rz[f'{nm}_reached'][dry])
+        parts['reached'].append(rz[f'{nm}_reached'][dry] & (s['area'][dry] == B.AREA_FLOOR))
+        parts['water'].append(s['area'][dry] == B.AREA_WATER)
+        parts['i'].append(s['i'][dry])
+        parts['j'].append(s['j'][dry])
     out = {k: np.concatenate(v) for k, v in parts.items()}
     out['cell_u2'] = (float(s['cs']) * frame['s']) ** 2
     return out
@@ -355,6 +364,96 @@ def overall(sp, statuses):
             'visible_share': round(float((visible & reached).sum() / n), 4),
             'untargeted_share': round(float((reached & ~targeted).sum() / n), 4),
             'by_source': by_source}
+
+
+# ---- the surveyor's floor (SPEC 18) --------------------------------------------------------------------------------
+
+def survey(bundle, sp, per, trim):
+    """Floor that nobody reaches but the layers show (SPEC 18): unreached floor and water spans visible in a layer,
+    within the agent height of that layer's floor surface (so not the top of a wall, a crate or a roof), in pieces of
+    at least FLOOR_MIN yalm², joined to walkable floor or a room (within JOINED yalm). Each piece gets a level, the sub-area whose room holds it, and a reason; pieces at an
+    exit (and those joined to them) are the way on past it, context rather than floor, and water is drawn as water. Walkable floor stays in
+    walkable.geojson. Returns the features of floor.geojson."""
+    import shapely
+    from .bundle import feature, polygons, stable_id
+    from .walkable import CellFrame
+    frame = bundle.frame()
+    Y, near = frame['s'], frame['params']['agent_height']
+    k = 2048 / 512
+    rr = np.clip((sp['v'] * k).astype(int), 0, 2047)
+    cc = np.clip((sp['u'] * k).astype(int), 0, 2047)
+    pick = np.zeros(len(sp['u']), bool)
+    layers_of = np.zeros(len(sp['u']), np.int64)
+    names = [lay['name'] for lay in trim['layers']]
+    for bit, lay in enumerate(trim['layers']):
+        surf = floor_surface(sp, targets(lay, sp), frame, 2048)
+        m = per[lay['name']][2] & ~sp['reached'] & (np.abs(sp['h'] - surf[rr, cc]) <= near)
+        pick |= m
+        layers_of[m] |= 1 << bit
+    walk = bundle.read_features('geometry', 'walkable.geojson')
+    rooms = [f for f in walk if f['properties']['kind'] == 'interior']
+    levels = [f for f in walk if f['properties']['kind'] == 'walkable']
+    exits = shapely.union_all([f['geometry'] for f in bundle.read_features('geometry', 'features.geojson')
+                               if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
+                              or [shapely.Polygon()])
+    pieces = []
+    for src in np.unique(sp['source'][pick]):
+        sel = pick & (sp['source'] == src)
+        cf = CellFrame(B.load_spans(bundle.path('nav', f'{src}.spans.npz')), frame)
+        for poly in polygons(cf.mask_polygon(sp['i'][sel], sp['j'][sel])):
+            if poly.area / (Y * Y) < FLOOR_MIN:
+                continue
+            inside = sel & shapely.contains_xy(poly.buffer(0.01 * Y), sp['u'], sp['v'])
+            h = sp['h'][inside]
+            pieces.append({'geom': poly, 'src': str(src), 'h': [round(float(h.min()), 2), round(float(h.max()), 2)],
+                           'mid': float(np.median(h)), 'water': bool(sp['water'][inside].mean() > 0.5),
+                           'layers': [n for b, n in enumerate(names) if np.bitwise_or.reduce(layers_of[inside]) >> b & 1]})
+    for p in pieces:
+        g, mid = p['geom'], p['mid']
+        p['sub_area'] = int(p['src'][2:]) if p['src'] != 'main' else next(
+            (f['properties']['sub_area'] for f in rooms if f['geometry'].intersection(g).area > 0.5 * g.area
+             and f['properties']['h'][0] - near <= mid <= f['properties']['h'][1] + near), None)
+        touch = {}
+        for f in levels:
+            lo, hi = f['properties']['h']
+            if lo - near <= mid <= hi + near:
+                a = f['geometry'].intersection(g.buffer(Y)).area
+                if a > 0:
+                    touch[f['properties']['level']] = touch.get(f['properties']['level'], 0.0) + a
+        p['level'] = max(touch, key=touch.get) if touch else 0
+        p['context'] = p['sub_area'] is None and g.distance(exits) <= EXIT_NEAR * Y
+    grew = True
+    while grew:                     # floor joined to the way past an exit is the way on too
+        grew = False
+        for p in pieces:
+            if not p['context'] and p['sub_area'] is None and any(
+                    q['context'] and q['level'] == p['level'] and q['geom'].distance(p['geom']) <= 0.5 * Y
+                    for q in pieces):
+                p['context'] = grew = True
+    # floor joined to no walkable floor or room (an island: ground outside the place, a roof at floor height) is not
+    # this place's floor, unless it is the way past an exit
+    placed = shapely.union_all([f['geometry'] for f in walk if f['properties']['kind'] in ('walkable', 'interior')])
+    out = []
+    for p in pieces:
+        if not p['context'] and p['geom'].distance(placed) > JOINED * Y:
+            continue
+        reason = ('water' if p['water'] else 'past an exit: the way on beyond the zone line' if p['context'] else
+                  'in a room but not reached: behind a counter, or on furniture' if p['sub_area'] is not None else
+                  'not reached: raised, blocked or closed off')
+        props = {'level': p['level'], 'h': p['h'], 'area_yalm2': round(p['geom'].area / (Y * Y), 1),
+                 'layers': p['layers'], 'source': p['src'], 'reason': reason, 'context': p['context'],
+                 'water': p['water'], 'walkable': False}
+        if p['sub_area'] is not None:
+            props['sub_area'] = p['sub_area']
+        out.append(feature(stable_id('floor', p['level'], p['geom']), 'floor', p['geom'], **props))
+    return sorted(out, key=lambda f: f['id'])
+
+
+def write_floor(bundle, sp, per, trim):
+    from .bundle import write_geojson
+    feats = survey(bundle, sp, per, trim)
+    write_geojson(os.path.join(bundle.zone, OUT_DIR, FLOOR), feats)
+    return feats
 
 
 # ---- pictures ------------------------------------------------------------------------------------------------------
@@ -627,6 +726,7 @@ def build(bundle, client=None):
     for p in glob.glob(os.path.join(glob.escape(folder), '*.json')):
         if os.path.basename(p)[:-5] not in keep:
             imgio.remove_image(folder, os.path.basename(p)[:-5])
+    report['floor'] = len(write_floor(bundle, sp, per, trim))
     bundle.write_json(report, OUT_DIR, 'cover.json')
     with open(bundle.path(OUT_DIR, 'cover.md'), 'w') as fh:
         fh.write(text + '\n')
@@ -671,9 +771,9 @@ def stack(rows, gap=12):
 
 def sheet(bundle, client=None, px=560):
     """Review images in build/mapgen/<map>/extract/sheet/: per layer the texture map, height map and coverage; per
-    review spot (metadata/mapgen/<map>.json review_spots) texture and coverage before (BEFORE) and after (trim.json).
+    review spot (the `review` notes, SPEC 18) texture and coverage before (BEFORE) and after (trim.json).
     The layers drawn for a spot are those with target floor in it. Returns the paths."""
-    from .params import load_settings
+    from .notes import review_spots
     from .texture import context
     frame = bundle.frame()
     sc, sp = scene(bundle, client), floor_spans(bundle)
@@ -703,7 +803,7 @@ def sheet(bundle, client=None, px=560):
             p = bundle.path(OUT_DIR, 'sheet', f'layer-{name}.png')
             img.save(p)
             paths.append(p)
-        for spot in load_settings(bundle.map).get('review_spots', []):
+        for spot in review_spots(bundle):
             v = parse_view(spot['box'])
             rows = []
             for tag in ('before', 'after'):
@@ -737,7 +837,7 @@ def sheet(bundle, client=None, px=560):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen extract', description=__doc__.split('\n\n')[0])
-    p.add_argument('action', choices=['view', 'meshes', 'cover', 'build', 'sheet'])
+    p.add_argument('action', choices=['view', 'meshes', 'cover', 'floor', 'build', 'sheet'])
     p.add_argument('map')
     p.add_argument('--layer', help='a layer of trim.json, or none for the untrimmed scene (view, meshes)')
     p.add_argument('--kind', default='tex', choices=['tex', 'depth', 'cover'], help='view: texture, height or coverage')
@@ -756,6 +856,15 @@ def main(argv=None):
         print(meshes(b, a.layer, a.box, a.at))
     elif a.action == 'cover':
         print(cover_all(b)[0])
+    elif a.action == 'floor':
+        sp = floor_spans(b)
+        _, _, per = cover_all(b, sp=sp)
+        feats = write_floor(b, sp, per, read_trim(b))
+        print(f'{os.path.join(b.zone, OUT_DIR, FLOOR)}: {len(feats)} pieces of floor nobody reaches')
+        for f in feats:
+            pr = f['properties']
+            print(f'  {f["id"]} L{pr["level"]} {pr.get("sub_area", "")} {pr["area_yalm2"]} yalm² h {pr["h"]} '
+                  f'{[round(t) for t in f["geometry"].bounds]}: {pr["reason"]}')
     elif a.action == 'sheet':
         print('\n'.join(sheet(b)))
     else:

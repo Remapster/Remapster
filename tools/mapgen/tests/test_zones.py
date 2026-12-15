@@ -304,6 +304,19 @@ class HeightStageTests(TempDir):
         self.assertFalse(os.path.exists(os.path.join(b.zone, 'heightmap.L7.json')))
         self.assertFalse(os.path.exists(os.path.join(b.zone, 'heightmap.L7.webp')))
 
+    def test_extracted_map_keeps_level_maps_in_build(self):
+        """SPEC 18: with trim.json the level maps are compose's tone source only: build/, and none left in zones/."""
+        b = self.run_two_levels()
+        with open(os.path.join(b.zone, 'trim.json'), 'w') as fh:
+            fh.write('{"format": "remapster-trim/1", "layers": []}\n')
+        from tools.mapgen import heights
+        heights.build(b)
+        self.assertEqual([n for n in os.listdir(b.zone) if n.startswith('heightmap')], [])
+        self.assertEqual(heights.level_folder(b), b.path('heights'))
+        h, side = imgio.read_height(heights.level_folder(b), 'heightmap.L0')
+        self.assertTrue(np.isfinite(h).any())
+        self.assertEqual(side['frame'], os.path.relpath(os.path.join(b.zone, 'frame.json'), b.path('heights')))
+
     def test_rerun_leaves_no_diff(self):
         b = self.run_two_levels()
         before = contents(b.zone)

@@ -1,14 +1,16 @@
-"""The `brief` stage (SPEC.md 9.1): zones/<zone>/map<N>/brief.md, the generated facts the drawing agent starts from.
+"""The `brief` stage (SPEC.md 9.1): build/mapgen/<map>/brief.md, the generated facts the drawing agent starts from.
 
 Written from the data stages only: frame.json, the geojsons in zones/, the height map sidecars, the game map's
-sidecar (its measured shift), the geometry summary in build/ and, when the map has one, the extraction's trim.json and
-layer sidecars (SPEC 16). It never reads metadata/mapgen (findings), the art,
-check output or any earlier attempt's report. Deterministic: a rerun on the same data writes the same file.
+sidecar (its measured shift), the geometry summary in build/ and, when the map has one, the extraction's trim.json,
+layer sidecars and floor.geojson (SPEC 16, 18), and the cartographer's notes (SPEC 18, leak-checked like the sandbox).
+It never reads the status files, the art, check output or any earlier attempt's report. Deterministic: a rerun on the
+same data writes the same file. It is generated, so it is not committed.
 """
 import os
 import time
 
 from . import imgio
+from .heights import level_folder
 from .imgio import atomic_write
 
 
@@ -111,6 +113,25 @@ def pictures(bundle, trim):
     return lines
 
 
+def shapely_box_union(boxes):
+    import shapely
+    return shapely.union_all([shapely.box(*b) for b in boxes] or [shapely.Polygon()])
+
+
+def notes_section(notes):
+    """The cartographer's notes for this map (SPEC 18), as written: who, when, what they apply to, and why."""
+    if not notes:
+        return []
+    out = ['', '## Notes for this map', '', 'From `cartographer.notes.json`: instructions for this map from the owner '
+           'and the agents before you. They override the general rules where they differ. `exclude` means: do not '
+           'draw it, drawcheck does not expect it.', '']
+    for n in notes:
+        at = ', '.join(f'{k} {v}' for k, v in n.get('applies_to', {}).items())
+        out.append(f'- **{n["id"]}** ({n["kind"]}{"; " + at if at else ""}; {n["by"]}, {n["at"]}): {n["text"]}'
+                   + (f' Why: {n["why"]}' if n.get('why') else ''))
+    return out
+
+
 def zone_title(frame, repo):
     from tools.gatherers.cli import zone_name
     return zone_name(repo, frame['zone']) or f'Zone {frame["zone"]}'
@@ -140,12 +161,12 @@ def text(bundle, repo='.'):
              f'- Kind: **{p["theme_kind"]}**. ' + ('Walls are built: rule them straight (`rm-m-wall_built`).'
                                                  if p['theme_kind'] in ('town', 'dungeon') else
                                                  'Edges are natural (`rm-m-wall`, wobbled by compose).'),
-             f'- Scale: {s} map units per yalm ({1 / s:.2f} yalm per map unit). Tolerances in PROMPT.md are in '
+             f'- Scale: {s} map units per yalm ({1 / s:.2f} yalm per map unit). Tolerances in CARTOGRAPHER.md are in '
              'yalm; multiply by this to get map units.',
              f'- Climb: steps up to {p["climb"]} yalm are walked over; larger rises are edges.']
     sides = {}
     for k in sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'}):
-        side = imgio.sidecar(bundle.zone, f'heightmap.L{k}')
+        side = imgio.sidecar(level_folder(bundle), f'heightmap.L{k}')
         if side:
             sides[k] = side['height']
     lines += ['', '## Levels', '', 'Level 0 is the lowest floor. Each level is a separate `floor-L<k>` group.', '',
@@ -205,19 +226,23 @@ def text(bundle, repo='.'):
     if trim and trim.get('layers'):
         lines += pictures(bundle, trim)
 
+    from . import notes as N
+    from .drawcheck import unwalked
+    ex_sa, ex_boxes, ex_feats = N.excluded(bundle)
     door_feats = [f for f in ff if f['properties']['kind'] == 'door']
     exit_feats = [f for f in ff if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
     rooms = {}
     for f in feats:
-        if f['properties']['kind'] == 'interior':
+        if f['properties']['kind'] == 'interior' and f['properties'].get('sub_area') not in ex_sa:
             sa = f['properties'].get('sub_area')
             rooms.setdefault(sa, []).append(f)
     if rooms:
         import shapely
         lines += ['', '## Rooms', '', 'The floor of each sub-area (shop, inn, house, stable), measured by its own '
                   'bake. Draw each room\'s own floor as one closed outline in `interiors`, in the shape the texture '
-                  'map shows, not the trigger box in `features.geojson`. drawcheck wants 85% of each room\'s floor '
-                  'inside such an outline. Rooms that share a box sit one above the other: draw both outlines. '
+                  'map shows, not the trigger box in `features.geojson`. A room\'s floor includes the part nobody '
+                  'reaches (behind its counter, under its furniture): see "Floor nobody walks". drawcheck wants 85% '
+                  'of each room\'s floor inside such an outline. Rooms the notes exclude are not listed. Rooms that share a box sit one above the other: draw both outlines. '
                   '`doors` lists the doors within 1 yalm of the room: follow them to see how rooms, back passages and '
                   'stairs join.', '',
                   '| sub-area | floor (map units²) | height (yalm) | box (map units) | layer | doors |',
@@ -228,6 +253,18 @@ def text(bundle, repo='.'):
             h = [min(x[0] for x in hs), max(x[1] for x in hs)]
             lines.append(f'| {sa} | {g.area:.1f} | {h} | {_bbox(g.bounds)} | {sub_layer(trim, sa) or "-"} | '
                          f'{", ".join(near_ids(g, door_feats, s)) or "-"} |')
+
+    lines += notes_section(N.notes(bundle, 'cartographer'))
+    free = [x for x in unwalked(bundle, ex_sa, shapely_box_union(ex_boxes), N.floor_reasons(bundle))
+            if not x['context']]
+    if free:
+        lines += ['', '## Floor nobody walks', '', 'Floor the pictures show that no path reaches: a fountain\'s basin, '
+                  'the strip behind a counter, a planter, a raised plinth. It is still floor: draw it as floor (in '
+                  'its room\'s outline when it is in a room, as `water` when it is water). Someone else explains '
+                  'later why it is not walkable (a counter, a tree, a basin). drawcheck counts it as floor.', '',
+                  '| piece | level | room | yalm² | box (map units) | reason |', '|---|---|---|---|---|---|']
+        lines += [f'| {x["id"]} | {x["level"]} | {x["sub_area"] or ""} | {x["area"]} | {_bbox(x["geom"].bounds)} | '
+                  f'{x["reason"]} |' for x in sorted(free, key=lambda x: -x['area'])]
 
     warn = []
     for u in summary.get('unreached', []):
@@ -241,9 +278,9 @@ def text(bundle, repo='.'):
                             'here: draw it faintly in `context` for its whole length as the texture map shows it, '
                             'with its treads in `stairs` (and a `<desc>`) if it is a stairway.')
                 continue
-            warn.append(f'Floor no path reaches (roof, ledge, bridge or road beyond an exit): {u["area_u2"]} map '
-                        f'units² at {_bbox(u["bbox"])}, height {u["h"]}. Not walkable: if the game map draws it (a '
-                        'bridge, an approach), draw it faintly in `context`; otherwise leave it out.')
+            warn.append(f'Floor no path reaches: {u["area_u2"]} map units² at {_bbox(u["bbox"])}, height {u["h"]}. '
+                        'Where the pictures show it at floor height it is in "Floor nobody walks": draw it as floor. '
+                        'The rest (a roof, the top of a wall) stays out.')
     for w in summary.get('water', []):
         if w.get('touches'):        # water no floor touches is hidden under the town (drains, a cistern): not listed
             warn.append(f'Water: {w["area_u2"]} map units² at {_bbox(w["bbox"])}, height {w["h"]}. Draw it in '
@@ -276,10 +313,14 @@ def text(bundle, repo='.'):
     return '\n'.join(lines)
 
 
+def path(bundle):
+    return bundle.path('brief.md')
+
+
 def build(bundle, repo='.'):
     t0 = time.time()
     out = text(bundle, repo)
-    atomic_write(os.path.join(bundle.zone, 'brief.md'), out)
+    atomic_write(path(bundle), out)
     bundle.log('brief', t0, bytes=len(out.encode()))
     return out
 

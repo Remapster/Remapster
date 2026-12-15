@@ -2,7 +2,7 @@
 
 Writes build/mapgen/<map>/<name>/: `full.png` and `street.png` set the composed map (zones/.../map.png) beside each
 `--against` image (earlier attempts' map.png), Spalose's art and the game map; `spot-<spot>.png` does the same at
-full resolution for each review spot of metadata/mapgen/<map>.json, with the extracted texture map of each layer as
+full resolution for each review spot (the `review` notes, SPEC 18), with the extracted texture map of each layer as
 the first tiles. The art is shifted by check's measured art offset (criteria L1) and the game map by its measured
 shift, so all panels show the same place. These images hold Square Enix-derived renders and Spalose's art: they stay
 in build/ and are never committed.
@@ -13,7 +13,7 @@ import os
 from PIL import Image
 
 from .extract import captioned, row, stack
-from .params import load_settings
+from .notes import review_spots
 
 STREET = (112, 100, 450, 475)                 # map units: the street area, as in earlier reports' side-by-side
 
@@ -56,7 +56,7 @@ def build(bundle, name, against=(), repo='.'):
     layers = sorted(n[len('texturemap.'):-len('.webp')] for n in os.listdir(ex)
                     if n.startswith('texturemap.') and n.endswith('.webp')) if os.path.isdir(ex) else []
     tex = {lay: Image.open(os.path.join(ex, f'texturemap.{lay}.webp')) for lay in layers}
-    for spot in load_settings(bundle.map).get('review_spots', []):
+    for spot in review_spots(bundle):
         box = spot['box']
         width = 520
         tiles = [panel(im, box, width, f'texture map, {lay}') for lay, im in tex.items()]

@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from . import imgio
 from .bundle import Bundle
+from .heights import level_folder
 
 GALLERY = 'docs/mapgen/gallery'
 INDEX = f'{GALLERY}/gallery.json'
@@ -42,9 +43,9 @@ def name_of(spot):
     return f'{spot["map"]}-{spot["id"]}'
 
 
-def window(bundle, name, u, v, size):
+def window(bundle, name, u, v, size, folder=None):
     """(x, y, w, h) in the raster's pixels for a square of `size` map units centred on (u, v), clipped."""
-    side = imgio.sidecar(bundle.zone, name)
+    side = imgio.sidecar(folder or bundle.zone, name)
     k = side['size'][0] / 512.0
     x0, y0 = int(round((u - size / 2) * k)), int(round((v - size / 2) * k))
     n = int(round(size * k))
@@ -80,9 +81,10 @@ def height_crop(bundle, spot):
     """The height crop at the spot: every level, the upper ones over the lower where they have floor."""
     best = None
     k = 0
-    while imgio.sidecar(bundle.zone, f'heightmap.L{k}'):
-        h, _ = imgio.read_height(bundle.zone, f'heightmap.L{k}',
-                                 window(bundle, f'heightmap.L{k}', *spot['at'], spot['size']))
+    folder = level_folder(bundle)
+    while imgio.sidecar(folder, f'heightmap.L{k}'):
+        h, _ = imgio.read_height(folder, f'heightmap.L{k}',
+                                 window(bundle, f'heightmap.L{k}', *spot['at'], spot['size'], folder))
         best = h if best is None else np.where(np.isfinite(h), h, best)
         k += 1
     return Image.fromarray(shade(best)).resize((PX, PX), Image.LANCZOS)

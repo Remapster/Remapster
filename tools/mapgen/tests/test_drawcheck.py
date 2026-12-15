@@ -64,7 +64,7 @@ GOOD_HIDDEN = 'M50,10 L54,10 M50,50 L54,50'
 TREADS = '<path class="rm-m-step" d="M71,12 L71,20 M73,12 L73,20 M75,12 L75,20"/>'
 
 
-class DrawcheckTests(unittest.TestCase):
+class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.b = make_map(self.tmp.name)
@@ -89,6 +89,8 @@ class DrawcheckTests(unittest.TestCase):
         args.update(kw)
         return svg(**args)
 
+
+class DrawcheckTests(Base):
     def test_good_drawing_passes(self):
         r = self.check(self.good())
         self.assertEqual(r['errors'], [])
@@ -307,6 +309,103 @@ class DrawcheckTests(unittest.TestCase):
     def test_scripted_drawing_passes(self):
         r = self.check(scripted.build(self.data, 0.5))
         self.assertEqual([c for c, _, _ in r['errors']], [])
+
+
+class FloorTests(Base):
+    """SPEC 18: drawcheck's target is the surveyor's floor (walkable plus extract/floor.geojson), the notes take areas
+    out, and a wall on a ledge of the extracted height maps is on the edge."""
+
+    def survey(self, *pieces):
+        bundle.write_geojson(os.path.join(self.b.zone, 'extract', 'floor.geojson'), list(pieces))
+        self.data = DC.Data(self.b)
+
+    def piece(self, fid, geom, **kw):
+        props = dict(level=0, h=[0, 1], area_yalm2=geom.area, layers=['ground'], source='main',
+                     reason='not reached: raised, blocked or closed off', context=False, water=False, walkable=False)
+        props.update(kw)
+        return bundle.feature(fid, 'floor', geom, **props)
+
+    def notes(self, role, *notes):
+        with open(os.path.join(self.b.zone, f'{role}.notes.json'), 'w') as fh:
+            json.dump({'format': 'remapster-notes/1', 'role': role, 'notes': list(notes)}, fh)
+        self.data = DC.Data(self.b)
+
+    def test_floor_nobody_walks_must_be_drawn_and_is_not_spill(self):
+        os.makedirs(os.path.join(self.b.zone, 'extract'))
+        self.survey(self.piece('floor.0.basin', box(60, 50, 80, 60)))
+        self.assertIn('coverage', self.errors(self.good()))                  # 200 of 4200 yalm² left out
+        both = poly_d(10, 10, 110, 50) + ' ' + poly_d(60, 49.9, 80, 60)
+        r = self.check(self.good(floor0=both, walls=GOOD_WALLS + ' M60,50 L60,60 L80,60 L80,50'))
+        self.assertEqual([c for c, _, _ in r['errors']], [])
+        row = r['measures']['not_walkable'][0]
+        self.assertEqual((row['id'], row['drawn'], row['reason']),
+                         ('floor.0.basin', 1.0, 'not reached: raised, blocked or closed off'))
+
+    def test_way_past_an_exit_and_water_are_allowed_not_required(self):
+        os.makedirs(os.path.join(self.b.zone, 'extract'))
+        self.survey(self.piece('floor.0.road', box(112, 20, 140, 40), context=True,
+                               reason='past an exit: the way on beyond the zone line'),
+                    self.piece('floor.0.pond', box(60, 50, 80, 60), water=True, reason='water'))
+        self.assertEqual(self.errors(self.good()), [])
+        more = poly_d(10, 10, 110, 50) + ' ' + poly_d(112, 20, 140, 40) + ' ' + poly_d(60, 50, 80, 60)
+        self.assertNotIn('spill', self.errors(self.good(floor0=more)))
+        self.assertNotIn('no roofs', self.errors(self.good(floor0=more)))
+
+    def test_room_floor_behind_a_counter_belongs_to_the_room(self):
+        self.b.write_features(self.data.feats + [bundle.feature('interior.1', 'interior', box(20, 60, 40, 80),
+                                                                level=0, sub_area=401, h=[0, 1])],
+                              'geometry', 'walkable.geojson')
+        os.makedirs(os.path.join(self.b.zone, 'extract'))
+        self.survey(self.piece('floor.0.strip', box(40, 60, 50, 80), sub_area=401,
+                               reason='in a room but not reached: behind a counter, or on furniture'))
+        self.assertIn('rooms', self.errors(self.good(interiors=poly_d(20, 60, 40, 80))))
+        self.assertNotIn('rooms', self.errors(self.good(interiors=poly_d(20, 60, 50, 80))))
+        self.notes('cartographer', {'id': 'counter', 'by': 'owner', 'at': '2026-12-15', 'kind': 'floor',
+                                    'applies_to': {'box': [39, 59, 51, 81]}, 'reason': 'behind the counter',
+                                    'text': 'floor'})
+        r = self.check(self.good(interiors=poly_d(20, 60, 50, 80)))
+        self.assertEqual(r['measures']['not_walkable'][0]['reason'], 'behind the counter')
+        self.assertEqual(r['measures']['not_walkable'][0]['note'], 'counter')
+
+    def test_excluded_room_is_not_expected_and_may_be_drawn(self):
+        self.b.write_features(self.data.feats + [bundle.feature('interior.1', 'interior', box(20, 60, 40, 80),
+                                                                level=0, sub_area=401, h=[0, 1])],
+                              'geometry', 'walkable.geojson')
+        self.data = DC.Data(self.b)
+        self.assertIn('rooms', self.errors(self.good()))
+        self.notes('cartographer', {'id': 'cutscene', 'by': 'owner', 'at': '2026-12-15', 'kind': 'exclude',
+                                    'applies_to': {'sub_area': 401}, 'text': 'leave it out'})
+        self.assertEqual(self.errors(self.good()), [])
+        self.assertEqual(self.errors(self.good(interiors=poly_d(20, 60, 40, 80))), [])
+
+    def test_excluded_box_leaves_its_floor_out(self):
+        self.notes('cartographer', {'id': 'box', 'by': 'owner', 'at': '2026-12-15', 'kind': 'exclude',
+                                    'applies_to': {'box': [90, 0, 120, 60]}, 'text': 'not this end'})
+        self.assertEqual(self.data.floor[0].bounds[2], 90.0)
+        self.assertNotIn('coverage', self.errors(self.good(floor0=poly_d(10, 10, 90, 50))))
+        self.assertNotIn('spill', self.errors(self.good()))                   # drawing it anyway is no error
+
+    def test_wall_on_a_ledge_is_on_the_edge(self):
+        """A wall along a height step inside the street (a kerb of 2 yalm at x = 80) fails without the layer height
+        maps and passes with them."""
+        far = GOOD_WALLS + ' M80,12 L80,48'
+        self.assertIn('walls on the edge', self.errors(self.good(walls=far)))
+        n = 512
+        x = (np.arange(n) + 0.5) * 512 / n
+        h = np.where(x[None, :] < 80, 0.0, 2.0).repeat(n, axis=0).astype(np.float32)
+        from tools.mapgen import imgio
+        imgio.write_height(os.path.join(self.b.zone, 'extract'), 'heightmap.ground', h, {'layer': 'ground'})
+        self.data = DC.Data(self.b)
+        self.assertNotIn('walls on the edge', self.errors(self.good(walls=far)))
+
+    def test_preview_check_is_free(self):
+        with open(os.path.join(self.folder, 'out', 'drawing.svg'), 'w') as fh:
+            fh.write(self.good(floor0=poly_d(10, 10, 100, 50)))
+        lines = DC.preview_check(self.b, self.folder)
+        self.assertTrue(lines[0].startswith('geometry check (free, not a drawcheck round): '))
+        self.assertTrue(any(line.startswith('- coverage:') for line in lines))
+        self.assertFalse(os.path.exists(os.path.join(self.folder, 'drawcheck.log')))
+        self.assertFalse(os.path.exists(os.path.join(self.folder, 'drawcheck.json')))
 
 
 class UsePointTests(unittest.TestCase):

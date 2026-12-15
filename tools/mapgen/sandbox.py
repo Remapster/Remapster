@@ -3,15 +3,17 @@ files the agent may see, `agent-out` copies its drawing to zones/ once drawcheck
 L11 (the agent never saw the art).
 
 agent-in holds:
-- PROMPT.md and view.py from tools/mapgen/agent/, style/ (style-sheet.md, tokens.json, tokens.css and
+- CARTOGRAPHER.md (the agent's instructions) and view.py from tools/mapgen/agent/, style/ (style-sheet.md, tokens.json, tokens.css and
   assets/stencils/), and format.md from docs/ornaments/: copies, pinned by their git blob, which must equal the
   committed version;
 - frame.json without the check settings (`params.art_style`, `params.client_style`), exits.json (the ornament
   file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent labels);
-- hardlinks to zones/: brief.md, features.geojson (RID boxes and markers), stairs.geojson (stair boxes found in the
-  texture map), the game map, and the texture and height map of each extracted layer (zones/.../extract/, SPEC 16;
-  a map with no extraction gets the level maps of SPEC 7 instead), with sidecars. Not walkable.geojson or
-  edges.geojson: the walkable area is drawcheck's reference only (SPEC 9.1);
+- a hardlink to brief.md (generated in build/mapgen/<map>/);
+- hardlinks to zones/: cartographer.notes.json (the notes for this map, SPEC 18), features.geojson (RID boxes and
+  markers), stairs.geojson (stair boxes found in the texture map), the game map, and the texture and height map of
+  each extracted layer (zones/.../extract/, SPEC 16; a map with no extraction gets the level maps of SPEC 7 instead),
+  with sidecars. Not walkable.geojson, edges.geojson or extract/floor.geojson: the floor is drawcheck's reference only
+  (SPEC 9.1, 18);
 - gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
   texture-map triples from build/mapgen/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
 - the previous drawing.svg and labels.json from zones/, if any.
@@ -36,12 +38,12 @@ from .imgio import atomic_write, json_text
 
 AGENT_DIR = 'tools/mapgen/agent'
 WRITABLE = ('out', 'scratch', 'views', 'preview')
-DOCS = [('PROMPT.md', f'{AGENT_DIR}/PROMPT.md'), ('view.py', f'{AGENT_DIR}/view.py'),
+DOCS = [('CARTOGRAPHER.md', f'{AGENT_DIR}/CARTOGRAPHER.md'), ('view.py', f'{AGENT_DIR}/view.py'),
         ('style/style-sheet.md', 'docs/style/style-sheet.md'), ('style/tokens.json', 'docs/style/tokens.json'),
         ('style/tokens.css', 'docs/style/tokens.css'), ('format.md', 'docs/ornaments/format.md')]
 STENCILS = 'assets/stencils'
-LINKED = ('brief.md', 'features.geojson', 'stairs.geojson')
-WITHHELD = ('walkable.geojson', 'edges.geojson')     # drawcheck's reference: never in agent-in
+LINKED = ('cartographer.notes.json', 'features.geojson', 'stairs.geojson')
+WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # drawcheck's reference: never in agent-in
 GALLERY = 'docs/mapgen/gallery'
 GALLERY_BUILD = 'build/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
@@ -49,7 +51,7 @@ EXTRACTED = 'extract'                       # zones/.../extract/: the agent-extr
 CHECK_PARAMS = ('art_style', 'client_style')
 PREVIOUS = ('drawing.svg', 'labels.json')
 CHECK_OUT = ('drawcheck.json', 'drawcheck.md', 'drawcheck.log')
-ROUNDS = 3                                  # drawcheck runs the agent may make (PROMPT.md, SPEC 9.3)
+ROUNDS = 3                                  # drawcheck runs the agent may make (CARTOGRAPHER.md, SPEC 9.3)
 RUN_LOG = 'drawcheck.log'
 # Calls that turn a picture into outlines or polygons. A scratch script may measure a step, never trace one (SPEC 9.1).
 TRACING = re.compile(r'find_contours|marching_squares|\bcontourf?\s*\(|findContours|approxPolyDP|approximate_polygon|'
@@ -151,6 +153,11 @@ def build(bundle, repo='.', force=False, pin=True):
     placed['frame.json'] = None
     atomic_write(os.path.join(folder, 'exits.json'), json_text(exits_doc(bundle, repo)))
     placed['exits.json'] = None
+    from . import brief
+    if not os.path.exists(brief.path(bundle)):
+        raise SystemExit(f'{brief.path(bundle)}: no brief, run the brief stage first')
+    _place_link(brief.path(bundle), os.path.join(folder, 'brief.md'))
+    placed['brief.md'] = None
     extracted = os.path.join(bundle.zone, EXTRACTED)
     has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
     if has_layers:

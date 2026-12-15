@@ -41,6 +41,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points
 
 from . import draw as D
+from . import heights as H
 from . import imgio
 from .bundle import file_hash, polygons
 from .params import load_settings
@@ -817,7 +818,7 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     drawing = Drawing(src, repo)
     levels = drawing.levels
     sh = tokens['shading']['height']
-    heights = Heights(bundle.zone, levels, sh['bands_town'] if town else sh['bands_field'])
+    heights = Heights(H.level_folder(bundle), levels, sh['bands_town'] if town else sh['bands_field'])
     stairs = stair_list(bundle)
     walls = walls_index(drawing, frame['s'])
     labels = read_labels(os.path.join(folder, 'labels.json')) if with_labels else []

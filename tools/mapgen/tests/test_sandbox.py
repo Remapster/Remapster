@@ -74,7 +74,7 @@ def make_map(repo, ornaments=True):
 class Sandbox(unittest.TestCase):
     def setUp(self):
         self.repo = TC.TempRepo().__enter__()
-        os.symlink(os.path.join(TC.REPO, 'tools'), os.path.join(self.repo.root, 'tools'))   # PROMPT.md, view.py
+        os.symlink(os.path.join(TC.REPO, 'tools'), os.path.join(self.repo.root, 'tools'))   # CARTOGRAPHER.md, view.py
         self.b = make_map(self.repo)
         self.folder = sandbox.build(self.b, self.repo.root, pin=False)
 
@@ -88,7 +88,7 @@ class Sandbox(unittest.TestCase):
 
 class BriefTests(Sandbox):
     def test_facts(self):
-        with open(os.path.join(self.b.zone, 'brief.md')) as fh:
+        with open(brief.path(self.b)) as fh:
             text = fh.read()
         for want in ('| z1 |', '| _1 |', 'homepoint_1', 'stairs.0.x', '(2.0, 4.0) map units', '--shifted',
                      'Kind: **town**', '1.0 map units per yalm'):
@@ -100,11 +100,11 @@ class BriefTests(Sandbox):
 class AgentInTests(Sandbox):
     def test_files(self):
         man = sandbox.read_manifest(self.folder)
-        for rel in ('PROMPT.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'format.md', 'features.geojson',
+        for rel in ('CARTOGRAPHER.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'format.md', 'features.geojson',
                     'stairs.geojson', 'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
                     'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/door.svg'):
             self.assertIn(rel, man, rel)
-        self.assertTrue(man['PROMPT.md']['blob'])
+        self.assertTrue(man['CARTOGRAPHER.md']['blob'])
         self.assertIsNone(man['brief.md']['blob'])
         for name in sandbox.WITHHELD:                                          # drawcheck's reference only
             self.assertNotIn(name, man)
@@ -142,6 +142,29 @@ class AgentInTests(Sandbox):
                             'steps'], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn('heightmap.ground', r.stderr)
+
+    def test_cartographer_notes_are_placed_briefed_and_leak_checked(self):
+        """SPEC 18: cartographer.notes.json goes into agent-in, the brief prints it, the room it excludes is not in
+        the Rooms table, and a note that mentions the art fails verify."""
+        self.b.write_features(self.b.read_features('geometry', 'walkable.geojson') + [
+            feature('interior.0.r', 'interior', box(150, 30, 170, 50), level=0, sub_area=466, h=[6, 7])],
+            'geometry', 'walkable.geojson')
+        doc = {'format': 'remapster-notes/1', 'role': 'cartographer', 'notes': [
+            {'id': 'house', 'by': 'owner', 'at': '2026-12-15', 'kind': 'exclude', 'applies_to': {'sub_area': 466},
+             'text': 'Leave out the cutscene house.', 'why': 'its door never opens'}]}
+        with open(os.path.join(self.b.zone, 'cartographer.notes.json'), 'w') as fh:
+            json.dump(doc, fh)
+        brief.build(self.b, self.repo.root)
+        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        self.assertIn('cartographer.notes.json', sandbox.read_manifest(folder))
+        with open(os.path.join(folder, 'brief.md')) as fh:
+            text = fh.read()
+        self.assertIn('**house** (exclude; sub_area 466; owner, 2026-12-15): Leave out the cutscene house.', text)
+        self.assertNotIn('| 466 |', text)
+        doc['notes'][0]['text'] = 'The art draws it.'
+        atomic_write(os.path.join(self.b.zone, 'cartographer.notes.json'), json.dumps(doc))   # the original is linked
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False, force=True)
 
     def test_walkable_in_the_sandbox_fails_verify(self):
         os.chmod(self.folder, 0o755)

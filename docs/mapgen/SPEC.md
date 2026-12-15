@@ -774,6 +774,21 @@ Added 2026-12-15 after the owner accepted the extraction (section 16). Step 3 of
 - **No labels.** The agent writes no `labels.json`. `compose --no-labels` draws no label, exits included, and leaves `metadata/ornaments/` alone. `buildings` holds only thin blocks inside the floor, and `decorations` stays empty.
 - **Process, enforced.** `drawcheck` logs each run to `agent-in/drawcheck.log` and refuses a run past 3 (`sandbox.ROUNDS`). agent-out and `check` run it without counting. `verify` (L11, and so `agent-out`) fails on more than 3 logged runs, on a `drawcheck.json` with no log, and on any scratch file that calls a contouring, tracing or vectorising routine (`sandbox.TRACING`: `find_contours`, `contour(`, `cv2`, `approxPolyDP`, `approximate_polygon`, `rasterio.features`, `polygonize`, `vectorize`, Douglas-Peucker and similar).
 
+## 18. Surveyor, cartographer, decorator; notes and status files
+
+Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's agents get names: the **surveyor** gathers the floor data (texture maps, height maps, the walkable mesh, the trims: section 16), the **cartographer** designs the floorplan (floors, walls, ledges, edges, rooms in the walls: sections 9 and 17), and the **decorator** adds the flourish of the original map and the notes from people (step 5, no instructions yet). `agent/EXTRACT.md` becomes `agent/SURVEYOR.md` and `agent/PROMPT.md` becomes `agent/CARTOGRAPHER.md`.
+
+**The cartographer draws floor, not just walkable floor.** A fountain's basin is floor, with no hole under it. Floor nobody walks stays in the drawing, and the decorator later says why (a hill curve, trees, a river, a counter). `drawcheck`'s target is the surveyor's floor: the walkable area plus `extract/floor.geojson`, which `extract build` (or `extract floor`) writes from the bake: unreached floor and water spans that a layer shows, within the agent height of that layer's floor surface, in pieces of 9 yalm² or more. Each piece has a level, the room that holds it and a reason (water; in a room, behind a counter or on furniture; raised, blocked or closed off; past an exit). Coverage, spill, the edge and rooms are measured on that floor; the walkable area stays for levels, exits and doors. A piece past an exit and water are allowed but not required. `drawcheck.md` lists each piece for the decorator with its reason and how much of it is drawn.
+
+**Notes and status files**, in the map's folder, one pair per role (`tools/mapgen/notes.py`):
+- `<role>.notes.json`: instructions and things to look at for that role on this map. Each note says who wrote it (the owner or an agent), when, why, its `kind` and what it `applies_to` (a sub-area id, a box, a feature id). Any role may write notes for a later one. Kinds the tools act on: `exclude` (drawcheck and the brief expect nothing there; drawing it is not an error), `floor` (the reason a piece of floor is not walkable) and `review` (a spot the review sheets crop). The brief prints the cartographer's notes and `agent-in` places `cartographer.notes.json`.
+- `<role>.status.json`: the role's state, decisions, findings and history, and the owner's approvals: who, when, the commit, and the git blobs of the approved inputs, so a rerun can tell whether they changed (`notes.stale`). `check` reads the findings from here.
+- Notes are agent inputs, so the sandbox's leak check (`sandbox.TRACES`) covers them: no Spalose art and no description of his map of the zone. `python -m tools.mapgen notes <map>` checks the format, the leak and the approvals.
+
+`metadata/mapgen/<map>.json` keeps only `params` (and the hide hook's `hidden`); its findings and review spots move to these files. `brief.md` is generated and moves to `build/mapgen/<map>/`. A map with an extraction keeps its level height maps (compose's tone source) in `build/mapgen/<map>/heights/`: only the layer maps are in `zones/`.
+
+**Two changes from drawing 1.** A wall on a ledge counts as on the edge: `walls on the edge` takes the smaller of the distance to the floor's edge and the distance to a height step over `climb` in any extracted layer height map. And `compose --preview` prints `drawcheck`'s geometry errors without counting a round.
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.

@@ -1,6 +1,6 @@
-# Extracting the texture and height maps: brief for the trimming agent
+# Extracting the texture and height maps: the surveyor
 
-You prepare the pictures a later agent will draw a map from. Today the pictures of a zone are top-down renders of its 3D models, cut at a fixed height over each floor level. Part of the floor players walk on is hidden in them: under roofs and ceilings, in rooms stacked under other rooms, under bridges and overhangs. Some things the game's own map shows are cut away. Your job is to decide, for one zone, what geometry to remove so that every walkable floor is visible from above, and to keep what the map needs for context. You do this by editing one file, `trim.json`. A script replays it later without you.
+You are the surveyor. You gather the floor data a later agent, the cartographer, draws a map from: the texture and height maps, the floor they show and the trims that expose it. You prepare the pictures it draws from. Today the pictures of a zone are top-down renders of its 3D models, cut at a fixed height over each floor level. Part of the floor players walk on is hidden in them: under roofs and ceilings, in rooms stacked under other rooms, under bridges and overhangs. Some things the game's own map shows are cut away. Your job is to decide, for one zone, what geometry to remove so that every walkable floor is visible from above, and to keep what the map needs for context. You do this by editing one file, `trim.json`. A script replays it later without you.
 
 Zone: Lower Jeuno, map key `245`. Run every command from the repository root.
 
@@ -73,8 +73,12 @@ Find each on the game's map, then in the renders.
 - Each of the five problems is fixed or explained.
 - `build/mapgen/245/extract/agent-notes.md` holds your notes: the layers and why, what you removed and kept and why, the five problems one by one (where they are in map units, what hid them, what you did), and anything you were unsure of.
 
+## Notes and status
+
+Read `zones/245/map1/surveyor.notes.json` first: instructions for this map from the owner and the agents before you. Each note has who wrote it, when, why, and what it applies to (a sub-area id, a box or a feature id). Write what you decide and find into `zones/245/map1/surveyor.status.json` (its `decisions` and `findings`, with the date and `"by": "surveyor"`), and add to `zones/245/map1/cartographer.notes.json` anything the cartographer must know (a sealed room, a room that only opens in a cutscene, floor behind a counter): one note each, with `by`, `at`, `kind`, `applies_to`, `text` and `why` (the format is in `tools/mapgen/notes.py`). The cartographer reads its notes, so they must not mention or describe the hand-drawn art. `extract build` also writes `extract/floor.geojson`: the floor the layers show that nobody reaches (a fountain's basin, the strip behind a counter). Check it lists what you expect.
+
 ## Rules
 
-- Write only `zones/245/map1/trim.json`, `build/mapgen/245/extract/agent-notes.md` and the views the tool writes. Do not change code. Small helper scripts of your own go in `build/mapgen/245/extract/scratch/`.
+- Write only `zones/245/map1/trim.json`, the notes and status files above, `build/mapgen/245/extract/agent-notes.md` and the views the tool writes. Do not change code. Small helper scripts of your own go in `build/mapgen/245/extract/scratch/`.
 - Do not open `build/mapgen/245/ref/art.png` or anything else derived from the hand-drawn art; the game's map is fine.
 - Prefer few, clear operations that name real objects over many small boxes.

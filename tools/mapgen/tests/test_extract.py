@@ -102,5 +102,53 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(st.tolist(), ['hidden'])
 
 
+
+class SurveyTests(unittest.TestCase):
+    """SPEC 18: the floor nobody walks, from unreached spans a layer shows at its floor's height."""
+
+    def test_basin_is_floor_island_and_pile_are_not(self):
+        import os
+        import tempfile
+        from shapely.geometry import box
+        from tools.mapgen import bundle
+        from tools.mapgen.tests import soup
+        with tempfile.TemporaryDirectory() as d:
+            b = bundle.Bundle('900', repo=d)
+            b.write_json(soup.frame(), 'frame.json')
+            np.savez(b.path('nav', 'main.spans.npz'), bmin=np.zeros(3), cs=1.0, ch=0.1, width=80, height=80)
+            cells = {}
+            for i in range(40):
+                for j in range(40):
+                    cells[i, j] = (0.0, True)
+            for i in range(15, 25):                        # a basin at the street's height that nobody enters
+                for j in range(15, 25):
+                    cells[i, j] = (0.3, False)
+            for i in range(30, 40):                        # a pile 5 yalm up: the top of something, not floor
+                for j in range(0, 10):
+                    cells[i, j] = (5.0, False)
+            for i in range(60, 70):                        # an island far from the street
+                for j in range(60, 70):
+                    cells[i, j] = (0.0, False)
+            ij = np.array(list(cells), int)
+            h = np.array([v[0] for v in cells.values()])
+            reached = np.array([v[1] for v in cells.values()])
+            sp = {'u': ij[:, 0] + 0.5, 'v': 512 - (ij[:, 1] + 0.5), 'h': h, 'source': np.full(len(h), 'main'),
+                  'level': np.zeros(len(h), int), 'reached': reached, 'water': np.zeros(len(h), bool),
+                  'i': ij[:, 0], 'j': ij[:, 1], 'cell_u2': 1.0}
+            street = box(0, 472, 40, 512).difference(box(15, 487, 25, 497)).difference(box(30, 502, 40, 512))
+            b.write_features([bundle.feature('walkable.0.a', 'walkable', street, level=0, piece=0, h=[0.0, 0.0])],
+                             'geometry', 'walkable.geojson')
+            b.write_features([], 'geometry', 'features.geojson')
+            trim = {'layers': [{'name': 'ground', 'target': [{}]}]}
+            per = {'ground': (None, None, np.ones(len(h), bool), None)}
+            out = X.survey(b, sp, per, trim)
+            self.assertEqual(len(out), 1)
+            f = out[0]
+            self.assertEqual(f['geometry'].bounds, (15.0, 487.0, 25.0, 497.0))
+            self.assertEqual({k: f['properties'][k] for k in ('level', 'context', 'water', 'layers', 'area_yalm2')},
+                             {'level': 0, 'context': False, 'water': False, 'layers': ['ground'], 'area_yalm2': 100.0})
+            self.assertTrue(f['properties']['reason'].startswith('not reached'))
+            self.assertFalse(os.path.exists(os.path.join(b.zone, 'extract')))   # survey writes nothing itself
+
 if __name__ == '__main__':
     unittest.main()

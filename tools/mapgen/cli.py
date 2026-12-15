@@ -7,7 +7,7 @@ numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and sk
 map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's drawing (SPEC 9.3). `agent-in <map>` fills
 the agent's sandbox build/mapgen/<map>/agent-in/ (SPEC 9.1) and `agent-out <map>` copies its drawing to zones/
 once drawcheck passes. `drawsheet <map> <name> [--against map.png ...]` writes the owner's review sheet for the
-composed map into build/mapgen/<map>/<name>/. Writes under build/mapgen/ and zones/, plus the generated section of
+composed map into build/mapgen/<map>/<name>/. `notes <map>` checks the map's notes and status files (SPEC 18). Writes under build/mapgen/ and zones/, plus the generated section of
 metadata/ornaments/<map>.json for maps with a settings file.
 """
 import argparse
@@ -133,7 +133,8 @@ def main(argv=None):
         return extract.main(argv[1:])
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'agent-in', 'agent-out',
-                                                'gallery', 'extract', 'drawsheet'], help='extract: see `extract -h` (SPEC 16)')
+                                                'gallery', 'extract', 'drawsheet', 'notes'],
+                   help='extract: see `extract -h` (SPEC 16)')
     p.add_argument('maps', nargs='*', help='map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FFXI install folder (read-only)')
@@ -163,6 +164,14 @@ def main(argv=None):
             print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "drawcheck.md")}')
             ok &= r['passed']
         return 0 if ok else 1
+    if a.stage == 'notes':
+        from . import notes
+        bad = 0
+        for m in a.maps:
+            probs = notes.problems(Bundle(m))
+            print(f'{m}: ' + ('notes and status files clean' if not probs else '\n  ' + '\n  '.join(probs)))
+            bad += len(probs)
+        return 1 if bad else 0
     if a.stage == 'drawsheet':
         from . import drawsheet
         if len(a.maps) != 2:
@@ -196,6 +205,9 @@ def main(argv=None):
             from . import compose
             r = compose.build(Bundle(m), preview=a.preview, labels=not a.no_labels)
             print(f'{m}: {r or "no drawing.svg, nothing composed"}')
+            if a.preview and r:
+                from . import drawcheck, sandbox
+                print('\n'.join(drawcheck.preview_check(Bundle(m), sandbox.folder_of(Bundle(m)))))
         else:
             r = run_stage(a.stage, Bundle(m), client)
         if a.stage in ('all', 'check'):

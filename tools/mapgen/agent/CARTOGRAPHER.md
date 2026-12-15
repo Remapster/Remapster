@@ -1,8 +1,10 @@
-# Drawing a map
+# Drawing a map: the cartographer
 
-You draw one map of a place in the game, freehand, as a cartographer would: walls ruled straight, clutter left out, stairs and levels made clear. You draw from three pictures of the place: the texture map (the place seen from above), the height map (how high the surface is, and where there is none) and the game's own map. A script (`compose`) then adds the shading and grid and builds the finished map from your drawing.
+You are the cartographer. You draw one map of a place in the game, freehand, as a cartographer would: walls ruled straight, clutter left out, stairs and levels made clear. You draw from three pictures of the place: the texture map (the place seen from above), the height map (how high the surface is, and where there is none) and the game's own map. A script (`compose`) then adds the shading and grid and builds the finished map from your drawing.
 
-**This step draws the walkable areas only**: the floor, its walls, the rooms behind the doors, the stairs, and the approaches beyond the exits. Landmarks (fountains, buildings, towers and arcs, mountains), labels and leader lines are a later step, by someone else. Leave them out, but draw the walkable floor round them as it really is.
+**You draw the floorplan**: the floor, its walls, ledges and edges, the rooms behind the doors and in the walls, the stairs, and the approaches beyond the exits. Draw floor, not just walkable floor. Floor nobody walks stays in the drawing: a fountain's basin (there is no hole under a fountain), the strip behind a shop counter, a planter, a raised plinth. The brief lists it under "Floor nobody walks". The decorator comes after you: it adds landmarks (the fountain itself, buildings, towers and arcs, trees, counters), labels and leader lines, and explains why some floor is not walkable. Leave those out.
+
+**Notes.** `cartographer.notes.json` holds instructions for this map from the owner and the agents before you: rooms to draw, rooms to leave out, places to look at. The brief repeats them under "Notes for this map". They override the general rules below where they differ. A note of kind `exclude` means: do not draw it; drawcheck does not expect it.
 
 The game's own map is the composition to follow. It decides what is shown, what is emphasised and what is left out, and it is drawn by hand. Keep that: your map should still look hand-drawn, not like a plan or a technical drawing. What you add on top is information the game map lacks: the true shape and position of the walls, the levels, the stairs, and dashed hidden walls under bridges. `compose` adds the height shading. Add a line only where it makes the place clearer.
 
@@ -16,8 +18,8 @@ Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map
 - No raster images, fonts, scripts, filters, clip paths, inline styles or transforms (except on `<use>`) in the SVG. Colours and widths come from the token classes, never from attributes.
 - Use only the classes in `style/tokens.css` and the stencils in `style/tokens.json`. Do not invent stencils.
 - Do not draw shading, the grid, the title banner, the compass or labels into the SVG. Do not write `labels.json`: labels are a later step.
-- Do not draw landmarks: no fountain, statue, tower, arc, building or tree. They are a later step. `buildings` is only for the thin blocks below, `decorations` stays empty.
-- Do not draw floor where the data has none, except faintly as `context`.
+- Do not draw landmarks: no fountain, statue, tower, arc, building, tree or counter. They are the decorator's. `buildings` is only for the thin blocks below, `decorations` stays empty. The floor under a landmark is still yours: draw it.
+- Do not draw floor where the pictures show none (a roof, the top of a wall), except faintly as `context`.
 - Do not draw treads outside a stair region without a `<desc>` saying what in the texture map shows them.
 - You have **3 rounds**: `drawcheck` runs at most 3 times. It refuses a fourth run, and a sandbox with more runs is rejected.
 - Your scripts may measure and may write the SVG from coordinates you chose. They must not turn a picture into outlines or polygons: no contouring, tracing, vectorising or line simplification of the height or texture map (`find_contours`, `marching_squares`, `contour(`, `findContours`, `approxPolyDP`, `approximate_polygon`, `potrace`, `rasterio.features`, `polygonize`, `vectorize`, Douglas-Peucker, `skimage.measure`, `cv2`). The sandbox check reads `scratch/` and rejects the drawing if a script does.
@@ -26,6 +28,7 @@ Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map
 
 | file | what it is |
 |---|---|
+| `cartographer.notes.json` | the notes for this map (above) |
 | `brief.md` | start here: the map's kind and scale, levels and their heights, exits, doors, markers, stair regions with scores, warnings, the game map's measured offset |
 | `frame.json` | the map frame: scale `s` (map units per yalm), the projection, grids |
 | `texturemap.<layer>.webp` | the place rendered from above with its own textures, one picture per layer. A layer shows a set of floors with everything over them taken away: roofs, ceilings, a room stacked above. The brief's "The pictures" says what each layer shows |
@@ -63,7 +66,7 @@ First look at every image in `gallery/` with its caption. Then make one pass ove
 
 | group | what goes in it | classes |
 |---|---|---|
-| `floor-L0`, `floor-L1`, ... | the walkable floor of each level, simplified, as filled paths | `rm-f-floor_built` (towns, dungeons), `rm-f-floor_field` (fields) |
+| `floor-L0`, `floor-L1`, ... | the floor of each level, walked on or not, simplified, as filled paths | `rm-f-floor_built` (towns, dungeons), `rm-f-floor_field` (fields) |
 | `water` | water the map shows | `rm-f-water`, `rm-f-water_city`, `rm-f-pond`; outlines `rm-m-water_edge` |
 | `context` | faint surroundings outside the walkable floor: a neighbouring road, a gatehouse | `rm-f-*` fills |
 | `interiors` | rooms (shops, inns, houses, stables) and floor behind doors, each as one closed faint outline of its real floor | `rm-m-detail` |
@@ -78,8 +81,10 @@ A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`, wh
 
 ### Floors and levels
 
+- Floor nobody walks is floor. A fountain's basin is part of the square round it: no hole. A planter or plinth in the street is street. The strip behind a counter is part of its shop's outline in `interiors`. Water the brief lists goes in `water`.
 - Level 0 is the lowest floor. Each level has its own group. An upper level (a walkway, a bridge, a crossbar over a street) goes in `floor-L1` and so on, drawn as its own shape over the street.
 - The street's edge that runs under an upper floor goes in `walls-hidden`, not `walls`. Draw it all the way across: `compose` dashes it, so the bridge reads as crossing over the street.
+- A ledge is a wall. Where the floor steps up or down by more than the climb (the edge of a walkway over the street, the ends of a sunken court, a kerb round a raised square), draw it in `walls`, not as treads: drawcheck counts a wall on a height step of the layer height maps as on the edge. Treads are for stairs only.
 - Where the floor drops into a sunken channel or court (the height map steps down, the texture map shows a kerb or wall), draw the channel's walls as their own long lines in `walls`. Each of the channel's two long walls is one line from end to end. Where a bar crosses the channel, the wall goes on under it in `walls-hidden`; do not break it into pieces between the bars.
 - A bar the brief marks as crossing the street is a plain bar in `floor-L1` from one side to the other, square to the street, the width the texture map shows. Do not trace its outline step by step.
 - Rooms are not street. The brief's Rooms table gives each room's floor area, height, box, the layer that shows it and the doors that open on it. Find the room's floor in that layer's texture map and draw its real outline, one closed shape per room, in `interiors`. The `sub_area` boxes in `features.geojson` are trigger boxes, not rooms: do not draw them. Rooms stacked one above another (a shop over a shop) each get their own outline.
@@ -95,7 +100,7 @@ This is the point of the drawing. The gallery shows how.
 - In towns and dungeons, a street wall is one long straight line fitted to its edge, not a simplified trace of every step in it. At least half of the wall length should be in straight runs of 8 yalm or more.
 - In towns and dungeons, runs within 10° of the street's main directions go exactly on those directions.
 - Leave out a nook or bump under 1.5 yalm deep or under 2 yalm wide.
-- Leave out holes in the floor under 9 yalm² (posts, planters, kerbs, railing bases). They are not walls.
+- Leave out holes in the floor under 9 yalm² (posts, planters, kerbs, railing bases). They are not walls. Larger floor nobody walks (a basin, a big planter) is floor too: no hole.
 - In fields keep the natural shape, smoothing nooks under 1.5 yalm.
 - Aim for under 40 wall vertices per 100 yalm of wall, and under 10% of wall segments shorter than 1 yalm.
 
@@ -130,28 +135,28 @@ From the repository root:
 ```
 RUN="uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml python -m tools.mapgen"
 $RUN drawcheck <map>             # writes agent-in/drawcheck.md, with a crop in views/drawcheck/ for each error or warning with a place
-$RUN compose <map> --preview --no-labels   # writes agent-in/preview/map.png
+$RUN compose <map> --preview --no-labels   # writes agent-in/preview/map.png and prints a free geometry check
 ```
 
-`drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. Each run is one of your 3 rounds, so draw the whole map before the first. Fix every error; read every warning. Its main limits:
+`drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. Each run is one of your 3 rounds, so draw the whole map before the first. Fix every error; read every warning. `compose --preview` is free: it does not count as a round, and it prints drawcheck's geometry errors (coverage, spill, walls, edges, rooms, exits, doors, stairs), without crops or warnings. Use it between rounds. drawcheck's report also lists the floor nobody walks, with how much of it you drew. Its main limits:
 
 | check | limit |
 |---|---|
-| coverage | your floor holds at least 97% of the measured floor shrunk by 0.5 yalm, per level |
+| coverage | your floor holds at least 97% of the measured floor (walked on or not) shrunk by 0.5 yalm, per level |
 | spill | under 2% of your floor lies more than 1 yalm outside the measured floor; no piece of it over 4 yalm² |
-| walls on the edge | 95% of wall points within 1 yalm of the measured edge, none over 2.5 yalm |
+| walls on the edge | 95% of wall points within 1 yalm of the measured edge or of a ledge (a height step over the climb), none over 2.5 yalm |
 | edge covered | 95% of the measured edge within 1.5 yalm of a wall, an exit gap or the outline of a closed shape in `interiors` |
-| rooms | at least 85% of each room's floor inside a closed shape in `interiors`; under 10% of the `interiors` shapes where there is no room or floor |
+| rooms | at least 85% of each room's floor (with the part behind its counter) inside a closed shape in `interiors`; under 10% of the `interiors` shapes where there is no room or floor. Rooms the notes exclude are not expected |
 | exits, doors, markers | as above; home points, waypoints and survival guides inside your floor |
 | levels | no level-0 wall over 1 yalm long inside an upper floor in `walls`: move it to `walls-hidden` |
 | stairs | treads within 15° of square to `up`; tread counts and undrawn regions are warnings |
 | long walls, crossings | warnings: under half the wall length in runs of 8 yalm or more (towns); a street edge under an upper floor not in `walls-hidden` |
 
-Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels and stairs clearer. Look at the same region (`$V preview ...`, `$V texture ...`, `$V gamemap ... --shifted`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing. `compose --preview` does not count as a round.
+Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels and stairs clearer. Look at the same region (`$V preview ...`, `$V texture ...`, `$V gamemap ... --shifted`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing.
 
 ## When you finish
 
 - `out/drawing.svg` passes `drawcheck` with no errors.
-- `out/notes.md` lists what you were unsure of (regions to look at again, stair regions you left out and why), the rounds you used, and the scripts you wrote in `scratch/` with what each does.
+- `out/notes.md` lists the notes for this map and what you did with each, what you were unsure of (regions to look at again, stair regions you left out and why), the rounds you used, and the scripts you wrote in `scratch/` with what each does.
 
 People review the result before it is used. Someone runs `agent-out` to take your drawing into the map's folder.

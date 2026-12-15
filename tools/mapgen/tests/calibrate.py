@@ -32,6 +32,9 @@ CASES = [
     ('unhidden', {'tol': 0.5, 'variant': 'unhidden'}, 'pass'),
     ('no_rooms', {'tol': 0.5, 'variant': 'no_rooms'}, 'rooms'),   # 245 has 1.1 yalm of L0 edge under L1: see the unit test
 ]
+# With extracted layer maps a wall on a ledge counts as on the edge (SPEC 18). On 245 a 2-yalm simplification then stays
+# within the walls limit (p95 0.95 yalm), and a 1-yalm shift is caught by coverage and the exits instead.
+WITH_LEDGES = {'dp2.0': 'pass', 'shift1': 'coverage'}
 
 
 def preview(folder, data):
@@ -56,6 +59,8 @@ def main(map_key='245'):
     base = os.path.join(b.root, 'calib')
     rows = []
     for name, kw, want in CASES:
+        if data.ledge is not None:
+            want = WITH_LEDGES.get(name, want)
         folder = os.path.join(base, name)
         os.makedirs(os.path.join(folder, 'out'), exist_ok=True)
         with open(os.path.join(folder, 'out', 'drawing.svg'), 'w') as fh:
