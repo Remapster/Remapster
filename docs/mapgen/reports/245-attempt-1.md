@@ -1,6 +1,6 @@
 # Lower Jeuno (245), attempt 1
 
-Build step 5 of `docs/mapgen/SPEC.md` section 12, 2026-12-14. The pipeline ran end to end on 245: `all`, then the styling agent, then `stylecheck`, `assemble` and `check`. The SVG is not in `img/svg/` yet; it waits for the owner's review (G12).
+Build step 5 of [spec v1](../SPEC-v1.md) section 12, 2026-12-14. The pipeline ran end to end on 245: `all`, then the styling agent, then `stylecheck`, `assemble` and `check`. The SVG is not in `img/svg/` yet; it waits for the owner's review (G12).
 
 **Verdict.** The tooling holds up: the agent stayed inside its contract on the first try and `check` passes. The map, though, is not yet one a reader would take for Spalose's. The street is in the right place and shape, but its walls are ragged where the art's are ruled lines. The crossbars do not read as crossings, the Chamber of Commerce block is missing, and the callouts float with no leaders. Problems 1-4 below are the work for attempt 2.
 

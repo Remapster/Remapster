@@ -1,6 +1,6 @@
 # tools/mapgen
 
-Generates Remapster SVG maps from the game's own data. The design is in `docs/mapgen/SPEC.md`; this is build step 4 of its section 12: the agent's candidates, its contract and stylecheck, and the full assemble (line classes, wobble, stencils, labels, `.art` copy-through and the hide hook), on top of steps 1-3 (Recast bakes, reachability, levels, pieces, edges, heights, R0 render, features, cuts, steps and exit ornaments).
+Generates Remapster SVG maps from the game's own data. The design is in `docs/mapgen/SPEC.md` (v2, not built yet). The code here is v1 ([`SPEC-v1.md`](../../docs/mapgen/SPEC-v1.md)), up to its build step 4: the agent's candidates, its contract and stylecheck, and the full assemble (line classes, wobble, stencils, labels, `.art` copy-through and the hide hook), on top of steps 1-3 (Recast bakes, reachability, levels, pieces, edges, heights, R0 render, features, cuts, steps and exit ornaments).
 
 Run from the repo root (needs numpy, shapely, scipy, pillow, pyyaml, jsonschema, lxml, `rsvg-convert`, and g++ for Recast). Build Recast once; it is fetched into `build/third_party/` and checked against a pinned SHA-256:
 
