@@ -74,18 +74,24 @@ def frame(extent=40.0, **params):
             'params': p, 'levels': [], 'tiers': ['own']}
 
 
-def box(kind, x, n, h, sx=2.0, sh=3.0, sn=2.0, rot=0.0, param=0, bid=None):
+def box(kind, x, n, h, sx=2.0, sh=3.0, sn=2.0, rot=0.0, param=0, bid=None, link='', zone=1):
     """A RidBox-like record (client axes: height negative-up), centre h given up-positive."""
-    return SimpleNamespace(id=bid or f'{kind}0', link='', x=x, height=-h, north=n, rot_y=rot,
+    return SimpleNamespace(zone=zone, id=bid or f'{kind}0', link=link, x=x, height=-h, north=n, rot_y=rot,
                            size=(sx, sh, sn), param=param)
 
 
 class FakeClient:
+    """rid_boxes of the test zone (1); boxes with another `zone` belong to that zone (zone-line destinations)."""
+    tables_date = 'test'
+
     def __init__(self, boxes):
         self.boxes = boxes
 
     def rid_boxes(self, zone):
-        return self.boxes
+        return [b for b in self.boxes if getattr(b, 'zone', 1) == zone]
+
+    def map_records(self):
+        return {}
 
 
 def make_bundle(root, soup, boxes=(), **params):
@@ -101,15 +107,22 @@ def make_bundle(root, soup, boxes=(), **params):
 
 
 def run(root, soup, boxes=(), settings=None, stages=('bake', 'reach', 'walkable'), **params):
-    """Bake, flood and (optionally) walkable on a synthetic soup. Returns the bundle."""
-    from tools.mapgen import walkable
+    """Bake, flood and the later stages named in `stages` (features, walkable, heights, steps) on a synthetic
+    soup. Returns the bundle."""
+    from tools.mapgen import features, heights, steps, walkable
     b, client = make_bundle(root, soup, boxes, **params)
     if 'bake' in stages:
         bake.build(b)
     if 'reach' in stages:
         reach.build(b, client, settings or {})
+    if 'features' in stages:
+        features.build(b, client, write_repo=False)
     if 'walkable' in stages:
         walkable.build(b)
+    if 'heights' in stages:
+        heights.build(b)
+    if 'steps' in stages:
+        steps.build(b)
     return b
 
 

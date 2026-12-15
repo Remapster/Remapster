@@ -1,12 +1,16 @@
-"""The `assemble` stage, build steps 1-2: the full layer contract of SPEC.md 9.2 with the geometry so far.
+"""The `assemble` stage, build steps 1-3: the full layer contract of SPEC.md 9.2 with the geometry so far.
 
 Writes build/mapgen/<map>/out/<map>.svg and its 2048 PNG. Every layer and every `.gen` group of 9.2 is present;
 groups with no content yet stay empty. Level pieces go to terrain.gen.walkable-L<k>, outline and inner edges to
-walls.gen.L<k>, hidden edges (level-0 edges under level-1 pieces) to walls.gen.hidden. Unreached components are not
+walls.gen.L<k>, hidden edges (level-0 edges under level-1 pieces) to walls.gen.hidden. Door cuts are thin lines in
+buildings.gen.doors and exit cuts are left open (the passage stub is an ornament). Step lines go to steps.gen.steps;
+each flight is a group in steps.gen.stairs holding its step lines (treads closer than MIN_TREAD_U hidden) and its
+rectangle (hidden), for the stairs stencil. Unreached components are not
 drawn (they become candidates in step 4). Copying `.art` layers from an existing img/svg map and the hide hook
 arrive with build step 4; step 1 never writes outside the bundle.
 """
 import json
+import math
 import os
 import subprocess
 import time
@@ -31,8 +35,7 @@ GEN_GROUPS = {
     'labels': [],
     'ornaments': [],
 }
-LINE_CSS = {'wall': 'rm-m-wall', 'wall_built': 'rm-m-wall_built', 'cliff': 'rm-m-wall', 'water_edge': 'rm-m-water_edge',
-            'door': 'rm-m-wall_built', 'exit': 'rm-m-wall_built'}
+LINE_CSS = {'wall': 'rm-m-wall', 'wall_built': 'rm-m-wall_built', 'cliff': 'rm-m-wall', 'water_edge': 'rm-m-water_edge'}
 
 
 def ring_d(coords):
@@ -50,6 +53,23 @@ def line_d(line):
 
 def path(fid, cls, d, extra=''):
     return f'<path id={quoteattr(fid)} class="{cls}" fill-rule="evenodd" d="{d}"{extra}/>'
+
+
+MIN_TREAD_U = 1.0     # map units between drawn treads of a flight; closer treads stay in the SVG, hidden
+
+
+def shown_treads(treads, up):
+    """Ids of the treads drawn: FFXI stairs often have treads 0.3 yalm apart, which a 0.5-unit stroke fills
+    solid, so going up the flight a tread is drawn only MIN_TREAD_U past the last drawn one."""
+    a = math.radians(up)
+    key = sorted(treads, key=lambda g: g['geometry'].centroid.x * math.cos(a) + g['geometry'].centroid.y * math.sin(a))
+    out, last = set(), None
+    for g in key:
+        c = g['geometry'].centroid.x * math.cos(a) + g['geometry'].centroid.y * math.sin(a)
+        if last is None or c - last >= MIN_TREAD_U:
+            out.add(g['id'])
+            last = c
+    return out
 
 
 def layer_ids(repo='.'):
@@ -87,12 +107,29 @@ def build(bundle, repo='.'):
                                          ' fill="none" stroke-dasharray="1 0.75" stroke-opacity="0.6"'))
     for e in edges:
         p = e['properties']
+        if p['line_class'] == 'exit':           # drawn open; the passage stub is an ornament
+            continue
+        if p['line_class'] == 'door':
+            add('buildings.gen.doors', path(e['id'], 'rm-m-step', line_d(e['geometry'])))
+            continue
         add(f'walls.gen.L{p["level"]}', path(e['id'], LINE_CSS.get(p['line_class'], 'rm-m-wall'), line_d(e['geometry'])))
+    steps = bundle.read_features('geometry', 'steps.geojson') if bundle.exists('geometry', 'steps.geojson') else []
+    for f in steps:
+        p = f['properties']
+        if p['kind'] == 'flight':
+            treads = [g for g in steps if g['properties']['kind'] == 'step' and g['properties'].get('flight') == f['id']]
+            add('steps.gen.stairs', f'<g id={quoteattr(f["id"])} rm:count="{p["count"]}" rm:up="{p["up"]}">'
+                + path(f['id'] + '.box', 'rm-m-detail', poly_d(f['geometry']), ' display="none"')
+                + ''.join(path(g['id'], 'rm-m-step', line_d(g['geometry']), '' if g['id'] in shown_treads(treads, p['up'])
+                               else ' display="none"') for g in treads)
+                + '</g>')
+        elif not p.get('flight'):
+            add('steps.gen.steps', path(f['id'], 'rm-m-step', line_d(f['geometry'])))
 
     with open(os.path.join(repo, TOKENS_CSS)) as fh:
         css = fh.read()
     meta = {'map': frame['map'], 'zone': frame['zone'], 'map_id': frame['map_id'], **frame['record'],
-            'tool': 'tools/mapgen step-2', 'tiers': ' '.join(frame['tiers']),
+            'tool': 'tools/mapgen step-3', 'tiers': ' '.join(frame['tiers']),
             'geometry': file_hash(bundle.path('geometry', 'walkable.geojson')),
             'tokens': file_hash(os.path.join(repo, TOKENS))}
     out = ['<?xml version="1.0" encoding="UTF-8"?>',

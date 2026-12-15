@@ -1,7 +1,8 @@
 """python -m tools.mapgen <stage> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
 
-Stages: frame, collision, walkable, refs, assemble, check, all (every stage in order), and regress (all + check on
-the regression set, one table against the POC and survey numbers). Writes only under build/mapgen/.
+Stages: frame, collision, bake, reach, features, walkable, heights, steps, render, refs, assemble, check, all (every
+stage in order), and regress (all + check on the regression set, one table against the POC and survey numbers).
+Writes under build/mapgen/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings file.
 """
 import argparse
 import json
@@ -19,7 +20,8 @@ log = logging.getLogger('mapgen')
 
 REGRESS = ['151_1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
-STAGES = ['frame', 'collision', 'bake', 'reach', 'walkable', 'heights', 'render', 'refs', 'assemble', 'check']
+STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'steps', 'render', 'refs', 'assemble',
+          'check']
 
 
 def baselines():
@@ -36,6 +38,12 @@ def run_stage(stage, bundle, client):
         return bake.build(bundle)
     if stage == 'reach':
         return reach.build(bundle, client, load_settings(bundle.map))
+    if stage == 'features':
+        from . import features
+        return features.build(bundle, client)
+    if stage == 'steps':
+        from . import steps
+        return steps.build(bundle)
     if stage == 'heights':
         from . import heights
         return heights.build(bundle)
@@ -61,6 +69,18 @@ def run_all(map_key, client):
     return result
 
 
+def step_note(r):
+    """Steps, flights, door and exit cuts for the regress summary line."""
+    st, c = r.get('steps'), r.get('cuts')
+    out = ''
+    if st:
+        out += f'; steps {st["steps"]}, flights {len(st["flights"])}'
+    if c:
+        n_exits = len(c['exits_cut']) + len(c['exits_uncut'])
+        out += f'; doors cut {len(c["doors_cut"])}/{c["doors"]}, exits cut {len(c["exits_cut"])}/{n_exits}'
+    return out
+
+
 def regress(maps, client):
     rows = []
     for m in maps:
@@ -68,7 +88,7 @@ def regress(maps, client):
         r = run_all(m, client)
         rows.append((m, r, time.time() - t0))
     keys = ('share_within_4px', 'edge_p90', 'share_beyond_24px', 'iou', 'best_edge_shift')
-    lines = ['# Regression, build step 2', '',
+    lines = ['# Regression, build step 3', '',
              '| map | row | within 4 px | p90 | beyond 24 | IoU | best edge shift |', '|---|---|---|---|---|---|---|']
     for m, r, dt in rows:
         b = r.get('baseline', {})
@@ -82,7 +102,7 @@ def regress(maps, client):
         lv = ', '.join(f'L{x["level"]} {x["area_u2"]} m.u.² ({x["pieces"]} pieces)' for x in r.get('levels', []))
         lines.append(f'| {m} | passed {r["passed"]}, {dt:.0f} s, reach {r.get("reach")}; {lv}; unreached '
                      f'{len(r.get("unreached", []))}, water drawn {sum(w["drawn"] for w in r.get("water", []))}/'
-                     f'{len(r.get("water", []))} | | | | | |')
+                     f'{len(r.get("water", []))}{step_note(r)} | | | | | |')
     text = '\n'.join(lines) + '\n'
     path = os.path.join(BUILD_DIR, 'regress.md')
     os.makedirs(BUILD_DIR, exist_ok=True)

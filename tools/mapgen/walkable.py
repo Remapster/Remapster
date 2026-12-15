@@ -27,6 +27,7 @@ from shapely.ops import linemerge
 
 from . import bake as B
 from . import collision
+from . import features as F
 from . import reach as R
 from .bundle import feature, polygons, stable_id
 from .frame import project
@@ -516,6 +517,61 @@ def piece_polygons(pairs, piece_of, pieces, tri2d, reach_off, params):
         yield p, on & (piece_of == p), pieces == p, MultiPolygon(parts)
 
 
+class FloorNear:
+    """Is there reached floor at a map point within a height range? Reached span centres in a KD tree."""
+
+    def __init__(self, s, reached, frame, radius):
+        from scipy.spatial import cKDTree
+        x, n = R.centres(s)
+        self.h = R.floor_h(s)[reached]
+        self.tree = cKDTree(np.stack([x[reached], n[reached]], axis=1)) if reached.any() else None
+        self.frame, self.radius = frame, radius
+
+    def __call__(self, u, v, lo, hi):
+        if self.tree is None:
+            return False
+        r, s = self.frame['record'], self.frame['s']
+        x, n = (u + r['off_x']) / s, -(v + r['off_y']) / s
+        k = self.tree.query_ball_point((x, n), self.radius)
+        return bool(len(k)) and bool(((self.h[k] >= lo) & (self.h[k] <= hi)).any())
+
+
+def cut_edges(edges, cuts, floor_at, seen, min_len=0.05, min_cut=0.25):
+    """SPEC 6.4 step 6: the part of an edge line inside a door or exit cut, running along the opening's width and
+    lying at its floor height, becomes its own edge with line_class `door` or `exit` and the id `door.<rid>` or
+    `exit.<rid>`; the rest of the line keeps its class. Returns the new edge list and the cut length per kind."""
+    out, lengths = [], {}
+    for e in edges:
+        ln, p = e['geometry'], e['properties']
+        taken = []
+        for c in cuts:
+            if not ln.intersects(c.poly):
+                continue
+            segs = [LineString(pq) for part in lines_of(ln.intersection(c.poly))
+                    for pq in zip(part.coords[:-1], part.coords[1:])]
+            segs = [g for g in segs if F.along(g, c.axis)]       # per segment: a U of cap and sides keeps the cap
+            for part in lines_of(shapely.line_merge(shapely.union_all(segs))) if segs else []:
+                if part.length < min_cut:
+                    continue
+                mid = part.interpolate(0.5, normalized=True)
+                if floor_at(mid.x, mid.y, *c.h_range):
+                    taken.append((c, part))
+        if not taken:
+            out.append(e)
+            continue
+        rest = ln.difference(shapely.union_all([part for _, part in taken]).buffer(1e-4))
+        for piece in lines_of(shapely.line_merge(rest)):
+            if piece.length >= min_len:
+                out.append(feature(unique_id(seen, stable_id('edge', p['level'], piece)), p['kind'], piece,
+                                   **{k: v for k, v in p.items() if k != 'kind'}))
+        for c, part in taken:
+            props = {k: v for k, v in p.items() if k != 'kind'}
+            props.update(line_class=c.kind, cut=c.kind, rid=c.rid, was=p['line_class'])
+            out.append(feature(unique_id(seen, f'{c.kind}.{c.rid}'), p['kind'], part, **props))
+            lengths[c.kind] = round(lengths.get(c.kind, 0.0) + part.length, 2)
+    return out, lengths
+
+
 def build(bundle):
     t0 = time.time()
     frame = bundle.frame()
@@ -656,6 +712,13 @@ def build(bundle):
         fid = unique_id(seen, stable_id('edge', lev, ln))
         edges.append(feature(fid, 'inner', ln, level=lev, side=side, inner=typ,
                              line_class=default_line_class(theme, side)))
+
+    # 6. doors and zone lines cut the edges, inner edges included
+    summary['cuts'] = {}
+    if bundle.exists('geometry', 'features.geojson'):
+        cuts = F.cuts_from_features(frame, bundle.read_features('geometry', 'features.geojson'), climb)
+        at = FloorNear(main, reached_dry, frame, 2 * params['cell_size'])
+        edges, summary['cuts'] = cut_edges(edges, cuts, at, seen)
 
     # 4. hidden edges: level-0 outline and inner edges under level-1+ pieces
     upper = shapely.union_all([g for lev, gs in by_level.items() if lev > 0 for g in gs] or [Polygon()])

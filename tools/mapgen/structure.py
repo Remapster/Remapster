@@ -111,7 +111,8 @@ def line_mask(lines, render_svg, size=2048, width=0.25):
 
 def edge_metrics(edges, walls, render_svg, size=2048, cap=24, shift=(0, 0)):
     """Metric 1 over the edge lines themselves (outline and inner edges), in total and per side, at zero shift and
-    (for all lines) at the art's best shift."""
+    (for all lines) at the art's best shift. Door and exit cuts are left out of the wall rows and measured on their
+    own."""
     wall_dist = ndimage.distance_transform_edt(~walls)
 
     def stats(lines, dxdy=(0, 0)):
@@ -126,12 +127,16 @@ def edge_metrics(edges, walls, render_svg, size=2048, cap=24, shift=(0, 0)):
                 'edge_p90': round(float(np.percentile(near, 90)), 2) if near.size else None,
                 'share_beyond_24px': round(float((dist > cap).mean()), 4)}
 
+    cuts = [e for e in edges if e['properties'].get('cut')]
+    edges = [e for e in edges if not e['properties'].get('cut')]     # door and exit cuts are not wall strokes
     out = {'all': stats([e['geometry'] for e in edges])}
     out['all at best shift'] = stats([e['geometry'] for e in edges], tuple(shift))
     for side in sorted({e['properties'].get('side', 'void') for e in edges}):
         out[side] = stats([e['geometry'] for e in edges if e['properties'].get('side') == side])
     for kind in ('outline', 'inner'):
         out[f'kind:{kind}'] = stats([e['geometry'] for e in edges if e['properties']['kind'] == kind])
+    for kind in ('door', 'exit'):
+        out[f'cut:{kind}'] = stats([e['geometry'] for e in cuts if e['properties']['cut'] == kind])
     return out
 
 

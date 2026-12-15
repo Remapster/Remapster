@@ -1,0 +1,250 @@
+{
+  "format": "remapster-ornaments/1",
+  "zone": 245,
+  "map": 1,
+  "map_id": 0,
+  "projection": {
+    "scale": 4,
+    "off_x": -288,
+    "off_y": -208
+  },
+  "theme": "default",
+  "generator": {
+    "tool": "tools/mapgen features (build step 3)",
+    "version": "3",
+    "rules": "docs/ornaments/ornament-rules.yaml",
+    "client": "2026-11-27",
+    "date": "2026-12-14",
+    "orphans": []
+  },
+  "generated": [
+    {
+      "id": "exit.zone_line:z6t0",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.zone_line",
+        "key": "rid:z6t0>z327",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": -123.06,
+          "y": -200.69,
+          "z": -4.43
+        }
+      },
+      "link": {
+        "zone": 110
+      },
+      "label": {
+        "text": {
+          "key": "zone.name",
+          "args": {
+            "zone": 110
+          }
+        },
+        "offset": [
+          -24.0,
+          41.6
+        ],
+        "align": "right",
+        "valign": "top",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 120.0,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit.field"
+    },
+    {
+      "id": "exit.zone_line:z6t2",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.zone_line",
+        "key": "rid:z6t2>z6s3",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": 0.18,
+          "y": 59.59,
+          "z": -6.28
+        }
+      },
+      "link": {
+        "zone": 244
+      },
+      "label": {
+        "text": {
+          "key": "zone.name",
+          "args": {
+            "zone": 244
+          }
+        },
+        "offset": [
+          -37.9,
+          -29.4
+        ],
+        "align": "right",
+        "valign": "bottom",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 217.8,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit.city"
+    },
+    {
+      "id": "exit.zone_line:z6t4",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.zone_line",
+        "key": "rid:z6t4>z6u3",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": 29.69,
+          "y": 41.44,
+          "z": -3.02
+        }
+      },
+      "link": {
+        "zone": 246
+      },
+      "label": {
+        "text": {
+          "key": "zone.name",
+          "args": {
+            "zone": 246
+          }
+        },
+        "offset": [
+          42.4,
+          22.5
+        ],
+        "align": "left",
+        "valign": "top",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 27.9,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit.city"
+    },
+    {
+      "id": "exit.residential:zmru",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.residential",
+        "key": "rid:zmru",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": 43.94,
+          "y": 88.58,
+          "z": -9.36
+        }
+      },
+      "label": {
+        "text": {
+          "key": "exit.residential"
+        },
+        "offset": [
+          24.0,
+          -41.6
+        ],
+        "align": "left",
+        "valign": "bottom",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 300.0,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit.residential"
+    },
+    {
+      "id": "exit.passage_stub:z6t0",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:z6t0"
+      },
+      "anchor": {
+        "world": {
+          "x": -123.06,
+          "y": -200.69,
+          "z": -4.43
+        }
+      },
+      "angle": 120.0
+    },
+    {
+      "id": "exit.passage_stub:z6t2",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:z6t2"
+      },
+      "anchor": {
+        "world": {
+          "x": 0.18,
+          "y": 59.59,
+          "z": -6.28
+        }
+      },
+      "angle": 217.8
+    },
+    {
+      "id": "exit.passage_stub:z6t4",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:z6t4"
+      },
+      "anchor": {
+        "world": {
+          "x": 29.69,
+          "y": 41.44,
+          "z": -3.02
+        }
+      },
+      "angle": 27.9
+    },
+    {
+      "id": "exit.passage_stub:zmru",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:zmru"
+      },
+      "anchor": {
+        "world": {
+          "x": 43.94,
+          "y": 88.58,
+          "z": -9.36
+        }
+      },
+      "angle": 300.0
+    }
+  ],
+  "manual": [],
+  "overrides": {}
+}

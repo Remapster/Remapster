@@ -306,6 +306,64 @@ def svg_layers_ok(svg_path, levels, repo='.'):
 
 # ---- stage -------------------------------------------------------------------------------------------------------
 
+def cut_rows(bundle, edges):
+    """Which door and exit boxes cut an edge (SPEC 6.4 step 6)."""
+    if not bundle.exists('geometry', 'features.geojson'):
+        return None
+    fs = bundle.read_features('geometry', 'features.geojson')
+    doors = sorted(f['properties']['rid'] for f in fs if f['properties']['kind'] == 'door')
+    exits = sorted(f['properties']['rid'] for f in fs if f['properties']['kind'] == 'zone_line'
+                   and f['properties'].get('role') in ('departure', 'residential'))
+    cut = {}
+    for e in edges:
+        p = e['properties']
+        if p.get('cut'):
+            cut[p['rid']] = round(cut.get(p['rid'], 0.0) + e['geometry'].length, 2)
+    return {'doors': len(doors), 'doors_cut': [d for d in doors if d in cut],
+            'doors_uncut': [d for d in doors if d not in cut],
+            'door_u': round(sum(v for k, v in cut.items() if k in doors), 1),
+            'exits_cut': {k: cut[k] for k in exits if k in cut}, 'exits_uncut': [k for k in exits if k not in cut]}
+
+
+def step_rows(bundle):
+    if not bundle.exists('geometry', 'steps.geojson'):
+        return None
+    fs = bundle.read_features('geometry', 'steps.geojson')
+    steps = [f for f in fs if f['properties']['kind'] == 'step']
+    flights = [f for f in fs if f['properties']['kind'] == 'flight']
+    return {'steps': len(steps), 'step_u': round(sum(f['geometry'].length for f in steps), 1),
+            'loose': sum(1 for f in steps if not f['properties'].get('flight')),
+            'flights': [{'id': f['id'], 'level': f['properties']['level'], 'count': f['properties']['count'],
+                         'up': f['properties']['up'], 'h': f['properties']['h'],
+                         'at': [round(f['geometry'].centroid.x, 1), round(f['geometry'].centroid.y, 1)]}
+                        for f in sorted(flights, key=lambda f: -f['properties']['count'])]}
+
+
+def ornament_rows(bundle):
+    if not bundle.exists('ornaments.json'):
+        return None
+    frame = bundle.frame()
+    rows = []
+    for o in bundle.read_json('ornaments.json')['generated']:
+        w = o['anchor']['world']
+        u, v = project(frame, w['x'], w['y'])
+        rows.append({'id': o['id'], 'link': (o.get('link') or {}).get('zone', '-'), 'style': o.get('style', '-'),
+                     'angle': o.get('arrow', {}).get('angle', o.get('angle')), 'at': [round(u, 1), round(v, 1)]})
+    return rows
+
+
+def unseeded_doors(reach_summary):
+    """Door boxes that seed no span in any bake (main or sub-area)."""
+    seeded, doors = set(), set()
+    for v in reach_summary.values():
+        for sd in v.get('seeds', ()):
+            if sd['kind'] == '_':
+                doors.add(sd['id'])
+                if sd['spans']:
+                    seeded.add(sd['id'])
+    return sorted(doors - seeded)
+
+
 def build(bundle, client, repo='.', baselines=None):
     t0 = time.time()
     frame = bundle.frame()
@@ -344,11 +402,15 @@ def build(bundle, client, repo='.', baselines=None):
     result['triangles'] = summary['triangles']
     result['edge_lengths'] = ST.edge_lengths(edges)
     result['inner_edges_u'] = summary['inner_edges_u']
+    result['cuts'] = cut_rows(bundle, edges)
+    result['steps'] = step_rows(bundle)
+    result['ornaments'] = ornament_rows(bundle)
     if bundle.exists('nav', 'reach.json'):
-        seeds = bundle.read_json('nav', 'reach.json')['main']['seeds']
+        rj = bundle.read_json('nav', 'reach.json')
+        seeds = rj['main']['seeds']
         result['seeds'] = seeds
-        result['seed_fallback'] = bundle.read_json('nav', 'reach.json')['main'].get('fallback')
-        result['unseeded'] = [sd['id'] for sd in seeds if not sd['spans']]
+        result['seed_fallback'] = rj['main'].get('fallback')
+        result['unseeded'] = unseeded_doors(rj)
     result['findings'] = load_settings(bundle.map, repo).get('findings', {})
     levels = sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'}) or [0]
     svg_path = bundle.path('out', f'{bundle.map}.svg')
@@ -477,7 +539,7 @@ def report(bundle, frame, r):
               f'{i["overlap_2d_u2"]} | {i["same_floor_u2"]} | {i["ok"]} |' for i in r['interiors']]
     if r.get('seeds'):
         lines += ['', '## Seeds', '', 'RID boxes that seed the main bake, with the floor they seed (box centre h in '
-                  'brackets). Unseeded: ' + (', '.join(r['unseeded']) or 'none') + '.'
+                  'brackets). Doors that seed no bake, main or sub-area: ' + (', '.join(r['unseeded']) or 'none') + '.'
                   + (f' Fallback: {r["seed_fallback"]}.' if r.get('seed_fallback') else ''), '',
                   ', '.join(f'{sd["id"]} {sd["h"]} ({sd["box_h"]})' for sd in r['seeds'])]
     lines += ['', '## Containment', '', '| what | at (map units) | distance | ok |', '|---|---|---|---|']
@@ -487,6 +549,24 @@ def report(bundle, frame, r):
     lines += ['', '## Edges', '', f'Inner edge length (map units): {r["inner_edges_u"]}.', '',
               '| kind/side/class | length (map units) |', '|---|---|']
     lines += [f'| {k} | {v} |' for k, v in r['edge_lengths'].items()]
+    if r.get('cuts') is not None:
+        c = r['cuts']
+        lines += ['', '## Doors and exits', '',
+                  f'Door cuts: {len(c["doors_cut"])} of {c["doors"]} doors, {c["door_u"]} map units. '
+                  f'Doors with no cut: {", ".join(c["doors_uncut"]) or "none"}. '
+                  f'Exit cuts: {", ".join(f"{k} {v}" for k, v in c["exits_cut"].items()) or "none"} (map units). '
+                  f'Exits with no cut: {", ".join(c["exits_uncut"]) or "none"}.']
+    if r.get('steps') is not None:
+        st = r['steps']
+        lines += ['', '## Steps', '', f'{st["steps"]} step lines ({st["step_u"]} map units), {st["loose"]} outside '
+                  f'flights; {len(st["flights"])} flights.', '']
+        if st['flights']:
+            lines += ['| flight | level | steps | climbs towards (map °) | h | at |', '|---|---|---|---|---|---|']
+            lines += [f'| {f["id"]} | {f["level"]} | {f["count"]} | {f["up"]} | {f["h"]} | {f["at"]} |'
+                      for f in st['flights']]
+    if r.get('ornaments'):
+        lines += ['', '## Exit ornaments', '', '| id | link | style | angle | anchor (map units) |', '|---|---|---|---|---|']
+        lines += [f'| {o["id"]} | {o["link"]} | {o["style"]} | {o["angle"]} | {o["at"]} |' for o in r['ornaments']]
     lines += ['', '## Findings', '']
     lines += [f'- **{k}**: {v}' for k, v in r['findings'].items()] or ['None recorded in metadata/mapgen.']
     lines += ['', '## Gate', '', '| check | result | enforced |', '|---|---|---|']

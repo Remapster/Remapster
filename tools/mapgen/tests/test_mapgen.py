@@ -9,7 +9,7 @@ import numpy as np
 from shapely.geometry import LineString, Point, Polygon, box
 
 from tools.gatherers.dat import DEFAULT_ROOT
-from tools.mapgen import assemble, bundle, check, collision, frame, refs, walkable
+from tools.mapgen import assemble, bundle, check, collision, features, frame, heights, refs, steps, walkable
 from tools.mapgen.params import DEFAULTS
 from tools.mapgen.tests import synth
 from tools.mapgen.tests.soup import HAVE_RECAST
@@ -265,7 +265,10 @@ class LowerJeunoBakeTests(unittest.TestCase):
         walkable.decode(b, cls.client)
         bake.build(b)
         cls.summary = reach.build(b, cls.client, {})
+        features.build(b, cls.client, write_repo=False)
         walkable.build(b)
+        heights.build(b)
+        steps.build(b)
         cls.b = b
 
     @classmethod
@@ -276,7 +279,12 @@ class LowerJeunoBakeTests(unittest.TestCase):
         doors = {sd['id']: sd for sd in self.summary['main']['seeds'] if sd['kind'] == '_'}
         self.assertEqual(len(doors), 19)
         seeded = {k: v for k, v in doors.items() if v['spans']}
-        self.assertEqual(sorted(set(doors) - set(seeded)), ['_6td', '_6te'])   # no main-bake floor near them
+        self.assertEqual(sorted(set(doors) - set(seeded)), ['_6td', '_6te'])   # inner doors of shop 455
+        self.assertEqual(check.unseeded_doors(self.summary), [])
+        shop = {sd['id']: sd for sd in self.summary['sa455']['seeds']}
+        for k in ('_6td', '_6te'):
+            self.assertGreater(shop[k]['spans'], 0, k)
+            self.assertAlmostEqual(shop[k]['h'], 0.15, delta=0.6)
         for k, v in seeded.items():
             self.assertAlmostEqual(v['h'], v['box_h'] - 1.5, delta=0.6, msg=k)  # the floor under the box
         for k in ('_6t2', '_6t4', '_6t6'):                                    # the three at +7.7: upper floor
@@ -299,6 +307,38 @@ class LowerJeunoBakeTests(unittest.TestCase):
         west_arc = (u > 255) & (u < 280) & (v > 130) & (v < 150)         # Upper Jeuno's ring past z6t2
         self.assertLess(r['main_reached'][west_arc].mean(), 0.05)
 
+    def test_zone_lines_and_exit_ornaments(self):
+        zl = {f['properties']['rid']: f['properties'] for f in self.b.read_features('geometry', 'features.geojson')
+              if f['properties']['kind'] == 'zone_line'}
+        dest = {k: p.get('dest_zone') for k, p in zl.items() if p['role'] == 'departure'}
+        self.assertEqual(dest, {'z6t0': 110, 'z6t2': 244, 'z6t4': 246})
+        self.assertEqual(zl['zmru']['role'], 'residential')                # the Mog House entrance
+        self.assertEqual(sorted(k for k, p in zl.items() if p['role'] == 'arrival'), ['z6t1', 'z6t3', 'z6t5', 'zmrr'])
+        orn = {o['id']: o for o in self.b.read_json('ornaments.json')['generated']}
+        self.assertEqual(len(orn), 8)
+        self.assertEqual(orn['exit.zone_line:z6t0']['style'], 'label.exit.field')   # Rolanberry Fields
+        self.assertEqual(orn['exit.zone_line:z6t2']['style'], 'label.exit.city')
+        self.assertEqual(orn['exit.residential:zmru']['label']['text'], {'key': 'exit.residential'})
+        # each exit label lies outward: from the arrival box through the departure box
+        for k, a in (('z6t0', 'z6t1'), ('z6t2', 'z6t3'), ('z6t4', 'z6t5'), ('zmru', 'zmrr')):
+            dx, dn = zl[k]['world'][0] - zl[a]['world'][0], zl[k]['world'][1] - zl[a]['world'][1]
+            ex, en = zl[k]['dir']
+            self.assertGreater(dx * ex + dn * en, 0, k)
+
+    def test_door_and_exit_cuts(self):
+        edges = self.b.read_features('geometry', 'edges.geojson')
+        cut = {e['properties']['rid'] for e in edges if e['properties'].get('cut')}
+        doors = {sd['id'] for sd in self.summary['main']['seeds'] if sd['kind'] == '_'}
+        self.assertEqual(sorted(doors - cut), ['_6td', '_6te'])          # inner doors of shop 455: no street edge
+        self.assertTrue({'z6t0', 'z6t2', 'z6t4', 'zmru'} <= cut)
+        self.assertTrue(any(e['properties']['kind'] == 'inner' for e in edges if e['properties'].get('cut')))
+
+    def test_stairs_are_flights(self):
+        fl = [f for f in self.b.read_features('geometry', 'steps.geojson') if f['properties']['kind'] == 'flight']
+        big = [f for f in fl if f['properties']['count'] >= 13]
+        self.assertGreaterEqual(len(big), 8)                             # down to the shops, up to the walkway
+        self.assertTrue(all(f['properties']['h'][1] - f['properties']['h'][0] >= 2.5 for f in big))
+
     def test_door_fronts_walkable(self):
         from tools.mapgen import reach
         walk = bundle.union(self.b.read_features('geometry', 'walkable.geojson'), {'walkable'})
@@ -314,6 +354,17 @@ class LowerJeunoBakeTests(unittest.TestCase):
                 pt = frame.project(fr, rb.x - dn * s_, rb.n + dn * c)
                 ok |= walk.distance(Point(*pt)) <= 0.5
             self.assertTrue(ok, rb.id)
+
+
+class OrnamentFileTests(unittest.TestCase):
+    def test_committed_245_ornaments_validate(self):
+        if shutil.which('uv') is None:
+            self.skipTest('needs uv for jsonschema')
+        import subprocess
+        r = subprocess.run(['uv', 'run', '-q', '--with', 'jsonschema', 'python3', '-I', 'docs/ornaments/validate.py',
+                            'metadata/ornaments/245.json', 'docs/ornaments/examples/theme-default.json'],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
 @unittest.skipUnless(HAVE_CLIENT and HAVE_RECAST, 'needs the FFXI install and Recast (build-recast)')

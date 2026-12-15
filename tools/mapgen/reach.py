@@ -400,7 +400,9 @@ def build(bundle, client, settings):
     for sa in sorted(int(k) for k in frame['client'].get('sub_area_dats', {})):
         s = B.load_spans(bundle.path('nav', f'sa{sa}.spans.npz'))
         mine = [b for b in boxes if b.kind == 'm' and b.param == sa]
-        doors = [d for d in boxes if d.kind == '_' and any(d.touches(m) for m in mine)]
+        # doors that touch its m boxes, and doors whose box holds its floor (inner doors between rooms, which
+        # touch no m box: 245's _6td and _6te in shop 455)
+        doors = [d for d in boxes if d.kind == '_' and (any(d.touches(m) for m in mine) or len(box_spans(s, d)))]
         a, sm = flood_bake(s, params, mine + doors, area)
         if not a['reached'].any():
             # the m boxes straddle the doorway; fall back to every floor span of the bake (interiors are closed rooms)
