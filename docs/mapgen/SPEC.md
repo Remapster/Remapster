@@ -1,6 +1,6 @@
 # Map generation pipeline: spec
 
-Status: draft, revised after review round 1, 2026-12-14. Nothing here is built yet.
+Status: draft, revised after review rounds 1 and 2, 2026-12-14. Nothing here is built yet.
 
 This spec covers the tooling that turns one Remapster map (a zone and one of its floors) into a layered SVG. The SVG shows the true walkable area and is inked to look like Spalose's parchment maps. Scripts make the exact geometry. An agent does the styling inside fixed limits. An automatic check and a human review decide whether the result is good.
 
@@ -53,12 +53,12 @@ The baseline is the survey's filtered run of 245_0: 33.5% of the outline within 
 | # | Criterion | Pass | How it is measured |
 |---|---|---|---|
 | G1 | Street outline on the art's walls | within 4 px ≥ 0.60, p90 ≤ 8 px, beyond 24 px ≤ 0.05 | `check` edge metric over the walkable outline and inner edges, interiors left out (the art draws them faintly). If the west strip (G11) turns out to be real floor, expect about 0.50 and treat the miss as an art difference, named in the report. |
-| G2 | Alignment | best edge shift against the **client map** within ±4 px on both axes | `check` shift search on `ref/game.png`. The art's shift is reported, not gated. |
+| G2 | Alignment | best edge shift against the **client map** within ±4 px on both axes | `check` shift search on `ref/game.png`. The art's shift is reported, not gated. The client-map gate turns on only after build step 1 shows it is stable (10.2). |
 | G3 | Exits reached | each RID zone-line box toward 110, 244 and 246 touches the walkable area | `check` containment |
 | G4 | Known walkable points inside | hand-placed `homepoint_1`, `homepoint_2` and `protowaypoint` from `metadata/zones/245.json` lie inside walkable or interiors, with 2 map units (8 px) of slack | `check` containment |
 | G5 | No roofs in the walkable fill | review: the reviewer finds no roof in the fill. Reported number: walkable area outside the region enclosed by the art's wall lines, interiors left out. | reviewer, with the number as a pointer |
 | G6 | Interiors separate | each of the 13 sub-area bakes reaches floor, and no interior floor is in the street fill | `check` counts |
-| G7 | Crossings drawn as crossings | every overlap region over the street that `check` lists is either a reached level-1 piece or an unreached candidate classed `bridge`, and the street edge under each one is in `walls.gen.hidden` | `check` overlap list against the style file |
+| G7 | Crossings drawn as crossings | every **crossing** that `check` lists (an overlap region that spans the street from one side to the other, both ends over or beyond the street's outline) is either a reached level-1 piece or an unreached candidate classed `bridge`, and the street edge under each one is in `walls.gen.hidden`. Other overlaps (eaves, awnings, roof edges) are listed with whatever class they have; the reviewer confirms them. | `check` overlap list against the style file |
 | G8 | Top-down render usable | R0 (collision render, cut per level) for level 0, with the street visible under the crossbars. R1 is a stretch goal. | reviewer looks at `render/R0_L0.png` |
 | G9 | Styling stays inside its limits | `stylecheck` passes with zero errors and lists no orphaned decision that the agent did not re-place | `stylecheck` |
 | G10 | Hand work survives | a test element in `buildings.art` and a custom top-level layer survive regeneration (C14N-equal) | unit test plus a run on 245 |
@@ -255,7 +255,7 @@ This replaces the POC flood fill, which is where Lower Jeuno failed: it kept som
 
 **Bakes.** One bake for the main area and one per sub-area:
 
-- **Main bake**: zone-DAT triangles only. Zone-DAT triangles whose centroid lies inside an `m` box (grown 0.5 yalm) are left out, because the client uses the sub-area's collision there. If step 2's probe shows the `m` boxes only cover the entrances, the rule widens to: leave out zone-DAT floor whose 2D footprint lies inside a sub-area's floor footprint within ±`climb`. The report says which rule was used.
+- **Main bake**: zone-DAT triangles, minus the shop shells' floors. A zone-DAT **floor** triangle is left out when its 2D position lies on a sub-area's floor footprint (the sub-area's floor triangles projected and unioned) and its height is within ±`climb` of that sub-area floor there. Zone-DAT walls are always kept. The `m` boxes play no part in this rule: they straddle the doorways (6-10 yalm wide, against interiors of 12-34 yalm), and most of the floor inside them is street or walkway, so cutting by box would open a hole about 10 × 10 yalm in front of every shop.
 - **Sub-area bake**: that sub-area's DAT triangles only, seeded by its `m` boxes and the doors that touch them. Stacked shops such as `m6t5` and `m6t8` are separate bakes, so their stacking needs no special handling.
 
 **Area ids** (assigned per triangle before the bake). Every triangle inside the bounds goes in. Triangles of other map_ids go in as area 0, because they still block headroom.
@@ -277,7 +277,7 @@ This replaces the POC flood fill, which is where Lower Jeuno failed: it kept som
 | climb | 1.0 yalm | |
 | agent radius | 0 | We want the true edge, not an eroded one. |
 | ledge filter | off | With radius 0 it would eat one cell at every drop. |
-| `wade` | false | water spans passable |
+| `wade` | per zone kind: on in fields, off in towns and dungeons | water spans passable. Field ponds and shallows (Bibiki) are wading surfaces; Lower Jeuno's plane and Bastok's river plane are not. |
 | `max_drop` | 0 (off) | one-way drops up to this height |
 | `min_piece` | 4 m.u.² | smallest level region kept as its own piece |
 
@@ -288,10 +288,10 @@ This replaces the POC flood fill, which is where Lower Jeuno failed: it kept som
 3. **Edges**: the compact heightfield's neighbour links (they already respect climb and headroom), plus:
    - **door portals**: inside each `_` box grown by 1 yalm, all spans within `climb` of the box floor are joined, so gates whose collision is closed stay passable.
    - **one-way drops**, only where `max_drop` > 0 for this map: a directed edge from a reached span to a span in a neighbouring cell whose floor is between `climb` and `max_drop` lower. Off by default. Morimar needs it; 245 does not.
-   - Water spans are not passable unless `wade` is set (FFXI has no swimming).
+   - Water spans are passable only where `wade` is on (FFXI has no swimming; field shallows are waded).
 4. **BFS** over that graph from all seeds (`scipy.sparse.csgraph.breadth_first_order`).
 5. **Levels**: for each reached dry span, count the reached dry spans in the same column that lie below it with at least `agent height` of gap. That count is the span's level. A ramp or walkway that lies over nothing stays on level 0. Levels are only used for draw order and hidden edges, never to decide where a wall is.
-6. **Level cleanup**: level regions (4-connected cells of one level) under `min_piece` take the level of the neighbour they share the longest border with. That removes the noise where an eave or a walkway overhangs by a cell or two. The count of relabelled cells is logged.
+6. **Level cleanup**: regions are defined over spans, one grid per level: the level-k grid holds, per cell, the level-k span of that column if there is one (at most one, since a column's level-k span is unique). A region is a 4-connected set of level-k spans that are also linked by the heightfield. Regions under `min_piece` take the level of the neighbour they share the longest border with. That removes the noise where an eave or a walkway overhangs by a cell or two. The count of relabelled cells is logged.
 7. **Pieces**: connected components of reached spans of one level under the neighbour links. A piece is the unit the agent can class (a crossbar, the walkway, a sunken section).
 8. **Unreached components**: connected components of unreached floor spans larger than `min_unreached` (default 25 m.u.²). They are not drawn as walkable. They become candidates (roofs as building footprints, crossbars if they are not walkable, Upper Jeuno's ring as context), and the report lists them with bbox and heights.
 
@@ -303,7 +303,7 @@ This replaces the POC flood fill, which is where Lower Jeuno failed: it kept som
   - **The west strip.** The survey's reached floor west of the art's west wall. The step-2 report lists it as its own piece or pieces with heights, and the R0 renders at levels 0 and 1 show it in 3D. If it is roofs within climb, the fix is a `block` box in `metadata/mapgen/245.json`. If it is real floor, it stays, and G1's expectation drops (1.3).
   - **Roofs reached by mistake.** The report lists every level-1+ piece with its area and height. The fix is a per-map `block` box, not a code change.
   - **Multi-floor dungeons.** For zones with three or more map records the default is `reach: off`, as in the survey, and the bake only computes levels, pieces and edges. Revisit once Recast's climb rule has been checked there.
-- **Tests** (synthetic soups, each a few dozen triangles): a bridge over a street (two levels, ramps stay level 0); a roof with no access (unreached); a door gap reached only through the door seed; a door box 0.2 deep seeds a span; a zone-line box (reached, not crossed); water beside a street (not reached, not crossed); a 2-yalm drop reached only when `max_drop` is set; an overhang of one cell (relabelled, no sliver). On 245: all 19 doors seed a span on the right floor (the three at +7.7 seed the upper floor), every `z` box is reached, each of the 13 sub-area bakes reaches floor.
+- **Tests** (synthetic soups, each a few dozen triangles): a bridge over a street (two levels, ramps stay level 0); a roof with no access (unreached); a door gap reached only through the door seed; a door box 0.2 deep seeds a span; a zone-line box (reached, not crossed); water beside a street (not reached, not crossed); a 2-yalm drop reached only when `max_drop` is set; an overhang of one cell (relabelled, no sliver). On 245: all 19 doors seed a span on the right floor (the three at +7.7 seed the upper floor), every `z` box is reached, each of the 13 sub-area bakes reaches floor, and in front of each `_` door the street side (1 yalm out, at the door's floor height) lies inside the walkable area. Synthetic: a shop shell with a floor, an interior on the same footprint and a street in front; the shell floor goes and the street stays whole.
 
 ### 6.4 `walkable` and edges
 
@@ -316,13 +316,18 @@ This replaces the POC flood fill, which is where Lower Jeuno failed: it kept som
   4. **Hidden edges**: parts of a level-0 piece's outline that lie under a level-1+ piece. `assemble` adds hidden edges under unreached candidates the agent classes `bridge` (9.2).
   5. **Edges** (`edges.geojson`), every unwalkable border as segments:
      - the outer outline of every piece;
-     - **inner edges**: cell borders between reached spans in neighbouring columns that are *not* linked, where both sides are reached and the floors differ by more than `climb`. This is the wall between the east walkway and the street, and around the sunken middle. The borders are chained from the span grid into lines, then `linemerge` and `simplify(SIMPLIFY_PX)`, so their accuracy is one cell (0.8 px at scale 4).
+     - **inner edges**, two kinds of cell border at a reached span:
+       - the neighbouring column holds a reached span that is *not* linked to it and whose floor differs by more than `climb` (the wall between the east walkway and the street, and around the sunken middle);
+       - the neighbouring column holds wall geometry (area 0) that rises more than `climb` above the reached span, whatever lies beyond. This catches fences, railings and façade walls between two floors at the same height, which the closing step and the one-cell growth would otherwise bridge in the fill. Both floors keep their own fill; the wall cell is subtracted from the fill.
 
-     Each segment gets a `side` from what lies beyond it: `rise` (floor or wall more than `climb` above), `drop` (floor more than `climb` below), `water` or `void`. The default line class follows the style sheet: `rise` → `wall_built` in towns or `wall` elsewhere, `drop` → `wall` (`cliff` in fields), `water` → `water_edge`, `void` → `wall`. The zone kind (town, field, dungeon) comes from `params.theme_kind`, with defaults per zone in `params.py`.
+       The borders are chained from the span grid into lines, then `linemerge` and `simplify(SIMPLIFY_PX)`, so their accuracy is one cell (0.8 px at scale 4).
+     - **Coinciding lines**: along an inner edge, piece outlines are dropped. Wherever an outline segment runs within one cell plus `CLOSE_PX` of an inner edge, the inner edge is drawn and that stretch of outline is removed. The ends of inner edges snap to the remaining outline within one cell, so lines meet without gaps or overshoots.
+
+     Each segment gets a `side` from what lies beyond it: `rise` (floor or wall more than `climb` above), `drop` (floor more than `climb` below), `water` or `void`. An inner edge between two floors takes the lower floor's view, `rise`. The default line class follows the style sheet: in towns every side except `water` is `wall_built` (straight, no wobble). Elsewhere `rise` and `void` are `wall`, `drop` is `wall` (`cliff` in fields). `water` is `water_edge` everywhere. The zone kind (town, field, dungeon) comes from `params.theme_kind`, with defaults per zone in `params.py`.
   6. Doors and zone lines cut edges: a segment that crosses a `_` box becomes `door`, and one that crosses a `z` box becomes `exit` (drawn open, with a passage stub).
 - **Feature kinds** in `walkable.geojson`: `walkable` (with `level`, `piece`, height range), `interior` (with `sub_area`), `water`, `hidden_edge`, `unreached` (with height range, area).
 - **Tuning**: `CLOSE_PX` and `SIMPLIFY_PX` stay in map units as in the POC for attempt 1 (Q9).
-- **Tests**: two floors 6 yalm apart with no 2D overlap give an inner edge between them; the same with a stair between them gives an inner edge along the wall and none across the stair; a walkway overhanging a street by 1 yalm gives no sliver piece; water 2 yalm below a street is left out, water at street level is kept. 151_1 with `reach: off` reproduces the POC polygon (area within 0.1%, Hausdorff under 0.2 units). A 245 smoke test: pieces per level and 13 interiors.
+- **Tests**: two floors 6 yalm apart with no 2D overlap give an inner edge between them; two separate pieces side by side give exactly one line between them; a 0.3-yalm fence 1.5 yalm tall between two floors at the same height gives one line and two fills; the same with a stair between them gives an inner edge along the wall and none across the stair; a walkway overhanging a street by 1 yalm gives no sliver piece; water 2 yalm below a street is left out, water at street level is kept. 151_1 with `reach: off` reproduces the POC polygon (area within 0.1%, Hausdorff under 0.2 units). A 245 smoke test: pieces per level and 13 interiors.
 
 ### 6.5 `heights` and hillshade
 
@@ -564,16 +569,16 @@ Hand work survives by content, not by bytes: serialization can change quoting or
 **Metrics**:
 
 1. **Edge distance to the art's walls** (POC `compare.py`, `line` style for 245): median, mean, p90, share within 4 px, share beyond 24 px, at zero shift and at the best shift. Over the outline and inner edges of the pieces, interiors left out. Also per edge `side` (`rise`, `drop`...), so we see which kind of edge fits.
-2. **Client map**: the same edge metric and the shift search against `ref/game.png` with the `dark` or `field` mask. This is the transform gate (G2).
+2. **Client map**: the same edge metric and the shift search against `ref/game.png` with the `dark` or `field` mask. This is meant to be the transform gate (G2), but the POC never measured edges against the client map. Build step 1 measures the shift on 151_1, 230 and 235. If all three land within ±2 px of the art's shift (allowing for the art's 1-2 px shadow) and the edge share is usable, the gate is on. If the result is noisy, the shift is reported only, and G4's marker containment remains the guard against a wrong transform.
 3. **IoU** against the art's floor mask, and geometry-only and art-only areas, interiors left out. Reported, never gated: the mask counts parchment specks as floor on 245.
 4. **G5 number**: walkable area outside the region enclosed by the art's wall lines (wall mask closed by 8 px, holes filled), interiors left out. A pointer for the reviewer, not a gate.
 5. **Containment**: each seed, each RID `z` box (G3), each hand-placed home point, waypoint or survival guide marker (G4), as distance to walkable ∪ interiors.
-6. **Structure**: levels and pieces with areas and height ranges; interiors per sub-area bake (G6); overlap regions over level 0 and what covers each (G7); unreached components over the threshold; water features with area and whether they touch in 3D; edge length per class.
+6. **Structure**: levels and pieces with areas and height ranges; interiors per sub-area bake (G6); overlap regions over level 0, each marked crossing or overhang, and what covers each (G7); unreached components over the threshold; water features with area and whether they touch in 3D; edge length per class.
 7. **Water guard**: any drawn water feature (not classed `drop`) over 500 m.u.² is a warning unless `metadata/mapgen/<map>.json` allows it.
 8. **SVG self-check**: the SVG parses, every layer and `.gen` group in 9.2 exists, the `terrain.gen.walkable-L*` paths match the bundle's pieces (area within 0.1%), and `.art` subtrees are C14N-equal to the previous SVG's.
 9. **Style**: the `stylecheck` result and its orphans.
 
-**Gate.** `check` exits non-zero if the client-map shift is beyond ±4 px, if containment fails, if the SVG self-check fails or if stylecheck has errors. G1, G5 and the art shift are reported as pass or miss and do not fail the run: a miss there is a finding to review.
+**Gate.** `check` exits non-zero if the client-map shift is beyond ±4 px (once that gate is on, see metric 2), if containment fails, if the SVG self-check fails or if stylecheck has errors. G1, G5 and the art shift are reported as pass or miss and do not fail the run: a miss there is a finding to review.
 
 **Report** (`report.md`, about one page):
 
@@ -597,17 +602,17 @@ The owner reads the report and `out/<map>.png`, ticks the checklist and commits 
 ## 11. Testing and regression set
 
 - Unit tests next to the code, `python3 -m unittest discover -s tools/mapgen/tests -t .`, many small tests on synthetic data. Tests that need the client install skip when it is not there.
-- **Regression set**, `python3 -m tools.mapgen regress`: 151_1 (dungeon, must stay at the POC's 0.94 within 4 px), 230 Southern San d'Oria (walled city, survey 0.84), 235 Bastok Markets (terraces and a river plane, survey 0.81) and 245. One table of the key metrics against the survey numbers, so a change that helps 245 and hurts the others shows. The agent is skipped; only geometry metrics count.
+- **Regression set**, `python3 -m tools.mapgen regress`: 151_1 (dungeon, must stay at the POC's 0.94 within 4 px), 230 Southern San d'Oria (walled city, survey 0.84), 235 Bastok Markets (terraces and a river plane, survey 0.81), 100 West Ronfaure (field with ponds, survey 0.55; shows whether `wade` in fields behaves) and 245. One table of the key metrics against the survey numbers, so a change that helps 245 and hurts the others shows. The agent is skipped; only geometry metrics count.
 - Visual check after each build step: look at `check/overlay.png` and `out/<map>.png` for 245 and 151_1.
 
 ## 12. Build order for the tooling phase
 
 Each step ends with something that runs and is checked. Smallest useful slice first.
 
-1. **Skeleton and the POC behind the new formats.** `tools/mapgen` package with `THIRD_PARTY.md`, `frame`, `collision` (ported, with origin header and MIT notice), `walkable` with the POC method and `reach: off`, a minimal `assemble` that writes the full layer contract, and `check` (ported compare plus containment and report). Result: 151_1 reproduces the POC numbers and 245 reproduces the survey's unfiltered run (0.32 within 4 px). Usable on its own as a dungeon map generator.
-2. **Recast bakes, levels, pieces and edges.** `build-recast`, `bake.cpp`, the main and sub-area bakes, `reach.py`, inner edges, synthetic tests, plus `refs` and the R0 render (needed to look at the west strip in 3D). Result: 245's report lists levels, pieces, overlaps, unreached components and water, which answers most of G3-G7 and G11 before any styling. Regress run against 151_1, 230 and 235. **Look at the west strip, the crossbars and the water plane here**, and set `block` boxes or settings in `metadata/mapgen/245.json` if needed.
-3. **Heights, steps, features.** Thin lines, door and exit cuts in the edges, exit ornaments into the `generated` section of `metadata/ornaments/245.json`.
-4. **Candidates, agent contract, stylecheck, full assemble.** PROMPT.md, schema, classes, stable ids and orphans, the `.art` copy-through and hide hook with the G10 test, line classes and wobble from the tokens.
+1. **Skeleton and the POC behind the new formats.** `tools/mapgen` package with `THIRD_PARTY.md`, `frame`, `collision` (ported, with origin header and MIT notice), `walkable` with the POC method and `reach: off`, `refs`, a minimal `assemble` that writes the full layer contract, and `check` (ported compare plus containment and report). Measure the client-map shift on 151_1, 230 and 235 and decide whether G2 gates on it (10.2). Result: 151_1 reproduces the POC numbers and 245 reproduces the survey's unfiltered run (0.32 within 4 px). Usable on its own as a dungeon map generator.
+2. **Recast bakes, levels, pieces and edges.** `build-recast`, `bake.cpp`, the main and sub-area bakes, `reach.py`, inner edges, synthetic tests, plus `heights` (the cut surfaces need it) and the R0 render (needed to look at the west strip in 3D). Result: 245's report lists levels, pieces, overlaps, unreached components and water, which answers most of G3-G7 and G11 before any styling. Regress run against 151_1, 230, 235 and 100. **Look at the west strip, the crossbars and the water plane here**, and set `block` boxes or settings in `metadata/mapgen/245.json` if needed.
+3. **Steps and features.** Thin lines, door and exit cuts in the edges, exit ornaments into the `generated` section of `metadata/ornaments/245.json`.
+4. **Candidates, agent contract, stylecheck, full assemble.** PROMPT.md, schema, classes, stable ids and orphans, the `.art` copy-through and hide hook with the G10 test, line classes and wobble from the tokens. If Q12's default holds, add `walls.art` to the style sheet and tokens, and flag that change to Spalose, since the style sheet is Spalose's.
 5. **Lower Jeuno attempt 1.** Run `all`, run the agent, `check`, write the report with findings, and hand it to the owner. Commit the SVG only after review.
 6. **Stretch: R1/R2.** The MMB decode probe (6.9), then R1 if the probe is clean, then R2. Not needed for attempt 1.
 
@@ -639,3 +644,9 @@ Round 1. Every finding was applied. Where the spec differs from the suggested fi
 - **B1, ledges.** The review suggests a thin ledge line for risers between `climb` and agent height. The spec draws every edge taller than `climb` thick, because the owner's rule is thick lines for unwalkable edges, and a player cannot walk up a 1.5-yalm ledge. If the art draws low ledges thin, the agent can change those segments' class.
 - **M4.** Applied, plus one thing the review did not cover: the main bake must also leave out the zone DAT's own floor where a sub-area replaces it, or the shop shells reappear in the street. The spec gives the rule and a fallback if the `m` boxes only cover entrances.
 - **Minor 6.** Applied by changing the claim from byte-equal to C14N-equal. Splicing source text would keep the bytes, but it needs a hand-written XML splicer, which is not worth it.
+
+Round 2. Every finding was applied as suggested:
+
+- **M1.** The `m`-box rule is gone. The footprint-within-`climb` rule is the only rule, it applies to floor only, and walls are always kept. The door-front test on 245 and the shell-and-street synthetic test are added.
+- **Minors 1-8.** `heights` and `refs` move earlier in the build order. Coinciding lines keep the inner edge and drop the outline, with snapping. Inner edges take the lower floor's view, and town lines are all `wall_built` except water. Borders facing a wall higher than `climb` count as inner edges, with a fence test. G7 counts only crossings. The client-map gate waits on a measurement in step 1. `wade` is on in fields, and West Ronfaure joins the regression set. Level regions are defined over spans.
+- **Q12.** The style sheet change is flagged to Spalose in build step 4.
