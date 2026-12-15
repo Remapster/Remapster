@@ -61,45 +61,54 @@ def write_image(folder, name, arr, meta):
     arr = np.ascontiguousarray(arr, dtype=np.uint8)
     if arr.ndim != 3 or arr.shape[2] not in (3, 4):
         raise ValueError(f'{name}: want (rows, cols, 3|4) uint8, got {arr.shape}')
-    rows, cols = arr.shape[:2]
-    files = {}
+    return write_parts(folder, name, arr.shape[:2], arr.shape[2], lambda x, y, w, h: arr[y:y + h, x:x + w], meta)
+
+
+def windows(rows, cols):
+    """[(file suffix or None, x, y, w, h)]: the parts an image of this size is written in."""
     layout = tile_layout(rows, cols)
-    tiles = None
     if layout is None:
-        files[f'{name}.webp'] = encode(arr)
-    else:
-        tiles = []
-        for r, c, x, y, w, h in layout:
-            part = arr[y:y + h, x:x + w]
-            if part.shape[2] == 4 and not part[..., 3].any():
-                continue                    # a tile with no content is not written
-            fn = f'{name}.{r}_{c}.webp'
-            files[fn] = encode(part)
+        return [(None, 0, 0, cols, rows)]
+    return [(f'{r}_{c}', x, y, w, h) for r, c, x, y, w, h in layout]
+
+
+def write_parts(folder, name, shape, channels, part, meta):
+    """As write_image, for an image made one part at a time: part(x, y, w, h) returns the (h, w, channels) uint8
+    pixels of one window of `windows(*shape)`. Only one encoded part is held at a time."""
+    rows, cols = shape
+    tiled = tile_layout(rows, cols) is not None
+    files, tiles, changed = [], [] if tiled else None, False
+    for suffix, x, y, w, h in windows(rows, cols):
+        px = np.ascontiguousarray(part(x, y, w, h), dtype=np.uint8)
+        if px.shape != (h, w, channels):
+            raise ValueError(f'{name}: part at {x},{y} is {px.shape}, want {(h, w, channels)}')
+        if tiled and channels == 4 and not px[..., 3].any():
+            continue                        # a tile with no content is not written
+        fn = f'{name}.webp' if suffix is None else f'{name}.{suffix}.webp'
+        data = encode(px)
+        files.append(fn)
+        if tiled:
             tiles.append({'file': fn, 'x': x, 'y': y, 'w': w, 'h': h})
-    side = {**meta, 'format': FORMAT, 'size': [cols, rows], 'channels': int(arr.shape[2]), 'tiles': tiles}
+        p = os.path.join(folder, fn)
+        if os.path.exists(p):
+            with open(p, 'rb') as fh:
+                if fh.read() == data:
+                    continue
+        changed = True
+        atomic_write(p, data)
+    side = {**meta, 'format': FORMAT, 'size': [cols, rows], 'channels': int(channels), 'tiles': tiles}
     side['source'] = {**side.get('source', {}), 'date': time.strftime('%Y-%m-%d')}
     old = sidecar(folder, name)
-    if old is not None and _same(folder, old, side, files):
-        return old
     remove_image(folder, name, keep=set(files) | {f'{name}.json'})   # stale tiles
-    for fn, data in files.items():
-        atomic_write(os.path.join(folder, fn), data)
+    if old is not None and not changed and _same_side(old, side):
+        return old
     atomic_write(os.path.join(folder, f'{name}.json'), json_text(side))
     return side
 
 
-def _same(folder, old, new, files):
+def _same_side(old, new):
     undated = lambda s: {**s, 'source': {k: v for k, v in s.get('source', {}).items() if k != 'date'}}
-    if json_text(undated(old)) != json_text(undated(new)):
-        return False
-    for fn, data in files.items():
-        p = os.path.join(folder, fn)
-        if not os.path.exists(p):
-            return False
-        with open(p, 'rb') as fh:
-            if fh.read() != data:
-                return False
-    return True
+    return json_text(undated(old)) == json_text(undated(new))
 
 
 def sidecar(folder, name):

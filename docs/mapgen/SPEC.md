@@ -210,6 +210,9 @@ The texture map is a top-down render of the zone's own meshes and textures. It s
 - moderngl on a headless EGL context, drawn in tiles of 8192 px, each written straight to WebP. EGL works on the build machine, with a maximum texture size of 32768.
 - If EGL is missing, the stage fails with a clear message (Q8).
 - Runtime target: under 3 minutes for 245 at 8192 px.
+- `imgio.write_parts` takes the image one window at a time (the windows of `imgio.windows`, at most 8192 px a side), so a 32768-px map never sits in memory whole; the depth goes to a memory-mapped `.npy`. The cut is the `render` stage's `cut_L<k>.npy` on the frame grid, sampled bilinearly.
+
+**Result (build step 3).** On 245 the stage takes 22 s (5 s of it on the GPU, the rest decoding the DATs and encoding WebP). The maps are 8192 px at 12.8 px per yalm: `texturemap.L0` 4.6 MB, `texturemap.L1` 4.4 MB, `texturemap.full` 7.0 MB, and each depth raster 256 MB in `build/`. The level maps draw 99.4% of L0 and 100% of L1 walkable pixels. The depth shows the 16 treads (0.25 yalm rise each) of the stairwell to Upper Jeuno and the two flights down to the sunken middle; the planked bridges at the crossroads show plank stripes in colour and a fine ripple in depth. Since the cut is filled from the nearest floor of the level, `texturemap.L1` also shows the street far from the crossbars; only near them does it differ from L0.
 
 **Probe first.** The first texture step reports:
 - how many of 245's 226 zone meshes and 13 sub-areas' meshes decode by each path (direct, alternate offset, scan, failed);

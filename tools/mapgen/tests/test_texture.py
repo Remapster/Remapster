@@ -247,3 +247,46 @@ class LowerJeunoProbeTests(unittest.TestCase):
         self.assertGreaterEqual(r['mesh_share_direct_or_alternate'], texture.GATE_MESHES)
         self.assertGreaterEqual(r['l0_walkable_textured'], texture.GATE_COVER)
         self.assertEqual(r['verdict'], 'go')
+
+
+def profile(depth, px_per_mu, a, b, n=400):
+    """Depth sampled along the map-unit segment a -> b: (distance in yalm, heights)."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    pts = a + (b - a) * np.linspace(0, 1, n)[:, None]
+    h = np.array([depth[int(p[1] * px_per_mu), int(p[0] * px_per_mu)] for p in pts])
+    return np.linspace(0, np.linalg.norm(b - a), n), h
+
+
+@unittest.skipUnless(HAVE_GL, 'no moderngl or headless EGL')
+class LowerJeunoTextureMapTests(unittest.TestCase):
+    """The texture stage on 245 (SPEC 7): the level maps cover the walkable area, and the stairwell to the Upper Jeuno
+    exit (north-east of the crossroads at map (304, 167)) shows its treads in the depth raster."""
+
+    @classmethod
+    def setUpClass(cls):
+        from tools.gatherers.dat import Client
+        from tools.mapgen.bundle import Bundle
+        cls.bundle = Bundle('245')
+        cls.out = texture.build(cls.bundle, Client())
+
+    def test_sizes_and_levels(self):
+        from tools.mapgen import imgio
+        self.assertEqual(self.out['levels'], 'L0,L1')
+        for name in ('texturemap.L0', 'texturemap.L1', 'texturemap.full'):
+            side = imgio.sidecar(self.bundle.zone, name)
+            self.assertEqual(side['size'], [8192, 8192])
+            self.assertEqual(side['px_per_yalm'], 12.8)
+
+    def test_covers_walkable(self):
+        self.assertGreaterEqual(self.out['L0_walkable_drawn'], 0.98)
+        self.assertGreaterEqual(self.out['L1_walkable_drawn'], 0.98)
+
+    def test_exit_stairwell_treads_in_depth(self):
+        d = np.load(self.bundle.path('texture', 'L0.depth.npy'), mmap_mode='r')
+        dist, h = profile(d, 16, (302, 170), (316, 142))
+        rises = np.where((np.diff(h) > 0.15) & (np.diff(h) < 0.4))[0]      # the 1-yalm kerb at the top is not a tread
+        self.assertEqual(len(rises), 16)
+        self.assertTrue(np.allclose(np.diff(h)[rises], 0.25, atol=0.02))
+        gaps = np.diff(dist[rises]) * 1.25                   # yalm along the profile
+        self.assertLess(np.std(gaps) / np.mean(gaps), 0.15)   # periodic
+        self.assertTrue(0.6 < np.mean(gaps) < 1.4)

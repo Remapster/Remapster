@@ -1,6 +1,6 @@
 """python -m tools.mapgen <stage> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
 
-Stages: frame, collision, bake, reach, features, walkable, heights, steps, render, refs, candidates, assemble, check,
+Stages: frame, collision, bake, reach, features, walkable, heights, steps, render, texture, refs, candidates, assemble, check,
 all (every stage in order), and regress (all + check on the regression set, one table against the POC and survey
 numbers). `texprobe <map>` runs the texture map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's
 drawing (SPEC 9.3). `stylecheck <map>` checks the agent's style file metadata/mapgen/<map>.style.json against the candidates
@@ -23,7 +23,7 @@ log = logging.getLogger('mapgen')
 
 REGRESS = ['151_1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
-STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'steps', 'render', 'refs',
+STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'steps', 'render', 'texture', 'refs',
           'candidates', 'assemble', 'check']
 
 
@@ -56,6 +56,9 @@ def run_stage(stage, bundle, client):
     if stage == 'render':
         from . import render
         return render.build(bundle)
+    if stage == 'texture':
+        from . import texture
+        return texture.build(bundle, client)
     if stage == 'walkable':
         return walkable.build(bundle)
     if stage == 'refs':
