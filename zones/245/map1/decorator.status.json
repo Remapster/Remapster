@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "decorator",
- "state": "pending review",
+ "state": "approved",
  "approvals": [
   {
    "by": "Akaden (owner)",
@@ -10,6 +10,16 @@
    "commit": "5bb6a24",
    "inputs": {
     "decor.svg": "8ab6acd264c2a499df9313475997e6f55d7b8fee",
+    "labels.json": "4bd286aa3744d5bf80e63c8fdd3ab4da613bafa9"
+   }
+  },
+  {
+   "by": "Akaden (owner)",
+   "at": "2026-12-15",
+   "what": "pass 3, the stairs (SPEC 20): approved at the eye check of docs/mapgen/reports/245-decor-3.md; the Tenshodo hall stairs stay a decoration and the shallow context stairways stay shaded",
+   "commit": "a1367fe",
+   "inputs": {
+    "decor.svg": "38b6ce11dc2b0a8cb14451c57471ddd9be8b449c",
     "labels.json": "4bd286aa3744d5bf80e63c8fdd3ab4da613bafa9"
    }
   }
@@ -42,6 +52,34 @@
     ]
    },
    "text": "The strip nobody walks in the Lower Auction House (floor.0.dd22dbc9) stays drawn as the auction counter (counter.auction-house), not the pass-1 planter. Closes the counter-or-planter question of pass 2."
+  },
+  {
+   "by": "Akaden (owner)",
+   "at": "2026-12-15",
+   "applies_to": {
+    "name": "Tenshodo hall stairs",
+    "box": [
+     303,
+     236,
+     311,
+     246
+    ]
+   },
+   "text": "Answers finding \"stairs tenshodo-hall\": the Tenshodo hall stairs stay the decoration stairs.tenshodo, \"perfect as-is\"; they do not move into the stairs group."
+  },
+  {
+   "by": "Akaden (owner)",
+   "at": "2026-12-15",
+   "applies_to": {
+    "name": "Upper Jeuno and Port Jeuno stairways (context)",
+    "box": [
+     256,
+     121,
+     369,
+     190
+    ]
+   },
+   "text": "Answers findings \"stairs ramp.upper-jeuno-high\" and \"stairs flight.port-jeuno\": shading is enough for the shallow, banked stretches of the context stairways to Upper and Port Jeuno. They stay without treads, and decorcheck keeps its 15 degree limit there, no looser angle in context."
   }
  ],
  "findings": [
@@ -344,17 +382,12 @@
    "by": "decorator",
    "at": "2026-12-15",
    "what": "pass 3, stairs moved to the decorator (SPEC 20): 10 flights in the new stairs group (49 treads), 7 ramps and other rises recorded as findings; pass 2's landmarks, decorations and labels unchanged. 2 decorcheck rounds (round 1: two treads on the banked context stairways off the gradient), 2 previews; taken out with agent-out; report docs/mapgen/reports/245-decor-3.md"
-  }
- ],
- "pending": [
+  },
   {
-   "by": "Claude (pipeline)",
+   "by": "Akaden (owner)",
    "at": "2026-12-15",
-   "what": "decor pass 3 (the stairs, SPEC 20), awaiting the owner's eye check of docs/mapgen/reports/245-decor-3.md",
-   "inputs": {
-    "decor.svg": "38b6ce11dc2b0a8cb14451c57471ddd9be8b449c",
-    "labels.json": "4bd286aa3744d5bf80e63c8fdd3ab4da613bafa9"
-   }
+   "what": "approved decor pass 3, the stairs; answered the Tenshodo hall and context stairway questions",
+   "commit": "a1367fe"
   }
  ]
 }

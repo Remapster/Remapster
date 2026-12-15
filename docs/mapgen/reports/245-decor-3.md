@@ -2,7 +2,7 @@
 
 The first decorator pass under [SPEC section 20](../SPEC.md), 2026-12-15. The owner moved the stair markings from the cartographer to the decorator: "The cartographer can simply look for walls/edges and floors. The decorator can continue looking for details but include stairs in the search by looking at the heightmap for changes in elevation and then at the texturemap for clues about stairs (lines crooked or wavy or straight, dots failing lines, and fall back to ramp)." The stair finder (`stairs.py`, `stairs.geojson`) is gone.
 
-**Verdict.** `decor.svg` has a new `stairs` group with 10 flights and 49 treads. `decorcheck` passed in round 2 with 0 errors and 1 warning: the drawing's stairs were removed and the owner hasn't re-checked it yet. Every pass-2 landmark, decoration and label is unchanged. `check 245` passes, and L8 now reads the decorator's flights. Both the drawing and this pass wait for the owner.
+**Verdict.** `decor.svg` has a new `stairs` group with 10 flights and 49 treads. `decorcheck` passed in round 2 with 0 errors and 1 warning: the drawing's stairs were removed and the owner hasn't re-checked it yet. Every pass-2 landmark, decoration and label is unchanged. `check 245` passes, and L8 now reads the decorator's flights. The owner approved both the drawing without stairs and this pass on 2026-12-15 (see below).
 
 ## How it was run
 
@@ -72,12 +72,13 @@ The flat-floor count for `flight.upper-jeuno` (2 treads) comes from the level he
 
 I looked at the court, tower and Port Jeuno sheets by eye. The treads sit where the texture shows lines across, and the shading runs the right way.
 
-## Open questions for the owner
+## The owner's answers
 
-- **Tenshodo hall stairs.** Should they move from `decorations` into the `stairs` group as `flight.tenshodo-hall`? Pass 2 drew them, and this pass didn't touch pass 2's work.
-- **Long context stairways.** The texture says stairs, but the height map is too shallow and banked to square treads to. Is shading them enough, or should the check accept a looser angle in context?
-- **Upper Jeuno spacing.** The curved treads are uneven by up to 1.3 units so that each stays square to the slope.
-- **Re-checks.** The drawing (stairs removed, nothing else) and this pass are both pending.
+Akaden approved the drawing without stairs (commit 8d7f74b) and this pass (commit 9620553) on 2026-12-15. Both approvals are in the status files with their blobs, and the stale mark and the pending changes are cleared. His answers to the open questions are recorded as decisions in `decorator.status.json`:
+
+- **Tenshodo hall stairs.** They stay the decoration `stairs.tenshodo`, "perfect as-is". They don't move into the `stairs` group.
+- **Long context stairways.** Shading is enough for the shallow stretches to Upper and Port Jeuno. They stay without treads, and the 15° limit stays as it is in context too.
+- **Upper Jeuno spacing.** The curved treads stay uneven by up to 1.3 units so that each one stays square to the slope. The owner raised nothing here.
 
 ## How to reproduce
 
