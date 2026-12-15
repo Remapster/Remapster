@@ -2,15 +2,21 @@
 
 heights/L<k>.npy is float32 yalms on the frame grid (2048 by default), NaN where the level has no floor. The highest
 surface wins inside a level. heights/L<k>.png previews it, heights/hillshade.png shades level 0 (azimuth 315°,
-altitude 45°, slope in yalms) with the gaps filled from the nearest floor.
+altitude 45°, slope in yalms) with the gaps filled from the nearest floor. These stay in build/.
+
+The data of record is zones/<zone>/map<N>/heightmap.L<k>.webp (SPEC v2 sections 5 and 6): 8-bit, on the height grid
+G_d, one per level that has floor in walkable.geojson; files of other levels are removed.
 """
+import glob
+import os
 import time
 
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from . import collision
+from . import collision, imgio
+from .frame import grids
 from .raster import cover, zbuffer
 from .walkable import projected
 
@@ -55,6 +61,30 @@ def preview(h, lo, hi):
     return rgba
 
 
+def floor_levels(bundle):
+    """Levels with a walkable piece in walkable.geojson."""
+    return sorted({f['properties']['level'] for f in bundle.read_features('geometry', 'walkable.geojson')
+                   if f['properties']['kind'] == 'walkable'})
+
+
+def publish(bundle, frame, rasters):
+    """heightmap.L<k>.webp and its sidecar for each level with floor; {level: sidecar}. Stale levels are removed."""
+    g = grids(frame['s'])['height']
+    keep = {}
+    for lev in floor_levels(bundle):
+        if lev not in rasters:
+            continue
+        r = rasters[lev]() if callable(rasters[lev]) else rasters[lev]
+        keep[lev] = imgio.write_height(bundle.zone, f'heightmap.L{lev}', r, {
+            'frame': 'frame.json', 'grid': g, 'px_per_yalm': round(frame['s'] * g / 512, 4), 'level': lev, 'cut': None,
+            'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen heights'}})
+    for p in glob.glob(os.path.join(glob.escape(bundle.zone), 'heightmap.L*.json')):
+        name = os.path.basename(p)[:-5]
+        if int(name.split('.L')[1]) not in keep:
+            imgio.remove_image(bundle.zone, name)
+    return keep
+
+
 def build(bundle):
     t0 = time.time()
     frame = bundle.frame()
@@ -67,12 +97,17 @@ def build(bundle):
     out = {}
     levels = sorted(set(level.tolist())) or [0]
     lo, hi = (float(h.min()), float(h.max())) if len(h) else (0.0, 1.0)
+    g_d = grids(frame['s'])['height']
+    rasters = {}
     for lev in levels:
         sel = level == lev
         r = level_raster(tri2d[sel], h[sel], grid)
         np.save(bundle.path('heights', f'L{lev}.npy'), r)
         Image.fromarray(preview(r, lo, hi)).save(bundle.path('heights', f'L{lev}.png'))
         out[f'L{lev}_px'] = int(np.isfinite(r).sum())
+        rasters[lev] = r if g_d == grid else (lambda sel=sel: level_raster(tri2d[sel], h[sel], g_d))
+    published = publish(bundle, frame, rasters)
+    out['published'] = ','.join(f'L{k}' for k in published) or None
     l0 = np.load(bundle.path('heights', f'L{levels[0]}.npy'))
     Image.fromarray(hillshade(fill_nearest(l0), frame['s'] * grid / 512)).save(bundle.path('heights', 'hillshade.png'))
     bundle.log('heights', t0, levels=len(levels), **out)

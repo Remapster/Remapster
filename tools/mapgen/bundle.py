@@ -1,16 +1,38 @@
-"""The per-map bundle folder (build/mapgen/<map>/), file IO, stable ids and the stage log. SPEC.md sections 4 and 9.3."""
+"""The per-map bundle: caches in build/mapgen/<map>/, named outputs in zones/<zone>/map<N>/ (SPEC.md section 4), file
+IO, stable ids and the stage log.
+
+Stages name files by their bundle path (`frame.json`, `geometry/walkable.geojson`, ...). The names in PUBLISHED live in
+the map's zones/ folder instead, written with sorted keys and through a temporary file; everything else is a cache.
+"""
 import hashlib
 import json
 import logging
 import os
+import re
 import time
 
 import shapely
 from shapely.geometry import mapping, shape
 
+from .imgio import atomic_write, json_text
+
 log = logging.getLogger('mapgen')
 
 BUILD_DIR = 'build/mapgen'
+ZONES_DIR = 'zones'
+PUBLISHED = {('frame.json',): 'frame.json',
+             ('geometry', 'walkable.geojson'): 'walkable.geojson',
+             ('geometry', 'edges.geojson'): 'edges.geojson',
+             ('geometry', 'features.geojson'): 'features.geojson'}
+
+
+def zone_dir(map_key, repo='.'):
+    """The map's folder in zones/: '245' -> zones/245/map1, '151_2' -> zones/151/map2. Every path into zones/ goes
+    through here, so the one-map layout (SPEC Q7) can change in one place."""
+    m = re.fullmatch(r'(\d+)(?:_(\d+))?', map_key)
+    if not m:
+        raise ValueError(f'map key {map_key!r} is not <zone> or <zone>_<n>')
+    return os.path.join(repo, ZONES_DIR, m.group(1), f'map{int(m.group(2) or 1)}')
 
 
 class Bundle:
@@ -18,29 +40,32 @@ class Bundle:
         self.map = map_key
         self.repo = repo
         self.root = os.path.join(repo, BUILD_DIR, map_key)
+        self.zone = zone_dir(map_key, repo)
+
+    def _file(self, parts):
+        name = PUBLISHED.get(tuple(parts))
+        return os.path.join(self.zone, name) if name else os.path.join(self.root, *parts)
 
     def path(self, *parts):
-        p = os.path.join(self.root, *parts)
+        p = self._file(parts)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         return p
 
     def exists(self, *parts):
-        return os.path.exists(os.path.join(self.root, *parts))
+        return os.path.exists(self._file(parts))
 
     def read_json(self, *parts):
-        with open(os.path.join(self.root, *parts)) as fh:
+        with open(self._file(parts)) as fh:
             return json.load(fh)
 
     def write_json(self, data, *parts):
-        with open(self.path(*parts), 'w') as fh:
-            json.dump(data, fh, indent=2)
-            fh.write('\n')
+        atomic_write(self.path(*parts), json_text(data))
 
     def frame(self):
         return self.read_json('frame.json')
 
     def read_features(self, *parts):
-        return read_geojson(os.path.join(self.root, *parts))
+        return read_geojson(self._file(parts))
 
     def write_features(self, features, *parts):
         write_geojson(self.path(*parts), features)
@@ -69,13 +94,14 @@ def feature(fid, kind, geom, **props):
 
 
 def write_geojson(path, features):
+    """One feature per line, sorted keys, floats rounded to 3 places, written through a temporary file."""
     out = []
     for f in features:
         g = f['geometry']
-        out.append({**f, 'geometry': _round(mapping(g)) if g is not None and not isinstance(g, dict) else g})
-    with open(path, 'w') as fh:
-        json.dump({'type': 'FeatureCollection', 'units': 'map units (512 space, y south)', 'features': out}, fh)
-        fh.write('\n')
+        g = mapping(g) if g is not None and not isinstance(g, dict) else g
+        out.append(json.dumps(_round({**f, 'geometry': g}), sort_keys=True, ensure_ascii=False))
+    head = '{"features": [\n' + ',\n'.join(out) + '\n], "type": "FeatureCollection", "units": "map units (512 space, y south)"}\n'
+    atomic_write(path, head)
 
 
 def read_geojson(path):

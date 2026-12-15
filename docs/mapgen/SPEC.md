@@ -147,6 +147,7 @@ zones/
   "format": "remapster-raster/1",
   "frame": "frame.json",                // the map frame it is placed in
   "grid": 2048,                         // pixels across the 512 frame (its resolution)
+  "size": [2048, 2048], "channels": 4,  // width and height in pixels; 3 or 4 (libwebp may store opaque RGBA as RGB)
   "px_per_yalm": 3.2,
   "level": 0, "cut": "surface +3.0",    // where it applies
   "height": { "min": -10.8, "max": 15.0, "units": "yalm" },   // height map only
@@ -586,9 +587,11 @@ Each step ends with something that runs, is tested and is looked at. The riskies
 6. **Agent contract.** `PROMPT.md` v2, `view.py`, `agent-in` and `agent-out` with the manifest and the grep, and `brief`.
 7. **Lower Jeuno attempt 2.** A fresh agent given only `agent-in`, then `drawcheck`, `compose`, `check`, and the report against section 13. `map.svg` is not committed until the owner has reviewed it.
 
-## 15. Open questions (with defaults)
+## 15. Open questions (decided)
 
-| # | question | default |
+The owner accepted every default below on 2026-12-14, including `map1/` for one-map zones (Q7). They are decisions now.
+
+| # | question | decision |
 |---|---|---|
 | Q1 | Is the texture map (and the decoded game map) committed? | No. Both are renders of Square Enix data: generated into `zones/`, ignored by git, rebuilt from the DATs. |
 | Q2 | Should large binaries in `zones/` use Git LFS? The repo is already 4.1 GB without it. | No LFS for now. The only committed images are the height maps: 8-bit WebP at the height grid, 2048² at scale 3-4, 4096² at scale 2 and 8192² at scale 1, mostly nodata in towns. Measure on 245 in step 1. Revisit if `zones/` passes 50 MB, or any one file passes 5 MB. |

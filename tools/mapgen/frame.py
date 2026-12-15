@@ -60,6 +60,18 @@ def world_bounds(scale, off_x, off_y, margin):
     return [x0 - margin, x1 + margin], [n0 - margin, n1 + margin]
 
 
+def grids(s):
+    """SPEC 3: the height grid G_d (smallest power of two from 2048 with a pixel of at most 0.45 yalm) and the texture
+    grid G_t = G_d * m (m the smallest power of two giving at least 12 px per yalm, G_t at most 32768)."""
+    g = 2048
+    while 512 / (g * s) > 0.45:
+        g *= 2
+    m = 1
+    while g * m * s / 512 < 12 and g * m < 32768:
+        m *= 2
+    return {'height': g, 'texture': g * m}
+
+
 def build(bundle, client, repo='.'):
     t0 = time.time()
     zone, number = parse_key(bundle.map)
@@ -76,6 +88,7 @@ def build(bundle, client, repo='.'):
         'record_found_by': how,
         's': rec.scale / 5,
         'grid': params['grid'],
+        'grids': grids(rec.scale / 5),
         'bounds': {'x': bx, 'n': bn, 'margin_yalm': params['bounds_margin_yalm']},
         'client': {'tables_date': client.tables_date,
                    'zone_dat': client.file_table().get(zone_model_file(zone)), 'sub_area_dats': {}},

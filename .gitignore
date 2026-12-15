@@ -49,3 +49,7 @@ __pycache__/
 
 # Build output. LandSandBoat-derived gatherer runs (--allow-lsb) go here and must never be committed.
 build/
+
+# zones/: renders of Square Enix data, rebuilt from the DATs (docs/mapgen/SPEC.md Q1)
+zones/*/map*/texturemap*
+zones/*/map*/gamemap*

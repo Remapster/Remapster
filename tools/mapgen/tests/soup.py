@@ -68,7 +68,7 @@ class Soup:
 
 def frame(extent=40.0, **params):
     p = {**DEFAULTS, 'theme_kind': 'town', 'art_style': 'line', 'reach': 'on', 'wade': False, **params}
-    return {'format': 'remapster-mapframe/1', 'map': 't', 'zone': 1, 'map_id': 0, 'remapster_map': 1, 's': 1.0,
+    return {'format': 'remapster-mapframe/1', 'map': '900', 'zone': 1, 'map_id': 0, 'remapster_map': 1, 's': 1.0,
             'grid': 512, 'record': {'scale': 5, 'off_x': 0, 'off_y': -512, 'file_id': 0},
             'bounds': {'x': [-2.0, extent], 'n': [-2.0, extent], 'margin_yalm': 0}, 'client': {},
             'params': p, 'levels': [], 'tiers': ['own']}
@@ -95,8 +95,7 @@ class FakeClient:
 
 
 def make_bundle(root, soup, boxes=(), **params):
-    b = Bundle('t')
-    b.root = root
+    b = Bundle('900', repo=root)
     fr = frame(**params)
     tris = soup.arrays()
     subs = sorted(set(tris['source'][tris['source'] > 0].tolist()))

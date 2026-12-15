@@ -58,8 +58,7 @@ class TempRepo:
         shutil.rmtree(self.root)
 
     def bundle(self, feats, edges, **params):
-        b = Bundle(KEY)
-        b.root = os.path.join(self.root, 'build')
+        b = Bundle(KEY, repo=self.root)
         fr = soup.frame(**params)
         fr['grid'] = 256
         b.write_json(fr, 'frame.json')
@@ -437,7 +436,7 @@ class AssembleTests(unittest.TestCase):
         self.assertEqual(len(self.b.read_json('ornaments.json')['generated']), 2)
 
 
-HAVE_245 = os.path.exists(os.path.join(REPO, 'build', 'mapgen', '245', 'geometry', 'edges.geojson'))
+HAVE_245 = os.path.exists(os.path.join(REPO, 'zones', '245', 'map1', 'edges.geojson'))
 
 
 @unittest.skipUnless(HAVE_245 and HAVE_DEPS and HAVE_RSVG, 'needs a built 245 bundle (python -m tools.mapgen all 245)')

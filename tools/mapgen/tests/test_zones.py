@@ -1,0 +1,317 @@
+"""zones/ layout and image formats (SPEC.md v2 sections 4 and 5, build step 1): imgio round trips, tiling, windowed
+reads, atomic writes, the zones path, and the stages' published files."""
+import json
+import os
+import stat
+import tempfile
+import unittest
+from unittest import mock
+
+import numpy as np
+
+from tools.mapgen import bundle, frame, imgio
+from tools.mapgen.tests import soup
+
+META = {'frame': 'frame.json', 'grid': 64, 'px_per_yalm': 1.0, 'level': 0, 'cut': None,
+        'source': {'tiers': ['own'], 'tool': 'test'}}
+
+
+def rgba(rows, cols, seed=0):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 256, (rows, cols, 4), dtype=np.uint8)
+
+
+def contents(folder):
+    out = {}
+    for n in os.listdir(folder):
+        with open(os.path.join(folder, n), 'rb') as fh:
+            out[n] = fh.read()
+    return out
+
+
+class TempDir(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = self.tmp.name
+
+    def tearDown(self):
+        for root, _, files in os.walk(self.d):
+            for f in files:
+                os.chmod(os.path.join(root, f), 0o644)
+        self.tmp.cleanup()
+
+    def files(self):
+        return sorted(os.listdir(self.d))
+
+
+class ImageTests(TempDir):
+    def test_rgba_round_trip_is_exact_under_alpha_zero(self):
+        a = rgba(40, 50)
+        a[:5, :, 3] = 0                                  # colour under alpha 0 is kept (exact=True)
+        imgio.write_image(self.d, 'pic', a, META)
+        b, side = imgio.read_image(self.d, 'pic')
+        np.testing.assert_array_equal(a, b)
+        self.assertEqual(side['format'], 'remapster-raster/1')
+        self.assertEqual(side['size'], [50, 40])
+        self.assertIsNone(side['tiles'])
+
+    def test_rgb_round_trip(self):
+        a = rgba(30, 20)[..., :3].copy()
+        imgio.write_image(self.d, 'pic', a, META)
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'pic')[0], a)
+
+    def test_file_is_lossless_webp(self):
+        imgio.write_image(self.d, 'pic', rgba(8, 8), META)
+        with open(os.path.join(self.d, 'pic.webp'), 'rb') as fh:
+            head = fh.read(16)
+        self.assertEqual((head[:4], head[8:12], head[12:16]), (b'RIFF', b'WEBP', b'VP8L'))
+
+    def test_bad_shape_is_refused(self):
+        with self.assertRaises(ValueError):
+            imgio.write_image(self.d, 'pic', np.zeros((4, 4), np.uint8), META)
+
+    def test_rewrite_unchanged_keeps_date_and_bytes(self):
+        a = rgba(16, 16)
+        imgio.write_image(self.d, 'pic', a, META)
+        side = os.path.join(self.d, 'pic.json')
+        with open(side) as fh:
+            doc = json.load(fh)
+        doc['source']['date'] = '2000-01-01'
+        with open(side, 'w') as fh:
+            json.dump(doc, fh)
+        imgio.write_image(self.d, 'pic', a, META)
+        self.assertEqual(imgio.sidecar(self.d, 'pic')['source']['date'], '2000-01-01')
+        a[0, 0] = 0
+        imgio.write_image(self.d, 'pic', a, META)
+        self.assertNotEqual(imgio.sidecar(self.d, 'pic')['source']['date'], '2000-01-01')
+
+    def test_encoding_is_deterministic(self):
+        a = rgba(64, 64)
+        self.assertEqual(imgio.encode(a), imgio.encode(a.copy()))
+
+    def test_sidecar_is_sorted_json(self):
+        imgio.write_image(self.d, 'pic', rgba(4, 4), META)
+        with open(os.path.join(self.d, 'pic.json')) as fh:
+            text = fh.read()
+        self.assertEqual(text, imgio.json_text(json.loads(text)))
+
+    def test_read_only_original_is_replaced(self):
+        """A hardlinked, read-only original (agent-in, round 3 m2) is replaced, and the link keeps the old copy."""
+        imgio.write_image(self.d, 'pic', rgba(8, 8, 1), META)
+        p = os.path.join(self.d, 'pic.webp')
+        link = os.path.join(self.d, 'link.webp')
+        os.link(p, link)
+        os.chmod(p, stat.S_IRUSR)
+        imgio.write_image(self.d, 'pic', rgba(8, 8, 2), META)
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'pic')[0], rgba(8, 8, 2))
+        self.assertNotEqual(os.stat(p).st_ino, os.stat(link).st_ino)
+        self.assertEqual(imgio.decode(link, 4).tolist(), rgba(8, 8, 1).tolist())
+
+
+@mock.patch.object(imgio, 'TILE', 16)
+@mock.patch.object(imgio, 'MAX_SIDE', 31)
+class TileTests(TempDir):
+    """Tiling at small sizes: MAX_SIDE 31 and TILE 16 stand for 16383 and 8192."""
+
+    def test_limits(self):
+        with mock.patch.object(imgio, 'TILE', 8192), mock.patch.object(imgio, 'MAX_SIDE', 16383):
+            self.assertIsNone(imgio.tile_layout(16383, 16383))
+            self.assertEqual(len(imgio.tile_layout(16384, 8000)), 2)
+            self.assertEqual(len(imgio.tile_layout(32768, 32768)), 16)
+
+    def test_fits_in_one_file(self):
+        imgio.write_image(self.d, 'pic', rgba(31, 31), META)
+        self.assertEqual(self.files(), ['pic.json', 'pic.webp'])
+
+    def test_tiled_round_trip(self):
+        a = rgba(40, 33)
+        side = imgio.write_image(self.d, 'pic', a, META)
+        self.assertEqual(self.files(), ['pic.0_0.webp', 'pic.0_1.webp', 'pic.0_2.webp', 'pic.1_0.webp',
+                                        'pic.1_1.webp', 'pic.1_2.webp', 'pic.2_0.webp', 'pic.2_1.webp',
+                                        'pic.2_2.webp', 'pic.json'])
+        self.assertEqual(side['tiles'][-1], {'file': 'pic.2_2.webp', 'x': 32, 'y': 32, 'w': 1, 'h': 8})
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'pic')[0], a)
+
+    def test_empty_tiles_are_not_written_and_read_as_zero(self):
+        a = rgba(32, 48)
+        a[:, 16:32, 3] = 0
+        a[:, 16:32, :3] = 0
+        imgio.write_image(self.d, 'pic', a, META)
+        self.assertNotIn('pic.0_1.webp', self.files())
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'pic')[0], a)
+
+    def test_window_reads_only_the_tiles_it_touches(self):
+        a = rgba(48, 48)
+        imgio.write_image(self.d, 'pic', a, META)
+        opened = []
+        real = imgio.decode
+        with mock.patch.object(imgio, 'decode', lambda p, c: opened.append(os.path.basename(p)) or real(p, c)):
+            w, _ = imgio.read_image(self.d, 'pic', (10, 20, 10, 5))
+        np.testing.assert_array_equal(w, a[20:25, 10:20])
+        self.assertEqual(sorted(opened), ['pic.1_0.webp', 'pic.1_1.webp'])
+
+    def test_window_outside_is_refused(self):
+        imgio.write_image(self.d, 'pic', rgba(48, 48), META)
+        with self.assertRaises(ValueError):
+            imgio.read_image(self.d, 'pic', (40, 0, 10, 4))
+
+    def test_untiled_window(self):
+        a = rgba(20, 20)
+        imgio.write_image(self.d, 'pic', a, META)
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'pic', (3, 4, 5, 6))[0], a[4:10, 3:8])
+
+    def test_shrinking_removes_stale_tiles(self):
+        imgio.write_image(self.d, 'pic', rgba(48, 48), META)
+        imgio.write_image(self.d, 'pic', rgba(20, 20), META)
+        self.assertEqual(self.files(), ['pic.json', 'pic.webp'])
+
+    def test_remove_image(self):
+        imgio.write_image(self.d, 'pic', rgba(48, 48), META)
+        imgio.write_image(self.d, 'other', rgba(4, 4), META)
+        imgio.remove_image(self.d, 'pic')
+        self.assertEqual(self.files(), ['other.json', 'other.webp'])
+
+
+class HeightTests(TempDir):
+    def heights(self):
+        h = np.linspace(-10.8, 15.0, 30 * 40, dtype=np.float32).reshape(30, 40)
+        h[10:14] = np.nan
+        return h
+
+    def test_gray_stored_as_rgba(self):
+        imgio.write_height(self.d, 'hm', self.heights(), META)
+        a, side = imgio.read_image(self.d, 'hm')
+        self.assertEqual(a.shape[2], 4)
+        np.testing.assert_array_equal(a[..., 0], a[..., 1])
+        np.testing.assert_array_equal(a[..., 0], a[..., 2])
+        self.assertEqual(side['height'], {'min': -10.8, 'max': 15.0, 'units': 'yalm'})
+
+    def test_round_trip_within_half_a_step(self):
+        h = self.heights()
+        imgio.write_height(self.d, 'hm', h, META)
+        back, _ = imgio.read_height(self.d, 'hm')
+        np.testing.assert_array_equal(np.isnan(back), np.isnan(h))
+        step = (15.0 + 10.8) / 255
+        self.assertLessEqual(float(np.nanmax(np.abs(back - h))), step / 2 + 1e-4)
+
+    def test_nodata_is_alpha_zero_and_black(self):
+        imgio.write_height(self.d, 'hm', self.heights(), META)
+        a, _ = imgio.read_image(self.d, 'hm')
+        self.assertTrue((a[10:14] == 0).all())
+        self.assertTrue((a[:10, :, 3] == 255).all())
+
+    def test_min_and_max_are_per_level(self):
+        h0 = np.full((8, 8), 2.0, np.float32)
+        h1 = np.full((8, 8), 30.0, np.float32)
+        h1[0, 0] = 40.0
+        imgio.write_height(self.d, 'L0', h0, META)
+        imgio.write_height(self.d, 'L1', h1, META)
+        self.assertEqual(imgio.sidecar(self.d, 'L0')['height'], {'min': 2.0, 'max': 2.0, 'units': 'yalm'})
+        self.assertEqual(imgio.sidecar(self.d, 'L1')['height']['min'], 30.0)
+        np.testing.assert_array_equal(imgio.read_height(self.d, 'L0')[0], h0)     # flat level reads back exactly
+        self.assertEqual(float(imgio.read_height(self.d, 'L1')[0][0, 0]), 40.0)
+
+    def test_all_nodata(self):
+        imgio.write_height(self.d, 'hm', np.full((8, 8), np.nan, np.float32), META)
+        self.assertTrue(np.isnan(imgio.read_height(self.d, 'hm')[0]).all())
+
+    @mock.patch.object(imgio, 'TILE', 16)
+    @mock.patch.object(imgio, 'MAX_SIDE', 31)
+    def test_tiled_height_window(self):
+        h = np.linspace(0, 10, 40 * 40, dtype=np.float32).reshape(40, 40)
+        imgio.write_height(self.d, 'hm', h, META)
+        whole, _ = imgio.read_height(self.d, 'hm')
+        part, _ = imgio.read_height(self.d, 'hm', (12, 12, 10, 10))
+        np.testing.assert_array_equal(part, whole[12:22, 12:22])
+
+
+class ZoneDirTests(unittest.TestCase):
+    def test_paths(self):
+        self.assertEqual(bundle.zone_dir('245'), os.path.join('.', 'zones', '245', 'map1'))
+        self.assertEqual(bundle.zone_dir('151_2', '/r'), '/r/zones/151/map2')
+        with self.assertRaises(ValueError):
+            bundle.zone_dir('x')
+
+    def test_published_names_go_to_zones(self):
+        b = bundle.Bundle('151_2', '/r')
+        self.assertEqual(b._file(('geometry', 'walkable.geojson')), '/r/zones/151/map2/walkable.geojson')
+        self.assertEqual(b._file(('frame.json',)), '/r/zones/151/map2/frame.json')
+        self.assertEqual(b._file(('geometry', 'summary.json')), '/r/build/mapgen/151_2/geometry/summary.json')
+        self.assertEqual(b._file(('heights', 'L0.npy')), '/r/build/mapgen/151_2/heights/L0.npy')
+
+    def test_grids_match_the_spec_table(self):
+        self.assertEqual(frame.grids(0.8), {'height': 2048, 'texture': 8192})
+        self.assertEqual(frame.grids(0.6), {'height': 2048, 'texture': 16384})
+        self.assertEqual(frame.grids(0.4), {'height': 4096, 'texture': 16384})
+        self.assertEqual(frame.grids(0.2), {'height': 8192, 'texture': 32768})
+
+
+class WriterTests(TempDir):
+    def test_geojson_is_deterministic_and_rounded(self):
+        from shapely.geometry import box
+        b = bundle.Bundle('900', self.d)
+        f = [bundle.feature('walkable.0.a', 'walkable', box(0, 0, 1.23456, 2), level=0, z=1.0004)]
+        b.write_features(f, 'geometry', 'walkable.geojson')
+        p = os.path.join(self.d, 'zones', '900', 'map1', 'walkable.geojson')
+        with open(p) as fh:
+            first = fh.read()
+        b.write_features(f, 'geometry', 'walkable.geojson')
+        with open(p) as fh:
+            self.assertEqual(fh.read(), first)
+        self.assertIn('1.235', first)
+        self.assertIn('"z": 1.0', first)
+        self.assertEqual(b.read_features('geometry', 'walkable.geojson')[0]['id'], 'walkable.0.a')
+
+    def test_json_replaces_read_only_file(self):
+        b = bundle.Bundle('900', self.d)
+        b.write_json({'b': 1, 'a': 2}, 'frame.json')
+        p = os.path.join(self.d, 'zones', '900', 'map1', 'frame.json')
+        os.chmod(p, stat.S_IRUSR)
+        b.write_json({'a': 3}, 'frame.json')
+        self.assertEqual(b.frame(), {'a': 3})
+        b.write_json({'b': 1, 'a': 2}, 'frame.json')
+        with open(p) as fh:
+            self.assertLess(fh.read().index('"a"'), 10)          # sorted keys
+
+
+class HeightStageTests(TempDir):
+    """heights publishes one heightmap per level with floor in walkable.geojson, on the height grid."""
+
+    def run_two_levels(self):
+        s = soup.Soup().floor(0, 0, 20, 20, 0.0).floor(5, 5, 15, 15, 6.0)      # a deck over the floor
+        return soup.run(self.d, s, [soup.box('e', 2, 2, 1), soup.box('e', 10, 10, 7, bid='e1')],
+                        stages=('bake', 'reach', 'walkable', 'heights'))
+
+    def test_published_levels(self):
+        b = self.run_two_levels()
+        floors = sorted({f['properties']['level'] for f in b.read_features('geometry', 'walkable.geojson')
+                         if f['properties']['kind'] == 'walkable'})
+        self.assertEqual(floors, [0, 1])
+        names = sorted(n for n in os.listdir(b.zone) if n.startswith('heightmap'))
+        self.assertEqual(names, sorted(f'heightmap.L{k}.{e}' for k in floors for e in ('json', 'webp')))
+        side = imgio.sidecar(b.zone, f'heightmap.L{floors[0]}')
+        self.assertEqual(side['grid'], 2048)
+        self.assertEqual(side['size'], [2048, 2048])
+        self.assertEqual(side['px_per_yalm'], 4.0)
+        h, _ = imgio.read_height(b.zone, f'heightmap.L{floors[0]}')
+        self.assertTrue(np.isfinite(h).any())
+
+    def test_level_without_floor_loses_its_file(self):
+        b = self.run_two_levels()
+        imgio.write_height(b.zone, 'heightmap.L7', np.zeros((4, 4), np.float32), META)
+        from tools.mapgen import heights
+        heights.build(b)
+        self.assertFalse(os.path.exists(os.path.join(b.zone, 'heightmap.L7.json')))
+        self.assertFalse(os.path.exists(os.path.join(b.zone, 'heightmap.L7.webp')))
+
+    def test_rerun_leaves_no_diff(self):
+        b = self.run_two_levels()
+        before = contents(b.zone)
+        from tools.mapgen import heights, walkable
+        walkable.build(b)
+        heights.build(b)
+        self.assertEqual(before, contents(b.zone))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -26,6 +26,7 @@ Rules:
 - **Map directories.** Every per-map file goes in `map<N>/`, even for a zone with one map.
 - **Images.** Every image here is lossless WebP. Any image over 16383 px a side (in practice the texture maps at scale 3 and below) is tiled as `<name>.<row>_<col>.webp`, for example `texturemap.L0.0_1.webp`, and its sidecar lists the tiles. Every image has a sidecar `<name>.json` with its frame and resolution, and for a height map that level's min and max height in yalm.
 - **Levels.** A level with no floor gets no file of any kind.
-- **Committed**: `frame.json`, the geojsons, `brief.md`, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg`. Stages write them deterministically, so a rerun leaves no diff. Nothing here shows Spalose's art.
+- **Committed**: `frame.json`, the geojsons, `brief.md`, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg`. Stages write them deterministically (sorted keys, floats rounded to 3 places, the same WebP settings), so a rerun leaves no diff. Nothing here shows Spalose's art.
+- **Writes** go through a temporary file and a rename, so a file made read-only through a hardlink (the agent's sandbox) can still be replaced. `tools/mapgen/imgio.py` reads and writes the images; `zone_dir()` in `tools/mapgen/bundle.py` is the one place that maps a map key to its folder.
 - **Caches.** Collision triangles, Recast spans and check output stay in `build/mapgen/<map>/`, not here.
 - **Existing files stay where they are for now:** `metadata/zones`, `metadata/ornaments`, `metadata/mapgen` and `img/maps`.

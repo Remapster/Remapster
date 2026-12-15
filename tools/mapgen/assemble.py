@@ -258,7 +258,7 @@ def draw_stencils(content, style, tokens):
                           rotate=st.get('rotate', 0.0), scale=st.get('scale', 1.0)))
 
 
-def ornaments_with_agent_labels(bundle, frame, style, repo, write_repo):
+def ornaments_with_agent_labels(bundle, frame, style, repo):
     """The ornament file after the agent's labels are written into `generated` (SPEC 8.2)."""
     from . import features
     if not bundle.exists('ornaments.json'):
@@ -266,7 +266,8 @@ def ornaments_with_agent_labels(bundle, frame, style, repo, write_repo):
     doc = bundle.read_json('ornaments.json')
     gen = [o for o in doc['generated'] if o.get('source', {}).get('rule') != 'mapgen.agent']
     gen += [SC.agent_ornament(lab) for lab in (style or {}).get('labels', [])]
-    return features.save_ornaments(bundle, frame, gen, doc.get('generator', {}).get('client'), repo, write_repo)
+    # The labels go into the bundle copy only: the committed file keeps no mapgen.agent labels (SPEC v2 9.1, Q15).
+    return features.save_ornaments(bundle, frame, gen, doc.get('generator', {}).get('client'), repo, write_repo=False)
 
 
 def draw_labels(content, doc, frame, tokens, repo):
@@ -436,7 +437,7 @@ def build(bundle, repo='.', previous=None, write_repo=True):
     draw_steps(content, steps)
     draw_stencils(content, style, tokens)
     content.add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
-    doc = ornaments_with_agent_labels(bundle, frame, style, repo, write_repo)
+    doc = ornaments_with_agent_labels(bundle, frame, style, repo)
     draw_labels(content, doc, frame, tokens, repo)
     out_dir = os.path.dirname(bundle.path('out', 'x'))
     if bundle.exists('render', 'R0_L0.png'):           # linked, never embedded (Q6)

@@ -191,8 +191,7 @@ class CheckTests(unittest.TestCase):
 class AssembleTests(unittest.TestCase):
     def test_layer_contract(self):
         with tempfile.TemporaryDirectory() as d:
-            b = bundle.Bundle('t')
-            b.root = d
+            b = bundle.Bundle('900', repo=d)
             b.write_json(fake_frame(grid=256), 'frame.json')
             b.write_features([bundle.feature('walkable.0.a', 'walkable', box(10, 10, 100, 60), level=0, piece=0),
                               bundle.feature('interior.0.b', 'interior', box(120, 10, 150, 40), level=0, sub_area=1)],
@@ -260,8 +259,7 @@ class LowerJeunoBakeTests(unittest.TestCase):
         from tools.mapgen import bake, reach
         cls.client = Client()
         cls.tmp = tempfile.TemporaryDirectory()
-        b = bundle.Bundle('245')
-        b.root = cls.tmp.name
+        b = bundle.Bundle('245', repo=cls.tmp.name)
         frame.build(b, cls.client)
         walkable.decode(b, cls.client)
         bake.build(b)
@@ -377,8 +375,7 @@ class ReachOffTests(unittest.TestCase):
         from tools.mapgen import bake, reach
         client = Client()
         with tempfile.TemporaryDirectory() as tmp:
-            b = bundle.Bundle('151_1')
-            b.root = tmp
+            b = bundle.Bundle('151_1', repo=tmp)
             frame.build(b, client)
             walkable.decode(b, client)
             bake.build(b)
