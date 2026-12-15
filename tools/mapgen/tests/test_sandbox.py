@@ -100,12 +100,15 @@ class BriefTests(Sandbox):
 class AgentInTests(Sandbox):
     def test_files(self):
         man = sandbox.read_manifest(self.folder)
-        for rel in ('PROMPT.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'format.md', 'walkable.geojson',
+        for rel in ('PROMPT.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'format.md', 'features.geojson',
                     'stairs.geojson', 'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
                     'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/door.svg'):
             self.assertIn(rel, man, rel)
         self.assertTrue(man['PROMPT.md']['blob'])
         self.assertIsNone(man['brief.md']['blob'])
+        for name in sandbox.WITHHELD:                                          # drawcheck's reference only
+            self.assertNotIn(name, man)
+            self.assertFalse(os.path.exists(self.path(name)))
         self.assertFalse(any('art' in rel.split('/')[-1].split('.')[0] for rel in man))
         for d in sandbox.WRITABLE:
             self.assertTrue(os.access(self.path(d), os.W_OK), d)
@@ -115,12 +118,17 @@ class AgentInTests(Sandbox):
 
     def test_hardlinks_and_writers(self):
         """Linked files share the inode and become read-only, and a writer still replaces the original."""
-        orig = os.path.join(self.b.zone, 'walkable.geojson')
-        self.assertEqual(os.stat(orig).st_ino, os.stat(self.path('walkable.geojson')).st_ino)
+        orig = os.path.join(self.b.zone, 'features.geojson')
+        self.assertEqual(os.stat(orig).st_ino, os.stat(self.path('features.geojson')).st_ino)
         self.assertFalse(os.access(orig, os.W_OK))
         atomic_write(orig, '{}')
-        with open(self.path('walkable.geojson')) as fh:
+        with open(self.path('features.geojson')) as fh:
             self.assertNotEqual(fh.read(), '{}')                             # the sandbox keeps its copy
+
+    def test_walkable_in_the_sandbox_fails_verify(self):
+        os.chmod(self.folder, 0o755)
+        shutil.copyfile(os.path.join(self.b.zone, 'walkable.geojson'), self.path('walkable.geojson'))
+        self.assertTrue(any('walkable.geojson' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
 
     def test_frame_and_exits(self):
         with open(self.path('frame.json')) as fh:
@@ -208,6 +216,44 @@ class AgentOutTests(Sandbox):
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
 
 
+class GalleryTests(Sandbox):
+    """SPEC 9.5: agent-in copies the gallery but never a spot from the zone being drawn (the frame's zone 1)."""
+
+    def setUp(self):
+        super().setUp()
+        docs = os.path.join(self.repo.root, 'docs')            # the temp repo links the real docs/: unlink mapgen
+        os.unlink(docs)
+        os.makedirs(os.path.join(docs, 'mapgen'))
+        for part in os.listdir(os.path.join(TC.REPO, 'docs')):
+            if part != 'mapgen':
+                os.symlink(os.path.join(TC.REPO, 'docs', part), os.path.join(docs, part))
+        g = os.path.join(docs, 'mapgen', 'gallery')
+        os.makedirs(g)
+        spots = [{'id': 'own', 'map': '1', 'at': [0, 0], 'size': 8, 'caption': 'x'},
+                 {'id': 'street', 'map': '230', 'at': [0, 0], 'size': 8, 'caption': 'y'}]
+        with open(os.path.join(g, 'gallery.json'), 'w') as fh:
+            json.dump({'spots': spots}, fh)
+        for n in ('1-own', '230-street'):
+            Image.new('RGB', (4, 4)).save(os.path.join(g, f'{n}.webp'))
+        self.folder = sandbox.build(self.b, self.repo.root, force=True, pin=False)
+
+    def test_other_zones_only(self):
+        man = sandbox.read_manifest(self.folder)
+        self.assertIn('gallery/230-street.webp', man)
+        self.assertTrue(man['gallery/230-street.webp']['blob'])               # pinned like the style files
+        self.assertIn('gallery/gallery.json', man)
+        self.assertNotIn('gallery/1-own.webp', man)
+        self.assertFalse(os.path.exists(self.path('gallery', '1-own.webp')))
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_target_zone_crop_fails_verify(self):
+        os.chmod(self.path('gallery'), 0o755)
+        shutil.copyfile(os.path.join(self.repo.root, 'docs', 'mapgen', 'gallery', '1-own.webp'),
+                        self.path('gallery', '1-own.webp'))
+        problems = sandbox.verify(self.folder, self.repo.root, pin=False)
+        self.assertTrue(any('zone being drawn' in p for p in problems), problems)
+
+
 class ViewTests(Sandbox):
     def view(self, *args):
         r = subprocess.run([sys.executable, self.path('view.py'), *map(str, args)], capture_output=True, text=True)
@@ -215,13 +261,22 @@ class ViewTests(Sandbox):
         return r.stdout.strip()
 
     def test_texture_crop_and_ruler(self):
-        out = self.view('texture', 100, 40, 64, '--over', 'walkable')
+        out = self.view('texture', 100, 40, 64)
         self.assertTrue(out.startswith(self.path('views')))
         img = Image.open(out)
         self.assertEqual(img.size, (512 + 2 * 28, 512 + 2 * 28))             # 64 units at 2 px, shown at 512
         a = np.asarray(img.convert('RGB'))
         self.assertEqual(tuple(a[300, 300]), (0, 120, 0))
         self.assertTrue((a[:28] < 100).any())                                  # ruler ticks and numbers
+
+    def test_steps_overlay(self):
+        """--over steps marks the 6-yalm step at x = 120 in blue, and nothing on the flat street."""
+        out = self.view('height', 100, 40, 40, '--over', 'steps')
+        a = np.asarray(Image.open(out).convert('RGB')).astype(int)
+        blue = (a[..., 2] > 200) & (a[..., 0] < 80)
+        k = (a.shape[1] - 2 * 28) / 40
+        self.assertTrue(blue[28 + int(30 * k), 28 + int(20 * k) - 2:28 + int(20 * k) + 3].any())   # x = 120
+        self.assertFalse(blue[28 + int(30 * k), 28 + int(5 * k)])                                  # x = 105
 
     def test_gamemap_shifted(self):
         out = self.view('gamemap', 90, 40, 20, '--shifted')

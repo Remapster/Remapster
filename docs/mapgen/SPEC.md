@@ -13,6 +13,11 @@ Attempt 1 traced the walkable area and drew that trace as the map. The result wa
 
 Height becomes part of the look. Higher floors are lighter, lower floors darker, and drops get a shadow that fades away from the edge.
 
+**Amended for attempt 3 (2026-12-15, owner direction after attempt 2).** Attempt 2's agent simplified `walkable.geojson` by script, so its walls still followed the mesh. Three changes:
+- **The agent draws from pictures.** It gets the texture map, the height map and the game's own map, not the walkable area as vectors. The walkable area is `drawcheck`'s reference only (9.1).
+- **The game map is the composition.** The agent follows what the game map shows, stresses and leaves out, keeps its hand-drawn look, and adds information on top: walls in their true place, levels, stairs, hidden walls under bridges (9.2).
+- **A gallery teaches the style.** The agent sees curated pairs of the height map and Spalose's art at the same spot, from other zones, never the zone it draws (9.5). This replaces "never an input" above for those examples only: Spalose's map of the target zone is still never an input.
+
 ## 1. Goals and non-goals
 
 ### Goals
@@ -306,22 +311,33 @@ The agent works in a sandbox folder, `build/mapgen/<map>/agent-in/`. The `agent-
 | `view.py` (from `tools/mapgen/agent/`) | the viewer: crops of the texture map, game map and height map (9.3) |
 | `frame.json`, `brief.md` | the map, its levels and height ranges, doors, exits, stair regions with scores, warnings, and the game map's measured shift against the game transform (for 245 about (1, 16) px at 2048) |
 | `texturemap.*`, `gamemap.webp` | what the place looks like, and the game's own map (which also names places and shops) |
-| `heightmap.*`, `walkable.geojson`, `edges.geojson`, `features.geojson`, `stairs.geojson` | the measured data to draw from |
+| `heightmap.*` | the floor height per level; where it has no value there is no floor on that level |
+| `features.geojson`, `stairs.geojson` | boxes and points: doors, exits, sub-areas, markers, stair regions (found in the texture map) |
+| `gallery/` | the style examples of 9.5, from other zones |
 | `style/` (copies of `docs/style/style-sheet.md`, `docs/style/tokens.json` and `docs/style/tokens.css`, and of `assets/stencils/` from the repository root) | the drawing vocabulary |
 | `exits.json` | the generated exit and passage-stub ornaments only, taken from `metadata/ornaments/<map>.json`, plus `docs/ornaments/format.md` |
 | `drawing.svg`, `labels.json` | its previous work, if any |
 
-**The agent never gets Spalose's art, or anything derived from it.**
+**Amended for attempt 3: no walkable vectors.** `walkable.geojson` and `edges.geojson` stay out of `agent-in`, and so does any line or polygon made from them. What stays, file by file:
+- `features.geojson` stays: its doors, zone lines, sub-areas and events are the client's RID boxes and its markers are points. None comes from the walkable area.
+- `stairs.geojson` stays: each region is a box found in the texture map's colour and depth, with its direction and tread count.
+- `brief.md` stays, with numbers only: floor area per level, the box of each upper piece and unreached patch, positions of exits, doors and markers. Its interiors note points at the `sub_area` boxes, and it lists water only where floor touches it.
+- `view.py` loses its walkable overlay. `--over steps` draws instead where the height map ends or steps by more than 1 yalm, read from the height map image.
+
+The height map still shows where floor is, as an image: no value means no floor. That is fine. It is a picture to draw from, like the texture map, not an outline to copy. `drawcheck` is unchanged and still measures the drawing against the walkable area; its error crops show the reference near each error.
+
+**The agent never gets Spalose's art of the map it draws, or anything derived from it.**
 - No file from `img/maps/`, no `art.png`, and no `check` output (overlay, diff, report) goes into `agent-in`.
+- The one exception is the gallery (9.5): pinned crops of Spalose's art of other zones. `agent-in` leaves out every gallery spot from the target zone, and `verify` fails if one is there.
 - From the ornament file, `exits.json` takes only entries whose rule starts with `exit.`. It takes no `manual` entries, no `overrides` and no `mapgen.agent` labels.
   - The attempt-1 agent placed its 10 `mapgen.agent` labels in `metadata/ornaments/245.json` by looking at the art, so build step 1 removes them. Git history keeps them.
 - `brief.md` is written from the data stages only. It never includes the findings in `metadata/mapgen/<map>.json`, the Lower Jeuno facts of this spec or v1, or anything from attempt 1's report.
 - `drawcheck` output never mentions the art.
 - `agent-in/MANIFEST.txt` lists every file with its hash. Criterion L11 checks two things:
-  - **Copied documents** (`PROMPT.md`, `view.py`, `style/`, `format.md`) are pinned by their git blob hash, and must match the committed versions. These sanctioned inputs talk about the art by design, so they are not grepped, but nothing map-specific can slip into them.
+  - **Copied documents** (`PROMPT.md`, `view.py`, `style/`, `format.md`, and the gallery's `gallery.json` and pairs) are pinned by their git blob hash, and must match the committed versions. These sanctioned inputs talk about the art by design, so they are not grepped, but nothing map-specific can slip into them.
   - **Files generated for the map** (`brief.md`, `exits.json`, `frame.json` without its check settings, the geojsons, the sidecars, and `drawcheck.*` when present) are grepped for `mapgen.agent`, `img/maps`, `art.png`, `Spalose` and the word "art" (whole word, any case). Any hit fails. "Whole word" counts `_` as part of a word, so a key like `art_style` would not match; that is why `agent-in` drops `params.art_style` and the other check settings from its copy of `frame.json`.
 
-**Helper scripts.** The agent may write and run its own throwaway scripts inside `agent-in/scratch/`, for example to simplify a polygon from `walkable.geojson` with shapely. It writes nothing anywhere else except its outputs in `agent-in/out/`.
+**Helper scripts.** The agent may write and run its own throwaway scripts inside `agent-in/scratch/`, for example to measure where a step in the height map runs, or to write the SVG from coordinates it chose. It must not turn the height map into outlines wholesale (amended for attempt 3). It writes nothing anywhere else except its outputs in `agent-in/out/`.
 
 ### 9.2 What it draws
 
@@ -381,13 +397,20 @@ The agent writes `drawing.svg` and `labels.json` into `agent-in/out/`. `agent-ou
 - write a label whose name it cannot point to in `agent-in`;
 - write anything other than its outputs and its scratch files.
 
+**Amended for attempt 3.**
+- **The game map is the composition to follow.** What it shows, stresses and leaves out, the agent follows. The result keeps its hand-drawn look. Height shading (by `compose`) and extra lines go on top where they make the place clearer: stairs, levels, hidden walls under bridges. It is not a technical drawing.
+- **Town walls are fitted straight lines.** A street wall is one long line fitted to its edge, not a simplified trace. At least half of the wall length should be in straight runs of 8 yalm or more (`drawcheck` warning `long walls`).
+- **Sunken channels have walls.** Where the floor drops into a channel or court, its walls are drawn as their own long lines.
+- **Hidden walls under bridges.** The street edge under every upper floor is drawn all the way across in `walls-hidden` (`drawcheck` warning `crossings`, from the L7 measure).
+- **Thin buildings are blocks.** A building with less than 2 yalm of floor round it is one block in `buildings`, not two walls with floor between.
+
 ### 9.3 Seeing the map, and `drawcheck`
 
 **The viewer.** A model's image input shrinks an 8192-px texture map to about 1.5k px, which throws away the detail the render pays for. So the agent works region by region:
 
-- `python agent-in/view.py <source> <u0> <v0> <size> [--level k] [--over walkable,drawing]` writes a crop of at most 1024 px to `agent-in/views/`.
+- `python agent-in/view.py <source> <u0> <v0> <size> [--level k] [--over steps,drawing]` writes a crop of at most 1024 px to `agent-in/views/`.
   - `<source>` is `texture`, `gamemap`, `height` or `preview`.
-  - The crop has map-unit ticks on its border, and can overlay the walkable outline and the agent's current drawing.
+  - The crop has map-unit ticks on its border, and can overlay the height steps (attempt 3: the walkable outline is gone) and the agent's current drawing.
   - For `gamemap`, `--shifted` applies the measured shift from the brief, so the game map lines up with the data. Walls and label anchors are taken from the shifted view, never from the raw one.
 - PROMPT.md asks for a pass over the map in tiles of 64 map units, then closer views where needed.
 
@@ -452,6 +475,14 @@ It stops after 3 rounds or when a round changes nothing.
 - **PROMPT.md** asks the agent for `out/notes.md`: what it was unsure of, stair regions it left out, and the scripts it wrote in `scratch/`.
 - **Not built:** the R0 fallback picture of section 7 (`agent-in` gets R0 where the texture map has holes). 245's texture map has none, so nothing calls for it yet.
 
+### 9.5 The gallery (attempt 3)
+
+`docs/mapgen/gallery/` holds 8 to 12 curated pairs. Each is a height map crop (lighter is higher, dark lines where the floor ends or steps by more than 1 yalm) beside Spalose's art at the same spot, with a one-line caption saying what the simplification is: straight street walls, a plaza, a stairwell, a bridge, a raised walkway, a building block, a natural edge, a water edge. `gallery.json` lists the spots (map key, centre and size in map units, caption). `python -m tools.mapgen gallery` builds them from the zones that have both data and art. The art crop is taken at the art's measured offset, or at a spot's own `art_shift` where a map's art is drawn off the data.
+
+- Committed: `gallery.json`, each pair as `<map>-<id>.webp`, and `contact.webp` with every pair and caption. The height map is our measurement (Q5), and the art is the project's.
+- Not committed: `<map>-<id>.texture.png`, the same pair with the texture map crop in front. It is a Square Enix render, so it stays in `build/mapgen/gallery/`. `agent-in` copies it when it exists.
+- **Never from the target zone.** `agent-in` copies `gallery.json` and the pairs and triples of every spot whose zone is not the one being drawn. `verify` fails on a gallery file whose name starts with the target zone. For 245 there are no 245 spots at all: the first gallery uses 230, 235 and 100.
+
 ## 10. Height shading
 
 `compose` draws the shading from the height rasters (section 5). The agent does not draw it, and cannot override it (Q4). There are three parts, in the `shading` layer, all clipped to the agent's drawn floor of the matching level.
@@ -481,6 +512,8 @@ It applies to:
 - **natural edges** (`rm-m-wall`) with lower ground beside them, in fields.
 
 Built walls (`rm-m-wall_built`) in towns and dungeons get the tone step only, no shadow. A token switch, `shading.drop.built`, turns shadows on for them if Spalose wants it (Q13).
+
+**Amended for attempt 3.** Attempt 2's shadow painted the street dark brown. `shading.drop.opacity` drops from 0.45 to 0.2, and in towns and dungeons the width is capped at `shading.drop.max_yalm_town`, 3 yalm. A level's shadow already stops under any higher drawn floor, so level 1 always sits on top of the street's shadow.
 
 ### 3. Hillshade
 
@@ -594,6 +627,7 @@ The attempt-1 agent's 10 `mapgen.agent` labels are removed from `metadata/orname
 - **The drawing against the data**: the `drawcheck` numbers.
 - **The drawing against the art**: the edge metric of v1 10.1 over the agent's `walls`, and the IoU of the floor.
   - The art's offset is measured once, as the best shift of the drawn walls against the art's wall mask. It counts as **consistent** when the best shifts of the four quadrants of the map agree within ±3 px.
+  - Amended for attempt 3: a quadrant counts only if it holds at least 10% of the drawn wall pixels and its best shift is inside the search range. A shift at the limit (±16 px) means no fit was found, only the edge of the search. At least two quadrants must count.
   - When it is consistent, the metric is judged at that offset, and the zero-shift numbers are reported beside it.
 - **The drawing against the game map**: the shift, reported only (v1 step 1).
 - **Containment, structure, interiors**: as v1.
@@ -612,7 +646,7 @@ The attempt-1 agent's 10 `mapgen.agent` labels are removed from `metadata/orname
 | L8 | stairs | treads inside stair regions, or outside with a note that the reviewer accepts (drawcheck); the stairwells (the Upper Jeuno exit and the flights down to the sunken middle) are drawn as stairs; the reviewer finds no stairwell missed or invented |
 | L9 | height reads | for each pair: lighter when the two are in different bands, otherwise not darker; the reviewer sees the walkway and crossbars lighter than the sunken middle |
 | L10 | hand work survives | the G10 unit test, and a run on 245 with a test path in `buildings.art` |
-| L11 | the agent never saw the art | `agent-in/MANIFEST.txt` has no art file, the copied documents match their pinned hashes, and the grep of the generated files (9.1) finds nothing |
+| L11 | the agent never saw the art of its own map | `agent-in/MANIFEST.txt` has no art file outside the pinned gallery, no gallery file from the target zone, no `walkable.geojson` or `edges.geojson`, the copied documents match their pinned hashes, and the grep of the generated files (9.1) finds nothing |
 | L12 | simpler than attempt 1 | at most 40 wall vertices per 100 yalm and at most 10% of segments under 1 yalm; in towns at least 60% of wall length within 2° of the main axes; L1 and L2 holding |
 | L13 | human review | the owner (and Spalose if available) fills the checklist |
 
@@ -652,6 +686,7 @@ Each step ends with something that runs, is tested and is looked at. The riskies
    - `assemble`'s drawing half, `candidates` and `stylecheck` go, in the order of section 12.
 6. **Agent contract.** `PROMPT.md` v2, `view.py`, `agent-in` and `agent-out` with the manifest and the grep, and `brief`.
 7. **Lower Jeuno attempt 2.** A fresh agent given only `agent-in`, then `drawcheck`, `compose`, `check`, and the report against section 13. `map.svg` is not committed until the owner has reviewed it.
+8. **Lower Jeuno attempt 3.** The amendments of sections 0, 9.1, 9.2, 9.5, 10.2 and 13, then a fresh agent as in step 7, with the report against section 13 beside attempt 2.
 
 ## 15. Open questions (decided)
 

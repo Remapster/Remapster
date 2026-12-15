@@ -126,7 +126,8 @@ def regress(maps, client):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
-    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'agent-in', 'agent-out'])
+    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'agent-in', 'agent-out',
+                                                'gallery'])
     p.add_argument('maps', nargs='*', help='map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FFXI install folder (read-only)')
@@ -138,6 +139,11 @@ def main(argv=None):
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
     if a.stage == 'build-recast':
         print(bake.build_recast(force=True))
+        return 0
+    if a.stage == 'gallery':
+        from . import gallery
+        for path in gallery.build():
+            print(path)
         return 0
     if a.stage == 'drawcheck':
         from . import drawcheck

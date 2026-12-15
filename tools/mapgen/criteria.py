@@ -18,10 +18,14 @@ from .bundle import union
 
 ROI = 64              # px around the drawing's box that the art is read in
 QUAD_AGREE = 3        # px at 2048
+QUAD_MIN = 0.10       # share of the drawn wall pixels a quadrant needs to count in the offset rule
+QUAD_LIMIT = 16       # px: check.SHIFT_RANGE, the search limit
 NEAR, CAP = 4, 24     # px: L1's "within" and "beyond"
 L1_PASS = {'within': 0.60, 'p90': 8.0, 'beyond': 0.05}
 ROOF_MAX = 4.0        # yalm²: L5
 HIDDEN_NEAR = 1.0     # yalm: a street edge under a crossbar counts as drawn hidden this close to walls-hidden
+SAMPLE_UNDER = 0.25   # yalm between L7's samples along the street edge under a crossing
+ON_EDGE = 0.25        # yalm: a `walls` line this close runs along the street edge
 INSET = 0.25          # yalm: the crossing piece shrinks by this before taking the street edge under it
 COVER_MIN = 0.5       # share of a crossing piece that floor-L1+ must cover (L7)
 LUM_SLACK = 3         # 0..255: "not darker" allows this much
@@ -54,7 +58,8 @@ def l1_pass(s):
 
 
 def quadrant_shifts(mask, wall_dist, chamfer):
-    """Best chamfer shift of each quadrant of the drawn walls, split at their median x and y."""
+    """(best chamfer shift or None, share of the drawn wall pixels) of each quadrant of the drawn walls, split at
+    their median x and y: NW, NE, SW, SE."""
     ys, xs = np.nonzero(mask)
     if not len(xs):
         return []
@@ -64,8 +69,16 @@ def quadrant_shifts(mask, wall_dist, chamfer):
         for qx in (slice(None, mx), slice(mx, None)):
             q = np.zeros_like(mask)
             q[qy, qx] = mask[qy, qx]
-            out.append(tuple(chamfer(q, wall_dist)[1:]) if q.any() else None)
+            n = int(q.sum())
+            out.append((tuple(chamfer(q, wall_dist)[1:]) if n else None, n / len(xs)))
     return out
+
+
+def judged_quadrants(quads):
+    """The quadrants the offset rule uses: at least QUAD_MIN of the drawn wall pixels and a best shift inside the
+    search range (one at the limit has found no fit, only the edge of the search)."""
+    return [q for q, share in quads if q is not None and share >= QUAD_MIN
+            and abs(q[0]) < QUAD_LIMIT and abs(q[1]) < QUAD_LIMIT]
 
 
 def drawing_vs_art(walls, floor, art_floor, art_walls, render_svg, chamfer, size=2048):
@@ -82,8 +95,8 @@ def drawing_vs_art(walls, floor, art_floor, art_walls, render_svg, chamfer, size
     wall_dist = ndimage.distance_transform_edt(~art_walls)
     _, dx, dy = chamfer(mask, wall_dist)
     quads = quadrant_shifts(mask, wall_dist, chamfer)
-    consistent = bool(quads) and all(q is None or (abs(q[0] - dx) <= QUAD_AGREE and abs(q[1] - dy) <= QUAD_AGREE)
-                                     for q in quads)
+    used = judged_quadrants(quads)
+    consistent = len(used) >= 2 and all(abs(q[0] - dx) <= QUAD_AGREE and abs(q[1] - dy) <= QUAD_AGREE for q in used)
     judged = (dx, dy) if consistent else (0, 0)
 
     def iou(dxdy):
@@ -97,7 +110,8 @@ def drawing_vs_art(walls, floor, art_floor, art_walls, render_svg, chamfer, size
             c = ln.interpolate(0.5, normalized=True)
             per_wall.append({'wall': i, 'length_u': round(ln.length, 1), **s, 'at': [round(c.x, 1), round(c.y, 1)],
                              'grid': grid_ref(c.x, c.y)})
-    return {'shift': [dx, dy], 'quadrant_shifts': [list(q) if q else None for q in quads],
+    return {'shift': [dx, dy], 'quadrant_shifts': [list(q) if q else None for q, _ in quads],
+            'quadrant_shares': [round(sh, 3) for _, sh in quads], 'quadrants_used': len(used),
             'consistent': consistent, 'judged_at': list(judged),
             'zero': line_stats(mask, wall_dist), 'at_shift': line_stats(mask, wall_dist, (dx, dy)),
             'judged': line_stats(mask, wall_dist, judged),
@@ -120,17 +134,26 @@ def miss_regions(per_wall, top=8):
 
 
 def crossings(feats, edges, overlaps, floors, hidden, walls, Y):
-    """L7 per crossing: the share of the crossing piece in floor-L1+, and the share of the level-0 edge under it that
-    is drawn in walls-hidden, and the length of `walls` inside the piece along that edge over its length (a street
-    wall drawn in `walls` across the bar, which it should not be)."""
-    upper = shapely.union_all([g for k, g in floors.items() if k > 0] or [Polygon()])
+    """L7 per crossing: the share of the crossing piece in floor-L1+; of the level-0 edge under it (sampled every
+    SAMPLE_UNDER yalm), the share within HIDDEN_NEAR yalm of `walls-hidden`, and the share that a `walls` line runs
+    along (within ON_EDGE yalm: the street wall drawn across the bar, which it should not be). Sampling, not
+    overlays: GEOS fails on some drawn line sets."""
+    upper = shapely.make_valid(shapely.union_all([shapely.make_valid(g) for k, g in floors.items() if k > 0]
+                                                 or [Polygon()]))
     lower = union([f for f in feats if f['properties']['kind'] == 'walkable' and f['properties']['level'] == 0],
                   {'walkable'})
     inner0 = [e['geometry'] for e in edges if e['properties']['kind'] == 'inner' and e['properties']['level'] == 0]
     street = shapely.union_all([lower.boundary, *inner0])
-    hid = shapely.union_all(hidden).buffer(HIDDEN_NEAR * Y) if hidden else Polygon()
-    vis = shapely.union_all(walls) if walls else Polygon()
+    hidden, walls = [g for g in hidden if g.length > 0], [g for g in walls if g.length > 0]
+    hid = shapely.union_all(hidden) if hidden else None
+    vis = shapely.union_all(walls) if walls else None
     byid = {f['id']: f['geometry'] for f in feats}
+
+    def near(pts, geom, d):
+        if geom is None or not len(pts):
+            return 0.0
+        return float(np.mean(shapely.distance(pts, geom) <= d))
+
     rows = []
     for o in overlaps:
         if o['kind'] != 'crossing' or o['cover'] != 'piece':
@@ -138,13 +161,14 @@ def crossings(feats, edges, overlaps, floors, hidden, walls, Y):
         piece = byid[o['id']]
         inset = piece.buffer(-INSET * Y)        # the bar's own sides run along street edges and its walls
         under = street.intersection(inset)
-        drawn = vis.intersection(inset).intersection(under.buffer(HIDDEN_NEAR * Y)) if under.length else None
-        ln = under.length or 1.0
+        parts = [g for g in getattr(under, 'geoms', [under]) if g.geom_type == 'LineString' and g.length > 0]
+        pts = np.array([g.interpolate(t) for g in parts
+                        for t in np.arange(0, g.length + 1e-9, SAMPLE_UNDER * Y)], dtype=object)
         rows.append({'id': o['id'], 'at': o['at'], 'grid': grid_ref(*o['at']),
                      'cover': round(piece.intersection(upper).area / piece.area, 3) if piece.area else 0.0,
                      'edge_u': round(under.length, 1),
-                     'hidden': round(under.intersection(hid).length / ln, 3) if under.length else None,
-                     'in_walls': round(min(drawn.length / ln, 1.0), 3) if under.length else None})
+                     'hidden': round(near(pts, hid, HIDDEN_NEAR * Y), 3) if len(pts) else None,
+                     'in_walls': round(near(pts, vis, ON_EDGE * Y), 3) if len(pts) else None})
     for r in rows:
         r['ok'] = r['cover'] >= COVER_MIN and (r['hidden'] is None or r['hidden'] >= 0.5)
     return rows

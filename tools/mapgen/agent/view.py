@@ -1,6 +1,6 @@
 """Crops of this map for looking at it closely.
 
-    python view.py <source> <u0> <v0> <size> [--level k] [--over walkable,drawing] [--shifted] [--px N]
+    python view.py <source> <u0> <v0> <size> [--level k] [--over steps,drawing] [--shifted] [--px N]
 
 <source> is one of:
   texture   the textured top-down render of level k (--level full: the render with no cut, roofs included)
@@ -10,8 +10,8 @@
 
 (u0, v0) is the crop's top-left corner and <size> its side, in map units (the 512 space of drawing.svg). The crop is
 written to views/<source>-<level>-<u0>-<v0>-<size>.png, at most 1024 px (--px), with a ruler in map units on its
-border. --over draws the walkable outline (blue, from walkable.geojson, the crop's level) and/or your current drawing
-(out/drawing.svg, needs rsvg-convert) on top. Reads only files in this folder. Needs numpy and Pillow.
+border. --over draws the height steps (blue: where the height map of the crop's level ends or steps by more than
+1 yalm between neighbouring pixels) and/or your current drawing (out/drawing.svg, needs rsvg-convert) on top. Reads only files in this folder. Needs numpy and Pillow.
 """
 import argparse
 import json
@@ -77,22 +77,23 @@ def height_colours(arr):
     return out
 
 
-def outline(img, u0, v0, size, level):
-    """The walkable outline of a level (kind walkable) in blue."""
-    path = os.path.join(HERE, 'walkable.geojson')
-    with open(path) as fh:
-        feats = json.load(fh)['features']
-    k = img.width / size
-    dr = ImageDraw.Draw(img)
-    for f in feats:
-        p = f['properties']
-        if p.get('kind') != 'walkable' or p.get('level') != level:
-            continue
-        g = f['geometry']
-        polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
-        for poly in polys:
-            for ring in poly:
-                dr.line([((x - u0) * k, (y - v0) * k) for x, y in ring], fill=(40, 90, 230, 255), width=2)
+def steps(img, u0, v0, size, level, step=1.0):
+    """Blue where the height map of a level ends or steps by more than `step` yalm between neighbouring pixels."""
+    name = f'heightmap.L{level}'
+    arr = crop_source(name, u0, v0, size)
+    h = sidecar(name)['height']
+    f = h['min'] + arr[..., 0].astype(float) / 255 * (h['max'] - h['min'])
+    f[arr[..., 3] == 0] = np.nan
+    line = np.zeros(f.shape, bool)
+    for dy, dx in ((0, 1), (1, 0)):
+        p, q = f[:f.shape[0] - dy, :f.shape[1] - dx], f[dy:, dx:]
+        jump = (np.abs(p - q) > step) | (np.isfinite(p) != np.isfinite(q))
+        line[:f.shape[0] - dy, :f.shape[1] - dx] |= jump
+        line[dy:, dx:] |= jump
+    mask = Image.fromarray((line * 255).astype(np.uint8)).resize(img.size, Image.NEAREST)
+    blue = Image.new('RGBA', img.size, (40, 90, 230, 255))
+    img.paste(blue, (0, 0), mask)
+    return img
 
 
 def drawing_overlay(img, u0, v0, size):
@@ -170,8 +171,8 @@ def main(argv=None):
     p.add_argument('u0', type=float)
     p.add_argument('v0', type=float)
     p.add_argument('size', type=float)
-    p.add_argument('--level', default='0', help='level k (texture, height, the walkable overlay); texture: full')
-    p.add_argument('--over', default='', help='walkable, drawing, or both: walkable,drawing')
+    p.add_argument('--level', default='0', help='level k (texture, height, the steps overlay); texture: full')
+    p.add_argument('--over', default='', help='steps, drawing, or both: steps,drawing')
     p.add_argument('--shifted', action='store_true', help='gamemap: line it up with the data')
     p.add_argument('--px', type=int, default=1024, help='largest side of the crop in px (at most 1024)')
     a = p.parse_args(argv)
@@ -208,8 +209,8 @@ def main(argv=None):
     base = Image.new('RGBA', img.size, (255, 255, 255, 255))
     img = Image.alpha_composite(base, img)
     over = [o for o in a.over.split(',') if o]
-    if 'walkable' in over:
-        outline(img, a.u0, a.v0, a.size, 0 if a.level == 'full' else int(a.level))
+    if 'steps' in over:
+        img = steps(img, a.u0, a.v0, a.size, 0 if a.level == 'full' else int(a.level))
     if 'drawing' in over:
         img = drawing_overlay(img, a.u0, a.v0, a.size)
     img = ruler(img, a.u0, a.v0, a.size)

@@ -554,10 +554,12 @@ def edge_seeds(lines, h, size, Y):
     return (np.array(rows, int), np.array(cols, int), np.array(tops, np.float32), np.array(drops, np.float32))
 
 
-def drop_alpha(h, seeds, px_y, tokens, floor_mask):
+def drop_alpha(h, seeds, px_y, tokens, floor_mask, town=False):
     """Alpha (0..1) of the drop shadow: opacity · min(1, Δh/6), full on the edge, zero at w = clamp(1.5·Δh, 1, 8)
-    yalm from it; only on ground lower than the top by half the drop, inside the drawn floor."""
+    yalm from it (at most `max_yalm_town` in towns and dungeons); only on ground lower than the top by half the drop,
+    inside the drawn floor."""
     dr = tokens['shading']['drop']
+    wmax = dr.get('max_yalm_town', dr['max_yalm']) if town else dr['max_yalm']
     r, c, top, drop = seeds
     if not len(r):
         return np.zeros(h.shape, np.float32)
@@ -568,7 +570,7 @@ def drop_alpha(h, seeds, px_y, tokens, floor_mask):
     dist, (ir, ic) = ndimage.distance_transform_edt(~has, return_indices=True)
     s = idx[ir, ic]
     d_y = dist / px_y
-    w = np.clip(dr['width_per_yalm'] * drop[s], dr['min_yalm'], dr['max_yalm'])
+    w = np.clip(dr['width_per_yalm'] * drop[s], dr['min_yalm'], wmax)
     a = dr['opacity'] * np.minimum(1.0, drop[s] / 6.0) * np.clip(1.0 - d_y / w, 0, 1)
     lower = np.isfinite(h) & (np.nan_to_num(h) <= top[s] - 0.5 * drop[s])
     return np.where(lower & floor_mask, a, 0.0).astype(np.float32)
@@ -605,7 +607,7 @@ def drop_shadow(drawing, walls_by_level, stairs, heights, frame, tokens):
             seeds.append(edge_seeds(natural, h, size, Y))
         r, c, top, drop = (np.concatenate(p) for p in zip(*seeds))
         ok = drop >= MIN_DROP
-        alpha = drop_alpha(h, (r[ok], c[ok], top[ok], drop[ok]), px_y, tokens, fmask & ~no_go)
+        alpha = drop_alpha(h, (r[ok], c[ok], top[ok], drop[ok]), px_y, tokens, fmask & ~no_go, not field)
         info[f'L{k}'] = int(ok.sum())
         if alpha.max() > 0:
             rgba = np.zeros(h.shape + (4,), np.uint8)

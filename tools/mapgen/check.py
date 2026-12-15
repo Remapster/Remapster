@@ -486,7 +486,7 @@ def criteria_md(c):
     a = c.get('L1')
     if a:
         out.append(f'| L1 walls on the art walls | judged at {a["judged_at"]} (best shift {a["shift"]}, quadrants '
-                   f'{a["quadrant_shifts"]}, consistent {a["consistent"]}): {_s(a["judged"])}; at zero shift '
+                   f'{a["quadrant_shifts"]}, {a.get("quadrants_used")} used, consistent {a["consistent"]}): {_s(a["judged"])}; at zero shift '
                    f'{_s(a["zero"])}; floor IoU {a["iou_zero"]} at zero, {a["iou_shift"]} at the shift | '
                    f'{_pf(a["ok"])} |')
     out.append(f'| L2 drawcheck geometry | failed: {", ".join(c["L2"]["failed"]) or "none"} | {_pf(c["L2"]["ok"])} |')

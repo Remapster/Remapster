@@ -59,7 +59,7 @@ def text(bundle, repo='.'):
         if side:
             sides[k] = side['height']
     lines += ['', '## Levels', '', 'Level 0 is the lowest floor. Each level is a separate `floor-L<k>` group.', '',
-              '| level | walkable area (map units²) | pieces | height range (yalm) |', '|---|---|---|---|']
+              '| level | floor area (map units²) | pieces | height range (yalm) |', '|---|---|---|---|']
     for lv in summary.get('levels', []):
         k = lv['level']
         h = sides.get(k)
@@ -111,12 +111,13 @@ def text(bundle, repo='.'):
             warn.append(f'Floor no path reaches (roof, ledge or closed area): {u["area_u2"]} map units² at '
                         f'{_bbox(u["bbox"])}, height {u["h"]}. Not walkable: draw it only as `context` if at all.')
     for w in summary.get('water', []):
-        warn.append(f'Water: {w["area_u2"]} map units² at {_bbox(w["bbox"])}, height {w["h"]}'
-                    + ('' if w.get('touches') else ', not touching the floor in 3D') + '.')
+        if w.get('touches'):        # water no floor touches is hidden under the town (drains, a cistern): not listed
+            warn.append(f'Water: {w["area_u2"]} map units² at {_bbox(w["bbox"])}, height {w["h"]}. Draw it in '
+                        '`water` from the texture map.')
     interiors = Counter(f['properties'].get('sub_area') for f in feats if f['properties']['kind'] == 'interior')
     if interiors:
-        warn.append(f'{len(interiors)} shop interiors (sub-areas) are in `walkable.geojson` as kind `interior`: draw '
-                    'them as faint outlines in `interiors`, not as street.')
+        warn.append(f'{len(interiors)} shop interiors: the `sub_area` boxes in `features.geojson`. Draw each as a '
+                    'faint outline in `interiors` where the texture map shows the room, not as street.')
     lines += ['', '## Warnings', '']
     lines += [f'- {w}' for w in warn] or ['None.']
 

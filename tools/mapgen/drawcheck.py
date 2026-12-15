@@ -45,6 +45,7 @@ TOL = {
     'hidden_inset': 0.1, 'hidden_max': 1.0,
     'tread_slack': 1.0, 'tread_angle': 15.0, 'tread_spacing_mu': 2.0, 'tread_count_off': 0.25,
     'detail_vpm': 40.0, 'detail_short': 0.10, 'short_seg': 1.0,
+    'long_seg': 8.0, 'long_min': 0.5, 'crossing_hidden': 0.5,
     'axis_deg': 2.0,
     'sample_mu': 0.5, 'seam': 1.0,
 }
@@ -366,6 +367,12 @@ class Data:
                         and any(k in f['properties'].get('marker', '') for k in MARKERS_REQUIRED)]
         self.stairs = stair_regions(bundle)
         self.axes = main_axes(shapely.union_all(list(self.ref.values())) if self.ref else Polygon())
+        from . import structure as ST
+        self.feats = feats
+        self.edges = (bundle.read_features('geometry', 'edges.geojson') if bundle.exists('geometry', 'edges.geojson')
+                      else [])
+        self.overlaps = ST.overlaps(feats, self.edges)
+        self.town = self.frame['params'].get('theme_kind') in ('town', 'dungeon')
 
 
 def stair_regions(bundle):
@@ -414,15 +421,17 @@ def angle_off(a, b, period=90.0):
     return np.minimum(d, period - d)
 
 
-def simplicity(lines, Y, axis=None, vertices=None, short=1.0, axis_deg=2.0):
-    """SPEC 13: wall vertices per 100 yalm, the share of segments shorter than `short` yalm, and the share of wall
-    length within `axis_deg` of the main axes. The same code measures the drawing and attempt 1's edges."""
+def simplicity(lines, Y, axis=None, vertices=None, short=1.0, axis_deg=2.0, long=8.0):
+    """SPEC 13: wall vertices per 100 yalm, the share of segments shorter than `short` yalm, the share of wall
+    length in segments of `long` yalm or more, and the share of wall length within `axis_deg` of the main axes. The
+    same code measures the drawing and attempt 1's edges."""
     ln, ang = segments(lines)
     total = ln.sum() / Y
     nv = vertices if vertices is not None else sum(len(x.coords) for x in lines)
     out = {'length_yalm': round(float(total), 1), 'vertices': int(nv),
            'vertices_per_100_yalm': round(float(nv / total * 100), 1) if total else 0.0,
-           'short_share': round(float((ln / Y < short).mean()), 4) if len(ln) else 0.0}
+           'short_share': round(float((ln / Y < short).mean()), 4) if len(ln) else 0.0,
+           'long_share': round(float(ln[ln / Y >= long].sum() / ln.sum()), 4) if len(ln) and ln.sum() else 0.0}
     if axis is not None and len(ln):
         out['axis_share'] = round(float(ln[angle_off(ang, axis) <= axis_deg].sum() / ln.sum()), 4)
     return out
@@ -583,8 +592,20 @@ def check(drawing, data, labels=None, repo='.'):
         elif not stencil and want and abs(got - want) / want > t['tread_count_off']:
             W('tread count', f'{r["id"]}: {got} treads drawn, expected about {want}', _at(r['geom']))
     # over-detail and simplicity
-    simp = simplicity(walls_all, Y, data.axes, drawing.wall_vertices or None, t['short_seg'], t['axis_deg'])
+    simp = simplicity(walls_all, Y, data.axes, drawing.wall_vertices or None, t['short_seg'], t['axis_deg'],
+                      t['long_seg'])
     m['simplicity'] = simp
+    if data.town and walls_all and simp['long_share'] < t['long_min']:
+        W('long walls', f'{simp["long_share"]:.0%} of wall length is in straight runs of {t["long_seg"]} yalm or '
+          f'more (want {t["long_min"]:.0%} in towns): rule long walls as single lines', None)
+    # crossings: the street edge under an upper floor drawn in walls-hidden (SPEC 13 L7)
+    from . import criteria as CR
+    rows = CR.crossings(data.feats, data.edges, data.overlaps, drawing.floors, drawing.hidden, drawing.walls, Y)
+    m['crossings'] = [{k: r[k] for k in ('id', 'cover', 'hidden', 'in_walls')} for r in rows]
+    for r in rows:
+        if r['hidden'] is not None and r['hidden'] < t['crossing_hidden']:
+            W('crossings', f'the street edge under the upper floor at ({r["at"][0]}, {r["at"][1]}) is not in '
+              f'`walls-hidden` ({r["hidden"]:.0%} of it is): draw it dashed under the bridge', tuple(r['at']))
     if simp['vertices_per_100_yalm'] > t['detail_vpm'] or simp['short_share'] > t['detail_short']:
         W('over-detail', f'{simp["vertices_per_100_yalm"]} wall vertices per 100 yalm (max {t["detail_vpm"]}), '
           f'{simp["short_share"]:.0%} of segments under {t["short_seg"]} yalm (max {t["detail_short"]:.0%})', None)

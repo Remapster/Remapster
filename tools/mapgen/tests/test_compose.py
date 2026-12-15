@@ -242,9 +242,9 @@ class ComposeTests(unittest.TestCase):
         root = parse(compose.build(b, self.repo.root))
         a = image_of(by_id(root, 'drop.L0'))[..., 3]
         k = SIZE / 512
-        self.assertGreater(a[int(70 * k), int(121 * k)], 0.8 * 255 * TOKENS['shading']['drop']['opacity'])
+        self.assertGreater(a[int(70 * k), int(120.3 * k)], 0.8 * 255 * TOKENS['shading']['drop']['opacity'])
         self.assertEqual(a[int(70 * k), int(117 * k)], 0)                       # the high side
-        self.assertEqual(a[int(70 * k), int(130 * k)], 0)                       # past w = 8 yalm
+        self.assertEqual(a[int(70 * k), int(124 * k)], 0)                       # past w = 3 yalm (town cap)
 
     def test_flat_map(self):
         b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.full(x.shape, 3.0))})

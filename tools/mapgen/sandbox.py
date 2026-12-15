@@ -8,7 +8,11 @@ agent-in holds:
   committed version;
 - frame.json without the check settings (`params.art_style`, `params.client_style`), exits.json (the ornament
   file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent labels);
-- hardlinks to zones/: brief.md, the geojsons, the height maps, the texture maps and the game map, with sidecars;
+- hardlinks to zones/: brief.md, features.geojson (RID boxes and markers), stairs.geojson (stair boxes found in the
+  texture map), the height maps, the texture maps and the game map, with sidecars. Not walkable.geojson or
+  edges.geojson: the walkable area is drawcheck's reference only (SPEC 9.1);
+- gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
+  texture-map triples from build/mapgen/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
 - the previous drawing.svg and labels.json from zones/, if any.
 
 Every placed file is read-only (through a hardlink the original in zones/ too; every writer replaces files by
@@ -33,7 +37,10 @@ DOCS = [('PROMPT.md', f'{AGENT_DIR}/PROMPT.md'), ('view.py', f'{AGENT_DIR}/view.
         ('style/style-sheet.md', 'docs/style/style-sheet.md'), ('style/tokens.json', 'docs/style/tokens.json'),
         ('style/tokens.css', 'docs/style/tokens.css'), ('format.md', 'docs/ornaments/format.md')]
 STENCILS = 'assets/stencils'
-LINKED = ('brief.md', 'walkable.geojson', 'edges.geojson', 'features.geojson', 'stairs.geojson')
+LINKED = ('brief.md', 'features.geojson', 'stairs.geojson')
+WITHHELD = ('walkable.geojson', 'edges.geojson')     # drawcheck's reference: never in agent-in
+GALLERY = 'docs/mapgen/gallery'
+GALLERY_BUILD = 'build/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
 CHECK_PARAMS = ('art_style', 'client_style')
 PREVIOUS = ('drawing.svg', 'labels.json')
@@ -124,6 +131,10 @@ def build(bundle, repo='.', force=False, pin=True):
         if os.path.isfile(os.path.join(stencils, name)):
             shutil.copyfile(os.path.join(stencils, name), os.path.join(folder, 'style', 'stencils', name))
             placed[f'style/stencils/{name}'] = f'{STENCILS}/{name}'
+    os.makedirs(os.path.join(folder, 'gallery'))
+    for rel, src in gallery_files(bundle.frame()['zone'], repo):
+        shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
+        placed[rel] = src if src.startswith(GALLERY) else None
     frame = bundle.frame()
     frame['params'] = {k: v for k, v in frame['params'].items() if k not in CHECK_PARAMS}
     atomic_write(os.path.join(folder, 'frame.json'), json_text(frame))
@@ -141,6 +152,7 @@ def build(bundle, repo='.', force=False, pin=True):
         os.chmod(os.path.join(folder, rel), 0o444)
     os.chmod(os.path.join(folder, 'style', 'stencils'), 0o555)
     os.chmod(os.path.join(folder, 'style'), 0o555)
+    os.chmod(os.path.join(folder, 'gallery'), 0o555)
     for d in WRITABLE:
         os.makedirs(os.path.join(folder, d), exist_ok=True)
     lines = [f'# agent-in for {bundle.map}, written by `python -m tools.mapgen agent-in`. One line per placed file: '
@@ -156,6 +168,23 @@ def build(bundle, repo='.', force=False, pin=True):
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11:\n  ' + '\n  '.join(problems))
     return folder
+
+
+def gallery_files(zone, repo='.'):
+    """[(rel in agent-in, repo path)]: gallery.json, each spot's pair and, when built, its texture triple; none from
+    `zone`."""
+    from . import gallery as G
+    if not os.path.exists(os.path.join(repo, G.INDEX)):
+        return []
+    out = [('gallery/gallery.json', G.INDEX)]
+    for spot in G.load(repo)['spots']:
+        if G.zone_of(spot['map']) == zone:
+            continue
+        n = G.name_of(spot)
+        out.append((f'gallery/{n}.webp', f'{GALLERY}/{n}.webp'))
+        if os.path.exists(os.path.join(repo, GALLERY_BUILD, f'{n}.texture.png')):
+            out.append((f'gallery/{n}.texture.png', f'{GALLERY_BUILD}/{n}.texture.png'))
+    return out
 
 
 def read_manifest(folder):
@@ -188,18 +217,29 @@ def verify(folder, repo='.', pin=True):
             if git_blob(p) != m['blob']:
                 problems.append(f'{rel}: does not match its pinned blob')
             src = pinned.get(rel) or (f'{STENCILS}/{rel[len("style/stencils/"):]}'
-                                      if rel.startswith('style/stencils/') else None)
+                                      if rel.startswith('style/stencils/') else
+                                      f'{GALLERY}/{rel[len("gallery/"):]}' if rel.startswith('gallery/') else None)
             if pin and src is not None:
                 repo_file = os.path.join(repo, src)
                 c = committed_blob(repo_file) if os.path.exists(repo_file) else None
                 if c != m['blob']:
                     problems.append(f'{rel}: not the committed version of {src} (commit it, then rerun agent-in)')
     grep = [rel for rel, m in man.items() if not m['blob'] and rel.endswith(TEXT)]
+    zone = None
+    if os.path.exists(os.path.join(folder, 'frame.json')):
+        with open(os.path.join(folder, 'frame.json')) as fh:
+            zone = json.load(fh).get('zone')
     for d, dirs, files in os.walk(folder):
         for name in files:
             rel = os.path.relpath(os.path.join(d, name), folder)
             if name == 'art.png' or 'img/maps' in rel.replace(os.sep, '/') or name.startswith('art.'):
                 problems.append(f'{rel}: an art file in the sandbox')
+            if name in WITHHELD:
+                problems.append(f'{rel}: the walkable area is drawcheck reference only, never in agent-in')
+            if rel.startswith('gallery' + os.sep) and name != 'gallery.json':
+                from . import gallery as G
+                if zone is not None and G.from_zone([name], zone):
+                    problems.append(f'{rel}: a gallery example from the zone being drawn ({zone})')
             top = rel.split(os.sep)[0]
             if rel in man or rel == 'MANIFEST.txt' or top in WRITABLE:
                 continue
