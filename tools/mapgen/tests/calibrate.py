@@ -29,7 +29,8 @@ CASES = [
     ('drop_L1', {'tol': 0.5, 'variant': 'drop_L1'}, 'coverage'),
     ('roof', {'tol': 0.5, 'variant': 'roof'}, 'no roofs'),
     ('wall_exit', {'tol': 0.5, 'variant': 'wall_exit'}, 'exits'),
-    ('unhidden', {'tol': 0.5, 'variant': 'unhidden'}, 'pass'),   # 245 has 1.1 yalm of L0 edge under L1: see the unit test
+    ('unhidden', {'tol': 0.5, 'variant': 'unhidden'}, 'pass'),
+    ('no_rooms', {'tol': 0.5, 'variant': 'no_rooms'}, 'rooms'),   # 245 has 1.1 yalm of L0 edge under L1: see the unit test
 ]
 
 
@@ -59,7 +60,7 @@ def main(map_key='245'):
         os.makedirs(os.path.join(folder, 'out'), exist_ok=True)
         with open(os.path.join(folder, 'out', 'drawing.svg'), 'w') as fh:
             fh.write(scripted.build(data, **kw))
-        r = DC.run(b, folder, crops=False)
+        r = DC.run(b, folder, crops=False, count=False)
         if name in ('dp0.5', 'dp1.5', 'shift2'):
             preview(folder, data)
         failed = sorted({f['check'] for f in r['errors']})

@@ -245,6 +245,43 @@ class DrawcheckTests(unittest.TestCase):
         self.assertAlmostEqual(d.interiors.area, 100.0)
         self.assertTrue(d.buildings.is_empty)
 
+    def test_interior_outline_covers_the_edge(self):
+        """A back yard drawn as a closed shape in `interiors` needs no walls round it (attempt-4 lesson)."""
+        cut = poly_d(10, 10, 100, 50)
+        walls = 'M10,10 L50,10 M54,10 L100,10 M100,50 L54,50 M50,50 L32,50 M28,50 L10,50 L10,10 ' \
+                'M50,5 L54,5 L54,10 M54,50 L54,55 L50,55 L50,50 M50,10 L50,5'
+        r = self.check(self.good(floor0=cut, walls=walls, interiors=poly_d(100, 10, 110, 50)))
+        self.assertNotIn('edge covered', [c for c, _, _ in r['errors']])
+        r = self.check(self.good(floor0=cut, walls=walls, interiors=''))
+        self.assertIn('edge covered', [c for c, _, _ in r['errors']])
+
+    def test_rooms_need_their_real_floor(self):
+        """Each sub-area's floor must lie inside a closed `interiors` shape; a trigger-box square is not enough."""
+        self.b.write_features(self.data.feats + [bundle.feature('interior.1', 'interior', box(20, 60, 40, 80),
+                                                                level=0, sub_area=401)],
+                              'geometry', 'walkable.geojson')
+        self.data = DC.Data(self.b)
+        self.assertIn('rooms', self.errors(self.good()))
+        self.assertIn('rooms', self.errors(self.good(interiors=poly_d(28, 68, 32, 72))))
+        r = self.check(self.good(interiors=poly_d(20, 60, 40, 80)))
+        self.assertNotIn('rooms', [c for c, _, _ in r['errors']])
+        self.assertEqual(r['measures']['rooms'], {'401': 1.0})
+        r = self.check(self.good(interiors=poly_d(20, 60, 40, 80) + ' ' + poly_d(150, 150, 170, 170)))
+        self.assertIn('rooms', [c for c, _, _ in r['errors']])            # an `interiors` shape over nothing
+
+    def test_rounds_are_counted_and_limited(self):
+        from tools.mapgen import sandbox
+        with open(os.path.join(self.folder, 'out', 'drawing.svg'), 'w') as fh:
+            fh.write(self.good())
+        for n in range(sandbox.ROUNDS):
+            DC.run(self.b, self.folder, crops=False)
+            self.assertEqual(sandbox.rounds_used(self.folder), n + 1)
+        with self.assertRaises(DC.RoundLimit):
+            DC.run(self.b, self.folder, crops=False)
+        self.assertEqual(sandbox.rounds_used(self.folder), sandbox.ROUNDS)
+        DC.run(self.b, self.folder, crops=False, count=False)                # agent-out's own run
+        self.assertEqual(sandbox.rounds_used(self.folder), sandbox.ROUNDS)
+
     # the run
     def test_run_writes_report_and_crops(self):
         with open(os.path.join(self.folder, 'out', 'drawing.svg'), 'w') as fh:

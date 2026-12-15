@@ -116,21 +116,62 @@ Found in the texture map by colour and depth (`stairs.geojson`). Confirm each in
 | stairs.0.cf3a9888 | 0 | 4 | 0.494 | 300.1 | depth | 0.464 | (292.3, 177.7) |
 | stairs.0.d9473507 | 0 | 4 | 0.499 | 209.7 | both | 0.406 | (269.7, 215.8) |
 
+## The pictures
+
+The texture and height maps come in layers. Each layer shows a set of floors seen from above, with everything over them taken away (roofs, ceilings, the floor of a room stacked above). Layers are pictures, not drawing levels: the levels above decide `floor-L<k>`, and a floor of level 0 may show in either layer. Pass the layer to `view.py` with `--layer`.
+
+| layer | what it shows | walkable floor (yalm) | height map range (yalm) | floor visible |
+|---|---|---|---|---|
+| `ground` | Everything at or below street level: the street (~0), the sunken middle and lower shops (-6), the shops and houses off the street, the Inn-Tenshodo chain and the stables. The upper shops sa458/sa459 and the stables' upstairs room sa466 sit at +6, directly over the lower shops and passages, so they go to the 'upper' layer instead of hiding them. | -6.0 to 6.05 | -14.0 to 22.05 | 98.9% |
+| `upper` | Floor above street level: the +6 walkway along the east side, the upper shops sa458/sa459 over the lower shops, the stables' upstairs room sa466, the bridges and the tower steps and the bridge to the Residential Area. Ground buildings are shown without roofs as context. | 3.0 to 12.85 | -5.0 to 28.85 | 98.9% |
+
+The height map is the height of whatever is on top: floor, but also walls and the bases of buildings. Heights past the range are drawn at its ends.
+
+What the layers keep beyond the walkable floor. "Kept" is context left in the picture on purpose. "Scenery" is the surroundings: landmarks and structures that are not floor of this map. Neither is walkable. Draw the walkable floor round them; the landmarks themselves are added in a later step.
+
+- `ground`, kept: kaidan: the stairway to Upper Jeuno from the central tower NW to where it leaves the map at (257,122); its part next to the tower (u>289) is left to the cut because it arches over the tower floor
+- `ground`, kept: kaidan2: the stairway down to Port Jeuno, east of the tower to its end at (368,188); its first metres by the tower arch over the floor and are left to the cut
+- `ground`, kept: tower_f1/tower_f2 west: the ring around the central tower (game map's inner double circle)
+- `ground`, kept: tower_f2 south part of the same ring, except the arch over the gate passage at (296,194)
+- `ground`, kept: tower_b2 and tower_a1/a2: the great arc band north of the tower whose edges are the game map's Residential Area arcs. tower_b1 (0:21) is not kept: it is the rampart over the Upper Jeuno stairway
+- `ground`, kept: funsui: the fountain in Holy Owen's Square; the cut was slicing off its centrepiece
+- `ground`, scenery: the great arc band and rampart of Upper Jeuno and the Residential Area (tower_a1, tower_a2, tower_b1, tower_b2), up to +122 yalm: context the game map draws as arcs, not part of Lower Jeuno
+- `ground`, scenery: the ring round the central tower (tower_f1, tower_f2) and the stairways to Upper Jeuno (kaidan) and Port Jeuno (kaidan2) past the zone lines: kept as context, nobody walks them in this zone
+
+## Rooms
+
+The floor of each sub-area (shop, inn, house, stable), measured by its own bake. Draw each room's own floor as one closed outline in `interiors`, in the shape the texture map shows, not the trigger box in `features.geojson`. drawcheck wants 85% of each room's floor inside such an outline. Rooms that share a box sit one above the other: draw both outlines. `doors` lists the doors within 1 yalm of the room: follow them to see how rooms, back passages and stairs join.
+
+| sub-area | floor (map units²) | height (yalm) | box (map units) | layer | doors |
+|---|---|---|---|---|---|
+| 454 | 176.1 | [0.1, 4.39] | (207, 353) to (224, 377) | ground | _6t1 |
+| 455 | 167.1 | [0.1, 1.68] | (299, 203) to (319, 222) | ground | _6tb, _6tc, _6td, _6te |
+| 456 | 158.5 | [-5.15, -3.5] | (307, 235) to (325, 255) | ground | _6tf, _6tg |
+| 457 | 49.3 | [-3.9, -1.01] | (300, 249) to (309, 259) | ground | _6th |
+| 458 | 97.6 | [6.1, 12.8] | (258, 272) to (277, 289) | upper | _6t6 |
+| 459 | 95.9 | [6.1, 12.8] | (245, 294) to (265, 311) | upper | _6t4, _6ti |
+| 460 | 148.2 | [-5.9, 0.8] | (240, 291) to (259, 308) | ground | _6t4, _6t5, _6ti |
+| 461 | 153.1 | [-5.9, 0.8] | (253, 269) to (272, 286) | ground | _6t6, _6t7 |
+| 462 | 96.2 | [0.1, 3.31] | (265, 252) to (280, 263) | ground | _6t8 |
+| 463 | 111.4 | [-5.5, 1.2] | (253, 310) to (272, 327) | ground | _6tj |
+| 464 | 116.2 | [1.0, 2.34] | (254, 209) to (269, 227) | ground | _6t9, _6ta |
+| 465 | 104.3 | [0.1, 4.1] | (230, 312) to (245, 325) | ground | _6t3 |
+| 466 | 83.7 | [6.1, 10.1] | (222, 338) to (235, 351) | upper | _6t2 |
+
 ## Warnings
 
-- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 429.1 map units² at (172, 316) to (209, 392), height [0.0, 1.0]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
-- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 256.5 map units² at (311, 173) to (369, 189), height [-10.8, 0.4]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
-- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 210.8 map units² at (256, 121) to (289, 161), height [3.8, 13.0]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
-- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 179.9 map units² at (322, 97) to (347, 137), height [5.0, 6.2]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
-- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 95.6 map units² at (191, 357) to (202, 378), height [0.0, 0.0]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
+- Floor past exit z6t0 to Rolanberry Fields: 429.1 map units² at (172, 316) to (209, 392), height [0.0, 1.0]. The way on beyond the zone line (a road, a bridge, a stairway). Not walkable here: draw it faintly in `context` for its whole length as the texture map shows it, with its treads in `stairs` (and a `<desc>`) if it is a stairway.
+- Floor past exit z6t4 to Port Jeuno: 256.5 map units² at (311, 173) to (369, 189), height [-10.8, 0.4]. The way on beyond the zone line (a road, a bridge, a stairway). Not walkable here: draw it faintly in `context` for its whole length as the texture map shows it, with its treads in `stairs` (and a `<desc>`) if it is a stairway.
+- Floor past exit z6t2 to Upper Jeuno: 210.8 map units² at (256, 121) to (289, 161), height [3.8, 13.0]. The way on beyond the zone line (a road, a bridge, a stairway). Not walkable here: draw it faintly in `context` for its whole length as the texture map shows it, with its treads in `stairs` (and a `<desc>`) if it is a stairway.
+- Floor past exit zmru to Lower Jeuno: 179.9 map units² at (322, 97) to (347, 137), height [5.0, 6.2]. The way on beyond the zone line (a road, a bridge, a stairway). Not walkable here: draw it faintly in `context` for its whole length as the texture map shows it, with its treads in `stairs` (and a `<desc>`) if it is a stairway.
+- Floor past exit z6t0 to Rolanberry Fields: 95.6 map units² at (191, 357) to (202, 378), height [0.0, 0.0]. The way on beyond the zone line (a road, a bridge, a stairway). Not walkable here: draw it faintly in `context` for its whole length as the texture map shows it, with its treads in `stairs` (and a `<desc>`) if it is a stairway.
 - Floor no path reaches (roof, ledge, bridge or road beyond an exit): 41.7 map units² at (229, 340) to (238, 349), height [6.1, 6.1]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
-- Floor no path reaches (roof, ledge, bridge or road beyond an exit): 41.2 map units² at (184, 352) to (195, 369), height [0.0, 0.0]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
+- Floor past exit z6t0 to Rolanberry Fields: 41.2 map units² at (184, 352) to (195, 369), height [0.0, 0.0]. The way on beyond the zone line (a road, a bridge, a stairway). Not walkable here: draw it faintly in `context` for its whole length as the texture map shows it, with its treads in `stairs` (and a `<desc>`) if it is a stairway.
 - Floor no path reaches (roof, ledge, bridge or road beyond an exit): 37.4 map units² at (215, 324) to (223, 336), height [3.5, 6.2]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
 - Floor no path reaches (roof, ledge, bridge or road beyond an exit): 31.2 map units² at (199, 362) to (207, 378), height [15.0, 16.7]. Not walkable: if the game map draws it (a bridge, an approach), draw it faintly in `context`; otherwise leave it out.
-- 13 shop interiors: the `sub_area` boxes in `features.geojson`. Draw each as a faint outline in `interiors` where the texture map shows the room, not as street.
-- Floor behind a door: 66.1 map units² at (314, 220) to (325, 238), a separate piece of level 0 that a door opens onto (a back passage or yard). Draw it faintly in `interiors` with the shops, not as street, unless the game map draws it as street.
-- Floor behind a door: 63.4 map units² at (250, 300) to (262, 318), a separate piece of level 0 that a door opens onto (a back passage or yard). Draw it faintly in `interiors` with the shops, not as street, unless the game map draws it as street.
-- Floor behind a door: 63.3 map units² at (302, 246) to (320, 258), a separate piece of level 0 that a door opens onto (a back passage or yard). Draw it faintly in `interiors` with the shops, not as street, unless the game map draws it as street.
+- Floor behind a door: 66.1 map units² at (314, 220) to (325, 238), a separate piece of level 0 that doors _6tc, _6tf open onto (a back passage, yard or stair down). Draw it as one closed outline in `interiors`, with its stairs, not as street, unless the game map draws it as street. No wall is needed round it.
+- Floor behind a door: 63.4 map units² at (250, 300) to (262, 318), a separate piece of level 0 that doors _6ti, _6tj open onto (a back passage, yard or stair down). Draw it as one closed outline in `interiors`, with its stairs, not as street, unless the game map draws it as street. No wall is needed round it.
+- Floor behind a door: 63.3 map units² at (302, 246) to (320, 258), a separate piece of level 0 that doors _6tg, _6th open onto (a back passage, yard or stair down). Draw it as one closed outline in `interiors`, with its stairs, not as street, unless the game map draws it as street. No wall is needed round it.
 
 ## The game map
 

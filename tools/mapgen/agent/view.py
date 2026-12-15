@@ -1,19 +1,23 @@
 """Crops of this map for looking at it closely.
 
-    python view.py <source> <u0> <v0> <size> [--level k] [--over steps,drawing] [--shifted] [--px N]
+    python view.py <source> <u0> <v0> <size> [--layer L] [--over steps,drawing] [--shifted] [--px N]
 
 <source> is one of:
-  texture   the textured top-down render of level k (--level full: the render with no cut, roofs included)
+  texture   the textured top-down render of layer L
   gamemap   the game's own map; --shifted lines it up with the data (always use it for walls and label anchors)
-  height    the height map of level k: dark low, light high, checkered where there is no floor
+  height    the height map of layer L: dark at its lowest walkable floor, light at its highest, white above that
+            (walls, building bases), checkered where there is nothing
   preview   preview/map.png, the last `compose --preview`
 
+The layers are the names in heightmap.<L>.webp here (the brief describes them); --layer defaults to the first.
+
 (u0, v0) is the crop's top-left corner and <size> its side, in map units (the 512 space of drawing.svg). The crop is
-written to views/<source>-<level>-<u0>-<v0>-<size>.png, at most 1024 px (--px), with a ruler in map units on its
-border. --over draws the height steps (blue: where the height map of the crop's level ends or steps by more than
+written to views/<source>-<layer>-<u0>-<v0>-<size>.png, at most 1024 px (--px), with a ruler in map units on its
+border. --over draws the height steps (blue: where the height map of the crop's layer ends or steps by more than
 1 yalm between neighbouring pixels) and/or your current drawing (out/drawing.svg, needs rsvg-convert) on top. Reads only files in this folder. Needs numpy and Pillow.
 """
 import argparse
+import glob
 import json
 import math
 import os
@@ -62,13 +66,31 @@ def crop_source(name, u0, v0, size, shift=(0.0, 0.0)):
     return arr
 
 
-def height_colours(arr):
-    """8-bit height (the level's own min to max, in the sidecar) -> dark brown (low) to pale (high); no floor
-    checkered grey."""
-    t = arr[..., 0].astype(float) / 255
+def layers():
+    """The layer names of the height maps here, sorted."""
+    names = [os.path.basename(p)[len('heightmap.'):-len('.json')] for p in glob.glob(os.path.join(HERE, 'heightmap.*.json'))]
+    return sorted(names)
+
+
+def floor_range(side):
+    """(lo, hi) in yalm the height colours span: the layer's walkable floor when the sidecar gives it, else its min
+    and max."""
+    h = side['height']
+    fl = (side.get('range') or {}).get('floor')
+    return (fl[0], fl[1]) if fl else (h['min'], h['max'])
+
+
+def height_colours(arr, side):
+    """8-bit height -> dark brown at the lowest walkable floor to pale at the highest; above that white (walls,
+    building bases); nothing checkered grey."""
+    h = side['height']
+    lo, hi = floor_range(side)
+    f = h['min'] + arr[..., 0].astype(float) / 255 * (h['max'] - h['min'])
+    t = np.clip((f - lo) / max(hi - lo, 1e-6), 0, 1)
     out = np.zeros(arr.shape[:2] + (4,), np.uint8)
     low, high = np.array([60, 35, 15]), np.array([255, 244, 214])
     out[..., :3] = (low + (high - low) * t[..., None]).astype(np.uint8)
+    out[f > hi + 1.0, :3] = 255
     out[..., 3] = 255
     yy, xx = np.indices(arr.shape[:2])
     chk = ((yy // 8 + xx // 8) % 2 == 0)
@@ -77,9 +99,9 @@ def height_colours(arr):
     return out
 
 
-def steps(img, u0, v0, size, level, step=1.0):
-    """Blue where the height map of a level ends or steps by more than `step` yalm between neighbouring pixels."""
-    name = f'heightmap.L{level}'
+def steps(img, u0, v0, size, layer, step=1.0):
+    """Blue where the height map of a layer ends or steps by more than `step` yalm between neighbouring pixels."""
+    name = f'heightmap.{layer}'
     arr = crop_source(name, u0, v0, size)
     h = sidecar(name)['height']
     f = h['min'] + arr[..., 0].astype(float) / 255 * (h['max'] - h['min'])
@@ -171,7 +193,8 @@ def main(argv=None):
     p.add_argument('u0', type=float)
     p.add_argument('v0', type=float)
     p.add_argument('size', type=float)
-    p.add_argument('--level', default='0', help='level k (texture, height, the steps overlay); texture: full')
+    p.add_argument('--layer', help='the layer (texture, height, the steps overlay); default the first: '
+                   + ', '.join(layers()))
     p.add_argument('--over', default='', help='steps, drawing, or both: steps,drawing')
     p.add_argument('--shifted', action='store_true', help='gamemap: line it up with the data')
     p.add_argument('--px', type=int, default=1024, help='largest side of the crop in px (at most 1024)')
@@ -179,9 +202,13 @@ def main(argv=None):
     if a.size <= 0:
         p.error('size must be positive')
     px = min(a.px, 1024)
+    names = layers()
+    layer = a.layer or (names[0] if names else '')
+    if a.source in ('texture', 'height') or 'steps' in a.over:
+        if layer not in names:
+            p.error(f'no layer {layer!r}; layers: {", ".join(names) or "none"}')
     if a.source == 'texture':
-        name = 'texturemap.full' if a.level == 'full' else f'texturemap.L{a.level}'
-        arr = crop_source(name, a.u0, a.v0, a.size)
+        arr = crop_source(f'texturemap.{layer}', a.u0, a.v0, a.size)
     elif a.source == 'gamemap':
         shift = (0.0, 0.0)
         if a.shifted:
@@ -191,10 +218,11 @@ def main(argv=None):
             shift = tuple(sh['map_units'])
         arr = crop_source('gamemap', a.u0, a.v0, a.size, shift)
     elif a.source == 'height':
-        name = f'heightmap.L{a.level}'
-        arr = height_colours(crop_source(name, a.u0, a.v0, a.size))
-        h = sidecar(name)['height']
-        print(f'{name}: dark {h["min"]} to light {h["max"]} yalm', file=sys.stderr)
+        name = f'heightmap.{layer}'
+        side = sidecar(name)
+        arr = height_colours(crop_source(name, a.u0, a.v0, a.size), side)
+        lo, hi = floor_range(side)
+        print(f'{name}: dark {lo} to light {hi} yalm, white above', file=sys.stderr)
     else:
         path = os.path.join(HERE, 'preview', 'map.png')
         if not os.path.exists(path):
@@ -210,12 +238,12 @@ def main(argv=None):
     img = Image.alpha_composite(base, img)
     over = [o for o in a.over.split(',') if o]
     if 'steps' in over:
-        img = steps(img, a.u0, a.v0, a.size, 0 if a.level == 'full' else int(a.level))
+        img = steps(img, a.u0, a.v0, a.size, layer)
     if 'drawing' in over:
         img = drawing_overlay(img, a.u0, a.v0, a.size)
     img = ruler(img, a.u0, a.v0, a.size)
     os.makedirs(os.path.join(HERE, 'views'), exist_ok=True)
-    tag = 'shifted' if a.shifted else a.level
+    tag = 'shifted' if a.shifted else (layer if a.source in ('texture', 'height') else a.source)
     out = os.path.join(HERE, 'views', f'{a.source}-{tag}-{a.u0:g}-{a.v0:g}-{a.size:g}'
                        + (f'-{"+".join(over)}' if over else '') + '.png')
     img.convert('RGB').save(out)

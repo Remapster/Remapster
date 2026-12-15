@@ -1,12 +1,12 @@
 """The `brief` stage (SPEC.md 9.1): zones/<zone>/map<N>/brief.md, the generated facts the drawing agent starts from.
 
 Written from the data stages only: frame.json, the geojsons in zones/, the height map sidecars, the game map's
-sidecar (its measured shift) and the geometry summary in build/. It never reads metadata/mapgen (findings), the art,
+sidecar (its measured shift), the geometry summary in build/ and, when the map has one, the extraction's trim.json and
+layer sidecars (SPEC 16). It never reads metadata/mapgen (findings), the art,
 check output or any earlier attempt's report. Deterministic: a rerun on the same data writes the same file.
 """
 import os
 import time
-from collections import Counter
 
 from . import imgio
 from .imgio import atomic_write
@@ -33,7 +33,7 @@ def crossing_pieces(feats, edges):
 
 def behind_doors(feats, doors, Y, min_area=20.0):
     """Level-0 pieces other than the largest, of at least `min_area` map units², that a door box touches (within 1
-    yalm): floor reached through a door, such as a passage behind a row of shops. [(piece, area, bbox)]."""
+    yalm): floor reached through a door, such as a passage behind a row of shops. [(piece, area, bbox, geometry)]."""
     by = {}
     for f in feats:
         p = f['properties']
@@ -49,8 +49,66 @@ def behind_doors(feats, doors, Y, min_area=20.0):
     for k, g in sorted(geoms.items()):
         if k == main or g.area < min_area or boxes is None or not g.intersects(boxes):
             continue
-        out.append((k, round(g.area, 1), g.bounds))
+        out.append((k, round(g.area, 1), g.bounds, g))
     return out
+
+
+def near_ids(geom, feats, Y):
+    """Ids (rid) of the features whose box lies within 1 yalm of `geom`, sorted."""
+    g = geom.buffer(Y)
+    return sorted(f['properties']['rid'] for f in feats if f['geometry'].intersects(g))
+
+
+def trim_doc(bundle):
+    p = os.path.join(bundle.zone, 'trim.json')
+    if not os.path.exists(p):
+        return None
+    import json
+    with open(p) as fh:
+        return json.load(fh)
+
+
+def sub_layer(trim, sub_area):
+    """The extracted layer that shows a sub-area's rooms (its target names `sub` or `sa<n>`, and no exclusion does)."""
+    if not trim:
+        return None
+    me = f'sa{sub_area}'
+    for lay in trim['layers']:
+        if any(sel.get('source') == me for sel in lay.get('exclude', [])):
+            continue
+        if any(sel.get('source') in ('sub', me) for sel in lay.get('target', [])):
+            return lay['name']
+    return None
+
+
+def pictures(bundle, trim):
+    """The section on the extracted layers: what each shows, its floor and height range, and what it keeps."""
+    lines = ['', '## The pictures', '',
+             'The texture and height maps come in layers. Each layer shows a set of floors seen from above, with '
+             'everything over them taken away (roofs, ceilings, the floor of a room stacked above). Layers are '
+             'pictures, not drawing levels: the levels above decide `floor-L<k>`, and a floor of level 0 may show '
+             'in either layer. Pass the layer to `view.py` with `--layer`.', '',
+             '| layer | what it shows | walkable floor (yalm) | height map range (yalm) | floor visible |',
+             '|---|---|---|---|---|']
+    notes = []
+    for lay in trim['layers']:
+        side = imgio.sidecar(os.path.join(bundle.zone, 'extract'), f'heightmap.{lay["name"]}') or {}
+        rng, h, cov = side.get('range', {}), side.get('height', {}), side.get('coverage', {})
+        fl = rng.get('floor')
+        lines.append(f'| `{lay["name"]}` | {lay.get("why", "")} | {f"{fl[0]} to {fl[1]}" if fl else "-"} | '
+                     f'{h.get("min", "-")} to {h.get("max", "-")} | '
+                     f'{round(100 * cov["visible_share"], 1) if "visible_share" in cov else "-"}% |')
+        for op in lay.get('ops', []):
+            if op['op'] in ('keep', 'scenery'):
+                notes.append(f'- `{lay["name"]}`, {"kept" if op["op"] == "keep" else "scenery"}: {op["why"]}')
+    lines += ['', 'The height map is the height of whatever is on top: floor, but also walls and the bases of '
+              'buildings. Heights past the range are drawn at its ends.']
+    if notes:
+        lines += ['', 'What the layers keep beyond the walkable floor. "Kept" is context left in the picture on '
+                  'purpose. "Scenery" is the surroundings: landmarks and structures that are not floor of this map. '
+                  'Neither is walkable. Draw the walkable floor round them; the landmarks themselves are added in a '
+                  'later step.', ''] + notes
+    return lines
 
 
 def zone_title(frame, repo):
@@ -143,9 +201,46 @@ def text(bundle, repo='.'):
     else:
         lines.append('None found.')
 
+    trim = trim_doc(bundle)
+    if trim and trim.get('layers'):
+        lines += pictures(bundle, trim)
+
+    door_feats = [f for f in ff if f['properties']['kind'] == 'door']
+    exit_feats = [f for f in ff if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
+    rooms = {}
+    for f in feats:
+        if f['properties']['kind'] == 'interior':
+            sa = f['properties'].get('sub_area')
+            rooms.setdefault(sa, []).append(f)
+    if rooms:
+        import shapely
+        lines += ['', '## Rooms', '', 'The floor of each sub-area (shop, inn, house, stable), measured by its own '
+                  'bake. Draw each room\'s own floor as one closed outline in `interiors`, in the shape the texture '
+                  'map shows, not the trigger box in `features.geojson`. drawcheck wants 85% of each room\'s floor '
+                  'inside such an outline. Rooms that share a box sit one above the other: draw both outlines. '
+                  '`doors` lists the doors within 1 yalm of the room: follow them to see how rooms, back passages and '
+                  'stairs join.', '',
+                  '| sub-area | floor (map units²) | height (yalm) | box (map units) | layer | doors |',
+                  '|---|---|---|---|---|---|']
+        for sa in sorted(rooms):
+            g = shapely.union_all([f['geometry'] for f in rooms[sa]])
+            hs = [f['properties']['h'] for f in rooms[sa]]
+            h = [min(x[0] for x in hs), max(x[1] for x in hs)]
+            lines.append(f'| {sa} | {g.area:.1f} | {h} | {_bbox(g.bounds)} | {sub_layer(trim, sa) or "-"} | '
+                         f'{", ".join(near_ids(g, door_feats, s)) or "-"} |')
+
     warn = []
     for u in summary.get('unreached', []):
         if u['area_u2'] >= 20:
+            from shapely.geometry import box as _box
+            beyond = [f for f in exit_feats if f['geometry'].intersects(_box(*u['bbox']).buffer(3 * s))]
+            if beyond:
+                to = ', '.join(f'{f["properties"]["rid"]} to {zname(f["properties"]["dest_zone"])}' for f in beyond)
+                warn.append(f'Floor past exit {to}: {u["area_u2"]} map units² at {_bbox(u["bbox"])}, height '
+                            f'{u["h"]}. The way on beyond the zone line (a road, a bridge, a stairway). Not walkable '
+                            'here: draw it faintly in `context` for its whole length as the texture map shows it, '
+                            'with its treads in `stairs` (and a `<desc>`) if it is a stairway.')
+                continue
             warn.append(f'Floor no path reaches (roof, ledge, bridge or road beyond an exit): {u["area_u2"]} map '
                         f'units² at {_bbox(u["bbox"])}, height {u["h"]}. Not walkable: if the game map draws it (a '
                         'bridge, an approach), draw it faintly in `context`; otherwise leave it out.')
@@ -153,14 +248,13 @@ def text(bundle, repo='.'):
         if w.get('touches'):        # water no floor touches is hidden under the town (drains, a cistern): not listed
             warn.append(f'Water: {w["area_u2"]} map units² at {_bbox(w["bbox"])}, height {w["h"]}. Draw it in '
                         '`water` from the texture map.')
-    interiors = Counter(f['properties'].get('sub_area') for f in feats if f['properties']['kind'] == 'interior')
-    if interiors:
-        warn.append(f'{len(interiors)} shop interiors: the `sub_area` boxes in `features.geojson`. Draw each as a '
-                    'faint outline in `interiors` where the texture map shows the room, not as street.')
-    for k, area, b in behind_doors(feats, [f for f in ff if f['properties']['kind'] == 'door'], s):
-        warn.append(f'Floor behind a door: {area} map units² at {_bbox(b)}, a separate piece of level 0 that a door '
-                    'opens onto (a back passage or yard). Draw it faintly in `interiors` with the shops, not as '
-                    'street, unless the game map draws it as street.')
+    if rooms and not trim:
+        warn.append(f'{len(rooms)} rooms (see Rooms): not street. Draw each as a closed outline in `interiors`.')
+    for k, area, b, g in behind_doors(feats, door_feats, s):
+        warn.append(f'Floor behind a door: {area} map units² at {_bbox(b)}, a separate piece of level 0 that doors '
+                    f'{", ".join(near_ids(g, door_feats, s))} open onto (a back passage, yard or stair down). Draw it '
+                    'as one closed outline in `interiors`, with its stairs, not as street, unless the game map draws '
+                    'it as street. No wall is needed round it.')
     lines += ['', '## Warnings', '']
     lines += [f'- {w}' for w in warn] or ['None.']
 

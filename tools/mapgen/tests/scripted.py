@@ -145,6 +145,10 @@ def build(data, tol=0.5, axis_snap=True, variant=None):
     body = []
     for k in sorted(floors):
         body.append(f'<g id="floor-L{k}"><path class="rm-f-floor_built" d="{d_poly(floors[k])}"/></g>')
+    if variant != 'no_rooms':                 # each room's floor, closed and simplified like the street
+        rooms = ''.join(f'<path class="rm-m-detail" d="{d_poly(g.buffer(Y).buffer(-Y).simplify(tol * Y))}"/>'
+                        for _, g in sorted(data.rooms.items()))
+        body.append(f'<g id="interiors">{rooms}</g>')
     body.append(f'<g id="walls"><path class="rm-m-wall_built" d="{d_lines(walls)}"/></g>')
     body.append(f'<g id="walls-hidden"><path class="rm-m-wall_built" d="{d_lines(hidden)}"/></g>')
     doors = ''.join(f'<use href="#rm-door" x="{f["geometry"].centroid.x - 3:.2f}" '      # x, y = point - anchor

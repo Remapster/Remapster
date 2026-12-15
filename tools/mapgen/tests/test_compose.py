@@ -324,6 +324,20 @@ class ComposeTests(unittest.TestCase):
         with open(os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')) as fh:
             self.assertEqual(len(json.load(fh)['generated']), 2)
 
+    def test_no_labels(self):
+        """The walkable drawing step: no label at all, exits included, and the ornament file untouched."""
+        self.repo.settings()
+        self.repo.ornaments(self.ornament_doc())
+        path = os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')
+        with open(path) as fh:
+            before = fh.read()
+        labels = [{'id': 'square', 'type': 'place', 'anchor': {'map': [160, 60]}, 'label': {'text': 'Sq'},
+                   'note': 'brief'}]
+        root = parse(compose.build(self.terraces(labels=labels), self.repo.root, labels=False))
+        self.assertEqual(len(by_id(root, 'labels.gen')), 0)
+        with open(path) as fh:
+            self.assertEqual(fh.read(), before)
+
     def test_preview_writes_only_the_preview(self):
         self.repo.settings(hidden=['wall.mid'])
         self.repo.ornaments(self.ornament_doc())

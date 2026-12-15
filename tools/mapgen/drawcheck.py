@@ -48,6 +48,7 @@ TOL = {
     'long_seg': 8.0, 'long_min': 0.5, 'crossing_hidden': 0.5, 'label_gap': 2.0,
     'axis_deg': 2.0,
     'sample_mu': 0.5, 'seam': 1.0,
+    'room_min': 0.85, 'room_spill_max': 0.10,
 }
 
 
@@ -370,6 +371,11 @@ class Data:
         self.doors = [f for f in ff if f['properties']['kind'] == 'door']
         self.markers = [f for f in ff if f['properties']['kind'] == 'marker'
                         and any(k in f['properties'].get('marker', '') for k in MARKERS_REQUIRED)]
+        self.rooms = {}                                   # sub-area id -> its reached floor (kind interior)
+        for f in feats:
+            if f['properties']['kind'] == 'interior':
+                sa = f['properties'].get('sub_area')
+                self.rooms[sa] = self.rooms.get(sa, Polygon()).union(f['geometry'])
         self.stairs = stair_regions(bundle)
         self.axes = main_axes(shapely.union_all(list(self.ref.values())) if self.ref else Polygon())
         from . import structure as ST
@@ -528,13 +534,34 @@ def check(drawing, data, labels=None, repo='.'):
                 seam_skip += 1
                 continue
             ref_pts.append(p)
-    de = dist_to(ref_pts, wall_geom) / Y if not wall_geom.is_empty else np.full(len(ref_pts), np.inf)
+    # a closed shape in `interiors` (a room, a back passage) is bounded by its own outline: no wall needed round it
+    cover = shapely.union_all([wall_geom, *boundary_lines(drawing.interiors)])
+    de = dist_to(ref_pts, cover) / Y if not cover.is_empty else np.full(len(ref_pts), np.inf)
     if len(de):
         m['edge_covered'] = {'p95': round(float(np.percentile(de, 95)), 3), 'points': len(de), 'skipped': seam_skip}
         if np.percentile(de, 95) > t['edge_p95']:
             far = np.argsort(-de)[:1]
             E('edge covered', f'reference outline to the nearest drawn wall p95 {np.percentile(de, 95):.2f} yalm '
               f'(max {t["edge_p95"]})', (ref_pts[far[0]].x, ref_pts[far[0]].y))
+    # rooms: each sub-area's floor drawn as a closed shape in `interiors`, and `interiors` kept to rooms and level-0 floor
+    rooms = {}
+    for sa, g in sorted(data.rooms.items()):
+        core = g.buffer(-t['core'] * Y)
+        share = core.intersection(drawing.interiors).area / core.area if core.area else 1.0
+        rooms[str(sa)] = round(share, 3)
+        if share < t['room_min']:
+            E('rooms', f'sub-area {sa}: {share:.2f} of its floor is inside a closed shape in `interiors` (want '
+              f'{t["room_min"]}): draw the room\'s own floor outline', _at(core.difference(drawing.interiors)))
+    if rooms:
+        m['rooms'] = rooms
+    if not drawing.interiors.is_empty:
+        allowed = shapely.union_all([*data.rooms.values(), data.walk.get(0, Polygon()), data.ref.get(0, Polygon())])
+        out_i = drawing.interiors.difference(allowed.buffer(t['spill_grow'] * Y))
+        share = out_i.area / drawing.interiors.area
+        m['interiors_spill_share'] = round(share, 4)
+        if share > t['room_spill_max']:
+            E('rooms', f'{share:.2f} of the `interiors` shapes lie where there is no room or floor (max '
+              f'{t["room_spill_max"]})', _at(max(pieces(out_i), key=lambda g: g.area, default=None)))
     # exits
     for f in data.exits:
         box = f['geometry']
@@ -750,10 +777,26 @@ def report_md(res):
     return '\n'.join(lines)
 
 
-def run(bundle, folder=None, repo='.', tol=None, crops=True):
-    """Check folder/out/drawing.svg and labels.json; write folder/drawcheck.json, .md and the error crops."""
+class RoundLimit(SystemExit):
+    """The agent has used its drawcheck rounds (sandbox.ROUNDS)."""
+
+
+def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
+    """Check folder/out/drawing.svg and labels.json; write folder/drawcheck.json, .md and the error crops.
+
+    With `count` (the agent's runs) the run is a round: it is appended to folder/drawcheck.log, and a run past the
+    limit is refused before anything is checked. agent-out and check run it with count=False."""
+    from . import sandbox
     t0 = time.time()
     folder = folder or os.path.join(bundle.root, 'agent-in')
+    if count:
+        used = sandbox.rounds_used(folder)
+        if used >= sandbox.ROUNDS:
+            raise RoundLimit(f'drawcheck: all {sandbox.ROUNDS} rounds are used ({used} runs in '
+                             f'{os.path.join(folder, sandbox.RUN_LOG)}). Finish with the drawing as it is and write '
+                             'what is left in out/notes.md.')
+        with open(os.path.join(folder, sandbox.RUN_LOG), 'a') as fh:
+            fh.write(f'{time.strftime("%Y-%m-%dT%H:%M:%S")} round {used + 1} of {sandbox.ROUNDS}\n')
     data = Data(bundle, tol)
     drawing = read_drawing(os.path.join(folder, 'out', 'drawing.svg'), repo)
     lp = os.path.join(folder, 'out', 'labels.json')

@@ -453,6 +453,7 @@ Two shapes are derived from the walkable area, so a simplified drawing passes an
 | over-detail | wall vertices per 100 yalm of wall, and the share of wall segments shorter than 1 yalm | warning over 40 per 100 yalm, or over 10% |
 | labels | no label box crosses a `walls` line (v1's rule) | any fails |
 | label anchor | a label's anchor lies within 2 yalm of drawn floor, `interiors` or `buildings` (attempt 4) | warning |
+| rooms | each sub-area's reached floor (eroded by 0.5 yalm) at least 85% inside closed `interiors` shapes; at most 10% of the `interiors` area off every room and level-0 floor grown by 1 yalm (section 17) | any fails |
 
 **Calibration (build step 2, 245).** `python -m tools.mapgen.tests.calibrate 245` runs drawcheck on a scripted simplified drawing (`tools/mapgen/tests/scripted.py`: reference outline, Douglas-Peucker, runs within 10° of the main axis snapped onto it, walls less the exit and door gaps) and on broken variants. Its report is `build/mapgen/245/calib/report.md`. The table above holds the calibrated values; two changed from the first guesses:
 - **spill grow 0.75 → 1.0 yalm.** A drawing simplified at 1.0 yalm left a 5.0 yalm² spill piece on a narrow level-1 crossbar at 0.75, failing "no roofs". At 1.0 the piece is 1.35 yalm².
@@ -701,6 +702,7 @@ Each step ends with something that runs, is tested and is looked at. The riskies
 8. **Lower Jeuno attempt 3.** The amendments of sections 0, 9.1, 9.2, 9.5, 10.2 and 13, then a fresh agent as in step 7, with the report against section 13 beside attempt 2.
 9. **Lower Jeuno attempt 4.** The attempt-4 amendments of sections 9.2, 9.3, 9.5 and 13, then a fresh agent as in step 7, with the report against section 13 beside attempt 3.
 10. **Extraction (section 16).** The `extract` tools and `trim.json` replay, then a fresh agent trims 245 from the tools and `agent/EXTRACT.md` only. Report: `docs/mapgen/reports/245-extract-1.md`. The owner reviews before the drawing step changes.
+11. **Walkable drawing (section 17).** The changes of section 17, then a fresh agent draws the walkable areas of 245 from the extracted layers. Report: `docs/mapgen/reports/245-draw-1.md`, with a review sheet in `build/mapgen/245/draw1/`. The owner reviews before step 5 (landmarks, labels).
 
 ## 15. Open questions (decided)
 
@@ -760,6 +762,17 @@ Stacked spaces (a shop under a shop, a secret room under a back room) get their 
 **Height range (amended 2026-12-15, owner).** A layer's height map spans its walkable floor (the target spans), from 8 yalm below its lowest floor to 16 yalm above its highest, for every zone. 8 yalm below reaches a pit or channel bed a storey under the floor; 16 yalm above holds a two-storey building with its roof at the map's normal zoom. Heights outside the range take its end values. The sidecar's `range` records the floor range, the two paddings, yalm per step and the share of pixels clamped at each end. The range comes from floor, never from geometry, so scenery cannot stretch it. On 245 this goes from 0.67 to 0.14 yalm per step in `ground`.
 
 **Done** when every layer shows at least 98% of its target floor visible, at least 98% of all reached floor is visible in some layer, and the owner's five problems are fixed or explained. Then the owner reviews (step 2).
+
+## 17. Walkable drawing (pipeline step 3)
+
+Added 2026-12-15 after the owner accepted the extraction (section 16). Step 3 of the owner's pipeline: an agent draws the walkable areas only. Landmarks (fountains, buildings, towers, arcs), labels and leader lines are step 5. Everything in section 9 holds, except:
+
+- **Inputs.** `agent-in` places the extracted layer maps (`texturemap.<layer>`, `heightmap.<layer>` from `zones/<zone>/map<N>/extract/`) instead of the level maps and `texturemap.full`. A map with no extraction keeps the level maps. `view.py` takes `--layer`; its height colours span the layer's walkable floor (`range.floor`), with anything higher in white.
+- **Brief.** It gains "The pictures" (each layer's reason, floor range and coverage, and the trim's `keep` and `scenery` notes, from `trim.json`), and a Rooms table: each sub-area's reached floor, height, box, the layer that shows it and the doors within 1 yalm. Floor behind a door lists its doors. Unreached floor touching an exit's box (within 3 yalm) is named as the way on past that exit, to be drawn in `context` for its whole length.
+- **Rooms.** Each room is one closed outline of its real floor in `interiors`, not its trigger box. `drawcheck` checks it (the `rooms` row of 9.3), and L6 now needs every room to pass.
+- **Edge covered.** The outline of a closed `interiors` shape counts as covering the reference outline, as coverage already counted its area. Back yards need no `walls`.
+- **No labels.** The agent writes no `labels.json`. `compose --no-labels` draws no label, exits included, and leaves `metadata/ornaments/` alone. `buildings` holds only thin blocks inside the floor, and `decorations` stays empty.
+- **Process, enforced.** `drawcheck` logs each run to `agent-in/drawcheck.log` and refuses a run past 3 (`sandbox.ROUNDS`). agent-out and `check` run it without counting. `verify` (L11, and so `agent-out`) fails on more than 3 logged runs, on a `drawcheck.json` with no log, and on any scratch file that calls a contouring, tracing or vectorising routine (`sandbox.TRACING`: `find_contours`, `contour(`, `cv2`, `approxPolyDP`, `approximate_polygon`, `rasterio.features`, `polygonize`, `vectorize`, Douglas-Peucker and similar).
 
 ## Review responses
 

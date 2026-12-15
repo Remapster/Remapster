@@ -125,6 +125,24 @@ class AgentInTests(Sandbox):
         with open(self.path('features.geojson')) as fh:
             self.assertNotEqual(fh.read(), '{}')                             # the sandbox keeps its copy
 
+    def test_extracted_layers_replace_the_level_maps(self):
+        """With zones/.../extract/, agent-in places its layer maps and not the level maps or texturemap.full."""
+        ex = os.path.join(self.b.zone, sandbox.EXTRACTED)
+        os.makedirs(ex)
+        h = TC.street(lambda x, y: np.where(x < 120, 0.0, 6.0))
+        imgio.write_height(ex, 'heightmap.ground', h, {'layer': 'ground', 'range': {'floor': [0.0, 6.0]}})
+        imgio.write_image(ex, 'texturemap.ground', np.zeros((TC.SIZE, TC.SIZE, 3), np.uint8), {'layer': 'ground'})
+        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        man = sandbox.read_manifest(folder)
+        for rel in ('heightmap.ground.webp', 'heightmap.ground.json', 'texturemap.ground.webp', 'gamemap.webp'):
+            self.assertIn(rel, man)
+        for rel in ('heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.webp'):
+            self.assertNotIn(rel, man)
+        r = subprocess.run([sys.executable, os.path.join(folder, 'view.py'), 'height', '100', '40', '40', '--over',
+                            'steps'], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('heightmap.ground', r.stderr)
+
     def test_walkable_in_the_sandbox_fails_verify(self):
         os.chmod(self.folder, 0o755)
         shutil.copyfile(os.path.join(self.b.zone, 'walkable.geojson'), self.path('walkable.geojson'))
@@ -252,6 +270,35 @@ class GalleryTests(Sandbox):
                         self.path('gallery', '1-own.webp'))
         problems = sandbox.verify(self.folder, self.repo.root, pin=False)
         self.assertTrue(any('zone being drawn' in p for p in problems), problems)
+
+
+class ProcessTests(Sandbox):
+    """verify enforces the process: the drawcheck round limit and no tracing scripts (attempt-4 lessons)."""
+
+    def test_rounds_over_the_limit(self):
+        with open(self.path(sandbox.RUN_LOG), 'w') as fh:
+            fh.write('a\n' * sandbox.ROUNDS)
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        with open(self.path(sandbox.RUN_LOG), 'a') as fh:
+            fh.write('b\n')
+        self.assertTrue(any('drawcheck runs' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
+
+    def test_removed_log(self):
+        with open(self.path('drawcheck.json'), 'w') as fh:
+            fh.write('{}')
+        self.assertTrue(any('run log' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
+
+    def test_tracing_scripts(self):
+        ok = 'import numpy as np\nrow = h[120, :]\nprint(np.nonzero(np.abs(np.diff(row)) > 1))\n'
+        with open(self.path('scratch', 'measure.py'), 'w') as fh:
+            fh.write(ok)
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        for bad in ('from skimage.measure import find_contours\n', 'import cv2\n', 'cs = plt.contour(h)\n',
+                    'from rasterio.features import shapes\n', 'poly = approximate_polygon(c, 1.0)\n'):
+            with open(self.path('scratch', 'outline.py'), 'w') as fh:
+                fh.write(bad)
+            self.assertTrue(any('contours or vectorises' in p
+                                for p in sandbox.verify(self.folder, self.repo.root, pin=False)), bad)
 
 
 class ViewTests(Sandbox):

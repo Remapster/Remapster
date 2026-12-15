@@ -327,7 +327,7 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
                          'error_checks': names('errors'), 'warning_checks': names('warnings'),
                          'measures': dc['measures']}}
     geometry = {'structure', 'coverage', 'spill', 'no roofs', 'levels', 'walls on the edge', 'edge covered',
-                'exits', 'doors', 'markers', 'stairs'}
+                'exits', 'doors', 'markers', 'stairs', 'rooms'}
     out['L2'] = {'failed': sorted(set(out['drawcheck']['error_checks']) & geometry),
                  'ok': not (set(out['drawcheck']['error_checks']) & geometry)}
     out['L3'] = {'errors': [m for c, m, _ in dc['errors'] if c == 'exits'],
@@ -340,9 +340,13 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
              and isinstance(v, dict) and 'largest_spill_yalm2' in v}
     out['L5'] = {'largest_spill_yalm2': spill, 'ok': all(v <= ROOF_MAX for v in spill.values())}
     its = result.get('interiors', [])
+    rooms = dc['measures'].get('rooms', {})
     out['L6'] = {'reached': sum(i['reached_spans'] > 0 for i in its), 'sub_areas': len(its),
-                 'drawn_shapes': interiors_drawn(path, repo)}
-    out['L6']['ok'] = out['L6']['reached'] == len(its) and out['L6']['drawn_shapes'] > 0
+                 'drawn_shapes': interiors_drawn(path, repo), 'room_floor_drawn': rooms,
+                 'interiors_spill_share': dc['measures'].get('interiors_spill_share'),
+                 'room_errors': [m for c, m, _ in dc['errors'] if c == 'rooms']}
+    out['L6']['ok'] = (out['L6']['reached'] == len(its) and out['L6']['drawn_shapes'] > 0
+                       and not out['L6']['room_errors'])
     feats = bundle.read_features('geometry', 'walkable.geojson')
     edges = bundle.read_features('geometry', 'edges.geojson')
     floors = {k: shapely.make_valid(g) for k, g in drawing.floors.items()}

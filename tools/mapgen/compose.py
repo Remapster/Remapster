@@ -798,9 +798,12 @@ def render_png(svg_path, png_path, size):
     subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size), svg_path, '-o', png_path], check=True)
 
 
-def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=None):
+def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=None, labels=True):
     """Compose map.svg (and map.png) from the drawing. Returns the svg path, or None when there is no drawing.
-    `folder` holds drawing.svg and labels.json (default: zones/... or, with preview, agent-in/out)."""
+    `folder` holds drawing.svg and labels.json (default: zones/... or, with preview, agent-in/out). With
+    labels=False (the walkable drawing step, SPEC 16) no label is drawn, exits included, and the ornament file is left
+    alone."""
+    with_labels = labels
     t0 = time.time()
     agent_in = os.path.join(bundle.root, 'agent-in')
     folder = folder or (os.path.join(agent_in, 'out') if preview else bundle.zone)
@@ -817,7 +820,7 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     heights = Heights(bundle.zone, levels, sh['bands_town'] if town else sh['bands_field'])
     stairs = stair_list(bundle)
     walls = walls_index(drawing, frame['s'])
-    labels = read_labels(os.path.join(folder, 'labels.json'))
+    labels = read_labels(os.path.join(folder, 'labels.json')) if with_labels else []
 
     defs, tone_paths, tone_info = tone(drawing, walls, stairs, heights, frame, tokens)
     drops, drop_info = drop_shadow(drawing, walls, stairs, heights, frame, tokens)
@@ -852,7 +855,7 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
                 f'preserveAspectRatio="none" opacity="{t["opacity"]}" clip-path="url(#rm-clip-floor)" '
                 f'href="{png_uri(hs)}"/>')
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
-    doc = ornaments(bundle, labels, repo, write=not preview)
+    doc = ornaments(bundle, labels, repo, write=not preview) if with_labels else None
     if doc:
         name = zone_namer(repo)
         add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in label_items(doc)))

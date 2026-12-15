@@ -1,10 +1,12 @@
 # Drawing a map
 
-You draw one map of a place in the game, freehand, as a cartographer would: walls ruled straight, clutter left out, stairs and levels made clear. You draw from three pictures of the place: the texture map (the place seen from above), the height map (how high the floor is, and where there is none) and the game's own map. A script (`compose`) then adds the shading, grid and lettering and builds the finished map from your drawing.
+You draw one map of a place in the game, freehand, as a cartographer would: walls ruled straight, clutter left out, stairs and levels made clear. You draw from three pictures of the place: the texture map (the place seen from above), the height map (how high the surface is, and where there is none) and the game's own map. A script (`compose`) then adds the shading and grid and builds the finished map from your drawing.
+
+**This step draws the walkable areas only**: the floor, its walls, the rooms behind the doors, the stairs, and the approaches beyond the exits. Landmarks (fountains, buildings, towers and arcs, mountains), labels and leader lines are a later step, by someone else. Leave them out, but draw the walkable floor round them as it really is.
 
 The game's own map is the composition to follow. It decides what is shown, what is emphasised and what is left out, and it is drawn by hand. Keep that: your map should still look hand-drawn, not like a plan or a technical drawing. What you add on top is information the game map lacks: the true shape and position of the walls, the levels, the stairs, and dashed hidden walls under bridges. `compose` adds the height shading. Add a line only where it makes the place clearer.
 
-Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write two files, `out/drawing.svg` and `out/labels.json`, and may keep notes and throwaway scripts.
+Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write one file, `out/drawing.svg`, and `out/notes.md`, and may keep throwaway scripts.
 
 ## Rules
 
@@ -13,10 +15,12 @@ Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map
 - Write only into `out/`, `scratch/`, `views/` and `preview/`. Everything else here is read-only.
 - No raster images, fonts, scripts, filters, clip paths, inline styles or transforms (except on `<use>`) in the SVG. Colours and widths come from the token classes, never from attributes.
 - Use only the classes in `style/tokens.css` and the stencils in `style/tokens.json`. Do not invent stencils.
-- Do not draw shading, the grid, the title banner, the compass or labels into the SVG. `compose` does those.
+- Do not draw shading, the grid, the title banner, the compass or labels into the SVG. Do not write `labels.json`: labels are a later step.
+- Do not draw landmarks: no fountain, statue, tower, arc, building or tree. They are a later step. `buildings` is only for the thin blocks below, `decorations` stays empty.
 - Do not draw floor where the data has none, except faintly as `context`.
 - Do not draw treads outside a stair region without a `<desc>` saying what in the texture map shows them.
-- Do not write a label whose name you cannot point to in this folder.
+- You have **3 rounds**: `drawcheck` runs at most 3 times. It refuses a fourth run, and a sandbox with more runs is rejected.
+- Your scripts may measure and may write the SVG from coordinates you chose. They must not turn a picture into outlines or polygons: no contouring, tracing, vectorising or line simplification of the height or texture map (`find_contours`, `marching_squares`, `contour(`, `findContours`, `approxPolyDP`, `approximate_polygon`, `potrace`, `rasterio.features`, `polygonize`, `vectorize`, Douglas-Peucker, `skimage.measure`, `cv2`). The sandbox check reads `scratch/` and rejects the drawing if a script does.
 
 ## What you have
 
@@ -24,16 +28,15 @@ Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map
 |---|---|
 | `brief.md` | start here: the map's kind and scale, levels and their heights, exits, doors, markers, stair regions with scores, warnings, the game map's measured offset |
 | `frame.json` | the map frame: scale `s` (map units per yalm), the projection, grids |
-| `texturemap.L<k>.webp` | the place rendered from above with its own textures, level k, with everything above the level cut away |
-| `texturemap.full.webp` | the same with nothing cut (roofs, awnings, the crossbars over a street) |
+| `texturemap.<layer>.webp` | the place rendered from above with its own textures, one picture per layer. A layer shows a set of floors with everything over them taken away: roofs, ceilings, a room stacked above. The brief's "The pictures" says what each layer shows |
 | `gamemap.webp` | the game's own map of this place. Often names shops, squares and bridges. It is offset from the data (see the brief) |
-| `heightmap.L<k>.webp` | floor height per level, 8-bit; the sidecar `.json` has that level's min and max in yalm. Where it has no value there is no floor on that level |
+| `heightmap.<layer>.webp` | the height of what is on top in that layer, 8-bit: floor, and also walls and building bases. The sidecar `.json` has its min and max, and `range.floor` the layer's walkable floor range, in yalm. Where it has no value there is nothing |
 | `features.geojson` | boxes of doors, zone lines (exits) and sub-areas (shop interiors), and markers (home points, waypoints, shops) |
 | `stairs.geojson` | stair regions found in the texture map, as boxes, with `up` (the direction the flight climbs), `treads`, `score` |
 | `gallery/` | the style lesson: pairs of a height map crop and the artist's drawing of the same spot, from other places, each with a caption in `gallery.json`. `<id>.texture.png` adds the texture map crop |
-| `exits.json`, `format.md` | the exit labels that already exist, and the label format |
+| `exits.json`, `format.md` | where the exits are marked (their labels exist already; you draw none), and the mark format |
 | `style/` | the style sheet, `tokens.json`, `tokens.css` and the stencils |
-| `drawing.svg`, `labels.json` | your earlier drawing, if there is one. Copy them into `out/` to revise them |
+| `drawing.svg` | your earlier drawing, if there is one. Copy it into `out/` to revise it |
 | `view.py` | the viewer (below) |
 
 Map units: the drawing is 512 × 512 map units, x east, y south. `frame.json` `s` is map units per yalm. The tolerances below are in yalm.
@@ -44,15 +47,15 @@ An 8192 px render shrinks to about 1500 px when you look at it whole, so look at
 
 ```
 V="uv run -q --with numpy,pillow python build/mapgen/<map>/agent-in/view.py"
-$V texture <u0> <v0> <size> [--level k|full] [--over steps,drawing]
-$V gamemap <u0> <v0> <size> --shifted [--over steps,drawing]
-$V height  <u0> <v0> <size> [--level k] [--over steps,drawing]
+$V texture <u0> <v0> <size> [--layer L] [--over steps,drawing]
+$V gamemap <u0> <v0> <size> --shifted [--over steps,drawing] [--layer L]
+$V height  <u0> <v0> <size> [--layer L] [--over steps,drawing]
 $V preview <u0> <v0> <size>
 ```
 
-Each prints the path of a PNG in `views/`, at most 1024 px, with a ruler in map units on its border. `--over steps` draws in blue where the height map's floor ends or steps by more than 1 yalm: those are your walls; `--over drawing` lays your current `out/drawing.svg` on top. Always use `--shifted` for the game map: it lines the game map up with the data. Take walls and label positions from shifted views only.
+Each prints the path of a PNG in `views/`, at most 1024 px, with a ruler in map units on its border. `--layer` picks the layer (the brief lists them); it defaults to the first. `--over steps` draws in blue where the layer's height map ends or steps by more than 1 yalm. Most of those are your walls, but not all: a step is also the foot of a building, a railing or a landmark, so look at the texture map before ruling a wall; `--over drawing` lays your current `out/drawing.svg` on top. Always use `--shifted` for the game map: it lines the game map up with the data. Take walls and label positions from shifted views only.
 
-First look at every image in `gallery/` with its caption. Then make one pass over the whole map in tiles of 64 map units (texture with `--over steps`, and the shifted game map), noting what you see and how the game map draws it. Then go closer where something is unclear.
+First look at every image in `gallery/` with its caption. Then make one pass over the whole map in tiles of 64 map units (texture with `--over steps` in each layer, and the shifted game map), noting what you see and how the game map draws it. Then go closer where something is unclear: every room in the brief's Rooms table, every floor behind a door, every stair region and every approach beyond an exit.
 
 ## What you draw
 
@@ -63,13 +66,13 @@ First look at every image in `gallery/` with its caption. Then make one pass ove
 | `floor-L0`, `floor-L1`, ... | the walkable floor of each level, simplified, as filled paths | `rm-f-floor_built` (towns, dungeons), `rm-f-floor_field` (fields) |
 | `water` | water the map shows | `rm-f-water`, `rm-f-water_city`, `rm-f-pond`; outlines `rm-m-water_edge` |
 | `context` | faint surroundings outside the walkable floor: a neighbouring road, a gatehouse | `rm-f-*` fills |
-| `interiors` | shop interiors as faint outlines | `rm-m-detail` |
-| `buildings` | building blocks, outlined or filled | `rm-m-building`, with or without `rm-f-building` |
+| `interiors` | rooms (shops, inns, houses, stables) and floor behind doors, each as one closed faint outline of its real floor | `rm-m-detail` |
+| `buildings` | only a thin block inside the floor (see below) | `rm-m-building`, with or without `rm-f-building` |
 | `walls` | the edges of the floor | `rm-m-wall_built` (towns, dungeons); `rm-m-wall` (natural edges, which `compose` wobbles) and `rm-m-water_edge` (fields) |
 | `walls-hidden` | level-0 edges that run under an upper floor (dashed by `compose`) | as `walls` |
 | `doors` | `<use href="#rm-door" .../>` on a gap in the wall | stencil |
 | `stairs` | treads (`rm-m-step` lines across the flight) or the `stairs` stencil | `rm-m-step` |
-| `decorations` | stencils only: trees, rocks, tufts and the like | `<use>` |
+| `decorations` | leave it empty in this step | |
 
 A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`, where width and height are the stencil's `size_px` in `tokens.json` divided by 4, and (x, y) is the point you place it at minus its `anchor_px` divided by 4. `transform="rotate(a cx cy)"` may turn it. Give your elements short ids where you can (`wall.north-quay`); people may refer to them later.
 
@@ -79,8 +82,10 @@ A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`, wh
 - The street's edge that runs under an upper floor goes in `walls-hidden`, not `walls`. Draw it all the way across: `compose` dashes it, so the bridge reads as crossing over the street.
 - Where the floor drops into a sunken channel or court (the height map steps down, the texture map shows a kerb or wall), draw the channel's walls as their own long lines in `walls`. Each of the channel's two long walls is one line from end to end. Where a bar crosses the channel, the wall goes on under it in `walls-hidden`; do not break it into pieces between the bars.
 - A bar the brief marks as crossing the street is a plain bar in `floor-L1` from one side to the other, square to the street, the width the texture map shows. Do not trace its outline step by step.
-- Shop interiors (the `sub_area` boxes) are not street: outline them faintly in `interiors`. Floor the brief lists as behind a door (a back passage or yard behind shops) goes faintly in `interiors` too, as one closed outline, unless the game map draws it as street. Leave it out of `floor-L0`.
-- Floor the brief lists as unreached is not walkable. What the game map draws outside the floor (a bridge, an approach road beyond an exit, a gatehouse) goes faintly in `context`, in the shape the game map gives it. Leave out the rest (roofs, closed ledges).
+- Rooms are not street. The brief's Rooms table gives each room's floor area, height, box, the layer that shows it and the doors that open on it. Find the room's floor in that layer's texture map and draw its real outline, one closed shape per room, in `interiors`. The `sub_area` boxes in `features.geojson` are trigger boxes, not rooms: do not draw them. Rooms stacked one above another (a shop over a shop) each get their own outline.
+- Floor the brief lists as behind a door (a back passage, yard or stair down behind shops) goes in `interiors` too, as one closed outline, unless the game map draws it as street. Leave it out of `floor-L0`. Its outline is its edge: it needs no walls. Draw the stairs in it.
+- Follow the doors: a room, the passage behind it, a stair down and the room below it form one chain the reader must be able to follow, with a door or a gap at each link.
+- Floor the brief lists as past an exit is the way on beyond the zone line: a road, a bridge, a stairway. Draw it faintly in `context`, for its whole length as the texture map shows it, and a stairway's treads in `stairs` with a `<desc>`. Other unreached floor is not walkable: leave it out (roofs, closed ledges) unless the game map draws it.
 - A building with only a thin band of floor round it (under 2 yalm) is one block in `buildings`, not two walls with floor between.
 
 ### Simplify
@@ -94,7 +99,7 @@ This is the point of the drawing. The gallery shows how.
 - In fields keep the natural shape, smoothing nooks under 1.5 yalm.
 - Aim for under 40 wall vertices per 100 yalm of wall, and under 10% of wall segments shorter than 1 yalm.
 
-You may write throwaway scripts in `scratch/`, for example to measure where a step in the height map runs, or to write the SVG from coordinates you chose. Choose the lines yourself, the way the gallery's artist would. Do not turn the height map into outlines wholesale. Name each script in `out/notes.md`.
+You may write throwaway scripts in `scratch/`, for example to measure where a step in the height map runs along one line across a street, or to write the SVG from coordinates you chose. Choose the lines yourself, the way the gallery's artist would. No script may contour, trace, vectorise or simplify a picture into outlines (see Rules): the check rejects it. Name each script in `out/notes.md`.
 
 ### Doors and exits
 
@@ -108,26 +113,6 @@ You may write throwaway scripts in `scratch/`, for example to measure where a st
 - In towns you may skip a flight of 4 or fewer treads; say so in a `<desc>` in the `stairs` group.
 - Treads outside every stair region need a `<desc>` saying what in the texture map shows them.
 
-### Labels
-
-`out/labels.json` is `{"labels": [...]}`: ornament entries as `format.md` describes, without `source`. Each one also has a `note` saying where its name comes from:
-
-```json
-{"labels": [
-  {"id": "market-square", "type": "place", "anchor": {"map": [262, 236]},
-   "label": {"text": "Market\nSquare"}, "note": "gamemap: printed at (262, 236)"},
-  {"id": "smithy", "type": "building", "anchor": {"map": [300, 210]},
-   "label": {"text": "Smithy", "offset": [30, -8], "align": "left"},
-   "leader": {"points": [[12, 0]], "shape": "elbow", "start": "dot"}, "note": "gamemap: printed at (296, 208)"}
-]}
-```
-
-- A name must come from this folder: text printed on the game map, a zone name, or a name in the brief.
-- `\n` breaks a line. A `leader` runs from the anchor through `points` to the text, for names set beside what they name.
-- Do not repeat the exit labels in `exits.json`.
-- Anchor a label on what it names: a shop's label on the shop's outline in `interiors` or its block in `buildings`, a place's label on its floor. Shop markers in the brief stand where the shopkeeper is, which is often behind the shop front. `drawcheck` warns when an anchor is more than 2 yalm from anything drawn.
-- No label box may cross a `walls` line.
-
 ## Order of work
 
 1. Level-0 floor.
@@ -135,10 +120,8 @@ You may write throwaway scripts in `scratch/`, for example to measure where a st
 3. Walls, with the hidden walls under upper floors.
 4. Doors and exits.
 5. Stairs.
-6. Interiors, buildings and context.
+6. Rooms and floor behind doors (`interiors`), thin blocks, and the approaches beyond exits (`context`).
 7. Water.
-8. Decorations.
-9. Labels.
 
 ## Checking and revising
 
@@ -147,27 +130,28 @@ From the repository root:
 ```
 RUN="uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml python -m tools.mapgen"
 $RUN drawcheck <map>             # writes agent-in/drawcheck.md, with a crop in views/drawcheck/ for each error or warning with a place
-$RUN compose <map> --preview     # writes agent-in/preview/map.png
+$RUN compose <map> --preview --no-labels   # writes agent-in/preview/map.png
 ```
 
-`drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. Fix every error; read every warning. Its main limits:
+`drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. Each run is one of your 3 rounds, so draw the whole map before the first. Fix every error; read every warning. Its main limits:
 
 | check | limit |
 |---|---|
 | coverage | your floor holds at least 97% of the measured floor shrunk by 0.5 yalm, per level |
 | spill | under 2% of your floor lies more than 1 yalm outside the measured floor; no piece of it over 4 yalm² |
 | walls on the edge | 95% of wall points within 1 yalm of the measured edge, none over 2.5 yalm |
-| edge covered | 95% of the measured edge within 1.5 yalm of a wall or an exit gap |
+| edge covered | 95% of the measured edge within 1.5 yalm of a wall, an exit gap or the outline of a closed shape in `interiors` |
+| rooms | at least 85% of each room's floor inside a closed shape in `interiors`; under 10% of the `interiors` shapes where there is no room or floor |
 | exits, doors, markers | as above; home points, waypoints and survival guides inside your floor |
 | levels | no level-0 wall over 1 yalm long inside an upper floor in `walls`: move it to `walls-hidden` |
 | stairs | treads within 15° of square to `up`; tread counts and undrawn regions are warnings |
 | long walls, crossings | warnings: under half the wall length in runs of 8 yalm or more (towns); a street edge under an upper floor not in `walls-hidden` |
 
-Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels and stairs clearer. Look at the same region (`$V preview ...`, `$V texture ...`, `$V gamemap ... --shifted`). Revise, and run both again. Stop after 3 rounds, or when a round changes nothing.
+Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels and stairs clearer. Look at the same region (`$V preview ...`, `$V texture ...`, `$V gamemap ... --shifted`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing. `compose --preview` does not count as a round.
 
 ## When you finish
 
-- `out/drawing.svg` and `out/labels.json` pass `drawcheck` with no errors.
-- `out/notes.md` lists what you were unsure of (regions to look at again, stair regions you left out and why) and the scripts you wrote in `scratch/`.
+- `out/drawing.svg` passes `drawcheck` with no errors.
+- `out/notes.md` lists what you were unsure of (regions to look at again, stair regions you left out and why), the rounds you used, and the scripts you wrote in `scratch/` with what each does.
 
 People review the result before it is used. Someone runs `agent-out` to take your drawing into the map's folder.

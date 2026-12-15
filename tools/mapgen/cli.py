@@ -138,6 +138,8 @@ def main(argv=None):
     p.add_argument('--client', default=DEFAULT_ROOT, help='FFXI install folder (read-only)')
     p.add_argument('--dir', help='drawcheck: the folder holding out/drawing.svg (default build/mapgen/<map>/agent-in)')
     p.add_argument('--preview', action='store_true', help='compose: write only the agent preview, agent-in/preview/map.png')
+    p.add_argument('--no-labels', action='store_true', help='compose: draw no labels, exits included, and leave the '
+                   'ornament file alone (the walkable drawing step)')
     p.add_argument('--force', action='store_true', help='agent-in: discard work in agent-in/out')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
@@ -183,7 +185,7 @@ def main(argv=None):
             r = run_all(m, client)
         elif a.stage == 'compose':
             from . import compose
-            r = compose.build(Bundle(m), preview=a.preview)
+            r = compose.build(Bundle(m), preview=a.preview, labels=not a.no_labels)
             print(f'{m}: {r or "no drawing.svg, nothing composed"}')
         else:
             r = run_stage(a.stage, Bundle(m), client)

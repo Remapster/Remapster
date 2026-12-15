@@ -497,7 +497,9 @@ def criteria_md(c):
     out.append(f'| L5 no roofs | largest spill piece yalm² {c["L5"]["largest_spill_yalm2"]} (max {CR.ROOF_MAX}) | '
                f'{_pf(c["L5"]["ok"])} |')
     out.append(f'| L6 interiors | {c["L6"]["reached"]}/{c["L6"]["sub_areas"]} bakes reach floor, '
-               f'{c["L6"]["drawn_shapes"]} interior lines drawn | {_pf(c["L6"]["ok"])} |')
+               f'{c["L6"]["drawn_shapes"]} interior lines drawn, rooms with 85% of their floor drawn '
+               f'{sum(v >= 0.85 for v in c["L6"].get("room_floor_drawn", {}).values())}/'
+               f'{len(c["L6"].get("room_floor_drawn", {}))} | {_pf(c["L6"]["ok"])} |')
     out.append('| L7 crossings | ' + '; '.join(f'{r["id"]} ({r["grid"]}) cover {r["cover"]}, hidden {r["hidden"]}, '
                                                 f'in walls {r["in_walls"]}' for r in c['L7']['rows'])
                + f' | {_pf(c["L7"]["ok"])} |')

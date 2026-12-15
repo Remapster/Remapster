@@ -9,7 +9,8 @@ agent-in holds:
 - frame.json without the check settings (`params.art_style`, `params.client_style`), exits.json (the ornament
   file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent labels);
 - hardlinks to zones/: brief.md, features.geojson (RID boxes and markers), stairs.geojson (stair boxes found in the
-  texture map), the height maps, the texture maps and the game map, with sidecars. Not walkable.geojson or
+  texture map), the game map, and the texture and height map of each extracted layer (zones/.../extract/, SPEC 16;
+  a map with no extraction gets the level maps of SPEC 7 instead), with sidecars. Not walkable.geojson or
   edges.geojson: the walkable area is drawcheck's reference only (SPEC 9.1);
 - gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
   texture-map triples from build/mapgen/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
@@ -17,8 +18,10 @@ agent-in holds:
 
 Every placed file is read-only (through a hardlink the original in zones/ too; every writer replaces files by
 rename, so that is safe). out/, scratch/, views/ and preview/ are the agent's. drawcheck writes drawcheck.json and
-drawcheck.md beside them. MANIFEST.txt lists each placed file with its hash; `verify` rechecks the hashes and the
-pins, looks for art files, and greps every generated text file for the art's traces.
+drawcheck.md beside them, and appends one line per run to drawcheck.log. MANIFEST.txt lists each placed file with its
+hash; `verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the art's
+traces, and enforces the process (SPEC 9.3): at most ROUNDS drawcheck runs, and no scratch script that contours or
+vectorises a picture.
 """
 import hashlib
 import json
@@ -42,9 +45,16 @@ WITHHELD = ('walkable.geojson', 'edges.geojson')     # drawcheck's reference: ne
 GALLERY = 'docs/mapgen/gallery'
 GALLERY_BUILD = 'build/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
+EXTRACTED = 'extract'                       # zones/.../extract/: the agent-extracted layer maps (SPEC 16)
 CHECK_PARAMS = ('art_style', 'client_style')
 PREVIOUS = ('drawing.svg', 'labels.json')
-CHECK_OUT = ('drawcheck.json', 'drawcheck.md')
+CHECK_OUT = ('drawcheck.json', 'drawcheck.md', 'drawcheck.log')
+ROUNDS = 3                                  # drawcheck runs the agent may make (PROMPT.md, SPEC 9.3)
+RUN_LOG = 'drawcheck.log'
+# Calls that turn a picture into outlines or polygons. A scratch script may measure a step, never trace one (SPEC 9.1).
+TRACING = re.compile(r'find_contours|marching_squares|\bcontourf?\s*\(|findContours|approxPolyDP|approximate_polygon|'
+                     r'potrace|rasterio\.features|features\.shapes|vectori[sz]e|skimage\.measure|cv2|'
+                     r'subdivide_polygon|\bmeasure\.label|polygonize|trace_outline|douglas|peucker|rdp\b', re.I)
 TRACES = re.compile(r'mapgen\.agent|img/maps|art\.png|spalose|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
 TEXT = ('.md', '.json', '.geojson', '.txt', '.svg')
 
@@ -141,7 +151,16 @@ def build(bundle, repo='.', force=False, pin=True):
     placed['frame.json'] = None
     atomic_write(os.path.join(folder, 'exits.json'), json_text(exits_doc(bundle, repo)))
     placed['exits.json'] = None
+    extracted = os.path.join(bundle.zone, EXTRACTED)
+    has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
+    if has_layers:
+        for name in sorted(os.listdir(extracted)):
+            if name.startswith(IMAGES):
+                _place_link(os.path.join(extracted, name), os.path.join(folder, name))
+                placed[name] = None
     for name in sorted(os.listdir(bundle.zone)):
+        if has_layers and name.startswith(('heightmap.', 'texturemap.')):
+            continue                              # the level maps of SPEC 7 give way to the extracted layers
         if name in LINKED or name.startswith(IMAGES):
             _place_link(os.path.join(bundle.zone, name), os.path.join(folder, name))
             placed[name] = None
@@ -248,12 +267,49 @@ def verify(folder, repo='.', pin=True):
                 continue
             problems.append(f'{rel}: not placed by agent-in')
     for rel in sorted(grep):
+        if rel == RUN_LOG:
+            continue
         with open(os.path.join(folder, rel), encoding='utf-8', errors='replace') as fh:
             for n, line in enumerate(fh, 1):
                 m = TRACES.search(line)
                 if m:
                     problems.append(f'{rel}:{n}: "{m.group(0)}" ({line.strip()[:80]})')
-    return problems
+    return problems + process_problems(folder)
+
+
+def rounds_used(folder):
+    """drawcheck runs logged in the sandbox (one line each in drawcheck.log)."""
+    p = os.path.join(folder, RUN_LOG)
+    if not os.path.exists(p):
+        return 0
+    with open(p) as fh:
+        return sum(1 for line in fh if line.strip())
+
+
+def process_problems(folder):
+    """The agent's process (SPEC 9.3): at most ROUNDS drawcheck runs, a drawcheck.json only with its log, and no
+    scratch file that contours or vectorises a picture."""
+    out = []
+    n = rounds_used(folder)
+    if n > ROUNDS:
+        out.append(f'{RUN_LOG}: {n} drawcheck runs, the limit is {ROUNDS}')
+    if os.path.exists(os.path.join(folder, 'drawcheck.json')) and not n:
+        out.append(f'drawcheck.json without {RUN_LOG}: the run log was removed')
+    scratch = os.path.join(folder, 'scratch')
+    for d, dirs, files in os.walk(scratch):
+        for name in sorted(files):
+            p = os.path.join(d, name)
+            rel = os.path.relpath(p, folder)
+            with open(p, 'rb') as fh:
+                head = fh.read(1 << 20)
+            if b'\0' in head:
+                continue                          # binary scratch output (an image): nothing to read
+            for i, line in enumerate(head.decode('utf-8', 'replace').splitlines(), 1):
+                m = TRACING.search(line)
+                if m:
+                    out.append(f'{rel}:{i}: "{m.group(0)}" contours or vectorises a picture, which the drawing must '
+                               f'not do ({line.strip()[:80]})')
+    return out
 
 
 def take_out(bundle, repo='.'):
@@ -264,13 +320,13 @@ def take_out(bundle, repo='.'):
     src = os.path.join(folder, 'out', 'drawing.svg')
     if not os.path.exists(src):
         raise SystemExit(f'{src}: no drawing')
-    res = drawcheck.run(bundle, folder, repo)
+    problems = verify(folder, repo, pin=False)   # before drawcheck's own run writes drawcheck.json
+    if problems:
+        raise SystemExit(f'{folder}: the sandbox fails L11, nothing copied:\n  ' + '\n  '.join(problems))
+    res = drawcheck.run(bundle, folder, repo, count=False)
     if res['errors']:
         raise SystemExit(f'{bundle.map}: drawcheck has {len(res["errors"])} errors, see '
                          f'{os.path.join(folder, "drawcheck.md")}; nothing copied')
-    problems = verify(folder, repo, pin=False)
-    if problems:
-        raise SystemExit(f'{folder}: the sandbox fails L11, nothing copied:\n  ' + '\n  '.join(problems))
     copied = []
     for name in PREVIOUS:
         p = os.path.join(folder, 'out', name)
