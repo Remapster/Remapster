@@ -17,7 +17,9 @@ local defaults = {
     flush_interval = 60,       -- seconds between automatic saves of changed zones
     sweep_per_frame = 32,      -- mob indices read per frame; a full sweep of 2304 takes 72 frames
     client_version = '',       -- empty: read the newest patch version from FINAL FANTASY XI/patch.cfg
-    display = {pos = {x = 10, y = 300}, bg = {alpha = 160}, text = {size = 10, font = 'Consolas'}},
+    -- Courier New: a font Wine ships too. A font the client lacks is drawn with a wider fallback than
+    -- the box was measured for, which clipped the first and last characters.
+    display = {pos = {x = 10, y = 10}, padding = 2, bg = {alpha = 160}, text = {size = 10, font = 'Courier New'}},
 }
 local settings = config.load(defaults)
 
@@ -27,8 +29,11 @@ local CAPTURE_DIR = DATA_DIR .. 'captures/'
 local MAX_INDEX = 0x900    -- static NPCs, players and dynamic entities share 0x000-0x8FF
 
 local stores = {}          -- zone -> store (core.new_store)
-local pending = {}         -- index -> {model, look} from 0x00E, captured on the next frame
-local skipped_types = {}   -- spawn_type -> count, for `status`
+local looks = {}           -- entity id -> {model, look} from its latest 0x00E packet
+local pending = {}         -- index -> true: a 0x00E arrived, read the mob slot on the next frame
+local skipped = {}         -- entity id -> {spawn_type, index, name, x, y, z} of this zone's unrecorded types
+local settled = {}         -- spawn_type -> entities first read with that type and recorded later this zone
+local packets = 0          -- 0x00E packets parsed this zone, for `status`
 local session = {new = 0, changed = 0}
 local current_zone
 local sweep_index = 0
@@ -153,7 +158,7 @@ end
 ------------------------------------------------------------------------------------------- capture
 
 -- Read one mob slot and record it if it is an NPC/object (or a monster, when enabled) of this zone.
-local function capture_index(index, now, extra)
+local function capture_index(index, now)
     local mob = windower.ffxi.get_mob_by_index(index)
     if not mob or not mob.id then
         return
@@ -161,9 +166,17 @@ local function capture_index(index, now, extra)
     local t = mob.spawn_type
     if not core.accepts_type(t, settings.include_mobs) then
         if t ~= 1 and t ~= 13 then  -- players and the player's own character are expected
-            skipped_types[t or 'nil'] = (skipped_types[t or 'nil'] or 0) + 1
+            skipped[mob.id] = {spawn_type = t, index = mob.index or index, name = mob.name or '',
+                               x = mob.x, y = mob.y, z = mob.z}
         end
         return
+    end
+    local was = skipped[mob.id]
+    if was then
+        -- A slot read before the client filled it in (spawn type 0) that has since become an NPC.
+        local k = tostring(was.spawn_type)
+        settled[k] = (settled[k] or 0) + 1
+        skipped[mob.id] = nil
     end
     local zone = core.zone_of(mob.id)
     if zone == nil or zone ~= current_zone or not core.valid_position(mob.x, mob.y, mob.z) then
@@ -177,8 +190,11 @@ local function capture_index(index, now, extra)
     local map_id = windower.ffxi.get_map_data(index)
     o.map_id = type(map_id) == 'number' and map_id or nil
     local s = store_for(zone)
-    if extra then
-        o.model, o.look = extra.model, extra.look
+    -- The look is kept by id until the slot is readable: the slot of a freshly spawned entity is
+    -- often not filled in yet on the frame after its packet.
+    local l = looks[o.id]
+    if l then
+        o.model, o.look = l.model, l.look
     elseif not (s.entities[o.id] and s.entities[o.id].model) and type(mob.models) == 'table' then
         o.model = mob.models[1]  -- until a 0x00E packet supplies the model
     end
@@ -221,7 +237,10 @@ local function enter_zone(zone)
     for z in pairs(stores) do
         if z ~= zone then stores[z] = nil end
     end
-    pending = {}
+    for id in pairs(looks) do
+        if core.zone_of(id) ~= zone then looks[id] = nil end
+    end
+    pending, skipped, settled, packets = {}, {}, {}, 0
     sweep_index = 0
     current_zone = zone
     if zone then store_for(zone) end
@@ -257,15 +276,19 @@ windower.register_event('unload', function()
     counter:destroy()
 end)
 
--- 0x00E (NPC update): note the index and its look bytes; the mob array is read on the next frame,
--- after the client has applied the update. Nothing else happens per packet.
+-- 0x00E (NPC update): keep the look by entity id and read the slot on the next frame, after the client
+-- has applied the update. Packets can arrive before the zone change event, so they are kept whatever
+-- the current zone; enter_zone drops those of other zones.
 windower.register_event('incoming chunk', function(id, data)
-    if id ~= 0x00E or not current_zone or #data < 0x34 then
+    if id ~= 0x00E then
         return
     end
-    local lo, hi = data:byte(0x09, 0x0A)
-    local l1, l2, l3, l4 = data:byte(0x31, 0x34)  -- 0x30: look header, 0x32: model (fields.lua)
-    pending[lo + hi * 256] = {model = l3 + l4 * 256, look = string.format('%02x%02x%02x%02x', l1, l2, l3, l4)}
+    local u = core.parse_npc_update(data)
+    if u and core.zone_of(u.id) then
+        looks[u.id] = {model = u.model, look = u.look}
+        pending[u.index] = true
+        packets = packets + 1
+    end
 end)
 
 windower.register_event('prerender', function()
@@ -274,8 +297,8 @@ windower.register_event('prerender', function()
     end
     local t = os.time()
     local now = core.iso(t)
-    for index, extra in pairs(pending) do
-        capture_index(index, now, extra)
+    for index in pairs(pending) do
+        capture_index(index, now)
         pending[index] = nil
     end
     for _ = 1, settings.sweep_per_frame do
@@ -308,13 +331,45 @@ function commands.status()
     end
     say(string.format('session: %d new, %d updated; filter %s; monsters %s; client %s', session.new,
         session.changed, settings.filter, settings.include_mobs and 'on' or 'off', client_version))
-    local skipped = {}
-    for k, n in pairs(skipped_types) do
-        skipped[#skipped + 1] = tostring(k) .. ' x' .. n
+    local with_look = 0
+    for _, e in pairs(s.entities) do
+        if e.look then with_look = with_look + 1 end
     end
-    if #skipped > 0 then
-        table.sort(skipped)
-        say('skipped spawn types (observations): ' .. table.concat(skipped, ', '))
+    say(string.format('looks: %d of %d entities; %d 0x00E packets this visit', with_look, s.count, packets))
+    local by_type, types = {}, {}
+    for _, e in pairs(skipped) do
+        local t = tostring(e.spawn_type)
+        if not by_type[t] then types[#types + 1] = t end
+        by_type[t] = (by_type[t] or 0) + 1
+    end
+    if #types > 0 then
+        table.sort(types)
+        for i, t in ipairs(types) do types[i] = t .. ' x' .. by_type[t] end
+        say('skipped spawn types (entities; //rcap skipped lists them): ' .. table.concat(types, ', '))
+    end
+    local later = {}
+    for t, n in pairs(settled) do later[#later + 1] = t .. ' x' .. n end
+    if #later > 0 then
+        table.sort(later)
+        say('recorded after first reading as spawn type: ' .. table.concat(later, ', '))
+    end
+end
+
+-- Entities of this zone with a spawn type the addon does not record, optionally of one type.
+function commands.skipped(only)
+    local list = {}
+    for id, e in pairs(skipped) do
+        if not only or tostring(e.spawn_type) == only then
+            list[#list + 1] = {id = id, e = e}
+        end
+    end
+    table.sort(list, function(a, b) return a.e.index < b.e.index end)
+    say(string.format('%d skipped entities%s', #list, only and (' of type ' .. only) or ''))
+    for _, r in ipairs(list) do
+        local l = looks[r.id]
+        say(string.format('  type %s  index %d  id %d (0x%08X)  "%s"  at %.1f %.1f %.1f  look %s',
+            tostring(r.e.spawn_type), r.e.index, r.id, r.id, r.e.name, r.e.x or 0, r.e.y or 0, r.e.z or 0,
+            l and l.look or '-'))
     end
 end
 
@@ -367,7 +422,7 @@ function commands.missing()
 end
 
 function commands.help()
-    say('//rcap status | flush | filter [all|travel|<pattern>] | mobs | counter | missing')
+    say('//rcap status | flush | filter [all|travel|<pattern>] | mobs | counter | missing | skipped [type]')
 end
 
 windower.register_event('addon command', function(cmd, ...)

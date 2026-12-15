@@ -259,18 +259,66 @@ test('addon: filter travel keeps only wanted entities, bad pattern is refused', 
     assert(g.command('filter', '[x'):find('bad pattern'), 'bad pattern refused')
 end)
 
+-- A 0x00E packet as the client receives it: 4-byte header, id 0x04, index 0x08, mask 0x0A, look 0x30.
+local function npc_update(id, index, look4, name)
+    local function le32(v) return string.char(v % 256, math.floor(v / 0x100) % 256, math.floor(v / 0x10000) % 256,
+                                              math.floor(v / 0x1000000) % 256) end
+    return string.char(0x0E, 0x1C, 0, 0) .. le32(id) .. string.char(index % 256, math.floor(index / 256), 0x0F)
+        .. string.rep('\0', 0x30 - 0x0B) .. look4 .. (name or '') .. '\0\0\0'
+end
+
+test('parse_npc_update reads id, index, mask, model and look', function()
+    local u = core.parse_npc_update(npc_update(npc_id(ZONE, 0x123), 0x123, string.char(1, 0, 0x33, 0x02)))
+    eq(u.id, npc_id(ZONE, 0x123), 'id'); eq(u.index, 0x123, 'index'); eq(u.mask, 0x0F, 'mask')
+    eq(u.model, 0x233, 'model'); eq(u.look, '01003302', 'look')
+    eq(core.parse_npc_update(string.rep('\0', 0x33)), nil, 'short packet')
+end)
+
 test('addon: 0x00E packets supply model and look', function()
     local d = install()
     local g = new_game(d)
     g.fire('load')
-    -- 0x00E for index 57: id at 0x04, index at 0x08, mask 0x0A, look header 0x30, model 0x32 (= 51)
-    local pkt = string.char(0x0E, 0x1C, 0, 0) .. string.rep('\0', 4) .. string.char(57, 0, 0x0F)
-        .. string.rep('\0', 0x30 - 0x0B) .. string.char(0, 0, 51, 0) .. 'Home Point #1\0\0\0'
-    g.fire('incoming chunk', 0x0E, pkt)
+    g.fire('incoming chunk', 0x0E, npc_update(npc_id(ZONE, 57), 57, string.char(0, 0, 51, 0), 'Home Point #1'))
     g.frames(1)
     g.command('flush')
     local _, by_index = capture_file(d, ZONE)
     eq(by_index[57].model, 51, 'model'); eq(by_index[57].look, '00003300', 'look')
+end)
+
+-- The in-game failure: on the frame after a spawn packet the slot is not filled in yet (spawn type 0,
+-- no position), so a look read only on that frame was lost and the sweep later recorded the entity
+-- without one.
+test('addon: the look survives until the slot of a new entity is filled in', function()
+    local d = install()
+    local g = new_game(d)
+    local hp = g.mobs[57]
+    g.mobs[57] = {id = hp.id, index = 57, name = '', x = 0, y = 0, z = 0, spawn_type = 0}
+    g.fire('load')
+    g.fire('incoming chunk', 0x0E, npc_update(hp.id, 57, string.char(0, 0, 51, 0), 'Home Point #1'))
+    g.frames(1)
+    assert(g.command('skipped', '0'):find('index 57'), 'unfilled slot listed as skipped')
+    g.mobs[57] = hp
+    g.sweep()
+    assert(g.command('skipped', '0'):find('0 skipped'), 'no longer skipped once filled in')
+    assert(g.command('status'):find('recorded after first reading as spawn type: 0 x1'), 'settled type 0 counted')
+    assert(g.command('status'):find('looks: 1 of 4 entities; 1 0x00E'), 'status counts looks and packets')
+    g.command('flush')
+    local _, by_index = capture_file(d, ZONE)
+    eq(by_index[57].look, '00003300', 'look'); eq(by_index[57].model, 51, 'model')
+end)
+
+test('addon: a packet that arrives before the zone change event is kept', function()
+    local d = install()
+    local g = new_game(d)
+    g.fire('load')
+    g.zone = 230
+    g.mobs = {[135] = {id = npc_id(230, 135), index = 135, name = 'Home Point #1', x = 1, y = 2, z = 3, spawn_type = 2}}
+    g.fire('incoming chunk', 0x0E, npc_update(npc_id(230, 135), 135, string.char(0, 0, 51, 0)))
+    g.fire('zone change', 230, ZONE)
+    g.sweep()
+    g.command('flush')
+    local _, by_index = capture_file(d, 230)
+    eq(by_index[135].look, '00003300', 'look')
 end)
 
 test('addon: zone change writes the old zone; unload and reload keep the data', function()
