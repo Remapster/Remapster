@@ -91,3 +91,5 @@ From the repo root, with `R=(uv run -q --with numpy,shapely,scipy,pillow,pyyaml,
 "${R[@]}" agent-out 245 --role decorator && "${R[@]}" compose 245 && "${R[@]}" check 245
 "${R[@]}" drawsheet 245 decor1 --against build/mapgen/245/draw2/map.png
 ```
+
+**Pass 2.** The owner corrected the auction house at the eye check: it is the narrow room east of the street, and the gold block is only the Chamber. See [245-decor-2.md](245-decor-2.md).
