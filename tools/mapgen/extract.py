@@ -1,0 +1,733 @@
+"""Agentic extraction of the texture and height maps (SPEC.md section 16).
+
+An agent trims the zone's visual geometry (zone and sub-area meshes, as `texture` renders them) until every walkable
+floor is visible from above, one layer at a time. Its decisions live in zones/<zone>/map<N>/trim.json; `build` replays
+them without the agent. The visibility target is our own Recast bake: every reached floor span of the main bake and
+of the sub-area bakes. A span is visible in a layer when the top surface over it is at most TOL above the span's floor.
+
+trim.json:
+    {"format": "remapster-trim/1",
+     "layers": [{"name": "L0", "why": "...",
+                 "target": [selector, ...], "exclude": [selector, ...],
+                 "ops": [{"op": "cut", "above": 3.0, "box": [u0, v0, u1, v1], "why": "..."},
+                         {"op": "cut", "h": 12.0, ...},
+                         {"op": "drop", "ids": ["0:17"], "box": [...], "h": [lo, hi], "why": "..."},
+                         {"op": "keep", "ids": [...], "box": [...], "h": [...], "why": "..."}]}]}
+
+A selector picks reached floor spans: any of "source" ("main", "sub" or "sa<id>"), "level" (the bake's own level),
+"box" (map units) and "h" (floor height range, yalm); all given keys must hold. A layer's floor surface is the
+highest target floor per pixel, filled from the nearest floor and smoothed over 2 yalm.
+- `cut` drops every fragment above the floor surface + `above`, or above the fixed height `h`, inside `box` (or
+  everywhere). Several cuts take the lowest.
+- `drop` removes triangles of the meshes `ids` (or of every mesh), limited to those whose centroid is in `box` and `h`.
+- `keep` spares triangles (same keys) from every drop and cut.
+A mesh id is "<source>:<placement>": source 0 is the zone DAT, otherwise the sub-area; the placement indexes the DAT's
+object list. Box is (u0, v0, u1, v1) in map units, h in yalm, up positive.
+
+Outputs (build): zones/<zone>/map<N>/extract/texturemap.<layer>.webp (texture grid, not in git) and
+heightmap.<layer>.webp (height grid, the trimmed visual mesh's height) with sidecars holding the layer's coverage.
+Caches, views and overlays go to build/mapgen/<map>/extract/.
+"""
+import argparse
+import dataclasses
+import glob
+import json
+import logging
+import os
+import pickle
+import time
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy import ndimage
+
+from . import bake as B, imgio, reach as R
+from .bundle import Bundle
+from .frame import grids, project
+from .heights import fill_nearest
+
+log = logging.getLogger('mapgen')
+
+TOL = 1.5                 # yalm a surface may stand over a floor span and still count it visible (below agent height)
+COVER_GRID = 4096         # coverage render: 0.16 yalm a pixel on 245, finer than a 0.25-yalm span
+GOAL = 0.98               # share of each layer's target floor that must be visible
+NO_CUT = 1e6
+SMOOTH_YALM = 2.0
+VIEW_PX = 1200
+TRIM = 'trim.json'
+OUT_DIR = 'extract'
+
+
+# ---- data --------------------------------------------------------------------------------------------------------
+
+@dataclasses.dataclass
+class Scene:
+    placed: list            # mmb.Placed
+    lookup: dict            # texture name -> RGBA
+    ids: list               # "<source>:<placement>" per placed
+    cent: list              # (T, 3) float32 triangle centroids per placed: u, v (map units), h (yalm)
+
+
+def mesh_id(p):
+    return f'{p.source}:{p.placement}'
+
+
+def scene(bundle, client=None):
+    """Every placed submesh of the zone and its sub-areas, cached in build/mapgen/<map>/extract/scene.pkl."""
+    path = bundle.path(OUT_DIR, 'scene.pkl')
+    frame = bundle.frame()
+    key = (frame['client'].get('zone_dat'), sorted(frame['client'].get('sub_area_dats', {})))
+    if os.path.exists(path):
+        with open(path, 'rb') as fh:
+            cached = pickle.load(fh)
+        if cached['key'] == key:
+            return cached['scene']
+    if client is None:
+        from tools.gatherers.dat import DEFAULT_ROOT, Client
+        client = Client(DEFAULT_ROOT)
+    from . import mmb
+    from .texture import gather
+    subs = [int(k) for k in frame['client'].get('sub_area_dats', {})]
+    placed, lookup, _ = gather(mmb.load_zone(client, frame['zone'], subs))
+    cent = []
+    for p in placed:
+        c = p.xnh[p.tri].mean(axis=1)
+        u, v = project(frame, c[:, 0], c[:, 1])
+        cent.append(np.stack([u, v, c[:, 2]], axis=1).astype(np.float32))
+    sc = Scene(placed, lookup, [mesh_id(p) for p in placed], cent)
+    with open(path, 'wb') as fh:
+        pickle.dump({'key': key, 'scene': sc}, fh, protocol=pickle.HIGHEST_PROTOCOL)
+    return sc
+
+
+def floor_spans(bundle):
+    """Every floor span of the main and sub-area bakes: dict of u, v (map units), h, source name, level, reached."""
+    frame = bundle.frame()
+    rz = R.load(bundle)
+    names = ['main'] + [f'sa{k}' for k in sorted(int(k) for k in frame['client'].get('sub_area_dats', {}))]
+    parts = {k: [] for k in ('u', 'v', 'h', 'source', 'level', 'reached')}
+    for nm in names:
+        s = B.load_spans(bundle.path('nav', f'{nm}.spans.npz'))
+        dry = s['area'] == 1
+        x, n = R.centres(s)
+        u, v = project(frame, x[dry], n[dry])
+        parts['u'].append(u)
+        parts['v'].append(v)
+        parts['h'].append(R.floor_h(s)[dry])
+        parts['source'].append(np.full(dry.sum(), nm))
+        parts['level'].append(rz[f'{nm}_level'][dry])
+        parts['reached'].append(rz[f'{nm}_reached'][dry])
+    out = {k: np.concatenate(v) for k, v in parts.items()}
+    out['cell_u2'] = (float(s['cs']) * frame['s']) ** 2
+    return out
+
+
+def read_trim(bundle):
+    p = os.path.join(bundle.zone, TRIM)
+    if not os.path.exists(p):
+        return {'format': 'remapster-trim/1', 'layers': []}
+    with open(p) as fh:
+        return json.load(fh)
+
+
+def layer_named(trim, name):
+    for lay in trim['layers']:
+        if lay['name'] == name:
+            return lay
+    raise SystemExit(f'no layer {name!r} in {TRIM}; layers: {", ".join(x["name"] for x in trim["layers"]) or "none"}')
+
+
+# ---- selection -----------------------------------------------------------------------------------------------------
+
+def in_box(u, v, box):
+    return (u >= box[0]) & (u <= box[2]) & (v >= box[1]) & (v <= box[3])
+
+
+def select(sel, sp):
+    """Spans matching one selector (reached spans only)."""
+    m = sp['reached'].copy()
+    src = sel.get('source')
+    if src == 'sub':
+        m &= sp['source'] != 'main'
+    elif src is not None:
+        m &= sp['source'] == src
+    if 'level' in sel:
+        m &= sp['level'] == sel['level']
+    if 'box' in sel:
+        m &= in_box(sp['u'], sp['v'], sel['box'])
+    if 'h' in sel:
+        m &= (sp['h'] >= sel['h'][0]) & (sp['h'] <= sel['h'][1])
+    return m
+
+
+def targets(layer, sp):
+    m = np.zeros(len(sp['u']), bool)
+    for sel in layer.get('target', []):
+        m |= select(sel, sp)
+    for sel in layer.get('exclude', []):
+        m &= ~select(sel, sp)
+    return m
+
+
+def floor_surface(sp, mask, frame, g):
+    """Highest target floor per pixel of a g grid, filled from the nearest floor and smoothed over 2 yalm."""
+    k = g / 512
+    c = np.clip((sp['u'][mask] * k).astype(int), 0, g - 1)
+    r = np.clip((sp['v'][mask] * k).astype(int), 0, g - 1)
+    a = np.full((g, g), -np.inf, np.float32)
+    np.maximum.at(a, (r, c), sp['h'][mask].astype(np.float32))
+    a[np.isinf(a)] = np.nan
+    if np.isnan(a).all():
+        return np.zeros((g, g), np.float32)
+    size = max(int(round(SMOOTH_YALM * frame['s'] * k)), 1)
+    return ndimage.uniform_filter(fill_nearest(a), size).astype(np.float32)
+
+
+def cut_raster(layer, sp, frame, g=2048):
+    """The layer's cut on a g grid (NO_CUT where nothing is cut), or None when the layer has no cut."""
+    cuts = [op for op in layer.get('ops', []) if op['op'] == 'cut']
+    if not cuts:
+        return None
+    out = np.full((g, g), NO_CUT, np.float32)
+    surf = None
+    centres = (np.arange(g) + 0.5) * 512 / g
+    for op in cuts:
+        if 'above' in op:
+            if surf is None:
+                surf = floor_surface(sp, targets(layer, sp), frame, g)
+            s = surf + op['above']
+        else:
+            s = np.full((g, g), op['h'], np.float32)
+        if 'box' in op:
+            region = in_box(centres[None, :], centres[:, None], op['box'])
+            s = np.where(region, s, NO_CUT)
+        out = np.minimum(out, s)
+    return out
+
+
+def tri_match(op, sc, k):
+    """Triangles of placed k an op's ids, box and h select."""
+    if 'ids' in op and sc.ids[k] not in op['ids']:
+        return None
+    c = sc.cent[k]
+    m = np.ones(len(c), bool)
+    if 'box' in op:
+        m &= in_box(c[:, 0], c[:, 1], op['box'])
+    if 'h' in op:
+        m &= (c[:, 2] >= op['h'][0]) & (c[:, 2] <= op['h'][1])
+    return m
+
+
+def trimmed(sc, layer):
+    """(placed, meta) after the layer's drops and keeps; meta per triangle is (instance index, spared by keep).
+    layer None is the whole scene, untrimmed."""
+    ops = [] if layer is None else layer.get('ops', [])
+    drops = [op for op in ops if op['op'] == 'drop']
+    keeps = [op for op in ops if op['op'] == 'keep']
+    placed, meta = [], []
+    for k, p in enumerate(sc.placed):
+        n = len(p.tri)
+        gone, kept = np.zeros(n, bool), np.zeros(n, bool)
+        for op in drops:
+            m = tri_match(op, sc, k)
+            if m is not None:
+                gone |= m
+        for op in keeps:
+            m = tri_match(op, sc, k)
+            if m is not None:
+                kept |= m
+        stay = ~gone | kept
+        if not stay.any():
+            continue
+        placed.append(p if stay.all() else dataclasses.replace(p, tri=p.tri[stay]))
+        meta.append(np.stack([np.full(stay.sum(), k, np.float32), kept[stay].astype(np.float32)], axis=1))
+    return placed, meta
+
+
+def window_cut(cut, view):
+    """The part of a 512-frame cut raster under the view (u0, v0, side)."""
+    if cut is None:
+        return None
+    k = cut.shape[0] / 512
+    x0, y0 = max(int(view[0] * k), 0), max(int(view[1] * k), 0)
+    x1 = min(int(np.ceil((view[0] + view[2]) * k)), cut.shape[0])
+    y1 = min(int(np.ceil((view[1] + view[2]) * k)), cut.shape[0])
+    return cut[y0:y1, x0:x1]
+
+
+def render_layer(sc, layer, sp, frame, size, view=(0.0, 0.0, 512.0), ctx=None, cut=None):
+    """(rgb, height, top instance index) of a layer over a square view; layer None renders everything."""
+    from .texture import render
+    placed, meta = trimmed(sc, layer)
+    if cut is None and layer is not None:
+        cut = cut_raster(layer, sp, frame)
+    rgb, h, _, top = render(placed, sc.lookup, frame, size, view, window_cut(cut, view), ctx, meta=meta)
+    return rgb, h, top
+
+
+# ---- coverage ------------------------------------------------------------------------------------------------------
+
+def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID):
+    """Per target span: 'visible', 'hidden' (a surface over TOL above it), 'empty' (nothing drawn), 'outside' (off
+    the frame). Returns (summary, status over all spans ('' off target), hider index per span, visible over all
+    spans, render)."""
+    tmask = targets(layer, sp)
+    rgb, h, top = render_layer(sc, layer, sp, frame, g, ctx=ctx)
+    k = g / 512
+    c, r = np.floor(sp['u'] * k).astype(int), np.floor(sp['v'] * k).astype(int)
+    inside = (c >= 0) & (c < g) & (r >= 0) & (r < g)
+    cc, rr = np.clip(c, 0, g - 1), np.clip(r, 0, g - 1)
+    surf, hid = h[rr, cc], top[rr, cc]
+    # within one span of the centre also counts: the bake's cells reach a little past wall tops and floor edges
+    d = max(int(round(sp['cell_u2'] ** 0.5 * k)), 1)
+    near = np.zeros(len(c), bool)
+    for dc, dr in ((0, 0), (d, 0), (-d, 0), (0, d), (0, -d)):
+        hs = h[np.clip(rr + dr, 0, g - 1), np.clip(cc + dc, 0, g - 1)]
+        near |= np.abs(hs - sp['h']) <= TOL
+    status = np.full(len(sp['u']), '', dtype='<U7')
+    status[tmask & ~inside] = 'outside'
+    on = tmask & inside
+    status[on & np.isnan(surf)] = 'empty'
+    status[on & (surf > sp['h'] + TOL)] = 'hidden'
+    vis = inside & ((surf <= sp['h'] + TOL) | near)
+    status[on & vis] = 'visible'
+    hider = np.where(status == 'hidden', hid, -1)
+    a = sp['cell_u2']
+    n = max(int(tmask.sum()), 1)
+    summ = {'layer': layer['name'], 'target_u2': round(tmask.sum() * a, 1),
+            **{f'{s}_share': round(float((status == s).sum() / n), 4) for s in ('visible', 'hidden', 'empty', 'outside')},
+            'unreached_floor_visible_u2': round(float((vis & ~sp['reached']).sum() * a), 1),
+            'hiders': hiders(sc, sp, status, hider, surf)}
+    return summ, status, hider, vis, (rgb, h, top)
+
+
+def hiders(sc, sp, status, hider, surf, top_n=15):
+    """The meshes over hidden target floor, largest hidden area first."""
+    out = []
+    hidden = status == 'hidden'
+    for k in np.unique(hider[hidden]):
+        m = hidden & (hider == k)
+        p = sc.placed[k]
+        out.append({'id': sc.ids[k], 'mesh': p.mesh, 'hidden_u2': round(float(m.sum() * sp['cell_u2']), 1),
+                    'box': [round(float(f(x)), 1) for f, x in ((np.min, sp['u'][m]), (np.min, sp['v'][m]),
+                                                               (np.max, sp['u'][m]), (np.max, sp['v'][m]))],
+                    'floor_h': [round(float(sp['h'][m].min()), 1), round(float(sp['h'][m].max()), 1)],
+                    'surface_h': [round(float(np.nanmin(surf[m])), 1), round(float(np.nanmax(surf[m])), 1)]})
+    out.sort(key=lambda d: -d['hidden_u2'])
+    return out[:top_n]
+
+
+def overall(sp, statuses):
+    """Reached floor visible in at least one layer that targets it, and what no layer targets."""
+    reached = sp['reached']
+    visible = np.zeros(len(reached), bool)
+    targeted = np.zeros(len(reached), bool)
+    for st in statuses:
+        visible |= st == 'visible'
+        targeted |= st != ''
+    n = max(int(reached.sum()), 1)
+    by_source = {}
+    for src in np.unique(sp['source'][reached]):
+        m = reached & (sp['source'] == src)
+        by_source[str(src)] = round(float((visible & m).sum() / m.sum()), 4)
+    return {'reached_u2': round(reached.sum() * sp['cell_u2'], 1),
+            'visible_share': round(float((visible & reached).sum() / n), 4),
+            'untargeted_share': round(float((reached & ~targeted).sum() / n), 4),
+            'by_source': by_source}
+
+
+# ---- pictures ------------------------------------------------------------------------------------------------------
+
+def font(size=14):
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:                                   # Pillow < 10.1
+        return ImageFont.load_default()
+
+
+def ruled(img, view, margin=34):
+    """The picture with a map-unit ruler on its border and a faint grid every `step` map units."""
+    w = img.width
+    step = next(s for s in (1, 2, 4, 8, 16, 32, 64) if view[2] / s <= 12)
+    out = Image.new('RGB', (w + 2 * margin, w + 2 * margin), (255, 255, 255))
+    out.paste(img, (margin, margin))
+    d = ImageDraw.Draw(out, 'RGBA')
+    f = font(13)
+    first = int(np.ceil(view[0] / step)) * step
+    for t in np.arange(first, view[0] + view[2] + 1e-6, step):
+        x = margin + (t - view[0]) / view[2] * w
+        d.line([(x, margin), (x, margin + w)], fill=(0, 0, 0, 40))
+        d.text((x, margin / 2), f'{t:g}', fill=(0, 0, 0), font=f, anchor='mm')
+        d.text((x, margin * 1.5 + w), f'{t:g}', fill=(0, 0, 0), font=f, anchor='mm')
+    first = int(np.ceil(view[1] / step)) * step
+    for t in np.arange(first, view[1] + view[2] + 1e-6, step):
+        y = margin + (t - view[1]) / view[2] * w
+        d.line([(margin, y), (margin + w, y)], fill=(0, 0, 0, 40))
+        d.text((margin / 2, y), f'{t:g}', fill=(0, 0, 0), font=f, anchor='mm')
+        d.text((margin * 1.5 + w, y), f'{t:g}', fill=(0, 0, 0), font=f, anchor='mm')
+    return out
+
+
+def depth_picture(h, lo=None, hi=None):
+    """Height: dark blue low to pale yellow high, grey checks where nothing is drawn."""
+    ok = np.isfinite(h)
+    lo = float(np.nanmin(h)) if lo is None and ok.any() else (lo or 0.0)
+    hi = float(np.nanmax(h)) if hi is None and ok.any() else (hi or 1.0)
+    t = np.clip((np.nan_to_num(h, nan=lo) - lo) / max(hi - lo, 1e-6), 0, 1)[..., None]
+    a, b = np.array([20, 30, 90]), np.array([255, 240, 170])
+    rgb = (a + (b - a) * t).astype(np.uint8)
+    yy, xx = np.indices(h.shape)
+    rgb[~ok] = np.where((((yy // 8) + (xx // 8)) % 2 == 0)[~ok, None], 205, 230)
+    return rgb, lo, hi
+
+
+STATUS_RGB = {'visible': (40, 200, 70), 'hidden': (230, 30, 30), 'empty': (255, 150, 0), 'outside': (150, 0, 200)}
+
+
+def cover_picture(rgb, view, sp, status, hider, sc, vis, label=True):
+    """The render faded, target spans coloured by status, the largest hiders in the view named. Reached floor this
+    layer does not target is blue, unreached floor left visible (context) cyan."""
+    g = rgb.shape[0]
+    base = (rgb.astype(np.float32) * 0.45 + 255 * 0.55).astype(np.uint8)
+    k = g / view[2]
+    c = ((sp['u'] - view[0]) * k).astype(int)
+    r = ((sp['v'] - view[1]) * k).astype(int)
+    inside = (c >= 0) & (c < g) & (r >= 0) & (r < g)
+    for m, col in ((inside & sp['reached'] & (status == ''), (110, 140, 230)),
+                   (inside & ~sp['reached'] & vis, (60, 210, 230))):
+        base[r[m], c[m]] = col
+    rad = max(int(np.ceil(0.25 * 0.8 * k / 2)), 0)
+    for s, col in STATUS_RGB.items():
+        m = inside & (status == s)
+        for dy in range(-rad, rad + 1):
+            for dx in range(-rad, rad + 1):
+                base[np.clip(r[m] + dy, 0, g - 1), np.clip(c[m] + dx, 0, g - 1)] = col
+    img = Image.fromarray(base)
+    if label:
+        d = ImageDraw.Draw(img)
+        f = font(14)
+        m = inside & (status == 'hidden')
+        ids, counts = np.unique(hider[m], return_counts=True)
+        for k_, _ in sorted(zip(ids, counts), key=lambda t: -t[1])[:12]:
+            sel = m & (hider == k_)
+            x, y = float(np.median(c[sel])), float(np.median(r[sel]))
+            d.text((x, y), sc.ids[k_], fill=(0, 0, 0), font=f, anchor='mm', stroke_width=2, stroke_fill=(255, 255, 255))
+    return img
+
+
+def parse_view(box):
+    """(u0, v0, side) of a square view from a box (u0, v0, u1, v1); the whole frame by default."""
+    if box is None:
+        return (0.0, 0.0, 512.0)
+    u0, v0, u1, v1 = box
+    side = max(u1 - u0, v1 - v0)
+    return (u0 + (u1 - u0 - side) / 2, v0 + (v1 - v0 - side) / 2, side)
+
+
+def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None):
+    """Writes a view PNG to build/mapgen/<map>/extract/views/ and returns (path, text)."""
+    from .texture import context
+    frame = bundle.frame()
+    sc = scene(bundle, client)
+    sp = floor_spans(bundle)
+    trim = read_trim(bundle)
+    layer = None if layer_name in (None, 'none') else layer_named(trim, layer_name)
+    v = parse_view(box)
+    ctx = context()
+    text = ''
+    try:
+        if kind == 'cover':
+            if layer is None:
+                raise SystemExit('cover needs a layer')
+            summ, status, hider, vis, _ = coverage(sc, layer, sp, frame, ctx)
+            rgb, _, _ = render_layer(sc, layer, sp, frame, px, v, ctx)
+            img = cover_picture(rgb, v, sp, status, hider, sc, vis)
+            text = summary_text([summ])
+        else:
+            rgb, h, _ = render_layer(sc, layer, sp, frame, px, v, ctx)
+            if kind == 'depth':
+                d, lo, hi = depth_picture(h)
+                img = Image.fromarray(d)
+                text = f'height {lo:.1f} (dark) to {hi:.1f} (pale) yalm'
+            else:
+                img = Image.fromarray(rgb)
+    finally:
+        ctx.release()
+    tag = '-'.join(f'{x:g}' for x in v)
+    path = bundle.path(OUT_DIR, 'views', f'{layer_name or "none"}-{kind}-{tag}.png')
+    ruled(img, v).save(path)
+    return path, text
+
+
+def meshes(bundle, layer_name=None, box=None, at=None, client=None):
+    """Text table of the meshes with triangles in a box (or within 0.5 map units of a point), highest first."""
+    frame = bundle.frame()
+    sc = scene(bundle, client)
+    trim = read_trim(bundle)
+    layer = None if layer_name in (None, 'none') else layer_named(trim, layer_name)
+    if at is not None:
+        box = [at[0] - 0.5, at[1] - 0.5, at[0] + 0.5, at[1] + 0.5]
+    box = box or [0, 0, 512, 512]
+    cut = None
+    if layer is not None:
+        sp = floor_spans(bundle)
+        cut = cut_raster(layer, sp, frame)
+    _, meta = trimmed(sc, layer)
+    alive = {}
+    for m in meta:
+        k = int(m[0, 0])
+        alive[k] = (len(m), int(m[:, 1].sum()))
+    rows = []
+    for k, c in enumerate(sc.cent):
+        m = in_box(c[:, 0], c[:, 1], box)
+        if not m.any():
+            continue
+        p = sc.placed[k]
+        n_alive, n_kept = alive.get(k, (0, 0))
+        above = ''
+        if cut is not None:
+            g = cut.shape[0]
+            cc = np.clip((c[m, 0] * g / 512).astype(int), 0, g - 1)
+            rr = np.clip((c[m, 1] * g / 512).astype(int), 0, g - 1)
+            above = int((c[m, 2] > cut[rr, cc]).sum())
+        rows.append((float(c[m, 2].max()), sc.ids[k], p.mesh, len(c), int(m.sum()), len(c) - n_alive, n_kept, above,
+                     [round(float(c[:, i].min()), 1) for i in (0, 1)] + [round(float(c[:, i].max()), 1) for i in (0, 1)],
+                     (round(float(c[m, 2].min()), 1), round(float(c[m, 2].max()), 1))))
+    rows.sort(key=lambda r: -r[0])
+    lines = [f'meshes with triangles in {box} (layer {layer_name or "none"}), highest first',
+             'id | mesh | tris | in box | dropped | kept | above cut (in box) | mesh box u0 v0 u1 v1 | h in box']
+    for r in rows:
+        lines.append(f'{r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} | {r[7]} | {r[8]} | {r[9][0]} to {r[9][1]}')
+    return '\n'.join(lines)
+
+
+def summary_text(summs, tot=None):
+    lines = ['layer | target m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²',
+             '---|---|---|---|---|---|---']
+    for s in summs:
+        lines.append(f'{s["layer"]} | {s["target_u2"]} | {s["visible_share"]:.4f} | {s["hidden_share"]:.4f} | '
+                     f'{s["empty_share"]:.4f} | {s["outside_share"]:.4f} | {s["unreached_floor_visible_u2"]}')
+    if tot:
+        lines.append(f'all reached floor: {tot["reached_u2"]} m.u.², visible in a layer {tot["visible_share"]:.4f}, '
+                     f'in no layer\'s target {tot["untargeted_share"]:.4f}; by bake {tot["by_source"]}; unreached floor '
+                     f'visible in a layer {tot["unreached_floor_visible_share"]:.4f}')
+    for s in summs:
+        if s['hiders']:
+            lines.append(f'\n{s["layer"]}: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, '
+                         'surface h)')
+            for h in s['hiders']:
+                lines.append(f'  {h["id"]} {h["mesh"]} {h["hidden_u2"]} {h["box"]} floor {h["floor_h"]} '
+                             f'surface {h["surface_h"]}')
+    return '\n'.join(lines)
+
+
+def cover_all(bundle, client=None, sc=None, sp=None, ctx=None):
+    """Coverage of every layer and overall: (text, report dict, per-layer (status, hider, render))."""
+    from .texture import context
+    frame = bundle.frame()
+    sc = sc or scene(bundle, client)
+    sp = sp or floor_spans(bundle)
+    trim = read_trim(bundle)
+    own = ctx is None
+    ctx = ctx or context()
+    summs, per = [], {}
+    try:
+        for lay in trim['layers']:
+            s, st, hd, vis, rend = coverage(sc, lay, sp, frame, ctx)
+            summs.append(s)
+            per[lay['name']] = (st, hd, vis, rend)
+    finally:
+        if own:
+            ctx.release()
+    tot = overall(sp, [v[0] for v in per.values()])
+    un = ~sp['reached']
+    seen = np.any([v[2] for v in per.values()], axis=0) if per else np.zeros(len(un), bool)
+    tot['unreached_floor_visible_share'] = round(float((seen & un).sum() / max(un.sum(), 1)), 4)
+    report = {'layers': summs, 'overall': tot, 'tol_yalm': TOL, 'goal': GOAL,
+              'passed': all(s['visible_share'] >= GOAL for s in summs) and tot['visible_share'] >= GOAL}
+    return summary_text(summs, tot) + f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}', \
+        report, per
+
+
+# ---- build ---------------------------------------------------------------------------------------------------------
+
+def build(bundle, client=None):
+    """Replays trim.json: texture and height map per layer in zones/<zone>/map<N>/extract/, coverage in the sidecars,
+    overlays and cover.json in build/mapgen/<map>/extract/."""
+    from .texture import context
+    t0 = time.time()
+    frame = bundle.frame()
+    trim = read_trim(bundle)
+    if not trim['layers']:
+        raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no layers')
+    sc = scene(bundle, client)
+    sp = floor_spans(bundle)
+    gr = grids(frame['s'])
+    folder = os.path.join(bundle.zone, OUT_DIR)
+    os.makedirs(folder, exist_ok=True)
+    ctx = context()
+    try:
+        text, report, per = cover_all(bundle, sc=sc, sp=sp, ctx=ctx)
+        by_name = {s['layer']: s for s in report['layers']}
+        for lay in trim['layers']:
+            name = lay['name']
+            placed, meta = trimmed(sc, lay)
+            cut = cut_raster(lay, sp, frame)
+            cov = {k: v for k, v in by_name[name].items() if k.endswith('_share') or k == 'target_u2'}
+            src = {'tiers': frame['tiers'], 'tool': 'tools/mapgen extract', 'trim': TRIM}
+            g = gr['texture']
+
+            def part(x, y, w, h, lay=lay, cut=cut, g=g):
+                v = (512 * x / g, 512 * y / g, 512 * w / g)
+                return render_layer(sc, lay, sp, frame, w, v, ctx, cut)[0]
+
+            imgio.write_parts(folder, f'texturemap.{name}', (g, g), 3, part, {
+                'frame': '../frame.json', 'grid': g, 'px_per_yalm': round(frame['s'] * g / 512, 4), 'level': None,
+                'layer': name, 'coverage': cov, 'source': src})
+            gd = gr['height']
+            _, h, _ = render_layer(sc, lay, sp, frame, gd, ctx=ctx, cut=cut)
+            imgio.write_height(folder, f'heightmap.{name}', h, {
+                'frame': '../frame.json', 'grid': gd, 'px_per_yalm': round(frame['s'] * gd / 512, 4), 'level': None,
+                'layer': name, 'coverage': cov, 'source': src})
+            st, hd, vis, (rgb, _, _) = per[name]
+            img = cover_picture(rgb, (0.0, 0.0, 512.0), sp, st, hd, sc, vis)
+            img.resize((2048, 2048), Image.LANCZOS).save(bundle.path(OUT_DIR, f'{name}.cover.png'))
+            Image.fromarray(depth_picture(h)[0]).save(bundle.path(OUT_DIR, f'{name}.height.png'))
+    finally:
+        ctx.release()
+    keep = {f'{kind}.{lay["name"]}' for lay in trim['layers'] for kind in ('texturemap', 'heightmap')}
+    for p in glob.glob(os.path.join(glob.escape(folder), '*.json')):
+        if os.path.basename(p)[:-5] not in keep:
+            imgio.remove_image(folder, os.path.basename(p)[:-5])
+    bundle.write_json(report, OUT_DIR, 'cover.json')
+    with open(bundle.path(OUT_DIR, 'cover.md'), 'w') as fh:
+        fh.write(text + '\n')
+    bundle.log('extract', t0, layers=len(trim['layers']), visible=report['overall']['visible_share'],
+               passed=report['passed'])
+    return text, report
+
+
+# ---- review sheet --------------------------------------------------------------------------------------------------
+
+# The fixed cut that `texture` uses (SPEC 7), as layers: before the agent's trim.
+BEFORE = [{'name': 'L0', 'target': [{'source': 'main', 'level': 0}, {'source': 'sub'}], 'ops': [{'op': 'cut', 'above': 3.0}]},
+          {'name': 'L1', 'target': [{'source': 'main', 'level': 1}], 'ops': [{'op': 'cut', 'above': 3.0}]}]
+
+
+def captioned(img, text, h=26):
+    out = Image.new('RGB', (img.width, img.height + h), (255, 255, 255))
+    out.paste(img, (0, h))
+    ImageDraw.Draw(out).text((6, h / 2), text, fill=(0, 0, 0), font=font(15), anchor='lm')
+    return out
+
+
+def row(imgs, gap=8):
+    w = sum(i.width for i in imgs) + gap * (len(imgs) - 1)
+    out = Image.new('RGB', (w, max(i.height for i in imgs)), (255, 255, 255))
+    x = 0
+    for i in imgs:
+        out.paste(i, (x, 0))
+        x += i.width + gap
+    return out
+
+
+def stack(rows, gap=12):
+    out = Image.new('RGB', (max(r.width for r in rows), sum(r.height for r in rows) + gap * (len(rows) - 1)),
+                    (255, 255, 255))
+    y = 0
+    for r in rows:
+        out.paste(r, (0, y))
+        y += r.height + gap
+    return out
+
+
+def sheet(bundle, client=None, px=560):
+    """Review images in build/mapgen/<map>/extract/sheet/: per layer the texture map, height map and coverage; per
+    review spot (metadata/mapgen/<map>.json review_spots) texture and coverage before (BEFORE) and after (trim.json).
+    The layers drawn for a spot are those with target floor in it. Returns the paths."""
+    from .params import load_settings
+    from .texture import context
+    frame = bundle.frame()
+    sc, sp = scene(bundle, client), floor_spans(bundle)
+    trim = read_trim(bundle)
+    folder = os.path.join(bundle.zone, OUT_DIR)
+    paths = []
+    ctx = context()
+    try:
+        cov = {}
+        for tag, layers in (('before', BEFORE), ('after', trim['layers'])):
+            for lay in layers:
+                summ, st, hd, vis, _ = coverage(sc, lay, sp, frame, ctx)
+                cov[tag, lay['name']] = (lay, summ, st, hd, vis)
+        for lay in trim['layers']:
+            name = lay['name']
+            _, summ, st, hd, vis = cov['after', name]
+            tex = Image.open(os.path.join(folder, f'texturemap.{name}.webp')).convert('RGB').resize((1400, 1400),
+                                                                                                  Image.LANCZOS)
+            h, side = imgio.read_height(folder, f'heightmap.{name}')
+            dp, lo, hi = depth_picture(h)
+            hm = Image.fromarray(dp).resize((1400, 1400), Image.LANCZOS)
+            cv = Image.open(bundle.path(OUT_DIR, f'{name}.cover.png')).convert('RGB').resize((1400, 1400), Image.LANCZOS)
+            img = row([captioned(tex, f'{name}: texture map'),
+                       captioned(hm, f'{name}: height map, {lo:.1f} (dark) to {hi:.1f} (pale) yalm'),
+                       captioned(cv, f'{name}: target floor visible {summ["visible_share"]:.1%} (green), hidden '
+                                     f'{summ["hidden_share"]:.1%} (red), empty {summ["empty_share"]:.1%} (orange)')])
+            p = bundle.path(OUT_DIR, 'sheet', f'layer-{name}.png')
+            img.save(p)
+            paths.append(p)
+        for spot in load_settings(bundle.map).get('review_spots', []):
+            v = parse_view(spot['box'])
+            rows = []
+            for tag in ('before', 'after'):
+                tiles = []
+                for (t, name), (lay, summ, st, hd, vis) in cov.items():
+                    if t != tag:
+                        continue
+                    m = (st != '') & in_box(sp['u'], sp['v'], spot['box'])
+                    if not m.any():
+                        continue
+                    rgb, h, _ = render_layer(sc, lay, sp, frame, px, v, ctx)
+                    share = f', {(st[m] == "visible").mean():.0%} of its floor here visible'
+                    tiles.append(captioned(ruled(Image.fromarray(rgb), v), f'{tag} {name}: texture'))
+                    tiles.append(captioned(ruled(Image.fromarray(depth_picture(h)[0]), v), f'{tag} {name}: height'))
+                    tiles.append(captioned(ruled(cover_picture(rgb, v, sp, st, hd, sc, vis), v),
+                                           f'{tag} {name}: cover{share}'))
+                rows.append(row(tiles))
+            img = captioned(stack(rows), f'{spot["name"]}: {spot["why"]}. Top: before (fixed cut, floor + 3 yalm); '
+                                         'bottom: after (trim.json)', h=34)
+            p = bundle.path(OUT_DIR, 'sheet', f'spot-{spot["name"]}.png')
+            img.save(p)
+            paths.append(p)
+    finally:
+        ctx.release()
+    return paths
+
+
+# ---- command line --------------------------------------------------------------------------------------------------
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog='python -m tools.mapgen extract', description=__doc__.split('\n\n')[0])
+    p.add_argument('action', choices=['view', 'meshes', 'cover', 'build', 'sheet'])
+    p.add_argument('map')
+    p.add_argument('--layer', help='a layer of trim.json, or none for the untrimmed scene (view, meshes)')
+    p.add_argument('--kind', default='tex', choices=['tex', 'depth', 'cover'], help='view: texture, height or coverage')
+    p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='map units (default: whole map)')
+    p.add_argument('--at', type=float, nargs=2, metavar=('U', 'V'), help='meshes: everything over this point')
+    p.add_argument('--px', type=int, default=VIEW_PX, help='view: picture size in pixels')
+    a = p.parse_args(argv)
+    logging.basicConfig(level=logging.WARNING, format='%(message)s')
+    b = Bundle(a.map)
+    if a.action == 'view':
+        path, text = view(b, a.layer, a.kind, a.box, a.px)
+        print(path)
+        if text:
+            print(text)
+    elif a.action == 'meshes':
+        print(meshes(b, a.layer, a.box, a.at))
+    elif a.action == 'cover':
+        print(cover_all(b)[0])
+    elif a.action == 'sheet':
+        print('\n'.join(sheet(b)))
+    else:
+        print(build(b)[0])
+    return 0

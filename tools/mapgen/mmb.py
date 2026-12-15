@@ -508,6 +508,7 @@ class Placed:
     mesh: str
     source: int
     alpha_test: bool = False
+    placement: int = -1      # index in the DAT's placement list: with `source`, the instance's id (extract.py)
 
 
 def alpha_tested(template_name, placement_name):
@@ -520,7 +521,7 @@ def alpha_tested(template_name, placement_name):
 def place(model, templates, source=0):
     """Every placement of the model instantiated with its high-detail template; (placed, unresolved names)."""
     out, missing = [], []
-    for pl in model.placements:
+    for k, pl in enumerate(model.placements):
         if is_sky(pl.mesh):
             continue
         mesh = templates.resolve(pl.mesh)
@@ -534,7 +535,7 @@ def place(model, templates, source=0):
             xnh = np.stack([w[:, 0], w[:, 2], -w[:, 1]], axis=1)
             tri = s.tri[:, [0, 2, 1]] if mirrored else s.tri
             out.append(Placed(xnh, s.color, s.uv, tri, s.texture, s.blend, mesh.name, source,
-                              alpha_tested(mesh.name, pl.mesh)))
+                              alpha_tested(mesh.name, pl.mesh), k))
     return out, missing
 
 

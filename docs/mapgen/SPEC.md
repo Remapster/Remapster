@@ -700,6 +700,7 @@ Each step ends with something that runs, is tested and is looked at. The riskies
 7. **Lower Jeuno attempt 2.** A fresh agent given only `agent-in`, then `drawcheck`, `compose`, `check`, and the report against section 13. `map.svg` is not committed until the owner has reviewed it.
 8. **Lower Jeuno attempt 3.** The amendments of sections 0, 9.1, 9.2, 9.5, 10.2 and 13, then a fresh agent as in step 7, with the report against section 13 beside attempt 2.
 9. **Lower Jeuno attempt 4.** The attempt-4 amendments of sections 9.2, 9.3, 9.5 and 13, then a fresh agent as in step 7, with the report against section 13 beside attempt 3.
+10. **Extraction (section 16).** The `extract` tools and `trim.json` replay, then a fresh agent trims 245 from the tools and `agent/EXTRACT.md` only. Report: `docs/mapgen/reports/245-extract-1.md`. The owner reviews before the drawing step changes.
 
 ## 15. Open questions (decided)
 
@@ -734,6 +735,28 @@ These v1 decisions stand:
 - Q12 (`walls.art`).
 
 Q1 changes (Q3 above). Q2 and Q9 fall away with the drawing path.
+
+## 16. Agentic extraction of the texture and height maps
+
+Added 2026-12-15 after the owner's review of attempt 4. Missing shops, the broken Tenshodo chain, the missing fountain, the missing tower and residential arcs and the cut-short stairs come from the pictures, not the drawing agent. Part of the walkable floor is hidden from above (roofs, ceilings, box rooms, upper shops over lower shops, bridges), or cut away by the fixed cut of section 7. The pipeline becomes, in the owner's order: (1) an agent extracts the texture and height maps, (2) human review, (3) an agent draws the walkable areas, (4) review, (5) an agent adds landmarks, labels and lines, (6) review. This section is step 1 only. The drawing step is unchanged for now.
+
+**The agent trims; tools measure.** An agent starts from a top-down view of all the visual geometry (zone and sub-area meshes, as section 7 renders them) and removes geometry until every walkable floor is visible from above. It gets tools, not an algorithm:
+- `extract view <map> --layer L --kind tex|depth|cover [--box u0 v0 u1 v1]`: a render of the whole map or a crop with the current trim, with a map-unit ruler. `cover` marks the layer's target floor visible (green), hidden (red, with the hiding mesh's id) or empty (orange), other reached floor blue, unreached floor left visible cyan.
+- `extract meshes <map> [--layer L] (--box ... | --at u v)`: the meshes over a spot, highest first, with ids, names, heights, and what the trim does to them.
+- `extract cover <map>`: coverage per layer and overall, and the largest hiders.
+
+**Visibility target.** Our own Recast bake (section 6), used here only as the target: every reached floor span of the main bake and of each sub-area bake. A span is visible in a layer when the top surface over it, or within one span of its centre, is at most 1.5 yalm above its floor (below the agent height of 2). Unreached floor is context: reported, not required.
+
+**Layers and the trim file.** The agent decides the layers. Each layer in `zones/<zone>/map<N>/trim.json` names its target floor (selectors by bake, bake level, box and height) and its operations, each with a reason:
+- `cut`: drop what is above the layer's floor surface + `above` yalm (the section 7 cut), or above a fixed height `h`, everywhere or in a box;
+- `drop`: remove meshes by id, or triangles by box and height;
+- `keep`: spare meshes or triangles from every drop and cut, for context the game map shows (the fountain, the tower's arcs, the full stairways).
+
+Stacked spaces (a shop under a shop, a secret room under a back room) get their own layer, or a box cut, as the agent judges. The format is in `tools/mapgen/extract.py`.
+
+**Replay.** `extract build <map>` replays `trim.json` without the agent. It writes, per layer, `texturemap.<layer>.webp` (texture grid, not committed) and `heightmap.<layer>.webp` (height grid, the trimmed visual mesh's height; committed) in `zones/<zone>/map<N>/extract/`, with the layer's coverage in each sidecar. The `extract/` folder keeps them apart from the level maps the drawing step still reads. Coverage overlays and `cover.json` go to `build/mapgen/<map>/extract/`. `extract sheet <map>` writes the review sheet: per layer the texture map, height map and coverage, and before (the section 7 cut) and after crops of the review spots listed in `metadata/mapgen/<map>.json`.
+
+**Done** when every layer shows at least 98% of its target floor visible, at least 98% of all reached floor is visible in some layer, and the owner's five problems are fixed or explained. Then the owner reviews (step 2).
 
 ## Review responses
 

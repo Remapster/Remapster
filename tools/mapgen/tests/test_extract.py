@@ -1,0 +1,89 @@
+"""extract.py (SPEC 16): selectors, trims, cuts and coverage on synthetic scenes."""
+import unittest
+
+import numpy as np
+
+from tools.mapgen import extract as X
+from tools.mapgen.tests.test_texture import FRAME, HAVE_GL, quad
+
+
+def spans(points, reached=True, source='main', level=0):
+    """Floor spans at (u, v, h) map units / yalm."""
+    p = np.asarray(points, float)
+    n = len(p)
+    return {'u': p[:, 0], 'v': p[:, 1], 'h': p[:, 2], 'source': np.full(n, source),
+            'level': np.full(n, level), 'reached': np.full(n, reached), 'cell_u2': 0.04}
+
+
+def join(*parts):
+    out = {k: np.concatenate([p[k] for p in parts]) for k in parts[0] if k != 'cell_u2'}
+    out['cell_u2'] = parts[0]['cell_u2']
+    return out
+
+
+def scene(*placed):
+    cent = []
+    for p in placed:
+        c = p.xnh[p.tri].mean(axis=1)
+        cent.append(np.stack([c[:, 0], 512 - c[:, 1], c[:, 2]], axis=1).astype(np.float32))
+    return X.Scene(list(placed), {}, [f'0:{k}' for k in range(len(placed))], cent)
+
+
+class SelectTests(unittest.TestCase):
+    def test_selectors_and_exclude(self):
+        sp = join(spans([[10, 10, 0], [20, 20, 6]]), spans([[30, 30, -5]], source='sa454'),
+                  spans([[40, 40, 0]], reached=False))
+        self.assertEqual(X.select({}, sp).tolist(), [True, True, True, False])          # reached only
+        self.assertEqual(X.select({'source': 'sub'}, sp).tolist(), [False, False, True, False])
+        self.assertEqual(X.select({'h': [5, 7]}, sp).tolist(), [False, True, False, False])
+        self.assertEqual(X.select({'box': [0, 0, 15, 15]}, sp).tolist(), [True, False, False, False])
+        lay = {'target': [{'source': 'main'}, {'source': 'sa454'}], 'exclude': [{'h': [5, 7]}]}
+        self.assertEqual(X.targets(lay, sp).tolist(), [True, False, True, False])
+
+
+class TrimTests(unittest.TestCase):
+    def test_drop_by_id_box_and_keep_wins(self):
+        sc = scene(quad(0, 0, 100, 100, 0.0), quad(0, 0, 100, 100, 10.0))
+        placed, meta = X.trimmed(sc, {'ops': [{'op': 'drop', 'ids': ['0:1']}]})
+        self.assertEqual(len(placed), 1)
+        placed, meta = X.trimmed(sc, {'ops': [{'op': 'drop', 'h': [5, 20]}, {'op': 'keep', 'ids': ['0:1']}]})
+        self.assertEqual(len(placed), 2)
+        self.assertEqual(meta[1][:, 1].tolist(), [1.0, 1.0])                        # kept: spared by the cut too
+        placed, _ = X.trimmed(sc, {'ops': [{'op': 'drop', 'box': [0, 412, 100, 512]}]})
+        self.assertEqual(placed, [])
+
+    def test_cut_takes_the_lowest_and_stays_in_its_box(self):
+        sp = spans([[u, v, 2.0] for u in range(0, 512, 4) for v in range(0, 512, 4)])
+        lay = {'target': [{}], 'ops': [{'op': 'cut', 'above': 3.0}, {'op': 'cut', 'h': 4.0, 'box': [0, 0, 256, 512]}]}
+        cut = X.cut_raster(lay, sp, FRAME, 64)
+        self.assertAlmostEqual(float(cut[32, 10]), 4.0, places=3)
+        self.assertAlmostEqual(float(cut[32, 50]), 5.0, places=3)
+        self.assertIsNone(X.cut_raster({'ops': []}, sp, FRAME))
+
+
+@unittest.skipUnless(HAVE_GL, 'needs moderngl and a headless EGL context')
+class CoverageTests(unittest.TestCase):
+    def test_roof_hides_floor_until_cut_or_dropped(self):
+        floor = quad(0, 0, 512, 512, 0.0)
+        roof = quad(100, 300, 200, 400, 6.0)
+        sc = scene(floor, roof)
+        # floor spans inside and outside the roof's footprint (map v = 512 - n)
+        sp = spans([[150, 162, 0.0], [300, 300, 0.0]])
+        lay = {'name': 'L0', 'target': [{}], 'ops': []}
+        summ, st, hider, vis, _ = X.coverage(sc, lay, sp, FRAME, g=512)
+        self.assertEqual(st.tolist(), ['hidden', 'visible'])
+        self.assertEqual(summ['hiders'][0]['id'], '0:1')
+        for op in ({'op': 'cut', 'above': 3.0}, {'op': 'drop', 'ids': ['0:1']}):
+            summ, st, _, _, _ = X.coverage(sc, {**lay, 'ops': [op]}, sp, FRAME, g=512)
+            self.assertEqual(summ['visible_share'], 1.0, op)
+
+    def test_keep_spares_from_the_cut(self):
+        sc = scene(quad(0, 0, 512, 512, 0.0), quad(100, 300, 200, 400, 6.0))
+        sp = spans([[150, 162, 0.0]])
+        lay = {'name': 'L0', 'target': [{}], 'ops': [{'op': 'cut', 'above': 3.0}, {'op': 'keep', 'ids': ['0:1']}]}
+        _, st, _, _, _ = X.coverage(sc, lay, sp, FRAME, g=512)
+        self.assertEqual(st.tolist(), ['hidden'])
+
+
+if __name__ == '__main__':
+    unittest.main()

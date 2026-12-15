@@ -37,11 +37,14 @@ uniform vec2 hrange;
 in vec3 xnh;
 in vec4 colour;
 in vec2 uv;
+in vec2 meta;            // instance id + 1, 1 if exempt from the cut
 out vec4 v_colour;
 out vec2 v_uv;
 out float v_h;
 out vec2 v_map;
+flat out vec2 v_meta;
 void main() {
+    v_meta = meta;
     float u = frame.x * xnh.x - frame.y;
     float v = -frame.x * xnh.y - frame.z;
     v_map = vec2(u, v);
@@ -67,10 +70,11 @@ in vec4 v_colour;
 in vec2 v_uv;
 in float v_h;
 in vec2 v_map;
+flat in vec2 v_meta;
 layout(location = 0) out vec4 out_colour;
 layout(location = 1) out vec4 out_data;
 void main() {
-    if (has_cut == 1) {
+    if (has_cut == 1 && v_meta.y < 0.5) {
         vec2 c = (v_map - view.xy) / view.z;
         if (v_h > texture(cut, vec2(c.x, c.y)).r) discard;
     }
@@ -82,7 +86,8 @@ void main() {
     vec3 rgb = clamp(v_colour.rgb * scale * t.rgb, 0.0, 1.0);
     out_colour = vec4(rgb, mode == 2 ? a : 1.0);
     // A blended surface tints the colour only: alpha 0 leaves height and mask as the opaque pass wrote them.
-    out_data = vec4(v_h, float(has_tex), 1.0, mode == 2 ? 0.0 : 1.0);
+    // z: covered, holding the instance id + 1 when ids are given (at least 1 either way)
+    out_data = vec4(v_h, float(has_tex), max(v_meta.x, 1.0), mode == 2 ? 0.0 : 1.0);
 }
 '''
 
@@ -95,9 +100,11 @@ def context():
         raise RuntimeError(f'texture: no headless EGL context ({e}); see SPEC.md Q8') from e
 
 
-def render(placed, textures, frame, size, view=(0.0, 0.0, 512.0), cut=None, ctx=None, scale=COLOUR_SCALE):
+def render(placed, textures, frame, size, view=(0.0, 0.0, 512.0), cut=None, ctx=None, scale=COLOUR_SCALE, meta=None):
     """(rgb uint8 (size, size, 3), height float32 with NaN, textured bool) of the placed submeshes over the map
-    window view = (u0, v0, side in map units). `cut` is a float32 raster over the same window (any size)."""
+    window view = (u0, v0, side in map units). `cut` is a float32 raster over the same window (any size).
+    `meta`, a list parallel to `placed` of (T, 2) float arrays per triangle (instance id, 1 if the cut spares it),
+    adds a fourth result: the id of the top opaque surface per pixel, int32, -1 where nothing was drawn."""
     own = ctx is None
     ctx = ctx or context()
     prog = ctx.program(vertex_shader=VERT, fragment_shader=FRAG)
@@ -115,6 +122,7 @@ def render(placed, textures, frame, size, view=(0.0, 0.0, 512.0), cut=None, ctx=
     fbo.clear(0.0, 0.0, 0.0, 0.0, depth=1.0)       # clears both attachments: the background is painted after
     ctx.enable(ctx.DEPTH_TEST)
     ctx.disable(ctx.CULL_FACE)
+    ct = None
     if cut is not None:
         ct = ctx.texture(cut.shape[::-1], 1, np.ascontiguousarray(cut, np.float32).tobytes(), dtype='f4')
         ct.filter = (ctx.LINEAR, ctx.LINEAR)
@@ -123,8 +131,8 @@ def render(placed, textures, frame, size, view=(0.0, 0.0, 512.0), cut=None, ctx=
     prog['has_cut'].value = int(cut is not None)
     prog['tex'].value = 0
     groups = collections.defaultdict(list)
-    for p in placed:
-        groups[(2 if p.blend else int(p.alpha_test), p.texture)].append(p)
+    for k, p in enumerate(placed):
+        groups[(2 if p.blend else int(p.alpha_test), p.texture)].append(k)
     gl_tex = {}
     for (mode, name), parts in sorted(groups.items()):
         prog['mode'].value = mode
@@ -144,11 +152,16 @@ def render(placed, textures, frame, size, view=(0.0, 0.0, 512.0), cut=None, ctx=
                 gl_tex[id(img)] = t
             gl_tex[id(img)].use(0)
         prog['has_tex'].value = int(img is not None)
-        verts = np.concatenate([np.concatenate([p.xnh[p.tri.ravel()].astype(np.float32),
-                                                p.color[p.tri.ravel()].astype(np.float32) / 255,
-                                                p.uv[p.tri.ravel()].astype(np.float32)], axis=1) for p in parts])
+        verts = np.concatenate([np.concatenate([
+            placed[k].xnh[placed[k].tri.ravel()].astype(np.float32),
+            placed[k].color[placed[k].tri.ravel()].astype(np.float32) / 255,
+            placed[k].uv[placed[k].tri.ravel()].astype(np.float32),
+            (np.repeat(np.asarray(meta[k], np.float32) + np.float32([1, 0]), 3, axis=0) if meta is not None
+             else np.zeros((placed[k].tri.size, 2), np.float32))], axis=1, dtype=np.float32) for k in parts])
+        if not len(verts):
+            continue
         vbo = ctx.buffer(verts.tobytes())
-        vao = ctx.vertex_array(prog, [(vbo, '3f 4f 2f', 'xnh', 'colour', 'uv')])
+        vao = ctx.vertex_array(prog, [(vbo, '3f 4f 2f 2f', 'xnh', 'colour', 'uv', 'meta')])
         vao.render()
         vao.release()
         vbo.release()
@@ -160,12 +173,13 @@ def render(placed, textures, frame, size, view=(0.0, 0.0, 512.0), cut=None, ctx=
     rgb[~covered] = BACKGROUND
     height = np.where(covered, d[..., 0], np.nan).astype(np.float32)
     textured = covered & (d[..., 1] > 0.5)
+    top = np.where(covered, np.rint(d[..., 2]).astype(np.int32) - 1, -1) if meta is not None else None
     del d
-    for t in list(gl_tex.values()) + [colour, data, depth, fbo, prog] + ([ct] if cut is not None else []):
+    for t in list(gl_tex.values()) + [colour, data, depth, fbo, prog] + ([ct] if ct is not None else []):
         t.release()                                   # a tile's buffers are 1.2 GiB at 8192 px
     if own:
         ctx.release()
-    return rgb, height, textured
+    return (rgb, height, textured) if meta is None else (rgb, height, textured, top)
 
 
 def gather(models):
