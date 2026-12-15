@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "cartographer",
- "state": "approved",
+ "state": "pending re-check",
  "approvals": [
   {
    "by": "Akaden (owner)",
@@ -10,6 +10,11 @@
    "commit": "da6f0ff",
    "inputs": {
     "drawing.svg": "570cd479933c08bd69dd49c3ad020e87aa1e8e99"
+   },
+   "stale": {
+    "by": "Claude (pipeline)",
+    "at": "2026-12-15",
+    "why": "stairs moved to the decorator (owner, 2026-12-15; SPEC 20): the stairs group (53 treads and its <desc>) was removed from the approved drawing mechanically, nothing else changed; the drawing needs the owner's re-check"
    }
   }
  ],
@@ -47,6 +52,21 @@
    "by": "cartographer",
    "at": "2026-12-15",
    "what": "pass 2: 3 drawcheck rounds, passed (0 errors, 6 warnings: treads outside regions, 5 crossings); taken out with agent-out; report docs/mapgen/reports/245-draw-2.md"
+  },
+  {
+   "by": "Claude (pipeline)",
+   "at": "2026-12-15",
+   "what": "removed the stairs group from the approved pass-2 drawing (SPEC 20); approval stale, pending the owner's re-check"
+  }
+ ],
+ "pending": [
+  {
+   "by": "Claude (pipeline)",
+   "at": "2026-12-15",
+   "what": "stairs moved to the decorator (owner, 2026-12-15; SPEC 20): the stairs group (53 treads and its <desc>) was removed from the approved drawing mechanically, nothing else changed; the drawing needs the owner's re-check",
+   "inputs": {
+    "drawing.svg": "7809f3f1cdbe82167390e264d25bde1369dac9cc"
+   }
   }
  ]
 }
