@@ -1,0 +1,583 @@
+{
+  "format": "remapster-ornaments/1",
+  "zone": 245,
+  "map": 1,
+  "map_id": 0,
+  "projection": {
+    "scale": 4,
+    "off_x": -288,
+    "off_y": -208
+  },
+  "theme": "default",
+  "generator": {
+    "tool": "tools/mapgen (build step 4)",
+    "version": "4",
+    "rules": "docs/ornaments/ornament-rules.yaml",
+    "client": "2026-11-27",
+    "date": "2026-12-15",
+    "orphans": []
+  },
+  "generated": [
+    {
+      "id": "exit.zone_line:z6t0",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.zone_line",
+        "key": "rid:z6t0>z327",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": -123.06,
+          "y": -200.69,
+          "z": -4.43
+        }
+      },
+      "link": {
+        "zone": 110
+      },
+      "label": {
+        "text": {
+          "key": "zone.name",
+          "args": {
+            "zone": 110
+          }
+        },
+        "offset": [
+          -24.0,
+          41.6
+        ],
+        "align": "right",
+        "valign": "top",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 120.0,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit.field"
+    },
+    {
+      "id": "exit.zone_line:z6t2",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.zone_line",
+        "key": "rid:z6t2>z6s3",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": 0.18,
+          "y": 59.59,
+          "z": -6.28
+        }
+      },
+      "link": {
+        "zone": 244
+      },
+      "label": {
+        "text": {
+          "key": "zone.name",
+          "args": {
+            "zone": 244
+          }
+        },
+        "offset": [
+          -37.9,
+          -29.4
+        ],
+        "align": "right",
+        "valign": "bottom",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 217.8,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit.city"
+    },
+    {
+      "id": "exit.zone_line:z6t4",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.zone_line",
+        "key": "rid:z6t4>z6u3",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": 29.69,
+          "y": 41.44,
+          "z": -3.02
+        }
+      },
+      "link": {
+        "zone": 246
+      },
+      "label": {
+        "text": {
+          "key": "zone.name",
+          "args": {
+            "zone": 246
+          }
+        },
+        "offset": [
+          42.4,
+          22.5
+        ],
+        "align": "left",
+        "valign": "top",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 27.9,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit.city"
+    },
+    {
+      "id": "exit.residential:zmru",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.residential",
+        "key": "rid:zmru",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": 43.94,
+          "y": 88.58,
+          "z": -9.36
+        }
+      },
+      "label": {
+        "text": {
+          "key": "exit.residential"
+        },
+        "offset": [
+          24.0,
+          -41.6
+        ],
+        "align": "left",
+        "valign": "bottom",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 300.0,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit.residential"
+    },
+    {
+      "id": "exit.passage_stub:z6t0",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:z6t0"
+      },
+      "anchor": {
+        "world": {
+          "x": -123.06,
+          "y": -200.69,
+          "z": -4.43
+        }
+      },
+      "angle": 120.0
+    },
+    {
+      "id": "exit.passage_stub:z6t2",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:z6t2"
+      },
+      "anchor": {
+        "world": {
+          "x": 0.18,
+          "y": 59.59,
+          "z": -6.28
+        }
+      },
+      "angle": 217.8
+    },
+    {
+      "id": "exit.passage_stub:z6t4",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:z6t4"
+      },
+      "anchor": {
+        "world": {
+          "x": 29.69,
+          "y": 41.44,
+          "z": -3.02
+        }
+      },
+      "angle": 27.9
+    },
+    {
+      "id": "exit.passage_stub:zmru",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:zmru"
+      },
+      "anchor": {
+        "world": {
+          "x": 43.94,
+          "y": 88.58,
+          "z": -9.36
+        }
+      },
+      "angle": 300.0
+    },
+    {
+      "id": "agent:shop.neptunes-spire-inn",
+      "type": "building",
+      "anchor": {
+        "map": [
+          309.5,
+          213.0
+        ]
+      },
+      "label": {
+        "text": "Neptune's Spire Inn",
+        "offset": [
+          22.5,
+          19.0
+        ],
+        "align": "left",
+        "wrap": 45
+      },
+      "leader": {
+        "points": [
+          [
+            19.0,
+            19.0
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "shop.neptunes-spire-inn",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:shop.merry-minstrel-meadhouse",
+      "type": "building",
+      "anchor": {
+        "map": [
+          272.5,
+          257.5
+        ]
+      },
+      "label": {
+        "text": "Merry Minstrel Meadhouse",
+        "offset": [
+          59.5,
+          18.5
+        ],
+        "align": "left",
+        "wrap": 62
+      },
+      "leader": {
+        "points": [
+          [
+            18.5,
+            18.5
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "shop.merry-minstrel-meadhouse",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:shop.othons-garments",
+      "type": "building",
+      "anchor": {
+        "map": [
+          267.6,
+          278.5
+        ]
+      },
+      "label": {
+        "text": "Othon's Garments",
+        "offset": [
+          64.4,
+          33.5
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            33.5,
+            33.5
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "shop.othons-garments",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:shop.waag-deegs-magic-shop",
+      "type": "building",
+      "anchor": {
+        "map": [
+          258.5,
+          278.2
+        ]
+      },
+      "label": {
+        "text": "Waag-Deeg's Magic Shop",
+        "offset": [
+          73.5,
+          47.8
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            47.8,
+            47.8
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "shop.waag-deegs-magic-shop",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:shop.gems-by-kshama",
+      "type": "building",
+      "anchor": {
+        "map": [
+          252.2,
+          304.2
+        ]
+      },
+      "label": {
+        "text": "Gems by Kshama",
+        "offset": [
+          79.8,
+          51.8
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            51.8,
+            51.8
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "shop.gems-by-kshama",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:shop.chocobo-stables",
+      "type": "building",
+      "anchor": {
+        "map": [
+          214.5,
+          367.0
+        ]
+      },
+      "label": {
+        "text": "Chocobo Stables",
+        "offset": [
+          48.5,
+          33.0
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            33.0,
+            33.0
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "shop.chocobo-stables",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:shop.lower-auction-house",
+      "type": "building",
+      "anchor": {
+        "map": [
+          281.5,
+          229.0
+        ]
+      },
+      "label": {
+        "text": "Lower Auction House",
+        "offset": [
+          -67.5,
+          4.0
+        ],
+        "align": "right"
+      },
+      "leader": {
+        "points": [
+          [
+            -4.0,
+            4.0
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "shop.lower-auction-house",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:building.chamber-of-commerce",
+      "type": "building",
+      "anchor": {
+        "map": [
+          264.0,
+          206.3
+        ]
+      },
+      "label": {
+        "text": "Chamber of Commerce and Industry",
+        "offset": [
+          -50.0,
+          -10.3
+        ],
+        "align": "right",
+        "wrap": 85
+      },
+      "leader": {
+        "points": [
+          [
+            -10.3,
+            -10.3
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "building.chamber-of-commerce",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:place.holy-owens-square",
+      "type": "place",
+      "anchor": {
+        "map": [
+          281.0,
+          200.0
+        ]
+      },
+      "label": {
+        "text": "Holy Owen's Square",
+        "offset": [
+          -40.0,
+          -34.0
+        ],
+        "align": "right"
+      },
+      "leader": {
+        "points": [
+          [
+            -34.0,
+            -34.0
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "place.holy-owens-square",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:place.market-bridge",
+      "type": "place",
+      "anchor": {
+        "map": [
+          235.0,
+          283.5
+        ]
+      },
+      "label": {
+        "text": "Market Bridge",
+        "offset": [
+          -14.0,
+          -1.0
+        ],
+        "align": "right"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "place.market-bridge",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "manual": [],
+  "overrides": {}
+}

@@ -42,6 +42,8 @@ luac.out
 
 temp/
 data/settings.xml
+# Machine settings (the FFXI install folder): never committed
+local.settings.json
 img/maps/110_tmp31633
 
 # Python bytecode
@@ -49,3 +51,10 @@ __pycache__/
 
 # Build output. LandSandBoat-derived gatherer runs (--allow-lsb) go here and must never be committed.
 build/
+
+# zones/: renders of Square Enix data, rebuilt from the DATs (docs/mapgen/SPEC.md Q1)
+zones/*/map*/texturemap*
+zones/*/map*/extract/texturemap*
+zones/*/map*/gamemap*
+# zones/: the composed map's PNG, rebuilt from map.svg by compose
+zones/*/map*/map.png

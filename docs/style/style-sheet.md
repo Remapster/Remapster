@@ -91,16 +91,20 @@ Patterns are in px; each has a `-m` twin scaled for the 512 map viewBox (`fill="
 
 ## Shading
 
-The hand-drawn maps have no hillshade. The generator will have a height map, and a faint hillshade helps fields with big height changes read, so:
+The generator shades from its height maps. Everything here sits in the `shading` layer, multiplied (`mix-blend-mode: multiply`) over the walkable fill and clipped to the drawn floor. Every value is a **guess** (map generator spec v2, section 10); set an opacity to 0 to turn a part off.
 
+**Height tone**, every map. Each floor is tinted from `shading.height.low` (`#5a3a1a`) at the map's low end to `shading.height.high` (white, so the highest floor is left untinted), at 35% opacity. The scale runs over the map's own walkable heights, from the 5th to the 95th percentile.
+- Towns and dungeons: each area between the drawn walls gets one flat tone from its median height, in 5 bands. The tone edges are the drawn walls. Stairs get a ramp between the two tones they join. An area that still spans more than one band (a long ramp) is banded inside.
+- Fields: 12 bands, which read as a smooth gradient.
+
+This replaces the earlier rule that towns are flat: the hand-drawn Lower Jeuno looks flat, the later hand-drawn maps do not.
+
+**Drop shadow**, on the low side of steep drops with no drawn wall, and of natural edges in fields. Full strength at the edge, fading to nothing over 1.5 yalm per yalm of drop (at least 1, at most 8 yalm; at most 3 in towns and dungeons, `shading.drop.max_yalm_town`). Strength `shading.drop.opacity` (0.2) times min(1, drop / 6 yalm), in ink. Built walls get the tone step only, unless `shading.drop.built` is true.
+
+**Hillshade**, fields only:
 - Light from the north-west, azimuth 315°, altitude 45°, as on old maps.
-- Multiplied over the map (`mix-blend-mode: multiply` on the `shading` layer) at **18% opacity**: shadow `#5a3a1a`, lit slopes `#fff6dc`, flat ground white (no change).
-- Fields only. Towns, dungeons and interiors stay flat like the art.
+- 18% opacity: shadow `#5a3a1a`, lit slopes `#fff6dc`, flat ground white (no change).
 - Stencils use the same light: shadow facets face south-east (rock, mountain, hut, crystal, the compass's dark halves face clockwise).
-
-All of this is a **guess**. If Spalose prefers no shading at all, set the opacity to 0.
-
-The offline top-down render goes in the same layer, hidden, as a tracing reference for hand work.
 
 ## Labels
 
@@ -140,10 +144,10 @@ Order, bottom to top, with the ids the generator writes:
 | id | owner | holds |
 |---|---|---|
 | `paper` | generated | parchment, torn or clean edge |
-| `shading` | generated | hillshade (multiply), hidden top-down render |
 | `terrain` | both | walkable fill with glow, snow, sand, lava, vegetation |
+| `shading` | generated | height tone, drop shadow, hillshade (multiply, over the fill) |
 | `water` | both | washes, water edges, ripples, waterfalls |
-| `walls` | generated | thick walkable edge |
+| `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
 | `steps` | both | thin step and ledge lines, stairs, ladders |
 | `buildings` | both | buildings, towers, huts, doors, bridges |
 | `decorations` | both | trees, tufts, rocks, mountains, dunes, cliff ticks |
@@ -158,7 +162,7 @@ The POC's `walkable` group becomes the walkable fill inside `terrain`; its `wall
 - `<g id="walls.gen">`: the generator deletes and rewrites it on every run. Edits made here are lost.
 - `<g id="walls.art">`: Spalose's. The generator copies it through unchanged and never writes into it. It sits above `.gen`.
 
-Layers marked "generated" only have `.gen`. To change a generated label or ornament, use the overrides in the map's ornament file. To replace a piece of generated geometry, draw the new one in `.art`; how to hide the generated original is not settled yet (see the open questions in the [README](README.md)). To change how every map looks, edit `tokens.json` or a stencil instead.
+Layers marked "generated" only have `.gen`. To change a generated label or ornament, use the overrides in the map's ornament file. To replace a piece of generated geometry, draw the new one in `.art`; until question 11 in the [README](README.md) is settled, hide the generated original by listing its id under `hidden` in `metadata/mapgen/<map>.json`. To change how every map looks, edit `tokens.json` or a stencil instead.
 
 Map geometry uses the `rm-m-*` classes, so a token change restyles every map on the next build without touching the paths.
 

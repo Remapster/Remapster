@@ -4,7 +4,7 @@ import unittest
 
 from tools.gatherers import dat
 
-HAVE_CLIENT = os.path.exists(os.path.join(dat.DEFAULT_ROOT, 'VTABLE.DAT'))
+HAVE_CLIENT = bool(dat.DEFAULT_ROOT) and os.path.exists(os.path.join(dat.DEFAULT_ROOT, 'VTABLE.DAT'))
 
 
 def name_record(name, eid):

@@ -1,0 +1,431 @@
+"""Build step 6: brief, agent-in (manifest, pins, the grep), agent-out and the viewer, on a synthetic map."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+from PIL import Image
+from shapely.geometry import Point, box
+
+from tools.mapgen import brief, imgio, sandbox
+from tools.mapgen.bundle import Bundle, feature
+from tools.mapgen.imgio import atomic_write
+from tools.mapgen.tests import test_compose as TC
+
+HAVE_RSVG = shutil.which('rsvg-convert') is not None
+HAVE_GIT = shutil.which('git') is not None
+
+# The street of test_compose with its west wall open on an exit (20, 60 to 80) and a door on the east wall.
+DRAWING = TC.HEAD + '''
+<g id="floor-L0"><path class="rm-f-floor_built" d="M20,20 L220,20 L220,120 L20,120 Z"/></g>
+<g id="walls"><path id="wall.out" class="rm-m-wall_built" d="M20,60 L20,20 L220,20 L220,120 L20,120 L20,80"/></g>
+<g id="doors"><use href="#rm-door" x="217" y="68.75" width="6" height="2.5"/></g>
+</svg>
+'''
+
+
+def make_map(repo, ornaments=True):
+    """A synthetic map with every file agent-in links: data, height, texture and game maps, the brief."""
+    b = Bundle(TC.KEY, repo=repo.root)
+    fr = TC.soup.frame(theme_kind='town')
+    fr['grid'] = TC.SIZE
+    b.write_json(fr, 'frame.json')
+    b.write_features([feature('walkable.0.a', 'walkable', box(20, 20, 220, 120), level=0, piece=0, h=[0, 6])],
+                     'geometry', 'walkable.geojson')
+    b.write_features([], 'geometry', 'edges.geojson')
+    b.write_features([feature('zone_line.z1', 'zone_line', box(18, 60, 24, 80), rid='z1', dest_zone=2, angle=180.0,
+                              role='departure'),
+                      feature('door._1', 'door', box(219, 68, 221, 72), rid='_1'),
+                      feature('marker.hand.homepoint_1.0', 'marker', Point(100, 70), marker='homepoint_1')],
+                     'geometry', 'features.geojson')
+    b.write_json({'levels': [{'level': 0, 'area_u2': 20000.0, 'pieces': 1, 'h': [0, 6]}], 'pieces': [],
+                  'unreached': [{'component': 0, 'area_u2': 30.0, 'bbox': [300, 300, 310, 310], 'h': [9, 9]}],
+                  'water': []}, 'geometry', 'summary.json')
+    imgio.write_height(b.zone, 'heightmap.L0', TC.street(lambda x, y: np.where(x < 120, 0.0, 6.0)), {'level': 0})
+    tex = np.zeros((TC.SIZE, TC.SIZE, 3), np.uint8)
+    tex[..., 1] = 120
+    for name in ('texturemap.L0', 'texturemap.full'):
+        imgio.write_image(b.zone, name, tex, {'level': 0})
+    game = np.full((512, 512, 4), 255, np.uint8)
+    game[54, 102] = (255, 0, 0, 255)                       # the data's (100, 50), drawn 2 right and 4 down
+    imgio.write_image(b.zone, 'gamemap', game, {'shift': {'px_2048': [8, 16], 'map_units': [2.0, 4.0]}})
+    if ornaments:
+        repo.settings()
+        repo.ornaments({'format': 'remapster-ornaments/1', 'zone': 1, 'map': 1, 'generator': {},
+                        'generated': [{'id': 'exit.zone_line:z1', 'type': 'exit', 'anchor': {'map': [10, 70]},
+                                       'label': {'text': 'Out'}, 'source': {'kind': 'generated',
+                                                                             'rule': 'exit.zone_line'}},
+                                      {'id': 'agent:old', 'type': 'place', 'anchor': {'map': [50, 50]},
+                                       'label': {'text': 'Old'}, 'source': {'kind': 'generated',
+                                                                             'rule': 'mapgen.agent'}}],
+                        'manual': [{'id': 'm1', 'type': 'note', 'anchor': {'map': [5, 5]}, 'label': {'text': 'x'},
+                                    'source': {'kind': 'manual'}}],
+                        'overrides': {'exit.zone_line:z1': {'label': {'text': 'Changed by hand'}}}})
+    brief.build(b, repo.root)
+    return b
+
+
+class Sandbox(unittest.TestCase):
+    def setUp(self):
+        self.repo = TC.TempRepo().__enter__()
+        self.repo.code()
+        self.b = make_map(self.repo)
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False)
+
+    def tearDown(self):
+        sandbox._unlock(self.repo.root)
+        self.repo.__exit__()
+
+    def path(self, *p):
+        return os.path.join(self.folder, *p)
+
+
+class BriefTests(Sandbox):
+    def test_facts(self):
+        with open(brief.path(self.b)) as fh:
+            text = fh.read()
+        for want in ('| z1 |', '| _1 |', 'homepoint_1', '(2.0, 4.0) map units', '--shifted',
+                     'Kind: **town**', '1.0 map units per yalm'):
+            self.assertIn(want, text)
+        self.assertIsNone(sandbox.TRACES.search(text))
+        self.assertEqual(text, brief.text(self.b, self.repo.root))             # deterministic
+
+
+class AgentInTests(Sandbox):
+    def test_files(self):
+        man = sandbox.read_manifest(self.folder)
+        for rel in ('skill/SKILL.md', 'skill/drawing.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'format.md', 'features.geojson',
+                    'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
+                    'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/door.svg'):
+            self.assertIn(rel, man, rel)
+        self.assertTrue(man['skill/drawing.md']['blob'])
+        self.assertIsNone(man['brief.md']['blob'])
+        for name in sandbox.WITHHELD:                                          # drawcheck's reference only
+            self.assertNotIn(name, man)
+            self.assertFalse(os.path.exists(self.path(name)))
+        self.assertFalse(any('art' in rel.split('/')[-1].split('.')[0] for rel in man))
+        for d in sandbox.WRITABLE:
+            self.assertTrue(os.access(self.path(d), os.W_OK), d)
+        self.assertFalse(os.access(self.path('brief.md'), os.W_OK))
+        self.assertFalse(os.access(self.path('style'), os.W_OK))
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_hardlinks_and_writers(self):
+        """Linked files share the inode and become read-only, and a writer still replaces the original."""
+        orig = os.path.join(self.b.zone, 'features.geojson')
+        self.assertEqual(os.stat(orig).st_ino, os.stat(self.path('features.geojson')).st_ino)
+        self.assertFalse(os.access(orig, os.W_OK))
+        atomic_write(orig, '{}')
+        with open(self.path('features.geojson')) as fh:
+            self.assertNotEqual(fh.read(), '{}')                             # the sandbox keeps its copy
+
+    def test_extracted_layers_replace_the_level_maps(self):
+        """With zones/.../extract/, agent-in places its layer maps and not the level maps or texturemap.full."""
+        ex = os.path.join(self.b.zone, sandbox.EXTRACTED)
+        os.makedirs(ex)
+        h = TC.street(lambda x, y: np.where(x < 120, 0.0, 6.0))
+        imgio.write_height(ex, 'heightmap.ground', h, {'layer': 'ground', 'range': {'floor': [0.0, 6.0]}})
+        imgio.write_image(ex, 'texturemap.ground', np.zeros((TC.SIZE, TC.SIZE, 3), np.uint8), {'layer': 'ground'})
+        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        man = sandbox.read_manifest(folder)
+        for rel in ('heightmap.ground.webp', 'heightmap.ground.json', 'texturemap.ground.webp', 'gamemap.webp'):
+            self.assertIn(rel, man)
+        for rel in ('heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.webp'):
+            self.assertNotIn(rel, man)
+        r = subprocess.run([sys.executable, os.path.join(folder, 'view.py'), 'height', '100', '40', '40', '--over',
+                            'steps'], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('heightmap.ground', r.stderr)
+
+    def test_cartographer_notes_are_placed_briefed_and_leak_checked(self):
+        """SPEC 18: cartographer.notes.json goes into agent-in, the brief prints it, the room it excludes is not in
+        the Rooms table, and a note that mentions the art fails verify."""
+        self.b.write_features(self.b.read_features('geometry', 'walkable.geojson') + [
+            feature('interior.0.r', 'interior', box(150, 30, 170, 50), level=0, sub_area=466, h=[6, 7])],
+            'geometry', 'walkable.geojson')
+        doc = {'format': 'remapster-notes/1', 'role': 'cartographer', 'notes': [
+            {'id': 'house', 'by': 'owner', 'at': '2026-12-15', 'kind': 'exclude', 'applies_to': {'sub_area': 466},
+             'text': 'Leave out the cutscene house.', 'why': 'its door never opens'}]}
+        with open(os.path.join(self.b.zone, 'cartographer.notes.json'), 'w') as fh:
+            json.dump(doc, fh)
+        brief.build(self.b, self.repo.root)
+        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        self.assertIn('cartographer.notes.json', sandbox.read_manifest(folder))
+        with open(os.path.join(folder, 'brief.md')) as fh:
+            text = fh.read()
+        self.assertIn('**house** (exclude; sub_area 466; 2026-12-15): Leave out the cutscene house.', text)
+        self.assertNotIn('| 466 |', text)
+        with open(os.path.join(self.b.zone, 'surveyor.status.json'), 'w') as fh:     # SPEC 21: findings go forward
+            json.dump({'format': 'remapster-status/1', 'role': 'surveyor', 'findings': [
+                {'id': 'sealed', 'by': 'surveyor', 'at': '2026-12-15', 'text': 'room 466 is sealed',
+                 'applies_to': {'sub_area': 466}},
+                {'id': 'leaky', 'by': 'surveyor', 'at': '2026-12-15', 'text': 'as the art shows'}]}, fh)
+        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        with open(os.path.join(folder, 'brief.md')) as fh:
+            text = fh.read()
+        self.assertIn('**sealed** (surveyor; sub_area 466; 2026-12-15): room 466 is sealed', text)
+        self.assertIn('1 finding(s) left out', text)
+        doc['notes'][0]['text'] = 'The art draws it.'
+        atomic_write(os.path.join(self.b.zone, 'cartographer.notes.json'), json.dumps(doc))
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False, force=True)
+
+    def test_walkable_in_the_sandbox_fails_verify(self):
+        os.chmod(self.folder, 0o755)
+        shutil.copyfile(os.path.join(self.b.zone, 'walkable.geojson'), self.path('walkable.geojson'))
+        self.assertTrue(any('walkable.geojson' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
+
+    def test_frame_and_exits(self):
+        with open(self.path('frame.json')) as fh:
+            fr = json.load(fh)
+        self.assertNotIn('art_style', fr['params'])
+        self.assertNotIn('client_style', fr['params'])
+        self.assertIn('theme_kind', fr['params'])
+        with open(self.path('exits.json')) as fh:
+            ex = json.load(fh)
+        self.assertEqual([o['id'] for o in ex['exits']], ['exit.zone_line:z1'])
+        self.assertEqual(ex['exits'][0]['label']['text'], 'Out')               # no overrides
+
+    def test_previous_work_and_out(self):
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING)
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING)
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False)                  # work in out/
+        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        self.assertTrue(os.path.exists(os.path.join(folder, 'drawing.svg')))
+        self.assertEqual(os.listdir(os.path.join(folder, 'out')), [])
+
+    def test_verify_finds(self):
+        v = lambda: sandbox.verify(self.folder, self.repo.root, pin=False)
+        with open(self.path('scratch', 'art.png'), 'wb') as fh:
+            fh.write(b'x')
+        self.assertTrue(any('art file' in p for p in v()))
+        os.remove(self.path('scratch', 'art.png'))
+        with open(self.path('notes.txt'), 'w') as fh:
+            fh.write('hello')
+        self.assertTrue(any('not placed' in p for p in v()))
+        os.remove(self.path('notes.txt'))
+        with open(self.path('drawcheck.md'), 'w') as fh:
+            fh.write('compare with Spalose\n')
+        self.assertTrue(any('drawcheck.md:1' in p for p in v()))
+        os.remove(self.path('drawcheck.md'))
+        os.chmod(self.path('brief.md'), 0o644)
+        with open(self.path('brief.md'), 'a') as fh:
+            fh.write('the art shows a bridge\n')
+        problems = v()
+        self.assertTrue(any('changed since' in p for p in problems))
+        self.assertTrue(any('"art"' in p for p in problems))
+
+    def test_traces(self):
+        hit = sandbox.TRACES.search
+        for s in ('the art', 'ART.', 'see img/maps/245.png', 'ref/art.png', 'rule mapgen.agent', 'Spalose'):
+            self.assertIsNotNone(hit(s), s)
+        for s in ('art_style', 'start', 'party', 'artisan', 'cartography', 'heart'):
+            self.assertIsNone(hit(s), s)
+
+    @unittest.skipUnless(HAVE_GIT, 'needs git')
+    def test_pins(self):
+        with tempfile.TemporaryDirectory() as d:
+            g = ['git', '-C', d, '-c', 'user.name=t', '-c', 'user.email=t@t']
+            subprocess.run(g + ['init', '-q'], check=True)
+            p = os.path.join(d, 'doc.md')
+            with open(p, 'w') as fh:
+                fh.write('one\n')
+            subprocess.run(g + ['add', 'doc.md'], check=True)
+            subprocess.run(g + ['commit', '-qm', 'x'], check=True)
+            self.assertEqual(sandbox.committed_blob(p), sandbox.git_blob(p))
+            with open(p, 'w') as fh:
+                fh.write('two\n')
+            self.assertNotEqual(sandbox.committed_blob(p), sandbox.git_blob(p))
+            self.assertIsNone(sandbox.committed_blob(os.path.join(tempfile.gettempdir(), 'nope.md')))
+
+
+class AgentOutTests(Sandbox):
+    def test_copies_after_drawcheck(self):
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING)
+        with open(self.path('out', 'labels.json'), 'w') as fh:
+            json.dump({'labels': [{'id': 'sq', 'type': 'place', 'anchor': {'map': [160, 60]},
+                                   'label': {'text': 'Square'}, 'note': 'brief'}]}, fh)
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), DRAWING)
+
+    def test_findings_are_checked(self):
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING)
+        for bad, want in (({'id': 'x'}, 'want a list'), ([{'id': 'x', 'text': 'as the art shows'}], '"art"')):
+            with open(self.path('out', 'findings.json'), 'w') as fh:
+                json.dump(bad, fh)
+            with self.assertRaises(SystemExit) as e:
+                sandbox.take_out(self.b, self.repo.root)
+            self.assertIn(want, str(e.exception))
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+        with open(self.path('out', 'findings.json'), 'w') as fh:
+            json.dump([{'id': 'x', 'text': 'a wall I was unsure of', 'by': 'Spalose'}], fh)   # `by` is not grepped
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+
+    def test_errors_stop_it(self):
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING.replace('M20,20 L220,20 L220,120 L20,120 Z', 'M20,20 L120,20 L120,120 L20,120 Z'))
+        with self.assertRaises(SystemExit):
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+
+
+class SurveyorTests(Sandbox):
+    """SPEC 21: the surveyor's sandbox holds its skill, notes, frame, game map and previous trim, and nothing of the
+    drawing roles'."""
+    def test_files(self):
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            json.dump({'format': 'remapster-trim/1', 'layers': []}, fh)
+        with open(os.path.join(self.b.zone, 'surveyor.notes.json'), 'w') as fh:
+            json.dump({'format': 'remapster-notes/1', 'role': 'surveyor', 'notes': [
+                {'id': 'n', 'by': 'Spalose', 'at': '2026-12-15', 'kind': 'note', 'text': 'keep the fountain'}]}, fh)
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+        man = sandbox.read_manifest(folder)
+        self.assertEqual(sandbox.role_of(folder).name, 'surveyor')
+        self.assertTrue(os.access(os.path.join(self.b.zone, 'surveyor.notes.json'), os.W_OK))   # people edit notes
+        for rel in ('skill/SKILL.md', 'skill/trimming.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
+                    'gamemap.webp', 'gamemap.json'):
+            self.assertIn(rel, man, rel)
+        for rel in ('brief.md', 'view.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md'):
+            self.assertNotIn(rel, man, rel)
+        self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        os.makedirs(os.path.join(folder, 'scratch'), exist_ok=True)
+        with open(os.path.join(folder, 'scratch', 'm.py'), 'w') as fh:
+            fh.write('from skimage.measure import label\n')    # the surveyor measures; it draws nothing
+        self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        with self.assertRaises(SystemExit):
+            sandbox.take_out(self.b, self.repo.root, role='surveyor')      # nothing in out/
+
+
+class GalleryTests(Sandbox):
+    """SPEC 9.5: agent-in copies the gallery but never a spot from the zone being drawn (the frame's zone 1)."""
+
+    def setUp(self):
+        super().setUp()
+        docs = os.path.join(self.repo.root, 'docs')            # the temp repo links the real docs/: unlink mapgen
+        os.unlink(docs)
+        os.makedirs(os.path.join(docs, 'mapgen'))
+        for part in os.listdir(os.path.join(TC.REPO, 'docs')):
+            if part != 'mapgen':
+                TC.link(os.path.join(TC.REPO, 'docs', part), os.path.join(docs, part))
+        g = os.path.join(docs, 'mapgen', 'gallery')
+        os.makedirs(g)
+        spots = [{'id': 'own', 'map': '1', 'at': [0, 0], 'size': 8, 'caption': 'x'},
+                 {'id': 'street', 'map': '230', 'at': [0, 0], 'size': 8, 'caption': 'y'}]
+        with open(os.path.join(g, 'gallery.json'), 'w') as fh:
+            json.dump({'spots': spots}, fh)
+        for n in ('1-own', '230-street'):
+            Image.new('RGB', (4, 4)).save(os.path.join(g, f'{n}.webp'))
+        self.folder = sandbox.build(self.b, self.repo.root, force=True, pin=False)
+
+    def test_other_zones_only(self):
+        man = sandbox.read_manifest(self.folder)
+        self.assertIn('gallery/230-street.webp', man)
+        self.assertTrue(man['gallery/230-street.webp']['blob'])               # pinned like the style files
+        self.assertIn('gallery/gallery.json', man)
+        self.assertNotIn('gallery/1-own.webp', man)
+        self.assertFalse(os.path.exists(self.path('gallery', '1-own.webp')))
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_target_zone_crop_fails_verify(self):
+        os.chmod(self.path('gallery'), 0o755)
+        shutil.copyfile(os.path.join(self.repo.root, 'docs', 'mapgen', 'gallery', '1-own.webp'),
+                        self.path('gallery', '1-own.webp'))
+        problems = sandbox.verify(self.folder, self.repo.root, pin=False)
+        self.assertTrue(any('zone being drawn' in p for p in problems), problems)
+
+
+class ProcessTests(Sandbox):
+    """verify enforces the process: the drawcheck round limit and no tracing scripts (attempt-4 lessons)."""
+
+    def test_rounds_over_the_limit(self):
+        with open(self.path(sandbox.ROLES['cartographer'].log), 'w') as fh:
+            fh.write('a\n' * sandbox.ROUNDS)
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        with open(self.path(sandbox.ROLES['cartographer'].log), 'a') as fh:
+            fh.write('b\n')
+        self.assertTrue(any('drawcheck runs' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
+
+    def test_bytecode_cache_is_not_a_stray_file(self):
+        os.chmod(self.folder, 0o755)
+        os.makedirs(self.path('__pycache__'))
+        with open(self.path('__pycache__', 'view.cpython-313.pyc'), 'wb') as fh:
+            fh.write(b'\0')
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_removed_log(self):
+        with open(self.path('drawcheck.json'), 'w') as fh:
+            fh.write('{}')
+        self.assertTrue(any('run log' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
+
+    def test_tracing_scripts(self):
+        ok = 'import numpy as np\nrow = h[120, :]\nprint(np.nonzero(np.abs(np.diff(row)) > 1))\n'
+        with open(self.path('scratch', 'measure.py'), 'w') as fh:
+            fh.write(ok)
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        for bad in ('from skimage.measure import find_contours\n', 'import cv2\n', 'cs = plt.contour(h)\n',
+                    'from rasterio.features import shapes\n', 'poly = approximate_polygon(c, 1.0)\n'):
+            with open(self.path('scratch', 'outline.py'), 'w') as fh:
+                fh.write(bad)
+            self.assertTrue(any('contours or vectorises' in p
+                                for p in sandbox.verify(self.folder, self.repo.root, pin=False)), bad)
+
+
+class ViewTests(Sandbox):
+    def view(self, *args):
+        r = subprocess.run([sys.executable, self.path('view.py'), *map(str, args)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout.strip()
+
+    def test_texture_crop_and_ruler(self):
+        out = self.view('texture', 100, 40, 64)
+        self.assertTrue(out.startswith(self.path('views')))
+        img = Image.open(out)
+        self.assertEqual(img.size, (512 + 2 * 28, 512 + 2 * 28))             # 64 units at 2 px, shown at 512
+        a = np.asarray(img.convert('RGB'))
+        self.assertEqual(tuple(a[300, 300]), (0, 120, 0))
+        self.assertTrue((a[:28] < 100).any())                                  # ruler ticks and numbers
+
+    def test_steps_overlay(self):
+        """--over steps marks the 6-yalm step at x = 120 in blue, and nothing on the flat street."""
+        out = self.view('height', 100, 40, 40, '--over', 'steps')
+        a = np.asarray(Image.open(out).convert('RGB')).astype(int)
+        blue = (a[..., 2] > 200) & (a[..., 0] < 80)
+        k = (a.shape[1] - 2 * 28) / 40
+        self.assertTrue(blue[28 + int(30 * k), 28 + int(20 * k) - 2:28 + int(20 * k) + 3].any())   # x = 120
+        self.assertFalse(blue[28 + int(30 * k), 28 + int(5 * k)])                                  # x = 105
+
+    def test_gamemap_shifted(self):
+        out = self.view('gamemap', 90, 40, 20, '--shifted')
+        a = np.asarray(Image.open(out).convert('RGB')).astype(int)
+        red = (a[..., 0] - a[..., 1]) > 150
+        ys, xs = np.nonzero(red)
+        k = 512 / 20
+        self.assertAlmostEqual((xs.mean() - 28) / k, 100 - 90 + 0.5, delta=0.6)  # the data's (100, 50)
+        self.assertAlmostEqual((ys.mean() - 28) / k, 50 - 40 + 0.5, delta=0.6)
+
+    def test_height_and_preview(self):
+        self.view('height', 100, 40, 64)
+        r = subprocess.run([sys.executable, self.path('view.py'), 'preview', '0', '0', '64'], capture_output=True,
+                           text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('compose --preview', r.stderr)
+
+    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    def test_drawing_overlay(self):
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING)
+        out = self.view('texture', 200, 50, 40, '--over', 'drawing')
+        a = np.asarray(Image.open(out).convert('RGB')).astype(int)
+        k = 512 / 40
+        col = int(28 + (220 - 200) * k)
+        self.assertLess(a[int(28 + 30 * k), col].sum(), 300)                  # the east wall in ink

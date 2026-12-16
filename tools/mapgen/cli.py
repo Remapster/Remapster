@@ -1,0 +1,270 @@
+"""python -m tools.mapgen <stage> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
+
+Stages: frame, collision, bake, reach, features, walkable, heights, render, texture, refs, brief, compose, check,
+all (every stage in order), and regress (all + check on the regression set, one table against the POC and survey
+numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and skips maps with no drawing;
+`compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `texprobe <map>` runs the texture
+map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's drawing (SPEC 9.3). `agent-in <map>` fills
+a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and `agent-out <map>` takes its outputs into
+zones/ once its check passes. `drawsheet <map> <name> [--against map.png ...]` writes the owner's local review sheet
+for the composed map into build/mapgen/<map>/<name>/, and `sheets <map>` the committed one for the map's pull request
+into docs/mapgen/sheets/ (SPEC 21). `notes <map>` checks the map's notes and status files (SPEC 18), `stale <map>` lists
+the roles whose approval no longer stands, `notes approve <map> --role R --by WHO (--what ANSWER | --pr URL)` records
+an approval and `notes pending <map> --role R --by WHO --what WHY` a role's outputs as pending (SPEC 21). Writes under build/mapgen/, zones/ and docs/mapgen/sheets/, plus the generated section of
+metadata/ornaments/<map>.json for maps with a settings file. The FFXI install comes from --client, $FFXI_DIR or
+local.settings.json (tools/mapgen/README.md).
+"""
+import argparse
+import json
+import logging
+import os
+import time
+
+from tools.gatherers.dat import Client
+
+from . import bake, check, frame, reach, refs, walkable
+from .params import load_settings
+from .bundle import BUILD_DIR, Bundle
+
+log = logging.getLogger('mapgen')
+
+REGRESS = ['151_1', '230', '235', '100', '245']
+BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
+STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'refs',
+          'brief', 'compose', 'check']
+
+
+def baselines():
+    with open(BASELINES, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def run_stage(stage, bundle, client):
+    if stage == 'frame':
+        return frame.build(bundle, client)
+    if stage == 'collision':
+        return walkable.decode(bundle, client)
+    if stage == 'bake':
+        return bake.build(bundle)
+    if stage == 'reach':
+        return reach.build(bundle, client, load_settings(bundle.map))
+    if stage == 'features':
+        from . import features
+        return features.build(bundle, client)
+    if stage == 'heights':
+        from . import heights
+        return heights.build(bundle)
+    if stage == 'render':
+        from . import render
+        return render.build(bundle)
+    if stage == 'texture':
+        from . import texture
+        return texture.build(bundle, client)
+    if stage == 'walkable':
+        return walkable.build(bundle)
+    if stage == 'refs':
+        return refs.build(bundle, client)
+    if stage == 'brief':
+        from . import brief
+        return brief.build(bundle)
+    if stage == 'compose':
+        from . import compose
+        return compose.build(bundle)
+    if stage == 'check':
+        return check.build(bundle, client, baselines=baselines())
+    raise ValueError(stage)
+
+
+def run_all(map_key, client):
+    bundle = Bundle(map_key)
+    result = None
+    for stage in STAGES:
+        result = run_stage(stage, bundle, client)
+    return result
+
+
+def step_note(r):
+    """Door and exit cuts for the regress summary line."""
+    c = r.get('cuts')
+    out = ''
+    if c:
+        n_exits = len(c['exits_cut']) + len(c['exits_uncut'])
+        out += f'; doors cut {len(c["doors_cut"])}/{c["doors"]}, exits cut {len(c["exits_cut"])}/{n_exits}'
+    return out
+
+
+def regress(maps, client):
+    rows = []
+    for m in maps:
+        t0 = time.time()
+        r = run_all(m, client)
+        rows.append((m, r, time.time() - t0))
+    keys = ('share_within_4px', 'edge_p90', 'share_beyond_24px', 'iou', 'best_edge_shift')
+    lines = ['# Regression, build step 3', '',
+             '| map | row | within 4 px | p90 | beyond 24 | IoU | best edge shift |', '|---|---|---|---|---|---|---|']
+    for m, r, dt in rows:
+        b = r.get('baseline', {})
+        edges = r.get('art_edges', {})
+        for name, src in (('walkable fill edge vs art', r.get('art', {})),
+                          ('edge lines vs art', edges.get('all') or {}),
+                          ('edge lines vs art, at its best shift', edges.get('all at best shift') or {}),
+                          ('all floor vs art (POC-comparable)', r.get('art_all_floor', {})),
+                          ('client map', r['client']), (b.get('source', 'baseline'), b)):
+            lines.append(f'| {m} | {name} | ' + ' | '.join(str(src.get(k, '')) for k in keys) + ' |')
+        lv = ', '.join(f'L{x["level"]} {x["area_u2"]} m.u.² ({x["pieces"]} pieces)' for x in r.get('levels', []))
+        lines.append(f'| {m} | passed {r["passed"]}, {dt:.0f} s, reach {r.get("reach")}; {lv}; unreached '
+                     f'{len(r.get("unreached", []))}, water drawn {sum(w["drawn"] for w in r.get("water", []))}/'
+                     f'{len(r.get("water", []))}{step_note(r)} | | | | | |')
+    text = '\n'.join(lines) + '\n'
+    path = os.path.join(BUILD_DIR, 'regress.md')
+    os.makedirs(BUILD_DIR, exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(text)
+    print(text)
+    return all(r['passed'] for _, r, _ in rows)
+
+
+def main(argv=None):
+    import sys
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ['extract']:
+        from . import extract
+        return extract.main(argv[1:])
+    p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
+    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'decorcheck', 'agent-in',
+                                                'agent-out',
+                                                'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale'],
+                   help='extract: see `extract -h` (SPEC 16)')
+    p.add_argument('maps', nargs='*', help='notes: optionally `approve` or `pending` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
+                   f'default {",".join(REGRESS)})')
+    p.add_argument('--client', help='FFXI install folder (read-only; default $FFXI_DIR or local.settings.json)')
+    p.add_argument('--dir', help='drawcheck, decorcheck: the sandbox to check (default the role\'s, under '
+                   'build/mapgen/<map>/)')
+    p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator'],
+                   help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21)')
+    p.add_argument('--by', help='notes approve, notes pending: who records it')
+    p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why')
+    p.add_argument('--pr', help='notes approve: the pull request whose merge is the approval')
+    p.add_argument('--preview', action='store_true', help='compose: write only the agent preview, agent-in/preview/map.png')
+    p.add_argument('--no-labels', action='store_true', help='compose: draw no labels, exits included, and leave the '
+                   'ornament file alone (the walkable drawing step)')
+    p.add_argument('--against', nargs='*', default=[], help='drawsheet: earlier map.png files to set beside it')
+    p.add_argument('--force', action='store_true', help='agent-in: discard work in agent-in/out')
+    p.add_argument('-v', action='store_true', help='log each stage to stderr')
+    a = p.parse_args(argv)
+    logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
+    if a.stage == 'build-recast':
+        print(bake.build_recast(force=True))
+        return 0
+    if a.stage == 'gallery':
+        from . import gallery
+        for path in gallery.build():
+            print(path)
+        return 0
+    if a.stage == 'drawcheck':
+        from . import drawcheck
+        ok = True
+        for m in a.maps:
+            r = drawcheck.run(Bundle(m), a.dir)
+            folder = a.dir or os.path.join(BUILD_DIR, m, 'agent-in')
+            print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "drawcheck.md")}')
+            ok &= r['passed']
+        return 0 if ok else 1
+    if a.stage == 'decorcheck':
+        from . import decorcheck, sandbox
+        ok = True
+        for m in a.maps:
+            r = decorcheck.run(Bundle(m), a.dir)
+            folder = a.dir or sandbox.folder_of(Bundle(m), 'decorator')
+            print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "decorcheck.md")}')
+            ok &= r['passed']
+        return 0 if ok else 1
+    if a.stage == 'notes' and a.maps[:1] in (['approve'], ['pending']):
+        from . import notes
+        if len(a.maps) != 2 or not a.by:
+            p.error('notes approve <map> --role R --by WHO (--what ANSWER | --pr URL); '
+                    'notes pending <map> --role R --by WHO --what WHY')
+        b = Bundle(a.maps[1])
+        if a.maps[0] == 'approve':
+            e = notes.approve(b, a.role, a.by, a.what, a.pr)
+            print(f'{b.map}: {a.role} approved at {e["commit"]}: ', end='')
+        else:
+            if not a.what:
+                p.error('notes pending needs --what (why it is pending)')
+            e = notes.mark_pending(b, a.role, a.by, a.what)
+            print(f'{b.map}: {a.role} pending: ', end='')
+        print(f'{len(e["inputs"])} inputs and {len(e["outputs"])} outputs recorded in {notes.status_path(b, a.role)}')
+        return 0
+    if a.stage == 'notes':
+        from . import notes
+        bad = 0
+        for m in a.maps:
+            probs = notes.problems(Bundle(m))
+            print(f'{m}: ' + ('notes and status files clean' if not probs else '\n  ' + '\n  '.join(probs)))
+            for role in notes.ROLES:
+                if notes.pending(Bundle(m), role):
+                    print(f'{m}: {role}: a change pending the owner\'s re-check: '
+                          f'{notes.status(Bundle(m), role)["pending"][-1].get("what", "")}')
+            bad += len(probs)
+        return 1 if bad else 0
+    if a.stage == 'stale':
+        from . import notes
+        for m in a.maps:
+            for role, why in notes.stale(Bundle(m)):
+                print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'approved, up to date'))
+        return 0
+    if a.stage == 'sheets':
+        from . import sheets
+        for m in a.maps:
+            for path in sheets.build(Bundle(m)):
+                print(f'{path}  {os.path.getsize(path) // 1024} KiB')
+        return 0
+    if a.stage == 'drawsheet':
+        from . import drawsheet
+        if len(a.maps) != 2:
+            p.error('drawsheet <map> <name>')
+        for path in drawsheet.build(Bundle(a.maps[0]), a.maps[1], a.against):
+            print(path)
+        return 0
+    if a.stage in ('agent-in', 'agent-out'):
+        from . import sandbox
+        for m in a.maps:
+            if a.stage == 'agent-in':
+                print(f'{m}: {sandbox.build(Bundle(m), force=a.force, role=a.role)}')
+            else:
+                print(f'{m}: copied {", ".join(sandbox.take_out(Bundle(m), role=a.role)) or "nothing"} to zones/')
+        return 0
+    client = Client(a.client)
+    if a.stage == 'regress':
+        return 0 if regress(a.maps or REGRESS, client) else 1
+    if not a.maps:
+        p.error('give at least one map key')
+    if a.stage == 'texprobe':
+        from . import texture
+        for m in a.maps:
+            print(json.dumps(texture.probe(Bundle(m), client), indent=1, sort_keys=True))
+        return 0
+    ok = True
+    for m in a.maps:
+        if a.stage == 'all':
+            r = run_all(m, client)
+        elif a.stage == 'compose':
+            from . import compose
+            if a.preview:
+                from . import sandbox
+                box = sandbox.folder_of(Bundle(m), a.role)
+                sandbox.count_preview(box)
+            r = compose.build(Bundle(m), preview=a.preview, labels=not a.no_labels, role=a.role)
+            print(f'{m}: {r or "no drawing.svg, nothing composed"}')
+            if a.preview and r:
+                if a.role == 'decorator':
+                    from . import decorcheck as free
+                else:
+                    from . import drawcheck as free
+                print('\n'.join(free.preview_check(Bundle(m), box)))
+        else:
+            r = run_stage(a.stage, Bundle(m), client)
+        if a.stage in ('all', 'check'):
+            ok &= r['passed']
+            print(f'{m}: passed {r["passed"]}; report {os.path.join(BUILD_DIR, m, "check", "report.md")}')
+    return 0 if ok else 1

@@ -1,0 +1,27 @@
+{
+  "about": "Wall-simplification examples for the drawing agent (SPEC 9.5). Each spot: the height map at a place (lighter is higher, dark lines where the floor ends or steps), beside Spalose's art at the same place. Never from the zone being drawn: agent-in leaves out every spot of the target zone. Built by `python -m tools.mapgen gallery`.",
+  "spots": [
+    {"id": "street-ring", "map": "230", "at": [185, 228], "size": 96, "kind": "street walls",
+     "caption": "Street walls: the ragged floor edge becomes straight ruled lines with 45-degree corners; the inner court is one clean polygon."},
+    {"id": "plaza", "map": "230", "at": [290, 262], "size": 80, "kind": "plaza",
+     "caption": "A plaza: the notched edge becomes a clean octagon; benches, posts and small notches are left out."},
+    {"id": "junction", "map": "230", "at": [385, 195], "size": 64, "kind": "street walls",
+     "caption": "A diagonal junction: spikes and steps in the edge are ruled straight along the street axes; the monument is a small block."},
+    {"id": "wall-walk", "map": "230", "at": [228, 300], "size": 48, "kind": "raised walkway",
+     "caption": "A raised walk along a wall (the light strip): two parallel ruled lines, crossed by short lines where it meets the gate."},
+    {"id": "buildings", "map": "230", "at": [135, 205], "size": 56, "kind": "building block",
+     "caption": "Buildings beside a street: each is one plain outlined block with its door on the street, not traced floor."},
+    {"id": "bridge", "map": "235", "at": [262, 205], "size": 64, "kind": "bridge",
+     "caption": "A bridge between two streets: two straight parallel walls; the flared ends are squared off and the stairs beside it drawn as treads."},
+    {"id": "stairs", "map": "235", "at": [288, 231], "size": 40, "kind": "stairwell",
+     "caption": "A stairwell: evenly spaced treads across the flight, between two straight side walls."},
+    {"id": "terrace-steps", "map": "235", "at": [222, 290], "size": 56, "kind": "terrace and steps",
+     "caption": "A raised terrace: its edge is one ruled line with a single round bay; the curved flight below it is treads fanned square to the curve, and the stalls are plain filled shapes."},
+    {"id": "stalls", "map": "235", "at": [318, 285], "size": 64, "kind": "shop stalls",
+     "caption": "Market stalls along a street: each is one plain rounded block; the planters in the middle of the street are left out or drawn as plain boxes, and the street edge is ruled straight."},
+    {"id": "natural-edge", "map": "100", "at": [240, 230], "size": 96, "kind": "natural edge",
+     "caption": "A natural edge: the cliff line is followed loosely with a soft wobble; small bays and rocks are dropped, trees are stencils."},
+    {"id": "pond", "map": "100", "at": [235, 335], "size": 64, "kind": "water edge",
+     "caption": "A pond: the water is one smooth filled shape; its ragged muddy shore is not traced."}
+  ]
+}
