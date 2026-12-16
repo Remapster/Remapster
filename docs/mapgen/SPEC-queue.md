@@ -21,7 +21,7 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
 
 - requeue maps because a role's skill or instructions changed;
 - a script that reruns many maps at once;
-- priority. Pickup is oldest issue first, or lowest zone id first for new maps.
+- priority. Pickup is oldest issue first, or lowest zone id first for new maps, with no skip list. A zone whose data stages fail goes to `needs-human` (section 7).
 
 ### 1.1 What phase 2 relies on from phase 1
 
@@ -69,11 +69,11 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
 
 | File | Holds |
 |---|---|
-| `SKILL.md` | When to load it ("pipeline", "new maps", "pick N maps"). The two modes and the rule to ask when the person names neither. The run loop in ten lines. The hard rules: never touch notes, never pass art or a description of the zone's art to a role, no mass rerun, no priority, at most 2 send-backs per role. Signing (section 6.4). Links to the files below. |
+| `SKILL.md` | When to load it ("pipeline", "new maps", "pick N maps", "continue PR #m"). The two modes and the rule to ask when the person names neither. The run loop in ten lines. The hard rules: roles never touch notes, and the orchestrator writes one only for a PR change request; never pass art or a description of the zone's art to a role, no mass rerun, no priority, at most 2 send-backs per role. Signing (section 6.4). Links to the files below. |
 | `queue.md` | Pickup in both modes, claiming, counting maps toward N, starter notes for new maps, and the exact `gh` commands. |
 | `run.md` | One map: `stale`, building a sandbox, starting a role subagent (Claude Code and Codex), what the subagent's prompt holds, recording `pending`, checking the issue between roles. |
 | `review.md` | Reviewing a role against the notes diff, what counts as handled, writing feedback, send-backs, and the give-up comment. |
-| `pr.md` | Branch name, commits, sheets, recording the approval, the PR body template, and the issue's labels after the PR. |
+| `pr.md` | Branch name, commits, sheets, recording the approval, the PR body template, the issue's labels after the PR, and change requests on the PR (6.5). |
 | `setup.md` | A new runner's setup (section 8). |
 
 The skill uses only `git`, `gh`, and `python -m tools.mapgen`. It uses no shell pipes, no shell globs and no shell-specific variables, so it runs the same on Windows, Linux and macOS. It filters `gh` output with `--json` and `--jq`. It writes comment and PR bodies to files under `build/pipeline/` and passes them with `--body-file`.
@@ -115,22 +115,23 @@ It uses `GITHUB_TOKEN` only. It sets no `concurrency` group, because GitHub keep
 `.github/scripts/pipeline_issues.py` uses the standard library and the `gh` CLI that the runner already has. In order:
 
 1. **Changed notes.** `git diff --name-only BEFORE AFTER -- zones/*/map*/*.notes.json`, deleted files included. If `BEFORE` is all zeros or not in the checkout (`git cat-file -e` fails, as after a force push), it diffs against `AFTER`'s first parent.
-2. **Group by zone.** Each path `zones/<z>/map<N>/<role>.notes.json` gives the zone, the map key (`<z>` when `metadata/zones/<z>.json` lists one map, else `<z>_<N>`) and the role.
-3. **Labels.** If `gh label list` lacks `pipeline` or `needs-human`, it creates them:
+2. **Skip approved notes.** It drops a changed notes file whose blob at `AFTER` (`git rev-parse AFTER:<path>`) equals the notes blob in the inputs of its role's last approval in `<role>.status.json` at `AFTER`. That change came in with its own approval, from a merged pipeline PR (6.5), so there is nothing to queue. A deleted notes file is never dropped. A zone with no files left gets no issue and no comment.
+3. **Group by zone.** Each path `zones/<z>/map<N>/<role>.notes.json` gives the zone, the map key (`<z>` when `metadata/zones/<z>.json` lists one map, else `<z>_<N>`) and the role.
+4. **Labels.** If `gh label list` lacks `pipeline` or `needs-human`, it creates them:
    - `pipeline`: "Notes changed; the map pipeline queue picks this zone up".
    - `needs-human`: "The pipeline gave up; read the last comment".
-4. **Per zone.** It lists open issues labelled `pipeline` (`gh issue list --label pipeline --state open --limit 1000 --json number,body,createdAt`) and matches the marker `<!-- pipeline-zone: <z> -->` in the body.
+5. **Per zone.** It lists open issues labelled `pipeline` (`gh issue list --label pipeline --state open --limit 1000 --json number,body,createdAt`) and matches the marker `<!-- pipeline-zone: <z> -->` in the body.
    - **Found**: it comments on the oldest match (4.4).
    - **None**: it opens a new issue (4.3), labelled `pipeline`.
-5. **Duplicates.** After opening an issue, it lists again. If the zone now has two open matches, it closes the newer with "Duplicate of #<older>" and adds its change line to the older as a comment.
+6. **Duplicates.** After opening an issue, it lists again. If the zone now has two open matches, it closes the newer with "Duplicate of #<older>" and adds its change line to the older as a comment.
 
 Every `gh issue list` in this spec and the skill passes `--limit 1000`; the default is 30.
 
 It never edits issue text, assignees or other labels. It reads the zone name from the first-line comment of `metadata/zones/<z>.json`, and falls back to `zone <z>`.
 
-Its pure parts (path parsing, the marker, the bodies) get unit tests beside it. They run with `python -m unittest` on any OS.
+Its pure parts (path parsing, the approved-notes test, the marker, the bodies) get unit tests beside it. They run with `python -m unittest` on any OS.
 
-**It cannot loop.** Notes are human instructions only. The orchestrator rejects any role output that changes a notes file, and opens no PR that does (6.1). So merging a pipeline PR never matches the Action's path filter. Issues and comments made with `GITHUB_TOKEN` start no workflow either.
+**It cannot loop.** Notes are human instructions only. Roles never write them (6.1). The one way a pipeline PR changes a notes file is a reviewer's change request (6.5), and that PR also records an approval with the new notes blob, so step 2 drops it when the PR merges. Issues and comments made with `GITHUB_TOKEN` start no workflow either.
 
 ### 4.3 Issue
 
@@ -184,13 +185,13 @@ If the request names neither, the orchestrator asks which one before doing anyth
 
 ### 5.2 New-maps mode
 
-1. A zone is new when `metadata/zones/<z>.json` lists at least one map, and the repo has no `zones/<z>/map*/*.status.json` and no open `pipeline` issue for it. Take the new zones with the lowest ids, or the zones the person named, until their maps reach N.
+1. A zone is new when `metadata/zones/<z>.json` lists at least one map, and the repo has no `zones/<z>/map*/*.status.json` and no open `pipeline` issue for it. Take the new zones with the lowest ids, or the zones the person named, until their maps reach N. There is no skip list.
 2. **Starter notes.** For each map, write `zones/<z>/map<N>/surveyor.notes.json` with one note:
    ```json
    {"id": "first-run", "by": "runner", "at": "<date>", "kind": "note",
     "applies_to": {"name": "map"}, "text": "First pipeline run of this map.", "why": "new maps pick"}
    ```
-   Run `python -m tools.mapgen notes <map>` on each map. Commit them in one commit, `Map generation: start <zone names> in the pipeline`, and push to `master`.
+   Run `python -m tools.mapgen notes <map>` on each map. Commit them in one commit, `Map generation: start <zone names> in the pipeline`, and push straight to `master`; the runner needs push rights there (section 8).
 3. Wait for the Action to open the issues. Poll `gh issue list --label pipeline` every 30 s, for up to 10 minutes. If an issue doesn't appear, stop and tell the person. The notes are on `master`, so the issues can be picked up later in pipeline mode.
 4. Claim and run those issues as in 5.1, steps 3 and 5.
 
@@ -221,7 +222,7 @@ For each claimed issue, with zone `z`:
 
 - One branch and one PR per map: `pipeline/<map key>-<issue n>` (`pipeline/245-12`, `pipeline/151_2-31`). The issue number keeps the name new even when an old branch from a merged or abandoned run still exists.
 - Commit messages follow the house style (`Map generation: ...`) and the runner's own trailer rules.
-- **No notes.** No commit on a pipeline branch touches a `*.notes.json`. A role output that changes one fails review. Under the queue, roles hand facts forward in their status files, never as notes (section 11).
+- **No notes from roles.** A role output that changes a `*.notes.json` fails review. Under the queue, roles hand facts forward in their status files, never as notes (section 11). The orchestrator writes a note on a pipeline branch only to record a reviewer's change request (6.5).
 
 ### 6.2 Review
 
@@ -273,8 +274,8 @@ docs/mapgen/sheets/245/map1/ (links to each image)
 
 ### Merging
 Merging approves every role run here. The status files record this PR's URL as the approval.
-To ask for changes, close this PR and #<n>, then change the notes on master; the Action opens a new issue.
-This run's session: `<resume command>` on <runner>'s machine.
+To ask for changes, comment on this PR. <runner> resumes this run, which records your request as a note and pushes the fixes here.
+Resume: <agent> session `<session id>`, `<resume command>` in `<folder>` on <runner>'s machine.
 
 <signature>
 ```
@@ -283,7 +284,20 @@ This run's session: `<resume command>` on <runner>'s machine.
 
 **Signing.** Issue comments and PR bodies follow the runner's own attribution rules. When Akaden's bot runs the queue, that is the github-attribution skill: the "via Remy" line ends every issue comment and PR body. Other runners sign as themselves. The skill states the rule and does not hard-code Remy.
 
-**On merge.** GitHub closes the issue through `Closes #<n>`. The approvals on `master` now name the merged PR, so `stale` reports nothing for the roles run. Nothing else runs.
+**On merge.** GitHub closes the issue through `Closes #<n>`. The approvals on `master` now name the merged PR, so `stale` reports nothing for the roles run. If the PR changed notes (6.5), the Action drops them as approved and files nothing. Nothing else runs.
+
+### 6.5 Change requests on the PR
+
+The PR body records how to resume the run: the agent (Claude Code or Codex), its session id, the command (`claude --resume <id>` or `codex resume <id>`), the folder, and the runner. A reviewer who wants changes comments on the PR. The runner resumes that session on the same branch. If the session is gone, any runner may start a fresh orchestrator on the branch with "continue PR #<m>"; it reads the PR and its comments and does the same.
+
+The resumed orchestrator:
+1. **Records the request as a note.** It adds a note for each role the request is about to that role's `<role>.notes.json` on the PR branch: `by` is `reviewer` (or `owner` for Akaden), `why` is "review of PR #<m>", and the text says what the reviewer asked, in the notes' leak rule. The instruction stays on record, so a later rerun of the map does the same. It runs `notes <map>` and commits the notes alone.
+2. **Runs what is stale.** The new notes blob differs from the approval the PR recorded, so `stale <map>` lists that role and every later one. It runs them as in step 4.2 of section 6, with review against the new notes. A change request resets the send-back count.
+3. **Updates the PR.** It rebuilds the sheets, replaces the approvals with new ones holding the new input blobs and the same PR URL, pushes to the same branch, edits the PR body's tables, and replies on the PR with what changed.
+
+If the run can't meet the request in 3 attempts, it replies on the PR with the evidence, as in section 7, and leaves the PR open for the reviewer. A request that is a question, not a change, gets a reply and no note.
+
+When the PR merges, its notes and its approvals arrive together. The approval holds the new notes blob, so `stale` reports nothing and the Action's step 2 drops the notes change: no issue is filed or kept.
 
 ## 7. Giving up
 
@@ -307,7 +321,7 @@ Pickup never takes a `needs-human` issue (5.1.1).
 
 `setup.md` in the skill, for Spalose and anyone after him:
 
-1. **Repo and tools.** Clone with write access. Install Python with `uv`, and the tools in `tools/mapgen/README.md`.
+1. **Repo and tools.** Clone with write access, including direct push to `master` for starter notes. Install Python with `uv`, and the tools in `tools/mapgen/README.md`.
 2. **GitHub.** `gh auth login` as yourself, with the `repo` scope. Check with `gh issue list --label pipeline`.
 3. **Codex only.** Codex reads `.agents/skills`, not `.claude/skills` (tested with Codex 0.177.4). Make the link once from the repo root (create the `.agents` folder first), then keep it out of git with a line `.agents/skills` in `.git/info/exclude`:
    - Linux and macOS: `mkdir .agents` then `ln -s ../.claude/skills .agents/skills`
@@ -322,6 +336,7 @@ Preconditions: PR #8 is merged, so `zones/` is on `master`, and 245's approvals 
 
 - The Action, on a push that changes 245's notes, opens one issue with the marker, and a second push comments on it. The script's tests pass.
 - One run on 245 goes from "pick 1 map for the pipeline" to a PR with no human step, and its merge leaves `stale 245` empty.
+- A change request on that PR, resumed from the PR body's command, adds a note, pushes to the same branch, and its merge files no issue.
 - A forced failure (a role told to fail) ends with a `needs-human` comment that a person can resume from.
 - Spalose completes one run with Codex on his own machine.
 
@@ -352,10 +367,12 @@ A scheduler would start the orchestrator with "pick N maps for the pipeline" and
 - a line in `tools/mapgen/README.md` and SPEC.md section 18 pointing here;
 - confirming how Claude Code and Codex each read their own session id for the resume command, and how Codex starts a subagent with a skill in a given folder.
 
-## 12. Open questions for Akaden
+## 12. Answered questions
 
-| # | Question | Proposed answer |
+Akaden answered these on 2026-12-15. The text above follows the answers.
+
+| # | Question | Answer |
 |---|---|---|
-| Q1 | New-maps mode pushes starter notes straight to `master`. Can Spalose push to `master`, or is it protected? | Direct push. If it is protected, the starter notes go through a one-commit PR the person merges, and the run waits for it. |
-| Q2 | A PR reviewer wants changes. Close the PR and change the notes (as 6.4 says), or resume the run's session on the PR? | Notes on `master`. They are the queue's one input, and the change stays recorded. Resuming is for `needs-human` only. |
-| Q3 | Should new-maps mode skip some zones (no client map, cities first)? | No list. Lowest zone id first; a zone whose data stages fail goes to `needs-human`. |
+| Q1 | Can starter notes go straight to `master`? | Yes, direct push (5.2). |
+| Q2 | How does a PR reviewer ask for changes? | Comment on the PR; the runner resumes the run, which records the request as a note and pushes fixes to the same branch (6.5). |
+| Q3 | Should new-maps mode skip some zones? | No skip list. Lowest zone id first (5.2). |
