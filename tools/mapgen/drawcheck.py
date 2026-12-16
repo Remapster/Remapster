@@ -880,5 +880,7 @@ def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
         json.dump(res, fh, indent=1, sort_keys=True)
     with open(os.path.join(folder, 'drawcheck.md'), 'w', encoding='utf-8') as fh:
         fh.write(report_md(res))
+    if count:
+        sandbox.close_round(folder, 'cartographer', res)
     bundle.log('drawcheck', t0, errors=len(res['errors']), warnings=len(res['warnings']))
     return res

@@ -151,4 +151,4 @@ Then look at the preview beside the texture map, the game map and the gallery. A
 - `out/notes.md` lists the notes for this map and what you did with each, what you were unsure of (regions to look at again), the rounds you used, and the scripts you wrote in `scratch/` with what each does.
 - `out/findings.json` (optional): what the owner should decide or know and what the decorator must know, a list of `{"id", "text", "applies_to"}` (`applies_to` an object such as `{"box": [u0, v0, u1, v1]}` in map units where it has a place: the review sheets crop it). It goes into `cartographer.status.json`, and the decorator reads it in its brief. Never write a notes file: notes are for people.
 
-People review the result before it is used. Someone runs `agent-out --role cartographer` to take your drawing into the map's folder.
+People review the result before it is used. Someone else runs `agent-out --role cartographer` to take your drawing into the map's folder; it takes only what your last `drawcheck` round passed, unchanged since. Do not run it yourself.

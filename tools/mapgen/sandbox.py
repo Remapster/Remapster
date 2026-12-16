@@ -446,6 +446,34 @@ def count_round(folder, role):
         fh.write(f'{time.strftime("%Y-%m-%dT%H:%M:%S")} round {used + 1} of {ROUNDS}\n')
 
 
+def close_round(folder, role, res):
+    """Write a counted round's result on its log line: its error count and the outputs it checked (SPEC 9.3).
+    agent-out takes only outputs a round passed (`round_problem`), so its own uncounted run is no free check."""
+    R = ROLES[role]
+    lines = _log_lines(folder, R.log)
+    lines[-1] = f'{lines[-1].rstrip()} errors={len(res["errors"])} outputs={_outputs_sha(folder, R)}\n'
+    with open(os.path.join(folder, R.log), 'w', encoding='utf-8') as fh:
+        fh.writelines(lines)
+
+
+def _outputs_sha(folder, R):
+    return '+'.join(sha(p) if os.path.exists(p) else '-' for p in (os.path.join(folder, 'out', n) for n in R.outputs))
+
+
+def round_problem(folder, R):
+    """Why agent-out may not take the drawing role's outputs, or None: the last counted round must have passed on
+    the outputs as they are now."""
+    lines = _log_lines(folder, R.log)
+    m = re.search(r'errors=(\d+) outputs=(\S+)', lines[-1]) if lines else None
+    if not m:
+        return f'no {R.check} round has finished in {os.path.join(folder, R.log)}'
+    if m.group(1) != '0':
+        return f'the last {R.check} round had {m.group(1)} errors; agent-out takes only what a round passed'
+    if m.group(2) != _outputs_sha(folder, R):
+        return f'out/ changed after the last {R.check} round passed; agent-out takes only what a round passed'
+    return None
+
+
 class PreviewLimit(SystemExit):
     """The agent has used its previews for this round (PREVIEWS)."""
 
@@ -528,6 +556,9 @@ def take_out(bundle, repo='.', role='cartographer'):
             from . import decorcheck as check
         else:
             from . import drawcheck as check
+        problem = round_problem(folder, R)
+        if problem:
+            raise SystemExit(f'{bundle.map}: {problem}; nothing copied')
         res = check.run(bundle, folder, repo, count=False)
         if res['errors']:
             raise SystemExit(f'{bundle.map}: {R.check} has {len(res["errors"])} errors, see '

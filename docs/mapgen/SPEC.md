@@ -791,7 +791,7 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 | command | what it does |
 |---|---|
 | `agent-in <map> --role surveyor\|cartographer\|decorator [--force]` | build the role's sandbox: `survey-in/`, `agent-in/` or `decor-in/` under `build/mapgen/<map>/` |
-| `agent-out <map> --role R` | check the sandbox and run the role's check uncounted; on success copy the outputs to `zones/`, merge `out/findings.json` into the role's status file and record the run (state `review`) |
+| `agent-out <map> --role R` | check the sandbox; for the cartographer and decorator, refuse unless the last counted round of the role's check passed on `out/` as it is now (each counted round writes its error count and a hash of the outputs on its round-log line); run the role's check uncounted; on success copy the outputs to `zones/`, merge `out/findings.json` into the role's status file and record the run (state `review`) |
 | `stale <map>` | each role, stale or not, and why |
 | `notes <map>` | check the notes and status files: format, leaks, approved outputs changed since |
 | `notes pending <map> --role R --by WHO --what WHY` | record the role's current outputs as pending, so a later role may build on them |
