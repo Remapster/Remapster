@@ -556,8 +556,9 @@ def take_out(bundle, repo='.', role='cartographer'):
 
 
 def _read_findings(folder):
-    """The findings in out/findings.json ([] when there is none), checked: a list, each with an id and a text, and no
-    trace of the art outside the `by` fields. SystemExit on a problem."""
+    """The findings in out/findings.json ([] when there is none), checked: a list, each with an id, a text and, if it
+    has one, an `applies_to` object (the brief and the sheets read its keys), and no trace of the art outside the `by`
+    fields. SystemExit on a problem."""
     from .notes import leaks
     p = os.path.join(folder, 'out', FINDINGS)
     if not os.path.exists(p):
@@ -567,6 +568,10 @@ def _read_findings(folder):
     if not isinstance(findings, list) or any(not (isinstance(f, dict) and f.get('id') and f.get('text'))
                                               for f in findings):
         raise SystemExit(f'{p}: want a list of findings, each with an id and a text')
+    for f in findings:
+        if not isinstance(f.get('applies_to', {}), dict):
+            raise SystemExit(f'{p}: {f["id"]}: applies_to must be an object such as {{"box": [u0, v0, u1, v1]}}, '
+                             f'{{"sub_area": 456}} or {{"feature": "_6j0"}}')
     bad = leaks(findings)
     if bad:
         raise SystemExit(f'{p}: {bad[0][0]}: "{bad[0][1]}": findings reach later agents and must not draw on the art')

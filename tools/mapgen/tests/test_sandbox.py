@@ -260,7 +260,8 @@ class AgentOutTests(Sandbox):
     def test_findings_are_checked(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(DRAWING)
-        for bad, want in (({'id': 'x'}, 'want a list'), ([{'id': 'x', 'text': 'as the art shows'}], '"art"')):
+        for bad, want in (({'id': 'x'}, 'want a list'), ([{'id': 'x', 'text': 'as the art shows'}], '"art"'),
+                          ([{'id': 'x', 'text': 'a wall', 'applies_to': [0, 0, 10, 10]}], 'must be an object')):
             with open(self.path('out', 'findings.json'), 'w') as fh:
                 json.dump(bad, fh)
             with self.assertRaises(SystemExit) as e:
