@@ -436,7 +436,7 @@ Amended for attempt 4: `drawcheck` writes a crop for every finding with a place,
   - `agent-in` refuses to replace a sandbox whose `out/` holds work, unless `--force`.
   - `verify` (criterion L11) rechecks every manifest hash and pin, looks for art files anywhere in the sandbox (`art.*`, anything under `img/maps`), and greps the generated text files and `drawcheck.*`. On 245 it finds nothing.
 - **`agent-out`** runs `drawcheck` and `verify`; with no errors it copies `out/drawing.svg` and `out/labels.json` to `zones/` by rename.
-- **`view.py`** needs numpy and Pillow, and `rsvg-convert` for `--over drawing`. `--level full` shows `texturemap.full`. A crop is shown at its source resolution up to 1024 px, and enlarged to at least 512 px; the texture map of 245 (16 px per map unit) gives 1024 px for a 64-unit tile.
+- **`view.py`** needs numpy and Pillow, and `rsvg-convert` for `--over drawing`. `--level full` shows `texturemap.full`. A crop is shown at its source resolution up to 1024 px, and enlarged to at least 512 px; the texture map of 245 (16 px per map unit) gives 1024 px for a 64-unit tile. `view.py zoom <u0> <v0> <size>` (or `<u0> <v0> <u1> <v1>`) puts every image of the sandbox for one box in one picture: the texture map of each layer, the drawing (and decor) over one of them, the height map of each layer and the shifted game map, each a panel in the same frame with its own ruler, at most 1024 px.
 - **PROMPT.md** asks the agent for `out/notes.md`: what it was unsure of and the scripts it wrote in `scratch/`.
 - **Not built:** the R0 fallback picture of section 7 (`agent-in` gets R0 where the texture map has holes). 245's texture map has none, so nothing calls for it yet.
 
