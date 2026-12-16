@@ -147,6 +147,24 @@ class CheckTests(Decorator):
         self.assertTrue(any('nothing' in m or 'no piece' in m
                             for c, m in self.errors(decor=DECOR.replace('floor.0.planter', 'floor.0.planter x'))))
 
+    def test_water(self):
+        """SPEC 23: decor water lies inside the water seen from above and off the drawn floor (1 yalm of slack)."""
+        def with_water(d):
+            return DECOR.replace('<g id="landmarks">', f'<g id="water"><path id="sea" class="rm-f-water" d="{d}"/></g>'
+                                 '\n<g id="landmarks">')
+        sea = 'M221,20 L300,20 L300,120 L221,120 Z'
+        self.assertIn(('water', 'decor.svg draws water, but no water shows from above on this map (no '
+                       'extract/water.webp)'), self.errors(decor=with_water(sea)))
+        x, y = TC.grid_xy()
+        w = np.where((x > 220) & (x < 300) & (y > 10) & (y < 130), -2.0, np.nan).astype(np.float32)
+        imgio.write_height(os.path.join(self.b.zone, 'extract'), 'water', w, {})
+        self.assertEqual(self.errors(decor=with_water(sea)), [])
+        self.assertEqual(self.errors(decor=with_water('M222,20 L300,20 L300,120 L222,120 Z')), [])
+        msgs = [m for c, m in self.errors(decor=with_water('M200,20 L330,20 L330,120 L200,120 Z')) if c == 'water']
+        self.assertEqual(len(msgs), 2, msgs)
+        self.assertTrue(any('outside the water seen from above' in m for m in msgs))
+        self.assertTrue(any('over the drawn floor' in m for m in msgs))
+
     def test_floorplan_is_the_cartographers(self):
         for bad in (DECOR.replace('rm-m-decoration', 'rm-m-wall_built'),            # a wall class
                     DECOR.replace('id="fountain"', 'id="wall.out"'),               # an id of the drawing

@@ -10,7 +10,6 @@ import os
 import time
 
 from . import imgio
-from .heights import level_folder
 from .imgio import atomic_write
 
 
@@ -187,7 +186,7 @@ def text(bundle, repo='.'):
              f'- Climb: steps up to {p["climb"]} yalm are walked over; larger rises are edges.']
     sides = {}
     for k in sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'}):
-        side = imgio.sidecar(level_folder(bundle), f'heightmap.L{k}')
+        side = imgio.sidecar(bundle.zone, f'heightmap.L{k}')
         if side:
             sides[k] = side['height']
     lines += ['', '## Levels', '', 'Level 0 is the lowest floor. Each level is a separate `floor-L<k>` group.', '',
@@ -268,8 +267,9 @@ def text(bundle, repo='.'):
     if free:
         lines += ['', '## Floor nobody walks', '', 'Floor the pictures show that no path reaches: a fountain\'s basin, '
                   'the strip behind a counter, a planter, a raised plinth. It is still floor: draw it as floor (in '
-                  'its room\'s outline when it is in a room, as `water` when it is water). Someone else explains '
-                  'later why it is not walkable (a counter, a tree, a basin). drawcheck counts it as floor.', '',
+                  'its room\'s outline when it is in a room). Water is the decorator\'s: draw no water. Someone '
+                  'else explains later why it is not walkable (a counter, a tree, a basin). drawcheck counts it '
+                  'as floor.', '',
                   '| piece | level | room | yalm² | box (map units) | reason |', '|---|---|---|---|---|---|']
         lines += [f'| {x["id"]} | {x["level"]} | {x["sub_area"] or ""} | {x["area"]} | {_bbox(x["geom"].bounds)} | '
                   f'{x["reason"]} |' for x in sorted(free, key=lambda x: -x['area'])]
@@ -290,8 +290,8 @@ def text(bundle, repo='.'):
                         'The rest (a roof, the top of a wall) stays out.')
     for w in summary.get('water', []):
         if w.get('touches'):        # water no floor touches is hidden under the town (drains, a cistern): not listed
-            warn.append(f'Water: {w["area_u2"]} map units² at {_bbox(w["bbox"])}, height {w["h"]}. Draw it in '
-                        '`water` from the texture map.')
+            warn.append(f'Water: {w["area_u2"]} map units² at {_bbox(w["bbox"])}, height {w["h"]}. The decorator '
+                        'draws it: draw only the floor and walls round it.')
     if rooms and not trim:
         warn.append(f'{len(rooms)} rooms (see Rooms): not street. Draw each as a closed outline in `interiors`.')
     for k, area, b, g in behind_doors(feats, door_feats, s):

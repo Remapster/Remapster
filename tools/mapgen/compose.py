@@ -44,7 +44,6 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points
 
 from . import draw as D
-from . import heights as H
 from . import imgio
 from .bundle import file_hash, polygons
 from .params import load_settings
@@ -61,7 +60,7 @@ SVG = '{%s}' % NS['svg']
 # Fixed .gen groups per layer. Level-numbered groups are added per drawn level.
 GEN_GROUPS = {
     'paper': ['fill'],
-    'terrain': ['walkable-L{level}', 'context'],
+    'terrain': ['walkable-L{level}', 'tone', 'context'],
     'shading': ['tone', 'drop', 'hillshade'],
     'water': ['fill', 'edge'],
     'walls': ['L{level}', 'hidden', 'interiors'],
@@ -72,13 +71,13 @@ GEN_GROUPS = {
     'labels': [],
     'ornaments': [],
 }
-# drawing.svg group -> map.svg group (SPEC 11); `walls` goes to walls.gen.L<k> by the floor it bounds, and water
-# outlines (stroke-only classes) to water.gen.edge
-GROUP_MAP = {'context': 'terrain.gen.context', 'water': 'water.gen.fill', 'interiors': 'walls.gen.interiors',
+# drawing.svg group -> map.svg group (SPEC 11); `walls` goes to walls.gen.L<k> by the floor it bounds
+GROUP_MAP = {'context': 'terrain.gen.context', 'interiors': 'walls.gen.interiors',
              'buildings': 'buildings.gen.blocks', 'walls-hidden': 'walls.gen.hidden', 'doors': 'buildings.gen.doors',
              'decorations': 'decorations.gen.stencils'}
-# decor.svg group (the decorator's, SPEC 19, 20) -> map.svg group, above the cartographer's
-DECOR_MAP = {'landmarks': 'buildings.gen.landmarks', 'decorations': 'decorations.gen.decor',
+# decor.svg group (the decorator's, SPEC 19, 20, 23) -> map.svg group: water under the floor (its outlines, stroke-only
+# classes, to water.gen.edge), the rest above the cartographer's
+DECOR_MAP = {'water': 'water.gen.fill', 'landmarks': 'buildings.gen.landmarks', 'decorations': 'decorations.gen.decor',
              'stairs': 'steps.gen.stairs'}
 CLOSE_GAP = 2.0           # yalm: wall ends this close to another wall or the floor edge are joined for the tone
 WALL_STRIP = 0.25         # yalm: walls buffered by this split the tone regions
@@ -303,7 +302,8 @@ def colour_of(tokens, value):
 # ---- tone by height (SPEC 10.1) -------------------------------------------------------------------------------------
 
 class Heights:
-    """The height raster per drawn level, its grid, and the tone scale (5th to 95th percentile of all levels)."""
+    """The height raster per drawn level, its grid, and the tone scale: the 5th to 95th percentile of all levels, and
+    the main floor, which keeps the plain floor colour (`set_main`; the top of the scale until it is set)."""
 
     def __init__(self, folder, levels, bands):
         self.h = {}
@@ -316,14 +316,25 @@ class Heights:
         vals = np.concatenate([v[np.isfinite(v)] for v in self.h.values()]) if self.h else np.zeros(1)
         vals = vals if vals.size else np.zeros(1)
         self.lo, self.hi = (float(np.percentile(vals, 5)), float(np.percentile(vals, 95)))
+        self.main = self.hi
         self.bands = bands
 
+    def set_main(self, level, floor):
+        """The main floor: the area-weighted median height of the drawn floor of the lowest level (`level`), so the
+        stretch of floor with the most area at one height (the streets) keeps the plain floor colour."""
+        v = self.values(level, floor)
+        if v.size:
+            self.main = float(np.clip(np.median(v), self.lo, self.hi))
+
     def band(self, v):
-        """Band 0 (lowest) .. bands-1. A flat map is all in the top band, which is left untinted."""
-        if self.hi - self.lo < 1e-3:
-            return np.full(np.shape(v), self.bands - 1, int) if np.ndim(v) else self.bands - 1
-        t = (np.asarray(v, float) - self.lo) / (self.hi - self.lo)
-        b = np.clip(np.floor(t * self.bands), 0, self.bands - 1).astype(int)
+        """The tone step: 0 on the main floor, bands-1 steps each way, one scale for both sides: the main floor's
+        distance to the farther end of the map's range (5th to 95th percentile), so a shallow dip under a main floor
+        that lies low on the scale stays near the plain colour. A flat map is all on the main floor, untinted."""
+        n = self.bands - 1
+        span = max(self.main - self.lo, self.hi - self.main)
+        if span < 1e-3:
+            return np.zeros(np.shape(v), int) if np.ndim(v) else 0
+        b = np.clip(np.trunc((np.asarray(v, float) - self.main) / span * n), -n, n).astype(int)
         return b if np.ndim(v) else int(b)
 
     def values(self, level, geom):
@@ -353,11 +364,18 @@ class Heights:
 
 
 def tone_colour(tokens, band, bands):
+    """The multiplied tone of a step (Heights.band): white on the main floor and above, down to `low` at -(bands-1)."""
     sh = tokens['shading']['height']
     lo, hi = hex_rgb(colour_of(tokens, sh['low'])), hex_rgb(colour_of(tokens, sh['high']))
-    t = band / (bands - 1) if bands > 1 else 1.0
-    r, g, b = np.rint(lo + (hi - lo) * t).astype(int)
+    t = max(-band, 0) / (bands - 1) if bands > 1 else 0.0
+    r, g, b = np.rint(hi + (lo - hi) * t).astype(int)
     return f'#{r:02x}{g:02x}{b:02x}'
+
+
+def light_grey(band, bands):
+    """The light mask's grey for a step: black on the main floor and below, white at bands-1."""
+    v = int(round(255 * max(band, 0) / (bands - 1))) if bands > 1 else 0
+    return f'#{v:02x}{v:02x}{v:02x}'
 
 
 def bridges(lines, edge, gap):
@@ -392,10 +410,10 @@ def isobands(heights, level, region, Y, simplify=0.0):
     if h is None:
         return []
     m = poly_mask(region.buffer(Y), heights.size) & np.isfinite(h)
-    bands = np.where(m, heights.band(np.nan_to_num(h)), -1)
+    bands = heights.band(np.nan_to_num(h))
     out = []
-    for b in sorted(set(np.unique(bands)) - {-1}):
-        g = mask_polygons(bands == b, heights.size)
+    for b in np.unique(bands[m]):
+        g = mask_polygons(m & (bands == b), heights.size)
         if simplify:
             g = g.simplify(simplify * Y)
         g = shapely.make_valid(g).intersection(region)
@@ -406,7 +424,8 @@ def isobands(heights, level, region, Y, simplify=0.0):
 
 def stair_ramp(sid, poly, up, regions, heights, level, Y, tokens, bands):
     """A linear gradient across a flight along its axis `up` (either way), between the tones of the two regions it
-    joins, or from the raster at its two ends. Returns (defs, path)."""
+    joins, or from the raster at its two ends; the same along the light mask. Returns (defs, path, light path,
+    (b0, b1))."""
     d = np.array([math.cos(math.radians(up)), math.sin(math.radians(up))])
     pts = np.asarray(poly.exterior.coords)
     proj = pts @ d
@@ -424,21 +443,32 @@ def stair_ramp(sid, poly, up, regions, heights, level, Y, tokens, bands):
             b0 = heights.band(float(np.median(v[t <= lo_t])))
             b1 = heights.band(float(np.median(v[t >= hi_t])))
         else:
-            b0 = b1 = bands - 1
+            b0 = b1 = 0
     gid = f'rm-ramp-{sid}'
-    defs = (f'<linearGradient id={quoteattr(gid)} gradientUnits="userSpaceOnUse" x1="{p0[0]:.2f}" y1="{p0[1]:.2f}" '
-            f'x2="{p1[0]:.2f}" y2="{p1[1]:.2f}"><stop offset="0" stop-color="{tone_colour(tokens, b0, bands)}"/>'
-            f'<stop offset="1" stop-color="{tone_colour(tokens, b1, bands)}"/></linearGradient>')
-    return defs, f'<path id={quoteattr("tone." + sid)} fill="url(#{gid})" d="{D.poly_d(poly)}"/>', (b0, b1)
+    grad = (f'gradientUnits="userSpaceOnUse" x1="{p0[0]:.2f}" y1="{p0[1]:.2f}" x2="{p1[0]:.2f}" y2="{p1[1]:.2f}"')
+    defs = (f'<linearGradient id={quoteattr(gid)} {grad}><stop offset="0" stop-color="{tone_colour(tokens, b0, bands)}"/>'
+            f'<stop offset="1" stop-color="{tone_colour(tokens, b1, bands)}"/></linearGradient>'
+            f'<linearGradient id={quoteattr(gid + "-light")} {grad}><stop offset="0" stop-color="{light_grey(b0, bands)}"/>'
+            f'<stop offset="1" stop-color="{light_grey(b1, bands)}"/></linearGradient>')
+    d = D.poly_d(poly)
+    return (defs, f'<path id={quoteattr("tone." + sid)} fill="url(#{gid})" d="{d}"/>',
+            f'<path fill="url(#{gid}-light)" d="{d}"/>', (b0, b1))
 
 
 def tone(drawing, walls_by_level, stairs, heights, frame, tokens):
-    """SPEC 10.1: (defs, paths, info). Paths go lighter first so darker tones win where buffered regions overlap,
-    and level by level so an upper floor's tone covers the floor under it."""
+    """SPEC 10.1, 23: (defs, paths, light, info). `paths` darken floor under the main floor (multiplied), `light` is
+    the mask that lightens floor over it (grey per step, the same shapes). Paths go lighter first so darker tones win
+    where buffered regions overlap, and level by level so an upper floor's tone covers the floor under it."""
     Y = frame['s']
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
     bands = heights.bands
-    defs, paths, info = [], [], {'regions': 0, 'ramps': 0, 'isoband_regions': 0}
+    defs, paths, light, info = [], [], [], {'regions': 0, 'ramps': 0, 'isoband_regions': 0}
+
+    def paint(fid, b, g):
+        d = D.poly_d(g)
+        paths.append(f'<path id={quoteattr(fid)} fill="{tone_colour(tokens, b, bands)}" d="{d}"/>')
+        light.append(f'<path fill="{light_grey(b, bands)}" d="{d}"/>')
+
     for k in drawing.levels:
         floor = drawing.floors.get(k)
         if floor is None or floor.is_empty:
@@ -446,7 +476,7 @@ def tone(drawing, walls_by_level, stairs, heights, frame, tokens):
         if not town:
             parts = isobands(heights, k, floor, Y, FIELD_SIMPLIFY)
             for b, g in sorted(parts, key=lambda bg: -bg[0]):
-                paths.append(f'<path id="tone.L{k}.b{b}" fill="{tone_colour(tokens, b, bands)}" d="{D.poly_d(g)}"/>')
+                paint(f'tone.L{k}.b{b}', b, g)
             info['regions'] += len(parts)
             continue
         st = [(s['id'], s['geom'].intersection(floor), s['up']) for s in stairs if s['level'] == k]
@@ -466,15 +496,16 @@ def tone(drawing, walls_by_level, stairs, heights, frame, tokens):
             flat.append((heights.band(float(np.median(v))), grown, f'tone.L{k}.r{n}'))
         info['regions'] += len(flat)
         for b, g, fid in sorted(flat + banded, key=lambda t: -t[0]):
-            paths.append(f'<path id={quoteattr(fid)} fill="{tone_colour(tokens, b, bands)}" d="{D.poly_d(g)}"/>')
+            paint(fid, b, g)
         for sid, g, up in st:
             for p in polygons(g):
-                dfs, pth, _ = stair_ramp(sid if len(polygons(g)) == 1 else f'{sid}.{len(defs)}', p, up,
-                                         [(b, g2) for b, g2, _ in flat], heights, k, Y, tokens, bands)
+                dfs, pth, lpth, _ = stair_ramp(sid if len(polygons(g)) == 1 else f'{sid}.{len(defs)}', p, up,
+                                               [(b, g2) for b, g2, _ in flat], heights, k, Y, tokens, bands)
                 defs.append(dfs)
                 paths.append(pth)
+                light.append(lpth)
                 info['ramps'] += 1
-    return defs, paths, info
+    return defs, paths, light, info
 
 
 # ---- drop shadow (SPEC 10.2) ----------------------------------------------------------------------------------------
@@ -750,11 +781,7 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level):
             dest.append(copy.deepcopy(el))
     for gid, target in GROUP_MAP.items():
         for el in drawing.groups.get(gid, []):
-            twin = copy.deepcopy(el)
-            if gid == 'water' and all(c.startswith('rm-m-') for c in cls_of(el)) and cls_of(el):
-                by_id(root, 'water.gen.edge').append(twin)
-            else:
-                by_id(root, target).append(twin)
+            by_id(root, target).append(copy.deepcopy(el))
     for k in drawing.levels:
         for el, lns in walls_by_level.get(('all', k), []):
             if el.getparent() is not None and any(a.get('id') == 'walls-hidden' for a in el.iterancestors()):
@@ -786,14 +813,35 @@ def stencils_of(decor):
 def place_decor(root, decor):
     """The decorator's groups into their map.svg groups (DECOR_MAP). Elements with no id get decor.<group>.<n>."""
     for gid, els in decor.items():
-        dest = by_id(root, DECOR_MAP[gid])
         for n, el in enumerate(els):
             if etree.QName(el).localname in ('desc', 'title'):
                 continue
             twin = copy.deepcopy(el)
             if not twin.get('id'):
                 twin.set('id', f'decor.{gid}.{n}')
-            dest.append(twin)
+            edge = gid == 'water' and cls_of(el) and all(c.startswith('rm-m-') for c in cls_of(el))
+            by_id(root, 'water.gen.edge' if edge else DECOR_MAP[gid]).append(twin)
+
+
+def water_fade(decor, floor, frame, tokens, size):
+    """SPEC 23: the mask that fades the decorator's water out from its open edges (those not against the drawn floor)
+    over `fills.water.fade_px` (px of the 2048 map), as a PNG data URI; None when no edge is open."""
+    from . import drawcheck as DC
+    shapes = [DC.area_of([r for r in DC.element_rings(sub) if r[1]], True) for el in decor.get('water', [])
+              for sub in el.iter() if isinstance(sub.tag, str) and etree.QName(sub).localname in DC.SHAPES]
+    water = shapely.union_all(shapes) if shapes else Polygon()
+    if water.is_empty:
+        return None
+    w = poly_mask(water, size)
+    near = max(int(round(frame['s'] * size / 512)), 1)              # a yalm in pixels
+    dry = ndimage.binary_dilation(poly_mask(floor, size), iterations=near) if not floor.is_empty else np.zeros_like(w)
+    edge = w & ~ndimage.binary_erosion(w) & ~dry
+    if not edge.any():
+        return None
+    fade = tokens['fills']['water']['fade_px'] * size / 2048
+    a = np.clip(ndimage.distance_transform_edt(~edge) / fade, 0, 1)
+    v = np.rint(a * 255).astype(np.uint8)
+    return png_uri(np.stack([v, v, v, np.full(v.shape, 255, np.uint8)], axis=-1))
 
 
 def place_wall(root, el, lns, k, frame, tokens, field):
@@ -854,16 +902,25 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     decor = read_decor(os.path.join(decor_folder, 'decor.svg'), repo)
     levels = drawing.levels
     sh = tokens['shading']['height']
-    heights = Heights(H.level_folder(bundle), levels, sh['bands_town'] if town else sh['bands_field'])
+    heights = Heights(bundle.zone, levels, sh['bands_town'] if town else sh['bands_field'])
+    heights.set_main(levels[0], drawing.floors.get(levels[0], Polygon()))
     from .decorcheck import flights
     stairs = flights(os.path.join(decor_folder, 'decor.svg'), drawing.floors, frame['s'], repo)
     walls = walls_index(drawing, frame['s'])
     labels = read_labels(os.path.join(decor_folder, 'labels.json')) if with_labels else []
 
-    defs, tone_paths, tone_info = tone(drawing, walls, stairs, heights, frame, tokens)
+    defs, tone_paths, light_paths, tone_info = tone(drawing, walls, stairs, heights, frame, tokens)
+    lit = any(not p.startswith('<path fill="#000000"') for p in light_paths)
+    if lit:
+        defs.append('<mask id="rm-tone-light" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
+                    + ''.join(light_paths) + '</mask>')
     drops, drop_info = drop_shadow(drawing, walls, stairs, heights, frame, tokens)
     floor_all = shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
     defs.append(f'<clipPath id="rm-clip-floor"><path d="{D.poly_d(floor_all)}"/></clipPath>')
+    fade = water_fade(decor, floor_all, frame, tokens, heights.size)
+    if fade:
+        defs.append('<mask id="rm-water-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
+                    f'<image x="0" y="0" width="512" height="512" preserveAspectRatio="none" href="{fade}"/></mask>')
     defs += [D.symbol(s, repo) for s in sorted(drawing.stencils() | stencils_of(decor))]
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         css = fh.read()
@@ -883,6 +940,12 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     if tone_paths:
         add('shading.gen.tone', f'<g id="tone" opacity="{sh["opacity"]}" clip-path="url(#rm-clip-floor)">'
             + ''.join(tone_paths) + '</g>')
+    if lit:
+        add('terrain.gen.tone', f'<rect id="tone.light" x="0" y="0" width="512" height="512" '
+            f'fill="{colour_of(tokens, sh["light"])}" opacity="{sh["light_opacity"]}" mask="url(#rm-tone-light)" '
+            'clip-path="url(#rm-clip-floor)"/>')
+    if fade:
+        by_id(root, 'water.gen').set('mask', 'url(#rm-water-fade)')
     for k, rgba in sorted(drops.items()):
         add('shading.gen.drop', f'<image id="drop.L{k}" x="0" y="0" width="512" height="512" '
             f'preserveAspectRatio="none" href="{png_uri(rgba)}"/>')
@@ -924,7 +987,8 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
         render_png(svg_path, os.path.join(bundle.zone, 'map.png'), size)
         out = svg_path
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()), 'copied': copied, 'hidden_missing': missing, 'tone': tone_info, 'drop': drop_info,
-            'labels': len(labels), 'levels': levels, 'height_range': [round(heights.lo, 2), round(heights.hi, 2)]}
+            'labels': len(labels), 'levels': levels, 'height_range': [round(heights.lo, 2), round(heights.hi, 2)],
+            'main_floor': round(heights.main, 2)}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     bundle.log('compose', t0, preview=preview, levels=len(levels), regions=tone_info['regions'],
                ramps=tone_info['ramps'], drop_levels=len(drops), labels=len(labels), art=len(copied['art']))

@@ -50,7 +50,8 @@ Heights are in yalms, up positive. `frame.json` holds the map's scale and levels
      {"op": "drop", "ids": ["458:33"], "why": "the upper shop's floor over the lower shop"},
      {"op": "drop", "box": [250, 250, 270, 270], "h": [5, 30], "why": "..."},
      {"op": "keep", "ids": ["0:12"], "why": "the fountain"},
-     {"op": "scenery", "ids": ["0:88"], "why": "the city wall beyond the map's edge"}]}]}
+     {"op": "scenery", "ids": ["0:88"], "why": "the city wall beyond the map's edge"},
+     {"op": "scenery", "box": [244, 143, 255, 156], "h": [-10, -5], "why": "the airship's deck in the north-west dock"}]}]}
 ```
 
 - **Layers.** You decide them. A layer is one picture. Give it a short `name` (it becomes a file name: letters, digits, `-`) and a `why`. Floor stacked over other floor needs either its own layer or a trim that exposes both; choose what reads best, and say why.
@@ -58,7 +59,7 @@ Heights are in yalms, up positive. `frame.json` holds the map's scale and levels
 - **cut.** Drop everything above the layer's floor surface plus `above` yalms (the floor surface is the highest target floor at each point, smoothed), or above a fixed height `h`. Add `box` to limit it to an area. This is the old fixed cut; use it where it works.
 - **drop.** Remove meshes by `ids`, or the triangles whose centre lies in a `box` and an `h` range (of the meshes in `ids`, or of every mesh).
 - **keep.** Spare meshes or triangles (same keys) from every drop and cut.
-- **scenery.** Tag meshes as scenery: context that is not part of the place (a rampart of the next zone). It renders as usual; the tag reaches the later agents.
+- **scenery.** Tag meshes as scenery: context that is not part of the place (a rampart of the next zone). It renders as usual; the tag reaches the later agents. With a `box` (and `h`) instead of `ids`, it marks the floor there as a vehicle's deck, not floor (below).
 - A mesh id is `<source>:<placement>`: `0:401` is a zone object, `458:36` an object of sub-area 458.
 - Every operation gets a `why` that a person can check: what the geometry is and why it goes or stays.
 
@@ -67,6 +68,8 @@ Heights are in yalms, up positive. `frame.json` holds the map's scale and levels
 The map is drawn from what you leave. Keep what the game's own map shows even if nobody walks on it: fountains and monuments, the towers and arcs it draws, the full stairways to the neighbouring zones up to where they leave the map. Look at `gamemap.webp` (with its shift) for them, then find each in the renders. The notes may name more.
 
 Do not keep roofs over walkable floor.
+
+Vehicles are not floor. The walkable deck of an airship or a boat moored in the zone is reached in the bake, but the map does not draw it. Mark each deck with a `scenery` op with a tight `box` and an `h` range around the deck. Coverage then leaves it out, and the cartographer is not asked to draw it. The vehicle still renders; leave it in the picture.
 
 ## Done
 

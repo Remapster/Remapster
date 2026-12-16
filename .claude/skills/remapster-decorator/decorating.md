@@ -31,6 +31,7 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 | `drawing.svg` | the approved floorplan. Its `interiors` are the rooms; its ids name walls, rooms and floors |
 | `unwalked.json` | the floor nobody walks: each piece's id, reason (water, behind a counter, raised or closed off, past an exit), box, room, area and how much of it the floorplan holds. Pieces with `explained_by` are already explained (by an exit label) |
 | `brief.md` | the earlier roles' findings, the map's kind and scale, levels, exits, doors, the Rooms table, markers (shopkeepers stand at the shop markers), and "The pictures": each layer and the scenery the surveyor marked in it (towers, arcs, ramparts, stairways past the exits) |
+| `water.webp` | the water seen from above, with the floor and walkways over it: grey where there is water (its height; the sidecar `.json` has the min and max in yalm), transparent elsewhere. Missing when no water shows. It runs on to the map's edge where the water is open sea or a lake with no shore |
 | `gamemap.webp` | the game's own map: its landmarks and its names. Offset from the data (use `--shifted`) |
 | `texturemap.<layer>.webp`, `heightmap.<layer>.webp` | the place from above, per layer, and its heights (8-bit; the sidecar `.json` has the min and max in yalm). The height maps show where the floor rises with no wall: where you look for stairs |
 | `features.geojson` | doors, exits, sub-areas (rooms) and markers |
@@ -60,17 +61,26 @@ view preview <u0> <v0> <size>
 
 ### `out/decor.svg`
 
-`viewBox="0 0 512 512"` and exactly three top-level groups, in this order:
+`viewBox="0 0 512 512"` and exactly these top-level groups, in this order (leave out `water` when the map has none):
 
 | group | what goes in it | classes |
 |---|---|---|
-| `landmarks` | what the game map draws as a landmark: a fountain, a monument, a tower, a big building or block, arcs and ramparts as context. Landmarks first, before any label | `rm-m-building` with `rm-f-building`; water `rm-f-water_city` with `rm-m-water_edge`; `rm-m-decoration`, `rm-m-detail`; stencils (`tower`, `building`, `bridge`...) |
+| `water` | the water the map shows, under the floor (below) | `rm-f-water`, `rm-f-water_city`, `rm-f-pond`; a stroke-only `rm-m-water_edge` for a pond's edge |
+| `landmarks` | what the game map draws as a landmark: a fountain, a monument, a tower, a big building or block, arcs and ramparts as context. Landmarks first, before any label | `rm-m-building` with `rm-f-building`; `rm-m-decoration`, `rm-m-detail`; stencils (`tower`, `building`, `bridge`...) |
 | `decorations` | the small things that say why floor is not walked: a counter, a planter, a tree, a plinth, a basin rim, a slope's hatching | `rm-m-detail`, `rm-m-decoration`, `rm-f-*` fills; stencils (`tree`, `tuft`, `rock`, `ripple`...) |
 | `stairs` | one `<g id="flight.<name>">` per flight of stairs, holding only its treads, with a `<desc>` saying what the texture map shows there. Empty when there are none | `rm-m-step` lines (`<path>` or `<line>`) |
 
 A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`: width and height are its `size_px` divided by 4, and (x, y) the point you place it at minus its `anchor_px` divided by 4.
 
 **Explain every piece of floor nobody walks.** Each piece in `unwalked.json` without `explained_by` gets a decoration within 2 yalm of it whose `data-explains` names the piece's id (several ids, space-separated, if one decoration explains several pieces). Pick what the place shows: water for water, a counter between a shop's floor and the strip behind it, a planter or a plinth for raised floor, a slope's hatching for a ramp nobody can climb. A note of kind `draw` is named the same way, inside its box. Give your elements short ids (`fountain.basin`, `counter.kshama`).
+
+### Water
+
+The cartographer draws no water; you do. `compose` puts your `water` group under the floor and walkways, so a water shape may run up to the floor's edge and a little under it, and the floor hides the seam.
+
+- Draw water where the game map shows it, inside `water.webp`, and only there. Do not draw it over the drawn floor, not even under a bridge: stop it at the floor's edge (`decorcheck` allows 1 yalm).
+- Water that is only endless water (the open sea round a harbour, a lake that runs off the map) is not drawn to the map's edge. Draw it a little way out from the shore and stop, the way the hand-drawn maps let the sea fade into the paper. `compose` fades your water out along every edge that does not touch the floor.
+- A fountain's basin or a channel in a street is water too, if `water.webp` shows it. Floor in `unwalked.json` with the reason water is explained by the water shape over it (`data-explains`).
 
 ### Stairs
 
@@ -107,10 +117,11 @@ The cartographer drew every rise or fall with no wall as plain floor. You find t
 
 ## Order of work
 
-1. Landmarks.
-2. Stairs: candidates from the height maps, then the texture map for each.
-3. Decorations, one for each piece of floor nobody walks and each `draw` note.
-4. Labels and leader lines.
+1. Water.
+2. Landmarks.
+3. Stairs: candidates from the height maps, then the texture map for each.
+4. Decorations, one for each piece of floor nobody walks and each `draw` note.
+5. Labels and leader lines.
 
 ## Checking and revising
 
@@ -119,7 +130,7 @@ mapgen decorcheck <map>                              # one round: writes decor-i
 mapgen compose <map> --preview --role decorator      # writes decor-in/preview/map.png and prints a free check; 3 per round
 ```
 
-`decorcheck` errors: the floorplan changed; a piece of floor nobody walks or a `draw` note with nothing that explains it; a label with no source, a box across a wall, a leader that does not end on floor, a room label off its room; a tread off the drawn floor, a flight whose treads are not square to the rise under them (within 15° of the level height map's slope) or that stands on flat floor; any trace of material you were never given. Warnings: labels that overlap. Fix every error. `decorcheck-details.md` has the tables (what explains each piece, the notes, the stairs, the labels); open it only when a line is not enough.
+`decorcheck` errors: the floorplan changed; water outside `water.webp` or over the drawn floor (more than 1 yalm² beyond a 1-yalm margin); a piece of floor nobody walks or a `draw` note with nothing that explains it; a label with no source, a box across a wall, a leader that does not end on floor, a room label off its room; a tread off the drawn floor, a flight whose treads are not square to the rise under them (within 15° of the level height map's slope) or that stands on flat floor; any trace of material you were never given. Warnings: labels that overlap. Fix every error. `decorcheck-details.md` has the tables (what explains each piece, the notes, the stairs, the labels); open it only when a line is not enough.
 
 Then look at the preview beside the game map and the gallery. Ask whether it reads like the game map: the same landmarks, the same names in the same places, stairs where the place climbs, hand-drawn and uncluttered. Stop after 3 rounds, or when a round changes nothing.
 

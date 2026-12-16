@@ -24,8 +24,8 @@ The surveyor's also holds its previous trim.json, if any. The cartographer's and
 - after `agent-in --from-failed` (a send-back after agent-out refused the attempt, SPEC 22): the failed attempt's outputs
   in place of the previous ones, and previous/ with its notes.md, findings.json and last check report;
 - the decorator: the approved drawing.svg (its input, never its output), unwalked.json (the floor nobody walks, each
-  piece with its reason, box and how much of it the drawing holds, from decorcheck.unwalked_doc), and its previous
-  decor.svg and labels.json, if any.
+  piece with its reason, box and how much of it the drawing holds, from decorcheck.unwalked_doc), the water seen from
+  above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, if any.
 
 Every placed file is read-only. The images are hardlinks (copies on Windows), so their originals in zones/ are
 read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's. The role's check (drawcheck or
@@ -74,6 +74,7 @@ LINK = os.name != 'nt'                      # Windows: copies, so no read-only f
 # role is stale when one changes. The data stages' committed outputs, and the surveyor's.
 DATA = ('frame.json', 'walkable.geojson', 'edges.geojson', 'features.geojson')
 SURVEYED = ('trim.json', 'extract/heightmap.*', 'extract/floor.geojson')
+WATER = ('extract/water.*',)                # the water seen from above: the replay writes it, the decorator reads it
 
 
 @dataclass(frozen=True)
@@ -116,12 +117,12 @@ class Role:
         return skill + (COMMON_DOCS if self.draws else [])
 
 
-ROLES = {'surveyor': Role('surveyor', 'survey-in', 'cover', ('trim.json',), SURVEYED,
+ROLES = {'surveyor': Role('surveyor', 'survey-in', 'cover', ('trim.json',), SURVEYED + WATER,
                           ('surveyor.notes.json', 'frame.json', 'walkable.geojson', 'features.geojson'), draws=False),
          'cartographer': Role('cartographer', 'agent-in', 'drawcheck', ('drawing.svg',), ('drawing.svg',),
                               ('cartographer.notes.json',) + DATA + SURVEYED),
          'decorator': Role('decorator', 'decor-in', 'decorcheck', ('decor.svg', 'labels.json'),
-                           ('decor.svg', 'labels.json'), ('decorator.notes.json', 'drawing.svg') + DATA + SURVEYED,
+                           ('decor.svg', 'labels.json'), ('decorator.notes.json', 'drawing.svg') + DATA + SURVEYED + WATER,
                            inputs=('drawing.svg',))}
 ORDER = tuple(ROLES)
 # Calls that run a check without its log: importing the pipeline's code instead of running its CLI (SPEC 19).
@@ -328,7 +329,7 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
     if has_layers:
         for name in sorted(os.listdir(extracted)):
-            if name.startswith(IMAGES):
+            if name.startswith(IMAGES) or (R.name == 'decorator' and name.startswith('water.')):
                 link(os.path.join(extracted, name), name)
     for name in sorted(os.listdir(bundle.zone)):
         if name == 'features.geojson' or (name.startswith(('heightmap.', 'texturemap.')) and not has_layers):

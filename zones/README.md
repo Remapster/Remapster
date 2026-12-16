@@ -8,10 +8,10 @@ zones/<zone>/map<N>/         per-map files; N is Remapster's 1-based map number 
                              L<k> below is the 0-based level (0 is the lowest floor)
   frame.json                 the map frame: record, transform, bounds, grids, levels
   heightmap.L<k>.webp .json  height per level, 8-bit gray stored as RGBA; the sidecar holds that level's min and max in yalm
-                             (a map with trim.json keeps these in build/ instead: its layer maps are in extract/)
+                             (compose's tone source, for every map; a map with trim.json has its layer maps in extract/)
   trim.json                  the surveyor's trim: layers and the geometry each removes (SPEC 16)
   extract/                   heightmap.<layer> and texturemap.<layer> (not in git) per layer; floor.geojson, the floor
-                             nobody walks (SPEC 18)
+                             nobody walks (SPEC 18); water.webp .json, the water seen from above (SPEC 23)
   <role>.notes.json          notes from people for the surveyor, cartographer or decorator on this map (SPEC 18, 21)
   <role>.status.json         that role's state, decisions, findings, approvals and history
   walkable.geojson           walkable pieces, interiors, water, unreached components (map units)

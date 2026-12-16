@@ -469,6 +469,7 @@ Each floor is tinted from dark to light as height rises, over the map's walkable
   - `shading.height.high` is about white, so under multiply the highest floor is left untinted.
   - `shading.height.low` is a dark warm brown near the ink shadow.
   - The strength comes from `shading.height.opacity`.
+  - Section 23 ties the plain colour to the main floor instead of the highest.
 
 ### 2. Drop shadow, for edges that are not clear-cut
 
@@ -773,7 +774,7 @@ Added 2026-12-15, the owner's decision after decorator pass 2 of 245: "shift one
 
 **What goes.** The `stairs` stage (`tools/mapgen/stairs.py`), its tests, its output in `zones/` and `build/`, and every reader of it: the brief's stair regions, drawcheck's `stairs` and `tread count` rows, compose's stair list, and the sandbox's link to it. `texture` still writes the visual depth (section 7), which nothing in the pipeline reads now.
 
-**The cartographer** draws floors, walls and edges, doors, rooms, thin blocks, context and water. A height change with no wall is plain floor. A `stairs` group, an `rm-m-step` line or the `stairs` stencil in `drawing.svg` is a structure error.
+**The cartographer** draws floors, walls and edges, doors, rooms, thin blocks and context (water too, until section 23). A height change with no wall is plain floor. A `stairs` group, an `rm-m-step` line or the `stairs` stencil in `drawing.svg` is a structure error.
 
 **The decorator** finds, decides and styles the stairs as section 8 says, in a third group of `decor.svg`, `stairs`, and records each candidate (flight or ramp) as a finding in `decorator.status.json`. `decorcheck` checks the flights (section 19), `check` reports them as L8, and `compose` maps them onto `steps.gen.stairs` and shades each as a slope (10.1, 10.2).
 
@@ -808,7 +809,7 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 
 | role | `inputs` (files in `zones/<zone>/map<N>/`) | `outputs` |
 |---|---|---|
-| surveyor | `surveyor.notes.json`, `frame.json`, `walkable.geojson`, `features.geojson` | `trim.json`, `extract/heightmap.*`, `extract/floor.geojson` |
+| surveyor | `surveyor.notes.json`, `frame.json`, `walkable.geojson`, `features.geojson` | `trim.json`, `extract/heightmap.*`, `extract/floor.geojson`, `extract/water.*` (section 23) |
 | cartographer | `cartographer.notes.json`, the data stages' outputs (`frame.json`, `walkable.geojson`, `edges.geojson`, `features.geojson`) and the surveyor's outputs | `drawing.svg` |
 | decorator | `decorator.notes.json`, `drawing.svg`, the data stages' and the surveyor's outputs | `decor.svg`, `labels.json` |
 
@@ -904,6 +905,25 @@ codex exec --cd <repo> -s workspace-write -c model_reasoning_effort="medium" \
 ### 22.6 Reading less
 
 Both drawing skills and the role agents say to read `brief.md` once, with the Read tool, and to keep what is needed in `out/notes.md`. In the runs the agents read the 25k-character brief twice, once through the persisted-output file of a `cat`. The short check reports (22.2) and `measure` (22.4) replace the other large tool outputs the audit found.
+
+## 23. Water, shading from the main floor, vehicles
+
+Added 2026-12-16, the owner's decisions after the city runs of 230, 235 and 246.
+
+**Water moves to the decorator**, as the stairs did (section 20).
+- `extract build` (and `extract water <map>`) writes `extract/water.webp` with its sidecar, lossless 8-bit like a height map: the water seen from above, with the floor and walkways laid over it. The source is the collision mesh's water (terrain `water_terrain`, 9): its triangles, rasterised at their height, show where no layer draws anything higher than the water plus 1 yalm. Pixels where no layer draws anything at all (the open view past the town) join the water they touch, so a harbour's sea runs on to the map's edge. The file is removed when no water shows; the sidecar lists the layers. It is one of the surveyor's outputs and one of the decorator's inputs.
+- Checked on 235, whose own visual water mesh (`water2`) covers 97% of the collision water that shows (726,239 of 751,000 pixels), and on 246, which has no water mesh: the collision water at -17 lies under the four docks, and the open view joins it. Replaying 235 and 246 left their height maps and `floor.geojson` byte-identical.
+- The cartographer draws no water. Water in `drawing.svg` is a structure error (an empty `water` group, which older drawings have, is dropped), and the brief says the decorator draws it. 245's approved drawing lost its two gutters mechanically and is recorded as pending; its decorator is stale (its new input).
+- The decorator draws `water` first in `decor.svg`: where the game map shows water, inside `water.webp`, never over the drawn floor, and not out to the map's edge where it is only endless water. `decorcheck` errors on more than 1 yalm² of a water shape outside `water.webp` grown by 1 yalm, or over the drawn floor (floors and rooms) shrunk by 1 yalm, and on water drawn where no `water.webp` exists. The `water` group may be left out.
+- `compose` puts the `water` layer under `terrain` (the floor), and fades it out along every edge that does not touch the floor, over `fills.water.fade_px` (64 px at 2048).
+
+**Shading from the main floor.** Section 10.1's tone ran from dark at the lowest floor to white at the highest, so 230's street, near the bottom of its range, came out dark. Now the main floor keeps the plain floor colour, higher floors get lighter and lower floors darker:
+- The main floor is the area-weighted median height of the drawn lowest-level floor: the street a reader stands on. 230: -0.83 yalm (range -2.17 to 8.82); 245: -0.02 (range -6 to 6.03).
+- A height is a signed step from the main floor, `trunc((h - main) / span * (bands - 1))`, where `span` is the larger of the two sides, so a step means the same height above and below.
+- Steps below are multiplied toward `shading.height.low` as before. Steps above get `shading.height.light` (white) at up to `light_opacity` in a normal-blend group in `terrain`, because the multiplied `shading` layer can only darken.
+- The level height maps `heightmap.L<k>` are committed in `zones/` for every map again (section 18 had moved them to `build/` for extracted maps). `compose` reads them only, so a clean checkout and one with `build/` give byte-identical maps (checked on 245).
+
+**Vehicles are not floor.** The walkable deck of an airship or a boat is reached in the bake, but the map does not draw it. The surveyor marks each deck with a `scenery` op that has a `box` (and `h`) instead of `ids`. Floor there leaves the coverage target, the floor nobody walks and `drawcheck`'s floor (it counts as excluded). On 246, four boxes over the airship decks (-10 to -7.6) take 378 reached spans out of the target; `extract cover` still passes.
 
 ## Review responses
 

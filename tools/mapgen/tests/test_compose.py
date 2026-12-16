@@ -27,12 +27,10 @@ FLOOR = '<path id="floor.street" class="rm-f-floor_built" d="M20,20 L220,20 L220
 RING = '<path id="wall.out" class="rm-m-wall_built" d="M20,20 L220,20 L220,120 L20,120 Z"/>'
 
 # A town street in two terraces split by a built wall at x = 120, a level-1 walkway over the west terrace with the
-# street edge under it hidden, a door, a tree, a building and some water; the decorator's flight of steps.
+# street edge under it hidden, a door, a tree and a building; the decorator's water and flight of steps.
 TERRACES = HEAD + f'''
 <g id="floor-L0">{FLOOR}</g>
 <g id="floor-L1"><path id="floor.walkway" class="rm-f-floor_built" d="M60,40 L80,40 L80,100 L60,100 Z"/></g>
-<g id="water"><path id="pond" class="rm-f-water_city" d="M150,30 L170,30 L170,40 L150,40 Z"/>
-  <path id="pond.edge" class="rm-m-water_edge" d="M150,30 L170,30 L170,40 L150,40 Z"/></g>
 <g id="context"><path class="rm-f-floor_built" d="M220,60 L260,60 L260,80 L220,80 Z"/></g>
 <g id="interiors"/>
 <g id="buildings"><path id="house" class="rm-m-building rm-f-building" d="M190,90 L210,90 L210,110 L190,110 Z"/></g>
@@ -45,13 +43,15 @@ TERRACES = HEAD + f'''
 '''
 
 
-def decor(stairs):
-    """A decor.svg (SPEC 19, 20) holding only these flights."""
-    return HEAD + f'<g id="landmarks"/><g id="decorations"/><g id="stairs">{stairs}</g></svg>'
+def decor(stairs, water=''):
+    """A decor.svg (SPEC 19, 20, 23) holding only these flights and this water."""
+    return HEAD + f'<g id="water">{water}</g><g id="landmarks"/><g id="decorations"/><g id="stairs">{stairs}</g></svg>'
 
 
+POND = ('<path id="pond" class="rm-f-water_city" d="M150,30 L170,30 L170,40 L150,40 Z"/>'
+        '<path id="pond.edge" class="rm-m-water_edge" d="M150,30 L170,30 L170,40 L150,40 Z"/>')
 GATE_FLIGHT = decor('<g id="flight.gate"><desc>a short flight by the gate</desc>'
-                    '<path id="tread.1" class="rm-m-step" d="M100,30 L100,36"/></g>')
+                    '<path id="tread.1" class="rm-m-step" d="M100,30 L100,36"/></g>', POND)
 # The same street with the terraces joined by the decorator's flight (x 110 to 118) and no wall between them.
 STAIR_JOIN = HEAD + f'''
 <g id="floor-L0">{FLOOR}</g>
@@ -223,7 +223,8 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(info['tone']['regions'], 3)                     # two terraces and the walkway
 
     def test_terraces_joined_by_stairs(self):
-        """Two flat tones and a ramp on the stairs, no isoband edge, no shadow on the stairs."""
+        """Two flat tones and a ramp on the stairs, no isoband edge, no shadow on the stairs. The east terrace is
+        the larger, so it is the main floor (plain) and the west one is darkest (SPEC 23)."""
         h = street(lambda x, y: np.clip((x - 110) * 0.6, 0, 6))
         b = self.repo.bundle(STAIR_JOIN, {0: h}, decor=JOIN_FLIGHT)
         root = parse(compose.build(b, self.repo.root))
@@ -231,10 +232,10 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual((info['regions'], info['ramps'], info['isoband_regions']), (2, 1, 0))
         flat = [p for p in by_id(root, 'tone') if not p.get('fill').startswith('url')]
         self.assertEqual(sorted(p.get('fill') for p in flat),
-                         sorted([compose.tone_colour(TOKENS, 0, 5), compose.tone_colour(TOKENS, 4, 5)]))
+                         sorted([compose.tone_colour(TOKENS, -4, 5), compose.tone_colour(TOKENS, 0, 5)]))
         grad = root.find('.//{http://www.w3.org/2000/svg}linearGradient')
         stops = [s.get('stop-color') for s in grad]
-        self.assertEqual(stops, [compose.tone_colour(TOKENS, 0, 5), compose.tone_colour(TOKENS, 4, 5)])
+        self.assertEqual(stops, [compose.tone_colour(TOKENS, -4, 5), compose.tone_colour(TOKENS, 0, 5)])
         self.assertLess(float(grad.get('x1')), float(grad.get('x2')))          # dark at the foot, up is east
         self.assertEqual(len(by_id(root, 'shading.gen.drop')), 0)
 
@@ -270,6 +271,43 @@ class ComposeTests(unittest.TestCase):
         root = parse(compose.build(b, self.repo.root))
         self.assertEqual(set(tone_fills(root)), {'#ffffff'})
         self.assertEqual(len(by_id(root, 'shading.gen.drop')), 0)
+
+    def test_band_from_main_floor(self):
+        """SPEC 23: the main floor is step 0, one scale both ways, clipped at bands-1; a flat map is all step 0."""
+        hs = compose.Heights.__new__(compose.Heights)
+        hs.lo, hs.hi, hs.main, hs.bands = -2.0, 8.0, 0.0, 5
+        self.assertEqual(list(hs.band(np.array([-2.0, 0.0, 1.9, 2.0, 8.0, 20.0]))), [-1, 0, 0, 1, 4, 4])
+        hs.lo = hs.hi = hs.main = 3.0
+        self.assertEqual(hs.band(3.0), 0)
+        self.assertEqual(compose.tone_colour(TOKENS, -4, 5), TOKENS['shading']['height']['low'])
+        self.assertEqual(compose.tone_colour(TOKENS, 4, 5), '#ffffff')
+        self.assertEqual((compose.light_grey(-2, 5), compose.light_grey(4, 5)), ('#000000', '#ffffff'))
+
+    def test_walkway_above_the_main_floor_is_lighter(self):
+        """SPEC 23: the street keeps the plain floor colour and the walkway over it is lit, not the street darkened."""
+        b = self.repo.bundle(TERRACES, {0: street(lambda x, y: np.zeros(x.shape)), 1: walkway()}, decor=GATE_FLIGHT)
+        root = parse(compose.build(b, self.repo.root))
+        self.assertEqual({f for f in tone_fills(root) if not f.startswith('url')}, {'#ffffff'})
+        self.assertIsNotNone(by_id(root, 'tone.light'))
+        self.assertEqual(b.read_json('compose', 'compose.json')['main_floor'], 0.0)
+        png = os.path.join(b.zone, 'map.png')
+        self.assertGreater(lum(png, 65, 70), lum(png, 40, 70) + 10)
+
+    def test_water_under_the_floor_fades_at_open_edges(self):
+        """SPEC 23: decor water goes in water.gen under terrain, with a fade mask that is clear where the water meets
+        the floor and fades out at its open edge."""
+        sea = '<path id="sea" class="rm-f-water" d="M220,20 L300,20 L300,120 L220,120 Z"/>'
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros(x.shape))}, decor=decor('', sea))
+        root = parse(compose.build(b, self.repo.root))
+        self.assertEqual(parent_id(root, 'sea'), 'water.gen.fill')
+        layers = [el.get('id') for el in root if compose.is_layer(el)]
+        self.assertEqual(layers.index('water'), layers.index('terrain') - 1)
+        mask = by_id(root, 'water.gen').get('mask')
+        self.assertEqual(mask, 'url(#rm-water-fade)')
+        a = image_of(by_id(root, 'rm-water-fade').find('{http://www.w3.org/2000/svg}image'))[..., 0]
+        k = SIZE / 512
+        self.assertEqual(a[int(70 * k), int(222 * k)], 255)                      # against the floor: clear
+        self.assertLess(a[int(70 * k), int(299.5 * k)], 30)                      # the open edge: faded out
 
     def test_hide_hook(self):
         self.repo.settings(hidden=['wall.mid', 'house', 'nothing.here'])
