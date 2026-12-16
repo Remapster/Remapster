@@ -1,0 +1,350 @@
+# Map generation pipeline, phase 2: the queue
+
+Status: draft, 2026-12-15. Nothing in it is built. Phase 1 is [SPEC.md](SPEC.md) on branch `remapster-mapgen` (PR #8): the surveyor, cartographer and decorator, their sandboxes, notes and status files (sections 16 to 20). This spec adds the queue that runs those three roles on many maps, started by hand. Phase 3 (scheduled runs, priority) is out of scope; section 10 says where it would plug in.
+
+## 1. What phase 2 adds
+
+Today a person runs each role on one map and approves each step. Phase 2 lets Akaden or Spalose tell their agent (Claude Code or Codex) "pick 5 more maps for the pipeline", and the agent runs every stale role on those maps with no human in between. The one human check is the pull request at the end. Merging it is the approval.
+
+Phase 2 adds four things:
+
+- **An Action** that opens or updates one issue per zone when someone pushes a change to a zone's notes on `master` (section 4).
+- **An orchestrator skill**, `.claude/skills/remapster-pipeline/`, that any main agent in the repo can load (section 3).
+- **The run flow**: claim an issue, run the stale roles as fresh subagents, review their output against the notes, open one PR per map, or give up with a comment (sections 5 to 7).
+- **Setup notes** for a second runner, Spalose (section 8).
+
+The default branch of this repo is `master`. The owner's decisions say "main"; this spec means `master` wherever they say main.
+
+**What does not change.** The roles, their sandboxes, their checks and their 3 rounds stay as phase 1 has them. Phase 2 changes no file under `tools/mapgen/`, except for the requests in section 11 that PR #8 does not cover.
+
+**Never, by rule:**
+
+- requeue maps because a role's skill or instructions changed;
+- a script that reruns many maps at once;
+- priority. Pickup is oldest issue first, or lowest zone id first for new maps.
+
+### 1.1 What phase 2 relies on from phase 1
+
+| Command or file | Phase 2 uses it to |
+|---|---|
+| `zones/<zone>/map<N>/<role>.notes.json` | know what people asked for. Only people edit notes. A change on `master` triggers the Action. The orchestrator reviews against the notes diff. |
+| `zones/<zone>/map<N>/<role>.status.json`, with the real input blobs of each run (notes and upstream files) | let `stale` decide what to run, and record each run's approval |
+| `python -m tools.mapgen stale <map>` | list the roles to run on a map: every role with an input blob that differs from HEAD, and every role after it. Skill edits never count. A role with no status file counts as stale (section 11). |
+| `python -m tools.mapgen notes <map>` | check the format and leak rule of starter notes, and of the status files before the PR |
+| `.claude/skills/remapster-surveyor`, `-cartographer`, `-decorator` (SKILL.md and detail files) | give each role subagent its instructions, with its `agent-in` and `agent-out` commands |
+| `agent-in <map> --role <role> [--force]` | build the role's sandbox, which is the subagent's working folder. `--force` gives a sent-back role a fresh sandbox. |
+| `agent-out <map> --role <role>` and its 3 check rounds | gate the role's output into `zones/`. A role that cannot pass it has failed that attempt. |
+| `pending` in a status file (SPEC 20) | let a later role build on an earlier role's output before any human has approved it |
+| an approval that records a merged PR URL | record that merging the map's PR approves every role run in it |
+| the sheets command, writing `docs/mapgen/sheets/<zone>/map<N>/` | give the PR its review sheets |
+| the surveyor's local settings (FFXI install path, Recast fetch) | let the surveyor run on each runner's machine (section 8) |
+| `metadata/zones/<zone>.json` | find a zone's name (the comment on its first line, `{ // Lower Jeuno`) and its number of maps |
+| `bundle.zone_dir` map keys (`245`, `151_2`) | name maps in issues, branches and PRs |
+
+## 2. Pieces and who does what
+
+```
+ person pushes notes to master ──► Action ──► issue "Pipeline: Lower Jeuno (245)"   (a pointer only)
+                                                     │
+ person: "pick 5 maps, pipeline" ──► orchestrator (main agent + remapster-pipeline skill)
+                                       │  claims issues (assigns itself)
+                                       │  per map: stale ──► surveyor? ──► cartographer? ──► decorator?
+                                       │           each a fresh subagent in its sandbox, reviewed against the notes diff
+                                       ▼
+                                     one PR per map: Closes #n, review sheets, notes table
+                                       │
+ person merges ──► status files hold the PR URL as the approval, issue closes
+```
+
+- **The Action** knows only which notes changed. It never runs a role.
+- **The issue** points a zone into the queue. The orchestrator never reads instructions from its text. What to run comes from `stale`, what was asked comes from the notes.
+- **The orchestrator** is the main agent the person is talking to, once it loads `remapster-pipeline`. It claims, runs, reviews, opens the PRs and gives up when it must.
+- **Role agents** are fresh subagents, one per role attempt, each with its role skill. They see only their sandbox and the feedback text the orchestrator writes. They never see Spalose's art for the zone.
+- **The person** starts a run, answers a `needs-human` issue, and reviews and merges the PRs.
+
+## 3. The orchestrator skill
+
+`.claude/skills/remapster-pipeline/`:
+
+| File | Holds |
+|---|---|
+| `SKILL.md` | When to load it ("pipeline", "new maps", "pick N maps"). The two modes and the rule to ask when the person names neither. The run loop in ten lines. The hard rules: never touch notes, never pass art or a description of the zone's art to a role, no mass rerun, no priority, at most 2 send-backs per role. Signing (section 6.4). Links to the files below. |
+| `queue.md` | Pickup in both modes, claiming, counting maps toward N, starter notes for new maps, and the exact `gh` commands. |
+| `run.md` | One map: `stale`, building a sandbox, starting a role subagent (Claude Code and Codex), what the subagent's prompt holds, recording `pending`, checking the issue between roles. |
+| `review.md` | Reviewing a role against the notes diff, what counts as handled, writing feedback, send-backs, and the give-up comment. |
+| `pr.md` | Branch name, commits, sheets, recording the approval, the PR body template, and the issue's labels after the PR. |
+| `setup.md` | A new runner's setup (section 8). |
+
+The skill uses only `git`, `gh`, and `python -m tools.mapgen`. It uses no shell pipes, no shell globs and no shell-specific variables, so it runs the same on Windows, Linux and macOS. It filters `gh` output with `--json` and `--jq`. It writes comment and PR bodies to files under `build/pipeline/` and passes them with `--body-file`.
+
+## 4. The Action
+
+### 4.1 Workflow
+
+`.github/workflows/pipeline-issues.yml`:
+
+```yaml
+name: Pipeline issues
+on:
+  push:
+    branches: [master]
+    paths: ['zones/**/*.notes.json']
+permissions:
+  contents: read
+  issues: write
+concurrency: pipeline-issues
+jobs:
+  file:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python .github/scripts/pipeline_issues.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          PUSHER: ${{ github.event.pusher.name }}
+```
+
+It uses `GITHUB_TOKEN` only. `concurrency` stops two pushes in a row from opening two issues for one zone.
+
+### 4.2 Script
+
+`.github/scripts/pipeline_issues.py` uses the standard library and the `gh` CLI that the runner already has. In order:
+
+1. **Changed notes.** `git diff --name-only BEFORE AFTER -- zones/*/map*/*.notes.json`, deleted files included. If `BEFORE` is all zeros (a new branch or a force push), it diffs against `AFTER`'s first parent.
+2. **Group by zone.** Each path `zones/<z>/map<N>/<role>.notes.json` gives the zone, the map key (`<z>` when `metadata/zones/<z>.json` lists one map, else `<z>_<N>`) and the role.
+3. **Labels.** If `gh label list` lacks `pipeline` or `needs-human`, it creates them:
+   - `pipeline`: "Notes changed; the map pipeline queue picks this zone up".
+   - `needs-human`: "The pipeline gave up; read the last comment".
+4. **Per zone.** It lists open issues labelled `pipeline` (`gh issue list --label pipeline --state open --json number,body,createdAt`) and matches the marker `<!-- pipeline-zone: <z> -->` in the body.
+   - **Found**: it comments on the oldest match (4.4).
+   - **None**: it opens a new issue (4.3), labelled `pipeline`.
+
+It never edits issue text, assignees or other labels. It reads the zone name from the first-line comment of `metadata/zones/<z>.json`, and falls back to `zone <z>`.
+
+Its pure parts (path parsing, the marker, the bodies) get unit tests beside it. They run with `python -m unittest` on any OS.
+
+**It cannot loop.** Notes are human instructions only. The orchestrator rejects any role output that changes a notes file, and opens no PR that does (6.1). So merging a pipeline PR never matches the Action's path filter. Issues and comments made with `GITHUB_TOKEN` start no workflow either.
+
+### 4.3 Issue
+
+Title: `Pipeline: Lower Jeuno (245)`. Body:
+
+```
+<!-- pipeline-zone: 245 -->
+Notes changed for Lower Jeuno (245). This issue puts the zone in the map pipeline queue. An agent with the
+remapster-pipeline skill picks it up and decides what to run from `python -m tools.mapgen stale <map>`,
+never from this text.
+
+Maps: `245` (zones/245/map1)
+
+### Changes
+- abc1234, pushed by Akaden: `245` cartographer, decorator. Diff: <compare link>
+```
+
+The marker is `<!-- pipeline-zone: <zone id> -->`, alone on the first line. Zone ids are plain integers.
+
+**Multi-map zones.** There is one issue per zone. "Maps" lists every `zones/<z>/map<N>/` folder at `AFTER`, by map key (`151_1` (zones/151/map1), `151_2` (zones/151/map2)). Each change line names the maps whose notes changed and the roles for each.
+
+### 4.4 Comment
+
+```
+Notes changed in abc1234, pushed by Akaden.
+
+- `151_1`: cartographer
+- `151_2`: surveyor, decorator
+
+Diff: https://github.com/<owner>/<repo>/compare/<BEFORE>...<AFTER>
+```
+
+The roles listed are those whose notes file changed. `stale` adds the later roles at run time. The pusher is written without `@`, so the comment notifies nobody.
+
+## 5. Pickup
+
+The person tells their agent one of:
+
+- **"pipeline"** (or "pick N maps for the pipeline"): take open `pipeline` issues.
+- **"new maps"**: start zones that have never run.
+
+If the request names neither, the orchestrator asks which one before doing anything. If no N is given, it asks for that too.
+
+### 5.1 Pipeline mode
+
+1. List open issues labelled `pipeline`, without `needs-human`, with no assignee, oldest first. If the person named zones, keep only those.
+2. Skip a zone if any of its maps has an open PR from `pipeline/<map key>` (6.1). That map's earlier run is still under review.
+3. **Claim**: `gh issue edit <n> --add-assignee @me`. Read the issue again. If anyone else is now assigned too, unassign yourself and skip it. Two runners racing for one issue both skip it, and the next pickup gets it.
+4. Count the zone's maps toward N. Stop claiming when the count reaches N. The last zone may take the count past N, because a zone is claimed whole.
+5. Run each claimed issue in turn (section 6), one map at a time.
+
+### 5.2 New-maps mode
+
+1. A zone is new when `metadata/zones/<z>.json` lists at least one map, and the repo has no `zones/<z>/map*/*.status.json` and no open `pipeline` issue for it. Take the new zones with the lowest ids, or the zones the person named, until their maps reach N.
+2. **Starter notes.** For each map, write `zones/<z>/map<N>/surveyor.notes.json` with one note:
+   ```json
+   {"id": "first-run", "by": "<person>", "at": "<date>", "kind": "note",
+    "applies_to": {"name": "map"}, "text": "First pipeline run of this map.", "why": "new maps pick"}
+   ```
+   Run `python -m tools.mapgen notes <map>` on each map. Commit them in one commit, `Map generation: start <zone names> in the pipeline`, and push to `master`.
+3. Wait for the Action to open the issues. Poll `gh issue list --label pipeline` every 30 s, for up to 10 minutes. If an issue doesn't appear, stop and tell the person. The notes are on `master`, so the issues can be picked up later in pipeline mode.
+4. Claim and run those issues as in 5.1, steps 3 and 5.
+
+The starter note is written by the person's agent on the person's word. It is a human instruction like any other note.
+
+## 6. Running one issue
+
+For each claimed issue, with zone `z`:
+
+1. `git switch master` and `git pull`. Note HEAD as the base.
+2. Read the zone's maps from the marker and `metadata/zones/<z>.json`, never from the issue's prose.
+3. For each map, run `python -m tools.mapgen stale <map>`.
+   - **Nothing stale on every map**: comment "Nothing is stale at `<base>`; closing.", unassign, and close the issue.
+   - A map with nothing stale is listed as such in the zone's final comment and gets no PR.
+4. For each map with stale roles, on branch `pipeline/<map key>` from the base:
+   1. For each stale role, in pipeline order (surveyor, cartographer, decorator):
+      1. **Issue check.** Read the issue state. If it was closed meanwhile, stop (6.3).
+      2. Build the sandbox: `agent-in <map> --role <role>`, with `--force` on a send-back.
+      3. Start a fresh subagent with the role skill, with the sandbox as its working folder. Its prompt holds the map key, the sandbox path, "load the remapster-<role> skill and follow it", and on a send-back the feedback text (6.2). Nothing else.
+      4. When it returns, confirm that `agent-out` passed: the role's outputs in `zones/` changed, and `notes <map>` is clean.
+      5. Review the output (6.2). On a pass, record the output under `pending` in the role's status file (who: the orchestrator, why: "queue run, awaiting PR"), so the next role can build on it. Commit the role's files: `Map generation: <zone name> <role>, pipeline run for #<n>`.
+   2. Run the sheets command for the map and commit `docs/mapgen/sheets/<z>/map<N>/`.
+   3. Open the PR (6.4).
+5. When every map has a PR or nothing stale, remove the `pipeline` label from the issue. A later notes change then opens a new issue, which waits in step 5.1.2 until these PRs are merged or closed. The issue stays assigned and open until a PR closes it.
+
+### 6.1 Branches, commits and the notes rule
+
+- One branch and one PR per map: `pipeline/<map key>` (`pipeline/245`, `pipeline/151_2`). At most one open pipeline PR per map, so the name is unique.
+- Commit messages follow the house style (`Map generation: ...`) and the runner's own trailer rules.
+- **No notes.** No commit on a pipeline branch touches a `*.notes.json`. A role output that changes one fails review. Under the queue, roles hand facts forward in their status files, never as notes (section 11).
+
+### 6.2 Review
+
+After each role, the orchestrator checks the output against the notes diff, the notes for that role that changed since its last approval: `git diff <commit of the role's last approval> <base> -- <role>.notes.json`. For a role with no approval, every note counts. For each note in the diff it finds evidence that the role handled it:
+
+- a decision or finding in the role's status file that names the note's id;
+- for `draw` notes, an element in the role's output inside the note's box (`data-explains` for the decorator);
+- for `exclude` and `floor` notes, the check's own row for them;
+- for `review` notes, the spot's crop in the sheets.
+
+A note the role declined, with a reason in its status file, counts as handled. The PR table shows it as declined.
+
+**Send-back.** If a note lacks evidence, or `agent-out` failed after its 3 rounds, the orchestrator sends the role back: a fresh subagent with a fresh sandbox (`--force`) and feedback text. The text names each unhandled note by id and says what is missing, in words. It follows the notes' leak rule: no Spalose art, no description of his map of the zone, and none of the words in `sandbox.TRACES`. The previous output is in the new sandbox as its starting point, as phase 1's `agent-in` already places it.
+
+A role may be sent back at most 2 times, so it gets at most 3 attempts. Each attempt gets its own 3 check rounds from `agent-out`, so the two limits don't share a count. If the third attempt fails review, the orchestrator gives up (section 7).
+
+### 6.3 Issue closed meanwhile
+
+If the issue is closed before a role starts or before the PR opens, the orchestrator stops. It pushes the branch as it is, comments on the closed issue with the branch name and the roles it finished, and unassigns itself. It opens no PR.
+
+### 6.4 The PR
+
+After the role commits and the sheets, the orchestrator pushes, opens the PR, then records the approval: for each role run, an approval in its status file with the PR URL and the input blobs on the branch (phase 1's format). The approval takes effect when the PR merges. Until then it exists only on the branch. It commits that as `Map generation: <zone name> approvals point at <PR URL>`, then pushes again.
+
+Title: `Map generation: <zone name> (<map key>), pipeline run for #<n>`. Body:
+
+```
+Closes #<n>
+
+Pipeline run for Lower Jeuno (245), map `245`, from master at <base>.
+
+### Roles run
+| role | stale because | attempts | result |
+|---|---|---|---|
+| cartographer | cartographer.notes.json changed | 2 | agent-out passed in round 2; review passed |
+| decorator | follows the cartographer | 1 | agent-out passed in round 1; review passed |
+
+### Notes
+| note | role | asked | how it was handled | evidence |
+|---|---|---|---|---|
+| tenshodo-hall | cartographer | draw the Tenshodo HQ hall | drawn as room 456 with doors _6tc, _6tf | finding tenshodo-hall; sheet room-456.webp |
+
+### Review sheets
+docs/mapgen/sheets/245/map1/ (links to each image)
+
+### Merging
+Merging approves every role run here. The status files record this PR's URL as the approval.
+To ask for changes, close this PR and change the notes on master; the Action opens a new issue.
+This run's session: `<resume command>` on <runner>'s machine.
+
+<signature>
+```
+
+**Multi-map zones.** Each map's PR says `Closes #<n>` when every map of the zone got a PR. The first merge closes the issue; the other PRs stand on their own and still block pickup of their maps (5.1.2). If the orchestrator gave up on any map of the zone, the other maps' PRs say `Refs #<n>` instead, and the resumed run's PR says `Closes #<n>`.
+
+**Signing.** Issue comments and PR bodies follow the runner's own attribution rules. When Akaden's bot runs the queue, that is the github-attribution skill: the "via Remy" line ends every issue comment and PR body. Other runners sign as themselves. The skill states the rule and does not hard-code Remy.
+
+**On merge.** GitHub closes the issue through `Closes #<n>`. The approvals on `master` now name the merged PR, so `stale` reports nothing for the roles run. Nothing else runs.
+
+## 7. Giving up
+
+The orchestrator gives up on a map when a role fails its third attempt, or when something outside the roles fails: the surveyor's data stages, `gh`, a push. Before it releases the claim, it:
+
+1. pushes the branch as it is;
+2. comments on the issue with:
+   - the map and role, and each attempt's result: agent-out's errors, or the notes the review found unhandled, with the feedback it sent;
+   - what needs a human: an approval, a decision, or a note to change;
+   - how to resume: the agent (Claude Code or Codex), its session id, the command (`claude --resume <id>` or `codex resume <id>`), the folder to run it in, and whose machine it is on;
+   - the branch name;
+3. adds `needs-human` and removes itself as assignee.
+
+The other maps of the zone go on, and get PRs as in 6.4.
+
+**Resuming.** When a human answers on the issue, the runner resumes that session. The orchestrator reads the answer, removes `needs-human`, assigns itself again, and goes on from the failed role. The answer may grant one more attempt or approve the output as it stands. A human answer resets the send-back count for that role. If the answer is a notes change on `master`, the Action comments on this issue, and the resumed run takes the new notes from `stale`.
+
+Pickup never takes a `needs-human` issue (5.1.1).
+
+## 8. Setup notes for a new runner (outline)
+
+`setup.md` in the skill, for Spalose and anyone after him:
+
+1. **Repo and tools.** Clone with write access. Install Python with `uv`, and the tools in `tools/mapgen/README.md`.
+2. **GitHub.** `gh auth login` as yourself, with the `repo` scope. Check with `gh issue list --label pipeline`.
+3. **Codex only.** Codex reads `.agents/skills`, not `.claude/skills` (tested with Codex 0.177.4). Make the link once from the repo root, then keep it out of git with a line `.agents/skills` in `.git/info/exclude`:
+   - Linux and macOS: `ln -s ../.claude/skills .agents/skills`
+   - Windows: `mklink /D .agents\skills ..\.claude\skills` in `cmd`, with Developer Mode on.
+4. **Surveyor settings.** The FFXI install path and the Recast fetch, as the surveyor skill's local settings say.
+5. **Signing.** Your issue comments and PRs carry your own name. You need no Remy line.
+6. **Check.** Ask the agent "pick 1 map for the pipeline" on a zone Akaden names, and watch it reach a PR.
+
+## 9. Done when
+
+- The Action, on a push that changes 245's notes, opens one issue with the marker, and a second push comments on it. The script's tests pass.
+- One run on 245 goes from "pick 1 map for the pipeline" to a PR with no human step, and its merge leaves `stale 245` empty.
+- A forced failure (a role told to fail) ends with a `needs-human` comment that a person can resume from.
+- Spalose completes one run with Codex on his own machine.
+
+## 10. Where phase 3 plugs in
+
+A scheduler would start the orchestrator with "pick N maps for the pipeline" and no person present, using the same skill. Priority would only change the sort order in 5.1.1 and 5.2.1. Nothing in this spec has to change for either.
+
+## 11. Who changes what
+
+**The phase 1 worker (PR #8)**, already planned:
+- the role skills `remapster-surveyor`, `-cartographer`, `-decorator`;
+- real input blobs in status files;
+- `stale <map>`;
+- approvals that record a merged PR URL;
+- the sheets command and `docs/mapgen/sheets/`;
+- the surveyor's local settings.
+
+**Asked of PR #8 by this spec.** If PR #8 lands without them, the phase 2 implementation adds them:
+- `stale` counts a role with no status file as stale, so a new map runs every role.
+- Each role's check accepts an upstream `pending` output with a warning, as `decorcheck` already does for the cartographer's drawing (SPEC 20). It refuses a `pending` with a changed blob.
+- Under the queue, the role skills say that roles write findings to their status file, never to a notes file. This narrows SPEC 18's "any role may write notes for a later one" to people only.
+- The tools write `pending` and approvals through a command (`notes pending`, `notes approve --pr <url>`), so the orchestrator never edits status JSON by hand.
+
+**The phase 2 implementation:**
+- `.claude/skills/remapster-pipeline/` (SKILL.md, queue.md, run.md, review.md, pr.md, setup.md);
+- `.github/workflows/pipeline-issues.yml`, `.github/scripts/pipeline_issues.py` and its tests;
+- a line in `tools/mapgen/README.md` and SPEC.md section 18 pointing here;
+- confirming how Claude Code and Codex each read their own session id for the resume command, and how Codex starts a subagent with a skill in a given folder.
+
+## 12. Open questions for Akaden
+
+| # | Question | Proposed answer |
+|---|---|---|
+| Q1 | New-maps mode pushes starter notes straight to `master`. Can Spalose push to `master`, or is it protected? | Direct push. If it is protected, the starter notes go through a one-commit PR the person merges, and the run waits for it. |
+| Q2 | A PR reviewer wants changes. Close the PR and change the notes (as 6.4 says), or resume the run's session on the PR? | Notes on `master`. They are the queue's one input, and the change stays recorded. Resuming is for `needs-human` only. |
+| Q3 | Should new-maps mode skip some zones (no client map, cities first)? | No list. Lowest zone id first; a zone whose data stages fail goes to `needs-human`. |
