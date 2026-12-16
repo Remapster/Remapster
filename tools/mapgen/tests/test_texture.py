@@ -1,5 +1,6 @@
 """The mesh decoder port (mmb.py) on synthetic payloads, and the texture renderer (texture.py) on synthetic quads.
 Render tests need moderngl and a headless EGL context; they are skipped without them."""
+import os
 import struct
 import unittest
 
@@ -267,6 +268,8 @@ class LowerJeunoTextureMapTests(unittest.TestCase):
         from tools.gatherers.dat import Client
         from tools.mapgen.bundle import Bundle
         cls.bundle = Bundle('245')
+        if not os.path.exists(os.path.join(cls.bundle.root, 'render', 'cut_L0.npy')):
+            raise unittest.SkipTest('no build/mapgen/245 data stages: run `mapgen all 245` first')
         cls.out = texture.build(cls.bundle, Client())
 
     def test_sizes_and_levels(self):
