@@ -310,8 +310,9 @@ def read_drawing(path, repo='.'):
         names.append(g.get('id'))
     for gid, why in (('stairs', STAIRS), ('water', WATER)):
         if gid in names:
-            err(('structure', f'a `{gid}` group: {why}', None))
-            names = [n for n in names if n != gid]
+            if gid == 'stairs' or any(isinstance(c.tag, str) for g in top if g.get('id') == gid for c in g):
+                err(('structure', f'a `{gid}` group: {why}', None))  # an empty `water` group, as drawings before
+            names = [n for n in names if n != gid]                 # SPEC 23 had, is dropped silently
             top = [g for g in top if g.get('id') != gid]
     floors = [n for n in names if n and re.fullmatch(r'floor-L\d+', n)]
     expected = sorted(floors, key=lambda n: int(n[7:])) + [n for n in GROUPS_FIXED if n in names]

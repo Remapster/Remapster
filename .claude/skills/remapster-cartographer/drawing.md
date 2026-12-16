@@ -96,7 +96,7 @@ A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`, wh
 ### Floors and levels
 
 - Floor nobody walks is floor. A fountain's basin is part of the square round it: no hole. A planter or plinth in the street is street. The strip behind a counter is part of its shop's outline in `interiors`.
-- Do not draw water. The decorator draws it under your floor. Draw the floor and walkways over it, and the walls along its edge; a `water` group is a structure error.
+- Do not draw water. The decorator draws it under your floor. Draw the floor and walkways over it, and the walls along its edge; water in `drawing.svg` is a structure error.
 - Level 0 is the lowest floor. Each level has its own group. An upper level (a walkway, a bridge, a crossbar over a street) goes in `floor-L1` and so on, drawn as its own shape over the street.
 - The street's edge that runs under an upper floor goes in `walls-hidden`, not `walls`. Draw it all the way across: `compose` dashes it, so the bridge reads as crossing over the street.
 - A ledge is a wall. Where the floor steps up or down by more than the climb (the edge of a walkway over the street, the ends of a sunken court, a kerb round a raised square), draw it in `walls`: drawcheck counts a wall on a height step of the layer height maps as on the edge. A rise with no wall (a flight, a ramp) is plain floor.

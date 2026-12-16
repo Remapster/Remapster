@@ -131,11 +131,13 @@ class DrawcheckTests(Base):
             self.assertTrue(any(c == 'structure' and "decorator's" in m for c, m, _ in r['errors']), r['errors'])
 
     def test_water_is_the_decorators(self):
-        """SPEC 23: a `water` group in drawing.svg is a structure error."""
+        """SPEC 23: water in drawing.svg is a structure error; an empty `water` group is dropped."""
         water = '<g id="water"><path class="rm-f-water" d="M71,12 L80,12 L80,20 Z"/></g>'
         r = self.check(self.good(extra_top='').replace('</svg>', f'{water}</svg>'))
         self.assertTrue(any(c == 'structure' and "water is the decorator's" in m for c, m, _ in r['errors']),
                         r['errors'])
+        r = self.check(self.good(extra_top='').replace('</svg>', '<g id="water"/></svg>'))    # older drawings
+        self.assertFalse(any(c == 'structure' for c, m, _ in r['errors']), r['errors'])
 
     def test_viewbox(self):
         self.assertIn('structure', self.errors(self.good().replace('0 0 512 512', '0 0 1024 1024')))
