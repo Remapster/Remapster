@@ -94,6 +94,17 @@ class CoverageTests(unittest.TestCase):
             summ, st, _, _, _ = X.coverage(sc, {**lay, 'ops': [op]}, sp, FRAME, g=512)
             self.assertEqual(summ['visible_share'], 1.0, op)
 
+    def test_floor_with_nothing_drawn_is_bare_and_left_out(self):
+        # a gangway: collision floor with no visual mesh over it at any height, which no trim can show
+        sc = scene(quad(0, 0, 256, 512, 0.0))
+        sp = spans([[100, 100, 0.0], [400, 100, 0.0]])
+        lay = {'name': 'L0', 'target': [{}], 'ops': []}
+        summ, st, _, _, _ = X.coverage(sc, lay, sp, FRAME, g=512)
+        self.assertEqual(st.tolist(), ['visible', 'bare'])
+        self.assertEqual(summ['visible_share'], 1.0)
+        tot = X.overall(sp, [st])
+        self.assertEqual(tot['visible_share'], 1.0)
+
     def test_keep_spares_from_the_cut(self):
         sc = scene(quad(0, 0, 512, 512, 0.0), quad(100, 300, 200, 400, 6.0))
         sp = spans([[150, 162, 0.0]])
