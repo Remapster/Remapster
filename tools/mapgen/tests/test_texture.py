@@ -260,7 +260,7 @@ def profile(depth, px_per_mu, a, b, n=400):
 @unittest.skipUnless(HAVE_GL, 'no moderngl or headless EGL')
 class LowerJeunoTextureMapTests(unittest.TestCase):
     """The texture stage on 245 (SPEC 7): the level maps cover the walkable area, and the stairwell to the Upper Jeuno
-    exit (north-east of the crossroads at map (304, 167)) shows its treads in the depth raster."""
+    exit (north-east of the crossroads at map (304, 167)) shows its treads in the rendered height."""
 
     @classmethod
     def setUpClass(cls):
@@ -282,8 +282,16 @@ class LowerJeunoTextureMapTests(unittest.TestCase):
         self.assertGreaterEqual(self.out['L1_walkable_drawn'], 0.98)
 
     def test_exit_stairwell_treads_in_depth(self):
-        d = np.load(self.bundle.path('texture', 'L0.depth.npy'), mmap_mode='r')
-        dist, h = profile(d, 16, (302, 170), (316, 142))
+        from tools.gatherers.dat import Client
+        frame = self.bundle.frame()
+        subs = [int(k) for k in frame['client'].get('sub_area_dats', {})]
+        placed, lookup, _ = texture.gather(mmb.load_zone(Client(), frame['zone'], subs))
+        cut = np.load(self.bundle.path('render', 'cut_L0.npy'))
+        u0, v0, side, px = 296, 136, 40, 16                  # the stairwell, at the texture grid's 16 px a map unit
+        k = cut.shape[0] / 512
+        _, d, _ = texture.render(placed, lookup, frame, side * px, (u0, v0, side),
+                                 cut[int(v0 * k):int((v0 + side) * k), int(u0 * k):int((u0 + side) * k)])
+        dist, h = profile(d, px, (302 - u0, 170 - v0), (316 - u0, 142 - v0))
         rises = np.where((np.diff(h) > 0.15) & (np.diff(h) < 0.4))[0]      # the 1-yalm kerb at the top is not a tread
         self.assertEqual(len(rises), 16)
         self.assertTrue(np.allclose(np.diff(h)[rises], 0.25, atol=0.02))

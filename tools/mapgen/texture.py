@@ -279,8 +279,8 @@ def tile_cut(cut, g, x, y, w, h):
 def build(bundle, client):
     """The `texture` stage (SPEC.md 7): texturemap.L<k> for each level with floor (cut as the R0 level render),
     texturemap.full without a cut, on the texture grid G_t, drawn one imgio part at a time (at most 8192 px a side).
-    The visual mesh's height of each level goes to build/mapgen/<map>/texture/L<k>.depth.npy (float32, NaN where
-    nothing was drawn). The maps are Square Enix data: zones/ ignores them (Q1)."""
+    The log records, per level, the share of its walkable floor the visual mesh covers. The maps are Square Enix
+    data: zones/ ignores them (Q1)."""
     from .check import fill_mask
     from .heights import floor_levels
     t0 = time.time()
@@ -298,41 +298,37 @@ def build(bundle, client):
         for lev in levels + [None]:
             name = 'texturemap.full' if lev is None else f'texturemap.L{lev}'
             cut = None if lev is None else np.load(bundle.path('render', f'cut_L{lev}.npy'))
-            depth_path = None if lev is None else bundle.path('texture', f'L{lev}.depth.npy')
-            depth = None if lev is None else np.lib.format.open_memmap(depth_path + '.tmp', 'w+', np.float32, (g, g))
+            fg = None if cut is None else cut.shape[0]
+            drawn = None if cut is None else np.zeros((fg, fg), bool)     # drawn at all, on the cut's grid
 
-            def part(x, y, w, h, cut=cut, depth=depth):
+            def part(x, y, w, h, cut=cut, drawn=drawn):
                 nonlocal t_render
                 t1 = time.time()
                 rgb, height, _ = render(placed, lookup, frame, w, (512 * x / g, 512 * y / g, 512 * w / g),
                                         None if cut is None else tile_cut(cut, g, x, y, w, h), ctx)
                 t_render += time.time() - t1
-                if depth is not None:
-                    depth[y:y + h, x:x + w] = height
+                if drawn is not None:
+                    step = g // fg
+                    oy, ox = -y % step, -x % step
+                    seen = np.isfinite(height[oy::step, ox::step])
+                    r0, c0 = (y + oy) // step, (x + ox) // step
+                    drawn[r0:r0 + seen.shape[0], c0:c0 + seen.shape[1]] = seen
                 return rgb
 
             imgio.write_parts(bundle.zone, name, (g, g), 3, part, {
                 'frame': 'frame.json', 'grid': g, 'px_per_yalm': round(ppy, 4), 'level': lev,
                 'cut': None if lev is None else {'above': frame['params']['cut_above'], 'smooth_yalm': 2.0},
                 'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen texture'}})
-            if depth is None:
+            if drawn is None:
                 continue
-            depth.flush()
-            fg = cut.shape[0]
             floor = fill_mask(union([f for f in walk if f['properties']['level'] == lev], {'walkable'}), fg)
-            sample = np.asarray(depth[::g // fg, ::g // fg])
-            out[f'L{lev}_walkable_drawn'] = round(float((np.isfinite(sample) & floor).sum() / max(floor.sum(), 1)), 4)
-            del depth
-            os.replace(depth_path + '.tmp', depth_path)
+            out[f'L{lev}_walkable_drawn'] = round(float((drawn & floor).sum() / max(floor.sum(), 1)), 4)
     finally:
         ctx.release()
     keep = {f'texturemap.L{lev}' for lev in levels} | {'texturemap.full'}
     for p in glob.glob(os.path.join(glob.escape(bundle.zone), 'texturemap.*.json')):
         if os.path.basename(p)[:-5] not in keep:
             imgio.remove_image(bundle.zone, os.path.basename(p)[:-5])
-    for p in glob.glob(os.path.join(glob.escape(bundle.path('texture', 'x')[:-1]), 'L*.depth.npy')):
-        if f'texturemap.{os.path.basename(p).split(".")[0]}' not in keep:
-            os.remove(p)
     out['levels'] = ','.join(f'L{lev}' for lev in levels)
     out['render_s'] = round(t_render, 1)
     bundle.log('texture', t0, **out)
