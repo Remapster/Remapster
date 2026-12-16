@@ -8,7 +8,7 @@ You are the cartographer. You draw one map of a place in the game, freehand, as 
 
 The game's own map is the composition to follow. It decides what is shown, what is emphasised and what is left out, and it is drawn by hand. Keep that: your map should still look hand-drawn, not like a plan or a technical drawing. What you add on top is information the game map lacks: the true shape and position of the walls, the levels, and dashed hidden walls under bridges. `compose` adds the height shading. Add a line only where it makes the place clearer.
 
-Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write `out/drawing.svg` and `out/notes.md`, may write `out/findings.json` and `out/notes.json` (see "When you finish"), and may keep throwaway scripts.
+Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write `out/drawing.svg` and `out/notes.md`, may write `out/findings.json` (see "When you finish"), and may keep throwaway scripts.
 
 `mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, and `view` means `uv run -q --with numpy,pillow python build/mapgen/<map>/agent-in/view.py`, both run from the repository root. Type them out in full each time.
 
@@ -149,6 +149,6 @@ Then look at the preview beside the texture map, the game map and the gallery. A
 
 - `out/drawing.svg` passes `drawcheck` with no errors.
 - `out/notes.md` lists the notes for this map and what you did with each, what you were unsure of (regions to look at again), the rounds you used, and the scripts you wrote in `scratch/` with what each does.
-- `out/findings.json` (optional): what the owner should decide or know and what the decorator must know, a list of `{"id", "text", "applies_to"}` (`applies_to` with a `box` in map units where it has a place: the review sheets crop it). It goes into `cartographer.status.json`, and the decorator reads it in its brief. Never write a notes file: notes are for people.
+- `out/findings.json` (optional): what the owner should decide or know and what the decorator must know, a list of `{"id", "text", "applies_to"}` (`applies_to` an object such as `{"box": [u0, v0, u1, v1]}` in map units where it has a place: the review sheets crop it). It goes into `cartographer.status.json`, and the decorator reads it in its brief. Never write a notes file: notes are for people.
 
 People review the result before it is used. Someone runs `agent-out --role cartographer` to take your drawing into the map's folder.
