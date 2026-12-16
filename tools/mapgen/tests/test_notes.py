@@ -171,11 +171,12 @@ class ApprovalTests(unittest.TestCase):
 
     def test_record_run(self):
         N.record_run(self.b, 'surveyor', 'cover passed', [{'id': 'w', 'text': 'west strip'}])
+        N.record_run(self.b, 'surveyor', 'cover passed', [{'id': 'old', 'text': 'renamed next run'}])
         N.record_run(self.b, 'surveyor', 'cover passed again', [{'id': 'w', 'text': 'west strip, wider'}])
         st = N.status(self.b, 'surveyor')
         self.assertEqual([(f['id'], f['text'], f['by']) for f in st['findings']], [('w', 'west strip, wider',
                                                                                     'surveyor')])
-        self.assertEqual([h['what'] for h in st['history']], ['cover passed', 'cover passed again'])
+        self.assertEqual([h['what'] for h in st['history']], ['cover passed', 'cover passed', 'cover passed again'])
         self.assertEqual(st['state'], 'review')
 
 if __name__ == '__main__':
