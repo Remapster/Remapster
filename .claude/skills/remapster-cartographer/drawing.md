@@ -4,11 +4,13 @@ You are the cartographer. You draw one map of a place in the game, freehand, as 
 
 **You draw the floorplan**: the floor, its walls, ledges and edges, the rooms behind the doors and in the walls, and the approaches beyond the exits. Draw floor, not just walkable floor. Floor nobody walks stays in the drawing: a fountain's basin (there is no hole under a fountain), the strip behind a shop counter, a planter, a raised plinth. The brief lists it under "Floor nobody walks". The decorator comes after you: it adds landmarks (the fountain itself, buildings, towers and arcs, trees, counters), the stairs, labels and leader lines, and explains why some floor is not walkable. Leave those out.
 
-**Notes.** `cartographer.notes.json` holds instructions for this map from the owner and the agents before you: rooms to draw, rooms to leave out, places to look at. The brief repeats them under "Notes for this map". They override the general rules below where they differ. A note of kind `exclude` means: do not draw it; drawcheck does not expect it.
+**Notes.** `cartographer.notes.json` holds instructions for this map from the owner: rooms to draw, rooms to leave out, places to look at. The brief repeats them under "Notes for this map". They override the general rules below where they differ. A note of kind `exclude` means: do not draw it; drawcheck does not expect it.
 
 The game's own map is the composition to follow. It decides what is shown, what is emphasised and what is left out, and it is drawn by hand. Keep that: your map should still look hand-drawn, not like a plan or a technical drawing. What you add on top is information the game map lacks: the true shape and position of the walls, the levels, and dashed hidden walls under bridges. `compose` adds the height shading. Add a line only where it makes the place clearer.
 
-Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write one file, `out/drawing.svg`, and `out/notes.md`, and may keep throwaway scripts.
+Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write `out/drawing.svg` and `out/notes.md`, may write `out/findings.json` and `out/notes.json` (see "When you finish"), and may keep throwaway scripts.
+
+`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, and `view` means `uv run -q --with numpy,pillow python build/mapgen/<map>/agent-in/view.py`, both run from the repository root. Type them out in full each time.
 
 ## Rules
 
@@ -29,7 +31,7 @@ Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map
 | file | what it is |
 |---|---|
 | `cartographer.notes.json` | the notes for this map (above) |
-| `brief.md` | start here: the map's kind and scale, levels and their heights, exits, doors, markers, warnings, the game map's measured offset |
+| `brief.md` | start here: the map's kind and scale, levels and their heights, exits, doors, markers, warnings, the game map's measured offset, and the surveyor's findings |
 | `frame.json` | the map frame: scale `s` (map units per yalm), the projection, grids |
 | `texturemap.<layer>.webp` | the place rendered from above with its own textures, one picture per layer. A layer shows a set of floors with everything over them taken away: roofs, ceilings, a room stacked above. The brief's "The pictures" says what each layer shows |
 | `gamemap.webp` | the game's own map of this place. Often names shops, squares and bridges. It is offset from the data (see the brief) |
@@ -40,19 +42,19 @@ Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map
 | `style/` | the style sheet, `tokens.json`, `tokens.css` and the stencils |
 | `drawing.svg` | your earlier drawing, if there is one. Copy it into `out/` to revise it |
 | `view.py` | the viewer (below) |
+| `skill/` | these instructions |
 
 Map units: the drawing is 512 × 512 map units, x east, y south. `frame.json` `s` is map units per yalm. The tolerances below are in yalm.
 
 ## Seeing the map
 
-An 8192 px render shrinks to about 1500 px when you look at it whole, so look at it a region at a time. From the repository root:
+An 8192 px render shrinks to about 1500 px when you look at it whole, so look at it a region at a time:
 
 ```
-V="uv run -q --with numpy,pillow python build/mapgen/<map>/agent-in/view.py"
-$V texture <u0> <v0> <size> [--layer L] [--over steps,drawing]
-$V gamemap <u0> <v0> <size> --shifted [--over steps,drawing] [--layer L]
-$V height  <u0> <v0> <size> [--layer L] [--over steps,drawing]
-$V preview <u0> <v0> <size>
+view texture <u0> <v0> <size> [--layer L] [--over steps,drawing]
+view gamemap <u0> <v0> <size> --shifted [--over steps,drawing] [--layer L]
+view height  <u0> <v0> <size> [--layer L] [--over steps,drawing]
+view preview <u0> <v0> <size>
 ```
 
 Each prints the path of a PNG in `views/`, at most 1024 px, with a ruler in map units on its border. `--layer` picks the layer (the brief lists them); it defaults to the first. `--over steps` draws in blue where the layer's height map ends or steps by more than 1 yalm. Most of those are your walls, but not all: a step is also the foot of a building, a railing or a landmark, so look at the texture map before ruling a wall; `--over drawing` lays your current `out/drawing.svg` on top. Always use `--shifted` for the game map: it lines the game map up with the data. Take walls and label positions from shifted views only.
@@ -120,12 +122,9 @@ You may write throwaway scripts in `scratch/`, for example to measure where a st
 
 ## Checking and revising
 
-From the repository root:
-
 ```
-RUN="uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml python -m tools.mapgen"
-$RUN drawcheck <map>             # writes agent-in/drawcheck.md, with a crop in views/drawcheck/ for each error or warning with a place
-$RUN compose <map> --preview --no-labels   # writes agent-in/preview/map.png and prints a free geometry check; 3 per round
+mapgen drawcheck <map>                       # writes agent-in/drawcheck.md, with a crop in views/drawcheck/ for each error or warning with a place
+mapgen compose <map> --preview --no-labels   # writes agent-in/preview/map.png and prints a free geometry check; 3 per round
 ```
 
 `drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. Each run is one of your 3 rounds, so draw the whole map before the first. Fix every error; read every warning. `compose --preview` does not count as a round, and it prints drawcheck's geometry errors (coverage, spill, walls, edges, rooms, exits, doors), without crops or warnings. You have 3 per round: use them to look at the drawing between rounds, not to search for where a check stops failing. drawcheck's report also lists the floor nobody walks, with how much of it you drew. Its main limits:
@@ -141,11 +140,12 @@ $RUN compose <map> --preview --no-labels   # writes agent-in/preview/map.png and
 | levels | no level-0 wall over 1 yalm long inside an upper floor in `walls`: move it to `walls-hidden` |
 | long walls, crossings | warnings: under half the wall length in runs of 8 yalm or more (towns); a street edge under an upper floor not in `walls-hidden` |
 
-Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels clearer. Look at the same region (`$V preview ...`, `$V texture ...`, `$V gamemap ... --shifted`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing.
+Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels clearer. Look at the same region (`view preview ...`, `view texture ...`, `view gamemap ... --shifted`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing.
 
 ## When you finish
 
 - `out/drawing.svg` passes `drawcheck` with no errors.
 - `out/notes.md` lists the notes for this map and what you did with each, what you were unsure of (regions to look at again), the rounds you used, and the scripts you wrote in `scratch/` with what each does.
+- `out/findings.json` (optional): what the owner should decide or know and what the decorator must know, a list of `{"id", "text", "applies_to"}` (`applies_to` with a `box` in map units where it has a place: the review sheets crop it). It goes into `cartographer.status.json`, and the decorator reads it in its brief. Never write a notes file: notes are for people.
 
-People review the result before it is used. Someone runs `agent-out` to take your drawing into the map's folder.
+People review the result before it is used. Someone runs `agent-out --role cartographer` to take your drawing into the map's folder.

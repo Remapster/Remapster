@@ -37,7 +37,7 @@ MARGIN = 28
 
 
 def sidecar(name):
-    with open(os.path.join(HERE, f'{name}.json')) as fh:
+    with open(os.path.join(HERE, f'{name}.json'), encoding='utf-8') as fh:
         return json.load(fh)
 
 
@@ -128,22 +128,22 @@ def drawing_overlay(img, u0, v0, size, names=('out/drawing.svg', 'drawing.svg'))
     if not shutil.which('rsvg-convert'):
         print('rsvg-convert not found: no drawing overlay', file=sys.stderr)
         return img
-    with open(src) as fh:
+    with open(src, encoding='utf-8') as fh:
         text = fh.read()
-    with open(os.path.join(HERE, 'style', 'tokens.css')) as fh:
+    with open(os.path.join(HERE, 'style', 'tokens.css'), encoding='utf-8') as fh:
         css = fh.read()
     text = re.sub(r'viewBox="[^"]*"', f'viewBox="{u0} {v0} {size} {size}"', text, count=1)
     text = re.sub(r'(<svg\b[^>]*>)', r'\1<style>' + css.replace('\\', '\\\\') + '</style>', text, count=1)
     symbols = ''
     stencils = os.path.join(HERE, 'style', 'stencils', 'stencils.svg')
     if os.path.exists(stencils):
-        with open(stencils) as fh:
+        with open(stencils, encoding='utf-8') as fh:
             symbols = ''.join(re.findall(r'<symbol\b.*?</symbol>', fh.read(), re.S))
             symbols = re.sub(r'\s(rm|inkscape|sodipodi):[\w-]+="[^"]*"', '', symbols)
     text = text.replace('</svg>', f'<defs>{symbols}</defs></svg>')
     with tempfile.TemporaryDirectory() as d:
         a, b = os.path.join(d, 'c.svg'), os.path.join(d, 'c.png')
-        with open(a, 'w') as fh:
+        with open(a, 'w', encoding='utf-8') as fh:
             fh.write(text)
         subprocess.run(['rsvg-convert', '-w', str(img.width), '-h', str(img.height), a, '-o', b], check=True)
         over = Image.open(b).convert('RGBA')

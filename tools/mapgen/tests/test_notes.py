@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from tools.mapgen import notes as N
+from tools.mapgen import sandbox
 from tools.mapgen.bundle import Bundle
 
 
@@ -52,25 +53,130 @@ class NotesTests(unittest.TestCase):
         self.assertTrue(any('bare lacks by, at' in p for p in probs), probs)
         self.assertTrue(any('decorator.status.json: want format' in p for p in probs), probs)
 
-    def test_findings_and_stale_approvals(self):
+    def test_findings_and_changed_outputs(self):
         trim = os.path.join(self.b.zone, 'trim.json')
         with open(trim, 'w') as fh:
             fh.write('{"layers": []}\n')
         blob = subprocess.run(['git', 'hash-object', trim], capture_output=True, text=True).stdout.strip()
+        self.assertEqual(blob, sandbox.git_blob(trim))
         self.write('surveyor.status.json', {'format': N.STATUS_FORMAT, 'role': 'surveyor', 'state': 'approved',
                                             'approvals': [{'by': 'owner', 'at': '2026-12-15', 'what': 'trim',
-                                                           'inputs': {'trim.json': blob}}],
+                                                           'outputs': {'trim.json': blob}}],
                                             'findings': [{'id': 'water', 'by': 'surveyor', 'at': '2026-12-15',
                                                           'text': 'the plane is not passable'}]})
         self.assertEqual(N.findings(self.b), {'water': 'the plane is not passable'})
-        self.assertEqual(N.stale(self.b, 'surveyor'), [])
+        self.assertEqual(N.changed(self.b, 'surveyor'), [])
         with open(trim, 'w') as fh:
             fh.write('{"layers": [1]}\n')
-        (rel, was, now), = N.stale(self.b, 'surveyor')
+        (rel, was, now), = N.changed(self.b, 'surveyor')
         self.assertEqual((rel, was), ('trim.json', blob))
         self.assertNotEqual(now, blob)
         self.assertTrue(any('changed since its approval' in p for p in N.problems(self.b)))
 
+    def test_crlf_blob(self):
+        """A Windows checkout's CRLF text has the blob git stores (LF), so pins and approvals hold there too."""
+        a, b = (os.path.join(self.b.zone, n) for n in ('a.md', 'b.md'))
+        with open(a, 'wb') as fh:
+            fh.write(b'one\ntwo\n')
+        with open(b, 'wb') as fh:
+            fh.write(b'one\r\ntwo\r\n')
+        self.assertEqual(sandbox.git_blob(a), sandbox.git_blob(b))
+
+    def test_leaks_skip_by(self):
+        """SPEC 21: a runner named Spalose may sign notes and status entries; anywhere else the name is a leak."""
+        self.write('cartographer.notes.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
+            self.note('wall', 'note', {}, by='Spalose', text='a wall')]})
+        self.write('decorator.status.json', {'format': N.STATUS_FORMAT, 'role': 'decorator',
+                                             'history': [{'by': 'Spalose', 'at': '2026-12-15', 'what': 'a run'}]})
+        self.assertEqual(N.problems(self.b), [])
+        self.assertEqual(N.leaks({'by': 'Spalose', 'text': 'as on Spalose map'}), [('.text', 'Spalose')])
+
+
+class ApprovalTests(unittest.TestCase):
+    """SPEC 21: approvals record real inputs, `stale` follows them down the pipeline, `pending` and `approve` are
+    commands, and agent-out's record of a run carries findings."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.b = Bundle('900', repo=self.tmp.name)
+        os.makedirs(os.path.join(self.b.zone, 'extract'))
+        self.git('init', '-q')
+        for name, text in (('frame.json', '{}'), ('walkable.geojson', '{}'), ('edges.geojson', '{}'),
+                           ('features.geojson', '{}'), ('trim.json', '{"layers": []}'),
+                           ('extract/heightmap.ground.json', '{}'), ('extract/floor.geojson', '{}'),
+                           ('drawing.svg', '<svg/>'), ('decor.svg', '<svg/>'), ('labels.json', '{}')):
+            self.put(name, text)
+        for role in N.ROLES:
+            self.put(f'{role}.notes.json', json.dumps({'format': N.NOTES_FORMAT, 'role': role, 'notes': []}))
+        self.commit()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def git(self, *args):
+        subprocess.run(['git', '-C', self.tmp.name, '-c', 'user.name=t', '-c', 'user.email=t@t', *args], check=True,
+                       capture_output=True)
+
+    def put(self, name, text):
+        with open(os.path.join(self.b.zone, name), 'w') as fh:
+            fh.write(text + '\n')
+
+    def commit(self):
+        self.git('add', '-A')
+        self.git('commit', '-qm', 'x')
+
+    def stale(self):
+        return {role: why for role, why in N.stale(self.b)}
+
+    def test_new_map_runs_every_role(self):
+        self.assertEqual(self.stale(), {'surveyor': ['no approval'],
+                                        'cartographer': ['no approval', 'after the surveyor'],
+                                        'decorator': ['no approval', 'after the surveyor']})
+
+    def test_inputs_and_the_chain(self):
+        for role in N.ROLES:
+            app = N.approve(self.b, role, 'owner', pr='https://github.com/o/r/pull/1')
+            self.assertEqual(app['pr'], 'https://github.com/o/r/pull/1')
+            self.commit()
+        st = N.status(self.b, 'cartographer')
+        self.assertEqual(st['state'], 'approved')
+        self.assertEqual(set(st['approvals'][-1]['inputs']),
+                         {'cartographer.notes.json', 'frame.json', 'walkable.geojson', 'edges.geojson',
+                          'features.geojson', 'trim.json', 'extract/heightmap.ground.json', 'extract/floor.geojson'})
+        self.assertEqual(st['approvals'][-1]['outputs'], {'drawing.svg': sandbox.git_blob(
+            os.path.join(self.b.zone, 'drawing.svg'))})
+        self.assertEqual(self.stale(), {r: [] for r in N.ROLES})
+        self.put('cartographer.notes.json', json.dumps({'format': N.NOTES_FORMAT, 'role': 'cartographer',
+                                                        'notes': [{'id': 'x'}]}))
+        self.assertEqual(self.stale(), {'surveyor': [], 'cartographer': ['changed cartographer.notes.json'],
+                                        'decorator': ['after the cartographer']})
+        self.put('extract/heightmap.upper.json', '{}')     # a new layer: the cartographer's inputs grow
+        self.assertIn('new extract/heightmap.upper.json', self.stale()['cartographer'])
+
+    def test_approve_needs_committed_files_and_an_answer(self):
+        with self.assertRaises(SystemExit):
+            N.approve(self.b, 'surveyor', 'owner')
+        self.put('trim.json', '{"layers": [1]}')
+        with self.assertRaises(SystemExit) as e:
+            N.approve(self.b, 'surveyor', 'owner', what='looks right')
+        self.assertIn('trim.json', str(e.exception))
+
+    def test_pending_then_approve(self):
+        e = N.mark_pending(self.b, 'cartographer', 'runner', 'queue run, awaiting PR')
+        self.assertEqual(N.pending(self.b, 'cartographer'), e['outputs'])
+        self.assertEqual(N.status(self.b, 'cartographer')['state'], 'pending')
+        self.commit()
+        N.approve(self.b, 'cartographer', 'owner', what='looks right')
+        self.assertEqual(N.pending(self.b, 'cartographer'), {})
+
+    def test_record_run(self):
+        N.record_run(self.b, 'surveyor', 'cover passed', [{'id': 'w', 'text': 'west strip'}])
+        N.record_run(self.b, 'surveyor', 'cover passed again', [{'id': 'w', 'text': 'west strip, wider'}])
+        st = N.status(self.b, 'surveyor')
+        self.assertEqual([(f['id'], f['text'], f['by']) for f in st['findings']], [('w', 'west strip, wider',
+                                                                                    'surveyor')])
+        self.assertEqual([h['what'] for h in st['history']], ['cover passed', 'cover passed again'])
+        self.assertEqual(st['state'], 'review')
 
 if __name__ == '__main__':
     unittest.main()

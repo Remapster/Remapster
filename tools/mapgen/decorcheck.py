@@ -94,7 +94,7 @@ def read_decor(path, repo='.'):
     if etree.QName(root).localname != 'svg' or vb != [0, 0, 512, 512]:
         err(('structure', 'decor.svg must be an <svg> with viewBox "0 0 512 512"', None))
     d.ids = DC.validate_elements(root, err, repo)
-    with open(os.path.join(repo, DC.TOKENS)) as fh:
+    with open(os.path.join(repo, DC.TOKENS), encoding='utf-8') as fh:
         sizes = {k: (v['size_px'][0] / 4, v['size_px'][1] / 4) for k, v in json.load(fh)['stencils'].items()
                  if k != 'note'}
     names = [g.get('id') for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']
@@ -269,7 +269,7 @@ def stair_rows(decor, drawing, bundle, Y, E):
 def approved_blob(bundle):
     """The git blob of the drawing.svg the owner approved (cartographer.status.json), or None."""
     apps = N.status(bundle, 'cartographer').get('approvals', [])
-    return apps[-1].get('inputs', {}).get('drawing.svg') if apps else None
+    return apps[-1].get('outputs', {}).get('drawing.svg') if apps else None
 
 
 def pending_change(bundle):
@@ -349,12 +349,14 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     # adds to it
     want, change = approved_blob(bundle), pending_change(bundle)
     have = git_blob(drawing_path) if os.path.exists(drawing_path) else None
-    if want is None:
-        E('floorplan', "the cartographer's drawing has no owner approval in cartographer.status.json")
-    elif change and have == change[0] and have != want:
-        warnings.append(('floorplan', f'drawing.svg is a change to the approved drawing pending the owner\'s re-check: '
-                         f'{change[1]}', None))
-    elif have != want:
+    if have is not None and have == want:
+        pass
+    elif change and have == change[0]:            # pending: approved or not, the decorator may build on it (SPEC 21)
+        warnings.append(('floorplan', f'drawing.svg is pending the owner\'s check: {change[1]}', None))
+    elif want is None:
+        E('floorplan', "the cartographer's drawing has no owner approval and no pending entry in "
+                       'cartographer.status.json')
+    else:
         E('floorplan', f'drawing.svg ({(have or "missing")[:10]}) is not the approved drawing ({want[:10]})')
     drawing = DC.read_drawing(drawing_path, repo)
     decor = read_decor(decor_path, repo)
@@ -492,9 +494,9 @@ def run(bundle, folder=None, repo='.', count=True):
     for key in ('errors', 'warnings'):
         res[key] = [{'check': c, 'message': msg, 'at': list(at) if at else None} for c, msg, at in raw[key]]
     res['passed'] = not res['errors']
-    with open(os.path.join(folder, 'decorcheck.json'), 'w') as fh:
+    with open(os.path.join(folder, 'decorcheck.json'), 'w', encoding='utf-8') as fh:
         json.dump(res, fh, indent=1, sort_keys=True)
-    with open(os.path.join(folder, 'decorcheck.md'), 'w') as fh:
+    with open(os.path.join(folder, 'decorcheck.md'), 'w', encoding='utf-8') as fh:
         fh.write(report_md(res))
     bundle.log('decorcheck', t0, errors=len(res['errors']), warnings=len(res['warnings']))
     return res

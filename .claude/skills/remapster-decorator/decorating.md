@@ -1,12 +1,14 @@
 # Decorating a map: the decorator
 
-You are the decorator. The cartographer has drawn the floorplan of one place in the game (floor, walls, rooms) and the owner has approved it. You add what makes it read as the game's own map: the landmarks, the stairs, the decorations that say why some floor is not walked, and the labels with their leader lines. A script (`compose`) then puts your layers on top of the floorplan, adds the shading and grid, and draws the labels.
+You are the decorator. The cartographer has drawn the floorplan of one place in the game (floor, walls, rooms) and the owner has approved it, or marked it pending to be checked with your work. You add what makes it read as the game's own map: the landmarks, the stairs, the decorations that say why some floor is not walked, and the labels with their leader lines. A script (`compose`) then puts your layers on top of the floorplan, adds the shading and grid, and draws the labels.
 
 **The game's own map is the composition to follow.** What it draws as a landmark, you draw. What it names, you label, where it puts the name. What it leaves out, you leave out. Keep its hand-drawn look: a few clear shapes, not a plan.
 
-**Notes.** `decorator.notes.json` holds instructions for this map from the owner and the agents before you. They override the general rules below where they differ. A note of kind `draw` asks for a decoration: name the note's id in that decoration's `data-explains` (below).
+**Notes.** `decorator.notes.json` holds instructions for this map from the owner. They override the general rules below where they differ. A note of kind `draw` asks for a decoration: name the note's id in that decoration's `data-explains` (below).
 
-Your folder is `decor-in/` (in full: `build/mapgen/<map>/decor-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write `out/decor.svg`, `out/labels.json` and `out/notes.md`, and may keep throwaway scripts.
+Your folder is `decor-in/` (in full: `build/mapgen/<map>/decor-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write `out/decor.svg`, `out/labels.json`, `out/notes.md` and `out/findings.json`, and may keep throwaway scripts.
+
+`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, and `view` means `uv run -q --with numpy,pillow python build/mapgen/<map>/decor-in/view.py`, both run from the repository root. Type them out in full each time.
 
 ## Rules
 
@@ -26,7 +28,7 @@ Your folder is `decor-in/` (in full: `build/mapgen/<map>/decor-in/`, where `<map
 | `decorator.notes.json` | the notes for this map (above) |
 | `drawing.svg` | the approved floorplan. Its `interiors` are the rooms; its ids name walls, rooms and floors |
 | `unwalked.json` | the floor nobody walks: each piece's id, reason (water, behind a counter, raised or closed off, past an exit), box, room, area and how much of it the floorplan holds. Pieces with `explained_by` are already explained (by an exit label) |
-| `brief.md` | the map's kind and scale, levels, exits, doors, the Rooms table, markers (shopkeepers stand at the shop markers), and "The pictures": each layer and the scenery the surveyor marked in it (towers, arcs, ramparts, stairways past the exits) |
+| `brief.md` | the earlier roles' findings, the map's kind and scale, levels, exits, doors, the Rooms table, markers (shopkeepers stand at the shop markers), and "The pictures": each layer and the scenery the surveyor marked in it (towers, arcs, ramparts, stairways past the exits) |
 | `gamemap.webp` | the game's own map: its landmarks and its names. Offset from the data (use `--shifted`) |
 | `texturemap.<layer>.webp`, `heightmap.<layer>.webp` | the place from above, per layer, and its heights (8-bit; the sidecar `.json` has the min and max in yalm). The height maps show where the floor rises with no wall: where you look for stairs |
 | `features.geojson` | doors, exits, sub-areas (rooms) and markers |
@@ -34,16 +36,16 @@ Your folder is `decor-in/` (in full: `build/mapgen/<map>/decor-in/`, where `<map
 | `format.md` | the label (ornament) format |
 | `style/`, `gallery/` | the style sheet, tokens and stencils; the style lesson |
 | `view.py` | the viewer |
+| `skill/` | these instructions |
 
 Map units: 512 × 512, x east, y south. `frame.json` `s` is map units per yalm.
 
 ## Seeing the map
 
 ```
-V="uv run -q --with numpy,pillow python build/mapgen/<map>/decor-in/view.py"
-$V texture <u0> <v0> <size> [--layer L] [--over drawing,decor]
-$V gamemap <u0> <v0> <size> --shifted [--over drawing,decor]
-$V preview <u0> <v0> <size>
+view texture <u0> <v0> <size> [--layer L] [--over drawing,decor]
+view gamemap <u0> <v0> <size> --shifted [--over drawing,decor]
+view preview <u0> <v0> <size>
 ```
 
 `--over drawing` lays the approved floorplan on top, `--over decor` your `out/decor.svg`. Take landmark and label positions from shifted game map views only. First look at the gallery, then the whole game map in tiles of 64 map units: list its landmarks and its names with where it prints them. Then go to each piece in `unwalked.json` and each note.
@@ -69,7 +71,7 @@ A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`: wi
 The cartographer drew every rise or fall with no wall as plain floor. You find the stairs on it, decide what each one is, and style it.
 
 1. **Candidates come from the height maps.** Look for floor whose height changes with no wall in between: a band where the height map climbs steadily from one stretch of floor to another, across drawn floor. A step under a drawn wall is a ledge, not stairs. Your scripts may measure the height map (the rise along a line across the floor, where it starts and stops); they must not trace it. Look in every layer.
-2. **The texture map decides what each one is.** Look at the rise at full resolution (`$V texture` with a small size):
+2. **The texture map decides what each one is.** Look at the rise at full resolution (`view texture` with a small size):
    - lines across the rise, straight, crooked or wavy: treads, so a flight;
    - dotted or broken lines across it, or a line that fails part way: treads too, so a flight;
    - nothing across it: a ramp. Draw nothing for it (the style sheet has no ramp style); `compose` shades the slope from the height map.
@@ -107,9 +109,8 @@ The cartographer drew every rise or fall with no wall as plain floor. You find t
 ## Checking and revising
 
 ```
-RUN="uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml python -m tools.mapgen"
-$RUN decorcheck <map>                              # one round: writes decor-in/decorcheck.md
-$RUN compose <map> --preview --role decorator      # writes decor-in/preview/map.png and prints a free check; 3 per round
+mapgen decorcheck <map>                              # one round: writes decor-in/decorcheck.md
+mapgen compose <map> --preview --role decorator      # writes decor-in/preview/map.png and prints a free check; 3 per round
 ```
 
 `decorcheck` errors: the floorplan changed; a piece of floor nobody walks or a `draw` note with nothing that explains it; a label with no source, a box across a wall, a leader that does not end on floor, a room label off its room; a tread off the drawn floor, a flight whose treads are not square to the rise under them (within 15° of the level height map's slope) or that stands on flat floor; any trace of material you were never given. Warnings: labels that overlap. Fix every error.
@@ -121,5 +122,6 @@ Then look at the preview beside the game map and the gallery. Ask whether it rea
 - `out/decor.svg` and `out/labels.json` pass `decorcheck` with no errors.
 - `out/notes.md` lists the notes for this map and what you did with each, the landmarks you drew and the game-map feature each follows, what you were unsure of, the rounds and previews you used, and your scripts in `scratch/`.
 - `out/notes.md` has a `## Stairs` section with one entry per candidate: its flight id (or `ramp`), where it is (a box in map units), the rise from the height map (from and to, in yalm), what the texture map shows there (straight, crooked or wavy lines; dotted or broken lines; nothing), what you decided, and the styling you chose (tread count and spacing, narrow or deep, curved).
+- `out/findings.json`: a list of `{"id", "text", "applies_to"}` that goes into `decorator.status.json`. One finding per stair candidate, with the id `stairs <flight id or ramp id>`, its decision in `text` and its box in `applies_to` (`{"box": [u0, v0, u1, v1]}`, map units: the review sheets crop it), and one for anything else the owner should decide.
 
 People review the result before it is used. Someone runs `agent-out --role decorator` to take it into the map's folder.

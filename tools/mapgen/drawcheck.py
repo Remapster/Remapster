@@ -213,14 +213,14 @@ def _cls(el):
 
 
 def css_classes(repo='.'):
-    with open(os.path.join(repo, TOKENS_CSS)) as fh:
+    with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         return set(re.findall(r'\.(rm-[A-Za-z0-9_-]+)', fh.read()))
 
 
 def stencil_anchors(repo='.'):
     """{name: (ax, ay)}: each stencil's anchor in map units (anchor_px / 4), the offset from a <use>'s x, y to the
     point it is placed at."""
-    with open(os.path.join(repo, TOKENS)) as fh:
+    with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
         st = json.load(fh)['stencils']
     return {k: tuple(a / 4 for a in v.get('anchor_px', (0, 0))) for k, v in st.items() if k != 'note'}
 
@@ -802,7 +802,7 @@ def crop(drawing, data, at, path, size=24.0, px=768):
            f'<rect x="{u0}" y="{v0}" width="{size}" height="{size}" fill="#fff"/>{body}</svg>')
     with tempfile.TemporaryDirectory() as d:
         src = os.path.join(d, 'c.svg')
-        with open(src, 'w') as fh:
+        with open(src, 'w', encoding='utf-8') as fh:
             fh.write(svg)
         subprocess.run(['rsvg-convert', '-w', str(px), '-h', str(px), src, '-o', path], check=True)
 
@@ -861,7 +861,7 @@ def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
     lp = os.path.join(folder, 'out', 'labels.json')
     labels = None
     if os.path.exists(lp):
-        with open(lp) as fh:
+        with open(lp, encoding='utf-8') as fh:
             doc = json.load(fh)
         labels = doc.get('labels', []) if isinstance(doc, dict) else doc
     raw = check(drawing, data, labels, repo)
@@ -876,9 +876,9 @@ def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
                 f['crop'] = rel
             res[key].append(f)
     res['passed'] = not res['errors']
-    with open(os.path.join(folder, 'drawcheck.json'), 'w') as fh:
+    with open(os.path.join(folder, 'drawcheck.json'), 'w', encoding='utf-8') as fh:
         json.dump(res, fh, indent=1, sort_keys=True)
-    with open(os.path.join(folder, 'drawcheck.md'), 'w') as fh:
+    with open(os.path.join(folder, 'drawcheck.md'), 'w', encoding='utf-8') as fh:
         fh.write(report_md(res))
     bundle.log('drawcheck', t0, errors=len(res['errors']), warnings=len(res['warnings']))
     return res

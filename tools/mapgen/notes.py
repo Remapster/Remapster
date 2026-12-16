@@ -1,8 +1,7 @@
 """Notes and status files of the three map agents (SPEC.md section 18). Our own code.
 
 Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer, decorator):
-- <role>.notes.json: instructions and things to look at for that role on this map, written by anyone (the owner, or an
-  earlier role for a later one);
+- <role>.notes.json: instructions and things to look at for that role on this map, written by people only (SPEC 21);
 - <role>.status.json: the role's state, decisions, findings, the owner's approvals and the revision history, for the
   next agent.
 
@@ -10,12 +9,13 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
              "notes": [{"id": "tenshodo-hall", "by": "owner", "at": "2026-12-15", "kind": "draw",
                         "applies_to": {"sub_area": 456}, "text": "...", "why": "..."}]}
     status: {"format": "remapster-status/1", "role": "surveyor", "state": "approved",
-             "approvals": [{"by": "owner", "at": "2026-12-15", "what": "...", "commit": "<sha>",
-                            "inputs": {"trim.json": "<git blob>"}}],
+             "approvals": [{"by": "owner", "at": "2026-12-15", "what": "...", "pr": "<PR URL>", "commit": "<sha>",
+                            "inputs": {"surveyor.notes.json": "<git blob>", "frame.json": "<git blob>", ...},
+                            "outputs": {"trim.json": "<git blob>", ...}}],
              "decisions": [{"at": ..., "by": ..., "text": ..., "applies_to": ...}],
              "findings": [{"id": ..., "at": ..., "by": ..., "text": ..., "applies_to": ...}],
              "history": [{"at": ..., "by": ..., "what": ..., "commit": ...}],
-             "pending": [{"at": ..., "by": ..., "what": ..., "inputs": {"drawing.svg": "<git blob>"}}]}
+             "pending": [{"at": ..., "by": ..., "what": ..., "outputs": {"drawing.svg": "<git blob>"}}]}
 
 `applies_to` names what a note is about: any of `sub_area` (an id), `box` ([u0, v0, u1, v1] map units), `feature`
 (a feature id of features.geojson) and `name`. Note kinds that tools act on:
@@ -25,14 +25,22 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
 Other kinds (`draw`, `confirm`, `note`, ...) are read by the agent and by people.
 
 Notes are inputs to agents, so they pass the same leak check as the agent's sandbox (sandbox.TRACES): no Spalose art
-and no description of his map of the zone. An approval records the git blobs of the inputs it approved, so a rerun
-can tell whether they changed since (`stale`). A change made after the approval on purpose, which the owner has
-yet to check, is recorded under `pending` with its reason and the new blobs: it is not a problem, and the decorator
-may build on it (`pending`).
+and no description of his map of the zone.
+
+An approval (SPEC 21) records the git blobs of the role's real inputs (`inputs`: its notes and every zones/ file it
+reads, sandbox.Role.reads) and of what it made (`outputs`), the commit, and either the owner's answer (`what`) or the
+pull request whose merge approved it (`pr`). `approve` writes one. A role is stale when one of its recorded inputs
+changed, and every later role is stale after it (`stale`); skill or tool edits never make a role stale. An approved
+output that changed since is a problem (`changed`), unless the change is recorded under `pending` with its reason and
+the new blobs: made on purpose, the owner has yet to check it, and the decorator may build on it (`pending`).
+`record_run` is agent-out's entry: the run in the history and the role's findings, which is how a role hands facts to
+the later ones (the brief prints them). `mark_pending` records a role's outputs as pending before an approval.
 """
+import glob
 import json
 import os
 import subprocess
+import time
 
 ROLES = ('surveyor', 'cartographer', 'decorator')
 NOTES_FORMAT = 'remapster-notes/1'
@@ -51,7 +59,7 @@ def status_path(bundle, role):
 def _read(path):
     if not os.path.exists(path):
         return None
-    with open(path) as fh:
+    with open(path, encoding='utf-8') as fh:
         return json.load(fh)
 
 
@@ -101,18 +109,54 @@ def findings(bundle):
     return {f['id']: f['text'] for r in ROLES for f in status(bundle, r).get('findings', [])}
 
 
-def git_blob(path):
-    r = subprocess.run(['git', 'hash-object', path], capture_output=True, text=True, check=True)
-    return r.stdout.strip()
+def blobs(bundle, patterns):
+    """{path relative to the map's folder: git blob} of the files there matching the patterns, as checked out."""
+    from .sandbox import git_blob
+    out = {}
+    for pat in patterns:
+        for p in glob.glob(os.path.join(bundle.zone, pat)):
+            if os.path.isfile(p):
+                out[os.path.relpath(p, bundle.zone).replace(os.sep, '/')] = git_blob(p)
+    return dict(sorted(out.items()))
 
 
-def stale(bundle, role):
-    """The inputs of the role's last approval that changed since: [(path, approved blob, current blob or None)]."""
+def _diff(recorded, now):
+    """['changed x', 'new y', 'missing z'] between two {path: blob}."""
+    return ([f'changed {k}' for k in sorted(recorded) if k in now and now[k] != recorded[k]] +
+            [f'new {k}' for k in sorted(set(now) - set(recorded))] +
+            [f'missing {k}' for k in sorted(set(recorded) - set(now))])
+
+
+def stale(bundle):
+    """[(role, reasons)] in pipeline order; no reasons means the role's approval stands. A role is stale when it has
+    no approval or one of the inputs its last approval recorded differs from the checked-out file (HEAD in a clean
+    checkout), and every later role is stale after it."""
+    from .sandbox import ROLES as R
+    out, before = [], None
+    for role in ROLES:
+        apps = status(bundle, role).get('approvals', [])
+        if not apps:
+            why = ['no approval']
+        elif 'inputs' not in apps[-1]:
+            why = ['its approval records no inputs']
+        else:
+            why = _diff(apps[-1]['inputs'], blobs(bundle, R[role].reads))
+        if before:
+            why.append(f'after the {before}')
+        if why:
+            before = before or role
+        out.append((role, why))
+    return out
+
+
+def changed(bundle, role):
+    """The outputs of the role's last approval that changed since: [(path, approved blob, current blob or None)]."""
     apps = status(bundle, role).get('approvals', [])
     if not apps:
         return []
+    from .sandbox import git_blob
     out = []
-    for rel, blob in sorted(apps[-1].get('inputs', {}).items()):
+    for rel, blob in sorted(apps[-1].get('outputs', {}).items()):
         p = os.path.join(bundle.zone, rel)
         now = git_blob(p) if os.path.exists(p) else None
         if now != blob:
@@ -121,14 +165,108 @@ def stale(bundle, role):
 
 
 def pending(bundle, role):
-    """{input: blob} of the role's last pending change (recorded, awaiting the owner's re-check), {} when none."""
+    """{output: blob} of the role's last pending change (recorded, awaiting the owner's re-check), {} when none."""
     p = status(bundle, role).get('pending', [])
-    return dict(p[-1].get('inputs', {})) if p else {}
+    return dict(p[-1].get('outputs', {})) if p else {}
+
+
+def _git(bundle, *args):
+    return subprocess.run(['git', '-C', bundle.zone, *args], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def _write_status(bundle, role, doc):
+    from .imgio import atomic_write, json_text
+    atomic_write(status_path(bundle, role), json_text(doc))
+
+
+def today():
+    return time.strftime('%Y-%m-%d')
+
+
+def approve(bundle, role, by, what=None, pr=None):
+    """Record the owner's approval of the role's current outputs: the blobs of its inputs and outputs, the commit, and
+    the answer (`what`) or the pull request whose merge is the approval (`pr`). Every file it records must be
+    committed, so the approval names what is in git. Returns the approval."""
+    from .sandbox import ROLES as R
+    if not (what or pr):
+        raise SystemExit('approve: give the owner\'s answer (--what) or the pull request (--pr)')
+    ins, outs = blobs(bundle, R[role].reads), blobs(bundle, R[role].made)
+    if not outs:
+        raise SystemExit(f'{bundle.map}: the {role} has no outputs in {bundle.zone} to approve')
+    dirty = _git(bundle, 'status', '--porcelain', '--', *sorted(set(ins) | set(outs)))
+    if dirty:
+        raise SystemExit(f'approve: commit these first, an approval records what is in git:\n{dirty}')
+    app = {'by': by, 'at': today(), 'commit': _git(bundle, 'rev-parse', '--short', 'HEAD'), 'inputs': ins,
+           'outputs': outs}
+    app.update({k: v for k, v in (('what', what), ('pr', pr)) if v})
+    doc = status(bundle, role)
+    doc['approvals'] = doc.get('approvals', []) + [app]
+    doc.pop('pending', None)                      # the approval covers what was pending
+    doc['state'] = 'approved'
+    doc['history'] = doc.get('history', []) + [{'by': by, 'at': app['at'], 'commit': app['commit'],
+                                                'what': f'approved: {pr or what}'}]
+    _write_status(bundle, role, doc)
+    return app
+
+
+def mark_pending(bundle, role, by, what):
+    """Record the role's current outputs as pending the owner's check (SPEC 20, 21), with the blobs of its inputs and
+    outputs: a later role may build on them before any approval, and `notes` does not flag them. Returns the entry."""
+    from .sandbox import ROLES as R
+    outs = blobs(bundle, R[role].made)
+    if not outs:
+        raise SystemExit(f'{bundle.map}: the {role} has no outputs in {bundle.zone} to mark pending')
+    entry = {'by': by, 'at': today(), 'what': what, 'inputs': blobs(bundle, R[role].reads), 'outputs': outs}
+    doc = status(bundle, role)
+    doc['pending'] = doc.get('pending', []) + [entry]
+    doc['state'] = 'pending'
+    doc['history'] = doc.get('history', []) + [{'by': by, 'at': entry['at'], 'what': f'pending: {what}'}]
+    _write_status(bundle, role, doc)
+    return entry
+
+
+def _merge(items, new, role):
+    """items with each of `new` (stamped with by and at when it has none) replacing the item of the same id."""
+    ids = {n['id'] for n in new}
+    return [x for x in items if x.get('id') not in ids] + [{'by': role, 'at': today(), **n} for n in new]
+
+
+def record_run(bundle, role, what, findings=()):
+    """agent-out's record of a run (SPEC 21): a history entry, state `review`, and the role's findings (replacing
+    those of the same id). Roles hand facts forward as findings, never as notes: notes are for people only."""
+    doc = status(bundle, role)
+    doc['state'] = 'review'
+    doc['history'] = doc.get('history', []) + [{'by': role, 'at': today(), 'what': what}]
+    if findings:
+        doc['findings'] = _merge(doc.get('findings', []), findings, role)
+    _write_status(bundle, role, doc)
+
+
+def leaks(doc, where=''):
+    """[(where, match)] for each string in a notes or status document that draws on the art (sandbox.TRACES), keys
+    included. The `by` fields are skipped: whoever signs an entry, a runner named Spalose included (SPEC 21)."""
+    from .sandbox import TRACES
+    out = []
+    if isinstance(doc, dict):
+        for k, v in doc.items():
+            if k == 'by':
+                continue
+            m = TRACES.search(str(k))
+            if m:
+                out.append((f'{where}.{k}', m.group(0)))
+            out += leaks(v, f'{where}.{k}')
+    elif isinstance(doc, list):
+        for i, v in enumerate(doc):
+            out += leaks(v, f'{where}[{i}]')
+    elif isinstance(doc, str):
+        m = TRACES.search(doc)
+        if m:
+            out.append((where, m.group(0)))
+    return out
 
 
 def problems(bundle):
     """Format, leak and approval problems of a map's notes and status files; [] when clean."""
-    from .sandbox import TRACES
     out = []
     for role in ROLES:
         for path, fmt, key in ((notes_path(bundle, role), NOTES_FORMAT, 'notes'),
@@ -136,13 +274,10 @@ def problems(bundle):
             if not os.path.exists(path):
                 continue
             rel = os.path.relpath(path, bundle.zone)
-            with open(path) as fh:
-                text = fh.read()
-            for i, line in enumerate(text.splitlines(), 1):
-                m = TRACES.search(line)
-                if m:
-                    out.append(f'{rel}:{i}: "{m.group(0)}": notes are agent inputs, they must not draw on the art')
-            doc = json.loads(text)
+            doc = _read(path)
+            for where, m in leaks(doc):
+                out.append(f'{rel}: {where[1:]}: "{m}": notes and status files reach agents, they must not draw on '
+                           'the art')
             if doc.get('format') != fmt or doc.get('role') != role:
                 out.append(f'{rel}: want format {fmt} and role {role}')
             for n in doc.get(key, []) if key else []:
@@ -152,9 +287,9 @@ def problems(bundle):
                 if n.get('kind') in ACTIONS and not n.get('applies_to'):
                     out.append(f'{rel}: note {n["id"]} ({n["kind"]}) says nothing about what it applies to')
         waiting = pending(bundle, role)
-        for rel, was, now in stale(bundle, role):
+        for rel, was, now in changed(bundle, role):
             if now is not None and waiting.get(rel) == now:
                 continue                          # a recorded change, pending the owner's re-check
-            out.append(f'{role}: approved input {rel} changed since its approval ({was[:10]} -> '
+            out.append(f'{role}: approved output {rel} changed since its approval ({was[:10]} -> '
                        f'{(now or "missing")[:10]})')
     return out

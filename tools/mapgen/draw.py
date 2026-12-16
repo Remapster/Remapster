@@ -79,7 +79,7 @@ def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5):
 
 def symbol(name, repo='.'):
     """The <symbol id="rm-<name>"> element of assets/stencils/<name>.svg, as text."""
-    with open(os.path.join(repo, STENCIL_DIR, f'{name}.svg')) as fh:
+    with open(os.path.join(repo, STENCIL_DIR, f'{name}.svg'), encoding='utf-8') as fh:
         m = SYMBOL_RE.search(fh.read())
     return m.group(0) if m else ''
 

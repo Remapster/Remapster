@@ -25,8 +25,8 @@ def atomic_write(path, data):
     """Write bytes or text to path through a temporary file and a rename."""
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     tmp = f'{path}.tmp{os.getpid()}'
-    with open(tmp, 'wb' if isinstance(data, bytes) else 'w') as fh:
-        fh.write(data)
+    with open(tmp, 'wb') as fh:                   # bytes, so text is UTF-8 with LF line ends on every platform
+        fh.write(data if isinstance(data, bytes) else data.encode('utf-8'))
     os.replace(tmp, path)
 
 
@@ -115,7 +115,7 @@ def sidecar(folder, name):
     p = os.path.join(folder, f'{name}.json')
     if not os.path.exists(p):
         return None
-    with open(p) as fh:
+    with open(p, encoding='utf-8') as fh:
         return json.load(fh)
 
 

@@ -50,7 +50,7 @@ def build(bundle, name, against=(), repo='.'):
     os.makedirs(root, exist_ok=True)
     check = bundle.read_json('check', 'check.json') if bundle.exists('check', 'check.json') else {}
     art_px = (check.get('criteria', {}).get('L1') or {}).get('shift') or [0, 0]
-    with open(os.path.join(bundle.zone, 'gamemap.json')) as fh:
+    with open(os.path.join(bundle.zone, 'gamemap.json'), encoding='utf-8') as fh:
         game_side = json.load(fh)
     gdx, gdy = (game_side.get('shift') or {}).get('map_units', [0.0, 0.0])
     sources = [(Image.open(os.path.join(bundle.zone, 'map.png')), name, 0.0, 0.0)]

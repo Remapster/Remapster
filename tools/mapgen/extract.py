@@ -98,8 +98,8 @@ def scene(bundle, client=None):
         if cached['key'] == key:
             return cached['scene']
     if client is None:
-        from tools.gatherers.dat import DEFAULT_ROOT, Client
-        client = Client(DEFAULT_ROOT)
+        from tools.gatherers.dat import Client
+        client = Client()
     from . import mmb
     from .texture import gather
     subs = [int(k) for k in frame['client'].get('sub_area_dats', {})]
@@ -141,12 +141,21 @@ def floor_spans(bundle):
     return out
 
 
-def read_trim(bundle):
-    p = os.path.join(bundle.zone, TRIM)
+def read_trim(bundle, path=None):
+    """The trim at `path`, by default zones/<zone>/map<N>/trim.json; no layers when there is none."""
+    p = path or os.path.join(bundle.zone, TRIM)
     if not os.path.exists(p):
         return {'format': 'remapster-trim/1', 'layers': []}
-    with open(p) as fh:
+    with open(p, encoding='utf-8') as fh:
         return json.load(fh)
+
+
+def working_trim(bundle):
+    """The trim the surveyor is working on: out/trim.json in its sandbox (agent-in --role surveyor) once it has one,
+    else zones'. The surveyor's tools (view, meshes, cover) read it; build, floor and sheet read zones' only."""
+    from .sandbox import folder_of
+    p = os.path.join(folder_of(bundle, 'surveyor'), 'out', TRIM)
+    return p if os.path.exists(p) else os.path.join(bundle.zone, TRIM)
 
 
 def layer_named(trim, name):
@@ -544,13 +553,13 @@ def parse_view(box):
     return (u0 + (u1 - u0 - side) / 2, v0 + (v1 - v0 - side) / 2, side)
 
 
-def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None):
-    """Writes a view PNG to build/mapgen/<map>/extract/views/ and returns (path, text)."""
+def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=None, views=None):
+    """Writes a view PNG to `views` (default build/mapgen/<map>/extract/views/) and returns (path, text)."""
     from .texture import context
     frame = bundle.frame()
     sc = scene(bundle, client)
     sp = floor_spans(bundle)
-    trim = read_trim(bundle)
+    trim = read_trim(bundle, trim_path)
     layer = None if layer_name in (None, 'none') else layer_named(trim, layer_name)
     v = parse_view(box)
     ctx = context()
@@ -574,16 +583,17 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None):
     finally:
         ctx.release()
     tag = '-'.join(f'{x:g}' for x in v)
-    path = bundle.path(OUT_DIR, 'views', f'{layer_name or "none"}-{kind}-{tag}.png')
+    name = f'{layer_name or "none"}-{kind}-{tag}.png'
+    path = os.path.join(views, name) if views else bundle.path(OUT_DIR, 'views', name)
     ruled(img, v).save(path)
     return path, text
 
 
-def meshes(bundle, layer_name=None, box=None, at=None, client=None):
+def meshes(bundle, layer_name=None, box=None, at=None, client=None, trim_path=None):
     """Text table of the meshes with triangles in a box (or within 0.5 map units of a point), highest first."""
     frame = bundle.frame()
     sc = scene(bundle, client)
-    trim = read_trim(bundle)
+    trim = read_trim(bundle, trim_path)
     layer = None if layer_name in (None, 'none') else layer_named(trim, layer_name)
     if at is not None:
         box = [at[0] - 0.5, at[1] - 0.5, at[0] + 0.5, at[1] + 0.5]
@@ -641,13 +651,14 @@ def summary_text(summs, tot=None):
     return '\n'.join(lines)
 
 
-def cover_all(bundle, client=None, sc=None, sp=None, ctx=None):
-    """Coverage of every layer and overall: (text, report dict, per-layer (status, hider, render))."""
+def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None):
+    """Coverage of every layer of `trim` (default zones' trim.json) and overall: (text, report dict, per-layer
+    (status, hider, render))."""
     from .texture import context
     frame = bundle.frame()
     sc = sc or scene(bundle, client)
     sp = sp or floor_spans(bundle)
-    trim = read_trim(bundle)
+    trim = trim or read_trim(bundle)
     own = ctx is None
     ctx = ctx or context()
     summs, per = [], {}
@@ -728,7 +739,7 @@ def build(bundle, client=None):
             imgio.remove_image(folder, os.path.basename(p)[:-5])
     report['floor'] = len(write_floor(bundle, sp, per, trim))
     bundle.write_json(report, OUT_DIR, 'cover.json')
-    with open(bundle.path(OUT_DIR, 'cover.md'), 'w') as fh:
+    with open(bundle.path(OUT_DIR, 'cover.md'), 'w', encoding='utf-8') as fh:
         fh.write(text + '\n')
     bundle.log('extract', t0, layers=len(trim['layers']), visible=report['overall']['visible_share'],
                passed=report['passed'])
@@ -847,15 +858,20 @@ def main(argv=None):
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.WARNING, format='%(message)s')
     b = Bundle(a.map)
+    work = working_trim(b) if a.action in ('view', 'meshes', 'cover') else None
+    if work:
+        print(f'trim: {work}')
     if a.action == 'view':
-        path, text = view(b, a.layer, a.kind, a.box, a.px)
+        in_sandbox = work != os.path.join(b.zone, TRIM)              # <survey-in>/out/trim.json: views to <survey-in>/views
+        views = os.path.join(os.path.dirname(os.path.dirname(work)), 'views') if in_sandbox else None
+        path, text = view(b, a.layer, a.kind, a.box, a.px, trim_path=work, views=views)
         print(path)
         if text:
             print(text)
     elif a.action == 'meshes':
-        print(meshes(b, a.layer, a.box, a.at))
+        print(meshes(b, a.layer, a.box, a.at, trim_path=work))
     elif a.action == 'cover':
-        print(cover_all(b)[0])
+        print(cover_all(b, trim=read_trim(b, work))[0])
     elif a.action == 'floor':
         sp = floor_spans(b)
         _, _, per = cover_all(b, sp=sp)

@@ -16,6 +16,7 @@ import collections
 import glob
 import json
 import os
+import sys
 import time
 
 import numpy as np
@@ -93,11 +94,13 @@ void main() {
 
 
 def context():
+    """A headless OpenGL context: EGL on Linux, the platform's own (WGL, CGL) on Windows and macOS."""
     import moderngl
+    kw = {'backend': 'egl'} if sys.platform.startswith('linux') else {}
     try:
-        return moderngl.create_standalone_context(backend='egl')
-    except Exception as e:                                   # noqa: BLE001 - any EGL failure means the same thing
-        raise RuntimeError(f'texture: no headless EGL context ({e}); see SPEC.md Q8') from e
+        return moderngl.create_standalone_context(**kw)
+    except Exception as e:                                   # noqa: BLE001 - any context failure means the same thing
+        raise RuntimeError(f'texture: no headless OpenGL context ({e}); see SPEC.md Q8') from e
 
 
 def render(placed, textures, frame, size, view=(0.0, 0.0, 512.0), cut=None, ctx=None, scale=COLOUR_SCALE, meta=None):
@@ -260,7 +263,7 @@ def probe(bundle, client):
     over = Image.fromarray(rgb).convert('RGBA')
     over.alpha_composite(Image.fromarray(gaps))
     over.save(bundle.path('texture', 'probe_coverage.png'))
-    with open(bundle.path('texture', 'probe.json'), 'w') as fh:
+    with open(bundle.path('texture', 'probe.json'), 'w', encoding='utf-8') as fh:
         json.dump(result, fh, indent=2, sort_keys=True)
     bundle.log('texprobe', t0, verdict=result['verdict'], meshes=result['mesh_share_direct_or_alternate'],
                textured=result['l0_walkable_textured'])

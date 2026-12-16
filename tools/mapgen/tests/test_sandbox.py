@@ -72,7 +72,7 @@ def make_map(repo, ornaments=True):
 class Sandbox(unittest.TestCase):
     def setUp(self):
         self.repo = TC.TempRepo().__enter__()
-        os.symlink(os.path.join(TC.REPO, 'tools'), os.path.join(self.repo.root, 'tools'))   # CARTOGRAPHER.md, view.py
+        self.repo.code()
         self.b = make_map(self.repo)
         self.folder = sandbox.build(self.b, self.repo.root, pin=False)
 
@@ -98,11 +98,11 @@ class BriefTests(Sandbox):
 class AgentInTests(Sandbox):
     def test_files(self):
         man = sandbox.read_manifest(self.folder)
-        for rel in ('CARTOGRAPHER.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'format.md', 'features.geojson',
+        for rel in ('skill/SKILL.md', 'skill/drawing.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'format.md', 'features.geojson',
                     'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
                     'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/door.svg'):
             self.assertIn(rel, man, rel)
-        self.assertTrue(man['CARTOGRAPHER.md']['blob'])
+        self.assertTrue(man['skill/drawing.md']['blob'])
         self.assertIsNone(man['brief.md']['blob'])
         for name in sandbox.WITHHELD:                                          # drawcheck's reference only
             self.assertNotIn(name, man)
@@ -157,8 +157,18 @@ class AgentInTests(Sandbox):
         self.assertIn('cartographer.notes.json', sandbox.read_manifest(folder))
         with open(os.path.join(folder, 'brief.md')) as fh:
             text = fh.read()
-        self.assertIn('**house** (exclude; sub_area 466; owner, 2026-12-15): Leave out the cutscene house.', text)
+        self.assertIn('**house** (exclude; sub_area 466; 2026-12-15): Leave out the cutscene house.', text)
         self.assertNotIn('| 466 |', text)
+        with open(os.path.join(self.b.zone, 'surveyor.status.json'), 'w') as fh:     # SPEC 21: findings go forward
+            json.dump({'format': 'remapster-status/1', 'role': 'surveyor', 'findings': [
+                {'id': 'sealed', 'by': 'surveyor', 'at': '2026-12-15', 'text': 'room 466 is sealed',
+                 'applies_to': {'sub_area': 466}},
+                {'id': 'leaky', 'by': 'surveyor', 'at': '2026-12-15', 'text': 'as the art shows'}]}, fh)
+        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        with open(os.path.join(folder, 'brief.md')) as fh:
+            text = fh.read()
+        self.assertIn('**sealed** (surveyor; sub_area 466; 2026-12-15): room 466 is sealed', text)
+        self.assertIn('1 finding(s) left out', text)
         doc['notes'][0]['text'] = 'The art draws it.'
         atomic_write(os.path.join(self.b.zone, 'cartographer.notes.json'), json.dumps(doc))   # the original is linked
         with self.assertRaises(SystemExit):
@@ -243,9 +253,23 @@ class AgentOutTests(Sandbox):
         with open(self.path('out', 'labels.json'), 'w') as fh:
             json.dump({'labels': [{'id': 'sq', 'type': 'place', 'anchor': {'map': [160, 60]},
                                    'label': {'text': 'Square'}, 'note': 'brief'}]}, fh)
-        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg', 'labels.json'])
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), DRAWING)
+
+    def test_findings_are_checked(self):
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING)
+        for bad, want in (({'id': 'x'}, 'want a list'), ([{'id': 'x', 'text': 'as the art shows'}], '"art"')):
+            with open(self.path('out', 'findings.json'), 'w') as fh:
+                json.dump(bad, fh)
+            with self.assertRaises(SystemExit) as e:
+                sandbox.take_out(self.b, self.repo.root)
+            self.assertIn(want, str(e.exception))
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+        with open(self.path('out', 'findings.json'), 'w') as fh:
+            json.dump([{'id': 'x', 'text': 'a wall I was unsure of', 'by': 'Spalose'}], fh)   # `by` is not grepped
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
 
     def test_errors_stop_it(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
@@ -253,6 +277,32 @@ class AgentOutTests(Sandbox):
         with self.assertRaises(SystemExit):
             sandbox.take_out(self.b, self.repo.root)
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+
+
+class SurveyorTests(Sandbox):
+    """SPEC 21: the surveyor's sandbox holds its skill, notes, frame, game map and previous trim, and nothing of the
+    drawing roles'."""
+    def test_files(self):
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            json.dump({'format': 'remapster-trim/1', 'layers': []}, fh)
+        with open(os.path.join(self.b.zone, 'surveyor.notes.json'), 'w') as fh:
+            json.dump({'format': 'remapster-notes/1', 'role': 'surveyor', 'notes': [
+                {'id': 'n', 'by': 'Spalose', 'at': '2026-12-15', 'kind': 'note', 'text': 'keep the fountain'}]}, fh)
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+        man = sandbox.read_manifest(folder)
+        self.assertEqual(sandbox.role_of(folder).name, 'surveyor')
+        for rel in ('skill/SKILL.md', 'skill/trimming.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
+                    'gamemap.webp', 'gamemap.json'):
+            self.assertIn(rel, man, rel)
+        for rel in ('brief.md', 'view.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md'):
+            self.assertNotIn(rel, man, rel)
+        self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        os.makedirs(os.path.join(folder, 'scratch'), exist_ok=True)
+        with open(os.path.join(folder, 'scratch', 'm.py'), 'w') as fh:
+            fh.write('from skimage.measure import label\n')    # the surveyor measures; it draws nothing
+        self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        with self.assertRaises(SystemExit):
+            sandbox.take_out(self.b, self.repo.root, role='surveyor')      # nothing in out/
 
 
 class GalleryTests(Sandbox):
@@ -265,7 +315,7 @@ class GalleryTests(Sandbox):
         os.makedirs(os.path.join(docs, 'mapgen'))
         for part in os.listdir(os.path.join(TC.REPO, 'docs')):
             if part != 'mapgen':
-                os.symlink(os.path.join(TC.REPO, 'docs', part), os.path.join(docs, part))
+                TC.link(os.path.join(TC.REPO, 'docs', part), os.path.join(docs, part))
         g = os.path.join(docs, 'mapgen', 'gallery')
         os.makedirs(g)
         spots = [{'id': 'own', 'map': '1', 'at': [0, 0], 'size': 8, 'caption': 'x'},

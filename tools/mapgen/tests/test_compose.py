@@ -92,16 +92,29 @@ def walkway():
     return np.where((x >= 60) & (x <= 80) & (y >= 40) & (y <= 100), 10.0, np.nan).astype(np.float32)
 
 
+def link(src, dst):
+    """A symlink to src, or a copy where the platform refuses one (Windows without developer mode)."""
+    try:
+        os.symlink(src, dst, target_is_directory=os.path.isdir(src))
+    except OSError:
+        (shutil.copytree if os.path.isdir(src) else shutil.copyfile)(src, dst)
+
+
 class TempRepo:
     """A repo root in a temp dir: docs, assets and metadata/zones linked from the real repo."""
     def __enter__(self):
         self.root = tempfile.mkdtemp()
         for part in ('docs', 'assets'):
-            os.symlink(os.path.join(REPO, part), os.path.join(self.root, part))
+            link(os.path.join(REPO, part), os.path.join(self.root, part))
         os.makedirs(os.path.join(self.root, 'metadata', 'mapgen'))
         os.makedirs(os.path.join(self.root, 'metadata', 'ornaments'))
-        os.symlink(os.path.join(REPO, 'metadata', 'zones'), os.path.join(self.root, 'metadata', 'zones'))
+        link(os.path.join(REPO, 'metadata', 'zones'), os.path.join(self.root, 'metadata', 'zones'))
         return self
+
+    def code(self):
+        """tools/ and .claude/ (the skills and view.py that agent-in copies) linked from the real repo."""
+        for part in ('tools', '.claude'):
+            link(os.path.join(REPO, part), os.path.join(self.root, part))
 
     def __exit__(self, *exc):
         shutil.rmtree(self.root)

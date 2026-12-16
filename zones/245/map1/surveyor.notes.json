@@ -131,6 +131,28 @@
    },
    "text": "The guest room of Neptune's Spire Inn behind door _6td is probably locked: the server answers that door with a do-not-disturb message. Confirm whether players can enter it, record the answer in surveyor.status.json, and if it is closed add a note for the cartographer.",
    "why": "the other guest room (_6te) has an NPC inside and opens; only this one is in doubt"
+  },
+  {
+   "id": "keep-context",
+   "by": "owner",
+   "at": "2026-12-15",
+   "kind": "note",
+   "applies_to": {
+    "name": "Lower Jeuno"
+   },
+   "text": "Keep what the game's own map shows for context: the fountain in Holy Owen's Square; the arcs around the city's central tower and of the Residential Area to the north-east; the full stairways to Port Jeuno and to Upper Jeuno, from the street to where they leave the map. Heights: the street is at about 0, the sunken middle at -6, the walkways and bridges over it at +6.",
+   "why": "moved from the surveyor's instructions for 245 when they became a skill for every map (SPEC 21)"
+  },
+  {
+   "id": "five-problems",
+   "by": "owner",
+   "at": "2026-12-15",
+   "kind": "note",
+   "applies_to": {
+    "name": "Lower Jeuno"
+   },
+   "text": "The map drawn from the old pictures had five errors; the pictures must fix each, or the surveyor's notes must say why trimming cannot: 1. missing shops, the Merry Minstrel Meadhouse and the Chocobo Stables (some have real walkable floor down there); 2. the Tenshodo hideout is broken: Neptune's Spire Inn, then its back room, then stairs, then the secret room; 3. no fountain; 4. no arcs for the city's central tower and the Residential Area; 5. the stairs to Port Jeuno and Upper Jeuno are cut short.",
+   "why": "moved from the surveyor's instructions for 245 when they became a skill for every map (SPEC 21)"
   }
  ]
 }

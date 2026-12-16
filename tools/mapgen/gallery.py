@@ -31,7 +31,7 @@ FONT = '/usr/share/fonts/TTF/DejaVuSans.ttf'
 
 
 def load(repo='.'):
-    with open(os.path.join(repo, INDEX)) as fh:
+    with open(os.path.join(repo, INDEX), encoding='utf-8') as fh:
         return json.load(fh)
 
 

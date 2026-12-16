@@ -66,7 +66,7 @@ def trim_doc(bundle):
     if not os.path.exists(p):
         return None
     import json
-    with open(p) as fh:
+    with open(p, encoding='utf-8') as fh:
         return json.load(fh)
 
 
@@ -119,17 +119,39 @@ def shapely_box_union(boxes):
 
 
 def notes_section(notes):
-    """The cartographer's notes for this map (SPEC 18), as written: who, when, what they apply to, and why."""
+    """The cartographer's notes for this map (SPEC 18), as written: when, what they apply to, and why. Not who: the
+    leak check skips the `by` field (SPEC 21), so it stays out of the agent's files."""
     if not notes:
         return []
-    out = ['', '## Notes for this map', '', 'From `cartographer.notes.json`: instructions for this map from the owner '
-           'and the agents before you. They override the general rules where they differ. `exclude` means: do not '
-           'draw it, drawcheck does not expect it.', '']
+    out = ['', '## Notes for this map', '', 'From `cartographer.notes.json`: instructions for this map from the owner. '
+           'They override the general rules where they differ. `exclude` means: do not draw it, drawcheck does not '
+           'expect it.', '']
     for n in notes:
         at = ', '.join(f'{k} {v}' for k, v in n.get('applies_to', {}).items())
-        out.append(f'- **{n["id"]}** ({n["kind"]}{"; " + at if at else ""}; {n["by"]}, {n["at"]}): {n["text"]}'
+        out.append(f'- **{n["id"]}** ({n["kind"]}{"; " + at if at else ""}; {n["at"]}): {n["text"]}'
                    + (f' Why: {n["why"]}' if n.get('why') else ''))
     return out
+
+
+def findings_section(bundle):
+    """The findings of the roles before the decorator (the surveyor's and the cartographer's, SPEC 21): what the
+    earlier runs found, for the cartographer and the decorator. A finding that fails the leak check is left out."""
+    from . import notes as N
+    from .sandbox import TRACES
+    rows, left_out = [], 0
+    for role in ('surveyor', 'cartographer'):
+        for f in N.status(bundle, role).get('findings', []):
+            at = ', '.join(f'{k} {v}' for k, v in (f.get('applies_to') or {}).items())
+            line = f'- **{f["id"]}** ({role}{"; " + at if at else ""}; {f.get("at", "")}): {f["text"]}'
+            if TRACES.search(line):
+                left_out += 1
+            else:
+                rows.append(line)
+    if not rows and not left_out:
+        return []
+    return ['', '## Findings of the earlier roles', '', 'From the surveyor\'s and the cartographer\'s status files: '
+            'what their runs found and left for the owner or for you.', ''] + rows + \
+        ([f'- ({left_out} finding(s) left out: they fail the leak check)'] if left_out else [])
 
 
 def zone_title(frame, repo):
@@ -160,7 +182,7 @@ def text(bundle, repo='.'):
              f'- Kind: **{p["theme_kind"]}**. ' + ('Walls are built: rule them straight (`rm-m-wall_built`).'
                                                  if p['theme_kind'] in ('town', 'dungeon') else
                                                  'Edges are natural (`rm-m-wall`, wobbled by compose).'),
-             f'- Scale: {s} map units per yalm ({1 / s:.2f} yalm per map unit). Tolerances in CARTOGRAPHER.md are in '
+             f'- Scale: {s} map units per yalm ({1 / s:.2f} yalm per map unit). Tolerances in the cartographer\'s instructions are in '
              'yalm; multiply by this to get map units.',
              f'- Climb: steps up to {p["climb"]} yalm are walked over; larger rises are edges.']
     sides = {}
@@ -240,6 +262,7 @@ def text(bundle, repo='.'):
                          f'{", ".join(near_ids(g, door_feats, s)) or "-"} |')
 
     lines += notes_section(N.notes(bundle, 'cartographer'))
+    lines += findings_section(bundle)
     free = [x for x in unwalked(bundle, ex_sa, shapely_box_union(ex_boxes), N.floor_reasons(bundle))
             if not x['context']]
     if free:

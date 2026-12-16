@@ -1,23 +1,26 @@
-"""The agents' sandboxes (SPEC.md 9.1, 9.2, 19): `agent-in` fills a role's folder with exactly the files the agent may
-see, `agent-out` copies its outputs to zones/ once its check passes, and `verify` is criterion L11 (the agent never
-saw the art). Two roles draw (SPEC 18): the cartographer in build/mapgen/<map>/agent-in/, the decorator in
-build/mapgen/<map>/decor-in/ (ROLES).
+"""The agents' sandboxes (SPEC.md 9.1, 9.2, 19, 21): `agent-in` fills a role's folder with exactly the files the agent
+may see, `agent-out` takes its outputs into zones/ once its check passes, and `verify` is criterion L11 (the agent never
+saw the art). Each role (ROLES, SPEC 18) has its folder under build/mapgen/<map>/: the surveyor survey-in/, the
+cartographer agent-in/, the decorator decor-in/.
 
-A sandbox holds:
-- the role's instructions (CARTOGRAPHER.md or DECORATOR.md) and view.py from tools/mapgen/agent/, style/
-  (style-sheet.md, tokens.json, tokens.css and assets/stencils/), and format.md from docs/ornaments/: copies, pinned
-  by their git blob, which must equal the committed version;
-- frame.json without the check settings (`params.art_style`, `params.client_style`), exits.json (the ornament
-  file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent labels);
-- a hardlink to brief.md (generated in build/mapgen/<map>/);
-- hardlinks to zones/: the role's notes (<role>.notes.json, SPEC 18), features.geojson (RID boxes and markers),
-  the game map, and the texture and height map of each
-  extracted layer (zones/.../extract/, SPEC 16; a map with no extraction gets the level maps of SPEC 7 instead),
-  with sidecars. Not walkable.geojson, edges.geojson or extract/floor.geojson: the floor is the checks' reference
-  only (SPEC 9.1, 18);
+Every sandbox holds:
+- skill/: the role's skill, the files of .claude/skills/remapster-<role>/ (SPEC 21), copies pinned by their git blob,
+  which must equal the committed version;
+- the role's notes (<role>.notes.json, SPEC 18), hardlinked from zones/ (copied on Windows);
+- frame.json without the check settings (`params.art_style`, `params.client_style`);
+- the game map (gamemap.webp and its sidecar).
+
+The surveyor's also holds its previous trim.json, if any. The cartographer's and the decorator's also hold:
+- view.py from tools/mapgen/agent/, style/ (style-sheet.md, tokens.json, tokens.css and assets/stencils/), and
+  format.md from docs/ornaments/, pinned like the skill;
+- exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
+  labels) and brief.md, which agent-in regenerates in build/mapgen/<map>/ and hardlinks;
+- features.geojson (RID boxes and markers) and the texture and height map of each extracted layer
+  (zones/.../extract/, SPEC 16; a map with no extraction gets the level maps of SPEC 7 instead), with sidecars. Not
+  walkable.geojson, edges.geojson or extract/floor.geojson: the floor is the checks' reference only (SPEC 9.1, 18);
 - gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
   texture-map triples from build/mapgen/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
-- the cartographer: its previous drawing.svg and labels.json from zones/, if any;
+- the cartographer: its previous drawing.svg, if any;
 - the decorator: the approved drawing.svg (its input, never its output), unwalked.json (the floor nobody walks, each
   piece with its reason, box and how much of it the drawing holds, from decorcheck.unwalked_doc), and its previous
   decor.svg and labels.json, if any.
@@ -25,10 +28,14 @@ A sandbox holds:
 Every placed file is read-only (through a hardlink the original in zones/ too; every writer replaces files by
 rename, so that is safe). out/, scratch/, views/ and preview/ are the agent's. The role's check (drawcheck or
 decorcheck) writes <check>.json and <check>.md beside them and appends one line per run to <check>.log;
-`compose --preview` appends one line per run to preview.log. MANIFEST.txt lists each placed file with its hash;
-`verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the art's
-traces, and enforces the process (SPEC 9.3, 19): at most ROUNDS check runs, at most PREVIEWS previews per round, and
-no scratch script that contours or vectorises a picture or calls the checks around their logs.
+`compose --preview` appends one line per run to preview.log. MANIFEST.txt names the role and lists each placed file
+with its hash; `verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the
+art's traces, and enforces the drawing roles' process (SPEC 9.3, 19): at most ROUNDS check runs, at most PREVIEWS
+previews per round, and no scratch script that contours or vectorises a picture or calls the checks around their logs.
+
+Besides its main outputs, a role may leave out/findings.json, a list of findings that agent-out merges into its status
+file with the run's history entry. Roles hand facts forward as findings, never as notes: notes are for people only, and
+the brief gives the later roles the earlier ones' findings (SPEC 21).
 """
 import hashlib
 import json
@@ -42,39 +49,48 @@ from dataclasses import dataclass
 
 from .imgio import atomic_write, json_text
 
-AGENT_DIR = 'tools/mapgen/agent'
+SKILLS = '.claude/skills'
 WRITABLE = ('out', 'scratch', 'views', 'preview')
 STENCILS = 'assets/stencils'
-COMMON_DOCS = [('view.py', f'{AGENT_DIR}/view.py'),
+COMMON_DOCS = [('view.py', 'tools/mapgen/agent/view.py'),
                ('style/style-sheet.md', 'docs/style/style-sheet.md'), ('style/tokens.json', 'docs/style/tokens.json'),
                ('style/tokens.css', 'docs/style/tokens.css'), ('format.md', 'docs/ornaments/format.md')]
-LINKED = ('features.geojson',)
 WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
 GALLERY = 'docs/mapgen/gallery'
 GALLERY_BUILD = 'build/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
 EXTRACTED = 'extract'                       # zones/.../extract/: the agent-extracted layer maps (SPEC 16)
 CHECK_PARAMS = ('art_style', 'client_style')
-ROUNDS = 3                                  # check runs the agent may make (CARTOGRAPHER.md, DECORATOR.md, SPEC 9.3)
+ROUNDS = 3                                  # check runs a drawing role may make (its skill, SPEC 9.3)
 PREVIEWS = 3                                # `compose --preview` runs per round (SPEC 19)
 PREVIEW_LOG = 'preview.log'
+FINDINGS = 'findings.json'                  # an optional output of every role: findings for its status file (SPEC 21)
+LINK = os.name != 'nt'                      # Windows: copies, so no read-only flag reaches a file in zones/
+
+# What each role reads from the map's folder in zones/ (SPEC 21): its approval records these files' git blobs, and the
+# role is stale when one changes. The data stages' committed outputs, and the surveyor's.
+DATA = ('frame.json', 'walkable.geojson', 'edges.geojson', 'features.geojson')
+SURVEYED = ('trim.json', 'extract/heightmap.*', 'extract/floor.geojson')
 
 
 @dataclass(frozen=True)
 class Role:
-    """A drawing agent (SPEC 18): its sandbox folder under build/mapgen/<map>/, its instructions, its check (whose
-    runs are its rounds), the outputs agent-out copies to zones/ and what it gets from zones/ besides the common files:
-    `previous` (copied, its earlier outputs) and `inputs` (hardlinked, required)."""
+    """A pipeline agent (SPEC 18, 21): its sandbox folder under build/mapgen/<map>/, its check (whose runs are its
+    rounds, for the roles that draw), the outputs agent-out copies from out/ to zones/, `made` (the zones/ files an
+    approval of the role records: its outputs and what agent-out builds from them), `reads` (the zones/ files whose
+    blobs its approval records as inputs), and `inputs` (files it needs from zones/, hardlinked)."""
     name: str
     folder: str
-    doc: str
     check: str
     outputs: tuple
+    made: tuple
+    reads: tuple
     inputs: tuple = ()
+    draws: bool = True
 
     @property
-    def docs(self):
-        return [(self.doc, f'{AGENT_DIR}/{self.doc}')] + COMMON_DOCS
+    def skill(self):
+        return f'{SKILLS}/remapster-{self.name}'
 
     @property
     def notes(self):
@@ -86,12 +102,24 @@ class Role:
 
     @property
     def check_out(self):
-        return (f'{self.check}.json', f'{self.check}.md', self.log, PREVIEW_LOG)
+        return (f'{self.check}.json', f'{self.check}.md', self.log, PREVIEW_LOG) if self.draws else ()
+
+    def docs(self, repo='.'):
+        """[(rel in the sandbox, repo path)]: the pinned documents."""
+        root = os.path.join(repo, self.skill)
+        skill = [(f'skill/{n}', f'{self.skill}/{n}') for n in sorted(os.listdir(root))
+                 if os.path.isfile(os.path.join(root, n))]
+        return skill + (COMMON_DOCS if self.draws else [])
 
 
-ROLES = {'cartographer': Role('cartographer', 'agent-in', 'CARTOGRAPHER.md', 'drawcheck', ('drawing.svg', 'labels.json')),
-         'decorator': Role('decorator', 'decor-in', 'DECORATOR.md', 'decorcheck', ('decor.svg', 'labels.json'),
+ROLES = {'surveyor': Role('surveyor', 'survey-in', 'cover', ('trim.json',), SURVEYED,
+                          ('surveyor.notes.json', 'frame.json', 'walkable.geojson', 'features.geojson'), draws=False),
+         'cartographer': Role('cartographer', 'agent-in', 'drawcheck', ('drawing.svg',), ('drawing.svg',),
+                              ('cartographer.notes.json',) + DATA + SURVEYED),
+         'decorator': Role('decorator', 'decor-in', 'decorcheck', ('decor.svg', 'labels.json'),
+                           ('decor.svg', 'labels.json'), ('decorator.notes.json', 'drawing.svg') + DATA + SURVEYED,
                            inputs=('drawing.svg',))}
+ORDER = tuple(ROLES)
 # Calls that turn a picture into outlines or polygons. A scratch script may measure a step, never trace one (SPEC 9.1).
 TRACING = re.compile(r'find_contours|marching_squares|\bcontourf?\s*\(|findContours|approxPolyDP|approximate_polygon|'
                      r'potrace|rasterio\.features|features\.shapes|vectori[sz]e|skimage\.measure|cv2|'
@@ -111,9 +139,12 @@ def sha(path):
 
 
 def git_blob(path):
-    """The git blob id of a file's bytes (`git hash-object`)."""
+    """The git blob id of a file as git stores it (`git hash-object`): a text file's CRLF line ends count as LF, as a
+    Windows checkout with core.autocrlf writes them, so a pin or an approval holds on every platform."""
     with open(path, 'rb') as fh:
         data = fh.read()
+    if b'\0' not in data[:8000]:
+        data = data.replace(b'\r\n', b'\n')
     return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
 
 
@@ -123,7 +154,7 @@ def committed_blob(path):
     try:
         top = subprocess.run(['git', '-C', os.path.dirname(real), 'rev-parse', '--show-toplevel'],
                              capture_output=True, text=True, check=True).stdout.strip()
-        rel = os.path.relpath(real, top)
+        rel = os.path.relpath(real, top).replace(os.sep, '/')
         return subprocess.run(['git', '-C', top, 'rev-parse', f'HEAD:{rel}'], capture_output=True, text=True,
                               check=True).stdout.strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
@@ -135,23 +166,36 @@ def folder_of(bundle, role='cartographer'):
 
 
 def role_of(folder):
-    """The role whose sandbox this is, from the instructions MANIFEST.txt lists."""
-    man = read_manifest(folder) if os.path.exists(os.path.join(folder, 'MANIFEST.txt')) else {}
-    return next((r for r in ROLES.values() if r.doc in man), ROLES['cartographer'])
+    """The role whose sandbox this is, from MANIFEST.txt's `# role:` line."""
+    p = os.path.join(folder, 'MANIFEST.txt')
+    if os.path.exists(p):
+        with open(p, encoding='utf-8') as fh:
+            for line in fh:
+                if line.startswith('# role: '):
+                    return ROLES[line.split()[2]]
+    return ROLES['cartographer']
 
 
 def _unlock(folder):
+    """Make a sandbox writable again so it can be removed (Windows refuses to delete a read-only file)."""
     for d, dirs, files in os.walk(folder):
         os.chmod(d, 0o755)
         for name in dirs:
             os.chmod(os.path.join(d, name), 0o755)
+        for name in files:
+            p = os.path.join(d, name)
+            if not os.path.islink(p):
+                os.chmod(p, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
 
 
 def _place_link(src, dst):
-    try:
-        os.link(src, dst)
-    except OSError:
-        shutil.copyfile(src, dst)
+    if LINK:
+        try:
+            os.link(src, dst)
+            return
+        except OSError:
+            pass
+    shutil.copyfile(src, dst)
 
 
 def exits_doc(bundle, repo='.'):
@@ -159,7 +203,7 @@ def exits_doc(bundle, repo='.'):
     from .features import ORNAMENTS_DIR
     path = os.path.join(repo, ORNAMENTS_DIR, f'{bundle.map}.json')
     if os.path.exists(path):
-        with open(path) as fh:
+        with open(path, encoding='utf-8') as fh:
             doc = json.load(fh)
     elif bundle.exists('ornaments.json'):
         doc = bundle.read_json('ornaments.json')
@@ -184,61 +228,39 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer'):
     if os.path.exists(folder):
         _unlock(folder)
         shutil.rmtree(folder)
-    os.makedirs(os.path.join(folder, 'style', 'stencils'))
+    os.makedirs(os.path.join(folder, 'skill'))
     placed = {}                                   # relative path -> pinned source (repo path) or None
-    for rel, src in R.docs:
+
+    def link(src, rel):
+        _place_link(src, os.path.join(folder, rel))
+        placed[rel] = None
+
+    for rel, src in R.docs(repo):
+        os.makedirs(os.path.dirname(os.path.join(folder, rel)), exist_ok=True)
         shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
         placed[rel] = src
-    stencils = os.path.join(repo, STENCILS)
-    for name in sorted(os.listdir(stencils)):
-        if os.path.isfile(os.path.join(stencils, name)):
-            shutil.copyfile(os.path.join(stencils, name), os.path.join(folder, 'style', 'stencils', name))
-            placed[f'style/stencils/{name}'] = f'{STENCILS}/{name}'
-    os.makedirs(os.path.join(folder, 'gallery'))
-    for rel, src in gallery_files(bundle.frame()['zone'], repo):
-        shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
-        placed[rel] = src if src.startswith(GALLERY) else None
     frame = bundle.frame()
     frame['params'] = {k: v for k, v in frame['params'].items() if k not in CHECK_PARAMS}
     atomic_write(os.path.join(folder, 'frame.json'), json_text(frame))
     placed['frame.json'] = None
-    atomic_write(os.path.join(folder, 'exits.json'), json_text(exits_doc(bundle, repo)))
-    placed['exits.json'] = None
-    from . import brief
-    if not os.path.exists(brief.path(bundle)):
-        raise SystemExit(f'{brief.path(bundle)}: no brief, run the brief stage first')
-    _place_link(brief.path(bundle), os.path.join(folder, 'brief.md'))
-    placed['brief.md'] = None
-    if role == 'decorator':
-        from . import decorcheck
-        atomic_write(os.path.join(folder, 'unwalked.json'), json_text(decorcheck.unwalked_doc(bundle, repo)))
-        placed['unwalked.json'] = None
-    extracted = os.path.join(bundle.zone, EXTRACTED)
-    has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
-    if has_layers:
-        for name in sorted(os.listdir(extracted)):
-            if name.startswith(IMAGES):
-                _place_link(os.path.join(extracted, name), os.path.join(folder, name))
-                placed[name] = None
+    if R.draws:
+        _drawing_files(bundle, repo, R, folder, placed, link)
     for name in sorted(os.listdir(bundle.zone)):
-        if has_layers and name.startswith(('heightmap.', 'texturemap.')):
-            continue                              # the level maps of SPEC 7 give way to the extracted layers
-        if name in LINKED + (R.notes,) + R.inputs or name.startswith(IMAGES):
-            _place_link(os.path.join(bundle.zone, name), os.path.join(folder, name))
-            placed[name] = None
-        elif name in R.outputs:
+        if name == R.notes or name in R.inputs or name.startswith('gamemap.'):
+            link(os.path.join(bundle.zone, name), name)
+        elif name in R.outputs:                   # the role's previous outputs, to revise
             shutil.copyfile(os.path.join(bundle.zone, name), os.path.join(folder, name))
             placed[name] = None
     for rel in placed:
         os.chmod(os.path.join(folder, rel), 0o444)
-    os.chmod(os.path.join(folder, 'style', 'stencils'), 0o555)
-    os.chmod(os.path.join(folder, 'style'), 0o555)
-    os.chmod(os.path.join(folder, 'gallery'), 0o555)
+    for d in ('skill', 'style/stencils', 'style', 'gallery'):
+        if os.path.isdir(os.path.join(folder, d)):
+            os.chmod(os.path.join(folder, d), 0o555)
     for d in WRITABLE:
         os.makedirs(os.path.join(folder, d), exist_ok=True)
     lines = [f'# {R.folder} for {bundle.map} ({R.name}), written by `python -m tools.mapgen agent-in`. One line per '
              'placed file: sha256 (first 16 hex), size, path, and for copied documents the git blob of the committed '
-             'version.']
+             'version.', f'# role: {R.name}']
     for rel in sorted(placed):
         p = os.path.join(folder, rel)
         blob = f'  blob {git_blob(p)}' if placed[rel] else ''
@@ -250,6 +272,39 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer'):
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11:\n  ' + '\n  '.join(problems))
     return folder
+
+
+def _drawing_files(bundle, repo, R, folder, placed, link):
+    """The cartographer's and the decorator's files beyond the common ones: stencils, gallery, exits, brief, the
+    decorator's unwalked.json, features and the layer maps."""
+    from . import brief
+    os.makedirs(os.path.join(folder, 'style', 'stencils'), exist_ok=True)
+    stencils = os.path.join(repo, STENCILS)
+    for name in sorted(os.listdir(stencils)):
+        if os.path.isfile(os.path.join(stencils, name)):
+            shutil.copyfile(os.path.join(stencils, name), os.path.join(folder, 'style', 'stencils', name))
+            placed[f'style/stencils/{name}'] = f'{STENCILS}/{name}'
+    os.makedirs(os.path.join(folder, 'gallery'))
+    for rel, src in gallery_files(bundle.frame()['zone'], repo):
+        shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
+        placed[rel] = src if src.startswith(GALLERY) else None
+    atomic_write(os.path.join(folder, 'exits.json'), json_text(exits_doc(bundle, repo)))
+    placed['exits.json'] = None
+    brief.build(bundle, repo)                     # from the notes and trim as they are now
+    link(brief.path(bundle), 'brief.md')
+    if R.name == 'decorator':
+        from . import decorcheck
+        atomic_write(os.path.join(folder, 'unwalked.json'), json_text(decorcheck.unwalked_doc(bundle, repo)))
+        placed['unwalked.json'] = None
+    extracted = os.path.join(bundle.zone, EXTRACTED)
+    has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
+    if has_layers:
+        for name in sorted(os.listdir(extracted)):
+            if name.startswith(IMAGES):
+                link(os.path.join(extracted, name), name)
+    for name in sorted(os.listdir(bundle.zone)):
+        if name == 'features.geojson' or (name.startswith(('heightmap.', 'texturemap.')) and not has_layers):
+            link(os.path.join(bundle.zone, name), name)   # the level maps of SPEC 7 give way to the extracted layers
 
 
 def gallery_files(zone, repo='.'):
@@ -271,13 +326,21 @@ def gallery_files(zone, repo='.'):
 
 def read_manifest(folder):
     out = {}
-    with open(os.path.join(folder, 'MANIFEST.txt')) as fh:
+    with open(os.path.join(folder, 'MANIFEST.txt'), encoding='utf-8') as fh:
         for line in fh:
             if line.startswith('#') or not line.strip():
                 continue
             parts = line.split()
             out[parts[2]] = {'sha': parts[0], 'size': int(parts[1]), 'blob': parts[4] if len(parts) > 4 else None}
     return out
+
+
+def pinned_source(R, rel):
+    """The repository path a pinned sandbox file was copied from, or None for a placed file that is not a document."""
+    for prefix, src in (('skill/', R.skill), ('style/stencils/', STENCILS), ('gallery/', GALLERY)):
+        if rel.startswith(prefix):
+            return f'{src}/{rel[len(prefix):]}'
+    return dict(COMMON_DOCS).get(rel)
 
 
 def verify(folder, repo='.', pin=True):
@@ -288,7 +351,6 @@ def verify(folder, repo='.', pin=True):
     problems = []
     R = role_of(folder)
     man = read_manifest(folder)
-    pinned = dict(R.docs)
     for rel, m in sorted(man.items()):
         p = os.path.join(folder, rel)
         if not os.path.exists(p):
@@ -299,9 +361,7 @@ def verify(folder, repo='.', pin=True):
         if m['blob']:
             if git_blob(p) != m['blob']:
                 problems.append(f'{rel}: does not match its pinned blob')
-            src = pinned.get(rel) or (f'{STENCILS}/{rel[len("style/stencils/"):]}'
-                                      if rel.startswith('style/stencils/') else
-                                      f'{GALLERY}/{rel[len("gallery/"):]}' if rel.startswith('gallery/') else None)
+            src = pinned_source(R, rel)
             if pin and src is not None:
                 repo_file = os.path.join(repo, src)
                 c = committed_blob(repo_file) if os.path.exists(repo_file) else None
@@ -310,21 +370,21 @@ def verify(folder, repo='.', pin=True):
     grep = [rel for rel, m in man.items() if not m['blob'] and rel.endswith(TEXT)]
     zone = None
     if os.path.exists(os.path.join(folder, 'frame.json')):
-        with open(os.path.join(folder, 'frame.json')) as fh:
+        with open(os.path.join(folder, 'frame.json'), encoding='utf-8') as fh:
             zone = json.load(fh).get('zone')
     for d, dirs, files in os.walk(folder):
         dirs[:] = [x for x in dirs if x != '__pycache__']   # Python's bytecode of view.py, imported by a scratch script
         for name in files:
-            rel = os.path.relpath(os.path.join(d, name), folder)
-            if name == 'art.png' or 'img/maps' in rel.replace(os.sep, '/') or name.startswith('art.'):
+            rel = os.path.relpath(os.path.join(d, name), folder).replace(os.sep, '/')   # as MANIFEST.txt spells it
+            if name == 'art.png' or 'img/maps' in rel or name.startswith('art.'):
                 problems.append(f'{rel}: an art file in the sandbox')
             if name in WITHHELD:
                 problems.append(f'{rel}: the floor is the checks\' reference only, never in a sandbox')
-            if rel.startswith('gallery' + os.sep) and name != 'gallery.json':
+            if rel.startswith('gallery/') and name != 'gallery.json':
                 from . import gallery as G
                 if zone is not None and G.from_zone([name], zone):
                     problems.append(f'{rel}: a gallery example from the zone being drawn ({zone})')
-            top = rel.split(os.sep)[0]
+            top = rel.split('/')[0]
             if rel in man or rel == 'MANIFEST.txt' or top in WRITABLE:
                 continue
             if rel in R.check_out:
@@ -333,6 +393,11 @@ def verify(folder, repo='.', pin=True):
             problems.append(f'{rel}: not placed by agent-in')
     for rel in sorted(grep):
         if rel in (R.log, PREVIEW_LOG):
+            continue
+        if rel.endswith('.notes.json'):           # signed by anyone: the leak check skips the `by` fields (SPEC 21)
+            from .notes import leaks
+            with open(os.path.join(folder, rel), encoding='utf-8') as fh:
+                problems += [f'{rel}: {where[1:]}: "{m}"' for where, m in leaks(json.load(fh))]
             continue
         with open(os.path.join(folder, rel), encoding='utf-8', errors='replace') as fh:
             for n, line in enumerate(fh, 1):
@@ -346,7 +411,7 @@ def _log_lines(folder, name):
     p = os.path.join(folder, name)
     if not os.path.exists(p):
         return []
-    with open(p) as fh:
+    with open(p, encoding='utf-8') as fh:
         return [line for line in fh if line.strip()]
 
 
@@ -377,7 +442,7 @@ def count_round(folder, role):
     if used >= ROUNDS:
         raise RoundLimit(f'{R.check}: all {ROUNDS} rounds are used ({used} runs in {os.path.join(folder, R.log)}). '
                          'Finish with what you have and write what is left in out/notes.md.')
-    with open(os.path.join(folder, R.log), 'a') as fh:
+    with open(os.path.join(folder, R.log), 'a', encoding='utf-8') as fh:
         fh.write(f'{time.strftime("%Y-%m-%dT%H:%M:%S")} round {used + 1} of {ROUNDS}\n')
 
 
@@ -393,15 +458,17 @@ def count_preview(folder):
     if used >= PREVIEWS:
         raise PreviewLimit(f'compose --preview: all {PREVIEWS} previews before round {k} are used '
                            f'({os.path.join(folder, PREVIEW_LOG)}). Run {R.check} (round {k} of {ROUNDS}) or finish.')
-    with open(os.path.join(folder, PREVIEW_LOG), 'a') as fh:
+    with open(os.path.join(folder, PREVIEW_LOG), 'a', encoding='utf-8') as fh:
         fh.write(f'{time.strftime("%Y-%m-%dT%H:%M:%S")} preview {used + 1} of {PREVIEWS} before round {k}\n')
 
 
 def process_problems(folder, role=None):
     """The agent's process (SPEC 9.3, 19): at most ROUNDS check runs and PREVIEWS previews per round, a check result
     and a preview only with their logs, and no scratch file that contours or vectorises a picture or runs a check
-    around its log."""
+    around its log. The surveyor draws nothing and has no rounds: none of this applies to it."""
     R = role or role_of(folder)
+    if not R.draws:
+        return []
     out = []
     n = rounds_used(folder, R)
     if n > ROUNDS:
@@ -435,7 +502,9 @@ def process_problems(folder, role=None):
 
 
 def take_out(bundle, repo='.', role='cartographer'):
-    """agent-out: the role's check on its sandbox, then (no errors, sandbox clean) its outputs to zones/."""
+    """agent-out: the role's check on its sandbox, then (no errors, sandbox clean) its outputs to zones/, with its
+    findings and the run recorded in its status file (SPEC 21). The
+    surveyor's check is `extract cover` on out/trim.json, and its trim is replayed (`extract build`) once copied."""
     t0 = time.time()
     R = ROLES[role]
     folder = folder_of(bundle, role)
@@ -445,14 +514,26 @@ def take_out(bundle, repo='.', role='cartographer'):
     problems = verify(folder, repo, pin=False)   # before the check's own run writes its json
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11, nothing copied:\n  ' + '\n  '.join(problems))
-    if role == 'decorator':
-        from . import decorcheck as check
+    from . import notes as N
+    findings = _read_findings(folder)
+    if role == 'surveyor':
+        from . import extract
+        text, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, main))
+        if not report['passed']:
+            raise SystemExit(f'{bundle.map}: extract cover fails on {main}; nothing copied\n{text}')
+        summary = (f'extract cover passed ({", ".join(f"{x["layer"]} {x["visible_share"]:.3f}" for x in report["layers"])}'
+                   f'; all floor {report["overall"]["visible_share"]:.3f})')
     else:
-        from . import drawcheck as check
-    res = check.run(bundle, folder, repo, count=False)
-    if res['errors']:
-        raise SystemExit(f'{bundle.map}: {R.check} has {len(res["errors"])} errors, see '
-                         f'{os.path.join(folder, R.check + ".md")}; nothing copied')
+        if role == 'decorator':
+            from . import decorcheck as check
+        else:
+            from . import drawcheck as check
+        res = check.run(bundle, folder, repo, count=False)
+        if res['errors']:
+            raise SystemExit(f'{bundle.map}: {R.check} has {len(res["errors"])} errors, see '
+                             f'{os.path.join(folder, R.check + ".md")}; nothing copied')
+        summary = (f'{R.check} passed with {len(res["warnings"])} warnings in {rounds_used(folder, R)} rounds and '
+                   f'{len(_log_lines(folder, PREVIEW_LOG))} previews')
     copied = []
     for name in R.outputs:
         p = os.path.join(folder, 'out', name)
@@ -466,5 +547,27 @@ def take_out(bundle, repo='.', role='cartographer'):
             os.chmod(tmp, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
             os.replace(tmp, dst)
             copied.append(name)
-    bundle.log('agent-out', t0, role=role, copied=','.join(copied), warnings=len(res['warnings']))
+    if role == 'surveyor':
+        from . import extract
+        extract.build(bundle)
+    N.record_run(bundle, role, f'{summary}; agent-out took {", ".join(copied)} into zones/', findings)
+    bundle.log('agent-out', t0, role=role, copied=','.join(copied), findings=len(findings))
     return copied
+
+
+def _read_findings(folder):
+    """The findings in out/findings.json ([] when there is none), checked: a list, each with an id and a text, and no
+    trace of the art outside the `by` fields. SystemExit on a problem."""
+    from .notes import leaks
+    p = os.path.join(folder, 'out', FINDINGS)
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding='utf-8') as fh:
+        findings = json.load(fh)
+    if not isinstance(findings, list) or any(not (isinstance(f, dict) and f.get('id') and f.get('text'))
+                                              for f in findings):
+        raise SystemExit(f'{p}: want a list of findings, each with an id and a text')
+    bad = leaks(findings)
+    if bad:
+        raise SystemExit(f'{p}: {bad[0][0]}: "{bad[0][1]}": findings reach later agents and must not draw on the art')
+    return findings

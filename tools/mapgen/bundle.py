@@ -55,7 +55,7 @@ class Bundle:
         return os.path.exists(self._file(parts))
 
     def read_json(self, *parts):
-        with open(self._file(parts)) as fh:
+        with open(self._file(parts), encoding='utf-8') as fh:
             return json.load(fh)
 
     def write_json(self, data, *parts):
@@ -75,7 +75,7 @@ class Bundle:
         line = f'{time.strftime("%Y-%m-%dT%H:%M:%S")} {stage} {time.time() - t0:.1f}s ' + \
                ' '.join(f'{k}={v}' for k, v in counts.items())
         log.info(line)
-        with open(self.path('log.txt'), 'a') as fh:
+        with open(self.path('log.txt'), 'a', encoding='utf-8') as fh:
             fh.write(line + '\n')
 
 
@@ -106,7 +106,7 @@ def write_geojson(path, features):
 
 def read_geojson(path):
     """Features with shapely geometries."""
-    with open(path) as fh:
+    with open(path, encoding='utf-8') as fh:
         data = json.load(fh)
     return [{**f, 'geometry': shape(f['geometry']) if f['geometry'] else None} for f in data['features']]
 

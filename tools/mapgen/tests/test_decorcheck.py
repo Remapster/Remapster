@@ -63,7 +63,7 @@ class Decorator(unittest.TestCase):
 
     def setUp(self):
         self.repo = TC.TempRepo().__enter__()
-        os.symlink(os.path.join(TC.REPO, 'tools'), os.path.join(self.repo.root, 'tools'))
+        self.repo.code()
         self.b = b = TS.make_map(self.repo)
         imgio.write_height(b.zone, 'heightmap.L0', TC.street(lambda x, y: np.clip((x - 110) * 0.3, 0, 6)), {'level': 0})
         b.write_features([feature('walkable.0.a', 'walkable', box(20, 20, 220, 120), level=0, piece=0, h=[0, 6]),
@@ -91,7 +91,7 @@ class Decorator(unittest.TestCase):
         write_json(os.path.join(self.b.zone, 'cartographer.status.json'), {
             'format': 'remapster-status/1', 'role': 'cartographer', 'state': 'approved',
             'approvals': [{'by': 'owner', 'at': '2026-12-15', 'what': 'test', 'commit': 'x',
-                           'inputs': {'drawing.svg': blob or sandbox.git_blob(os.path.join(self.b.zone,
+                           'outputs': {'drawing.svg': blob or sandbox.git_blob(os.path.join(self.b.zone,
                                                                                          'drawing.svg'))}}]})
 
     def path(self, *p):
@@ -111,9 +111,10 @@ class Decorator(unittest.TestCase):
 class SandboxTests(Decorator):
     def test_inputs(self):
         names = set(os.listdir(self.folder))
-        self.assertLessEqual({'DECORATOR.md', 'decorator.notes.json', 'drawing.svg', 'unwalked.json', 'brief.md',
+        self.assertLessEqual({'skill', 'decorator.notes.json', 'drawing.svg', 'unwalked.json', 'brief.md',
                               'exits.json', 'gamemap.webp'}, names)
-        self.assertFalse({'CARTOGRAPHER.md', 'cartographer.notes.json', 'walkable.geojson'} & names)
+        self.assertFalse({'cartographer.notes.json', 'walkable.geojson'} & names)
+        self.assertIn('decorating.md', os.listdir(self.path('skill')))
         self.assertFalse(os.access(self.path('drawing.svg'), os.W_OK))
         with open(self.path('unwalked.json')) as fh:
             pieces = {p['id']: p for p in json.load(fh)['pieces']}
@@ -192,12 +193,24 @@ class CheckTests(Decorator):
         path = os.path.join(self.b.zone, 'cartographer.status.json')
         with open(path) as fh:
             doc = json.load(fh)
-        doc['pending'] = [{'by': 'test', 'at': '2026-12-15', 'what': 'stairs removed', 'inputs': {'drawing.svg': old}}]
+        doc['pending'] = [{'by': 'test', 'at': '2026-12-15', 'what': 'stairs removed', 'outputs': {'drawing.svg': old}}]
         write_json(path, doc)
         self.assertEqual(self.errors(), [])
         r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
         self.assertIn('pending', r['warnings'][0][1])
         self.assertEqual(notes.problems(self.b), [])
+
+    def test_pending_without_approval(self):
+        """SPEC 21: a drawing marked pending is accepted with a warning even when it was never approved (a queue run
+        builds on its own cartographer's output)."""
+        blob = sandbox.git_blob(os.path.join(self.b.zone, 'drawing.svg'))
+        write_json(os.path.join(self.b.zone, 'cartographer.status.json'), {
+            'format': 'remapster-status/1', 'role': 'cartographer', 'state': 'pending',
+            'pending': [{'by': 'runner', 'at': '2026-12-15', 'what': 'queue run', 'outputs': {'drawing.svg': blob}}]})
+        self.write()
+        r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
+        self.assertEqual([c for c, _, _ in r['errors']], [])
+        self.assertIn('pending', r['warnings'][0][1])
 
     def test_approval(self):
         self.approve('0' * 40)
@@ -222,8 +235,14 @@ class CheckTests(Decorator):
             self.assertTrue(decorcheck.run(self.b, self.folder, self.repo.root)['passed'])
         with self.assertRaises(sandbox.RoundLimit):
             decorcheck.run(self.b, self.folder, self.repo.root)
+        write_json(self.path('out', 'findings.json'), [{'id': 'stairs flight.a', 'text': 'a flight',
+                                                         'applies_to': {'box': [100, 40, 120, 100]}}])
         self.assertEqual(sandbox.take_out(self.b, self.repo.root, role='decorator'), ['decor.svg', 'labels.json'])
         self.assertIsNotNone(decorcheck.zone_check(self.b, self.repo.root))
+        st = notes.status(self.b, 'decorator')
+        self.assertEqual(st['state'], 'review')
+        self.assertEqual(st['findings'][0]['by'], 'decorator')
+        self.assertIn('decorcheck passed', st['history'][-1]['what'])
 
 
 @unittest.skipUnless(HAVE_RSVG, 'rsvg-convert not installed')

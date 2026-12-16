@@ -5,12 +5,29 @@ docs/icons/entity-rules.yaml (sources.dat_name, sources.dat_rid) and the map-rec
 docs/ornaments/ornament-rules.yaml (sources.dat_map_record).
 """
 import datetime
+import json
 import os
 import re
 import struct
 from dataclasses import dataclass
 
-DEFAULT_ROOT = '/path/to/ffxi/drive_c/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI'
+# The install folder is a machine setting, never committed: $FFXI_DIR, or "ffxi_dir" in local.settings.json at the
+# repository root (git ignores it).
+LOCAL_SETTINGS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                              'local.settings.json')
+
+
+def install_root():
+    """The FINAL FANTASY XI install folder from $FFXI_DIR or local.settings.json, or None when neither names one."""
+    if os.environ.get('FFXI_DIR'):
+        return os.environ['FFXI_DIR']
+    if os.path.exists(LOCAL_SETTINGS):
+        with open(LOCAL_SETTINGS, encoding='utf-8') as fh:
+            return json.load(fh).get('ffxi_dir')
+    return None
+
+
+DEFAULT_ROOT = install_root()
 MAP_BANK_BASE = (5312, 53295)  # map image file id = base[flags & 1] + seq
 RID_CHUNK = 0x36
 
@@ -121,7 +138,11 @@ def parse_map_records(dll):
 class Client:
     """The retail install. Resolves file ids through VTABLE/FTABLE and caches what it reads."""
 
-    def __init__(self, root=DEFAULT_ROOT):
+    def __init__(self, root=None):
+        root = root or DEFAULT_ROOT
+        if not root:
+            raise FileNotFoundError('no FFXI install configured: set FFXI_DIR, or "ffxi_dir" in '
+                                    f'{LOCAL_SETTINGS} (see tools/mapgen/README.md)')
         if not os.path.exists(os.path.join(root, 'VTABLE.DAT')):
             raise FileNotFoundError(f'no FFXI install at {root} (VTABLE.DAT missing)')
         self.root = root

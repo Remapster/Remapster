@@ -59,7 +59,7 @@ def load_settings(map_key, repo='.'):
     p = settings_path(map_key, repo)
     if not os.path.exists(p):
         return {}
-    with open(p) as fh:
+    with open(p, encoding='utf-8') as fh:
         return json.load(fh)
 
 

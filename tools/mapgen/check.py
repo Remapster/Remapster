@@ -57,7 +57,7 @@ def render_svg(body, size=2048):
            f'{body}</svg>')
     with tempfile.TemporaryDirectory() as d:
         src, dst = os.path.join(d, 'm.svg'), os.path.join(d, 'm.png')
-        with open(src, 'w') as fh:
+        with open(src, 'w', encoding='utf-8') as fh:
             fh.write(svg)
         subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size), src, '-o', dst], check=True)
         return np.asarray(Image.open(dst).convert('RGBA'))
@@ -451,7 +451,7 @@ def build(bundle, client, repo='.', baselines=None):
         img = render_svg(ST.structure_svg(feats, edges, boxes, frame, summary, under[::4, ::4]), size)
         white = Image.new('RGBA', (size, size), (255, 255, 255, 255))
         save_cropped(Image.alpha_composite(white, Image.fromarray(img)), bundle.path('check', name), sbox, 1600)
-    with open(bundle.path('check', 'report.md'), 'w') as fh:
+    with open(bundle.path('check', 'report.md'), 'w', encoding='utf-8') as fh:
         fh.write(report(bundle, frame, result))
     bundle.log('check', t0, passed=result['passed'], within4=result.get('art', {}).get('share_within_4px'),
                edges_within4=(result.get('art_edges', {}).get('all') or {}).get('share_within_4px'),

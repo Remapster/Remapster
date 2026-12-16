@@ -187,7 +187,7 @@ def load_markers(frame, repo='.'):
     gp = os.path.join(repo, 'metadata', 'generated', 'markers', f'{frame["zone"]}.json')
     gen = []
     if os.path.exists(gp):
-        with open(gp) as fh:
+        with open(gp, encoding='utf-8') as fh:
             maps = json.load(fh).get('maps', [])
         if len(maps) >= frame['remapster_map']:
             gen = maps[frame['remapster_map'] - 1].get('markers', [])
@@ -403,7 +403,7 @@ def save_ornaments(bundle, frame, gen, client_date, repo='.', write_repo=True):
     path = os.path.join(repo, ORNAMENTS_DIR, f'{bundle.map}.json')
     committed = write_repo and (os.path.exists(path) or os.path.exists(settings_path(bundle.map, repo)))
     if os.path.exists(path):
-        with open(path) as fh:
+        with open(path, encoding='utf-8') as fh:
             doc = json.load(fh)
     else:
         r = frame['record']
@@ -420,7 +420,7 @@ def save_ornaments(bundle, frame, gen, client_date, repo='.', write_repo=True):
     bundle.write_json(doc, 'ornaments.json')
     if committed:
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, 'w') as fh:
+        with open(path, 'w', encoding='utf-8') as fh:
             json.dump(doc, fh, indent=2, ensure_ascii=False)
             fh.write('\n')
     return doc

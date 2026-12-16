@@ -93,7 +93,7 @@ HIDDEN_DASH = {'stroke-dasharray': '1 1.5', 'stroke-opacity': '0.8'}   # square 
 
 
 def load_tokens(repo='.'):
-    with open(os.path.join(repo, TOKENS)) as fh:
+    with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
         return json.load(fh)
 
 
@@ -166,7 +166,7 @@ def zone_namer(repo='.'):
 def read_labels(path):
     if not os.path.exists(path):
         return []
-    with open(path) as fh:
+    with open(path, encoding='utf-8') as fh:
         doc = json.load(fh)
     return doc.get('labels', []) if isinstance(doc, dict) else doc
 
@@ -177,7 +177,7 @@ def ornaments(bundle, labels, repo='.', write=False):
     from . import features
     committed = os.path.join(repo, features.ORNAMENTS_DIR, f'{bundle.map}.json')
     if os.path.exists(committed):
-        with open(committed) as fh:
+        with open(committed, encoding='utf-8') as fh:
             doc = json.load(fh)
     elif bundle.exists('ornaments.json'):
         doc = bundle.read_json('ornaments.json')
@@ -865,7 +865,7 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     floor_all = shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
     defs.append(f'<clipPath id="rm-clip-floor"><path d="{D.poly_d(floor_all)}"/></clipPath>')
     defs += [D.symbol(s, repo) for s in sorted(drawing.stencils() | stencils_of(decor))]
-    with open(os.path.join(repo, TOKENS_CSS)) as fh:
+    with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         css = fh.read()
     meta = {'map': frame['map'], 'zone': frame['zone'], 'map_id': frame['map_id'], **frame['record'],
             'tool': 'tools/mapgen compose', 'drawing': file_hash(src), 'tokens': file_hash(os.path.join(repo, TOKENS))}
