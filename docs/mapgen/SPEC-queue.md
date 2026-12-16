@@ -10,7 +10,7 @@ Phase 2 adds four things:
 
 - **An Action** that opens or updates one issue per zone when someone pushes a change to a zone's notes on `master` (section 4).
 - **An orchestrator skill**, `.claude/skills/remapster-pipeline/`, that any main agent in the repo can load (section 3).
-- **The run flow**: claim an issue, run the stale roles as fresh subagents, review their output against the notes, open one PR per map, or give up with a comment (sections 5 to 7).
+- **The run flow**: claim an issue, run the stale roles as fresh role agents, review their output against the notes, open one PR per map, or give up with a comment (sections 5 to 7).
 - **Setup notes** for a second runner, Spalose (section 8).
 
 The default branch of this repo is `master`. The owner's decisions say "main"; this spec means `master` wherever they say main.
@@ -35,7 +35,7 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
 | `.claude/skills/remapster-surveyor`, `-cartographer`, `-decorator` (SKILL.md and detail files) | give each role its instructions. `agent-in` pins a copy in the sandbox, and the role agent reads that copy. |
 | `.claude/agents/remapster-<role>.md` (SPEC 22.5) | define each role agent: tools `Bash, Read, Write, Edit`, Opus at medium effort, and a short body that points at the pinned skill |
 | `agent-in <map> --role <role> [--force \| --from-failed]` | build the role's sandbox, which is the role agent's working folder. `--force` discards the old sandbox. `--from-failed` starts the new one from the attempt `agent-out` refused (SPEC 22.3). |
-| `agent-out <map> --role <role>` and its 3 check rounds | gate the role's output into `zones/`. A role that cannot pass it has failed that attempt. |
+| `agent-out <map> --role <role>` | gate the role's output into `zones/`. The orchestrator runs it after the role agent returns; the role agent never does. If it refuses, that attempt has failed. |
 | `pending` in a status file (SPEC 20) | let a later role build on an earlier role's output before any human has approved it |
 | an approval that records a merged PR URL | record that merging the map's PR approves every role run in it |
 | the sheets command, writing `docs/mapgen/sheets/<zone>/map<N>/` | give the PR its review sheets |
@@ -51,7 +51,7 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
  person: "pick 5 maps, pipeline" ──► orchestrator (main agent + remapster-pipeline skill)
                                        │  claims issues (assigns itself)
                                        │  per map: stale ──► surveyor? ──► cartographer? ──► decorator?
-                                       │           each a fresh subagent in its sandbox, reviewed against the notes diff
+                                       │           each a fresh role agent in its sandbox, reviewed against the notes diff
                                        ▼
                                      one PR per map: Closes #n, review sheets, notes table
                                        │
@@ -212,13 +212,13 @@ For each claimed issue, with zone `z`:
    2. For each stale role, in pipeline order (surveyor, cartographer, decorator):
       1. **Issue check.** Read the issue state. If it was closed meanwhile, stop (6.3).
       2. Build the sandbox with `agent-in <map> --role <role>`:
-         - first attempt: `--force`, since an earlier run may have left a sandbox. The one exception is a run resumed after a give-up (section 7), which uses `--from-failed`;
-         - send-back after an `agent-out` failure: `--from-failed`;
-         - send-back after a review failure: `--force`. The rejected attempt is committed, so `agent-in` places it as the previous output.
+         - first attempt: `--force`, since `agent-out` leaves `out/` in place and an earlier run's sandbox would block a plain `agent-in`. The one exception is a run resumed after a give-up whose role failed `agent-out` (section 7), which uses `--from-failed`;
+         - send-back after an `agent-out` failure: `--from-failed`. If the attempt left no main output in `out/`, `--from-failed` refuses, and the send-back uses `--force`;
+         - send-back after a review failure: `--force`. `agent-out` already put the rejected attempt in `zones/`, so `agent-in` places it as the previous output.
       3. Start the role agent. Its prompt holds the map key, the sandbox path, and on a send-back the feedback text (6.2). Nothing else.
          - Claude Code: the Agent tool with `subagent_type: remapster-<role>`. Don't override the model or effort. The agent definition pins Opus at medium effort.
          - Codex: one `codex exec` per attempt, as in SPEC 22.5, with the body of `.claude/agents/remapster-<role>.md` as `developer_instructions`. Not `spawn_agent`, which gives the child the parent's tools. The orchestrator reads the role's reply from the `-o` file.
-      4. When it returns, confirm that `agent-out` passed: the role's outputs in `zones/` changed. If it passed, commit the outputs as they are: `Map generation: <zone name> <role>, attempt <k>, pipeline run for #<n>`.
+      4. When it returns, run `agent-out <map> --role <role>`. If it refuses, send the role back (6.2). If it passes, commit the outputs as they are: `Map generation: <zone name> <role>, attempt <k>, pipeline run for #<n>`.
       5. Review the output (6.2). On a pass, record it under `pending` in the role's status file (who: `runner`, why: "queue run, awaiting PR"), so the next role can build on it, and commit that.
    3. Run the sheets command for the map and commit `docs/mapgen/sheets/<z>/map<N>/`. Then check the `review` notes against the sheets (6.2).
 5. When every map has run, open the zone's PRs (6.4), one per map that finished.
@@ -241,13 +241,13 @@ After each role, the orchestrator checks the output against the notes diff, the 
 
 A note the role declined, with a reason in its status file, counts as handled. The PR table shows it as declined.
 
-**Send-back.** If a note lacks evidence, or `agent-out` failed after its 3 rounds, the orchestrator sends the role back: a fresh role agent with a new sandbox (step 4.2.2) and feedback text. The text names each unhandled note by id and says what is missing, in words. For an `agent-out` failure it quotes the check's errors and can point at the stretches and pieces listed in the check report the new sandbox holds in `previous/`. It never passes measurements from the hidden reference. It follows the notes' leak rule: no Spalose art, no description of his map of the zone, and none of the words in `sandbox.TRACES`.
+**Send-back.** If a note lacks evidence, or `agent-out` refused the attempt, the orchestrator sends the role back: a fresh role agent with a new sandbox (step 4.2.2) and feedback text. The text names each unhandled note by id and says what is missing, in words. For an `agent-out` failure it quotes the check's errors and can point at the stretches and pieces the check report lists, which the new sandbox holds in `previous/`. It adds no measurements beyond what that report prints. It follows the notes' leak rule: no Spalose art, no description of his map of the zone, and none of the words in `sandbox.TRACES`.
 
 What the new sandbox starts from:
 - after a review failure, the rejected attempt, which step 4.2.4 committed and `agent-in --force` places as the previous output;
-- after an `agent-out` failure, the failed attempt. `agent-in --from-failed` puts its outputs where the previous ones go, and its notes, findings and last check report in `previous/` (SPEC 22.3). The attempt gets fresh rounds.
+- after an `agent-out` failure, the failed attempt. `agent-in --from-failed` puts its outputs where the previous ones go, and its notes, findings and, for the cartographer and decorator, last check report in `previous/` (SPEC 22.3). The attempt gets fresh rounds.
 
-A role may be sent back at most 2 times, so it gets at most 3 attempts. Each attempt gets its own 3 check rounds from `agent-out`, so the two limits don't share a count. If the third attempt fails, the orchestrator gives up on the map (section 7).
+A role may be sent back at most 2 times, so it gets at most 3 attempts. Each attempt gets its own 3 check rounds, so the two limits don't share a count. If the third attempt fails, the orchestrator gives up on the map (section 7).
 
 ### 6.3 Issue closed meanwhile
 
@@ -267,8 +267,8 @@ Pipeline run for Lower Jeuno (245), map `245`, from master at <base>.
 ### Roles run
 | role | stale because | attempts | result |
 |---|---|---|---|
-| cartographer | cartographer.notes.json changed | 2 | agent-out passed in round 2; review passed |
-| decorator | follows the cartographer | 1 | agent-out passed in round 1; review passed |
+| cartographer | cartographer.notes.json changed | 2 | agent-out passed after 2 check rounds; review passed |
+| decorator | follows the cartographer | 1 | agent-out passed after 1 check round; review passed |
 
 ### Notes
 | note | role | asked | how it was handled | evidence |
@@ -309,7 +309,7 @@ When the PR merges, its notes and its approvals arrive together. The approval ho
 
 ### 6.6 Fixes to the tools
 
-A run may find a bug in the tools, a check or a skill. The fix never goes on a zone branch. It goes in its own PR from `master`, and that PR merges first. Then each open zone branch rebases onto `master`, pushes with `--force-with-lease`, and the run goes on.
+A run may find a bug in the tools, a check or a skill. The fix never goes on a zone branch. It goes in its own PR from `master`, and that PR merges first. Once it has merged, each open zone branch rebases onto `master`, pushes with `--force-with-lease`, and the run goes on.
 
 ## 7. Giving up
 
