@@ -212,7 +212,7 @@ For each claimed issue, with zone `z`:
    2. For each stale role, in pipeline order (surveyor, cartographer, decorator):
       1. **Issue check.** Read the issue state. If it was closed meanwhile, stop (6.3).
       2. Build the sandbox with `agent-in <map> --role <role>`:
-         - first attempt: `--force`, since `agent-out` leaves `out/` in place and an earlier run's sandbox would block a plain `agent-in`. The one exception is a run resumed after a give-up whose role failed `agent-out` (section 7), which uses `--from-failed`;
+         - first attempt: `--force`, since `agent-out` leaves `out/` in place and an earlier run's sandbox would block a plain `agent-in`. This discards any sandbox kept from an earlier give-up; its comment keeps the evidence. The one exception is the same session resumed after a give-up whose role failed `agent-out` (section 7), which uses `--from-failed`;
          - send-back after an `agent-out` failure: `--from-failed`. If the attempt left no main output in `out/`, `--from-failed` refuses, and the send-back uses `--force`;
          - send-back after a review failure: `--force`. `agent-out` already put the rejected attempt in `zones/`, so `agent-in` places it as the previous output.
       3. Start the role agent. Its prompt holds the map key, the sandbox path, and on a send-back the feedback text (6.2). Nothing else.
@@ -309,17 +309,17 @@ When the PR merges, its notes and its approvals arrive together. The approval ho
 
 ### 6.6 Fixes to the tools
 
-A run may find a bug in the tools, a check or a skill. The fix never goes on a zone branch. It goes in its own PR from `master`, and that PR merges first. Once it has merged, each open zone branch rebases onto `master`, pushes with `--force-with-lease`, and the run goes on.
+A run may find a bug in the tools, a check or a skill. The fix never goes on a zone branch. It goes in its own PR from `master`, and that PR merges first. While the fix PR waits for a human to merge it, the run gives up on the map (section 7) with `needs-human`, and the comment links the fix PR. Once it has merged, the resumed run rebases each open zone branch onto `master`, pushes with `--force-with-lease`, and goes on.
 
 ## 7. Giving up
 
-The orchestrator gives up on a map when a role fails its third attempt, or when something outside the roles fails: the surveyor's data stages, `gh`, a push. Before it releases the claim, it:
+The orchestrator gives up on a map when a role fails its third attempt, when something outside the roles fails (the surveyor's data stages, `gh`, a push), or when the map needs a tool fix whose PR is not merged yet (6.6). Before it releases the claim, it:
 
 1. pushes the branch as it is;
-2. keeps the failed role's sandbox. It never runs `agent-in --force` on it, so a resumed run can start from the failed attempt;
+2. keeps the failed role's sandbox. It never runs `agent-in --force` on it, so the resumed session can start from the failed attempt. A new run on the map starts each role with `--force` and discards it (step 4.2.2); the comment keeps the evidence;
 3. comments on the issue with:
    - the map and role, and each attempt's result: agent-out's errors, or the notes the review found unhandled, with the feedback it sent;
-   - what needs a human: an approval, a decision, or a note to change;
+   - what needs a human: an approval, a decision, a note to change, or a tool-fix PR to merge, with its link;
    - how to resume: the agent (Claude Code or Codex), its session id, the command (`claude --resume <id>` or `codex resume <id>`), the folder to run it in, and whose machine it is on. After an `agent-out` failure it also says that `agent-in <map> --role <role> --from-failed` starts from the kept sandbox;
    - the branch name;
 4. adds `needs-human` and removes itself as assignee.
@@ -389,13 +389,15 @@ A scheduler would start the orchestrator with "pick N maps for the pipeline" and
 
 ## 12. Answered questions
 
-Akaden answered these on 2026-12-15. The text above follows the answers.
+Akaden answered Q1 to Q3 on 2026-12-15 and Q4 and Q5 on 2026-12-16. The text above follows the answers.
 
 | # | Question | Answer |
 |---|---|---|
 | Q1 | Can starter notes go straight to `master`? | Yes, direct push (5.2). |
 | Q2 | How does a PR reviewer ask for changes? | Comment on the PR; the runner resumes the run, which records the request as a note and pushes fixes to the same branch (6.5). |
 | Q3 | Should new-maps mode skip some zones? | No skip list. Lowest zone id first (5.2). |
+| Q4 | May a new run discard a sandbox kept from an earlier give-up? | Yes. A new run starts each role with `agent-in --force`; the give-up comment keeps the evidence (6, step 4.2.2; 7). |
+| Q5 | What does a run do while a tool-fix PR waits for a human merge? | It gives up on the map with `needs-human`, and the comment links the fix PR (6.6, 7). |
 
 Akaden's direction of 2026-12-16, with PR #21:
 - Tracing is allowed when it speeds things up (section 11).
