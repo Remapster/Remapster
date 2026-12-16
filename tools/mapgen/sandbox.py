@@ -11,7 +11,7 @@ Every sandbox holds:
 - the game map (gamemap.webp and its sidecar).
 
 The surveyor's also holds its previous trim.json, if any. The cartographer's and the decorator's also hold:
-- view.py from tools/mapgen/agent/, style/ (style-sheet.md, tokens.json, tokens.css and assets/stencils/), and
+- view.py and measure.py from tools/mapgen/agent/, style/ (style-sheet.md, tokens.json, tokens.css and assets/stencils/), and
   format.md from docs/ornaments/, pinned like the skill;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
   labels) and brief.md, which agent-in regenerates in build/mapgen/<map>/ and hardlinks;
@@ -21,6 +21,8 @@ The surveyor's also holds its previous trim.json, if any. The cartographer's and
 - gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
   texture-map triples from build/mapgen/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
 - the cartographer: its previous drawing.svg, if any;
+- after `agent-in --from-failed` (a send-back after agent-out refused the attempt, SPEC 22): the failed attempt's outputs
+  in place of the previous ones, and previous/ with its notes.md, findings.json and last check report;
 - the decorator: the approved drawing.svg (its input, never its output), unwalked.json (the floor nobody walks, each
   piece with its reason, box and how much of it the drawing holds, from decorcheck.unwalked_doc), and its previous
   decor.svg and labels.json, if any.
@@ -31,7 +33,7 @@ decorcheck) writes <check>.json and <check>.md beside them and appends one line 
 `compose --preview` appends one line per run to preview.log. MANIFEST.txt names the role and lists each placed file
 with its hash; `verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the
 art's traces, and enforces the drawing roles' process (SPEC 9.3, 19): at most ROUNDS check runs, at most PREVIEWS
-previews per round, and no scratch script that contours or vectorises a picture or calls the checks around their logs.
+previews per round, and no scratch script that calls the checks around their logs. Tracing is allowed (SPEC 22).
 
 Besides its main outputs, a role may leave out/findings.json, a list of findings that agent-out merges into its status
 file with the run's history entry. Roles hand facts forward as findings, never as notes: notes are for people only, and
@@ -52,7 +54,7 @@ from .imgio import atomic_write, json_text
 SKILLS = '.claude/skills'
 WRITABLE = ('out', 'scratch', 'views', 'preview')
 STENCILS = 'assets/stencils'
-COMMON_DOCS = [('view.py', 'tools/mapgen/agent/view.py'),
+COMMON_DOCS = [('view.py', 'tools/mapgen/agent/view.py'), ('measure.py', 'tools/mapgen/agent/measure.py'),
                ('style/style-sheet.md', 'docs/style/style-sheet.md'), ('style/tokens.json', 'docs/style/tokens.json'),
                ('style/tokens.css', 'docs/style/tokens.css'), ('format.md', 'docs/ornaments/format.md')]
 WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
@@ -65,6 +67,7 @@ ROUNDS = 3                                  # check runs a drawing role may make
 PREVIEWS = 3                                # `compose --preview` runs per round (SPEC 19)
 PREVIEW_LOG = 'preview.log'
 FINDINGS = 'findings.json'                  # an optional output of every role: findings for its status file (SPEC 21)
+PREVIOUS = 'previous'                       # agent-in --from-failed: the failed attempt's notes, findings, check report
 LINK = os.name != 'nt'                      # Windows: copies, so no read-only flag reaches a file in zones/
 
 # What each role reads from the map's folder in zones/ (SPEC 21): its approval records these files' git blobs, and the
@@ -102,7 +105,8 @@ class Role:
 
     @property
     def check_out(self):
-        return (f'{self.check}.json', f'{self.check}.md', self.log, PREVIEW_LOG) if self.draws else ()
+        return ((f'{self.check}.json', f'{self.check}.md', f'{self.check}-details.md', self.log, PREVIEW_LOG)
+                if self.draws else ())
 
     def docs(self, repo='.'):
         """[(rel in the sandbox, repo path)]: the pinned documents."""
@@ -120,10 +124,6 @@ ROLES = {'surveyor': Role('surveyor', 'survey-in', 'cover', ('trim.json',), SURV
                            ('decor.svg', 'labels.json'), ('decorator.notes.json', 'drawing.svg') + DATA + SURVEYED,
                            inputs=('drawing.svg',))}
 ORDER = tuple(ROLES)
-# Calls that turn a picture into outlines or polygons. A scratch script may measure a step, never trace one (SPEC 9.1).
-TRACING = re.compile(r'find_contours|marching_squares|\bcontourf?\s*\(|findContours|approxPolyDP|approximate_polygon|'
-                     r'potrace|rasterio\.features|features\.shapes|vectori[sz]e|skimage\.measure|cv2|'
-                     r'subdivide_polygon|\bmeasure\.label|polygonize|trace_outline|douglas|peucker|rdp\b', re.I)
 # Calls that run a check without its log: importing the pipeline's code instead of running its CLI (SPEC 19).
 BYPASS = re.compile(r'\b(?:from|import)\s+tools\b|preview_check|tools\.mapgen\.(?:drawcheck|decorcheck|compose)\b')
 TRACES = re.compile(r'mapgen\.agent|img/maps|art\.png|spalose|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
@@ -214,14 +214,19 @@ def exits_doc(bundle, repo='.'):
             'zone': doc.get('zone'), 'map': doc.get('map'), 'exits': keep}
 
 
-def build(bundle, repo='.', force=False, pin=True, role='cartographer'):
-    """Fill the role's sandbox. Refuses to replace one whose out/ holds work, unless `force`. Returns the folder."""
+def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_failed=False):
+    """Fill the role's sandbox. Refuses to replace one whose out/ holds work, unless `force` or `from_failed`. With
+    `from_failed` (a send-back after agent-out refused the attempt, SPEC 22) the new sandbox starts from the old one's
+    out/: its outputs replace the previous outputs from zones/, and previous/ holds its notes, findings and last check
+    report. The rounds start afresh. Returns the folder."""
     t0 = time.time()
     R = ROLES[role]
     folder = folder_of(bundle, role)
     out = os.path.join(folder, 'out')
-    if os.path.isdir(out) and os.listdir(out) and not force:
-        raise SystemExit(f'{out} holds work: run agent-out first, or pass --force to discard it')
+    failed = failed_attempt(folder, R) if from_failed else {}
+    if os.path.isdir(out) and os.listdir(out) and not (force or from_failed):
+        raise SystemExit(f'{out} holds work: run agent-out first, pass --from-failed to start from it, or --force to '
+                         'discard it')
     for name in R.inputs:
         if not os.path.exists(os.path.join(bundle.zone, name)):
             raise SystemExit(f'{os.path.join(bundle.zone, name)}: the {R.name} needs it; run the step before')
@@ -251,9 +256,14 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer'):
         elif name == R.notes or name in R.inputs + R.outputs:  # copies: people edit notes while a sandbox stands
             shutil.copyfile(os.path.join(bundle.zone, name), os.path.join(folder, name))
             placed[name] = None
+    if failed:
+        os.makedirs(os.path.join(folder, PREVIOUS))
+    for rel, data in failed.items():               # the failed attempt over the previous outputs from zones/
+        atomic_write(os.path.join(folder, rel), data)
+        placed[rel] = None
     for rel in placed:
         os.chmod(os.path.join(folder, rel), 0o444)
-    for d in ('skill', 'style/stencils', 'style', 'gallery'):
+    for d in ('skill', 'style/stencils', 'style', 'gallery', PREVIOUS):
         if os.path.isdir(os.path.join(folder, d)):
             os.chmod(os.path.join(folder, d), 0o555)
     for d in WRITABLE:
@@ -268,10 +278,28 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer'):
     atomic_write(os.path.join(folder, 'MANIFEST.txt'), '\n'.join(lines) + '\n')
     os.chmod(os.path.join(folder, 'MANIFEST.txt'), 0o444)
     problems = verify(folder, repo, pin=pin)
-    bundle.log('agent-in', t0, role=role, files=len(placed), problems=len(problems))
+    bundle.log('agent-in', t0, role=role, files=len(placed), problems=len(problems), from_failed=bool(failed))
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11:\n  ' + '\n  '.join(problems))
     return folder
+
+
+def failed_attempt(folder, R):
+    """{path in the new sandbox: text} of the attempt in `folder`: its outputs (to the root, where the previous
+    outputs go), and its out/notes.md, out/findings.json and last check report (to previous/). SystemExit when out/
+    has no main output."""
+    out = os.path.join(folder, 'out')
+    if not os.path.exists(os.path.join(out, R.outputs[0])):
+        raise SystemExit(f'{out}: no {R.outputs[0]} to start from')
+    files = {name: os.path.join(out, name) for name in R.outputs}
+    files.update({f'{PREVIOUS}/{n}': os.path.join(out, n) for n in ('notes.md', FINDINGS)})
+    files.update({f'{PREVIOUS}/{n}': os.path.join(folder, n) for n in R.check_out if n.endswith('.md')})
+    got = {}
+    for rel, p in files.items():
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as fh:
+                got[rel] = fh.read()
+    return got
 
 
 def _drawing_files(bundle, repo, R, folder, placed, link):
@@ -492,8 +520,8 @@ def count_preview(folder):
 
 def process_problems(folder, role=None):
     """The agent's process (SPEC 9.3, 19): at most ROUNDS check runs and PREVIEWS previews per round, a check result
-    and a preview only with their logs, and no scratch file that contours or vectorises a picture or runs a check
-    around its log. The surveyor draws nothing and has no rounds: none of this applies to it."""
+    and a preview only with their logs, and no scratch file that runs a check around its log. Tracing a picture is
+    allowed (SPEC 22). The surveyor draws nothing and has no rounds: none of this applies to it."""
     R = role or role_of(folder)
     if not R.draws:
         return []
@@ -518,10 +546,6 @@ def process_problems(folder, role=None):
             if b'\0' in head:
                 continue                          # binary scratch output (an image): nothing to read
             for i, line in enumerate(head.decode('utf-8', 'replace').splitlines(), 1):
-                m = TRACING.search(line)
-                if m:
-                    out.append(f'{rel}:{i}: "{m.group(0)}" contours or vectorises a picture, which the drawing must '
-                               f'not do ({line.strip()[:80]})')
                 m = BYPASS.search(line)
                 if m:
                     out.append(f'{rel}:{i}: "{m.group(0)}" runs the pipeline code directly; run its checks through '

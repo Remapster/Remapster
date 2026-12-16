@@ -1,7 +1,8 @@
 """`drawcheck` (SPEC.md 9.3): the agent's drawing.svg and labels.json against the data. Our own code.
 
 python -m tools.mapgen drawcheck <map> [--dir D] checks D/out/drawing.svg and D/out/labels.json (D defaults to
-build/mapgen/<map>/agent-in) and writes D/drawcheck.json, D/drawcheck.md and a crop for every error or warning location in
+build/mapgen/<map>/agent-in) and writes D/drawcheck.json, a short D/drawcheck.md (one line per problem with its place),
+D/drawcheck-details.md (the measures and the floor nobody walks) and a crop for every problem with a place in
 D/views/drawcheck/. Errors stop agent-out and compose; warnings go to the report. Nothing here reads Spalose's art.
 
 Geometry is compared per level with the surveyor's floor (SPEC 18: the walkable area of walkable.geojson plus the floor
@@ -15,6 +16,7 @@ import json
 import math
 import os
 import re
+import shutil
 import time
 
 import numpy as np
@@ -35,6 +37,8 @@ FORBIDDEN = {'image', 'foreignObject', 'script', 'style', 'iframe', 'video', 'au
 TOKENS_CSS = 'docs/style/tokens.css'
 TOKENS = 'docs/style/tokens.json'
 MARKERS_REQUIRED = ('homepoint', 'waypoint', 'survival')
+EDGE_AT = (1.5, 2.0, 2.5, 3.0)                  # yalm: the shares of the edge within these of a wall (calibration)
+DETAILS = 'drawcheck-details.md'                # the measures and the floor nobody walks, read on demand
 
 # Tolerances in yalm (lengths), yalm² (areas) or shares. Calibrated in build step 2 (see the module docstring).
 TOL = {
@@ -42,7 +46,7 @@ TOL = {
     'coverage_min': 0.97,
     'spill_grow': 1.0, 'spill_max': 0.02, 'roof_max': 4.0,
     'wall_p95': 1.0, 'wall_max': 2.5,
-    'edge_p95': 1.5,
+    'edge_p95': 2.0,          # 1.5 until the 2026-12-16 calibration on 230, 235, 245 and 246 (SPEC 22)
     'door_near': 1.0, 'door_gap': 0.5,
     'marker_slack': 0.5,
     'hidden_inset': 0.1, 'hidden_max': 1.0,
@@ -545,16 +549,28 @@ def dist_to(points, geom):
     return shapely.distance(np.array(points, dtype=object), geom)
 
 
-def uncovered_spots(points, far, cell=16, n=5):
-    """Where most of the uncovered edge lies: the centres of the `n` cells of `cell` map units holding the most far
-    points, with their counts, so a drawing that misses edge in many places learns where, not just the worst point."""
-    cells = {}
-    for p, f in zip(points, far):
-        if f:
-            c = (int(p.x // cell), int(p.y // cell))
-            cells[c] = cells.get(c, 0) + 1
-    top = sorted(cells.items(), key=lambda kv: -kv[1])[:n]
-    return ', '.join(f'({(i + 0.5) * cell:.0f}, {(j + 0.5) * cell:.0f}) {k} points' for (i, j), k in top)
+def stretches(points, dist, far, step, Y, join=2.0):
+    """Every stretch of uncovered edge: the far points chained wherever two lie within `join` yalm, each stretch with
+    its box (map units), length and largest distance (yalm), longest first. A drawing that misses edge in many places
+    learns every place, not just the worst point."""
+    from scipy.sparse import csgraph, coo_matrix
+    from scipy.spatial import cKDTree
+    idx = np.nonzero(far)[0]
+    if not len(idx):
+        return []
+    xy = np.array([(points[i].x, points[i].y) for i in idx])
+    pairs = cKDTree(xy).query_pairs(join * Y, output_type='ndarray')
+    graph = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(len(idx), len(idx)))
+    n, lab = csgraph.connected_components(graph, directed=False)
+    out = []
+    for k in range(n):
+        sel = lab == k
+        b = xy[sel]
+        out.append({'box': [round(float(v), 1) for v in (*b.min(0), *b.max(0))],
+                    'at': [round(float(v), 1) for v in b.mean(0)],
+                    'length_yalm': round(float(sel.sum() * step / Y), 1),
+                    'max_yalm': round(float(dist[idx[sel]].max()), 1)})
+    return sorted(out, key=lambda s: (-s['length_yalm'], s['box']))
 
 
 def pieces(geom):
@@ -586,7 +602,10 @@ def check(drawing, data, labels=None, repo='.'):
         share = spill.area / f.area if f.area else 0.0
         big = max(pieces(spill), key=lambda g: g.area, default=None)
         roof = big.area / (Y * Y) if big is not None else 0.0
-        m[f'L{k}'] = {'coverage': round(cov, 4), 'spill_share': round(share, 4), 'largest_spill_yalm2': round(roof, 2)}
+        roofs = [{'box': [round(v, 1) for v in g.bounds], 'at': list(_at(g)), 'area_yalm2': round(g.area / (Y * Y), 1)}
+                 for g in sorted(pieces(spill), key=lambda g: -g.area) if g.area / (Y * Y) > t['roof_max']]
+        m[f'L{k}'] = {'coverage': round(cov, 4), 'spill_share': round(share, 4), 'largest_spill_yalm2': round(roof, 2),
+                      'roofs': roofs}
         if cov < t['coverage_min']:
             miss = core.difference(held)
             big_miss = max(pieces(miss), key=lambda g: g.area, default=None)
@@ -595,8 +614,8 @@ def check(drawing, data, labels=None, repo='.'):
         if share > t['spill_max']:
             E('spill', f'L{k}: {share:.3f} of the drawn floor is off the floor (max {t["spill_max"]})', _at(big))
         if roof > t['roof_max']:
-            E('no roofs', f'L{k}: a {roof:.1f} yalm² piece of floor where the layers show no floor (max {t["roof_max"]})',
-              _at(big))
+            E('no roofs', f'L{k}: {len(roofs)} pieces of floor over {t["roof_max"]} yalm² where the layers show no '
+              f'floor, the largest {roof:.1f} yalm²', _at(big))
     for k in floors:
         if k not in data.levels:
             E('levels', f'floor-L{k} is drawn but the data has no level {k}', _at(floors[k]))
@@ -633,12 +652,17 @@ def check(drawing, data, labels=None, repo='.'):
     cover = shapely.union_all([wall_geom, *boundary_lines(drawing.interiors)])
     de = dist_to(ref_pts, cover) / Y if not cover.is_empty else np.full(len(ref_pts), np.inf)
     if len(de):
-        m['edge_covered'] = {'p95': round(float(np.percentile(de, 95)), 3), 'points': len(de), 'skipped': seam_skip}
+        far = de > t['edge_p95']
+        m['edge_covered'] = {'p95': round(float(np.percentile(de, 95)), 3), 'points': len(de), 'skipped': seam_skip,
+                             'far': int(far.sum()), 'far_max': int(len(de) * 0.05),
+                             'within': {str(a): round(float((de <= a).mean()), 3) for a in EDGE_AT}}
         if np.percentile(de, 95) > t['edge_p95']:
-            far = np.argsort(-de)[:1]
-            E('edge covered', f'reference outline to the nearest drawn wall p95 {np.percentile(de, 95):.2f} yalm '
-              f'(max {t["edge_p95"]}); most uncovered edge near {uncovered_spots(ref_pts, de > t["edge_p95"])}',
-              (ref_pts[far[0]].x, ref_pts[far[0]].y))
+            st = stretches(ref_pts, de, far, t['sample_mu'], Y)
+            m['edge_covered']['stretches'] = st
+            worst = int(np.argmax(de))
+            E('edge covered', f'p95 {np.percentile(de, 95):.2f} yalm (max {t["edge_p95"]}): {int(far.sum())} of '
+              f'{len(de)} edge points lie over {t["edge_p95"]} yalm from a wall, at most {int(len(de) * 0.05)} may, '
+              f'in {len(st)} stretches', (ref_pts[worst].x, ref_pts[worst].y))
     # rooms: each sub-area's floor drawn as a closed shape in `interiors`, and `interiors` kept to rooms and level-0 floor
     rooms = {}
     for sa, g in sorted(data.rooms.items()):
@@ -820,18 +844,45 @@ def crop(drawing, data, at, path, size=24.0, px=768):
         subprocess.run(['rsvg-convert', '-w', str(px), '-h', str(px), src, '-o', path], check=True)
 
 
-def report_md(res):
+def _line(f):
+    """One finding as one line: its check, message, place and crop."""
+    at = f' at ({f["at"][0]:.1f}, {f["at"][1]:.1f})' if f.get('at') else ''
+    crop = f' {f["crop"]}' if f.get('crop') else ''
+    return f'- {f["check"]}: {f["message"]}{at}{crop}'
+
+
+def _place(p):
+    box = ' '.join(f'{v:g}' for v in p['box'])
+    return f'box {box}' + (f' {p["crop"]}' if p.get('crop') else '')
+
+
+def report_md(res, details=DETAILS):
+    """The short report: a summary, then one line per problem with its place and crop: each error, each stretch of
+    uncovered edge, each roof piece and each warning. The measures and the floor nobody walks are in `details`."""
+    m = res['measures']
     lines = [f'# drawcheck: {"pass" if not res["errors"] else "FAIL"}', '',
-             f'{len(res["errors"])} errors, {len(res["warnings"])} warnings.', '']
-    for title, key in (('Errors', 'errors'), ('Warnings', 'warnings')):
-        if res[key]:
-            lines.append(f'## {title}')
-            lines.append('')
-            for f in res[key]:
-                at = f' at ({f["at"][0]:.1f}, {f["at"][1]:.1f})' if f.get('at') else ''
-                crop_note = f' [crop]({f["crop"]})' if f.get('crop') else ''
-                lines.append(f'- **{f["check"]}**: {f["message"]}{at}{crop_note}')
-            lines.append('')
+             f'{len(res["errors"])} errors, {len(res["warnings"])} warnings. One line per problem, with its place in '
+             f'map units and its crop. {details} has the measures and the floor nobody walks; read it only when a '
+             'line here is not enough.', '']
+    if res['errors']:
+        lines += ['## Errors', '']
+        for f in res['errors']:
+            lines.append(_line(f))
+            if f['check'] == 'no roofs':
+                k = f['message'].split(':')[0]
+                lines += [f'  - {p["area_yalm2"]} yalm², {_place(p)}' for p in m.get(k, {}).get('roofs', [])]
+            if f['check'] == 'edge covered':
+                lines += [f'  - {p["length_yalm"]} yalm of edge up to {p["max_yalm"]} yalm from a wall, {_place(p)}'
+                          for p in m.get('edge_covered', {}).get('stretches', [])]
+        lines.append('')
+    if res['warnings']:
+        lines += ['## Warnings', ''] + [_line(f) for f in res['warnings']] + ['']
+    return '\n'.join(lines)
+
+
+def details_md(res):
+    """What the short report leaves out: the floor nobody walks and every measure."""
+    lines = ['# drawcheck details', '']
     nw = res['measures'].get('not_walkable') or []
     if nw:
         lines += ['## Floor nobody walks', '', 'Floor the layers show that is not walkable. It is floor: draw it '
@@ -860,7 +911,8 @@ def preview_check(bundle, folder, repo='.'):
 
 
 def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
-    """Check folder/out/drawing.svg and labels.json; write folder/drawcheck.json, .md and the error crops.
+    """Check folder/out/drawing.svg and labels.json; write folder/drawcheck.json, the short drawcheck.md, the details
+    (DETAILS) and a crop in views/drawcheck/ for every finding, roof piece and stretch of uncovered edge with a place.
 
     With `count` (the agent's runs) the run is a round: it is appended to folder/drawcheck.log, and a run past the
     limit is refused before anything is checked. agent-out and check run it with count=False."""
@@ -879,20 +931,35 @@ def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
         labels = doc.get('labels', []) if isinstance(doc, dict) else doc
     raw = check(drawing, data, labels, repo)
     res = {'errors': [], 'warnings': [], 'measures': raw['measures'], 'tolerances': data.tol}
+    views = os.path.join(folder, 'views', 'drawcheck')
+    if crops:                                     # this round's crops only: last round's would point at old places
+        shutil.rmtree(views, ignore_errors=True)
+        os.makedirs(views)
+
+    def crop_to(at, name, size=24.0):
+        rel = os.path.join('views', 'drawcheck', f'{name}.png')
+        crop(drawing, data, at, os.path.join(folder, rel), size)
+        return rel
     for key in ('errors', 'warnings'):
         for i, (c, msg, at) in enumerate(raw[key]):
             f = {'check': c, 'message': msg, 'at': list(at) if at else None}
             if crops and at:
-                rel = os.path.join('views', 'drawcheck', f'{key[0]}{i:02d}-{c.replace(" ", "-")}.png')
-                os.makedirs(os.path.join(folder, 'views', 'drawcheck'), exist_ok=True)
-                crop(drawing, data, at, os.path.join(folder, rel))
-                f['crop'] = rel
+                f['crop'] = crop_to(at, f'{key[0]}{i:02d}-{c.replace(" ", "-")}')
             res[key].append(f)
+    if crops:                                     # every roof piece and stretch of uncovered edge gets its own crop
+        places = [(f'roof-{k}-{i:02d}', p) for k, v in sorted(res['measures'].items()) if isinstance(v, dict)
+                  for i, p in enumerate(v.get('roofs', []))]
+        places += [(f'edge-{i:02d}', p) for i, p in enumerate(res['measures'].get('edge_covered', {}).get('stretches', []))]
+        for name, p in places:
+            u0, v0, u1, v1 = p['box']
+            p['crop'] = crop_to(((u0 + u1) / 2, (v0 + v1) / 2), name, max(24.0, u1 - u0 + 8, v1 - v0 + 8))
     res['passed'] = not res['errors']
     with open(os.path.join(folder, 'drawcheck.json'), 'w', encoding='utf-8') as fh:
         json.dump(res, fh, indent=1, sort_keys=True)
     with open(os.path.join(folder, 'drawcheck.md'), 'w', encoding='utf-8') as fh:
         fh.write(report_md(res))
+    with open(os.path.join(folder, DETAILS), 'w', encoding='utf-8') as fh:
+        fh.write(details_md(res))
     if count:
         sandbox.close_round(folder, 'cartographer', res)
     bundle.log('drawcheck', t0, errors=len(res['errors']), warnings=len(res['warnings']))

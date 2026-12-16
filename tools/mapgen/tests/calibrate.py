@@ -1,8 +1,12 @@
-"""drawcheck calibration on a built map (build step 2): python -m tools.mapgen.tests.calibrate 245
+"""drawcheck calibration on a built map (build step 2): python -m tools.mapgen.tests.calibrate 245 [drawing.svg ...]
 
 Runs drawcheck on scripted drawings (tests/scripted.py) that should pass (simplified at several tolerances) and on
 broken ones that should fail, measures attempt 1's edges with the same simplicity code, and writes
 build/mapgen/<map>/calib/report.md and report.json plus a preview per drawing. Never touches zones/.
+
+Real drawings named after the map key (agents' attempts that passed or failed) are measured too (SPEC 22): their
+errors at the current tolerances, the share of the reference outline within 1.5 to 3 yalm of a wall, and every spill
+piece over 2 yalm², so a tolerance can be set between the drawings that should pass and those that should not.
 """
 import json
 import os
@@ -53,7 +57,28 @@ def preview(folder, data):
                    check=True)
 
 
-def main(map_key='245'):
+def real(data, path, repo='.'):
+    """A real drawing's errors at the current tolerances, the share of the reference outline within each of
+    DC.EDGE_AT of a wall, and its spill pieces over 2 yalm² (no roofs)."""
+    d = DC.read_drawing(path, repo)
+    r = DC.check(d, data, None, repo)
+    low = DC.check(d, _with(data, roof_max=2.0), None, repo)
+    e = r['measures'].get('edge_covered', {})
+    return {'drawing': os.path.basename(path), 'errors': sorted({c for c, _, _ in r['errors']}),
+            'edge_p95': e.get('p95'), 'edge_within': e.get('within', {}),
+            'roofs_over_2': sorted((p['area_yalm2'] for k, v in low['measures'].items() if isinstance(v, dict)
+                                    for p in v.get('roofs', [])), reverse=True)}
+
+
+def _with(data, **tol):
+    """The same Data with other tolerances for the checks that read them at check time."""
+    import copy
+    other = copy.copy(data)
+    other.tol = {**data.tol, **tol}
+    return other
+
+
+def main(map_key='245', *drawings):
     b = Bundle(map_key)
     data = DC.Data(b)
     base = os.path.join(b.root, 'calib')
@@ -75,7 +100,7 @@ def main(map_key='245'):
                      'measures': r['measures']})
     attempt1 = DC.simplicity([e['geometry'] for e in b.read_features('geometry', 'edges.geojson')], data.Y, data.axes)
     out = {'map': map_key, 'tolerances': data.tol, 'main_axis_deg': round(data.axes, 2), 'cases': rows,
-           'attempt1_edges': attempt1}
+           'attempt1_edges': attempt1, 'real': [real(data, p) for p in drawings]}
     with open(os.path.join(base, 'report.json'), 'w') as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
     with open(os.path.join(base, 'report.md'), 'w') as fh:
@@ -101,6 +126,14 @@ def report(out):
     L += ['', f'Attempt 1 edges, same code: {a["vertices_per_100_yalm"]} vertices per 100 yalm, '
           f'{a["short_share"]:.0%} of segments under 1 yalm, {a.get("axis_share", 0):.0%} of length within 2° of the '
           'main axes.', '']
+    if out.get('real'):
+        L += ['## Real drawings', '', '| drawing | errors | edge p95 | ' + ' | '.join(f'within {a}' for a in DC.EDGE_AT)
+              + ' | spill pieces over 2 yalm² |', '|' + '---|' * (4 + len(DC.EDGE_AT))]
+        for r in out['real']:
+            L.append(f'| {r["drawing"]} | {", ".join(r["errors"])} | {r["edge_p95"]} | '
+                     + ' | '.join(f'{r["edge_within"].get(str(a), "")}' for a in DC.EDGE_AT)
+                     + f' | {", ".join(map(str, r["roofs_over_2"]))} |')
+        L.append('')
     return '\n'.join(L)
 
 

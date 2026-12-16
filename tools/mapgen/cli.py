@@ -149,7 +149,9 @@ def main(argv=None):
     p.add_argument('--no-labels', action='store_true', help='compose: draw no labels, exits included, and leave the '
                    'ornament file alone (the walkable drawing step)')
     p.add_argument('--against', nargs='*', default=[], help='drawsheet: earlier map.png files to set beside it')
-    p.add_argument('--force', action='store_true', help='agent-in: discard work in agent-in/out')
+    p.add_argument('--force', action='store_true', help='agent-in: discard the work in the sandbox\'s out/')
+    p.add_argument('--from-failed', action='store_true', help='agent-in: start the new sandbox from the work in its '
+                   'out/ that agent-out refused, with fresh rounds (SPEC 22)')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
@@ -230,7 +232,7 @@ def main(argv=None):
         from . import sandbox
         for m in a.maps:
             if a.stage == 'agent-in':
-                print(f'{m}: {sandbox.build(Bundle(m), force=a.force, role=a.role)}')
+                print(f'{m}: {sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed)}')
             else:
                 print(f'{m}: copied {", ".join(sandbox.take_out(Bundle(m), role=a.role)) or "nothing"} to zones/')
         return 0

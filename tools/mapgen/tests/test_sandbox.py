@@ -301,6 +301,36 @@ class AgentOutTests(Sandbox):
             sandbox.take_out(self.b, self.repo.root)
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
 
+    def test_resume_from_the_failed_attempt(self):
+        """SPEC 22: agent-in --from-failed starts the send-back from the refused drawing, its notes, findings and
+        last report, with fresh rounds."""
+        failed = DRAWING.replace('M20,20 L220,20 L220,120 L20,120 Z', 'M20,20 L120,20 L120,120 L20,120 Z')
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(failed)
+        with open(self.path('out', 'notes.md'), 'w') as fh:
+            fh.write('# notes\nthe east room is a guess\n')
+        with open(self.path('out', 'findings.json'), 'w') as fh:
+            json.dump([{'id': 'east', 'text': 'a guess'}], fh)
+        DC.run(self.b, self.folder, self.repo.root, crops=False)
+        with self.assertRaises(SystemExit):
+            sandbox.take_out(self.b, self.repo.root)
+        with self.assertRaises(SystemExit):                                      # out/ holds work
+            sandbox.build(self.b, self.repo.root, pin=False)
+        folder = sandbox.build(self.b, self.repo.root, pin=False, from_failed=True)
+        with open(os.path.join(folder, 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), failed)
+        for rel in ('previous/notes.md', 'previous/findings.json', 'previous/drawcheck.md',
+                    'previous/drawcheck-details.md'):
+            self.assertIn(rel, sandbox.read_manifest(folder))
+        with open(os.path.join(folder, 'previous', 'drawcheck.md')) as fh:
+            self.assertIn('# drawcheck: FAIL', fh.read())
+        self.assertEqual(os.listdir(os.path.join(folder, 'out')), [])
+        self.assertEqual(sandbox.rounds_used(folder), 0)
+        self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        with self.assertRaises(SystemExit) as e:                                 # nothing to resume from
+            sandbox.build(self.b, self.repo.root, pin=False, from_failed=True)
+        self.assertIn('no drawing.svg to start from', str(e.exception))
+
 
 class SurveyorTests(Sandbox):
     """SPEC 21: the surveyor's sandbox holds its skill, notes, frame, game map and previous trim, and nothing of the
@@ -368,7 +398,7 @@ class GalleryTests(Sandbox):
 
 
 class ProcessTests(Sandbox):
-    """verify enforces the process: the drawcheck round limit and no tracing scripts (attempt-4 lessons)."""
+    """verify enforces the process: the drawcheck round limit and no check run around its log (attempt-4 lessons)."""
 
     def test_rounds_over_the_limit(self):
         with open(self.path(sandbox.ROLES['cartographer'].log), 'w') as fh:
@@ -390,17 +420,42 @@ class ProcessTests(Sandbox):
             fh.write('{}')
         self.assertTrue(any('run log' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
 
-    def test_tracing_scripts(self):
-        ok = 'import numpy as np\nrow = h[120, :]\nprint(np.nonzero(np.abs(np.diff(row)) > 1))\n'
-        with open(self.path('scratch', 'measure.py'), 'w') as fh:
-            fh.write(ok)
-        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
-        for bad in ('from skimage.measure import find_contours\n', 'import cv2\n', 'cs = plt.contour(h)\n',
-                    'from rasterio.features import shapes\n', 'poly = approximate_polygon(c, 1.0)\n'):
+    def test_tracing_is_allowed(self):
+        """SPEC 22: the owner allows tracing; only running the pipeline's code around the check's log is refused."""
+        for ok in ('from skimage.measure import find_contours\n', 'import cv2\n', 'cs = plt.contour(h)\n',
+                   'poly = approximate_polygon(c, 1.0)\n'):
             with open(self.path('scratch', 'outline.py'), 'w') as fh:
-                fh.write(bad)
-            self.assertTrue(any('contours or vectorises' in p
-                                for p in sandbox.verify(self.folder, self.repo.root, pin=False)), bad)
+                fh.write(ok)
+            self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [], ok)
+        with open(self.path('scratch', 'outline.py'), 'w') as fh:
+            fh.write('from tools.mapgen import drawcheck\n')
+        self.assertTrue(any('runs the pipeline code' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
+
+
+class MeasureTests(Sandbox):
+    """SPEC 22: measure.py traces the floors of a layer's height map as straight runs, and measures along a line."""
+
+    def measure(self, *args):
+        r = subprocess.run([sys.executable, self.path('measure.py'), *map(str, args)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(os.path.exists(self.path('__pycache__')))
+        return r.stdout
+
+    def test_outline(self):
+        out = self.measure('outline', 0, 0, 256, 256)
+        self.assertIn('2 floors shown', out)                                  # the street steps 6 yalm at u 120
+        self.assertIn('box 20.00 20.00 120.00 120.00', out)
+        self.assertRegex(out, r'\(120\.00, (20|120)\.00\) -> \(120\.00, (120|20)\.00\)\s+100\.0')   # one straight run
+        self.assertIn('d="M', out)
+        only = self.measure('outline', 0, 0, 256, 256, '--at', 50, 50)
+        self.assertIn('1 floors shown', only)
+        self.assertIn('box edge', self.measure('outline', 50, 50, 100, 100))
+
+    def test_line(self):
+        out = self.measure('line', 10, 70, 230, 70)
+        self.assertIn('step at (120', out)
+        self.assertIn('0.0 -> 6.0 yalm', out)
+        self.assertEqual(out.count('  nothing'), 2)
 
 
 class ViewTests(Sandbox):
