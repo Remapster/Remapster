@@ -862,8 +862,9 @@ def main(argv=None):
     if work:
         print(f'trim: {work}')
     if a.action == 'view':
-        in_sandbox = work != os.path.join(b.zone, TRIM)              # <survey-in>/out/trim.json: views to <survey-in>/views
-        views = os.path.join(os.path.dirname(os.path.dirname(work)), 'views') if in_sandbox else None
+        from .sandbox import folder_of
+        box = folder_of(b, 'surveyor')                               # the surveyor's views go to its sandbox
+        views = os.path.join(box, 'views') if os.path.isdir(box) else None
         path, text = view(b, a.layer, a.kind, a.box, a.px, trim_path=work, views=views)
         print(path)
         if text:

@@ -30,7 +30,7 @@ Height becomes part of the look. Higher floors are lighter, lower floors darker,
    - Recast is fetched at build time, never vendored.
    - GordianXI-derived decoders (MIT) run only at build time inside `tools/`, marked with their origin.
    - Nothing from LandSandBoat is used.
-   - Nothing is written under the game install (`/path/to`), which is read-only.
+   - Nothing is written under the game install, which is read-only. Its path is a machine setting, never committed (section 21).
 5. Per-zone data lives in one directory per zone with known file names (section 4).
 
 ### Non-goals
@@ -733,12 +733,12 @@ Added 2026-12-15 after the owner accepted the extraction (section 16). Step 3 of
 
 ## 18. Surveyor, cartographer, decorator; notes and status files
 
-Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's agents get names: the **surveyor** gathers the floor data (texture maps, height maps, the walkable mesh, the trims: section 16), the **cartographer** designs the floorplan (floors, walls, ledges, edges, rooms in the walls: sections 9 and 17), and the **decorator** adds the flourish of the original map and the notes from people (step 5, section 19). `agent/EXTRACT.md` becomes `agent/SURVEYOR.md` and `agent/PROMPT.md` becomes `agent/CARTOGRAPHER.md`.
+Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's agents get names: the **surveyor** gathers the floor data (texture maps, height maps, the walkable mesh, the trims: section 16), the **cartographer** designs the floorplan (floors, walls, ledges, edges, rooms in the walls: sections 9 and 17), and the **decorator** adds the flourish of the original map and the notes from people (step 5, section 19). `agent/EXTRACT.md` becomes `agent/SURVEYOR.md` and `agent/PROMPT.md` becomes `agent/CARTOGRAPHER.md` (both skills since section 21).
 
 **The cartographer draws floor, not just walkable floor.** A fountain's basin is floor, with no hole under it. Floor nobody walks stays in the drawing, and the decorator later says why (a hill curve, trees, a river, a counter). `drawcheck`'s target is the surveyor's floor: the walkable area plus `extract/floor.geojson`, which `extract build` (or `extract floor`) writes from the bake: unreached floor and water spans that a layer shows, within the agent height of that layer's floor surface, in pieces of 9 yalm² or more. Each piece has a level, the room that holds it and a reason (water; in a room, behind a counter or on furniture; raised, blocked or closed off; past an exit). Coverage, spill, the edge and rooms are measured on that floor; the walkable area stays for levels, exits and doors. A piece past an exit and water are allowed but not required. `drawcheck.md` lists each piece for the decorator with its reason and how much of it is drawn.
 
 **Notes and status files**, in the map's folder, one pair per role (`tools/mapgen/notes.py`):
-- `<role>.notes.json`: instructions and things to look at for that role on this map. Each note says who wrote it (the owner or an agent), when, why, its `kind` and what it `applies_to` (a sub-area id, a box, a feature id). Any role may write notes for a later one. Kinds the tools act on: `exclude` (drawcheck and the brief expect nothing there; drawing it is not an error), `floor` (the reason a piece of floor is not walkable) and `review` (a spot the review sheets crop). The brief prints the cartographer's notes and `agent-in` places `cartographer.notes.json`.
+- `<role>.notes.json`: instructions and things to look at for that role on this map. Each note says who wrote it, when, why, its `kind` and what it `applies_to` (a sub-area id, a box, a feature id). Since section 21 only people write notes; a role hands facts forward as findings in its status file. Kinds the tools act on: `exclude` (drawcheck and the brief expect nothing there; drawing it is not an error), `floor` (the reason a piece of floor is not walkable) and `review` (a spot the review sheets crop). The brief prints the cartographer's notes and `agent-in` places `cartographer.notes.json`.
 - `<role>.status.json`: the role's state, decisions, findings and history, and the owner's approvals: who, when, the commit, and the git blobs of the approved inputs, so a rerun can tell whether they changed (`notes.stale`). `check` reads the findings from here.
 - Notes are agent inputs, so the sandbox's leak check (`sandbox.TRACES`) covers them: no Spalose art and no description of his map of the zone. `python -m tools.mapgen notes <map>` checks the format, the leak and the approvals.
 
@@ -748,11 +748,11 @@ Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's 
 
 ## 19. The decorator (pipeline step 5)
 
-Added 2026-12-15 after the owner approved cartographer pass 2 of 245 ("looks right"). The decorator adds the flourish of the game's own map on top of the approved floorplan: landmarks first, then the decorations that say why floor is not walked, then labels and leader lines. Its instructions are `agent/DECORATOR.md`.
+Added 2026-12-15 after the owner approved cartographer pass 2 of 245 ("looks right"). The decorator adds the flourish of the game's own map on top of the approved floorplan: landmarks first, then the decorations that say why floor is not walked, then labels and leader lines. Its instructions are the skill `remapster-decorator` (section 21; `agent/DECORATOR.md` before).
 
 **Its own layers.** The decorator never edits `drawing.svg`. It writes `decor.svg` (groups `landmarks`, `decorations` and, since section 20, `stairs`; the element rules of 9.2, no floor or wall class, steps only in `stairs`, and no id of the drawing's) and `labels.json` (9.2's labels, plus `room`, the sub-area a label names). `compose` places `landmarks` in `buildings.gen.landmarks`, `decorations` in `decorations.gen.decor` and `stairs` in `steps.gen.stairs`, above the cartographer's groups, and drops `note` and `room` from the ornaments it writes.
 
-**Its sandbox**, `build/mapgen/<map>/decor-in/` (`agent-in --role decorator`), holds what the cartographer's holds, with `DECORATOR.md` and `decorator.notes.json` in place of the cartographer's, and: the approved `drawing.svg` (read-only; `agent-in` refuses to build without it), and `unwalked.json`, the floor nobody walks: each piece's id, reason, box, room and drawn share, but no outline. A piece past an exit within 3 yalm of the exit's box is explained by the exit's label (`explained_by`). The surveyor's scenery notes reach it through the brief.
+**Its sandbox**, `build/mapgen/<map>/decor-in/` (`agent-in --role decorator`), holds what the cartographer's holds, with its own skill and `decorator.notes.json` in place of the cartographer's, and: the approved `drawing.svg` (read-only; `agent-in` refuses to build without it), and `unwalked.json`, the floor nobody walks: each piece's id, reason, box, room and drawn share, but no outline. A piece past an exit within 3 yalm of the exit's box is explained by the exit's label (`explained_by`). The surveyor's scenery notes reach it through the brief.
 
 **`decorcheck`** (`python -m tools.mapgen decorcheck <map>`), each run a round. Errors:
 - *structure*: as above;
@@ -778,6 +778,53 @@ Added 2026-12-15, the owner's decision after decorator pass 2 of 245: "shift one
 **The decorator** finds, decides and styles the stairs as section 8 says, in a third group of `decor.svg`, `stairs`, and records each candidate (flight or ramp) as a finding in `decorator.status.json`. `decorcheck` checks the flights (section 19), `check` reports them as L8, and `compose` maps them onto `steps.gen.stairs` and shades each as a slope (10.1, 10.2).
 
 **An approved drawing that had stairs** loses its `stairs` group mechanically, with nothing else changed. The cartographer's approval is then stale: its status file records the change under `pending` (who, when, why, the new blob), so `notes` does not flag it and `decorcheck` accepts the drawing with a warning until the owner re-checks it. `notes <map>` prints each pending change.
+
+## 21. Phase 1 of the pipeline: role skills, real inputs, approvals by PR
+
+Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare for stress testing against other cities + exploring single-map outdoor maps and rules for those + exploring single-map dungeon maps and rules for those + exploring multi-map areas and rules for those. To prepare, build the pipeline for what currently works (Lower Jeuno, and potentially other city maps). We'll iterate afterward." Phase 2, the queue that runs the roles on many maps (the orchestrator skill `remapster-pipeline`, the issues, the Action), is specified in `SPEC-queue.md`, in phase 2's own pull request; this section is what it builds on.
+
+**The interface with phase 2.**
+- The pipeline's agents are an orchestrator (the phase 2 skill `remapster-pipeline`) and three role agents. Each role agent is a fresh subagent, loaded with its role skill and started in its sandbox. `agent-in` builds the sandbox; `agent-out` checks the outputs and copies them to `zones/`. These two are the only way to run a role.
+- The skills live in `.claude/skills/`. Codex users link `.agents/skills` to it themselves; the repository has no link.
+- Before any role, on each machine and checkout, the data stages run (`all <map>`): they fill `build/mapgen/<map>/`, which git ignores and which `agent-in` and the checks read. `agent-in` regenerates the brief itself.
+
+| command | what it does |
+|---|---|
+| `agent-in <map> --role surveyor\|cartographer\|decorator [--force]` | build the role's sandbox: `survey-in/`, `agent-in/` or `decor-in/` under `build/mapgen/<map>/` |
+| `agent-out <map> --role R` | check the sandbox and run the role's check uncounted; on success copy the outputs to `zones/`, merge `out/findings.json` into the role's status file and record the run (state `review`) |
+| `stale <map>` | each role, stale or not, and why |
+| `notes <map>` | check the notes and status files: format, leaks, approved outputs changed since |
+| `notes pending <map> --role R --by WHO --what WHY` | record the role's current outputs as pending, so a later role may build on them |
+| `notes approve <map> --role R --by WHO (--what ANSWER \| --pr URL)` | record an approval |
+| `sheets <map>` | write the review sheets for the map's PR to `docs/mapgen/sheets/<zone>/map<N>/` |
+
+**Skills.** Each role is a folder `.claude/skills/remapster-<role>/`: `SKILL.md` (frontmatter `name` and `description`) opens with an overview an orchestrator can plan from (what the role reads and writes, when it reruns, its commands, what done means), and a detail file holds the role's instructions (`trimming.md`, `drawing.md`, `decorating.md`, the former `tools/mapgen/agent/*.md`, made map-independent). The scripts stay in `tools/mapgen/`; the skills call the CLI. `agent-in` copies the skill folder into the sandbox's `skill/`, pinned by its committed git blob like the style files, so `verify` (L11) still checks the agent's instructions and leaves them out of the leak grep. `view.py` stays in `tools/mapgen/agent/`. Commands in the skills are written as `mapgen <args>`, one alias for the full `uv run ... python -m tools.mapgen`, so they read the same in every shell. What was particular to 245 in the surveyor's instructions (the five problems, what to keep) moved to 245's `surveyor.notes.json`.
+
+**The surveyor's sandbox.** `survey-in/` holds the skill, `surveyor.notes.json`, `frame.json` without the check settings, the game map and the previous `trim.json`. The surveyor writes `out/trim.json`; `extract view`, `meshes` and `cover` read it once it exists (they print which trim they read), and `view` writes into the sandbox's `views/`. Its scratch scripts are free: the tracing and process rules are for the roles that draw. In every sandbox the notes (and the decorator's `drawing.svg`) are copies, not hardlinks, so a person can edit a notes file while a sandbox stands; only the images stay hardlinked. `agent-out --role surveyor` runs `extract cover` on `out/trim.json`, refuses unless it passes, copies it and replays it (`extract build`). A rerun that keeps the approved trim copies `trim.json` to `out/` and runs `agent-out`.
+
+**Findings, not notes.** Notes are for people: only people write them. A role writes `out/notes.md` (its report) and, optionally, `out/findings.json` (a list of `{id, text, applies_to}`), which `agent-out` merges into its status file, replacing findings of the same id, stamped with the role and the date. This narrows section 18's "any role may write notes for a later one". The brief prints the surveyor's and the cartographer's findings under "Findings of the earlier roles", leaving out any that fail the leak check.
+
+**Real inputs and `stale`.** An approval records the git blobs of the role's inputs and of what it made:
+
+| role | `inputs` (files in `zones/<zone>/map<N>/`) | `outputs` |
+|---|---|---|
+| surveyor | `surveyor.notes.json`, `frame.json`, `walkable.geojson`, `features.geojson` | `trim.json`, `extract/heightmap.*`, `extract/floor.geojson` |
+| cartographer | `cartographer.notes.json`, the data stages' outputs (`frame.json`, `walkable.geojson`, `edges.geojson`, `features.geojson`) and the surveyor's outputs | `drawing.svg` |
+| decorator | `decorator.notes.json`, `drawing.svg`, the data stages' and the surveyor's outputs | `decor.svg`, `labels.json` |
+
+The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no approval (no status file counts), or one of its recorded inputs differs from the file as checked out (HEAD in a clean checkout; an uncommitted edit counts too, so `stale` shows the effect of a notes edit before it is committed), or a new file matches (a new layer); every later role is stale after it. Skill and tool edits never make a role stale. The game map and texture maps are not in git and are not recorded.
+
+**Approvals.** An approval holds `by`, `at`, `commit`, `inputs`, `outputs`, and either `what` (the owner's answer, approved by hand) or `pr` (the pull request whose merge is the approval). `notes approve` writes one from the files as committed, refuses while any of them has uncommitted changes, sets the state to `approved` and clears `pending`. `notes pending` records the role's outputs and inputs under `pending`: `notes` does not flag them, and `decorcheck` accepts a pending drawing with a warning, also when the cartographer was never approved. `outputs` holds what the approvals of sections 18 to 20 called `inputs`; 245's status files are migrated, with the inputs recorded from the files the owner approved at 4abd7db.
+
+**The leak check skips `by`.** In notes and status files, and in the findings a role leaves, the leak check (`sandbox.TRACES`) reads every key and value except the `by` fields, so a runner named Spalose can sign them. The brief prints no `by`.
+
+**Review sheets.** `sheets <map>` writes `docs/mapgen/sheets/<zone>/map<N>/`, committed in the map's PR, and rewrites the folder whole: `full.webp` (the composed map, 1024 px), `street.webp` (the floor and every label, at the map's own 4 px per map unit) and `spot-<name>.webp` (a close-up of each `review` note and of each finding with a box no review spot already shows: the composed map beside each layer's height map, 640 px each). Lossless WebP, about half the bytes of an optimised PNG: 245's 24 sheets take 2.9 MB (PNG: 9 MB). Only our own work goes in, the composed map and the height maps; texture and game maps (Square Enix renders) and the art stay in `build/`, where `drawsheet` still sets them side by side for a local eye check.
+
+**Settings.** The FFXI install folder comes from `--client`, else `$FFXI_DIR`, else `"ffxi_dir"` in `local.settings.json` at the repository root (git ignores it). No machine path is committed. `build-recast` fetches the pinned Recast release (checksum checked) into `build/third_party/` and compiles `bake.cpp` with `$CXX`, else `g++` or `clang++`.
+
+**Windows, Linux and macOS.** Supported until the owner says otherwise. Text files are read and written as UTF-8 and written with LF line ends; a git blob counts CRLF as LF (a Windows checkout with `core.autocrlf`), so pins and approvals hold; sandbox paths are compared with `/`; Windows gets copies instead of hardlinks (a read-only flag on a hardlink would reach the file in `zones/`), and a sandbox is made writable before it is removed; the texture render asks for EGL on Linux only and the platform's own OpenGL context elsewhere; the tests fall back to copies where symlinks are refused. Tested on Linux only.
+
+**What the rerun of 245 showed** (the proof of this section). With the data stages run first, the surveyor's replay through `agent-in` and `agent-out` left `trim.json` and every extracted map byte-identical. A fresh cartographer subagent, given only the map key, its sandbox and the skill, passed `drawcheck` in 2 of its 3 rounds and added 4 dashed hidden lines under the two decks over the sunken court, which fixes two L7 crossing rows. A fresh decorator built on that drawing marked pending and passed `decorcheck` in 1 round with `decor.svg` and `labels.json` unchanged. The composed map differed from the approved one in a 142 by 193 px patch, the deck edges. The approved files stay in `zones/`; the rerun's are in `build/mapgen/245/rerun-phase1/` for the owner to take or leave. A dry run on Port Jeuno (246) built the surveyor's sandbox and ran its tools; the fixed cut of section 7 as a first trim shows 91.9% of the ground floor, 98.9% of the upper, 92.4% overall and almost none of the shops (roofs), so `agent-out` refuses it: that map needs a surveyor run.
 
 ## Review responses
 

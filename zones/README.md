@@ -12,7 +12,7 @@ zones/<zone>/map<N>/         per-map files; N is Remapster's 1-based map number 
   trim.json                  the surveyor's trim: layers and the geometry each removes (SPEC 16)
   extract/                   heightmap.<layer> and texturemap.<layer> (not in git) per layer; floor.geojson, the floor
                              nobody walks (SPEC 18)
-  <role>.notes.json          notes for the surveyor, cartographer or decorator on this map (SPEC 18)
+  <role>.notes.json          notes from people for the surveyor, cartographer or decorator on this map (SPEC 18, 21)
   <role>.status.json         that role's state, decisions, findings, approvals and history
   walkable.geojson           walkable pieces, interiors, water, unreached components (map units)
   edges.geojson              outline and inner edges

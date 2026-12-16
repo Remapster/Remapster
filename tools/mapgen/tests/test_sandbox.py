@@ -170,7 +170,7 @@ class AgentInTests(Sandbox):
         self.assertIn('**sealed** (surveyor; sub_area 466; 2026-12-15): room 466 is sealed', text)
         self.assertIn('1 finding(s) left out', text)
         doc['notes'][0]['text'] = 'The art draws it.'
-        atomic_write(os.path.join(self.b.zone, 'cartographer.notes.json'), json.dumps(doc))   # the original is linked
+        atomic_write(os.path.join(self.b.zone, 'cartographer.notes.json'), json.dumps(doc))
         with self.assertRaises(SystemExit):
             sandbox.build(self.b, self.repo.root, pin=False, force=True)
 
@@ -291,6 +291,7 @@ class SurveyorTests(Sandbox):
         folder = sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
         man = sandbox.read_manifest(folder)
         self.assertEqual(sandbox.role_of(folder).name, 'surveyor')
+        self.assertTrue(os.access(os.path.join(self.b.zone, 'surveyor.notes.json'), os.W_OK))   # people edit notes
         for rel in ('skill/SKILL.md', 'skill/trimming.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
                     'gamemap.webp', 'gamemap.json'):
             self.assertIn(rel, man, rel)

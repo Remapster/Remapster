@@ -6,7 +6,7 @@ cartographer agent-in/, the decorator decor-in/.
 Every sandbox holds:
 - skill/: the role's skill, the files of .claude/skills/remapster-<role>/ (SPEC 21), copies pinned by their git blob,
   which must equal the committed version;
-- the role's notes (<role>.notes.json, SPEC 18), hardlinked from zones/ (copied on Windows);
+- the role's notes (<role>.notes.json, SPEC 18), copied from zones/, so people can edit them while the sandbox stands;
 - frame.json without the check settings (`params.art_style`, `params.client_style`);
 - the game map (gamemap.webp and its sidecar).
 
@@ -25,8 +25,8 @@ The surveyor's also holds its previous trim.json, if any. The cartographer's and
   piece with its reason, box and how much of it the drawing holds, from decorcheck.unwalked_doc), and its previous
   decor.svg and labels.json, if any.
 
-Every placed file is read-only (through a hardlink the original in zones/ too; every writer replaces files by
-rename, so that is safe). out/, scratch/, views/ and preview/ are the agent's. The role's check (drawcheck or
+Every placed file is read-only. The images are hardlinks (copies on Windows), so their originals in zones/ are
+read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's. The role's check (drawcheck or
 decorcheck) writes <check>.json and <check>.md beside them and appends one line per run to <check>.log;
 `compose --preview` appends one line per run to preview.log. MANIFEST.txt names the role and lists each placed file
 with its hash; `verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the
@@ -246,9 +246,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer'):
     if R.draws:
         _drawing_files(bundle, repo, R, folder, placed, link)
     for name in sorted(os.listdir(bundle.zone)):
-        if name == R.notes or name in R.inputs or name.startswith('gamemap.'):
+        if name.startswith('gamemap.'):
             link(os.path.join(bundle.zone, name), name)
-        elif name in R.outputs:                   # the role's previous outputs, to revise
+        elif name == R.notes or name in R.inputs + R.outputs:  # copies: people edit notes while a sandbox stands
             shutil.copyfile(os.path.join(bundle.zone, name), os.path.join(folder, name))
             placed[name] = None
     for rel in placed:
@@ -521,8 +521,8 @@ def take_out(bundle, repo='.', role='cartographer'):
         text, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, main))
         if not report['passed']:
             raise SystemExit(f'{bundle.map}: extract cover fails on {main}; nothing copied\n{text}')
-        summary = (f'extract cover passed ({", ".join(f"{x["layer"]} {x["visible_share"]:.3f}" for x in report["layers"])}'
-                   f'; all floor {report["overall"]["visible_share"]:.3f})')
+        shares = ', '.join(f"{x['layer']} {x['visible_share']:.3f}" for x in report['layers'])
+        summary = f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f})"
     else:
         if role == 'decorator':
             from . import decorcheck as check

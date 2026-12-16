@@ -174,9 +174,14 @@ def _git(bundle, *args):
     return subprocess.run(['git', '-C', bundle.zone, *args], capture_output=True, text=True, check=True).stdout.strip()
 
 
+def _text(doc):
+    """A notes or status file as people write them: one-space indent, keys in their order, UTF-8."""
+    return json.dumps(doc, indent=1, ensure_ascii=False) + '\n'
+
+
 def _write_status(bundle, role, doc):
-    from .imgio import atomic_write, json_text
-    atomic_write(status_path(bundle, role), json_text(doc))
+    from .imgio import atomic_write
+    atomic_write(status_path(bundle, role), _text(doc))
 
 
 def today():
