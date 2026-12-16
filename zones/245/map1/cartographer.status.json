@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "cartographer",
- "state": "pending",
+ "state": "approved",
  "approvals": [
   {
    "by": "Akaden (owner)",
@@ -34,6 +34,28 @@
     "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
    },
    "migrated": "2026-12-15, SPEC 21: inputs and the outputs the replay or the check builds on recorded from the files at the owner's approval of e04853f; this approval had recorded its outputs only"
+  },
+  {
+   "by": "Akaden (owner)",
+   "at": "2026-12-15",
+   "commit": "e93cd3b",
+   "inputs": {
+    "cartographer.notes.json": "4147f698dcf63a34a23787042ade5278721faba4",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "extract/floor.geojson": "8f0133bb50413640a4c7900ed01a5fa3d30c21d3",
+    "extract/heightmap.ground.json": "afe466c97cbd37b02d32437e4e54885922a04506",
+    "extract/heightmap.ground.webp": "e5ca8692919bd3f088010fb284aadc73f842b4f7",
+    "extract/heightmap.upper.json": "370922dca46ac1c2d86fbcbea01b68a7f55dbc4c",
+    "extract/heightmap.upper.webp": "12f31db2e4077c5fb9e3df26435cc1214ca25ab9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "f132d073c47fa3b291441af1db3de5bdb3764cee",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "drawing.svg": "41d1fe65fa7c652dccd56a1f1bea952b5c7a00ee"
+   },
+   "what": "chose the phase 1 rerun"
   }
  ],
  "decisions": [],
@@ -147,29 +169,12 @@
    "by": "runner",
    "at": "2026-12-15",
    "what": "pending: phase 1 rerun of 245 through the skills, awaiting the owner"
-  }
- ],
- "pending": [
+  },
   {
-   "by": "runner",
+   "by": "Akaden (owner)",
    "at": "2026-12-15",
-   "what": "phase 1 rerun of 245 through the skills, awaiting the owner",
-   "inputs": {
-    "cartographer.notes.json": "4147f698dcf63a34a23787042ade5278721faba4",
-    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
-    "extract/floor.geojson": "8f0133bb50413640a4c7900ed01a5fa3d30c21d3",
-    "extract/heightmap.ground.json": "afe466c97cbd37b02d32437e4e54885922a04506",
-    "extract/heightmap.ground.webp": "e5ca8692919bd3f088010fb284aadc73f842b4f7",
-    "extract/heightmap.upper.json": "370922dca46ac1c2d86fbcbea01b68a7f55dbc4c",
-    "extract/heightmap.upper.webp": "12f31db2e4077c5fb9e3df26435cc1214ca25ab9",
-    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
-    "trim.json": "f132d073c47fa3b291441af1db3de5bdb3764cee",
-    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
-   },
-   "outputs": {
-    "drawing.svg": "41d1fe65fa7c652dccd56a1f1bea952b5c7a00ee"
-   }
+   "commit": "e93cd3b",
+   "what": "approved: chose the phase 1 rerun"
   }
  ]
 }
