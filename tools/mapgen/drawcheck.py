@@ -545,6 +545,18 @@ def dist_to(points, geom):
     return shapely.distance(np.array(points, dtype=object), geom)
 
 
+def uncovered_spots(points, far, cell=16, n=5):
+    """Where most of the uncovered edge lies: the centres of the `n` cells of `cell` map units holding the most far
+    points, with their counts, so a drawing that misses edge in many places learns where, not just the worst point."""
+    cells = {}
+    for p, f in zip(points, far):
+        if f:
+            c = (int(p.x // cell), int(p.y // cell))
+            cells[c] = cells.get(c, 0) + 1
+    top = sorted(cells.items(), key=lambda kv: -kv[1])[:n]
+    return ', '.join(f'({(i + 0.5) * cell:.0f}, {(j + 0.5) * cell:.0f}) {k} points' for (i, j), k in top)
+
+
 def pieces(geom):
     if geom.is_empty:
         return []
@@ -625,7 +637,8 @@ def check(drawing, data, labels=None, repo='.'):
         if np.percentile(de, 95) > t['edge_p95']:
             far = np.argsort(-de)[:1]
             E('edge covered', f'reference outline to the nearest drawn wall p95 {np.percentile(de, 95):.2f} yalm '
-              f'(max {t["edge_p95"]})', (ref_pts[far[0]].x, ref_pts[far[0]].y))
+              f'(max {t["edge_p95"]}); most uncovered edge near {uncovered_spots(ref_pts, de > t["edge_p95"])}',
+              (ref_pts[far[0]].x, ref_pts[far[0]].y))
     # rooms: each sub-area's floor drawn as a closed shape in `interiors`, and `interiors` kept to rooms and level-0 floor
     rooms = {}
     for sa, g in sorted(data.rooms.items()):
