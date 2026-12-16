@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "cartographer",
- "state": "approved",
+ "state": "pending",
  "approvals": [
   {
    "by": "Akaden (owner)",
@@ -57,6 +57,62 @@
    "by": "cartographer",
    "at": "2026-12-15",
    "text": "The two water pieces straddle the street's north-west wall; drawn just inside it (about 60% of each)."
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-15",
+   "id": "walkway-overhang-slivers",
+   "text": "P13 and P17 are +6.2 slivers along the street-side edge of the east walkway, at the entries of shops 460 and 465. The court wall under them stays a solid wall (walls), not walls-hidden, so drawcheck leaves 2 crossings warnings. Owner: confirm they are overhangs and not bridges.",
+   "applies_to": {
+    "box": [
+     226,
+     286,
+     247,
+     317
+    ]
+   }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-15",
+   "id": "roof-464-lip",
+   "text": "P5 is the walkable lip on the roof of shop 464 (+6 to +7), drawn as the thin strip roof.p5 (38% of it). The shop's front wall under it stays in walls: 1 crossings warning. Decorator: shop 464's building block goes over this.",
+   "applies_to": {
+    "box": [
+     254,
+     207,
+     273,
+     231
+    ]
+   }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-15",
+   "id": "deck-edges",
+   "text": "The street-level decks P10 and P11 over the sunken court now have dashed hidden lines along their long sides as well as the court walls under them, so they read as bridges.",
+   "applies_to": {
+    "box": [
+     222,
+     253,
+     259,
+     305
+    ]
+   }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-15",
+   "id": "merchants-house-door",
+   "text": "door._6t2 is on the outside wall with no room behind it (note merchants-house).",
+   "applies_to": {
+    "box": [
+     218,
+     339,
+     226,
+     347
+    ]
+   }
   }
  ],
  "history": [
@@ -81,6 +137,39 @@
    "at": "2026-12-15",
    "what": "approved the drawing without stairs at the re-check (SPEC 20)",
    "commit": "8d7f74b"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-15",
+   "what": "drawcheck passed with 3 warnings in 2 rounds and 2 previews; agent-out took drawing.svg into zones/"
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-15",
+   "what": "pending: phase 1 rerun of 245 through the skills, awaiting the owner"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-15",
+   "what": "phase 1 rerun of 245 through the skills, awaiting the owner",
+   "inputs": {
+    "cartographer.notes.json": "4147f698dcf63a34a23787042ade5278721faba4",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "extract/floor.geojson": "8f0133bb50413640a4c7900ed01a5fa3d30c21d3",
+    "extract/heightmap.ground.json": "afe466c97cbd37b02d32437e4e54885922a04506",
+    "extract/heightmap.ground.webp": "e5ca8692919bd3f088010fb284aadc73f842b4f7",
+    "extract/heightmap.upper.json": "370922dca46ac1c2d86fbcbea01b68a7f55dbc4c",
+    "extract/heightmap.upper.webp": "12f31db2e4077c5fb9e3df26435cc1214ca25ab9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "f132d073c47fa3b291441af1db3de5bdb3764cee",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "drawing.svg": "41d1fe65fa7c652dccd56a1f1bea952b5c7a00ee"
+   }
   }
  ]
 }
