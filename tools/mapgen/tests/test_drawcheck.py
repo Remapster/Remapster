@@ -159,6 +159,8 @@ class DrawcheckTests(Base):
 
     def test_edge_covered(self):
         self.assertIn('edge covered', self.errors(self.good(walls='M10,10 L110,10', hidden='')))
+        msg = [m for c, m, _ in self.check(self.good(walls='M10,10 L110,10', hidden=''))['errors'] if c == 'edge covered']
+        self.assertRegex(msg[0], r'most uncovered edge near \(\d+, \d+\) \d+ points')   # where, not just the worst point
 
     def test_exit_without_direction_uses_the_split(self):
         from shapely.geometry import MultiLineString
