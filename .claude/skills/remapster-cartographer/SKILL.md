@@ -18,7 +18,7 @@ Step 3 of the map pipeline (docs/mapgen/SPEC.md sections 9, 17, 18, 21). The sur
   0. On each machine and checkout, the data stages first: `mapgen all <map>`. They fill `build/mapgen/<map>/`, which git ignores and which `agent-in` and the checks read (see `tools/mapgen/README.md`).
   1. `mapgen agent-in <map> --role cartographer` (add `--force` to discard a sandbox whose `out/` holds work).
   2. A fresh subagent, loaded with this skill, works in `build/mapgen/<map>/agent-in/` and follows `skill/drawing.md` there.
-  3. `mapgen agent-out <map> --role cartographer`: checks the sandbox (its files, the leak grep, at most 3 rounds and 3 previews per round, no tracing scripts), runs `drawcheck` uncounted, refuses on any error, then copies the drawing and records the run in `cartographer.status.json` (state `review`).
+  3. `mapgen agent-out <map> --role cartographer`: checks the sandbox (its files, the leak grep, at most 3 rounds and 3 previews per round, no tracing scripts), refuses unless the last counted `drawcheck` round passed on `out/` as it is now, runs `drawcheck` uncounted, refuses on any error, then copies the drawing and records the run in `cartographer.status.json` (state `review`).
   4. `mapgen compose <map> --no-labels` and `mapgen sheets <map>`, then the owner's review and `mapgen notes approve <map> --role cartographer --by WHO (--what ANSWER | --pr URL)`, or `mapgen notes pending <map> --role cartographer --by WHO --what WHY` so the decorator can build on the drawing before then (SPEC 21).
 - **Done** when `agent-out` succeeds: `drawcheck` has no errors, the sandbox is clean, and `out/notes.md` answers every note and names the rounds used and the scripts written.
 

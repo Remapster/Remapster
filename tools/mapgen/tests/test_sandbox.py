@@ -12,6 +12,7 @@ from PIL import Image
 from shapely.geometry import Point, box
 
 from tools.mapgen import brief, imgio, sandbox
+from tools.mapgen import drawcheck as DC
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.imgio import atomic_write
 from tools.mapgen.tests import test_compose as TC
@@ -253,13 +254,34 @@ class AgentOutTests(Sandbox):
         with open(self.path('out', 'labels.json'), 'w') as fh:
             json.dump({'labels': [{'id': 'sq', 'type': 'place', 'anchor': {'map': [160, 60]},
                                    'label': {'text': 'Square'}, 'note': 'brief'}]}, fh)
+        DC.run(self.b, self.folder, self.repo.root, crops=False)
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), DRAWING)
 
+    def test_takes_only_what_a_round_passed(self):
+        """agent-out's own run is no free check: the last counted round must have passed on out/ as it is."""
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING)
+        for want in ('no drawcheck round', 'out/ changed'):
+            with self.assertRaises(SystemExit) as e:
+                sandbox.take_out(self.b, self.repo.root)
+            self.assertIn(want, str(e.exception))
+            DC.run(self.b, self.folder, self.repo.root, crops=False)
+            with open(self.path('out', 'drawing.svg'), 'a') as fh:
+                fh.write('\n')
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING.replace('M20,20 L220,20 L220,120 L20,120 Z', 'M20,20 L120,20 L120,120 L20,120 Z'))
+        DC.run(self.b, self.folder, self.repo.root, crops=False)
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('errors; agent-out takes only what a round passed', str(e.exception))
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+
     def test_findings_are_checked(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(DRAWING)
+        DC.run(self.b, self.folder, self.repo.root, crops=False)
         for bad, want in (({'id': 'x'}, 'want a list'), ([{'id': 'x', 'text': 'as the art shows'}], '"art"'),
                           ([{'id': 'x', 'text': 'a wall', 'applies_to': [0, 0, 10, 10]}], 'must be an object')):
             with open(self.path('out', 'findings.json'), 'w') as fh:

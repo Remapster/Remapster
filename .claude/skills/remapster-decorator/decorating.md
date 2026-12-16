@@ -127,4 +127,4 @@ Then look at the preview beside the game map and the gallery. Ask whether it rea
 - `out/notes.md` has a `## Stairs` section with one entry per candidate: its flight id (or `ramp`), where it is (a box in map units), the rise from the height map (from and to, in yalm), what the texture map shows there (straight, crooked or wavy lines; dotted or broken lines; nothing), what you decided, and the styling you chose (tread count and spacing, narrow or deep, curved).
 - `out/findings.json`: a list of `{"id", "text", "applies_to"}` that goes into `decorator.status.json`. One finding per stair candidate, with the id `stairs <flight id or ramp id>`, its decision in `text` and its box in `applies_to` (`{"box": [u0, v0, u1, v1]}`, map units: the review sheets crop it), and one for anything else the owner should decide.
 
-People review the result before it is used. Someone runs `agent-out --role decorator` to take it into the map's folder.
+People review the result before it is used. Someone else runs `agent-out --role decorator` to take it into the map's folder; it takes only what your last `decorcheck` round passed, unchanged since. Do not run it yourself.
