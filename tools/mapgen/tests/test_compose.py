@@ -452,6 +452,11 @@ class LabelTests(unittest.TestCase):
 
 
 class DrawTests(unittest.TestCase):
+    def test_poly_d_skips_lines(self):
+        import shapely
+        g = shapely.GeometryCollection([shapely.box(0, 0, 2, 2), shapely.LineString([(5, 5), (6, 6)])])
+        self.assertEqual(D.poly_d(g), D.poly_d(shapely.box(0, 0, 2, 2)))
+
     def test_wobble_deterministic_and_seeded(self):
         fr = soup.frame()
         coords = [(0, 0), (40, 0), (40, 30)]
