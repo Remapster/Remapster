@@ -23,8 +23,11 @@ def ring_d(coords):
 
 
 def poly_d(poly):
+    """Path data of the polygons in `poly`. An intersection can return a collection with lines or points in it (230's
+    tone regions did): those have no area to fill and are left out."""
     parts = list(poly.geoms) if hasattr(poly, 'geoms') else [poly]
-    return ' '.join(ring_d(r.coords) for p in parts if not p.is_empty for r in [p.exterior, *p.interiors])
+    return ' '.join(ring_d(r.coords) for p in parts if p.geom_type == 'Polygon' and not p.is_empty
+                    for r in [p.exterior, *p.interiors])
 
 
 def path(fid, cls, d, extra=''):
