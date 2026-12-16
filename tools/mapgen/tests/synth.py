@@ -45,6 +45,19 @@ def zonedef_payload(objects):
     return payload
 
 
+def dxt3_dat(w, h, top_left_rgb565):
+    """A map image DAT (flag 0xA1) of DXT3 blocks, all black and opaque except the top-left block."""
+    d = bytearray(0x75 + w * h)
+    d[0x30] = 0xA1
+    struct.pack_into('<iii', d, 0x41, 40, w, h)
+    d[0x69:0x6D] = b'DXT3'
+    for i in range(w * h // 16):
+        o = 0x75 + 16 * i
+        d[o:o + 8] = b'\xff' * 8                                           # alpha 15 everywhere
+        struct.pack_into('<HHI', d, o + 8, top_left_rgb565 if i == 0 else 0, 0, 0)
+    return bytes(d)
+
+
 def pal8_dat(index_image, palette):
     """A map image DAT (flag 0xB1) holding a (h, w) index image (top row first) and 256 BGRA palette entries."""
     h, w = index_image.shape

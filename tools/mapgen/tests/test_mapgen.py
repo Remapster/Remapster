@@ -133,6 +133,11 @@ class RefsTests(unittest.TestCase):
         self.assertEqual(out[0, 1].tolist(), [0, 0, 0, 255])
         self.assertEqual(out[7, 7].tolist(), [0, 0, 0, 255])
 
+    def test_dxt3_orientation(self):
+        out = refs.decode_map_dat(synth.dxt3_dat(8, 8, 0xF800))    # red, first block in the file
+        self.assertEqual(out[0, 0].tolist(), [255, 0, 0, 255])
+        self.assertEqual(out[7, 7].tolist(), [0, 0, 0, 255])
+
 
 def line_art(size=512, rect=(150, 150, 350, 330), wall=3):
     """Parchment with a cream room outlined by dark strokes, like the hand-drawn art."""
