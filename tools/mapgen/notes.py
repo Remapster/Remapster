@@ -231,14 +231,16 @@ def mark_pending(bundle, role, by, what):
 
 
 def _merge(items, new, role):
-    """items with each of `new` (stamped with by and at when it has none) replacing the item of the same id."""
+    """items with `new` (stamped with by and at when it has none) replacing the role's earlier findings and any item of
+    the same id: a run's findings are the role's whole word, so one it renames or drops does not linger."""
     ids = {n['id'] for n in new}
-    return [x for x in items if x.get('id') not in ids] + [{'by': role, 'at': today(), **n} for n in new]
+    return [x for x in items if x.get('id') not in ids and x.get('by') != role] + \
+        [{'by': role, 'at': today(), **n} for n in new]
 
 
 def record_run(bundle, role, what, findings=()):
     """agent-out's record of a run (SPEC 21): a history entry, state `review`, and the role's findings (replacing
-    those of the same id). Roles hand facts forward as findings, never as notes: notes are for people only."""
+    its earlier ones). Roles hand facts forward as findings, never as notes: notes are for people only."""
     doc = status(bundle, role)
     doc['state'] = 'review'
     doc['history'] = doc.get('history', []) + [{'by': role, 'at': today(), 'what': what}]
