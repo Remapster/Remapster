@@ -2,8 +2,8 @@
 Our own code.
 
 python -m tools.mapgen decorcheck <map> [--dir D] checks D/out/decor.svg and D/out/labels.json against D/drawing.svg
-(D defaults to build/mapgen/<map>/decor-in) and writes D/decorcheck.json and D/decorcheck.md. Each run is one of the
-decorator's rounds (sandbox.ROUNDS). `check` and agent-out run it without counting; `check` reads zones/ instead.
+(D defaults to build/mapgen/<map>/decor-in) and writes D/decorcheck.json, a short D/decorcheck.md (one line per problem)
+and D/decorcheck-details.md (the tables). Each run is one of the decorator's rounds (sandbox.ROUNDS). `check` and agent-out run it without counting; `check` reads zones/ instead.
 
 Errors:
 - structure: decor.svg follows the element rules of drawing.svg (drawcheck.validate_elements) and holds exactly the
@@ -449,18 +449,30 @@ def _ids(path):
     return [el.get('id') for el in root.iter() if isinstance(el.tag, str) and el.get('id') not in groups | {None}]
 
 
+DETAILS = 'decorcheck-details.md'               # the tables of what explains what, read on demand
+
+
 def report_md(res):
+    """The short report: a summary, then one line per error and warning with its place. The tables are in DETAILS."""
     lines = [f'# decorcheck: {"pass" if not res["errors"] else "FAIL"}', '',
-             f'{len(res["errors"])} errors, {len(res["warnings"])} warnings.', '']
+             f'{len(res["errors"])} errors, {len(res["warnings"])} warnings. One line per problem, with its place in '
+             f'map units. {DETAILS} has the tables (floor nobody walks, notes, stairs, labels); read it only when a '
+             'line here is not enough.', '']
     for title, key in (('Errors', 'errors'), ('Warnings', 'warnings')):
         if res[key]:
             lines += [f'## {title}', '']
             for f in res[key]:
                 at = f' at ({f["at"][0]:.1f}, {f["at"][1]:.1f})' if f.get('at') else ''
-                lines.append(f'- **{f["check"]}**: {f["message"]}{at}')
+                lines.append(f'- {f["check"]}: {f["message"]}{at}')
             lines.append('')
+    return '\n'.join(lines)
+
+
+def details_md(res):
+    """What the short report leaves out: what explains each piece of floor nobody walks, the notes, the stairs and
+    the labels."""
     m = res['measures']
-    lines += ['## Floor nobody walks, explained', '', '| piece | reason | at | explained by |', '|---|---|---|---|']
+    lines = ['# decorcheck details', '', '## Floor nobody walks, explained', '', '| piece | reason | at | explained by |', '|---|---|---|---|']
     lines += [f'| {r["id"]} | {r["reason"]} | {tuple(round(v) for v in r["at"]) if r["at"] else ""} | '
               f'{", ".join(r["by"]) or "**nothing**"} |' for r in m.get('explained', [])]
     lines += ['', '## Notes', '', '| note | answered by |', '|---|---|']
@@ -498,6 +510,8 @@ def run(bundle, folder=None, repo='.', count=True):
         json.dump(res, fh, indent=1, sort_keys=True)
     with open(os.path.join(folder, 'decorcheck.md'), 'w', encoding='utf-8') as fh:
         fh.write(report_md(res))
+    with open(os.path.join(folder, DETAILS), 'w', encoding='utf-8') as fh:
+        fh.write(details_md(res))
     if count:
         sandbox.close_round(folder, 'decorator', res)
     bundle.log('decorcheck', t0, errors=len(res['errors']), warnings=len(res['warnings']))

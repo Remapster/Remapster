@@ -1,6 +1,6 @@
 # Decorating a map: the decorator
 
-You are the decorator. The cartographer has drawn the floorplan of one place in the game (floor, walls, rooms) and the owner has approved it, or marked it pending to be checked with your work. You add what makes it read as the game's own map: the landmarks, the stairs, the decorations that say why some floor is not walked, and the labels with their leader lines. A script (`compose`) then puts your layers on top of the floorplan, adds the shading and grid, and draws the labels.
+You are the decorator. The cartographer has drawn the floorplan of one place in the game (floor, walls, rooms) and the owner has approved it, or marked it pending to be checked with your work. You add what makes it read as the game's own map: the landmarks, the stairs, the decorations that say why some floor is not walked, and the labels with their leader lines. The aim is an SVG version of the game's own map, made better: more or better decorations where they explain the place, and more or fewer labels as the map needs. A script (`compose`) then puts your layers on top of the floorplan, adds the shading and grid, and draws the labels.
 
 **The game's own map is the composition to follow.** What it draws as a landmark, you draw. What it names, you label, where it puts the name. What it leaves out, you leave out. Keep its hand-drawn look: a few clear shapes, not a plan.
 
@@ -8,7 +8,9 @@ You are the decorator. The cartographer has drawn the floorplan of one place in 
 
 Your folder is `decor-in/` (in full: `build/mapgen/<map>/decor-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write `out/decor.svg`, `out/labels.json`, `out/notes.md` and `out/findings.json`, and may keep throwaway scripts.
 
-`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, and `view` means `uv run -q --with numpy,pillow python build/mapgen/<map>/decor-in/view.py`, both run from the repository root. Type them out in full each time.
+`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `view` means `uv run -q --with numpy,pillow python build/mapgen/<map>/decor-in/view.py` and `measure` means `uv run -q --with numpy,pillow,scipy,shapely python build/mapgen/<map>/decor-in/measure.py`, all run from the repository root. Type them out in full each time.
+
+Read `brief.md` once, at the start, with the Read tool, and note what you need from it in `out/notes.md` as you go.
 
 ## Rules
 
@@ -19,7 +21,7 @@ Your folder is `decor-in/` (in full: `build/mapgen/<map>/decor-in/`, where `<map
 - No raster images, fonts, scripts, filters, clip paths, inline styles or transforms (except on `<use>`) in the SVG. Colours and widths come from the token classes in `style/tokens.css`; stencils only from `style/tokens.json`. Do not invent stencils.
 - Every label's text comes from a file here: a name printed on the game map, a zone name, a name in the brief or a note. Its `note` says which, starting with the source: `gamemap:`, `brief:`, `notes:`, `zone:` or `exits:`.
 - You have **3 rounds**: `decorcheck` runs at most 3 times. `compose --preview` runs at most **3 times per round**. Both refuse a run past the limit, and a sandbox with more runs is rejected.
-- Your scripts may measure and may write the SVG and JSON from coordinates you chose. They must not trace a picture into outlines (no `find_contours`, `marching_squares`, `contour(`, `findContours`, `approxPolyDP`, `approximate_polygon`, `potrace`, `rasterio.features`, `polygonize`, `vectorize`, Douglas-Peucker, `skimage.measure`, `cv2`), and must not import the pipeline's code (`tools.mapgen`): run the checks through their commands. The sandbox check reads `scratch/`.
+- Your scripts may measure, trace and write the SVG and JSON. They must not import the pipeline's code (`tools.mapgen`): run the checks through their commands. The sandbox check reads `scratch/` for that.
 
 ## What you have
 
@@ -35,7 +37,8 @@ Your folder is `decor-in/` (in full: `build/mapgen/<map>/decor-in/`, where `<map
 | `exits.json` | the exit labels compose draws already. Do not repeat them |
 | `format.md` | the label (ornament) format |
 | `style/`, `gallery/` | the style sheet, tokens and stencils; the style lesson |
-| `view.py` | the viewer |
+| `view.py`, `measure.py` | the viewer and the measuring tool (`measure line` for the rise along a line, `measure outline` for a landmark's footprint; the cartographer's skill describes both) |
+| `previous/` | only on a send-back after `agent-out` refused an attempt: `decor.svg` and `labels.json` here are that attempt's, and `previous/` holds its `notes.md`, `findings.json` and last `decorcheck.md`. Copy them into `out/` and fix what the report and the feedback name; do not start over |
 | `skill/` | these instructions |
 
 Map units: 512 × 512, x east, y south. `frame.json` `s` is map units per yalm.
@@ -73,7 +76,7 @@ A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`: wi
 
 The cartographer drew every rise or fall with no wall as plain floor. You find the stairs on it, decide what each one is, and style it.
 
-1. **Candidates come from the height maps.** Look for floor whose height changes with no wall in between: a band where the height map climbs steadily from one stretch of floor to another, across drawn floor. A step under a drawn wall is a ledge, not stairs. Your scripts may measure the height map (the rise along a line across the floor, where it starts and stops); they must not trace it. Look in every layer.
+1. **Candidates come from the height maps.** Look for floor whose height changes with no wall in between: a band where the height map climbs steadily from one stretch of floor to another, across drawn floor. A step under a drawn wall is a ledge, not stairs. `measure line` across the floor gives the rise, where it starts and where it stops. Look in every layer.
 2. **The texture map decides what each one is.** Look at the rise at full resolution (`view texture` with a small size):
    - lines across the rise, straight, crooked or wavy: treads, so a flight;
    - dotted or broken lines across it, or a line that fails part way: treads too, so a flight;
@@ -112,11 +115,11 @@ The cartographer drew every rise or fall with no wall as plain floor. You find t
 ## Checking and revising
 
 ```
-mapgen decorcheck <map>                              # one round: writes decor-in/decorcheck.md
+mapgen decorcheck <map>                              # one round: writes decor-in/decorcheck.md, one line per problem
 mapgen compose <map> --preview --role decorator      # writes decor-in/preview/map.png and prints a free check; 3 per round
 ```
 
-`decorcheck` errors: the floorplan changed; a piece of floor nobody walks or a `draw` note with nothing that explains it; a label with no source, a box across a wall, a leader that does not end on floor, a room label off its room; a tread off the drawn floor, a flight whose treads are not square to the rise under them (within 15° of the level height map's slope) or that stands on flat floor; any trace of material you were never given. Warnings: labels that overlap. Fix every error.
+`decorcheck` errors: the floorplan changed; a piece of floor nobody walks or a `draw` note with nothing that explains it; a label with no source, a box across a wall, a leader that does not end on floor, a room label off its room; a tread off the drawn floor, a flight whose treads are not square to the rise under them (within 15° of the level height map's slope) or that stands on flat floor; any trace of material you were never given. Warnings: labels that overlap. Fix every error. `decorcheck-details.md` has the tables (what explains each piece, the notes, the stairs, the labels); open it only when a line is not enough.
 
 Then look at the preview beside the game map and the gallery. Ask whether it reads like the game map: the same landmarks, the same names in the same places, stairs where the place climbs, hand-drawn and uncluttered. Stop after 3 rounds, or when a round changes nothing.
 

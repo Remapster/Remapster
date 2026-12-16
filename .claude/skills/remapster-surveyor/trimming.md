@@ -30,6 +30,7 @@ Heights are in yalms, up positive. `frame.json` holds the map's scale and levels
 |---|---|
 | `surveyor.notes.json` | instructions for this map from the owner. Read it first |
 | `trim.json` | the map's previous trim, if there is one. Copy it to `out/trim.json` to revise it |
+| `previous/` | only on a send-back after `agent-out` refused an attempt: `trim.json` here is that attempt's trim, and `previous/` holds its `notes.md` and `findings.json`. Start from them and fix what the feedback names; carry over what still holds into `out/` |
 | `gamemap.webp` | the game's own map, 1 px per map unit. The sidecar's `shift` says how far it is off the data: sample it at (u + dx, v + dy) |
 | `frame.json` | the map's frame: scale, levels, the client records |
 | `skill/` | these instructions |

@@ -400,7 +400,7 @@ Two shapes are derived from the walkable area, so a simplified drawing passes an
 | spill | drawn floor outside the reference outline and walkable area grown by 1.0 yalm, as a share of drawn floor | over 0.02 |
 | no roofs | largest connected piece of that spill | over 4 yalm² |
 | walls on the edge | distance from sampled wall points (`walls` and `walls-hidden`) to the walkable boundary | p95 over 1.0 yalm or max over 2.5 yalm |
-| edge covered | distance from the reference outline to the nearest drawn wall or exit gap | p95 over 1.5 yalm |
+| edge covered | distance from the reference outline to the nearest drawn wall or exit gap | p95 over 2.0 yalm (1.5 until section 22) |
 | exits | every zone-line box touches drawn floor, with no wall across it: no wall run over 1 yalm inside the box within 45° of square to the exit's direction | any fails |
 | doors | every door box lies within 1 yalm of a `door` stencil or a wall gap | any fails |
 | markers | hand-placed home points, waypoints and survival guides inside drawn floor (0.5 yalm slack) | any fails |
@@ -729,7 +729,7 @@ Added 2026-12-15 after the owner accepted the extraction (section 16). Step 3 of
 - **Rooms.** Each room is one closed outline of its real floor in `interiors`, not its trigger box. `drawcheck` checks it (the `rooms` row of 9.3), and L6 now needs every room to pass.
 - **Edge covered.** The outline of a closed `interiors` shape counts as covering the reference outline, as coverage already counted its area. Back yards need no `walls`.
 - **No labels.** The agent writes no `labels.json`. `compose --no-labels` draws no label, exits included, and leaves `metadata/ornaments/` alone. `buildings` holds only thin blocks inside the floor, and `decorations` stays empty.
-- **Process, enforced.** `drawcheck` logs each run to `agent-in/drawcheck.log` and refuses a run past 3 (`sandbox.ROUNDS`). agent-out and `check` run it without counting. `verify` (L11, and so `agent-out`) fails on more than 3 logged runs, on a `drawcheck.json` with no log, and on any scratch file that calls a contouring, tracing or vectorising routine (`sandbox.TRACING`: `find_contours`, `contour(`, `cv2`, `approxPolyDP`, `approximate_polygon`, `rasterio.features`, `polygonize`, `vectorize`, Douglas-Peucker and similar).
+- **Process, enforced.** `drawcheck` logs each run to `agent-in/drawcheck.log` and refuses a run past 3 (`sandbox.ROUNDS`). agent-out and `check` run it without counting. `verify` (L11, and so `agent-out`) fails on more than 3 logged runs, on a `drawcheck.json` with no log, and, until section 22 lifted it, on any scratch file that called a contouring, tracing or vectorising routine (`sandbox.TRACING`).
 
 ## 18. Surveyor, cartographer, decorator; notes and status files
 
@@ -800,7 +800,7 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 
 **Skills.** Each role is a folder `.claude/skills/remapster-<role>/`: `SKILL.md` (frontmatter `name` and `description`) opens with an overview an orchestrator can plan from (what the role reads and writes, when it reruns, its commands, what done means), and a detail file holds the role's instructions (`trimming.md`, `drawing.md`, `decorating.md`, the former `tools/mapgen/agent/*.md`, made map-independent). The scripts stay in `tools/mapgen/`; the skills call the CLI. `agent-in` copies the skill folder into the sandbox's `skill/`, pinned by its committed git blob like the style files, so `verify` (L11) still checks the agent's instructions and leaves them out of the leak grep. `view.py` stays in `tools/mapgen/agent/`. Commands in the skills are written as `mapgen <args>`, one alias for the full `uv run ... python -m tools.mapgen`, so they read the same in every shell. What was particular to 245 in the surveyor's instructions (the five problems, what to keep) moved to 245's `surveyor.notes.json`.
 
-**The surveyor's sandbox.** `survey-in/` holds the skill, `surveyor.notes.json`, `frame.json` without the check settings, the game map and the previous `trim.json`. The surveyor writes `out/trim.json`; `extract view`, `meshes` and `cover` read it once it exists (they print which trim they read), and `view` writes into the sandbox's `views/`. Its scratch scripts are free: the tracing and process rules are for the roles that draw. In every sandbox the notes (and the decorator's `drawing.svg`) are copies, not hardlinks, so a person can edit a notes file while a sandbox stands; only the images stay hardlinked. `agent-out --role surveyor` runs `extract cover` on `out/trim.json`, refuses unless it passes, copies it and replays it (`extract build`). A rerun that keeps the approved trim copies `trim.json` to `out/` and runs `agent-out`.
+**The surveyor's sandbox.** `survey-in/` holds the skill, `surveyor.notes.json`, `frame.json` without the check settings, the game map and the previous `trim.json`. The surveyor writes `out/trim.json`; `extract view`, `meshes` and `cover` read it once it exists (they print which trim they read), and `view` writes into the sandbox's `views/`. Its scratch scripts are free: the process rules are for the roles that draw. In every sandbox the notes (and the decorator's `drawing.svg`) are copies, not hardlinks, so a person can edit a notes file while a sandbox stands; only the images stay hardlinked. `agent-out --role surveyor` runs `extract cover` on `out/trim.json`, refuses unless it passes, copies it and replays it (`extract build`). A rerun that keeps the approved trim copies `trim.json` to `out/` and runs `agent-out`.
 
 **Findings, not notes.** Notes are for people: only people write them. A role writes `out/notes.md` (its report) and, optionally, `out/findings.json` (a list of `{id, text, applies_to}`), which `agent-out` merges into its status file, replacing the role's earlier findings (a renamed or dropped one does not linger), stamped with the role and the date. This narrows section 18's "any role may write notes for a later one". The brief prints the surveyor's and the cartographer's findings under "Findings of the earlier roles", leaving out any that fail the leak check.
 
@@ -825,6 +825,85 @@ The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no ap
 **Windows, Linux and macOS.** Supported until the owner says otherwise. Text files are read and written as UTF-8 and written with LF line ends; a git blob counts CRLF as LF (a Windows checkout with `core.autocrlf`), so pins and approvals hold; sandbox paths are compared with `/`; Windows gets copies instead of hardlinks (a read-only flag on a hardlink would reach the file in `zones/`), and a sandbox is made writable before it is removed; the texture render asks for EGL on Linux only and the platform's own OpenGL context elsewhere; the tests fall back to copies where symlinks are refused. Tested on Linux only.
 
 **What the rerun of 245 showed** (the proof of this section). With the data stages run first, the surveyor's replay through `agent-in` and `agent-out` left `trim.json` and every extracted map byte-identical. A fresh cartographer subagent, given only the map key, its sandbox and the skill, passed `drawcheck` in 2 of its 3 rounds and added 4 dashed hidden lines under the two decks over the sunken court, which fixes two L7 crossing rows. A fresh decorator built on that drawing marked pending and passed `decorcheck` in 1 round with `decor.svg` and `labels.json` unchanged. The composed map differed from the approved one in a 142 by 193 px patch, the deck edges. The approved files stay in `zones/`; the rerun's are in `build/mapgen/245/rerun-phase1/` for the owner to take or leave. A dry run on Port Jeuno (246) built the surveyor's sandbox and ran its tools; the fixed cut of section 7 as a first trim shows 91.9% of the ground floor, 98.9% of the upper, 92.4% overall and almost none of the shops (roofs), so `agent-out` refuses it: that map needs a surveyor run.
+
+## 22. Process changes after the first city runs
+
+Added 2026-12-16, approved by the owner (Akaden). The three city runs of 2026-12-15 (Port Jeuno 246 passed; Southern San d'Oria 230 and Bastok Markets 235 failed the cartographer three times each; reports on the branches `pipeline-246`, `-230`, `-235`) and the audit of their transcripts found four things. Model output is 88 to 94% of a subagent's wall time, most of it the cartographer working out polygons vertex by vertex in its thinking. A send-back after a failed attempt starts from nothing. Check feedback named one point, so rounds converged slowly. The context grew to 367k tokens and compacted in every failing attempt. This section changes the process for each. The rest of phase 1 stands: 3 rounds, 3 previews per round, the leak rules, and no role ever sees Spalose's art of the zone it draws.
+
+The owner's aim, in his words: "The ideal is an svg version of the in-game map + some enhancements (eg: mapping unmapped areas, shading for height, additional/enhanced decorations, more/less labels depending on the map)." The skills now open with it.
+
+### 22.1 Calibration of edge covered and no roofs
+
+The owner chose to calibrate before changing the checks. `python -m tools.mapgen.tests.calibrate <map> [drawing.svg ...]` now measures real drawings beside the scripted ones: their errors, the share of the reference outline within 1.5, 2, 2.5 and 3 yalm of a wall, and every spill piece over 2 yalm². It ran on the approved drawings of 245 and 246, the failed ones of 230 and 235, and two failed 245 drawings kept in the owner's build (walkable drawing 1, attempt 4):
+
+| drawing | result | edge p95 (yalm) | edge within 1.5 | within 2.0 | within 2.5 | largest spill pieces (yalm²) |
+|---|---|---|---|---|---|---|
+| 245 approved | passed | 1.47 | 0.951 | 0.985 | 0.991 | 3.3, 3.1, 2.9 |
+| 246 approved | passed | 0.84 | 0.975 | 0.984 | 0.988 | 3.2, 3.2, 3.2 |
+| 230 attempt 3 | failed | 1.77 | 0.929 | 0.969 | 0.986 | 5.0, 4.7, 4.7, four more over 4 |
+| 235 attempt 2 | failed | 2.31 | 0.883 | 0.932 | 0.960 | 21.4, 20.7, 17.8 |
+| 235 attempt 3 | failed | 2.22 | 0.877 | 0.932 | 0.969 | 16.5, 14.4, 13.7 |
+| 245 walkable drawing 1 | failed | 2.33 | 0.877 | 0.939 | 0.953 | 5.3, 3.6, 3.2 |
+| 245 attempt 4 | failed | 2.41 | 0.898 | 0.926 | 0.960 | 1.9 |
+
+235's attempt 1 as kept (1.45, passing) is the drawing it reworked through 17 to 20 uncounted `agent-out` runs, so it is not a clean failure. The 245 and 246 transcripts add the errors those runs fixed on the way to passing: edge covered p95 6.7 to 8.2 (246, the missing airship decks), 1.84 and 2.29 (245 walkable drawing 1), 1.51 to 1.76 (245 drawing 2 before its last round, approved at 1.47); roof pieces 21.0 to 29.9 (246) and 4.9, 5.2, 5.3, 6.4, 12.1, 33.1 and 77.1 (245).
+
+**Edge covered: p95 1.5 → 2.0 yalm.** The passing drawings hold 98.4% or more of the edge within 2 yalm; every failed drawing with a missing piece holds 94% or less (p95 2.22 to 2.41), and so do 246's round-1 misses. 230's attempt 3 sits between: 96.9% within 2 yalm, in 71 short stretches of 2 to 4 yalm, a close drawing with diffuse misses. 2.0 also gives the skill's nook rule room: a nook under 1.5 yalm deep left out puts its back exactly at the old limit. What 2.0 lets through that 1.5 caught: 245 drawing 2's 1.51 to 1.76 before its last round. The agent tightened those to 1.47 and the owner approved that drawing; nothing says the looser one would have been rejected.
+
+**No roofs: stays 4 yalm².** Approved drawings stay under 3.3. The pieces between 4 and 6.4 on 245 were real: the 5.3 piece at (293, 215) lies where 9 yalm of edge is 4 yalm from any wall, a misplaced wall, and the agent fixed each before the drawing passed. Raising the limit would have let them through, so the value is not changed. The scripted 4×4-yalm roof measures 13.9 to 16 yalm² on all four maps and still fails.
+
+**Closing and hole fill: unchanged.** Closing at 2 or 2.5 yalm and filling holes up to 16 or 25 yalm² moved no drawing's p95 by more than 0.2 yalm and changed no result.
+
+None of the failed city attempts passes with the new values: 230's attempt 3 still fails L1 coverage (0.951), spill (0.032) and roofs (5.0), and 235's attempts 2 and 3 fail both rows on real misses (the 16.5 yalm² strip by room 283, the stair-head notch at (227, 141)). The calibration's gain is margin, not a pass. What should move those maps is the feedback and the resume below.
+
+The scripted cases built for 245 do not all hold on the other maps (`tests/scripted.py` hides only level-0 walls under upper floors, and a Douglas-Peucker drawing bridges 235's narrow stalls into roof pieces). That is the fixture, not the check; `calibrate` reports it as **NO** rows on 230, 235 and 246.
+
+### 22.2 Every problem listed, short reports
+
+- `edge covered` lists every stretch of uncovered edge: the reference outline's points over the limit, chained where two lie within 2 yalm, each with its box, length and largest distance, longest first, in `measures.edge_covered.stretches`. Its message says how many points are over the limit and how many may be.
+- `no roofs` lists every spill piece over the limit, in `measures.L<k>.roofs`.
+- `drawcheck` writes a crop for each stretch and piece (`views/drawcheck/edge-NN.png`, `roof-L<k>-NN.png`) beside the crops of the findings, and clears last round's crops first.
+- `drawcheck.md` is a summary and one line per problem with its place and crop: each error, each stretch and piece under its error, each warning. The measures and the floor nobody walks move to `drawcheck-details.md`, which the agent reads only when a line is not enough. On 235's attempt 3 the report is 9 kB instead of 15 to 27 kB, with 57 stretches and 9 pieces listed. `decorcheck.md` is cut the same way; its tables move to `decorcheck-details.md`. Both details files are in `Role.check_out`, so `verify` greps them.
+- The free check of `compose --preview` prints the errors without the stretches, so it stays no search tool.
+
+### 22.3 Resume from the failed attempt
+
+`agent-in <map> --role R --from-failed` builds a fresh sandbox from the old one's work, for a send-back after `agent-out` refused the attempt. The old sandbox's outputs (`drawing.svg`; `decor.svg` and `labels.json`; `trim.json`) take the place of the previous outputs from `zones/`, and `previous/` holds its `out/notes.md`, `out/findings.json` and last check report (`<check>.md` and the details). All are read-only, listed in the manifest and grepped by `verify`. The logs start empty, so the attempt gets fresh rounds and previews. It refuses when `out/` has no main output. The skills say what `previous/` means: copy the drawing to `out/`, fix what the report and the feedback name, carry over the notes and findings that hold, and do not redraw from nothing.
+
+### 22.4 Tracing is allowed
+
+The owner: "Tracing is fine actually. ... So if tracing helps speed it up, we should." The tracing ban goes: `sandbox.TRACING` and its `verify` check are removed, and the skills no longer forbid contouring or vectorising. `BYPASS` stays: a scratch script may still not import the pipeline's code, because that would run a check without its log.
+
+A sanctioned tool, `measure.py`, sits beside `view.py` in the cartographer's and decorator's sandboxes, pinned like it:
+- `measure outline <u0> <v0> <u1> <v1> [--layer L] [--tol 0.5] [--at u v]` splits the box's height map into floors (4-connected pixels within the climb), and prints each floor's heights, area and box, then its outline and holes over `--min-area` (4 yalm²) as straight runs: Douglas-Peucker at `--tol` yalm, each run with its ends in map units, length, bearing and residual (the farthest the data strays from it). Runs on the box's border are marked. Then an SVG path of the outline.
+- `measure line <u0> <v0> <u1> <v1>` lists the stretches of floor along a line with their heights, and the steps between them.
+
+They replace the height tables, scanlines and ASCII dumps the agents wrote for themselves (20 to 46 per attempt in the audit). The skill tells the cartographer to start from `measure outline` and choose which runs to keep, join and straighten, the way the game map draws the place, rather than work outlines out in its head. The decorator gets `measure line` for the rise under a stair.
+
+### 22.5 Role agents with a small context
+
+Each role has a Claude Code agent definition, `.claude/agents/remapster-<role>.md`: tools `Bash, Read, Write, Edit`, `model: opus`, `effort: medium` (the owner: stay on Opus at medium effort until results are consistent), and five lines that point at `skill/<detail>.md` in the sandbox, ask for the brief once, explain `previous/`, and forbid `agent-out`. The orchestrator starts a role with the Agent tool's `subagent_type: remapster-<role>`, giving the map key, the sandbox and any feedback.
+
+What such a subagent loads, measured with Claude Code 2.1.346 (a diagnostic subagent that called no tool):
+- Tools: Bash, Read, Write and Edit only. No MCP tools and no Agent tool, so it cannot start helpers.
+- No skill listing. The skill text comes from the sandbox's pinned copy, which it reads itself.
+- It still loads the user's global CLAUDE.md files and auto-memory index, whatever they hold. Agent frontmatter cannot turn them off; an orchestrator that wants none can run where the user has none.
+- `effort` is honoured: `medium` gave `reasoning_effort` 10 and `low` gave 5.
+- The diagnostic used 7.3k tokens in all, against about 28k of system prompt and tools for the general subagents of the city runs.
+
+**Codex.** Codex 0.177.4 has no per-agent tool list. Its `spawn_agent` takes a task name, a message and optional `model` and `reasoning_effort`, and the child gets the parent's tools. The binary knows `.codex/agents/<name>.toml` roles (`name`, `description`, `developer_instructions`, `model`, `model_reasoning_effort`, `sandbox_mode`), but in this build no tool parameter selects one. The equivalent of a role subagent is a separate `codex exec` per role attempt, run from the repository root:
+
+```
+codex exec --cd <repo> -s workspace-write -c model_reasoning_effort="medium" \
+  -c developer_instructions="<the body of .claude/agents/remapster-<role>.md>" \
+  -o <file for its last message> "<map key, sandbox, feedback>"
+```
+
+`workspace-write` lets it write only inside the checkout, with no network. `codex debug prompt-input` with the same flags shows the instructions in place and the tools that remain: the shell (`exec`), the clock, and the agent tools; there were no MCP servers to drop on this machine, and `--disable apps|browser_use|computer_use` changed nothing here. The orchestrator reads the role's last message from the `-o` file. Codex reads skills from `.agents/skills` (section 21), but the role reads its pinned copy in the sandbox either way.
+
+### 22.6 Reading less
+
+Both drawing skills and the role agents say to read `brief.md` once, with the Read tool, and to keep what is needed in `out/notes.md`. In the runs the agents read the 25k-character brief twice, once through the persisted-output file of a `cat`. The short check reports (22.2) and `measure` (22.4) replace the other large tool outputs the audit found.
 
 ## Review responses
 

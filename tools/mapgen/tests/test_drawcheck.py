@@ -160,7 +160,25 @@ class DrawcheckTests(Base):
     def test_edge_covered(self):
         self.assertIn('edge covered', self.errors(self.good(walls='M10,10 L110,10', hidden='')))
         msg = [m for c, m, _ in self.check(self.good(walls='M10,10 L110,10', hidden=''))['errors'] if c == 'edge covered']
-        self.assertRegex(msg[0], r'most uncovered edge near \(\d+, \d+\) \d+ points')   # where, not just the worst point
+        self.assertRegex(msg[0], r"\d+ of \d+ edge points lie over 2.0 yalm from a wall, at most \d+ may, in \d+ stretches")
+
+    def test_every_uncovered_stretch_is_listed_with_its_crop(self):
+        """SPEC 22: every stretch of uncovered edge, not just the worst point, with its box and crop, one line each in
+        the short report; the measures go to the details file."""
+        with open(os.path.join(self.folder, 'out', 'drawing.svg'), 'w') as fh:
+            fh.write(self.good(walls='M10,10 L110,10', hidden=''))
+        r = DC.run(self.b, self.folder, count=False)
+        st = r['measures']['edge_covered']['stretches']
+        self.assertGreaterEqual(len(st), 2)                                   # the bottom and the sides
+        self.assertEqual(sorted(st, key=lambda s: -s['length_yalm']), st)
+        with open(os.path.join(self.folder, 'drawcheck.md')) as fh:
+            md = fh.read()
+        for s in st:
+            self.assertTrue(os.path.exists(os.path.join(self.folder, s['crop'])))
+            self.assertIn(f'{s["length_yalm"]} yalm of edge up to {s["max_yalm"]} yalm from a wall', md)
+        self.assertNotIn('## Measures', md)
+        with open(os.path.join(self.folder, DC.DETAILS)) as fh:
+            self.assertIn('## Measures', fh.read())
 
     def test_exit_without_direction_uses_the_split(self):
         from shapely.geometry import MultiLineString

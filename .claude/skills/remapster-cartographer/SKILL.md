@@ -1,6 +1,6 @@
 ---
 name: remapster-cartographer
-description: The cartographer of the Remapster map pipeline. It draws a map's floorplan (floors, walls, ledges, rooms, doors, approaches past the exits) freehand as drawing.svg from the surveyor's texture and height maps, checked by drawcheck. Use to plan, run or rerun the cartographer step of a map, or when you are the cartographer in build/mapgen/<map>/agent-in/.
+description: The cartographer of the Remapster map pipeline. It draws a map's floorplan (floors, walls, ledges, rooms, doors, approaches past the exits) as drawing.svg, tracing where it helps, from the surveyor's texture and height maps, checked by drawcheck. Use to plan, run or rerun the cartographer step of a map, or when you are the cartographer in build/mapgen/<map>/agent-in/.
 ---
 
 # Cartographer
@@ -16,9 +16,9 @@ Step 3 of the map pipeline (docs/mapgen/SPEC.md sections 9, 17, 18, 21). The sur
 - **Reruns** when `mapgen stale <map>` lists it as stale (its notes changed, or the surveyor's outputs, or the surveyor is stale), or when the owner asks for a new pass. A rerun starts from the previous drawing and the notes.
 - **Run**:
   0. On each machine and checkout, the data stages first: `mapgen all <map>`. They fill `build/mapgen/<map>/`, which git ignores and which `agent-in` and the checks read (see `tools/mapgen/README.md`).
-  1. `mapgen agent-in <map> --role cartographer` (add `--force` to discard a sandbox whose `out/` holds work).
-  2. A fresh subagent, loaded with this skill, works in `build/mapgen/<map>/agent-in/` and follows `skill/drawing.md` there.
-  3. `mapgen agent-out <map> --role cartographer`: checks the sandbox (its files, the leak grep, at most 3 rounds and 3 previews per round, no tracing scripts), refuses unless the last counted `drawcheck` round passed on `out/` as it is now, runs `drawcheck` uncounted, refuses on any error, then copies the drawing and records the run in `cartographer.status.json` (state `review`).
+  1. `mapgen agent-in <map> --role cartographer` (add `--force` to discard a sandbox whose `out/` holds work, or `--from-failed` on a send-back after `agent-out` refused the attempt, to start from its work with fresh rounds).
+  2. A fresh subagent of the type `remapster-cartographer` (`.claude/agents/remapster-cartographer.md`: Bash, Read, Write and Edit, Opus at medium effort; in Codex a `codex exec` per role, SPEC 22), given the map key, the sandbox `build/mapgen/<map>/agent-in/` and, on a send-back, the feedback. It reads `skill/drawing.md` there and follows it.
+  3. `mapgen agent-out <map> --role cartographer`: checks the sandbox (its files, the leak grep, at most 3 rounds and 3 previews per round, no script that runs a check around its log), refuses unless the last counted `drawcheck` round passed on `out/` as it is now, runs `drawcheck` uncounted, refuses on any error, then copies the drawing and records the run in `cartographer.status.json` (state `review`).
   4. `mapgen compose <map> --no-labels` and `mapgen sheets <map>`, then the owner's review and `mapgen notes approve <map> --role cartographer --by WHO (--what ANSWER | --pr URL)`, or `mapgen notes pending <map> --role cartographer --by WHO --what WHY` so the decorator can build on the drawing before then (SPEC 21).
 - **Done** when `agent-out` succeeds: `drawcheck` has no errors, the sandbox is clean, and `out/notes.md` answers every note and names the rounds used and the scripts written.
 
