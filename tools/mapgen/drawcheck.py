@@ -6,7 +6,8 @@ D/drawcheck-details.md (the measures and the floor nobody walks) and a crop for 
 D/views/drawcheck/. Errors stop agent-out and compose; warnings go to the report. Nothing here reads Spalose's art.
 
 Geometry is compared per level with the surveyor's floor (SPEC 18: the walkable area of walkable.geojson plus the floor
-nobody walks of extract/floor.geojson, less what the cartographer's `exclude` notes take out), through two derived
+nobody walks of extract/floor.geojson, less what the cartographer's `exclude` notes take out and the vehicles' decks
+the trim marks as scenery), through two derived
 shapes, so a simplified drawing passes and a trace is not required: the core (the floor eroded by CORE yalm) and the
 reference outline (closed at CLOSE yalm, holes under HOLE yalm² filled). A wall on a ledge of the extracted height
 maps (a step over `climb`) counts as on the edge. All tolerances are in yalm, converted with
@@ -28,8 +29,9 @@ from .bundle import polygons, read_geojson, union
 
 SVG_NS = 'http://www.w3.org/2000/svg'
 XLINK = '{http://www.w3.org/1999/xlink}href'
-GROUPS_FIXED = ['water', 'context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations']
+GROUPS_FIXED = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations']
 STAIRS = 'stairs are the decorator\'s (decor.svg, SPEC 20): a height change with no wall is plain floor here'
+WATER = 'water is the decorator\'s (decor.svg, SPEC 23): draw only the floor and walkways over it'
 SHAPES = {'path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse'}
 ALLOWED = SHAPES | {'g', 'use', 'desc', 'title'}
 FORBIDDEN = {'image', 'foreignObject', 'script', 'style', 'iframe', 'video', 'audio', 'a', 'text', 'filter', 'pattern',
@@ -206,7 +208,6 @@ class Drawing:
         self.interiors = Polygon()  # the closed shapes in `interiors` (shops, floor behind doors)
         self.buildings = Polygon()  # the closed shapes in `buildings`
         self.context = []           # the filled shapes in `context`
-        self.water = []             # the filled shapes in `water`
         self.groups = []
         self.errors = []
         self.wall_vertices = 0
@@ -307,10 +308,11 @@ def read_drawing(path, repo='.'):
             err(('structure', f'top-level <{tag}> outside the groups', None))
             continue
         names.append(g.get('id'))
-    if 'stairs' in names:
-        err(('structure', f'a `stairs` group: {STAIRS}', None))
-        names = [n for n in names if n != 'stairs']
-        top = [g for g in top if g.get('id') != 'stairs']
+    for gid, why in (('stairs', STAIRS), ('water', WATER)):
+        if gid in names:
+            err(('structure', f'a `{gid}` group: {why}', None))
+            names = [n for n in names if n != gid]
+            top = [g for g in top if g.get('id') != gid]
     floors = [n for n in names if n and re.fullmatch(r'floor-L\d+', n)]
     expected = sorted(floors, key=lambda n: int(n[7:])) + [n for n in GROUPS_FIXED if n in names]
     unknown = [n for n in names if n not in floors and n not in GROUPS_FIXED]
@@ -355,8 +357,8 @@ def read_drawing(path, repo='.'):
             elif gid in ('interiors', 'buildings'):
                 a = area_of([r for r in rings if r[1]], True)
                 setattr(d, gid, getattr(d, gid).union(a))
-            elif gid in ('context', 'water'):
-                getattr(d, gid).append(area_of([r for r in rings if r[1]], el.get('fill-rule', 'evenodd') != 'nonzero'))
+            elif gid == 'context':
+                d.context.append(area_of([r for r in rings if r[1]], el.get('fill-rule', 'evenodd') != 'nonzero'))
     return d
 
 
@@ -374,7 +376,8 @@ class Data:
     """The surveyor's floor per level (SPEC 18) and the shapes and features drawcheck measures against.
 
     floor[k] is the walkable area (kind `walkable`) of level k plus the floor nobody reaches that the layers show
-    (extract/floor.geojson), less what the cartographer's `exclude` notes take out. Coverage, spill and the edge are
+    (extract/floor.geojson), less what the cartographer's `exclude` notes take out and the vehicles' decks (boxes the
+    trim marks as scenery, SPEC 23). Coverage, spill and the edge are
     measured on it; the walkable area stays for levels, exits and doors. Without floor.geojson, floor is the walkable
     area."""
 
@@ -384,7 +387,9 @@ class Data:
         self.frame = bundle.frame()
         self.Y = Y = self.frame['s']                      # map units per yalm
         feats = bundle.read_features('geometry', 'walkable.geojson')
+        from .extract import read_trim, vehicles
         ex_sa, ex_boxes, ex_feats = N.excluded(bundle)
+        ex_boxes += [op['box'] for op in vehicles(read_trim(bundle))]
         cut = shapely.union_all([shapely.box(*b) for b in ex_boxes] or [Polygon()])
         less = lambda g: g.difference(cut) if not cut.is_empty else g
         self.levels = sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'})
@@ -731,7 +736,7 @@ def check(drawing, data, labels=None, repo='.'):
         W('over-detail', f'{simp["vertices_per_100_yalm"]} wall vertices per 100 yalm (max {t["detail_vpm"]}), '
           f'{simp["short_share"]:.0%} of segments under {t["short_seg"]} yalm (max {t["detail_short"]:.0%})', None)
     # the floor nobody walks, listed for the decorator with its reason, and how much of it is drawn
-    held = shapely.union_all([all_floor, drawing.interiors, *drawing.context, *drawing.water])
+    held = shapely.union_all([all_floor, drawing.interiors, *drawing.context])
     m['not_walkable'] = [{'id': p['id'], 'level': p['level'], 'sub_area': p['sub_area'], 'area_yalm2': p['area'],
                           'at': _at(p['geom']), 'reason': p['reason'], 'note': p['note'], 'context': p['context'],
                           'drawn': round(p['geom'].intersection(held).area / p['geom'].area, 2)}

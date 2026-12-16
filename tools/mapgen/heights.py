@@ -5,9 +5,9 @@ surface wins inside a level. heights/L<k>.png previews it, heights/hillshade.png
 altitude 45°, slope in yalms) with the gaps filled from the nearest floor. These stay in build/.
 
 The data of record is zones/<zone>/map<N>/heightmap.L<k>.webp (SPEC v2 sections 5 and 6): 8-bit, on the height grid
-G_d, one per level that has floor in walkable.geojson; files of other levels are removed. A map with an extraction
-(trim.json, SPEC 16) has its layer height maps in zones/; its level maps are compose's tone source only and go to
-build/mapgen/<map>/heights/ instead (SPEC 18), where `level_folder` finds them.
+G_d, one per level that has floor in walkable.geojson; files of other levels are removed. They are compose's tone
+source, committed for every map, so a clean checkout shades the same as one with build/ (SPEC 23). A map with an
+extraction (trim.json, SPEC 16) also has its layer height maps in zones/.../extract/; the agents get those instead.
 """
 import glob
 import os
@@ -69,16 +69,11 @@ def floor_levels(bundle):
                    if f['properties']['kind'] == 'walkable'})
 
 
-def level_folder(bundle):
-    """Where the level height maps heightmap.L<k> are: zones/ for a map without an extraction, else build/."""
-    return bundle.path('heights') if os.path.exists(os.path.join(bundle.zone, 'trim.json')) else bundle.zone
-
-
 def publish(bundle, frame, rasters):
-    """heightmap.L<k>.webp and its sidecar for each level with floor, in level_folder; {level: sidecar}. Stale levels
-    are removed, and so are level maps left in zones/ by a map that has since been extracted."""
+    """heightmap.L<k>.webp and its sidecar for each level with floor, in the map's folder in zones/; {level: sidecar}. Stale levels
+    are removed, and so are level maps an earlier version left in build/mapgen/<map>/heights/."""
     g = grids(frame['s'])['height']
-    folder = level_folder(bundle)
+    folder = bundle.zone
     keep = {}
     for lev in floor_levels(bundle):
         if lev not in rasters:
@@ -88,7 +83,7 @@ def publish(bundle, frame, rasters):
             'frame': os.path.relpath(os.path.join(bundle.zone, 'frame.json'), folder), 'grid': g,
             'px_per_yalm': round(frame['s'] * g / 512, 4), 'level': lev, 'cut': None,
             'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen heights'}})
-    for d in {folder, bundle.zone}:
+    for d in (folder, bundle.path('heights')):
         for p in glob.glob(os.path.join(glob.escape(d), 'heightmap.L*.json')):
             name = os.path.basename(p)[:-5]
             if d != folder or int(name.split('.L')[1]) not in keep:

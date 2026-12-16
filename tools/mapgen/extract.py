@@ -23,7 +23,9 @@ highest target floor per pixel, filled from the nearest floor and smoothed over 
 - `keep` spares triangles (same keys) from every drop and cut.
 - `scenery` marks meshes (`ids`) as scenery: context that renders but is not part of the place, such as the Upper
   Jeuno rampart band at +122. It changes no pixel. The height range below never comes from geometry, so scenery cannot
-  stretch it; the tag is recorded for the later steps and in the height map's sidecar.
+  stretch it; the tag is recorded for the later steps and in the height map's sidecar. With a `box` (and `h`) it
+  marks a vehicle's deck instead (an airship, a boat): floor there is not floor to draw, so coverage, the floor
+  nobody walks and drawcheck leave it out (SPEC 23).
 A mesh id is "<source>:<placement>": source 0 is the zone DAT, otherwise the sub-area; the placement indexes the DAT's
 object list. Box is (u0, v0, u1, v1) in map units, h in yalm, up positive.
 
@@ -31,7 +33,8 @@ Outputs (build): zones/<zone>/map<N>/extract/texturemap.<layer>.webp (texture gr
 heightmap.<layer>.webp (height grid, the trimmed visual mesh's height) with sidecars holding the layer's coverage.
 A height map's range is its layer's walkable floor range (the target spans) widened by PAD_BELOW and PAD_ABOVE, the
 same for every zone; heights outside it are clamped to its ends, and the sidecar records the range and what was clamped.
-It also writes extract/floor.geojson, the surveyor's floor that nobody walks (SPEC 18, `survey`).
+It also writes extract/floor.geojson, the surveyor's floor that nobody walks (SPEC 18, `survey`), and
+extract/water.webp, the water seen from above with the floor over it (SPEC 23, `water`).
 Caches, views and overlays go to build/mapgen/<map>/extract/.
 """
 import argparse
@@ -71,6 +74,8 @@ FLOOR = 'floor.geojson'     # the surveyor's floor that is not walkable (SPEC 18
 FLOOR_MIN = 9.0             # yalm²: smaller unreached pieces are furniture, posts and kerbs (drawcheck's hole size)
 EXIT_NEAR = 3.0             # yalm from an exit box: unreached floor there is the way on past the exit (the brief's rule)
 JOINED = 1.0                # yalm: floor nobody walks must lie this close to walkable floor or a room to be this place's
+WATER = 'water'             # extract/water.webp: the water seen from above, under the floor and walkways
+WATER_TOL = 1.0             # yalm a layer's top surface may stand over the water and still show it (the water mesh)
 
 
 # ---- data --------------------------------------------------------------------------------------------------------
@@ -115,9 +120,10 @@ def scene(bundle, client=None):
     return sc
 
 
-def floor_spans(bundle):
+def floor_spans(bundle, trim=None):
     """Every floor and water span of the main and sub-area bakes: dict of u, v (map units), h, source name, level,
-    reached (dry floor only), water, and the bake cell i, j."""
+    reached (dry floor only), water, vehicle and the bake cell i, j. Floor on a vehicle (the `trim`'s scenery boxes) is
+    not reached: it is not the place's floor."""
     frame = bundle.frame()
     rz = R.load(bundle)
     names = ['main'] + [f'sa{k}' for k in sorted(int(k) for k in frame['client'].get('sub_area_dats', {}))]
@@ -138,7 +144,17 @@ def floor_spans(bundle):
         parts['j'].append(s['j'][dry])
     out = {k: np.concatenate(v) for k, v in parts.items()}
     out['cell_u2'] = (float(s['cs']) * frame['s']) ** 2
+    out['vehicle'] = np.zeros(len(out['u']), bool)
+    for op in vehicles(trim or {'layers': []}):
+        out['vehicle'] |= in_box(out['u'], out['v'], op['box']) & (
+            (out['h'] >= op['h'][0]) & (out['h'] <= op['h'][1]) if 'h' in op else True)
+    out['reached'] &= ~out['vehicle']
     return out
+
+
+def vehicles(trim):
+    """The scenery ops that mark floor in a box (and h range) as a vehicle's deck: an airship, a boat."""
+    return [op for lay in trim['layers'] for op in lay.get('ops', []) if op['op'] == 'scenery' and 'box' in op]
 
 
 def read_trim(bundle, path=None):
@@ -301,7 +317,7 @@ def height_range(layer, sp):
 
 
 def scenery(layer):
-    return sorted({i for op in layer.get('ops', []) if op['op'] == 'scenery' for i in op['ids']})
+    return sorted({i for op in layer.get('ops', []) if op['op'] == 'scenery' for i in op.get('ids', [])})
 
 
 # ---- coverage ------------------------------------------------------------------------------------------------------
@@ -405,7 +421,7 @@ def survey(bundle, sp, per, trim):
     names = [lay['name'] for lay in trim['layers']]
     for bit, lay in enumerate(trim['layers']):
         surf = floor_surface(sp, targets(lay, sp), frame, 2048)
-        m = per[lay['name']][2] & ~sp['reached'] & (np.abs(sp['h'] - surf[rr, cc]) <= near)
+        m = per[lay['name']][2] & ~sp['reached'] & ~sp['vehicle'] & (np.abs(sp['h'] - surf[rr, cc]) <= near)
         pick |= m
         layers_of[m] |= 1 << bit
     walk = bundle.read_features('geometry', 'walkable.geojson')
@@ -472,6 +488,59 @@ def write_floor(bundle, sp, per, trim):
     feats = survey(bundle, sp, per, trim)
     write_geojson(os.path.join(bundle.zone, OUT_DIR, FLOOR), feats)
     return feats
+
+
+# ---- water ---------------------------------------------------------------------------------------------------------
+
+def water_surface(bundle, g):
+    """The collision's water (terrain `water_terrain`) on a g grid: the highest water per pixel, NaN where none. The
+    zone's water is its collision: some zones have no water mesh at all (246's docks), and the blended (0x8000)
+    surfaces are decals as often as water."""
+    from . import collision
+    from .heights import level_raster
+    from .walkable import in_frame, projected
+    frame = bundle.frame()
+    tris = collision.load(bundle.path('collision.npz'))
+    sel = np.flatnonzero((tris['terrain'] == frame['params']['water_terrain']) & ~tris['wall'])
+    tri2d = projected(tris, frame, sel)
+    ok = in_frame(tri2d)
+    if not ok.any():
+        return np.full((g, g), np.nan, np.float32)
+    h = np.stack([tris[k][sel[ok], 2] for k in ('a', 'b', 'c')], axis=1)
+    return level_raster(tri2d[ok], h, g)
+
+
+def write_water(bundle, tops):
+    """extract/water.webp: the water that shows from above in some layer, with the floor and walkways over it
+    (the layer's top surface more than WATER_TOL over the water hides it), and the open view down to it: pixels where
+    no layer draws anything, joined to that water (246's airship docks, whose water the collision holds only in part).
+    `tops` is {layer: top surface height on the height grid}. Stored as a height map (the water's height, nodata where
+    no water shows); removed when none does. Returns the share of the frame that is water."""
+    folder = os.path.join(bundle.zone, OUT_DIR)
+    frame = bundle.frame()
+    g = grids(frame['s'])['height']
+    w = water_surface(bundle, g)
+    shows, open_ = np.zeros(w.shape, bool), np.ones(w.shape, bool)
+    for h in tops.values():
+        shows |= np.isfinite(w) & ~(h > w + WATER_TOL)
+        open_ &= np.isnan(h)
+    lab, _ = ndimage.label(shows | open_)
+    shows = np.isin(lab, np.unique(lab[shows]))
+    if not shows.any():
+        imgio.remove_image(folder, WATER)
+        return 0.0
+    imgio.write_height(folder, WATER, np.where(shows, fill_nearest(w), np.nan), {
+        'frame': '../frame.json', 'grid': g, 'px_per_yalm': round(frame['s'] * g / 512, 4), 'level': None,
+        'layers': sorted(tops), 'tol_yalm': WATER_TOL,
+        'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen extract', 'trim': TRIM}})
+    return round(float(shows.mean()), 4)
+
+
+def layer_tops(bundle, sc, sp, trim, ctx):
+    """{layer: its top surface height on the height grid}, as build writes them."""
+    frame = bundle.frame()
+    g = grids(frame['s'])['height']
+    return {lay['name']: render_layer(sc, lay, sp, frame, g, ctx=ctx)[1] for lay in trim['layers']}
 
 
 # ---- pictures ------------------------------------------------------------------------------------------------------
@@ -568,8 +637,8 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
     from .texture import context
     frame = bundle.frame()
     sc = scene(bundle, client)
-    sp = floor_spans(bundle)
     trim = read_trim(bundle, trim_path)
+    sp = floor_spans(bundle, trim)
     layer = None if layer_name in (None, 'none') else layer_named(trim, layer_name)
     v = parse_view(box)
     ctx = context()
@@ -610,7 +679,7 @@ def meshes(bundle, layer_name=None, box=None, at=None, client=None, trim_path=No
     box = box or [0, 0, 512, 512]
     cut = None
     if layer is not None:
-        sp = floor_spans(bundle)
+        sp = floor_spans(bundle, trim)
         cut = cut_raster(layer, sp, frame)
     _, meta = trimmed(sc, layer)
     alive = {}
@@ -671,8 +740,8 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None):
     from .texture import context
     frame = bundle.frame()
     sc = sc or scene(bundle, client)
-    sp = sp or floor_spans(bundle)
     trim = trim or read_trim(bundle)
+    sp = sp or floor_spans(bundle, trim)
     own = ctx is None
     ctx = ctx or context()
     summs, per = [], {}
@@ -706,11 +775,12 @@ def build(bundle, client=None):
     if not trim['layers']:
         raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no layers')
     sc = scene(bundle, client)
-    sp = floor_spans(bundle)
+    sp = floor_spans(bundle, trim)
     gr = grids(frame['s'])
     folder = os.path.join(bundle.zone, OUT_DIR)
     os.makedirs(folder, exist_ok=True)
     ctx = context()
+    tops = {}
     try:
         text, report, per = cover_all(bundle, sc=sc, sp=sp, ctx=ctx)
         by_name = {s['layer']: s for s in report['layers']}
@@ -731,6 +801,7 @@ def build(bundle, client=None):
                 'layer': name, 'coverage': cov, 'source': src})
             gd = gr['height']
             _, h, _ = render_layer(sc, lay, sp, frame, gd, ctx=ctx, cut=cut)
+            tops[name] = h
             floor, rng = height_range(lay, sp)
             ok = np.isfinite(h)
             n = max(int(ok.sum()), 1)
@@ -747,7 +818,8 @@ def build(bundle, client=None):
             Image.fromarray(depth_picture(h, *rng)[0]).save(bundle.path(OUT_DIR, f'{name}.height.png'))
     finally:
         ctx.release()
-    keep = {f'{kind}.{lay["name"]}' for lay in trim['layers'] for kind in ('texturemap', 'heightmap')}
+    report['water_share'] = write_water(bundle, tops)
+    keep = {f'{kind}.{lay["name"]}' for lay in trim['layers'] for kind in ('texturemap', 'heightmap')} | {WATER}
     for p in glob.glob(os.path.join(glob.escape(folder), '*.json')):
         if os.path.basename(p)[:-5] not in keep:
             imgio.remove_image(folder, os.path.basename(p)[:-5])
@@ -801,8 +873,8 @@ def sheet(bundle, client=None, px=560):
     from .notes import review_spots
     from .texture import context
     frame = bundle.frame()
-    sc, sp = scene(bundle, client), floor_spans(bundle)
     trim = read_trim(bundle)
+    sc, sp = scene(bundle, client), floor_spans(bundle, trim)
     folder = os.path.join(bundle.zone, OUT_DIR)
     paths = []
     ctx = context()
@@ -862,7 +934,7 @@ def sheet(bundle, client=None, px=560):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen extract', description=__doc__.split('\n\n')[0])
-    p.add_argument('action', choices=['view', 'meshes', 'cover', 'floor', 'build', 'sheet'])
+    p.add_argument('action', choices=['view', 'meshes', 'cover', 'floor', 'water', 'build', 'sheet'])
     p.add_argument('map')
     p.add_argument('--layer', help='a layer of trim.json, or none for the untrimmed scene (view, meshes)')
     p.add_argument('--kind', default='tex', choices=['tex', 'depth', 'cover'], help='view: texture, height or coverage')
@@ -888,14 +960,25 @@ def main(argv=None):
     elif a.action == 'cover':
         print(cover_all(b, trim=read_trim(b, work))[0])
     elif a.action == 'floor':
-        sp = floor_spans(b)
-        _, _, per = cover_all(b, sp=sp)
-        feats = write_floor(b, sp, per, read_trim(b))
+        trim = read_trim(b)
+        sp = floor_spans(b, trim)
+        _, _, per = cover_all(b, sp=sp, trim=trim)
+        feats = write_floor(b, sp, per, trim)
         print(f'{os.path.join(b.zone, OUT_DIR, FLOOR)}: {len(feats)} pieces of floor nobody reaches')
         for f in feats:
             pr = f['properties']
             print(f'  {f["id"]} L{pr["level"]} {pr.get("sub_area", "")} {pr["area_yalm2"]} yalm² h {pr["h"]} '
                   f'{[round(t) for t in f["geometry"].bounds]}: {pr["reason"]}')
+    elif a.action == 'water':
+        from .texture import context
+        trim = read_trim(b)
+        ctx = context()
+        try:
+            share = write_water(b, layer_tops(b, scene(b), floor_spans(b, trim), trim, ctx))
+        finally:
+            ctx.release()
+        print(f'{os.path.join(b.zone, OUT_DIR, WATER)}.webp: water {share:.2%} of the map' if share else
+              f'{b.map}: no water shows from above')
     elif a.action == 'sheet':
         print('\n'.join(sheet(b)))
     else:

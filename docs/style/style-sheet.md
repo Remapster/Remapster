@@ -93,7 +93,7 @@ Patterns are in px; each has a `-m` twin scaled for the 512 map viewBox (`fill="
 
 The generator shades from its height maps. Everything here sits in the `shading` layer, multiplied (`mix-blend-mode: multiply`) over the walkable fill and clipped to the drawn floor. Every value is a **guess** (map generator spec v2, section 10); set an opacity to 0 to turn a part off.
 
-**Height tone**, every map. Each floor is tinted from `shading.height.low` (`#5a3a1a`) at the map's low end to `shading.height.high` (white, so the highest floor is left untinted), at 35% opacity. The scale runs over the map's own walkable heights, from the 5th to the 95th percentile.
+**Height tone**, every map. The main floor (the street most of the map stands on) keeps the plain floor colour. Floors below it are tinted toward `shading.height.low` (`#5a3a1a`) at 35% opacity, down to the map's low end; floors above it are lightened toward `shading.height.light` (white) at up to `light_opacity` (0.6), up to the map's high end. The same height step means the same change above and below. The scale runs over the map's own walkable heights, from the 5th to the 95th percentile.
 - Towns and dungeons: each area between the drawn walls gets one flat tone from its median height, in 5 bands. The tone edges are the drawn walls. Stairs get a ramp between the two tones they join. An area that still spans more than one band (a long ramp) is banded inside.
 - Fields: 12 bands, which read as a smooth gradient.
 
@@ -144,9 +144,9 @@ Order, bottom to top, with the ids the generator writes:
 | id | owner | holds |
 |---|---|---|
 | `paper` | generated | parchment, torn or clean edge |
-| `terrain` | both | walkable fill with glow, snow, sand, lava, vegetation |
+| `water` | both | washes, water edges, ripples, waterfalls, under the floor; faded out where it is open |
+| `terrain` | both | walkable fill with glow, snow, sand, lava, vegetation; the light part of the height tone |
 | `shading` | generated | height tone, drop shadow, hillshade (multiply, over the fill) |
-| `water` | both | washes, water edges, ripples, waterfalls |
 | `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
 | `steps` | both | thin step and ledge lines, stairs, ladders |
 | `buildings` | both | buildings, towers, huts, doors, bridges |

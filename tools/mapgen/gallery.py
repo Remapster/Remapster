@@ -19,7 +19,6 @@ from PIL import Image, ImageDraw, ImageFont
 
 from . import imgio
 from .bundle import Bundle
-from .heights import level_folder
 
 GALLERY = 'docs/mapgen/gallery'
 INDEX = f'{GALLERY}/gallery.json'
@@ -81,7 +80,7 @@ def height_crop(bundle, spot):
     """The height crop at the spot: every level, the upper ones over the lower where they have floor."""
     best = None
     k = 0
-    folder = level_folder(bundle)
+    folder = bundle.zone
     while imgio.sidecar(folder, f'heightmap.L{k}'):
         h, _ = imgio.read_height(folder, f'heightmap.L{k}',
                                  window(bundle, f'heightmap.L{k}', *spot['at'], spot['size'], folder))

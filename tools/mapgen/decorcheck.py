@@ -7,8 +7,11 @@ and D/decorcheck-details.md (the tables). Each run is one of the decorator's rou
 
 Errors:
 - structure: decor.svg follows the element rules of drawing.svg (drawcheck.validate_elements) and holds exactly the
-  groups `landmarks`, `decorations` and `stairs`, with no floor or wall class and no id of the drawing's; `stairs`
-  holds one <g> per flight with an id, of `rm-m-step` treads only, and no other group draws a step;
+  groups `water` (which a map with no water may leave out), `landmarks`, `decorations` and `stairs`, with no floor or
+  wall class and no id of the drawing's; `stairs` holds one <g> per flight with an id, of `rm-m-step` treads only, and
+  no other group draws a step;
+- water (SPEC 23): the filled shapes of `water` lie inside the water seen from above (extract/water.webp, grown by
+  WATER_NEAR yalm) and never over the drawn floor (floors and rooms, shrunk by WATER_NEAR yalm);
 - floorplan: the drawing beside it is the one the owner approved (the git blob in cartographer.status.json);
 - explained: every piece of floor nobody walks (extract/floor.geojson, as drawcheck reads it) is named in the
   `data-explains` of a decor element within EXPLAIN_NEAR yalm of it; a piece past an exit is explained by the exit's
@@ -42,7 +45,7 @@ from . import imgio
 from . import notes as N
 from .sandbox import TRACES, git_blob
 
-GROUPS = ['landmarks', 'decorations', 'stairs']
+GROUPS = ['water', 'landmarks', 'decorations', 'stairs']
 FLOORPLAN = {'rm-f-floor_built', 'rm-f-floor_field', 'rm-m-wall', 'rm-m-wall_built'}
 STEP = 'rm-m-step'                     # treads: only in `stairs`
 TREAD_ANGLE = 15.0                     # degrees: a tread's normal this close to the height gradient under it
@@ -54,6 +57,7 @@ EXPLAIN_NEAR = 2.0                     # yalm: a decoration this close to a piec
 EXIT_NEAR = 3.0                        # yalm: a piece past an exit this close to the exit box is the exit label's
 ROOM_SLACK = 1.0                       # yalm round a room's floor where its label may sit
 FLOOR_SLACK = 0.25                     # yalm round a floor region where a leader may end
+WATER_NEAR = 1.0                       # yalm: water may stray this far past the water layer, or onto the drawn floor
 
 
 class Decor:
@@ -98,8 +102,8 @@ def read_decor(path, repo='.'):
         sizes = {k: (v['size_px'][0] / 4, v['size_px'][1] / 4) for k, v in json.load(fh)['stencils'].items()
                  if k != 'note'}
     names = [g.get('id') for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']
-    if names != GROUPS:
-        err(('structure', f'top-level groups {names}; want exactly {GROUPS}', None))
+    if names not in (GROUPS, GROUPS[1:]):
+        err(('structure', f'top-level groups {names}; want exactly {GROUPS} (`water` may be left out)', None))
     for g in root:
         if not isinstance(g.tag, str) or etree.QName(g).localname != 'g' or g.get('id') not in GROUPS:
             continue
@@ -218,10 +222,9 @@ def stair_rows(decor, drawing, bundle, Y, E):
     """SPEC 20: each flight on drawn floor, across the height gradient, not on flat floor. Returns the rows."""
     from . import compose as C
     from .extract import OUT_DIR
-    from .heights import level_folder
     floors = {k: shapely.make_valid(g) for k, g in drawing.floors.items()}
     held = shapely.union_all([*floors.values(), drawing.interiors, *drawing.context]).buffer(0.5 * Y)
-    heights = C.Heights(level_folder(bundle), sorted(floors) or [0], 5)
+    heights = C.Heights(bundle.zone, sorted(floors) or [0], 5)
     ex = os.path.join(bundle.zone, OUT_DIR)
     names = sorted(n[len('heightmap.'):-len('.json')] for n in (os.listdir(ex) if os.path.isdir(ex) else [])
                    if n.startswith('heightmap.') and n.endswith('.json'))
@@ -279,6 +282,43 @@ def pending_change(bundle):
     return (blob, p[-1].get('what', '')) if blob else None
 
 
+def water_rows(decor, drawing, bundle, Y, E):
+    """SPEC 23: each filled shape of `water` inside the water layer and off the drawn floor, measured on the water
+    layer's grid. Returns the rows."""
+    from scipy import ndimage
+    from .compose import poly_mask
+    from .extract import OUT_DIR, WATER
+    shapes = [(el.get('id') or 'water', geom) for group, el, geom, _ in decor.items
+              if group == 'water' and geom.area > 0]
+    if not shapes:
+        return []
+    try:
+        w, _ = imgio.read_height(os.path.join(bundle.zone, OUT_DIR), WATER)
+    except FileNotFoundError:
+        E('water', 'decor.svg draws water, but no water shows from above on this map (no extract/water.webp)')
+        return []
+    size = w.shape[0]
+    px = size / 512 * Y                                  # pixels per yalm
+    near = int(round(WATER_NEAR * px))
+    wet = ndimage.binary_dilation(np.isfinite(w), iterations=near)
+    floor = shapely.union_all([*drawing.floors.values(), drawing.interiors])
+    dry = (ndimage.binary_erosion(poly_mask(floor, size), iterations=near) if not floor.is_empty
+           else np.zeros(w.shape, bool))
+    rows = []
+    for wid, geom in shapes:
+        m = poly_mask(geom, size)
+        out, over = m & ~wet, m & dry
+        row = {'id': wid, 'outside_yalm2': round(float(out.sum()) / px ** 2, 1),
+               'over_floor_yalm2': round(float(over.sum()) / px ** 2, 1)}
+        rows.append(row)
+        for bad, what in ((out, 'outside the water seen from above (water.webp)'), (over, 'over the drawn floor')):
+            if bad.sum() / px ** 2 > WATER_NEAR ** 2:
+                r, c = np.nonzero(bad)
+                at = (round(float(c.mean()) * 512 / size, 1), round(float(r.mean()) * 512 / size, 1))
+                E('water', f'{wid}: {bad.sum() / px ** 2:.1f} yalm² of it {what}', at)
+    return rows
+
+
 def unwalked(bundle, data=None):
     """The floor nobody walks as drawcheck reads it, each piece with its box and, past an exit, the exit whose label
     explains it."""
@@ -300,7 +340,7 @@ def unwalked_doc(bundle, repo='.'):
     holds it and how much of it the approved drawing holds. No outlines: the floor is the checks' reference."""
     data = DC.Data(bundle)
     drawing = DC.read_drawing(os.path.join(bundle.zone, 'drawing.svg'), repo)
-    held = shapely.union_all([*drawing.floors.values(), drawing.interiors, *drawing.context, *drawing.water])
+    held = shapely.union_all([*drawing.floors.values(), drawing.interiors, *drawing.context])
     pieces = []
     for p in unwalked(bundle, data):
         pieces.append({'id': p['id'], 'level': p['level'], 'room': p['sub_area'], 'area_yalm2': p['area'],
@@ -365,6 +405,7 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     if clash:
         E('structure', f'ids of the drawing reused in decor.svg: {clash[:5]}')
     m['stairs'] = stair_rows(decor, drawing, bundle, Y, E)
+    m['water'] = water_rows(decor, drawing, bundle, Y, E)
     # every piece of floor nobody walks, and every draw note, is explained
     pieces = unwalked(bundle, data)
     draw_notes = [n for n in N.notes(bundle, 'decorator') if n.get('kind') == 'draw']

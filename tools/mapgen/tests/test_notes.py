@@ -41,6 +41,23 @@ class NotesTests(unittest.TestCase):
                                                                  'cartographer'])
         self.assertEqual(N.problems(self.b), [])
 
+    def test_add_note(self):
+        """`notes add`: who, when and why recorded; refuses a duplicate id, an action note with no place, a leak."""
+        def note(nid, **kw):
+            return {'id': nid, 'by': 'Akaden (owner)', 'kind': 'exclude', 'text': 'leave the porch roof out',
+                    'why': 'a roof, not floor', 'applies_to': {'box': [1, 2, 3, 4]}, 'reason': None, **kw}
+        N.add_note(self.b, 'cartographer', note('roof'))
+        with open(N.notes_path(self.b, 'cartographer')) as fh:
+            doc = json.load(fh)
+        self.assertEqual(doc, {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
+            {'id': 'roof', 'by': 'Akaden (owner)', 'at': N.today(), 'kind': 'exclude', 'text': 'leave the porch roof out',
+             'why': 'a roof, not floor', 'applies_to': {'box': [1, 2, 3, 4]}}]})
+        self.assertEqual(N.problems(self.b), [])
+        for bad in (note('roof'), note('nowhere', applies_to={}), note('art', text='as the art draws it'),
+                    note('why', why='')):
+            with self.assertRaises(SystemExit):
+                N.add_note(self.b, 'cartographer', bad)
+
     def test_leak_check_and_format(self):
         self.write('cartographer.notes.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
             self.note('wall', 'note', {}, text="the art shows a wall here"),

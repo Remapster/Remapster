@@ -10,7 +10,8 @@ zones/ once its check passes. `drawsheet <map> <name> [--against map.png ...]` w
 for the composed map into build/mapgen/<map>/<name>/, and `sheets <map>` the committed one for the map's pull request
 into docs/mapgen/sheets/ (SPEC 21). `notes <map>` checks the map's notes and status files (SPEC 18), `stale <map>` lists
 the roles whose approval no longer stands, `notes approve <map> --role R --by WHO (--what ANSWER | --pr URL)` records
-an approval and `notes pending <map> --role R --by WHO --what WHY` a role's outputs as pending (SPEC 21). Writes under build/mapgen/, zones/ and docs/mapgen/sheets/, plus the generated section of
+an approval, `notes pending <map> --role R --by WHO --what WHY` a role's outputs as pending (SPEC 21) and `notes add
+<map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. Writes under build/mapgen/, zones/ and docs/mapgen/sheets/, plus the generated section of
 metadata/ornaments/<map>.json for maps with a settings file. The FFXI install comes from --client, $FFXI_DIR or
 local.settings.json (tools/mapgen/README.md).
 """
@@ -135,7 +136,7 @@ def main(argv=None):
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale'],
                    help='extract: see `extract -h` (SPEC 16)')
-    p.add_argument('maps', nargs='*', help='notes: optionally `approve` or `pending` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
+    p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', help='FFXI install folder (read-only; default $FFXI_DIR or local.settings.json)')
     p.add_argument('--dir', help='drawcheck, decorcheck: the sandbox to check (default the role\'s, under '
@@ -145,6 +146,14 @@ def main(argv=None):
     p.add_argument('--by', help='notes approve, notes pending: who records it')
     p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why')
     p.add_argument('--pr', help='notes approve: the pull request whose merge is the approval')
+    p.add_argument('--id', help='notes add: the note\'s id')
+    p.add_argument('--kind', help='notes add: exclude, floor, review, draw, note, ... (notes.py)')
+    p.add_argument('--text', help='notes add: the instruction')
+    p.add_argument('--why', help='notes add: the reason for it')
+    p.add_argument('--reason', help='notes add, kind floor: why the floor is not walkable')
+    p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='notes add: applies to a box')
+    p.add_argument('--sub-area', type=int, help='notes add: applies to a sub-area')
+    p.add_argument('--feature', help='notes add: applies to a feature id')
     p.add_argument('--preview', action='store_true', help='compose: write only the agent preview, agent-in/preview/map.png')
     p.add_argument('--no-labels', action='store_true', help='compose: draw no labels, exits included, and leave the '
                    'ornament file alone (the walkable drawing step)')
@@ -181,6 +190,17 @@ def main(argv=None):
             print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "decorcheck.md")}')
             ok &= r['passed']
         return 0 if ok else 1
+    if a.stage == 'notes' and a.maps[:1] == ['add']:
+        from . import notes
+        if len(a.maps) != 2:
+            p.error('notes add <map> --role R --by WHO --id ID --kind K --text T --why W [--box U0 V0 U1 V1 | '
+                    '--sub-area N | --feature F] [--reason R]')
+        applies = {k: v for k, v in (('box', a.box), ('sub_area', a.sub_area), ('feature', a.feature)) if v is not None}
+        n = notes.add_note(Bundle(a.maps[1]), a.role, {'id': a.id, 'by': a.by, 'kind': a.kind, 'text': a.text,
+                                                        'why': a.why, 'applies_to': applies,
+                                                        **({'reason': a.reason} if a.reason else {})})
+        print(f'{a.maps[1]}: {a.role} note {n["id"]} ({n["kind"]}) added by {n["by"]} on {n["at"]}')
+        return 0
     if a.stage == 'notes' and a.maps[:1] in (['approve'], ['pending']):
         from . import notes
         if len(a.maps) != 2 or not a.by:

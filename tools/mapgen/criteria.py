@@ -15,7 +15,6 @@ from . import compose as C
 from . import drawcheck as DC
 from . import structure as ST
 from .bundle import union
-from .heights import level_folder
 
 ROI = 64              # px around the drawing's box that the art is read in
 QUAD_AGREE = 3        # px at 2048
@@ -368,7 +367,7 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
         town = frame['params']['theme_kind'] in ('town', 'dungeon')
         sh = tokens['shading']['height']
         lv = sorted(floors) or [0]
-        heights = C.Heights(level_folder(bundle), lv, sh['bands_town'] if town else sh['bands_field'])
+        heights = C.Heights(bundle.zone, lv, sh['bands_town'] if town else sh['bands_field'])
         cd = C.Drawing(path, repo)
         walls = [(ln, C.wall_level(lns, floors, Y)) for _, lns in cd.lines('walls') for ln in lns]
         L = lum(png)

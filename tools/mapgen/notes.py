@@ -230,6 +230,27 @@ def mark_pending(bundle, role, by, what):
     return entry
 
 
+def add_note(bundle, role, note):
+    """Append a person's note (id, kind, text, why, applies_to, ...) to <role>.notes.json, stamped with today's date;
+    `by` says who. Refuses an id the file already has. Returns the note as written."""
+    if not all(note.get(k) for k in ('id', 'by', 'kind', 'text', 'why')):
+        raise SystemExit('notes add: give --id, --by, --kind, --text and --why')
+    if note['kind'] in ACTIONS and not note.get('applies_to'):
+        raise SystemExit(f'notes add: a {note["kind"]} note needs what it applies to (--box, --sub-area or --feature)')
+    path = notes_path(bundle, role)
+    doc = _read(path) or {'format': NOTES_FORMAT, 'role': role, 'notes': []}
+    if any(n.get('id') == note['id'] for n in doc['notes']):
+        raise SystemExit(f'{path}: a note {note["id"]!r} is there already')
+    note = {'id': note['id'], 'by': note['by'], 'at': today(),
+            **{k: v for k, v in note.items() if k not in ('id', 'by') and v not in (None, {}, '')}}
+    for where, m in leaks(note):
+        raise SystemExit(f'notes add: {where[1:]}: "{m}": notes reach agents, they must not draw on the art')
+    doc['notes'].append(note)
+    from .imgio import atomic_write
+    atomic_write(path, _text(doc))
+    return note
+
+
 def _merge(items, new, role):
     """items with `new` (stamped with by and at when it has none) replacing the role's earlier findings and any item of
     the same id: a run's findings are the role's whole word, so one it renames or drops does not linger."""

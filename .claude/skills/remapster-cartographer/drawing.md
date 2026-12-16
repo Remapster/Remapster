@@ -83,7 +83,6 @@ First look at every image in `gallery/` with its caption. Then make one pass ove
 | group | what goes in it | classes |
 |---|---|---|
 | `floor-L0`, `floor-L1`, ... | the floor of each level, walked on or not, simplified, as filled paths | `rm-f-floor_built` (towns, dungeons), `rm-f-floor_field` (fields) |
-| `water` | water the map shows | `rm-f-water`, `rm-f-water_city`, `rm-f-pond`; outlines `rm-m-water_edge` |
 | `context` | faint surroundings outside the walkable floor: a neighbouring road, a gatehouse | `rm-f-*` fills |
 | `interiors` | rooms (shops, inns, houses, stables) and floor behind doors, each as one closed faint outline of its real floor | `rm-m-detail` |
 | `buildings` | only a thin block inside the floor (see below) | `rm-m-building`, with or without `rm-f-building` |
@@ -96,7 +95,8 @@ A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`, wh
 
 ### Floors and levels
 
-- Floor nobody walks is floor. A fountain's basin is part of the square round it: no hole. A planter or plinth in the street is street. The strip behind a counter is part of its shop's outline in `interiors`. Water the brief lists goes in `water`.
+- Floor nobody walks is floor. A fountain's basin is part of the square round it: no hole. A planter or plinth in the street is street. The strip behind a counter is part of its shop's outline in `interiors`.
+- Do not draw water. The decorator draws it under your floor. Draw the floor and walkways over it, and the walls along its edge; a `water` group is a structure error.
 - Level 0 is the lowest floor. Each level has its own group. An upper level (a walkway, a bridge, a crossbar over a street) goes in `floor-L1` and so on, drawn as its own shape over the street.
 - The street's edge that runs under an upper floor goes in `walls-hidden`, not `walls`. Draw it all the way across: `compose` dashes it, so the bridge reads as crossing over the street.
 - A ledge is a wall. Where the floor steps up or down by more than the climb (the edge of a walkway over the street, the ends of a sunken court, a kerb round a raised square), draw it in `walls`: drawcheck counts a wall on a height step of the layer height maps as on the edge. A rise with no wall (a flight, a ramp) is plain floor.
@@ -133,7 +133,6 @@ You may write throwaway scripts in `scratch/`, for example to write the SVG from
 3. Walls, with the hidden walls under upper floors.
 4. Doors and exits.
 5. Rooms and floor behind doors (`interiors`), thin blocks, and the approaches beyond exits (`context`).
-6. Water.
 
 ## Checking and revising
 

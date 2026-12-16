@@ -145,6 +145,7 @@ class SurveyTests(unittest.TestCase):
             reached = np.array([v[1] for v in cells.values()])
             sp = {'u': ij[:, 0] + 0.5, 'v': 512 - (ij[:, 1] + 0.5), 'h': h, 'source': np.full(len(h), 'main'),
                   'level': np.zeros(len(h), int), 'reached': reached, 'water': np.zeros(len(h), bool),
+                  'vehicle': np.zeros(len(h), bool),
                   'i': ij[:, 0], 'j': ij[:, 1], 'cell_u2': 1.0}
             street = box(0, 472, 40, 512).difference(box(15, 487, 25, 497)).difference(box(30, 502, 40, 512))
             b.write_features([bundle.feature('walkable.0.a', 'walkable', street, level=0, piece=0, h=[0.0, 0.0])],
@@ -160,6 +161,45 @@ class SurveyTests(unittest.TestCase):
                              {'level': 0, 'context': False, 'water': False, 'layers': ['ground'], 'area_yalm2': 100.0})
             self.assertTrue(f['properties']['reason'].startswith('not reached'))
             self.assertFalse(os.path.exists(os.path.join(b.zone, 'extract')))   # survey writes nothing itself
+            boat = {'op': 'scenery', 'box': [14, 486, 26, 498], 'h': [0, 1], 'why': 'a boat'}
+            trim['layers'][0]['ops'] = [boat]
+            self.assertEqual(X.vehicles(trim), [boat])
+            sp['vehicle'] = X.in_box(sp['u'], sp['v'], boat['box'])            # SPEC 23: a deck is not floor
+            self.assertEqual(X.survey(b, sp, per, trim), [])
+
+
+    def test_water_seen_from_above(self):
+        """SPEC 23: water shows where no layer draws more than WATER_TOL over it, the open view joined to it counts
+        as water, a pier over it hides it, and water under a roof everywhere writes no file."""
+        import os
+        import tempfile
+        from unittest import mock
+        from tools.mapgen import bundle, imgio
+        from tools.mapgen.frame import grids
+        from tools.mapgen.tests import soup
+        with tempfile.TemporaryDirectory() as d:
+            b = bundle.Bundle('900', repo=d)
+            b.write_json(soup.frame(), 'frame.json')
+            g = grids(b.frame()['s'])['height']
+            w = np.full((g, g), np.nan, np.float32)
+            w[:, g // 2:] = -2.0                                   # water in the east half
+            top = np.full((g, g), np.nan, np.float32)
+            top[:, :g // 2] = 0.0                                  # the town in the west half
+            top[: g // 4, g // 2: 3 * g // 4] = 0.0                # a pier over the water
+            top[: g // 4, 3 * g // 4:] = -1.5                      # a shallow wash, within WATER_TOL
+            top[g // 2:, g // 2:] = -2.0                           # the water surface itself
+            with mock.patch.object(X, 'water_surface', return_value=w):
+                share = X.write_water(b, {'ground': top})
+                shown, side = imgio.read_height(os.path.join(b.zone, 'extract'), 'water')
+                self.assertEqual(side['layers'], ['ground'])
+                self.assertFalse(np.isfinite(shown[:, :g // 2]).any())               # the town
+                self.assertFalse(np.isfinite(shown[: g // 4, g // 2: 3 * g // 4]).any())   # under the pier
+                self.assertTrue(np.isfinite(shown[g // 4:, g // 2:]).all())          # open view and water
+                self.assertTrue(np.isfinite(shown[: g // 4, 3 * g // 4:]).all())
+                self.assertAlmostEqual(share, 0.5 - 1 / 16, places=3)
+                self.assertEqual(X.write_water(b, {'ground': np.zeros((g, g), np.float32)}), 0.0)
+                self.assertFalse(os.path.exists(os.path.join(b.zone, 'extract', 'water.webp')))
+
 
 if __name__ == '__main__':
     unittest.main()

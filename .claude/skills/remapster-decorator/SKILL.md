@@ -5,14 +5,14 @@ description: The decorator of the Remapster map pipeline. On top of the owner-ap
 
 # Decorator
 
-Step 5 of the map pipeline (docs/mapgen/SPEC.md sections 19, 20, 21). It comes after the cartographer and is the last role.
+Step 5 of the map pipeline (docs/mapgen/SPEC.md sections 19 to 23). It comes after the cartographer and is the last role.
 
 `mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, run from the repository root. Type it out in full; it works the same in bash, zsh, PowerShell and cmd.
 
 ## Overview
 
-- **Reads**, all placed in its sandbox `build/mapgen/<map>/decor-in/` by `agent-in`: `decorator.notes.json`, the approved `drawing.svg` (read-only), `unwalked.json` (the floor nobody walks), the brief (with the surveyor's and the cartographer's findings), the layer texture and height maps, the game map, `features.geojson`, `frame.json`, the exits, the style and the gallery, and its previous `decor.svg` and `labels.json`. Its approval records the git blobs of the notes, `drawing.svg`, the data stages' outputs and the surveyor's.
-- **Writes**, in `decor-in/out/`: `decor.svg` (groups `landmarks`, `decorations`, `stairs`), `labels.json`, `notes.md` (its report, with a `## Stairs` section), and `findings.json` (one finding per stair candidate, and anything the owner should decide). `agent-out` copies `decor.svg` and `labels.json` to `zones/<zone>/map<N>/`.
+- **Reads**, all placed in its sandbox `build/mapgen/<map>/decor-in/` by `agent-in`: `decorator.notes.json`, the approved `drawing.svg` (read-only), `unwalked.json` (the floor nobody walks), `water.webp` (the water seen from above), the brief (with the surveyor's and the cartographer's findings), the layer texture and height maps, the game map, `features.geojson`, `frame.json`, the exits, the style and the gallery, and its previous `decor.svg` and `labels.json`. Its approval records the git blobs of the notes, `drawing.svg`, the data stages' outputs and the surveyor's.
+- **Writes**, in `decor-in/out/`: `decor.svg` (groups `water`, `landmarks`, `decorations`, `stairs`), `labels.json`, `notes.md` (its report, with a `## Stairs` section), and `findings.json` (one finding per stair candidate, and anything the owner should decide). `agent-out` copies `decor.svg` and `labels.json` to `zones/<zone>/map<N>/`.
 - **Reruns** when `mapgen stale <map>` lists it as stale (its notes changed, or the drawing, or an earlier role is stale), or when the owner asks for a new pass. A rerun starts from the previous decor and labels and the notes.
 - **Run**:
   0. On each machine and checkout, the data stages first: `mapgen all <map>`. They fill `build/mapgen/<map>/`, which git ignores and which `agent-in` and the checks read (see `tools/mapgen/README.md`).
@@ -20,7 +20,7 @@ Step 5 of the map pipeline (docs/mapgen/SPEC.md sections 19, 20, 21). It comes a
   2. A fresh subagent of the type `remapster-decorator` (`.claude/agents/remapster-decorator.md`: Bash, Read, Write and Edit, Opus at medium effort; in Codex a `codex exec` per role, SPEC 22), given the map key, the sandbox `build/mapgen/<map>/decor-in/` and, on a send-back, the feedback. It reads `skill/decorating.md` there and follows it.
   3. `mapgen agent-out <map> --role decorator`: checks the sandbox (its files, the leak grep, at most 3 rounds and 3 previews per round, no script that runs a check around its log), refuses unless the last counted `decorcheck` round passed on `out/` as it is now, runs `decorcheck` uncounted, refuses on any error, then copies the outputs and records the run and its findings in `decorator.status.json` (state `review`).
   4. `mapgen compose <map>` and `mapgen sheets <map>`, then the owner's review and `mapgen notes approve <map> --role decorator --by WHO (--what ANSWER | --pr URL)` (SPEC 21).
-- **Done** when `agent-out` succeeds: `decorcheck` has no errors (the floorplan is the approved or pending one, every piece of unwalked floor and every `draw` note is explained, labels cite their source and end on floor, every flight sits on a rise), the sandbox is clean, and `out/notes.md` answers every note and lists each stair candidate.
+- **Done** when `agent-out` succeeds: `decorcheck` has no errors (the floorplan is the approved or pending one, the water lies in the water seen from above and off the floor, every piece of unwalked floor and every `draw` note is explained, labels cite their source and end on floor, every flight sits on a rise), the sandbox is clean, and `out/notes.md` answers every note and lists each stair candidate.
 
 ## If you are the decorator
 
