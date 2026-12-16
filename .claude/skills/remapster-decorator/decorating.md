@@ -43,10 +43,13 @@ Map units: 512 × 512, x east, y south. `frame.json` `s` is map units per yalm.
 ## Seeing the map
 
 ```
+view zoom    <u0> <v0> <size> [--layer L]      # or: view zoom <u0> <v0> <u1> <v1>
 view texture <u0> <v0> <size> [--layer L] [--over drawing,decor]
 view gamemap <u0> <v0> <size> --shifted [--over drawing,decor]
 view preview <u0> <v0> <size>
 ```
+
+`view zoom` is the way to look at an area: one picture of the box with a panel for each image you have, in the same frame and with the same ruler. The top row is the texture map of each layer and the approved floorplan with your `out/decor.svg` over the texture map of `--layer`; the bottom row is the height map of each layer and the shifted game map. The box is a square from its top-left corner (`u0 v0 size`) or any rectangle (`u0 v0 u1 v1`); each panel is at most 1024 px. Use the single views when you need one image larger.
 
 `--over drawing` lays the approved floorplan on top, `--over decor` your `out/decor.svg`. Take landmark and label positions from shifted game map views only. First look at the gallery, then the whole game map in tiles of 64 map units: list its landmarks and its names with where it prints them. Then go to each piece in `unwalked.json` and each note.
 

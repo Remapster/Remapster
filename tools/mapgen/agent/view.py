@@ -1,6 +1,7 @@
 """Crops of this map for looking at it closely.
 
     python view.py <source> <u0> <v0> <size> [--layer L] [--over steps,drawing,decor] [--shifted] [--px N]
+    python view.py zoom <u0> <v0> <size>  |  zoom <u0> <v0> <u1> <v1>  [--layer L] [--over steps] [--px N]
 
 <source> is one of:
   texture   the textured top-down render of layer L
@@ -8,17 +9,22 @@
   height    the height map of layer L: dark at its lowest walkable floor, light at its highest, white above that
             (walls, building bases), checkered where there is nothing
   preview   preview/map.png, the last `compose --preview`
+  zoom      one picture of a box with a panel per image here, all in the same frame: the texture map of each layer,
+            the height map of each layer, the game map (shifted when its shift is measured) and the current drawing
+            (out/drawing.svg or drawing.svg, then out/decor.svg) over the texture map of --layer. The box is a square
+            (u0 v0 size) or any rectangle (u0 v0 u1 v1). --over steps adds the steps to the layer panels.
 
 The layers are the names in heightmap.<L>.webp here (the brief describes them); --layer defaults to the first.
 
 (u0, v0) is the crop's top-left corner and <size> its side, in map units (the 512 space of drawing.svg). The crop is
-written to views/<source>-<layer>-<u0>-<v0>-<size>.png, at most 1024 px (--px), with a ruler in map units on its
-border. --over draws the height steps (blue: where the height map of the crop's layer ends or steps by more than
+written to views/<source>-<layer>-<u0>-<v0>-<size>.png (zoom: views/zoom-<u0>-<v0>-<u1>-<v1>.png), at most 1024 px
+(--px; zoom: a panel), with a ruler in map units on its border. --over draws the height steps (blue: where the height map of the crop's layer ends or steps by more than
 1 yalm between neighbouring pixels), the drawing (out/drawing.svg, or the approved drawing.svg here when out/ has
 none) and/or the decor (out/decor.svg) on top; the last two need rsvg-convert. Reads only files in this folder. Needs
 numpy and Pillow.
 """
 import argparse
+import functools
 import glob
 import json
 import math
@@ -36,6 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MARGIN = 28
 
 
+@functools.lru_cache(maxsize=None)
 def sidecar(name):
     with open(os.path.join(HERE, f'{name}.json'), encoding='utf-8') as fh:
         return json.load(fh)
@@ -58,13 +65,17 @@ def read_window(name, x, y, w, h):
     return out, side
 
 
-def crop_source(name, u0, v0, size, shift=(0.0, 0.0)):
-    """The map-unit square (u0, v0, size) of an image, sampled (u + dx, v + dy), at the image's own resolution."""
+@functools.lru_cache(maxsize=32)
+def crop_source(name, u0, v0, size, shift=(0.0, 0.0), height=None):
+    """The map-unit box (u0, v0, size wide, `height` tall, default square) of an image, sampled (u + dx, v + dy), at
+    the image's own resolution. Cached: a zoom reuses its crops (a whole 8192 px map is too big to keep decoded)."""
     side = sidecar(name)
     k = side['size'][0] / 512.0
     x, y = int(math.floor((u0 + shift[0]) * k)), int(math.floor((v0 + shift[1]) * k))
-    n = max(1, int(round(size * k)))
-    arr, _ = read_window(name, x, y, n, n)
+    w = max(1, int(round(size * k)))
+    h = w if height is None else max(1, int(round(height * k)))
+    arr, _ = read_window(name, x, y, w, h)
+    arr.flags.writeable = False
     return arr
 
 
@@ -101,10 +112,10 @@ def height_colours(arr, side):
     return out
 
 
-def steps(img, u0, v0, size, layer, step=1.0):
+def steps(img, u0, v0, size, layer, step=1.0, height=None):
     """Blue where the height map of a layer ends or steps by more than `step` yalm between neighbouring pixels."""
     name = f'heightmap.{layer}'
-    arr = crop_source(name, u0, v0, size)
+    arr = crop_source(name, u0, v0, size, height=height)
     h = sidecar(name)['height']
     f = h['min'] + arr[..., 0].astype(float) / 255 * (h['max'] - h['min'])
     f[arr[..., 3] == 0] = np.nan
@@ -120,8 +131,13 @@ def steps(img, u0, v0, size, layer, step=1.0):
     return img
 
 
-def drawing_overlay(img, u0, v0, size, names=('out/drawing.svg', 'drawing.svg')):
-    src = next((os.path.join(HERE, n) for n in names if os.path.exists(os.path.join(HERE, n))), None)
+def drawing_source(names=('out/drawing.svg', 'drawing.svg')):
+    """The first of `names` that exists here, or None."""
+    return next((os.path.join(HERE, n) for n in names if os.path.exists(os.path.join(HERE, n))), None)
+
+
+def drawing_overlay(img, u0, v0, size, names=('out/drawing.svg', 'drawing.svg'), height=None):
+    src = drawing_source(names)
     if src is None:
         print(f'no {names[0]} yet', file=sys.stderr)
         return img
@@ -132,7 +148,7 @@ def drawing_overlay(img, u0, v0, size, names=('out/drawing.svg', 'drawing.svg'))
         text = fh.read()
     with open(os.path.join(HERE, 'style', 'tokens.css'), encoding='utf-8') as fh:
         css = fh.read()
-    text = re.sub(r'viewBox="[^"]*"', f'viewBox="{u0} {v0} {size} {size}"', text, count=1)
+    text = re.sub(r'viewBox="[^"]*"', f'viewBox="{u0} {v0} {size} {size if height is None else height}"', text, count=1)
     text = re.sub(r'(<svg\b[^>]*>)', r'\1<style>' + css.replace('\\', '\\\\') + '</style>', text, count=1)
     symbols = ''
     stencils = os.path.join(HERE, 'style', 'stencils', 'stencils.svg')
@@ -159,27 +175,31 @@ def nice_step(size):
     return 200
 
 
-def ruler(img, u0, v0, size):
-    """A margin with ticks and numbers in map units on all four sides."""
-    w = img.width
-    out = Image.new('RGBA', (w + 2 * MARGIN, w + 2 * MARGIN), (255, 255, 255, 255))
-    out.paste(img, (MARGIN, MARGIN), img)
+def ruler(img, u0, v0, size, title=None):
+    """A margin with ticks and numbers in map units on all four sides (the image spans `size` map units across), and
+    `title` above it."""
+    w, ht = img.width, img.height
+    top = MARGIN + (14 if title else 0)
+    out = Image.new('RGBA', (w + 2 * MARGIN, ht + top + MARGIN), (255, 255, 255, 255))
+    out.paste(img, (MARGIN, top), img)
     dr = ImageDraw.Draw(out)
-    dr.rectangle([MARGIN - 1, MARGIN - 1, MARGIN + w, MARGIN + w], outline=(0, 0, 0, 255))
-    step = nice_step(size)
+    if title:
+        dr.text((MARGIN, 2), title, fill=(0, 0, 0, 255))
+    dr.rectangle([MARGIN - 1, top - 1, MARGIN + w, top + ht], outline=(0, 0, 0, 255))
     k = w / size
+    step = nice_step(max(size, ht / k))
     t = math.ceil(u0 / step) * step
     while t <= u0 + size + 1e-9:
         x = MARGIN + (t - u0) * k
-        dr.line([x, MARGIN - 6, x, MARGIN], fill=(0, 0, 0, 255))
-        dr.line([x, MARGIN + w, x, MARGIN + w + 6], fill=(0, 0, 0, 255))
+        dr.line([x, top - 6, x, top], fill=(0, 0, 0, 255))
+        dr.line([x, top + ht, x, top + ht + 6], fill=(0, 0, 0, 255))
         lab = f'{t:g}'
-        dr.text((x - 3 * len(lab), 2), lab, fill=(0, 0, 0, 255))
-        dr.text((x - 3 * len(lab), MARGIN + w + 8), lab, fill=(0, 0, 0, 255))
+        dr.text((x - 3 * len(lab), top - MARGIN + 2), lab, fill=(0, 0, 0, 255))
+        dr.text((x - 3 * len(lab), top + ht + 8), lab, fill=(0, 0, 0, 255))
         t += step
     t = math.ceil(v0 / step) * step
-    while t <= v0 + size + 1e-9:
-        y = MARGIN + (t - v0) * k
+    while t <= v0 + ht / k + 1e-9:
+        y = top + (t - v0) * k
         dr.line([MARGIN - 6, y, MARGIN, y], fill=(0, 0, 0, 255))
         dr.line([MARGIN + w, y, MARGIN + w + 6, y], fill=(0, 0, 0, 255))
         lab = f'{t:g}'
@@ -189,40 +209,113 @@ def ruler(img, u0, v0, size):
     return out
 
 
+def fit(arr, w, h):
+    """An RGBA crop scaled to w x h px (nearest when enlarging, so pixels stay pixels) over white."""
+    img = Image.fromarray(np.ascontiguousarray(arr), 'RGBA')
+    img = img.resize((w, h), Image.NEAREST if img.width < w else Image.LANCZOS)
+    return Image.alpha_composite(Image.new('RGBA', img.size, (255, 255, 255, 255)), img)
+
+
+def game_shift():
+    """The measured shift that lines the game map up with the data, in map units, or None."""
+    sh = sidecar('gamemap').get('shift')
+    return tuple(sh['map_units']) if sh else None
+
+
+def zoom(u0, v0, u1, v1, layer=None, with_steps=False, px=1024):
+    """One picture of the box (u0, v0)-(u1, v1): a row with the texture map of each layer and the drawing over the
+    texture map of `layer` (default the first), a row with the height map of each layer and the game map (shifted when
+    its shift is measured). Every panel is the same frame at the same scale with its ruler; a panel's longer side is
+    the images' own resolution, at least 256 and at most `px` (1024) px. Only images in this folder are read."""
+    w, h = u1 - u0, v1 - v0
+    names = layers()
+    layer = layer or (names[0] if names else None)
+    here = lambda n: os.path.exists(os.path.join(HERE, f'{n}.json'))
+    k = max([sidecar(n)['size'][0] / 512.0 for n in (f'texturemap.{x}' for x in names) if here(n)] or [1.0])
+    side = min(min(px, 1024), max(256, int(round(max(w, h) * k))))
+    pw, ph = (side, max(1, int(round(side * h / w)))) if w >= h else (max(1, int(round(side * w / h))), side)
+
+    def layer_panel(name, lay, colour=None):
+        arr = crop_source(name, u0, v0, w, height=h)
+        img = fit(colour(arr, sidecar(name)) if colour else arr, pw, ph)
+        return steps(img, u0, v0, w, lay, height=h) if with_steps else img
+
+    top, bottom = [], []
+    for x in names:
+        if here(f'texturemap.{x}'):
+            top.append((f'texture {x}', layer_panel(f'texturemap.{x}', x)))
+    drawn = [s for s in (drawing_source(), drawing_source(('out/decor.svg',))) if s]
+    if not shutil.which('rsvg-convert'):
+        print('rsvg-convert not found: no drawing panel', file=sys.stderr)
+    elif drawn and layer in names and here(f'texturemap.{layer}'):
+        img = fit(crop_source(f'texturemap.{layer}', u0, v0, w, height=h), pw, ph)
+        for src in drawn:
+            img = drawing_overlay(img, u0, v0, w, (os.path.relpath(src, HERE),), height=h)
+        top.append((' + '.join(os.path.relpath(s, HERE) for s in drawn) + f' over texture {layer}', img))
+    for x in names:
+        lo, hi = floor_range(sidecar(f'heightmap.{x}'))
+        bottom.append((f'height {x}: dark {lo:g} to light {hi:g} yalm',
+                       layer_panel(f'heightmap.{x}', x, height_colours)))
+    if here('gamemap'):
+        shift = game_shift()
+        arr = crop_source('gamemap', u0, v0, w, shift or (0.0, 0.0), height=h)
+        bottom.append(('game map, shifted' if shift else 'game map (no measured shift)', fit(arr, pw, ph)))
+    rows = [[ruler(img, u0, v0, w, title) for title, img in row] for row in (top, bottom) if row]
+    cw, ch = rows[0][0].size
+    out = Image.new('RGB', (cw * max(len(r) for r in rows), ch * len(rows)), (255, 255, 255))
+    for j, row in enumerate(rows):
+        for i, panel in enumerate(row):
+            out.paste(panel.convert('RGB'), (i * cw, j * ch))
+    return out
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    p.add_argument('source', choices=['texture', 'gamemap', 'height', 'preview'])
-    p.add_argument('u0', type=float)
-    p.add_argument('v0', type=float)
-    p.add_argument('size', type=float)
-    p.add_argument('--layer', help='the layer (texture, height, the steps overlay); default the first: '
-                   + ', '.join(layers()))
-    p.add_argument('--over', default='', help='steps, drawing, decor, or several: steps,drawing,decor')
+    p.add_argument('source', choices=['texture', 'gamemap', 'height', 'preview', 'zoom'])
+    p.add_argument('box', type=float, nargs='+', metavar='N',
+                   help='u0 v0 size; zoom also takes u0 v0 u1 v1 (map units)')
+    p.add_argument('--layer', help='the layer (texture, height, the steps overlay, zoom\'s drawing panel); default the '
+                   'first: ' + ', '.join(layers()))
+    p.add_argument('--over', default='', help='steps, drawing, decor, or several: steps,drawing,decor (zoom: steps)')
     p.add_argument('--shifted', action='store_true', help='gamemap: line it up with the data')
-    p.add_argument('--px', type=int, default=1024, help='largest side of the crop in px (at most 1024)')
+    p.add_argument('--px', type=int, default=1024, help='largest side of the crop (zoom: of a panel) in px, at most 1024')
     a = p.parse_args(argv)
-    if a.size <= 0:
-        p.error('size must be positive')
+    if len(a.box) not in ((3, 4) if a.source == 'zoom' else (3,)):
+        p.error('give u0 v0 size' + (' or u0 v0 u1 v1' if a.source == 'zoom' else ''))
+    u0, v0 = a.box[:2]
+    u1, v1 = (u0 + a.box[2], v0 + a.box[2]) if len(a.box) == 3 else a.box[2:]
+    if u1 <= u0 or v1 <= v0:
+        p.error('the box must have a positive size')
+    size = u1 - u0
     px = min(a.px, 1024)
     names = layers()
     layer = a.layer or (names[0] if names else '')
-    if a.source in ('texture', 'height') or 'steps' in a.over:
+    over = [o for o in a.over.split(',') if o]
+    if a.source in ('texture', 'height', 'zoom') or 'steps' in over:
         if layer not in names:
             p.error(f'no layer {layer!r}; layers: {", ".join(names) or "none"}')
+    os.makedirs(os.path.join(HERE, 'views'), exist_ok=True)
+    if a.source == 'zoom':
+        if set(over) - {'steps'}:
+            p.error('zoom takes only --over steps: it always shows the drawing')
+        img = zoom(u0, v0, u1, v1, layer, 'steps' in over, px)
+        out = os.path.join(HERE, 'views', f'zoom-{u0:g}-{v0:g}-{u1:g}-{v1:g}' + ('-steps' if over else '') + '.png')
+        img.save(out)
+        print(out)
+        return 0
     if a.source == 'texture':
-        arr = crop_source(f'texturemap.{layer}', a.u0, a.v0, a.size)
+        arr = crop_source(f'texturemap.{layer}', u0, v0, size)
     elif a.source == 'gamemap':
         shift = (0.0, 0.0)
         if a.shifted:
-            sh = sidecar('gamemap').get('shift')
-            if not sh:
+            shift = game_shift()
+            if not shift:
                 p.error('no measured shift for this game map')
-            shift = tuple(sh['map_units'])
-        arr = crop_source('gamemap', a.u0, a.v0, a.size, shift)
+        arr = crop_source('gamemap', u0, v0, size, shift)
     elif a.source == 'height':
         name = f'heightmap.{layer}'
         side = sidecar(name)
-        arr = height_colours(crop_source(name, a.u0, a.v0, a.size), side)
+        arr = height_colours(crop_source(name, u0, v0, size), side)
         lo, hi = floor_range(side)
         print(f'{name}: dark {lo} to light {hi} yalm, white above', file=sys.stderr)
     else:
@@ -231,24 +324,20 @@ def main(argv=None):
             p.error('no preview/map.png: run compose --preview first')
         with Image.open(path) as im:
             k = im.width / 512.0
-            box = tuple(int(round(t * k)) for t in (a.u0, a.v0, a.u0 + a.size, a.v0 + a.size))
+            box = tuple(int(round(t * k)) for t in (u0, v0, u1, v1))
             arr = np.asarray(im.convert('RGBA').crop(box))
-    img = Image.fromarray(arr, 'RGBA')
-    out_px = min(px, max(512, img.width)) if img.width < px else px
-    img = img.resize((out_px, out_px), Image.NEAREST if img.width < out_px else Image.LANCZOS)
-    base = Image.new('RGBA', img.size, (255, 255, 255, 255))
-    img = Image.alpha_composite(base, img)
-    over = [o for o in a.over.split(',') if o]
+    n = arr.shape[1]
+    out_px = min(px, max(512, n)) if n < px else px
+    img = fit(arr, out_px, out_px)
     if 'steps' in over:
-        img = steps(img, a.u0, a.v0, a.size, layer)
+        img = steps(img, u0, v0, size, layer)
     if 'drawing' in over:
-        img = drawing_overlay(img, a.u0, a.v0, a.size)
+        img = drawing_overlay(img, u0, v0, size)
     if 'decor' in over:
-        img = drawing_overlay(img, a.u0, a.v0, a.size, ('out/decor.svg',))
-    img = ruler(img, a.u0, a.v0, a.size)
-    os.makedirs(os.path.join(HERE, 'views'), exist_ok=True)
+        img = drawing_overlay(img, u0, v0, size, ('out/decor.svg',))
+    img = ruler(img, u0, v0, size)
     tag = 'shifted' if a.shifted else (layer if a.source in ('texture', 'height') else a.source)
-    out = os.path.join(HERE, 'views', f'{a.source}-{tag}-{a.u0:g}-{a.v0:g}-{a.size:g}'
+    out = os.path.join(HERE, 'views', f'{a.source}-{tag}-{u0:g}-{v0:g}-{size:g}'
                        + (f'-{"+".join(over)}' if over else '') + '.png')
     img.convert('RGB').save(out)
     print(out)

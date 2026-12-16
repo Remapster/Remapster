@@ -51,15 +51,18 @@ Map units: the drawing is 512 × 512 map units, x east, y south. `frame.json` `s
 An 8192 px render shrinks to about 1500 px when you look at it whole, so look at it a region at a time:
 
 ```
+view zoom    <u0> <v0> <size> [--layer L] [--over steps]      # or: view zoom <u0> <v0> <u1> <v1>
 view texture <u0> <v0> <size> [--layer L] [--over steps,drawing]
 view gamemap <u0> <v0> <size> --shifted [--over steps,drawing] [--layer L]
 view height  <u0> <v0> <size> [--layer L] [--over steps,drawing]
 view preview <u0> <v0> <size>
 ```
 
+`view zoom` is the way to look at an area: one picture of the box with a panel for each image you have, in the same frame and with the same ruler, so a point sits at the same place in every panel. The top row is the texture map of each layer and your current drawing over the texture map of `--layer`; the bottom row is the height map of each layer and the shifted game map. The box is a square from its top-left corner (`u0 v0 size`) or any rectangle (`u0 v0 u1 v1`); each panel is at most 1024 px. `--over steps` adds the steps to the layer panels. Use the single views below when you need one image larger or with an overlay zoom does not draw.
+
 Each prints the path of a PNG in `views/`, at most 1024 px, with a ruler in map units on its border. `--layer` picks the layer (the brief lists them); it defaults to the first. `--over steps` draws in blue where the layer's height map ends or steps by more than 1 yalm. Most of those are your walls, but not all: a step is also the foot of a building, a railing or a landmark, so look at the texture map before ruling a wall; `--over drawing` lays your current `out/drawing.svg` on top. Always use `--shifted` for the game map: it lines the game map up with the data. Take walls and label positions from shifted views only.
 
-First look at every image in `gallery/` with its caption. Then make one pass over the whole map in tiles of 64 map units (texture with `--over steps` in each layer, and the shifted game map), noting what you see and how the game map draws it. Then go closer where something is unclear: every room in the brief's Rooms table, every floor behind a door and every approach beyond an exit.
+First look at every image in `gallery/` with its caption. Then make one pass over the whole map in tiles of 64 map units (`view zoom <u0> <v0> 64 --over steps`), noting what you see and how the game map draws it. Then go closer where something is unclear: every room in the brief's Rooms table, every floor behind a door and every approach beyond an exit.
 
 ## What you draw
 
