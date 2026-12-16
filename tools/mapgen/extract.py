@@ -307,11 +307,13 @@ def scenery(layer):
 # ---- coverage ------------------------------------------------------------------------------------------------------
 
 def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID):
-    """Per target span: 'visible', 'hidden' (a surface over TOL above it), 'empty' (nothing drawn), 'outside' (off
-    the frame). Returns (summary, status over all spans ('' off target), hider index per span, visible over all
-    spans, render)."""
+    """Per target span: 'visible', 'hidden' (a surface over TOL above it), 'empty' (nothing drawn), 'bare' (nothing
+    drawn even untrimmed: collision with no visual mesh, such as an airship's gangway, which no trim can show and
+    the shares leave out), 'outside' (off the frame). Returns (summary, status over all spans ('' off target), hider
+    index per span, visible over all spans, render)."""
     tmask = targets(layer, sp)
     rgb, h, top = render_layer(sc, layer, sp, frame, g, ctx=ctx)
+    _, h_all, _ = render_layer(sc, None, sp, frame, g, ctx=ctx)
     k = g / 512
     c, r = np.floor(sp['u'] * k).astype(int), np.floor(sp['v'] * k).astype(int)
     inside = (c >= 0) & (c < g) & (r >= 0) & (r < g)
@@ -330,10 +332,12 @@ def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID):
     status[on & (surf > sp['h'] + TOL)] = 'hidden'
     vis = inside & ((surf <= sp['h'] + TOL) | near)
     status[on & vis] = 'visible'
+    status[on & np.isnan(h_all[rr, cc])] = 'bare'
     hider = np.where(status == 'hidden', hid, -1)
     a = sp['cell_u2']
-    n = max(int(tmask.sum()), 1)
+    n = max(int((tmask & (status != 'bare')).sum()), 1)
     summ = {'layer': layer['name'], 'target_u2': round(tmask.sum() * a, 1),
+            'bare_u2': round(float((status == 'bare').sum() * a), 1),
             **{f'{s}_share': round(float((status == s).sum() / n), 4) for s in ('visible', 'hidden', 'empty', 'outside')},
             'unreached_floor_visible_u2': round(float((vis & ~sp['reached']).sum() * a), 1),
             'hiders': hiders(sc, sp, status, hider, surf)}
@@ -357,19 +361,24 @@ def hiders(sc, sp, status, hider, surf, top_n=15):
 
 
 def overall(sp, statuses):
-    """Reached floor visible in at least one layer that targets it, and what no layer targets."""
-    reached = sp['reached']
+    """Reached floor visible in at least one layer that targets it, and what no layer targets; bare floor (nothing
+    drawn over it even untrimmed) is left out and reported apart."""
+    reached = sp['reached'].copy()
     visible = np.zeros(len(reached), bool)
     targeted = np.zeros(len(reached), bool)
+    bare = np.zeros(len(reached), bool)
     for st in statuses:
         visible |= st == 'visible'
         targeted |= st != ''
+        bare |= st == 'bare'
+    bare_u2 = round(float((reached & bare).sum() * sp['cell_u2']), 1)
+    reached &= ~bare
     n = max(int(reached.sum()), 1)
     by_source = {}
     for src in np.unique(sp['source'][reached]):
         m = reached & (sp['source'] == src)
         by_source[str(src)] = round(float((visible & m).sum() / m.sum()), 4)
-    return {'reached_u2': round(reached.sum() * sp['cell_u2'], 1),
+    return {'reached_u2': round(reached.sum() * sp['cell_u2'], 1), 'bare_u2': bare_u2,
             'visible_share': round(float((visible & reached).sum() / n), 4),
             'untargeted_share': round(float((reached & ~targeted).sum() / n), 4),
             'by_source': by_source}
@@ -510,7 +519,8 @@ def depth_picture(h, lo=None, hi=None):
     return rgb, lo, hi
 
 
-STATUS_RGB = {'visible': (40, 200, 70), 'hidden': (230, 30, 30), 'empty': (255, 150, 0), 'outside': (150, 0, 200)}
+STATUS_RGB = {'visible': (40, 200, 70), 'hidden': (230, 30, 30), 'empty': (255, 150, 0), 'bare': (120, 120, 120),
+              'outside': (150, 0, 200)}
 
 
 def cover_picture(rgb, view, sp, status, hider, sc, vis, label=True):
@@ -632,13 +642,17 @@ def meshes(bundle, layer_name=None, box=None, at=None, client=None, trim_path=No
 
 
 def summary_text(summs, tot=None):
-    lines = ['layer | target m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²',
-             '---|---|---|---|---|---|---']
+    lines = ['layer | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²',
+             '---|---|---|---|---|---|---|---']
     for s in summs:
-        lines.append(f'{s["layer"]} | {s["target_u2"]} | {s["visible_share"]:.4f} | {s["hidden_share"]:.4f} | '
-                     f'{s["empty_share"]:.4f} | {s["outside_share"]:.4f} | {s["unreached_floor_visible_u2"]}')
+        lines.append(f'{s["layer"]} | {s["target_u2"]} | {s["bare_u2"]} | {s["visible_share"]:.4f} | '
+                     f'{s["hidden_share"]:.4f} | {s["empty_share"]:.4f} | {s["outside_share"]:.4f} | '
+                     f'{s["unreached_floor_visible_u2"]}')
+    lines.append('bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares '
+                 'leave it out')
     if tot:
-        lines.append(f'all reached floor: {tot["reached_u2"]} m.u.², visible in a layer {tot["visible_share"]:.4f}, '
+        lines.append(f'all reached floor: {tot["reached_u2"]} m.u.² (bare {tot["bare_u2"]} left out), visible in a '
+                     f'layer {tot["visible_share"]:.4f}, '
                      f'in no layer\'s target {tot["untargeted_share"]:.4f}; by bake {tot["by_source"]}; unreached floor '
                      f'visible in a layer {tot["unreached_floor_visible_share"]:.4f}')
     for s in summs:
