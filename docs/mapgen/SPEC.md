@@ -201,7 +201,7 @@ The texture map is a top-down render of the zone's own meshes and textures. It s
 **Projection.**
 - Orthographic, looking straight down, on the texture grid `G_t` (section 3).
 - Depth is world height; the higher surface wins. Face culling is off.
-- Besides the colour, `texture` writes the render's own depth, the **visual mesh's height**, to `build/mapgen/<map>/texture/L<k>.depth.npy`. The visual mesh has real steps where the collision is a ramp. No stage reads it since the stair finder went (section 20); the texture tests do.
+- The render's own depth, the **visual mesh's height**, is not kept: no stage has read it since the stair finder went (section 20), and it cost 256 MB a level on 245. The stage logs the share of each level's walkable floor it draws, and the texture tests render the heights they check.
 
 **Cut per level.**
 - v1's cut surface: the level's height raster, filled outside the floor from the nearest floor, smoothed over 2 yalm, plus `cut_above` (3.0 yalm). Everything above it is dropped.
