@@ -150,4 +150,6 @@ def _num(v):
 
 
 if __name__ == '__main__':
+    from tools.mapgen import bundle, tests
+    bundle.work_root = tests.real_work_root     # run as a tool: the real work root, not the suite's temporary one
     sys.exit(0 if main(*sys.argv[1:]) else 1)

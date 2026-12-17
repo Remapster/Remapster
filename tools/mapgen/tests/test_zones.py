@@ -273,6 +273,12 @@ class WorkRootTests(unittest.TestCase):
         self.settings({'workDir': 'scratch-work'})
         self.assertEqual(bundle.work_root(self.repo), os.path.join(self.repo, 'scratch-work'))
 
+    def test_suite_never_uses_the_configured_work_root(self):
+        from tools.mapgen import tests
+        self.assertEqual(bundle.work_root(), tests.TEMP_WORK)
+        self.assertEqual(bundle.Bundle('245').root, os.path.join(tests.TEMP_WORK, 'runs', '245', 'map1'))
+        self.assertTrue(tests.TEMP_WORK.startswith(tempfile.gettempdir()))
+
     def test_readme_written_once(self):
         self.settings({'workDir': 'w'})
         p = bundle.write_readme(self.repo)

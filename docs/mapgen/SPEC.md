@@ -955,7 +955,7 @@ Recast (`build/third_party/`) is a build tool, not pipeline output, and stays in
 
 **Archive.** When a map's PR has merged, its run is archived: one `tar.xz` (Python's `tarfile`, on every platform) in `archive/`, read back whole before `runs/<zone>/map<N>/` is deleted. `archive <map>` does one by hand. `all` and `regress` sweep first: a run is merged when the decorator's outputs in its `decor-in/out/` are the files on `origin/master` in the map's `zones/` folder (git blobs, no network; a stale `origin/master` only delays it). A run that never reached the decorator, or whose outputs were edited by hand after `agent-out`, waits for `archive <map>`.
 
-**Prune.** After the sweep, when the work root is at or above 90% full, the oldest archives (by the date in the name) are deleted until it is at or below 50%. Full means the work root's own size against `workDirCapacity` (GB) in `local.settings.json` when that is set, else the disk that holds it. `runs/` and `cache/` are never pruned; if no archive is left and it is still above 90%, `mapgen` warns. Each archive and deletion is logged and appended to `archive/archive.log`.
+**Prune.** After the sweep, when the work root is at or above 90% full, the oldest archives are deleted until it is at or below 50%: every `.tar.xz` in `archive/`, whatever follows its date, ordered by its leading date and then its name, with undated ones first. Full means the work root's own size against `workDirCapacity` (GB) in `local.settings.json` when that is set, else the disk that holds it. `runs/` and `cache/` are never pruned; if no archive is left and it is still above 90%, `mapgen` warns. Each archive and deletion is logged and appended to `archive/archive.log`.
 
 ## Review responses
 
