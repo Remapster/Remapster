@@ -9,9 +9,10 @@ decorator, or whose outputs were edited by hand after agent-out, stays until arc
 
 `prune` then deletes the oldest archives while the work root is too full: with `workDirCapacity` (GB) in
 local.settings.json, the work root's own size against it; without, the disk holding the work root. At or above
-PRUNE_AT it deletes archives, oldest first by the date in the name, until the use is at or below PRUNE_TO or no
-archive is left; it never touches runs/ or cache/, and only warns if still above PRUNE_AT. Each archive and deletion
-is logged and appended to archive/archive.log.
+PRUNE_AT it deletes archives until the use is at or below PRUNE_TO or no archive is left. Every .tar.xz in
+archive/ counts, whatever follows its date (`-2`, `-<worktree>`, a misc archive), oldest first by its leading date,
+then by name; one with no leading date goes first. It never touches runs/ or cache/, and only warns if still above
+PRUNE_AT. Each archive and deletion is logged and appended to archive/archive.log.
 """
 import datetime
 import logging
@@ -30,7 +31,7 @@ CAPACITY_KEY = 'workDirCapacity'          # local.settings.json: the work root's
 GB = 1000 ** 3
 PRUNE_AT = 0.9
 PRUNE_TO = 0.5
-NAME = re.compile(r'(\d{4}-\d{2}-\d{2})-(\d+)-(map\d+)(?:-(\d+))?\.tar\.xz$')
+DATED = re.compile(r'\d{4}-\d{2}-\d{2}')     # an archive name's leading date; names without one count as oldest
 
 
 def archive_dir(repo='.'):
@@ -153,10 +154,10 @@ def prune(repo='.', disk_usage=shutil.disk_usage, size_of=tree_size):
     if used < PRUNE_AT * total:
         return []
     folder = archive_dir(repo)
-    names = sorted((NAME.match(n).group(1), int(NAME.match(n).group(4) or 1), n)
-                   for n in (os.listdir(folder) if os.path.isdir(folder) else []) if NAME.match(n))
+    names = sorted(((DATED.match(n).group() if DATED.match(n) else ''), n)
+                   for n in (os.listdir(folder) if os.path.isdir(folder) else []) if n.endswith('.tar.xz'))
     deleted = []
-    for _, _, n in names:
+    for _, n in names:
         if used <= PRUNE_TO * total:
             break
         p = os.path.join(folder, n)

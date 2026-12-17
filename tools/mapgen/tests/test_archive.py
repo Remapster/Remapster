@@ -123,8 +123,8 @@ class PruneTests(Base):
                       '2026-02-01-235-map1.tar.xz', size=100)
         gone = A.prune(self.repo, disk_usage=lambda p: Usage(1000, 900, 100))
         self.assertEqual([os.path.basename(p) for p in gone],
-                         ['2026-01-01-230-map1.tar.xz', '2026-01-01-230-map1-2.tar.xz', '2026-02-01-235-map1.tar.xz',
-                          '2026-03-01-245-map1.tar.xz'])            # 900 -> 500 takes four of 100
+                         ['2026-01-01-230-map1-2.tar.xz', '2026-01-01-230-map1.tar.xz', '2026-02-01-235-map1.tar.xz',
+                          '2026-03-01-245-map1.tar.xz'])            # by date, then name; 900 -> 500 takes four
 
     def test_disk_stops_at_half(self):
         self.archives('2026-01-01-230-map1.tar.xz', '2026-02-01-235-map1.tar.xz', '2026-03-01-245-map1.tar.xz',
@@ -141,6 +141,20 @@ class PruneTests(Base):
         self.assertTrue(os.path.exists(os.path.join(b.root, 'log.txt')))
         self.assertTrue(os.path.exists(os.path.join(b.cache, 'collision.npz')))
         self.assertIn('no archive left', '\n'.join(logs.output))
+
+    def test_every_archive_name_counts(self):
+        """The names in a real work root: a run, numbered and worktree suffixes, a misc archive; undated goes first."""
+        self.archives('2026-12-17-245-map1.tar.xz', '2026-12-16-245-map1-saithe-verify.tar.xz',
+                      '2026-12-16-misc-regress-and-compare.tar.xz', '2026-12-16-230-map1-pipeline-process.tar.xz',
+                      '2026-12-16-245-map1-2.tar.xz', 'old-run.tar.xz', size=100)
+        self.put(os.path.join(self.work, 'archive', 'archive.log'), 'x' * 100)          # not an archive: kept
+        gone = A.prune(self.repo, disk_usage=lambda p: Usage(1000, 1000, 0))
+        self.assertEqual([os.path.basename(p) for p in gone],
+                         ['old-run.tar.xz', '2026-12-16-230-map1-pipeline-process.tar.xz',
+                          '2026-12-16-245-map1-2.tar.xz', '2026-12-16-245-map1-saithe-verify.tar.xz',
+                          '2026-12-16-misc-regress-and-compare.tar.xz'])      # 1000 -> 500
+        self.assertEqual(self.left(), ['2026-12-17-245-map1.tar.xz'])
+        self.assertTrue(os.path.exists(os.path.join(self.work, 'archive', 'archive.log')))
 
     def test_capacity_measures_the_work_root(self):
         self.settings({'workDirCapacity': 1})                            # 1 GB
