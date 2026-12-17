@@ -15,8 +15,8 @@ zones/<zone>/map<N>/         per-map files; N is Remapster's 1-based map number 
   walkable.geojson           walkable pieces, interiors, water, unreached components (map units)
   edges.geojson              outline and inner edges
   features.geojson           doors, zone lines, lifts, sub-area boxes, markers
-  drawing.svg                the agent's drawing
-  labels.json                the agent's labels (ornament entries)
+  drawing.svg                the cartographer's drawing: 2048 px, pieces grouped by area (SPEC 25; older maps 512, by layer)
+  labels.json                the decorator's labels (ornament entries; in px when it says "units": "px")
   map.svg                    the composed map, committed after review
   map.png                    map.svg rendered by compose                not in git (rebuilt)
 ```

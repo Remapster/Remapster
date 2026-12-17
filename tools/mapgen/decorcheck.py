@@ -46,6 +46,7 @@ from shapely.ops import substring
 
 from . import drawcheck as DC
 from . import imgio
+from . import layout as LY
 from . import notes as N
 from .sandbox import TRACES, git_blob
 
@@ -73,6 +74,7 @@ class Decor:
     def __init__(self):
         self.items, self.flights, self.ids, self.errors = [], [], {}, []
         self.doors = []                # (element id or 'door', Point) of each door stencil
+        self.px = False                # drawn in the area layout: the report is in px
 
 
 def element_geom(el, sizes):
@@ -97,27 +99,32 @@ def read_decor(path, repo='.'):
         err(('structure', 'no decor.svg', None))
         return d
     try:
-        root = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
+        doc = LY.read(path, 'decor')
     except (etree.XMLSyntaxError, OSError) as e:
         err(('structure', f'decor.svg does not parse: {e}', None))
         return d
+    root, d.px = doc.root, doc.px
+    say = (lambda name: name.replace('rm-m-', 'rm-s-')) if d.px else (lambda name: name)      # classes as the file has them
     vb = [float(t) for t in re.findall(DC._NUM, root.get('viewBox', ''))]
     if etree.QName(root).localname != 'svg' or vb != [0, 0, 512, 512]:
-        err(('structure', 'decor.svg must be an <svg> with viewBox "0 0 512 512"', None))
-    d.ids = DC.validate_elements(root, err, repo)
+        err(('structure', 'decor.svg must be an <svg> with viewBox "0 0 2048 2048"', None))
+    d.ids = DC.validate_elements(doc.source, err, repo)
+    if d.px:                                              # the elements' own ids: both files may have the same areas
+        d.ids = {el.get('id'): el for g in root for el in g.iter() if el is not g and el.get('id')}
+    d.errors += doc.errors
     with open(os.path.join(repo, DC.TOKENS), encoding='utf-8') as fh:
         sizes = {k: (v['size_px'][0] / 4, v['size_px'][1] / 4) for k, v in json.load(fh)['stencils'].items()
                  if k != 'note'}
     names = [g.get('id') for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']
     if names != [g for g in GROUPS if g in names or g not in OPTIONAL]:
         err(('structure', f'top-level groups {names}; want exactly {GROUPS} (`water` and `doors` may be left out)', None))
-    plain_lines(root, err)
+    plain_lines(doc.source, err, say('rm-m-trail'))
     door = DC.stencil_anchors(repo).get('door', (0.0, 0.0))
     for g in root:
         if not isinstance(g.tag, str) or etree.QName(g).localname != 'g' or g.get('id') not in GROUPS:
             continue
         if g.get('id') == 'stairs':
-            read_flights(g, d)
+            read_flights(g, d, say(STEP))
             continue
         for el in g.iter():
             if not isinstance(el.tag, str):
@@ -125,7 +132,7 @@ def read_decor(path, repo='.'):
             tag = etree.QName(el).localname
             bad = (FLOORPLAN | {STEP}) & set(DC._cls(el))
             if bad:
-                err(('structure', f'{el.get("id") or tag}: class {sorted(bad)[0]} draws the floorplan, which is the '
+                err(('structure', f'{el.get("id") or tag}: class {say(sorted(bad)[0])} draws the floorplan, which is the '
                      "cartographer's", None))
             if tag not in DC.SHAPES and tag != 'use':
                 continue
@@ -146,7 +153,7 @@ def read_decor(path, repo='.'):
     return d
 
 
-def plain_lines(root, err):
+def plain_lines(root, err, trail='rm-m-trail'):
     """Line styles, dashes included, come only from the token classes: no dash or opacity written by hand, and no
     pattern fill or shading class."""
     for el in root.iter():
@@ -157,10 +164,10 @@ def plain_lines(root, err):
                  or (k in ('fill', 'stroke') and 'url(' in v)]
         if soft:
             err(('plain lines', f'{el.get("id") or etree.QName(el).localname}: {soft[0]}; take line styles from the '
-                 'style guide\'s classes (a dashed line is `rm-m-trail`), with no hatching or shading', None))
+                 f'style guide\'s classes (a dashed line is `{trail}`), with no hatching or shading', None))
 
 
-def read_flights(group, d):
+def read_flights(group, d, step=STEP):
     """The `stairs` group: one <g id> per flight holding `rm-m-step` treads (straight lines), and <desc> notes."""
     err = d.errors.append
     for fl in group:
@@ -176,7 +183,7 @@ def read_flights(group, d):
             if el is fl or not isinstance(el.tag, str) or etree.QName(el).localname in ('desc', 'title'):
                 continue
             if etree.QName(el).localname not in DC.SHAPES or DC._cls(el) != [STEP]:
-                err(('structure', f'{fid}: a flight holds only `{STEP}` treads', None))
+                err(('structure', f'{fid}: a flight holds only `{step}` treads', None))
                 continue
             try:
                 treads += DC.lines_of(DC.element_rings(el))
@@ -305,6 +312,17 @@ def approved_blob(bundle):
     return apps[-1].get('outputs', {}).get('drawing.svg') if apps else None
 
 
+def original_blob(bundle, path):
+    """The git blob of the drawing at `path`, or, for the px copy agent-in made of a drawing in map units (SPEC 25),
+    that of the drawing in zones/ it was made from."""
+    zone = os.path.join(bundle.zone, 'drawing.svg')
+    if os.path.exists(zone) and os.path.realpath(zone) != os.path.realpath(path):
+        with open(path, encoding='utf-8') as fh, open(zone, encoding='utf-8') as fz:
+            if LY.without_styles(fh.read()) == LY.without_styles(LY.to_px(fz.read(), 'drawing', '')):
+                return git_blob(zone)
+    return git_blob(path)
+
+
 def pending_change(bundle):
     """(blob, what) of a change to the approved drawing.svg recorded as pending the owner's re-check, or None."""
     p = N.status(bundle, 'cartographer').get('pending', [])
@@ -385,14 +403,14 @@ def unwalked_doc(bundle, repo='.'):
     pieces = []
     for p in unwalked(bundle, data):
         pieces.append({'id': p['id'], 'level': p['level'], 'room': p['sub_area'], 'area_yalm2': p['area'],
-                       'box': p['box'], 'at': DC._at(p['geom']), 'reason': p['reason'], 'note': p['note'],
+                       'box': LY.px_box(p['box']), 'at': LY.px_box(DC._at(p['geom'])), 'reason': LY.px_text(p['reason']), 'note': p['note'],
                        'water': p['water'], 'past_exit': p['context'],
                        'drawn': round(p['geom'].intersection(held).area / p['geom'].area, 2),
                        'explained_by': (f'the exit label of {p["exit"]}' if p['exit'] else
                                         'in a room: none needed' if in_room(p, drawing) else None)})
     return {'about': 'Floor the layers show that nobody walks, from the surveyor, with the reason for each piece. '
                      'Give every piece without `explained_by` a decoration that says why nobody walks there, and name '
-                     'the piece in its data-explains. Pieces in rooms need none. Boxes are [u0, v0, u1, v1] in map units.',
+                     'the piece in its data-explains. Pieces in rooms need none. Boxes are [u0, v0, u1, v1] in px.',
             'pieces': pieces}
 
 
@@ -430,7 +448,7 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     # the floorplan is the approved one (or a recorded change to it pending the owner's re-check), and the decorator
     # adds to it
     want, change = approved_blob(bundle), pending_change(bundle)
-    have = git_blob(drawing_path) if os.path.exists(drawing_path) else None
+    have = original_blob(bundle, drawing_path) if os.path.exists(drawing_path) else None
     if have is not None and have == want:
         pass
     elif change and have == change[0]:            # pending: approved or not, the decorator may build on it (SPEC 21)
@@ -443,7 +461,9 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     drawing = DC.read_drawing(drawing_path, repo)
     decor = read_decor(decor_path, repo)
     errors += decor.errors
-    clash = sorted(set(decor.ids) & set(_ids(drawing_path)))
+    say = lambda at: tuple(DC.put(at, decor.px))         # a place in the words, in the file's own space
+    original = os.path.join(bundle.zone, 'drawing.svg')   # the px copy of a drawing in map units renames its pieces
+    clash = sorted(set(decor.ids) & {*_ids(drawing_path), *_ids(original)})
     if clash:
         E('structure', f'ids of the drawing reused in decor.svg: {clash[:5]}')
     m['stairs'] = stair_rows(decor, drawing, bundle, Y, E)
@@ -504,13 +524,13 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
             continue
         at = (round(a.x, 2), round(a.y, 2))
         if lab.get('leader') and regions.distance(a) > FLOOR_SLACK * Y:
-            E('labels', f'{lid}: its leader ends at {at}, {regions.distance(a) / Y:.1f} yalm off any floor region', at)
+            E('labels', f'{lid}: its leader ends at {say(at)}, {regions.distance(a) / Y:.1f} yalm off any floor region', at)
         inside = sorted(sa for sa, g in rooms.items() if g.buffer(ROOM_SLACK * Y).contains(a))
         room = lab.get('room')
         if room is not None:
             g = rooms.get(room)
             if g is None or not g.buffer(ROOM_SLACK * Y).contains(a) or drawing.interiors.distance(a) > FLOOR_SLACK * Y:
-                E('labels', f'{lid}: room {room}, but its anchor {at} is not in that room as drawn', at)
+                E('labels', f'{lid}: room {room}, but its anchor {say(at)} is not in that room as drawn', at)
         elif inside:
             E('labels', f'{lid}: anchored in room {inside[0]}; say so with "room": {inside[0]}', at)
         lab_rows.append({'id': lid, 'at': at, 'room': room, 'leader': bool(lab.get('leader')), 'note': note})
@@ -534,10 +554,10 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
 
 
 def _ids(path):
-    """The ids of the drawing's elements, not its top-level groups (both files have a `decorations` group)."""
+    """The ids of the drawing's elements, not its groups (both files have the same areas, or a `decorations` group)."""
     if not os.path.exists(path):
         return []
-    root = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
+    root = LY.read(path).root
     groups = {g.get('id') for g in root if isinstance(g.tag, str)}
     return [el.get('id') for el in root.iter() if isinstance(el.tag, str) and el.get('id') not in groups | {None}]
 
@@ -549,7 +569,7 @@ def report_md(res):
     """The short report: a summary, then one line per error and warning with its place. The tables are in DETAILS."""
     lines = [f'# decorcheck: {"pass" if not res["errors"] else "FAIL"}', '',
              f'{len(res["errors"])} errors, {len(res["warnings"])} warnings. One line per problem, with its place in '
-             f'map units. {DETAILS} has the tables (floor nobody walks, notes, stairs, labels); read it only when a '
+             f'{res.get("units", "map units")}. {DETAILS} has the tables (floor nobody walks, notes, stairs, labels); read it only when a '
              'line here is not enough.', '']
     for title, key in (('Errors', 'errors'), ('Warnings', 'warnings')):
         if res[key]:
@@ -585,6 +605,23 @@ def _paths(folder):
             os.path.join(folder, 'out', 'labels.json'))
 
 
+def sandbox_errors(folder):
+    """A sandbox in px (SPEC 25) takes only a decor.svg and labels.json in px."""
+    if not LY.px_folder(folder):
+        return []
+    out = []
+    _, decor, labels = _paths(folder)
+    try:
+        if os.path.exists(decor) and not LY.is_px(LY.parse(decor)):
+            out.append(('structure', 'decor.svg must keep the canvas of the file agent-in prepared: viewBox "0 0 2048 '
+                        '2048", in px, one group per area', None))
+    except etree.XMLSyntaxError:
+        pass                                              # read_decor says so
+    if LY.read_labels(labels)[1] is False:
+        out.append(('labels', 'labels.json must say "units": "px" and give every position in px', None))
+    return out
+
+
 def run(bundle, folder=None, repo='.', count=True):
     """Check the decorator's sandbox outputs; write folder/decorcheck.json and .md. With `count` the run is a round
     (sandbox.count_round). The sandbox's L11 problems (leaks in its inputs, process) are errors too."""
@@ -594,10 +631,15 @@ def run(bundle, folder=None, repo='.', count=True):
     if count:
         sandbox.count_round(folder, 'decorator')
     raw = check(bundle, *_paths(folder), repo)
-    raw['errors'] += [('leak', p, None) for p in sandbox.verify(folder, repo, pin=False)]
+    raw['errors'] += [('leak', p, None) for p in sandbox.verify(folder, repo, pin=False)] + sandbox_errors(folder)
+    px = LY.px_folder(folder)
+    if px:
+        raw['measures'] = LY.px_measures(raw['measures'])
     res = {'errors': [], 'warnings': [], 'measures': raw['measures']}
     for key in ('errors', 'warnings'):
-        res[key] = [{'check': c, 'message': msg, 'at': list(at) if at else None} for c, msg, at in raw[key]]
+        res[key] = [{'check': c, 'message': msg, 'at': list(DC.put(at, px)) if at else None} for c, msg, at in raw[key]]
+    if px:
+        res['units'] = 'px'
     res['passed'] = not res['errors']
     with open(os.path.join(folder, 'decorcheck.json'), 'w', encoding='utf-8') as fh:
         json.dump(res, fh, indent=1, sort_keys=True)
@@ -622,6 +664,9 @@ def zone_check(bundle, repo='.'):
 def preview_check(bundle, folder, repo='.'):
     """The free check of `compose --preview` for the decorator: decorcheck's errors as text lines, nothing written."""
     res = check(bundle, *_paths(folder), repo)
+    res['errors'] += sandbox_errors(folder)
+    px = LY.px_folder(folder)
     lines = [f'decor check (free, not a decorcheck round): {len(res["errors"])} errors']
-    lines += [f'- {c}: {msg}' + (f' at ({at[0]:.1f}, {at[1]:.1f})' if at else '') for c, msg, at in res['errors']]
+    lines += [f'- {c}: {msg}' + (f' at ({at[0]:.1f}, {at[1]:.1f})' if at else '')
+              for c, msg, at in ((c, msg, DC.put(at, px) if at else None) for c, msg, at in res['errors'])]
     return lines

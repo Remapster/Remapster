@@ -13,6 +13,7 @@ from shapely.geometry import Point, box
 
 from tools.mapgen import brief, imgio, sandbox
 from tools.mapgen import drawcheck as DC
+from tools.mapgen import layout as LY
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.imgio import atomic_write
 from tools.mapgen.tests import test_compose as TC
@@ -26,6 +27,16 @@ DRAWING = TC.HEAD + '''
 <g id="walls"><path id="wall.out" class="rm-m-wall_built" d="M20,60 L20,20 L220,20 L220,68 M220,72 L220,120 L20,120 L20,80"/></g>
 </svg>
 '''
+# The same street as the cartographer draws it: the area layout, in px (SPEC 25).
+PX_FLOOR = '<rect id="floor-1" class="rm-f-floor_built" x="80" y="80" width="800" height="400"/>'
+PX_DRAWING = f'''<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<g id="market-street" data-name="Market Street">
+{PX_FLOOR}
+<path id="wall-1" class="rm-s-wall_built" d="M80,240 L80,80 L880,80 L880,272 M880,288 L880,480 L80,480 L80,320"/>
+</g>
+</svg>
+'''
+HALF = PX_DRAWING.replace('width="800"', 'width="400"')
 
 
 def make_map(repo, ornaments=True):
@@ -88,9 +99,10 @@ class BriefTests(Sandbox):
     def test_facts(self):
         with open(brief.path(self.b)) as fh:
             text = fh.read()
-        for want in ('| z1 |', '| _1 |', 'homepoint_1', '(2.0, 4.0) map units', '--shifted',
-                     'Kind: **town**', '1.0 map units per yalm'):
+        for want in ('| z1 |', '| _1 |', 'homepoint_1', '(8, 16) px', '--shifted',
+                     'Kind: **town**', '4 px per yalm', '(400, 280)', '| 0 | 20000.0 |'):
             self.assertIn(want, text)
+        self.assertNotIn('map unit', text)
         self.assertIsNone(sandbox.TRACES.search(text))
         self.assertEqual(text, brief.text(self.b, self.repo.root))             # deterministic
 
@@ -105,7 +117,7 @@ class BriefTests(Sandbox):
 class AgentInTests(Sandbox):
     def test_files(self):
         man = sandbox.read_manifest(self.folder)
-        for rel in ('skill/SKILL.md', 'skill/drawing.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'format.md', 'features.geojson',
+        for rel in ('skill/SKILL.md', 'skill/drawing.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'features.geojson', 'drawing.svg', 'style/stencils.json',
                     'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
                     'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/door.svg'):
             self.assertIn(rel, man, rel)
@@ -123,11 +135,11 @@ class AgentInTests(Sandbox):
 
     def test_hardlinks_and_writers(self):
         """Linked files share the inode and become read-only, and a writer still replaces the original."""
-        orig = os.path.join(self.b.zone, 'features.geojson')
-        self.assertEqual(os.stat(orig).st_ino, os.stat(self.path('features.geojson')).st_ino)
+        orig = os.path.join(self.b.zone, 'heightmap.L0.json')
+        self.assertEqual(os.stat(orig).st_ino, os.stat(self.path('heightmap.L0.json')).st_ino)
         self.assertFalse(os.access(orig, os.W_OK))
         atomic_write(orig, '{}')
-        with open(self.path('features.geojson')) as fh:
+        with open(self.path('heightmap.L0.json')) as fh:
             self.assertNotEqual(fh.read(), '{}')                             # the sandbox keeps its copy
 
     def test_extracted_layers_replace_the_level_maps(self):
@@ -144,7 +156,7 @@ class AgentInTests(Sandbox):
             self.assertIn(rel, man)
         for rel in ('heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.webp'):
             self.assertNotIn(rel, man)
-        r = subprocess.run([sys.executable, os.path.join(folder, 'view.py'), 'height', '100', '40', '40', '--over',
+        r = subprocess.run([sys.executable, os.path.join(folder, 'view.py'), 'height', '400', '160', '160', '--over',
                             'steps'], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn('heightmap.ground', r.stderr)
@@ -257,19 +269,19 @@ class AgentInTests(Sandbox):
 class AgentOutTests(Sandbox):
     def test_copies_after_drawcheck(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(DRAWING)
+            fh.write(PX_DRAWING)
         with open(self.path('out', 'labels.json'), 'w') as fh:
-            json.dump({'labels': [{'id': 'sq', 'type': 'place', 'anchor': {'map': [160, 60]},
+            json.dump({'units': 'px', 'labels': [{'id': 'sq', 'type': 'place', 'anchor': {'map': [640, 240]},
                                    'label': {'text': 'Square'}, 'note': 'brief'}]}, fh)
         DC.run(self.b, self.folder, self.repo.root, crops=False)
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
-            self.assertEqual(fh.read(), DRAWING)
+            self.assertEqual(fh.read(), PX_DRAWING)
 
     def test_takes_only_what_a_round_passed(self):
         """agent-out's own run is no free check: the last counted round must have passed on out/ as it is."""
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(DRAWING)
+            fh.write(PX_DRAWING)
         for want in ('no drawcheck round', 'out/ changed'):
             with self.assertRaises(SystemExit) as e:
                 sandbox.take_out(self.b, self.repo.root)
@@ -278,7 +290,7 @@ class AgentOutTests(Sandbox):
             with open(self.path('out', 'drawing.svg'), 'a') as fh:
                 fh.write('\n')
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(DRAWING.replace('M20,20 L220,20 L220,120 L20,120 Z', 'M20,20 L120,20 L120,120 L20,120 Z'))
+            fh.write(HALF)
         DC.run(self.b, self.folder, self.repo.root, crops=False)
         with self.assertRaises(SystemExit) as e:
             sandbox.take_out(self.b, self.repo.root)
@@ -287,7 +299,7 @@ class AgentOutTests(Sandbox):
 
     def test_findings_are_checked(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(DRAWING)
+            fh.write(PX_DRAWING)
         DC.run(self.b, self.folder, self.repo.root, crops=False)
         for bad, want in (({'id': 'x'}, 'want a list'), ([{'id': 'x', 'text': 'as the art shows'}], '"art"'),
                           ([{'id': 'x', 'text': 'a wall', 'applies_to': [0, 0, 10, 10]}], 'must be an object')):
@@ -303,7 +315,7 @@ class AgentOutTests(Sandbox):
 
     def test_errors_stop_it(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(DRAWING.replace('M20,20 L220,20 L220,120 L20,120 Z', 'M20,20 L120,20 L120,120 L20,120 Z'))
+            fh.write(HALF)
         with self.assertRaises(SystemExit):
             sandbox.take_out(self.b, self.repo.root)
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
@@ -311,7 +323,7 @@ class AgentOutTests(Sandbox):
     def test_resume_from_the_failed_attempt(self):
         """SPEC 22: agent-in --from-failed starts the send-back from the refused drawing, its notes, findings and
         last report, with fresh rounds."""
-        failed = DRAWING.replace('M20,20 L220,20 L220,120 L20,120 Z', 'M20,20 L120,20 L120,120 L20,120 Z')
+        failed = HALF
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(failed)
         with open(self.path('out', 'notes.md'), 'w') as fh:
@@ -449,18 +461,18 @@ class MeasureTests(Sandbox):
         return r.stdout
 
     def test_outline(self):
-        out = self.measure('outline', 0, 0, 256, 256)
-        self.assertIn('2 floors shown', out)                                  # the street steps 6 yalm at u 120
-        self.assertIn('box 20.00 20.00 120.00 120.00', out)
-        self.assertRegex(out, r'\(120\.00, (20|120)\.00\) -> \(120\.00, (120|20)\.00\)\s+100\.0')   # one straight run
-        self.assertIn('d="M', out)
-        only = self.measure('outline', 0, 0, 256, 256, '--at', 50, 50)
+        out = self.measure('outline', 0, 0, 1024, 1024)
+        self.assertIn('2 floors shown', out)                                  # the street steps 6 yalm at u 480
+        self.assertIn('box 80 80 480 480', out)
+        self.assertRegex(out, r'\(480\.0, (80|480)\.0\) -> \(480\.0, (480|80)\.0\)\s+100\.0')   # one straight run
+        self.assertRegex(out, r'd="M\d+,\d+ L\d+,\d+ ')                      # on whole px
+        only = self.measure('outline', 0, 0, 1024, 1024, '--at', 200, 200)
         self.assertIn('1 floors shown', only)
-        self.assertIn('box edge', self.measure('outline', 50, 50, 100, 100))
+        self.assertIn('box edge', self.measure('outline', 200, 200, 400, 400))
 
     def test_line(self):
-        out = self.measure('line', 10, 70, 230, 70)
-        self.assertIn('step at (120', out)
+        out = self.measure('line', 40, 280, 920, 280)
+        self.assertIn('step at (480', out)
         self.assertIn('0.0 -> 6.0 yalm', out)
         self.assertEqual(out.count('  nothing'), 2)
 
@@ -472,34 +484,34 @@ class ViewTests(Sandbox):
         return r.stdout.strip()
 
     def test_texture_crop_and_ruler(self):
-        out = self.view('texture', 100, 40, 64)
+        out = self.view('texture', 400, 160, 256)
         self.assertTrue(out.startswith(self.path('views')))
         img = Image.open(out)
-        self.assertEqual(img.size, (512 + 2 * 28, 512 + 2 * 28))             # 64 units at 2 px, shown at 512
+        self.assertEqual(img.size, (512 + 2 * 34, 512 + 2 * 34))             # 256 px at half size, shown at 512
         a = np.asarray(img.convert('RGB'))
         self.assertEqual(tuple(a[300, 300]), (0, 120, 0))
-        self.assertTrue((a[:28] < 100).any())                                  # ruler ticks and numbers
+        self.assertTrue((a[:34] < 100).any())                                  # ruler ticks and numbers
 
     def test_steps_overlay(self):
-        """--over steps marks the 6-yalm step at x = 120 in blue, and nothing on the flat street."""
-        out = self.view('height', 100, 40, 40, '--over', 'steps')
+        """--over steps marks the 6-yalm step at x = 480 in blue, and nothing on the flat street."""
+        out = self.view('height', 400, 160, 160, '--over', 'steps')
         a = np.asarray(Image.open(out).convert('RGB')).astype(int)
         blue = (a[..., 2] > 200) & (a[..., 0] < 80)
-        k = (a.shape[1] - 2 * 28) / 40
-        self.assertTrue(blue[28 + int(30 * k), 28 + int(20 * k) - 2:28 + int(20 * k) + 3].any())   # x = 120
-        self.assertFalse(blue[28 + int(30 * k), 28 + int(5 * k)])                                  # x = 105
+        k = (a.shape[1] - 2 * 34) / 40
+        self.assertTrue(blue[34 + int(30 * k), 34 + int(20 * k) - 2:34 + int(20 * k) + 3].any())   # x = 480
+        self.assertFalse(blue[34 + int(30 * k), 34 + int(5 * k)])                                  # x = 420
 
     def test_gamemap_shifted(self):
-        out = self.view('gamemap', 90, 40, 20, '--shifted')
+        out = self.view('gamemap', 360, 160, 80, '--shifted')
         a = np.asarray(Image.open(out).convert('RGB')).astype(int)
         red = (a[..., 0] - a[..., 1]) > 150
         ys, xs = np.nonzero(red)
         k = 512 / 20
-        self.assertAlmostEqual((xs.mean() - 28) / k, 100 - 90 + 0.5, delta=0.6)  # the data's (100, 50)
-        self.assertAlmostEqual((ys.mean() - 28) / k, 50 - 40 + 0.5, delta=0.6)
+        self.assertAlmostEqual((xs.mean() - 34) / k, 100 - 90 + 0.5, delta=0.6)  # the data's (400, 200) px
+        self.assertAlmostEqual((ys.mean() - 34) / k, 50 - 40 + 0.5, delta=0.6)
 
     def test_height_and_preview(self):
-        self.view('height', 100, 40, 64)
+        self.view('height', 400, 160, 256)
         r = subprocess.run([sys.executable, self.path('view.py'), 'preview', '0', '0', '64'], capture_output=True,
                            text=True)
         self.assertNotEqual(r.returncode, 0)
@@ -508,9 +520,9 @@ class ViewTests(Sandbox):
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
     def test_drawing_overlay(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(DRAWING)
-        out = self.view('texture', 200, 50, 40, '--over', 'drawing')
+            fh.write(PX_DRAWING)
+        out = self.view('texture', 800, 200, 160, '--over', 'drawing')
         a = np.asarray(Image.open(out).convert('RGB')).astype(int)
         k = 512 / 40
-        col = int(28 + (220 - 200) * k)
-        self.assertLess(a[int(28 + 30 * k), col].sum(), 300)                  # the east wall in ink
+        col = int(34 + (220 - 200) * k)
+        self.assertLess(a[int(34 + 30 * k), col].sum(), 300)                  # the east wall in ink

@@ -27,6 +27,7 @@ import shapely
 from lxml import etree
 from shapely.geometry import LineString, MultiLineString, Point, Polygon
 
+from . import layout as LY
 from .bundle import polygons, read_geojson, union
 
 SVG_NS = 'http://www.w3.org/2000/svg'
@@ -70,26 +71,14 @@ TOL = {
 # ---- SVG geometry ------------------------------------------------------------------------------------------------
 
 _NUM = r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?'
-_TOKEN = re.compile(rf'([MmLlHhVvZzCcSsQqTtAa])|({_NUM})')
 
 
 def path_rings(d, curve_steps=8):
-    """Subpaths of an SVG path `d` as (points, closed). Curves are flattened; arcs are refused (ValueError)."""
-    toks = [(m.group(1), m.group(2)) for m in _TOKEN.finditer(d or '')]
+    """Subpaths of an SVG path `d` as (points, closed). Curves are flattened, each to `curve_steps` pieces, an arc to
+    4 * curve_steps a full turn (with curve_steps 1, every curve or arc is its one chord)."""
     out, pts, closed = [], [], False
     x = y = sx = sy = 0.0
-    cmd, i = None, 0
     last_ctrl = None
-
-    def nums(n):
-        nonlocal i
-        vals = []
-        for _ in range(n):
-            if i >= len(toks) or toks[i][1] is None:
-                raise ValueError(f'path: command {cmd} needs {n} numbers')
-            vals.append(float(toks[i][1]))
-            i += 1
-        return vals
 
     def flush():
         nonlocal pts, closed
@@ -97,45 +86,40 @@ def path_rings(d, curve_steps=8):
             out.append((pts, closed))
         pts, closed = [], False
 
-    while i < len(toks):
-        if toks[i][0]:
-            cmd = toks[i][0]
-            i += 1
-            if cmd in 'Zz':
-                closed = True
-                x, y = sx, sy
-                flush()
-                continue
-        elif cmd is None:
-            raise ValueError('path: number before a command')
+    for cmd, v in LY.path_commands(d):
+        if cmd in 'Zz':
+            closed = True
+            x, y = sx, sy
+            flush()
+            last_ctrl = None
+            continue
         rel = cmd.islower()
         c = cmd.upper()
-        if c == 'A':
-            raise ValueError('path: arcs (A) are not supported; use lines or curves')
         if c == 'M':
             flush()
-            dx, dy = nums(2)
-            x, y = (x + dx, y + dy) if rel else (dx, dy)
+            x, y = (x + v[0], y + v[1]) if rel else v
             sx, sy = x, y
             pts = [(x, y)]
-            cmd = 'l' if rel else 'L'
-        elif c == 'L':
-            dx, dy = nums(2)
-            x, y = (x + dx, y + dy) if rel else (dx, dy)
+            last_ctrl = None
+            continue
+        if not pts:                                       # drawn on from where the last subpath closed
+            pts = [(x, y)]
+        if c == 'L':
+            x, y = (x + v[0], y + v[1]) if rel else v
             pts.append((x, y))
         elif c == 'H':
-            v, = nums(1)
-            x = x + v if rel else v
+            x = x + v[0] if rel else v[0]
             pts.append((x, y))
         elif c == 'V':
-            v, = nums(1)
-            y = y + v if rel else v
+            y = y + v[0] if rel else v[0]
             pts.append((x, y))
-        elif c in 'CSQT':
-            n = {'C': 6, 'S': 4, 'Q': 4, 'T': 2}[c]
-            v = nums(n)
+        elif c == 'A':
+            end = (x + v[5], y + v[6]) if rel else (v[5], v[6])
+            pts += LY.arc_points((x, y), [*v[:5], *end], 4 * curve_steps) if curve_steps > 1 else [end]
+            x, y = end
+        else:
             if rel:
-                v = [v[k] + (x if k % 2 == 0 else y) for k in range(n)]
+                v = [t + (x if k % 2 == 0 else y) for k, t in enumerate(v)]
             if c == 'C':
                 ctrl = [(x, y), (v[0], v[1]), (v[2], v[3]), (v[4], v[5])]
             elif c == 'S':
@@ -160,12 +144,13 @@ def path_rings(d, curve_steps=8):
     return out
 
 
-def element_rings(el):
-    """(points, closed) rings of a shape element, in its own coordinates."""
+def element_rings(el, curve_steps=8):
+    """(points, closed) rings of a shape element, in its own coordinates. With curve_steps 1, curves as the points they
+    are drawn with: an arc's ends, an oval's four quarters."""
     tag = etree.QName(el).localname
     f = lambda k, d=0.0: float(el.get(k, d))
     if tag == 'path':
-        return path_rings(el.get('d', ''))
+        return path_rings(el.get('d', ''), curve_steps)
     if tag in ('polygon', 'polyline'):
         v = [float(t) for t in re.findall(_NUM, el.get('points', ''))]
         pts = list(zip(v[0::2], v[1::2]))
@@ -174,12 +159,18 @@ def element_rings(el):
         return [([(f('x1'), f('y1')), (f('x2'), f('y2'))], False)]
     if tag == 'rect':
         x, y, w, h = f('x'), f('y'), f('width'), f('height')
+        rx, ry = f('rx', el.get('ry', 0)), f('ry', el.get('rx', 0))       # one given stands for both
+        rx, ry = min(rx, w / 2), min(ry, h / 2)
+        if rx > 0 and ry > 0:
+            arc = f'a{rx!r},{ry!r} 0 0 1 '
+            return path_rings(f'M{x + rx!r},{y!r} H{x + w - rx!r} {arc}{rx!r},{ry!r} V{y + h - ry!r} {arc}{-rx!r},{ry!r} '
+                              f'H{x + rx!r} {arc}{-rx!r},{-ry!r} V{y + ry!r} {arc}{rx!r},{-ry!r} Z', curve_steps)
         return [([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], True)]
     if tag in ('circle', 'ellipse'):
         cx, cy = f('cx'), f('cy')
         rx = f('r') if tag == 'circle' else f('rx')
         ry = f('r') if tag == 'circle' else f('ry')
-        t = np.linspace(0, 2 * np.pi, 33)[:-1]
+        t = np.linspace(0, 2 * np.pi, 4 * curve_steps + 1)[:-1]
         return [(list(zip(cx + rx * np.cos(t), cy + ry * np.sin(t))), True)]
     return []
 
@@ -220,6 +211,15 @@ class Drawing:
         self.groups = []
         self.errors = []
         self.wall_vertices = 0
+        self.plain = []             # area layout: the walls by the points they are drawn with, curves as chords
+        self.root = None            # the document in map units, its layers as top-level groups (layout.read)
+        self.px = False             # drawn in the area layout: its reports and messages are in px
+        self.whole = [0, 0]         # area layout: coordinates on whole px, all coordinates
+
+
+def put(at, px):
+    """A point or box (map units) in the drawing's own space: px for the area layout."""
+    return LY.px_box(at) if px else at
 
 
 def _cls(el):
@@ -283,7 +283,7 @@ def validate_elements(root, err, repo='.'):
                 if tag != 'use' or not v.startswith('#rm-') or v[4:] not in stencils:
                     err(('structure', f'<{tag}> href {v!r} is not a token stencil', None))
             if name == 'transform' and tag != 'use':
-                err(('structure', f'transform on <{tag}> (write map-unit coordinates)', None))
+                err(('structure', f'transform on <{tag}> (write its coordinates out)', None))
         for c in _cls(el):
             if c not in classes:
                 err(('structure', f'class {c!r} on <{tag}> is not in tokens.css', None))
@@ -295,18 +295,21 @@ def read_drawing(path, repo='.'):
     d = Drawing()
     err = d.errors.append
     try:
-        root = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
+        doc = LY.read(path)
     except (etree.XMLSyntaxError, OSError) as e:
         err(('structure', f'drawing.svg does not parse: {e}', None))
         return d
+    root = d.root = doc.root
+    d.px, d.whole = doc.px, doc.whole
     if etree.QName(root).localname != 'svg':
         err(('structure', 'the root element is not <svg>', None))
         return d
     vb = [float(t) for t in re.findall(_NUM, root.get('viewBox', ''))]
     if vb != [0, 0, 512, 512]:
-        err(('structure', f'viewBox must be "0 0 512 512", is {root.get("viewBox")!r}', None))
+        err(('structure', f'viewBox must be "0 0 2048 2048", is {root.get("viewBox")!r}', None))
     anchors = stencil_anchors(repo)
-    validate_elements(root, err, repo)
+    validate_elements(doc.source, err, repo)
+    d.errors += doc.errors
     top = [g for g in root if isinstance(g.tag, str)]
     names = []
     for g in top:
@@ -370,6 +373,9 @@ def read_drawing(path, repo='.'):
             elif gid in ('walls', 'walls-hidden'):
                 ls = lines_of(rings)
                 (d.walls if gid == 'walls' else d.hidden).extend(ls)
+                if d.px:                                  # an oval is one simple shape, not 32 short walls
+                    rings = element_rings(el, 1)
+                    d.plain += lines_of(rings)
                 d.wall_vertices += sum(len(pts) for pts, _ in rings)
             elif gid in ('interiors', 'buildings'):
                 a = area_of([r for r in rings if r[1]], True)
@@ -757,7 +763,7 @@ def ledges(drawing, data, gaps, E):
                 s['max_yalm'] = None
             found.append(s)
             E('ledges', f'L{k}: {s["length_yalm"]} yalm of its edge drops {s["drop_yalm"]} yalm to the floor of another '
-              f'level with no line (box {" ".join(f"{v:g}" for v in s["box"])}): draw the edge in `walls`',
+              f'level with no line (box {" ".join(f"{v:g}" for v in put(s["box"], drawing.px))}): draw the edge in `walls`',
               s['at'])
     return {'points': total, 'without_line': found}
 
@@ -997,9 +1003,12 @@ def check(drawing, data, labels=None, repo='.', finished=False):
                 E('levels', f'a {g.length / Y:.1f} yalm wall under an upper floor is in `walls`, not `walls-hidden`',
                   _at(g))
     # over-detail and simplicity
-    simp = simplicity(walls_all, Y, data.axes, drawing.wall_vertices or None, t['short_seg'], t['axis_deg'],
+    simp = simplicity(drawing.plain or walls_all, Y, data.axes, drawing.wall_vertices or None, t['short_seg'], t['axis_deg'],
                       t['long_seg'])
     m['simplicity'] = simp
+    if drawing.px:
+        m['whole_px'] = {'coordinates': drawing.whole[1],
+                         'share': round(drawing.whole[0] / drawing.whole[1], 3) if drawing.whole[1] else 1.0}
     if data.town and walls_all and simp['long_share'] < t['long_min']:
         W('long walls', f'{simp["long_share"]:.0%} of wall length is in straight runs of {t["long_seg"]} yalm or '
           f'more (want {t["long_min"]:.0%} in towns): rule long walls as single lines', None)
@@ -1009,7 +1018,8 @@ def check(drawing, data, labels=None, repo='.', finished=False):
     m['crossings'] = [{k: r[k] for k in ('id', 'cover', 'hidden', 'in_walls')} for r in rows]
     for r in rows:
         if r['hidden'] is not None and r['hidden'] < t['crossing_hidden']:
-            W('crossings', f'the street edge under the upper floor at ({r["at"][0]}, {r["at"][1]}) is not in '
+            at = put(r['at'], drawing.px)
+            W('crossings', f'the street edge under the upper floor at ({at[0]}, {at[1]}) is not in '
               f'`walls-hidden` ({r["hidden"]:.0%} of it is): draw it dashed under the bridge', tuple(r['at']))
     if simp['vertices_per_100_yalm'] > t['detail_vpm'] or simp['short_share'] > t['detail_short']:
         W('over-detail', f'{simp["vertices_per_100_yalm"]} wall vertices per 100 yalm (max {t["detail_vpm"]}), '
@@ -1030,7 +1040,8 @@ def check(drawing, data, labels=None, repo='.', finished=False):
                 continue
             gap = drawn.distance(Point(a)) / Y
             if gap > t['label_gap']:
-                W('label anchor', f'{lab.get("id", "?")}: its anchor ({a[0]}, {a[1]}) is {gap:.1f} yalm from anything '
+                to = put(a, drawing.px)
+                W('label anchor', f'{lab.get("id", "?")}: its anchor ({to[0]}, {to[1]}) is {gap:.1f} yalm from anything '
                   f'drawn (max {t["label_gap"]}): anchor it on what it names', (float(a[0]), float(a[1])))
     m['main_axis_deg'] = round(data.axes, 1)
     return {'errors': errors, 'warnings': warnings, 'measures': m}
@@ -1146,7 +1157,7 @@ def report_md(res, details=DETAILS):
     m = res['measures']
     lines = [f'# drawcheck: {"pass" if not res["errors"] else "FAIL"}', '',
              f'{len(res["errors"])} errors, {len(res["warnings"])} warnings. One line per problem, with its place in '
-             f'map units and its crop. {details} has the measures and the floor nobody walks; read it only when a '
+             f'{res.get("units", "map units")} and its crop. {details} has the measures and the floor nobody walks; read it only when a '
              'line here is not enough.', '']
     if res['errors']:
         lines += ['## Errors', '']
@@ -1161,6 +1172,8 @@ def report_md(res, details=DETAILS):
         lines.append('')
     if res['warnings']:
         lines += ['## Warnings', ''] + [_line(f) for f in res['warnings']] + ['']
+    if 'whole_px' in m:
+        lines += [f'{m["whole_px"]["share"]:.0%} of the drawing\'s coordinates are whole px (for information).', '']
     return '\n'.join(lines)
 
 
@@ -1187,11 +1200,22 @@ GEOMETRY = ('structure', 'coverage', 'spill', 'no roofs', 'levels', 'walls on th
 def preview_check(bundle, folder, repo='.'):
     """The free geometry check of `compose --preview` (SPEC 18): drawcheck's geometry errors on folder/out/drawing.svg,
     as text lines. Not a round: nothing is logged or written, and there are no crops or warnings."""
-    res = check(read_drawing(os.path.join(folder, 'out', 'drawing.svg'), repo), Data(bundle), None, repo)
+    drawing = read_drawing(os.path.join(folder, 'out', 'drawing.svg'), repo)
+    res = check(drawing, Data(bundle), None, repo)
+    res['errors'] += sandbox_errors(folder, drawing)
     errs = [(c, msg, at) for c, msg, at in res['errors'] if c in GEOMETRY]
     lines = [f'geometry check (free, not a drawcheck round): {len(errs)} errors']
-    lines += [f'- {c}: {msg}' + (f' at ({at[0]:.1f}, {at[1]:.1f})' if at else '') for c, msg, at in errs]
+    lines += [f'- {c}: {msg}' + (f' at ({at[0]:.1f}, {at[1]:.1f})' if at else '')
+              for c, msg, at in ((c, msg, put(at, drawing.px) if at else None) for c, msg, at in errs)]
     return lines
+
+
+def sandbox_errors(folder, drawing):
+    """A sandbox in px (SPEC 25) takes only a drawing in px."""
+    if LY.px_folder(folder) and drawing.root is not None and not drawing.px:
+        return [('structure', 'drawing.svg must keep the canvas of the file agent-in prepared: viewBox "0 0 2048 2048", '
+                 'in px, one group per area', None)]
+    return []
 
 
 def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
@@ -1208,12 +1232,13 @@ def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
     data = Data(bundle, tol)
     drawing = read_drawing(os.path.join(folder, 'out', 'drawing.svg'), repo)
     lp = os.path.join(folder, 'out', 'labels.json')
-    labels = None
-    if os.path.exists(lp):
-        with open(lp, encoding='utf-8') as fh:
-            doc = json.load(fh)
-        labels = doc.get('labels', []) if isinstance(doc, dict) else doc
+    labels = LY.read_labels(lp)[0] if os.path.exists(lp) else None
     raw = check(drawing, data, labels, repo)
+    raw['errors'] += sandbox_errors(folder, drawing)
+    left = [g for g in drawing.root.iter() if g.get('data-area') == LY.UNSORTED[0]] if drawing.px else []
+    if left:
+        raw['warnings'].append(('areas', f'{len(left)} pieces are still in `{LY.UNSORTED[0]}`: move each to the group of '
+                                'its area', None))
     res = {'errors': [], 'warnings': [], 'measures': raw['measures'], 'tolerances': data.tol}
     views = os.path.join(folder, 'views', 'drawcheck')
     if crops:                                     # this round's crops only: last round's would point at old places
@@ -1226,7 +1251,7 @@ def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
         return rel
     for key in ('errors', 'warnings'):
         for i, (c, msg, at) in enumerate(raw[key]):
-            f = {'check': c, 'message': msg, 'at': list(at) if at else None}
+            f = {'check': c, 'message': msg, 'at': list(put(at, drawing.px)) if at else None}
             if crops and at:
                 f['crop'] = crop_to(at, f'{key[0]}{i:02d}-{c.replace(" ", "-")}')
             res[key].append(f)
@@ -1237,6 +1262,8 @@ def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
         for name, p in places:
             u0, v0, u1, v1 = p['box']
             p['crop'] = crop_to(((u0 + u1) / 2, (v0 + v1) / 2), name, max(24.0, u1 - u0 + 8, v1 - v0 + 8))
+    if drawing.px:                                # the agent's reports are in its own space
+        res['measures'], res['units'] = LY.px_measures(res['measures']), 'px'
     res['passed'] = not res['errors']
     with open(os.path.join(folder, 'drawcheck.json'), 'w', encoding='utf-8') as fh:
         json.dump(res, fh, indent=1, sort_keys=True)

@@ -154,7 +154,7 @@ def main(argv=None):
     p.add_argument('--text', help='notes add: the instruction')
     p.add_argument('--why', help='notes add: the reason for it')
     p.add_argument('--reason', help='notes add, kind floor: why the floor is not walkable')
-    p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='notes add: applies to a box')
+    p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='notes add: applies to a box, in map units (a place in px, from a drawing or a report, divided by 4)')
     p.add_argument('--sub-area', type=int, help='notes add: applies to a sub-area')
     p.add_argument('--feature', help='notes add: applies to a feature id')
     p.add_argument('--preview', action='store_true', help='compose: write only the agent preview, agent-in/preview/map.png')

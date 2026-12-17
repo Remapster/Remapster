@@ -13,7 +13,6 @@ Only our own work goes in: the composed map and the extracted height maps (rebui
 folder). The texture and game maps (Square Enix renders) and Spalose's art never do; `drawsheet` sets those beside the
 map in the run's review/ folder for a local eye check. The folder is rewritten whole, so a spot that is gone leaves no file behind.
 """
-import json
 import os
 import re
 import shutil
@@ -25,6 +24,7 @@ from PIL import Image
 from . import imgio
 from .drawsheet import height_panel
 from .extract import captioned, row, stack
+from .layout import units_box
 from .notes import ROLES, review_spots, status
 
 SHEETS_DIR = 'docs/mapgen/sheets'
@@ -67,10 +67,7 @@ def street_box(bundle, repo='.'):
     parts = [f['geometry'] for f in feats if f['properties'].get('kind') == 'walkable']
     from .sandbox import exits_doc
     labels = exits_doc(bundle, repo)['exits']
-    lp = os.path.join(bundle.zone, 'labels.json')
-    if os.path.exists(lp):
-        with open(lp, encoding='utf-8') as fh:
-            labels += json.load(fh).get('labels', [])
+    labels += C.read_labels(os.path.join(bundle.zone, 'labels.json'))
     tokens, names = C.load_tokens(repo), C.zone_namer(repo)
     parts += [r for r in (label_box(lab, bundle.frame(), tokens, names) for lab in labels) if r is not None]
     u0, v0, u1, v1 = shapely.union_all(parts).bounds if parts else (0, 0, 512, 512)
@@ -88,7 +85,7 @@ def spots(bundle):
         return a[0] >= r[0] - t and a[1] >= r[1] - t and a[2] <= r[2] + t and a[3] <= r[3] + t
     for role in ROLES:
         for f in status(bundle, role).get('findings', []):
-            box = (f.get('applies_to') or {}).get('box')
+            box = units_box(f)
             if box and not any(inside(box, r) for r in shown):
                 out.append({'name': f'{role}-{f["id"]}', 'why': f['text'], 'box': box})
     seen, unique = set(), []

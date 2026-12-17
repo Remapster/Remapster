@@ -6,7 +6,7 @@ It is a first draft for Spalose to correct. Every value is in [`tokens.json`](to
 
 ## Scale
 
-The hand-drawn maps are 2048 px. Generated maps use the game's 512 map space as their viewBox, so 1 map unit is 4 px of art. All sizes here are **px at 2048**, because that is what you see when you open a PNG. The build writes two CSS classes per line weight: `rm-s-<name>` in px for stencils, and `rm-m-<name>` in map units for the map geometry.
+The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px at 2048**, what you see when you open a PNG. The agents draw in these px, with the stroke classes `rm-s-<name>`. (The finished `map.svg` keeps the game's 512 space; `compose` converts, and swaps each `rm-s-` class for its twin there.)
 
 ## Line weights
 
@@ -29,7 +29,7 @@ Every ink line carries a soft shadow 1 px right and 2 px down, blurred 2 px, at 
 
 ### Wobble
 
-Only natural edges wobble: field walls and coasts, water edges, decorations. Town and dungeon walls, buildings, grid and leaders stay straight; the art draws those with a ruler.
+Only natural edges wobble: the class `wall`, for edges on rock, sand, grass or snow. Built walls (`wall_built`, on brick, tile or planks), buildings, grid and leaders stay as drawn; the art draws those with a ruler.
 
 - Offset the line sideways by smooth noise: amplitude 1.2 px, wavelength about 24 px.
 - Vary the width between 3 and 5 px with a second, slower noise (wavelength about 60 px).
@@ -87,7 +87,7 @@ What surprised me: the maps are nearly monochrome. Snowfields, deserts and grass
 - **Forest.** Scatter `tree`, `conifer`, `canopy` or `palm` stencils at 30-60 px spacing with small random size (90-110%) and no rotation. `rm-hatch-forest` is a fallback.
 - **Water lines.** `rm-hatch-water` exists for monochrome prints and is off by default.
 
-Patterns are in px; each has a `-m` twin scaled for the 512 map viewBox (`fill="url(#rm-hatch-water-m)"`).
+Patterns are in px; each has a `-m` twin for the finished map (`fill="url(#rm-hatch-water-m)"`).
 
 ## Shading
 
@@ -130,7 +130,7 @@ Write capitals into the text itself. rsvg and Inkscape ignore CSS `text-transfor
 
 Placement rules, from the [ornament survey](../ornaments/survey.md):
 
-- Exit labels sit about 48 map units (194 px) out from the exit, along the exit direction, with a thin arrow between the corridor end and the text. Town exits to fields and dungeons are red (`label_exit_field`); Mog House exits say "Residential Area" in blue.
+- Exit labels sit about 194 px out from the exit, along the exit direction, with a thin arrow between the corridor end and the text. Town exits to fields and dungeons are red (`label_exit_field`); Mog House exits say "Residential Area" in blue.
 - Building callouts stack in tidy columns beside the town, each with a leader that runs level and bends once into the building.
 - Streets and squares sit inside the geometry, rotated along the street when the street is not level.
 - Region names have no leader and sit inside or beside their area. Sea names spread over two or three lines and follow the coast.
@@ -164,7 +164,7 @@ The POC's `walkable` group becomes the walkable fill inside `terrain`; its `wall
 
 Layers marked "generated" only have `.gen`. To change a generated label or ornament, use the overrides in the map's ornament file. To replace a piece of generated geometry, draw the new one in `.art`; until question 11 in the [README](README.md) is settled, hide the generated original by listing its id under `hidden` in `metadata/mapgen/<map>.json`. To change how every map looks, edit `tokens.json` or a stencil instead.
 
-Map geometry uses the `rm-m-*` classes, so a token change restyles every map on the next build without touching the paths.
+Map geometry takes its look from classes, so a token change restyles every map on the next build without touching the paths.
 
 ## Stencils
 
@@ -175,10 +175,10 @@ One file per stencil in [`../../assets/stencils/`](../../assets/stencils/), each
 - Colours come only from classes (`rm-f-tree`, `rm-s-detail`, `rm-c-ink`...). No colour is written in a stencil, so a palette change in the tokens reaches every stencil.
 - North is up, light from the north-west. Stairs climb towards the top of the symbol; doors, bridges and cliff segments lie along x and are rotated by the generator.
 
-The generator places one like this, in map units (size and anchor divided by 4):
+Place one like this, at its size, with its anchor on the point (px, py):
 
 ```xml
-<use href="#rm-tree" x="{px - 22/4}" y="{py - 50/4}" width="11" height="13"/>
+<use href="#rm-tree" x="{px - 22}" y="{py - 50}" width="44" height="52"/>
 ```
 
 | stencil | seen on | | stencil | seen on |

@@ -134,8 +134,9 @@ class DrawcheckTests(Base):
         self.assertIn('structure', self.errors(self.good(doors='<use href="#rm-dragon" x="30" y="50"/>')))
         self.assertIn('structure', self.errors(self.good(doors='<use href="other.svg#rm-door" x="30" y="50"/>')))
 
-    def test_arcs_refused(self):
-        self.assertIn('structure', self.errors(self.good(walls=GOOD_WALLS + ' M0,0 A5,5 0 0 1 10,0')))
+    def test_path_data_that_does_not_parse(self):
+        for bad in (' M0,0 A5,5 0 0 2 10,0', ' M0,0 L5', ' M0,0 X5,5', ' M0,0 L5,5 Z 3,3'):
+            self.assertIn('structure', self.errors(self.good(walls=GOOD_WALLS + bad)), bad)
 
     def test_stairs_are_the_decorators(self):
         """SPEC 20: a `stairs` group, a step line or the stairs stencil in drawing.svg is a structure error."""

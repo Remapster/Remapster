@@ -16,9 +16,9 @@
 
 The layers are the names in heightmap.<L>.webp here (the brief describes them); --layer defaults to the first.
 
-(u0, v0) is the crop's top-left corner and <size> its side, in map units (the 512 space of drawing.svg). The crop is
-written to views/<source>-<layer>-<u0>-<v0>-<size>.png (zoom: views/zoom-<u0>-<v0>-<u1>-<v1>.png), at most 1024 px
-(--px; zoom: a panel), with a ruler in map units on its border. --over draws the height steps (blue: where the height map of the crop's layer ends or steps by more than
+(u0, v0) is the crop's top-left corner and <size> its side, in px of the 2048 px map, as in drawing.svg. The
+crop is written to views/<source>-<layer>-<u0>-<v0>-<size>.png (zoom: views/zoom-<u0>-<v0>-<u1>-<v1>.png), at most 1024 px
+(--px; zoom: a panel), with a ruler in px of the map on its border. --over draws the height steps (blue: where the height map of the crop's layer ends or steps by more than
 1 yalm between neighbouring pixels), the drawing (out/drawing.svg, or the approved drawing.svg here when out/ has
 none) and/or the decor (out/decor.svg) on top; the last two need rsvg-convert. Reads only files in this folder. Needs
 numpy and Pillow.
@@ -34,12 +34,17 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MARGIN = 28
+MARGIN = 34
+SIZE = 2048.0                     # px across the map: every position here is in these
+# the layers from bottom to top, as they lie on the finished map (floor-L<k> goes between `water` and `context`)
+LAYERS = ['water', 'floor', 'context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'stairs', 'landmarks', 'doors',
+          'decorations']
 
 
 @functools.lru_cache(maxsize=None)
@@ -67,11 +72,11 @@ def read_window(name, x, y, w, h):
 
 @functools.lru_cache(maxsize=32)
 def crop_source(name, u0, v0, size, shift=(0.0, 0.0), height=None):
-    """The map-unit box (u0, v0, size wide, `height` tall, default square) of an image, sampled (u + dx, v + dy), at
-    the image's own resolution, or at 4 times that for a shift of a part of a pixel (the game map has 1 px a map unit and
-    its shift is in quarters). Cached: a zoom reuses its crops (a whole 8192 px map is too big to keep decoded)."""
+    """The box (u0, v0, size wide, `height` tall, default square) of an image, sampled (u + dx, v + dy), at
+    the image's own resolution, or at 4 times that for a shift of a part of a pixel (the game map has one pixel per 4 px and its
+    shift is in whole px). Cached: a zoom reuses its crops (a whole 8192 px map is too big to keep decoded)."""
     side = sidecar(name)
-    k = side['size'][0] / 512.0
+    k = side['size'][0] / SIZE
     if any(d * k % 1 for d in shift):
         x, y = (int(math.floor((t + d) * k * 4 + 0.5)) for t, d in zip((u0, v0), shift))
         w = max(1, int(round(size * k * 4)))
@@ -145,6 +150,27 @@ def drawing_source(names=('out/drawing.svg', 'drawing.svg')):
     return next((os.path.join(HERE, n) for n in names if os.path.exists(os.path.join(HERE, n))), None)
 
 
+def in_layers(text):
+    """The SVG `text` with the pieces of its area groups in layer order, as they lie on the finished map: a floor of one
+    area must not hide the walls of the next. Any other SVG comes back as it is."""
+    ET.register_namespace('', 'http://www.w3.org/2000/svg')
+    ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
+    root = ET.fromstring(text)
+    if root.get('viewBox', '').split() != ['0', '0', '2048', '2048']:
+        return text
+    pieces = []
+    for area in root.findall('{http://www.w3.org/2000/svg}g'):
+        for el in area:
+            floor = el.get('id', '').startswith('floor-') or 'rm-f-floor' in el.get('class', '')
+            layer = el.get('data-layer') or ('floor-L0' if floor else 'walls')
+            level = int(layer[7:]) if re.fullmatch(r'floor-L\d+', layer) else 0
+            name = 'floor' if layer.startswith('floor-') else layer
+            pieces.append((LAYERS.index(name) if name in LAYERS else len(LAYERS), level, len(pieces), el))
+        root.remove(area)
+    root.extend(el for *_, el in sorted(pieces, key=lambda p: p[:3]))
+    return ET.tostring(root, encoding='unicode')
+
+
 def drawing_overlay(img, u0, v0, size, names=('out/drawing.svg', 'drawing.svg'), height=None):
     src = drawing_source(names)
     if src is None:
@@ -155,6 +181,11 @@ def drawing_overlay(img, u0, v0, size, names=('out/drawing.svg', 'drawing.svg'),
         return img
     with open(src, encoding='utf-8') as fh:
         text = fh.read()
+    try:
+        text = in_layers(text)
+    except ET.ParseError as e:
+        print(f'{os.path.relpath(src, HERE)} does not parse: {e}', file=sys.stderr)
+        return img
     with open(os.path.join(HERE, 'style', 'tokens.css'), encoding='utf-8') as fh:
         css = fh.read()
     text = re.sub(r'viewBox="[^"]*"', f'viewBox="{u0} {v0} {size} {size if height is None else height}"', text, count=1)
@@ -178,14 +209,14 @@ def drawing_overlay(img, u0, v0, size, names=('out/drawing.svg', 'drawing.svg'),
 
 
 def nice_step(size):
-    for s in (0.5, 1, 2, 5, 10, 20, 50, 100):
+    for s in (1, 2, 5, 10, 20, 50, 100, 200):
         if size / s <= 16:
             return s
-    return 200
+    return 500
 
 
 def ruler(img, u0, v0, size, title=None):
-    """A margin with ticks and numbers in map units on all four sides (the image spans `size` map units across), and
+    """A margin with ticks and numbers in px of the map on all four sides (the image spans `size` of them), and
     `title` above it."""
     w, ht = img.width, img.height
     top = MARGIN + (14 if title else 0)
@@ -226,9 +257,9 @@ def fit(arr, w, h):
 
 
 def game_shift():
-    """The measured shift that lines the game map up with the data, in map units, or None when none stands out."""
+    """The measured shift that lines the game map up with the data, in px, or None when none stands out."""
     sh = sidecar('gamemap').get('shift')
-    return tuple(sh['map_units']) if sh else None
+    return tuple(sh['px_2048']) if sh else None
 
 
 def zoom(u0, v0, u1, v1, layer=None, with_steps=False, px=1024):
@@ -240,7 +271,7 @@ def zoom(u0, v0, u1, v1, layer=None, with_steps=False, px=1024):
     names = layers()
     layer = layer or (names[0] if names else None)
     here = lambda n: os.path.exists(os.path.join(HERE, f'{n}.json'))
-    k = max([sidecar(n)['size'][0] / 512.0 for n in (f'texturemap.{x}' for x in names) if here(n)] or [1.0])
+    k = max([sidecar(n)['size'][0] / SIZE for n in (f'texturemap.{x}' for x in names) if here(n)] or [1.0])
     side = min(min(px, 1024), max(256, int(round(max(w, h) * k))))
     pw, ph = (side, max(1, int(round(side * h / w)))) if w >= h else (max(1, int(round(side * w / h))), side)
 
@@ -282,7 +313,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     p.add_argument('source', choices=['texture', 'gamemap', 'height', 'preview', 'zoom'])
     p.add_argument('box', type=float, nargs='+', metavar='N',
-                   help='u0 v0 size; zoom also takes u0 v0 u1 v1 (map units)')
+                   help='u0 v0 size; zoom also takes u0 v0 u1 v1 (px of the 2048 px map)')
     p.add_argument('--layer', help='the layer (texture, height, the steps overlay, zoom\'s drawing panel); default the '
                    'first: ' + ', '.join(layers()))
     p.add_argument('--over', default='', help='steps, drawing, decor, or several: steps,drawing,decor (zoom: steps)')
@@ -332,7 +363,7 @@ def main(argv=None):
         if not os.path.exists(path):
             p.error('no preview/map.png: run compose --preview first')
         with Image.open(path) as im:
-            k = im.width / 512.0
+            k = im.width / SIZE
             box = tuple(int(round(t * k)) for t in (u0, v0, u1, v1))
             arr = np.asarray(im.convert('RGBA').crop(box))
     n = arr.shape[1]

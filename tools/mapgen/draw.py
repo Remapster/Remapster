@@ -41,31 +41,37 @@ def wobble_seed(frame, fid):
     return f'{frame["zone"] * 100 + frame["remapster_map"]}:{fid}'
 
 
-def noise(rnd, wavelength):
+def noise(rnd, wavelength, period=None):
+    """Smooth noise along a line; with `period` (a closed line's length) it ends as it began."""
     waves = [(rnd.uniform(0.6, 1.6), rnd.uniform(0, 2 * math.pi)) for _ in range(4)]
+    if period:
+        waves = [(max(round(f * period / wavelength), 1) * wavelength / period, p) for f, p in waves]
     return lambda s: sum(math.sin(2 * math.pi * s / wavelength * f + p) for f, p in waves) / 4 * 2
 
 
-def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5):
-    """Filled outline (path d) of an open line, offset and widened by seeded noise. Token values are px at 2048."""
+def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False):
+    """Filled outline (path d) of an open line, offset and widened by seeded noise. Token values are px at 2048. A
+    `closed` line (its last point is its first) becomes a band with no seam: an outer and an inner ring (even-odd)."""
     wb, k = tokens['wobble'], tokens['units']['px_per_map_unit']
     rnd = random.Random(seed)
-    off, wid = noise(rnd, wb['offset_wavelength_px'] / k), noise(rnd, wb['width_wavelength_px'] / k)
-    dense, acc = [], 0.0
     pts = list(coords)
+    total = sum(math.dist(a, b) for a, b in zip(pts, pts[1:])) if closed else None
+    off, wid = (noise(rnd, wb[f'{n}_wavelength_px'] / k, total) for n in ('offset', 'width'))
+    dense, acc = [], 0.0
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         seg = math.hypot(x1 - x0, y1 - y0)
         n = max(1, int(seg / step))
         for i in range(n):
             dense.append((x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, acc + seg * i / n))
         acc += seg
-    dense.append((pts[-1][0], pts[-1][1], acc))
+    if not closed:
+        dense.append((pts[-1][0], pts[-1][1], acc))
     if len(dense) < 2:
         return ''
     left, right = [], []
     for i, (x, y, s) in enumerate(dense):
-        xa, ya, _ = dense[max(i - 1, 0)]
-        xb, yb, _ = dense[min(i + 1, len(dense) - 1)]
+        xa, ya, _ = dense[i - 1 if closed else max(i - 1, 0)]
+        xb, yb, _ = dense[(i + 1) % len(dense) if closed else min(i + 1, len(dense) - 1)]
         dx, dy = xb - xa, yb - ya
         ln = math.hypot(dx, dy) or 1.0
         nx, ny = -dy / ln, dx / ln
@@ -74,8 +80,8 @@ def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5):
         half *= width_scale
         left.append((x + nx * (o + half), y + ny * (o + half)))
         right.append((x + nx * (o - half), y + ny * (o - half)))
-    ring = left + right[::-1]
-    return 'M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in ring) + ' Z'
+    rings = [left, right[::-1]] if closed else [left + right[::-1]]
+    return ' '.join('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in ring) + ' Z' for ring in rings)
 
 
 # ---- stencils -------------------------------------------------------------------------------------------------------
