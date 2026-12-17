@@ -10,9 +10,9 @@ The game's own map is the composition to follow. It decides what is shown, what 
 
 **Tracing is allowed.** Trace where it saves time: `measure outline` gives a floor's outline from the height map as straight runs, with how far the data strays from each. You choose which runs to keep, join and straighten, the way the game map draws the place. Do not work out outlines vertex by vertex in your head.
 
-Your folder is `agent-in/` (in full: `build/mapgen/<map>/agent-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write `out/drawing.svg` and `out/notes.md`, may write `out/findings.json` (see "When you finish"), and may keep throwaway scripts.
+Your folder is `agent-in/` (in full: `<work root>/runs/<zone>/map<N>/agent-in/`, the path in your prompt, called `<sandbox>` below; `uv run -q python -m tools.mapgen workdir` prints the work root, and map key `245` is `245/map1`, `151_2` is `151/map2`). Everything you may look at is in it. You write `out/drawing.svg` and `out/notes.md`, may write `out/findings.json` (see "When you finish"), and may keep throwaway scripts.
 
-`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `view` means `uv run -q --with numpy,pillow python build/mapgen/<map>/agent-in/view.py` and `measure` means `uv run -q --with numpy,pillow,scipy,shapely python build/mapgen/<map>/agent-in/measure.py`, all run from the repository root. Type them out in full each time.
+`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `view` means `uv run -q --with numpy,pillow python <sandbox>/view.py` and `measure` means `uv run -q --with numpy,pillow,scipy,shapely python <sandbox>/measure.py`, all run from the repository root. Type them out in full each time.
 
 Read `brief.md` once, at the start, with the Read tool, and note what you need from it in `out/notes.md` as you go.
 

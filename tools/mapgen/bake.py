@@ -17,14 +17,13 @@ import urllib.request
 import numpy as np
 
 from . import collision
-from .bundle import BUILD_DIR
 from .params import floor_cos
 from .raster import cover
 
 RECAST_TAG = 'v1.6.0'
 RECAST_URL = f'https://github.com/recastnavigation/recastnavigation/archive/refs/tags/{RECAST_TAG}.tar.gz'
 RECAST_SHA256 = 'd48ca0121962fa0639502c0f56c4e3ae72f98e55d88727225444f500775c0074'
-THIRD_PARTY = os.path.join(os.path.dirname(BUILD_DIR), 'third_party')
+THIRD_PARTY = os.path.join('build', 'third_party')     # a build tool, in the repository's gitignored build/
 RECAST_DIR = os.path.join(THIRD_PARTY, 'recastnavigation')
 BAKE_BIN = os.path.join(THIRD_PARTY, 'bin', 'bake.exe' if os.name == 'nt' else 'bake')
 BAKE_SRC = os.path.join(os.path.dirname(__file__), 'recast', 'bake.cpp')

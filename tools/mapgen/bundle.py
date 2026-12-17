@@ -1,8 +1,10 @@
-"""The per-map bundle: caches in build/mapgen/<map>/, named outputs in zones/<zone>/map<N>/ (SPEC.md section 4), file
-IO, stable ids and the stage log.
+"""The per-map bundle: named outputs in zones/<zone>/map<N>/ (SPEC.md section 4), everything else under the work root
+(`work_root`), plus file IO, stable ids and the stage log.
 
 Stages name files by their bundle path (`frame.json`, `geometry/walkable.geojson`, ...). The names in PUBLISHED live in
-the map's zones/ folder instead, written with sorted keys and through a temporary file; everything else is a cache.
+the map's zones/ folder, written with sorted keys and through a temporary file. The names in CACHED (rebuilt from the
+DATs, reusable across runs and worktrees) live in <work root>/cache/<zone>/map<N>/, and the rest (the agents'
+sandboxes, check output, logs, review images) in the run's folder, <work root>/runs/<zone>/map<N>/.
 """
 import hashlib
 import json
@@ -18,33 +20,84 @@ from .imgio import atomic_write, json_text
 
 log = logging.getLogger('mapgen')
 
-BUILD_DIR = 'build/mapgen'
 ZONES_DIR = 'zones'
+SETTINGS = 'local.settings.json'           # machine settings at the repository root, never committed
+WORK_KEY = 'workDir'                       # its key for the work root
+WORK_DEFAULT = 'build'                     # the work root when the key is absent, relative to the repository
+CACHED = {'collision.npz', 'geometry', 'nav', 'heights', 'render', 'texture', 'ref', 'ornaments.json', 'scene.pkl'}
+README = """# Remapster map pipeline work root
+
+Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). Nothing here is committed.
+
+- runs/<zone>/map<N>/: one pipeline run per map: the agents' sandboxes (survey-in/, agent-in/, decor-in/), check/,
+  compose/, log.txt, the run's notes and reports, and review/ (sheets and reports before the map's pull request picks
+  them). Once the map's pull request has merged, `mapgen all` archives the run into archive/ (`mapgen archive <map>`
+  does one by hand).
+- archive/<date>-<zone>-map<N>.tar.xz: archived runs. When the work root reaches 90% of `workDirCapacity` (GB, in
+  local.settings.json), or without it when its disk is 90% full, the oldest go until it is at 50%.
+- cache/<zone>/map<N>/: rebuilt from the game's DATs (texture and game map renders, the extraction, geometry,
+  collision, nav, heights). Delete it whenever you like; `mapgen all <map>` and `mapgen extract build <map>` rebuild it.
+- cache/gallery/: the gallery's texture-map crops (`mapgen gallery`).
+"""
 PUBLISHED = {('frame.json',): 'frame.json',
              ('geometry', 'walkable.geojson'): 'walkable.geojson',
              ('geometry', 'edges.geojson'): 'edges.geojson',
              ('geometry', 'features.geojson'): 'features.geojson'}
 
 
-def zone_dir(map_key, repo='.'):
-    """The map's folder in zones/: '245' -> zones/245/map1, '151_2' -> zones/151/map2. Every path into zones/ goes
-    through here, so the one-map layout (SPEC Q7) can change in one place."""
+def map_parts(map_key):
+    """('245', 'map1') for '245', ('151', 'map2') for '151_2'."""
     m = re.fullmatch(r'(\d+)(?:_(\d+))?', map_key)
     if not m:
         raise ValueError(f'map key {map_key!r} is not <zone> or <zone>_<n>')
-    return os.path.join(repo, ZONES_DIR, m.group(1), f'map{int(m.group(2) or 1)}')
+    return m.group(1), f'map{int(m.group(2) or 1)}'
+
+
+def zone_dir(map_key, repo='.'):
+    """The map's folder in zones/: '245' -> zones/245/map1, '151_2' -> zones/151/map2. Every path into zones/ goes
+    through here, so the one-map layout (SPEC Q7) can change in one place."""
+    return os.path.join(repo, ZONES_DIR, *map_parts(map_key))
+
+
+def local_settings(repo='.'):
+    """local.settings.json at the repository root as a dict, {} when there is none."""
+    path = os.path.join(repo, SETTINGS)
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def work_root(repo='.'):
+    """The folder for everything the pipeline writes outside git: `workDir` in local.settings.json (~ expanded, a
+    relative path taken from the repository), else build/ in the repository."""
+    return os.path.join(repo, os.path.expanduser(local_settings(repo).get(WORK_KEY) or WORK_DEFAULT))
+
+
+def write_readme(repo='.'):
+    """The work root's README.md, written when missing (every `mapgen` command does this first)."""
+    path = os.path.join(work_root(repo), 'README.md')
+    if not os.path.exists(path):
+        atomic_write(path, README)
+    return path
 
 
 class Bundle:
     def __init__(self, map_key, repo='.'):
         self.map = map_key
         self.repo = repo
-        self.root = os.path.join(repo, BUILD_DIR, map_key)
         self.zone = zone_dir(map_key, repo)
+        work = work_root(repo)
+        self.root = os.path.join(work, 'runs', *map_parts(map_key))      # this map's run
+        self.cache = os.path.join(work, 'cache', *map_parts(map_key))    # rebuilt from the DATs: renders, caches
+        self.extract = os.path.join(self.cache, 'extract')               # the trim.json replay (SPEC 16)
+        self.review = os.path.join(self.root, 'review')                  # sheets and reports before the PR picks them
 
     def _file(self, parts):
         name = PUBLISHED.get(tuple(parts))
-        return os.path.join(self.zone, name) if name else os.path.join(self.root, *parts)
+        if name:
+            return os.path.join(self.zone, name)
+        return os.path.join(self.cache if parts[0] in CACHED else self.root, *parts)
 
     def path(self, *parts):
         p = self._file(parts)

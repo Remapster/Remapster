@@ -50,10 +50,10 @@ def make_map(repo, ornaments=True):
     tex = np.zeros((TC.SIZE, TC.SIZE, 3), np.uint8)
     tex[..., 1] = 120
     for name in ('texturemap.L0', 'texturemap.full'):
-        imgio.write_image(b.zone, name, tex, {'level': 0})
+        imgio.write_image(b.cache, name, tex, {'level': 0})
     game = np.full((512, 512, 4), 255, np.uint8)
     game[54, 102] = (255, 0, 0, 255)                       # the data's (100, 50), drawn 2 right and 4 down
-    imgio.write_image(b.zone, 'gamemap', game, {'shift': {'px_2048': [8, 16], 'map_units': [2.0, 4.0]}})
+    imgio.write_image(b.cache, 'gamemap', game, {'shift': {'px_2048': [8, 16], 'map_units': [2.0, 4.0]}})
     if ornaments:
         repo.settings()
         repo.ornaments({'format': 'remapster-ornaments/1', 'zone': 1, 'map': 1, 'generator': {},
@@ -125,8 +125,9 @@ class AgentInTests(Sandbox):
             self.assertNotEqual(fh.read(), '{}')                             # the sandbox keeps its copy
 
     def test_extracted_layers_replace_the_level_maps(self):
-        """With zones/.../extract/, agent-in places its layer maps and not the level maps or texturemap.full."""
-        ex = os.path.join(self.b.zone, sandbox.EXTRACTED)
+        """With the replay in the cache's extract/, agent-in places its layer maps and not the level maps or
+        texturemap.full."""
+        ex = self.b.extract
         os.makedirs(ex)
         h = TC.street(lambda x, y: np.where(x < 120, 0.0, 6.0))
         imgio.write_height(ex, 'heightmap.ground', h, {'layer': 'ground', 'range': {'floor': [0.0, 6.0]}})

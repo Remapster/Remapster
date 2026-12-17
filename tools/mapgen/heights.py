@@ -2,12 +2,13 @@
 
 heights/L<k>.npy is float32 yalms on the frame grid (2048 by default), NaN where the level has no floor. The highest
 surface wins inside a level. heights/L<k>.png previews it, heights/hillshade.png shades level 0 (azimuth 315°,
-altitude 45°, slope in yalms) with the gaps filled from the nearest floor. These stay in build/.
+altitude 45°, slope in yalms) with the gaps filled from the nearest floor. These stay in the map's cache folder (bundle.work_root).
 
 The data of record is zones/<zone>/map<N>/heightmap.L<k>.webp (SPEC v2 sections 5 and 6): 8-bit, on the height grid
 G_d, one per level that has floor in walkable.geojson; files of other levels are removed. They are compose's tone
-source, committed for every map, so a clean checkout shades the same as one with build/ (SPEC 23). A map with an
-extraction (trim.json, SPEC 16) also has its layer height maps in zones/.../extract/; the agents get those instead.
+source, committed for every map, so a clean checkout shades the same as one with the cache (SPEC 23). A map with an
+extraction (trim.json, SPEC 16) also has its layer height maps, rebuilt from trim.json in the map's cache folder
+(Bundle.extract); the agents get those instead.
 """
 import glob
 import os
@@ -71,7 +72,7 @@ def floor_levels(bundle):
 
 def publish(bundle, frame, rasters):
     """heightmap.L<k>.webp and its sidecar for each level with floor, in the map's folder in zones/; {level: sidecar}. Stale levels
-    are removed, and so are level maps an earlier version left in build/mapgen/<map>/heights/."""
+    are removed, and so are level maps an earlier version left in the cache's heights/."""
     g = grids(frame['s'])['height']
     folder = bundle.zone
     keep = {}

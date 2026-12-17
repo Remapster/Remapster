@@ -2,7 +2,7 @@
 
 You are the surveyor. You gather the floor data a later agent, the cartographer, draws a map from: the texture and height maps, the floor they show and the trims that expose it. Today the pictures of a zone are top-down renders of its 3D models, cut at a fixed height over each floor level. Part of the floor players walk on is hidden in them: under roofs and ceilings, in rooms stacked under other rooms, under bridges and overhangs. Some things the game's own map shows are cut away. Your job is to decide, for one map, what geometry to remove so that every walkable floor is visible from above, and to keep what the map needs for context. You do this by writing one file, `out/trim.json`. A script replays it later without you.
 
-Your sandbox is `build/mapgen/<map>/survey-in/`, where `<map>` is the map key (`245`, or `151_1` for the first map of zone 151). Everything you write goes in it.
+Your sandbox is `<work root>/runs/<zone>/map<N>/survey-in/`, the path in your prompt; `<map>` is the map key (`245`, or `151_1` for the first map of zone 151, which is `151/map1`), and `uv run -q python -m tools.mapgen workdir` prints the work root. Everything you write goes in it.
 
 ## Commands
 
@@ -78,10 +78,10 @@ Vehicles are not floor. The walkable deck of an airship or a boat moored in the 
 - `out/notes.md` holds your notes for people: the layers and why, what you removed and kept and why, each note and what you did with it (where it is in map units, what hid it, what you did), and anything you were unsure of.
 - `out/findings.json` (optional) holds what the owner should decide or know and what the later roles must know (a sealed room, a room that only opens in a cutscene, floor behind a counter): a list of `{"id", "text", "applies_to"}`, where `applies_to` is an object naming a sub-area (`{"sub_area": 456}`), a box (`{"box": [u0, v0, u1, v1]}`, map units: the review sheets crop it) or a feature (`{"feature": "_6j0"}`). It goes into `surveyor.status.json`, and the cartographer and decorator read it in their brief, so it must not mention or describe the hand-drawn art. Never write a notes file: notes are for people.
 
-Someone then runs `agent-out --role surveyor`, which checks the coverage and replays your trim into the map's folder. The replay also writes `extract/floor.geojson`: the floor the layers show that nobody reaches (a fountain's basin, the strip behind a counter).
+Someone then runs `agent-out --role surveyor`, which checks the coverage and replays your trim into the map's cache folder in the work root. The replay also writes `extract/floor.geojson`: the floor the layers show that nobody reaches (a fountain's basin, the strip behind a counter).
 
 ## Rules
 
 - Write only into `out/`, `scratch/` and `views/` of your sandbox; the tools write the views. Do not change code. Small helper scripts of your own go in `scratch/`.
-- Do not open `build/mapgen/<map>/ref/art.png` or anything else derived from the hand-drawn art; the game's map is fine.
+- Do not open `<work root>/cache/<zone>/map<N>/ref/art.png` or anything else derived from the hand-drawn art; the game's map is fine.
 - Prefer few, clear operations that name real objects over many small boxes.

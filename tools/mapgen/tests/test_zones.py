@@ -2,6 +2,7 @@
 reads, atomic writes, the zones path, and the stages' published files."""
 import json
 import os
+import shutil
 import stat
 import tempfile
 import unittest
@@ -236,8 +237,51 @@ class ZoneDirTests(unittest.TestCase):
         b = bundle.Bundle('151_2', '/r')
         self.assertEqual(b._file(('geometry', 'walkable.geojson')), '/r/zones/151/map2/walkable.geojson')
         self.assertEqual(b._file(('frame.json',)), '/r/zones/151/map2/frame.json')
-        self.assertEqual(b._file(('geometry', 'summary.json')), '/r/build/mapgen/151_2/geometry/summary.json')
-        self.assertEqual(b._file(('heights', 'L0.npy')), '/r/build/mapgen/151_2/heights/L0.npy')
+        self.assertEqual(b._file(('geometry', 'summary.json')), '/r/build/cache/151/map2/geometry/summary.json')
+        self.assertEqual(b._file(('heights', 'L0.npy')), '/r/build/cache/151/map2/heights/L0.npy')
+        self.assertEqual(b._file(('check', 'report.md')), '/r/build/runs/151/map2/check/report.md')
+        self.assertEqual(b.extract, '/r/build/cache/151/map2/extract')
+
+
+class WorkRootTests(unittest.TestCase):
+    """The work root: `workDir` in local.settings.json, else build/ in the repository."""
+
+    def setUp(self):
+        self.repo = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.repo)
+
+    def settings(self, doc):
+        with open(os.path.join(self.repo, 'local.settings.json'), 'w', encoding='utf-8') as fh:
+            json.dump(doc, fh)
+
+    def test_absent_file_defaults_to_build(self):
+        self.assertEqual(bundle.work_root(self.repo), os.path.join(self.repo, 'build'))
+
+    def test_absent_key_defaults_to_build(self):
+        self.settings({'ffxi_dir': '/ffxi'})
+        self.assertEqual(bundle.work_root(self.repo), os.path.join(self.repo, 'build'))
+
+    def test_key_present(self):
+        work = os.path.join(self.repo, 'elsewhere')
+        self.settings({'workDir': work})
+        self.assertEqual(bundle.work_root(self.repo), work)
+        b = bundle.Bundle('245', self.repo)
+        self.assertEqual(b.root, os.path.join(work, 'runs', '245', 'map1'))
+        self.assertEqual(b.cache, os.path.join(work, 'cache', '245', 'map1'))
+
+    def test_relative_key_is_from_the_repository(self):
+        self.settings({'workDir': 'scratch-work'})
+        self.assertEqual(bundle.work_root(self.repo), os.path.join(self.repo, 'scratch-work'))
+
+    def test_readme_written_once(self):
+        self.settings({'workDir': 'w'})
+        p = bundle.write_readme(self.repo)
+        self.assertEqual(p, os.path.join(self.repo, 'w', 'README.md'))
+        with open(p, 'w', encoding='utf-8') as fh:
+            fh.write('mine')
+        bundle.write_readme(self.repo)
+        with open(p, encoding='utf-8') as fh:
+            self.assertEqual(fh.read(), 'mine')
 
     def test_grids_match_the_spec_table(self):
         self.assertEqual(frame.grids(0.8), {'height': 2048, 'texture': 8192})

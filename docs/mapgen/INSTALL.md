@@ -99,7 +99,15 @@ The pipeline reads the game's files and never writes them. The client's folder i
 
 On Linux and macOS the client usually lives in a Wine prefix, for example `~/.wine/drive_c/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI`.
 
-Renders and decoded images are Square Enix data. They stay in `build/`, which git ignores.
+Everything the pipeline writes outside git (the runs, the caches rebuilt from the DATs, archived runs) goes to one folder, the work root. Set it with `workDir` in the same `local.settings.json`; without it the work root is `build/` in the repository, which git ignores. A relative path is taken from the repository, and `~` is expanded. `workDirCapacity` (a number, in GB) is optional: once the work root reaches 90% of it, the oldest archived runs are deleted until it is at 50%. Without it the same rule applies to the disk that holds the work root.
+
+```json
+{"ffxi_dir": "C:/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI",
+ "workDir": "D:/remapster-work",
+ "workDirCapacity": 75}
+```
+
+`python -m tools.mapgen workdir` prints the work root. Renders and decoded images are Square Enix data, so they stay there and are never committed.
 
 ## 6. Fonts
 

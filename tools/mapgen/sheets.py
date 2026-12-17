@@ -9,9 +9,9 @@ Writes docs/mapgen/sheets/<zone>/map<N>/, which is committed with the map's PR:
 
 Lossless WebP, about half the bytes of an optimised PNG: 245's 24 sheets take about 2.6 MB.
 
-Only our own work goes in: the composed map and the height maps, both committed already. The texture and game maps
-(Square Enix renders) and Spalose's art never do; `drawsheet` sets those beside the map in build/ for a local eye
-check. The folder is rewritten whole, so a spot that is gone leaves no file behind.
+Only our own work goes in: the composed map and the extracted height maps (rebuilt from trim.json in the map's cache
+folder). The texture and game maps (Square Enix renders) and Spalose's art never do; `drawsheet` sets those beside the
+map in the run's review/ folder for a local eye check. The folder is rewritten whole, so a spot that is gone leaves no file behind.
 """
 import json
 import os
@@ -122,7 +122,7 @@ def build(bundle, repo='.'):
     paths.append(save(captioned(render(text, box, int(round((box[2] - box[0]) * STREET_PX_PER_UNIT))),
                                 f'{bundle.map}: the floor and its labels, box {[round(t) for t in box]} map units'),
                       os.path.join(out, 'street.webp')))
-    ex = os.path.join(bundle.zone, 'extract')
+    ex = bundle.extract
     layers = sorted(n[len('heightmap.'):-len('.json')] for n in os.listdir(ex)
                     if n.startswith('heightmap.') and n.endswith('.json')) if os.path.isdir(ex) else []
     heights = {lay: imgio.read_height(ex, f'heightmap.{lay}')[0] for lay in layers}

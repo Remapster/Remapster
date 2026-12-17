@@ -2,7 +2,7 @@
 
 Runs drawcheck on scripted drawings (tests/scripted.py) that should pass (simplified at several tolerances) and on
 broken ones that should fail, measures attempt 1's edges with the same simplicity code, and writes
-build/mapgen/<map>/calib/report.md and report.json plus a preview per drawing. Never touches zones/.
+calib/report.md and report.json in the map's run folder (<work root>/runs/<zone>/map<N>/) plus a preview per drawing. Never touches zones/.
 
 Real drawings named after the map key (agents' attempts that passed or failed) are measured too (SPEC 22): their
 errors at the current tolerances, the share of the reference outline within 1.5 to 3 yalm of a wall, and every spill

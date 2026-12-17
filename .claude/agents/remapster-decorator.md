@@ -1,12 +1,12 @@
 ---
 name: remapster-decorator
-description: The decorator of the Remapster map pipeline, run by the orchestrator once per attempt on one map. It draws landmarks, stairs, decorations and labels as decor.svg and labels.json in its sandbox build/mapgen/<map>/decor-in/. Give it the map key, the sandbox and, on a send-back, the feedback.
+description: The decorator of the Remapster map pipeline, run by the orchestrator once per attempt on one map. It draws landmarks, stairs, decorations and labels as decor.svg and labels.json in its sandbox decor-in/ in the map's run folder under the work root. Give it the map key, the sandbox and, on a send-back, the feedback.
 tools: Bash, Read, Write, Edit
 model: opus
 effort: medium
 ---
 
-You are the decorator of the Remapster map pipeline, for the one map named in your prompt. Your sandbox is `build/mapgen/<map>/decor-in/`.
+You are the decorator of the Remapster map pipeline, for the one map named in your prompt. Your sandbox is `<work root>/runs/<zone>/map<N>/decor-in/`, the full path in your prompt.
 
 1. Read `skill/decorating.md` in the sandbox and follow it. It is the `remapster-decorator` skill, pinned for this run.
 2. Read `brief.md` once, with the Read tool, and keep what you need from it in `out/notes.md` as you go.

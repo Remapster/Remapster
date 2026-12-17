@@ -6,9 +6,9 @@ You are the decorator. The cartographer has drawn the floorplan of one place in 
 
 **Notes.** `decorator.notes.json` holds instructions for this map from the owner. They override the general rules below where they differ. A note of kind `draw` asks for a decoration: name the note's id in that decoration's `data-explains` (below).
 
-Your folder is `decor-in/` (in full: `build/mapgen/<map>/decor-in/`, where `<map>` is the map key, for example `245`). Everything you may look at is in it. You write `out/decor.svg`, `out/labels.json`, `out/notes.md` and `out/findings.json`, and may keep throwaway scripts.
+Your folder is `decor-in/` (in full: `<work root>/runs/<zone>/map<N>/decor-in/`, the path in your prompt, called `<sandbox>` below; `uv run -q python -m tools.mapgen workdir` prints the work root, and map key `245` is `245/map1`, `151_2` is `151/map2`). Everything you may look at is in it. You write `out/decor.svg`, `out/labels.json`, `out/notes.md` and `out/findings.json`, and may keep throwaway scripts.
 
-`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `view` means `uv run -q --with numpy,pillow python build/mapgen/<map>/decor-in/view.py` and `measure` means `uv run -q --with numpy,pillow,scipy,shapely python build/mapgen/<map>/decor-in/measure.py`, all run from the repository root. Type them out in full each time.
+`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `view` means `uv run -q --with numpy,pillow python <sandbox>/view.py` and `measure` means `uv run -q --with numpy,pillow,scipy,shapely python <sandbox>/measure.py`, all run from the repository root. Type them out in full each time.
 
 Read `brief.md` once, at the start, with the Read tool, and note what you need from it in `out/notes.md` as you go.
 

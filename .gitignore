@@ -49,12 +49,14 @@ img/maps/110_tmp31633
 # Python bytecode
 __pycache__/
 
-# Build output. LandSandBoat-derived gatherer runs (--allow-lsb) go here and must never be committed.
+# Build output, and the map pipeline's default work root (`workDir` in local.settings.json moves it). LandSandBoat-derived
+# gatherer runs (--allow-lsb) go here and must never be committed.
 build/
 
-# zones/: renders of Square Enix data, rebuilt from the DATs (docs/mapgen/SPEC.md Q1)
+# zones/: renders and the trim.json replay that earlier layouts wrote here; the pipeline now writes them to the work
+# root's cache/ (tools/mapgen/README.md)
 zones/*/map*/texturemap*
-zones/*/map*/extract/texturemap*
+zones/*/map*/extract/
 zones/*/map*/gamemap*
 # zones/: the composed map's PNG, rebuilt from map.svg by compose
 zones/*/map*/map.png

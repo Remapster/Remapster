@@ -69,8 +69,8 @@ class Decorator(unittest.TestCase):
         b.write_features([feature('walkable.0.a', 'walkable', box(20, 20, 220, 120), level=0, piece=0, h=[0, 6]),
                           feature('interior.5', 'interior', box(150, 40, 200, 100), level=0, sub_area=5, h=[0, 0])],
                          'geometry', 'walkable.geojson')
-        os.makedirs(os.path.join(b.zone, 'extract'))
-        bundle.write_geojson(os.path.join(b.zone, 'extract', 'floor.geojson'), [
+        os.makedirs(b.extract)
+        bundle.write_geojson(os.path.join(b.extract, 'floor.geojson'), [
             piece('floor.0.planter', box(60, 50, 70, 60)),
             piece('floor.0.way', box(10, 62, 17, 78), context=True,
                   reason='past an exit: the way on beyond the zone line')])
@@ -157,7 +157,7 @@ class CheckTests(Decorator):
                        'extract/water.webp)'), self.errors(decor=with_water(sea)))
         x, y = TC.grid_xy()
         w = np.where((x > 220) & (x < 300) & (y > 10) & (y < 130), -2.0, np.nan).astype(np.float32)
-        imgio.write_height(os.path.join(self.b.zone, 'extract'), 'water', w, {})
+        imgio.write_height(self.b.extract, 'water', w, {})
         self.assertEqual(self.errors(decor=with_water(sea)), [])
         self.assertEqual(self.errors(decor=with_water('M222,20 L300,20 L300,120 L222,120 Z')), [])
         msgs = [m for c, m in self.errors(decor=with_water('M200,20 L330,20 L330,120 L200,120 Z')) if c == 'water']
@@ -198,7 +198,7 @@ class CheckTests(Decorator):
         imgio.write_height(self.b.zone, 'heightmap.L0', TC.street(lambda x, y: np.where(x < 100, ramp(x, y), np.nan)),
                            {'level': 0})
         self.assertTrue(any('flat floor' in m for c, m in self.errors() if c == 'stairs'))
-        imgio.write_height(os.path.join(self.b.zone, 'extract'), 'heightmap.ground', TC.street(ramp), {'layer': 'ground'})
+        imgio.write_height(self.b.extract, 'heightmap.ground', TC.street(ramp), {'layer': 'ground'})
         self.assertEqual(self.errors(), [])
 
     def test_floorplan_change_pending_recheck(self):

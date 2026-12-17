@@ -323,7 +323,7 @@ class FloorTests(Base):
     out, and a wall on a ledge of the extracted height maps is on the edge."""
 
     def survey(self, *pieces):
-        bundle.write_geojson(os.path.join(self.b.zone, 'extract', 'floor.geojson'), list(pieces))
+        bundle.write_geojson(os.path.join(self.b.extract, 'floor.geojson'), list(pieces))
         self.data = DC.Data(self.b)
 
     def piece(self, fid, geom, **kw):
@@ -338,7 +338,7 @@ class FloorTests(Base):
         self.data = DC.Data(self.b)
 
     def test_floor_nobody_walks_must_be_drawn_and_is_not_spill(self):
-        os.makedirs(os.path.join(self.b.zone, 'extract'))
+        os.makedirs(self.b.extract)
         self.survey(self.piece('floor.0.basin', box(60, 50, 80, 60)))
         self.assertIn('coverage', self.errors(self.good()))                  # 200 of 4200 yalm² left out
         both = poly_d(10, 10, 110, 50) + ' ' + poly_d(60, 49.9, 80, 60)
@@ -349,7 +349,7 @@ class FloorTests(Base):
                          ('floor.0.basin', 1.0, 'not reached: raised, blocked or closed off'))
 
     def test_way_past_an_exit_and_water_are_allowed_not_required(self):
-        os.makedirs(os.path.join(self.b.zone, 'extract'))
+        os.makedirs(self.b.extract)
         self.survey(self.piece('floor.0.road', box(112, 20, 140, 40), context=True,
                                reason='past an exit: the way on beyond the zone line'),
                     self.piece('floor.0.pond', box(60, 50, 80, 60), water=True, reason='water'))
@@ -362,7 +362,7 @@ class FloorTests(Base):
         self.b.write_features(self.data.feats + [bundle.feature('interior.1', 'interior', box(20, 60, 40, 80),
                                                                 level=0, sub_area=401, h=[0, 1])],
                               'geometry', 'walkable.geojson')
-        os.makedirs(os.path.join(self.b.zone, 'extract'))
+        os.makedirs(self.b.extract)
         self.survey(self.piece('floor.0.strip', box(40, 60, 50, 80), sub_area=401,
                                reason='in a room but not reached: behind a counter, or on furniture'))
         self.assertIn('rooms', self.errors(self.good(interiors=poly_d(20, 60, 40, 80))))
@@ -401,7 +401,7 @@ class FloorTests(Base):
         x = (np.arange(n) + 0.5) * 512 / n
         h = np.where(x[None, :] < 80, 0.0, 2.0).repeat(n, axis=0).astype(np.float32)
         from tools.mapgen import imgio
-        imgio.write_height(os.path.join(self.b.zone, 'extract'), 'heightmap.ground', h, {'layer': 'ground'})
+        imgio.write_height(self.b.extract, 'heightmap.ground', h, {'layer': 'ground'})
         self.data = DC.Data(self.b)
         self.assertNotIn('walls on the edge', self.errors(self.good(walls=far)))
 

@@ -10,7 +10,7 @@ after them over the colour only. The higher surface wins, and a cut raster drops
 `probe` (build step 2) decodes 245's zone and sub-area DATs, counts the decode paths, renders level 0 at the height grid
 and measures how much of the level-0 walkable area is covered by textured fragments. The gate: at least 95% of meshes
 by the direct or alternate path, and at least 98% of level-0 walkable pixels textured. The renders are Square Enix
-data and stay in build/ (Q1).
+data and stay in the work root (Q1).
 """
 import collections
 import glob
@@ -280,7 +280,7 @@ def build(bundle, client):
     """The `texture` stage (SPEC.md 7): texturemap.L<k> for each level with floor (cut as the R0 level render),
     texturemap.full without a cut, on the texture grid G_t, drawn one imgio part at a time (at most 8192 px a side).
     The log records, per level, the share of its walkable floor the visual mesh covers. The maps are Square Enix
-    data: zones/ ignores them (Q1)."""
+    data: they go to the map's cache folder, never zones/ (Q1)."""
     from .check import fill_mask
     from .heights import floor_levels
     t0 = time.time()
@@ -315,7 +315,7 @@ def build(bundle, client):
                     drawn[r0:r0 + seen.shape[0], c0:c0 + seen.shape[1]] = seen
                 return rgb
 
-            imgio.write_parts(bundle.zone, name, (g, g), 3, part, {
+            imgio.write_parts(bundle.cache, name, (g, g), 3, part, {
                 'frame': 'frame.json', 'grid': g, 'px_per_yalm': round(ppy, 4), 'level': lev,
                 'cut': None if lev is None else {'above': frame['params']['cut_above'], 'smooth_yalm': 2.0},
                 'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen texture'}})
@@ -326,9 +326,9 @@ def build(bundle, client):
     finally:
         ctx.release()
     keep = {f'texturemap.L{lev}' for lev in levels} | {'texturemap.full'}
-    for p in glob.glob(os.path.join(glob.escape(bundle.zone), 'texturemap.*.json')):
+    for p in glob.glob(os.path.join(glob.escape(bundle.cache), 'texturemap.*.json')):
         if os.path.basename(p)[:-5] not in keep:
-            imgio.remove_image(bundle.zone, os.path.basename(p)[:-5])
+            imgio.remove_image(bundle.cache, os.path.basename(p)[:-5])
     out['levels'] = ','.join(f'L{lev}' for lev in levels)
     out['render_s'] = round(t_render, 1)
     bundle.log('texture', t0, **out)

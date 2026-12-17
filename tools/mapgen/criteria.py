@@ -1,5 +1,5 @@
 """SPEC 13: the criteria for an agent's drawing (L1 to L12; L13 is the owner's review). `measure` reads the data, the
-drawing in zones/.../, map.png and the art, and returns rows for check's report; nothing here writes outside build/.
+drawing in zones/.../, map.png and the art, and returns rows for check's report; nothing here writes outside the work root.
 
 L1 judges the drawn walls against the art's wall mask at the art's best chamfer shift when the four quadrants of the
 drawing agree on it (within QUAD_AGREE px of the whole drawing's shift), else at zero shift."""

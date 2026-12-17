@@ -1,5 +1,5 @@
 """The `refs` stage (SPEC.md 6.8): the client's own map image and Spalose's art, both at 2048 in the bundle, and the
-client map as zones/<zone>/map<N>/gamemap.webp (gitignored, Square Enix data) at its own size. Its sidecar holds the
+client map as gamemap.webp in the map's cache folder (Square Enix data, never committed) at its own size. Its sidecar holds the
 measured shift of the client map against the game transform: the offset, in px at 2048 and in map units, at which the
 walkable area's edge best fits the client map's walls (`check.compare`, the client map only, never the art). A
 viewer lines the client map up with the data by sampling it at (u + dx, v + dy).
@@ -68,7 +68,7 @@ def build(bundle, client, repo='.'):
         game = decode_map_dat(fh.read())
     Image.fromarray(game).resize((size, size), Image.NEAREST).save(bundle.path('ref', 'game.png'))
     shift = client_shift(bundle, frame, game)
-    imgio.write_image(bundle.zone, 'gamemap', game, {
+    imgio.write_image(bundle.cache, 'gamemap', game, {
         'frame': 'frame.json', 'grid': game.shape[1], 'level': None, 'cut': None,
         'shift': None if shift is None else {'px_2048': shift, 'map_units': [round(v / 4, 2) for v in shift],
                                              'how': 'sample the game map at (u + dx, v + dy) to line it up'},

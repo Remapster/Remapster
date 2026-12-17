@@ -160,7 +160,7 @@ class SurveyTests(unittest.TestCase):
             self.assertEqual({k: f['properties'][k] for k in ('level', 'context', 'water', 'layers', 'area_yalm2')},
                              {'level': 0, 'context': False, 'water': False, 'layers': ['ground'], 'area_yalm2': 100.0})
             self.assertTrue(f['properties']['reason'].startswith('not reached'))
-            self.assertFalse(os.path.exists(os.path.join(b.zone, 'extract')))   # survey writes nothing itself
+            self.assertFalse(os.path.exists(b.extract))   # survey writes nothing itself
             boat = {'op': 'scenery', 'box': [14, 486, 26, 498], 'h': [0, 1], 'why': 'a boat'}
             trim['layers'][0]['ops'] = [boat]
             self.assertEqual(X.vehicles(trim), [boat])
@@ -190,7 +190,7 @@ class SurveyTests(unittest.TestCase):
             top[g // 2:, g // 2:] = -2.0                           # the water surface itself
             with mock.patch.object(X, 'water_surface', return_value=w):
                 share = X.write_water(b, {'ground': top})
-                shown, side = imgio.read_height(os.path.join(b.zone, 'extract'), 'water')
+                shown, side = imgio.read_height(b.extract, 'water')
                 self.assertEqual(side['layers'], ['ground'])
                 self.assertFalse(np.isfinite(shown[:, :g // 2]).any())               # the town
                 self.assertFalse(np.isfinite(shown[: g // 4, g // 2: 3 * g // 4]).any())   # under the pier
@@ -198,7 +198,7 @@ class SurveyTests(unittest.TestCase):
                 self.assertTrue(np.isfinite(shown[: g // 4, 3 * g // 4:]).all())
                 self.assertAlmostEqual(share, 0.5 - 1 / 16, places=3)
                 self.assertEqual(X.write_water(b, {'ground': np.zeros((g, g), np.float32)}), 0.0)
-                self.assertFalse(os.path.exists(os.path.join(b.zone, 'extract', 'water.webp')))
+                self.assertFalse(os.path.exists(os.path.join(b.extract, 'water.webp')))
 
 
 if __name__ == '__main__':

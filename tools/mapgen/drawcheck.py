@@ -1,7 +1,7 @@
 """`drawcheck` (SPEC.md 9.3): the agent's drawing.svg and labels.json against the data. Our own code.
 
 python -m tools.mapgen drawcheck <map> [--dir D] checks D/out/drawing.svg and D/out/labels.json (D defaults to
-build/mapgen/<map>/agent-in) and writes D/drawcheck.json, a short D/drawcheck.md (one line per problem with its place),
+<work root>/runs/<zone>/map<N>/agent-in) and writes D/drawcheck.json, a short D/drawcheck.md (one line per problem with its place),
 D/drawcheck-details.md (the measures and the floor nobody walks) and a crop for every problem with a place in
 D/views/drawcheck/. Errors stop agent-out and compose; warnings go to the report. Nothing here reads Spalose's art.
 
@@ -437,8 +437,8 @@ class Data:
 def unwalked(bundle, ex_sa=(), cut=Polygon(), reasons=()):
     """The surveyor's floor that nobody walks (extract/floor.geojson), less excluded rooms and boxes, as dicts with
     id, geom, level, sub_area, context, water, area (yalm²) and reason. A `floor` note covering a piece gives its reason."""
-    from .extract import FLOOR, OUT_DIR
-    path = os.path.join(bundle.zone, OUT_DIR, FLOOR)
+    from .extract import FLOOR
+    path = os.path.join(bundle.extract, FLOOR)
     if not os.path.exists(path):
         return []
     Y = bundle.frame()['s']
@@ -465,8 +465,7 @@ def ledge_distance(bundle, climb, Y):
     (or to the edge of what it shows): a wall drawn on a ledge is on an edge (SPEC 18). None without layers."""
     from scipy import ndimage
     from . import imgio
-    from .extract import OUT_DIR
-    folder = os.path.join(bundle.zone, OUT_DIR)
+    folder = bundle.extract
     names = sorted(n[len('heightmap.'):-len('.json')] for n in (os.listdir(folder) if os.path.isdir(folder) else [])
                    if n.startswith('heightmap.') and n.endswith('.json'))
     step = None

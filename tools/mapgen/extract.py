@@ -29,13 +29,15 @@ highest target floor per pixel, filled from the nearest floor and smoothed over 
 A mesh id is "<source>:<placement>": source 0 is the zone DAT, otherwise the sub-area; the placement indexes the DAT's
 object list. Box is (u0, v0, u1, v1) in map units, h in yalm, up positive.
 
-Outputs (build): zones/<zone>/map<N>/extract/texturemap.<layer>.webp (texture grid, not in git) and
+Outputs (build), in the map's cache folder <work root>/cache/<zone>/map<N>/extract/ (Bundle.extract, not in git: they
+are rebuilt from trim.json and the DATs): texturemap.<layer>.webp (texture grid) and
 heightmap.<layer>.webp (height grid, the trimmed visual mesh's height) with sidecars holding the layer's coverage.
 A height map's range is its layer's walkable floor range (the target spans) widened by PAD_BELOW and PAD_ABOVE, the
 same for every zone; heights outside it are clamped to its ends, and the sidecar records the range and what was clamped.
 It also writes extract/floor.geojson, the surveyor's floor that nobody walks (SPEC 18, `survey`), and
 extract/water.webp, the water seen from above with the floor over it (SPEC 23, `water`).
-Caches, views and overlays go to build/mapgen/<map>/extract/.
+The scene cache goes to the map's cache folder, views and overlays to the run's extract/ (<work root>/runs/<zone>/map<N>/),
+and the review sheet to the run's review/extract/.
 """
 import argparse
 import dataclasses
@@ -93,8 +95,8 @@ def mesh_id(p):
 
 
 def scene(bundle, client=None):
-    """Every placed submesh of the zone and its sub-areas, cached in build/mapgen/<map>/extract/scene.pkl."""
-    path = bundle.path(OUT_DIR, 'scene.pkl')
+    """Every placed submesh of the zone and its sub-areas, cached in the map's cache folder as scene.pkl."""
+    path = bundle.path('scene.pkl')
     frame = bundle.frame()
     key = (frame['client'].get('zone_dat'), sorted(frame['client'].get('sub_area_dats', {})))
     if os.path.exists(path):
@@ -486,7 +488,8 @@ def survey(bundle, sp, per, trim):
 def write_floor(bundle, sp, per, trim):
     from .bundle import write_geojson
     feats = survey(bundle, sp, per, trim)
-    write_geojson(os.path.join(bundle.zone, OUT_DIR, FLOOR), feats)
+    os.makedirs(bundle.extract, exist_ok=True)
+    write_geojson(os.path.join(bundle.extract, FLOOR), feats)
     return feats
 
 
@@ -516,7 +519,8 @@ def write_water(bundle, tops):
     no layer draws anything, joined to that water (246's airship docks, whose water the collision holds only in part).
     `tops` is {layer: top surface height on the height grid}. Stored as a height map (the water's height, nodata where
     no water shows); removed when none does. Returns the share of the frame that is water."""
-    folder = os.path.join(bundle.zone, OUT_DIR)
+    folder = bundle.extract
+    os.makedirs(folder, exist_ok=True)
     frame = bundle.frame()
     g = grids(frame['s'])['height']
     w = water_surface(bundle, g)
@@ -633,7 +637,7 @@ def parse_view(box):
 
 
 def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=None, views=None):
-    """Writes a view PNG to `views` (default build/mapgen/<map>/extract/views/) and returns (path, text)."""
+    """Writes a view PNG to `views` (default the run's extract/views/) and returns (path, text)."""
     from .texture import context
     frame = bundle.frame()
     sc = scene(bundle, client)
@@ -766,8 +770,8 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None):
 # ---- build ---------------------------------------------------------------------------------------------------------
 
 def build(bundle, client=None):
-    """Replays trim.json: texture and height map per layer in zones/<zone>/map<N>/extract/, coverage in the sidecars,
-    overlays and cover.json in build/mapgen/<map>/extract/."""
+    """Replays trim.json: texture and height map per layer in the map's cache folder (Bundle.extract),
+    coverage in the sidecars, overlays and cover.json in the run's extract/."""
     from .texture import context
     t0 = time.time()
     frame = bundle.frame()
@@ -777,7 +781,7 @@ def build(bundle, client=None):
     sc = scene(bundle, client)
     sp = floor_spans(bundle, trim)
     gr = grids(frame['s'])
-    folder = os.path.join(bundle.zone, OUT_DIR)
+    folder = bundle.extract
     os.makedirs(folder, exist_ok=True)
     ctx = context()
     tops = {}
@@ -867,7 +871,7 @@ def stack(rows, gap=12):
 
 
 def sheet(bundle, client=None, px=560):
-    """Review images in build/mapgen/<map>/extract/sheet/: per layer the texture map, height map and coverage; per
+    """Review images in the run's review/extract/: per layer the texture map, height map and coverage; per
     review spot (the `review` notes, SPEC 18) texture and coverage before (BEFORE) and after (trim.json).
     The layers drawn for a spot are those with target floor in it. Returns the paths."""
     from .notes import review_spots
@@ -875,7 +879,7 @@ def sheet(bundle, client=None, px=560):
     frame = bundle.frame()
     trim = read_trim(bundle)
     sc, sp = scene(bundle, client), floor_spans(bundle, trim)
-    folder = os.path.join(bundle.zone, OUT_DIR)
+    folder = bundle.extract
     paths = []
     ctx = context()
     try:
@@ -897,7 +901,7 @@ def sheet(bundle, client=None, px=560):
                        captioned(hm, f'{name}: height map, {lo:.1f} (dark) to {hi:.1f} (pale) yalm'),
                        captioned(cv, f'{name}: target floor visible {summ["visible_share"]:.1%} (green), hidden '
                                      f'{summ["hidden_share"]:.1%} (red), empty {summ["empty_share"]:.1%} (orange)')])
-            p = bundle.path(OUT_DIR, 'sheet', f'layer-{name}.png')
+            p = bundle.path('review', OUT_DIR, f'layer-{name}.png')
             img.save(p)
             paths.append(p)
         for spot in review_spots(bundle):
@@ -922,7 +926,7 @@ def sheet(bundle, client=None, px=560):
                 rows.append(row(tiles))
             img = captioned(stack(rows), f'{spot["name"]}: {spot["why"]}. Top: before (fixed cut, floor + 3 yalm); '
                                          'bottom: after (trim.json)', h=34)
-            p = bundle.path(OUT_DIR, 'sheet', f'spot-{spot["name"]}.png')
+            p = bundle.path('review', OUT_DIR, f'spot-{spot["name"]}.png')
             img.save(p)
             paths.append(p)
     finally:
@@ -964,7 +968,7 @@ def main(argv=None):
         sp = floor_spans(b, trim)
         _, _, per = cover_all(b, sp=sp, trim=trim)
         feats = write_floor(b, sp, per, trim)
-        print(f'{os.path.join(b.zone, OUT_DIR, FLOOR)}: {len(feats)} pieces of floor nobody reaches')
+        print(f'{os.path.join(b.extract, FLOOR)}: {len(feats)} pieces of floor nobody reaches')
         for f in feats:
             pr = f['properties']
             print(f'  {f["id"]} L{pr["level"]} {pr.get("sub_area", "")} {pr["area_yalm2"]} yalm² h {pr["h"]} '
@@ -977,7 +981,7 @@ def main(argv=None):
             share = write_water(b, layer_tops(b, scene(b), floor_spans(b, trim), trim, ctx))
         finally:
             ctx.release()
-        print(f'{os.path.join(b.zone, OUT_DIR, WATER)}.webp: water {share:.2%} of the map' if share else
+        print(f'{os.path.join(b.extract, WATER)}.webp: water {share:.2%} of the map' if share else
               f'{b.map}: no water shows from above')
     elif a.action == 'sheet':
         print('\n'.join(sheet(b)))
