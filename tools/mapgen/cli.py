@@ -11,7 +11,9 @@ for the composed map into the run's review/<name>/, and `sheets <map>` the commi
 into docs/mapgen/sheets/ (SPEC 21). `notes <map>` checks the map's notes and status files (SPEC 18), `stale <map>` lists
 the roles whose approval no longer stands, `notes approve <map> --role R --by WHO (--what ANSWER | --pr URL)` records
 an approval, `notes pending <map> --role R --by WHO --what WHY` a role's outputs as pending (SPEC 21) and `notes add
-<map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. `workdir` prints the work root
+<map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. `next <map>` says what step comes
+next on the map, review loop included, and `review <map> --by WHO` starts a new review loop on a finished map (SPEC
+27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `workdir` prints the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run. Writes under the work root,
 zones/ and docs/mapgen/sheets/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
@@ -126,6 +128,15 @@ def regress(maps, client):
     return all(r['passed'] for _, r, _ in rows)
 
 
+def print_next(bundle):
+    """`mapgen next`: the step that comes next on the map, why, and its commands (SPEC 27)."""
+    from . import review
+    n = review.next_step(bundle)
+    print(f'{bundle.map}: next: {n["step"]} ({n["why"]})')
+    for c in n['commands']:
+        print(f'  {c}')
+
+
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
@@ -137,22 +148,23 @@ def main(argv=None):
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'decorcheck', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive'],
+                                                'archive', 'review', 'next'],
                    help='extract: see `extract -h` (SPEC 16)')
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', help='FFXI install folder (read-only; default $FFXI_DIR or local.settings.json)')
     p.add_argument('--dir', help='drawcheck, decorcheck: the sandbox to check (default the role\'s, in the map\'s '
                    'run folder, <work root>/runs/<zone>/map<N>/)')
-    p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator'],
-                   help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21)')
-    p.add_argument('--by', help='notes approve, notes pending: who records it')
+    p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator', 'reviewer'],
+                   help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21); '
+                   'notes add: whose notes (reviewer: for the reviewer to check, SPEC 27)')
+    p.add_argument('--by', help='notes approve, notes pending, notes add, review: who records it')
     p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why')
     p.add_argument('--pr', help='notes approve: the pull request whose merge is the approval')
     p.add_argument('--id', help='notes add: the note\'s id')
     p.add_argument('--kind', help='notes add: exclude, floor, review, draw, note, ... (notes.py)')
     p.add_argument('--text', help='notes add: the instruction')
-    p.add_argument('--why', help='notes add: the reason for it')
+    p.add_argument('--why', help='notes add: the reason for it; review: why the map is reviewed again')
     p.add_argument('--reason', help='notes add, kind floor: why the floor is not walkable')
     p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='notes add: applies to a box, in map units (a place in px, from a drawing or a report, divided by 4)')
     p.add_argument('--sub-area', type=int, help='notes add: applies to a sub-area')
@@ -240,13 +252,31 @@ def main(argv=None):
                 if notes.pending(Bundle(m), role):
                     print(f'{m}: {role}: a change pending the owner\'s re-check: '
                           f'{notes.status(Bundle(m), role)["pending"][-1].get("what", "")}')
+            from . import review
+            if review.summary(Bundle(m)):
+                print(f'{m}: reviewer: {review.summary(Bundle(m))}')
             bad += len(probs)
         return 1 if bad else 0
     if a.stage == 'stale':
-        from . import notes
+        from . import notes, review
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'approved, up to date'))
+            print(f'{m}: reviewer: {review.summary(Bundle(m)) or "never reviewed"}')
+        return 0
+    if a.stage == 'review':
+        from . import review
+        if len(a.maps) != 1 or not a.by:
+            p.error('review <map> --by WHO [--why WHY]: start a new review loop on a finished map')
+        b = Bundle(a.maps[0])
+        loop = review.start(b, a.by, a.why or 'people added notes')
+        print(f'{b.map}: review loop {loop["loop"]} started; notes to check first: '
+              f'{", ".join(loop["new_notes"]) or "none (no note is new since the last loop)"}')
+        print_next(b)
+        return 0
+    if a.stage == 'next':
+        for m in a.maps:
+            print_next(Bundle(m))
         return 0
     if a.stage == 'sheets':
         from . import sheets
@@ -265,7 +295,12 @@ def main(argv=None):
         from . import sandbox
         for m in a.maps:
             if a.stage == 'agent-in':
-                print(f'{m}: {sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed)}')
+                print(f'{m}: {sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)}')
+            elif a.role == 'reviewer':
+                from . import review
+                wrote = sandbox.take_out(Bundle(m), role=a.role)
+                print(f'{m}: {review.summary(Bundle(m))}' + (f'; fix notes added to {", ".join(wrote)}' if wrote else ''))
+                print_next(Bundle(m))
             else:
                 print(f'{m}: copied {", ".join(sandbox.take_out(Bundle(m), role=a.role)) or "nothing"} to zones/')
         return 0
@@ -294,6 +329,9 @@ def main(argv=None):
                 sandbox.count_preview(box)
             r = compose.build(Bundle(m), preview=a.preview, labels=not a.no_labels, role=a.role)
             print(f'{m}: {r or "no drawing.svg, nothing composed"}')
+            if r and not a.preview and not a.no_labels:
+                from . import review
+                review.step_done(Bundle(m), 'compose')
             if a.preview and r:
                 if a.role == 'decorator':
                     from . import decorcheck as free
@@ -302,6 +340,9 @@ def main(argv=None):
                 print('\n'.join(free.preview_check(Bundle(m), box)))
         else:
             r = run_stage(a.stage, Bundle(m), client)
+            if a.stage == 'check':
+                from . import review
+                review.step_done(Bundle(m), 'check')
         if a.stage in ('all', 'check'):
             ok &= r['passed']
             print(f'{m}: passed {r["passed"]}; report {os.path.join(Bundle(m).root, "check", "report.md")}')

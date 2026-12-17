@@ -1,7 +1,8 @@
 """Notes and status files of the three map agents (SPEC.md section 18). Our own code.
 
 Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer, decorator):
-- <role>.notes.json: instructions and things to look at for that role on this map, written by people only (SPEC 21);
+- <role>.notes.json: instructions and things to look at for that role on this map, written by people (SPEC 21) and,
+  as `fix` notes, by the reviewer's agent-out (SPEC 27); reviewer.notes.json holds people's notes for the reviewer;
 - <role>.status.json: the role's state, decisions, findings, the owner's approvals and the revision history, for the
   next agent.
 
@@ -21,7 +22,8 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
 (a feature id of features.geojson) and `name`. Note kinds that tools act on:
 - `exclude`: checks expect no floor, room or door there (drawcheck, the brief);
 - `floor`: floor there is not walkable, for the reason in `reason`; drawcheck lists it for the decorator with that reason;
-- `review`: a spot (`name`, `box`) the review sheets crop.
+- `review`: a spot (`name`, `box`) the review sheets crop;
+- `fix`: a problem the reviewer found (`severity`, `category`, `applies_to` its `cell` and `box` in px, `units`: px).
 Other kinds (`draw`, `confirm`, `note`, ...) are read by the agent and by people.
 
 Notes are inputs to agents, so they pass the same leak check as the agent's sandbox (sandbox.TRACES): no Spalose art
@@ -46,6 +48,7 @@ import subprocess
 import time
 
 ROLES = ('surveyor', 'cartographer', 'decorator')
+NOTE_ROLES = ROLES + ('reviewer',)          # reviewer.notes.json: what people ask the reviewer to look at (SPEC 27)
 NOTES_FORMAT = 'remapster-notes/1'
 STATUS_FORMAT = 'remapster-status/1'
 ACTIONS = ('exclude', 'floor', 'review')
@@ -268,11 +271,14 @@ def _merge(items, new, role):
 
 
 def record_run(bundle, role, what, findings=()):
-    """agent-out's record of a run (SPEC 21): a history entry, state `review`, and the role's findings (replacing
-    its earlier ones). Roles hand facts forward as findings, never as notes: notes are for people only."""
+    """agent-out's record of a run (SPEC 21): a history entry with the blobs of the role's inputs (so `mapgen next`
+    knows the run covers them, SPEC 27), state `review`, and the role's findings (replacing its earlier ones). Roles
+    hand facts forward as findings, never as notes: notes are for people and, as `fix` notes, the reviewer's."""
+    from .sandbox import ROLES as R
     doc = status(bundle, role)
     doc['state'] = 'review'
-    doc['history'] = doc.get('history', []) + [{'by': role, 'at': today(), 'what': what}]
+    doc['history'] = doc.get('history', []) + [{'by': role, 'at': today(), 'what': what,
+                                                'inputs': blobs(bundle, R[role].reads)}]
     if findings:
         doc['findings'] = _merge(doc.get('findings', []), findings, role)
     _write_status(bundle, role, doc)
@@ -304,10 +310,10 @@ def leaks(doc, where=''):
 def problems(bundle):
     """Format, leak and approval problems of a map's notes and status files; [] when clean."""
     out = []
-    for role in ROLES:
+    for role in NOTE_ROLES:
         for path, fmt, key in ((notes_path(bundle, role), NOTES_FORMAT, 'notes'),
-                               (status_path(bundle, role), STATUS_FORMAT, None)):
-            if not os.path.exists(path):
+                               (status_path(bundle, role), STATUS_FORMAT, None) if role in ROLES else (None,) * 3):
+            if not path or not os.path.exists(path):
                 continue
             rel = os.path.relpath(path, bundle.zone)
             doc = _read(path)
@@ -322,10 +328,13 @@ def problems(bundle):
                     out.append(f'{rel}: note {n.get("id", "?")} lacks {", ".join(miss)}')
                 if n.get('kind') in ACTIONS and not n.get('applies_to'):
                     out.append(f'{rel}: note {n["id"]} ({n["kind"]}) says nothing about what it applies to')
+        if role not in ROLES:
+            continue
         waiting = pending(bundle, role)
         for rel, was, now in changed(bundle, role):
             if now is not None and waiting.get(rel) == now:
                 continue                          # a recorded change, pending the owner's re-check
             out.append(f'{role}: approved output {rel} changed since its approval ({was[:10]} -> '
                        f'{(now or "missing")[:10]})')
-    return out
+    from .review import problems as loop_problems
+    return out + loop_problems(bundle)

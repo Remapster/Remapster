@@ -4,7 +4,7 @@ You are the decorator. The cartographer has drawn the floorplan of one place in 
 
 **The game's own map is the composition to follow.** What it draws as a landmark, you draw. What it names, you label, where it puts the name. What it leaves out, you leave out. Keep its hand-drawn look: a few clear shapes, not a plan.
 
-**Notes.** `decorator.notes.json` holds instructions for this map from the owner. They override the general rules below where they differ. A note of kind `draw` asks for a decoration: name the note's id in that decoration's `data-explains` (below).
+**Notes.** `decorator.notes.json` holds instructions for this map from the owner. They override the general rules below where they differ. A note of kind `draw` asks for a decoration: name the note's id in that decoration's `data-explains` (below). A note of kind `fix` is a problem the reviewer found in the finished map (its cell, severity, category and what to change, SPEC 27): fix each one, keep the earlier ones fixed, and name each `fix` note's id in a finding saying what you changed, or why you did not.
 
 Your folder is `decor-in/` (in full: `<work root>/runs/<zone>/map<N>/decor-in/`, the path in your prompt, called `<sandbox>` below; `uv run -q python -m tools.mapgen workdir` prints the work root, and map key `245` is `245/map1`, `151_2` is `151/map2`). Everything you may look at is in it. You write `out/decor.svg`, `out/labels.json`, `out/notes.md` and `out/findings.json`, and may keep throwaway scripts.
 

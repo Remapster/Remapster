@@ -221,7 +221,7 @@ class Grid(Base):
 @unittest.skipUnless(RSVG, 'needs rsvg-convert')
 class Types(Base):
     def test_each_type(self):
-        keys = [k for k, t in X.TYPES.items() if not t.repo and k != 'map']
+        keys = [k for k, t in X.TYPES.items() if not t.repo and k not in ('map', 'roles')]   # no preview, no reviewer
         out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--ruler', '--maps', ','.join(keys))
         sizes = {self.image(p).shape for label, p in out.items() if label != 'sheet'}
         self.assertEqual(len(sizes), 1, sizes)                 # with --ruler too: every picture one size
@@ -318,7 +318,7 @@ class MissingData(Base):
             self.assertIn(key, text)
         self.assertIn('yes: L0, L1', text)                    # the layer with the most floor first
         self.assertIn('no: no out/decor.svg; made by the decorator', text)
-        self.assertIn('not for a sandbox', text)
+        self.assertIn('roles.svg; made by agent-in, in the reviewer\'s sandbox only', text)
 
 
 class Limits(Base):
