@@ -339,22 +339,22 @@ class AgentFiles(TS.Sandbox):
         self.assertIn('100% of the drawing\'s coordinates are whole px', text)
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
-    def test_view_shows_each_shape_and_stacks_the_layers(self):
-        """view.py draws every shape in px, and a floor drawn later does not hide an earlier area's wall."""
+    def test_ximap_shows_each_shape_and_stacks_the_layers(self):
+        """ximap draws every shape in px, and a floor drawn later does not hide an earlier area's wall."""
         for name in SHAPES:
             with self.subTest(name):
                 with open(self.path('out', 'drawing.svg'), 'w') as fh:
                     fh.write(drawing(area(piece(name, 'wall-1', 'rm-s-wall_built'), aid='a1'),
                                      area(TS.PX_FLOOR, aid='a2')))
-                r = subprocess.run([sys.executable, self.path('view.py'), 'texture', '180', '90', '200', '--over',
-                                    'drawing'], capture_output=True, text=True)
+                r = subprocess.run([sys.executable, self.path('ximap.py'), 'crop', '900', '1', '180,90', '380,290',
+                                    '--zoom', '2', '--maps', 'floorplan'], capture_output=True, text=True)
                 self.assertEqual(r.returncode, 0, r.stderr)
-                a = np.asarray(Image.open(r.stdout.strip()).convert('RGB')).astype(int)[36:-36, 36:-36]   # inside the ruler
+                with Image.open(r.stdout.split()[0]) as im:
+                    a = np.asarray(im.convert('RGB')).astype(int)[:-24]     # less the source line
                 ys, xs = np.nonzero(a.sum(-1) < 260)
-                k = 512 / 200
                 self.assertTrue(len(xs))
-                self.assertAlmostEqual(xs.min() / k + 180, 200, delta=5)            # a mitred corner sticks out
-                self.assertAlmostEqual(xs.max() / k + 180, 360, delta=5)
+                self.assertAlmostEqual(xs.min() / 2 + 180, 200, delta=5)            # a mitred corner sticks out
+                self.assertAlmostEqual(xs.max() / 2 + 180, 360, delta=5)
 
 
 class DecoratorFiles(TD.Decorator):

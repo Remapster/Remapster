@@ -99,7 +99,7 @@ class BriefTests(Sandbox):
     def test_facts(self):
         with open(brief.path(self.b)) as fh:
             text = fh.read()
-        for want in ('| z1 |', '| _1 |', 'homepoint_1', '(8, 16) px', '--shifted',
+        for want in ('| z1 |', '| _1 |', 'homepoint_1', '(8, 16) px', '`original` types are moved by it',
                      'Kind: **town**', '4 px per yalm', '(400, 280)', '| 0 | 20000.0 |'):
             self.assertIn(want, text)
         self.assertNotIn('map unit', text)
@@ -117,7 +117,7 @@ class BriefTests(Sandbox):
 class AgentInTests(Sandbox):
     def test_files(self):
         man = sandbox.read_manifest(self.folder)
-        for rel in ('skill/SKILL.md', 'skill/drawing.md', 'view.py', 'brief.md', 'frame.json', 'exits.json', 'features.geojson', 'drawing.svg', 'style/stencils.json',
+        for rel in ('skill/SKILL.md', 'skill/drawing.md', 'ximap.py', 'brief.md', 'frame.json', 'exits.json', 'features.geojson', 'drawing.svg', 'style/stencils.json',
                     'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
                     'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/door.svg'):
             self.assertIn(rel, man, rel)
@@ -156,10 +156,9 @@ class AgentInTests(Sandbox):
             self.assertIn(rel, man)
         for rel in ('heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.webp'):
             self.assertNotIn(rel, man)
-        r = subprocess.run([sys.executable, os.path.join(folder, 'view.py'), 'height', '400', '160', '160', '--over',
-                            'steps'], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, os.path.join(folder, 'ximap.py'), 'types'], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('heightmap.ground', r.stderr)
+        self.assertIn('yes: ground', r.stdout)
 
     def test_cartographer_notes_are_placed_briefed_and_leak_checked(self):
         """SPEC 18: cartographer.notes.json goes into agent-in, the brief prints it, the room it excludes is not in
@@ -367,7 +366,7 @@ class SurveyorTests(Sandbox):
         for rel in ('skill/SKILL.md', 'skill/trimming.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
                     'gamemap.webp', 'gamemap.json'):
             self.assertIn(rel, man, rel)
-        for rel in ('brief.md', 'view.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md'):
+        for rel in ('brief.md', 'ximap.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md'):
             self.assertNotIn(rel, man, rel)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
         os.makedirs(os.path.join(folder, 'scratch'), exist_ok=True)
@@ -477,52 +476,63 @@ class MeasureTests(Sandbox):
         self.assertEqual(out.count('  nothing'), 2)
 
 
-class ViewTests(Sandbox):
-    def view(self, *args):
-        r = subprocess.run([sys.executable, self.path('view.py'), *map(str, args)], capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        return r.stdout.strip()
+class XimapTests(Sandbox):
+    """agent-in ships ximap.py (SPEC 26), and it reads the sandbox it is placed in."""
+
+    def ximap(self, *args, code=0):
+        r = subprocess.run([sys.executable, self.path('ximap.py'), 'crop', '900', '1', *map(str, args)],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, code, r.stderr)
+        self.err = r.stderr
+        return {line.split()[-1]: line.split()[0] for line in r.stdout.splitlines()}
+
+    def image(self, path):
+        with Image.open(path) as im:
+            return np.asarray(im.convert('RGB')).astype(int)
 
     def test_texture_crop_and_ruler(self):
-        out = self.view('texture', 400, 160, 256)
-        self.assertTrue(out.startswith(self.path('views')))
-        img = Image.open(out)
-        self.assertEqual(img.size, (512 + 2 * 34, 512 + 2 * 34))             # 256 px at half size, shown at 512
-        a = np.asarray(img.convert('RGB'))
+        out = self.ximap('400,160', '656,416', '--zoom', '2', '--ruler', '--maps', 'texture')
+        self.assertTrue(out['texture:L0'].startswith(self.path('views')))
+        a = self.image(out['texture:L0'])
+        self.assertEqual(a.shape[1], 512 + 2 * 38)                 # 256 px at zoom 2, and the ruler's margins
         self.assertEqual(tuple(a[300, 300]), (0, 120, 0))
-        self.assertTrue((a[:34] < 100).any())                                  # ruler ticks and numbers
+        self.assertTrue((a[:, :38] < 100).any())                   # ruler ticks and numbers
 
-    def test_steps_overlay(self):
-        """--over steps marks the 6-yalm step at x = 480 in blue, and nothing on the flat street."""
-        out = self.view('height', 400, 160, 160, '--over', 'steps')
-        a = np.asarray(Image.open(out).convert('RGB')).astype(int)
+    def test_steps(self):
+        """`steps` marks the 6-yalm step at x = 480 in blue, and nothing on the flat street."""
+        a = self.image(self.ximap('400,160', '560,320', '--zoom', '4', '--maps', 'steps')['steps:L0'])
         blue = (a[..., 2] > 200) & (a[..., 0] < 80)
-        k = (a.shape[1] - 2 * 34) / 40
-        self.assertTrue(blue[34 + int(30 * k), 34 + int(20 * k) - 2:34 + int(20 * k) + 3].any())   # x = 480
-        self.assertFalse(blue[34 + int(30 * k), 34 + int(5 * k)])                                  # x = 420
+        self.assertTrue(blue[120, (480 - 400) * 4 - 2:(480 - 400) * 4 + 3].any())
+        self.assertFalse(blue[120, (420 - 400) * 4])
 
-    def test_gamemap_shifted(self):
-        out = self.view('gamemap', 360, 160, 80, '--shifted')
-        a = np.asarray(Image.open(out).convert('RGB')).astype(int)
-        red = (a[..., 0] - a[..., 1]) > 150
-        ys, xs = np.nonzero(red)
-        k = 512 / 20
-        self.assertAlmostEqual((xs.mean() - 34) / k, 100 - 90 + 0.5, delta=0.6)  # the data's (400, 200) px
-        self.assertAlmostEqual((ys.mean() - 34) / k, 50 - 40 + 0.5, delta=0.6)
+    def test_original_lined_up(self):
+        a = self.image(self.ximap('360,160', '440,240', '--zoom', '4', '--maps', 'original')['original'])
+        ys, xs = np.nonzero((a[..., 0] - a[..., 1]) > 150)
+        self.assertAlmostEqual(xs.mean() / 4 + 360, 402, delta=1)   # the data's (400, 200) px, 4 px a pixel
+        self.assertAlmostEqual(ys.mean() / 4 + 160, 202, delta=1)
 
-    def test_height_and_preview(self):
-        self.view('height', 400, 160, 256)
-        r = subprocess.run([sys.executable, self.path('view.py'), 'preview', '0', '0', '64'], capture_output=True,
-                           text=True)
-        self.assertNotEqual(r.returncode, 0)
-        self.assertIn('compose --preview', r.stderr)
+    def test_height_and_no_preview(self):
+        self.ximap('400,160', '656,416', '--maps', 'height')
+        self.ximap('0,0', '64,64', '--maps', 'map', code=4)
+        self.assertIn('compose 900 --preview', self.err)
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
     def test_drawing_overlay(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(PX_DRAWING)
-        out = self.view('texture', 800, 200, 160, '--over', 'drawing')
-        a = np.asarray(Image.open(out).convert('RGB')).astype(int)
-        k = 512 / 40
-        col = int(34 + (220 - 200) * k)
-        self.assertLess(a[int(34 + 30 * k), col].sum(), 300)                  # the east wall in ink
+        a = self.image(self.ximap('800,200', '960,360', '--zoom', '2', '--maps', 'texture-overlay')['texture-overlay:L0'])
+        red = (a[..., 0] > 200) & (a[..., 1] < 60)
+        self.assertTrue(red[100, (880 - 800) * 2 - 3:(880 - 800) * 2 + 4].any())     # the east wall in red
+
+    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    def test_preview_map(self):
+        """compose --preview leaves preview/map.svg, which `map` draws at the zoom asked for."""
+        from tools.mapgen import compose
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)
+        compose.build(self.b, self.repo.root, preview=True, png_size=512)
+        self.assertTrue(os.path.exists(self.path('preview', 'map.svg')))
+        a = self.image(self.ximap('800,200', '960,360', '--zoom', '8', '--maps', 'map')['map'])
+        self.assertEqual(a.shape[:2], (1280, 1280))
+        self.assertLess(a[400, (880 - 800) * 8].sum(), 300)          # the east wall in ink, drawn at this size
+

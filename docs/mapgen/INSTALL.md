@@ -9,8 +9,8 @@ Only Linux is tested. Steps marked **(not verified)** come from the tools' own d
 | Tool | Needed for |
 |---|---|
 | uv, with Python 3.12 or newer | everything |
-| The Python packages below | everything; the agents' `view.py` needs only numpy and Pillow |
-| `rsvg-convert` (librsvg) | `compose`, `sheets`, drawing and decor overlays in `view.py`, the style previews |
+| The Python packages below | everything; `ximap.py` in an agent's sandbox needs only numpy and Pillow |
+| `rsvg-convert` (librsvg) | `compose`, `sheets`, the vector map types of `ximap`, the style previews |
 | A C++ compiler (g++ or clang++) | `build-recast`, once per checkout |
 | A headless OpenGL context (moderngl) | `texture` and `extract`, the texture and height maps; their tests skip without one |
 | The FFXI client | every step that reads the game's data |
@@ -54,6 +54,17 @@ There is no lock file, so uv takes the newest release of each package. `build-re
 | Windows | MSYS2 **(not verified)**: install it from msys2.org, then in its UCRT64 shell run `pacman -S --needed mingw-w64-ucrt-x86_64-librsvg`, and add `C:\msys64\ucrt64\bin` to your `PATH` |
 
 Check with `rsvg-convert --version`. On Windows the DLLs it needs sit beside it in `ucrt64\bin`, so keep that whole folder on `PATH`, not a copy of the exe.
+
+## ximap on Windows
+
+`ximap` (SPEC 26) runs the same commands in PowerShell, cmd and bash. **(not verified on Windows; checked with PowerShell 7.7 on Linux)**
+
+- **Commas.** PowerShell 7 passes `1200,640`, `--maps texture,original` and uv's `--with numpy,pillow` as one word each. If an older Windows PowerShell 5.1 splits them, ximap still reads `1200 640` as one corner and `--maps texture original` as two types. uv's `--with` can also be written `--with numpy --with pillow`.
+- **Paths.** `--out` takes `C:\...` and `build/...` alike. Don't end a quoted path with a backslash (`"C:\x\views\"`): leave it off.
+- **Drives.** A sandbox only ever reads its own folder. The repository and the work root may sit on different drives.
+- **Long paths.** A picture's name is up to about 100 characters. Keep the work root short (`C:\work`), or turn on Windows' long paths, so a run folder's `views\` stays under 260 characters.
+- **Console.** A console in cp1252 or cp437 shows the characters it lacks as `\u...` escapes; nothing fails. `$env:PYTHONUTF8 = '1'` prints them as they are, in a terminal that shows UTF-8.
+- **Line ends.** A checkout with CRLF line ends (git's `text=auto` with `core.autocrlf`) still counts as the drawing `compose` saw.
 
 ## 3. A C++ compiler, and Recast
 

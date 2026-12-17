@@ -19,7 +19,7 @@ display="none" on the generated elements it lists.
 
 `--preview` reads a role's sandbox instead (the cartographer's agent-in/out/drawing.svg; the decorator's
 decor-in/drawing.svg with decor-in/out/decor.svg and labels.json), skips the copy-through and the hide hook, and
-writes only <sandbox>/preview/map.png: nothing in zones/ or metadata/.
+writes only <sandbox>/preview/map.png and map.svg (which `ximap`'s `map` draws): nothing in zones/ or metadata/.
 """
 import base64
 import copy
@@ -914,10 +914,11 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     if preview:
         os.makedirs(os.path.join(sandbox, 'preview'), exist_ok=True)
         png_path = os.path.join(sandbox, 'preview', 'map.png')
-        with tempfile.TemporaryDirectory() as d:
-            svg_path = os.path.join(d, 'map.svg')
-            etree.ElementTree(root).write(svg_path, xml_declaration=True, encoding='UTF-8')
-            render_png(svg_path, png_path, size)
+        svg_path = os.path.join(sandbox, 'preview', 'map.svg')     # for `ximap ... --maps map` at any zoom
+        tmp = svg_path + '.tmp'
+        etree.ElementTree(root).write(tmp, xml_declaration=True, encoding='UTF-8')
+        os.replace(tmp, svg_path)
+        render_png(svg_path, png_path, size)
         out = png_path
     else:
         svg_path = zone_svg
