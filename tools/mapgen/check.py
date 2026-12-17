@@ -347,7 +347,7 @@ def compose_rows(bundle, overlaps):
         return {'g7': g7, 'composed': False}
     info = bundle.read_json('compose', 'compose.json')
     return {'g7': g7, 'composed': True, 'hidden_missing': info.get('hidden_missing', []), 'copied': info.get('copied'),
-            'tone': info.get('tone'), 'drop': info.get('drop')}
+            'tone': info.get('tone')}
 
 
 def unseeded_doors(reach_summary):
@@ -506,7 +506,7 @@ def criteria_md(c):
                + f' | {_pf(s["ok"])} |')
     h = c['L9']
     out.append('| L9 height reads | ' + (f'{h["ok_walls"]}/{h["walls"]} walls with a rise over climb in order; points '
-                                          f'in order at w + 1 yalm {h["strict"][0]}/{h["strict"][1]}, on terraces '
+                                          f'in order at 2 yalm {h["strict"][0]}/{h["strict"][1]}, on terraces '
                                           f'narrower than that {h["near"][0]}/{h["near"][1]}' if 'walls' in h
                                           else h['note']) + f' | {_pf(h["ok"])} |')
     out.append('| L10 hand work survives | unit test G10, and a run with a test path in buildings.art | see report |')
@@ -532,7 +532,7 @@ def criteria_md(c):
                 for g in a['miss_regions']]
     if h.get('misses'):
         out += ['', 'Walls whose sides read out of height order (L9):', '',
-                '| wall | level | largest rise yalm | at | in order at w + 1 | in order, narrow terrace |',
+                '| wall | level | largest rise yalm | at | in order at 2 yalm | in order, narrow terrace |',
                 '|---|---|---|---|---|---|']
         out += [f'| {r["wall"]} | {r["level"]} | {r["dh_max"]} | {r["grid"]} {r["at"]} | {r["strict"][0]}/{r["strict"][1]} '
                 f'| {r["near"][0]}/{r["near"][1]} |' for r in h['misses']]
@@ -648,7 +648,7 @@ def report(bundle, frame, r):
     if ag.get('composed'):
         t = ag.get('tone') or {}
         lines += ['', '## Compose', '', f'Tone regions {t.get("regions")}, ramps on flights {t.get("ramps")}, regions in '
-                  f'isobands {t.get("isoband_regions")}. Drop shadow seeds per level: {ag.get("drop")}. '
+                  f'isobands {t.get("isoband_regions")}, shapes {t.get("shapes")}. '
                   f'Hidden ids that point at nothing: {", ".join(ag["hidden_missing"]) or "none"}.']
     if r.get('criteria'):
         lines += criteria_md(r['criteria'])

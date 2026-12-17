@@ -35,7 +35,7 @@ def hfn(x, y):
     ramp = (x >= 120) & (x < 130) & (y >= 60) & (y <= 80)
     h = np.where(ramp, (x - 120) * 0.6, h)
     h = np.where(x >= 220, 6.0 - (x - 220) * 0.1, h)          # a sloping square to the east
-    h = np.where((x >= 220) & (y >= 140), -4.0, h)             # a sunken yard below it, no wall: a drop shadow
+    h = np.where((x >= 220) & (y >= 140), -4.0, h)             # a sunken yard below it, no wall
     return h
 x, y = T.grid_xy()
 h = hfn(x, y).astype(np.float32)

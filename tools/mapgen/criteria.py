@@ -29,6 +29,7 @@ ON_EDGE = 0.25        # yalm: a `walls` line this close runs along the street ed
 INSET = 0.25          # yalm: the crossing piece shrinks by this before taking the street edge under it
 COVER_MIN = 0.5       # share of a crossing piece that floor-L1+ must cover (L7)
 LUM_SLACK = 3         # 0..255: "not darker" allows this much
+SAMPLE_OUT = 2.0         # L9: yalm from the wall where each side's tone is read, clear of the line itself
 SAMPLE_STEP = 1.0     # yalm between L9's sample points along a wall, and its steps out from the wall
 WALL_OK = 0.8         # share of a wall's L9 points that must be in order
 SIMPLE = {'vpm': 40, 'short': 0.10, 'axis': 0.60}   # L12
@@ -230,11 +231,11 @@ def side_sample(floors, heights, p, n, h_near, k, Y, D, climb):
     return strict, centre
 
 
-def height_order(floors, walls, heights, L, Y, climb, drop, mask=None):
+def height_order(floors, walls, heights, L, Y, climb, mask=None):
     """L9 along each drawn wall (SPEC 13): at points every SAMPLE_STEP yalm, the floor 1 yalm to each side (on the
-    level map.png shows there); where the rise is over `climb`, the luminance of each side at w + 1 yalm out (w the
-    drop-shadow width for that rise), on the same terrace. ok: in different bands the higher side is lighter, else
-    it is not darker (LUM_SLACK). Points where a side is narrower than w + 1 are judged at the centre of that terrace
+    level map.png shows there); where the rise is over `climb`, the luminance of each side SAMPLE_OUT yalm out, on the
+    same terrace. ok: in different bands the higher side is lighter, else it is not darker (LUM_SLACK). Points where a
+    side is narrower than that are judged at the centre of that terrace
     instead and counted apart (`near`). Pixels where `mask` is True (within 1 yalm of a drawn line) are not read;
     a point with nothing left to read is skipped. One row per wall with judged points."""
     rows = []
@@ -262,10 +263,9 @@ def height_order(floors, walls, heights, L, Y, climb, drop, mask=None):
             dh = abs(sides[0][2] - sides[1][2])
             if dh <= climb:
                 continue
-            w = min(drop['max_yalm'], max(drop['min_yalm'], drop['width_per_yalm'] * dh))
             got = []
             for sg, k, h in sides:
-                strict, far = side_sample(floors, heights, p, (sg * n[0], sg * n[1]), h, k, Y, (w + 1) * Y, climb)
+                strict, far = side_sample(floors, heights, p, (sg * n[0], sg * n[1]), h, k, Y, SAMPLE_OUT * Y, climb)
                 got.append((strict, far, h))
             (hi, lo) = sorted(got, key=lambda g: -g[2])
             same = heights.band(hi[2]) == heights.band(lo[2])
@@ -372,7 +372,7 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
         walls = [(ln, C.wall_level(lns, floors, Y)) for _, lns in cd.lines('walls') for ln in lns]
         L = lum(png)
         drawn = [ln for ln, _ in walls] + list(drawing.hidden) + treads
-        rows = height_order(floors, walls, heights, L, Y, frame['params']['climb'], tokens['shading']['drop'],
+        rows = height_order(floors, walls, heights, L, Y, frame['params']['climb'],
                             mask=line_mask(drawn, L.shape, Y))
         tot = lambda key, j: sum(r[key][j] for r in rows)
         out['L9'] = {'walls': len(rows), 'ok_walls': sum(r['ok'] for r in rows),
