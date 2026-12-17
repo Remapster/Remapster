@@ -993,14 +993,14 @@ Added 2026-12-17. `tools/mapgen/agent/ximap.py` replaces the agents' `view.py`, 
 
 | key | shows |
 |---|---|
-| `map` | the composed map; in a sandbox the last `compose --preview`, which now also leaves `preview/map.svg` |
+| `map` | the composed map; in a sandbox the last `compose --preview`, which now also leaves `preview/map.svg`, or in the reviewer's the `map.svg` agent-in places |
 | `floorplan`, `decor` | the drawing in its own style; the decor over the faded floorplan |
 | `texture`, `height`, `steps` | the place from above; the height on one Turbo scale for all layers (blue low, red high, white above the highest floor, grey nothing) with its key; the texture with the height steps over 1 yalm in blue |
 | `water` | the water seen from above, with the floorplan's lines |
 | `original` | the game's own map, moved by its measured shift (512 to 2048 px at zoom 1) |
 | `original-overlay`, `texture-overlay`, `height-overlay` | the floorplan's walls, hidden walls (dashed), rooms and ledges as red lines over each |
 | `original-decor`, `texture-decor` | the same, with the decor's outlines in blue |
-| `roles` | outside a sandbox: the composed map tinted by each shape's maker |
+| `roles` | the composed map tinted by each shape's maker: outside a sandbox, and in the reviewer's from the `roles.svg` agent-in places (section 27) |
 
 No type reads the old hand-drawn maps (`img/maps/`, `ref/art.png`), and none reads `walkable.geojson`, `edges.geojson` or `floor.geojson` in a sandbox.
 
@@ -1013,6 +1013,48 @@ No type reads the old hand-drawn maps (`img/maps/`, `ref/art.png`), and none rea
 **Missing data and exit codes.** A type whose data is not there is left out, with one line naming the type, the missing file and the step that makes it. 0: every type drawn. 2: wrong arguments, nothing drawn. 3: some types not available, the others drawn. 4: none available. A crash (1, with its traceback) is a bug.
 
 **Not moved onto it.** The surveyor's `extract view` renders the 3D scene with a candidate trim, not files, so it stays. `drawcheck`'s crops show the reference floor, which no `ximap` type may show in a sandbox, so they stay. `sheets` makes the committed review sheets, which must stay byte-identical.
+
+## 27. The reviewer and the review loop
+
+Added 2026-12-17, the owner's words: "Let's add the reviewer to the pipeline first. The reviewer can activate 3 times. After the decorator, the reviewer runs and the notes are passed to the earliest stage. Every stage runs after, including the Reviewer again until the reviewer finds no problems. After completing the fixes for the 3rd review, the reviewer is skipped and the loop ends (not rejected, but completed)." And: a map that finished can be reviewed again when Akaden or Spalose add notes before its PR is published. The owner's rule for problems: a review with any finding of medium severity or worse sends all its findings back, low ones included; a review with only low findings ends the loop, and they stay in the report.
+
+**The role.** The reviewer is a fourth role, after the decorator, with the skill `remapster-reviewer` and the agent `.claude/agents/remapster-reviewer.md` (Opus, medium effort, like the others). It changes no map file; its findings become notes.
+
+**Its sandbox**, `review-in/` in the run folder (`agent-in --role reviewer`), in px of the 2048 px map: the composed `map.svg` with every `.art` group taken out (no hand work), `roles.svg` (the same tinted by maker, `ximap_repo.role_svg`), `drawing.svg`, `decor.svg`, `labels.json`, the four notes files (the roles' and `reviewer.notes.json`), the brief, each layer's texture and height map, the water, the game map with the shift `refs` measured, `features.geojson`, `exits.json`, `frame.json`, the style and `ximap.py`, the skill, the three roles' instructions in `rules/` (all pinned), and `round.json`: the loop and review number, the notes to check first, this loop's earlier reviews and their findings, and the git blobs of the files reviewed. Never the old hand-drawn maps, `walkable.geojson`, `edges.geojson`, `floor.geojson` or `trim.json`. `verify` (L11) checks it like the others. In the sandbox `ximap` draws `map` from `map.svg` and `roles` from `roles.svg`; `skill/cells.py` is a thin loop that cuts one folder per drawn cell (the cell and its 8 neighbours at zoom 4: `map`, `roles`, `height` and `texture` of every layer, `original`, and the sheet), as WebP in `views/cells/`. Cells and sub-cells are named as `ximap` names them (`H-9/b3`).
+
+**Its output**, in `out/`: `findings.json`, a list of `{agent, cell, severity, category, description}` (`agent` the surveyor, cartographer or decorator; severities `critical`, `high`, `med`, `low`; categories `missing`, `wrong`, `correctness`, `readability`, `design`, defined in the skill), and `review.md`, its report, which names every note `round.json` asks about.
+
+**`agent-out --role reviewer`** checks the sandbox and each finding (its cell, agent, severity, category, and the leak rule), refuses when `review.md` leaves out a note it was asked about or when a reviewed file in `zones/` changed since `agent-in`, and records the review in `reviewer.status.json`. When the review sends its findings back, each becomes a note in the named role's notes file, through `notes.add_note`:
+
+```json
+{"id": "review-1-2-03", "by": "reviewer", "at": "2026-12-17", "kind": "fix", "units": "px",
+ "severity": "med", "category": "readability", "text": "I-7/a1: The Westgate label crosses the terrace line ...",
+ "why": "review loop 1, round 2: med readability", "applies_to": {"cell": "I-7/a1", "box": [1088, 832, 1120, 864]}}
+```
+
+The id is `review-<loop>-<review>-<n>`. A role reads its `fix` notes in its sandbox like any note (the surveyor's in px, marked so), fixes them, and names each id in a finding. The reviewer is the one role that writes notes, and only through `agent-out`. The report and the findings are kept in the run's `review/loop-<k>-review-<n>.md` and `.json`.
+
+**The loop.**
+1. After the decorator: `compose`, `check`, then the reviewer. On a map never reviewed, `agent-in --role reviewer` opens loop 1.
+2. A review with a `med`, `high` or `critical` finding sends every finding back. The earliest role named reruns, then every later role, `compose`, `check` and the reviewer again. A step undoes the ones after it (a decorator rerun after `compose` means `compose` again).
+3. A review with only `low` findings, or none, ends the loop as completed at once. Low findings stay in the report for the owner.
+4. A loop has at most 3 reviews. After the fixes for the 3rd (the roles, `compose` and `check`), the loop ends as completed without a 4th review: not rejected. The run is then ready for the owner.
+
+The send-back counts of SPEC-queue 6.2 (3 attempts per role) count `agent-out` failures within one step; the loop's reruns are new steps, each with its own attempts.
+
+**`reviewer.status.json`**, in the map's folder, written only by `review.py`: per loop who opened it and why, the notes it checks first (`new_notes`: every note not seen when the last loop ended; all of them in loop 1), and per review its findings, whether it sent them back, the steps to redo and those done; and how the loop ended. Earlier loops stay on record; each loop has its own count. `stale` and `notes` print a line on it; `notes` checks its format, its count and the leak rule. It is not an approval and makes no role stale; the `fix` notes do, through the role's notes blob.
+
+**What comes next: `mapgen next <map>`.** One command gives the runner the next step, why, and its commands, so the order is not left to memory. Before any loop: the first role whose last run, pending entry or approval does not hold its inputs as they are now (`agent-out` now records the input blobs of each run), then `compose` (map.svg missing, or older than the drawing, decor or labels), then `check` (no report newer than map.svg), then the reviewer. During a loop: the steps left of the last review, then the next review. After it: `done`, ready for the owner, until inputs change. If only notes changed since the last loop ended, the next step is a new review loop, not the roles; a loop's end records each role's inputs, so a note the review found the map already follows sends no role back. `agent-out`, `compose` and `check` record their step in the open loop.
+
+**Starting again at review.** On a finished map, people add notes with `mapgen notes add <map> --role R ...` (`--role reviewer` for something only to look at, `reviewer.notes.json`), then `mapgen review <map> --by WHO [--why ...]` opens a new loop of up to 3 reviews. The reviewer checks the existing map against each new note first and sends back what it finds the same way.
+
+| command | what it does |
+|---|---|
+| `next <map>` | the next step on the map, why, and its commands |
+| `agent-in <map> --role reviewer --force` | build `review-in/`; refused unless a review is next; opens loop 1 on a map never reviewed |
+| `agent-out <map> --role reviewer` | check and record the review, write the `fix` notes, print what is next |
+| `review <map> --by WHO [--why W]` | open a new review loop on a finished map |
+| `notes add <map> --role reviewer ...` | a person's note for the reviewer to check |
 
 ## Review responses
 

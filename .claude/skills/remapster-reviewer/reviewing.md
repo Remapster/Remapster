@@ -41,7 +41,7 @@ Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/
    - **A `fix` note from an earlier review** is checked like any other place: if the map still has the problem, report it again, and say in the description which earlier finding id it repeats.
    - **A role's finding settles nothing and does not lower the severity.** If the result is bad for the map, report it, and name the finding.
 2. Read the roles' rules in `rules/` where you need them. An issue must break one of those rules or a check below, contradict the evidence, or hinder a reader.
-3. Cut the pictures: `cells` writes `views/cells/<cell>/` for every cell with something drawn in it (about 3 minutes for 60 cells). Each folder shows the cell and its 8 neighbours, 1536 px a side (4 image px per px of the map, so a sub-cell is 128 image px), all with the grid:
+3. Cut the pictures: `cells` writes `views/cells/<cell>/` for every cell with something drawn in it (about 5 seconds a cell). Each folder shows the cell and its 8 neighbours, 1536 px a side (4 image px per px of the map, so a sub-cell is 128 image px), all with the grid:
 
 | file | shows |
 |---|---|
