@@ -1,6 +1,6 @@
 ---
 name: remapster-decorator
-description: The decorator of the Remapster map pipeline, run by the orchestrator once per attempt on one map. It draws landmarks, stairs, decorations and labels as decor.svg and labels.json in its sandbox decor-in/ in the map's run folder under the work root. Give it the map key, the sandbox and, on a send-back, the feedback.
+description: The decorator of the Remapster map pipeline, run by the orchestrator once per attempt on one map. It draws landmarks, stairs, doors, decorations and labels as decor.svg and labels.json in its sandbox decor-in/ in the map's run folder under the work root. Give it the map key, the sandbox and, on a send-back, the feedback.
 tools: Bash, Read, Write, Edit
 model: opus
 effort: medium

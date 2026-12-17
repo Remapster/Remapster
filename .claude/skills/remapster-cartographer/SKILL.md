@@ -1,6 +1,6 @@
 ---
 name: remapster-cartographer
-description: The cartographer of the Remapster map pipeline. It draws a map's floorplan (floors, walls, ledges, rooms, doors, approaches past the exits) as drawing.svg, tracing where it helps, from the surveyor's texture and height maps, checked by drawcheck. Use to plan, run or rerun the cartographer step of a map, or when you are the cartographer in <work root>/runs/<zone>/map<N>/agent-in/.
+description: The cartographer of the Remapster map pipeline. It draws a map's floorplan (walls and floors only: levels, room outlines, openings at doors, approaches past the exits) as drawing.svg, tracing where it helps, from the surveyor's texture and height maps, checked by drawcheck. Use to plan, run or rerun the cartographer step of a map, or when you are the cartographer in <work root>/runs/<zone>/map<N>/agent-in/.
 ---
 
 # Cartographer

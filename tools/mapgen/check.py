@@ -521,7 +521,7 @@ def criteria_md(c):
     if 'decor' in c:
         k = c['decor']
         out.append(f'| decorator (SPEC 19) | {k["elements"]} decor elements, {k["labels"]} labels, {k["explained"]}/'
-                   f'{k["pieces"]} pieces of floor nobody walks explained; '
+                   f'{k["pieces"]} pieces of floor nobody walks outside rooms explained; '
                    f'{"; ".join((k["errors"] + k["sandbox"])[:5]) or "decorcheck and its sandbox clean"} | '
                    f'{_pf(k["ok"])} |')
     out.append('| L13 human review | owner checklist | owner |')

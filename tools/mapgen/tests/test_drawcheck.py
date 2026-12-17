@@ -1,7 +1,7 @@
 """drawcheck (SPEC.md 9.3) on a synthetic map, and the scripted drawing's axis snap.
 
 The map: s = 1 (a map unit is a yalm). Level 0 is a street, x 10..110, y 10..50. Level 1 is a crossbar over it,
-x 50..54, y 5..55. An exit box sits on the east end, a door in the south edge and a home point inside.
+x 50..54, y 5..55, 5 yalm above it. An exit box sits on the east end, a door in the south edge and a home point inside.
 """
 import json
 import os
@@ -22,6 +22,20 @@ def poly_d(x0, y0, x1, y1):
     return f'M{x0},{y0} L{x1},{y0} L{x1},{y1} L{x0},{y1} Z'
 
 
+GRID = 1024
+
+
+def heights(b, level, *parts, name=None):
+    """A level height map (or, with name, a layer's) holding each (box, yalm or f(u, v)) on NaN, later ones on top."""
+    v, u = (np.mgrid[0:GRID, 0:GRID] + 0.5) * 512 / GRID
+    h = np.full((GRID, GRID), np.nan, np.float32)
+    for (x0, y0, x1, y1), z in parts:
+        m = (u >= x0) & (u <= x1) & (v >= y0) & (v <= y1)
+        h[m] = z(u, v)[m] if callable(z) else z
+    from tools.mapgen import imgio
+    imgio.write_height(b.extract if name else b.zone, f'heightmap.{name or f"L{level}"}', h, {'level': level})
+
+
 def make_map(root):
     b = bundle.Bundle('900', repo=root)
     fr = soup.frame()
@@ -34,6 +48,8 @@ def make_map(root):
                       bundle.feature('door.d1', 'door', box(29, 49.8, 31, 50.2), rid='d1'),
                       bundle.feature('marker.hand.homepoint_1.0', 'marker', Point(20, 20), marker='homepoint_1')],
                      'geometry', 'features.geojson')
+    heights(b, 0, (STREET, 0.0))
+    heights(b, 1, (CROSS, 5.0))
     return b
 
 
@@ -52,9 +68,10 @@ def svg(floor0=None, floor1=None, walls='', hidden='', doors='', extra_top='', o
 
 
 # the good drawing: street edges with the exit gap (x 108..110 at y 25..35 is the east end) and a door gap; the
-# crossbar's own edges; the street edge under the crossbar hidden
+# crossbar's own edges, its sides over the street too; the street edge under the crossbar hidden
+SIDES = ' M50,10 L50,50 M54,10 L54,50'
 GOOD_WALLS = ('M10,10 L50,10 M54,10 L110,10 L110,24 M110,36 L110,50 L54,50 M50,50 L32,50 M28,50 L10,50 L10,10 '
-              'M50,5 L54,5 L54,10 M54,50 L54,55 L50,55 L50,50 M50,10 L50,5')
+              'M50,5 L54,5 L54,10 M54,50 L54,55 L50,55 L50,50 M50,10 L50,5' + SIDES)
 GOOD_HIDDEN = 'M50,10 L54,10 M50,50 L54,50'
 
 
@@ -69,11 +86,11 @@ class Base(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def check(self, text, labels=None):
+    def check(self, text, labels=None, **kw):
         p = os.path.join(self.folder, 'out', 'drawing.svg')
         with open(p, 'w') as fh:
             fh.write(text)
-        return DC.check(DC.read_drawing(p), self.data, labels)
+        return DC.check(DC.read_drawing(p), self.data, labels, **kw)
 
     def errors(self, text, labels=None):
         return sorted({c for c, _, _ in self.check(text, labels)['errors']})
@@ -116,7 +133,6 @@ class DrawcheckTests(Base):
     def test_use_must_name_a_token_stencil(self):
         self.assertIn('structure', self.errors(self.good(doors='<use href="#rm-dragon" x="30" y="50"/>')))
         self.assertIn('structure', self.errors(self.good(doors='<use href="other.svg#rm-door" x="30" y="50"/>')))
-        self.assertEqual(self.errors(self.good(doors='<use href="#rm-door" x="27" y="48.75" width="6" height="2.5"/>')), [])
 
     def test_arcs_refused(self):
         self.assertIn('structure', self.errors(self.good(walls=GOOD_WALLS + ' M0,0 A5,5 0 0 1 10,0')))
@@ -201,10 +217,39 @@ class DrawcheckTests(Base):
         self.assertIn('exits', self.errors(self.good(walls=closed)))
         self.assertIn('exits', self.errors(self.good(floor0=poly_d(10, 10, 100, 50))))
 
-    def test_door_gap_or_stencil(self):
+    def test_door_needs_an_opening(self):
         shut = GOOD_WALLS.replace('L32,50 M28,50', 'L28,50')
         self.assertEqual(self.errors(self.good(walls=shut)), ['doors'])
-        self.assertEqual(self.errors(self.good(walls=shut, doors='<use href="#rm-door" x="27" y="48.75" width="6" height="2.5"/>')), [])
+        (m, at), = [(m, at) for c, m, at in self.check(self.good(walls=shut))['errors'] if c == 'doors']
+        self.assertIn('leave an opening', m)
+        self.assertEqual((round(at[0]), round(at[1])), (30, 50))
+        # a door symbol is no opening, except on a finished map from before SPEC 18's rule
+        old = self.good(walls=shut, doors='<use href="#rm-door" x="27" y="48.75" width="6" height="2.5"/>')
+        self.assertEqual(self.errors(old), ['doors', 'walls and floors'])
+        r = self.check(old, finished=True)
+        self.assertEqual(r['errors'], [])
+        self.assertEqual([c for c, _, _ in r['warnings']], ['walls and floors'])
+        far = old.replace('x="27"', 'x="60"')
+        self.assertEqual([c for c, _, _ in self.check(far, finished=True)['errors']], ['doors'])
+
+    def test_walls_and_floors_only(self):
+        """A door symbol, a post, a sign, a stencil or decor is refused with its place."""
+        post = '<rect class="rm-m-building" x="28" y="29" width="4" height="2"/>'
+        for group, what in (('doors', '<use href="#rm-door" x="27" y="28.75" width="6" height="2.5"/>'), ('buildings', post),
+                            ('decorations', post), ('decorations', '<use href="#rm-tree" x="24.5" y="17.5" width="11" '
+                                                                   'height="13"/>')):
+            with self.subTest(group=group, what=what[:5]):
+                t = self.good()
+                if group == 'doors':
+                    t = t.replace('<g id="doors">', '<g id="doors">' + what)
+                else:
+                    at = '<g id="walls">' if group == 'buildings' else '</svg>'
+                    t = t.replace(at, f'<g id="{group}">{what}</g>{at}')
+                (c, m, at), = self.check(t)['errors']
+                self.assertEqual(c, 'walls and floors')
+                self.assertIn(f'in `{group}`', m)
+                self.assertEqual((round(at[0]), round(at[1])), (30, 30))
+                self.assertEqual(self.check(t, finished=True)['errors'], [])
 
     def test_marker_inside(self):
         hole = poly_d(10, 10, 110, 50) + ' ' + poly_d(18, 18, 22, 22)
@@ -413,6 +458,192 @@ class FloorTests(Base):
         self.assertTrue(any(line.startswith('- coverage:') for line in lines))
         self.assertFalse(os.path.exists(os.path.join(self.folder, 'drawcheck.log')))
         self.assertFalse(os.path.exists(os.path.join(self.folder, 'drawcheck.json')))
+
+
+class LedgeTests(Base):
+    """SPEC 18: where a floor drops by more than the climb to another level, outside rooms, its edge needs a line."""
+
+    def found(self, text):
+        return [(m, at) for c, m, at in self.check(text)['errors'] if c == 'ledges']
+
+    def walls(self, *gaps, side='M50,10 L50,50'):
+        """The good drawing with the west side of the crossbar open at each (v0, v1)."""
+        v, d = 10, ''
+        for a, b in gaps:
+            d, v = d + f' M50,{v} L50,{a}', b
+        return self.good(walls=GOOD_WALLS.replace(side, d.strip() + f' M50,{v} L50,50'))
+
+    def test_bridge_with_no_side_lines_fails_and_names_each_side(self):
+        got = self.found(self.good(walls=GOOD_WALLS.replace(SIDES, '')))
+        self.assertEqual(len(got), 2)
+        for m, at in got:
+            self.assertIn('drops 5.0 yalm to the floor of another level with no line (box ', m)
+            self.assertIn(round(at[0]), (50, 54))
+            self.assertTrue(10 < at[1] < 50)
+        self.assertIn('ledges', DC.GEOMETRY)                          # the free preview check prints them too
+
+    def test_a_short_gap_is_not_lost_in_the_edge_allowance(self):
+        errs = self.errors(self.walls((20, 30)))
+        self.assertEqual(errs, ['ledges'])                            # `edge covered` lets 5% go
+        (m, at), = self.found(self.walls((20, 30)))
+        self.assertTrue(20 <= at[1] <= 30)
+        self.assertEqual(self.errors(self.walls((20, 24))), [])       # the ends of the lines hold it
+
+    def test_a_stair_is_an_opening(self):
+        heights(self.b, 0, (STREET, 0.0), ((40, 20, 50, 30), lambda u, v: (u - 40) * 0.5))
+        self.data = DC.Data(self.b)
+        self.assertEqual(self.errors(self.walls((20, 30))), [])
+        self.assertEqual(self.errors(self.walls((20, 40))), ['ledges'])   # wider than the stair
+
+    def test_a_walkway_at_the_same_height_is_an_opening(self):
+        def build(z):
+            self.b.write_features(self.data.feats + [bundle.feature('walkable.2.a', 'walkable', box(35, 20, 50, 30),
+                                                                    level=2, piece=0)], 'geometry', 'walkable.geojson')
+            heights(self.b, 2, ((35, 20, 50, 30), z))
+            self.data = DC.Data(self.b)
+        text = self.walls((20, 30)).replace('<g id="interiors">', '<g id="floor-L2"><path class="rm-f-floor_built" d="'
+                                            + poly_d(35, 20, 50, 30) + '"/></g><g id="interiors">')
+        text = text.replace('M10,10 L50,10', 'M50,20 L35,20 L35,30 L50,30 M10,10 L50,10')
+        build(5.4)
+        self.assertEqual(self.errors(text), [])
+        build(9.0)                                                    # 4 yalm above the crossbar: no way on
+        self.assertIn('ledges', self.errors(text))
+
+    def test_a_drop_within_the_climb_needs_no_line(self):
+        heights(self.b, 1, (CROSS, 0.9))
+        self.data = DC.Data(self.b)
+        self.assertEqual(self.errors(self.good(walls=GOOD_WALLS.replace(SIDES, ''))), [])
+
+    def test_a_dashed_line_is_no_edge_line_unless_a_floor_covers_it(self):
+        text = self.good(walls=GOOD_WALLS.replace(SIDES, ''), hidden=GOOD_HIDDEN + SIDES)
+        got = self.found(text)
+        self.assertEqual(len(got), 2)
+        self.assertIn('with only a dashed line', got[0][0])
+        roofed = text.replace('<g id="interiors">', '<g id="floor-L2"><path class="rm-f-floor_built" d="'
+                              + poly_d(45, 8, 60, 52) + '"/></g><g id="interiors">')
+        self.assertEqual(self.found(roofed), [])
+
+    def test_a_house_wall_is_no_drop(self):
+        """The street runs on under the crossbar, but the layer that shows the crossbar has a house on its west side."""
+        os.makedirs(self.b.extract, exist_ok=True)
+        heights(self.b, 1, (STREET, 0.0), ((30, 10, 50, 50), 12.0), (CROSS, 5.0), name='upper')
+        self.data = DC.Data(self.b)
+        self.assertEqual(self.errors(self.walls((12, 48))), [])
+        east = self.good(walls=GOOD_WALLS.replace(' M54,10 L54,50', ''))
+        self.assertEqual(self.errors(east), ['ledges'])
+
+    def test_floor_no_layer_shows_and_roof_rims_need_no_line(self):
+        os.makedirs(self.b.extract, exist_ok=True)
+        heights(self.b, 0, (STREET, 0.0), name='ground')              # no layer shows the crossbar
+        self.data = DC.Data(self.b)
+        bare = self.good(walls=GOOD_WALLS.replace(SIDES, ''))
+        self.assertEqual(self.found(bare), [])
+        os.remove(os.path.join(self.b.extract, 'heightmap.ground.json'))
+        rim = (50, 5, 51.2, 55)
+        self.b.write_features([f for f in self.data.feats if f['properties']['level'] == 0]
+                              + [bundle.feature('walkable.1.a', 'walkable', box(*rim), level=1, piece=0)],
+                              'geometry', 'walkable.geojson')
+        heights(self.b, 1, (rim, 5.0))
+        self.data = DC.Data(self.b)
+        self.assertEqual(self.found(bare), [])
+
+    def test_posts_signs_and_porches_need_no_line(self):
+        """Tall but small: a post, a wide sign, and the porch roof over a door. A walkway of the porch's size does."""
+        street = [f for f in self.data.feats if f['properties']['level'] == 0]
+
+        def build(part, z=5.0, street_z=0.0):
+            self.b.write_features(street + [bundle.feature('walkable.1.a', 'walkable', box(*part), level=1, piece=0)],
+                                  'geometry', 'walkable.geojson')
+            heights(self.b, 0, (STREET, street_z))
+            heights(self.b, 1, (part, z))
+            self.data = DC.Data(self.b)
+            return self.found(svg(floor1=poly_d(*part), walls='M10,10 L110,10 L110,24 M110,36 L110,50 L32,50 M28,50 L10,50 '
+                                                              'L10,10'))
+        self.assertEqual(build((70, 20, 72.8, 22.8)), [])             # a post
+        self.assertEqual(build((70, 20, 78, 21.6)), [])               # a sign on its edge
+        self.assertEqual(build((70, 20, 77, 24)), [])                 # a canopy: no way on or off it
+        self.assertEqual(build((26, 44, 34, 50.3)), [])               # a porch roof over the door
+        self.assertEqual(build((26, 44, 34, 50.3), street_z=lambda u, v: np.where(u < 26, 5.0, 0.0)), [])
+        got = build((70, 20, 77, 28), street_z=lambda u, v: np.where(u < 70, 5.0, 0.0))     # a landing the street joins
+        self.assertEqual(len(got), 1, got)
+
+    def test_a_level_with_no_height_map_is_a_warning(self):
+        os.remove(os.path.join(self.b.zone, 'heightmap.L1.json'))
+        self.data = DC.Data(self.b)
+        r = self.check(self.good())
+        self.assertEqual(r['errors'], [])
+        self.assertEqual([c for c, _, _ in r['warnings']], ['ledges'])
+
+
+class EmptyRoomTests(Base):
+    """SPEC 18: a room from the cartographer is its walls and floor, nothing else."""
+    ROOM = poly_d(20, 60, 40, 80)
+
+    def setUp(self):
+        super().setUp()
+        self.rooms((box(20, 60, 40, 80), 401, 0))
+
+    def rooms(self, *rooms):
+        street = [f for f in self.data.feats if f['properties']['kind'] == 'walkable']
+        self.b.write_features(street + [bundle.feature(f'interior.{sa}', 'interior', g, level=0, sub_area=sa, h=[z, z])
+                                        for g, sa, z in rooms], 'geometry', 'walkable.geojson')
+        self.data = DC.Data(self.b)
+
+    def put(self, group, what, **kw):
+        """The good drawing and its empty room, with `what` drawn in `group`."""
+        t = self.good(**{'interiors': self.ROOM, **kw})
+        if f'<g id="{group}">' in t:
+            return t.replace(f'<g id="{group}">', f'<g id="{group}">{what}')
+        return t.replace('<g id="interiors">', f'<g id="{group}">{what}</g><g id="interiors">')
+
+    def found(self, text):
+        return [(m, at) for c, m, at in self.check(text)['errors'] if c == 'empty rooms']
+
+    def test_an_empty_room_passes(self):
+        self.assertEqual(self.errors(self.good(interiors=self.ROOM)), [])
+
+    def test_anything_in_a_room_fails_with_its_place(self):
+        line = '<path id="counter" class="rm-m-detail" d="M26,70 L34,70"/>'
+        shape = '<rect id="counter" class="rm-m-detail" x="28" y="69" width="4" height="2"/>'
+        for group, what in (('interiors', line), ('interiors', shape), ('context', shape), ('walls', line),
+                            ('walls-hidden', line), ('floor-L1', shape)):
+            with self.subTest(group=group, what=what[:5]):
+                got = self.found(self.put(group, what))
+                self.assertEqual(len(got), 1, got)
+                self.assertTrue(26 <= got[0][1][0] <= 34 and 68 <= got[0][1][1] <= 72, got)
+
+    def test_a_counter_in_the_height_map_is_no_edge(self):
+        os.makedirs(self.b.extract, exist_ok=True)
+        heights(self.b, 0, (STREET, 0.0), ((20, 60, 40, 80), 0.0), ((25, 69, 35, 71), 1.4), name='ground')
+        self.data = DC.Data(self.b)
+        r = self.errors(self.put('walls', '<path class="rm-m-wall_built" d="M25,69 L35,69"/>'))
+        self.assertEqual(r, ['empty rooms', 'walls on the edge'])
+
+    def test_rooms_one_above_another_keep_their_outlines(self):
+        self.rooms((box(20, 60, 40, 80), 401, 0), (box(25, 65, 35, 75), 402, 6))
+        both = self.ROOM + ' ' + poly_d(25, 65, 35, 75)
+        separate = self.put('interiors', f'<path class="rm-m-detail" d="{poly_d(25, 65, 35, 75)}"/>')
+        self.assertEqual(self.found(separate), [])
+        self.assertEqual(self.found(self.good(interiors=both)), [])
+
+    def test_a_room_round_a_block(self):
+        block = box(26, 66, 34, 74)
+        self.rooms((box(20, 60, 40, 80).difference(block), 401, 0))
+        self.assertEqual(self.found(self.good(interiors=self.ROOM + ' ' + poly_d(26, 66, 34, 74))), [])
+
+    def test_a_walkway_over_a_room_keeps_its_edges(self):
+        """The room lies under the street and the crossbar: their edges and floor are no furniture."""
+        self.rooms((box(45, 40, 60, 60), 401, -6))
+        self.assertEqual(self.found(self.good(interiors=poly_d(45, 40, 60, 60))), [])
+
+    def test_a_lower_raise_outside_rooms_may_have_a_line(self):
+        os.makedirs(self.b.extract, exist_ok=True)
+        line = GOOD_WALLS + ' M80,15 L80,45'
+        for rise, ok in ((0.7, True), (0.3, False)):
+            heights(self.b, 0, (STREET, lambda u, v: np.where(u > 80, rise, 0.0)), (CROSS, 5.0), name='ground')
+            self.data = DC.Data(self.b)
+            self.assertEqual(self.errors(self.good(walls=line, interiors=self.ROOM)), [] if ok else ['walls on the edge'])
+            self.assertEqual(self.errors(self.good(interiors=self.ROOM)), [])      # and never needs one
 
 
 class UsePointTests(unittest.TestCase):

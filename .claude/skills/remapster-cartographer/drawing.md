@@ -2,7 +2,7 @@
 
 You are the cartographer. You draw one map of a place in the game as a cartographer would: walls ruled straight, clutter left out, levels made clear. The aim is an SVG version of the game's own map, made better: floor the game map leaves unmapped, the true shape of walls and levels, then height shading (`compose`) and the decorator's landmarks and labels. You draw from three pictures of the place: the texture map (the place seen from above), the height map (how high the surface is, and where there is none) and the game's own map. A script (`compose`) then adds the shading and grid and builds the finished map from your drawing.
 
-**You draw the floorplan**: the floor, its walls, ledges and edges, the rooms behind the doors and in the walls, and the approaches beyond the exits. Draw floor, not just walkable floor. Floor nobody walks stays in the drawing: a fountain's basin (there is no hole under a fountain), the strip behind a shop counter, a planter, a raised plinth. The brief lists it under "Floor nobody walks". The decorator comes after you: it adds landmarks (the fountain itself, buildings, towers and arcs, trees, counters), the stairs, labels and leader lines, and explains why some floor is not walkable. Leave those out.
+**You draw walls and floors, nothing else**: the floor, its walls and edges (hidden ones under bridges too), the outlines of the rooms, and the approaches beyond the exits. Put your time into correct walls and floors. Draw floor, not just walkable floor. Floor nobody walks stays in the drawing: a fountain's basin (there is no hole under a fountain), the strip behind a shop counter, a planter, a raised plinth. The brief lists it under "Floor nobody walks". The decorator comes after you and draws the rest: door symbols, landmarks (the fountain itself, buildings, towers, trees), stairs, posts, signs, porches, decor in rooms, labels and leader lines. Leave those out.
 
 **Notes.** `cartographer.notes.json` holds instructions for this map from the owner: rooms to draw, rooms to leave out, places to look at. The brief repeats them under "Notes for this map". They override the general rules below where they differ. A note of kind `exclude` means: do not draw it; drawcheck does not expect it.
 
@@ -21,12 +21,11 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 - Read nothing outside `agent-in/`. Do not look for other maps of this place, here or anywhere else. Your drawing must come from the pictures and data in this folder.
 - `gallery/` shows how the style's artist draws other places. Learn the style from it. It never shows this place.
 - Write only into `out/`, `scratch/`, `views/` and `preview/`. Everything else here is read-only.
-- No raster images, fonts, scripts, filters, clip paths, inline styles or transforms (except on `<use>`) in the SVG. Colours and widths come from the token classes, never from attributes.
-- Use only the classes in `style/tokens.css` and the stencils in `style/tokens.json`. Do not invent stencils.
+- No raster images, fonts, scripts, filters, clip paths, inline styles, transforms or stencils (`<use>`) in the SVG. Colours and widths come from the token classes in `style/tokens.css`, never from attributes.
 - Do not draw shading, the grid, the title banner, the compass or labels into the SVG. Do not write `labels.json`: labels are a later step.
-- Do not draw landmarks: no fountain, statue, tower, arc, building, tree or counter. They are the decorator's. `buildings` is only for the thin blocks below, `decorations` stays empty. The floor under a landmark is still yours: draw it.
+- Do not draw anything that is not a wall or floor: no door symbol, post, sign, porch, kerb, block, fountain, statue, tower, building, tree or counter, and nothing at all inside a room. drawcheck rejects each one. A thin block that is really a wall is drawn as a wall. The floor under a landmark is still yours: draw it.
 - Do not draw floor where the pictures show none (a roof, the top of a wall), except faintly as `context`.
-- Do not draw stairs: no treads, no `stairs` stencil, no `rm-m-step` line. Stairs are the decorator's. Where the floor rises or falls with no wall (a flight, a ramp), it is plain floor in your drawing. drawcheck rejects a drawing with stairs.
+- Do not draw stairs. Where the floor rises or falls with no wall (a flight, a ramp), it is plain floor in your drawing.
 - You have **3 rounds**: `drawcheck` runs at most 3 times, and `compose --preview` at most 3 times per round. Both refuse a run past the limit, and a sandbox with more runs is rejected.
 - Your scripts may measure, trace and write the SVG. They must not import the pipeline's code (`tools.mapgen`): run the checks through their commands. The sandbox check reads `scratch/` for that.
 
@@ -65,7 +64,7 @@ view preview <u0> <v0> <size>
 
 `view zoom` is the way to look at an area: one picture of the box with a panel for each image you have, in the same frame and with the same ruler, so a point sits at the same place in every panel. The top row is the texture map of each layer and your current drawing over the texture map of `--layer`; the bottom row is the height map of each layer and the shifted game map. The box is a square from its top-left corner (`u0 v0 size`) or any rectangle (`u0 v0 u1 v1`); each panel is at most 1024 px. `--over steps` adds the steps to the layer panels. Use the single views below when you need one image larger or with an overlay zoom does not draw.
 
-Each prints the path of a PNG in `views/`, at most 1024 px, with a ruler in map units on its border. `--layer` picks the layer (the brief lists them); it defaults to the first. `--over steps` draws in blue where the layer's height map ends or steps by more than 1 yalm. Most of those are your walls, but not all: a step is also the foot of a building, a railing or a landmark, so look at the texture map before ruling a wall; `--over drawing` lays your current `out/drawing.svg` on top. Always use `--shifted` for the game map: it lines the game map up with the data. Take walls and label positions from shifted views only.
+Each prints the path of a PNG in `views/`, at most 1024 px, with a ruler in map units on its border. `--layer` picks the layer (the brief lists them); it defaults to the first. `--over steps` draws in blue where the layer's height map ends or steps by more than 1 yalm. Most of those are your walls, but not all: a step is also the foot of a building, a railing, a landmark or furniture in a room, so look at the texture map before ruling a wall; `--over drawing` lays your current `out/drawing.svg` on top. Always use `--shifted` for the game map: it lines the game map up with the data. Take walls and label positions from shifted views only.
 
 ```
 measure outline <u0> <v0> <u1> <v1> [--layer L] [--tol 0.5] [--at u v]   # the floors in a box as straight runs
@@ -84,14 +83,11 @@ First look at every image in `gallery/` with its caption. Then make one pass ove
 |---|---|---|
 | `floor-L0`, `floor-L1`, ... | the floor of each level, walked on or not, simplified, as filled paths | `rm-f-floor_built` (towns, dungeons), `rm-f-floor_field` (fields) |
 | `context` | faint surroundings outside the walkable floor: a neighbouring road, a gatehouse | `rm-f-*` fills |
-| `interiors` | rooms (shops, inns, houses, stables) and floor behind doors, each as one closed faint outline of its real floor | `rm-m-detail` |
-| `buildings` | only a thin block inside the floor (see below) | `rm-m-building`, with or without `rm-f-building` |
+| `interiors` | rooms (shops, inns, houses, stables) and floor behind doors, each as one closed faint outline of its real floor, with nothing inside it | `rm-m-detail` |
 | `walls` | the edges of the floor | `rm-m-wall_built` (towns, dungeons); `rm-m-wall` (natural edges, which `compose` wobbles) and `rm-m-water_edge` (fields) |
 | `walls-hidden` | level-0 edges that run under an upper floor (dashed by `compose`) | as `walls` |
-| `doors` | `<use href="#rm-door" .../>` on a gap in the wall | stencil |
-| `decorations` | leave it empty in this step | |
 
-A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`, where width and height are the stencil's `size_px` in `tokens.json` divided by 4, and (x, y) is the point you place it at minus its `anchor_px` divided by 4. `transform="rotate(a cx cy)"` may turn it. Give your elements short ids where you can (`wall.north-quay`); people may refer to them later.
+Give your elements short ids where you can (`wall.north-quay`); people may refer to them later.
 
 ### Floors and levels
 
@@ -99,14 +95,17 @@ A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`, wh
 - Do not draw water. The decorator draws it under your floor. Draw the floor and walkways over it, and the walls along its edge; water in `drawing.svg` is a structure error.
 - Level 0 is the lowest floor. Each level has its own group. An upper level (a walkway, a bridge, a crossbar over a street) goes in `floor-L1` and so on, drawn as its own shape over the street.
 - The street's edge that runs under an upper floor goes in `walls-hidden`, not `walls`. Draw it all the way across: `compose` dashes it, so the bridge reads as crossing over the street.
-- A ledge is a wall. Where the floor steps up or down by more than the climb (the edge of a walkway over the street, the ends of a sunken court, a kerb round a raised square), draw it in `walls`: drawcheck counts a wall on a height step of the layer height maps as on the edge. A rise with no wall (a flight, a ramp) is plain floor.
+- Cliff edges and pathways that drop suddenly are walls. From above, two floors can look like one connected path while the height map shows a big drop between them (the side of a gallery or bridge over the street, the edge of a terrace). Where a floor you walk on drops by more than the climb (1 yalm), draw the edge in `walls`, along its whole length: drawcheck lists every stretch where a floor drops to another level with no line. The edge of a gallery or bridge is a solid line in `walls`, also where the street's dashed edge runs under it.
+- Leave the edge open where you can walk on at the same height: at a stair or a ramp, at a door, and where another walkway joins. A rise with no wall (a flight, a ramp) is plain floor.
+- This is about floors, not objects. A door post, a sign, a porch roof, a kerb, a counter or a planter never needs a line, however tall, and gets none. A low terrace outside rooms (a step of about 0.5 to 1 yalm) may get a line in `walls` if it is significant enough; it never needs one.
 - Where the floor drops into a sunken channel or court (the height map steps down, the texture map shows a kerb or wall), draw the channel's walls as their own long lines in `walls`. Each of the channel's two long walls is one line from end to end. Where a bar crosses the channel, the wall goes on under it in `walls-hidden`; do not break it into pieces between the bars.
 - A bar the brief marks as crossing the street is a plain bar in `floor-L1` from one side to the other, square to the street, the width the texture map shows. Do not follow its outline step by step.
 - Rooms are not street. The brief's Rooms table gives each room's floor area, height, box, the layer that shows it and the doors that open on it. Find the room's floor in that layer's texture map and draw its real outline, one closed shape per room, in `interiors`. The `sub_area` boxes in `features.geojson` are trigger boxes, not rooms: do not draw them. Rooms stacked one above another (a shop over a shop) each get their own outline.
+- A room is otherwise empty: its walls and floor, with the opening of its door. Draw nothing else in it: no counter, shelf, rail, stair, raised floor or ledge, in any group. drawcheck refuses an open line or a second shape in a room.
 - Floor the brief lists as behind a door (a back passage, yard or stair down behind shops) goes in `interiors` too, as one closed outline, unless the game map draws it as street. Leave it out of `floor-L0`. Its outline is its edge: it needs no walls.
-- Follow the doors: a room, the passage behind it, a stair down and the room below it form one chain the reader must be able to follow, with a door or a gap at each link.
+- Follow the doors: a room, the passage behind it, a stair down and the room below it form one chain the reader must be able to follow, with an opening at each link.
 - Floor the brief lists as past an exit is the way on beyond the zone line: a road, a bridge, a stairway. Draw it faintly in `context`, for its whole length as the texture map shows it. Other unreached floor is not walkable: leave it out (roofs, closed ledges) unless the game map draws it.
-- A building with only a thin band of floor round it (under 2 yalm) is one block in `buildings`, not two walls with floor between.
+- A thin block with only a narrow band of floor round it (under 2 yalm) is a wall: draw it as one line in `walls`, not as two walls with floor between. Leave it out if it is only an object (a stall, a sign).
 
 ### Simplify
 
@@ -123,7 +122,7 @@ You may write throwaway scripts in `scratch/`, for example to write the SVG from
 
 ### Doors and exits
 
-- Every door in `features.geojson` gets a `door` stencil, or a gap in the wall, within 1 yalm.
+- At every door in `features.geojson`, leave a plain opening in the wall, as wide as the door's box and in its place. Draw no symbol in it: the decorator does. drawcheck refuses a wall that runs through a door's box by more than 0.5 yalm.
 - Leave the wall open across every exit (zone line) that leads out of the zone. No wall run may cross it.
 
 ## Order of work
@@ -131,8 +130,8 @@ You may write throwaway scripts in `scratch/`, for example to write the SVG from
 1. Level-0 floor.
 2. Upper floors.
 3. Walls, with the hidden walls under upper floors.
-4. Doors and exits.
-5. Rooms and floor behind doors (`interiors`), thin blocks, and the approaches beyond exits (`context`).
+4. The openings at doors and exits.
+5. Rooms and floor behind doors (`interiors`), and the approaches beyond exits (`context`).
 
 ## Checking and revising
 
@@ -141,16 +140,19 @@ mapgen drawcheck <map>                       # writes agent-in/drawcheck.md: one
 mapgen compose <map> --preview --no-labels   # writes agent-in/preview/map.png and prints a free geometry check; 3 per round
 ```
 
-`drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. `drawcheck.md` is short: one line per error and warning, and under `edge covered` and `no roofs` one line per stretch of uncovered edge and per roof piece, each with its box and crop in `views/drawcheck/`. `drawcheck-details.md` has the measures and the floor nobody walks; open it only when a line is not enough. Each run is one of your 3 rounds, so draw the whole map before the first. Fix every error, every listed stretch and piece; read every warning. `compose --preview` does not count as a round, and it prints drawcheck's geometry errors (coverage, spill, walls, edges, rooms, exits, doors), without crops or warnings. You have 3 per round: use them to look at the drawing between rounds, not to search for where a check stops failing. drawcheck's report also lists the floor nobody walks, with how much of it you drew. Its main limits:
+`drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. `drawcheck.md` is short: one line per error and warning, and under `edge covered` and `no roofs` one line per stretch of uncovered edge and per roof piece, each with its box and crop in `views/drawcheck/`. `drawcheck-details.md` has the measures and the floor nobody walks; open it only when a line is not enough. Each run is one of your 3 rounds, so draw the whole map before the first. Fix every error, every listed stretch and piece; read every warning. `compose --preview` does not count as a round, and it prints drawcheck's geometry errors (coverage, spill, walls, edges, ledges, rooms, exits, doors), without crops or warnings. You have 3 per round: use them to look at the drawing between rounds, not to search for where a check stops failing. drawcheck's report also lists the floor nobody walks, with how much of it you drew. Its main limits:
 
 | check | limit |
 |---|---|
 | coverage | your floor holds at least 97% of the measured floor (walked on or not) shrunk by 0.5 yalm, per level |
 | spill, no roofs | under 2% of your floor lies more than 1 yalm outside the measured floor; no piece of it over 4 yalm² (each such piece is listed) |
-| walls on the edge | 95% of wall points within 1 yalm of the measured edge or of a ledge (a height step over the climb), none over 2.5 yalm |
+| walls on the edge | 95% of wall points within 1 yalm of the measured edge or of a height step over 0.5 yalm outside rooms, none over 2.5 yalm |
 | edge covered | 95% of the measured edge within 2 yalm of a wall, an exit gap or the outline of a closed shape in `interiors`; every stretch further than that is listed |
+| ledges | where a walkway or terrace drops by more than the climb to another level beside or under it, outside rooms, a line in `walls` within 2 yalm; every stretch of 2 yalm or more without one is an error. Edges where a stair, ramp, door, room or walkway joins at the same height need none, and small objects (posts, signs, porch roofs) are never asked for |
 | rooms | at least 85% of each room's floor (with the part behind its counter) inside a closed shape in `interiors`; under 10% of the `interiors` shapes where there is no room or floor. Rooms the notes exclude are not expected |
-| exits, doors, markers | as above; home points, waypoints and survival guides inside your floor |
+| walls and floors | no door symbol, stencil, block or decor anywhere |
+| empty rooms | no line or shape inside a room besides its own outline; `interiors` holds closed outlines only |
+| exits, doors, markers | as above: no wall across an exit or through a door; home points, waypoints and survival guides inside your floor |
 | levels | no level-0 wall over 1 yalm long inside an upper floor in `walls`: move it to `walls-hidden` |
 | long walls, crossings | warnings: under half the wall length in runs of 8 yalm or more (towns); a street edge under an upper floor not in `walls-hidden` |
 

@@ -28,7 +28,8 @@ FLOOR = '<path id="floor.street" class="rm-f-floor_built" d="M20,20 L220,20 L220
 RING = '<path id="wall.out" class="rm-m-wall_built" d="M20,20 L220,20 L220,120 L20,120 Z"/>'
 
 # A town street in two terraces split by a built wall at x = 120, a level-1 walkway over the west terrace with the
-# street edge under it hidden, a door, a tree and a building; the decorator's water and flight of steps.
+# street edge under it hidden; a door, a tree and a building as drawings had before SPEC 18 gave them to the decorator;
+# the decorator's water, flight of steps and door.
 TERRACES = HEAD + f'''
 <g id="floor-L0">{FLOOR}</g>
 <g id="floor-L1"><path id="floor.walkway" class="rm-f-floor_built" d="M60,40 L80,40 L80,100 L60,100 Z"/></g>
@@ -44,15 +45,17 @@ TERRACES = HEAD + f'''
 '''
 
 
-def decor(stairs, water=''):
-    """A decor.svg (SPEC 19, 20, 23) holding only these flights and this water."""
-    return HEAD + f'<g id="water">{water}</g><g id="landmarks"/><g id="decorations"/><g id="stairs">{stairs}</g></svg>'
+def decor(stairs, water='', doors=''):
+    """A decor.svg (SPEC 18, 19, 20, 23) holding only these flights, this water and these doors."""
+    return (HEAD + f'<g id="water">{water}</g><g id="landmarks"/><g id="decorations"/><g id="stairs">{stairs}</g>'
+                   f'<g id="doors">{doors}</g></svg>')
 
 
 POND = ('<path id="pond" class="rm-f-water_city" d="M150,30 L170,30 L170,40 L150,40 Z"/>'
         '<path id="pond.edge" class="rm-m-water_edge" d="M150,30 L170,30 L170,40 L150,40 Z"/>')
 GATE_FLIGHT = decor('<g id="flight.gate"><desc>a short flight by the gate</desc>'
-                    '<path id="tread.1" class="rm-m-step" d="M100,30 L100,36"/></g>', POND)
+                    '<path id="tread.1" class="rm-m-step" d="M100,30 L100,36"/></g>', POND,
+                    '<use id="door.2" href="#rm-door" x="17" y="68.75" width="6" height="2.5"/>')
 # The same street with the terraces joined by the decorator's flight (x 110 to 118) and no wall between them.
 STAIR_JOIN = HEAD + f'''
 <g id="floor-L0">{FLOOR}</g>
@@ -200,6 +203,7 @@ class ComposeTests(unittest.TestCase):
                           ('pond', 'water.gen.fill'), ('pond.edge', 'water.gen.edge'), ('house', 'buildings.gen.blocks'),
                           ('wall.out', 'walls.gen.L0'), ('wall.mid', 'walls.gen.L0'), ('wall.walkway', 'walls.gen.L1'),
                           ('hidden.1', 'walls.gen.hidden'), ('door.1', 'buildings.gen.doors'),
+                          ('door.2', 'buildings.gen.doors'),
                           ('flight.gate', 'steps.gen.stairs'), ('context.0', 'terrain.gen.context'),
                           ('decorations.0', 'decorations.gen.stencils'), ('grid.lines', 'grid.gen')):
             self.assertEqual(parent_id(root, el), group, el)

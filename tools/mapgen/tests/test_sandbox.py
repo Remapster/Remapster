@@ -20,11 +20,10 @@ from tools.mapgen.tests import test_compose as TC
 HAVE_RSVG = shutil.which('rsvg-convert') is not None
 HAVE_GIT = shutil.which('git') is not None
 
-# The street of test_compose with its west wall open on an exit (20, 60 to 80) and a door on the east wall.
+# The street of test_compose with its west wall open on an exit (20, 60 to 80) and an opening in the east wall for the door.
 DRAWING = TC.HEAD + '''
 <g id="floor-L0"><path class="rm-f-floor_built" d="M20,20 L220,20 L220,120 L20,120 Z"/></g>
-<g id="walls"><path id="wall.out" class="rm-m-wall_built" d="M20,60 L20,20 L220,20 L220,120 L20,120 L20,80"/></g>
-<g id="doors"><use href="#rm-door" x="217" y="68.75" width="6" height="2.5"/></g>
+<g id="walls"><path id="wall.out" class="rm-m-wall_built" d="M20,60 L20,20 L220,20 L220,68 M220,72 L220,120 L20,120 L20,80"/></g>
 </svg>
 '''
 

@@ -1,7 +1,8 @@
 """A scripted simplified drawing (SPEC.md 14, build step 2): a test fixture for calibrating drawcheck's tolerances,
 never the agent's drawing. From the data only: the reference outline per level (closing, small holes filled),
 Douglas-Peucker, and runs within 10° of the main axes snapped onto them. Walls are the floor's edges less the exit
-and door gaps, hidden where they pass under a drawn upper floor; doors get the door stencil. `variant` breaks it on purpose for the negative cases of the calibration.
+and door gaps, hidden where they pass under a drawn upper floor. `variant` breaks it on purpose for the negative cases of
+the calibration.
 """
 import math
 
@@ -11,7 +12,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Polygon
 
 from tools.mapgen.bundle import polygons
-from tools.mapgen.drawcheck import boundary_lines
+from tools.mapgen.drawcheck import boundary_lines, fill_holes
 
 SNAP_DEG = 10.0
 
@@ -122,15 +123,12 @@ def build(data, tol=0.5, axis_snap=True, variant=None):
     body = []
     for k in sorted(floors):
         body.append(f'<g id="floor-L{k}"><path class="rm-f-floor_built" d="{d_poly(floors[k])}"/></g>')
-    if variant != 'no_rooms':                 # each room's floor, closed and simplified like the street
-        rooms = ''.join(f'<path class="rm-m-detail" d="{d_poly(g.buffer(Y).buffer(-Y).simplify(tol * Y))}"/>'
-                        for _, g in sorted(data.rooms.items()))
+    if variant != 'no_rooms':                 # each room's outline, closed and simplified like the street; no furniture
+        outlines = [fill_holes(g.buffer(Y).buffer(-Y), math.inf) for _, g in sorted(data.rooms.items())]
+        rooms = ''.join(f'<path class="rm-m-detail" d="{d_poly(g.simplify(tol * Y))}"/>' for g in outlines)
         body.append(f'<g id="interiors">{rooms}</g>')
     body.append(f'<g id="walls"><path class="rm-m-wall_built" d="{d_lines(walls)}"/></g>')
     body.append(f'<g id="walls-hidden"><path class="rm-m-wall_built" d="{d_lines(hidden)}"/></g>')
-    doors = ''.join(f'<use href="#rm-door" x="{f["geometry"].centroid.x - 3:.2f}" '      # x, y = point - anchor
-                    f'y="{f["geometry"].centroid.y - 1.25:.2f}" width="6" height="2.5"/>' for f in data.doors)
-    body.append(f'<g id="doors">{doors}</g>')
     inner = ''.join(body)
     if shift:
         inner = shift_paths(inner, shift * Y / math.sqrt(2))
