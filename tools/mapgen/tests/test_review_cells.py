@@ -202,6 +202,93 @@ class SourceTests(unittest.TestCase):
             self.assertNotIn(word, code)
 
 
+MAP = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:rm="urn:remapster" viewBox="0 0 512 512">
+<metadata><rm:mapgen drawing="{hash}"/></metadata>
+<defs><symbol id="rm-door" viewBox="0 0 8 8"><rect width="8" height="8" fill="#432206"/></symbol></defs>
+<g id="paper"><g id="paper.gen"><g id="paper.gen.fill"><rect width="512" height="512" fill="#edd08e"/></g></g></g>
+<g id="terrain"><g id="terrain.gen"><g id="terrain.gen.walkable-L0"><rect x="100" y="100" width="200" height="200" fill="#f1daa4"/>
+</g></g></g>
+<g id="walls"><g id="walls.gen"><g id="walls.gen.L0"><rect id="w" x="100" y="100" width="200" height="8" fill="#432206"/></g></g>
+<g id="walls.art"><rect x="100" y="200" width="8" height="8" fill="#432206"/></g></g>
+<g id="buildings"><g id="buildings.gen"><g id="buildings.gen.doors"><use href="#rm-door" x="120" y="120" width="8" height="8"/></g>
+<g id="buildings.gen.landmarks"><rect id="fountain" x="140" y="140" width="8" height="8" fill="#432206"/></g></g></g>
+<g id="labels"><g id="labels.gen"><g id="exit.a.arrow"><rect x="160" y="160" width="8" height="8" fill="#432206"/></g>
+<rect id="agent:shop" x="180" y="180" width="8" height="8" fill="#432206"/>
+<g id="agent:shop.leader"><rect x="190" y="180" width="8" height="8" fill="#432206"/></g></g></g></svg>"""
+LABELS = [{'id': 'shop'}]
+
+
+class MakerTests(unittest.TestCase):
+    def test_every_group_compose_fills_has_the_maker_compose_gives_it(self):
+        from tools.mapgen import compose
+        for gid in [*compose.GROUP_MAP.values(), 'terrain.gen.walkable-L0', 'walls.gen.L2']:
+            self.assertEqual(C.maker_of(gid), 'cartographer', gid)
+        for gid in [*compose.DECOR_MAP.values(), 'water.gen.edge']:
+            self.assertEqual(C.maker_of(gid), 'decorator', gid)
+        for gid in ('paper.gen.fill', 'terrain.gen.tone', 'shading.gen.drop', 'grid.gen'):
+            self.assertEqual(C.maker_of(gid), 'compose', gid)
+        self.assertEqual(C.maker_of('walls.art'), 'by hand')
+        for gid in ('walls', 'walls.gen', 'labels.gen', 'flight.north', ''):
+            self.assertIsNone(C.maker_of(gid), gid)
+
+    @unittest.skipUnless(shutil.which('rsvg-convert'), 'rsvg-convert not installed')
+    def test_shapes_take_their_makers_colour(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(C, 'SHEET', 1024):
+            svg = os.path.join(tmp, 'map.svg')
+            with open(svg, 'w', encoding='utf-8') as fh:
+                fh.write(MAP)
+            px = C.role_sheet(svg, LABELS)
+        at = {'wall': (200, 104), 'door': (124, 124), 'hand': (104, 204), 'fountain': (144, 144), 'arrow': (164, 164),
+              'label': (184, 184), 'leader': (194, 184)}
+        want = {'wall': 'cartographer', 'door': 'cartographer', 'hand': 'by hand', 'fountain': 'decorator',
+                'arrow': 'compose', 'label': 'decorator', 'leader': 'decorator'}
+        for k, (u, v) in at.items():
+            got = px.getpixel((u * 2, v * 2))
+            self.assertLess(max(abs(a - b) for a, b in zip(got, C.MAKERS[want[k]])), 20, k)
+        r, g, b = px.getpixel((500, 500))                  # the floor: a pale tint of the cartographer's blue
+        self.assertTrue(b > r + 10 and r > 200)
+        r, g, b = px.getpixel((20, 20))                    # the paper: compose's grey
+        self.assertTrue(max(r, g, b) - min(r, g, b) <= 1 and r > 200)
+
+    def test_a_map_made_from_other_files_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = {n: os.path.join(tmp, n) for n in ('drawing.svg', 'map.svg', 'decor.svg')}
+            with open(paths['drawing.svg'], 'w', encoding='utf-8') as fh:
+                fh.write(SVG.format(''))
+            with open(paths['map.svg'], 'w', encoding='utf-8') as fh:
+                fh.write(MAP.replace('{hash}', C.file_hash(paths['drawing.svg'])))
+            decor = SVG.format('<g id="landmarks"><path id="{}" d="M0,0 L1,1"/></g>')
+            with open(paths['decor.svg'], 'w', encoding='utf-8') as fh:
+                fh.write(decor.format('fountain'))
+            self.assertEqual(C.stale_map(paths, LABELS), [])
+            with open(paths['decor.svg'], 'w', encoding='utf-8') as fh:
+                fh.write(decor.format('statue'))
+            with open(paths['drawing.svg'], 'a', encoding='utf-8') as fh:
+                fh.write(' ')
+            self.assertEqual(C.stale_map(paths, [{'id': 'inn'}]), ['drawing.svg', 'decor.svg', 'labels.json'])
+
+
+class FolderTests(unittest.TestCase):
+    def test_a_cell_gets_eight_images_and_the_grid_lines_up_on_all_four(self):
+        sheets = [Image.new('RGB', (C.SHEET, C.SHEET), v) for v in
+                  ((240, 220, 160), C.NO_HEIGHT, (40, 40, 40), (230, 215, 180), (250, 250, 250))]
+        with tempfile.TemporaryDirectory() as tmp:
+            C.write_cell(tmp, sheets, (0.0, 10.0), 7, 8)
+            self.assertEqual(sorted(os.listdir(tmp)), sorted(f'{n}.webp' for n in (
+                *C.NAMES, 'cell-composite', 'cell-crop-grid', 'cell-composite-grid', 'cell-roles')))
+            px = np.asarray(Image.open(os.path.join(tmp, 'cell-composite-grid.webp')).convert('RGB')).astype(int)
+            self.assertEqual(px.shape, (3072, 3072, 3))
+            for x, y in ((512, 700), (2048, 700), (512, 2236), (2048, 2236)):     # H-9's west border on each
+                self.assertLess(np.abs(px[y, x] - C.PURPLE).max(), 40)
+
+    def test_the_height_key_lies_over_the_grid(self):
+        h = Image.new('RGB', (1536, 1536), C.NO_HEIGHT)
+        grid = C.locating_grid(h, 7, 8, C.GRID_K)
+        a, b = np.asarray(C.height_key(h, 0.0, 10.0)), np.asarray(C.height_key(h, 0.0, 10.0, over=grid))
+        self.assertTrue((a[8:308, 1444:1528] == b[8:308, 1444:1528]).all())
+        self.assertFalse((a == b).all())
+
+
 class CommandTests(unittest.TestCase):
     def test_errors_are_plain(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -219,7 +306,7 @@ class CommandTests(unittest.TestCase):
                 fh.write(SVG.format('<g id="floor-L0"><path d="M245,280 L250,280 L250,285 Z"/></g>'))
             os.makedirs(os.path.join(b.review, 'a', 'cells', 'H-9'))
             paths = {'drawing.svg': os.path.join(b.zone, 'drawing.svg')}
-            with mock.patch.object(C, 'inputs', return_value=({}, {}, paths)):
+            with mock.patch.object(C, 'inputs', return_value=({}, {}, paths, [])):
                 with self.assertRaisesRegex(SystemExit, 'not empty'):
                     C.build(b, 'a')
                 with self.assertRaisesRegex(SystemExit, 'nothing is drawn in A-1'):

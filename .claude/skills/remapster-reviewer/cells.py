@@ -11,6 +11,8 @@
 - cell-original.webp    the game's own map, enlarged, moved so that its lines fit the walkable floor's edge (`line_shift`)
 - cell-composite.webp   those four: crop top left, height map top right, texture map bottom left, original bottom right
 - cell-crop-grid.webp   cell-crop with the locating grid: each cell split into 4 x 4 sub-cells, "H-9/b3"
+- cell-composite-grid.webp  the composite with that grid on all four, its names larger, as viewers shrink this image
+- cell-roles.webp       cell-crop with each shape in the colour of its maker (`role_svg`), with its key
 
 4x is four times the composed map's own 2048 px: 16 px per map unit, 1536 px for the 96 units of a crop. Every source is
 first laid out on the same 8192 px sheet of the 512-unit frame, then all are cut with the same box, so a pixel is the
@@ -44,10 +46,11 @@ if REPO not in sys.path:
 import numpy as np                                                        # noqa: E402
 import shapely                                                            # noqa: E402
 from PIL import Image, ImageDraw, ImageFont                               # noqa: E402
+from lxml import etree                                                   # noqa: E402
 from scipy import ndimage                                                 # noqa: E402
 
-from tools.mapgen import draw, extract, imgio                             # noqa: E402
-from tools.mapgen.bundle import Bundle, union                             # noqa: E402
+from tools.mapgen import compose, draw, extract, imgio                    # noqa: E402
+from tools.mapgen.bundle import Bundle, file_hash, union                  # noqa: E402
 from tools.mapgen.criteria import grid_ref                                # noqa: E402
 from tools.mapgen.drawcheck import read_drawing                           # noqa: E402
 
@@ -68,6 +71,10 @@ TURBO = [(48, 18, 59), (70, 98, 215), (53, 171, 248), (27, 229, 181), (116, 254,
          (245, 105, 24), (202, 42, 4), (122, 4, 3)]
 PURPLE = (128, 0, 190)
 SHIFT_MAX = 4.0                   # map units searched each way for the game map's shift
+# cell-roles: each maker's colour, which its darkest ink takes; lighter fills become tints of it.
+GRID_K = 1.8                      # the composite's grid names against the crop's: legible at half size
+MAKERS = {'cartographer': (0, 70, 210), 'decorator': (225, 60, 0), 'compose': (90, 90, 90), 'by hand': (0, 135, 60)}
+INK, PALE = 0.2, 0.95             # the luminance that becomes the full colour, and the one that becomes white
 NAMES = ('cell-crop', 'cell-heightmap', 'cell-texturemap', 'cell-original')      # the composite's order
 
 
@@ -115,10 +122,77 @@ def cells_drawn(geoms):
             if len(tree.query(shapely.box(*cell_box(c, r)).buffer(-INSET, join_style='mitre'), 'intersects'))]
 
 
+# ---- who drew what ---------------------------------------------------------------------------------------------------
+
+def maker_of(gid):
+    """Who filled a group of map.svg: compose's own tables say where it puts each group of drawing.svg and decor.svg.
+    None for a group that only holds others; labels.gen is mixed (`role_svg`)."""
+    if gid.endswith('.art'):
+        return 'by hand'
+    if gid in (*compose.DECOR_MAP.values(), 'water.gen.edge'):
+        return 'decorator'
+    if gid in compose.GROUP_MAP.values() or gid.startswith(('terrain.gen.walkable-L', 'walls.gen.L')):
+        return 'cartographer'
+    layer, _, rest = gid.partition('.gen')
+    if layer in compose.GEN_GROUPS and (rest.startswith('.') or layer in ('grid', 'ornaments')):
+        return 'compose'
+    return None
+
+
+def filter_id(maker):
+    return 'maker-' + maker.replace(' ', '-')
+
+
+def role_svg(svg, labels):
+    """map.svg with every group tinted by its maker, as bytes. `labels` is the decorator's labels.json; the other
+    texts (the exits with their arrows) are compose's."""
+    root = etree.parse(svg, etree.XMLParser(huge_tree=True)).getroot()
+    ns = compose.SVG
+    own = {compose.agent_ornament(lab)['id'] for lab in labels}
+    own |= {f'{i}.{part}' for i in own for part in ('leader', 'arrow')}
+    defs = etree.SubElement(root, f'{ns}defs')
+    for name, rgb in MAKERS.items():
+        f = etree.SubElement(defs, f'{ns}filter', {'id': filter_id(name), 'filterUnits': 'userSpaceOnUse', 'x': '0',
+                                                   'y': '0', 'width': str(FRAME), 'height': str(FRAME),
+                                                   'color-interpolation-filters': 'sRGB'})
+        rows = []
+        for v in rgb:
+            k = (1 - v / 255) / (PALE - INK)
+            rows.append(f'{0.2126 * k:.5f} {0.7152 * k:.5f} {0.0722 * k:.5f} 0 {v / 255 - INK * k:.5f}')
+        etree.SubElement(f, f'{ns}feColorMatrix', {'type': 'matrix', 'values': ' '.join(rows) + ' 0 0 0 1 0'})
+    for g in list(root.iter(f'{ns}g')):
+        gid = g.get('id') or ''
+        if gid == 'labels.gen':
+            for name in ('compose', 'decorator'):
+                part = [e for e in g if (e.get('id') in own) == (name == 'decorator')]
+                box = etree.Element(f'{ns}g', {'filter': f'url(#{filter_id(name)})'})
+                box.extend(part)
+                if part:
+                    g.append(box)
+        elif len(g) and maker_of(gid):
+            g.set('filter', f'url(#{filter_id(maker_of(gid))})')
+    return etree.tostring(root)
+
+
+def stale_map(paths, labels):
+    """What map.svg lacks of the files it should be made from: compose records the drawing's hash, and copies the
+    decorator's shapes and labels with their ids."""
+    root = etree.parse(paths['map.svg'], etree.XMLParser(huge_tree=True)).getroot()
+    ids = {e.get('id') for e in root.iter() if isinstance(e.tag, str)}
+    made = [e.get('drawing') for e in root.iter() if isinstance(e.tag, str) and etree.QName(e).localname == 'mapgen']
+    out = ['drawing.svg'] if made != [file_hash(paths['drawing.svg'])] else []
+    decor = [e.get('id') for els in compose.read_decor(paths['decor.svg'], REPO).values() for e in els if e.get('id')]
+    if not ids.issuperset(decor):
+        out.append('decor.svg')
+    if not ids.issuperset(compose.agent_ornament(lab)['id'] for lab in labels):
+        out.append('labels.json')
+    return out
+
+
 # ---- sheets: each source on the whole frame at PX per map unit -------------------------------------------------------
 
 def map_sheet(svg):
-    """The composed map rendered at sheet size from its vectors."""
+    """The composed map, or another SVG of the frame, rendered at sheet size from its vectors."""
     with tempfile.TemporaryDirectory() as tmp:
         png = os.path.join(tmp, 'map.png')
         subprocess.run(['rsvg-convert', '-w', str(SHEET), '-h', str(SHEET), svg, '-o', png], check=True)
@@ -126,6 +200,14 @@ def map_sheet(svg):
             out = Image.new('RGB', im.size, (255, 255, 255))
             out.paste(im, mask=im.convert('RGBA').split()[3])
     return out
+
+
+def role_sheet(svg, labels):
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, 'roles.svg')
+        with open(path, 'wb') as fh:
+            fh.write(role_svg(svg, labels))
+        return map_sheet(path)
 
 
 def choose(target, has):
@@ -252,8 +334,31 @@ def font(size):
     return ImageFont.load_default(size=size)
 
 
-def height_key(img, lo, hi):
-    """The height colours with their yalms, in the corner of the crop that hides the least."""
+def in_corner(img, key, empty, pad=8):
+    """The image with a key in the corner where it hides the least; `empty` marks the pixels with nothing to hide."""
+    w, h = key.size
+    corners = [(x, y) for y in (pad, img.height - h - pad) for x in (img.width - w - pad, pad)]
+    img = img.copy()
+    img.paste(key, min(corners, key=lambda p: int((~empty[p[1]:p[1] + h, p[0]:p[0] + w]).sum())))
+    return img
+
+
+def role_key(img):
+    """The crop of the makers with the key to their colours."""
+    f = font(19)
+    key = Image.new('RGB', (160, 14 + 28 * len(MAKERS)), (255, 255, 255))
+    d = ImageDraw.Draw(key)
+    d.rectangle((0, 0, key.width - 1, key.height - 1), outline=(0, 0, 0))
+    for k, (name, rgb) in enumerate(MAKERS.items()):
+        d.rectangle((10, 12 + 28 * k, 32, 30 + 28 * k), fill=rgb)
+        d.text((42, 21 + 28 * k), name, fill=(0, 0, 0), font=f, anchor='lm')
+    px = np.asarray(img).astype(int)
+    return in_corner(img, key, (np.ptp(px, axis=-1) == 0) | (px == OFF_MAP).all(-1))      # grey: compose's paper
+
+
+def height_key(img, lo, hi, over=None):
+    """The height colours with their yalms, in the corner of the crop that hides the least. `over` is the crop with
+    something drawn on it, such as the locating grid: the key then goes on that, in the same corner."""
     w, h, pad = 84, 300, 8
     bar = h - 60
     key = Image.new('RGB', (w, h), (255, 255, 255))
@@ -271,32 +376,32 @@ def height_key(img, lo, hi):
     d.text((w / 2, h - 15), 'white: over', fill=(0, 0, 0), font=font(13), anchor='mm')
     px = np.asarray(img)
     empty = (px == NO_HEIGHT).all(-1) | (px == OFF_MAP).all(-1)
-    corners = [(x, y) for y in (pad, img.height - h - pad) for x in (img.width - w - pad, pad)]
-    img = img.copy()
-    img.paste(key, min(corners, key=lambda p: int((~empty[p[1]:p[1] + h, p[0]:p[0] + w]).sum())))
-    return img
+    return in_corner(img if over is None else over, key, empty, pad)
 
 
-def locating_grid(img, c, r):
+def locating_grid(img, c, r, k=1):
     """The crop with the cells' borders (heavy) and SUB x SUB sub-cells (thin) in purple, each cell's name in its
-    top-left corner and each sub-cell's index in its own. No lines or names off the map's grid."""
+    top-left corner and each sub-cell's index in its own. No lines or names off the map's grid. `k` enlarges names and
+    lines for an image that is looked at smaller, and edges the lines in white so they show on a dark picture."""
     over = Image.new('RGBA', img.size, PURPLE + (0,))
     d = ImageDraw.Draw(over)
     side = int(CELL * PX)
     sub = side // SUB
-    big, small = font(30), font(17)
+    big, small = font(round(30 * k)), font(round(17 * k))
     halo = (255, 255, 255, 215)
     inside = [(i, j) for j in range(3) for i in range(3) if 0 <= c - 1 + i < COLS and 0 <= r - 1 + j < ROWS]
     for i, j in inside:
         x, y = i * side, j * side
         for n in range(1, SUB):
-            d.line((x + n * sub, y, x + n * sub, y + side), fill=PURPLE + (150,), width=1)
-            d.line((x, y + n * sub, x + side, y + n * sub), fill=PURPLE + (150,), width=1)
+            for a in ((x + n * sub, y, x + n * sub, y + side), (x, y + n * sub, x + side, y + n * sub)):
+                if k > 1:
+                    d.line(a, fill=(255, 255, 255, 120), width=5)
+                d.line(a, fill=PURPLE + (150 if k == 1 else 230,), width=1 if k == 1 else 2)
     for i, j in inside:
         x, y = i * side, j * side
         for a, b in (((x, y), (x + side, y)), ((x, y + side), (x + side, y + side)),
                      ((x, y), (x, y + side)), ((x + side, y), (x + side, y + side))):
-            d.line((*a, *b), fill=PURPLE + (255,), width=5)
+            d.line((*a, *b), fill=PURPLE + (255,), width=5 if k == 1 else 8)
     for i, j in inside:
         x, y = i * side, j * side
         u0, v0, _, _ = cell_box(c - 1 + i, r - 1 + j)
@@ -305,10 +410,10 @@ def locating_grid(img, c, r):
                 cell, idx = sub_name(u0 + (m + 0.5) * CELL / SUB, v0 + (n + 0.5) * CELL / SUB).split('/')
                 at = (x + m * sub + 6, y + n * sub + 4)
                 if m == n == 0:
-                    d.text((at[0] + 2, at[1] + 2), cell, fill=PURPLE + (255,), font=big, stroke_width=3,
+                    d.text((at[0] + 2, at[1] + 2), cell, fill=PURPLE + (255,), font=big, stroke_width=round(3 * k),
                            stroke_fill=halo)
-                    at = (at[0], at[1] + 38)
-                d.text(at, idx, fill=PURPLE + (255,), font=small, stroke_width=2, stroke_fill=halo)
+                    at = (at[0], at[1] + round(38 * k))
+                d.text(at, idx, fill=PURPLE + (255,), font=small, stroke_width=round(2 * k), stroke_fill=halo)
     return Image.alpha_composite(img.convert('RGBA'), over).convert('RGB')
 
 
@@ -326,13 +431,17 @@ def save(img, path, lossless):
 
 
 def write_cell(folder, sheets, floor_range, c, r):
-    """The six images of one cell; returns their bytes."""
+    """The eight images of one cell; returns their bytes."""
     os.makedirs(folder, exist_ok=True)
     box = crop_box(c, r)
-    crop, height, texture, original = (cut(s, box) for s in sheets)
+    crop, height, texture, original, roles = (cut(s, box) for s in sheets)
     four = [crop, height_key(height, *floor_range), texture, original]
     jobs = [(im, n, n in ('cell-crop', 'cell-heightmap')) for im, n in zip(four, NAMES)]
     jobs += [(composite(four), 'cell-composite', False), (locating_grid(crop, c, r), 'cell-crop-grid', True)]
+    marked = [locating_grid(im, c, r, GRID_K) for im in (crop, height, texture, original)]
+    marked[1] = height_key(height, *floor_range, over=marked[1])
+    jobs += [(composite(marked), 'cell-composite-grid', False),
+             (role_key(roles), 'cell-roles', True)]
     total = 0
     for im, name, lossless in jobs:
         path = os.path.join(folder, f'{name}.webp')
@@ -355,14 +464,19 @@ def inputs(bundle):
                                                              for k in ('heightmap', 'texturemap'))]
     if lost:
         raise SystemExit(f'{bundle.extract} lacks the layers {lost}; run `extract build {bundle.map}`')
-    return bundle.frame(), trim, paths
+    paths['decor.svg'] = os.path.join(bundle.zone, 'decor.svg')                  # a map may have no decor yet
+    labels = compose.read_labels(os.path.join(bundle.zone, 'labels.json'))
+    stale = stale_map(paths, labels)
+    if stale:
+        raise SystemExit(f'{paths["map.svg"]} was not composed from the present {", ".join(stale)}; run compose')
+    return bundle.frame(), trim, paths, labels
 
 
 def build(bundle, name, only=None, force=False):
     """Write the cells' folders; returns (the cells folder, [cell names], bytes, info)."""
     if os.path.basename(name) != name or name in ('', '.', '..'):
         raise SystemExit(f'{name!r}: the name is one folder in the run\'s review/')
-    frame, trim, paths = inputs(bundle)
+    frame, trim, paths, labels = inputs(bundle)
     todo = cells_drawn(drawn(read_drawing(paths['drawing.svg'], REPO)))
     if only:
         unknown = set(only) - {n for n, _, _ in todo}
@@ -379,9 +493,10 @@ def build(bundle, name, only=None, force=False):
         a = pool.submit(map_sheet, paths['map.svg'])
         b = pool.submit(layer_sheets, bundle, trim, frame)
         g = pool.submit(gamemap_sheet, bundle)
+        m = pool.submit(role_sheet, paths['map.svg'], labels)
         height, texture, floor_range = b.result()
         original, shift, recorded = g.result()
-        sheets = (a.result(), height, texture, original)
+        sheets = (a.result(), height, texture, original, m.result())
         jobs = [pool.submit(write_cell, os.path.join(root, n), sheets, floor_range, c, r) for n, c, r in todo]
         total = sum(j.result() for j in jobs)
     return root, [n for n, _, _ in todo], total, {'floor_range': floor_range, 'shift': shift, 'recorded': recorded}
