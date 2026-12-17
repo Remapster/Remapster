@@ -126,13 +126,12 @@ class FakeHeights:
 
 
 class HeightOrder(unittest.TestCase):
-    DROP = {'width_per_yalm': 1.5, 'min_yalm': 1, 'max_yalm': 8}
     WALL = [(LineString([(50, 10), (50, 90)]), 0)]
 
     def run_order(self, west_lum, east_lum, floor=box(0, 0, 100, 100), climb=0.5):
         L = np.zeros((512, 512))
         L[:, :50], L[:, 50:] = west_lum, east_lum
-        return CR.height_order({0: floor}, self.WALL, FakeHeights(), L, 1.0, climb, self.DROP)
+        return CR.height_order({0: floor}, self.WALL, FakeHeights(), L, 1.0, climb)
 
     def test_higher_lighter_passes(self):
         rows = self.run_order(220, 150)
@@ -149,7 +148,7 @@ class HeightOrder(unittest.TestCase):
         self.assertEqual(self.run_order(220, 150, climb=20.0), [])
 
     def test_narrow_terrace_counted_apart(self):
-        rows = self.run_order(220, 150, floor=box(45, 0, 55, 100))     # 5 units each side, w + 1 = 9
+        rows = self.run_order(220, 150, floor=box(48, 0, 52, 100))     # 2 units each side
         self.assertEqual(rows[0]['strict'][1], 0)
         self.assertGreater(rows[0]['near'][1], 50)
         self.assertTrue(rows[0]['ok'])
@@ -160,7 +159,7 @@ class HeightOrder(unittest.TestCase):
         L[:, :50], L[:, 50:] = 220, 150
         L[:, 45:47] = 0
         L[:, 53:55] = 255
-        rows = CR.height_order({0: box(45, 0, 55, 100)}, self.WALL, FakeHeights(), L, 1.0, 0.5, self.DROP)
+        rows = CR.height_order({0: box(45, 0, 55, 100)}, self.WALL, FakeHeights(), L, 1.0, 0.5)
         self.assertTrue(rows[0]['ok'])
 
     def test_masked_pixels_are_not_read(self):
@@ -169,7 +168,7 @@ class HeightOrder(unittest.TestCase):
         mask = np.zeros((512, 512), dtype=bool)
         mask[:, :] = True
         self.assertEqual(CR.height_order({0: box(0, 0, 100, 100)}, self.WALL, FakeHeights(), L, 1.0, 0.5,
-                                         self.DROP, mask=mask), [])
+                                         mask=mask), [])
 
     def test_line_mask(self):
         m = CR.line_mask([LineString([(10, 10), (10, 90)])], (512, 512), 1.0)

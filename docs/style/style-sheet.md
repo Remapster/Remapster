@@ -99,7 +99,7 @@ The generator shades from its height maps. Everything here sits in the `shading`
 
 This replaces the earlier rule that towns are flat: the hand-drawn Lower Jeuno looks flat, the later hand-drawn maps do not.
 
-**Drop shadow**, on the low side of steep drops with no drawn wall, and of natural edges in fields. Full strength at the edge, fading to nothing over 1.5 yalm per yalm of drop (at least 1, at most 8 yalm; at most 3 in towns and dungeons, `shading.drop.max_yalm_town`). Strength `shading.drop.opacity` (0.2) times min(1, drop / 6 yalm), in ink. Built walls get the tone step only, unless `shading.drop.built` is true.
+There is no drop shadow: the owner removed it on 2026-12-17.
 
 **Hillshade**, fields only:
 - Light from the north-west, azimuth 315°, altitude 45°, as on old maps.
@@ -146,7 +146,7 @@ Order, bottom to top, with the ids the generator writes:
 | `paper` | generated | parchment, torn or clean edge |
 | `water` | both | washes, water edges, ripples, waterfalls, under the floor; faded out where it is open |
 | `terrain` | both | walkable fill with glow, snow, sand, lava, vegetation; the light part of the height tone |
-| `shading` | generated | height tone, drop shadow, hillshade (multiply, over the fill) |
+| `shading` | generated | height tone, hillshade (multiply, over the fill) |
 | `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
 | `steps` | both | thin step and ledge lines, stairs, ladders |
 | `buildings` | both | buildings, towers, huts, doors, bridges |

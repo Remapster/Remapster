@@ -11,7 +11,7 @@ Attempt 1 traced the walkable area and drew that trace as the map. The result wa
 - **The checker keeps it honest.** It compares the drawing with the data under fixed tolerances, so the drawing cannot drift away from where players can walk.
 - **Spalose's map is the target, never an input.** The agent never sees it. It is used only afterwards, in `check` and in review.
 
-Height becomes part of the look. Higher floors are lighter, lower floors darker, and drops get a shadow that fades away from the edge.
+Height becomes part of the look. Higher floors are lighter and lower floors darker.
 
 **Amended for attempt 3 (2026-12-15, owner direction after attempt 2).** Attempt 2's agent simplified `walkable.geojson` by script, so its walls still followed the mesh. Three changes:
 - **The agent draws from pictures.** It gets the texture map, the height map and the game's own map, not the walkable area as vectors. The walkable area is `drawcheck`'s reference only (9.1).
@@ -458,7 +458,7 @@ Amended for attempt 4: the gallery grows to 11 spots, adding a terrace with fann
 
 ## 10. Height shading
 
-`compose` draws the shading from the height rasters (section 5). The agent does not draw it, and cannot override it (Q4). There are three parts, in the `shading` layer, all clipped to the agent's drawn floor of the matching level.
+`compose` draws the shading from the height rasters (section 5). The agent does not draw it, and cannot override it (Q4). There are two parts, tone and hillshade, in the `shading` layer, both clipped to the agent's drawn floor of the matching level.
 
 ### 1. Tone by height
 
@@ -477,17 +477,9 @@ Each floor is tinted from dark to light as height rises, over the map's walkable
   - The strength comes from `shading.height.opacity`.
   - Section 23 ties the plain colour to the main floor instead of the highest.
 
-### 2. Drop shadow, for edges that are not clear-cut
+### 2. No drop shadow
 
-As Spalose's later outdoor maps do on cliff faces, the lower side gets a shadow at full strength on the edge, fading to transparent over `w = clamp(1.5 · Δh, 1, 8)` yalm. Its opacity is `shading.drop.opacity · min(1, Δh / 6)`, where Δh is the height difference across the edge. It is drawn as a blurred stroke clipped to the lower side, the way v1 drew `edge_glow`.
-
-It applies to:
-- **steep falls with no drawn wall**: more than 0.5 yalm per yalm over 2 yalm in the height raster, starting from the top of the fall, outside flights;
-- **natural edges** (`rm-m-wall`) with lower ground beside them, in fields.
-
-Built walls (`rm-m-wall_built`) in towns and dungeons get the tone step only, no shadow. A token switch, `shading.drop.built`, turns shadows on for them if Spalose wants it (Q13).
-
-**Amended for attempt 3.** Attempt 2's shadow painted the street dark brown. `shading.drop.opacity` drops from 0.45 to 0.2, and in towns and dungeons the width is capped at `shading.drop.max_yalm_town`, 3 yalm. A level's shadow already stops under any higher drawn floor, so level 1 always sits on top of the street's shadow.
+Removed on 2026-12-17, the owner's decision: the tone alone tells levels apart. It had been drawn under steep falls with no wall and natural edges in fields. A map composed with it loses it when it is composed again.
 
 ### 3. Hillshade
 
@@ -496,8 +488,7 @@ Fields only, as the style sheet has it now.
 ### New tokens
 
 These go in `docs/style/tokens.json`. Their values are first guesses, to tune on 245, and Spalose is asked about them:
-- `shading.height` {`low`, `high` (about `#ffffff`), `bands_town` 5, `bands_field` 12, `opacity` 0.35};
-- `shading.drop` {`colour`, `opacity` 0.45, `width_per_yalm` 1.5, `min_yalm` 1, `max_yalm` 8, `built` false}.
+- `shading.height` {`low`, `high` (about `#ffffff`), `bands_town` 5, `bands_field` 12, `opacity` 0.35}.
 
 This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno predates his height details, so it looks flat, while his later maps do not. The change is flagged to Spalose in `docs/style/README.md`, as Q12 was in v1.
 
@@ -505,24 +496,20 @@ This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno p
 
 - Two terraces split by a drawn wall: the higher one renders lighter, and the tone edge lies on the drawn wall.
 - Two terraces joined only by a flight: two flat tones and a ramp on the flight, with no isoband edge.
-- A 6-yalm natural drop in a field: the shadow is at full strength on the edge and zero at 8 yalm.
-- The same drop as a built wall in a town: no shadow, a tone step only.
-- A flight is not shadowed.
-- A flat map gets one band and no shadow.
+- A flat map gets one band.
+- A steep fall gets no drop shadow.
 
 **As built (build step 5).** `compose.py` follows the rules above, with these details:
 - **Layer order.** The floor fill is opaque, so a multiplied layer under `terrain` would never show. `shading` moved to just above `terrain` in `tokens.json`; the change is flagged to Spalose with the new tokens.
 - **Closing gaps** joins each wall end to the nearest other wall, or to the drawn floor's edge, when it is under 2 yalm away. A morphological closing does not bridge two walls that end in line, which is the usual door gap.
 - **Regions** are grown back by the 0.25-yalm wall strip, clipped to the floor, and painted lightest first, so the tone edge falls on the wall's centre line under the stroke. Upper levels are painted after lower ones and cover them.
 - **A flat map** (5th and 95th percentile under 0.001 yalm apart) is all in the top band, so it is untinted.
-- **The drop shadow is a raster** at the height grid, one image per level in `shading.gen.drop`, not a blurred stroke. The falls are found in the raster, so they have no line to stroke. The profile is the one above: `opacity · min(1, Δh/6)` on the edge, falling linearly to zero at `w`. A pixel takes the shadow of its nearest seed, only if it lies at least Δh/2 below that seed's top, inside the drawn floor of its level and not under a higher drawn floor.
-  - A steep-fall seed is the first pixel, going down, whose ground 2 yalm on is more than 1 yalm lower and whose next pixel is already lower at that slope. Its Δh is the lowest ground within 8 yalm down the fall. Seeds within 1 yalm of a drawn wall or a flight are dropped.
-  - On a natural edge the heights are read 1.5 yalm either side, every pixel along the line; a difference of 1 yalm or more makes a seed.
-- **Low raises are never shaded** (the owner's rule: kerbs, counters, benches, crates).
-  - Tone: a patch of one band takes the band of a larger patch it touches when their median heights differ by under 1 yalm. A patch with such neighbours both above and below is part of a climb and keeps its band.
-  - Shadow: a steep fall with no drawn wall needs Δh of 2.5 yalm. On 230 and 245 furniture falls up to 2.4 yalm (a rail on a kerb), and the lowest real ledge 2.8.
-  - Rooms (`interiors`) get no tone and no shadow from the lowest level; an upper floor over a room keeps its own.
-- **Tests** (`tests/test_compose.py`) run all six cases above on hand-made `drawing.svg` files for a synthetic map, plus a steep fall with no wall, the layer contract, the hide hook, G10, the labels and the preview.
+- **Clean shapes.** One path per level and tone step; a region's lighter isobands, which its flat tone covers, are left out, and a flight whose two ends have one tone joins that shape.
+  - Heights within 0.75 yalm of a drawn wall are left out. They and the holes in the height map take the nearest height left in the region, so a tone edge beside a wall falls on its line.
+  - Inside a region a patch under 40 yalm² takes the tone beside it (on 230 and 245 the scraps reach 31, the one real patch 1,095). Edges that follow no wall are simplified to 0.5 yalm.
+- **Low raises are never shaded** (the owner's rule: kerbs, counters, benches, crates). A patch of one band takes the band of a larger patch it touches when their median heights differ by under 1 yalm. A patch with such neighbours both above and below is part of a climb and keeps its band.
+- **Rooms** (`interiors`) get no tone from the lowest level; an upper floor over a room keeps its own.
+- **Tests** (`tests/test_compose.py`) run the cases above on hand-made `drawing.svg` files for a synthetic map, plus the layer contract, the hide hook, G10, the labels and the preview.
 
 ## 11. `compose`
 
@@ -560,13 +547,13 @@ The `.art` copy-through and the hide hook are kept from v1 9.4, unchanged, and s
 - It never writes to `zones/` or `metadata/`.
 
 **As built (build step 5).**
-- The `.gen` groups are those of the table: `paper.gen.fill`; `terrain.gen.walkable-L<k>`, `.context`; `shading.gen.tone`, `.drop`, `.hillshade`; `water.gen.fill`, `.edge`; `walls.gen.L<k>`, `.hidden`, `.interiors`; `steps.gen.stairs`; `buildings.gen.blocks`, `.doors`; `decorations.gen.stencils`. v1's `paper.gen.edge`, `shading.gen.render`, `steps.gen.steps` and `buildings.gen.bridges` are gone; `check` reads the contract from `compose.GEN_GROUPS`.
+- The `.gen` groups are those of the table: `paper.gen.fill`; `terrain.gen.walkable-L<k>`, `.context`; `shading.gen.tone`, `.hillshade`; `water.gen.fill`, `.edge`; `walls.gen.L<k>`, `.hidden`, `.interiors`; `steps.gen.stairs`; `buildings.gen.blocks`, `.doors`; `decorations.gen.stencils`. v1's `paper.gen.edge`, `shading.gen.render`, `steps.gen.steps` and `buildings.gen.bridges` are gone; `check` reads the contract from `compose.GEN_GROUPS`.
 - A wall goes to the level whose drawn floor (grown by 0.5 yalm) holds most of it and whose edge is nearest. Stroke-only water shapes go to `water.gen.edge`. Hidden walls are dashed by their group. Shapes the agent left without an id get `<group>.<n>`, so the hide hook can name them.
 - `compose` refuses a drawing with `drawcheck` structure errors. Geometry errors are `agent-out`'s gate.
 - A map with no `drawing.svg` is skipped, so `all` and `regress` still run on every map; `check` then reports no `map.svg` and passes its SVG gate.
 - `map.png` is rendered at the frame's grid beside `map.svg` and ignored by git. The preview is rendered at 4096 px, or the height grid if larger.
 - Labels: `\n` always breaks a line, then each line wraps at `wrap`. A leader runs from the anchor through its `points` to the side of the text block (`attach`, or the nearest side), straight, as an elbow (level into the text) or as a curve, with the `start` mark. The agent's labels go into the ornament file's `generated` section without their `note`; with no ornament file they are drawn only.
-- The run's facts (what was carried over, dangling hidden ids, tone regions, ramps, shadow seeds) go to `compose/compose.json` in the map's run folder (`preview.json` for a preview).
+- The run's facts (what was carried over, dangling hidden ids, tone regions, ramps, shapes) go to `compose/compose.json` in the map's run folder (`preview.json` for a preview).
 
 ## 12. What happens to the attempt-1 tooling
 
@@ -610,7 +597,7 @@ The attempt-1 agent's 10 `mapgen.agent` labels are removed from `metadata/orname
   - When it is consistent, the metric is judged at that offset, and the zero-shift numbers are reported beside it.
 - **The game map against the data**: the shift `refs` measures from its lines, reported only (v1 step 1).
 - **Containment, structure, interiors**: as v1.
-- **Height order**: for every pair of drawn floor regions that touch across a wall with Δh over `climb`, the luminance of each in `map.png`. It is sampled at least `w` + 1 yalm from the shared edge, so the drop shadow is not measured.
+- **Height order**: for every pair of drawn floor regions that touch across a wall with Δh over `climb`, the luminance of each in `map.png`. It is sampled 2 yalm from the shared edge.
 - **Simplicity**: wall vertices per 100 yalm, the share of wall segments shorter than 1 yalm, and in towns the share of wall length within 2° of the two main axes. It is computed by the same code on the drawing and on attempt 1's `edges.geojson`. Attempt 1 had 265 vertices per 100 yalm, and 93% of its segments were shorter than 1 yalm.
 
 | # | criterion | pass |
@@ -637,7 +624,7 @@ L1 may miss and the run still be useful. The report must then name the regions t
 
 - **L1.** The quadrants split the drawn wall pixels at their median x and y. The check names the grid squares whose walls carry the most length beyond 4 px.
 - **L7.** The crossing piece is shrunk by 0.25 yalm before the street edge under it is taken, because the bar's own sides run along street edges. That edge counts as hidden within 1 yalm of `walls-hidden`.
-- **L9.** Tone regions turned out to be the wrong unit. On 245 the street is one region whose median height hides the sunken middle, and the level-1 pieces are too small to sample. So L9 samples along each drawn wall every yalm instead, 1 yalm to each side, on the level `map.png` shows there. Where the rise is over `climb`, each side's luminance is read at w + 1 yalm out on the same terrace. Points on terraces narrower than that are read at the terrace's far side and counted apart. A wall passes when 80% of its points are in order.
+- **L9.** Tone regions turned out to be the wrong unit. On 245 the street is one region whose median height hides the sunken middle, and the level-1 pieces are too small to sample. So L9 samples along each drawn wall every yalm instead, 1 yalm to each side, on the level `map.png` shows there. Where the rise is over `climb`, each side's luminance is read 2 yalm out on the same terrace (w + 1 yalm while there was a drop shadow of width w). Points on terraces narrower than that are read at the terrace's far side and counted apart. A wall passes when 80% of its points are in order.
   - Amended for attempt 4: a narrow terrace is read at its centre, half way to its far side, because its far side is often the next wall's ink. Pixels within 1 yalm of any drawn line (walls, hidden walls, treads) are left out of every reading; a point with nothing left is skipped.
 - **L10.** This is a scripted run, recorded in the attempt-2 report.
 
@@ -660,7 +647,7 @@ Each step ends with something that runs, is tested and is looked at. The riskies
 4. **Stairs.** A stair finder on colour and depth, with its synthetic tests and the 245 tests. `steps.py` goes once they pass. (The finder went again in step 12, section 20.)
 5. **Compose and shading.**
    - `compose` and `compose --preview`, with the v1 hand-work code and the layer contract moved in.
-   - Height tone and drop shadow, with the new tokens flagged to Spalose.
+   - Height tone, with the new tokens flagged to Spalose.
    - Leaders and `\n` in labels.
    - Tested on a hand-made `drawing.svg` for a synthetic map.
    - `assemble`'s drawing half, `candidates` and `stylecheck` go, in the order of section 12.
@@ -690,7 +677,7 @@ The owner accepted every default below on 2026-12-14, including `map1/` for one-
 | Q10 | Height tone across the zone or per map? | Per map, over its own walkable range, so each map uses the full scale. |
 | Q11 | May the agent run its own helper scripts? | Yes, inside `agent-in/scratch/` only, and it names them in its notes. |
 | Q12 | Does furniture (the title banner, the compass) come from the agent? | No. It comes from the ornament defaults or from people. PROMPT.md says so. |
-| Q13 | Where does the drop shadow apply? The owner asked for it on edges that are not clear-cut. | Steep falls with no drawn wall, and natural edges in fields. Built walls in towns get the tone step only; the token `shading.drop.built` turns shadows on for them. |
+| Q13 | Where does the drop shadow apply? | Nowhere: the owner removed it on 2026-12-17 (section 10.2). |
 | Q14 | Where do label names come from? | Text printed on the game map (the client map of 245 names its shops, squares and bridges), zone names, and names in the brief. The agent notes the source of each. A data source for names, such as NPC and shop names from the client's own files, is a later addition. Until then, people add what the game map does not name. |
 | Q15 | What happens to attempt 1's art-derived labels and findings? | The 10 `mapgen.agent` labels leave `metadata/ornaments/245.json` in build step 1; git history keeps them. The findings stay in `metadata/mapgen/245.json` for people and `check`, and never go into `agent-in`. |
 
