@@ -1,8 +1,9 @@
 """The `refs` stage (SPEC.md 6.8): the client's own map image and Spalose's art, both at 2048 in the bundle, and the
 client map as gamemap.webp in the map's cache folder (Square Enix data, never committed) at its own size. Its sidecar holds the
-measured shift of the client map against the game transform: the offset, in px at 2048 and in map units, at which the
-walkable area's edge best fits the client map's walls (`check.compare`, the client map only, never the art). A
-viewer lines the client map up with the data by sampling it at (u + dx, v + dy).
+measured shift of the client map against the game transform (`game_map_shift`, the one place that measures it), in px at
+2048 and in map units, or null when none stands out: the offset at which the client map's dark lines best fit the walkable
+area's edge (the client map only, never the art). A viewer lines the client map up with the data by sampling it at
+(u + dx, v + dy).
 
 Map image DAT layout: flag byte at 0x30, a 16-byte name, a BITMAPINFOHEADER at 0x41 (width and height at 0x45).
 Flag 0xB1 is 8-bit palettised: a u32 at 0x69 (10 in the maps checked; meaning unknown), 256 BGRA entries at 0x6D with
@@ -17,11 +18,20 @@ import struct
 import time
 
 import numpy as np
+import shapely
 from PIL import Image
+from scipy import ndimage
 
 from . import imgio
 
 ART_DIR = 'img/maps'
+SHIFT_MAX = 4.0       # map units searched each way for the client map's shift
+SHIFT_STEP = 0.25     # map units: 1 px at 2048
+SHIFT_FIT = 7.0       # grey levels of 255 the lines must be darker than their surroundings along the edge. Six maps
+                      # fit their own floor at 8.8 (100) to 24.7 (235), and another or a moved map's floor at most at 5.4
+SHIFT_AGREE = 1.0     # map units: the west, east, north and south halves must each find the shift this close
+LINE_WINDOW = 15      # map units: the box a line is compared with
+EDGE_POINTS = 20000   # at most this many points along the edge
 
 
 def decode_map_dat(data):
@@ -45,19 +55,47 @@ def art_path(map_key, repo='.'):
     return os.path.join(repo, ART_DIR, f'{map_key}.png')
 
 
-def client_shift(bundle, frame, game):
-    """[dx, dy] px at 2048 at which the walkable edge best fits the client map's walls, or None without geometry."""
-    from . import check
-    from .bundle import union
-    if not bundle.exists('geometry', 'walkable.geojson'):
-        return None
-    walk = union(bundle.read_features('geometry', 'walkable.geojson'), {'walkable'})
+def game_map_shift(game, walk):
+    """(dx, dy) in map units at which the client map's dark lines, sampled at (u + dx, v + dy), best fit the edge of
+    the walkable area `walk`, or None when no shift stands out: the lines are too faint there (a map drawn without
+    them), the best fit is at the limit of the search, or the halves of the map disagree. The edge of the floor's
+    colour fill is no measure: it takes in labels, icons and parchment, and was up to 3.5 units off."""
     if walk.is_empty:
         return None
-    geo = check.fill_mask(walk, 2048)
-    img = np.asarray(Image.fromarray(game).resize((2048, 2048), Image.NEAREST))
-    m, _, _ = check.compare(geo, img, check.client_style(img, frame['params']['client_style']))
-    return [int(v) for v in m['best_edge_shift']]
+    k = game.shape[1] / 512.0
+    grey = game[..., :3].astype(np.float32).mean(axis=2)
+    dark = ndimage.uniform_filter(grey, int(LINE_WINDOW * k)) - grey
+    p = shapely.get_coordinates(shapely.segmentize(walk.boundary, 0.5))
+    p = p[::len(p) // EDGE_POINTS + 1]
+    mid = np.median(p, axis=0)
+    parts = [np.ones(len(p), bool), *(m for i in (0, 1) for m in (p[:, i] < mid[i], p[:, i] >= mid[i]) if m.any())]
+    steps = np.arange(-SHIFT_MAX, SHIFT_MAX + SHIFT_STEP / 2, SHIFT_STEP)
+    fit = np.empty((len(parts), len(steps), len(steps)))
+    for i, dy in enumerate(steps):
+        for j, dx in enumerate(steps):
+            at = ndimage.map_coordinates(dark, [(p[:, 1] + dy) * k - 0.5, (p[:, 0] + dx) * k - 0.5], order=1)
+            fit[:, i, j] = [at[m].mean() for m in parts]
+    found = []
+    for f in fit:
+        i, j = np.unravel_index(f.argmax(), f.shape)
+        found.append((float(steps[j]), float(steps[i])))
+    dx, dy = found[0]
+    if (fit[0].max() < SHIFT_FIT or max(abs(dx), abs(dy)) >= SHIFT_MAX
+            or any(max(abs(x - dx), abs(y - dy)) > SHIFT_AGREE for x, y in found[1:])):
+        return None
+    return dx, dy
+
+
+def client_shift(bundle, game=None):
+    """`game_map_shift` of the map as [dx, dy] px at 2048, or None when no shift stands out or there is no geometry.
+    `game` is the client map at its own size, by default the one in the map's cache."""
+    from .bundle import union
+    if game is None and imgio.sidecar(bundle.cache, 'gamemap'):
+        game, _ = imgio.read_image(bundle.cache, 'gamemap')
+    if game is None or not bundle.exists('geometry', 'walkable.geojson'):
+        return None
+    shift = game_map_shift(game, union(bundle.read_features('geometry', 'walkable.geojson'), {'walkable'}))
+    return None if shift is None else [round(v * 4) for v in shift]
 
 
 def build(bundle, client, repo='.'):
@@ -67,7 +105,7 @@ def build(bundle, client, repo='.'):
     with open(client.path(frame['record']['file_id']), 'rb') as fh:
         game = decode_map_dat(fh.read())
     Image.fromarray(game).resize((size, size), Image.NEAREST).save(bundle.path('ref', 'game.png'))
-    shift = client_shift(bundle, frame, game)
+    shift = client_shift(bundle, game)
     imgio.write_image(bundle.cache, 'gamemap', game, {
         'frame': 'frame.json', 'grid': game.shape[1], 'level': None, 'cut': None,
         'shift': None if shift is None else {'px_2048': shift, 'map_units': [round(v / 4, 2) for v in shift],

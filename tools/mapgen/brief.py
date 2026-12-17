@@ -314,6 +314,10 @@ def text(bundle, repo='.'):
                          f'2048, that is ({dx}, {dy}) map units: a feature at (u, v) in the data shows at '
                          f'(u + {dx}, v + {dy}) on the game map. `view.py gamemap ... --shifted` corrects it. Take '
                          'walls and label anchors from the shifted view, never the raw one.')
+        else:
+            lines.append('No shift against the data stands out: its lines do not fit the floor clearly at any offset, so '
+                         'it may sit off the data by an unknown amount. `--shifted` does not work for this map. Take '
+                         'positions from the texture and height maps, and only names and shapes from the game map.')
     else:
         lines.append('No game map for this map.')
     lines.append('')

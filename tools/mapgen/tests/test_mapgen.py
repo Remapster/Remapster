@@ -6,10 +6,12 @@ import unittest
 from types import SimpleNamespace
 
 import numpy as np
+import shapely
+from shapely.affinity import translate
 from shapely.geometry import LineString, Point, Polygon, box
 
 from tools.gatherers.dat import DEFAULT_ROOT
-from tools.mapgen import bundle, check, collision, features, frame, heights, refs, walkable
+from tools.mapgen import bundle, check, collision, features, frame, heights, imgio, refs, walkable
 from tools.mapgen.params import DEFAULTS
 from tools.mapgen.tests import synth
 from tools.mapgen.tests.soup import HAVE_RECAST
@@ -137,6 +139,66 @@ class RefsTests(unittest.TestCase):
         out = refs.decode_map_dat(synth.dxt3_dat(8, 8, 0xF800))    # red, first block in the file
         self.assertEqual(out[0, 0].tolist(), [255, 0, 0, 255])
         self.assertEqual(out[7, 7].tolist(), [0, 0, 0, 255])
+
+
+class GameMapShiftTests(unittest.TestCase):
+    """The client map's shift comes from its dark lines, in map units: the data's (u, v) shows at (u + dx, v + dy)."""
+    ROOMS = shapely.union_all([box(100, 120, 300, 260), box(250, 200, 400, 350), box(120, 300, 180, 380)])
+
+    @staticmethod
+    def drawn(walk, dx=0.0, dy=0.0, colour=(150, 115, 70), fill=None, size=512):
+        """A parchment game map with the outline of `walk` in brown lines, moved by (dx, dy), and a `fill` drawn
+        `fill` units up and left of it."""
+        n, yx = 4, (np.arange(size * 4) + 0.5) / 4 * 512 / size              # the centres of 4 x 4 samples a pixel
+        u, v = np.meshgrid(yx, yx)
+        out = np.full((size * n, size * n, 3), (225, 200, 140), np.float32)
+        if fill is not None:
+            out[shapely.contains_xy(translate(walk, dx - fill, dy - fill), u, v)] = (242, 225, 180)
+        out[shapely.contains_xy(translate(walk.boundary, dx, dy).buffer(0.75), u, v)] = colour
+        out = out.reshape(size, n, size, n, 3).mean(axis=(1, 3)).round().astype(np.uint8)
+        return np.dstack([out, np.full((size, size), 255, np.uint8)])
+
+    def near(self, got, want):
+        self.assertIsNotNone(got)
+        self.assertLessEqual(max(abs(a - b) for a, b in zip(got, want)), 0.25, (got, want))
+
+    def test_sign_and_size(self):
+        for want in ((0, 0), (2, -1), (-1.5, 3)):
+            self.near(refs.game_map_shift(self.drawn(self.ROOMS, *want), self.ROOMS), want)
+        self.near(refs.game_map_shift(self.drawn(self.ROOMS, 2, -1, size=1024), self.ROOMS), (2, -1))
+
+    def test_the_lines_count_not_the_fill(self):
+        """230's case: a fill whose edge lies 1.5 units off the lines."""
+        self.near(refs.game_map_shift(self.drawn(self.ROOMS, 0, 0.25, fill=1.5), self.ROOMS), (0, 0.25))
+
+    def test_no_shift_stands_out(self):
+        f = refs.game_map_shift
+        noise = np.random.default_rng(1).integers(190, 220, (512, 512, 4), np.uint8)
+        self.assertIsNone(f(np.full((512, 512, 4), 200, np.uint8), self.ROOMS))                 # blank
+        self.assertIsNone(f(noise, self.ROOMS))                                                # parchment only
+        self.assertIsNone(f(self.drawn(self.ROOMS, colour=(220, 195, 135)), self.ROOMS))         # lines too faint
+        self.assertIsNone(f(self.drawn(self.ROOMS, 4.5, 0), self.ROOMS))                        # past the search
+        self.assertIsNone(f(self.drawn(self.ROOMS), shapely.Polygon()))
+        west, east = box(100, 100, 200, 300), box(300, 100, 400, 300)
+        torn = np.minimum(self.drawn(west, -1.5, 0), self.drawn(east, 1.5, 0))                  # the halves disagree
+        self.assertIsNone(f(torn, shapely.union_all([west, east])))
+
+    def test_sidecar_and_check_agree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            b = bundle.Bundle('1', repo=tmp)
+            self.assertIsNone(refs.client_shift(b))                                            # nothing built yet
+            b.write_features([bundle.feature('w.0.x', 'walkable', self.ROOMS, level=0)], 'geometry', 'walkable.geojson')
+            game = self.drawn(self.ROOMS, 2, -1)
+            imgio.write_image(b.cache, 'gamemap', game, {})
+            self.assertEqual(refs.client_shift(b), refs.client_shift(b, game))
+            self.near([v / 4 for v in refs.client_shift(b)], (2, -1))
+
+    def test_check_row(self):
+        t = check.shift_text
+        self.assertEqual(t({'best_edge_shift': [0, 1], 'recorded_shift': [0, 1]}), '[0, 1]')
+        self.assertEqual(t({'best_edge_shift': None, 'recorded_shift': None}), 'no shift stands out')
+        self.assertIn('gamemap.json records [6, 6]: run refs', t({'best_edge_shift': [0, 1], 'recorded_shift': [6, 6]}))
+        self.assertIn('records none', t({'best_edge_shift': [0, 1], 'recorded_shift': None}))
 
 
 def line_art(size=512, rect=(150, 150, 350, 330), wall=3):
