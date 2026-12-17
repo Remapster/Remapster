@@ -1,7 +1,7 @@
-"""The `brief` stage (SPEC.md 9.1): build/mapgen/<map>/brief.md, the generated facts the drawing agent starts from.
+"""The `brief` stage (SPEC.md 9.1): brief.md in the map's run folder (<work root>/runs/<zone>/map<N>/), the generated facts the drawing agent starts from.
 
 Written from the data stages only: frame.json, the geojsons in zones/, the height map sidecars, the game map's
-sidecar (its measured shift), the geometry summary in build/ and, when the map has one, the extraction's trim.json,
+sidecar (its measured shift), the geometry summary in the map's cache and, when the map has one, the extraction's trim.json,
 layer sidecars and floor.geojson (SPEC 16, 18), and the cartographer's notes (SPEC 18, leak-checked like the sandbox).
 It never reads the status files, the art, check output or any earlier attempt's report. Deterministic: a rerun on the
 same data writes the same file. It is generated, so it is not committed.
@@ -93,7 +93,7 @@ def pictures(bundle, trim):
              '|---|---|---|---|---|']
     notes = []
     for lay in trim['layers']:
-        side = imgio.sidecar(os.path.join(bundle.zone, 'extract'), f'heightmap.{lay["name"]}') or {}
+        side = imgio.sidecar(bundle.extract, f'heightmap.{lay["name"]}') or {}
         rng, h, cov = side.get('range', {}), side.get('height', {}), side.get('coverage', {})
         fl = rng.get('floor')
         lines.append(f'| `{lay["name"]}` | {lay.get("why", "")} | {f"{fl[0]} to {fl[1]}" if fl else "-"} | '
@@ -302,7 +302,7 @@ def text(bundle, repo='.'):
     lines += ['', '## Warnings', '']
     lines += [f'- {w}' for w in warn] or ['None.']
 
-    side = imgio.sidecar(bundle.zone, 'gamemap')
+    side = imgio.sidecar(bundle.cache, 'gamemap')
     lines += ['', '## The game map', '']
     if side:
         sh = side.get('shift')

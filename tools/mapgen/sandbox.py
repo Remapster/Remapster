@@ -1,6 +1,7 @@
 """The agents' sandboxes (SPEC.md 9.1, 9.2, 19, 21): `agent-in` fills a role's folder with exactly the files the agent
 may see, `agent-out` takes its outputs into zones/ once its check passes, and `verify` is criterion L11 (the agent never
-saw the art). Each role (ROLES, SPEC 18) has its folder under build/mapgen/<map>/: the surveyor survey-in/, the
+saw the art). Each role (ROLES, SPEC 18) has its folder in the map's run folder,
+<work root>/runs/<zone>/map<N>/ (bundle.work_root): the surveyor survey-in/, the
 cartographer agent-in/, the decorator decor-in/.
 
 Every sandbox holds:
@@ -8,18 +9,18 @@ Every sandbox holds:
   which must equal the committed version;
 - the role's notes (<role>.notes.json, SPEC 18), copied from zones/, so people can edit them while the sandbox stands;
 - frame.json without the check settings (`params.art_style`, `params.client_style`);
-- the game map (gamemap.webp and its sidecar).
+- the game map (gamemap.webp and its sidecar, from the map's cache folder).
 
 The surveyor's also holds its previous trim.json, if any. The cartographer's and the decorator's also hold:
 - view.py and measure.py from tools/mapgen/agent/, style/ (style-sheet.md, tokens.json, tokens.css and assets/stencils/), and
   format.md from docs/ornaments/, pinned like the skill;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
-  labels) and brief.md, which agent-in regenerates in build/mapgen/<map>/ and hardlinks;
+  labels) and brief.md, which agent-in regenerates in the run folder and hardlinks;
 - features.geojson (RID boxes and markers) and the texture and height map of each extracted layer
-  (zones/.../extract/, SPEC 16; a map with no extraction gets the level maps of SPEC 7 instead), with sidecars. Not
-  walkable.geojson, edges.geojson or extract/floor.geojson: the floor is the checks' reference only (SPEC 9.1, 18);
+  (the replay of trim.json in the map's cache folder, Bundle.extract, SPEC 16; a map with no extraction gets the level
+  maps of SPEC 7 instead), with sidecars. Not walkable.geojson, edges.geojson or extract/floor.geojson: the floor is the checks' reference only (SPEC 9.1, 18);
 - gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
-  texture-map triples from build/mapgen/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
+  texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
 - the cartographer: its previous drawing.svg, if any;
 - after `agent-in --from-failed` (a send-back after agent-out refused the attempt, SPEC 22): the failed attempt's outputs
   in place of the previous ones, and previous/ with its notes.md, findings.json and last check report;
@@ -27,8 +28,8 @@ The surveyor's also holds its previous trim.json, if any. The cartographer's and
   piece with its reason, box and how much of it the drawing holds, from decorcheck.unwalked_doc), the water seen from
   above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, if any.
 
-Every placed file is read-only. The images are hardlinks (copies on Windows), so their originals in zones/ are
-read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's. The role's check (drawcheck or
+Every placed file is read-only. The images are hardlinks (copies on Windows, or across file systems), so their
+originals are read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's. The role's check (drawcheck or
 decorcheck) writes <check>.json and <check>.md beside them and appends one line per run to <check>.log;
 `compose --preview` appends one line per run to preview.log. MANIFEST.txt names the role and lists each placed file
 with its hash; `verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the
@@ -59,9 +60,7 @@ COMMON_DOCS = [('view.py', 'tools/mapgen/agent/view.py'), ('measure.py', 'tools/
                ('style/tokens.css', 'docs/style/tokens.css'), ('format.md', 'docs/ornaments/format.md')]
 WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
 GALLERY = 'docs/mapgen/gallery'
-GALLERY_BUILD = 'build/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
-EXTRACTED = 'extract'                       # zones/.../extract/: the agent-extracted layer maps (SPEC 16)
 CHECK_PARAMS = ('art_style', 'client_style')
 ROUNDS = 3                                  # check runs a drawing role may make (its skill, SPEC 9.3)
 PREVIEWS = 3                                # `compose --preview` runs per round (SPEC 19)
@@ -71,15 +70,15 @@ PREVIOUS = 'previous'                       # agent-in --from-failed: the failed
 LINK = os.name != 'nt'                      # Windows: copies, so no read-only flag reaches a file in zones/
 
 # What each role reads from the map's folder in zones/ (SPEC 21): its approval records these files' git blobs, and the
-# role is stale when one changes. The data stages' committed outputs, and the surveyor's.
+# role is stale when one changes. The data stages' committed outputs, and the surveyor's: trim.json stands for its
+# replay (the extracted layers, the floor nobody walks, the water), rebuilt from it in the map's cache folder.
 DATA = ('frame.json', 'walkable.geojson', 'edges.geojson', 'features.geojson')
-SURVEYED = ('trim.json', 'extract/heightmap.*', 'extract/floor.geojson')
-WATER = ('extract/water.*',)                # the water seen from above: the replay writes it, the decorator reads it
+SURVEYED = ('trim.json',)
 
 
 @dataclass(frozen=True)
 class Role:
-    """A pipeline agent (SPEC 18, 21): its sandbox folder under build/mapgen/<map>/, its check (whose runs are its
+    """A pipeline agent (SPEC 18, 21): its sandbox folder in the map's run folder, its check (whose runs are its
     rounds, for the roles that draw), the outputs agent-out copies from out/ to zones/, `made` (the zones/ files an
     approval of the role records: its outputs and what agent-out builds from them), `reads` (the zones/ files whose
     blobs its approval records as inputs), and `inputs` (files it needs from zones/, hardlinked)."""
@@ -117,12 +116,12 @@ class Role:
         return skill + (COMMON_DOCS if self.draws else [])
 
 
-ROLES = {'surveyor': Role('surveyor', 'survey-in', 'cover', ('trim.json',), SURVEYED + WATER,
+ROLES = {'surveyor': Role('surveyor', 'survey-in', 'cover', ('trim.json',), SURVEYED,
                           ('surveyor.notes.json', 'frame.json', 'walkable.geojson', 'features.geojson'), draws=False),
          'cartographer': Role('cartographer', 'agent-in', 'drawcheck', ('drawing.svg',), ('drawing.svg',),
                               ('cartographer.notes.json',) + DATA + SURVEYED),
          'decorator': Role('decorator', 'decor-in', 'decorcheck', ('decor.svg', 'labels.json'),
-                           ('decor.svg', 'labels.json'), ('decorator.notes.json', 'drawing.svg') + DATA + SURVEYED + WATER,
+                           ('decor.svg', 'labels.json'), ('decorator.notes.json', 'drawing.svg') + DATA + SURVEYED,
                            inputs=('drawing.svg',))}
 ORDER = tuple(ROLES)
 # Calls that run a check without its log: importing the pipeline's code instead of running its CLI (SPEC 19).
@@ -251,10 +250,11 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     placed['frame.json'] = None
     if R.draws:
         _drawing_files(bundle, repo, R, folder, placed, link)
-    for name in sorted(os.listdir(bundle.zone)):
+    for name in sorted(os.listdir(bundle.cache)) if os.path.isdir(bundle.cache) else []:
         if name.startswith('gamemap.'):
-            link(os.path.join(bundle.zone, name), name)
-        elif name == R.notes or name in R.inputs + R.outputs:  # copies: people edit notes while a sandbox stands
+            link(os.path.join(bundle.cache, name), name)
+    for name in sorted(os.listdir(bundle.zone)):
+        if name == R.notes or name in R.inputs + R.outputs:  # copies: people edit notes while a sandbox stands
             shutil.copyfile(os.path.join(bundle.zone, name), os.path.join(folder, name))
             placed[name] = None
     if failed:
@@ -325,21 +325,24 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
         from . import decorcheck
         atomic_write(os.path.join(folder, 'unwalked.json'), json_text(decorcheck.unwalked_doc(bundle, repo)))
         placed['unwalked.json'] = None
-    extracted = os.path.join(bundle.zone, EXTRACTED)
+    extracted = bundle.extract
     has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
     if has_layers:
         for name in sorted(os.listdir(extracted)):
             if name.startswith(IMAGES) or (R.name == 'decorator' and name.startswith('water.')):
                 link(os.path.join(extracted, name), name)
-    for name in sorted(os.listdir(bundle.zone)):
-        if name == 'features.geojson' or (name.startswith(('heightmap.', 'texturemap.')) and not has_layers):
-            link(os.path.join(bundle.zone, name), name)   # the level maps of SPEC 7 give way to the extracted layers
+    # The level maps of SPEC 7 give way to the extracted layers: the height maps are committed, the texture maps cached.
+    for d, level_maps in ((bundle.zone, 'heightmap.'), (bundle.cache, 'texturemap.')):
+        for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            if (d == bundle.zone and name == 'features.geojson') or (name.startswith(level_maps) and not has_layers):
+                link(os.path.join(d, name), name)
 
 
 def gallery_files(zone, repo='.'):
     """[(rel in agent-in, repo path)]: gallery.json, each spot's pair and, when built, its texture triple; none from
     `zone`."""
     from . import gallery as G
+    textures = G.textures_dir(repo)
     if not os.path.exists(os.path.join(repo, G.INDEX)):
         return []
     out = [('gallery/gallery.json', G.INDEX)]
@@ -348,8 +351,8 @@ def gallery_files(zone, repo='.'):
             continue
         n = G.name_of(spot)
         out.append((f'gallery/{n}.webp', f'{GALLERY}/{n}.webp'))
-        if os.path.exists(os.path.join(repo, GALLERY_BUILD, f'{n}.texture.png')):
-            out.append((f'gallery/{n}.texture.png', f'{GALLERY_BUILD}/{n}.texture.png'))
+        if os.path.exists(os.path.join(textures, f'{n}.texture.png')):
+            out.append((f'gallery/{n}.texture.png', os.path.join(textures, f'{n}.texture.png')))
     return out
 
 

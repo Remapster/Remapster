@@ -142,7 +142,7 @@ A tool tag says which build-time tool touched the data. It does not change the d
 
 ### Bundle (not committed, under the gitignored `build/`)
 
-One folder per map, `build/mapgen/<map>/`. Every stage reads and writes only here, plus the committed files above.
+One folder per map, `build/mapgen/<map>/`. Every stage reads and writes only here, plus the committed files above. (Superseded: since [SPEC.md](SPEC.md) section 24 the bundle lives in the work root, `runs/<zone>/map<N>/` and `cache/<zone>/map<N>/`.)
 
 ```
 build/mapgen/245/
@@ -677,7 +677,7 @@ Built as specified, with these changes. Where they differ from 6.10, 8 or 9, thi
 
 ### 12.4 Step 5: Lower Jeuno attempt 1
 
-Run on 2026-12-14; the report with every G criterion, the agent's decisions and the ranked problems is `docs/mapgen/reports/245-attempt-1.md`. `check` passes; G1 misses (0.24 within 4 px, 0.55 at the art's shift), G7 is open on U8 (a closed box the agent rightly did not call a bridge), and G12 waits for the owner. The agent's style file is `metadata/mapgen/245.style.json`. `img/svg/245.svg` is not committed until the owner has reviewed.
+Run on 2026-12-14; the report with every G criterion, the agent's decisions and the ranked problems was `docs/mapgen/reports/245-attempt-1.md` (out of git since SPEC.md section 24; it is in the history). `check` passes; G1 misses (0.24 within 4 px, 0.55 at the art's shift), G7 is open on U8 (a closed box the agent rightly did not call a bridge), and G12 waits for the owner. The agent's style file is `metadata/mapgen/245.style.json`. `img/svg/245.svg` is not committed until the owner has reviewed.
 
 ## 13. Questions for the owner (decided)
 

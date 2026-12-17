@@ -8,22 +8,28 @@ zones/<zone>/map<N>/         per-map files; N is Remapster's 1-based map number 
                              L<k> below is the 0-based level (0 is the lowest floor)
   frame.json                 the map frame: record, transform, bounds, grids, levels
   heightmap.L<k>.webp .json  height per level, 8-bit gray stored as RGBA; the sidecar holds that level's min and max in yalm
-                             (compose's tone source, for every map; a map with trim.json has its layer maps in extract/)
+                             (compose's tone source, for every map; a map with trim.json also has layer maps, below)
   trim.json                  the surveyor's trim: layers and the geometry each removes (SPEC 16)
-  extract/                   heightmap.<layer> and texturemap.<layer> (not in git) per layer; floor.geojson, the floor
-                             nobody walks (SPEC 18); water.webp .json, the water seen from above (SPEC 23)
   <role>.notes.json          notes from people for the surveyor, cartographer or decorator on this map (SPEC 18, 21)
   <role>.status.json         that role's state, decisions, findings, approvals and history
   walkable.geojson           walkable pieces, interiors, water, unreached components (map units)
   edges.geojson              outline and inner edges
   features.geojson           doors, zone lines, lifts, sub-area boxes, markers
-  texturemap.L<k>.webp .json textured top-down render per level        not in git (Square Enix data)
-  texturemap.full.webp .json the same with no cut                       not in git
-  gamemap.webp .json         the client's own map, decoded              not in git
   drawing.svg                the agent's drawing
   labels.json                the agent's labels (ornament entries)
   map.svg                    the composed map, committed after review
   map.png                    map.svg rendered by compose                not in git (rebuilt)
+```
+
+Rebuilt from the DATs, so never here: they go to the map's cache folder in the work root, `<work root>/cache/<zone>/map<N>/`
+(`python -m tools.mapgen workdir` prints the work root; docs/mapgen/SPEC.md section 24):
+
+```
+  texturemap.L<k>.webp .json textured top-down render per level (Square Enix data)
+  texturemap.full.webp .json the same with no cut
+  gamemap.webp .json         the client's own map, decoded
+  extract/                   the replay of trim.json: heightmap.<layer> and texturemap.<layer> per layer; floor.geojson,
+                             the floor nobody walks (SPEC 18); water.webp .json, the water seen from above (SPEC 23)
 ```
 
 Rules:
@@ -33,5 +39,5 @@ Rules:
 - **Levels.** A level with no floor gets no file of any kind.
 - **Committed**: `frame.json`, the geojsons, `trim.json`, the notes and status files, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg`. Stages write them deterministically (sorted keys, floats rounded to 3 places, the same WebP settings), so a rerun leaves no diff. Nothing here shows Spalose's art.
 - **Writes** go through a temporary file and a rename, so a file made read-only through a hardlink (the agent's sandbox) can still be replaced. `tools/mapgen/imgio.py` reads and writes the images; `zone_dir()` in `tools/mapgen/bundle.py` is the one place that maps a map key to its folder.
-- **Caches.** Collision triangles, Recast spans and check output stay in `build/mapgen/<map>/`, not here.
+- **Caches and runs.** Collision triangles, Recast spans, renders and the extraction go to the work root's `cache/<zone>/map<N>/`; the agents' sandboxes, check output and run reports to its `runs/<zone>/map<N>/`. Not here.
 - **Existing files stay where they are for now:** `metadata/zones`, `metadata/ornaments`, `metadata/mapgen` and `img/maps`.

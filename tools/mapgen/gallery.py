@@ -5,8 +5,8 @@ docs/mapgen/gallery/gallery.json lists the spots (map key, level, centre and siz
 writes, per spot:
 - docs/mapgen/gallery/<map>-<id>.webp: the height map crop beside the art crop (committed; the height map is our
   own measurement, like zones/*/heightmap.*);
-- build/mapgen/gallery/<map>-<id>.texture.png: the texture map crop beside the same two (Square Enix-derived
-  render: build/ only, never committed);
+- <work root>/cache/gallery/<map>-<id>.texture.png: the texture map crop beside the same two (Square Enix-derived
+  render: never committed);
 and docs/mapgen/gallery/contact.webp, every committed pair with its caption.
 
 The art crop is taken at the art's measured offset (check's best edge shift), so both halves show the same place.
@@ -18,11 +18,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from . import imgio
-from .bundle import Bundle
+from .bundle import Bundle, work_root
 
 GALLERY = 'docs/mapgen/gallery'
 INDEX = f'{GALLERY}/gallery.json'
-BUILD = 'build/mapgen/gallery'
 PX = 384                  # px per half of a pair
 QUALITY = 80              # webp quality of the committed images
 PAPER = (236, 222, 190)   # where the height map has no floor
@@ -36,6 +35,11 @@ def load(repo='.'):
 
 def zone_of(map_key):
     return int(str(map_key).split('_')[0])
+
+
+def textures_dir(repo='.'):
+    """Where the texture triples go: <work root>/cache/gallery/."""
+    return os.path.join(work_root(repo), 'cache', 'gallery')
 
 
 def name_of(spot):
@@ -91,7 +95,7 @@ def height_crop(bundle, spot):
 
 def texture_crop(bundle, spot):
     name = 'texturemap.full'
-    rgb, _ = imgio.read_image(bundle.zone, name, window(bundle, name, *spot['at'], spot['size']))
+    rgb, _ = imgio.read_image(bundle.cache, name, window(bundle, name, *spot['at'], spot['size'], bundle.cache))
     return Image.fromarray(rgb[..., :3]).resize((PX, PX), Image.LANCZOS)
 
 
@@ -162,7 +166,8 @@ def contact(pairs, path, width=776):
 def build(repo='.'):
     """Write every pair, the texture triples and the contact sheet. Returns the written paths."""
     doc = load(repo)
-    os.makedirs(os.path.join(repo, BUILD), exist_ok=True)
+    tex_dir = textures_dir(repo)
+    os.makedirs(tex_dir, exist_ok=True)
     pairs, written = [], []
     for spot in doc['spots']:
         b = Bundle(spot['map'], repo=repo)
@@ -173,7 +178,7 @@ def build(repo='.'):
         written.append(p)
         pairs.append((pair, f'{name_of(spot)}: {spot["caption"]}'))
         try:
-            t = os.path.join(repo, BUILD, f'{name_of(spot)}.texture.png')
+            t = os.path.join(tex_dir, f'{name_of(spot)}.texture.png')
             side_by_side(texture_crop(b, spot), hgt, art).save(t, optimize=True)
             written.append(t)
         except FileNotFoundError:

@@ -30,12 +30,15 @@ and no description of his map of the zone.
 An approval (SPEC 21) records the git blobs of the role's real inputs (`inputs`: its notes and every zones/ file it
 reads, sandbox.Role.reads) and of what it made (`outputs`), the commit, and either the owner's answer (`what`) or the
 pull request whose merge approved it (`pr`). `approve` writes one. A role is stale when one of its recorded inputs
-changed, and every later role is stale after it (`stale`); skill or tool edits never make a role stale. An approved
+changed, and every later role is stale after it (`stale`); skill or tool edits never make a role stale. Only the
+files the role reads or makes today count: older approvals also recorded the extraction's files (extract/*), which
+are no longer committed (trim.json stands for them), and those entries are ignored. An approved
 output that changed since is a problem (`changed`), unless the change is recorded under `pending` with its reason and
 the new blobs: made on purpose, the owner has yet to check it, and the decorator may build on it (`pending`).
 `record_run` is agent-out's entry: the run in the history and the role's findings, which is how a role hands facts to
 the later ones (the brief prints them). `mark_pending` records a role's outputs as pending before an approval.
 """
+import fnmatch
 import glob
 import json
 import os
@@ -127,6 +130,11 @@ def _diff(recorded, now):
             [f'missing {k}' for k in sorted(set(recorded) - set(now))])
 
 
+def _current(recorded, patterns):
+    """The entries of a recorded {path: blob} that the patterns still name."""
+    return {k: v for k, v in recorded.items() if any(fnmatch.fnmatchcase(k, p) for p in patterns)}
+
+
 def stale(bundle):
     """[(role, reasons)] in pipeline order; no reasons means the role's approval stands. A role is stale when it has
     no approval or one of the inputs its last approval recorded differs from the checked-out file (HEAD in a clean
@@ -140,7 +148,7 @@ def stale(bundle):
         elif 'inputs' not in apps[-1]:
             why = ['its approval records no inputs']
         else:
-            why = _diff(apps[-1]['inputs'], blobs(bundle, R[role].reads))
+            why = _diff(_current(apps[-1]['inputs'], R[role].reads), blobs(bundle, R[role].reads))
         if before:
             why.append(f'after the {before}')
         if why:
@@ -154,9 +162,9 @@ def changed(bundle, role):
     apps = status(bundle, role).get('approvals', [])
     if not apps:
         return []
-    from .sandbox import git_blob
+    from .sandbox import ROLES as R, git_blob
     out = []
-    for rel, blob in sorted(apps[-1].get('outputs', {}).items()):
+    for rel, blob in sorted(_current(apps[-1].get('outputs', {}), R[role].made).items()):
         p = os.path.join(bundle.zone, rel)
         now = git_blob(p) if os.path.exists(p) else None
         if now != blob:

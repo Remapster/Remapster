@@ -116,11 +116,10 @@ class ApprovalTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.b = Bundle('900', repo=self.tmp.name)
-        os.makedirs(os.path.join(self.b.zone, 'extract'))
+        os.makedirs(self.b.zone)
         self.git('init', '-q')
         for name, text in (('frame.json', '{}'), ('walkable.geojson', '{}'), ('edges.geojson', '{}'),
                            ('features.geojson', '{}'), ('trim.json', '{"layers": []}'),
-                           ('extract/heightmap.ground.json', '{}'), ('extract/floor.geojson', '{}'),
                            ('drawing.svg', '<svg/>'), ('decor.svg', '<svg/>'), ('labels.json', '{}')):
             self.put(name, text)
         for role in N.ROLES:
@@ -159,7 +158,7 @@ class ApprovalTests(unittest.TestCase):
         self.assertEqual(st['state'], 'approved')
         self.assertEqual(set(st['approvals'][-1]['inputs']),
                          {'cartographer.notes.json', 'frame.json', 'walkable.geojson', 'edges.geojson',
-                          'features.geojson', 'trim.json', 'extract/heightmap.ground.json', 'extract/floor.geojson'})
+                          'features.geojson', 'trim.json'})
         self.assertEqual(st['approvals'][-1]['outputs'], {'drawing.svg': sandbox.git_blob(
             os.path.join(self.b.zone, 'drawing.svg'))})
         self.assertEqual(self.stale(), {r: [] for r in N.ROLES})
@@ -167,8 +166,21 @@ class ApprovalTests(unittest.TestCase):
                                                         'notes': [{'id': 'x'}]}))
         self.assertEqual(self.stale(), {'surveyor': [], 'cartographer': ['changed cartographer.notes.json'],
                                         'decorator': ['after the cartographer']})
-        self.put('extract/heightmap.upper.json', '{}')     # a new layer: the cartographer's inputs grow
-        self.assertIn('new extract/heightmap.upper.json', self.stale()['cartographer'])
+        self.put('trim.json', '{"layers": [{"name": "upper"}]}')     # trim.json stands for its replay
+        self.assertIn('changed trim.json', self.stale()['cartographer'])
+
+    def test_recorded_extraction_files_are_ignored(self):
+        """Approvals made while extract/ was committed recorded its files; they are not in zones/ any more."""
+        for role in N.ROLES:
+            N.approve(self.b, role, 'owner', what='ok')
+            self.commit()
+        for role in N.ROLES:
+            doc = N.status(self.b, role)
+            doc['approvals'][-1]['inputs']['extract/floor.geojson'] = 'f' * 40
+            doc['approvals'][-1]['outputs']['extract/heightmap.ground.webp'] = 'e' * 40
+            N._write_status(self.b, role, doc)
+        self.assertEqual(self.stale(), {r: [] for r in N.ROLES})
+        self.assertEqual([N.changed(self.b, r) for r in N.ROLES], [[], [], []])
 
     def test_approve_needs_committed_files_and_an_answer(self):
         with self.assertRaises(SystemExit):

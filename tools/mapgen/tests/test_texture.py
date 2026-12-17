@@ -233,7 +233,8 @@ if __name__ == '__main__':
 def _have_245():
     import os
     from tools.gatherers.dat import DEFAULT_ROOT
-    return (os.path.exists('zones/245/map1/walkable.geojson') and os.path.exists('build/mapgen/245/render/cut_L0.npy')
+    from tools.mapgen.bundle import Bundle
+    return (os.path.exists('zones/245/map1/walkable.geojson') and Bundle('245').exists('render', 'cut_L0.npy')
             and os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll')))
 
 
@@ -268,15 +269,15 @@ class LowerJeunoTextureMapTests(unittest.TestCase):
         from tools.gatherers.dat import Client
         from tools.mapgen.bundle import Bundle
         cls.bundle = Bundle('245')
-        if not os.path.exists(os.path.join(cls.bundle.root, 'render', 'cut_L0.npy')):
-            raise unittest.SkipTest('no build/mapgen/245 data stages: run `mapgen all 245` first')
+        if not cls.bundle.exists('render', 'cut_L0.npy'):
+            raise unittest.SkipTest('no 245 data stages in the work root: run `mapgen all 245` first')
         cls.out = texture.build(cls.bundle, Client())
 
     def test_sizes_and_levels(self):
         from tools.mapgen import imgio
         self.assertEqual(self.out['levels'], 'L0,L1')
         for name in ('texturemap.L0', 'texturemap.L1', 'texturemap.full'):
-            side = imgio.sidecar(self.bundle.zone, name)
+            side = imgio.sidecar(self.bundle.cache, name)
             self.assertEqual(side['size'], [8192, 8192])
             self.assertEqual(side['px_per_yalm'], 12.8)
 

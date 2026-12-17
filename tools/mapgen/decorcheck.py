@@ -2,7 +2,7 @@
 Our own code.
 
 python -m tools.mapgen decorcheck <map> [--dir D] checks D/out/decor.svg and D/out/labels.json against D/drawing.svg
-(D defaults to build/mapgen/<map>/decor-in) and writes D/decorcheck.json, a short D/decorcheck.md (one line per problem)
+(D defaults to <work root>/runs/<zone>/map<N>/decor-in) and writes D/decorcheck.json, a short D/decorcheck.md (one line per problem)
 and D/decorcheck-details.md (the tables). Each run is one of the decorator's rounds (sandbox.ROUNDS). `check` and agent-out run it without counting; `check` reads zones/ instead.
 
 Errors:
@@ -221,11 +221,10 @@ def slope_under(sources, strip, Y):
 def stair_rows(decor, drawing, bundle, Y, E):
     """SPEC 20: each flight on drawn floor, across the height gradient, not on flat floor. Returns the rows."""
     from . import compose as C
-    from .extract import OUT_DIR
     floors = {k: shapely.make_valid(g) for k, g in drawing.floors.items()}
     held = shapely.union_all([*floors.values(), drawing.interiors, *drawing.context]).buffer(0.5 * Y)
     heights = C.Heights(bundle.zone, sorted(floors) or [0], 5)
-    ex = os.path.join(bundle.zone, OUT_DIR)
+    ex = bundle.extract
     names = sorted(n[len('heightmap.'):-len('.json')] for n in (os.listdir(ex) if os.path.isdir(ex) else [])
                    if n.startswith('heightmap.') and n.endswith('.json'))
     layers = []
@@ -287,13 +286,13 @@ def water_rows(decor, drawing, bundle, Y, E):
     layer's grid. Returns the rows."""
     from scipy import ndimage
     from .compose import poly_mask
-    from .extract import OUT_DIR, WATER
+    from .extract import WATER
     shapes = [(el.get('id') or 'water', geom) for group, el, geom, _ in decor.items
               if group == 'water' and geom.area > 0]
     if not shapes:
         return []
     try:
-        w, _ = imgio.read_height(os.path.join(bundle.zone, OUT_DIR), WATER)
+        w, _ = imgio.read_height(bundle.extract, WATER)
     except FileNotFoundError:
         E('water', 'decor.svg draws water, but no water shows from above on this map (no extract/water.webp)')
         return []

@@ -1,0 +1,165 @@
+"""Archiving runs and pruning archives in the work root (archive.py)."""
+import collections
+import json
+import os
+import shutil
+import subprocess
+import tarfile
+import tempfile
+import unittest
+
+from tools.mapgen import archive as A
+from tools.mapgen.bundle import Bundle
+from tools.mapgen.sandbox import _unlock
+
+Usage = collections.namedtuple('Usage', 'total used free')
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.repo = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.repo)
+        self.addCleanup(_unlock, self.repo)                             # runs first: sandboxes are read-only
+        self.work = os.path.join(self.repo, 'work')
+        self.settings({})
+
+    def settings(self, extra):
+        with open(os.path.join(self.repo, 'local.settings.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'workDir': 'work', **extra}, fh)
+
+    def put(self, path, text='x'):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+
+    def run_folder(self, key='245'):
+        b = Bundle(key, self.repo)
+        self.put(os.path.join(b.root, 'log.txt'), 'stage 1\n')
+        self.put(os.path.join(b.root, 'decor-in', 'out', 'decor.svg'), '<svg/>\n')
+        self.put(os.path.join(b.root, 'decor-in', 'skill', 'SKILL.md'), 'skill\n')
+        os.makedirs(os.path.join(b.root, 'decor-in', 'scratch'))
+        os.chmod(os.path.join(b.root, 'decor-in', 'skill', 'SKILL.md'), 0o444)     # sandboxes are read-only
+        os.chmod(os.path.join(b.root, 'decor-in', 'skill'), 0o555)
+        return b
+
+
+class ArchiveTests(Base):
+    def test_round_trip(self):
+        b = self.run_folder()
+        p = A.archive(b, today='2026-12-16')
+        self.assertEqual(p, os.path.join(self.work, 'archive', '2026-12-16-245-map1.tar.xz'))
+        self.assertFalse(os.path.exists(b.root))
+        out = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, out)
+        with tarfile.open(p, 'r:xz') as tf:
+            tf.extractall(out, filter='data')
+        with open(os.path.join(out, '245', 'map1', 'decor-in', 'out', 'decor.svg'), encoding='utf-8') as fh:
+            self.assertEqual(fh.read(), '<svg/>\n')
+        self.assertTrue(os.path.isdir(os.path.join(out, '245', 'map1', 'decor-in', 'scratch')))
+        with open(os.path.join(self.work, 'archive', 'archive.log'), encoding='utf-8') as fh:
+            self.assertIn('2026-12-16-245-map1.tar.xz', fh.read())
+
+    def test_same_day_gets_a_number(self):
+        self.run_folder('151_2')
+        A.archive(Bundle('151_2', self.repo), today='2026-12-16')
+        self.run_folder('151_2')
+        p = A.archive(Bundle('151_2', self.repo), today='2026-12-16')
+        self.assertTrue(p.endswith('2026-12-16-151-map2-2.tar.xz'))
+
+    def test_no_run(self):
+        with self.assertRaises(SystemExit):
+            A.archive(Bundle('245', self.repo))
+
+
+class SweepTests(Base):
+    """A run is archived when its decorator outputs are on origin/master."""
+
+    def git(self, *args):
+        return subprocess.run(['git', '-C', self.repo, '-c', 'user.name=t', '-c', 'user.email=t@t', *args],
+                              check=True, capture_output=True, text=True).stdout
+
+    def setUp(self):
+        super().setUp()
+        self.git('init', '-q')
+        b = Bundle('245', self.repo)
+        for n, text in (('decor.svg', '<svg/>\n'), ('labels.json', '{}\n')):
+            self.put(os.path.join(b.zone, n), text)
+        self.git('add', 'zones')
+        self.git('commit', '-qm', 'map')
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+
+    def test_merged_run_is_archived(self):
+        b = self.run_folder()
+        self.put(os.path.join(b.root, 'decor-in', 'out', 'labels.json'), '{}\n')
+        self.assertTrue(A.merged(b))
+        self.assertEqual(len(A.sweep(self.repo)), 1)
+        self.assertFalse(os.path.exists(b.root))
+
+    def test_unmerged_runs_stay(self):
+        b = self.run_folder()
+        self.put(os.path.join(b.root, 'decor-in', 'out', 'labels.json'), '{"changed": 1}\n')
+        other = Bundle('230', self.repo)
+        self.put(os.path.join(other.root, 'log.txt'))                  # never reached the decorator
+        self.assertEqual(A.sweep(self.repo), [])
+        self.assertTrue(os.path.exists(b.root) and os.path.exists(other.root))
+
+
+class PruneTests(Base):
+    def archives(self, *names, size=100):
+        folder = os.path.join(self.work, 'archive')
+        for n in names:
+            self.put(os.path.join(folder, n), 'x' * size)
+        return folder
+
+    def left(self):
+        return sorted(n for n in os.listdir(os.path.join(self.work, 'archive')) if n.endswith('.tar.xz'))
+
+    def test_below_the_threshold_nothing_goes(self):
+        self.archives('2026-01-01-245-map1.tar.xz')
+        self.assertEqual(A.prune(self.repo, disk_usage=lambda p: Usage(1000, 899, 101)), [])
+
+    def test_disk_oldest_first_down_to_half(self):
+        self.archives('2026-03-01-245-map1.tar.xz', '2026-01-01-230-map1.tar.xz', '2026-01-01-230-map1-2.tar.xz',
+                      '2026-02-01-235-map1.tar.xz', size=100)
+        gone = A.prune(self.repo, disk_usage=lambda p: Usage(1000, 900, 100))
+        self.assertEqual([os.path.basename(p) for p in gone],
+                         ['2026-01-01-230-map1.tar.xz', '2026-01-01-230-map1-2.tar.xz', '2026-02-01-235-map1.tar.xz',
+                          '2026-03-01-245-map1.tar.xz'])            # 900 -> 500 takes four of 100
+
+    def test_disk_stops_at_half(self):
+        self.archives('2026-01-01-230-map1.tar.xz', '2026-02-01-235-map1.tar.xz', '2026-03-01-245-map1.tar.xz',
+                      size=300)
+        gone = A.prune(self.repo, disk_usage=lambda p: Usage(1000, 950, 50))     # 950 -> 650 -> 350
+        self.assertEqual([os.path.basename(p) for p in gone], ['2026-01-01-230-map1.tar.xz', '2026-02-01-235-map1.tar.xz'])
+        self.assertEqual(self.left(), ['2026-03-01-245-map1.tar.xz'])
+
+    def test_runs_and_cache_are_never_pruned(self):
+        b = self.run_folder()
+        self.put(os.path.join(b.cache, 'collision.npz'))
+        with self.assertLogs('mapgen', 'WARNING') as logs:
+            A.prune(self.repo, disk_usage=lambda p: Usage(1000, 990, 10))
+        self.assertTrue(os.path.exists(os.path.join(b.root, 'log.txt')))
+        self.assertTrue(os.path.exists(os.path.join(b.cache, 'collision.npz')))
+        self.assertIn('no archive left', '\n'.join(logs.output))
+
+    def test_capacity_measures_the_work_root(self):
+        self.settings({'workDirCapacity': 1})                            # 1 GB
+        self.archives('2026-01-01-230-map1.tar.xz', '2026-02-01-235-map1.tar.xz', '2026-03-01-245-map1.tar.xz')
+        disk = lambda p: self.fail('the disk is not asked when workDirCapacity is set')
+        self.assertEqual(A.prune(self.repo, disk_usage=disk, size_of=lambda p: 0.85 * A.GB), [])
+        gone = A.prune(self.repo, disk_usage=disk, size_of=lambda p: 0.95 * A.GB)
+        self.assertEqual(len(gone), 3)                                   # 300 bytes never reach 50% of 1 GB
+        self.assertEqual(self.left(), [])
+
+    def test_capacity_stops_at_half(self):
+        self.settings({'workDirCapacity': 1e-6})                         # 1000 bytes
+        self.archives('2026-01-01-230-map1.tar.xz', '2026-02-01-235-map1.tar.xz', '2026-03-01-245-map1.tar.xz',
+                      size=300)
+        self.assertEqual(A.prune(self.repo, size_of=lambda p: 899), [])
+        gone = A.prune(self.repo, size_of=lambda p: 900)                   # 900 -> 600 -> 300
+        self.assertEqual([os.path.basename(p) for p in gone], ['2026-01-01-230-map1.tar.xz', '2026-02-01-235-map1.tar.xz'])
+        self.assertEqual(self.left(), ['2026-03-01-245-map1.tar.xz'])
+
+
+if __name__ == '__main__':
+    unittest.main()

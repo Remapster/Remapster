@@ -7,13 +7,14 @@ numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and sk
 map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's drawing (SPEC 9.3). `agent-in <map>` fills
 a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and `agent-out <map>` takes its outputs into
 zones/ once its check passes. `drawsheet <map> <name> [--against map.png ...]` writes the owner's local review sheet
-for the composed map into build/mapgen/<map>/<name>/, and `sheets <map>` the committed one for the map's pull request
+for the composed map into the run's review/<name>/, and `sheets <map>` the committed one for the map's pull request
 into docs/mapgen/sheets/ (SPEC 21). `notes <map>` checks the map's notes and status files (SPEC 18), `stale <map>` lists
 the roles whose approval no longer stands, `notes approve <map> --role R --by WHO (--what ANSWER | --pr URL)` records
 an approval, `notes pending <map> --role R --by WHO --what WHY` a role's outputs as pending (SPEC 21) and `notes add
-<map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. Writes under build/mapgen/, zones/ and docs/mapgen/sheets/, plus the generated section of
-metadata/ornaments/<map>.json for maps with a settings file. The FFXI install comes from --client, $FFXI_DIR or
-local.settings.json (tools/mapgen/README.md).
+<map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. `workdir` prints the work root
+(`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run. Writes under the work root,
+zones/ and docs/mapgen/sheets/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
+file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
 """
 import argparse
 import json
@@ -25,7 +26,7 @@ from tools.gatherers.dat import Client
 
 from . import bake, check, frame, reach, refs, walkable
 from .params import load_settings
-from .bundle import BUILD_DIR, Bundle
+from .bundle import Bundle, work_root, write_readme
 
 log = logging.getLogger('mapgen')
 
@@ -117,8 +118,8 @@ def regress(maps, client):
                      f'{len(r.get("unreached", []))}, water drawn {sum(w["drawn"] for w in r.get("water", []))}/'
                      f'{len(r.get("water", []))}{step_note(r)} | | | | | |')
     text = '\n'.join(lines) + '\n'
-    path = os.path.join(BUILD_DIR, 'regress.md')
-    os.makedirs(BUILD_DIR, exist_ok=True)
+    path = os.path.join(work_root(), 'runs', 'regress.md')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write(text)
     print(text)
@@ -128,19 +129,21 @@ def regress(maps, client):
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
+    write_readme()
     if argv[:1] == ['extract']:
         from . import extract
         return extract.main(argv[1:])
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'decorcheck', 'agent-in',
                                                 'agent-out',
-                                                'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale'],
+                                                'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
+                                                'archive'],
                    help='extract: see `extract -h` (SPEC 16)')
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', help='FFXI install folder (read-only; default $FFXI_DIR or local.settings.json)')
-    p.add_argument('--dir', help='drawcheck, decorcheck: the sandbox to check (default the role\'s, under '
-                   'build/mapgen/<map>/)')
+    p.add_argument('--dir', help='drawcheck, decorcheck: the sandbox to check (default the role\'s, in the map\'s '
+                   'run folder, <work root>/runs/<zone>/map<N>/)')
     p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator'],
                    help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21)')
     p.add_argument('--by', help='notes approve, notes pending: who records it')
@@ -164,6 +167,16 @@ def main(argv=None):
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
+    if a.stage == 'workdir':
+        print(os.path.abspath(work_root()))
+        return 0
+    if a.stage == 'archive':
+        from . import archive
+        if not a.maps:
+            p.error('archive <map> ...')
+        for m in a.maps:
+            print(archive.archive(Bundle(m)))
+        return 0
     if a.stage == 'build-recast':
         print(bake.build_recast(force=True))
         return 0
@@ -177,7 +190,7 @@ def main(argv=None):
         ok = True
         for m in a.maps:
             r = drawcheck.run(Bundle(m), a.dir)
-            folder = a.dir or os.path.join(BUILD_DIR, m, 'agent-in')
+            folder = a.dir or os.path.join(Bundle(m).root, 'agent-in')
             print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "drawcheck.md")}')
             ok &= r['passed']
         return 0 if ok else 1
@@ -256,6 +269,9 @@ def main(argv=None):
             else:
                 print(f'{m}: copied {", ".join(sandbox.take_out(Bundle(m), role=a.role)) or "nothing"} to zones/')
         return 0
+    if a.stage in ('all', 'regress'):               # a pipeline run starts: archive the runs whose map PR merged
+        from . import archive
+        archive.sweep()
     client = Client(a.client)
     if a.stage == 'regress':
         return 0 if regress(a.maps or REGRESS, client) else 1
@@ -288,5 +304,5 @@ def main(argv=None):
             r = run_stage(a.stage, Bundle(m), client)
         if a.stage in ('all', 'check'):
             ok &= r['passed']
-            print(f'{m}: passed {r["passed"]}; report {os.path.join(BUILD_DIR, m, "check", "report.md")}')
+            print(f'{m}: passed {r["passed"]}; report {os.path.join(Bundle(m).root, "check", "report.md")}')
     return 0 if ok else 1
