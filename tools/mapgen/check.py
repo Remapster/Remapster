@@ -22,6 +22,7 @@ from tools.gatherers.maps import load_lenient
 
 from . import collision
 from . import criteria as CR
+from . import drawcheck as DC
 from .compose import gen_ids
 from .bundle import polygons, union
 from .frame import project
@@ -298,6 +299,12 @@ def svg_layers_ok(svg_path, levels, repo='.'):
     return [w for w in gen_ids(levels, repo) if w not in ids]
 
 
+def svg_missing(bundle, svg_path, repo='.'):
+    """The contract ids map.svg lacks, for the levels drawcheck requires floor on: compose writes layers only for drawn
+    levels, and a level whose floor is too small to have a core may be left undrawn."""
+    return svg_layers_ok(svg_path, DC.Data(bundle).required or [0], repo)
+
+
 # ---- stage -------------------------------------------------------------------------------------------------------
 
 def cut_rows(bundle, edges):
@@ -406,10 +413,9 @@ def build(bundle, client, repo='.', baselines=None):
         result['unseeded'] = unseeded_doors(rj)
     from .notes import findings
     result['findings'] = findings(bundle)
-    levels = sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'}) or [0]
     svg_path = os.path.join(bundle.zone, 'map.svg')
     result['svg'] = os.path.exists(svg_path)
-    result['svg_missing_ids'] = svg_layers_ok(svg_path, levels, repo) if result['svg'] else []
+    result['svg_missing_ids'] = svg_missing(bundle, svg_path, repo) if result['svg'] else []
 
     shift = result['client']['best_edge_shift']
     gate = {

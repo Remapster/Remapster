@@ -10,9 +10,10 @@ import unittest
 
 import numpy as np
 from PIL import Image
+from shapely.geometry import box
 
 from tools.mapgen import compose, draw as D, imgio
-from tools.mapgen.bundle import Bundle
+from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.tests import soup
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
@@ -206,6 +207,22 @@ class ComposeTests(unittest.TestCase):
         self.assertIsNotNone(root.find('.//{http://www.w3.org/2000/svg}symbol[@id="rm-door"]'))
         layers = [el.get('id') for el in root if compose.is_layer(el)]
         self.assertEqual(layers.index('shading'), layers.index('terrain') + 1)        # tone over the floor fill
+
+    def missing_with_level_1(self, floor1):
+        """The ids check misses in a composed map whose drawing has level 0 only and whose data has floor1 on level 1."""
+        from tools.mapgen import check
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))})
+        b.write_features([feature('walkable.0.a', 'walkable', box(20, 20, 220, 120), level=0, piece=0),
+                          feature('walkable.1.a', 'walkable', floor1, level=1, piece=0)],
+                         'geometry', 'walkable.geojson')
+        b.write_features([], 'geometry', 'features.geojson')
+        return check.svg_missing(b, compose.build(b, self.repo.root), self.repo.root)
+
+    def test_level_too_small_to_draw_needs_no_layers(self):
+        self.assertEqual(self.missing_with_level_1(box(60, 40, 61.4, 40.6)), [])     # 0.6 yalm deep: no core
+
+    def test_level_with_floor_needs_its_layers(self):
+        self.assertEqual(self.missing_with_level_1(box(60, 40, 80, 100)), ['terrain.gen.walkable-L1', 'walls.gen.L1'])
 
     def test_terraces_split_by_a_wall(self):
         """The higher terrace is lighter and the tone edge lies on the drawn wall; a built wall casts no shadow."""

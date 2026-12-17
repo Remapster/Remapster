@@ -416,6 +416,7 @@ class Data:
             elif p['level'] in self.floor:
                 self.floor[p['level']] = self.floor[p['level']].union(p['geom'])
         self.core = {k: g.buffer(-t['core'] * Y) for k, g in self.floor.items()}
+        self.required = [k for k in self.levels if self.core[k].area]   # a level with no core needs no drawing
         r = t['close'] * Y / 2
         self.ref = {k: fill_holes(g.buffer(r, join_style='mitre').buffer(-r, join_style='mitre').union(g),
                                   t['hole'] * Y * Y) for k, g in self.floor.items()}
@@ -601,7 +602,7 @@ def check(drawing, data, labels=None, repo='.'):
     for k in data.levels:
         core, f = data.core[k], floors.get(k, Polygon())
         held = f.union(drawing.interiors) if k == 0 else f
-        cov = core.intersection(held).area / core.area if core.area else 1.0
+        cov = core.intersection(held).area / core.area if k in data.required else 1.0
         spill = f.difference(shapely.union_all([data.ref[k], data.floor[k], data.context, data.excluded])
                              .buffer(t['spill_grow'] * Y))
         share = spill.area / f.area if f.area else 0.0
