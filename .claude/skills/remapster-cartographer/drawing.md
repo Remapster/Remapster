@@ -12,7 +12,7 @@ The game's own map is the composition to follow. It decides what is shown, what 
 
 Your folder is `agent-in/` (in full: `<work root>/runs/<zone>/map<N>/agent-in/`, the path in your prompt, called `<sandbox>` below; `uv run -q python -m tools.mapgen workdir` prints the work root, and map key `245` is `245/map1`, `151_2` is `151/map2`). Everything you may look at is in it. You write `out/drawing.svg` and `out/notes.md`, may write `out/findings.json` (see "When you finish"), and may keep throwaway scripts.
 
-`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `view` means `uv run -q --with numpy,pillow python <sandbox>/view.py` and `measure` means `uv run -q --with numpy,pillow,scipy,shapely python <sandbox>/measure.py`, all run from the repository root. Type them out in full each time.
+`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `ximap` means `uv run -q --with numpy,pillow python <sandbox>/ximap.py` and `measure` means `uv run -q --with numpy,pillow,scipy,shapely python <sandbox>/measure.py`, all run from the repository root. Type them out in full each time.
 
 Read `brief.md` once, at the start, with the Read tool, and note what you need from it in `out/notes.md` as you go.
 
@@ -45,26 +45,25 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 | `style/` | the style sheet, `tokens.css` and the stencils |
 | `drawing.svg` | the file you start from: your earlier drawing if there is one, else an empty canvas with its size, styles and a group per room set up. Copy it into `out/` and draw in it |
 | `previous/` | only on a send-back after a failed attempt: that attempt's `notes.md`, `findings.json` and last `drawcheck.md` (see "Starting from a failed attempt") |
-| `view.py`, `measure.py` | the viewer and the measuring tool (below) |
+| `ximap.py`, `measure.py` | the viewer and the measuring tool (below) |
 | `skill/` | these instructions |
 
-**Pixels.** The map is 2048 × 2048 px, x east, y south, and the finished picture has the same size. Every position you read or write here is in these px: the drawing, the brief, the viewer, `measure`, the reports. The tolerances below are in yalm; `px_per_yalm` in `frame.json` turns them into px.
+**Pixels.** The map is 2048 × 2048 px, x east, y south, and the finished picture has the same size. Every position you read or write here is in these px: the drawing, the brief, `ximap`, `measure`, the reports. The tolerances below are in yalm; `px_per_yalm` in `frame.json` turns them into px.
 
 ## Seeing the map
 
-An 8192 px render shrinks to about 1500 px when you look at it whole, so look at it a region at a time:
+An 8192 px render shrinks to about 1500 px when you look at it whole, so look at it a region at a time with `ximap`:
 
 ```
-view zoom    <u0> <v0> <size> [--layer L] [--over steps]      # or: view zoom <u0> <v0> <u1> <v1>
-view texture <u0> <v0> <size> [--layer L] [--over steps,drawing]
-view gamemap <u0> <v0> <size> --shifted [--over steps,drawing] [--layer L]
-view height  <u0> <v0> <size> [--layer L] [--over steps,drawing]
-view preview <u0> <v0> <size>
+ximap crop <zone> <map> H-8 I-9 --zoom 2 --maps texture:all,height,steps,original-overlay    # one sheet of a region
+ximap crop <zone> <map> H-8/b3 H-8/c4 --zoom 8 --gridlines --maps texture,original-overlay   # close up, named sub-cells
+ximap crop <zone> <map> 1200,640 1456,896 --zoom 4 --ruler --maps texture-overlay            # your lines on the floor
+ximap types <zone> <map>                                                                      # every map type here
 ```
 
-`view zoom` is the way to look at an area: one picture of the box with a panel for each image you have, in the same frame and with the same ruler, so a point sits at the same place in every panel. The top row is the texture map of each layer and your current drawing over the texture map of `--layer`; the bottom row is the height map of each layer and the shifted game map. The box is a square from its top-left corner (`u0 v0 size`) or any rectangle (`u0 v0 u1 v1`); each panel is at most 1024 px. `--over steps` adds the steps to the layer panels. Use the single views below when you need one image larger or with an overlay zoom does not draw.
+A box runs from its top-left to its bottom-right corner: px of the map (`1200,640`), a map cell (`H-8`, the whole cell when both corners name it) or a sub-cell (`H-8/b3`: columns a to d, rows 1 to 4). `--zoom` 1, 2, 4, 8 or 16 gives that many image pixels per px; keep the picture under about 1500 px a side, which is what you see. Each type is one PNG in `views/`, all of one box and size, so a pixel is the same place in each; several types also give one sheet with a ruler in px round each panel. `--gridlines` draws the cells and sub-cells with their names, `--ruler` a ruler round each single picture. The command prints each picture's path and size, and which file each type was drawn from.
 
-Each prints the path of a PNG in `views/`, at most 1024 px, with a ruler in px on its border. `--layer` picks the layer (the brief lists them); it defaults to the first. `--over steps` draws in blue where the layer's height map ends or steps by more than 1 yalm. Most of those are your walls, but not all: a step is also the foot of a building, a railing, a landmark or furniture in a room, so look at the texture map before ruling a wall; `--over drawing` lays your current `out/drawing.svg` on top. Always use `--shifted` for the game map: it lines the game map up with the data. Take walls and label positions from shifted views only.
+The types you use most: `texture` (the place from above), `height` (blue low to red high, on one scale for all layers; white is above every floor), `steps` (the texture map, blue where the height ends or steps by more than 1 yalm: most are your walls, but a step is also the foot of a building, a railing or furniture, so look at the texture map before ruling a wall), `original` (the game's map, already moved to line up with the data: take walls and label positions from it), `original-overlay`, `texture-overlay` and `height-overlay` (your current drawing as red lines), `floorplan` (your drawing as it is drawn) and `map` (the last `compose --preview`). Name a layer after a colon (`texture:upper`), or `all`; without one you get the layer that shows the most floor. Your drawing means `out/drawing.svg`, or the `drawing.svg` you started from while `out/` has none. A type whose file is missing is left out with one line saying why, and the command ends with code 3 (2: wrong arguments, 4: nothing drawn).
 
 ```
 measure outline <u0> <v0> <u1> <v1> [--layer L] [--tol 0.5] [--at u v]   # the floors in a box as straight runs
@@ -73,7 +72,7 @@ measure line    <u0> <v0> <u1> <v1> [--layer L]                           # the 
 
 `measure outline` splits the box's height map into floors (neighbouring pixels within the climb), and prints each floor's heights, area and outline as straight runs simplified at `--tol` yalm: from and to in px, length, bearing and residual (how far the data strays from the run), then the outline as an SVG path. `--at u v` keeps only the floor under that point. Runs marked `box edge` are the box, not a wall. `measure line` lists the stretches of floor along a line with their heights and the steps between them. Use them instead of writing your own height dumps.
 
-First look at every image in `gallery/` with its caption. Then make one pass over the whole map in tiles of 256 px (`view zoom <u0> <v0> 256 --over steps`), noting what you see and how the game map draws it. Then go closer where something is unclear: every room in the brief's Rooms table, every floor behind a door and every approach beyond an exit.
+First look at every image in `gallery/` with its caption. Then make one pass over the whole map, two cells at a time (`ximap crop <zone> <map> A-1 B-2 --zoom 2 --maps texture:all,height,steps,original`), noting what you see and how the game map draws it. Then go closer where something is unclear: every room in the brief's Rooms table, every floor behind a door and every approach beyond an exit.
 
 ## What you draw
 
@@ -183,7 +182,7 @@ mapgen compose <map> --preview --no-labels   # writes agent-in/preview/map.png a
 | levels | no level-0 wall over 1 yalm long inside an upper floor in `walls`: move it to `walls-hidden` |
 | long walls, crossings | warnings: under half the wall length in runs of 8 yalm or more (towns); a street edge under an upper floor not in `walls-hidden` |
 
-Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels clearer. Look at the same region (`view preview ...`, `view texture ...`, `view gamemap ... --shifted`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing.
+Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels clearer. Look at the same region (`ximap crop ... --maps map,texture,original-overlay`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing.
 
 ## Starting from a failed attempt
 

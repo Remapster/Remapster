@@ -9,8 +9,8 @@ Only Linux is tested. Steps marked **(not verified)** come from the tools' own d
 | Tool | Needed for |
 |---|---|
 | uv, with Python 3.12 or newer | everything |
-| The Python packages below | everything; the agents' `view.py` needs only numpy and Pillow |
-| `rsvg-convert` (librsvg) | `compose`, `sheets`, drawing and decor overlays in `view.py`, the style previews |
+| The Python packages below | everything; `ximap.py` in an agent's sandbox needs only numpy and Pillow |
+| `rsvg-convert` (librsvg) | `compose`, `sheets`, the vector map types of `ximap`, the style previews |
 | A C++ compiler (g++ or clang++) | `build-recast`, once per checkout |
 | A headless OpenGL context (moderngl) | `texture` and `extract`, the texture and height maps; their tests skip without one |
 | The FFXI client | every step that reads the game's data |

@@ -14,7 +14,7 @@ Every sandbox holds:
 The surveyor's also holds its previous trim.json, if any. The cartographer and the decorator build their SVGs on one
 canvas of 2048 x 2048 px, so every position in their sandboxes is in px (SPEC 25): the copies of the data here are
 converted from map units, and so is a drawing from before that. Their sandboxes also hold:
-- view.py and measure.py from tools/mapgen/agent/, style/ (style-sheet.md and assets/stencils/), pinned like the skill,
+- ximap.py (the viewer, SPEC 26) and measure.py from tools/mapgen/agent/, style/ (style-sheet.md and assets/stencils/), pinned like the skill,
   tokens.css with the px classes only, and stencils.json, each stencil's size and anchor;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
   labels; each anchor in px) and brief.md, which agent-in regenerates in the run folder and hardlinks;
@@ -60,7 +60,7 @@ from .imgio import atomic_write, json_text
 SKILLS = '.claude/skills'
 WRITABLE = ('out', 'scratch', 'views', 'preview')
 STENCILS = 'assets/stencils'
-COMMON_DOCS = [('view.py', 'tools/mapgen/agent/view.py'), ('measure.py', 'tools/mapgen/agent/measure.py'),
+COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'),
                ('style/style-sheet.md', 'docs/style/style-sheet.md')]
 TOKENS, TOKENS_CSS = 'docs/style/tokens.json', 'docs/style/tokens.css'
 WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
@@ -505,7 +505,7 @@ def verify(folder, repo='.', pin=True):
         with open(os.path.join(folder, 'frame.json'), encoding='utf-8') as fh:
             zone = json.load(fh).get('zone')
     for d, dirs, files in os.walk(folder):
-        dirs[:] = [x for x in dirs if x != '__pycache__']   # Python's bytecode of view.py, imported by a scratch script
+        dirs[:] = [x for x in dirs if x != '__pycache__']   # Python's bytecode of ximap.py, imported by a scratch script
         for name in files:
             rel = os.path.relpath(os.path.join(d, name), folder).replace(os.sep, '/')   # as MANIFEST.txt spells it
             if name == 'art.png' or 'img/maps' in rel or name.startswith('art.'):

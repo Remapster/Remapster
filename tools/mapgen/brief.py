@@ -91,7 +91,7 @@ def pictures(bundle, trim):
              'The texture and height maps come in layers. Each layer shows a set of floors seen from above, with '
              'everything over them taken away (roofs, ceilings, the floor of a room stacked above). Layers are '
              'pictures, not drawing levels: the levels above decide `floor-L<k>`, and a floor of level 0 may show '
-             'in either layer. Pass the layer to `view.py` with `--layer`.', '',
+             'in either layer. Name the layer after a colon in `ximap`\'s map types, as `texture:<layer>`.', '',
              '| layer | what it shows | walkable floor (yalm) | height map range (yalm) | floor visible |',
              '|---|---|---|---|---|']
     notes = []
@@ -315,11 +315,11 @@ def text(bundle, repo='.'):
         if sh:
             dx, dy = sh['px_2048']
             lines.append(f'Measured against the data it is off by ({dx}, {dy}) px: a feature at (u, v) in the data shows at '
-                         f'(u + {dx}, v + {dy}) on the game map. `view.py gamemap ... --shifted` corrects it. Take '
-                         'walls and label anchors from the shifted view, never the raw one.')
+                         f'(u + {dx}, v + {dy}) on the game map. `ximap`\'s `original` types are moved by it, so '
+                         'they line up with the data; take walls and label anchors from them.')
         else:
             lines.append('No shift against the data stands out: its lines do not fit the floor clearly at any offset, so '
-                         'it may sit off the data by an unknown amount. `--shifted` does not work for this map. Take '
+                         'it may sit off the data by an unknown amount. `ximap`\'s `original` types show it unmoved. Take '
                          'positions from the texture and height maps, and only names and shapes from the game map.')
     else:
         lines.append('No game map for this map.')

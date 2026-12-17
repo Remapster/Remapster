@@ -8,7 +8,7 @@ You are the decorator. The cartographer has drawn the floorplan of one place in 
 
 Your folder is `decor-in/` (in full: `<work root>/runs/<zone>/map<N>/decor-in/`, the path in your prompt, called `<sandbox>` below; `uv run -q python -m tools.mapgen workdir` prints the work root, and map key `245` is `245/map1`, `151_2` is `151/map2`). Everything you may look at is in it. You write `out/decor.svg`, `out/labels.json`, `out/notes.md` and `out/findings.json`, and may keep throwaway scripts.
 
-`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `view` means `uv run -q --with numpy,pillow python <sandbox>/view.py` and `measure` means `uv run -q --with numpy,pillow,scipy,shapely python <sandbox>/measure.py`, all run from the repository root. Type them out in full each time.
+`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `ximap` means `uv run -q --with numpy,pillow python <sandbox>/ximap.py` and `measure` means `uv run -q --with numpy,pillow,scipy,shapely python <sandbox>/measure.py`, all run from the repository root. Type them out in full each time.
 
 Read `brief.md` once, at the start, with the Read tool, and note what you need from it in `out/notes.md` as you go.
 
@@ -32,31 +32,33 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 | `unwalked.json` | the floor nobody walks: each piece's id, reason (water, behind a counter, raised or closed off, past an exit), box, room, area and how much of it the floorplan holds. Pieces with `explained_by` need nothing from you (an exit label explains them, or they are in a room) |
 | `brief.md` | the earlier roles' findings, the map's kind and scale, levels, exits, doors, the Rooms table, markers (shopkeepers stand at the shop markers), and "The pictures": each layer and the scenery the surveyor marked in it (towers, arcs, ramparts, stairways past the exits) |
 | `water.webp` | the water seen from above, with the floor and walkways over it: grey where there is water (its height; the sidecar `.json` has the min and max in yalm), transparent elsewhere. Missing when no water shows. It runs on to the map's edge where the water is open sea or a lake with no shore |
-| `gamemap.webp` | the game's own map: its landmarks and its names. Offset from the data (use `--shifted`) |
+| `gamemap.webp` | the game's own map: its landmarks and its names. Offset from the data; `ximap`'s `original` types line it up |
 | `texturemap.<layer>.webp`, `heightmap.<layer>.webp` | the place from above, per layer, and its heights (8-bit; the sidecar `.json` has the min and max in yalm). The height maps show where the floor rises with no wall: where you look for stairs |
 | `features.geojson` | doors, exits, sub-areas (rooms) and markers |
 | `exits.json` | the exit labels compose draws already. Do not repeat them |
 | `decor.svg`, `labels.json` | the files you start from: your earlier ones if there are any, else an empty canvas with its size, styles and the drawing's areas set up, and an empty list. Copy them into `out/` and work in them |
 | `skill/labels.md` | the label format |
 | `style/`, `gallery/` | the style sheet, `tokens.css`, the stencils with their sizes (`stencils.json`); the style lesson |
-| `view.py`, `measure.py` | the viewer and the measuring tool (`measure line` for the rise along a line, `measure outline` for a landmark's footprint; the cartographer's skill describes both) |
+| `ximap.py`, `measure.py` | the viewer and the measuring tool (`measure line` for the rise along a line, `measure outline` for a landmark's footprint; the cartographer's skill describes both) |
 | `previous/` | only on a send-back after `agent-out` refused an attempt: `decor.svg` and `labels.json` here are that attempt's, and `previous/` holds its `notes.md`, `findings.json` and last `decorcheck.md`. Copy them into `out/` and fix what the report and the feedback name; do not start over |
 | `skill/` | these instructions |
 
-**Pixels.** The map is 2048 × 2048 px, x east, y south, and the finished picture has the same size. Every position you read or write here is in these px: both SVGs, `labels.json`, the brief, the viewer, `measure`, the reports. `px_per_yalm` in `frame.json` turns yalm into px.
+**Pixels.** The map is 2048 × 2048 px, x east, y south, and the finished picture has the same size. Every position you read or write here is in these px: both SVGs, `labels.json`, the brief, `ximap`, `measure`, the reports. `px_per_yalm` in `frame.json` turns yalm into px.
 
 ## Seeing the map
 
 ```
-view zoom    <u0> <v0> <size> [--layer L]      # or: view zoom <u0> <v0> <u1> <v1>
-view texture <u0> <v0> <size> [--layer L] [--over drawing,decor]
-view gamemap <u0> <v0> <size> --shifted [--over drawing,decor]
-view preview <u0> <v0> <size>
+ximap crop <zone> <map> H-8 I-9 --zoom 2 --maps original-decor,texture-decor,height,decor      # one sheet of a region
+ximap crop <zone> <map> H-8/b3 H-8/c4 --zoom 8 --gridlines --maps texture,steps,original-decor  # a flight, close up
+ximap crop <zone> <map> G-7 I-9 --zoom 2 --maps water,original,texture-decor                     # the water
+ximap crop <zone> <map> H-8 I-9 --zoom 2 --maps map                                              # the last preview
 ```
 
-`view zoom` is the way to look at an area: one picture of the box with a panel for each image you have, in the same frame and with the same ruler. The top row is the texture map of each layer and the approved floorplan with your `out/decor.svg` over the texture map of `--layer`; the bottom row is the height map of each layer and the shifted game map. The box is a square from its top-left corner (`u0 v0 size`) or any rectangle (`u0 v0 u1 v1`); each panel is at most 1024 px. Use the single views when you need one image larger.
+A box runs from its top-left to its bottom-right corner: px of the map (`1200,640`), a map cell (`H-8`, the whole cell when both corners name it) or a sub-cell (`H-8/b3`: columns a to d, rows 1 to 4). `--zoom` 1, 2, 4, 8 or 16 gives that many image pixels per px; keep the picture under about 1500 px a side, which is what you see. Each type is one PNG in `views/`, all of one box and size; several types also give one sheet with a ruler in px round each panel. `--gridlines` names the cells and sub-cells; `ximap types <zone> <map>` lists every type. The command prints each picture's path and size, and which file each type was drawn from.
 
-`--over drawing` lays the approved floorplan on top, `--over decor` your `out/decor.svg`. Take landmark and label positions from shifted game map views only. First look at the gallery, then the whole game map in tiles of 256 px: list its landmarks and its names with where it prints them. Then go to each piece in `unwalked.json` and each note.
+The types you use most: `original` (the game's map, already moved to line up with the data: take landmark and label positions from it), `original-decor` and `texture-decor` (the floorplan as red lines and your current decor in blue over the game map or the texture map), `decor` (your decor in its own style over the faded floorplan), `texture`, `height` (blue low to red high: where it climbs with no wall, look for stairs), `steps`, `water` and `map` (the last `compose --preview`). Name a layer after a colon (`texture:upper`) or `all`. Your decor means `out/decor.svg`, or the `decor.svg` you started from while `out/` has none. A type whose file is missing is left out with one line saying why (exit code 3).
+
+First look at the gallery, then the whole game map two cells at a time (`ximap crop <zone> <map> A-1 B-2 --zoom 2 --maps original,texture`): list its landmarks and its names with where it prints them. Then go to each piece in `unwalked.json` and each note.
 
 ## What you draw
 
@@ -104,7 +106,7 @@ The cartographer draws no water; you do. `compose` puts your `water` layer under
 The cartographer drew every rise or fall with no wall as plain floor. You find the stairs on it, decide what each one is, and style it.
 
 1. **Candidates come from the height maps.** Look for floor whose height changes with no wall in between: a band where the height map climbs steadily from one stretch of floor to another, across drawn floor. A step under a drawn wall is a ledge, not stairs. `measure line` across the floor gives the rise, where it starts and where it stops. Look in every layer.
-2. **The texture map decides what each one is.** Look at the rise at full resolution (`view texture` with a small size):
+2. **The texture map decides what each one is.** Look at the rise at full resolution (`ximap crop ... --zoom 8 --maps texture`):
    - lines across the rise, straight, crooked or wavy: treads, so a flight;
    - dotted or broken lines across it, or a line that fails part way: treads too, so a flight;
    - nothing across it: a ramp. Draw nothing for it (the style sheet has no ramp style); `compose` shades the slope from the height map.

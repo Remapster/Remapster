@@ -26,7 +26,7 @@ import sys
 sys.dont_write_bytecode = True                    # no __pycache__ in the sandbox
 import numpy as np                                # noqa: E402
 
-import view                                       # noqa: E402  (beside this file)
+import ximap                                      # noqa: E402  (beside this file)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -36,12 +36,18 @@ def frame():
         return json.load(fh)
 
 
+def sidecar(name):
+    with open(os.path.join(HERE, f'{name}.json'), encoding='utf-8') as fh:
+        return json.load(fh)
+
+
 def heights(layer, u0, v0, u1, v1):
     """(height in yalm with NaN where the layer shows nothing, image pixels per px, (u, v) of pixel (0, 0)'s corner)."""
     name = f'heightmap.{layer}'
-    side = view.sidecar(name)
-    k = side['size'][0] / view.SIZE
-    arr = view.crop_source(name, u0, v0, u1 - u0, height=v1 - v0)
+    side = sidecar(name)
+    k = side['size'][0] / ximap.SIZE
+    x, y = math.floor(u0 * k), math.floor(v0 * k)
+    arr = ximap.read_window(HERE, name, x, y, max(1, round((u1 - u0) * k)), max(1, round((v1 - v0) * k)), side)
     h = side['height']
     f = h['min'] + arr[..., 0].astype(float) / 255 * (h['max'] - h['min'])
     f[arr[..., 3] == 0] = np.nan
@@ -177,8 +183,8 @@ def line(a):
     climb = a.climb if a.climb is not None else frame()['params']['climb']
     u0, v0, u1, v1 = a.box
     name = f'heightmap.{a.layer}'
-    side = view.sidecar(name)
-    k = side['size'][0] / view.SIZE
+    side = sidecar(name)
+    k = side['size'][0] / ximap.SIZE
     n = max(2, int(math.hypot(u1 - u0, v1 - v0) * k) + 1)
     t = np.linspace(0, 1, n)
     us, vs = u0 + t * (u1 - u0), v0 + t * (v1 - v0)
@@ -210,13 +216,13 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('what', choices=['outline', 'line'])
     p.add_argument('box', type=float, nargs=4, metavar='N', help='u0 v0 u1 v1 in px of the 2048 px map')
-    p.add_argument('--layer', help='the layer (default the first)')
+    p.add_argument('--layer', help='the layer (default the one that shows the most floor, as in ximap)')
     p.add_argument('--tol', type=float, default=0.5, help='outline: simplify the runs at this many yalm')
     p.add_argument('--climb', type=float, help='the largest step within one floor in yalm (default the frame\'s)')
     p.add_argument('--at', type=float, nargs=2, metavar=('U', 'V'), help='outline: only the floor under this point')
     p.add_argument('--min-area', type=float, default=4.0, help='outline: leave out floors under this many yalm²')
     a = p.parse_args(argv)
-    a.layer = a.layer or view.layers()[0]
+    a.layer = a.layer or ximap.Sandbox(HERE).layers('heightmap')[0]
     if a.what == 'outline' and (a.box[2] <= a.box[0] or a.box[3] <= a.box[1]):
         raise SystemExit('outline: the box is u0 v0 u1 v1 with u1 > u0 and v1 > v0')
     (outline if a.what == 'outline' else line)(a)

@@ -116,7 +116,7 @@ class TempRepo:
         return self
 
     def code(self):
-        """tools/ and .claude/ (the skills and view.py that agent-in copies) linked from the real repo."""
+        """tools/ and .claude/ (the skills, ximap.py and measure.py that agent-in copies) linked from the real repo."""
         for part in ('tools', '.claude'):
             link(os.path.join(REPO, part), os.path.join(self.root, part))
 

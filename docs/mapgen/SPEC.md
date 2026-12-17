@@ -272,7 +272,7 @@ The agent works in a sandbox folder, `agent-in/` in the map's run folder (`<work
 | file | why |
 |---|---|
 | `PROMPT.md` (from `tools/mapgen/agent/`) | the contract below, the same for every map |
-| `view.py` (from `tools/mapgen/agent/`) | the viewer: crops of the texture map, game map and height map (9.3) |
+| `view.py` (from `tools/mapgen/agent/`) | the viewer: crops of the texture map, game map and height map (9.3); replaced by `ximap.py` in section 26 |
 | `frame.json`, `brief.md` | the map, its levels and height ranges, doors, exits, warnings, and the game map's measured shift against the game transform (for 245 (11, 2) px at 2048) |
 | `texturemap.*`, `gamemap.webp` | what the place looks like, and the game's own map (which also names places and shops) |
 | `heightmap.*` | the floor height per level; where it has no value there is no floor on that level |
@@ -373,7 +373,7 @@ Stairs left this list on 2026-12-15: the decorator draws them (section 20).
 
 ### 9.3 Seeing the map, and `drawcheck`
 
-**The viewer.** A model's image input shrinks an 8192-px texture map to about 1.5k px, which throws away the detail the render pays for. So the agent works region by region:
+**The viewer** (replaced by `ximap`, section 26). A model's image input shrinks an 8192-px texture map to about 1.5k px, which throws away the detail the render pays for. So the agent works region by region:
 
 - `python agent-in/view.py <source> <u0> <v0> <size> [--level k] [--over steps,drawing]` writes a crop of at most 1024 px to `agent-in/views/`.
   - `<source>` is `texture`, `gamemap`, `height` or `preview`.
@@ -980,6 +980,39 @@ Added 2026-12-17, the owner's request: "name the walls and floors and try to kee
 **Shapes.** Every reader takes `rect` (with `rx`, `ry`), `polygon`, `polyline`, `line`, `circle`, `ellipse` and `path`, arcs included, filled or stroked. In the area layout a shape that returns to its start is closed, and the over-detail and long-wall measures count a curve by the points it is drawn with. `drawcheck` reports the share of coordinates on whole px; it is never an error.
 
 **Lines follow the floor.** On brick, tile or planks a wall is probably straight or a regular shape (`wall_built`); on rock, sand, grass or snow it probably is not (`wall`). This is the cartographer's judgement, not a check. So that `compose` does not fight it, the class alone decides the wobble in the area layout, whatever the kind of map, and a closed line wobbles with no seam. In the 512 layout only fields wobble, as before.
+
+## 26. One viewer for every role: `ximap`
+
+Added 2026-12-17. `tools/mapgen/agent/ximap.py` replaces the agents' `view.py`, and is what people and the reviewer use outside a sandbox too. The owner's words: one command, `ximap crop {zone-id} {map-id} {top-left} {bottom-right} --zoom {1|2|4|8|16} [--gridlines] --maps {types}`.
+
+**Where it runs.** `agent-in` places `ximap.py` in the cartographer's and the decorator's sandboxes, pinned like `view.py` was, and `measure.py` reads the height maps through it. There it reads only its own folder: `ximap` means `uv run -q --with numpy,pillow python <sandbox>/ximap.py`, and `crop` refuses a zone and map that are not the sandbox's, a file whose real path leads out of the folder, and `--out` outside `views/` and `scratch/`. From the repository (`uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python tools/mapgen/agent/ximap.py`) it reads `zones/` and the work root, and refuses an `--out` that git does not ignore. The default output is the sandbox's `views/`, or `views/` in the map's run folder.
+
+**The box.** A corner is px of the 2048 px map (`1200,640`), a cell (`H-8`) or a sub-cell (`H-8/b3`, columns a-d, rows 1-4, as the reviewer's grid names them). A cell as the first corner is its top-left corner, as the second its bottom-right one. The box may run past the map (dark grey there) but must touch it. `--zoom N` gives N image pixels per px; a picture over 4096 px a side is refused with the largest zoom for that box and the largest box for that zoom. Vector maps are drawn by `rsvg-convert` at the zoomed size. Pictures are read from their own file, tile by tile, and resampled once: whole blocks are averaged, and enlarging keeps pixels square, except the 512 px game map, which is blurred (bicubic) as the reviewer's images were.
+
+**Types.** One registry in `ximap.py`, `TYPES`: a key, what it shows, the data it needs, and a renderer. A type with layers takes `:<layer>`, `:all`, or outside a sandbox `:merged` (each place from the layer whose own target floor is highest there, the reviewer's rule; it reads the floor spans, which a sandbox must not). The bare key is the layer that shows the most floor (`coverage.target_u2`).
+
+| key | shows |
+|---|---|
+| `map` | the composed map; in a sandbox the last `compose --preview`, which now also leaves `preview/map.svg` |
+| `floorplan`, `decor` | the drawing in its own style; the decor over the faded floorplan |
+| `texture`, `height`, `steps` | the place from above; the height on one Turbo scale for all layers (blue low, red high, white above the highest floor, grey nothing) with its key; the texture with the height steps over 1 yalm in blue |
+| `water` | the water seen from above, with the floorplan's lines |
+| `original` | the game's own map, moved by its measured shift (512 to 2048 px at zoom 1) |
+| `original-overlay`, `texture-overlay`, `height-overlay` | the floorplan's walls, hidden walls (dashed), rooms and ledges as red lines over each |
+| `original-decor`, `texture-decor` | the same, with the decor's outlines in blue |
+| `roles` | outside a sandbox: the composed map tinted by each shape's maker |
+
+No type reads the old hand-drawn maps (`img/maps/`, `ref/art.png`), and none reads `walkable.geojson`, `edges.geojson` or `floor.geojson` in a sandbox.
+
+**Which file.** In a sandbox the agent's `out/` file comes first, then the file `agent-in` placed. Outside, `--from run` (the default) takes the run's newest work: the roles' `out/` files, then the files `agent-in` placed, the previews' `map.svg`, then `zones/`; `--from zones` takes only the committed files. A prepared file with nothing drawn in it is passed over. Every picture says where it came from: a line in its bottom-left corner and on stderr, with the file and its commit, or its time in the run or the cache, or in a sandbox "placed by agent-in" or "the agent's own".
+
+**Out of date.** Outside a sandbox `ximap` warns, and marks the picture's source line OUT OF DATE, without rebuilding anything: a role that `stale` reports (for files in `zones/` and the replay), a `map.svg` composed from another drawing or older than its decor, labels or height maps, or older than the compose code (`run mapgen compose`), a game map whose shift an older `refs` measured or that is older than `frame.json` (`run mapgen refs and brief`), and a replay older than `trim.json` (`run mapgen extract build`). A cached file's time is the later of its mtime and its stage's last line in the run's `log.txt`, since a rebuild that changes nothing leaves the file alone.
+
+**Output.** One PNG per type, all of one box and size, so a pixel is the same place in each; `--gridlines` draws the cells (heavy) and the 4 x 4 sub-cells (thin) with their names, `--ruler` a ruler in px round each picture. With several types a sheet sets them side by side, each panel ruled and titled with what its colours mean, a hatched NOT AVAILABLE panel for a missing one, at most 4096 px a side. stdout has one line per picture, its path, size and type.
+
+**Missing data and exit codes.** A type whose data is not there is left out, with one line naming the type, the missing file and the step that makes it. 0: every type drawn. 2: wrong arguments, nothing drawn. 3: some types not available, the others drawn. 4: none available. A crash (1, with its traceback) is a bug.
+
+**Not moved onto it.** The surveyor's `extract view` renders the 3D scene with a candidate trim, not files, so it stays. `drawcheck`'s crops show the reference floor, which no `ximap` type may show in a sandbox, so they stay. `sheets` makes the committed review sheets, which must stay byte-identical.
 
 ## Review responses
 
