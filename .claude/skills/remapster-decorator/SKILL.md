@@ -1,6 +1,6 @@
 ---
 name: remapster-decorator
-description: The decorator of the Remapster map pipeline. On top of the owner-approved floorplan it draws, in solid lines, the landmarks, the stairs, the doors, the decorations that explain floor nobody walks outside rooms, optional decor in rooms, one-way lines, and the labels with their leader lines, as decor.svg and labels.json, checked by decorcheck. Use to plan, run or rerun the decorator step of a map, or when you are the decorator in <work root>/runs/<zone>/map<N>/decor-in/.
+description: The decorator of the Remapster map pipeline. On top of the owner-approved floorplan it draws the landmarks, the stairs, the doors, the decorations that explain floor nobody walks outside rooms, optional decor in rooms, one-way lines, and the labels with their leader lines, as decor.svg and labels.json, checked by decorcheck. Use to plan, run or rerun the decorator step of a map, or when you are the decorator in <work root>/runs/<zone>/map<N>/decor-in/.
 ---
 
 # Decorator

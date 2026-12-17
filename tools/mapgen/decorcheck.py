@@ -14,8 +14,8 @@ Errors:
   WATER_NEAR yalm) and never over the drawn floor (floors and rooms, shrunk by WATER_NEAR yalm);
 - doors (SPEC 18): `doors` holds only the `door` stencil, each within DC.TOL's door_near of a door, and none where an old
   drawing has its own;
-- solid lines (SPEC 18): no dashes, opacity, pattern fill or shading class (SOFT): landmarks and decor are solid lines
-  and plain shapes;
+- plain lines (SPEC 18): line styles come only from the style guide's classes, so a dashed line is the trail class
+  (rm-m-trail), never a stroke-dasharray or opacity written by hand; no pattern fill or shading class (SOFT);
 - floorplan: the drawing beside it is the one the owner approved (the git blob in cartographer.status.json);
 - explained: every piece of floor nobody walks outside rooms (extract/floor.geojson, as drawcheck reads it) is named in
   the `data-explains` of a decor element within EXPLAIN_NEAR yalm of it; a piece past an exit is explained by the exit's
@@ -51,7 +51,7 @@ from .sandbox import TRACES, git_blob
 
 GROUPS = ['water', 'landmarks', 'decorations', 'stairs', 'doors']
 OPTIONAL = {'water', 'doors'}
-SOFT = {'rm-m-trail', 'rm-f-mountain_wash', 'rm-f-edge_glow'}     # dashes and shading
+SOFT = {'rm-f-mountain_wash', 'rm-f-edge_glow'}                   # shading washes
 FLOORPLAN = {'rm-f-floor_built', 'rm-f-floor_field', 'rm-m-wall', 'rm-m-wall_built'}
 STEP = 'rm-m-step'                     # treads: only in `stairs`
 TREAD_ANGLE = 15.0                     # degrees: a tread's normal this close to the height gradient under it
@@ -111,7 +111,7 @@ def read_decor(path, repo='.'):
     names = [g.get('id') for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']
     if names != [g for g in GROUPS if g in names or g not in OPTIONAL]:
         err(('structure', f'top-level groups {names}; want exactly {GROUPS} (`water` and `doors` may be left out)', None))
-    solid_lines(root, err)
+    plain_lines(root, err)
     door = DC.stencil_anchors(repo).get('door', (0.0, 0.0))
     for g in root:
         if not isinstance(g.tag, str) or etree.QName(g).localname != 'g' or g.get('id') not in GROUPS:
@@ -146,8 +146,9 @@ def read_decor(path, repo='.'):
     return d
 
 
-def solid_lines(root, err):
-    """Landmarks and decor are solid lines and plain shapes: no dashes, opacity, pattern fill or shading class."""
+def plain_lines(root, err):
+    """Line styles, dashes included, come only from the token classes: no dash or opacity written by hand, and no
+    pattern fill or shading class."""
     for el in root.iter():
         if not isinstance(el.tag, str):
             continue
@@ -155,8 +156,8 @@ def solid_lines(root, err):
         soft += [k for k, v in el.attrib.items() if k == 'stroke-dasharray' or k.endswith('opacity')
                  or (k in ('fill', 'stroke') and 'url(' in v)]
         if soft:
-            err(('solid lines', f'{el.get("id") or etree.QName(el).localname}: {soft[0]}; draw with solid lines and plain '
-                 'shapes, no dashes, hatching or shading', None))
+            err(('plain lines', f'{el.get("id") or etree.QName(el).localname}: {soft[0]}; take line styles from the '
+                 'style guide\'s classes (a dashed line is `rm-m-trail`), with no hatching or shading', None))
 
 
 def read_flights(group, d):

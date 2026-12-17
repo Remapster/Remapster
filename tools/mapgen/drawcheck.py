@@ -728,10 +728,10 @@ def small_pieces(data, k, pts, joined):
 
 def ledges(drawing, data, gaps, E):
     """Every edge where a floor drops by more than the climb to another level has a line within `ledge_near` yalm of
-    it: one error per stretch without one. A dashed line counts only where the edge runs under a higher drawn floor."""
+    it, solid (`walls`) or dashed (`walls-hidden`): one error per stretch without one."""
     t, Y = data.tol, data.Y
-    walls = shapely.union_all(drawing.walls) if drawing.walls else MultiLineString()
-    hidden = shapely.union_all(drawing.hidden) if drawing.hidden else MultiLineString()
+    lines = [*drawing.walls, *drawing.hidden]
+    lines = shapely.union_all(lines) if lines else MultiLineString()
     found, total = [], 0
     for k in data.levels:
         if k not in data.drops:                           # the data's own, so kept for the next drawing
@@ -743,12 +743,8 @@ def ledges(drawing, data, gaps, E):
             continue
         total += len(pts)
         far = np.full(len(pts), np.inf)
-        if not walls.is_empty:
-            far = dist_to(pts, walls) / Y
-        above = shapely.union_all([g for j, g in drawing.floors.items() if j > k] or [Polygon()])
-        if not hidden.is_empty and not above.is_empty:
-            under = dist_to(pts, above) <= t['ledge_near'] * Y
-            far = np.where(under, np.minimum(far, dist_to(pts, hidden) / Y), far)
+        if not lines.is_empty:
+            far = dist_to(pts, lines) / Y
         for s in stretches(pts, far, far > t['ledge_near'], t['sample_mu'], Y):
             if s['length_yalm'] < t['ledge_min']:
                 continue
@@ -756,14 +752,13 @@ def ledges(drawing, data, gaps, E):
             sel = [i for i, p in enumerate(pts) if far[i] > t['ledge_near'] and on.contains(p)]
             s['at'] = min(((round(pts[i].x, 1), round(pts[i].y, 1)) for i in sel),
                           key=lambda q: math.dist(q, s['at']))
-            s.update(level=k, drop_yalm=round(float(np.median(drop[sel])), 1),
-                     dashed=not hidden.is_empty and bool(np.median(dist_to([pts[i] for i in sel], hidden)) <= Y))
+            s.update(level=k, drop_yalm=round(float(np.median(drop[sel])), 1))
             if not math.isfinite(s['max_yalm']):
                 s['max_yalm'] = None
             found.append(s)
             E('ledges', f'L{k}: {s["length_yalm"]} yalm of its edge drops {s["drop_yalm"]} yalm to the floor of another '
-              f'level with {"only a dashed line" if s["dashed"] else "no line"} (box '
-              f'{" ".join(f"{v:g}" for v in s["box"])}): draw the edge in `walls`', s['at'])
+              f'level with no line (box {" ".join(f"{v:g}" for v in s["box"])}): draw the edge in `walls`',
+              s['at'])
     return {'points': total, 'without_line': found}
 
 
