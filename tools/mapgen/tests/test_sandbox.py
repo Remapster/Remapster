@@ -95,6 +95,13 @@ class BriefTests(Sandbox):
         self.assertIsNone(sandbox.TRACES.search(text))
         self.assertEqual(text, brief.text(self.b, self.repo.root))             # deterministic
 
+    def test_no_shift_stands_out(self):
+        game, _ = imgio.read_image(self.b.cache, 'gamemap')
+        imgio.write_image(self.b.cache, 'gamemap', game, {'shift': None})
+        text = brief.text(self.b, self.repo.root)
+        self.assertIn('No shift against the data stands out', text)
+        self.assertNotIn('Measured against the data', text)
+
 
 class AgentInTests(Sandbox):
     def test_files(self):

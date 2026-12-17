@@ -92,6 +92,24 @@ class Zoom(unittest.TestCase):
         _, img = self.run_view('zoom', '80', '0', '32')
         self.assertEqual(self.centre(img, 2, 1, (256, 256)), (255, 255, 255))
 
+    def test_a_part_of_a_pixel_counts(self):
+        """The game map has 1 px a map unit; its shift is in quarters. The edge at 100 shows at 100 - dx."""
+        for dx in (0.25, -0.25, 2.75, -1.5):
+            arr = self.view.crop_source('gamemap', 96, 0, 8, (dx, 0.0))
+            self.assertEqual(arr.shape, (32, 32, 4))
+            self.assertEqual(np.flatnonzero(arr[0, :, 0])[0] / 4, 4 - dx)
+        self.assertEqual(self.view.crop_source('gamemap', 96, 0, 8, (1.0, 0.0)).shape, (8, 8, 4))
+
+    def test_no_shift_stands_out(self):
+        with open(os.path.join(self.dir, 'gamemap.json'), encoding='utf-8') as fh:
+            side = json.load(fh)
+        with open(os.path.join(self.dir, 'gamemap.json'), 'w', encoding='utf-8') as fh:
+            json.dump({**side, 'shift': None}, fh)
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as err:
+            self.view.main(['gamemap', '80', '0', '32', '--shifted'])
+        self.assertIn('no shift stands out', err.getvalue())
+        self.run_view('zoom', '80', '0', '32')
+
     def test_rectangle_keeps_the_scale(self):
         _, img = self.run_view('zoom', '0', '0', '400', '100')
         w, h = 400, 100                                 # 1 px a map unit, under the 1024 cap

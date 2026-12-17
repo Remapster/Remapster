@@ -53,6 +53,7 @@ def build(bundle, name, against=(), repo='.'):
     with open(os.path.join(bundle.cache, 'gamemap.json'), encoding='utf-8') as fh:
         game_side = json.load(fh)
     gdx, gdy = (game_side.get('shift') or {}).get('map_units', [0.0, 0.0])
+    game_cap = 'game map' if game_side.get('shift') else 'game map (no shift stands out)'
     sources = [(Image.open(os.path.join(bundle.zone, 'map.png')), name, 0.0, 0.0)]
     sources += [(Image.open(p), os.path.basename(os.path.dirname(p)) or p, 0.0, 0.0) for p in against]
     art = os.path.join(bundle.cache, 'ref', 'art.png')
@@ -60,7 +61,7 @@ def build(bundle, name, against=(), repo='.'):
         a = Image.open(art)
         k = a.width / 512.0
         sources.append((a, f'Spalose (offset {art_px[0]}, {art_px[1]} px)', art_px[0] / k, art_px[1] / k))
-    sources.append((Image.open(os.path.join(bundle.cache, 'ref', 'game.png')), 'game map', gdx, gdy))
+    sources.append((Image.open(os.path.join(bundle.cache, 'ref', 'game.png')), game_cap, gdx, gdy))
     paths = []
     for fname, box, width in (('full.png', (0, 0, 512, 512), 700), ('street.png', STREET, 760)):
         img = row([panel(im, box, width, cap, dx, dy) for im, cap, dx, dy in sources])

@@ -271,7 +271,7 @@ The agent works in a sandbox folder, `agent-in/` in the map's run folder (`<work
 |---|---|
 | `PROMPT.md` (from `tools/mapgen/agent/`) | the contract below, the same for every map |
 | `view.py` (from `tools/mapgen/agent/`) | the viewer: crops of the texture map, game map and height map (9.3) |
-| `frame.json`, `brief.md` | the map, its levels and height ranges, doors, exits, warnings, and the game map's measured shift against the game transform (for 245 about (1, 16) px at 2048) |
+| `frame.json`, `brief.md` | the map, its levels and height ranges, doors, exits, warnings, and the game map's measured shift against the game transform (for 245 (11, 2) px at 2048) |
 | `texturemap.*`, `gamemap.webp` | what the place looks like, and the game's own map (which also names places and shops) |
 | `heightmap.*` | the floor height per level; where it has no value there is no floor on that level |
 | `features.geojson` | boxes and points: doors, exits, sub-areas, markers |
@@ -376,7 +376,7 @@ Stairs left this list on 2026-12-15: the decorator draws them (section 20).
 - `python agent-in/view.py <source> <u0> <v0> <size> [--level k] [--over steps,drawing]` writes a crop of at most 1024 px to `agent-in/views/`.
   - `<source>` is `texture`, `gamemap`, `height` or `preview`.
   - The crop has map-unit ticks on its border, and can overlay the height steps (attempt 3: the walkable outline is gone) and the agent's current drawing.
-  - For `gamemap`, `--shifted` applies the measured shift from the brief, so the game map lines up with the data. Walls and label anchors are taken from the shifted view, never from the raw one.
+  - For `gamemap`, `--shifted` applies the measured shift from the brief, to a quarter of a map unit, so the game map lines up with the data. It refuses when no shift stands out. Walls and label anchors are taken from the shifted view, never from the raw one.
 - PROMPT.md asks for a pass over the map in tiles of 64 map units, then closer views where needed.
 
 **`drawcheck`.** `python -m tools.mapgen drawcheck <map>` checks `agent-in/out/drawing.svg` and `labels.json` against the data. It writes `agent-in/drawcheck.json` and a short `drawcheck.md`, with a viewer crop for every error location.
@@ -432,7 +432,10 @@ It stops after 3 rounds or when a round changes nothing.
 Amended for attempt 4: `drawcheck` writes a crop for every finding with a place, warnings included (`views/drawcheck/e00-*.png` for errors, `w00-*.png` for warnings), so a `crossings` or `label anchor` warning comes with a picture.
 
 **As built (build step 6).**
-- **`refs`** also writes `gamemap.webp` at the client map's own size (512 px for 245) with a sidecar whose `shift` is the measured offset: (1, 16) px at 2048 for 245, (0.25, 4.0) map units. It is measured against the client map only (`check.compare` of the walkable edge against its walls), never the art. A viewer lines the game map up with the data by sampling it at (u + dx, v + dy).
+- **`refs`** also writes `gamemap.webp` at the client map's own size (512 px for 245) with a sidecar whose `shift` is the measured offset: (11, 2) px at 2048 for 245, (2.75, 0.5) map units. It is measured against the client map only, never the art. A viewer lines the game map up with the data by sampling it at (u + dx, v + dy): a feature at (u, v) in the data shows there on the game map.
+  - Amended 2026-12-17: `refs.game_map_shift` is the one place that measures it. It tries every offset within 4 map units in steps of 0.25 and takes the one at which the game map is darkest along the walkable edge, against its surroundings. Before, it fitted the edge of the floor's colour fill, which also takes in labels, icons and parchment: 1.5 map units off both ways on 230, and at the search limit on 245.
+  - The shift is null when none stands out: the lines along the edge are less than 7 of 255 grey levels darker than their surroundings, the best offset is at the search limit, or a half of the map (west, east, north, south) finds one more than 1 map unit away. The brief then says so and sends the agent to the texture and height maps for positions, `view.py --shifted` refuses, and `zoom` and `drawsheet` caption the unshifted map. Measured on six maps, the floor's own map fits at 8.8 to 24.7, and another or a moved map's floor at 5.4 at most.
+  - `check` measures it with the same function for its client map row (G2, reported, not gated), and says when `gamemap.json` holds another value: then run `refs` and `brief` again.
 - **`brief`** is a stage after `refs`. It writes `brief.md` from `frame.json`, the geojsons, the height map and game map sidecars and the geometry summary: the map's kind and scale, levels with heights, upper-level pieces over 2 map units², exits with their destinations, doors, markers, warnings (unreached floor over 20 map units², water, interiors) and the game map's shift. It reads no findings, no art and no check output.
 - **`agent-in`** (`sandbox.py`) places the files of the table above. The copied documents and `style/stencils/` are pinned: `MANIFEST.txt` gives each one's git blob, and `agent-in` stops if a blob is not the committed version (commit first). The previous `drawing.svg` and `labels.json` are copied read-only into the folder's root; the agent copies them into `out/` to revise them.
   - Files are read-only and `style/` is not writable. The root itself stays writable, because `drawcheck` writes `drawcheck.json` and `drawcheck.md` there; `verify` flags any other file the agent leaves outside its four folders.
@@ -601,7 +604,7 @@ The attempt-1 agent's 10 `mapgen.agent` labels are removed from `metadata/orname
   - The art's offset is measured once, as the best shift of the drawn walls against the art's wall mask. It counts as **consistent** when the best shifts of the four quadrants of the map agree within ±3 px.
   - Amended for attempt 3: a quadrant counts only if it holds at least 10% of the drawn wall pixels and its best shift is inside the search range. A shift at the limit (±16 px) means no fit was found, only the edge of the search. At least two quadrants must count.
   - When it is consistent, the metric is judged at that offset, and the zero-shift numbers are reported beside it.
-- **The drawing against the game map**: the shift, reported only (v1 step 1).
+- **The game map against the data**: the shift `refs` measures from its lines, reported only (v1 step 1).
 - **Containment, structure, interiors**: as v1.
 - **Height order**: for every pair of drawn floor regions that touch across a wall with Δh over `climb`, the luminance of each in `map.png`. It is sampled at least `w` + 1 yalm from the shared edge, so the drop shadow is not measured.
 - **Simplicity**: wall vertices per 100 yalm, the share of wall segments shorter than 1 yalm, and in towns the share of wall length within 2° of the two main axes. It is computed by the same code on the drawing and on attempt 1's `edges.geojson`. Attempt 1 had 265 vertices per 100 yalm, and 93% of its segments were shorter than 1 yalm.

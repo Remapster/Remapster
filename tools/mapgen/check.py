@@ -20,7 +20,7 @@ from shapely.geometry import Point, Polygon
 
 from tools.gatherers.maps import load_lenient
 
-from . import collision
+from . import collision, imgio, refs
 from . import criteria as CR
 from . import drawcheck as DC
 from .compose import gen_ids
@@ -388,6 +388,10 @@ def build(bundle, client, repo='.', baselines=None):
         result['g5_outside_u2'] = ST.enclosed_outside(geo, walls, size)
     game = np.asarray(Image.open(bundle.path('ref', 'game.png')).convert('RGBA'))
     result['client'], _, _ = compare(geo, game, client_style(game, params['client_style']))
+    # The client map's shift is the one `refs` measures from its lines, not the fit of its colour fill's edge.
+    del result['client']['edge_mean_at_best_shift']
+    result['client']['best_edge_shift'] = shift = refs.client_shift(bundle)
+    result['client']['recorded_shift'] = ((imgio.sidecar(bundle.cache, 'gamemap') or {}).get('shift') or {}).get('px_2048')
 
     zl, mk = containment(frame, client, shapely.union_all([walk, interiors]), tris, floor_mask(tris, params), repo)
     result['zone_lines'], result['markers'] = zl, mk
@@ -417,9 +421,8 @@ def build(bundle, client, repo='.', baselines=None):
     result['svg'] = os.path.exists(svg_path)
     result['svg_missing_ids'] = svg_missing(bundle, svg_path, repo) if result['svg'] else []
 
-    shift = result['client']['best_edge_shift']
     gate = {
-        'client_shift': all(abs(v) <= SHIFT_GATE for v in shift),
+        'client_shift': shift is not None and all(abs(v) <= SHIFT_GATE for v in shift),
         'zone_lines': all(z['ok'] for z in zl),
         'markers': all(m['ok'] for m in mk),
         'svg': not result['svg_missing_ids'],
@@ -544,6 +547,13 @@ def _g(name, value, target, ok):
     return f'| {name} | {value} | {target} | {ok} |'
 
 
+def shift_text(client):
+    """The G2 value: the client map's shift, or that none stands out, and whether gamemap.json holds another one."""
+    shift, recorded = client['best_edge_shift'], client.get('recorded_shift')
+    return (f'{shift or "no shift stands out"}'
+            + ('' if shift == recorded else f' (gamemap.json records {recorded or "none"}: run refs and brief again)'))
+
+
 def report(bundle, frame, r):
     p = frame['params']
     lines = [f'# {bundle.map} (zone {frame["zone"]}, map_id {frame["map_id"]}), build step 7, '
@@ -562,7 +572,7 @@ def report(bundle, frame, r):
                  f'{eb.get("share_within_4px")})', '≥ 0.60, ≤ 8, ≤ 0.05',
                  'pass' if ea and ea['share_within_4px'] >= 0.6 and (ea['edge_p90'] or 99) <= 8
                  and ea['share_beyond_24px'] <= 0.05 else 'miss'),
-              _g('G2 client-map shift (reported)', r['client']['best_edge_shift'], '±4 px', 'not gated'),
+              _g('G2 client-map shift (reported)', shift_text(r['client']), '±4 px', 'not gated'),
               _g('G3 zone lines touch walkable', ', '.join(f'{z["id"]} {z["distance"]}' for z in r['zone_lines']
                                                           if z['tested']), f'≤ {ZONE_SLACK}',
                  'pass' if r['gate']['zone_lines'] else 'FAIL'),

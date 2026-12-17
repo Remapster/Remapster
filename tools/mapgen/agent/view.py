@@ -10,7 +10,7 @@
             (walls, building bases), checkered where there is nothing
   preview   preview/map.png, the last `compose --preview`
   zoom      one picture of a box with a panel per image here, all in the same frame: the texture map of each layer,
-            the height map of each layer, the game map (shifted when its shift is measured) and the current drawing
+            the height map of each layer, the game map (shifted when a shift stands out) and the current drawing
             (out/drawing.svg or drawing.svg, then out/decor.svg) over the texture map of --layer. The box is a square
             (u0 v0 size) or any rectangle (u0 v0 u1 v1). --over steps adds the steps to the layer panels.
 
@@ -68,9 +68,18 @@ def read_window(name, x, y, w, h):
 @functools.lru_cache(maxsize=32)
 def crop_source(name, u0, v0, size, shift=(0.0, 0.0), height=None):
     """The map-unit box (u0, v0, size wide, `height` tall, default square) of an image, sampled (u + dx, v + dy), at
-    the image's own resolution. Cached: a zoom reuses its crops (a whole 8192 px map is too big to keep decoded)."""
+    the image's own resolution, or at 4 times that for a shift of a part of a pixel (the game map has 1 px a map unit and
+    its shift is in quarters). Cached: a zoom reuses its crops (a whole 8192 px map is too big to keep decoded)."""
     side = sidecar(name)
     k = side['size'][0] / 512.0
+    if any(d * k % 1 for d in shift):
+        x, y = (int(math.floor((t + d) * k * 4 + 0.5)) for t, d in zip((u0, v0), shift))
+        w = max(1, int(round(size * k * 4)))
+        h = w if height is None else max(1, int(round(height * k * 4)))
+        arr, _ = read_window(name, x // 4, y // 4, w // 4 + 2, h // 4 + 2)
+        arr = arr.repeat(4, axis=0).repeat(4, axis=1)[y % 4:y % 4 + h, x % 4:x % 4 + w]
+        arr.flags.writeable = False
+        return arr
     x, y = int(math.floor((u0 + shift[0]) * k)), int(math.floor((v0 + shift[1]) * k))
     w = max(1, int(round(size * k)))
     h = w if height is None else max(1, int(round(height * k)))
@@ -217,7 +226,7 @@ def fit(arr, w, h):
 
 
 def game_shift():
-    """The measured shift that lines the game map up with the data, in map units, or None."""
+    """The measured shift that lines the game map up with the data, in map units, or None when none stands out."""
     sh = sidecar('gamemap').get('shift')
     return tuple(sh['map_units']) if sh else None
 
@@ -225,7 +234,7 @@ def game_shift():
 def zoom(u0, v0, u1, v1, layer=None, with_steps=False, px=1024):
     """One picture of the box (u0, v0)-(u1, v1): a row with the texture map of each layer and the drawing over the
     texture map of `layer` (default the first), a row with the height map of each layer and the game map (shifted when
-    its shift is measured). Every panel is the same frame at the same scale with its ruler; a panel's longer side is
+    a shift stands out). Every panel is the same frame at the same scale with its ruler; a panel's longer side is
     the images' own resolution, at least 256 and at most `px` (1024) px. Only images in this folder are read."""
     w, h = u1 - u0, v1 - v0
     names = layers()
@@ -259,7 +268,7 @@ def zoom(u0, v0, u1, v1, layer=None, with_steps=False, px=1024):
     if here('gamemap'):
         shift = game_shift()
         arr = crop_source('gamemap', u0, v0, w, shift or (0.0, 0.0), height=h)
-        bottom.append(('game map, shifted' if shift else 'game map (no measured shift)', fit(arr, pw, ph)))
+        bottom.append(('game map, shifted' if shift else 'game map (no shift stands out)', fit(arr, pw, ph)))
     rows = [[ruler(img, u0, v0, w, title) for title, img in row] for row in (top, bottom) if row]
     cw, ch = rows[0][0].size
     out = Image.new('RGB', (cw * max(len(r) for r in rows), ch * len(rows)), (255, 255, 255))
@@ -310,7 +319,7 @@ def main(argv=None):
         if a.shifted:
             shift = game_shift()
             if not shift:
-                p.error('no measured shift for this game map')
+                p.error('no shift stands out for this game map: look at it without --shifted')
         arr = crop_source('gamemap', u0, v0, size, shift)
     elif a.source == 'height':
         name = f'heightmap.{layer}'
