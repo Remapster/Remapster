@@ -7,15 +7,19 @@ and D/decorcheck-details.md (the tables). Each run is one of the decorator's rou
 
 Errors:
 - structure: decor.svg follows the element rules of drawing.svg (drawcheck.validate_elements) and holds exactly the
-  groups `water` (which a map with no water may leave out), `landmarks`, `decorations` and `stairs`, with no floor or
-  wall class and no id of the drawing's; `stairs` holds one <g> per flight with an id, of `rm-m-step` treads only, and
+  groups `water` (optional), `landmarks`, `decorations`, `stairs` and `doors` (optional), with no floor or wall
+  class and no id of the drawing's; `stairs` holds one <g> per flight with an id, of `rm-m-step` treads only, and
   no other group draws a step;
 - water (SPEC 23): the filled shapes of `water` lie inside the water seen from above (extract/water.webp, grown by
   WATER_NEAR yalm) and never over the drawn floor (floors and rooms, shrunk by WATER_NEAR yalm);
+- doors (SPEC 18): `doors` holds only the `door` stencil, each within DC.TOL's door_near of a door, and none where an old
+  drawing has its own;
+- solid lines (SPEC 18): no dashes, opacity, pattern fill or shading class (SOFT): landmarks and decor are solid lines
+  and plain shapes;
 - floorplan: the drawing beside it is the one the owner approved (the git blob in cartographer.status.json);
-- explained: every piece of floor nobody walks (extract/floor.geojson, as drawcheck reads it) is named in the
-  `data-explains` of a decor element within EXPLAIN_NEAR yalm of it; a piece past an exit is explained by the exit's
-  own label. Every `draw` note in decorator.notes.json is named the same way, within its box;
+- explained: every piece of floor nobody walks outside rooms (extract/floor.geojson, as drawcheck reads it) is named in
+  the `data-explains` of a decor element within EXPLAIN_NEAR yalm of it; a piece past an exit is explained by the exit's
+  own label, and one in a room (`in_room`) needs nothing (SPEC 18). Every `draw` note in decorator.notes.json is named the same way, within its box;
 - labels: as drawcheck (validate.py, a `note`, no box across a `walls` line), and the note starts with its source
   (SOURCES); a label with a leader is anchored on a floor region (drawn floor or a closed `interiors` shape); a label
   anchored in a room names it in `room`, and a label with `room` is anchored in that room's outline;
@@ -45,7 +49,9 @@ from . import imgio
 from . import notes as N
 from .sandbox import TRACES, git_blob
 
-GROUPS = ['water', 'landmarks', 'decorations', 'stairs']
+GROUPS = ['water', 'landmarks', 'decorations', 'stairs', 'doors']
+OPTIONAL = {'water', 'doors'}
+SOFT = {'rm-m-trail', 'rm-f-mountain_wash', 'rm-f-edge_glow'}     # dashes and shading
 FLOORPLAN = {'rm-f-floor_built', 'rm-f-floor_field', 'rm-m-wall', 'rm-m-wall_built'}
 STEP = 'rm-m-step'                     # treads: only in `stairs`
 TREAD_ANGLE = 15.0                     # degrees: a tread's normal this close to the height gradient under it
@@ -66,6 +72,7 @@ class Decor:
 
     def __init__(self):
         self.items, self.flights, self.ids, self.errors = [], [], {}, []
+        self.doors = []                # (element id or 'door', Point) of each door stencil
 
 
 def element_geom(el, sizes):
@@ -102,8 +109,10 @@ def read_decor(path, repo='.'):
         sizes = {k: (v['size_px'][0] / 4, v['size_px'][1] / 4) for k, v in json.load(fh)['stencils'].items()
                  if k != 'note'}
     names = [g.get('id') for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']
-    if names not in (GROUPS, GROUPS[1:]):
-        err(('structure', f'top-level groups {names}; want exactly {GROUPS} (`water` may be left out)', None))
+    if names != [g for g in GROUPS if g in names or g not in OPTIONAL]:
+        err(('structure', f'top-level groups {names}; want exactly {GROUPS} (`water` and `doors` may be left out)', None))
+    solid_lines(root, err)
+    door = DC.stencil_anchors(repo).get('door', (0.0, 0.0))
     for g in root:
         if not isinstance(g.tag, str) or etree.QName(g).localname != 'g' or g.get('id') not in GROUPS:
             continue
@@ -120,6 +129,14 @@ def read_decor(path, repo='.'):
                      "cartographer's", None))
             if tag not in DC.SHAPES and tag != 'use':
                 continue
+            is_door = tag == 'use' and (el.get('href') or el.get(DC.XLINK)) == '#rm-door'
+            if is_door != (g.get('id') == 'doors'):
+                err(('structure', f'{el.get("id") or tag} in `{g.get("id")}`: ' + ('door symbols go in `doors`' if is_door
+                     else '`doors` holds only the `door` stencil'), None))
+                continue
+            if is_door:
+                d.doors.append((el.get('id') or 'a door', DC.use_point(el, door)))
+                continue
             try:
                 geom = element_geom(el, sizes)
             except ValueError as e:
@@ -127,6 +144,19 @@ def read_decor(path, repo='.'):
                 continue
             d.items.append((g.get('id'), el, geom, (el.get('data-explains') or '').split()))
     return d
+
+
+def solid_lines(root, err):
+    """Landmarks and decor are solid lines and plain shapes: no dashes, opacity, pattern fill or shading class."""
+    for el in root.iter():
+        if not isinstance(el.tag, str):
+            continue
+        soft = sorted(SOFT & set(DC._cls(el)))
+        soft += [k for k, v in el.attrib.items() if k == 'stroke-dasharray' or k.endswith('opacity')
+                 or (k in ('fill', 'stroke') and 'url(' in v)]
+        if soft:
+            err(('solid lines', f'{el.get("id") or etree.QName(el).localname}: {soft[0]}; draw with solid lines and plain '
+                 'shapes, no dashes, hatching or shading', None))
 
 
 def read_flights(group, d):
@@ -334,6 +364,17 @@ def unwalked(bundle, data=None):
     return out
 
 
+def in_room(piece, drawing):
+    """A piece of floor nobody walks lies in a room: a sub-area's, or a passage the cartographer drew in `interiors`
+    instead of its level's floor. Decor there is free, never required (SPEC 18)."""
+    if piece['sub_area'] is not None:
+        return True
+    g = piece['geom']
+    floor = drawing.floors.get(piece['level'], shapely.Polygon())
+    return (not piece['context'] and piece['level'] == 0 and g.intersection(drawing.interiors).area >= 0.5 * g.area
+            and g.intersection(floor).area < 0.5 * g.area)
+
+
 def unwalked_doc(bundle, repo='.'):
     """unwalked.json for the decorator's sandbox: each piece of floor nobody walks with its reason, box, the room that
     holds it and how much of it the approved drawing holds. No outlines: the floor is the checks' reference."""
@@ -346,10 +387,11 @@ def unwalked_doc(bundle, repo='.'):
                        'box': p['box'], 'at': DC._at(p['geom']), 'reason': p['reason'], 'note': p['note'],
                        'water': p['water'], 'past_exit': p['context'],
                        'drawn': round(p['geom'].intersection(held).area / p['geom'].area, 2),
-                       'explained_by': f'the exit label of {p["exit"]}' if p['exit'] else None})
+                       'explained_by': (f'the exit label of {p["exit"]}' if p['exit'] else
+                                        'in a room: none needed' if in_room(p, drawing) else None)})
     return {'about': 'Floor the layers show that nobody walks, from the surveyor, with the reason for each piece. '
                      'Give every piece without `explained_by` a decoration that says why nobody walks there, and name '
-                     'the piece in its data-explains (DECORATOR.md). Boxes are [u0, v0, u1, v1] in map units.',
+                     'the piece in its data-explains. Pieces in rooms need none. Boxes are [u0, v0, u1, v1] in map units.',
             'pieces': pieces}
 
 
@@ -405,7 +447,15 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
         E('structure', f'ids of the drawing reused in decor.svg: {clash[:5]}')
     m['stairs'] = stair_rows(decor, drawing, bundle, Y, E)
     m['water'] = water_rows(decor, drawing, bundle, Y, E)
-    # every piece of floor nobody walks, and every draw note, is explained
+    # door symbols stand in the openings of doors
+    near = DC.TOL['door_near'] * Y
+    for name, p in decor.doors:
+        at = (round(p.x, 2), round(p.y, 2))
+        if not any(f['geometry'].distance(p) <= near for f in data.doors):
+            E('doors', f'{name}: no door within {DC.TOL["door_near"]} yalm of it', at)
+        elif any(q.distance(p) <= 2 * near for q in drawing.doors):
+            E('doors', f'{name}: the drawing already has a door symbol there', at)
+    # every piece of floor nobody walks outside rooms, and every draw note, is explained
     pieces = unwalked(bundle, data)
     draw_notes = [n for n in N.notes(bundle, 'decorator') if n.get('kind') == 'draw']
     known = {p['id'] for p in pieces} | {n['id'] for n in draw_notes}
@@ -420,8 +470,9 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     for p in pieces:
         near = [i for i, g in named.get(p['id'], []) if g.distance(p['geom']) <= EXPLAIN_NEAR * Y]
         by = near or ([f'exit label {p["exit"]}'] if p['exit'] else [])
-        rows.append({'id': p['id'], 'reason': p['reason'], 'at': DC._at(p['geom']), 'by': by})
-        if not by:
+        free = in_room(p, drawing)
+        rows.append({'id': p['id'], 'reason': p['reason'], 'at': DC._at(p['geom']), 'by': by, 'in_room': free})
+        if not by and not free:
             far = ' (named, but too far from it)' if p['id'] in named else ''
             E('explained', f'{p["id"]} ({p["reason"]}, {p["area"]} yalm²) has no decoration that explains it{far}',
               DC._at(p['geom']))
@@ -477,6 +528,7 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     errors += leaks([decor_path, labels_path])
     errors += [('leak', p, None) for p in N.problems(bundle) if 'draw on the art' in p]
     m['decor_elements'] = len(decor.items)
+    m['doors'] = {'drawn': len(decor.doors), 'in_drawing': len(drawing.doors), 'of': len(data.doors)}
     return {'errors': errors, 'warnings': warnings, 'measures': m}
 
 

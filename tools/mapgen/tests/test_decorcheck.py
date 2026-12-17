@@ -130,6 +130,45 @@ class SandboxTests(Decorator):
 
 
 class CheckTests(Decorator):
+    DOOR = '<use id="door.east" href="#rm-door" x="217" y="68.75" width="6" height="2.5"/>'
+
+    def with_doors(self, *doors):
+        return DECOR.replace('</svg>', f'<g id="doors">{"".join(doors)}</g>\n</svg>')
+
+    def test_door_symbols_are_optional_and_stand_at_doors(self):
+        """SPEC 18: the cartographer leaves the opening, the decorator may draw the symbol in it."""
+        self.assertEqual(self.errors(decor=self.with_doors(self.DOOR)), [])
+        self.assertEqual(self.errors(decor=self.with_doors()), [])
+        (c, m), = self.errors(decor=self.with_doors(self.DOOR.replace('x="217"', 'x="100"')))
+        self.assertEqual((c, 'no door within' in m), ('doors', True), m)
+        (c, m), = self.errors(decor=self.with_doors('<rect class="rm-m-detail" x="219" y="68" width="2" height="4"/>'))
+        self.assertEqual((c, 'holds only the `door` stencil' in m), ('structure', True), m)
+        (c, m), = self.errors(decor=DECOR.replace('<path id="counter"', self.DOOR + '<path id="counter"'))
+        self.assertEqual((c, 'go in `doors`' in m), ('structure', True), m)
+
+    def test_a_door_symbol_the_drawing_has_is_not_drawn_twice(self):
+        path = os.path.join(self.b.zone, 'drawing.svg')
+        with open(path, 'w') as fh:
+            fh.write(DRAWING.replace('<g id="decorations"/>', f'<g id="doors">{self.DOOR.replace("east", "old")}</g>'
+                                                              '<g id="decorations"/>'))
+        self.approve()
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
+        self.assertEqual(self.errors(), [])
+        (c, m), = self.errors(decor=self.with_doors(self.DOOR))
+        self.assertEqual((c, 'already has a door symbol' in m), ('doors', True), m)
+
+    def test_solid_lines_only(self):
+        line = 'class="rm-m-detail" d="M185,50 L185,90"'
+        self.assertIn(line, DECOR)
+        for soft in ('class="rm-m-trail" d="M185,50 L185,90"', line + ' stroke-dasharray="1 1"', line + ' opacity="0.4"',
+                     line + ' fill="url(#rm-hatch-mountain-m)"', line.replace('rm-m-detail', 'rm-f-mountain_wash')):
+            with self.subTest(soft=soft):
+                got = self.errors(decor=DECOR.replace(line, soft))
+                self.assertEqual([c for c, _ in got], ['solid lines'], got)
+                self.assertIn('counter', got[0][1])
+        one_way = '<path class="rm-m-decoration rm-c-one_way" d="M100,25 L104,25"/>'
+        self.assertEqual(self.errors(decor=DECOR.replace('<path id="counter"', one_way + '<path id="counter"')), [])
+
     def test_good_decor_passes(self):
         self.assertEqual(self.errors(), [])
         self.write()
@@ -146,6 +185,35 @@ class CheckTests(Decorator):
         self.assertTrue(any('too far' in m for c, m in self.errors(decor=far)))
         self.assertTrue(any('nothing' in m or 'no piece' in m
                             for c, m in self.errors(decor=DECOR.replace('floor.0.planter', 'floor.0.planter x'))))
+
+    def test_rooms_need_no_decor(self):
+        """SPEC 18: a piece in a sub-area's room, or in a passage drawn in `interiors`, needs nothing; a `draw` note in
+        a room is still required."""
+        path = os.path.join(self.b.extract, 'floor.geojson')
+        bundle.write_geojson(path, bundle.read_geojson(path) + [piece('floor.0.strip', box(186, 50, 198, 90), sub_area=5)])
+        self.assertEqual(self.errors(), [])
+        doc = {p['id']: p['explained_by'] for p in decorcheck.unwalked_doc(self.b, self.repo.root)['pieces']}
+        self.assertEqual(doc['floor.0.strip'], 'in a room: none needed')
+        self.assertIsNone(doc['floor.0.planter'])
+        self.write()
+        r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
+        rows = {x['id']: (x['by'], x['in_room']) for x in r['measures']['explained']}
+        self.assertEqual(rows['floor.0.strip'], ([], True))
+        self.assertEqual(rows['floor.0.planter'], (['planter'], False))
+        msgs = [m for c, m in self.errors(decor=DECOR.replace(' data-explains="counter-note"', ''))]
+        self.assertEqual(len(msgs), 1)
+        self.assertIn('counter-note', msgs[0])
+
+    def test_a_passage_drawn_as_a_room_needs_no_decor(self):
+        from shapely.geometry import Polygon
+        d = decorcheck.DC.Drawing()
+        d.floors, d.interiors = {0: box(0, 0, 50, 50)}, box(60, 0, 80, 20)
+        p = {'sub_area': None, 'context': False, 'level': 0, 'geom': box(62, 2, 70, 10)}
+        self.assertTrue(decorcheck.in_room(p, d))
+        self.assertFalse(decorcheck.in_room({**p, 'level': 1}, d))             # a walkway over the passage
+        self.assertFalse(decorcheck.in_room({**p, 'geom': box(2, 2, 9, 9)}, d))
+        d.interiors = Polygon()
+        self.assertFalse(decorcheck.in_room(p, d))
 
     def test_water(self):
         """SPEC 23: decor water lies inside the water seen from above and off the drawn floor (1 yalm of slack)."""

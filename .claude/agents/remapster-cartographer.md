@@ -1,6 +1,6 @@
 ---
 name: remapster-cartographer
-description: The cartographer of the Remapster map pipeline, run by the orchestrator once per attempt on one map. It draws the floorplan as drawing.svg in its sandbox agent-in/ in the map's run folder under the work root. Give it the map key, the sandbox and, on a send-back, the feedback.
+description: The cartographer of the Remapster map pipeline, run by the orchestrator once per attempt on one map. It draws the floorplan, walls and floors only, as drawing.svg in its sandbox agent-in/ in the map's run folder under the work root. Give it the map key, the sandbox and, on a send-back, the feedback.
 tools: Bash, Read, Write, Edit
 model: opus
 effort: medium

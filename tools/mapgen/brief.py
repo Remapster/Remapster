@@ -217,15 +217,15 @@ def text(bundle, repo='.'):
         dest = f'{zname(pr["dest_zone"])} ({pr["dest_zone"]})' if pr.get('dest_zone') else 'inside this zone'
         lines.append(f'| {pr["rid"]} | {dest} | {pr.get("angle", "-")} | {_at(f["geometry"])} |')
     doors = sorted((f for f in ff if f['properties']['kind'] == 'door'), key=lambda f: f['id'])
-    lines += ['', '## Doors', '', f'{len(doors)} doors. Each needs a `door` stencil or a gap in the wall within '
-              '1 yalm.', '', '| id | at (map units) |', '|---|---|']
+    lines += ['', '## Doors', '', f'{len(doors)} doors. Each needs an opening in the wall, as wide as the door; the '
+              'door symbols are the decorator\'s.', '', '| id | at (map units) |', '|---|---|']
     lines += [f'| {f["properties"]["rid"]} | {_at(f["geometry"])} |' for f in doors]
     markers = sorted((f for f in ff if f['properties']['kind'] == 'marker'), key=lambda f: f['id'])
     if markers:
         lines += ['', '## Markers', '', 'Points the drawn floor must hold (home points, waypoints, survival guides) '
                   'and other placed icons. A shop marker stands where the shopkeeper is, often inside or behind the '
-                  'shop: anchor a shop\'s label on the shop as you draw it (its outline in `interiors` or its block in '
-                  '`buildings`), not on the marker.', '', '| marker | at (map units) |', '|---|---|']
+                  'shop: anchor a shop\'s label on the shop as drawn (its outline in `interiors`), not on the marker.', '',
+                  '| marker | at (map units) |', '|---|---|']
         lines += [f'| {f["properties"].get("marker")} | {_at(f["geometry"])} |' for f in markers]
 
     trim = trim_doc(bundle)
@@ -246,7 +246,7 @@ def text(bundle, repo='.'):
         import shapely
         lines += ['', '## Rooms', '', 'The floor of each sub-area (shop, inn, house, stable), measured by its own '
                   'bake. Draw each room\'s own floor as one closed outline in `interiors`, in the shape the texture '
-                  'map shows, not the trigger box in `features.geojson`. A room\'s floor includes the part nobody '
+                  'map shows, not the trigger box in `features.geojson`, and nothing else in it. A room\'s floor includes the part nobody '
                   'reaches (behind its counter, under its furniture): see "Floor nobody walks". drawcheck wants 85% '
                   'of each room\'s floor inside such an outline. Rooms the notes exclude are not listed. Rooms that share a box sit one above the other: draw both outlines. '
                   '`doors` lists the doors within 1 yalm of the room: follow them to see how rooms and back passages '
@@ -268,7 +268,7 @@ def text(bundle, repo='.'):
         lines += ['', '## Floor nobody walks', '', 'Floor the pictures show that no path reaches: a fountain\'s basin, '
                   'the strip behind a counter, a planter, a raised plinth. It is still floor: draw it as floor (in '
                   'its room\'s outline when it is in a room). Water is the decorator\'s: draw no water. Someone '
-                  'else explains later why it is not walkable (a counter, a tree, a basin). drawcheck counts it '
+                  'else explains later why it is not walkable (a tree, a basin). drawcheck counts it '
                   'as floor.', '',
                   '| piece | level | room | yalm² | box (map units) | reason |', '|---|---|---|---|---|---|']
         lines += [f'| {x["id"]} | {x["level"]} | {x["sub_area"] or ""} | {x["area"]} | {_bbox(x["geom"].bounds)} | '

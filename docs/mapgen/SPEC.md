@@ -312,11 +312,11 @@ The agent writes `drawing.svg` and `labels.json` into `agent-in/out/`. `agent-ou
 | `water` | water the map shows (`rm-f-water`, `rm-f-water_city`) |
 | `context` | faint context outside the walkable area: neighbouring roads, the gate houses (`rm-f-*` at the opacities the style sheet gives) |
 | `interiors` | shop interiors as faint outlines (v1 Q5 stands) |
-| `buildings` | building blocks and outlined blocks (`rm-m-building`, with or without `rm-f-building`) |
+| `buildings` | empty since 2026-12-17 (section 18) |
 | `walls` | the edges of the floor: `rm-m-wall_built` in towns and dungeons; `rm-m-wall` (natural edges, wobbled later by `compose`) and `rm-m-water_edge` in fields |
 | `walls-hidden` | level-0 edges under upper floors, dashed |
-| `doors` | the `door` stencil on a gap in the wall; exits are left open |
-| `decorations` | stencils from `tokens.json` only (`<use href="#rm-<name>">`) |
+| `doors` | empty since 2026-12-17 (section 18): an opening in `walls` stands for the door; exits are left open |
+| `decorations` | empty (section 18) |
 
 Amended 2026-12-15 (section 20): there is no `stairs` group. Stairs are the decorator's; a `stairs` group, an `rm-m-step` line or the `stairs` stencil in `drawing.svg` is a structure error.
 
@@ -361,7 +361,7 @@ Stairs left this list on 2026-12-15: the decorator draws them (section 20).
 - **Town walls are fitted straight lines.** A street wall is one long line fitted to its edge, not a simplified trace. At least half of the wall length should be in straight runs of 8 yalm or more (`drawcheck` warning `long walls`).
 - **Sunken channels have walls.** Where the floor drops into a channel or court, its walls are drawn as their own long lines.
 - **Hidden walls under bridges.** The street edge under every upper floor is drawn all the way across in `walls-hidden` (`drawcheck` warning `crossings`, from the L7 measure).
-- **Thin buildings are blocks.** A building with less than 2 yalm of floor round it is one block in `buildings`, not two walls with floor between.
+- **Thin buildings are walls** (blocks in `buildings` until 2026-12-17). A building with less than 2 yalm of floor round it is one line in `walls`, not two walls with floor between.
 
 **Amended for attempt 4** (the attempt-3 report's ranked fixes; the rules of attempt 3 stand).
 - **Crossbars and channels.** The brief marks each upper piece that crosses the street (`structure.overlaps`, kind `crossing`). The agent draws such a piece as a plain bar in `floor-L1`, square to the street. Each of a sunken channel's two long walls is one line end to end; under a bar it goes on in `walls-hidden` instead of breaking.
@@ -405,7 +405,7 @@ Two shapes are derived from the walkable area, so a simplified drawing passes an
 | walls on the edge | distance from sampled wall points (`walls` and `walls-hidden`) to the walkable boundary | p95 over 1.0 yalm or max over 2.5 yalm |
 | edge covered | distance from the reference outline to the nearest drawn wall or exit gap | p95 over 2.0 yalm (1.5 until section 22) |
 | exits | every zone-line box touches drawn floor, with no wall across it: no wall run over 1 yalm inside the box within 45° of square to the exit's direction | any fails |
-| doors | every door box lies within 1 yalm of a `door` stencil or a wall gap | any fails |
+| doors | no wall runs through a door's box for more than 0.5 yalm (section 18) | any fails |
 | markers | hand-placed home points, waypoints and survival guides inside drawn floor (0.5 yalm slack) | any fails |
 | levels | level-0 walls inside a drawn upper floor (inset 0.1 yalm, so the upper floor's own edges do not count) are in `walls-hidden`, not `walls` | any over 1 yalm long |
 | over-detail | wall vertices per 100 yalm of wall, and the share of wall segments shorter than 1 yalm | warning over 40 per 100 yalm, or over 10% |
@@ -530,7 +530,7 @@ It writes the v1 layer contract (style sheet layers, each with `.gen` and, for o
 | `buildings`, `doors` | `buildings.gen.blocks`, `buildings.gen.doors` |
 | `decorations` | `decorations.gen.stencils` |
 
-`decor.svg`'s groups (sections 19, 20) go above them: `landmarks` to `buildings.gen.landmarks`, `decorations` to `decorations.gen.decor`, `stairs` to `steps.gen.stairs`. Each flight is also shaded as a slope (10.1).
+`decor.svg`'s groups (sections 19, 20) go above them: `landmarks` to `buildings.gen.landmarks`, `decorations` to `decorations.gen.decor`, `stairs` to `steps.gen.stairs`, `doors` to `buildings.gen.doors`. Each flight is also shaded as a slope (10.1).
 
 Then:
 - the shading of section 10 goes into `shading.gen`;
@@ -726,14 +726,14 @@ Added 2026-12-15 after the owner accepted the extraction (section 16). Step 3 of
 - **Brief.** It gains "The pictures" (each layer's reason, floor range and coverage, and the trim's `keep` and `scenery` notes, from `trim.json`), and a Rooms table: each sub-area's reached floor, height, box, the layer that shows it and the doors within 1 yalm. Floor behind a door lists its doors. Unreached floor touching an exit's box (within 3 yalm) is named as the way on past that exit, to be drawn in `context` for its whole length.
 - **Rooms.** Each room is one closed outline of its real floor in `interiors`, not its trigger box. `drawcheck` checks it (the `rooms` row of 9.3), and L6 now needs every room to pass.
 - **Edge covered.** The outline of a closed `interiors` shape counts as covering the reference outline, as coverage already counted its area. Back yards need no `walls`.
-- **No labels.** The agent writes no `labels.json`. `compose --no-labels` draws no label, exits included, and leaves `metadata/ornaments/` alone. `buildings` holds only thin blocks inside the floor, and `decorations` stays empty.
+- **No labels.** The agent writes no `labels.json`. `compose --no-labels` draws no label, exits included, and leaves `metadata/ornaments/` alone. `buildings` and `decorations` stay empty.
 - **Process, enforced.** `drawcheck` logs each run to `agent-in/drawcheck.log` and refuses a run past 3 (`sandbox.ROUNDS`). agent-out and `check` run it without counting. `verify` (L11, and so `agent-out`) fails on more than 3 logged runs, on a `drawcheck.json` with no log, and, until section 22 lifted it, on any scratch file that called a contouring, tracing or vectorising routine (`sandbox.TRACING`).
 
 ## 18. Surveyor, cartographer, decorator; notes and status files
 
 Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's agents get names: the **surveyor** gathers the floor data (texture maps, height maps, the walkable mesh, the trims: section 16), the **cartographer** designs the floorplan (floors, walls, ledges, edges, rooms in the walls: sections 9 and 17), and the **decorator** adds the flourish of the original map and the notes from people (step 5, section 19). `agent/EXTRACT.md` becomes `agent/SURVEYOR.md` and `agent/PROMPT.md` becomes `agent/CARTOGRAPHER.md` (both skills since section 21).
 
-**The cartographer draws floor, not just walkable floor.** A fountain's basin is floor, with no hole under it. Floor nobody walks stays in the drawing, and the decorator later says why (a hill curve, trees, a river, a counter). `drawcheck`'s target is the surveyor's floor: the walkable area plus `extract/floor.geojson`, which `extract build` (or `extract floor`) writes from the bake: unreached floor and water spans that a layer shows, within the agent height of that layer's floor surface, in pieces of 9 yalm² or more. Each piece has a level, the room that holds it and a reason (water; in a room, behind a counter or on furniture; raised, blocked or closed off; past an exit). Coverage, spill, the edge and rooms are measured on that floor; the walkable area stays for levels, exits and doors. A piece past an exit and water are allowed but not required. `drawcheck.md` lists each piece for the decorator with its reason and how much of it is drawn.
+**The cartographer draws floor, not just walkable floor.** A fountain's basin is floor, with no hole under it. Floor nobody walks stays in the drawing, and outside rooms the decorator later says why (a hill curve, trees, a river). `drawcheck`'s target is the surveyor's floor: the walkable area plus `extract/floor.geojson`, which `extract build` (or `extract floor`) writes from the bake: unreached floor and water spans that a layer shows, within the agent height of that layer's floor surface, in pieces of 9 yalm² or more. Each piece has a level, the room that holds it and a reason (water; in a room, behind a counter or on furniture; raised, blocked or closed off; past an exit). Coverage, spill, the edge and rooms are measured on that floor; the walkable area stays for levels, exits and doors. A piece past an exit and water are allowed but not required. `drawcheck.md` lists each piece for the decorator with its reason and how much of it is drawn.
 
 **Notes and status files**, in the map's folder, one pair per role (`tools/mapgen/notes.py`):
 - `<role>.notes.json`: instructions and things to look at for that role on this map. Each note says who wrote it, when, why, its `kind` and what it `applies_to` (a sub-area id, a box, a feature id). Since section 21 only people write notes; a role hands facts forward as findings in its status file. Kinds the tools act on: `exclude` (drawcheck and the brief expect nothing there; drawing it is not an error), `floor` (the reason a piece of floor is not walkable) and `review` (a spot the review sheets crop). The brief prints the cartographer's notes and `agent-in` places `cartographer.notes.json`.
@@ -742,20 +742,25 @@ Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's 
 
 `metadata/mapgen/<map>.json` keeps only `params` (and the hide hook's `hidden`); its findings and review spots move to these files. `brief.md` is generated and moves to `build/mapgen/<map>/` (the run folder since section 24). A map with an extraction keeps its level height maps (compose's tone source) in `build/mapgen/<map>/heights/`: only the layer maps are in `zones/`.
 
-**Two changes from drawing 1.** A wall on a ledge counts as on the edge: `walls on the edge` takes the smaller of the distance to the floor's edge and the distance to a height step over `climb` in any extracted layer height map. And `compose --preview` prints `drawcheck`'s geometry errors without counting a round.
+**Two changes from drawing 1.** A wall on a ledge counts as on the edge: `walls on the edge` takes the smaller of the distance to the floor's edge and the distance to a height step over 0.5 yalm, outside rooms, in any extracted layer height map (over `climb`, rooms included, until 2026-12-17). And `compose --preview` prints `drawcheck`'s geometry errors without counting a round.
+
+**Walls and floors only** (2026-12-17, the owner's rule). The cartographer draws walls and floors: the floor, its walls (hidden ones too), room outlines, approaches past exits, and a plain opening at each door. A room is empty: its walls and floor. Everything else is the decorator's, in solid lines and plain shapes, never shading: landmarks, stairs, doors, one-way lines, labels, and decor in rooms, which is never required. An edge line is for cliff edges and pathways that drop suddenly, not for posts, signs, porches, kerbs or counters. A low terrace under about 1 yalm may have a line, never shading. `drawcheck` checks it, each error naming its place:
+- *walls and floors*: anything in `doors`, `buildings` or `decorations`, and any stencil. On a finished map (the `check` stage) this is a warning, and an old door symbol counts as the door's opening; `compose` still places these groups, so finished maps build as before until they are drawn again. The decorator's door symbols go in `decor.svg`'s optional `doors` group (`door` stencils only, each within 1 yalm of a door); `decorcheck` checks that, and refuses dashes, opacity and pattern fills (*solid lines*).
+- *empty rooms*: an open line in `interiors`; a shape inside another there that is no room, passage or block of its own; a line or piece of floor over a room's floor, unless it is the edge of a street or walkway above or below the room.
+- *ledges*: a stretch of 2 yalm or more where a level's floor drops by more than `climb` to another level within 1 yalm, with no line in `walls` within 2 yalm. A dashed line counts only under a higher drawn floor. Needing none: an edge where floor of another level or a room joins at the same height (a stair, a ramp, a walkway), an exit or door, a place where the layer that shows the floor has a wall and not the drop, floor no layer shows, a strip under 1.8 yalm wide (the rim of a roof), and a small object: a piece of floor under 9 yalm² (a post, a sign), or under 60 yalm² that stands over a door (a porch roof) or joins no other floor at its height. The heights are the level height maps. Drops inside one level are not checked.
 
 ## 19. The decorator (pipeline step 5)
 
-Added 2026-12-15 after the owner approved cartographer pass 2 of 245 ("looks right"). The decorator adds the flourish of the game's own map on top of the approved floorplan: landmarks first, then the decorations that say why floor is not walked, then labels and leader lines. Its instructions are the skill `remapster-decorator` (section 21; `agent/DECORATOR.md` before).
+Added 2026-12-15 after the owner approved cartographer pass 2 of 245 ("looks right"). The decorator adds the flourish of the game's own map on top of the approved floorplan: landmarks first, then the decorations that say why floor outside rooms is not walked, then labels and leader lines. Its instructions are the skill `remapster-decorator` (section 21; `agent/DECORATOR.md` before).
 
-**Its own layers.** The decorator never edits `drawing.svg`. It writes `decor.svg` (groups `landmarks`, `decorations` and, since section 20, `stairs`; the element rules of 9.2, no floor or wall class, steps only in `stairs`, and no id of the drawing's) and `labels.json` (9.2's labels, plus `room`, the sub-area a label names). `compose` places `landmarks` in `buildings.gen.landmarks`, `decorations` in `decorations.gen.decor` and `stairs` in `steps.gen.stairs`, above the cartographer's groups, and drops `note` and `room` from the ornaments it writes.
+**Its own layers.** The decorator never edits `drawing.svg`. It writes `decor.svg` (groups `landmarks`, `decorations`, `stairs` (section 20) and optionally `doors` (section 18); the element rules of 9.2, no floor or wall class, steps only in `stairs`, and no id of the drawing's) and `labels.json` (9.2's labels, plus `room`, the sub-area a label names). `compose` places `landmarks` in `buildings.gen.landmarks`, `decorations` in `decorations.gen.decor` and `stairs` in `steps.gen.stairs`, above the cartographer's groups, and drops `note` and `room` from the ornaments it writes.
 
-**Its sandbox**, `decor-in/` in the map's run folder (`agent-in --role decorator`), holds what the cartographer's holds, with its own skill and `decorator.notes.json` in place of the cartographer's, and: the approved `drawing.svg` (read-only; `agent-in` refuses to build without it), and `unwalked.json`, the floor nobody walks: each piece's id, reason, box, room and drawn share, but no outline. A piece past an exit within 3 yalm of the exit's box is explained by the exit's label (`explained_by`). The surveyor's scenery notes reach it through the brief.
+**Its sandbox**, `decor-in/` in the map's run folder (`agent-in --role decorator`), holds what the cartographer's holds, with its own skill and `decorator.notes.json` in place of the cartographer's, and: the approved `drawing.svg` (read-only; `agent-in` refuses to build without it), and `unwalked.json`, the floor nobody walks: each piece's id, reason, box, room and drawn share, but no outline. A piece past an exit within 3 yalm of the exit's box is explained by the exit's label (`explained_by`), and a piece in a room needs nothing. The surveyor's scenery notes reach it through the brief.
 
 **`decorcheck`** (`python -m tools.mapgen decorcheck <map>`), each run a round. Errors:
 - *structure*: as above;
 - *floorplan*: the sandbox's `drawing.svg` is the blob the owner approved in `cartographer.status.json`;
-- *explained*: every piece of floor nobody walks is named in the `data-explains` of a decor element within 2 yalm of it, or explained by an exit label; every `draw` note in `decorator.notes.json` is named by an element within its box;
+- *explained*: every piece of floor nobody walks outside rooms (section 18) is named in the `data-explains` of a decor element within 2 yalm of it, or explained by an exit label; every `draw` note in `decorator.notes.json` is named by an element within its box;
 - *labels*: drawcheck's label errors; the `note` starts with its source (`gamemap:`, `brief:`, `notes:`, `zone:`, `exits:`); a leader ends on a floor region (drawn floor or a closed `interiors` shape, within 0.25 yalm); a label anchored in a room names it in `room`, and a label with `room` is anchored in that room as drawn;
 - *stairs* (section 20): each flight is a `<g id>` of `rm-m-step` treads; every tread lies on drawn floor; the level height map rises under it, square to the tread within 15°; no flight stands on flat floor;
 - *leak*: no trace of the art in `decor.svg`, `labels.json` or the notes, and the sandbox's `verify` (its inputs, its process) is clean.
@@ -771,7 +776,7 @@ Added 2026-12-15, the owner's decision after decorator pass 2 of 245: "shift one
 
 **What goes.** The `stairs` stage (`tools/mapgen/stairs.py`), its tests, its output in `zones/` and `build/`, and every reader of it: the brief's stair regions, drawcheck's `stairs` and `tread count` rows, compose's stair list, and the sandbox's link to it. `texture` still writes the visual depth (section 7), which nothing in the pipeline reads now.
 
-**The cartographer** draws floors, walls and edges, doors, rooms, thin blocks and context (water too, until section 23). A height change with no wall is plain floor. A `stairs` group, an `rm-m-step` line or the `stairs` stencil in `drawing.svg` is a structure error.
+**The cartographer** draws floors, walls and edges, rooms and context (doors and thin blocks until section 18's rule of 2026-12-17, water until section 23). A height change with no wall is plain floor. A `stairs` group, an `rm-m-step` line or the `stairs` stencil in `drawing.svg` is a structure error.
 
 **The decorator** finds, decides and styles the stairs as section 8 says, in a third group of `decor.svg`, `stairs`, and records each candidate (flight or ramp) as a finding in `decorator.status.json`. `decorcheck` checks the flights (section 19), `check` reports them as L8, and `compose` maps them onto `steps.gen.stairs` and shades each as a slope (10.1, 10.2).
 

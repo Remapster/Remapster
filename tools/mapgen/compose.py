@@ -2,8 +2,8 @@
 
 `python -m tools.mapgen compose <map>` reads zones/<zone>/map<N>/drawing.svg (the cartographer's), decor.svg and
 labels.json (the decorator's, SPEC 19) and writes map.svg and map.png beside them. decor.svg's `landmarks`,
-`decorations` and `stairs` go to buildings.gen.landmarks, decorations.gen.decor and steps.gen.stairs (SPEC 20),
-above the drawing's. It writes the layer contract (every layer of the tokens with its `.gen` groups and, for owner
+`decorations`, `stairs` and `doors` go to buildings.gen.landmarks, decorations.gen.decor, steps.gen.stairs (SPEC 20)
+and buildings.gen.doors (SPEC 18), above the drawing's. It writes the layer contract (every layer of the tokens with its `.gen` groups and, for owner
 `both`, an `.art` sublayer), moves the drawing's groups into it (table below), then adds:
 
 - the height shading of SPEC 10 in `shading.gen`: flat tone regions between the drawn walls in towns and dungeons
@@ -78,7 +78,7 @@ GROUP_MAP = {'context': 'terrain.gen.context', 'interiors': 'walls.gen.interiors
 # decor.svg group (the decorator's, SPEC 19, 20, 23) -> map.svg group: water under the floor (its outlines, stroke-only
 # classes, to water.gen.edge), the rest above the cartographer's
 DECOR_MAP = {'water': 'water.gen.fill', 'landmarks': 'buildings.gen.landmarks', 'decorations': 'decorations.gen.decor',
-             'stairs': 'steps.gen.stairs'}
+             'stairs': 'steps.gen.stairs', 'doors': 'buildings.gen.doors'}
 CLOSE_GAP = 2.0           # yalm: wall ends this close to another wall or the floor edge are joined for the tone
 WALL_STRIP = 0.25         # yalm: walls buffered by this split the tone regions
 WALL_CLEAR = 0.75         # yalm: heights this close to a drawn wall are left out, the nearest ones beyond stand in
