@@ -283,6 +283,77 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(a[int(70 * k), int(117 * k)], 0)                       # the high side
         self.assertEqual(a[int(70 * k), int(124 * k)], 0)                       # past w = 3 yalm (town cap)
 
+    def shades(self, fn, drawing=PLAIN, **kw):
+        """(map.svg's root, the bundle, shadow seeds on level 0) of a street with the heights fn(x, y)."""
+        b = self.repo.bundle(drawing, {0: street(fn)}, **kw)
+        root = parse(compose.build(b, self.repo.root))
+        return root, b, b.read_json('compose', 'compose.json')['drop']['L0']
+
+    def test_low_raise_is_not_shaded(self):
+        """A raise of 0.8 yalm over a band limit (the sunken yard sets the scale) gets no tone; kerbs, benches and
+        crates up to 2 yalm cast no shadow."""
+        def fn(raise_y):
+            def heights(x, y):
+                h = np.where(x < 70, -6.0, 0.0)                              # bands of 1.5 yalm, limits at -1.5, -3 ...
+                h = np.where((x < 60) & (y > 50) & (y < 90) & (x > 30), -6.0 + raise_y, h)
+                return np.where((x > 150) & (x < 154) & (y > 60) & (y < 64), 1.9, h)      # a crate
+            return heights
+        for raise_y, tones in ((0.8, 1), (3.5, 2)):                          # -6 and -5.2 are steps -4 and -3
+            root, b, _ = self.shades(fn(raise_y))
+            png = os.path.join(b.zone, 'map.png')
+            apart = abs(lum(png, 45, 70) - lum(png, 25, 70))
+            (self.assertLess if tones == 1 else self.assertGreater)(apart, 2, raise_y)
+            a = image_of(by_id(root, 'drop.L0'))[..., 3]
+            self.assertEqual(a[110:140, 290:325].max(), 0)                   # no shadow round the crate
+        self.assertGreater(lum(png, 100, 106), lum(png, 25, 106) + 10)       # the yard stays darker than the street
+
+    def test_low_raise_behind_a_wall_is_not_shaded(self):
+        """The same inside a ring of drawn wall: a line is allowed, a tone of its own is not."""
+        ring = PLAIN.replace(RING, RING + '<path id="kerb" class="rm-m-wall_built" d="M40,40 L80,40 L80,80 L40,80 Z"/>')
+        def fn(up):
+            return lambda x, y: np.where(x > 120, 0.0, np.where((x > 40) & (x < 80) & (y > 40) & (y < 80), -6.0 + up, -6.0))
+        for up, same in ((0.9, True), (3.0, False)):
+            _, b, _ = self.shades(fn(up), ring)
+            png = os.path.join(b.zone, 'map.png')
+            self.assertEqual(abs(lum(png, 60, 60) - lum(png, 100, 60)) < 2, same, up)
+
+    def test_ledge_casts_a_shadow(self):
+        """A drop of 3 yalm with no wall is a ledge, one of 2 is not."""
+        self.assertGreater(self.shades(lambda x, y: np.where(x < 120, 3.0, 0.0))[2], 0)
+        self.assertEqual(self.shades(lambda x, y: np.where(x < 120, 2.0, 0.0))[2], 0)
+
+    def test_long_slope_keeps_its_bands(self):
+        """A slope of 1 in 15 that climbs 6 yalm to the street shades in steps, each darker than the next."""
+        _, b, n = self.shades(lambda x, y: np.clip((x - 110) / 15, -6, 0))
+        self.assertEqual(n, 0)
+        h = street(lambda x, y: np.clip((x - 180) / 20, -8, 0))
+        for width in (2.0, 0.5):                                             # also where a band is under 1 yalm
+            raw = np.trunc(np.nan_to_num(h) / width).astype(int)
+            out = compose.level_low_raises(raw, h, np.isfinite(h))[200]
+            self.assertGreaterEqual(len(set(out[40:440])), len(set(raw[200, 40:440])) - 2, width)
+        png = os.path.join(b.zone, 'map.png')
+        at = [lum(png, x, 70) for x in (25, 60, 75, 210)]
+        self.assertTrue(all(p + 2 < q for p, q in zip(at, at[1:])), at)
+
+    def test_rooms_are_not_shaded(self):
+        """A room over a sunken yard: no tone and no shadow inside its outline, both beside it."""
+        room = PLAIN.replace('<g id="walls">', '<g id="interiors"><path id="room" class="rm-m-detail" '
+                             'd="M30,60 L110,60 L110,100 L30,100 Z"/></g><g id="walls">')
+        root, b, n = self.shades(lambda x, y: np.where(x < 80, -6.0, 0.0), room)
+        self.assertGreater(n, 0)
+        a = image_of(by_id(root, 'drop.L0'))[..., 3]
+        self.assertGreater(a[80, 150:160].max(), 0)                          # (77, 40): beside the room
+        self.assertEqual(a[124:196, 64:216].max(), 0)
+        png = os.path.join(b.zone, 'map.png')
+        self.assertAlmostEqual(lum(png, 50, 80), lum(png, 160, 80), delta=2)
+        self.assertGreater(lum(png, 160, 40), lum(png, 50, 40) + 10)
+
+    def test_field_edge_limit(self):
+        """A natural edge in a field casts a shadow from a drop of 1 yalm."""
+        for drop, shadow in ((0.8, False), (1.2, True)):
+            n = self.shades(lambda x, y: np.where(y < 70, drop, 0.0), FIELD, theme='field')[2]
+            self.assertEqual(n > 0, shadow, drop)
+
     def test_flat_map(self):
         b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.full(x.shape, 3.0))})
         root = parse(compose.build(b, self.repo.root))

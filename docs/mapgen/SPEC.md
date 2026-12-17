@@ -517,7 +517,11 @@ This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno p
 - **A flat map** (5th and 95th percentile under 0.001 yalm apart) is all in the top band, so it is untinted.
 - **The drop shadow is a raster** at the height grid, one image per level in `shading.gen.drop`, not a blurred stroke. The falls are found in the raster, so they have no line to stroke. The profile is the one above: `opacity · min(1, Δh/6)` on the edge, falling linearly to zero at `w`. A pixel takes the shadow of its nearest seed, only if it lies at least Δh/2 below that seed's top, inside the drawn floor of its level and not under a higher drawn floor.
   - A steep-fall seed is the first pixel, going down, whose ground 2 yalm on is more than 1 yalm lower and whose next pixel is already lower at that slope. Its Δh is the lowest ground within 8 yalm down the fall. Seeds within 1 yalm of a drawn wall or a flight are dropped.
-  - On a natural edge the heights are read 1.5 yalm either side, every pixel along the line; a difference of 0.5 yalm or more makes a seed.
+  - On a natural edge the heights are read 1.5 yalm either side, every pixel along the line; a difference of 1 yalm or more makes a seed.
+- **Low raises are never shaded** (the owner's rule: kerbs, counters, benches, crates).
+  - Tone: a patch of one band takes the band of a larger patch it touches when their median heights differ by under 1 yalm. A patch with such neighbours both above and below is part of a climb and keeps its band.
+  - Shadow: a steep fall with no drawn wall needs Δh of 2.5 yalm. On 230 and 245 furniture falls up to 2.4 yalm (a rail on a kerb), and the lowest real ledge 2.8.
+  - Rooms (`interiors`) get no tone and no shadow from the lowest level; an upper floor over a room keeps its own.
 - **Tests** (`tests/test_compose.py`) run all six cases above on hand-made `drawing.svg` files for a synthetic map, plus a steep fall with no wall, the layer contract, the hide hook, G10, the labels and the preview.
 
 ## 11. `compose`

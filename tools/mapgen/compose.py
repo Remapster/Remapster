@@ -86,7 +86,9 @@ FALL_RUN = 2.0
 NEAR_WALL = 1.0           # yalm: falls this close to a drawn wall are the wall's (no shadow)
 STAIR_CLEAR = 1.0         # yalm around flights with no shadow
 SIDE_PROBE = 1.5          # yalm each side of a natural edge where the heights are read
-MIN_DROP = 0.5            # yalm: smaller height differences across an edge cast no shadow
+MIN_DROP = 1.0            # yalm: a lower raise is never shaded: no tone of its own, no shadow from a natural edge
+MIN_FALL = 2.5            # yalm: a lower steep fall with no drawn wall casts no shadow. On 230 and 245 kerbs, benches,
+                          # crates and rails on a kerb fall 1.1 to 2.4 yalm, the lowest real ledge 2.8
 FIELD_SIMPLIFY = 0.5      # yalm
 HIDDEN_DASH = {'stroke-dasharray': '1 1.5', 'stroke-opacity': '0.8'}   # square caps add 0.75 to each dash
 
@@ -210,6 +212,7 @@ class Drawing:
                              + '\n  '.join(m for _, m, _ in d.errors[:20]))
         self.floors = {k: shapely.make_valid(g) for k, g in d.floors.items()}
         self.levels = sorted(self.floors) or [0]
+        self.rooms = shapely.make_valid(d.interiors)         # rooms and back passages: never shaded
         self.root = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
         self.groups = {g.get('id'): [c for c in g if isinstance(c.tag, str)] for g in self.root
                        if isinstance(g.tag, str) and etree.QName(g).localname == 'g'}
@@ -404,13 +407,61 @@ def tone_regions(floor, walls, stairs, Y):
     return [p for p in polygons(cut) if p.area > 0.05 * Y * Y]
 
 
-def isobands(heights, level, region, Y, simplify=0.0):
-    """(band, polygon) inside `region` from the raster's bands."""
+def level_low_raises(bands, h, mask):
+    """The band raster with low raises and dips taken out. A patch (touching pixels of one band) gets the band of a
+    larger patch it touches whose height (median) is within MIN_DROP of its own, the smallest patches first. With such
+    neighbours both above and below, it is part of a climb and stays, and what has joined a patch must be within
+    MIN_DROP of the next one too, so slopes keep their bands. Pixels of `mask` with no height count with their nearest
+    neighbour, so walls do not part patches."""
+    solid = mask & np.isfinite(h)
+    if not solid.any():
+        return bands
+    lab, n = np.zeros(h.shape, np.int64), 0
+    for b in np.unique(bands[solid]):
+        part, k = ndimage.label(solid & (bands == b))
+        lab[part > 0] = part[part > 0] + n
+        n += k
+    med = np.concatenate([[0.0], ndimage.median(h, lab, np.arange(1, n + 1))])
+    area = np.bincount(lab.ravel(), minlength=n + 1)
+    near = lab[tuple(ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True))]
+    near = np.where(mask, near, 0)
+    pairs = [np.stack([a.ravel(), b.ravel()]) for a, b in ((near[:, 1:], near[:, :-1]), (near[1:], near[:-1]))]
+    pairs = np.concatenate([p[:, (p[0] != p[1]) & (p > 0).all(axis=0)] for p in pairs], axis=1)
+    touch = {i: set() for i in range(1, n + 1)}
+    for i, j in np.unique(pairs, axis=1).T.tolist():
+        touch[i].add(j)
+        touch[j].add(i)
+    into, low, high = np.arange(n + 1), med.copy(), med.copy()           # low, high: of all that joined a patch
+    for i in sorted(touch, key=lambda i: (area[i], i)):
+        diff = {j: med[j] - med[i] for j in touch[i] if abs(med[j] - med[i]) < MIN_DROP}
+        larger = [j for j in diff if (area[j], j) > (area[i], i)
+                  and max(high[i] - med[j], med[j] - low[i]) < MIN_DROP]
+        if larger and not min(diff.values()) < 0 < max(diff.values()):
+            j = min(larger, key=lambda j: (abs(diff[j]), j))
+            into[i], low[j], high[j] = j, min(low[j], low[i]), max(high[j], high[i])
+            for o in touch[i]:                   # its neighbours now touch the patch it joined
+                touch[o].discard(i)
+                if o != j:
+                    touch[o].add(j)
+                    touch[j].add(o)
+            touch[i] = set()
+    for i in sorted(range(1, n + 1), key=lambda i: (-area[i], -i)):      # the last joined first: chains end at a root
+        into[i] = into[into[i]]
+    band_of = np.zeros(n + 1, int)
+    band_of[lab[solid]] = bands[solid]
+    out = bands.copy()
+    out[solid] = band_of[into[lab[solid]]]
+    return out
+
+
+def isobands(heights, level, region, Y, simplify=0.0, bands=None):
+    """(band, polygon) inside `region` from the raster's bands, or from `bands`."""
     h = heights.h.get(level)
     if h is None:
         return []
     m = poly_mask(region.buffer(Y), heights.size) & np.isfinite(h)
-    bands = heights.band(np.nan_to_num(h))
+    if bands is None:
+        bands = level_low_raises(heights.band(np.nan_to_num(h)), h, m)
     out = []
     for b in np.unique(bands[m]):
         g = mask_polygons(m & (bands == b), heights.size)
@@ -464,7 +515,11 @@ def tone(drawing, walls_by_level, stairs, heights, frame, tokens):
     bands = heights.bands
     defs, paths, light, info = [], [], [], {'regions': 0, 'ramps': 0, 'isoband_regions': 0}
 
-    def paint(fid, b, g):
+    def paint(fid, b, g, k):
+        if k == drawing.levels[0]:               # a room under an upper floor: the tone there is the upper floor's
+            g = g.difference(drawing.rooms)
+            if g.is_empty:
+                return
         d = D.poly_d(g)
         paths.append(f'<path id={quoteattr(fid)} fill="{tone_colour(tokens, b, bands)}" d="{d}"/>')
         light.append(f'<path fill="{light_grey(b, bands)}" d="{d}"/>')
@@ -476,12 +531,12 @@ def tone(drawing, walls_by_level, stairs, heights, frame, tokens):
         if not town:
             parts = isobands(heights, k, floor, Y, FIELD_SIMPLIFY)
             for b, g in sorted(parts, key=lambda bg: -bg[0]):
-                paint(f'tone.L{k}.b{b}', b, g)
+                paint(f'tone.L{k}.b{b}', b, g, k)
             info['regions'] += len(parts)
             continue
         st = [(s['id'], s['geom'].intersection(floor), s['up']) for s in stairs if s['level'] == k]
         st = [(i, g, u) for i, g, u in st if not g.is_empty and g.area > 0]
-        flat, banded = [], []
+        regions = []
         for n, reg in enumerate(tone_regions(floor, walls_by_level.get(k, []), [g for _, g, _ in st], Y)):
             v = heights.values(k, reg)
             if not v.size:
@@ -490,13 +545,28 @@ def tone(drawing, walls_by_level, stairs, heights, frame, tokens):
                 continue
             b10, b90 = heights.band(float(np.percentile(v, 10))), heights.band(float(np.percentile(v, 90)))
             grown = reg.buffer(WALL_STRIP * Y + 0.01).intersection(floor)
-            if b10 != b90:
+            regions.append((n, grown, heights.band(float(np.median(v))), b10 != b90))
+        # the level's bands as painted, flat regions and isobands together, with the low raises levelled
+        h = heights.h.get(k, np.full((heights.size,) * 2, np.nan))
+        raw, mask, masks = heights.band(np.nan_to_num(h)), np.zeros(h.shape, bool), {}
+        for n, grown, b, split in regions:
+            masks[n] = poly_mask(grown, heights.size)
+            mask |= masks[n]
+            if not split:
+                raw[masks[n]] = b
+        bands_k = level_low_raises(raw, h, mask)
+        flat, banded = [], []
+        for n, grown, b, split in regions:
+            if split:
                 info['isoband_regions'] += 1
-                banded += [(b, g, f'tone.L{k}.r{n}.b{b}') for b, g in isobands(heights, k, grown, Y)]
-            flat.append((heights.band(float(np.median(v))), grown, f'tone.L{k}.r{n}'))
+                banded += [(b2, g, f'tone.L{k}.r{n}.b{b2}') for b2, g in isobands(heights, k, grown, Y, bands=bands_k)]
+            else:
+                inside = bands_k[masks[n] & np.isfinite(h)]
+                b = int(np.median(inside)) if inside.size else b
+            flat.append((b, grown, f'tone.L{k}.r{n}'))
         info['regions'] += len(flat)
         for b, g, fid in sorted(flat + banded, key=lambda t: -t[0]):
-            paint(fid, b, g)
+            paint(fid, b, g, k)
         for sid, g, up in st:
             for p in polygons(g):
                 dfs, pth, lpth, _ = stair_ramp(sid if len(polygons(g)) == 1 else f'{sid}.{len(defs)}', p, up,
@@ -558,6 +628,12 @@ def fall_seeds(h, px_y, keep):
             low = np.where(np.isfinite(v), np.minimum(low, v), low)
         drop[sel] = top[sel] - low
     return r, c, top, drop
+
+
+def above_limit(seeds, limit):
+    """The seeds with a drop of `limit` or more."""
+    ok = seeds[3] >= limit
+    return tuple(a[ok] for a in seeds)
 
 
 def edge_seeds(lines, h, size, Y):
@@ -630,21 +706,22 @@ def drop_shadow(drawing, walls_by_level, stairs, heights, frame, tokens):
         above = [drawing.floors[j] for j in drawing.levels if j > k and j in drawing.floors]
         if above:
             fmask &= ~poly_mask(shapely.union_all(above), size)
+        if k == drawing.levels[0] and not drawing.rooms.is_empty:
+            fmask &= ~poly_mask(drawing.rooms, size)
         st = [s['geom'] for s in stairs if s['level'] == k]
         no_go = poly_mask(shapely.union_all(st).buffer(STAIR_CLEAR * Y), size) if st else np.zeros(h.shape, bool)
         all_walls = [ln for _, lns in walls_by_level.get(('all', k), []) for ln in lns]
         near = (ndimage.distance_transform_edt(~line_mask(all_walls, size)) <= NEAR_WALL * px_y
                 if all_walls else np.zeros(h.shape, bool))
         keep = ~no_go & ~near & poly_mask(floor.buffer(NEAR_WALL * Y), size)
-        seeds = [fall_seeds(h, px_y, keep)]
+        seeds = [above_limit(fall_seeds(h, px_y, keep), MIN_FALL)]
         natural = [ln for el, lns in walls_by_level.get(('all', k), [])
                    for ln in lns if ('rm-m-wall' in cls_of(el) and field) or ('rm-m-wall_built' in cls_of(el) and built)]
         if natural:
             seeds.append(edge_seeds(natural, h, size, Y))
         r, c, top, drop = (np.concatenate(p) for p in zip(*seeds))
-        ok = drop >= MIN_DROP
-        alpha = drop_alpha(h, (r[ok], c[ok], top[ok], drop[ok]), px_y, tokens, fmask & ~no_go, not field)
-        info[f'L{k}'] = int(ok.sum())
+        alpha = drop_alpha(h, (r, c, top, drop), px_y, tokens, fmask & ~no_go, not field)
+        info[f'L{k}'] = len(r)
         if alpha.max() > 0:
             rgba = np.zeros(h.shape + (4,), np.uint8)
             rgba[..., :3] = colour
