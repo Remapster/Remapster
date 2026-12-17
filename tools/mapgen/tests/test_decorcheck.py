@@ -10,6 +10,7 @@ from lxml import etree
 from shapely.geometry import box
 
 from tools.mapgen import bundle, compose, decorcheck, imgio, notes, sandbox
+from tools.mapgen import layout as LY
 from tools.mapgen.bundle import feature
 from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import test_sandbox as TS
@@ -97,10 +98,14 @@ class Decorator(unittest.TestCase):
     def path(self, *p):
         return os.path.join(self.folder, *p)
 
-    def write(self, decor=DECOR, labels=(SHOP, STREET)):
+    def write(self, decor=DECOR, labels=(SHOP, STREET), px=False):
+        """The outputs, in map units as the cases here give them (the checks read both), or as an agent does, in px."""
+        doc = {'labels': list(labels)}
+        if px:
+            decor, doc = LY.to_px(decor, 'decor', ''), LY.px_labels(json.dumps(doc))
         with open(self.path('out', 'decor.svg'), 'w') as fh:
             fh.write(decor)
-        write_json(self.path('out', 'labels.json'), {'labels': list(labels)})
+        write_json(self.path('out', 'labels.json'), doc)
 
     def errors(self, **kw):
         self.write(**kw)
@@ -319,18 +324,19 @@ class CheckTests(Decorator):
             self.assertTrue(any(want in m for m in msgs), (want, msgs))
 
     def test_rounds_and_agent_out(self):
-        self.write()
+        self.write(px=True)
         for _ in range(sandbox.ROUNDS):
             self.assertTrue(decorcheck.run(self.b, self.folder, self.repo.root)['passed'])
         with self.assertRaises(sandbox.RoundLimit):
             decorcheck.run(self.b, self.folder, self.repo.root)
         write_json(self.path('out', 'findings.json'), [{'id': 'stairs flight.a', 'text': 'a flight',
-                                                         'applies_to': {'box': [100, 40, 120, 100]}}])
+                                                         'applies_to': {'box': [400, 160, 480, 400]}}])
         self.assertEqual(sandbox.take_out(self.b, self.repo.root, role='decorator'), ['decor.svg', 'labels.json'])
         self.assertIsNotNone(decorcheck.zone_check(self.b, self.repo.root))
         st = notes.status(self.b, 'decorator')
         self.assertEqual(st['state'], 'review')
         self.assertEqual(st['findings'][0]['by'], 'decorator')
+        self.assertEqual(LY.units_box(st['findings'][0]), [100, 40, 120, 100])      # kept in px, and says so
         self.assertIn('decorcheck passed', st['history'][-1]['what'])
 
 

@@ -9,7 +9,7 @@ and buildings.gen.doors (SPEC 18), above the drawing's. It writes the layer cont
 - the height shading of SPEC 10 in `shading.gen`: flat tone regions between the drawn walls in towns and dungeons
   (ramps on the decorator's flights, isobands where a region spans more than one band), 12-band isobands in fields
   and the hillshade in fields;
-- the token wobble on natural `rm-m-wall` lines in fields;
+- the token wobble on natural `rm-m-wall` lines in fields, and on every such line of an area-layout drawing;
 - the grid, and the labels with leaders and line breaks: the exit ornaments of metadata/ornaments/<map>.json plus the
   agent's labels, which are written into its `generated` section with the rule `mapgen.agent`.
 
@@ -45,6 +45,7 @@ from shapely.ops import nearest_points
 
 from . import draw as D
 from . import imgio
+from . import layout as LY
 from .bundle import file_hash, polygons
 from .params import load_settings
 
@@ -161,11 +162,8 @@ def zone_namer(repo='.'):
 
 
 def read_labels(path):
-    if not os.path.exists(path):
-        return []
-    with open(path, encoding='utf-8') as fh:
-        doc = json.load(fh)
-    return doc.get('labels', []) if isinstance(doc, dict) else doc
+    """The labels of labels.json in map units, whichever space the file is in."""
+    return LY.read_labels(path)[0]
 
 
 def ornaments(bundle, labels, repo='.', write=False):
@@ -198,7 +196,7 @@ def label_items(doc):
 # ---- the drawing ----------------------------------------------------------------------------------------------------
 
 class Drawing:
-    """drawing.svg: the root, the floor per level and, per top-level group, its child elements."""
+    """drawing.svg in map units (layout.read): the root, the floor per level and, per layer group, its child elements."""
 
     def __init__(self, path, repo='.'):
         from . import drawcheck as DC
@@ -209,7 +207,7 @@ class Drawing:
         self.floors = {k: shapely.make_valid(g) for k, g in d.floors.items()}
         self.levels = sorted(self.floors) or [0]
         self.rooms = shapely.make_valid(d.interiors)         # rooms and back passages: never shaded
-        self.root = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
+        self.root, self.px = d.root, d.px
         self.groups = {g.get('id'): [c for c in g if isinstance(c.tag, str)] for g in self.root
                        if isinstance(g.tag, str) and etree.QName(g).localname == 'g'}
 
@@ -729,7 +727,7 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level):
         for el, lns in walls_by_level.get(('all', k), []):
             if el.getparent() is not None and any(a.get('id') == 'walls-hidden' for a in el.iterancestors()):
                 continue
-            place_wall(root, el, lns, k, frame, tokens, field)
+            place_wall(root, el, lns, k, frame, tokens, field, drawing.px)
     by_id(root, 'walls.gen.hidden').attrib.update(HIDDEN_DASH)
 
 
@@ -737,7 +735,7 @@ def read_decor(path, repo='.'):
     """decor.svg's groups as {group: [elements]}, {} when there is none. decorcheck has checked it."""
     if not os.path.exists(path):
         return {}
-    root = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
+    root = LY.read(path, 'decor').root
     return {g.get('id'): [c for c in g if isinstance(c.tag, str)] for g in root
             if isinstance(g.tag, str) and g.get('id') in DECOR_MAP}
 
@@ -787,13 +785,16 @@ def water_fade(decor, floor, frame, tokens, size):
     return png_uri(np.stack([v, v, v, np.full(v.shape, 255, np.uint8)], axis=-1))
 
 
-def place_wall(root, el, lns, k, frame, tokens, field):
-    """A wall into walls.gen.L<k>; natural walls in fields as the token wobble (a filled outline)."""
+def place_wall(root, el, lns, k, frame, tokens, field, px=False):
+    """A wall into walls.gen.L<k>; natural walls in fields as the token wobble (a filled outline), which keeps the
+    wall's name and area. In the area layout (`px`) the class alone decides, whatever the kind of map (SPEC 25), and a
+    closed shape wobbles with no seam."""
     dest = by_id(root, f'walls.gen.L{k}')
-    if field and 'rm-m-wall' in cls_of(el) and lns:
+    if (field or px) and 'rm-m-wall' in cls_of(el) and lns:
         seed = D.wobble_seed(frame, el.get('id'))
-        d = ' '.join(D.wobble_d(list(ln.coords), tokens, f'{seed}.{i}') for i, ln in enumerate(lns))
-        for e in fragment(D.path(el.get('id'), 'rm-f-ink', d)):
+        d = ' '.join(D.wobble_d(list(ln.coords), tokens, f'{seed}.{i}', closed=px and ln.is_closed) for i, ln in enumerate(lns))
+        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area') if px and el.get(a))
+        for e in fragment(D.path(el.get('id'), 'rm-f-ink', d, names)):
             dest.append(e)
     else:
         dest.append(copy.deepcopy(el))

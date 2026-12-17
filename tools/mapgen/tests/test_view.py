@@ -13,7 +13,7 @@ from PIL import Image
 
 VIEW = os.path.join(os.path.dirname(__file__), '..', 'agent', 'view.py')
 RSVG = shutil.which('rsvg-convert') is not None
-PANEL_EXTRA = (2 * 28, 28 + 14 + 28)          # a panel's ruler margins and title, around its picture
+PANEL_EXTRA = (2 * 34, 34 + 14 + 34)          # a panel's ruler margins and title, around its picture
 RED, GREEN = (200, 0, 0), (0, 200, 0)
 
 
@@ -30,8 +30,8 @@ def solid(colour, n=512):
 
 
 class Zoom(unittest.TestCase):
-    """A sandbox of two layers (L0 red, L1 green, 512 px: 1 px a map unit), their height maps, a game map black west
-    of u = 100 and white east of it, shifted by 4 map units, and a drawing."""
+    """A sandbox of two layers (L0 red, L1 green, 512 px: one image pixel per 4 px), their height maps, a game map black
+    west of u = 400 and white east of it, shifted by 16 px, and a drawing."""
 
     def setUp(self):
         self.dir = tempfile.mkdtemp()
@@ -45,13 +45,13 @@ class Zoom(unittest.TestCase):
             write_image(self.dir, f'heightmap.{layer}', h, height={'min': 0.0, 'max': 10.0})
         game = solid((0, 0, 0))
         game[:, 100:] = 255
-        write_image(self.dir, 'gamemap', game, shift={'map_units': [4.0, 0.0]})
+        write_image(self.dir, 'gamemap', game, shift={'px_2048': [16, 0]})
         os.makedirs(os.path.join(self.dir, 'style'))
         open(os.path.join(self.dir, 'style', 'tokens.css'), 'w').close()
         os.makedirs(os.path.join(self.dir, 'out'))
         with open(os.path.join(self.dir, 'out', 'drawing.svg'), 'w', encoding='utf-8') as fh:
-            fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
-                     '<rect x="0" y="0" width="512" height="512" fill="#0000ff"/></svg>')
+            fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">'
+                     '<g id="a"><rect x="0" y="0" width="2048" height="2048" fill="#0000ff"/></g></svg>')
         spec = importlib.util.spec_from_file_location('sandbox_view', os.path.join(self.dir, 'view.py'))
         self.view = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.view)
@@ -67,11 +67,11 @@ class Zoom(unittest.TestCase):
     def centre(self, img, col, row, picture):
         """The colour at the centre of the panel at (col, row), whose picture is `picture` (w, h) px."""
         cw, ch = picture[0] + PANEL_EXTRA[0], picture[1] + PANEL_EXTRA[1]
-        return tuple(img[row * ch + 28 + 14 + picture[1] // 2, col * cw + 28 + picture[0] // 2])
+        return tuple(img[row * ch + 34 + 14 + picture[1] // 2, col * cw + 34 + picture[0] // 2])
 
     def test_square_box_grid(self):
-        path, img = self.run_view('zoom', '0', '0', '64')
-        self.assertTrue(path.endswith('zoom-0-0-64-64.png'))
+        path, img = self.run_view('zoom', '0', '0', '256')
+        self.assertTrue(path.endswith('zoom-0-0-256-256.png'))
         side = 256                                      # 64 px at the images' resolution, raised to the 256 floor
         cols = 3                                        # two layers and the drawing; two heights and the game map
         self.assertEqual(img.shape[:2], (2 * (side + PANEL_EXTRA[1]), cols * (side + PANEL_EXTRA[0])))
@@ -80,25 +80,25 @@ class Zoom(unittest.TestCase):
 
     @unittest.skipUnless(RSVG, 'needs rsvg-convert')
     def test_drawing_panel_over_texture(self):
-        _, img = self.run_view('zoom', '0', '0', '64', '--layer', 'L1')
+        _, img = self.run_view('zoom', '0', '0', '256', '--layer', 'L1')
         r, g, b = self.centre(img, 2, 0, (256, 256))
         self.assertGreater(b, 150)                      # the drawing, three quarters opaque ...
         self.assertGreater(g, 20)                       # ... over the texture of --layer
         self.assertEqual(r, 0)
 
     def test_game_map_shifted(self):
-        """The box 80..112 centres on u = 96: the game map's black edge is at 100, sampled 4 units east, so the
+        """The box 320..448 centres on u = 384: the game map's black edge is at 400, sampled 16 px east, so the
         centre is white."""
-        _, img = self.run_view('zoom', '80', '0', '32')
+        _, img = self.run_view('zoom', '320', '0', '128')
         self.assertEqual(self.centre(img, 2, 1, (256, 256)), (255, 255, 255))
 
     def test_a_part_of_a_pixel_counts(self):
-        """The game map has 1 px a map unit; its shift is in quarters. The edge at 100 shows at 100 - dx."""
-        for dx in (0.25, -0.25, 2.75, -1.5):
-            arr = self.view.crop_source('gamemap', 96, 0, 8, (dx, 0.0))
+        """The game map has one pixel per 4 px; its shift is in whole px. The edge at 400 shows at 400 - dx."""
+        for dx in (1, -1, 11, -6):
+            arr = self.view.crop_source('gamemap', 384, 0, 32, (dx, 0))
             self.assertEqual(arr.shape, (32, 32, 4))
-            self.assertEqual(np.flatnonzero(arr[0, :, 0])[0] / 4, 4 - dx)
-        self.assertEqual(self.view.crop_source('gamemap', 96, 0, 8, (1.0, 0.0)).shape, (8, 8, 4))
+            self.assertEqual(np.flatnonzero(arr[0, :, 0])[0], 16 - dx)
+        self.assertEqual(self.view.crop_source('gamemap', 384, 0, 32, (4, 0)).shape, (8, 8, 4))
 
     def test_no_shift_stands_out(self):
         with open(os.path.join(self.dir, 'gamemap.json'), encoding='utf-8') as fh:
@@ -106,31 +106,31 @@ class Zoom(unittest.TestCase):
         with open(os.path.join(self.dir, 'gamemap.json'), 'w', encoding='utf-8') as fh:
             json.dump({**side, 'shift': None}, fh)
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as err:
-            self.view.main(['gamemap', '80', '0', '32', '--shifted'])
+            self.view.main(['gamemap', '320', '0', '128', '--shifted'])
         self.assertIn('no shift stands out', err.getvalue())
-        self.run_view('zoom', '80', '0', '32')
+        self.run_view('zoom', '320', '0', '128')
 
     def test_rectangle_keeps_the_scale(self):
-        _, img = self.run_view('zoom', '0', '0', '400', '100')
-        w, h = 400, 100                                 # 1 px a map unit, under the 1024 cap
+        _, img = self.run_view('zoom', '0', '0', '1600', '400')
+        w, h = 400, 100                                 # the images' own pixels, under the 1024 cap
         self.assertEqual(img.shape[0], 2 * (h + PANEL_EXTRA[1]))
         self.assertEqual(img.shape[1] % (w + PANEL_EXTRA[0]), 0)
 
     def test_px_caps_a_panel(self):
-        _, img = self.run_view('zoom', '0', '0', '512', '--px', '300')
+        _, img = self.run_view('zoom', '0', '0', '2048', '--px', '300')
         self.assertEqual(img.shape[0], 2 * (300 + PANEL_EXTRA[1]))
-        _, img = self.run_view('zoom', '0', '0', '512', '--px', '5000')
+        _, img = self.run_view('zoom', '0', '0', '2048', '--px', '5000')
         self.assertEqual(img.shape[0], 2 * (512 + PANEL_EXTRA[1]))   # the images' own resolution, under 1024
 
     def test_no_drawing_no_drawing_panel(self):
         os.remove(os.path.join(self.dir, 'out', 'drawing.svg'))
-        _, img = self.run_view('zoom', '0', '0', '64')
+        _, img = self.run_view('zoom', '0', '0', '256')
         self.assertEqual(img.shape[1], 3 * (256 + PANEL_EXTRA[0]))   # the bottom row is the widest
         self.assertEqual(self.centre(img, 2, 0, (256, 256)), (255, 255, 255))
 
     def test_crops_are_reused(self):
-        a = self.view.crop_source('texturemap.L0', 0.0, 0.0, 64.0, height=32.0)
-        self.assertIs(a, self.view.crop_source('texturemap.L0', 0.0, 0.0, 64.0, height=32.0))
+        a = self.view.crop_source('texturemap.L0', 0.0, 0.0, 256.0, height=128.0)
+        self.assertIs(a, self.view.crop_source('texturemap.L0', 0.0, 0.0, 256.0, height=128.0))
         self.assertEqual(a.shape, (32, 64, 4))
         self.assertFalse(a.flags.writeable)
 
@@ -141,9 +141,9 @@ class Zoom(unittest.TestCase):
                 self.view.main(list(args))
 
     def test_single_views_unchanged(self):
-        path, img = self.run_view('texture', '0', '0', '64', '--layer', 'L1')
-        self.assertTrue(path.endswith('texture-L1-0-0-64.png'))
-        self.assertEqual(img.shape[:2], (512 + 56, 512 + 56))
+        path, img = self.run_view('texture', '0', '0', '256', '--layer', 'L1')
+        self.assertTrue(path.endswith('texture-L1-0-0-256.png'))
+        self.assertEqual(img.shape[:2], (512 + 68, 512 + 68))
         self.assertEqual(tuple(img[300, 300]), GREEN)
 
 

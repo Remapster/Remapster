@@ -8,25 +8,29 @@ Every sandbox holds:
 - skill/: the role's skill, the files of .claude/skills/remapster-<role>/ (SPEC 21), copies pinned by their git blob,
   which must equal the committed version;
 - the role's notes (<role>.notes.json, SPEC 18), copied from zones/, so people can edit them while the sandbox stands;
-- frame.json without the check settings (`params.art_style`, `params.client_style`);
+- frame.json without the check settings (`params.art_style`, `params.client_style`); for the drawing roles in px;
 - the game map (gamemap.webp and its sidecar, from the map's cache folder).
 
-The surveyor's also holds its previous trim.json, if any. The cartographer's and the decorator's also hold:
-- view.py and measure.py from tools/mapgen/agent/, style/ (style-sheet.md, tokens.json, tokens.css and assets/stencils/), and
-  format.md from docs/ornaments/, pinned like the skill;
+The surveyor's also holds its previous trim.json, if any. The cartographer and the decorator build their SVGs on one
+canvas of 2048 x 2048 px, so every position in their sandboxes is in px (SPEC 25): the copies of the data here are
+converted from map units, and so is a drawing from before that. Their sandboxes also hold:
+- view.py and measure.py from tools/mapgen/agent/, style/ (style-sheet.md and assets/stencils/), pinned like the skill,
+  tokens.css with the px classes only, and stencils.json, each stencil's size and anchor;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
-  labels) and brief.md, which agent-in regenerates in the run folder and hardlinks;
+  labels; each anchor in px) and brief.md, which agent-in regenerates in the run folder and hardlinks;
 - features.geojson (RID boxes and markers) and the texture and height map of each extracted layer
   (the replay of trim.json in the map's cache folder, Bundle.extract, SPEC 16; a map with no extraction gets the level
   maps of SPEC 7 instead), with sidecars. Not walkable.geojson, edges.geojson or extract/floor.geojson: the floor is the checks' reference only (SPEC 9.1, 18);
 - gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
   texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
-- the cartographer: its previous drawing.svg, if any;
+- the cartographer: its previous drawing.svg, or the prepared file to start from (layout.prepared: the canvas, the
+  styles and an empty group per room; nothing drawn);
 - after `agent-in --from-failed` (a send-back after agent-out refused the attempt, SPEC 22): the failed attempt's outputs
   in place of the previous ones, and previous/ with its notes.md, findings.json and last check report;
 - the decorator: the approved drawing.svg (its input, never its output), unwalked.json (the floor nobody walks, each
   piece with its reason, box and how much of it the drawing holds, from decorcheck.unwalked_doc), the water seen from
-  above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, if any.
+  above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, or prepared ones
+  (the canvas with the drawing's areas, no labels).
 
 Every placed file is read-only. The images are hardlinks (copies on Windows, or across file systems), so their
 originals are read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's. The role's check (drawcheck or
@@ -50,14 +54,15 @@ import subprocess
 import time
 from dataclasses import dataclass
 
+from . import layout as LY
 from .imgio import atomic_write, json_text
 
 SKILLS = '.claude/skills'
 WRITABLE = ('out', 'scratch', 'views', 'preview')
 STENCILS = 'assets/stencils'
 COMMON_DOCS = [('view.py', 'tools/mapgen/agent/view.py'), ('measure.py', 'tools/mapgen/agent/measure.py'),
-               ('style/style-sheet.md', 'docs/style/style-sheet.md'), ('style/tokens.json', 'docs/style/tokens.json'),
-               ('style/tokens.css', 'docs/style/tokens.css'), ('format.md', 'docs/ornaments/format.md')]
+               ('style/style-sheet.md', 'docs/style/style-sheet.md')]
+TOKENS, TOKENS_CSS = 'docs/style/tokens.json', 'docs/style/tokens.css'
 WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
 GALLERY = 'docs/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
@@ -210,8 +215,51 @@ def exits_doc(bundle, repo='.'):
     else:
         doc = {'generated': []}
     keep = [o for o in doc.get('generated', []) if str(o.get('source', {}).get('rule', '')).startswith('exit.')]
-    return {'about': 'the generated exit and passage-stub ornaments of this map; format.md describes the fields',
+    return {'about': 'the exit labels compose draws on this map: the anchor, the text and the arrow',
             'zone': doc.get('zone'), 'map': doc.get('map'), 'exits': keep}
+
+
+def _px_frame(frame):
+    """frame.json for a drawing role: the canvas and px per yalm instead of the client map's record."""
+    out = {k: frame[k] for k in ('map', 'zone', 'remapster_map', 'map_id', 'params') if k in frame}
+    return {**out, 'units': 'px', 'size': LY.SIZE, 'px_per_yalm': round(frame['s'] * LY.PX, 6)}
+
+
+def _px_exits(doc, frame):
+    """exits_doc in px, each anchor as its place on the map."""
+    from .frame import project
+    exits = []
+    for o in doc['exits']:
+        o = json.loads(json.dumps(o))
+        w = (o.get('anchor') or {}).get('world')
+        if w:
+            o['anchor'] = {'map': [round(float(v), 2) for v in project(frame, w['x'], w['y'])]}
+        exits.append(o)
+    return {**doc, 'units': 'px', 'exits': LY.labels_scaled(exits, LY.PX)}
+
+
+def _px_text(name, text, css, repo):
+    """A drawing role's file (its notes, outputs or input) as its sandbox holds it: in px."""
+    if name.endswith('.svg'):
+        return LY.to_px(text, name[:-len('.svg')], css)
+    if name == 'labels.json':
+        return json_text(LY.px_labels(text))
+    doc = json.loads(text)
+    for k in ('notes', 'findings'):
+        if isinstance(doc, dict) and k in doc:
+            doc[k] = [LY.px_entry(n) for n in doc[k]]
+    return json_text(doc if isinstance(doc, dict) else [LY.px_entry(f) for f in doc])
+
+
+def _room_areas(bundle):
+    """(id, name) of an area group per room the cartographer draws: the sub-areas its notes do not exclude."""
+    from .notes import excluded
+    out = excluded(bundle)[0]
+    if not bundle.exists('geometry', 'walkable.geojson'):
+        return []
+    rooms = {f['properties'].get('sub_area') for f in bundle.read_features('geometry', 'walkable.geojson')
+             if f['properties']['kind'] == 'interior'}
+    return [(f'room-{sa}', f'Room {sa}') for sa in sorted(r for r in rooms if r is not None and r not in out)]
 
 
 def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_failed=False):
@@ -224,6 +272,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     folder = folder_of(bundle, role)
     out = os.path.join(folder, 'out')
     failed = failed_attempt(folder, R) if from_failed else {}
+    failed_px = LY.px_folder(folder)
     if os.path.isdir(out) and os.listdir(out) and not (force or from_failed):
         raise SystemExit(f'{out} holds work: run agent-out first, pass --from-failed to start from it, or --force to '
                          'discard it')
@@ -246,20 +295,40 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         placed[rel] = src
     frame = bundle.frame()
     frame['params'] = {k: v for k, v in frame['params'].items() if k not in CHECK_PARAMS}
-    atomic_write(os.path.join(folder, 'frame.json'), json_text(frame))
+    atomic_write(os.path.join(folder, 'frame.json'), json_text(_px_frame(frame) if R.draws else frame))
     placed['frame.json'] = None
     if R.draws:
         _drawing_files(bundle, repo, R, folder, placed, link)
     for name in sorted(os.listdir(bundle.cache)) if os.path.isdir(bundle.cache) else []:
-        if name.startswith('gamemap.'):
+        if name == 'gamemap.json' and R.draws:
+            with open(os.path.join(bundle.cache, name), encoding='utf-8') as fh:
+                side = json.load(fh)
+            side.pop('grid', None)
+            if side.get('shift'):
+                side['shift'].pop('map_units', None)
+            atomic_write(os.path.join(folder, name), json_text(side))
+            placed[name] = None
+        elif name.startswith('gamemap.'):
             link(os.path.join(bundle.cache, name), name)
+    with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
+        css = fh.read()
     for name in sorted(os.listdir(bundle.zone)):
         if name == R.notes or name in R.inputs + R.outputs:  # copies: people edit notes while a sandbox stands
-            shutil.copyfile(os.path.join(bundle.zone, name), os.path.join(folder, name))
+            src, dst = os.path.join(bundle.zone, name), os.path.join(folder, name)
+            if R.draws:
+                with open(src, encoding='utf-8') as fh:
+                    atomic_write(dst, _px_text(name, fh.read(), LY.px_css(css), repo))
+            else:
+                shutil.copyfile(src, dst)
             placed[name] = None
+    if R.draws:
+        _prepare(bundle, R, folder, css, placed)
     if failed:
         os.makedirs(os.path.join(folder, PREVIOUS))
     for rel, data in failed.items():               # the failed attempt over the previous outputs from zones/
+        if R.draws and not failed_px:              # an attempt from before SPEC 25, in map units
+            data = (_px_text(os.path.basename(rel), data, LY.px_css(css), repo) if not rel.endswith('.md')
+                    else LY.px_text(data).replace('map units', 'px'))
         atomic_write(os.path.join(folder, rel), data)
         placed[rel] = None
     for rel in placed:
@@ -285,6 +354,20 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     return folder
 
 
+def _prepare(bundle, R, folder, css, placed):
+    """The files a drawing role starts from where it has no earlier ones: the canvas with the styles and empty area
+    groups (the rooms, or the drawing's areas), and for the decorator a labels.json with no labels."""
+    def put(name, text):
+        if name not in placed:
+            atomic_write(os.path.join(folder, name), text)
+            placed[name] = None
+    if R.name == 'cartographer':
+        put('drawing.svg', LY.prepared(LY.px_css(css, LY.CARTOGRAPHER_CLASSES), _room_areas(bundle)))
+    else:
+        put('decor.svg', LY.prepared(LY.px_css(css), LY.areas_of(LY.parse(os.path.join(folder, 'drawing.svg')))))
+        put('labels.json', json_text({'units': 'px', 'labels': []}))
+
+
 def failed_attempt(folder, R):
     """{path in the new sandbox: text} of the attempt in `folder`: its outputs (to the root, where the previous
     outputs go), and its out/notes.md, out/findings.json and last check report (to previous/). SystemExit when out/
@@ -307,24 +390,38 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     """The cartographer's and the decorator's files beyond the common ones: stencils, gallery, exits, brief, the
     decorator's unwalked.json, features and the layer maps."""
     from . import brief
+
+    def place(rel, text):
+        atomic_write(os.path.join(folder, rel), text)
+        placed[rel] = None
     os.makedirs(os.path.join(folder, 'style', 'stencils'), exist_ok=True)
     stencils = os.path.join(repo, STENCILS)
     for name in sorted(os.listdir(stencils)):
         if os.path.isfile(os.path.join(stencils, name)):
             shutil.copyfile(os.path.join(stencils, name), os.path.join(folder, 'style', 'stencils', name))
             placed[f'style/stencils/{name}'] = f'{STENCILS}/{name}'
+    with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
+        place('style/tokens.css', LY.px_css(fh.read()))
+    with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
+        sizes = json.load(fh)['stencils']
+    place('style/stencils.json', json_text({k: {n: v[n] for n in ('size_px', 'anchor_px') if n in v}
+                                            for k, v in sizes.items() if k != 'note'}))
     os.makedirs(os.path.join(folder, 'gallery'))
     for rel, src in gallery_files(bundle.frame()['zone'], repo):
+        if src == f'{GALLERY}/gallery.json':       # the captions; where each spot lies is for the script that cut it
+            with open(os.path.join(repo, src), encoding='utf-8') as fh:
+                doc = json.load(fh)
+            place(rel, json_text({'spots': [{k: v for k, v in s.items() if k not in ('at', 'size')}
+                                            for s in doc['spots']]}))
+            continue
         shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
         placed[rel] = src if src.startswith(GALLERY) else None
-    atomic_write(os.path.join(folder, 'exits.json'), json_text(exits_doc(bundle, repo)))
-    placed['exits.json'] = None
+    place('exits.json', json_text(_px_exits(exits_doc(bundle, repo), bundle.frame())))
     brief.build(bundle, repo)                     # from the notes and trim as they are now
     link(brief.path(bundle), 'brief.md')
     if R.name == 'decorator':
         from . import decorcheck
-        atomic_write(os.path.join(folder, 'unwalked.json'), json_text(decorcheck.unwalked_doc(bundle, repo)))
-        placed['unwalked.json'] = None
+        place('unwalked.json', json_text(decorcheck.unwalked_doc(bundle, repo)))
     extracted = bundle.extract
     has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
     if has_layers:
@@ -334,7 +431,10 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     # The level maps of SPEC 7 give way to the extracted layers: the height maps are committed, the texture maps cached.
     for d, level_maps in ((bundle.zone, 'heightmap.'), (bundle.cache, 'texturemap.')):
         for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-            if (d == bundle.zone and name == 'features.geojson') or (name.startswith(level_maps) and not has_layers):
+            if d == bundle.zone and name == 'features.geojson':
+                with open(os.path.join(d, name), encoding='utf-8') as fh:
+                    place(name, json_text(LY.px_geojson(json.load(fh))))
+            elif (name.startswith(level_maps) and not has_layers):
                 link(os.path.join(d, name), name)
 
 
@@ -572,6 +672,8 @@ def take_out(bundle, repo='.', role='cartographer'):
         raise SystemExit(f'{folder}: the sandbox fails L11, nothing copied:\n  ' + '\n  '.join(problems))
     from . import notes as N
     findings = _read_findings(folder)
+    if R.draws and LY.px_folder(folder):          # their boxes and words are in px (layout.units_box)
+        findings = [{**f, 'units': 'px'} for f in findings]
     if role == 'surveyor':
         from . import extract
         text, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, main))

@@ -7,14 +7,14 @@ outline  the floors in the box as straight runs. A floor is a stretch of the hei
          by at most --climb yalm (default: the frame's climb), so its outline runs along walls, ledges and the edge of
          what the layer shows. Each floor over --min-area yalm² (or only the one under --at U V) is printed with its
          heights, area and box, then its outline and holes (over --min-area) as straight runs simplified at --tol yalm: from and to in
-         map units, length in yalm, bearing in degrees (0 east, 90 south) and residual, the farthest the height map's
+         px, length in yalm, bearing in degrees (0 east, 90 south) and residual, the farthest the height map's
          edge strays from the run, in yalm. Runs along the box's border are marked: the floor goes on past the box.
-         Last comes an SVG path of the outline in map units. The runs are a measurement: choose which to keep, join
+         Last comes an SVG path of the outline, on whole px. The runs are a measurement: choose which to keep, join
          and straighten, the way the game map draws the place.
 line     the heights along a line, as stretches of floor (neighbouring samples within --climb) with where each starts
          and ends, its height range, and the steps between them.
 
-Coordinates are map units (the 512 space of drawing.svg, u east, v south). Reads only files in this folder: the
+Coordinates are px of the 2048 px map, as in drawing.svg (u east, v south). Reads only files in this folder: the
 height maps (heightmap.<L>.webp and their sidecars) and frame.json. Needs numpy, scipy and shapely.
 """
 import argparse
@@ -37,10 +37,10 @@ def frame():
 
 
 def heights(layer, u0, v0, u1, v1):
-    """(height in yalm with NaN where the layer shows nothing, pixels per map unit, (u, v) of pixel (0, 0)'s corner)."""
+    """(height in yalm with NaN where the layer shows nothing, image pixels per px, (u, v) of pixel (0, 0)'s corner)."""
     name = f'heightmap.{layer}'
     side = view.sidecar(name)
-    k = side['size'][0] / 512.0
+    k = side['size'][0] / view.SIZE
     arr = view.crop_source(name, u0, v0, u1 - u0, height=v1 - v0)
     h = side['height']
     f = h['min'] + arr[..., 0].astype(float) / 255 * (h['max'] - h['min'])
@@ -67,7 +67,7 @@ def floors(f, climb):
 
 
 def mask_polygon(mask, k, origin):
-    """The pixels of a mask as a polygon in map units: one box per run of pixels in a row, joined."""
+    """The pixels of a mask as a polygon in px: one box per run of pixels in a row, joined."""
     import shapely
     boxes = []
     for r in range(mask.shape[0]):
@@ -119,7 +119,7 @@ def runs(ring, eps):
 
 def outline(a):
     from shapely.geometry import Polygon
-    s = frame()['s']
+    s = frame()['px_per_yalm']
     climb = a.climb if a.climb is not None else frame()['params']['climb']
     u0, v0, u1, v1 = a.box
     f, k, origin = heights(a.layer, u0, v0, u1, v1)
@@ -135,7 +135,7 @@ def outline(a):
     eps = a.tol * s
     edge = 0.5 / k
     print(f'layer {a.layer}, box {u0:g} {v0:g} {u1:g} {v1:g}, climb {climb} yalm, runs simplified at {a.tol} yalm '
-          f'({s} map units per yalm)')
+          f'({s:g} px per yalm)')
     shown = small = 0
     for n, i in enumerate(order):
         m = lab == i
@@ -148,7 +148,7 @@ def outline(a):
         hv = f[m]
         b = poly.bounds
         print(f'\nfloor {n + 1}: {np.nanmin(hv):.1f} to {np.nanmax(hv):.1f} yalm (median {np.nanmedian(hv):.1f}), '
-              f'{area:.1f} yalm², box {b[0]:.2f} {b[1]:.2f} {b[2]:.2f} {b[3]:.2f}')
+              f'{area:.1f} yalm², box {b[0]:.0f} {b[1]:.0f} {b[2]:.0f} {b[3]:.0f}')
         paths, posts = [], 0
         for p in getattr(poly, 'geoms', [poly]):
             holes = [r for r in p.interiors if Polygon(r).area >= a.min_area * s * s]
@@ -157,15 +157,15 @@ def outline(a):
                 rs = runs(ring, eps)
                 if not rs:
                     continue
-                print(f'  {kind}: from -> to (map units), length (yalm), bearing (°), residual (yalm)')
+                print(f'  {kind}: from -> to (px), length (yalm), bearing (°), residual (yalm)')
                 for p0, p1, res in rs:
                     border = (all(abs(x - u0) < edge for x in (p0[0], p1[0])) or all(abs(x - u1) < edge for x in (p0[0], p1[0]))
                               or all(abs(y - v0) < edge for y in (p0[1], p1[1])) or all(abs(y - v1) < edge for y in (p0[1], p1[1])))
                     d = p1 - p0
-                    print(f'    ({p0[0]:.2f}, {p0[1]:.2f}) -> ({p1[0]:.2f}, {p1[1]:.2f})  {math.hypot(*d) / s:5.1f}  '
+                    print(f'    ({p0[0]:.1f}, {p0[1]:.1f}) -> ({p1[0]:.1f}, {p1[1]:.1f})  {math.hypot(*d) / s:5.1f}  '
                           f'{math.degrees(math.atan2(d[1], d[0])) % 360:5.1f}  {res / s:4.2f}'
                           + ('  box edge' if border else ''))
-                paths.append('M' + ' L'.join(f'{q[0]:.2f},{q[1]:.2f}' for q, _, _ in rs) + ' Z')
+                paths.append('M' + ' L'.join(f'{q[0]:.0f},{q[1]:.0f}' for q, _, _ in rs) + ' Z')
         if posts:
             print(f'  {posts} holes under {a.min_area} yalm² left out (posts, planters)')
         print(f'  d="{" ".join(paths)}"')
@@ -173,17 +173,17 @@ def outline(a):
 
 
 def line(a):
-    s = frame()['s']
+    s = frame()['px_per_yalm']
     climb = a.climb if a.climb is not None else frame()['params']['climb']
     u0, v0, u1, v1 = a.box
     name = f'heightmap.{a.layer}'
     side = view.sidecar(name)
-    k = side['size'][0] / 512.0
+    k = side['size'][0] / view.SIZE
     n = max(2, int(math.hypot(u1 - u0, v1 - v0) * k) + 1)
     t = np.linspace(0, 1, n)
     us, vs = u0 + t * (u1 - u0), v0 + t * (v1 - v0)
-    lo_u, lo_v = min(u0, u1) - 1, min(v0, v1) - 1
-    f, kk, origin = heights(a.layer, lo_u, lo_v, max(u0, u1) + 1, max(v0, v1) + 1)
+    lo_u, lo_v = min(u0, u1) - 4, min(v0, v1) - 4
+    f, kk, origin = heights(a.layer, lo_u, lo_v, max(u0, u1) + 4, max(v0, v1) + 4)
     c = np.clip(((us - origin[0]) * kk).astype(int), 0, f.shape[1] - 1)
     r = np.clip(((vs - origin[1]) * kk).astype(int), 0, f.shape[0] - 1)
     h = f[r, c]
@@ -195,21 +195,21 @@ def line(a):
             while j + 1 < n and np.isfinite(h[j + 1]) and abs(h[j + 1] - h[j]) <= climb:
                 j += 1
             seg = h[i:j + 1]
-            print(f'  floor ({us[i]:.2f}, {vs[i]:.2f}) -> ({us[j]:.2f}, {vs[j]:.2f})  '
+            print(f'  floor ({us[i]:.1f}, {vs[i]:.1f}) -> ({us[j]:.1f}, {vs[j]:.1f})  '
                   f'{math.hypot(us[j] - us[i], vs[j] - vs[i]) / s:5.1f} yalm  {seg.min():.1f} to {seg.max():.1f} yalm')
             if j + 1 < n and np.isfinite(h[j + 1]):
-                print(f'  step at ({us[j + 1]:.2f}, {vs[j + 1]:.2f}): {h[j]:.1f} -> {h[j + 1]:.1f} yalm')
+                print(f'  step at ({us[j + 1]:.1f}, {vs[j + 1]:.1f}): {h[j]:.1f} -> {h[j + 1]:.1f} yalm')
         else:
             while j + 1 < n and not np.isfinite(h[j + 1]):
                 j += 1
-            print(f'  nothing ({us[i]:.2f}, {vs[i]:.2f}) -> ({us[j]:.2f}, {vs[j]:.2f})')
+            print(f'  nothing ({us[i]:.1f}, {vs[i]:.1f}) -> ({us[j]:.1f}, {vs[j]:.1f})')
         i = j + 1
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('what', choices=['outline', 'line'])
-    p.add_argument('box', type=float, nargs=4, metavar='N', help='u0 v0 u1 v1 in map units')
+    p.add_argument('box', type=float, nargs=4, metavar='N', help='u0 v0 u1 v1 in px of the 2048 px map')
     p.add_argument('--layer', help='the layer (default the first)')
     p.add_argument('--tol', type=float, default=0.5, help='outline: simplify the runs at this many yalm')
     p.add_argument('--climb', type=float, help='the largest step within one floor in yalm (default the frame\'s)')

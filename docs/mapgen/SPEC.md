@@ -263,6 +263,8 @@ Calibrated on the 53 treads of 245's cartographer pass 2, grouped into its 12 fl
 
 ## 9. The agent's drawing contract
 
+The canvas, the units and the groups of 9.1 to 9.3 and of sections 19 to 23 are those of the maps finished before section 25, which changes them for every new drawing: px instead of map units, area groups instead of layer groups.
+
 ### 9.1 Inputs
 
 The agent works in a sandbox folder, `agent-in/` in the map's run folder (`<work root>/runs/<zone>/map<N>/`, section 24). The `agent-in` stage fills it with exactly these files, so what the agent can see is defined by the folder, not by trust. Large files are hardlinked, not copied: there are up to about 400 MB of texture maps per map. Symlinks are not used, since they would point outside the sandbox. Every file `agent-in` places is made read-only, so a scratch script cannot change an original in `zones/` through a hardlink. A hardlink shares the inode, so the original becomes read-only too. Every writer (`imgio` and the geojson and JSON writers) therefore writes a temporary file and renames it over the target, which works on a read-only file in a writable folder. Only `out/`, `scratch/`, `views/` and `preview/` are writable.
@@ -955,6 +957,29 @@ Recast (`build/third_party/`) is a build tool, not pipeline output, and stays in
 **Archive.** When a map's PR has merged, its run is archived: one `tar.xz` (Python's `tarfile`, on every platform) in `archive/`, read back whole before `runs/<zone>/map<N>/` is deleted. `archive <map>` does one by hand. `all` and `regress` sweep first: a run is merged when the decorator's outputs in its `decor-in/out/` are the files on `origin/master` in the map's `zones/` folder (git blobs, no network; a stale `origin/master` only delays it). A run that never reached the decorator, or whose outputs were edited by hand after `agent-out`, waits for `archive <map>`.
 
 **Prune.** After the sweep, when the work root is at or above 90% full, the oldest archives are deleted until it is at or below 50%: every `.tar.xz` in `archive/`, whatever follows its date, ordered by its leading date and then its name, with undated ones first. Full means the work root's own size against `workDirCapacity` (GB) in `local.settings.json` when that is set, else the disk that holds it. `runs/` and `cache/` are never pruned; if no archive is left and it is still above 90%, `mapgen` warns. Each archive and deletion is logged and appended to `archive/archive.log`.
+
+## 25. One canvas of 2048 px, pieces grouped by area
+
+Added 2026-12-17, the owner's request: "name the walls and floors and try to keep them organized in groups like their logical areas", "set up the svg file for us with a regular scale set to 2048x2048 so that the agents can build it in pixel-space", "try to keep points on whole numbers where it makes sense", "use simple shapes", and lines that follow the floor's texture.
+
+**The boundary.** The agents work in px of the 2048 px map and see no other unit for a position. The Python code and the data stay in map units (512, 4 px each), and `layout.py` is the one place that converts: every reader (`drawcheck`, `decorcheck`, `compose`, `check`, `sheets`) gets a drawing, decor or labels file through it, in map units. `map.svg` keeps its 512 viewBox, so the runtime, the ornaments and the hand work in old maps are not touched.
+
+**The area layout** of `drawing.svg` and `decor.svg`:
+- `<svg width="2048" height="2048" viewBox="0 0 2048 2048">`, the styles in `<defs><style id="rm-tokens">` (written by `agent-in`, ignored by the readers), then one `<g id="victory-square" data-name="Victory Square">` per area.
+- `drawing.svg`: an area holds its pieces themselves, `floor-<n>`, `wall-<n>` and `ledge-<n>`, each number once, with an optional `data-name`. `data-layer` gives the layer (`floor-L<k>`, `context`, `interiors`, `walls`, `walls-hidden`); without it a floor is on `floor-L0`, a wall or ledge on `walls`. The reader sorts the pieces into 9.2's layers, so a floor of one area never covers a wall of another.
+- `decor.svg`: the same areas, plus any for what lies outside them. Each element directly in an area names its layer (`water`, `landmarks`, `decorations`, `stairs`, `doors`).
+- Strokes use the px classes `rm-s-*`; the reader swaps them for `rm-m-*`, so a line has the same width on the finished map as in the drawing. Widths and dashes as attributes are errors.
+- `labels.json` says `"units": "px"`.
+- A file with the 512 viewBox is read as 9.2 describes it. Nothing converts a finished map in `zones/`.
+- `map.svg` keeps each piece's id and `data-name`, and adds its area as `data-area`.
+
+**The prepared files.** `agent-in` writes the file an agent starts from: the canvas, the styles and empty area groups (a group `room-<sub-area>` per room for the cartographer, the drawing's areas for the decorator). It draws nothing: the owner decided against a scripted pre-fill. A map drawn before starts from its own drawing. One in the 512 layout is converted in the sandbox's copy, every shape the same, its pieces numbered, with their old ids as `data-name`, in one group `unsorted` (`drawcheck` warns until it is sorted out). The decorator's converted copy counts as the approved drawing (`decorcheck.original_blob`).
+
+**The sandbox in px.** `frame.json` gives `px_per_yalm`. `features.geojson`, `exits.json`, `unwalked.json`, the game map's shift, the role's notes, the brief, `view.py`, `measure.py` and the check reports are in px, areas in yalm². `layout.px_text` converts the coordinates that notes, findings and `trim.json` give in their words. `style/tokens.css` holds the px classes only, `style/stencils.json` replaces `tokens.json`, and the decorator's `skill/labels.md` replaces `format.md`. A drawing role's findings are stored with `"units": "px"`, and the brief and the sheets read both. `notes add --box` and the surveyor, who draws no SVG, stay in map units.
+
+**Shapes.** Every reader takes `rect` (with `rx`, `ry`), `polygon`, `polyline`, `line`, `circle`, `ellipse` and `path`, arcs included, filled or stroked. In the area layout a shape that returns to its start is closed, and the over-detail and long-wall measures count a curve by the points it is drawn with. `drawcheck` reports the share of coordinates on whole px; it is never an error.
+
+**Lines follow the floor.** On brick, tile or planks a wall is probably straight or a regular shape (`wall_built`); on rock, sand, grass or snow it probably is not (`wall`). This is the cartographer's judgement, not a check. So that `compose` does not fight it, the class alone decides the wobble in the area layout, whatever the kind of map, and a closed line wobbles with no seam. In the 512 layout only fields wobble, as before.
 
 ## Review responses
 
