@@ -514,14 +514,13 @@ class LedgeTests(Base):
         self.data = DC.Data(self.b)
         self.assertEqual(self.errors(self.good(walls=GOOD_WALLS.replace(SIDES, ''))), [])
 
-    def test_a_dashed_line_is_no_edge_line_unless_a_floor_covers_it(self):
-        text = self.good(walls=GOOD_WALLS.replace(SIDES, ''), hidden=GOOD_HIDDEN + SIDES)
-        got = self.found(text)
-        self.assertEqual(len(got), 2)
-        self.assertIn('with only a dashed line', got[0][0])
-        roofed = text.replace('<g id="interiors">', '<g id="floor-L2"><path class="rm-f-floor_built" d="'
-                              + poly_d(45, 8, 60, 52) + '"/></g><g id="interiors">')
-        self.assertEqual(self.found(roofed), [])
+    def test_a_dashed_line_is_an_edge_line(self):
+        bare = GOOD_WALLS.replace(SIDES, '')
+        self.assertEqual(self.found(self.good(walls=bare, hidden=GOOD_HIDDEN + SIDES)), [])
+        got = self.found(self.good(walls=bare, hidden=GOOD_HIDDEN + ' M50,10 L50,20 M50,30 L50,50 M54,10 L54,50'))
+        self.assertEqual(len(got), 1, got)                            # the stretch with no line at all
+        self.assertIn('with no line (box ', got[0][0])
+        self.assertTrue(20 <= got[0][1][1] <= 30)
 
     def test_a_house_wall_is_no_drop(self):
         """The street runs on under the crossbar, but the layer that shows the crossbar has a house on its west side."""

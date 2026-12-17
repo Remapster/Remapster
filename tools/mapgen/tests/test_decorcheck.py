@@ -157,14 +157,17 @@ class CheckTests(Decorator):
         (c, m), = self.errors(decor=self.with_doors(self.DOOR))
         self.assertEqual((c, 'already has a door symbol' in m), ('doors', True), m)
 
-    def test_solid_lines_only(self):
+    def test_line_styles_come_from_the_classes(self):
         line = 'class="rm-m-detail" d="M185,50 L185,90"'
         self.assertIn(line, DECOR)
-        for soft in ('class="rm-m-trail" d="M185,50 L185,90"', line + ' stroke-dasharray="1 1"', line + ' opacity="0.4"',
+        trail = line.replace('rm-m-detail', 'rm-m-trail')               # the style guide's dashed line
+        self.assertEqual(self.errors(decor=DECOR.replace(line, trail)), [])
+        for soft in (line + ' stroke-dasharray="1 1"', trail + ' stroke-dasharray="1 1"', line + ' opacity="0.4"',
+                     line + ' stroke-opacity="0.6"', line.replace('rm-m-detail', 'rm-f-edge_glow'),
                      line + ' fill="url(#rm-hatch-mountain-m)"', line.replace('rm-m-detail', 'rm-f-mountain_wash')):
             with self.subTest(soft=soft):
                 got = self.errors(decor=DECOR.replace(line, soft))
-                self.assertEqual([c for c, _ in got], ['solid lines'], got)
+                self.assertEqual([c for c, _ in got], ['plain lines'], got)
                 self.assertIn('counter', got[0][1])
         one_way = '<path class="rm-m-decoration rm-c-one_way" d="M100,25 L104,25"/>'
         self.assertEqual(self.errors(decor=DECOR.replace('<path id="counter"', one_way + '<path id="counter"')), [])
