@@ -191,12 +191,13 @@ ROLE_OF = {'drawing.svg': 'cartographer', 'decor.svg': 'decorator', 'labels.json
 
 
 def _git(repo, *args):
+    """git's output, its line ends (CRLF on Windows too) stripped, or None."""
     import subprocess
     try:
-        r = subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True)
-    except FileNotFoundError:
+        r = subprocess.run(['git', '-C', repo, *args], capture_output=True, stdin=subprocess.DEVNULL)
+    except OSError:                               # no git on this machine
         return None
-    return r.stdout.strip() if r.returncode == 0 else None
+    return r.stdout.decode('utf-8', 'replace').strip() if r.returncode == 0 else None
 
 
 _GIT = {}
@@ -204,8 +205,8 @@ _GIT = {}
 
 def git_state(place, path):
     """(short commit, its unix time, its date) of a file committed and unchanged since, or None."""
-    rel = os.path.relpath(os.path.realpath(path), os.path.realpath(place.base))
-    if rel.startswith('..'):
+    rel = _ximap().rel_in(path, place.base)       # with /, as git takes it on every system
+    if rel is None:
         return None
     key = (place.base, rel)
     if key not in _GIT:
@@ -229,16 +230,15 @@ def made_at(place, path):
 def stamp(place, path):
     """Where a file came from, in a few words."""
     from time import localtime, strftime
-    b = place.bundle
-    real = os.path.realpath(path)
+    x, b = _ximap(), place.bundle
     t = strftime('%Y-%m-%d %H:%M', localtime(os.path.getmtime(path)))
     g = git_state(place, path)
     if g:
         return f'commit {g[0]} {g[2]}'
     for root, word in ((b.root, 'run'), (b.cache, 'cache')):
-        if real.startswith(os.path.realpath(root) + os.sep):
+        if x.within(path, root):
             return f'{word}, {t}'
-    if not os.path.relpath(real, os.path.realpath(place.base)).startswith('..'):
+    if x.within(path, place.base):
         return f'not committed, {t}'
     return t
 
@@ -266,14 +266,12 @@ def code_time(place, paths):
 
 def warnings(place, paths):
     """[(path, why)]: the sources that are out of date, each with the command that refreshes it. Nothing is rebuilt."""
-    b, out = place.bundle, []
-    zone = os.path.realpath(b.zone)
+    x, b, out = _ximap(), place.bundle, []
     key = place.key
     stale = None
     for path in paths:
-        real, name = os.path.realpath(path), os.path.basename(path)
-        in_zones = os.path.dirname(real) == zone
-        in_extract = os.path.dirname(real) == os.path.realpath(b.extract)
+        name, folder = os.path.basename(path), os.path.dirname(x.real(path))
+        in_zones, in_extract = x.same(folder, b.zone), x.same(folder, b.extract)
         role = ROLE_OF.get(name) or ('surveyor' if in_extract and not name.startswith('water') else None)
         if (in_zones or in_extract) and (role or name == 'map.svg'):
             if stale is None:
@@ -309,13 +307,22 @@ def warnings(place, paths):
     return out
 
 
+def drawing_hashes(path):
+    """The hash compose records for a drawing, as the file is and with its line ends made LF: a Windows checkout
+    (git's `text=auto`) has CRLF where the drawing was composed with LF."""
+    with open(path, 'rb') as fh:
+        data = fh.read()
+    import hashlib
+    return {file_hash(path), hashlib.sha256(data.replace(b'\r\n', b'\n')).hexdigest()[:16]}
+
+
 def map_late(place, path):
     """Why a composed map (zones/ map.svg or a preview's) is older than what it is made from."""
     b = place.bundle
     with open(path, encoding='utf-8') as fh:
         head = fh.read(4096)
     box = os.path.dirname(os.path.dirname(path))
-    if os.path.dirname(os.path.realpath(path)) == os.path.realpath(b.zone):
+    if _ximap().same(os.path.dirname(_ximap().real(path)), b.zone):
         drawing, parts = os.path.join(b.zone, 'drawing.svg'), [os.path.join(b.zone, n) for n in ('decor.svg', 'labels.json')]
         parts += [os.path.join(b.zone, n) for n in os.listdir(b.zone) if re.fullmatch(r'heightmap\.L\d+\.(webp|json)', n)]
     elif os.path.basename(box) == 'decor-in':
@@ -324,7 +331,7 @@ def map_late(place, path):
         drawing, parts = os.path.join(box, 'out', 'drawing.svg'), []
     out = []
     made = re.search(r'\bdrawing="(\w+)"', head)
-    if made and os.path.exists(drawing) and made.group(1) != file_hash(drawing):
+    if made and os.path.exists(drawing) and made.group(1) not in drawing_hashes(drawing):
         out.append(f'composed from another {place.show(drawing)} than the one there now; run `mapgen compose {place.key}`'
                    + (' --preview' if 'preview' in path else ''))
     when = made_at(place, path)

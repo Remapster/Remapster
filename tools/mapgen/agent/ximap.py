@@ -102,6 +102,26 @@ def corner(text, last):
     return (x + side, y + side) if last else (x, y)
 
 
+NUMBER = r'\s*-?\d+(?:\.\d+)?\s*'
+
+
+def two_corners(words):
+    """The two corners among the command's words. PowerShell hands an unquoted 1200,640 to a program as two words,
+    1200 and 640, so two bare numbers in a row are one corner."""
+    out, i = [], 0
+    while i < len(words):
+        if i + 1 < len(words) and re.fullmatch(NUMBER, words[i]) and re.fullmatch(NUMBER, words[i + 1]):
+            out.append(f'{words[i].strip()},{words[i + 1].strip()}')
+            i += 2
+        else:
+            out.append(words[i])
+            i += 1
+    if len(out) != 2:
+        raise Wrong(f'give two corners, top-left and bottom-right, not {" ".join(words)!r}; in PowerShell put quotes '
+                    "round a corner in px: '1200,640'")
+    return out
+
+
 def parse_box(first, second):
     """(x0, y0, x1, y1) in px of two corners."""
     box = corner(first, False) + corner(second, True)
@@ -125,6 +145,58 @@ def check_size(box, zoom):
                 + f'--zoom {zoom} takes a box of up to {most} x {most} px ({most / CELL:g} cells a side)')
 
 
+# ---- paths, the same on Windows and POSIX ---------------------------------------------------------------------------
+
+def real(path, pm=os.path):
+    """A path as the system finds it: links, junctions and 8.3 short names resolved, without Windows' `\\\\?\\`
+    prefix. `pm` is the path module (ntpath in the tests)."""
+    p = pm.realpath(path)
+    if p.startswith('\\\\?\\UNC\\'):
+        p = '\\\\' + p[8:]
+    elif p.startswith('\\\\?\\'):
+        p = p[4:]
+    return p
+
+
+def within(path, root, pm=os.path):
+    """Whether `path` lies in the folder `root` (or is it), compared as the system compares names: case-blind on
+    Windows. A path on another drive is outside."""
+    a, b = pm.normcase(real(path, pm)), pm.normcase(real(root, pm))
+    try:
+        return pm.commonpath([a, b]) == b
+    except ValueError:                            # another drive, or one path relative and one absolute
+        return False
+
+
+def rel_in(path, root, pm=os.path):
+    """`path` relative to `root` with / between names, or None when it lies outside."""
+    if not within(path, root, pm):
+        return None
+    rel = pm.relpath(real(path, pm), real(root, pm))
+    return '.' if rel == pm.curdir else rel.replace(pm.sep, '/')
+
+
+def same(a, b, pm=os.path):
+    """Whether two paths name one file or folder."""
+    return pm.normcase(real(a, pm)) == pm.normcase(real(b, pm))
+
+
+def show_from(path, base, pm=os.path):
+    """A path as people read it: relative to `base` when it lies there, else in full."""
+    rel = rel_in(path, base, pm)
+    return path if rel is None else rel.replace('/', pm.sep)
+
+
+def safe_output():
+    """Never crash on a character the console cannot show (a Windows console in cp1252 or cp437): write it escaped.
+    The encoding itself stays the console's, so what it can show reads as it should."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors='backslashreplace')
+        except (AttributeError, ValueError):     # replaced by something without reconfigure, or closed
+            pass
+
+
 # ---- where the files are ---------------------------------------------------------------------------------------------
 
 REPLAY = "the surveyor's replay, `mapgen extract build {map}`"
@@ -142,7 +214,7 @@ class Place:
         return STEPS[name].format(map=self.key)
 
     def show(self, path):
-        return os.path.relpath(path, self.base)
+        return show_from(path, self.base)
 
     def svg(self, name):
         """The path of a vector map or Missing."""
@@ -222,14 +294,23 @@ class Sandbox(Place):
         return super().step(name)
 
     def inside(self, path):
-        root = os.path.realpath(self.base)
-        if os.path.commonpath([root, os.path.realpath(path)]) != root:
+        if not within(path, self.base):
             raise Wrong(f'{self.show(path)} leads out of this folder')
         return path
 
+    def raster(self, name):
+        """As for any place, and the sidecar and every file it names must lie in the folder too."""
+        d = super().raster(name)
+        side = self.inside(os.path.join(d, f'{name}.json'))
+        with open(side, encoding='utf-8') as fh:
+            tiles = json.load(fh).get('tiles') or [{'file': f'{name}.webp'}]
+        for t in tiles:
+            self.inside(os.path.join(d, t['file']))
+        return d
+
     def stamp(self, path):
         """Where a file in the sandbox came from: agent-in placed it, or the agent wrote it."""
-        rel = self.show(path).replace(os.sep, '/')
+        rel = rel_in(path, self.base) or path
         if rel in self.placed():
             return f'placed by agent-in {when(os.path.join(self.base, "MANIFEST.txt"))}'
         return f'the agent\'s own, {when(path)}'
@@ -243,8 +324,7 @@ class Sandbox(Place):
             return {line.split()[2] for line in fh if line.strip() and not line.startswith('#')}
 
     def check_out(self, folder):
-        ok = [os.path.realpath(os.path.join(self.base, d)) for d in ('views', 'scratch')]
-        if not any(os.path.commonpath([d, os.path.realpath(folder)]) == d for d in ok):
+        if not any(within(folder, os.path.join(self.base, d)) for d in ('views', 'scratch')):
             raise Wrong(f'--out {folder}: in a sandbox pictures go in views/ or scratch/')
 
 
@@ -278,10 +358,6 @@ class Repository(Place):
         self.css, self.stencils = at(repo, 'docs/style/tokens.css'), at(repo, 'assets/stencils/stencils.svg')
         self.out = at(b.root, 'views')
 
-    def show(self, path):
-        rel = os.path.relpath(path, self.base)
-        return path if rel.startswith('..') else rel
-
     def stamp(self, path):
         return self.more.stamp(self, path)
 
@@ -305,8 +381,8 @@ class Repository(Place):
             d = os.path.dirname(d)
         try:
             r = subprocess.run(['git', '-C', d, 'check-ignore', '-q', os.path.join(os.path.abspath(folder), 'x.png')],
-                               capture_output=True)
-        except FileNotFoundError:
+                               capture_output=True, stdin=subprocess.DEVNULL)
+        except OSError:                           # no git on this machine
             return
         if r.returncode == 1:
             raise Wrong(f'--out {folder}: git does not ignore it, and these pictures hold the game\'s data; use build/ '
@@ -405,16 +481,24 @@ def viewport(text, box, size):
     return text[:m.start()] + root + text[m.end():]
 
 
+TEMP_KW = {'ignore_cleanup_errors': True} if sys.version_info >= (3, 10) else {}   # a virus scanner may hold a file
+
+
 def rsvg(text, size):
     """An SVG document as an RGBA picture."""
     if not shutil.which('rsvg-convert'):
         raise Missing('no rsvg-convert on this machine', 'installing librsvg (docs/mapgen/INSTALL.md)')
-    with tempfile.TemporaryDirectory() as d:
+    # Each file is closed before rsvg-convert opens it, and the picture is read in full before the folder goes, as
+    # Windows will not delete an open file. The paths are the system's own (C:\...), which MSYS2's native
+    # rsvg-convert takes as they are.
+    with tempfile.TemporaryDirectory(**TEMP_KW) as d:
         a, b = os.path.join(d, 'c.svg'), os.path.join(d, 'c.png')
-        with open(a, 'w', encoding='utf-8') as fh:
+        with open(a, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(text)
-        subprocess.run(['rsvg-convert', '-w', str(size[0]), '-h', str(size[1]), a, '-o', b], check=True)
+        subprocess.run([shutil.which('rsvg-convert'), '-w', str(size[0]), '-h', str(size[1]), a, '-o', b], check=True,
+                       stdin=subprocess.DEVNULL)
         with Image.open(b) as im:
+            im.load()
             return im.convert('RGBA')
 
 
@@ -890,8 +974,14 @@ def wanted(place, text):
 # ---- what goes on a picture --------------------------------------------------------------------------------------------
 
 @functools.lru_cache(maxsize=None)
+@functools.lru_cache(maxsize=None)
 def font(size):
-    return ImageFont.load_default(size=size)
+    """Pillow's own font at `size`, the same on every system (no font file of Linux or Windows is needed); an old Pillow
+    without FreeType gives its small fixed font."""
+    try:
+        return ImageFont.load_default(size=size)
+    except (TypeError, OSError, ImportError, AttributeError):
+        return ImageFont.load_default()
 
 
 def gridlines(img, box, scale, k=1.0):
@@ -1103,7 +1193,7 @@ def crop(place, box, zoom, maps, grid=False, ruler=False, out=None):
             for label, p in ok]
     if len(made) > 1:
         names = '+'.join(label.replace(':', '.') for label, _ in made)
-        names = names if len(names) <= 100 else f'{names[:90]}+{len(made)}types'
+        names = names if len(names) <= 60 else f"{names[:50]}+{len(made)}types"
         head = f'zone {place.zone} map {place.n}: ({box[0]}, {box[1]}) to ({box[2]}, {box[3]}) px, zoom {zoom}'
         jobs.append((f'sheet-{names}-{where}.png', 'sheet', lambda: sheet(view, made, grid, head)))
     with ThreadPoolExecutor(WORKERS) as pool:
@@ -1147,10 +1237,11 @@ def main(argv=None):
     c = sub.add_parser('crop', help='draw a box of the map')
     c.add_argument('zone', type=int)
     c.add_argument('map', type=int, help='the map of the zone, 1 for most')
-    c.add_argument('first', metavar='top-left', help='1200,640 or H-8 or H-8/b3')
-    c.add_argument('second', metavar='bottom-right', help='the same; a cell means its bottom-right corner')
+    c.add_argument('corners', nargs='+', metavar='corner',
+                   help='top-left, then bottom-right: 1200,640 or H-8 or H-8/b3; a cell as the second means its '
+                   'bottom-right corner')
     c.add_argument('--zoom', type=int, choices=ZOOMS, default=1, help='image pixels per px of the map (default 1)')
-    c.add_argument('--maps', required=True, help='comma-separated types: ' + ', '.join(TYPES))
+    c.add_argument('--maps', required=True, nargs='+', help='comma-separated types: ' + ', '.join(TYPES))
     c.add_argument('--gridlines', action='store_true', help='the map\'s cells and 4 x 4 sub-cells, with their names')
     c.add_argument('--ruler', action='store_true', help='a ruler in px round each single picture (a sheet always has it)')
     c.add_argument('--out', help='the folder to write to (default: views/ in a sandbox, else in the map\'s run folder)')
@@ -1162,14 +1253,15 @@ def main(argv=None):
             q.add_argument('--from', dest='source', choices=('run', 'zones'), default='run',
                            help='run (default): the run\'s newest work in the work root first (the roles\' out/, what '
                            'agent-in placed, the previews), then zones/; zones: only the committed files')
+    safe_output()
     a = p.parse_args(argv)
     try:
         place = place_of(a)
         if a.what == 'types':
             print('\n'.join(types(place)))
             return OK
-        box = parse_box(a.first, a.second)
-        code, written, missing, view = crop(place, box, a.zoom, a.maps, a.gridlines, a.ruler, a.out)
+        box = parse_box(*two_corners(a.corners))
+        code, written, missing, view = crop(place, box, a.zoom, ','.join(a.maps), a.gridlines, a.ruler, a.out)
     except Wrong as e:
         print(f'ximap: {e}', file=sys.stderr)
         return WRONG

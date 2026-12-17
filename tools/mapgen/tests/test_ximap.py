@@ -463,3 +463,125 @@ class OutFolder(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Windows(Base):
+    """What differs on Windows, checked here: its paths (ntpath), a drive of their own, a console in cp1252, the words
+    PowerShell may split, git's CRLF, a checkout with CRLF, and a Pillow without its sized font."""
+
+    def test_paths_compared_as_windows_does(self):
+        import ntpath
+        within, rel_in = (lambda a, b: X.within(a, b, ntpath)), (lambda a, b: X.rel_in(a, b, ntpath))
+        self.assertTrue(within(r'C:\Work\Runs\230\map1\agent-in\out\drawing.svg', r'c:\work\runs\230\MAP1\agent-in'))
+        self.assertFalse(within(r'D:\work\runs\230\map1\agent-in', r'C:\work\runs\230\map1\agent-in'))   # no ValueError
+        self.assertFalse(within(r'C:\work\agent-in2\x.svg', r'C:\work\agent-in'))
+        self.assertFalse(within(r'C:\work\agent-in\..\cache\x.webp', r'C:\work\agent-in'))
+        self.assertFalse(within(r'agent-in\x.svg', r'C:\work'))                                       # mixed kinds
+        self.assertTrue(within(r'\\?\C:\work\agent-in\views', r'C:\work\agent-in'))
+        self.assertTrue(within(r'\\?\UNC\server\share\work\x.svg', r'\\server\share\work'))
+        self.assertEqual(rel_in(r'C:\Repo\zones\245\map1\drawing.svg', r'c:\repo'), 'zones/245/map1/drawing.svg')
+        self.assertIsNone(rel_in(r'D:\work\cache\245\map1\gamemap.webp', r'C:\repo'))
+        self.assertEqual(X.show_from(r'D:\work\cache\x.webp', r'C:\repo', ntpath), r'D:\work\cache\x.webp')
+        self.assertEqual(X.show_from(r'C:\repo\zones\x.svg', r'C:\repo', ntpath), r'zones\x.svg')
+        self.assertTrue(X.same(r'C:\Work\Zones\245', r'c:\work\zones\245\.', ntpath))
+
+    def test_another_drive_is_outside_not_a_crash(self):
+        """commonpath raises ValueError for paths on two drives: the sandbox says the file leads out of it."""
+        from unittest import mock
+        with mock.patch.object(self.x.os.path, 'commonpath', side_effect=ValueError("Paths don't have the same drive")):
+            self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'floorplan', code=2)
+            self.assertIn('leads out of this folder', self.err)
+            with self.assertRaisesRegex(self.x.Wrong, 'views/ or scratch/'):
+                self.x.Sandbox(self.dir).check_out(os.path.join(self.dir, 'views'))
+
+    def test_a_tile_out_of_the_folder_is_refused(self):
+        with open(os.path.join(self.dir, 'texturemap.L0.json'), encoding='utf-8') as fh:
+            side = json.load(fh)
+        side['tiles'] = [{'file': os.path.join('..', 'elsewhere.webp'), 'x': 0, 'y': 0, 'w': 1024, 'h': 1024}]
+        with open(os.path.join(self.dir, 'texturemap.L0.json'), 'w', encoding='utf-8') as fh:
+            json.dump(side, fh)
+        self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'texture:L0', code=2)
+        self.assertIn('leads out of this folder', self.err)
+
+    def test_a_cp1252_console_never_crashes(self):
+        """A folder named with characters cp1252 lacks: the paths print escaped, and the run succeeds."""
+        for enc in ('cp1252', 'cp437'):
+            with self.subTest(enc):
+                where = os.path.join(self.dir, 'scratch', 'ジュノ→')
+                r = subprocess.run([sys.executable, os.path.join(self.dir, 'ximap.py'), 'crop', '900', '1', 'H-8', 'H-8',
+                                    '--maps', 'texture', '--out', where], capture_output=True,
+                                   env={**os.environ, 'PYTHONIOENCODING': enc, 'PYTHONUTF8': '0'})
+                self.assertEqual(r.returncode, 0, r.stderr.decode(enc, 'replace'))
+                self.assertIn(b'\\u30b8', r.stdout)
+                self.assertNotIn(b'Traceback', r.stderr)
+                self.assertEqual(len(os.listdir(where)), 1)
+
+    def test_words_powershell_may_split(self):
+        """1200,640 as 1200 640 and --maps a,b as a b still mean what was meant."""
+        self.assertEqual(X.two_corners(['1200', '640', '1456', '896']), ['1200,640', '1456,896'])
+        self.assertEqual(X.two_corners(['-16', '0', 'H-8']), ['-16,0', 'H-8'])
+        self.assertEqual(X.two_corners(['H-8/b3', '1456.5', '896']), ['H-8/b3', '1456.5,896'])
+        self.assertEqual(X.two_corners([' -16,0', 'H-8']), [' -16,0', 'H-8'])
+        for words in (['1200', '640', '1456', '896', '7'], ['H-8'], ['H-8', 'H-9', 'H-10']):
+            with self.assertRaises(X.Wrong):
+                X.two_corners(words)
+        with self.assertRaises(X.Wrong):                          # a number left alone is no corner
+            X.parse_box(*X.two_corners(['1200', '640', '1456']))
+        got = self.run_x('crop', '900', '1', '960', '960', '1088', '1088', '--maps', 'texture:L0', 'original')
+        self.assertEqual(set(got), {'texture:L0', 'original', 'sheet'})
+        self.assertIn('960-960-1088-1088', got['original'])
+
+    def test_git_output_with_crlf(self):
+        from unittest import mock
+        from tools.mapgen import ximap_repo as R
+        done = subprocess.CompletedProcess([], 0, stdout='abc1234 1765000000 2026-12-06\r\n'.encode(), stderr=b'')
+        with mock.patch('subprocess.run', return_value=done) as run:
+            self.assertEqual(R._git(r'C:\repo', 'log', '-1'), 'abc1234 1765000000 2026-12-06')
+        self.assertIs(run.call_args.kwargs['stdin'], subprocess.DEVNULL)
+        with mock.patch('subprocess.run', side_effect=OSError('no git')):
+            self.assertIsNone(R._git(r'C:\repo', 'log'))
+
+    def test_a_crlf_checkout_is_the_drawing_compose_saw(self):
+        from tools.mapgen import ximap_repo as R
+        from tools.mapgen.bundle import file_hash
+        lf = os.path.join(self.dir, 'lf.svg')
+        crlf = os.path.join(self.dir, 'crlf.svg')
+        with open(lf, 'wb') as fh:
+            fh.write(PX_DRAWING.encode())
+        with open(crlf, 'wb') as fh:
+            fh.write(PX_DRAWING.replace('\n', '\r\n').encode())
+        self.assertIn(file_hash(lf), R.drawing_hashes(crlf))
+
+    def test_no_sized_font(self):
+        """A Pillow without FreeType (no size for its font) still labels the pictures."""
+        from unittest import mock
+        plain = self.x.ImageFont.load_default()
+
+        def old(size=None):
+            if size is not None:
+                raise TypeError("load_default() got an unexpected keyword argument 'size'")
+            return plain
+        self.x.font.cache_clear()
+        self.addCleanup(self.x.font.cache_clear)
+        with mock.patch.object(self.x.ImageFont, 'load_default', side_effect=old):
+            self.assertIs(self.x.font(20), plain)
+            self.run_x('crop', '900', '1', 'H-8', 'H-8', '--gridlines', '--maps', 'texture,original')
+
+    @unittest.skipUnless(RSVG, 'needs rsvg-convert')
+    def test_rsvg_gets_full_paths_and_closed_files(self):
+        """rsvg-convert is called by its full path (rsvg-convert.exe on Windows), with the system's own paths to
+        files that are closed and complete when it starts."""
+        from unittest import mock
+        real_run, seen = subprocess.run, {}
+
+        def run(cmd, **kw):
+            seen['cmd'] = cmd
+            with open(cmd[5], encoding='utf-8') as fh:
+                seen['svg'] = fh.read()
+            return real_run(cmd, **kw)
+        with mock.patch.object(self.x.subprocess, 'run', side_effect=run):
+            img = self.x.rsvg(PX_DRAWING, (64, 64))
+        self.assertEqual(img.size, (64, 64))
+        self.assertEqual(seen['cmd'][0], shutil.which('rsvg-convert'))
+        self.assertTrue(all(os.path.isabs(p) for p in (seen['cmd'][5], seen['cmd'][7])))
+        self.assertEqual(seen['svg'], PX_DRAWING)

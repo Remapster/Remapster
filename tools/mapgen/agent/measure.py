@@ -221,6 +221,7 @@ def main(argv=None):
     p.add_argument('--climb', type=float, help='the largest step within one floor in yalm (default the frame\'s)')
     p.add_argument('--at', type=float, nargs=2, metavar=('U', 'V'), help='outline: only the floor under this point')
     p.add_argument('--min-area', type=float, default=4.0, help='outline: leave out floors under this many yalm²')
+    ximap.safe_output()                           # ° and ² on a Windows console that lacks them
     a = p.parse_args(argv)
     a.layer = a.layer or ximap.Sandbox(HERE).layers('heightmap')[0]
     if a.what == 'outline' and (a.box[2] <= a.box[0] or a.box[3] <= a.box[1]):
