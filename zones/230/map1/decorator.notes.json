@@ -1,0 +1,126 @@
+{
+ "format": "remapster-notes/1",
+ "role": "decorator",
+ "notes": [
+  {
+   "id": "review-1-1-04",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "I-8/d2: The Victory Square label sits on the top treads of flight.victory-west (x 1061-1116, y 1019-1021) and flight.victory-east (x 1188-1242). The tail of the 'q' comes within about 3 px of the east tread. Move the label up about 15 px.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "I-8/d2",
+    "box": [
+     1184,
+     992,
+     1216,
+     1024
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-05",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "J-5/c3: The leader from Rosel's Armour (via (1250,551) to (1385,970)) runs straight through the 'n' of compose's 'Northern San d'Oria' label at about (1282,651). Bend the leader or move the label start so the line passes clear of that text.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "J-5/c3",
+    "box": [
+     1280,
+     640,
+     1312,
+     672
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-06",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "H-7/a2: The 'W' of Watchdog Alley starts at about x 950, only 6-8 px from the east side of the room 343 outline (x 942, y 861-893). Move the label about 10 px east.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "H-7/a2",
+    "box": [
+     960,
+     864,
+     992,
+     896
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-12",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "E-7/b2: lawn.watchdog (594-690, 858-934) lies over the level-1 gallery (floor-13 and floor-14, 590-680 x 858-884), and the gallery dashes show through the green. Keep the lawn clear of the gallery, or lay it under the drawing.",
+   "why": "review loop 1, round 1: low readability",
+   "applies_to": {
+    "cell": "E-7/b2",
+    "box": [
+     608,
+     864,
+     640,
+     896
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-13",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "J-10/a3: The auction.house polygon is offset from the cartographer's wall-90: its bottom edge is at y 1300 against the wall at 1293, and the diagonals are offset too. This makes a doubled dark wedge that looks like a drop shadow. Trace the polygon onto the wall. Also in: H-10, I-10.",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "J-10/a3",
+    "box": [
+     1216,
+     1280,
+     1248,
+     1312
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-14",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "E-10/c2: The Westgate label (650,1250) and the Eastgate label (1654,1250) sit outside the gates, on the faint approaches. The gate squares they name are at about (747,1205) and (1553,1203). Move each label onto its gate square. Also in: L-10, M-10.",
+   "why": "review loop 1, round 1: low readability",
+   "applies_to": {
+    "cell": "E-10/c2",
+    "box": [
+     640,
+     1248,
+     672,
+     1280
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "format": "remapster-notes/1",
+ "role": "cartographer",
+ "notes": [
+  {
+   "id": "review-1-1-01",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "K-7/d2: The outer edges of the level-1 galleries are drawn as dashed hidden walls, not as solid edge lines, although they drop sharply to the street below. East: gallery at x 1434-1462, y 866-1000 is at about 3 yalm in L1, over a sunken lane at about -4 in L0, a drop of about 7 yalm. West porch galleries are at about 7-9 yalm over a street at about 3-5 yalm. Draw the outer side of each gallery as a solid edge line, and keep dashes only where it is roofed over. Also in: D-6, D-7, D-8, E-8, F-6, F-8, G-6, G-7, K-8.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "K-7/d2",
+    "box": [
+     1440,
+     864,
+     1472,
+     896
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-02",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "correctness",
+   "text": "I-11/b2: Room outlines run unbroken across their doors, so no room shows an opening: the Chocobo Stables (room 328) at door (1126,1382), room 343 at (879,877), rooms 331/332 at the doors near x 1438, y 880-980, and rooms 339/340/344 near x 1660, y 880-1030. Leave an opening in each outline where its door is. Also in: H-7, K-7, K-8, M-7, M-8.",
+   "why": "review loop 1, round 1: med correctness",
+   "applies_to": {
+    "cell": "I-11/b2",
+    "box": [
+     1120,
+     1376,
+     1152,
+     1408
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-03",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "correctness",
+   "text": "K-8/b3: Short solid wall stubs float on open floor, more than 8 px from any wall. They read as loose wall ends: wall-130 (1395-1401,1049-1055), wall-144 (1423-1426,1024-1030), wall-145 (1468-1471,1071-1074), wall-134 (706-714,784), wall-135 (910-915,1056-1061), wall-131 (825-833,1254-1259), wall-151 (796-800,1226-1229), wall-146 (982-989,1117-1119), wall-148 (1053,1340-1342), wall-132 (1053,1372-1380), wall-133 (1078-1086,1418), wall-64 (1094,1398-1403), wall-65 (1151-1155,1382), wall-149 (1251,1336-1341), wall-142 (1314-1322,1117-1119), wall-136 (1361-1367,1219-1225), wall-139 (1463-1469,1118-1123), wall-143 (1500-1504,1116-1123), wall-129 (1591-1598,1048-1054), wall-147 (1559-1565,1057-1059). Join each one to the wall it belongs to, or drop it if it is a post or a kerb. Also in: F-6, F-10, G-8, G-10, H-9, H-10, H-11, I-11, J-9, J-10, K-9, K-10, L-8, L-9.",
+   "why": "review loop 1, round 1: med correctness",
+   "applies_to": {
+    "cell": "K-8/b3",
+    "box": [
+     1376,
+     1024,
+     1408,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-07",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "M-5/b2: Kerbs and posts are drawn as walls: a line from (1612,598) to (1655,634) parallel to and inside the west wall, two loose parallel lines from (1652,608) to (1672,632), and a filled bar at x 1706-1712, y 645-672. They read as extra walls across open floor.",
+   "why": "review loop 1, round 1: low wrong",
+   "applies_to": {
+    "cell": "M-5/b2",
+    "box": [
+     1632,
+     608,
+     1664,
+     640
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-08",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "B-6/c2: At the manor gate, wall-45 ends at (268,737) and wall-47 starts at (275,746), leaving an 11 px gap with a notch of floor. Wall-125 ends free at (280,765) and wall-121 ends free at (280,784). Join the walls, or leave a clean gate opening.",
+   "why": "review loop 1, round 1: low correctness",
+   "applies_to": {
+    "cell": "B-6/c2",
+    "box": [
+     256,
+     736,
+     288,
+     768
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-09",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "K-6/c2: The tavern front is cluttered: the floor-336 'front deck' sliver (1426-1442,760-766), the floor-23 L1 sliver (1450-1471,734-756) with wall-186, and stubs wall-247, wall-248 and wall-74 read as dark blobs and teeth on the outline of sub-area 329. Make it one clean outline with openings at the doors (1461,745), (1429,753) and (1470,713).",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "K-6/c2",
+    "box": [
+     1408,
+     736,
+     1440,
+     768
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-10",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "L-7/a3: The raised piece at x 1476-1498, y 904-1009 is about 3 yalm in L1 over the lane below, and it is not drawn at all. Give it an outline, even if nobody walks there.",
+   "why": "review loop 1, round 1: low missing",
+   "applies_to": {
+    "cell": "L-7/a3",
+    "box": [
+     1472,
+     896,
+     1504,
+     928
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-11",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "I-9/c4: The front of the auction stage (x 1088-1216, y 1172-1215) stands about 4.5 yalm over the square at about -1, but has only the decorator's thin auction.terrace-rail and no edge line. Two tiny unclear dashes also sit on the stage. Add the edge line along the drop and drop the dashes.",
+   "why": "review loop 1, round 1: low missing",
+   "applies_to": {
+    "cell": "I-9/c4",
+    "box": [
+     1152,
+     1184,
+     1184,
+     1216
+    ]
+   }
+  }
+ ]
+}
