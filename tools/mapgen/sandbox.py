@@ -34,8 +34,13 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, or prepared ones
   (the canvas with the drawing's areas, no labels).
 
-Every placed file is read-only. The images are hardlinks (copies on Windows, or across file systems), so their
-originals are read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's. The role's check (drawcheck or
+Every sandbox also holds wrappers that work from any folder (SPEC 29): `mg` (mapgen), `mgpy` (Python with every
+package the pipeline uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap); `.cmd` files on Windows.
+
+Every placed file is read-only (the wrappers read and run). The images are hardlinks (copies on Windows, or across file systems), so their
+originals are read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's;
+out/ starts with a writable copy of each output the role starts from (`# seeded:` in MANIFEST.txt), which the agent
+edits in place. The role's check (drawcheck or
 decorcheck) writes <check>.json and <check>.md beside them and appends one line per run to <check>.log;
 `compose --preview` appends one line per run to preview.log. MANIFEST.txt names the role and lists each placed file
 with its hash; `verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the
@@ -75,6 +80,9 @@ PREVIEWS = 3                                # `compose --preview` runs per round
 PREVIEW_LOG = 'preview.log'
 FINDINGS = 'findings.json'                  # an optional output of every role: findings for its status file (SPEC 21)
 PREVIOUS = 'previous'                       # agent-in --from-failed: the failed attempt's notes, findings, check report
+WRAPPERS = {'mg': 'mapgen from any folder, through the repository\'s mg',
+            'mgpy': 'Python with every package the pipeline uses, from any folder',
+            'xi': 'this sandbox\'s ximap, from any folder'}
 LINK = os.name != 'nt'                      # Windows: copies, so no read-only flag reaches a file in zones/
 
 # What each role reads from the map's folder in zones/ (SPEC 21): its approval records these files' git blobs, and the
@@ -296,7 +304,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     if R.name == REVIEWER:
         if from_failed:
             raise SystemExit('agent-in --role reviewer: a review starts afresh; use --force')
-        if os.path.isdir(out) and os.listdir(out) and not force:
+        if holds_work(folder) and not force:
             raise SystemExit(f'{out} holds work: run agent-out first, or --force to discard it')
         from . import review
         review.open_for_review(bundle, by or 'runner')
@@ -305,7 +313,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         review.may_rerun(bundle, role)            # the cap on extra runs after failures (SPEC 22.7)
     failed = failed_attempt(folder, R) if from_failed else {}
     failed_px = LY.px_folder(folder)
-    if os.path.isdir(out) and os.listdir(out) and not (force or from_failed):
+    if holds_work(folder) and not (force or from_failed):
         raise SystemExit(f'{out} holds work: run agent-out first, pass --from-failed to start from it, or --force to '
                          'discard it')
     for name in R.inputs:
@@ -377,17 +385,20 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
                     else LY.px_text(data).replace('map units', 'px'))
         atomic_write(os.path.join(folder, rel), data)
         placed[rel] = None
+    _wrappers(folder, R, repo, placed)
     for rel in placed:
-        os.chmod(os.path.join(folder, rel), 0o444)
+        os.chmod(os.path.join(folder, rel), 0o555 if rel.removesuffix('.cmd') in WRAPPERS else 0o444)
     for d in [os.path.join('rules', r) for r in RULES] + ['rules', 'skill', 'style/stencils', 'style', 'gallery',
                                                           PREVIOUS]:
         if os.path.isdir(os.path.join(folder, d)):
             os.chmod(os.path.join(folder, d), 0o555)
     for d in WRITABLE:
         os.makedirs(os.path.join(folder, d), exist_ok=True)
+    seeded = _seed_out(folder, R, placed)
     lines = [f'# {R.folder} for {bundle.map} ({R.name}), written by `python -m tools.mapgen agent-in`. One line per '
              'placed file: sha256 (first 16 hex), size, path, and for copied documents the git blob of the committed '
              'version.', f'# role: {R.name}']
+    lines += [f'# seeded: {sha(os.path.join(folder, rel))} {rel}' for rel in seeded]
     for rel in sorted(placed):
         p = os.path.join(folder, rel)
         blob = f'  blob {git_blob(p)}' if placed[rel] else ''
@@ -404,6 +415,94 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
 def _read(path):
     with open(path, encoding='utf-8') as fh:
         return fh.read()
+
+
+CELLS_CACHE = 'cells-cache'                 # the run folder's: the reviewer's cached cell pictures (SPEC 29)
+
+
+def cut_cells(bundle, folder=None, workers=None):
+    """The reviewer's pictures, cut before it starts (SPEC 29): the sandbox's skill/cells.py, run on it with the
+    run folder's cells-cache/, so the height, texture and original pictures of cells whose inputs did not change are
+    copied from the last review. Returns its summary line; a failure is a line too, and the reviewer can cut them."""
+    import sys
+    t0 = time.time()
+    folder = folder or folder_of(bundle, REVIEWER)
+    args = [sys.executable, os.path.join(folder, 'skill', 'cells.py'), '--cache', os.path.join(bundle.root, CELLS_CACHE)]
+    if workers:
+        args += ['--workers', str(workers)]
+    r = subprocess.run(args, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    lines = (r.stdout.strip().splitlines() or [''])[-1:] + r.stderr.strip().splitlines()[-5:]
+    bundle.log('cells', t0, ok=r.returncode == 0)
+    if r.returncode:
+        return 'the cell pictures failed (the reviewer can run skill/cells.py itself): ' + ' | '.join(lines)
+    return lines[0]
+
+
+def wrapper_text(kind, folder, repo, nt=None):
+    """A sandbox's wrapper, `mg` (mapgen through the repository's mg), `mgpy` (Python with the pipeline's packages)
+    or `xi` (the sandbox's ximap.py, with REMAPSTER_REPO set so `map` can run the preview), each working from any
+    folder: a sh script, or on Windows a .cmd (SPEC 29)."""
+    nt = os.name == 'nt' if nt is None else nt
+    if nt:
+        run = {'mg': f'call "{repo}\\mg.cmd" %*', 'mgpy': f'call "{repo}\\mgpy.cmd" %*',
+               'xi': f'set "REMAPSTER_REPO={repo}"\r\ncall "{repo}\\mgpy.cmd" "{folder}\\ximap.py" %*'}[kind]
+        return f'@echo off\r\nrem {WRAPPERS[kind]} (agent-in)\r\nsetlocal\r\n{run}\r\nexit /b %ERRORLEVEL%\r\n'
+    q = lambda p: "'" + p.replace("'", "'\\''") + "'"
+    run = {'mg': f'exec {q(repo + "/mg")} "$@"', 'mgpy': f'exec {q(repo + "/mgpy")} "$@"',
+           'xi': f'REMAPSTER_REPO={q(repo)}; export REMAPSTER_REPO\nexec {q(repo + "/mgpy")} {q(folder + "/ximap.py")} "$@"'
+           }[kind]
+    return f'#!/bin/sh\n# {WRAPPERS[kind]} (agent-in)\n{run}\n'
+
+
+def _wrappers(folder, R, repo, placed):
+    """The role's wrappers in its sandbox: mg and mgpy for every role, xi where there is a ximap.py."""
+    for kind in WRAPPERS:
+        if kind == 'xi' and not R.in_px:
+            continue
+        rel = kind + ('.cmd' if os.name == 'nt' else '')
+        with open(os.path.join(folder, rel), 'w', encoding='utf-8', newline='') as fh:
+            fh.write(wrapper_text(kind, os.path.abspath(folder), os.path.abspath(repo)))
+        placed[rel] = None
+
+
+def _seed_out(folder, R, placed):
+    """out/ starts with a writable copy of each output the role starts from (its previous one, the failed attempt's,
+    or the prepared file), so the agent edits it there directly: the placed file is read-only, and a copy that kept
+    its mode could not be written (SPEC 29). The reviewer starts from nothing. Returns the paths, relative."""
+    if R.name == REVIEWER:
+        return []
+    seeded = []
+    for name in R.outputs:
+        if name in placed:
+            dst = os.path.join(folder, 'out', name)
+            shutil.copyfile(os.path.join(folder, name), dst)
+            os.chmod(dst, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+            seeded.append(f'out/{name}')
+    return seeded
+
+
+def seeded_files(folder):
+    """{rel: sha} of the files agent-in seeded into out/ (MANIFEST.txt's `# seeded:` lines)."""
+    p = os.path.join(folder, 'MANIFEST.txt')
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding='utf-8') as fh:
+        return {parts[3]: parts[2] for parts in (line.split() for line in fh if line.startswith('# seeded: '))}
+
+
+def holds_work(folder):
+    """Whether out/ holds the agent's work: any file there but the seeded copies, unchanged."""
+    out = os.path.join(folder, 'out')
+    if not os.path.isdir(out):
+        return False
+    seeded = seeded_files(folder)
+    for d, _, files in os.walk(out):
+        for name in files:
+            p = os.path.join(d, name)
+            rel = os.path.relpath(p, folder).replace(os.sep, '/')
+            if seeded.get(rel) != sha(p):
+                return True
+    return False
 
 
 def _prepare(bundle, R, folder, css, placed):
@@ -659,8 +758,7 @@ def count_round(folder, role):
 
 
 def close_round(folder, role, res):
-    """Write a counted round's result on its log line: its error count and the outputs it checked (SPEC 9.3).
-    agent-out takes only outputs a round passed (`round_problem`), so its own uncounted run is no free check."""
+    """Write a counted round's result on its log line: its error count and the outputs it checked (SPEC 9.3, 29)."""
     R = ROLES[role]
     lines = _log_lines(folder, R.log)
     lines[-1] = f'{lines[-1].rstrip()} errors={len(res["errors"])} outputs={_outputs_sha(folder, R)}\n'
@@ -673,16 +771,16 @@ def _outputs_sha(folder, R):
 
 
 def round_problem(folder, R):
-    """Why agent-out may not take the drawing role's outputs, or None: the last counted round must have passed on
-    the outputs as they are now."""
+    """What sets the last counted round apart from the outputs agent-out takes, or None: it passed on them as they
+    are now. Since SPEC 29 only a note in agent-out's summary: its own check of out/ decides."""
     lines = _log_lines(folder, R.log)
     m = re.search(r'errors=(\d+) outputs=(\S+)', lines[-1]) if lines else None
     if not m:
         return f'no {R.check} round has finished in {os.path.join(folder, R.log)}'
     if m.group(1) != '0':
-        return f'the last {R.check} round had {m.group(1)} errors; agent-out takes only what a round passed'
+        return f'the last {R.check} round had {m.group(1)} errors'
     if m.group(2) != _outputs_sha(folder, R):
-        return f'out/ changed after the last {R.check} round passed; agent-out takes only what a round passed'
+        return f'out/ changed after the last {R.check} round passed'
     return None
 
 
@@ -770,8 +868,9 @@ def take_out(bundle, repo='.', role='cartographer'):
 
 
 def role_check(bundle, folder, R, repo='.'):
-    """([error lines], summary) of the role's check on its sandbox outputs: extract cover for the surveyor, else the
-    last counted round (round_problem) and drawcheck or decorcheck run on out/ as it is."""
+    """([error lines], summary) of the role's check on its sandbox outputs: extract cover for the surveyor, else
+    drawcheck or decorcheck run on out/ as it is, uncounted; that run decides. When the last counted round was of
+    other outputs or had errors (round_problem), the summary says so."""
     if R.name == 'surveyor':
         from . import extract
         _, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, os.path.join(folder, 'out',
@@ -793,12 +892,13 @@ def role_check(bundle, folder, R, repo='.'):
     res = check.run(bundle, folder, repo, count=False)
     errors = [f'{e["check"]}: {e["message"]}' + (f' at ({e["at"][0]:.0f}, {e["at"][1]:.0f})' if e.get('at') else '')
               for e in res['errors']]
-    if errors:                                    # the round's own problem says no more than these
+    if errors:
         return errors, f'{R.check} has {len(errors)} errors, see {os.path.join(folder, R.check + ".md")}'
-    if problem:
-        return [problem], problem
+    # Its own run on out/ as it is decides (SPEC 29): a clean drawing passes even when the last counted round was
+    # of another version (one the agent then reverted) or found errors it fixed after. The cap still limits rounds.
     return [], (f'{R.check} passed with {len(res["warnings"])} warnings in {rounds_used(folder, R)} rounds and '
-                f'{len(_log_lines(folder, PREVIEW_LOG))} previews')
+                f'{len(_log_lines(folder, PREVIEW_LOG))} previews' + (f' (agent-out\'s own run; {problem})'
+                                                                     if problem else ''))
 
 
 def _copy_out(bundle, folder, R, findings, what, accepted=None):

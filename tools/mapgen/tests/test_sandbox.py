@@ -118,6 +118,34 @@ class BriefTests(Sandbox):
         self.assertIn('draw nothing past it', text)
         self.assertNotIn('Floor past exit zmru', text)
 
+    def test_done_notes_fold_into_one_line(self):
+        """SPEC 29: fix notes of earlier reviews, and the findings that answer them, fold into one line each under
+        Done; the open review's fix notes and people's notes stay in full."""
+        from tools.mapgen import notes as N, review as R
+        long = 'H-8/b3: The west wall of the square stops short of its corner. ' + 'More words. ' * 40
+        for i in ('review-1-1-01', 'review-1-2-01'):
+            N.add_note(self.b, 'cartographer', {'id': i, 'by': 'reviewer', 'kind': 'fix', 'why': 'review',
+                                                'text': long, 'applies_to': {'cell': 'H-8/b3'}})
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'owner', 'kind': 'note', 'why': 'x',
+                                            'text': 'Keep the gate open. ' * 10})
+        N.record_run(self.b, 'cartographer', 'run', [{'id': 'review-1-1-01', 'text': 'Joined the wall at its corner. '
+                                                      'And more.'}, {'id': 'note-x', 'text': 'A guess.'}])
+        R.start(self.b, 'runner', 'test')
+        doc = R.record(self.b)
+        doc['loops'][-1]['rounds'] = [{'round': 1, 'findings': [{'id': 'review-1-1-01'}], 'sent_back': True},
+                                      {'round': 2, 'findings': [{'id': 'review-1-2-01'}], 'sent_back': True}]
+        R._write(self.b, doc)
+        text = brief.text(self.b, self.repo.root)
+        done = text[text.index('## Done'):]
+        self.assertIn('- review-1-1-01: H-8/b3: The west wall of the square stops short of its corner. / '
+                      'cartographer: Joined the wall at its corner.', done)
+        self.assertNotIn('More words', done)
+        self.assertIn('**review-1-2-01** (fix', text)                     # open: in full
+        self.assertIn('More words. ' * 39, text[:text.index('## Done')])
+        self.assertIn('**gate** (note', text)
+        self.assertIn('**note-x** (cartographer', text)
+        self.assertEqual(text.count('review-1-1-01'), 1)
+
     def test_no_shift_stands_out(self):
         game, _ = imgio.read_image(self.b.cache, 'gamemap')
         imgio.write_image(self.b.cache, 'gamemap', game, {'shift': None})
@@ -230,7 +258,50 @@ class AgentInTests(Sandbox):
             sandbox.build(self.b, self.repo.root, pin=False)                  # work in out/
         folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
         self.assertTrue(os.path.exists(os.path.join(folder, 'drawing.svg')))
-        self.assertEqual(os.listdir(os.path.join(folder, 'out')), [])
+        # out/ starts with a writable copy of the drawing to start from, which is no work of the agent's (SPEC 29)
+        self.assertEqual(os.listdir(os.path.join(folder, 'out')), ['drawing.svg'])
+        seed = os.path.join(folder, 'out', 'drawing.svg')
+        self.assertTrue(os.access(seed, os.W_OK))
+        self.assertFalse(os.access(os.path.join(folder, 'drawing.svg'), os.W_OK))
+        with open(seed) as fh, open(os.path.join(folder, 'drawing.svg')) as fp:
+            self.assertEqual(fh.read(), fp.read())
+        self.assertIn('out/drawing.svg', sandbox.seeded_files(folder))
+        self.assertFalse(sandbox.holds_work(folder))
+        self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        folder = sandbox.build(self.b, self.repo.root, pin=False)               # no --force needed
+        with open(seed, 'a') as fh:
+            fh.write('<!-- edited -->')
+        self.assertTrue(sandbox.holds_work(folder))
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False)
+
+    def test_wrappers_work_from_any_folder(self):
+        """SPEC 29: mg, mgpy and xi in the sandbox, read and run, in the manifest; each runs from another folder."""
+        man = sandbox.read_manifest(self.folder)
+        for name in ('mg', 'mgpy', 'xi'):
+            p = self.path(name)
+            self.assertIn(name, man)
+            self.assertTrue(os.access(p, os.X_OK) and not os.access(p, os.W_OK), name)
+        with open(self.path('xi')) as fh:
+            text = fh.read()
+        self.assertIn('REMAPSTER_REPO=', text)
+        self.assertIn(os.path.join(self.folder, 'ximap.py'), text)
+        win = sandbox.wrapper_text('xi', 'C:\\runs\\agent-in', 'C:\\repo', nt=True)
+        self.assertIn('set "REMAPSTER_REPO=C:\\repo"\r\ncall "C:\\repo\\mgpy.cmd" "C:\\runs\\agent-in\\ximap.py" %*', win)
+        self.assertTrue(win.endswith('exit /b %ERRORLEVEL%\r\n'))
+        with open(os.path.join(self.repo.root, 'mgpy'), 'w') as fh:       # a stand-in for the repository's mgpy
+            fh.write('#!/bin/sh\necho "$REMAPSTER_REPO" "$@"\n')
+        os.chmod(os.path.join(self.repo.root, 'mgpy'), 0o755)
+        r = subprocess.run([self.path('xi'), 'types'], capture_output=True, text=True, cwd=tempfile.gettempdir())
+        self.assertEqual(r.stdout.split(), [os.path.abspath(self.repo.root), os.path.join(self.folder, 'ximap.py'),
+                                            'types'])
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_the_repository_wrappers_name_every_package(self):
+        for name, cmd in (('mg', 'mg.cmd'), ('mgpy', 'mgpy.cmd')):
+            for n in (name, cmd):
+                with open(os.path.join(TC.REPO, n)) as fh:
+                    self.assertIn('DEPS=numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl', fh.read(), n)
 
     def test_verify_finds(self):
         v = lambda: sandbox.verify(self.folder, self.repo.root, pin=False)
@@ -289,32 +360,28 @@ class AgentOutTests(Sandbox):
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), PX_DRAWING)
 
-    def test_takes_only_what_a_round_passed(self):
-        """agent-out's own run is no free check: the last counted round must have passed on out/ as it is."""
-        with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(PX_DRAWING)
-        for want in ('no drawcheck round', 'out/ changed'):
-            with self.assertRaises(SystemExit) as e:
-                sandbox.take_out(self.b, self.repo.root)
-            self.assertIn(want, str(e.exception))
-            DC.run(self.b, self.folder, self.repo.root, crops=False)
-            with open(self.path('out', 'drawing.svg'), 'a') as fh:
-                fh.write('\n')
+    def test_its_own_check_of_out_decides(self):
+        """SPEC 29: agent-out passes a clean drawing even when the last counted round was of another version (one
+        the agent reverted) or had errors; it records the failure only when its own check of out/ has errors."""
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(HALF)
-        DC.run(self.b, self.folder, self.repo.root, crops=False)
+        DC.run(self.b, self.folder, self.repo.root, crops=False)       # a counted round with errors
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)                                        # reverted to a clean drawing, not rechecked
+        self.assertEqual(sandbox.round_problem(self.folder, sandbox.ROLES['cartographer']),
+                         'the last drawcheck round had 1 errors')
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        self.assertIsNone(review.open_failure(self.b, 'cartographer'))
+        hist = notes.status(self.b, 'cartographer')['history'][-1]['what']
+        self.assertIn("agent-out's own run; the last drawcheck round had 1 errors", hist)
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(HALF)
         with self.assertRaises(SystemExit) as e:
             sandbox.take_out(self.b, self.repo.root)
         self.assertIn('drawcheck has 1 errors', str(e.exception))
-        self.assertIn('Recorded as cartographer-failure-3', str(e.exception))
-        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
         f = review.open_failure(self.b, 'cartographer')                  # the coordinator decides (SPEC 22.7)
         self.assertEqual(len(f['errors']), 1)
         self.assertTrue(f['errors'][0].startswith('coverage: '), f['errors'])
-        self.assertEqual([x['errors'] for x in review.failures(self.b, 'cartographer')][:2],
-                         [['no drawcheck round has finished in ' + os.path.join(self.folder, 'drawcheck.log')],
-                          ['out/ changed after the last drawcheck round passed; agent-out takes only what a round '
-                           'passed']])
 
     def test_the_coordinator_accepts_a_failed_attempt(self):
         """SPEC 22.7: agent-out records the failure and copies nothing; `accept` takes the attempt as it was, with
@@ -398,9 +465,12 @@ class AgentOutTests(Sandbox):
             self.assertIn(rel, sandbox.read_manifest(folder))
         with open(os.path.join(folder, 'previous', 'drawcheck.md')) as fh:
             self.assertIn('# drawcheck: FAIL', fh.read())
-        self.assertEqual(os.listdir(os.path.join(folder, 'out')), [])
+        self.assertEqual(os.listdir(os.path.join(folder, 'out')), ['drawing.svg'])      # the writable copy
+        with open(os.path.join(folder, 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), failed)
         self.assertEqual(sandbox.rounds_used(folder), 0)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        os.remove(os.path.join(folder, 'out', 'drawing.svg'))
         with self.assertRaises(SystemExit) as e:                                 # nothing to resume from
             sandbox.build(self.b, self.repo.root, pin=False, from_failed=True)
         self.assertIn('no drawing.svg to start from', str(e.exception))
@@ -429,6 +499,8 @@ class SurveyorTests(Sandbox):
         with open(os.path.join(folder, 'scratch', 'm.py'), 'w') as fh:
             fh.write('from skimage.measure import label\n')    # the surveyor measures; it draws nothing
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        self.assertTrue(os.access(os.path.join(folder, 'out', 'trim.json'), os.W_OK))   # its writable copy
+        os.remove(os.path.join(folder, 'out', 'trim.json'))
         with self.assertRaises(SystemExit):
             sandbox.take_out(self.b, self.repo.root, role='surveyor')      # nothing in out/
 

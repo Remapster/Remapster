@@ -154,6 +154,37 @@ class Sizes(Base):
                 for label in ('texture:L0', 'height:L0', 'original', 'floorplan'):
                     self.assertEqual(self.image(out[label]).shape[:2], (48 * zoom, 32 * zoom))
 
+    def test_any_whole_zoom_and_map_as_map1(self):
+        """SPEC 29: --zoom takes any whole number from 1 to 16, and the map `1` or `map1`."""
+        out = self.run_x('crop', '900', 'map1', '992,992', '1024,1040', '--zoom', '3', '--maps', 'texture')
+        self.assertEqual(self.image(out['texture:L0']).shape[:2], (48 * 3, 32 * 3))
+        for zoom in ('0', '17'):
+            with self.assertRaises(SystemExit):
+                with contextlib.redirect_stderr(io.StringIO()):
+                    self.x.main(['crop', '900', '1', 'H-8', 'H-8', '--zoom', zoom, '--maps', 'texture'])
+        self.assertEqual(self.x.map_number('Map2'), 2)
+
+    def test_map_runs_the_preview_when_there_is_none(self):
+        """SPEC 29: in a drawing role's sandbox, `map` with no preview yet runs `mg compose --preview` for it (through
+        the repository REMAPSTER_REPO names), then draws it."""
+        repo = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, repo)
+        self.put('MANIFEST.txt', '# role: decorator\n')
+        with open(os.path.join(repo, 'mg'), 'w') as fh:
+            fh.write('#!/bin/sh\necho "$@" > "%s/args.txt"\nmkdir -p "%s/preview"\ncp "%s/out/drawing.svg" '
+                     '"%s/preview/map.svg"\necho geometry check: 0 errors\n' % ((self.dir,) * 4))
+        os.chmod(os.path.join(repo, 'mg'), 0o755)
+        self.put(os.path.join('out', 'drawing.svg'), PX_DRAWING)
+        self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'map', code=X.ALL_MISSING)   # no repository named
+        self.assertIn('through the sandbox', self.err)
+        os.environ['REMAPSTER_REPO'] = repo
+        self.addCleanup(os.environ.pop, 'REMAPSTER_REPO')
+        out = self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'map')
+        self.assertIn('map', out)
+        with open(os.path.join(self.dir, 'args.txt')) as fh:
+            self.assertEqual(fh.read().split(), ['compose', '900', '--preview', '--role', 'decorator'])
+        self.assertIn('compose --preview: geometry check: 0 errors', self.err)
+
     def test_too_large(self):
         self.run_x('crop', '900', '1', '0,0', '2048,2048', '--zoom', '4', '--maps', 'texture', code=X.WRONG)
         self.assertIn('--zoom 2', self.err)

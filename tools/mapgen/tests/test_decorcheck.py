@@ -28,8 +28,10 @@ DECOR_T = TC.HEAD + '''
 <g id="stairs">
 <g id="flight.east"><desc>treads seen as straight lines in the texture map</desc>{flight}</g>
 </g>
+<g id="doors"><use id="door.east" href="#rm-door" x="217" y="68.75" width="6" height="2.5"/></g>
 </svg>
 '''
+DOORS = '<g id="doors"><use id="door.east" href="#rm-door" x="217" y="68.75" width="6" height="2.5"/></g>\n'
 
 
 def treads(xs, y0=30, y1=50):
@@ -134,17 +136,22 @@ class CheckTests(Decorator):
     DOOR = '<use id="door.east" href="#rm-door" x="217" y="68.75" width="6" height="2.5"/>'
 
     def with_doors(self, *doors):
-        return DECOR.replace('</svg>', f'<g id="doors">{"".join(doors)}</g>\n</svg>')
+        return DECOR.replace(DOORS, '').replace('</svg>', f'<g id="doors">{"".join(doors)}</g>\n</svg>')
 
-    def test_door_symbols_are_optional_and_stand_at_doors(self):
-        """SPEC 18: the cartographer leaves the opening, the decorator may draw the symbol in it."""
+    def test_a_door_symbol_in_every_opening(self):
+        """SPEC 18, 29: the cartographer leaves the opening, the decorator draws a symbol in each one."""
         self.assertEqual(self.errors(decor=self.with_doors(self.DOOR)), [])
-        self.assertEqual(self.errors(decor=self.with_doors()), [])
-        (c, m), = self.errors(decor=self.with_doors(self.DOOR.replace('x="217"', 'x="100"')))
-        self.assertEqual((c, 'no door within' in m), ('doors', True), m)
-        (c, m), = self.errors(decor=self.with_doors('<rect class="rm-m-detail" x="219" y="68" width="2" height="4"/>'))
+        for decor in (self.with_doors(), DECOR.replace(DOORS, '')):
+            (c, m), = self.errors(decor=decor)
+            self.assertEqual((c, 'door._1: no door symbol' in m), ('doors', True), m)
+        got = self.errors(decor=self.with_doors(self.DOOR.replace('x="217"', 'x="100"')))
+        self.assertEqual(sorted(c for c, _ in got), ['doors', 'doors'], got)
+        self.assertTrue(any('no door within' in m for _, m in got), got)
+        (c, m), = self.errors(decor=self.with_doors(self.DOOR, '<rect class="rm-m-detail" x="219" y="68" width="2" '
+                                                                'height="4"/>'))
         self.assertEqual((c, 'holds only the `door` stencil' in m), ('structure', True), m)
-        (c, m), = self.errors(decor=DECOR.replace('<path id="counter"', self.DOOR + '<path id="counter"'))
+        (c, m), = self.errors(decor=DECOR.replace('<path id="counter"', self.DOOR.replace('east', 'twice')
+                                                  + '<path id="counter"'))
         self.assertEqual((c, 'go in `doors`' in m), ('structure', True), m)
 
     def test_a_door_symbol_the_drawing_has_is_not_drawn_twice(self):
@@ -154,7 +161,7 @@ class CheckTests(Decorator):
                                                               '<g id="decorations"/>'))
         self.approve()
         self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
-        self.assertEqual(self.errors(), [])
+        self.assertEqual(self.errors(decor=self.with_doors()), [])          # the old symbol counts for its door
         (c, m), = self.errors(decor=self.with_doors(self.DOOR))
         self.assertEqual((c, 'already has a door symbol' in m), ('doors', True), m)
 
@@ -231,8 +238,9 @@ class CheckTests(Decorator):
         self.assertEqual(self.errors(), [])
 
     def test_floorplan_change_pending_recheck(self):
-        """SPEC 20: a change to the approved drawing recorded as pending the owner's re-check is a warning for the
-        decorator and no problem for `notes`; an unrecorded change is an error."""
+        """SPEC 20, 29: a change to the approved drawing recorded as pending the owner's re-check passes, with no
+        warning to the decorator (the owner approves at the PR; `next` and `stale` say so), and is no problem for
+        `notes`; an unrecorded change is an error."""
         old = sandbox.git_blob(os.path.join(self.b.zone, 'drawing.svg'))
         self.approve('0' * 40)
         self.assertIn('floorplan', [c for c, _ in self.errors()])
@@ -244,12 +252,15 @@ class CheckTests(Decorator):
         write_json(path, doc)
         self.assertEqual(self.errors(), [])
         r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
-        self.assertIn('pending', r['warnings'][0][1])
+        self.assertFalse([w for w in r['warnings'] if w[0] == 'floorplan'], r['warnings'])
         self.assertEqual(notes.problems(self.b), [])
+        from tools.mapgen import cli
+        self.assertEqual(cli.pending_lines(self.b), ["cartographer: pending the owner's check (at the PR): stairs "
+                                                     "removed, 2026-12-15"])
 
     def test_pending_without_approval(self):
-        """SPEC 21: a drawing marked pending is accepted with a warning even when it was never approved (a queue run
-        builds on its own cartographer's output)."""
+        """SPEC 21: a drawing marked pending is accepted even when it was never approved (a queue run builds on its
+        own cartographer's output)."""
         blob = sandbox.git_blob(os.path.join(self.b.zone, 'drawing.svg'))
         write_json(os.path.join(self.b.zone, 'cartographer.status.json'), {
             'format': 'remapster-status/1', 'role': 'cartographer', 'state': 'pending',
@@ -257,7 +268,7 @@ class CheckTests(Decorator):
         self.write()
         r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
         self.assertEqual([c for c, _, _ in r['errors']], [])
-        self.assertIn('pending', r['warnings'][0][1])
+        self.assertFalse([w for w in r['warnings'] if w[0] == 'floorplan'], r['warnings'])
 
     def test_approval(self):
         self.approve('0' * 40)

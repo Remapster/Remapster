@@ -10,9 +10,9 @@ The game's own map is the composition to follow. It decides what is shown, what 
 
 **Tracing is allowed.** Trace where it saves time: `measure outline` gives a floor's outline from the height map as straight runs, with how far the data strays from each. You choose which runs to keep, join and straighten, the way the game map draws the place. Do not work out outlines vertex by vertex in your head.
 
-Your folder is `agent-in/` (in full: `<work root>/runs/<zone>/map<N>/agent-in/`, the path in your prompt, called `<sandbox>` below; `uv run -q python -m tools.mapgen workdir` prints the work root, and map key `245` is `245/map1`, `151_2` is `151/map2`). Everything you may look at is in it. You write `out/drawing.svg` and `out/notes.md`, may write `out/findings.json` (see "When you finish"), and may keep throwaway scripts.
+Your folder is `agent-in/` (in full: `<work root>/runs/<zone>/map<N>/agent-in/`, the path in your prompt, called `<sandbox>` below; `<sandbox>/mg workdir` prints the work root, and map key `245` is `245/map1`, `151_2` is `151/map2`). Everything you may look at is in it. You write `out/drawing.svg` and `out/notes.md`, may write `out/findings.json` (see "When you finish"), and may keep throwaway scripts.
 
-`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `ximap` means `uv run -q --with numpy,pillow python <sandbox>/ximap.py` `measure` means `uv run -q --with numpy,pillow,scipy,shapely python <sandbox>/measure.py` and `svgq` means `uv run -q --with numpy,shapely,lxml python <sandbox>/svgq.py`, all run from the repository root. Type them out in full each time.
+`mapgen` below means `<sandbox>/mg`, `ximap` means `<sandbox>/xi`, `measure` means `<sandbox>/mgpy <sandbox>/measure.py` and `svgq` means `<sandbox>/mgpy <sandbox>/svgq.py` (on Windows `mg.cmd`, `xi.cmd` and `mgpy.cmd`): wrappers `agent-in` put in your sandbox. They work from any folder, so never `cd` first; give your own paths in full. A scratch script runs as `<sandbox>/mgpy scratch/<script>.py`, with every package the pipeline uses.
 
 Read `brief.md` once, at the start, with the Read tool, and note what you need from it in `out/notes.md` as you go.
 
@@ -34,7 +34,7 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 | file | what it is |
 |---|---|
 | `cartographer.notes.json` | the notes for this map (above) |
-| `brief.md` | start here: the map's kind and scale, levels and their heights, exits, doors, markers, warnings, the game map's measured offset, and the surveyor's findings |
+| `brief.md` | start here: the map's kind and scale, levels and their heights, exits, doors, markers, warnings, the game map's measured offset, and the surveyor's findings; the fix notes of earlier reviews, done, are one line each under Done (the open ones stay in full) |
 | `frame.json` | the map's scale, `px_per_yalm`, and its settings |
 | `texturemap.<layer>.webp` | the place rendered from above with its own textures, one picture per layer. A layer shows a set of floors with everything over them taken away: roofs, ceilings, a room stacked above. The brief's "The pictures" says what each layer shows |
 | `gamemap.webp` | the game's own map of this place. Often names shops, squares and bridges. It is offset from the data (see the brief) |
@@ -43,7 +43,7 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 | `gallery/` | the style lesson: pairs of a height map crop and the artist's drawing of the same spot, from other places, each with a caption in `gallery.json`. `<id>.texture.png` adds the texture map crop |
 | `exits.json` | where the exits are marked (their labels exist already; you draw none) |
 | `style/` | the style sheet, `tokens.css` and the stencils |
-| `drawing.svg` | the file you start from: your earlier drawing if there is one, else an empty canvas with its size, styles and a group per room set up. Copy it into `out/` and draw in it |
+| `drawing.svg` | the file you start from: your earlier drawing if there is one, else an empty canvas with its size, styles and a group per room set up. `agent-in` puts a writable copy of it in `out/`: edit that one in place (do not copy the read-only one over it) |
 | `previous/` | only on a send-back after a failed attempt: that attempt's `notes.md`, `findings.json` and last `drawcheck.md` (see "Starting from a failed attempt") |
 | `ximap.py`, `measure.py`, `svgq.py` | the viewer, the measuring tool and the SVG tool (below) |
 | `skill/` | these instructions |
@@ -61,9 +61,9 @@ ximap crop <zone> <map> 1200,640 1456,896 --zoom 4 --ruler --maps texture-overla
 ximap types <zone> <map>                                                                      # every map type here
 ```
 
-A box runs from its top-left to its bottom-right corner: px of the map (`1200,640`), a map cell (`H-8`, the whole cell when both corners name it) or a sub-cell (`H-8/b3`: columns a to d, rows 1 to 4). `--zoom` 1, 2, 4, 8 or 16 gives that many image pixels per px; keep the picture under about 1500 px a side, which is what you see. Each type is one PNG in `views/`, all of one box and size, so a pixel is the same place in each; several types also give one sheet with a ruler in px round each panel. `--gridlines` draws the cells and sub-cells with their names, `--ruler` a ruler round each single picture. The command prints each picture's path and size, and which file each type was drawn from.
+A box runs from its top-left to its bottom-right corner: px of the map (`1200,640`), a map cell (`H-8`, the whole cell when both corners name it) or a sub-cell (`H-8/b3`: columns a to d, rows 1 to 4). `--zoom` (any whole number from 1 to 16) gives that many image pixels per px; the map is `1` or `map1`; keep the picture under about 1500 px a side, which is what you see. Each type is one PNG in `views/`, all of one box and size, so a pixel is the same place in each; several types also give one sheet with a ruler in px round each panel. `--gridlines` draws the cells and sub-cells with their names, `--ruler` a ruler round each single picture. The command prints each picture's path and size, and which file each type was drawn from.
 
-The types you use most: `texture` (the place from above), `height` (blue low to red high, on one scale for all layers; white is above every floor), `steps` (the texture map, blue where the height ends or steps by more than 1 yalm: most are your walls, but a step is also the foot of a building, a railing or furniture, so look at the texture map before ruling a wall), `original` (the game's map, already moved to line up with the data: take walls and label positions from it), `original-overlay`, `texture-overlay` and `height-overlay` (your current drawing as red lines), `floorplan` (your drawing as it is drawn) and `map` (the last `compose --preview`). Name a layer after a colon (`texture:upper`), or `all`; without one you get the layer that shows the most floor. Your drawing means `out/drawing.svg`, or the `drawing.svg` you started from while `out/` has none. A type whose file is missing is left out with one line saying why, and the command ends with code 3 (2: wrong arguments, 4: nothing drawn).
+The types you use most: `texture` (the place from above), `height` (blue low to red high, on one scale for all layers; white is above every floor), `steps` (the texture map, blue where the height ends or steps by more than 1 yalm: most are your walls, but a step is also the foot of a building, a railing or furniture, so look at the texture map before ruling a wall), `original` (the game's map, already moved to line up with the data: take walls and label positions from it), `original-overlay`, `texture-overlay` and `height-overlay` (your current drawing as red lines), `floorplan` (your drawing as it is drawn) and `map` (the last `compose --preview`; when there is none yet, `ximap` runs it for you, as one of the round's previews). Name a layer after a colon (`texture:upper`), or `all`; without one you get the layer that shows the most floor. Your drawing means `out/drawing.svg`, or the `drawing.svg` you started from while `out/` has none. A type whose file is missing is left out with one line saying why, and the command ends with code 3 (2: wrong arguments, 4: nothing drawn).
 
 ```
 measure outline <u0> <v0> <u1> <v1> [--layer L] [--tol 0.5] [--at u v]   # the floors in a box as straight runs
@@ -90,7 +90,7 @@ First look at every image in `gallery/` with its caption. Then make one pass ove
 
 ## What you draw
 
-Copy the prepared `drawing.svg` into `out/` and keep its size, viewBox and styles. Group what you draw by place, the way a person would name it: one top-level group per area (a square, a street, a shop, a guild), holding that area's floors, walls and ledges together.
+Draw in `out/drawing.svg`, the writable copy `agent-in` made of the file you start from, and keep its size, viewBox and styles. Group what you draw by place, the way a person would name it: one top-level group per area (a square, a street, a shop, a guild), holding that area's floors, walls and ledges together.
 
 ```xml
 <g id="woodworkers-guild" data-name="Woodworkers' Guild">
@@ -109,7 +109,7 @@ Copy the prepared `drawing.svg` into `out/` and keep its size, viewBox and style
 |---|---|---|
 | `floor-L0`, `floor-L1`, ... | the floor of each level, walked on or not, simplified and filled | `rm-f-floor_built` (towns, dungeons), `rm-f-floor_field` (fields) |
 | `context` | faint surroundings outside the walkable floor: a neighbouring road, a gatehouse | `rm-f-*` fills |
-| `interiors` | rooms (shops, inns, houses, stables) and floor behind doors, each as one closed faint outline of its real floor, with nothing inside it | `rm-s-detail` |
+| `interiors` | rooms (shops, inns, houses, stables) and floor behind doors, each as one faint outline of its real floor, open at each of its doors and nowhere else, with nothing inside it | `rm-s-detail` |
 | `walls` | the edges of the floor, and ledges | `rm-s-wall_built`, `rm-s-wall` or `rm-s-water_edge` (see "Lines follow the floor") |
 | `walls-hidden` | level-0 edges that run under an upper floor (dashed by `compose`) | as `walls` |
 
@@ -140,9 +140,9 @@ This is a judgement for each stretch of wall, not a rule for the whole map: a to
 - This is about floors, not objects. A door post, a sign, a porch roof, a kerb, a counter or a planter never needs a line, however tall, and gets none. A low terrace outside rooms (a step of about 0.5 to 1 yalm) may get a line in `walls` if it is significant enough; it never needs one.
 - Where the floor drops into a sunken channel or court (the height map steps down, the texture map shows a kerb or wall), draw the channel's walls as their own long lines in `walls`. Each of the channel's two long walls is one line from end to end. Where a bar crosses the channel, the wall goes on under it in `walls-hidden`; do not break it into pieces between the bars.
 - A bar the brief marks as crossing the street is a plain bar in `floor-L1` from one side to the other, square to the street, the width the texture map shows. Do not follow its outline step by step.
-- Rooms are not street. The brief's Rooms table gives each room's floor area, height, box, the layer that shows it and the doors that open on it. Find the room's floor in that layer's texture map and draw its real outline, one closed shape per room, in `interiors`. The `sub_area` boxes in `features.geojson` are trigger boxes, not rooms: do not draw them. Rooms stacked one above another (a shop over a shop; the brief's Rooms table shows them sharing a box) get ONE outline: the union of their floors, drawn once. Two outlines crossing each other read as a mess. Only when their shapes differ a lot (one room much smaller than the other, or set well apart) does each get its own outline.
-- A room is otherwise empty: its walls and floor, with the opening of its door. Draw nothing else in it: no counter, shelf, rail, stair, raised floor or ledge, on any layer. drawcheck refuses an open line or a second shape in a room.
-- Floor the brief lists as behind a door (a back passage, yard or stair down behind shops) goes in `interiors` too, as one closed outline, unless the game map draws it as street. Leave it out of `floor-L0`. Its outline is its edge: it needs no walls.
+- Rooms are not street. The brief's Rooms table gives each room's floor area, height, box, the layer that shows it and the doors that open on it. Find the room's floor in that layer's texture map and draw its real outline, one outline per room, in `interiors`. The `sub_area` boxes in `features.geojson` are trigger boxes, not rooms: do not draw them. Rooms stacked one above another (a shop over a shop; the brief's Rooms table shows them sharing a box) get ONE outline: the union of their floors, drawn once. Two outlines crossing each other read as a mess. Only when their shapes differ a lot (one room much smaller than the other, or set well apart) does each get its own outline.
+- A room is one outline, open at each of its doors and nowhere else: leave a gap in the outline as wide as the door's box, in its place, and close it everywhere else. drawcheck counts an outline open only at doors as closed; it refuses an outline open anywhere else, and warns where an outline runs across a door. A room is otherwise empty: its walls and floor. Draw nothing else in it: no counter, shelf, rail, stair, raised floor or ledge, on any layer. drawcheck refuses an open line or a second shape in a room.
+- Floor the brief lists as behind a door (a back passage, yard or stair down behind shops) goes in `interiors` too, as one outline open only at its doors, unless the game map draws it as street. Leave it out of `floor-L0`. Its outline is its edge: it needs no walls.
 - Follow the doors: a room, the passage behind it, a stair down and the room below it form one chain the reader must be able to follow, with an opening at each link.
 - Floor the brief lists as past an exit is the way on beyond the zone line: a road, a bridge, a stairway. Draw it faintly in `context`, for its whole length as the texture map shows it. Not past a `residential` exit (the brief's Exits table says "the Mog House"): it leads to the Mog House, not a road, so draw nothing past it, in `context` or anywhere. Other unreached floor is not walkable: leave it out (roofs, closed ledges) unless the game map draws it.
 - A thin block with only a narrow band of floor round it (under 2 yalm) is a wall: draw it as one line in `walls`, not as two walls with floor between. Leave it out if it is only an object (a stall, a sign).
@@ -162,7 +162,7 @@ You may write throwaway scripts in `scratch/`, for example to write the SVG from
 
 ### Doors and exits
 
-- At every door in `features.geojson`, leave a plain opening in the wall, as wide as the door's box and in its place. Draw no symbol in it: the decorator does. drawcheck refuses a wall that runs through a door's box by more than 0.5 yalm.
+- At every door in `features.geojson` (the brief's Doors table), leave a plain opening in the wall or the room's outline, as wide as the door's box and in its place. Draw no symbol in it: the decorator puts one in every opening. drawcheck refuses a wall that runs through a door's box by more than 0.5 yalm.
 - Leave the wall open across every exit (zone line) that leads out of the zone. No wall run may cross it.
 
 ## Order of work
@@ -189,18 +189,18 @@ mapgen compose <map> --preview --no-labels   # writes agent-in/preview/map.png a
 | walls on the edge | 95% of wall points within 1 yalm of the measured edge or of a height step over 0.5 yalm outside rooms, none over 2.5 yalm |
 | edge covered | 95% of the measured edge within 2 yalm of a wall, an exit gap or the outline of a closed shape in `interiors`; every stretch further than that is listed |
 | ledges | where a walkway or terrace drops by more than the climb to another level beside or under it, outside rooms, a line in `walls` or `walls-hidden` within 2 yalm; every stretch of 2 yalm or more without one is an error. Edges where a stair, ramp, door, room or walkway joins at the same height need none, and small objects (posts, signs, porch roofs) are never asked for |
-| rooms | at least 85% of each room's floor (with the part behind its counter) inside a closed shape in `interiors`; under 10% of the `interiors` shapes where there is no room or floor. Rooms the notes exclude are not expected |
+| rooms | at least 85% of each room's floor (with the part behind its counter) inside a shape in `interiors` that is closed, or open only at doors; under 10% of the `interiors` shapes where there is no room or floor. Rooms the notes exclude are not expected |
 | walls and floors | no door symbol, stencil, block or decor anywhere |
-| empty rooms | no line or shape inside a room besides its own outline; `interiors` holds closed outlines only |
+| empty rooms | no line or shape inside a room besides its own outline; `interiors` holds outlines closed everywhere but at doors |
 | exits, doors, markers | as above: no wall across an exit or through a door; home points, waypoints and survival guides inside your floor |
 | levels | no level-0 wall over 1 yalm long inside an upper floor in `walls`: move it to `walls-hidden` |
 | long walls, crossings | warnings: under half the wall length in runs of 8 yalm or more (towns); a street edge under an upper floor not in `walls-hidden` |
 
-Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels clearer. Look at the same region (`ximap crop ... --maps map,texture,original-overlay`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing.
+Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels clearer. Look at the same region (`ximap crop ... --maps map,texture,original-overlay`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing. Do not spend a round only to confirm that nothing changed: `agent-out` runs the check once more itself, uncounted, on `out/` as you leave it, and that run decides.
 
 ## Starting from a failed attempt
 
-If `previous/` exists, an earlier attempt failed `agent-out` and you are its send-back. `drawing.svg` here is that attempt's drawing, `previous/notes.md` its notes, `previous/findings.json` its findings and `previous/drawcheck.md` its last check report (its crops are gone). Your rounds start afresh. Copy `drawing.svg` into `out/`, read the report and the feedback in your prompt, and fix what they name; do not redraw the map from nothing. Carry over the notes and findings that still hold into `out/`.
+If `previous/` exists, an earlier attempt failed `agent-out` and you are its send-back. `drawing.svg` here is that attempt's drawing, `previous/notes.md` its notes, `previous/findings.json` its findings and `previous/drawcheck.md` its last check report (its crops are gone). Your rounds start afresh. `out/drawing.svg` is already a writable copy of it. Read the report and the feedback in your prompt, and fix what they name; do not redraw the map from nothing. Carry over the notes and findings that still hold into `out/`.
 
 ## When you finish
 
@@ -208,4 +208,4 @@ If `previous/` exists, an earlier attempt failed `agent-out` and you are its sen
 - `out/notes.md` lists the notes for this map and what you did with each, what you were unsure of (regions to look at again), the rounds you used, and the scripts you wrote in `scratch/` with what each does.
 - `out/findings.json` (optional): what the owner should decide or know and what the decorator must know, a list of `{"id", "text", "applies_to"}` (`applies_to` an object such as `{"box": [u0, v0, u1, v1]}` in px where it has a place: the review sheets crop it). It goes into `cartographer.status.json`, and the decorator reads it in its brief. Never write a notes file: notes are for people and the reviewer.
 
-People review the result before it is used. Someone else runs `agent-out --role cartographer` to take your drawing into the map's folder; it takes only what your last `drawcheck` round passed, unchanged since. Do not run it yourself.
+People review the result before it is used. Someone else runs `agent-out --role cartographer` to take your drawing into the map's folder; its own `drawcheck` run on `out/` as you leave it decides, so leave `out/` as the version you mean. Do not run it yourself.

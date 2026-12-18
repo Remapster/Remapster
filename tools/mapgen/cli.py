@@ -13,7 +13,9 @@ the roles whose approval no longer stands, `notes approve <map> --role R --by WH
 an approval, `notes pending <map> --role R --by WHO --what WHY` a role's outputs as pending (SPEC 21) and `notes add
 <map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. `next <map>` says what step comes
 next on the map, review loop included, and `review <map> --by WHO` starts a new review loop on a finished map (SPEC
-27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `workdir` prints the work root
+27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `advance <map> [--rerun]` ends the
+agent in flight (its time into log.txt, agent-out, the pending note, a commit as the owner) and starts the next one,
+printing its prompt; it stops at a failed stage or a review loop's end (SPEC 29). `workdir` prints the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run. Writes under the work root,
 zones/ and docs/mapgen/sheets/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
@@ -138,6 +140,43 @@ def print_next(bundle):
         print('\n'.join(f'    - {e}' for e in n['errors']))
     for c in n['commands']:
         print(f'  {c}')
+    for line in pending_lines(bundle):
+        print(f'  {line}')
+
+
+def pending_lines(bundle):
+    """One line per role whose outputs wait for the owner's check (`notes pending`; the owner approves at the PR)."""
+    from . import notes
+    out = []
+    for role in notes.ROLES:
+        p = notes.status(bundle, role).get('pending', [])
+        if p:
+            out.append(f'{role}: pending the owner\'s check (at the PR): {p[-1].get("what", "")}, {p[-1].get("at", "")}')
+    return out
+
+
+def final_compose(bundle):
+    """`mapgen compose <map>`: map.svg from the map's files, recorded for the review loop; a failure is recorded for
+    the coordinator (SPEC 22.7). Returns (ok, line)."""
+    from . import compose, review
+    try:
+        r = compose.build(bundle, preview=False, labels=True)
+    except SystemExit as e:
+        f = review.fail(bundle, 'compose', [str(e)], 'compose failed')
+        return False, f'{bundle.map}: compose failed, recorded as {f["id"]}: {e}'
+    if r:
+        review.passed(bundle, 'compose')
+        review.step_done(bundle, 'compose')
+    return True, f'{bundle.map}: {r or "no drawing.svg, nothing composed"}'
+
+
+def final_check(bundle, client):
+    """`mapgen check <map>`, recorded for the review loop (review.check_done). Returns (passed, line)."""
+    from . import review
+    r = run_stage('check', bundle, client)
+    review.check_done(bundle, r)
+    ok = r['passed'] and not review.open_failure(bundle, 'check')
+    return ok, f'{bundle.map}: passed {r["passed"]}; report {os.path.join(bundle.root, "check", "report.md")}'
 
 
 def main(argv=None):
@@ -151,7 +190,7 @@ def main(argv=None):
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'decorcheck', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'review', 'next', 'accept', 'reruns'],
+                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance'],
                    help='extract: see `extract -h` (SPEC 16)')
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
@@ -183,6 +222,8 @@ def main(argv=None):
     p.add_argument('--force', action='store_true', help='agent-in: discard the work in the sandbox\'s out/')
     p.add_argument('--from-failed', action='store_true', help='agent-in: start the new sandbox from the work in its '
                    'out/ that agent-out refused, with fresh rounds (SPEC 22)')
+    p.add_argument('--rerun', action='store_true', help='advance: rerun the failed role from its attempt (agent-in '
+                   '--from-failed) and print its prompt')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
@@ -269,6 +310,8 @@ def main(argv=None):
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'approved, up to date'))
+            for line in pending_lines(Bundle(m)):
+                print(f'{m}: {line}')
             print(f'{m}: reviewer: {review.summary(Bundle(m)) or "never reviewed"}')
             acc = review.accepted_md(Bundle(m))
             if acc:                                   # what the coordinator let through, for the PR (SPEC 22.7)
@@ -289,6 +332,14 @@ def main(argv=None):
         for m in a.maps:
             print_next(Bundle(m))
         return 0
+    if a.stage == 'advance':
+        from . import advance
+        if len(a.maps) != 1:
+            p.error('advance <map> [--rerun]: drive the run to the next agent (SPEC 29)')
+        code, lines = advance.advance(Bundle(a.maps[0]), rerun=a.rerun, client=Client(a.client) if a.client else None,
+                                      by=a.by or 'runner')
+        print('\n'.join(lines))
+        return code
     if a.stage == 'accept':
         from . import review
         if len(a.maps) != 2 or not a.by or not a.why:
@@ -325,7 +376,10 @@ def main(argv=None):
         from . import sandbox
         for m in a.maps:
             if a.stage == 'agent-in':
-                print(f'{m}: {sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)}')
+                folder = sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)
+                print(f'{m}: {folder}')
+                if a.role == 'reviewer':                  # the pictures are ready when the reviewer starts (SPEC 29)
+                    print(f'{m}: {sandbox.cut_cells(Bundle(m), folder)}')
             elif a.role == 'reviewer':
                 from . import review
                 wrote = sandbox.take_out(Bundle(m), role=a.role)

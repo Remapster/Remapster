@@ -7,13 +7,14 @@ and D/decorcheck-details.md (the tables). Each run is one of the decorator's rou
 
 Errors:
 - structure: decor.svg follows the element rules of drawing.svg (drawcheck.validate_elements) and holds exactly the
-  groups `water` (optional), `landmarks`, `decorations`, `stairs` and `doors` (optional), with no floor or wall
+  groups `water` (optional), `landmarks`, `decorations`, `stairs` and `doors` (optional where there is no door), with no floor or wall
   class and no id of the drawing's; `stairs` holds one <g> per flight with an id, of `rm-m-step` treads only, and
   no other group draws a step;
 - water (SPEC 23): the filled shapes of `water` lie inside the water seen from above (extract/water.webp, grown by
   WATER_NEAR yalm) and never over the drawn floor (floors and rooms, shrunk by WATER_NEAR yalm);
-- doors (SPEC 18): `doors` holds only the `door` stencil, each within DC.TOL's door_near of a door, and none where an old
-  drawing has its own;
+- doors (SPEC 18, 29): `doors` holds only the `door` stencil, each within DC.TOL's door_near of a door, and none where
+  an old drawing has its own; every door of the data (the brief's Doors table, less what the notes exclude) has one,
+  in the cartographer's opening, or an old drawing's own symbol;
 - plain lines (SPEC 18): line styles come only from the style guide's classes, so a dashed line is the trail class
   (rm-m-trail), never a stroke-dasharray or opacity written by hand; no pattern fill or shading class (SOFT);
 - floorplan: the drawing beside it is the one the owner approved (the git blob in cartographer.status.json);
@@ -449,7 +450,7 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     if have is not None and have == want:
         pass
     elif change and have == change[0]:            # pending: approved or not, the decorator may build on it (SPEC 21)
-        warnings.append(('floorplan', f'drawing.svg is pending the owner\'s check: {change[1]}', None))
+        pass                                      # no warning to the agent: `next`, `stale` and the PR say so (SPEC 29)
     elif want is None:
         E('floorplan', "the cartographer's drawing has no owner approval and no pending entry in "
                        'cartographer.status.json')
@@ -465,7 +466,7 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
         E('structure', f'ids of the drawing reused in decor.svg: {clash[:5]}')
     m['stairs'] = stair_rows(decor, drawing, bundle, Y, E)
     m['water'] = water_rows(decor, drawing, bundle, Y, E)
-    # door symbols stand in the openings of doors
+    # a door symbol in the opening of every door (the brief's Doors table, less what the notes exclude, SPEC 29)
     near = DC.TOL['door_near'] * Y
     for name, p in decor.doors:
         at = (round(p.x, 2), round(p.y, 2))
@@ -473,6 +474,11 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
             E('doors', f'{name}: no door within {DC.TOL["door_near"]} yalm of it', at)
         elif any(q.distance(p) <= 2 * near for q in drawing.doors):
             E('doors', f'{name}: the drawing already has a door symbol there', at)
+    marked = [p for _, p in decor.doors] + list(drawing.doors)      # an old drawing's own symbol counts for its door
+    for f in data.doors:
+        if not any(f['geometry'].distance(p) <= near for p in marked):
+            E('doors', f'{f["id"]}: no door symbol: place the `door` stencil in its opening, within '
+              f'{DC.TOL["door_near"]} yalm of the door, in `doors`', DC._at(f['geometry']))
     # labels
     labels = C.read_labels(labels_path)
     errors += label_errors(labels, data, drawing, repo)

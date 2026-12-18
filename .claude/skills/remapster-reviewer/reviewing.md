@@ -6,7 +6,7 @@ The aim of the map is an SVG version of the game's own map, made better: floor t
 
 Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/`, the path in your prompt, called `<sandbox>` below). Everything you may look at is in it. You write `out/findings.json` and `out/review.md`, and may keep throwaway scripts in `scratch/`.
 
-`ximap` below means `uv run -q --with numpy,pillow python <sandbox>/ximap.py`, `cells` means `uv run -q --with numpy,pillow python <sandbox>/skill/cells.py` and `svgq` means `uv run -q --with numpy,shapely,lxml python <sandbox>/svgq.py`, run from the repository root. Type them out in full each time.
+`ximap` below means `<sandbox>/xi`, `cells` means `<sandbox>/mgpy <sandbox>/skill/cells.py` and `svgq` means `<sandbox>/mgpy <sandbox>/svgq.py` (on Windows `xi.cmd` and `mgpy.cmd`): wrappers `agent-in` put in your sandbox. They work from any folder, so never `cd` first. A scratch script runs as `<sandbox>/mgpy scratch/<script>.py`.
 
 ## Rules
 
@@ -20,7 +20,7 @@ Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/
 | file | what it is |
 |---|---|
 | `round.json` | this review: `loop`, `review` (1 to 3) of `of`, `new_notes` (the notes to check first, as `role:id`), `earlier` (this loop's earlier reviews and their findings), and the severities, categories and agents allowed |
-| `<role>.notes.json` | the notes for each role and for you (`reviewer.notes.json`). Notes of kind `fix` are earlier reviews' findings; the rest are from people. Boxes are px `[x0, y0, x1, y1]`. A person's note is in their own words, kept as written: a place it marks px is on the 2048 px map; one it marks as map units (or as `u`, `v`) has its px added in brackets, "(228, 417) map units (912, 1668 px)"; a number it does not mark is as its writer gave it, so read it against the note's box, which is in px (numbers about a quarter of the box's are in map units). |
+| `<role>.notes.json` | only when there are notes: the notes for each role and for you (`reviewer.notes.json`), each file here only when that role has notes, and then `round.json` lists them (`new_notes`, and `earlier` for this loop's `fix` notes). Do not look for a file that is not here. Notes of kind `fix` are earlier reviews' findings; the rest are from people. Boxes are px `[x0, y0, x1, y1]`. A person's note is in their own words, kept as written: a place it marks px is on the 2048 px map; one it marks as map units (or as `u`, `v`) has its px added in brackets, "(228, 417) map units (912, 1668 px)"; a number it does not mark is as its writer gave it, so read it against the note's box, which is in px (numbers about a quarter of the box's are in map units). |
 | `brief.md` | the map's kind and scale, levels, exits, doors, rooms, the game map's measured shift, and the roles' findings. Read it once, with the Read tool |
 | `map.svg` | the composed map: what you review |
 | `roles.svg` | the same, each shape tinted by its maker |
@@ -38,12 +38,12 @@ Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/
 
 ## Before you start
 
-1. Read `round.json`, the four notes files and `brief.md`.
+1. Read `round.json` and `brief.md`, and the notes files that are here: they appear only when `round.json` lists notes (`new_notes` or `earlier`); when it lists none, there are none to read.
    - **A note from a person settles the matter**, also against the rules below. Check each one in `new_notes` first: does the map follow it now? Say so in `review.md`, one line per note id. Where it does not, that is a finding.
    - **A `fix` note from an earlier review** is checked like any other place: if the map still has the problem, report it again, and say in the description which earlier finding id it repeats.
    - **A role's finding settles nothing and does not lower the severity.** If the result is bad for the map, report it, and name the finding.
 2. Read the roles' rules in `rules/` where you need them. An issue must break one of those rules or a check below, contradict the evidence, or hinder a reader.
-3. Cut the pictures: `cells` writes `views/cells/<cell>/` for every cell with something drawn in it (about 5 seconds a cell). Each folder shows the cell and its 8 neighbours, 1536 px a side (4 image px per px of the map, so a sub-cell is 128 image px), all with the grid:
+3. The pictures are cut already: `agent-in` wrote `views/cells/<cell>/` for every cell with something drawn in it before you started. Do not cut them again; run `cells --cells H-9` only to recut a cell whose folder is missing. Each folder shows the cell and its 8 neighbours, 1536 px a side (4 image px per px of the map, so a sub-cell is 128 image px), all with the grid:
 
 | file | shows |
 |---|---|
@@ -84,7 +84,7 @@ svgq labels                                                 # each label's text 
 
 - **Walls and floors only, from the cartographer**: the floor, its walls (hidden ones under bridges dashed), room outlines with a plain opening at each door, and the faint approaches past the exits. Nothing else from the cartographer: a door symbol, post, sign, porch, kerb, counter, block or anything inside a room in its drawing is `wrong`.
 - **Rooms are empty**: walls and floor. Decor in rooms is the decorator's and never required: a counter, table, shelf, rail or raised floor not drawn, or drawn without an edge line, is never an issue. Do not check its exact place or shape.
-- **Doors**: the door symbols are the decorator's (optional, each on a door); the cartographer's part is the opening.
+- **Doors**: the cartographer leaves an opening at each door, in the wall or the room's outline (the outline is open there and nowhere else); the decorator puts a door symbol in every opening. A room outline or wall with no opening at a door is the cartographer's; a missing door symbol is the decorator's.
 - **Edge lines (ledges) only for cliff edges and pathways that drop suddenly**, outside rooms. Not for posts, signs, porches, kerbs or counters. A low terrace under about 1 yalm may have a line; a missing one there is no fault.
 - **Dashed lines** that come from the style guide (the trail style) are fine. A line that looks like a wall to a player is still an issue.
 - **No shading by the agents.** The only shading is `compose`'s tone by height. A shade, wash, hatch or drop shadow drawn by a role is `wrong`, for that role.
@@ -107,7 +107,7 @@ They come before the roles' rules and their checks. A map can pass every check a
 2. **Walkways** (check 1).
 3. **Walls** (check 2).
 4. **Edges** (check 3), and no edge line where there is no drop.
-5. **Rooms and doors.** Outline, opening, and nothing else from the cartographer inside. Report only what is wrong under the rules above, clutter, what looks like an artifact, or what misleads a player.
+5. **Rooms and doors.** One outline per room, open at each door and nowhere else, a door symbol from the decorator in each opening, and nothing else from the cartographer inside. Report only what is wrong under the rules above, clutter, what looks like an artifact, or what misleads a player.
 6. **Stairs.**
 7. **Water, landmarks and decorations**, outside rooms. What the game map shows as a landmark is there, in its true place and shape.
 8. **Labels** (below).
@@ -135,8 +135,8 @@ Earlier reviews missed labels laid over lines. Check every label in `labels.json
 | agent | owns |
 |---|---|
 | surveyor | which surfaces the height and texture maps show: a roof left over walkable floor, a floor cut away |
-| cartographer | floors, walls, hidden walls, edge lines at cliffs and sudden drops, levels, room outlines and their door openings, approaches past the exits |
-| decorator | water, landmarks, stairs, door symbols, decorations, decor in rooms, one-way lines, labels and leader lines |
+| cartographer | floors, walls, hidden walls, edge lines at cliffs and sudden drops, levels, room outlines and their door openings (an outline with no opening at a door), approaches past the exits |
+| decorator | water, landmarks, stairs, door symbols (one in every door's opening; a missing one is the decorator's), decorations, decor in rooms, one-way lines, labels and leader lines |
 
 - If the height and texture maps themselves are at fault, the issue is the surveyor's, even if it shows in the drawing.
 - Landmarks are the decorator's alone. The cartographer draws plain floor under them and leaves no hole: a missing fountain is the decorator's issue, a hole under it the cartographer's.
@@ -149,7 +149,7 @@ Use only these five. Take the first that fits, from the top.
 | category | means |
 |---|---|
 | `missing` | something the map should show is not drawn, or a stretch of it is left out: part of a passage, a cliff edge without its line, a label the game map has |
-| `wrong` | something is drawn that is not there, is the wrong kind of thing, has the wrong name, or breaks a rule above: a wall across a walkway, a door symbol in the drawing, shading by a role |
+| `wrong` | something is drawn that is not there, is the wrong kind of thing, has the wrong name, or breaks a rule above: a wall across a walkway, a room outline drawn shut across its door (the cartographer's), a door symbol in the drawing, shading by a role |
 | `correctness` | the right thing is drawn, but its place, shape, size, direction or level is off, or its ends do not meet what they should: a short gap or an overshoot at a corner |
 | `readability` | it is right, but a reader cannot make it out: a label on a line or squeezed against steps, overlaps, clutter, too small, unclear which floor is on top |
 | `design` | it is right and clear, but against the map's drawing style: ragged lines, uneven spacing, too much detail |

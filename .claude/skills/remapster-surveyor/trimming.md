@@ -2,11 +2,11 @@
 
 You are the surveyor. You gather the floor data a later agent, the cartographer, draws a map from: the texture and height maps, the floor they show and the trims that expose it. Today the pictures of a zone are top-down renders of its 3D models, cut at a fixed height over each floor level. Part of the floor players walk on is hidden in them: under roofs and ceilings, in rooms stacked under other rooms, under bridges and overhangs. Some things the game's own map shows are cut away. Your job is to decide, for one map, what geometry to remove so that every walkable floor is visible from above, and to keep what the map needs for context. You do this by writing one file, `out/trim.json`. A script replays it later without you.
 
-Your sandbox is `<work root>/runs/<zone>/map<N>/survey-in/`, the path in your prompt; `<map>` is the map key (`245`, or `151_1` for the first map of zone 151, which is `151/map1`), and `uv run -q python -m tools.mapgen workdir` prints the work root. Everything you write goes in it.
+Your sandbox is `<work root>/runs/<zone>/map<N>/survey-in/`, the path in your prompt; `<map>` is the map key (`245`, or `151_1` for the first map of zone 151, which is `151/map1`), and `<sandbox>/mg workdir` prints the work root. Everything you write goes in it.
 
 ## Commands
 
-`mapgen` means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, run from the repository root. Type it out in full each time.
+`mapgen` means `<sandbox>/mg` (`mg.cmd` on Windows), the wrapper `agent-in` put in your sandbox. It works from any folder, so never `cd` first. A scratch script runs as `<sandbox>/mgpy scratch/<script>.py`, with every package the pipeline uses.
 
 ```
 mapgen extract view <map> --layer none                        # all geometry, untrimmed, whole map
@@ -29,7 +29,7 @@ Heights are in yalms, up positive. `frame.json` holds the map's scale and levels
 | file | what it is |
 |---|---|
 | `surveyor.notes.json` | instructions for this map from the owner. Read it first. A person's note is in their own words, as written: its box is in map units, and a place its words give may be in map units or in px of the 2048 px map (divide by 4); it says which, or read it against the box. A note of kind `fix` is a problem the reviewer found in the finished map (SPEC 27), its box in px of the 2048 px map (`"units": "px"`; divide by 4 for map units): fix each one and name its id in a finding |
-| `trim.json` | the map's previous trim, if there is one. Copy it to `out/trim.json` to revise it |
+| `trim.json` | the map's previous trim, if there is one. `agent-in` puts a writable copy of it in `out/trim.json`: revise that one in place |
 | `previous/` | only on a send-back after `agent-out` refused an attempt: `trim.json` here is that attempt's trim, and `previous/` holds its `notes.md` and `findings.json`. Start from them and fix what the feedback names; carry over what still holds into `out/` |
 | `gamemap.webp` | the game's own map, 1 px per map unit. The sidecar's `shift` says how far it is off the data: sample it at (u + dx, v + dy) |
 | `frame.json` | the map's frame: scale, levels, the client records |

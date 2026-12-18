@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# The wrappers: sh scripts keep LF, cmd scripts CRLF, on every checkout
+mg text eol=lf
+mgpy text eol=lf
+*.cmd text eol=crlf
+xi text eol=lf

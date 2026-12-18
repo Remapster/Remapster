@@ -12,7 +12,8 @@ the trim marks as scenery), through two derived
 shapes, so a simplified drawing passes and a trace is not required: the core (the floor eroded by CORE yalm) and the
 reference outline (closed at CLOSE yalm, holes under HOLE yalm² filled). A wall on a step of the extracted height maps
 (over RAISE yalm, outside rooms) counts as on the edge. The drawing holds walls and floors only (`walls and floors`,
-`empty rooms`), leaves an opening at every door, and has a line where a cliff edge or walkway drops suddenly to another
+`empty rooms`), leaves an opening at every door (a room's outline in `interiors` is open at its doors and nowhere
+else: close_at_doors), and has a line where a cliff edge or walkway drops suddenly to another
 level beside or under it (`ledges`, SPEC 18). All tolerances are in yalm, converted with the frame's `s` (map units per
 yalm). TOL holds them; build step 2 calibrated them on 245 (docs/mapgen/SPEC.md 9.3).
 """
@@ -208,6 +209,7 @@ class Drawing:
         self.buildings = Polygon()  # the closed shapes in `buildings`
         self.context = []           # the filled shapes in `context`
         self.shapes = []            # (group, element id or tag, geometry, closed) of every ring outside the walls
+        self.open_at_doors = {}     # index in shapes -> the line of a room outline open only at doors (close_at_doors)
         self.uses = []              # (group, stencil, Point) of every <use>
         self.groups = []
         self.errors = []
@@ -769,6 +771,58 @@ def ledges(drawing, data, gaps, E):
     return {'points': total, 'without_line': found}
 
 
+def close_at_doors(drawing, data):
+    """A room's outline in `interiors` is open at each of its doors and nowhere else (SPEC 29): join the open lines'
+    ends that lie in one door's box (grown by door_near) across it, and take each outline this closes as a closed
+    shape, its area into `interiors`. Lines left open stay open lines (`empty rooms`). Changes `drawing`."""
+    t, Y = data.tol, data.Y
+    opens = [(i, g) for i, (gid, _, g, closed) in enumerate(drawing.shapes)
+             if gid == 'interiors' and not closed and g.length]
+    if not opens or not data.doors:
+        return
+    ends = [Point(c) for _, g in opens for c in (g.coords[0], g.coords[-1])]
+    bridges = []
+    for f in data.doors:
+        box = f['geometry'].buffer(t['door_near'] * Y)
+        inside = [p for p in ends if box.contains(p)]
+        if len(inside) < 2:
+            continue
+        a = np.array([(p.x, p.y) for p in inside])          # along the door: the gap's two sides, in order
+        axis = a[np.argmax(((a - a[0]) ** 2).sum(1))] - a[0]
+        order = np.argsort(a @ axis)
+        bridges += [LineString([inside[order[k]], inside[order[k + 1]]]) for k in range(0, len(order) - 1, 2)]
+    if not bridges:
+        return
+    net = shapely.union_all([g for _, g in opens] + bridges)
+    faces = [p for p in shapely.get_parts(shapely.polygonize(list(shapely.get_parts(net)))) if p.area > 0]
+    if not faces:
+        return
+    for i, g in opens:
+        mine = [p for p in faces if p.exterior.buffer(1e-6).intersection(g).length >= 0.99 * g.length]
+        if not mine:
+            continue
+        area = shapely.union_all(mine)
+        gid, name, _, _ = drawing.shapes[i]
+        drawing.shapes[i] = (gid, name, area, True)
+        drawing.open_at_doors[i] = g
+        drawing.interiors = drawing.interiors.union(area)
+
+
+def shut_doors(drawing, data, W):
+    """A warning for each door a room outline in `interiors` runs straight across: leave an opening there (SPEC 29)."""
+    t, Y = data.tol, data.Y
+    lines = [drawing.open_at_doors.get(i) or (shapely.boundary(g) if closed else g)
+             for i, (gid, _, g, closed) in enumerate(drawing.shapes) if gid == 'interiors']
+    if not lines:
+        return
+    outline = shapely.union_all(lines)
+    for f in data.doors:
+        across = outline.intersection(f['geometry']).length / Y
+        if across > t['door_gap']:
+            W('doors', f'{f["id"]}: a room outline runs across it ({across:.1f} yalm): leave an opening in it as wide '
+              'as the door', _at(f['geometry']))
+
+
 def empty_rooms(drawing, data, edge_ref, E):
     """A room is its walls and floor: no line or shape inside it. One error per thing drawn there."""
     t, Y = data.tol, data.Y
@@ -872,6 +926,7 @@ def check(drawing, data, repo='.', finished=False):
     m = {}
     E = lambda c, msg, at=None: errors.append((c, msg, at))
     W = lambda c, msg, at=None: warnings.append((c, msg, at))
+    close_at_doors(drawing, data)                 # a room outline open at its doors is closed (SPEC 29)
     walls_all = drawing.walls + drawing.hidden
     wall_geom = shapely.union_all(walls_all) if walls_all else MultiLineString()
     floors = drawing.floors
@@ -990,6 +1045,7 @@ def check(drawing, data, repo='.', finished=False):
         if through > t['door_gap']:
             E('doors', f'{f["id"]}: a wall runs through it ({through:.1f} yalm): leave an opening in the wall as wide as '
               'the door', _at(box))
+    shut_doors(drawing, data, W)
     # markers
     slack = all_floor.buffer(t['marker_slack'] * Y)
     for f in data.markers:

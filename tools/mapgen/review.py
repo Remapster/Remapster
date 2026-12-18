@@ -571,6 +571,7 @@ def _step(bundle, step, why, rnd):
                     if ids else ('the earlier role changed; keep the reviewer\'s notes in your notes file' if rnd
                                  else ''))
         cmds = role_commands(bundle, step, feedback)
+        return {'step': step, 'why': why, 'commands': cmds, 'feedback': {step: feedback}}
     elif step == 'compose':
         cmds = [mapgen('compose', bundle.map)]
     elif step == 'check':
@@ -595,13 +596,14 @@ def _decide(bundle, stage, f):
            f'left: {left} of {k}. The coordinator decides: ' + ('rerun or accept' if left and stage != 'compose' else
                                                                 'rerun' if left else 'accept' if stage != 'compose'
                                                                 else 'the owner'))
-    cmds = []
+    cmds, feedback = [], {}
     accept_cmd = mapgen('accept', bundle.map, stage, '--by', 'WHO', '--why', "'...'")
     if stage in AGENTS:
         from .sandbox import ROLES as R
         if left:
             fb = (f'agent-out refused your last attempt; previous/ holds its {R[stage].check} report: fix its errors'
                   if stage != 'surveyor' else 'extract cover failed on your last trim: ' + '; '.join(f['errors']))
+            feedback[stage] = fb
             rerun = role_commands(bundle, stage, fb)
             rerun[0] = mapgen('agent-in', bundle.map, '--role', stage, '--from-failed')
             cmds += [f'rerun: {c}' for c in rerun]
@@ -612,6 +614,7 @@ def _decide(bundle, stage, f):
             fb = (f'the final check of the map failed: ' if stage == 'check' else 'compose failed: ') + \
                 '; '.join(f['errors'][:5]) + (f' (and {len(f["errors"]) - 5} more)' if len(f['errors']) > 5 else '')
             for r in roles:
+                feedback[r] = fb
                 cmds += [f'rerun the {r}: {c}' for c in role_commands(bundle, r, fb)]
             cmds.append(f'(or rerun another role the same way; compose and check follow, `mapgen next` lists them)')
         if stage == 'check':
@@ -619,7 +622,8 @@ def _decide(bundle, stage, f):
     if not left:
         cmds.append(f'no rerun left: {k} extra runs used in review loop {loop}; the owner may raise the cap: '
                     + mapgen('reruns', bundle.map, '--cap', 'N', '--by', 'OWNER'))
-    return {'step': 'decide', 'stage': stage, 'why': why, 'errors': f['errors'], 'commands': cmds}
+    return {'step': 'decide', 'stage': stage, 'why': why, 'errors': f['errors'], 'commands': cmds,
+            'feedback': feedback}
 
 
 def _blamed(errors):

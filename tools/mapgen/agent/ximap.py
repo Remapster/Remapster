@@ -1,13 +1,14 @@
 """Cropped pictures of one map, for every agent of the pipeline and for people (SPEC 26).
 
-    ximap crop <zone> <map> <top-left> <bottom-right> [--zoom 1|2|4|8|16] [--gridlines] [--ruler] --maps KEY,KEY,...
+    ximap crop <zone> <map> <top-left> <bottom-right> [--zoom 1..16] [--gridlines] [--ruler] --maps KEY,KEY,...
     ximap types [<zone> <map>]
 
 A corner is a point in px of the 2048 px map ("1200,640"), a map cell ("H-8") or a sub-cell ("H-8/b3": columns a-d from
 west to east, rows 1-4 from north to south). A cell as the first corner means its top-left corner, as the second its
 bottom-right one, so "H-8 H-8" is the whole cell. The two may mix. A box may run past the map; that part is dark grey.
+The map is its number in the zone, `1` or `map1`.
 
-At --zoom 1 one image pixel is one px of the map; --zoom N gives N times as many each way. Vector maps are drawn at the
+At --zoom 1 one image pixel is one px of the map; --zoom N (any whole number from 1 to 16) gives N times as many each way. Vector maps are drawn at the
 zoomed size, pictures are read from their sharpest file and resampled once. --maps takes the keys `ximap types` lists.
 A key with layers takes one after a colon (texture:upper), `all` for each of them, or `merged` outside a sandbox.
 
@@ -55,7 +56,7 @@ IN_REPO = (HERE == os.path.join(REPO, 'tools', 'mapgen', 'agent')
 OK, WRONG, SOME_MISSING, ALL_MISSING = 0, 2, 3, 4
 SIZE = 2048                       # px across the map: every position here is in these
 CELL, ORIGIN, CELLS, SUB = 128, 64, 15, 4       # the map's grid in px: cell side, first line, cells a side, sub-cells
-ZOOMS = (1, 2, 4, 8, 16)
+ZOOMS = tuple(range(1, 17))         # any whole zoom from 1 to 16
 MAX_SIDE = 4096                   # px a side of a picture or sheet
 STEP = 1.0                        # yalm between neighbouring pixels that `steps` marks
 ABOVE_BY = 1.0                    # yalm over the highest walkable floor before a height turns white
@@ -327,6 +328,33 @@ class Sandbox(Place):
             return set()
         with open(p, encoding='utf-8') as fh:
             return {line.split()[2] for line in fh if line.strip() and not line.startswith('#')}
+
+    def role(self):
+        p = os.path.join(self.base, 'MANIFEST.txt')
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as fh:
+                for line in fh:
+                    if line.startswith('# role: '):
+                        return line.split()[2]
+        return None
+
+    def make_preview(self):
+        """Run `mapgen compose --preview` for this sandbox's role when `map` is asked for and there is no preview
+        yet: through the repository's `mg` wrapper (REMAPSTER_REPO, which the sandbox's `xi` sets). It counts as one
+        of the round's previews. Returns a line on what happened."""
+        repo = os.environ.get('REMAPSTER_REPO')
+        mg = os.path.join(repo, 'mg.cmd' if os.name == 'nt' else 'mg') if repo else None
+        if not mg or not os.path.exists(mg):
+            return (f'no preview yet; run `mapgen compose {self.key} --preview`, or ximap through the sandbox\'s `xi`, '
+                    'which runs it for you')
+        role = self.role()
+        args = [mg, 'compose', self.key, '--preview', '--role', role] + (['--no-labels'] if role == 'cartographer'
+                                                                       else [])
+        r = subprocess.run(args, capture_output=True, text=True, cwd=repo, stdin=subprocess.DEVNULL)
+        for line in (r.stdout + r.stderr).splitlines():
+            print(f'compose --preview: {line}', file=sys.stderr)
+        return (f'no preview yet: ran `mapgen compose {self.key} --preview` for it (one of this round\'s previews)'
+                if r.returncode == 0 else f'no preview yet, and `mapgen compose {self.key} --preview` failed')
 
     def check_out(self, folder):
         if not any(within(folder, os.path.join(self.base, d)) for d in ('views', 'scratch')):
@@ -1192,14 +1220,20 @@ def render(view, items):
         return list(pool.map(one, items))
 
 
-def crop(place, box, zoom, maps, grid=False, ruler=False, out=None):
-    """Draw and write the types. Returns (exit code, [(path, size, label)], [(label, Missing)], View)."""
+def crop(place, box, zoom, maps, grid=False, ruler=False, out=None, sheet_too=True):
+    """Draw and write the types (and, for several, their sheet unless not `sheet_too`). Returns (exit code,
+    [(path, size, label)], [(label, Missing)], View)."""
     check_size(box, zoom)
     items = wanted(place, maps)
     if out:
         place.check_out(out)
     out = out or place.out
     view = View(place, box, zoom)
+    if place.sandbox and any(t.key == 'map' for _, t, _ in items) and place.role() in ('cartographer', 'decorator'):
+        try:
+            place.svg('map.svg')
+        except Missing:
+            view.notes.append(place.make_preview())
     made = render(view, items)
     for path, why in place.warnings(sorted({p for ps in view.sources.values() for p in ps})):
         view.late.setdefault(path, []).append(why)
@@ -1222,7 +1256,7 @@ def crop(place, box, zoom, maps, grid=False, ruler=False, out=None):
         return ruled(img, box, zoom, (p.note,)) if ruler else img      # one line, noted or not: all one size
     jobs = [(f'{label.replace(":", ".")}-{where}{"-ruler" if ruler else ""}.png', label, functools.partial(single, label, p))
             for label, p in ok]
-    if len(made) > 1:
+    if len(made) > 1 and sheet_too:
         names = '+'.join(label.replace(':', '.') for label, _ in made)
         names = names if len(names) <= 60 else f"{names[:50]}+{len(made)}types"
         head = f'zone {place.zone} map {place.n}: ({box[0]}, {box[1]}) to ({box[2]}, {box[3]}) px, zoom {zoom}'
@@ -1251,6 +1285,14 @@ def types(place):
     return out
 
 
+def map_number(text):
+    """The map of the zone: `1` or `map1`."""
+    m = re.fullmatch(r'(?:map)?(\d+)', str(text).strip(), re.I)
+    if not m:
+        raise argparse.ArgumentTypeError(f'{text!r}: the map is a number, 1 or map1')
+    return int(m.group(1))
+
+
 def place_of(a):
     if IN_REPO:
         return Repository(a.zone, a.map, a.source) if a.zone is not None else None
@@ -1267,18 +1309,19 @@ def main(argv=None):
     sub = p.add_subparsers(dest='what', required=True)
     c = sub.add_parser('crop', help='draw a box of the map')
     c.add_argument('zone', type=int)
-    c.add_argument('map', type=int, help='the map of the zone, 1 for most')
+    c.add_argument('map', type=map_number, help='the map of the zone, 1 (or map1) for most')
     c.add_argument('corners', nargs='+', metavar='corner',
                    help='top-left, then bottom-right: 1200,640 or H-8 or H-8/b3; a cell as the second means its '
                    'bottom-right corner')
-    c.add_argument('--zoom', type=int, choices=ZOOMS, default=1, help='image pixels per px of the map (default 1)')
+    c.add_argument('--zoom', type=int, choices=ZOOMS, default=1, metavar='1..16',
+                   help='image pixels per px of the map, any whole number from 1 to 16 (default 1)')
     c.add_argument('--maps', required=True, nargs='+', help='comma-separated types: ' + ', '.join(TYPES))
     c.add_argument('--gridlines', action='store_true', help='the map\'s cells and 4 x 4 sub-cells, with their names')
     c.add_argument('--ruler', action='store_true', help='a ruler in px round each single picture (a sheet always has it)')
     c.add_argument('--out', help='the folder to write to (default: views/ in a sandbox, else in the map\'s run folder)')
     t = sub.add_parser('types', help='list the map types, and which are available')
     t.add_argument('zone', type=int, nargs='?')
-    t.add_argument('map', type=int, nargs='?', default=1)
+    t.add_argument('map', type=map_number, nargs='?', default=1)
     if IN_REPO:
         for q in (c, t):
             q.add_argument('--from', dest='source', choices=('run', 'zones'), default='run',
