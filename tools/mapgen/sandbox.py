@@ -703,8 +703,7 @@ def count_round(folder, role):
 
 
 def close_round(folder, role, res):
-    """Write a counted round's result on its log line: its error count and the outputs it checked (SPEC 9.3).
-    agent-out takes only outputs a round passed (`round_problem`), so its own uncounted run is no free check."""
+    """Write a counted round's result on its log line: its error count and the outputs it checked (SPEC 9.3, 28)."""
     R = ROLES[role]
     lines = _log_lines(folder, R.log)
     lines[-1] = f'{lines[-1].rstrip()} errors={len(res["errors"])} outputs={_outputs_sha(folder, R)}\n'
@@ -717,16 +716,16 @@ def _outputs_sha(folder, R):
 
 
 def round_problem(folder, R):
-    """Why agent-out may not take the drawing role's outputs, or None: the last counted round must have passed on
-    the outputs as they are now."""
+    """What sets the last counted round apart from the outputs agent-out takes, or None: it passed on them as they
+    are now. Since SPEC 28 only a note in agent-out's summary: its own check of out/ decides."""
     lines = _log_lines(folder, R.log)
     m = re.search(r'errors=(\d+) outputs=(\S+)', lines[-1]) if lines else None
     if not m:
         return f'no {R.check} round has finished in {os.path.join(folder, R.log)}'
     if m.group(1) != '0':
-        return f'the last {R.check} round had {m.group(1)} errors; agent-out takes only what a round passed'
+        return f'the last {R.check} round had {m.group(1)} errors'
     if m.group(2) != _outputs_sha(folder, R):
-        return f'out/ changed after the last {R.check} round passed; agent-out takes only what a round passed'
+        return f'out/ changed after the last {R.check} round passed'
     return None
 
 
@@ -814,8 +813,9 @@ def take_out(bundle, repo='.', role='cartographer'):
 
 
 def role_check(bundle, folder, R, repo='.'):
-    """([error lines], summary) of the role's check on its sandbox outputs: extract cover for the surveyor, else the
-    last counted round (round_problem) and drawcheck or decorcheck run on out/ as it is."""
+    """([error lines], summary) of the role's check on its sandbox outputs: extract cover for the surveyor, else
+    drawcheck or decorcheck run on out/ as it is, uncounted; that run decides. When the last counted round was of
+    other outputs or had errors (round_problem), the summary says so."""
     if R.name == 'surveyor':
         from . import extract
         _, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, os.path.join(folder, 'out',
@@ -837,12 +837,13 @@ def role_check(bundle, folder, R, repo='.'):
     res = check.run(bundle, folder, repo, count=False)
     errors = [f'{e["check"]}: {e["message"]}' + (f' at ({e["at"][0]:.0f}, {e["at"][1]:.0f})' if e.get('at') else '')
               for e in res['errors']]
-    if errors:                                    # the round's own problem says no more than these
+    if errors:
         return errors, f'{R.check} has {len(errors)} errors, see {os.path.join(folder, R.check + ".md")}'
-    if problem:
-        return [problem], problem
+    # Its own run on out/ as it is decides (SPEC 28): a clean drawing passes even when the last counted round was
+    # of another version (one the agent then reverted) or found errors it fixed after. The cap still limits rounds.
     return [], (f'{R.check} passed with {len(res["warnings"])} warnings in {rounds_used(folder, R)} rounds and '
-                f'{len(_log_lines(folder, PREVIEW_LOG))} previews')
+                f'{len(_log_lines(folder, PREVIEW_LOG))} previews' + (f' (agent-out\'s own run; {problem})'
+                                                                     if problem else ''))
 
 
 def _copy_out(bundle, folder, R, findings, what, accepted=None):

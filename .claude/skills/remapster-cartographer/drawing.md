@@ -196,7 +196,7 @@ mapgen compose <map> --preview --no-labels   # writes agent-in/preview/map.png a
 | levels | no level-0 wall over 1 yalm long inside an upper floor in `walls`: move it to `walls-hidden` |
 | long walls, crossings | warnings: under half the wall length in runs of 8 yalm or more (towns); a street edge under an upper floor not in `walls-hidden` |
 
-Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels clearer. Look at the same region (`ximap crop ... --maps map,texture,original-overlay`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing.
+Then look at the preview beside the texture map, the game map and the gallery. Ask whether it reads like the game map and the gallery, hand-drawn and simple, with the levels clearer. Look at the same region (`ximap crop ... --maps map,texture,original-overlay`). Revise, and run both again. Stop after 3 rounds of `drawcheck`, or when a round changes nothing. Do not spend a round only to confirm that nothing changed: `agent-out` runs the check once more itself, uncounted, on `out/` as you leave it, and that run decides.
 
 ## Starting from a failed attempt
 
@@ -208,4 +208,4 @@ If `previous/` exists, an earlier attempt failed `agent-out` and you are its sen
 - `out/notes.md` lists the notes for this map and what you did with each, what you were unsure of (regions to look at again), the rounds you used, and the scripts you wrote in `scratch/` with what each does.
 - `out/findings.json` (optional): what the owner should decide or know and what the decorator must know, a list of `{"id", "text", "applies_to"}` (`applies_to` an object such as `{"box": [u0, v0, u1, v1]}` in px where it has a place: the review sheets crop it). It goes into `cartographer.status.json`, and the decorator reads it in its brief. Never write a notes file: notes are for people and the reviewer.
 
-People review the result before it is used. Someone else runs `agent-out --role cartographer` to take your drawing into the map's folder; it takes only what your last `drawcheck` round passed, unchanged since. Do not run it yourself.
+People review the result before it is used. Someone else runs `agent-out --role cartographer` to take your drawing into the map's folder; its own `drawcheck` run on `out/` as you leave it decides, so leave `out/` as the version you mean. Do not run it yourself.

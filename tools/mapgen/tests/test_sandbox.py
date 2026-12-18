@@ -304,32 +304,28 @@ class AgentOutTests(Sandbox):
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), PX_DRAWING)
 
-    def test_takes_only_what_a_round_passed(self):
-        """agent-out's own run is no free check: the last counted round must have passed on out/ as it is."""
-        with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(PX_DRAWING)
-        for want in ('no drawcheck round', 'out/ changed'):
-            with self.assertRaises(SystemExit) as e:
-                sandbox.take_out(self.b, self.repo.root)
-            self.assertIn(want, str(e.exception))
-            DC.run(self.b, self.folder, self.repo.root, crops=False)
-            with open(self.path('out', 'drawing.svg'), 'a') as fh:
-                fh.write('\n')
+    def test_its_own_check_of_out_decides(self):
+        """SPEC 28: agent-out passes a clean drawing even when the last counted round was of another version (one
+        the agent reverted) or had errors; it records the failure only when its own check of out/ has errors."""
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(HALF)
-        DC.run(self.b, self.folder, self.repo.root, crops=False)
+        DC.run(self.b, self.folder, self.repo.root, crops=False)       # a counted round with errors
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)                                        # reverted to a clean drawing, not rechecked
+        self.assertEqual(sandbox.round_problem(self.folder, sandbox.ROLES['cartographer']),
+                         'the last drawcheck round had 1 errors')
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        self.assertIsNone(review.open_failure(self.b, 'cartographer'))
+        hist = notes.status(self.b, 'cartographer')['history'][-1]['what']
+        self.assertIn("agent-out's own run; the last drawcheck round had 1 errors", hist)
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(HALF)
         with self.assertRaises(SystemExit) as e:
             sandbox.take_out(self.b, self.repo.root)
         self.assertIn('drawcheck has 1 errors', str(e.exception))
-        self.assertIn('Recorded as cartographer-failure-3', str(e.exception))
-        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
         f = review.open_failure(self.b, 'cartographer')                  # the coordinator decides (SPEC 22.7)
         self.assertEqual(len(f['errors']), 1)
         self.assertTrue(f['errors'][0].startswith('coverage: '), f['errors'])
-        self.assertEqual([x['errors'] for x in review.failures(self.b, 'cartographer')][:2],
-                         [['no drawcheck round has finished in ' + os.path.join(self.folder, 'drawcheck.log')],
-                          ['out/ changed after the last drawcheck round passed; agent-out takes only what a round '
-                           'passed']])
 
     def test_the_coordinator_accepts_a_failed_attempt(self):
         """SPEC 22.7: agent-out records the failure and copies nothing; `accept` takes the attempt as it was, with
