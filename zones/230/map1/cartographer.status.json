@@ -43,6 +43,24 @@
    "by": "runner",
    "at": "2026-12-17",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "what": "drawcheck passed with 15 warnings in 2 rounds and 5 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "41a8cb4327ed14eefb9b99e5915b8839b37d740e",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "pending: pipeline run"
   }
  ],
  "state": "pending",
@@ -63,22 +81,119 @@
   {
    "by": "cartographer",
    "at": "2026-12-17",
-   "id": "no-passing-round",
-   "text": "All 3 drawcheck rounds used; the last (round 3) failed on 'levels' errors from a change reverted afterwards. The final drawing passes the compose --preview geometry check with 0 errors but has no passing drawcheck round, so agent-out will refuse it: a send-back only needs to run drawcheck once.",
-   "applies_to": {},
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-17",
-   "id": "upper-floor-edges-dashed",
-   "text": "The edges of the level-1 galleries in front of the two-storey houses and over the gate roads are in walls-hidden (dashed), not solid walls.",
+   "id": "review-1-1-01",
+   "text": "Gallery street edges are solid walls now (east lane, Squire Alley, west porch galleries); the street edges under them stay dashed, and stretches drawcheck measures under an upper floor stay dashed.",
    "applies_to": {
     "box": [
      440,
      720,
      1728,
      1210
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "review-1-1-02",
+   "text": "Not done: drawcheck refuses open outlines in interiors (tried on the Chocobo Stables: 'open line' error, room counted undrawn). Room outlines stay closed across their doors; the decorator's door symbols must mark the openings.",
+   "applies_to": {
+    "box": [
+     1094,
+     1382,
+     1177,
+     1471
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "review-1-1-03",
+   "text": "All 20 listed floating stubs removed as posts and kerbs.",
+   "applies_to": {
+    "box": [
+     700,
+     780,
+     1600,
+     1420
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "review-1-1-07",
+   "text": "Lion Square kerbs and benches (wall-117, 118, 119, 122) removed.",
+   "applies_to": {
+    "box": [
+     1610,
+     595,
+     1715,
+     675
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "review-1-1-08",
+   "text": "Manor gate: walls joined round the gate pier with one clean opening at y 766-784; planter outlines removed.",
+   "applies_to": {
+    "box": [
+     240,
+     730,
+     290,
+     810
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "review-1-1-09",
+   "text": "Lion Springs Tavern is one clean outline (floor-320) including its front deck; slivers and stubs removed. Doors _6ek, _6el, _6en lie on or just inside it.",
+   "applies_to": {
+    "box": [
+     1399,
+     654,
+     1490,
+     760
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "review-1-1-10",
+   "text": "The raised strip east of the lane is level-0 floor nobody walks (an L1 floor fails 'no roofs'); it now has a solid outline wall-341.",
+   "applies_to": {
+    "box": [
+     1474,
+     902,
+     1498,
+     1011
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "review-1-1-11",
+   "text": "Auction stage front edge drawn (ledge-337/347, dashed ledge-346 under the small L1 piece); the two dashes removed. The decorator's terrace rail can follow ledge-337/347.",
+   "applies_to": {
+    "box": [
+     1100,
+     1175,
+     1205,
+     1200
     ]
    },
    "units": "px"
@@ -94,21 +209,6 @@
      780,
      1660,
      1060
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-17",
-   "id": "tavern-front-deck",
-   "text": "Lion Springs Tavern: the front deck (floor behind doors _6ek, _6el, _6en) is its own closed outline in interiors; the room outline is split from the street by height.",
-   "applies_to": {
-    "box": [
-     1395,
-     650,
-     1495,
-     770
     ]
    },
    "units": "px"
@@ -143,6 +243,22 @@
    },
    "outputs": {
     "drawing.svg": "31f2c5a54bac08a15b579b21c10e1a9f2b939cff"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "41a8cb4327ed14eefb9b99e5915b8839b37d740e",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "drawing.svg": "2583e2067103e563c26bbe25b9f49292bd4bcc3e"
    }
   }
  ]
