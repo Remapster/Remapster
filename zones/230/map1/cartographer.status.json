@@ -79,6 +79,24 @@
    "by": "runner",
    "at": "2026-12-17",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "what": "drawcheck passed with 27 warnings in 1 rounds and 1 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "48e009216c4fcc8b0402dcac768dbd47dea3d159",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "pending: pipeline run"
   }
  ],
  "state": "pending",
@@ -99,8 +117,38 @@
   {
    "by": "cartographer",
    "at": "2026-12-17",
+   "id": "review-1-3-01",
+   "text": "D-7/d1: removed the wall across the top of the flight from Pikeman's Way to the porch gallery (the segment 548,848-554,853-560,853-563,850 of wall-355). The strip's side walls stay: the west side (wall-355) now runs on down the flight's side to 548,864, the east side is wall-380 (563,852-563,832-566,832). The strip and the flight join open, so the gallery to house 337 and on to E-6/E-7 is reachable from the street.",
+   "applies_to": {
+    "box": [
+     544,
+     820,
+     568,
+     868
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "review-1-3-03",
+   "text": "D-8: Tanners' Guild entrance cleaned up. Dropped the hooked stub wall-51, the jag wall-53, the dashes wall-173 and wall-174 and the hook wall-359. The flights now have one clean outline, wall-52 (529,978-531,993-502,1022-516,1036), on their NW and SW sides only: open on the NE (top of the flights onto the Tanners' gallery at about 8.8 yalm) and on the SE (toward the landing under the gallery and the guild floor). The gallery's edge over the landing is one solid line, wall-357 (532,1008-542,1018-562,1018-572,1012), and the gallery floor-18 lost the notch that made the hook. The stacked room outlines 326 (ground floor) and 327 (upper floor) still overlap each other: both are needed for room coverage; they no longer meet any wall of the flights.",
+   "applies_to": {
+    "box": [
+     497,
+     975,
+     575,
+     1036
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
    "id": "review-1-2-01",
-   "text": "Interiors outlines stay closed (drawcheck refuses open outlines). Every door now has a plain gap in the walls where a wall runs past it: new front walls with door gaps at the Chocobo Stables (y 1382, gap 1121-1131) and the Lion Springs Tavern's face on Lion Square (gap at _6ek); gaps cut in the dashed house fronts of shops 331/332 and houses 339, 340, 344; clean gaps at houses 338 and 342. Manor doors _6e0/_6ez are inner doors inside room 335 and cannot get a wall (no line inside a room). The decorator must draw a door symbol at each of the 35 doors.",
+   "text": "Interiors outlines stay closed (drawcheck refuses open outlines). Every door has a plain gap in the walls where a wall runs past it: front walls with door gaps at the Chocobo Stables (y 1382, gap 1121-1131) and the Lion Springs Tavern's face on Lion Square (gap at _6ek); gaps in the dashed house fronts of shops 331/332 and houses 339, 340, 344; clean gaps at houses 338 and 342. Manor doors _6e0/_6ez are inner doors inside room 335 and cannot get a wall. The decorator must draw a door symbol at each of the 35 doors.",
    "applies_to": {
     "box": [
      170,
@@ -115,7 +163,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "review-1-2-02",
-   "text": "Removed the listed stubs and fragments (wall-158 spike, wall-301, 140, 255, 256, 302, 306, 309, 310, Tanners' front 54, 55, 120, 123, 172, 226-230, 288, 299, 300, 304, 358, dashed L2 boxes 213-220, wall-walk pieces 92-94, 111-116, 199-212, 237-241, 262-271, 290-298, 303, 308, 312, 316, wall-137, stair tops 126/127) and the auction hall teeth. The wall-walks at both gates are two straight lines each; the Tanners' gallery street edge is one line. Two L2 stair sides stay as single dashed lines (wall-378, wall-379) because drawcheck asks for them and a solid line there fails 'levels'. Kept: the measured gate-tower notch at H-9/a4 and the crossing outlines of the stacked Tanners' Guild rooms 326/327.",
+   "text": "Listed stubs and fragments removed (still removed); wall-walks at both gates are two straight lines each; two L2 stair sides stay as single dashed lines (wall-378, wall-379) because drawcheck asks for them. Kept: the measured gate-tower notch at H-9/a4. The Tanners' entrance part is redone under review-1-3-03.",
    "applies_to": {
     "box": [
      495,
@@ -130,7 +178,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "review-1-2-05",
-   "text": "Westgate and Eastgate: the gate sides are clean wall ends. Wall-60/61 (west) and wall-68/69 (east) are each one wall round the field beside the wall-walk; hooks, the 'Y', the '<' notches and stubs wall-128, 141, 150, 238, 239 are gone. Piers: (778,1255 793,1240), (814,1261 814,1273 805,1282), (1526,1255 1511,1240), (1490,1260 1490,1273 1499,1282).",
+   "text": "Westgate and Eastgate gate sides are clean wall ends (still so).",
    "applies_to": {
     "box": [
      730,
@@ -145,7 +193,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "review-1-1-01",
-   "text": "Gallery street edges are solid walls (east lane, Squire Alley, west porch galleries); the street edges under them stay dashed, and stretches drawcheck measures under an upper floor stay dashed.",
+   "text": "Gallery street edges are solid walls (east lane, Squire Alley, west porch galleries); the street edges under them stay dashed. drawcheck's 'crossings' warnings at the galleries follow from this choice.",
    "applies_to": {
     "box": [
      440,
@@ -175,7 +223,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "review-1-1-07",
-   "text": "Lion Square kerbs and benches (wall-117, 118, 119, 122) removed.",
+   "text": "Lion Square kerbs and benches removed (still removed).",
    "applies_to": {
     "box": [
      1610,
@@ -190,7 +238,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "review-1-1-08",
-   "text": "Manor gate: walls joined round the gate pier with one clean opening at y 766-784; planter outlines removed.",
+   "text": "Manor gate: walls joined round the gate pier with one clean opening at y 766-784.",
    "applies_to": {
     "box": [
      240,
@@ -205,7 +253,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "review-1-1-09",
-   "text": "Lion Springs Tavern is one clean outline (floor-320) including its front deck; its face on Lion Square now has a wall with a gap at door _6ek.",
+   "text": "Lion Springs Tavern is one clean outline (floor-320) including its front deck; its face on Lion Square has a wall with a gap at door _6ek.",
    "applies_to": {
     "box": [
      1399,
@@ -250,7 +298,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "level2-stairs-guessed",
-   "text": "Level-2 pieces (house porch/inner stairs P40, P45-P49, P52, P57) do not show in either height map; drawn as rectangles from the brief's boxes, now without dashed outlines except the two sides drawcheck asks for.",
+   "text": "Level-2 pieces (house porch/inner stairs P40, P45-P49, P52, P57) do not show in either height map; drawn as rectangles from the brief's boxes.",
    "applies_to": {
     "box": [
      500,
@@ -272,6 +320,21 @@
      870,
      1445,
      990
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "decorator-stairs-d7-d8",
+   "text": "For the decorator: the flight at x 548-563, y 850-872 (D-7/d1-d2) rises from Pikeman's Way to the porch gallery, and the two flights at x 502-545, y 993-1036 (D-8) climb from the landing under the Tanners' gallery to the gallery and the guild; both need stair symbols.",
+   "applies_to": {
+    "box": [
+     497,
+     820,
+     575,
+     1036
     ]
    },
    "units": "px"
@@ -323,6 +386,22 @@
    },
    "outputs": {
     "drawing.svg": "096174d699553c9e9ce032fc9f559ca2d9449167"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "48e009216c4fcc8b0402dcac768dbd47dea3d159",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "drawing.svg": "9319ce24a30b04e09024de0bd5337cc09f2d816b"
    }
   }
  ]
