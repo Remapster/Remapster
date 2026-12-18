@@ -20,6 +20,25 @@
    "by": "runner",
    "at": "2026-12-17",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-17",
+   "what": "decorcheck passed with 1 warnings in 2 rounds and 2 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "72cd29ca555ce474d6f546d20d368618ecbf1601",
+    "drawing.svg": "2583e2067103e563c26bbe25b9f49292bd4bcc3e",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
@@ -27,13 +46,13 @@
    "by": "decorator",
    "at": "2026-12-17",
    "id": "stairs flight.watchdog-north",
-   "text": "Flight: straight treads in the texture, 4.0 to 5.9 yalm; 2 treads.",
+   "text": "Flight kept: rise 4.0 to 5.9 yalm, texture straight lines; flight, 2 treads 8 px apart, narrow.",
    "applies_to": {
     "box": [
      846,
-     905,
+     909,
      882,
-     921
+     917
     ]
    },
    "units": "px"
@@ -42,103 +61,13 @@
    "by": "decorator",
    "at": "2026-12-17",
    "id": "stairs flight.watchdog-steps",
-   "text": "Flight: two side-by-side flights in the texture, -2.0 to 2.1 yalm, climbing NW; 4 long treads wall to wall.",
+   "text": "Flight kept: rise -2.0 to 2.1 yalm, texture straight lines, two flights side by side; flight, 4 diagonal treads about 8.5 px apart.",
    "applies_to": {
     "box": [
-     820,
-     1005,
-     905,
-     1080
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-17",
-   "id": "stairs flight.lion-north",
-   "text": "Flight: sunken street up to Lion Square, -4.1 to 0.0 yalm, climbing NE; 5 treads.",
-   "applies_to": {
-    "box": [
-     1449,
-     819,
-     1523,
-     892
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-17",
-   "id": "stairs flight.lion-southwest",
-   "text": "Flight: -4.1 to -2.0 yalm, climbing SW; 4 treads.",
-   "applies_to": {
-    "box": [
-     1415,
-     1020,
-     1480,
-     1085
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-17",
-   "id": "stairs flight.cavalry-a",
-   "text": "Flight: -4.1 to -2.0 yalm, climbing E; 2 treads.",
-   "applies_to": {
-    "box": [
-     1499,
-     1026,
-     1511,
-     1061
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-17",
-   "id": "stairs flight.cavalry-b",
-   "text": "Flight: -2.0 to 0.0 yalm, climbing E; 2 treads.",
-   "applies_to": {
-    "box": [
-     1538,
-     1026,
-     1550,
-     1061
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-17",
-   "id": "stairs flight.stage-west",
-   "text": "Flight to the auction house terrace, -2.0 to 3.0 yalm; 4 short treads.",
-   "applies_to": {
-    "box": [
-     1068,
-     1196,
-     1100,
-     1215
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-17",
-   "id": "stairs flight.stage-east",
-   "text": "Flight to the auction house terrace, -2.0 to 3.0 yalm; 4 short treads.",
-   "applies_to": {
-    "box": [
-     1204,
-     1196,
-     1236,
-     1215
+     821,
+     1013,
+     889,
+     1081
     ]
    },
    "units": "px"
@@ -147,12 +76,27 @@
    "by": "decorator",
    "at": "2026-12-17",
    "id": "stairs flight.westgate-wall",
-   "text": "Flight on the wall-walk stair, 6.3 to 8.6 yalm; 3 treads.",
+   "text": "Flight kept: rise 6.3 to 8.6 yalm, texture straight lines; flight, 3 short treads 8 px apart.",
    "applies_to": {
     "box": [
-     946,
-     1195,
-     970,
+     950,
+     1203,
+     966,
+     1211
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-17",
+   "id": "stairs flight.stage-west",
+   "text": "Flight kept: rise -2.0 to 3.0 yalm, texture straight lines; flight, 4 treads 8 px apart.",
+   "applies_to": {
+    "box": [
+     1072,
+     1200,
+     1096,
      1212
     ]
    },
@@ -161,13 +105,13 @@
   {
    "by": "decorator",
    "at": "2026-12-17",
-   "id": "stairs flight.eastgate-wall",
-   "text": "Flight on the wall-walk stair, 6.3 to 8.6 yalm; 3 treads.",
+   "id": "stairs flight.stage-east",
+   "text": "Flight kept: rise -2.0 to 3.0 yalm, texture straight lines; flight, 4 treads 8 px apart.",
    "applies_to": {
     "box": [
-     1334,
-     1195,
-     1358,
+     1208,
+     1200,
+     1232,
      1212
     ]
    },
@@ -177,13 +121,13 @@
    "by": "decorator",
    "at": "2026-12-17",
    "id": "stairs flight.victory-west",
-   "text": "Flight: terraced tiers round the west lawn, 0.0 to -2.1 yalm; 3 bent treads following the tier edges.",
+   "text": "Flight kept: rise 0.0 to -2.1 yalm, texture straight tiers bending round a cut corner; flight, 3 tiers about 8 px apart following the contours.",
    "applies_to": {
     "box": [
-     1029,
-     1014,
-     1118,
-     1090
+     1036,
+     1019,
+     1116,
+     1085
     ]
    },
    "units": "px"
@@ -192,13 +136,13 @@
    "by": "decorator",
    "at": "2026-12-17",
    "id": "stairs flight.victory-east",
-   "text": "Flight: terraced tiers round the east lawn, 0.0 to -2.1 yalm; 3 bent treads following the tier edges.",
+   "text": "Flight kept: rise 0.0 to -2.1 yalm, texture straight tiers bending round a cut corner; flight, 3 tiers about 8 px apart following the contours.",
    "applies_to": {
     "box": [
-     1186,
-     1014,
-     1275,
-     1090
+     1188,
+     1019,
+     1273,
+     1087
     ]
    },
    "units": "px"
@@ -206,14 +150,119 @@
   {
    "by": "decorator",
    "at": "2026-12-17",
-   "id": "stairs ramp.victory-avenue",
-   "text": "Ramp: the central avenue falls 2.1 to -2.0 yalm with nothing across it in the texture; nothing drawn.",
+   "id": "stairs flight.lion-southwest",
+   "text": "Flight kept: rise -4.1 to -2.0 yalm, texture straight lines; flight, 4 diagonal treads about 8.5 px apart.",
    "applies_to": {
     "box": [
-     1127,
+     1410,
+     1018,
+     1477,
+     1085
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-17",
+   "id": "stairs flight.cavalry-a",
+   "text": "Flight kept: rise -4.1 to -2.0 yalm, texture straight lines; flight, 2 treads 8 px apart.",
+   "applies_to": {
+    "box": [
+     1501,
+     1025,
+     1509,
+     1061
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-17",
+   "id": "stairs flight.cavalry-b",
+   "text": "Flight kept: rise -2.0 to 0.0 yalm, texture straight lines; flight, 2 treads 8 px apart.",
+   "applies_to": {
+    "box": [
+     1540,
+     1025,
+     1548,
+     1061
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-17",
+   "id": "stairs flight.eastgate-wall",
+   "text": "Flight kept: rise 6.3 to 8.6 yalm, texture straight lines; flight, 3 short treads 8 px apart.",
+   "applies_to": {
+    "box": [
+     1338,
+     1203,
+     1354,
+     1212
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-17",
+   "id": "stairs flight.lion-north",
+   "text": "Flight kept: rise -4.1 to 0.0 yalm, texture straight lines, two flights; flight, 5 diagonal treads about 8.5 px apart.",
+   "applies_to": {
+    "box": [
+     1449,
+     819,
+     1523,
+     893
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-17",
+   "id": "review-1-1-04",
+   "text": "Victory Square label moved up 9 px (centre y 991), not 15: further up, its box crosses the north wall's diagonals (wall-83, wall-76). The 'q' now clears the east tread by about 12 px.",
+   "applies_to": {
+    "box": [
+     1040,
+     960,
+     1270,
+     1030
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-17",
+   "id": "review-1-1-05",
+   "text": "Rosel's Armour leader bend moved east to (1305,551), so it passes about 40 px east of the 'Northern San d'Oria' text. Helbort's Blades bend moved to (1330,493) to keep the two leaders apart.",
+   "applies_to": {
+    "box": [
+     1250,
+     480,
+     1400,
+     980
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-17",
+   "id": "review-1-1-06",
+   "text": "Watchdog Alley label moved 10 px east (offset 94,-34), clear of room 343's outline.",
+   "applies_to": {
+    "box": [
      940,
-     1177,
-     1100
+     860,
+     1110,
+     940
     ]
    },
    "units": "px"
@@ -221,14 +270,14 @@
   {
    "by": "decorator",
    "at": "2026-12-17",
-   "id": "stairs ramp.pikemans-way",
-   "text": "Ramp: the street from the manor down Pikeman's Way falls gently, nothing across it; nothing drawn.",
+   "id": "review-1-1-12",
+   "text": "lawn.watchdog reshaped so its north edge follows the south edge of the level-1 gallery (floor-13, floor-14). It no longer overlaps the gallery.",
    "applies_to": {
     "box": [
-     330,
-     750,
-     560,
-     1000
+     590,
+     855,
+     692,
+     936
     ]
    },
    "units": "px"
@@ -236,13 +285,13 @@
   {
    "by": "decorator",
    "at": "2026-12-17",
-   "id": "stairs ramp.gate-edges",
-   "text": "Not stairs: the 0.9 yalm tiered edge of the Westgate and Eastgate squares, under the climb; drawn as a detail line.",
+   "id": "review-1-1-13",
+   "text": "auction.house retraced on wall-90's own points (bottom y 1293, the diagonals, the corner feet). auction.terrace-rail dropped, because the cartographer's ledge-337/347 now draws the stage front.",
    "applies_to": {
     "box": [
-     768,
-     1160,
-     1536,
+     1030,
+     1170,
+     1275,
      1305
     ]
    },
@@ -251,14 +300,14 @@
   {
    "by": "decorator",
    "at": "2026-12-17",
-   "id": "stairs ramp.watchdog-diagonal",
-   "text": "Left out: a few treads at (828-870, 950-985) with only 0.5 yalm rise.",
+   "id": "review-1-1-14",
+   "text": "Westgate and Eastgate labels moved inside their walled gate squares, at (877,1238) and (1427,1238). They use the style sheet's 'door, gate' style (type door, 28 px), because the 34 px area style does not fit between the square's walls and two grid lines. Owner: confirm the smaller gate style.",
    "applies_to": {
     "box": [
-     828,
-     950,
-     870,
-     985
+     730,
+     1090,
+     1575,
+     1330
     ]
    },
    "units": "px"
@@ -266,59 +315,14 @@
   {
    "by": "decorator",
    "at": "2026-12-17",
-   "id": "gallery-stairs-left-out",
-   "text": "The narrow stairs up to the level-1 galleries and wall walks (e.g. (549-562,837-872), (654-677,963-987), (813-844,1073-1104), (1457-1490,1074-1107)) and the stairs inside rooms are not drawn; the game map draws none. Owner to decide if they should be.",
+   "id": "door-symbols",
+   "text": "Room outlines stay closed across their doors (cartographer, review-1-1-02), and no door stencils are placed yet. Owner: decide whether door symbols should mark the room openings.",
    "applies_to": {
     "box": [
-     540,
-     790,
-     1580,
-     1110
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-17",
-   "id": "fountain-basin-in-landmarks",
-   "text": "The Lion Square fountain basin is drawn floor, so its water fill sits in the landmarks layer (circle at 1535,806) rather than the water layer, which would be hidden under the floor.",
-   "applies_to": {
-    "box": [
-     1515,
-     786,
-     1555,
-     826
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-17",
-   "id": "auction-house-block",
-   "text": "The South Auction House hall (a hole in the floor) is filled as a building block, following the game map's shaded hall; its label's leader ends on the terrace front.",
-   "applies_to": {
-    "box": [
-     1034,
-     1190,
-     1270,
-     1300
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-17",
-   "id": "gate-labels-moved",
-   "text": "Westgate and Eastgate sit beside the gate blocks' outer edges, not on them as on the game map: the gate structure's walls cut the blocks and the Taumila's Sundries leader crosses the game's spot.",
-   "applies_to": {
-    "box": [
-     580,
-     1120,
-     1720,
-     1280
+     440,
+     700,
+     1730,
+     1430
     ]
    },
    "units": "px"
@@ -340,6 +344,24 @@
    "outputs": {
     "decor.svg": "631cb33302c3d43bb2e3b85ab4f0a27fab5dbf64",
     "labels.json": "656090d0833fd8ab0fa46c46d3f1906169aa9cf9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "72cd29ca555ce474d6f546d20d368618ecbf1601",
+    "drawing.svg": "2583e2067103e563c26bbe25b9f49292bd4bcc3e",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "decor.svg": "ff6e4533bcc42736d6d7458810f0699d5345e93b",
+    "labels.json": "ff4a9276d99c9c13f02bbd82963e25f0aa56a3cc"
    }
   }
  ]
