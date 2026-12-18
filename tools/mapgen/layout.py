@@ -495,11 +495,15 @@ def units_box(entry):
     return [v / PX for v in b] if b and entry.get('units') == 'px' else b
 
 
-def px_entry(entry):
-    """A note or finding in px: its box and the map-unit coordinates its words give."""
+def px_entry(entry, person=False):
+    """A note or finding in px: its box and the map-unit coordinates its words give. A person's note (`person`) is an
+    instruction in their own words, which may give px, map units or only directions: its words stay as written, and
+    only a place marked as map units gets its px added beside it (`px_gloss`). A role's finding without `units` was
+    written in map units, so its coordinates become px (`px_text`)."""
     if entry.get('units') == 'px':
         return {k: v for k, v in entry.items() if k != 'units'}
-    out = {k: px_text(v) if k in ('text', 'why', 'reason') and isinstance(v, str) else copy.deepcopy(v)
+    words = px_gloss if person else px_text
+    out = {k: words(v) if k in ('text', 'why', 'reason') and isinstance(v, str) else copy.deepcopy(v)
            for k, v in entry.items()}
     if units_box(entry):
         out['applies_to']['box'] = px_box(units_box(entry))
@@ -509,27 +513,52 @@ def px_entry(entry):
 _N = r'-?\d+(?:\.\d+)?'
 _R = rf'{_N}(?:-\d+(?:\.\d+)?)?'                         # a number or a range, 350-395
 _AREA = r'(?:m\.u\.|(?:map )?units)[²2]'
+_UNITS = r'(?: (?:in )?map units)?'                     # (248, 330) map units: the label becomes px too
 _COORDS = re.compile('|'.join((
-    rf'\({_R}, ?{_R}\)',                                  # (248, 330), (350-395, 222-242)
-    rf'(?<![\d.]){_N}, ?{_N} to {_N}, ?{_N}',             # 411.1,235.6 to 413.7,241.6
-    rf'\bbox {_N}(?:,? {_N}){{3}}',                       # box 10 20 30 40
-    rf'\[{_N}(?:, {_N}){{3}}\]',                          # [10, 20, 30, 40]
-    rf'\b[uv] ?[<>=]? ?{_N}(?: ?(?:-|to) ?{_N})?',        # u 262-282, v>240
+    rf'\({_R}, ?{_R}\){_UNITS}',                          # (248, 330), (350-395, 222-242)
+    rf'(?<![\d.]){_N}, ?{_N} to {_N}, ?{_N}{_UNITS}',     # 411.1,235.6 to 413.7,241.6
+    rf'\bbox {_N}(?:,? {_N}){{3}}{_UNITS}',               # box 10 20 30 40
+    rf'\[{_N}(?:, {_N}){{3}}\]{_UNITS}',                  # [10, 20, 30, 40]
+    rf'\b[uv](?: ?[<>=]| ) ?{_N}(?: ?(?:-|to) ?{_N})?',   # u 262-282, v>240 (not v2)
     rf'(?<![\d.,])\d[\d,]*(?:\.\d+)? {_AREA}',           # 2,046 m.u.²
     rf'(?<![\d.]){_N} (?:map )?units')))                 # 8 map units
+_IN_PX = re.compile(r' ?px\b')                           # (912,1668) px: in px already
+_MU = r'(?:map units|m\.u\.)'
+_MARKED = re.compile('|'.join((                          # a place a person marks as map units
+    rf'(?:\({_R}, ?{_R}\)|(?<![\d.]){_N}, ?{_N} to {_N}, ?{_N}|\bbox {_N}(?:,? {_N}){{3}}|\[{_N}(?:, {_N}){{3}}\]) ?'
+    rf'(?:in )?{_MU}',                                    # (103, 417) map units, box 10 20 30 40 in map units
+    rf'\b[uv](?: ?[<>=]| ) ?{_N}(?: ?(?:-|to) ?{_N})?',   # u 262-282: u and v are map-unit axes
+    rf'(?<![\d.,])\d[\d,]*(?:\.\d+)? {_MU}[²2]',         # 2,046 m.u.²
+    rf'(?<![\d.]){_N} map units')))                      # 8 map units
 
 
 def px_text(text):
     """Words written in map units with their coordinates in px: pairs, boxes, `u` and `v` ranges, lengths and areas in
-    map units. Heights, lengths in yalm and ids stay."""
+    map units. Heights, lengths in yalm, ids and whatever is marked px already stay."""
     def one(m):
         t = m.group(0)
+        if _IN_PX.match(text, m.end()):
+            return t
         if re.search(_AREA + '$', t):
             return num(round(float(t.split()[0].replace(',', '')) * PX * PX, 1)) + ' px²'
         t = re.sub(r'(?<![\d.])' + _N if t[0] in '([b-' else r'(?<![\d.])\d+(?:\.\d+)?',
                    lambda n: num(round(float(n.group(0)) * PX, 1)), t)
         return re.sub(r'(?:map )?units', 'px', t)
     return _COORDS.sub(one, text)
+
+
+def px_gloss(text):
+    """A person's words as written, with the px of each place they mark as map units added after it: '(103, 417) map
+    units' reads '(103, 417) map units (412, 1668 px)', 'u 262-282' reads 'u 262-282 (x 1048-1128 px)'. Numbers in px
+    or unmarked stay as they are: a note may give either, and only its writer knows which."""
+    def one(m):
+        t = m.group(0)
+        if t[0] in 'uv':
+            n = re.sub(r'\d+(?:\.\d+)?', lambda n: num(round(float(n.group(0)) * PX, 1)), t[1:].lstrip())
+            return f'{t} ({"x" if t[0] == "u" else "y"} {n} px)'
+        px = re.sub(r' (?:in )?px', ' px', px_text(re.sub(_MU, 'map units', t)))
+        return f'{t} ({re.sub(r"[][()]", "", px)})'
+    return _MARKED.sub(one, text)
 
 
 def px_geojson(doc):

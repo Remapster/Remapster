@@ -26,6 +26,9 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
 - `fix`: a problem the reviewer found (`severity`, `category`, `applies_to` its `cell` and `box` in px, `units`: px).
 Other kinds (`draw`, `confirm`, `note`, ...) are read by the agent and by people.
 
+A person's `text` is an instruction in their own words: it may give px of the 2048 px map, map units or only
+directions. Nothing converts it (layout.px_gloss adds the px of a place marked as map units in the sandboxes).
+
 Notes are inputs to agents, so they pass the same leak check as the agent's sandbox (sandbox.TRACES): no Spalose art
 and no description of his map of the zone.
 

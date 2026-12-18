@@ -128,7 +128,7 @@ def notes_section(notes):
     out = ['', '## Notes for this map', '', 'From `cartographer.notes.json`: instructions for this map from the owner. '
            'They override the general rules where they differ. `exclude` means: do not draw it, drawcheck does not '
            'expect it.', '']
-    for n in map(px_entry, notes):
+    for n in (px_entry(n, person=True) for n in notes):
         at = ', '.join(f'{k} {v}' for k, v in n.get('applies_to', {}).items())
         out.append(f'- **{n["id"]}** ({n["kind"]}{"; " + at if at else ""}; {n["at"]}): {n["text"]}'
                    + (f' Why: {n["why"]}' if n.get('why') else ''))
