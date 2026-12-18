@@ -450,7 +450,7 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     if have is not None and have == want:
         pass
     elif change and have == change[0]:            # pending: approved or not, the decorator may build on it (SPEC 21)
-        warnings.append(('floorplan', f'drawing.svg is pending the owner\'s check: {change[1]}', None))
+        pass                                      # no warning to the agent: `next`, `stale` and the PR say so (SPEC 28)
     elif want is None:
         E('floorplan', "the cartographer's drawing has no owner approval and no pending entry in "
                        'cartographer.status.json')

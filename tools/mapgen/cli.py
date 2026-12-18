@@ -138,6 +138,19 @@ def print_next(bundle):
         print('\n'.join(f'    - {e}' for e in n['errors']))
     for c in n['commands']:
         print(f'  {c}')
+    for line in pending_lines(bundle):
+        print(f'  {line}')
+
+
+def pending_lines(bundle):
+    """One line per role whose outputs wait for the owner's check (`notes pending`; the owner approves at the PR)."""
+    from . import notes
+    out = []
+    for role in notes.ROLES:
+        p = notes.status(bundle, role).get('pending', [])
+        if p:
+            out.append(f'{role}: pending the owner\'s check (at the PR): {p[-1].get("what", "")}, {p[-1].get("at", "")}')
+    return out
 
 
 def main(argv=None):
@@ -269,6 +282,8 @@ def main(argv=None):
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'approved, up to date'))
+            for line in pending_lines(Bundle(m)):
+                print(f'{m}: {line}')
             print(f'{m}: reviewer: {review.summary(Bundle(m)) or "never reviewed"}')
             acc = review.accepted_md(Bundle(m))
             if acc:                                   # what the coordinator let through, for the PR (SPEC 22.7)

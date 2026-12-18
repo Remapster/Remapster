@@ -238,8 +238,9 @@ class CheckTests(Decorator):
         self.assertEqual(self.errors(), [])
 
     def test_floorplan_change_pending_recheck(self):
-        """SPEC 20: a change to the approved drawing recorded as pending the owner's re-check is a warning for the
-        decorator and no problem for `notes`; an unrecorded change is an error."""
+        """SPEC 20, 28: a change to the approved drawing recorded as pending the owner's re-check passes, with no
+        warning to the decorator (the owner approves at the PR; `next` and `stale` say so), and is no problem for
+        `notes`; an unrecorded change is an error."""
         old = sandbox.git_blob(os.path.join(self.b.zone, 'drawing.svg'))
         self.approve('0' * 40)
         self.assertIn('floorplan', [c for c, _ in self.errors()])
@@ -251,12 +252,15 @@ class CheckTests(Decorator):
         write_json(path, doc)
         self.assertEqual(self.errors(), [])
         r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
-        self.assertIn('pending', r['warnings'][0][1])
+        self.assertFalse([w for w in r['warnings'] if w[0] == 'floorplan'], r['warnings'])
         self.assertEqual(notes.problems(self.b), [])
+        from tools.mapgen import cli
+        self.assertEqual(cli.pending_lines(self.b), ["cartographer: pending the owner's check (at the PR): stairs "
+                                                     "removed, 2026-12-15"])
 
     def test_pending_without_approval(self):
-        """SPEC 21: a drawing marked pending is accepted with a warning even when it was never approved (a queue run
-        builds on its own cartographer's output)."""
+        """SPEC 21: a drawing marked pending is accepted even when it was never approved (a queue run builds on its
+        own cartographer's output)."""
         blob = sandbox.git_blob(os.path.join(self.b.zone, 'drawing.svg'))
         write_json(os.path.join(self.b.zone, 'cartographer.status.json'), {
             'format': 'remapster-status/1', 'role': 'cartographer', 'state': 'pending',
@@ -264,7 +268,7 @@ class CheckTests(Decorator):
         self.write()
         r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
         self.assertEqual([c for c, _, _ in r['errors']], [])
-        self.assertIn('pending', r['warnings'][0][1])
+        self.assertFalse([w for w in r['warnings'] if w[0] == 'floorplan'], r['warnings'])
 
     def test_approval(self):
         self.approve('0' * 40)
