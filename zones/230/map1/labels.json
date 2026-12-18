@@ -257,16 +257,16 @@
     {
       "anchor": {
         "map": [
-          645,
-          895
+          715,
+          960
         ]
       },
       "id": "shop.raimbroys-grocery",
       "label": {
         "align": "right",
         "offset": [
-          -175,
-          -344
+          -245,
+          -409
         ],
         "text": "Raimbroy's Grocery",
         "valign": "middle"
@@ -274,15 +274,20 @@
       "leader": {
         "points": [
           [
-            -155,
-            -344
+            0,
+            -409
+          ],
+          [
+            -225,
+            -409
           ]
         ],
         "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed at (286, 551); its leader ends in the courtyard at (657, 880)",
-      "type": "building"
+      "note": "gamemap: printed at (286, 551); notes: raimbroy-on-room-333, the shop is room 333; leader runs north from the room, then level to the label",
+      "type": "building",
+      "room": 333
     },
     {
       "anchor": {
@@ -413,9 +418,9 @@
       },
       "id": "bldg.south-auction-house",
       "label": {
-        "align": "left",
+        "align": "right",
         "offset": [
-          -135,
+          -220,
           473
         ],
         "text": "South Auction House",
@@ -432,7 +437,7 @@
         "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed at (1145, 1666) in two lines; leader to the auction house front",
+      "note": "gamemap: printed at (1145, 1666) in two lines; leader to the auction house front; notes: auction-label-side, label left of the bend, right-aligned",
       "type": "building"
     }
   ],
