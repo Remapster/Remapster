@@ -613,6 +613,15 @@ class EmptyRoomTests(Base):
         self.assertEqual(self.found(separate), [])
         self.assertEqual(self.found(self.good(interiors=both)), [])
 
+    def test_stacked_rooms_take_one_outline(self):
+        """Rooms one above the other (230's Tanners' Guild, 326 and 327) get one outline, the union of their floors:
+        `rooms` finds each sub-area inside it and `empty rooms` finds nothing in it."""
+        self.rooms((box(20, 60, 40, 80), 401, 0), (box(22, 60, 40, 78), 402, 6))
+        union = poly_d(20, 60, 40, 80)
+        r = self.check(self.good(interiors=union))
+        self.assertEqual([c for c, _, _ in r['errors'] if c in ('rooms', 'empty rooms')], [])
+        self.assertEqual(r['measures']['rooms'], {'401': 1.0, '402': 1.0})
+
     def test_a_room_round_a_block(self):
         block = box(26, 66, 34, 74)
         self.rooms((box(20, 60, 40, 80).difference(block), 401, 0))

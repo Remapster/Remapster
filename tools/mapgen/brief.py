@@ -214,11 +214,14 @@ def text(bundle, repo='.'):
 
     exits = sorted((f for f in ff if f['properties']['kind'] == 'zone_line'), key=lambda f: f['id'])
     lines += ['', '## Exits', '', 'Zone lines. Leave the wall open across each exit that leads out (drawcheck '
-              'checks it). Their labels already exist in `exits.json`: do not repeat them.', '',
+              'checks it). Their labels already exist in `exits.json`: do not repeat them. A residential exit leads '
+              'to the Mog House, not a road: draw nothing in `context` past it.', '',
               '| id | leads to | direction (map °, 0 east, clockwise) | at (px) |', '|---|---|---|---|']
     for f in exits:
         pr = f['properties']
         dest = f'{zname(pr["dest_zone"])} ({pr["dest_zone"]})' if pr.get('dest_zone') else 'inside this zone'
+        if pr.get('role') == 'residential':
+            dest = 'the Mog House (residential)'
         lines.append(f'| {pr["rid"]} | {dest} | {pr.get("angle", "-")} | {_at(f["geometry"])} |')
     doors = sorted((f for f in ff if f['properties']['kind'] == 'door'), key=lambda f: f['id'])
     lines += ['', '## Doors', '', f'{len(doors)} doors. Each needs an opening in the wall, as wide as the door; the '
@@ -241,6 +244,8 @@ def text(bundle, repo='.'):
     ex_sa, ex_boxes, ex_feats = N.excluded(bundle)
     door_feats = [f for f in ff if f['properties']['kind'] == 'door']
     exit_feats = [f for f in ff if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
+    homes = [f for f in exit_feats if f['properties'].get('role') == 'residential']      # to the Mog House: no road
+    exit_feats = [f for f in exit_feats if f not in homes]
     rooms = {}
     for f in feats:
         if f['properties']['kind'] == 'interior' and f['properties'].get('sub_area') not in ex_sa:
@@ -252,7 +257,8 @@ def text(bundle, repo='.'):
                   'bake. Draw each room\'s own floor as one closed outline in `interiors`, in the shape the texture '
                   'map shows, not the trigger box in `features.geojson`, and nothing else in it. A room\'s floor includes the part nobody '
                   'reaches (behind its counter, under its furniture): see "Floor nobody walks". drawcheck wants 85% '
-                  'of each room\'s floor inside such an outline. Rooms the notes exclude are not listed. Rooms that share a box sit one above the other: draw both outlines. '
+                  'of each room\'s floor inside such an outline. Rooms the notes exclude are not listed. Rooms that share a box sit one above the other: draw them as ONE outline, the union of their floors, '
+                  'unless their shapes differ a lot (then one outline each). '
                   '`doors` lists the doors within 1 yalm of the room: follow them to see how rooms and back passages '
                   'join.', '',
                   '| sub-area | floor (yalm²) | height (yalm) | box (px) | layer | doors |',
@@ -288,6 +294,12 @@ def text(bundle, repo='.'):
                 warn.append(f'Floor past exit {to}: {yalm2(u["area_u2"])} yalm² at {_bbox(u["bbox"])}, height '
                             f'{u["h"]}. The way on beyond the zone line (a road, a bridge, a stairway). Not walkable '
                             'here: draw it faintly in `context` for its whole length as the texture map shows it.')
+                continue
+            home = [f for f in homes if f['geometry'].intersects(_box(*u['bbox']).buffer(3 * s))]
+            if home:
+                warn.append(f'Floor past the residential exit {", ".join(f["properties"]["rid"] for f in home)}: '
+                            f'{yalm2(u["area_u2"])} yalm² at {_bbox(u["bbox"])}, height {u["h"]}. It leads to the '
+                            'Mog House, not a road: draw nothing past it, in `context` or anywhere.')
                 continue
             warn.append(f'Floor no path reaches: {yalm2(u["area_u2"])} yalm² at {_bbox(u["bbox"])}, height {u["h"]}. '
                         'Where the pictures show it at floor height it is in "Floor nobody walks": draw it as floor. '

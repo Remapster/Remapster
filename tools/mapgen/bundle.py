@@ -36,7 +36,7 @@ Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). N
 - archive/<date>-<zone>-map<N>.tar.xz: archived runs. When the work root reaches 90% of `workDirCapacity` (GB, in
   local.settings.json), or without it when its disk is 90% full, the oldest go until it is at 50%.
 - cache/<zone>/map<N>/: rebuilt from the game's DATs (texture and game map renders, the extraction, geometry,
-  collision, nav, heights). Delete it whenever you like; `mapgen all <map>` and `mapgen extract build <map>` rebuild it.
+  collision, nav, heights, and made/: the blobs each stage last ran from). Delete it whenever you like; `mapgen all <map>` and `mapgen extract build <map>` rebuild it.
 - cache/gallery/: the gallery's texture-map crops (`mapgen gallery`).
 """
 PUBLISHED = {('frame.json',): 'frame.json',

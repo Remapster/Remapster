@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from . import compose, imgio
+from . import made as MADE
 from .bundle import file_hash
 
 from .agent.ximap import MAKERS   # noqa: E402  each maker's colour (one table for the repository and the sandbox)
@@ -286,12 +287,18 @@ def warnings(place, paths):
                 out.append((path, f'its shift was measured by an older `refs` ({date}); run `mapgen refs {key}` and '
                                   f'`mapgen brief {key}`'))
             frame = os.path.join(b.zone, 'frame.json')
-            if os.path.exists(frame) and built_at(place, side, 'refs') < made_at(place, frame):
+            held = MADE.holds(b, 'refs', [side])  # the blobs refs recorded: a commit changes none of them
+            if held is None:
+                held = os.path.exists(frame) and built_at(place, side, 'refs') < made_at(place, frame)
+            if held:
                 out.append((path, f'older than {place.show(frame)}; run `mapgen refs {key}`'))
         elif in_extract:
             trim = os.path.join(b.zone, 'trim.json')
             side = path[:-len('.webp')] + '.json'
-            if os.path.exists(trim) and built_at(place, side, 'extract') < made_at(place, trim):
+            held = MADE.holds(b, 'extract')
+            if held is None:
+                held = os.path.exists(trim) and built_at(place, side, 'extract') < made_at(place, trim)
+            if held:
                 out.append((path, f'the replay is older than {place.show(trim)}; run `mapgen extract build {key}`'))
     return out
 
@@ -311,7 +318,8 @@ def map_late(place, path):
     with open(path, encoding='utf-8') as fh:
         head = fh.read(4096)
     box = os.path.dirname(os.path.dirname(path))
-    if _ximap().same(os.path.dirname(_ximap().real(path)), b.zone):
+    in_zone = _ximap().same(os.path.dirname(_ximap().real(path)), b.zone)
+    if in_zone:
         drawing, parts = os.path.join(b.zone, 'drawing.svg'), [os.path.join(b.zone, n) for n in ('decor.svg', 'labels.json')]
         parts += [os.path.join(b.zone, n) for n in os.listdir(b.zone) if re.fullmatch(r'heightmap\.L\d+\.(webp|json)', n)]
     elif os.path.basename(box) == 'decor-in':
@@ -324,7 +332,11 @@ def map_late(place, path):
         out.append(f'composed from another {place.show(drawing)} than the one there now; run `mapgen compose {place.key}`'
                    + (' --preview' if 'preview' in path else ''))
     when = made_at(place, path)
-    newer = [place.show(p) for p in parts if os.path.exists(p) and made_at(place, p) > when]
+    held = MADE.holds(b, 'compose', [path]) if in_zone else None
+    if held is not None:                          # the blobs compose recorded: a commit changes none of them
+        newer = [place.show(os.path.join(b.zone, d.split(' ', 1)[1])) for d in held]
+    else:
+        newer = [place.show(p) for p in parts if os.path.exists(p) and made_at(place, p) > when]
     if newer:
         out.append(f'older than {", ".join(newer)}; run `mapgen compose {place.key}`')
     if code_time(place, COMPOSE_CODE) > when:

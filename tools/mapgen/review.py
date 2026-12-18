@@ -420,7 +420,8 @@ def check_done(bundle, result):
 # ---- what comes next -------------------------------------------------------------------------------------------------
 
 def _made_at(bundle, p):
-    """When a file took its content: its commit time when committed and unchanged, else its mtime."""
+    """When a file took its content: its commit time when committed and unchanged, else its mtime. Only for stages
+    run before the records of `made` were kept: a commit makes a file newer here, never in `made.holds`."""
     rel = os.path.relpath(p, bundle.zone).replace(os.sep, '/')
     try:
         dirty = N._git(bundle, 'status', '--porcelain', '--', rel)
@@ -477,16 +478,28 @@ def composed(bundle):
             lf = hashlib.sha256(fh.read().replace(b'\r\n', b'\n')).hexdigest()[:16]
         if made.group(1) not in (file_hash(d), lf):
             return False
+    from . import made as MADE
+    held = MADE.holds(bundle, 'compose', [m])     # the blobs compose recorded: a commit changes none of them
+    if held is not None:
+        return not held
     when = _made_at(bundle, m)
     return all(_made_at(bundle, p) <= when for p in (os.path.join(bundle.zone, n) for n in ('decor.svg', 'labels.json'))
                if os.path.exists(p))
 
 
 def checked(bundle):
-    """Whether `check` ran on this map.svg (its report in the run folder is newer than map.svg). A check with errors
-    is an open failure (`check_done`), for the coordinator to decide on before the review."""
+    """Whether `check` ran on this map.svg: the map.svg blob `check` recorded is the one there now (committing
+    map.svg changes no blob). With no record (a check before records were kept), its report in the run folder is
+    newer than map.svg. A check with errors is an open failure (`check_done`), for the coordinator to decide on
+    before the review."""
     rep, m = os.path.join(bundle.root, 'check', 'report.md'), os.path.join(bundle.zone, 'map.svg')
-    return os.path.exists(rep) and os.path.exists(m) and os.path.getmtime(rep) >= _made_at(bundle, m)
+    if not (os.path.exists(rep) and os.path.exists(m)):
+        return False
+    from . import made as MADE
+    held = MADE.holds(bundle, 'check', [rep])
+    if held is not None:
+        return not held
+    return os.path.getmtime(rep) >= _made_at(bundle, m)
 
 
 def mapgen(*args):

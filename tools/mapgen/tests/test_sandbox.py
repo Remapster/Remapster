@@ -106,6 +106,18 @@ class BriefTests(Sandbox):
         self.assertIsNone(sandbox.TRACES.search(text))
         self.assertEqual(text, brief.text(self.b, self.repo.root))             # deterministic
 
+    def test_nothing_past_a_residential_exit(self):
+        """A residential zone line leads to the Mog House, not a road: the brief asks for no `context` past it."""
+        feats = self.b.read_features('geometry', 'features.geojson')
+        home = feature('zone_line.zmru', 'zone_line', box(296, 300, 300, 310), rid='zmru', dest_zone=1, angle=0.0,
+                       role='residential')
+        self.b.write_features(feats + [home], 'geometry', 'features.geojson')
+        text = brief.text(self.b, self.repo.root)
+        self.assertIn('| zmru | the Mog House (residential) |', text)
+        self.assertIn('Floor past the residential exit zmru', text)
+        self.assertIn('draw nothing past it', text)
+        self.assertNotIn('Floor past exit zmru', text)
+
     def test_no_shift_stands_out(self):
         game, _ = imgio.read_image(self.b.cache, 'gamemap')
         imgio.write_image(self.b.cache, 'gamemap', game, {'shift': None})

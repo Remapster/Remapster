@@ -46,6 +46,7 @@ from shapely.ops import nearest_points
 from . import draw as D
 from . import imgio
 from . import layout as LY
+from . import made as MADE
 from .bundle import file_hash, polygons
 from .params import load_settings
 
@@ -839,6 +840,9 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     if not os.path.exists(src):
         bundle.log('compose', t0, skipped='no drawing.svg')
         return None
+    final = not preview and os.path.realpath(folder) == os.path.realpath(bundle.zone)
+    if final:
+        MADE.forget(bundle, 'compose')
     frame = bundle.frame()
     tokens = load_tokens(repo)
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
@@ -931,6 +935,8 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
             'hidden_missing': missing, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2)}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
+    if final:
+        MADE.record(bundle, 'compose', [svg_path])
     bundle.log('compose', t0, preview=preview, levels=len(levels), regions=tone_info['regions'],
                ramps=tone_info['ramps'], shapes=tone_info['shapes'], labels=len(labels), art=len(copied['art']))
     return out

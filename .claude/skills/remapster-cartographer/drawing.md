@@ -126,11 +126,11 @@ This is a judgement for each stretch of wall, not a rule for the whole map: a to
 - This is about floors, not objects. A door post, a sign, a porch roof, a kerb, a counter or a planter never needs a line, however tall, and gets none. A low terrace outside rooms (a step of about 0.5 to 1 yalm) may get a line in `walls` if it is significant enough; it never needs one.
 - Where the floor drops into a sunken channel or court (the height map steps down, the texture map shows a kerb or wall), draw the channel's walls as their own long lines in `walls`. Each of the channel's two long walls is one line from end to end. Where a bar crosses the channel, the wall goes on under it in `walls-hidden`; do not break it into pieces between the bars.
 - A bar the brief marks as crossing the street is a plain bar in `floor-L1` from one side to the other, square to the street, the width the texture map shows. Do not follow its outline step by step.
-- Rooms are not street. The brief's Rooms table gives each room's floor area, height, box, the layer that shows it and the doors that open on it. Find the room's floor in that layer's texture map and draw its real outline, one closed shape per room, in `interiors`. The `sub_area` boxes in `features.geojson` are trigger boxes, not rooms: do not draw them. Rooms stacked one above another (a shop over a shop) each get their own outline.
+- Rooms are not street. The brief's Rooms table gives each room's floor area, height, box, the layer that shows it and the doors that open on it. Find the room's floor in that layer's texture map and draw its real outline, one closed shape per room, in `interiors`. The `sub_area` boxes in `features.geojson` are trigger boxes, not rooms: do not draw them. Rooms stacked one above another (a shop over a shop; the brief's Rooms table shows them sharing a box) get ONE outline: the union of their floors, drawn once. Two outlines crossing each other read as a mess. Only when their shapes differ a lot (one room much smaller than the other, or set well apart) does each get its own outline.
 - A room is otherwise empty: its walls and floor, with the opening of its door. Draw nothing else in it: no counter, shelf, rail, stair, raised floor or ledge, on any layer. drawcheck refuses an open line or a second shape in a room.
 - Floor the brief lists as behind a door (a back passage, yard or stair down behind shops) goes in `interiors` too, as one closed outline, unless the game map draws it as street. Leave it out of `floor-L0`. Its outline is its edge: it needs no walls.
 - Follow the doors: a room, the passage behind it, a stair down and the room below it form one chain the reader must be able to follow, with an opening at each link.
-- Floor the brief lists as past an exit is the way on beyond the zone line: a road, a bridge, a stairway. Draw it faintly in `context`, for its whole length as the texture map shows it. Other unreached floor is not walkable: leave it out (roofs, closed ledges) unless the game map draws it.
+- Floor the brief lists as past an exit is the way on beyond the zone line: a road, a bridge, a stairway. Draw it faintly in `context`, for its whole length as the texture map shows it. Not past a `residential` exit (the brief's Exits table says "the Mog House"): it leads to the Mog House, not a road, so draw nothing past it, in `context` or anywhere. Other unreached floor is not walkable: leave it out (roofs, closed ledges) unless the game map draws it.
 - A thin block with only a narrow band of floor round it (under 2 yalm) is a wall: draw it as one line in `walls`, not as two walls with floor between. Leave it out if it is only an object (a stall, a sign).
 
 ### Simplify
@@ -157,7 +157,7 @@ You may write throwaway scripts in `scratch/`, for example to write the SVG from
 2. Upper floors.
 3. Walls, with the hidden walls under upper floors.
 4. The openings at doors and exits.
-5. Rooms and floor behind doors (`interiors`), and the approaches beyond exits (`context`).
+5. Rooms and floor behind doors (`interiors`), and the approaches beyond exits (`context`; none past a residential exit).
 
 ## Checking and revising
 

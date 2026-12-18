@@ -1146,7 +1146,8 @@ def details_md(res):
     nw = res['measures'].get('not_walkable') or []
     if nw:
         lines += ['## Floor nobody walks', '', 'Floor the layers show that is not walkable. It is floor: draw it '
-                  '(the way past an exit in `context`). The decorator explains each one later.', '',
+                  '(the way past an exit in `context`, nothing past a residential exit). The decorator explains each one '
+                  'later.', '',
                   '| piece | level | room | yalm² | at | drawn | reason |', '|---|---|---|---|---|---|---|']
         lines += [f'| {p["id"]} | {p["level"]} | {p["sub_area"] or ""} | {p["area_yalm2"]} | '
                   f'{tuple(round(v) for v in p["at"]) if p["at"] else ""} | {p["drawn"]:.0%} | {p["reason"]} |'
