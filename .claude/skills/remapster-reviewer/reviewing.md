@@ -20,7 +20,7 @@ Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/
 | file | what it is |
 |---|---|
 | `round.json` | this review: `loop`, `review` (1 to 3) of `of`, `new_notes` (the notes to check first, as `role:id`), `earlier` (this loop's earlier reviews and their findings), and the severities, categories and agents allowed |
-| `<role>.notes.json` | the notes for each role and for you (`reviewer.notes.json`). Notes of kind `fix` are earlier reviews' findings; the rest are from people. Boxes are px `[x0, y0, x1, y1]`. A person's note is in their own words, kept as written: a place it marks px is on the 2048 px map; one it marks as map units (or as `u`, `v`) has its px added in brackets, "(228, 417) map units (912, 1668 px)"; a number it does not mark is as its writer gave it, so read it against the note's box, which is in px (numbers about a quarter of the box's are in map units). |
+| `<role>.notes.json` | only when there are notes: the notes for each role and for you (`reviewer.notes.json`), each file here only when that role has notes, and then `round.json` lists them (`new_notes`, and `earlier` for this loop's `fix` notes). Do not look for a file that is not here. Notes of kind `fix` are earlier reviews' findings; the rest are from people. Boxes are px `[x0, y0, x1, y1]`. A person's note is in their own words, kept as written: a place it marks px is on the 2048 px map; one it marks as map units (or as `u`, `v`) has its px added in brackets, "(228, 417) map units (912, 1668 px)"; a number it does not mark is as its writer gave it, so read it against the note's box, which is in px (numbers about a quarter of the box's are in map units). |
 | `brief.md` | the map's kind and scale, levels, exits, doors, rooms, the game map's measured shift, and the roles' findings. Read it once, with the Read tool |
 | `map.svg` | the composed map: what you review |
 | `roles.svg` | the same, each shape tinted by its maker |
@@ -38,12 +38,12 @@ Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/
 
 ## Before you start
 
-1. Read `round.json`, the four notes files and `brief.md`.
+1. Read `round.json` and `brief.md`, and the notes files that are here: they appear only when `round.json` lists notes (`new_notes` or `earlier`); when it lists none, there are none to read.
    - **A note from a person settles the matter**, also against the rules below. Check each one in `new_notes` first: does the map follow it now? Say so in `review.md`, one line per note id. Where it does not, that is a finding.
    - **A `fix` note from an earlier review** is checked like any other place: if the map still has the problem, report it again, and say in the description which earlier finding id it repeats.
    - **A role's finding settles nothing and does not lower the severity.** If the result is bad for the map, report it, and name the finding.
 2. Read the roles' rules in `rules/` where you need them. An issue must break one of those rules or a check below, contradict the evidence, or hinder a reader.
-3. Cut the pictures: `cells` writes `views/cells/<cell>/` for every cell with something drawn in it (about 5 seconds a cell). Each folder shows the cell and its 8 neighbours, 1536 px a side (4 image px per px of the map, so a sub-cell is 128 image px), all with the grid:
+3. The pictures are cut already: `agent-in` wrote `views/cells/<cell>/` for every cell with something drawn in it before you started. Do not cut them again; run `cells --cells H-9` only to recut a cell whose folder is missing. Each folder shows the cell and its 8 neighbours, 1536 px a side (4 image px per px of the map, so a sub-cell is 128 image px), all with the grid:
 
 | file | shows |
 |---|---|

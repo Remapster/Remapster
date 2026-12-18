@@ -508,6 +508,25 @@ class Sandbox(unittest.TestCase):
             self.assertIn(name, got)
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
+    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    def test_agent_in_cuts_the_cells_and_reuses_what_did_not_change(self):
+        """SPEC 28: agent-in cuts the cells in parallel before the reviewer starts; the next review copies the
+        height, texture and original pictures from the run folder's cells-cache/ when their inputs are the same."""
+        line = sandbox.cut_cells(self.b, self.folder, workers=2)
+        self.assertRegex(line, r'^\d+ cells in .* 2 workers, 0 pictures from the cache\)')
+        cells = sorted(os.listdir(self.path('views', 'cells')))
+        self.assertTrue(cells)
+        self.assertIn('sheet.webp', os.listdir(self.path('views', 'cells', cells[0])))
+        cache = os.path.join(self.b.root, sandbox.CELLS_CACHE)
+        kept = sorted(os.listdir(cache))
+        self.assertEqual(len(kept), 3 * len(cells))                    # height.L0, texture.L0, original per cell
+        line = sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.assertIn(f'{3 * len(cells)} pictures from the cache', line)
+        self.assertEqual(sorted(os.listdir(cache)), kept)
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        with open(os.path.join(self.b.root, 'log.txt')) as fh:
+            self.assertIn(' cells ', fh.read())
+
 
 if __name__ == '__main__':
     unittest.main()

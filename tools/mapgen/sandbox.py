@@ -410,6 +410,27 @@ def _read(path):
         return fh.read()
 
 
+CELLS_CACHE = 'cells-cache'                 # the run folder's: the reviewer's cached cell pictures (SPEC 28)
+
+
+def cut_cells(bundle, folder=None, workers=None):
+    """The reviewer's pictures, cut before it starts (SPEC 28): the sandbox's skill/cells.py, run on it with the
+    run folder's cells-cache/, so the height, texture and original pictures of cells whose inputs did not change are
+    copied from the last review. Returns its summary line; a failure is a line too, and the reviewer can cut them."""
+    import sys
+    t0 = time.time()
+    folder = folder or folder_of(bundle, REVIEWER)
+    args = [sys.executable, os.path.join(folder, 'skill', 'cells.py'), '--cache', os.path.join(bundle.root, CELLS_CACHE)]
+    if workers:
+        args += ['--workers', str(workers)]
+    r = subprocess.run(args, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    lines = (r.stdout.strip().splitlines() or [''])[-1:] + r.stderr.strip().splitlines()[-5:]
+    bundle.log('cells', t0, ok=r.returncode == 0)
+    if r.returncode:
+        return 'the cell pictures failed (the reviewer can run skill/cells.py itself): ' + ' | '.join(lines)
+    return lines[0]
+
+
 def _seed_out(folder, R, placed):
     """out/ starts with a writable copy of each output the role starts from (its previous one, the failed attempt's,
     or the prepared file), so the agent edits it there directly: the placed file is read-only, and a copy that kept

@@ -1220,8 +1220,9 @@ def render(view, items):
         return list(pool.map(one, items))
 
 
-def crop(place, box, zoom, maps, grid=False, ruler=False, out=None):
-    """Draw and write the types. Returns (exit code, [(path, size, label)], [(label, Missing)], View)."""
+def crop(place, box, zoom, maps, grid=False, ruler=False, out=None, sheet_too=True):
+    """Draw and write the types (and, for several, their sheet unless not `sheet_too`). Returns (exit code,
+    [(path, size, label)], [(label, Missing)], View)."""
     check_size(box, zoom)
     items = wanted(place, maps)
     if out:
@@ -1255,7 +1256,7 @@ def crop(place, box, zoom, maps, grid=False, ruler=False, out=None):
         return ruled(img, box, zoom, (p.note,)) if ruler else img      # one line, noted or not: all one size
     jobs = [(f'{label.replace(":", ".")}-{where}{"-ruler" if ruler else ""}.png', label, functools.partial(single, label, p))
             for label, p in ok]
-    if len(made) > 1:
+    if len(made) > 1 and sheet_too:
         names = '+'.join(label.replace(':', '.') for label, _ in made)
         names = names if len(names) <= 60 else f"{names[:50]}+{len(made)}types"
         head = f'zone {place.zone} map {place.n}: ({box[0]}, {box[1]}) to ({box[2]}, {box[3]}) px, zoom {zoom}'

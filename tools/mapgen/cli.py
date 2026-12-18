@@ -340,7 +340,10 @@ def main(argv=None):
         from . import sandbox
         for m in a.maps:
             if a.stage == 'agent-in':
-                print(f'{m}: {sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)}')
+                folder = sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)
+                print(f'{m}: {folder}')
+                if a.role == 'reviewer':                  # the pictures are ready when the reviewer starts (SPEC 28)
+                    print(f'{m}: {sandbox.cut_cells(Bundle(m), folder)}')
             elif a.role == 'reviewer':
                 from . import review
                 wrote = sandbox.take_out(Bundle(m), role=a.role)
