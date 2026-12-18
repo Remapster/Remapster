@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -146,6 +146,74 @@
       "compose",
       "check"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-17",
+     "reviewed": {
+      "decor.svg": "ff6e4533bcc42736d6d7458810f0699d5345e93b",
+      "drawing.svg": "2583e2067103e563c26bbe25b9f49292bd4bcc3e",
+      "labels.json": "ff4a9276d99c9c13f02bbd82963e25f0aa56a3cc",
+      "map.svg": "8e04c29da0a9637cefabeb4d3178b3ede3227a5a"
+     },
+     "findings": [
+      {
+       "id": "review-1-2-01",
+       "agent": "cartographer",
+       "cell": "I-11/b2",
+       "severity": "med",
+       "category": "correctness",
+       "description": "Repeats review-1-1-02. Room outlines in interiors are still all closed and decor.svg has no door symbols, so no room shows where it is entered (e.g. the South Auction House hall, Chocobo Stables floor-319, the tavern floor-320, the shops). The cartographer notes say drawcheck refuses open outlines; if so, leave a gap in the wall at each entrance the texture shows, or ask for door symbols, but each room needs a visible way in. Also in: H-7, K-7, K-8, M-7, M-8, B-6, D-6, D-7, D-8, F-6, G-6, G-7, E-9."
+      },
+      {
+       "id": "review-1-2-02",
+       "agent": "cartographer",
+       "cell": "G-6/a4",
+       "severity": "med",
+       "category": "design",
+       "description": "Clutter at the porch galleries and L2 pieces reads as noise and hides the walls: a spike in wall-158 plus the tiny triangle wall-301 (850-854, 819-823) make arrow-like wedges at G-6/a4; F-6/b3-c4 has stubs wall-140, 159, 160, 255, tiny hidden bits wall-256, 302, 309, 310 and the dashed box wall-215; the Tanners' Guild entrance D-8/c1-E-8/a3 is a jumble of short walls and dashes (wall-54, 55, 120, 123, 172-174, 226-230, 300, 304, 357, 358) with outlines 326/327 crossing, so the way up the stair at D-8/b2-c3 is unclear; dashed L2 boxes sit inside galleries at D-7/c2, E-8/d3-F-8/c3 and M-7/a3-b4; G-9/a2-d4 and the K-9 wall-walk carry dashed squares and stubs (wall-92-94, 111-116, 264-268); H-9/a4 has a notch, H-9/b1 the wall-137 bump, and wall-90 (and the auction polygon traced from it) has small teeth at (1229-1233, 1293-1301) and (1070-1075, 1293-1300). Drop the stubs, merge the pieces into whole walls and keep one clear stair per climb. Also in: F-6, F-7, D-7, D-8, E-8, F-8, G-9, H-9, K-9, M-7, J-10, H-10."
+      },
+      {
+       "id": "review-1-2-03",
+       "agent": "decorator",
+       "cell": "G-10/b1",
+       "severity": "med",
+       "category": "readability",
+       "description": "The Westgate label (about 832-925 x 1228-1250) is crossed by terrace-edge.westgate.1, whose diagonal (820,1167)-(892,1239) and drop to (892,1284) run through the 'tg'. Eastgate is crossed the same way by terrace-edge.eastgate.1 through the 's' at about (1410-1430, 1225-1260). Stop or reroute the terrace lines short of the labels, or move the labels clear of them. Also in: K-10."
+      },
+      {
+       "id": "review-1-2-04",
+       "agent": "decorator",
+       "cell": "L-8/b3",
+       "severity": "med",
+       "category": "readability",
+       "description": "Owner check 1: flight.cavalry-a and flight.cavalry-b are each two long parallel lines (x about 1501/1509 and 1540/1548, y 1024-1062) that touch both street walls, so they read as walls across Cavalry Way. The texture shows treads spread over x about 1496-1560 with the street falling westward. Draw several short treads across the rise so it reads as steps."
+      },
+      {
+       "id": "review-1-2-05",
+       "agent": "cartographer",
+       "cell": "F-10/c1",
+       "severity": "low",
+       "category": "correctness",
+       "description": "Wall ends at the outer gates cross or overshoot instead of joining: at Westgate wall-61 ends in a hook (932,1210)-(929,1209)-(927,1204), with wall-141 (936,1218)-(931,1213) and hidden bits wall-238/239 making a 'Y' at about (905-935, 1200-1258). The mirror at Eastgate: wall-69 starts with a hook (1526,1255)-(1518,1247)-(1514,1251)-(1505,1246), with the stub wall-150 and a '<' notch at about (1525-1550, 1252-1285). Make each gate side one clean wall end. Also in: L-10."
+      },
+      {
+       "id": "review-1-2-06",
+       "agent": "decorator",
+       "cell": "I-8/a2",
+       "severity": "low",
+       "category": "readability",
+       "description": "Repeats review-1-1-04. Better, but the 'y' descender of \"Victory\" (x 1092-1098, y about 1010) is still about 6 px above the top tread of flight.victory-west (top about 1016); the letters are about 20 px tall, so it wants about 10 px. Move the label up about 5 px. Also in: H-8."
+      }
+     ],
+     "sent_back": true,
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose",
+      "check"
+     ],
+     "done": []
     }
    ]
   }
@@ -160,6 +228,11 @@
    "by": "reviewer",
    "at": "2026-12-17",
    "what": "loop 1 review 1: 14 findings, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "what": "loop 1 review 2: 6 findings, sent back from the cartographer"
   }
  ]
 }

@@ -121,6 +121,66 @@
      1280
     ]
    }
+  },
+  {
+   "id": "review-1-2-03",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "G-10/b1: The Westgate label (about 832-925 x 1228-1250) is crossed by terrace-edge.westgate.1, whose diagonal (820,1167)-(892,1239) and drop to (892,1284) run through the 'tg'. Eastgate is crossed the same way by terrace-edge.eastgate.1 through the 's' at about (1410-1430, 1225-1260). Stop or reroute the terrace lines short of the labels, or move the labels clear of them. Also in: K-10.",
+   "why": "review loop 1, round 2: med readability",
+   "applies_to": {
+    "cell": "G-10/b1",
+    "box": [
+     864,
+     1216,
+     896,
+     1248
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-04",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "L-8/b3: Owner check 1: flight.cavalry-a and flight.cavalry-b are each two long parallel lines (x about 1501/1509 and 1540/1548, y 1024-1062) that touch both street walls, so they read as walls across Cavalry Way. The texture shows treads spread over x about 1496-1560 with the street falling westward. Draw several short treads across the rise so it reads as steps.",
+   "why": "review loop 1, round 2: med readability",
+   "applies_to": {
+    "cell": "L-8/b3",
+    "box": [
+     1504,
+     1024,
+     1536,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-06",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "I-8/a2: Repeats review-1-1-04. Better, but the 'y' descender of \"Victory\" (x 1092-1098, y about 1010) is still about 6 px above the top tread of flight.victory-west (top about 1016); the letters are about 20 px tall, so it wants about 10 px. Move the label up about 5 px. Also in: H-8.",
+   "why": "review loop 1, round 2: low readability",
+   "applies_to": {
+    "cell": "I-8/a2",
+    "box": [
+     1088,
+     992,
+     1120,
+     1024
+    ]
+   }
   }
  ]
 }

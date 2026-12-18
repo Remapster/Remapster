@@ -161,6 +161,66 @@
      1216
     ]
    }
+  },
+  {
+   "id": "review-1-2-01",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "correctness",
+   "text": "I-11/b2: Repeats review-1-1-02. Room outlines in interiors are still all closed and decor.svg has no door symbols, so no room shows where it is entered (e.g. the South Auction House hall, Chocobo Stables floor-319, the tavern floor-320, the shops). The cartographer notes say drawcheck refuses open outlines; if so, leave a gap in the wall at each entrance the texture shows, or ask for door symbols, but each room needs a visible way in. Also in: H-7, K-7, K-8, M-7, M-8, B-6, D-6, D-7, D-8, F-6, G-6, G-7, E-9.",
+   "why": "review loop 1, round 2: med correctness",
+   "applies_to": {
+    "cell": "I-11/b2",
+    "box": [
+     1120,
+     1376,
+     1152,
+     1408
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-02",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "design",
+   "text": "G-6/a4: Clutter at the porch galleries and L2 pieces reads as noise and hides the walls: a spike in wall-158 plus the tiny triangle wall-301 (850-854, 819-823) make arrow-like wedges at G-6/a4; F-6/b3-c4 has stubs wall-140, 159, 160, 255, tiny hidden bits wall-256, 302, 309, 310 and the dashed box wall-215; the Tanners' Guild entrance D-8/c1-E-8/a3 is a jumble of short walls and dashes (wall-54, 55, 120, 123, 172-174, 226-230, 300, 304, 357, 358) with outlines 326/327 crossing, so the way up the stair at D-8/b2-c3 is unclear; dashed L2 boxes sit inside galleries at D-7/c2, E-8/d3-F-8/c3 and M-7/a3-b4; G-9/a2-d4 and the K-9 wall-walk carry dashed squares and stubs (wall-92-94, 111-116, 264-268); H-9/a4 has a notch, H-9/b1 the wall-137 bump, and wall-90 (and the auction polygon traced from it) has small teeth at (1229-1233, 1293-1301) and (1070-1075, 1293-1300). Drop the stubs, merge the pieces into whole walls and keep one clear stair per climb. Also in: F-6, F-7, D-7, D-8, E-8, F-8, G-9, H-9, K-9, M-7, J-10, H-10.",
+   "why": "review loop 1, round 2: med design",
+   "applies_to": {
+    "cell": "G-6/a4",
+    "box": [
+     832,
+     800,
+     864,
+     832
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-05",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "F-10/c1: Wall ends at the outer gates cross or overshoot instead of joining: at Westgate wall-61 ends in a hook (932,1210)-(929,1209)-(927,1204), with wall-141 (936,1218)-(931,1213) and hidden bits wall-238/239 making a 'Y' at about (905-935, 1200-1258). The mirror at Eastgate: wall-69 starts with a hook (1526,1255)-(1518,1247)-(1514,1251)-(1505,1246), with the stub wall-150 and a '<' notch at about (1525-1550, 1252-1285). Make each gate side one clean wall end. Also in: L-10.",
+   "why": "review loop 1, round 2: low correctness",
+   "applies_to": {
+    "cell": "F-10/c1",
+    "box": [
+     768,
+     1216,
+     800,
+     1248
+    ]
+   }
   }
  ]
 }
