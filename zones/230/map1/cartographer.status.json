@@ -61,6 +61,24 @@
    "by": "runner",
    "at": "2026-12-17",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "what": "drawcheck passed with 27 warnings in 2 rounds and 4 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "2ff2b67ed4bc793928bf0643c2892474d86e8ca8",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "pending: pipeline run"
   }
  ],
  "state": "pending",
@@ -81,8 +99,53 @@
   {
    "by": "cartographer",
    "at": "2026-12-17",
+   "id": "review-1-2-01",
+   "text": "Interiors outlines stay closed (drawcheck refuses open outlines). Every door now has a plain gap in the walls where a wall runs past it: new front walls with door gaps at the Chocobo Stables (y 1382, gap 1121-1131) and the Lion Springs Tavern's face on Lion Square (gap at _6ek); gaps cut in the dashed house fronts of shops 331/332 and houses 339, 340, 344; clean gaps at houses 338 and 342. Manor doors _6e0/_6ez are inner doors inside room 335 and cannot get a wall (no line inside a room). The decorator must draw a door symbol at each of the 35 doors.",
+   "applies_to": {
+    "box": [
+     170,
+     700,
+     1730,
+     1475
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "review-1-2-02",
+   "text": "Removed the listed stubs and fragments (wall-158 spike, wall-301, 140, 255, 256, 302, 306, 309, 310, Tanners' front 54, 55, 120, 123, 172, 226-230, 288, 299, 300, 304, 358, dashed L2 boxes 213-220, wall-walk pieces 92-94, 111-116, 199-212, 237-241, 262-271, 290-298, 303, 308, 312, 316, wall-137, stair tops 126/127) and the auction hall teeth. The wall-walks at both gates are two straight lines each; the Tanners' gallery street edge is one line. Two L2 stair sides stay as single dashed lines (wall-378, wall-379) because drawcheck asks for them and a solid line there fails 'levels'. Kept: the measured gate-tower notch at H-9/a4 and the crossing outlines of the stacked Tanners' Guild rooms 326/327.",
+   "applies_to": {
+    "box": [
+     495,
+     780,
+     1460,
+     1305
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "review-1-2-05",
+   "text": "Westgate and Eastgate: the gate sides are clean wall ends. Wall-60/61 (west) and wall-68/69 (east) are each one wall round the field beside the wall-walk; hooks, the 'Y', the '<' notches and stubs wall-128, 141, 150, 238, 239 are gone. Piers: (778,1255 793,1240), (814,1261 814,1273 805,1282), (1526,1255 1511,1240), (1490,1260 1490,1273 1499,1282).",
+   "applies_to": {
+    "box": [
+     730,
+     1090,
+     1575,
+     1330
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
    "id": "review-1-1-01",
-   "text": "Gallery street edges are solid walls now (east lane, Squire Alley, west porch galleries); the street edges under them stay dashed, and stretches drawcheck measures under an upper floor stay dashed.",
+   "text": "Gallery street edges are solid walls (east lane, Squire Alley, west porch galleries); the street edges under them stay dashed, and stretches drawcheck measures under an upper floor stay dashed.",
    "applies_to": {
     "box": [
      440,
@@ -96,23 +159,8 @@
   {
    "by": "cartographer",
    "at": "2026-12-17",
-   "id": "review-1-1-02",
-   "text": "Not done: drawcheck refuses open outlines in interiors (tried on the Chocobo Stables: 'open line' error, room counted undrawn). Room outlines stay closed across their doors; the decorator's door symbols must mark the openings.",
-   "applies_to": {
-    "box": [
-     1094,
-     1382,
-     1177,
-     1471
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-17",
    "id": "review-1-1-03",
-   "text": "All 20 listed floating stubs removed as posts and kerbs.",
+   "text": "All 20 listed floating stubs removed as posts and kerbs (still removed).",
    "applies_to": {
     "box": [
      700,
@@ -157,7 +205,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "review-1-1-09",
-   "text": "Lion Springs Tavern is one clean outline (floor-320) including its front deck; slivers and stubs removed. Doors _6ek, _6el, _6en lie on or just inside it.",
+   "text": "Lion Springs Tavern is one clean outline (floor-320) including its front deck; its face on Lion Square now has a wall with a gap at door _6ek.",
    "applies_to": {
     "box": [
      1399,
@@ -172,7 +220,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "review-1-1-10",
-   "text": "The raised strip east of the lane is level-0 floor nobody walks (an L1 floor fails 'no roofs'); it now has a solid outline wall-341.",
+   "text": "The raised strip east of the lane is level-0 floor nobody walks (an L1 floor fails 'no roofs'); it has a solid outline wall-341.",
    "applies_to": {
     "box": [
      1474,
@@ -187,7 +235,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "review-1-1-11",
-   "text": "Auction stage front edge drawn (ledge-337/347, dashed ledge-346 under the small L1 piece); the two dashes removed. The decorator's terrace rail can follow ledge-337/347.",
+   "text": "Auction stage front edge drawn (ledge-337/347, dashed ledge-346 under the small L1 piece). The decorator's terrace rail can follow ledge-337/347.",
    "applies_to": {
     "box": [
      1100,
@@ -202,7 +250,7 @@
    "by": "cartographer",
    "at": "2026-12-17",
    "id": "level2-stairs-guessed",
-   "text": "Level-2 pieces (house porch/inner stairs P40, P45-P49, P52, P57) do not show in either height map; drawn as rectangles from the brief's boxes.",
+   "text": "Level-2 pieces (house porch/inner stairs P40, P45-P49, P52, P57) do not show in either height map; drawn as rectangles from the brief's boxes, now without dashed outlines except the two sides drawcheck asks for.",
    "applies_to": {
     "box": [
      500,
@@ -259,6 +307,22 @@
    },
    "outputs": {
     "drawing.svg": "2583e2067103e563c26bbe25b9f49292bd4bcc3e"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "2ff2b67ed4bc793928bf0643c2892474d86e8ca8",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "drawing.svg": "096174d699553c9e9ce032fc9f559ca2d9449167"
    }
   }
  ]
