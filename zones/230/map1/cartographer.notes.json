@@ -293,6 +293,66 @@
      278.0
     ]
    }
+  },
+  {
+   "id": "review-2-1-02",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "M-4: The street past the Residential Area exit is still drawn (owner note no-residential-approach): drawing.svg floor-36 (context layer) is a faint floor from about (1647,398) to (1813,580), past the zone line at the exit (1680,561). Remove floor-36 and end the street at the zone line. Also in: M-3, N-3, N-4.",
+   "why": "review loop 2, round 1: med wrong",
+   "applies_to": {
+    "cell": "M-4",
+    "box": [
+     1600,
+     448,
+     1728,
+     576
+    ]
+   }
+  },
+  {
+   "id": "review-2-1-03",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "design",
+   "text": "D-8/c3: Tanners' Guild is still two crossing outlines (owner note tanners-one-room; repeats review-1-3-03): floor-317 (sub-area 326) and floor-318 (sub-area 327) overlap and cross at D-8/c3-d4, E-8/a3 and D-9/d1. Draw one room outline, the union of 326 and 327 (brief: 523-588, 1019-1101), and the gallery as one simple shape with one edge line. Drop the small upper piece at D-8/c1 with its hooked outline, dashes and the free-ending wall stub at x 529-531, y 975-993, and the hooked L1 piece at E-8/a3 (586-605, 1035-1050): texturemap L1 shows roof eaves there, not a walkway. Also in: D-8/c1, E-8, D-9.",
+   "why": "review loop 2, round 1: med design",
+   "applies_to": {
+    "cell": "D-8/c3",
+    "box": [
+     512,
+     1024,
+     544,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-2-1-07",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "F-8/c4: Loose stubs remain at the doors of houses 330 and 336 on the lower gallery: short pieces at E-8/d4 (about 682-692, 1050-1060), F-8/a4 (705, 1050-1058) and a vertical stub at F-8/c4 (776, 1052-1068), with the gallery diagonal ending free at (782,1052); and a lone dash on the upper gallery at F-8/c1 (781-786, 982-988). Join each to the wall it belongs to or remove it (repeats parts of review-1-1-03 and review-1-2-02). Also in: E-8.",
+   "why": "review loop 2, round 1: low correctness",
+   "applies_to": {
+    "cell": "F-8/c4",
+    "box": [
+     768,
+     1056,
+     800,
+     1088
+    ]
+   }
   }
  ]
 }

@@ -285,6 +285,106 @@
      252.0
     ]
    }
+  },
+  {
+   "id": "review-2-1-01",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "high",
+   "category": "correctness",
+   "text": "E-7/c2: Raimbroy's Grocery is still not put on room 333 (owner note raimbroy-on-room-333). The label has no room and its leader dot sits at (645,895) on the lawn at E-7/c2, leading up to the label at about (470,563) in D-4. Room 333 (brief: 682-721, 933-1007) is the outline at E-7/d4 to E-8/d2. Give the label room 333, move the leader dot inside that outline (about (702,970)) and re-route the leader so it does not cross the lawn and gallery to a different place. Also in: C-4, D-4, D-5, D-6, E-6, E-8.",
+   "why": "review loop 2, round 1: high correctness",
+   "applies_to": {
+    "cell": "E-7/c2",
+    "box": [
+     640,
+     864,
+     672,
+     896
+    ]
+   }
+  },
+  {
+   "id": "review-2-1-04",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "design",
+   "text": "D-8/c2: Tanners' stairs are still two tread sets, flight.tanners-a and flight.tanners-b at D-8/b2-c3 (owner note tanners-one-flight). Draw one flight symbol. door.tanners-upper is drawn rotated at about (539-563, 1016-1036), lying across the gallery-edge corner at (542,1018); make it small and put it on the guild wall, not across the gallery edge.",
+   "why": "review loop 2, round 1: med design",
+   "applies_to": {
+    "cell": "D-8/c2",
+    "box": [
+     512,
+     992,
+     544,
+     1024
+    ]
+   }
+  },
+  {
+   "id": "review-2-1-05",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "I-10: The filled gold auction.house block (decor.svg, landmarks layer, 1034-1270 x 1204-1293) is still drawn (owner note no-auction-block). Remove the auction.house landmark; the label and its leader stay. Also in: H-10, J-10, I-9.",
+   "why": "review loop 2, round 1: med wrong",
+   "applies_to": {
+    "cell": "I-10",
+    "box": [
+     1088,
+     1216,
+     1216,
+     1344
+    ]
+   }
+  },
+  {
+   "id": "review-2-1-06",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "G-13/c3: South Auction House label still sits east of its leader bend (owner note auction-label-side): the leader runs from (1120,1195) to the bend at (912,1668) and then back east to a left-aligned label starting at x 985, so it doubles back under the text. Keep the leader, put the label to the left of the bend, right-aligned, ending near (900,1668). Also in: H-13.",
+   "why": "review loop 2, round 1: med readability",
+   "applies_to": {
+    "cell": "G-13/c3",
+    "box": [
+     896,
+     1664,
+     928,
+     1696
+    ]
+   }
+  },
+  {
+   "id": "review-2-1-08",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "G-10/b2: The 'g' of the Westgate label (descender to about y 1253 at x 879-891) is only about 8 px above the top of terrace-edge.westgate.2 at (892,1261). Nudge the label up a few px or start the line lower so they are clearly apart.",
+   "why": "review loop 2, round 1: low readability",
+   "applies_to": {
+    "cell": "G-10/b2",
+    "box": [
+     864,
+     1248,
+     896,
+     1280
+    ]
+   }
   }
  ]
 }
