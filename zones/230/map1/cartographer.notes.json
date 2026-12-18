@@ -1,0 +1,378 @@
+{
+ "format": "remapster-notes/1",
+ "role": "cartographer",
+ "notes": [
+  {
+   "id": "review-1-1-01",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "K-7/d2: The outer edges of the level-1 galleries are drawn as dashed hidden walls, not as solid edge lines, although they drop sharply to the street below. East: gallery at x 1434-1462, y 866-1000 is at about 3 yalm in L1, over a sunken lane at about -4 in L0, a drop of about 7 yalm. West porch galleries are at about 7-9 yalm over a street at about 3-5 yalm. Draw the outer side of each gallery as a solid edge line, and keep dashes only where it is roofed over. Also in: D-6, D-7, D-8, E-8, F-6, F-8, G-6, G-7, K-8.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "K-7/d2",
+    "box": [
+     1440,
+     864,
+     1472,
+     896
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-02",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "correctness",
+   "text": "I-11/b2: Room outlines run unbroken across their doors, so no room shows an opening: the Chocobo Stables (room 328) at door (1126,1382), room 343 at (879,877), rooms 331/332 at the doors near x 1438, y 880-980, and rooms 339/340/344 near x 1660, y 880-1030. Leave an opening in each outline where its door is. Also in: H-7, K-7, K-8, M-7, M-8.",
+   "why": "review loop 1, round 1: med correctness",
+   "applies_to": {
+    "cell": "I-11/b2",
+    "box": [
+     1120,
+     1376,
+     1152,
+     1408
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-03",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "correctness",
+   "text": "K-8/b3: Short solid wall stubs float on open floor, more than 8 px from any wall. They read as loose wall ends: wall-130 (1395-1401,1049-1055), wall-144 (1423-1426,1024-1030), wall-145 (1468-1471,1071-1074), wall-134 (706-714,784), wall-135 (910-915,1056-1061), wall-131 (825-833,1254-1259), wall-151 (796-800,1226-1229), wall-146 (982-989,1117-1119), wall-148 (1053,1340-1342), wall-132 (1053,1372-1380), wall-133 (1078-1086,1418), wall-64 (1094,1398-1403), wall-65 (1151-1155,1382), wall-149 (1251,1336-1341), wall-142 (1314-1322,1117-1119), wall-136 (1361-1367,1219-1225), wall-139 (1463-1469,1118-1123), wall-143 (1500-1504,1116-1123), wall-129 (1591-1598,1048-1054), wall-147 (1559-1565,1057-1059). Join each one to the wall it belongs to, or drop it if it is a post or a kerb. Also in: F-6, F-10, G-8, G-10, H-9, H-10, H-11, I-11, J-9, J-10, K-9, K-10, L-8, L-9.",
+   "why": "review loop 1, round 1: med correctness",
+   "applies_to": {
+    "cell": "K-8/b3",
+    "box": [
+     1376,
+     1024,
+     1408,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-07",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "M-5/b2: Kerbs and posts are drawn as walls: a line from (1612,598) to (1655,634) parallel to and inside the west wall, two loose parallel lines from (1652,608) to (1672,632), and a filled bar at x 1706-1712, y 645-672. They read as extra walls across open floor.",
+   "why": "review loop 1, round 1: low wrong",
+   "applies_to": {
+    "cell": "M-5/b2",
+    "box": [
+     1632,
+     608,
+     1664,
+     640
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-08",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "B-6/c2: At the manor gate, wall-45 ends at (268,737) and wall-47 starts at (275,746), leaving an 11 px gap with a notch of floor. Wall-125 ends free at (280,765) and wall-121 ends free at (280,784). Join the walls, or leave a clean gate opening.",
+   "why": "review loop 1, round 1: low correctness",
+   "applies_to": {
+    "cell": "B-6/c2",
+    "box": [
+     256,
+     736,
+     288,
+     768
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-09",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "K-6/c2: The tavern front is cluttered: the floor-336 'front deck' sliver (1426-1442,760-766), the floor-23 L1 sliver (1450-1471,734-756) with wall-186, and stubs wall-247, wall-248 and wall-74 read as dark blobs and teeth on the outline of sub-area 329. Make it one clean outline with openings at the doors (1461,745), (1429,753) and (1470,713).",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "K-6/c2",
+    "box": [
+     1408,
+     736,
+     1440,
+     768
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-10",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "L-7/a3: The raised piece at x 1476-1498, y 904-1009 is about 3 yalm in L1 over the lane below, and it is not drawn at all. Give it an outline, even if nobody walks there.",
+   "why": "review loop 1, round 1: low missing",
+   "applies_to": {
+    "cell": "L-7/a3",
+    "box": [
+     1472,
+     896,
+     1504,
+     928
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-11",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "I-9/c4: The front of the auction stage (x 1088-1216, y 1172-1215) stands about 4.5 yalm over the square at about -1, but has only the decorator's thin auction.terrace-rail and no edge line. Two tiny unclear dashes also sit on the stage. Add the edge line along the drop and drop the dashes.",
+   "why": "review loop 1, round 1: low missing",
+   "applies_to": {
+    "cell": "I-9/c4",
+    "box": [
+     1152,
+     1184,
+     1184,
+     1216
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-01",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "correctness",
+   "text": "I-11/b2: Repeats review-1-1-02. Room outlines in interiors are still all closed and decor.svg has no door symbols, so no room shows where it is entered (e.g. the South Auction House hall, Chocobo Stables floor-319, the tavern floor-320, the shops). The cartographer notes say drawcheck refuses open outlines; if so, leave a gap in the wall at each entrance the texture shows, or ask for door symbols, but each room needs a visible way in. Also in: H-7, K-7, K-8, M-7, M-8, B-6, D-6, D-7, D-8, F-6, G-6, G-7, E-9.",
+   "why": "review loop 1, round 2: med correctness",
+   "applies_to": {
+    "cell": "I-11/b2",
+    "box": [
+     1120,
+     1376,
+     1152,
+     1408
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-02",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "design",
+   "text": "G-6/a4: Clutter at the porch galleries and L2 pieces reads as noise and hides the walls: a spike in wall-158 plus the tiny triangle wall-301 (850-854, 819-823) make arrow-like wedges at G-6/a4; F-6/b3-c4 has stubs wall-140, 159, 160, 255, tiny hidden bits wall-256, 302, 309, 310 and the dashed box wall-215; the Tanners' Guild entrance D-8/c1-E-8/a3 is a jumble of short walls and dashes (wall-54, 55, 120, 123, 172-174, 226-230, 300, 304, 357, 358) with outlines 326/327 crossing, so the way up the stair at D-8/b2-c3 is unclear; dashed L2 boxes sit inside galleries at D-7/c2, E-8/d3-F-8/c3 and M-7/a3-b4; G-9/a2-d4 and the K-9 wall-walk carry dashed squares and stubs (wall-92-94, 111-116, 264-268); H-9/a4 has a notch, H-9/b1 the wall-137 bump, and wall-90 (and the auction polygon traced from it) has small teeth at (1229-1233, 1293-1301) and (1070-1075, 1293-1300). Drop the stubs, merge the pieces into whole walls and keep one clear stair per climb. Also in: F-6, F-7, D-7, D-8, E-8, F-8, G-9, H-9, K-9, M-7, J-10, H-10.",
+   "why": "review loop 1, round 2: med design",
+   "applies_to": {
+    "cell": "G-6/a4",
+    "box": [
+     832,
+     800,
+     864,
+     832
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-05",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "F-10/c1: Wall ends at the outer gates cross or overshoot instead of joining: at Westgate wall-61 ends in a hook (932,1210)-(929,1209)-(927,1204), with wall-141 (936,1218)-(931,1213) and hidden bits wall-238/239 making a 'Y' at about (905-935, 1200-1258). The mirror at Eastgate: wall-69 starts with a hook (1526,1255)-(1518,1247)-(1514,1251)-(1505,1246), with the stub wall-150 and a '<' notch at about (1525-1550, 1252-1285). Make each gate side one clean wall end. Also in: L-10.",
+   "why": "review loop 1, round 2: low correctness",
+   "applies_to": {
+    "cell": "F-10/c1",
+    "box": [
+     768,
+     1216,
+     800,
+     1248
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-01",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "high",
+   "category": "wrong",
+   "text": "D-7/d1: The stair up from Pikeman's Way to the porch gallery at D-6/b3-D-7/d1 is closed by a solid wall. The level-1 texture and height maps show a flight of about 10 treads at x 551-563, y 832-872 (D-7/d1-d2), rising from about 3 yalm at y 872 to about 8 yalm at y 832, and joining the level-1 strip at D-7/d1 (x 548-562, y 832-852). Our map closes the bottom of that strip with a wall at y ~850, right across the top of the flight, so the gallery (which leads to the door of house 337 and on over the landing at E-6/a4 to the E-7 gallery) reads as unreachable from the street. Remove the wall across the stair and leave the join of strip and stair open; keep the strip's side walls. Also in: D-6.",
+   "why": "review loop 1, round 3: high wrong",
+   "applies_to": {
+    "cell": "D-7/d1",
+    "box": [
+     544,
+     832,
+     576,
+     864
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-03",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "design",
+   "text": "D-8/c1: Repeats review-1-2-02. The Tanners' Guild entrance is still a jumble of lines: a hooked zigzag stub at D-8/c1 (x 514-525, y 972-995), a hook at D-8/d3 (x 553-567, y 1010-1028), a short dash at D-8/c2 (x 515-522, y 1004-1010), and a walled diamond round the two flights at D-8/b3-c2 (x 497-545, y 985-1035) crossed by the room outlines of 326 and 327. A player cannot tell how the landing at D-8/d2 (about 3 yalm) leads up the flights into the guild. Drop the stubs and the hook, and draw one clean outline round the flights that is open where they meet the landing and the guild floor.",
+   "why": "review loop 1, round 3: med design",
+   "applies_to": {
+    "cell": "D-8/c1",
+    "box": [
+     512,
+     960,
+     544,
+     992
+    ]
+   }
+  },
+  {
+   "id": "no-residential-approach",
+   "by": "Akaden",
+   "at": "2026-12-18",
+   "kind": "draw",
+   "text": "Do not draw the floor past the Residential Area exit (`floor-36` in `context`, north-east of Lion Square). That exit leads to the Mog House, not a road: end the street at the zone line.",
+   "why": "owner review of PR #34",
+   "applies_to": {
+    "box": [
+     411.0,
+     99.0,
+     454.0,
+     145.0
+    ]
+   }
+  },
+  {
+   "id": "tanners-one-room",
+   "by": "Akaden",
+   "at": "2026-12-18",
+   "kind": "draw",
+   "text": "Tanners' Guild: draw the two stacked rooms (sub-areas 326 and 327, one above the other) as one room outline, the union of their floors, not two crossing outlines. Keep the gallery over the entrance landing as one simple shape with one edge line, and drop the small upper pieces and their stubs and dashes at D-8/c1 and E-8/a3 unless the texture shows a real walkway there.",
+   "why": "owner review of PR #34",
+   "applies_to": {
+    "box": [
+     126.0,
+     238.0,
+     152.0,
+     278.0
+    ]
+   }
+  },
+  {
+   "id": "review-2-1-02",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "M-4: The street past the Residential Area exit is still drawn (owner note no-residential-approach): drawing.svg floor-36 (context layer) is a faint floor from about (1647,398) to (1813,580), past the zone line at the exit (1680,561). Remove floor-36 and end the street at the zone line. Also in: M-3, N-3, N-4.",
+   "why": "review loop 2, round 1: med wrong",
+   "applies_to": {
+    "cell": "M-4",
+    "box": [
+     1600,
+     448,
+     1728,
+     576
+    ]
+   }
+  },
+  {
+   "id": "review-2-1-03",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "design",
+   "text": "D-8/c3: Tanners' Guild is still two crossing outlines (owner note tanners-one-room; repeats review-1-3-03): floor-317 (sub-area 326) and floor-318 (sub-area 327) overlap and cross at D-8/c3-d4, E-8/a3 and D-9/d1. Draw one room outline, the union of 326 and 327 (brief: 523-588, 1019-1101), and the gallery as one simple shape with one edge line. Drop the small upper piece at D-8/c1 with its hooked outline, dashes and the free-ending wall stub at x 529-531, y 975-993, and the hooked L1 piece at E-8/a3 (586-605, 1035-1050): texturemap L1 shows roof eaves there, not a walkway. Also in: D-8/c1, E-8, D-9.",
+   "why": "review loop 2, round 1: med design",
+   "applies_to": {
+    "cell": "D-8/c3",
+    "box": [
+     512,
+     1024,
+     544,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-2-1-07",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "F-8/c4: Loose stubs remain at the doors of houses 330 and 336 on the lower gallery: short pieces at E-8/d4 (about 682-692, 1050-1060), F-8/a4 (705, 1050-1058) and a vertical stub at F-8/c4 (776, 1052-1068), with the gallery diagonal ending free at (782,1052); and a lone dash on the upper gallery at F-8/c1 (781-786, 982-988). Join each to the wall it belongs to or remove it (repeats parts of review-1-1-03 and review-1-2-02). Also in: E-8.",
+   "why": "review loop 2, round 1: low correctness",
+   "applies_to": {
+    "cell": "F-8/c4",
+    "box": [
+     768,
+     1056,
+     800,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-2-2-02",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "D-8/d2: Tanners' Guild gallery: the edge line wall-357 (532,1008)-(542,1018)-(562,1018)-(572,1012) ends free at (572,1012), about 8 px short of wall-371 at (577,1005). floor-18's east side (572,1002)-(572,1012)-(577,1005) has no line there, although the gallery (about 8.9 yalm in height L1) stands over the street in E-8/a2 (about 3 yalm in height L0). Run wall-357 on to (577,1005) so it joins wall-371.",
+   "why": "review loop 2, round 2: low correctness",
+   "applies_to": {
+    "cell": "D-8/d2",
+    "box": [
+     544,
+     992,
+     576,
+     1024
+    ]
+   }
+  }
+ ]
+}
