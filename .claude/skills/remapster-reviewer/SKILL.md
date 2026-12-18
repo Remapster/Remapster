@@ -21,6 +21,7 @@ Step 6 of the map pipeline (docs/mapgen/SPEC.md section 27). It comes after the 
   2. A fresh subagent of the type `remapster-reviewer` (`.claude/agents/remapster-reviewer.md`), given the map key and the sandbox. It reads `skill/reviewing.md` there and follows it.
   3. `mapgen agent-out <map> --role reviewer`: checks the sandbox and the findings (cells, agents, severities, categories, the leak rule), refuses when `review.md` does not name every note `round.json` asks about or the map changed since `agent-in`, then records the review, writes the `fix` notes when it sends them back, keeps `review.md` and the findings in the run's `review/` folder, and prints what comes next.
 - **Pictures**: in the sandbox, `skill/cells.py` cuts one folder of pictures per drawn cell with `ximap`, and `ximap` crops any other box (SPEC 26).
+- **SVGs**: `svgq` (`uv run -q --with numpy,shapely,lxml python tools/mapgen/agent/svgq.py`, in the sandbox `<sandbox>/svgq.py`) lists, shows, lints, diffs and edits drawing.svg and decor.svg by element, in px, and checks labels: `svgq list -f zones/<zone>/map<N>/drawing.svg --box x0 y0 x1 y1` from the repository; `svgq --help` (SPEC 28).
 - **Files**: the pictures hold the game's data; they stay in the sandbox's `views/` and are never committed.
 - **Done** when `agent-out` succeeds: every drawn cell's map picture opened at full size, every note in `round.json` answered, every label checked, and every finding with its cell, agent, severity and category.
 

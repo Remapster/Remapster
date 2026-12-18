@@ -12,7 +12,7 @@ The game's own map is the composition to follow. It decides what is shown, what 
 
 Your folder is `agent-in/` (in full: `<work root>/runs/<zone>/map<N>/agent-in/`, the path in your prompt, called `<sandbox>` below; `uv run -q python -m tools.mapgen workdir` prints the work root, and map key `245` is `245/map1`, `151_2` is `151/map2`). Everything you may look at is in it. You write `out/drawing.svg` and `out/notes.md`, may write `out/findings.json` (see "When you finish"), and may keep throwaway scripts.
 
-`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `ximap` means `uv run -q --with numpy,pillow python <sandbox>/ximap.py` and `measure` means `uv run -q --with numpy,pillow,scipy,shapely python <sandbox>/measure.py`, all run from the repository root. Type them out in full each time.
+`mapgen` below means `uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, `ximap` means `uv run -q --with numpy,pillow python <sandbox>/ximap.py` `measure` means `uv run -q --with numpy,pillow,scipy,shapely python <sandbox>/measure.py` and `svgq` means `uv run -q --with numpy,shapely,lxml python <sandbox>/svgq.py`, all run from the repository root. Type them out in full each time.
 
 Read `brief.md` once, at the start, with the Read tool, and note what you need from it in `out/notes.md` as you go.
 
@@ -45,7 +45,7 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 | `style/` | the style sheet, `tokens.css` and the stencils |
 | `drawing.svg` | the file you start from: your earlier drawing if there is one, else an empty canvas with its size, styles and a group per room set up. Copy it into `out/` and draw in it |
 | `previous/` | only on a send-back after a failed attempt: that attempt's `notes.md`, `findings.json` and last `drawcheck.md` (see "Starting from a failed attempt") |
-| `ximap.py`, `measure.py` | the viewer and the measuring tool (below) |
+| `ximap.py`, `measure.py`, `svgq.py` | the viewer, the measuring tool and the SVG tool (below) |
 | `skill/` | these instructions |
 
 **Pixels.** The map is 2048 × 2048 px, x east, y south, and the finished picture has the same size. Every position you read or write here is in these px: the drawing, the brief, `ximap`, `measure`, the reports. The tolerances below are in yalm; `px_per_yalm` in `frame.json` turns them into px.
@@ -71,6 +71,20 @@ measure line    <u0> <v0> <u1> <v1> [--layer L]                           # the 
 ```
 
 `measure outline` splits the box's height map into floors (neighbouring pixels within the climb), and prints each floor's heights, area and outline as straight runs simplified at `--tol` yalm: from and to in px, length, bearing and residual (how far the data strays from the run), then the outline as an SVG path. `--at u v` keeps only the floor under that point. Runs marked `box edge` are the box, not a wall. `measure line` lists the stretches of floor along a line with their heights and the steps between them. Use them instead of writing your own height dumps.
+
+```
+svgq list --box 836 798 872 832 [--layer walls] [--points]   # the elements in a box: id, element, layer, area, bounds, points
+svgq show wall-45 floor-3                                    # elements by id: attributes, bounds, every point
+svgq at 864 913 [--r 4]                                      # what is drawn at a point, nearest first
+svgq floor L1 [--json]                                       # your drawn floor of a layer (or rooms, context, all) as WKT or GeoJSON
+svgq lint                                                    # loose wall ends, walls that nearly meet, stubs, floor slivers
+svgq rm wall-51 wall-53                                      # remove elements from out/drawing.svg
+svgq set wall-357 points="532,1008 542,1018 562,1018"         # change an element's points, d, class or data-layer
+svgq add pikemans-way '<polyline id="wall-380" class="rm-s-wall_built" points="563,852 563,832"/>'   # add one to an area
+svgq diff                                                    # what you changed: drawing.svg against out/drawing.svg, by id
+```
+
+`svgq` reads `out/drawing.svg` (else `drawing.svg`) by id and in px, curves and all; `list --box` finds every element whose lines cross the box, not only those with a point in it. Use it instead of regex listings of the SVG and string-replace edit scripts. Its edits write only `out/` files, replace the file whole, and write nothing when an id is wrong. `lint` lists each free wall end with no other wall, exit, stairs or floor seam near it, each pair of walls that nearly meet (closer than 2 yalm but not joined), walls under 2 yalm and floor pieces or parts narrower than 1 yalm; it is advice, `drawcheck` decides. `svgq --help` has the options.
 
 First look at every image in `gallery/` with its caption. Then make one pass over the whole map, two cells at a time (`ximap crop <zone> <map> A-1 B-2 --zoom 2 --maps texture:all,height,steps,original`), noting what you see and how the game map draws it. Then go closer where something is unclear: every room in the brief's Rooms table, every floor behind a door and every approach beyond an exit.
 
@@ -144,7 +158,7 @@ This is the point of the drawing. The gallery shows how.
 - Along natural edges keep the natural shape, smoothing nooks under 1.5 yalm.
 - Aim for under 40 wall vertices per 100 yalm of wall, and under 10% of wall segments shorter than 1 yalm.
 
-You may write throwaway scripts in `scratch/`, for example to write the SVG from the runs you chose. Start from `measure outline`, then choose the lines yourself, the way the gallery's artist would: a traced outline is a measurement, not yet a drawing. Name each script in `out/notes.md`.
+You may write throwaway scripts in `scratch/`, for example to write the SVG from the runs you chose. For changes to a drawing you have (removing, reshaping and adding pieces), use `svgq rm`, `set` and `add`, not a script. Start from `measure outline`, then choose the lines yourself, the way the gallery's artist would: a traced outline is a measurement, not yet a drawing. Name each script in `out/notes.md`.
 
 ### Doors and exits
 
@@ -166,7 +180,7 @@ mapgen drawcheck <map>                       # writes agent-in/drawcheck.md: one
 mapgen compose <map> --preview --no-labels   # writes agent-in/preview/map.png and prints a free geometry check; 3 per round
 ```
 
-`drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. `drawcheck.md` is short: one line per error and warning, and under `edge covered` and `no roofs` one line per stretch of uncovered edge and per roof piece, each with its box and crop in `views/drawcheck/`. `drawcheck-details.md` has the measures and the floor nobody walks; open it only when a line is not enough. Each run is one of your 3 rounds, so draw the whole map before the first. Fix every error, every listed stretch and piece; read every warning. `compose --preview` does not count as a round, and it prints drawcheck's geometry errors (coverage, spill, walls, edges, ledges, rooms, exits, doors), without crops or warnings. You have 3 per round: use them to look at the drawing between rounds, not to search for where a check stops failing. drawcheck's report also lists the floor nobody walks, with how much of it you drew, and the share of your coordinates on whole px (for information). Its main limits:
+`drawcheck` compares your drawing with the measured floor, which you do not have: its errors and crops tell you where you are off. `drawcheck.md` is short: one line per error and warning, and under `edge covered` and `no roofs` one line per stretch of uncovered edge and per roof piece, each with its box and crop in `views/drawcheck/`. `drawcheck-details.md` has the measures and the floor nobody walks; open it only when a line is not enough. Each run is one of your 3 rounds, so draw the whole map before the first. Before a round, `svgq lint` lists loose ends, near-misses, stubs and slivers, and `svgq diff` what you changed since you started, by id; on a send-back or for a `fix` note, make the changes with `svgq rm`, `set` and `add` and check them with `svgq diff`. Fix every error, every listed stretch and piece; read every warning. `compose --preview` does not count as a round, and it prints drawcheck's geometry errors (coverage, spill, walls, edges, ledges, rooms, exits, doors), without crops or warnings. You have 3 per round: use them to look at the drawing between rounds, not to search for where a check stops failing. drawcheck's report also lists the floor nobody walks, with how much of it you drew, and the share of your coordinates on whole px (for information). Its main limits:
 
 | check | limit |
 |---|---|

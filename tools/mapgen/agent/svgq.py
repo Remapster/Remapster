@@ -1,0 +1,1464 @@
+"""Look into and edit the map's SVGs by element: drawing.svg, decor.svg, map.svg, and labels.json.
+
+    svgq list   [--box X0 Y0 X1 Y1] [--layer L] [--area A] [--points]    the elements in a box: id, element, layer, area,
+                                                                          bounds, point count
+    svgq show   ID [ID ...]                                               one element: its attributes, bounds and points
+    svgq at     X Y [--r R]                                               what is drawn at a point, nearest first
+    svgq floor  LAYER                                                     the drawn floor of a layer (L0, L1, rooms,
+                                                                          context, all) as WKT, or GeoJSON with --json
+    svgq lint   [--hidden]                                                loose wall ends, stubs, slivers, small gaps
+    svgq diff   [OLD NEW]                                                 what changed between two SVGs (or labels files),
+                                                                          by id
+    svgq labels [--label ID]                                              each label's text box and what crosses it
+    svgq labelspot (--label ID | --text T [--type K] | --size W H) [--at X Y] [--area X0 Y0 X1 Y1 | --within ID]
+                                                                          boxes for a label that sit between the grid's
+                                                                          lines and cross no line, nearest first
+    svgq rm     ID [ID ...]                                               edits, in out/ files only: remove elements,
+    svgq set    ID KEY=VALUE [...]                                        set attributes (points=..., d=..., class=...;
+                                                                          KEY= removes one),
+    svgq add    AREA 'XML' [--after ID]                                   add an element to an area group
+
+Every position is px of the 2048 px map, x east, y south, whatever the file's own viewBox (a map.svg in map units is
+read in px too). --json prints JSON instead of text.
+
+Files. -f FILE (repeatable) names the SVGs; a name that is not found from the current folder is looked for beside this
+file. Without -f the commands read the files beside this file the way ximap does: out/drawing.svg, else drawing.svg,
+and out/decor.svg, else decor.svg (whichever exist); `floor` and `lint` read only the drawing; `labels` and
+`labelspot` read out/labels.json, else labels.json (-l FILE for another). In the repository give the files:
+`svgq list -f zones/230/map1/drawing.svg --box 800 900 900 1000`.
+
+`diff` without files compares each placed drawing.svg, decor.svg and labels.json with its copy in out/ (what this round
+changed), or, where out/ has none, the copy in previous/ with the placed file (in the reviewer's sandbox: what changed
+since the last review).
+
+Edits (rm, set, add) write only a file in an out/ folder, never a placed input; without -f they edit the role's own
+output (the cartographer's out/drawing.svg, the decorator's out/decor.svg, whichever the sandbox has). Nothing is written
+when any id is wrong. The file is replaced whole (written beside it, then renamed), so a placed copy it was made from
+stays as it was.
+
+Layers: a piece's data-layer; in the drawing a piece with none is a wall (walls), or a floor (floor-L0) when it has a fill
+class or a floor-<n> id. A flight's treads take the flight's layer (stairs).
+
+`lint` (the drawing): a free wall end (no other wall within --join px) is a gap when another wall is within --gap px
+(they nearly meet), fine when it faces another free end within --opening px (an opening, a door) or lies near an exit,
+a stair flight, a door feature or a seam between two floor pieces (a walkway joins), and loose otherwise; a stub is a wall
+shorter than --stub px; a sliver is a floor piece under --area px² or a part of one narrower than --width px.
+
+`labels`: the text box of each label as compose draws it (the font sizes of the style guide's label classes, half an em
+a glyph), the horizontal grid lines through its text (every 128 px from 64: no grid line may run through it), the
+walls it crosses (decorcheck refuses those) and the other lines, label boxes and leaders it touches.
+
+`labelspot` tries boxes every --step px within --radius of the target (default the label's anchor) and keeps those
+that lie between two grid lines, inside the area, and clear (by --clear px) of every line of the drawing and the decor
+(walls, ledges, room outlines, treads, decorations, landmarks, doors), every building, and every other label's box and
+leader. With --label it prints the `offset` that puts the label there.
+
+Needs numpy, shapely and lxml. Exit codes: 0 done; 2 wrong arguments or a wrong id, nothing written.
+"""
+import argparse
+import json
+import math
+import os
+import re
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True                    # no __pycache__ in the sandbox
+import shapely                                    # noqa: E402
+import shapely.affinity                           # noqa: E402
+import shapely.ops                                # noqa: E402
+from lxml import etree                            # noqa: E402
+from shapely.geometry import LineString, Point, Polygon, box, mapping  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SIZE = 2048
+NS = 'http://www.w3.org/2000/svg'
+XLINK = '{http://www.w3.org/1999/xlink}href'
+SHAPES = ('path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse', 'use')
+CELL, ORIGIN, CELLS = 128, 64, 15                 # the map's grid in px: cell side, first line, cells a side
+FLOOR_LAYER = re.compile(r'floor-L\d+$')
+DRAWING_LAYERS = ('context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations')
+DECOR_LAYERS = ('water', 'landmarks', 'decorations', 'stairs', 'doors')
+AREA_LAYERS = ('interiors', 'context', 'water')   # closed shapes there are areas, whatever their class
+# The labels as compose draws them (tools/mapgen/draw.py and docs/style/tokens.json, which the tests compare with):
+# the class of each type or style, its font size and sub-line size in px, and the average glyph width in font sizes.
+LABEL_SIZE = {'zone_title': (38, None), 'nation': (52, None), 'exit': (42, 28), 'exit_city': (48, None),
+              'area': (34, None), 'building': (34, None), 'region': (30, None), 'door': (28, None),
+              'water': (30, None), 'sea': (32, None), 'grid': (24, None)}
+STYLE_CLASS = {'label.exit': 'exit', 'label.exit.city': 'exit_city', 'label.exit.field': 'exit',
+               'label.exit.residential': 'exit'}
+TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door', 'building': 'building',
+              'water_name': 'water', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
+              'floor_link': 'exit'}
+GLYPH_EM = 0.5
+STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
+           'map.subtitle': 'Map #{n}'}
+_NUM = r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?'
+_ARGS = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'Z': 0, 'C': 6, 'S': 4, 'Q': 4, 'T': 2, 'A': 7}
+
+
+class Wrong(Exception):
+    """The command cannot be run as given; nothing was written."""
+
+
+# ---- geometry of SVG elements ------------------------------------------------------------------------------------------
+
+def path_commands(d):
+    """Path data as [(command, [numbers])], one entry per repeat; an arc's flags may run together."""
+    out, i, cmd = [], 0, None
+    gap, number, flag = re.compile(r'[\s,]*'), re.compile(_NUM), re.compile('[01]')
+    d = d or ''
+    while True:
+        i = gap.match(d, i).end()
+        if i >= len(d):
+            return out
+        if d[i].isalpha():
+            cmd = d[i]
+            i += 1
+            if cmd.upper() not in _ARGS:
+                raise ValueError(f'path: unknown command {cmd!r}')
+        elif cmd is None or cmd in 'Zz':
+            raise ValueError(f'path: a number before a command at {d[i:i + 12]!r}')
+        args = []
+        for k in range(_ARGS[cmd.upper()]):
+            i = gap.match(d, i).end()
+            m = (flag if cmd in 'Aa' and k in (3, 4) else number).match(d, i)
+            if not m:
+                raise ValueError(f'path: a number expected at {d[i:i + 12]!r}')
+            i = m.end()
+            args.append(float(m.group(0)))
+        out.append((cmd, args))
+        if cmd in 'Mm':
+            cmd = 'L' if cmd == 'M' else 'l'
+
+
+def arc_points(p0, args, steps=32):
+    """The points of an SVG arc after p0 (SVG 1.1 F.6.5), `steps` to a full turn, ending on its end."""
+    rx, ry, phi, large, sweep, x, y = args
+    rx, ry = abs(rx), abs(ry)
+    x0, y0 = p0
+    if (x0, y0) == (x, y):
+        return []
+    if not rx or not ry:
+        return [(x, y)]
+    c, s = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    dx, dy = (x0 - x) / 2, (y0 - y) / 2
+    a, b = c * dx + s * dy, -s * dx + c * dy
+    grow = math.sqrt(max((a / rx) ** 2 + (b / ry) ** 2, 1.0))
+    rx, ry = rx * grow, ry * grow
+    q = (a / rx) ** 2 + (b / ry) ** 2
+    k = math.sqrt(max(1 / q - 1, 0.0)) * (1 if bool(large) != bool(sweep) else -1)
+    ca, cb = k * rx * b / ry, -k * ry * a / rx
+    cx, cy = c * ca - s * cb + (x0 + x) / 2, s * ca + c * cb + (y0 + y) / 2
+    t0 = math.atan2((b - cb) / ry, (a - ca) / rx)
+    turn = math.atan2((-b - cb) / ry, (-a - ca) / rx) - t0
+    if sweep and turn <= 0:
+        turn += 2 * math.pi
+    elif not sweep and turn >= 0:
+        turn -= 2 * math.pi
+    n = max(int(math.ceil(abs(turn) / (2 * math.pi) * steps - 1e-9)), 1)
+    out = []
+    for i in range(1, n):
+        t = t0 + turn * i / n
+        u, v = rx * math.cos(t), ry * math.sin(t)
+        out.append((cx + c * u - s * v, cy + s * u + c * v))
+    return out + [(x, y)]
+
+
+def path_rings(d, steps=8):
+    """Subpaths of path data as ([points], closed, vertices): curves flattened to `steps` pieces (an arc to 4 * steps a
+    turn); `vertices` counts the points it is drawn with (a curve's end, not its flattening)."""
+    out, pts, closed, nv = [], [], False, 0
+    x = y = sx = sy = 0.0
+    last = None
+
+    def flush():
+        nonlocal pts, closed, nv
+        if len(pts) >= 2:
+            out.append((pts, closed, nv))
+        pts, closed, nv = [], False, 0
+    for cmd, v in path_commands(d):
+        if cmd in 'Zz':
+            closed, (x, y), last = True, (sx, sy), None
+            flush()
+            continue
+        rel, c = cmd.islower(), cmd.upper()
+        if c == 'M':
+            flush()
+            x, y = (x + v[0], y + v[1]) if rel else v
+            sx, sy, pts, nv, last = x, y, [(x, y)], 1, None
+            continue
+        if not pts:
+            pts, nv = [(x, y)], 1
+        nv += 1
+        if c == 'L':
+            x, y = (x + v[0], y + v[1]) if rel else v
+            pts.append((x, y))
+        elif c == 'H':
+            x = x + v[0] if rel else v[0]
+            pts.append((x, y))
+        elif c == 'V':
+            y = y + v[0] if rel else v[0]
+            pts.append((x, y))
+        elif c == 'A':
+            end = (x + v[5], y + v[6]) if rel else (v[5], v[6])
+            pts += arc_points((x, y), [*v[:5], *end], 4 * steps)
+            x, y = end
+        else:
+            if rel:
+                v = [t + (x if k % 2 == 0 else y) for k, t in enumerate(v)]
+            prev = (2 * x - last[0], 2 * y - last[1]) if last else (x, y)
+            if c == 'C':
+                ctrl = [(x, y), (v[0], v[1]), (v[2], v[3]), (v[4], v[5])]
+            elif c == 'S':
+                ctrl = [(x, y), prev, (v[0], v[1]), (v[2], v[3])]
+            elif c == 'Q':
+                ctrl = [(x, y), (v[0], v[1]), (v[2], v[3])]
+            else:
+                ctrl = [(x, y), prev, (v[0], v[1])]
+            n = len(ctrl) - 1
+            for j in range(1, steps + 1):
+                t = j / steps
+                pts.append(tuple(sum(math.comb(n, i) * (1 - t) ** (n - i) * t ** i * p[ax] for i, p in enumerate(ctrl))
+                                 for ax in (0, 1)))
+            last = ctrl[-2]
+            x, y = pts[-1]
+            continue
+        last = None
+    flush()
+    return out
+
+
+def transform_matrix(text):
+    """An SVG transform list as (a, b, c, d, e, f): x' = a x + c y + e, y' = b x + d y + f."""
+    m = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+    for name, args in re.findall(r'(matrix|translate|scale|rotate|skewX|skewY)\s*\(([^)]*)\)', text or ''):
+        v = [float(t) for t in re.findall(_NUM, args)]
+        if name == 'matrix':
+            t = tuple(v[:6])
+        elif name == 'translate':
+            t = (1, 0, 0, 1, v[0], v[1] if len(v) > 1 else 0)
+        elif name == 'scale':
+            t = (v[0], 0, 0, v[1] if len(v) > 1 else v[0], 0, 0)
+        elif name == 'rotate':
+            r = math.radians(v[0])
+            cs, sn = math.cos(r), math.sin(r)
+            cx, cy = (v[1], v[2]) if len(v) > 2 else (0, 0)
+            t = (cs, sn, -sn, cs, cx - cs * cx + sn * cy, cy - sn * cx - cs * cy)
+        elif name == 'skewX':
+            t = (1, 0, math.tan(math.radians(v[0])), 1, 0, 0)
+        else:
+            t = (1, math.tan(math.radians(v[0])), 0, 1, 0, 0)
+        m = compose(m, t)
+    return m
+
+
+def compose(m, t):
+    """m then t applied inside it: the matrix of `m t` in SVG's order."""
+    a, b, c, d, e, f = m
+    A, B, C, D, E, F = t
+    return (a * A + c * B, b * A + d * B, a * C + c * D, b * C + d * D, a * E + c * F + e, b * E + d * F + f)
+
+
+def apply(m, pts):
+    a, b, c, d, e, f = m
+    return [(a * x + c * y + e, b * x + d * y + f) for x, y in pts]
+
+
+def element_rings(el, steps=8):
+    """([points], closed, vertices) rings of a shape element in its own coordinates."""
+    tag = etree.QName(el).localname
+    f = lambda k, d=0.0: float(el.get(k) or d)
+    if tag == 'path':
+        return path_rings(el.get('d', ''), steps)
+    if tag in ('polygon', 'polyline'):
+        v = [float(t) for t in re.findall(_NUM, el.get('points', ''))]
+        pts = list(zip(v[0::2], v[1::2]))
+        return [(pts, tag == 'polygon', len(pts))] if len(pts) >= 2 else []
+    if tag == 'line':
+        return [([(f('x1'), f('y1')), (f('x2'), f('y2'))], False, 2)]
+    if tag in ('rect', 'use'):
+        x, y, w, h = f('x'), f('y'), f('width'), f('height')
+        if not w or not h:
+            return [([(x, y), (x, y)], False, 1)]
+        return [([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], True, 4)]
+    if tag in ('circle', 'ellipse'):
+        cx, cy = f('cx'), f('cy')
+        rx, ry = (f('r'), f('r')) if tag == 'circle' else (f('rx'), f('ry'))
+        n = 4 * steps
+        return [([(cx + rx * math.cos(2 * math.pi * i / n), cy + ry * math.sin(2 * math.pi * i / n)) for i in range(n)],
+                 True, 1)]
+    return []
+
+
+def even_odd(rings):
+    geom = Polygon()
+    for pts in rings:
+        if len(pts) >= 3:
+            geom = geom.symmetric_difference(shapely.make_valid(Polygon(pts)))
+    return shapely.make_valid(geom)
+
+
+def line_of(pts, closed):
+    pts = list(pts)
+    if closed and pts[0] != pts[-1]:
+        pts.append(pts[0])
+    return LineString(pts) if len(pts) >= 2 else None
+
+
+def fmt(v):
+    v = round(float(v), 2)
+    return str(int(v)) if v == int(v) else f'{v:g}'
+
+
+def fmt_box(b):
+    return ' '.join(fmt(v) for v in b)
+
+
+def local(el):
+    return etree.QName(el).localname if isinstance(el.tag, str) else None
+
+
+# ---- documents ---------------------------------------------------------------------------------------------------------
+
+class Item:
+    """A drawn element in px: id, tag, layer, area_id (top-level group), parent (a nested group with an id: a flight), rings
+    [(points, closed)], vertices, `lines` (its rings as lines) and `area` (the polygon of a filled closed shape)."""
+
+    def __init__(self, doc, el, layer, parent, m):
+        self.doc, self.el, self.layer, self.parent = doc, el, layer, parent
+        self.id, self.tag = el.get('id'), local(el)
+        self.cls = (el.get('class') or '').split()
+        try:
+            raw = element_rings(el)
+        except ValueError as e:
+            raw, self.error = [], str(e)
+        else:
+            self.error = None
+        self.rings = [(apply(m, pts), closed) for pts, closed, _ in raw]
+        self.vertices = sum(n for _, _, n in raw)
+        self.lines = [g for g in (line_of(p, c) for p, c in self.rings) if g is not None and g.length > 0]
+        filled = (self.tag in ('use', 'rect', 'circle', 'ellipse', 'polygon')
+                  or any(c.startswith('rm-f-') for c in self.cls) or layer in AREA_LAYERS or FLOOR_LAYER.match(layer))
+        closed = [p for p, c in self.rings if c]
+        self.filled = filled and bool(closed)
+        self.area = even_odd(closed) if self.filled else Polygon()
+        self.geom = shapely.union_all([self.area, *self.lines]) if (self.lines or not self.area.is_empty) else Point(
+            self.rings[0][0][0]) if self.rings else Point()
+
+    @property
+    def name(self):
+        if self.id:
+            return self.id
+        same = [it for it in self.doc.items if it.parent == self.parent and it.area_id == self.area_id]
+        return f'{self.parent or self.area_id or ""}/<{self.tag}>#{same.index(self) + 1}'
+
+    def bounds(self):
+        return tuple(round(v, 1) for v in self.geom.bounds) if not self.geom.is_empty else None
+
+    def row(self, points=False):
+        out = {'id': self.id, 'element': self.tag, 'layer': self.layer, 'area': self.area_id, 'file': self.doc.label,
+               'bounds': self.bounds(), 'points': self.vertices}
+        if self.parent:
+            out['group'] = self.parent
+        if points:
+            out['coords'] = [[[round(x, 2), round(y, 2)] for x, y in pts] for pts, _ in self.rings]
+        return out
+
+    area_id = None
+
+
+class Doc:
+    """An SVG read in px: its items in document order, and its area groups."""
+
+    def __init__(self, path, label=None):
+        self.path, self.label = path, label or path
+        try:
+            self.tree = etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True,
+                                                          remove_blank_text=False))
+        except (OSError, etree.XMLSyntaxError) as e:
+            raise Wrong(f'{path}: {e}')
+        self.root = self.tree.getroot()
+        vb = [float(t) for t in re.findall(_NUM, self.root.get('viewBox', ''))]
+        self.k = SIZE / vb[2] if len(vb) == 4 and vb[2] else 1.0
+        self.px = abs(self.k - 1) < 1e-9
+        self.kind = 'decor' if os.path.basename(path).startswith('decor') else 'drawing'
+        tops = [g for g in self.root if local(g) == 'g']
+        self.layered = any(FLOOR_LAYER.match(g.get('id') or '') or (g.get('id') or '') in DRAWING_LAYERS + DECOR_LAYERS
+                           for g in tops)
+        self.areas = [] if self.layered else [g.get('id') for g in tops if g.get('id')]
+        self.items, self.by_id = [], {}
+        for el in self.root.iter():
+            if isinstance(el.tag, str) and el.get('id'):
+                self.by_id.setdefault(el.get('id'), el)
+        self._walk(self.root, (self.k, 0.0, 0.0, self.k, 0.0, 0.0), None, None, None)
+
+    def _walk(self, node, m, area, layer, parent):
+        for el in node:
+            tag = local(el)
+            if tag in (None, 'defs', 'desc', 'title', 'metadata', 'style', 'symbol'):
+                continue
+            mm = compose(m, transform_matrix(el.get('transform'))) if el.get('transform') else m
+            lay = el.get('data-layer') or layer
+            if tag == 'g':
+                if node is self.root:
+                    if self.layered:
+                        self._walk(el, mm, el.get('data-area'), el.get('id'), None)
+                    else:
+                        self._walk(el, mm, el.get('id'), None, None)
+                else:
+                    self._walk(el, mm, area, lay, el.get('id') or parent)
+                continue
+            if tag not in SHAPES:
+                continue
+            if lay is None:
+                lay = self.default_layer(el)
+            it = Item(self, el, lay, parent, mm)
+            it.area_id = el.get('data-area') or area
+            self.items.append(it)
+
+    def default_layer(self, el):
+        if self.kind == 'decor':
+            return 'decorations'
+        filled = any(c.startswith('rm-f-') for c in (el.get('class') or '').split())
+        return 'floor-L0' if filled or re.match(r'floor-\d+$', el.get('id') or '') else 'walls'
+
+    def item(self, ident):
+        for it in self.items:
+            if it.id == ident:
+                return it
+        return None
+
+    def floor(self, which):
+        """The union of the floors of a layer: L<k> or floor-L<k>, rooms (interiors), context, or all."""
+        which = which.strip()
+        if re.fullmatch(r'L\d+', which):
+            which = 'floor-' + which
+        if which == 'all':
+            want = lambda lay: bool(FLOOR_LAYER.match(lay)) or lay in ('interiors', 'context')
+        elif which in ('rooms', 'interiors'):
+            want = lambda lay: lay == 'interiors'
+        elif which == 'context' or FLOOR_LAYER.match(which):
+            want = lambda lay: lay == which
+        else:
+            raise Wrong(f'floor {which}: give L0, L1, ... (or floor-L0), rooms, context or all')
+        return shapely.union_all([it.area for it in self.items if want(it.layer) and not it.area.is_empty])
+
+    def layers(self):
+        return sorted({it.layer for it in self.items})
+
+
+# ---- files ---------------------------------------------------------------------------------------------------------------
+
+def find(name, base=None):
+    """A file named on the command line: from the current folder, else beside this file."""
+    for p in (name, os.path.join(base or HERE, name)):
+        if os.path.exists(p):
+            return os.path.abspath(p)
+    raise Wrong(f'{name}: no such file here or in {base or HERE}')
+
+
+def placed(name, base=None):
+    """out/<name>, else <name>, beside this file; None when neither is there."""
+    base = base or HERE
+    for p in (os.path.join(base, 'out', name), os.path.join(base, name)):
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def role(base=None):
+    p = os.path.join(base or HERE, 'MANIFEST.txt')
+    if os.path.exists(p):
+        with open(p, encoding='utf-8') as fh:
+            for line in fh:
+                if line.startswith('# role: '):
+                    return line.split()[2]
+    return None
+
+
+def show_path(p):
+    rel = os.path.relpath(p, HERE)
+    return rel if not rel.startswith('..') else p
+
+
+def docs(a, names=('drawing.svg', 'decor.svg')):
+    if a.file:
+        return [Doc(find(f), f) for f in a.file]
+    paths = [p for p in (placed(n) for n in names) if p]
+    if not paths:
+        raise Wrong(f'no {" or ".join(names)} beside {HERE}: give the files with -f')
+    return [Doc(p, show_path(p)) for p in paths]
+
+
+def drawing(a):
+    if a.file:
+        return Doc(find(a.file[0]), a.file[0])
+    return docs(a, ('drawing.svg',))[0]
+
+
+def px_per_yalm(path):
+    """From frame.json beside the file or beside this file (px_per_yalm, or `s` map units a yalm times 4)."""
+    for d in (os.path.dirname(os.path.abspath(path)), os.path.dirname(os.path.dirname(os.path.abspath(path))), HERE):
+        p = os.path.join(d, 'frame.json')
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as fh:
+                fr = json.load(fh)
+            if fr.get('px_per_yalm'):
+                return float(fr['px_per_yalm'])
+            if fr.get('s'):
+                return float(fr['s']) * 4
+    return 3.2
+
+
+def writable(path):
+    """Edits go only to a file in an out/ folder."""
+    p = os.path.abspath(path)
+    if os.path.basename(os.path.dirname(p)) != 'out':
+        raise Wrong(f'{show_path(p)} is not in an out/ folder: edits go only to your own outputs, never a placed '
+                    'input. Copy it into out/ first')
+    return p
+
+
+def edit_target(a):
+    if a.file:
+        return writable(find(a.file[0]))
+    r = role()
+    name = {'cartographer': 'drawing.svg', 'decorator': 'decor.svg'}.get(r)
+    if name is None:
+        raise Wrong('which file? give it with -f out/<file> (this sandbox has no output SVG of its own)')
+    p = os.path.join(HERE, 'out', name)
+    if not os.path.exists(p):
+        raise Wrong(f'out/{name} is not there yet: copy {name} into out/ and edit that')
+    return p
+
+
+def save(doc):
+    """Replace the file whole: written beside it, then renamed over it (a hardlinked original is untouched)."""
+    if not doc.px:
+        raise Wrong(f'{doc.label} is not in px (its viewBox is not 0 0 2048 2048): edit only your px outputs')
+    data = etree.tostring(doc.root, encoding='unicode')
+    folder = os.path.dirname(doc.path)
+    fd, tmp = tempfile.mkstemp(dir=folder, prefix='.svgq-', suffix='.tmp')
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as fh:
+            fh.write(data if data.endswith('\n') else data + '\n')
+        os.replace(tmp, doc.path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
+
+
+# ---- output --------------------------------------------------------------------------------------------------------------
+
+def emit(a, data, text):
+    if a.json:
+        print(json.dumps(data, indent=1, ensure_ascii=False))
+    else:
+        for line in text:
+            print(line)
+
+
+def row_text(r):
+    flight = f' (in {r["group"]})' if r.get('group') else ''
+    b = fmt_box(r['bounds']) if r['bounds'] else '-'
+    return (f'{r["id"] or "(no id)"}  <{r["element"]}>  {r["layer"]}  {r["area"] or "-"}{flight}  '
+            f'bounds {b}  {r["points"]} pts')
+
+
+def coords_text(r, most=None):
+    out = []
+    for ring in r['coords']:
+        pts = ring if most is None else ring[:most]
+        more = f' ... ({len(ring) - most} more)' if most is not None and len(ring) > most else ''
+        out.append('    ' + ' '.join(f'{fmt(x)},{fmt(y)}' for x, y in pts) + more)
+    return out
+
+
+def layer_match(layer, wanted):
+    if not wanted:
+        return True
+    for w in wanted:
+        if layer == w or (w == 'floor' and FLOOR_LAYER.match(layer)) or (re.fullmatch(r'L\d+', w) and layer == 'floor-' + w):
+            return True
+    return False
+
+
+# ---- list, show, at, floor -----------------------------------------------------------------------------------------------
+
+def cmd_list(a):
+    wanted = [w for x in (a.layer or []) for w in x.split(',') if w]
+    q = box(*a.box) if a.box else None
+    rows = []
+    for d in docs(a):
+        for it in d.items:
+            if not layer_match(it.layer, wanted) or (a.area and it.area_id != a.area):
+                continue
+            if q is not None and not it.geom.intersects(q):
+                continue
+            rows.append(it.row(points=a.points))
+    text = []
+    for r in rows:
+        text.append(f'{r["file"]}: {row_text(r)}')
+        if a.points:
+            text += coords_text(r)
+    text.append(f'{len(rows)} elements' + (f' in {fmt_box(a.box)}' if a.box else ''))
+    emit(a, rows, text)
+
+
+def cmd_show(a):
+    out, text, missing = [], [], []
+    ds = docs(a)
+    for ident in a.ids:
+        hit = False
+        for d in ds:
+            el = d.by_id.get(ident)
+            if el is None:
+                continue
+            hit = True
+            attrs = {etree.QName(k).localname if k != XLINK else 'href': v for k, v in el.attrib.items()}
+            items = [it for it in d.items if it.el is el or el in it.el.iterancestors()]
+            geom = shapely.union_all([it.geom for it in items]) if items else Point()
+            r = {'id': ident, 'file': d.label, 'element': local(el), 'attributes': attrs,
+                 'bounds': [round(v, 1) for v in geom.bounds] if not geom.is_empty else None}
+            if local(el) == 'g':
+                r['children'] = [it.name for it in items]
+            else:
+                it = items[0]
+                r.update(layer=it.layer, area=it.area_id, points=it.vertices,
+                         coords=[[[round(x, 2), round(y, 2)] for x, y in pts] for pts, _ in it.rings],
+                         length=round(sum(g.length for g in it.lines), 1), area_px2=round(it.area.area, 1))
+                if it.parent:
+                    r['group'] = it.parent
+                if it.error:
+                    r['error'] = it.error
+            out.append(r)
+            text.append(f'{d.label}: {ident}  <{r["element"]}>' + (f'  {r.get("layer")}  {r.get("area") or "-"}'
+                                                                   if 'layer' in r else ''))
+            text.append(f'  bounds {fmt_box(r["bounds"]) if r["bounds"] else "-"}' +
+                        (f', length {r["length"]} px, area {r["area_px2"]} px², {r["points"]} pts' if 'layer' in r else ''))
+            for k, v in attrs.items():
+                text.append(f'  {k}="{v}"' if len(v) < 400 else f'  {k}="{v[:400]}..." ({len(v)} characters)')
+            if 'children' in r:
+                text.append(f'  {len(r["children"])} elements: {", ".join(r["children"])}')
+            elif not d.px:
+                text.append('  in px:')
+                text += coords_text(r)
+        if not hit:
+            missing.append(ident)
+    if missing:
+        raise Wrong(f'no element {", ".join(missing)} in {", ".join(d.label for d in ds)}')
+    emit(a, out, text)
+
+
+def cmd_at(a):
+    p = Point(a.x, a.y)
+    rows = []
+    for d in docs(a):
+        for it in d.items:
+            dist = it.geom.distance(p)
+            if dist <= a.r:
+                r = it.row()
+                r['distance'] = round(dist, 2)
+                r['inside'] = bool(not it.area.is_empty and it.area.covers(p))
+                rows.append(r)
+    rows.sort(key=lambda r: (r['distance'], not r['inside']))
+    text = [f'{r["file"]}: {r["distance"]:g} px{" (inside)" if r["inside"] else ""}  {row_text(r)}' for r in rows]
+    text.append(f'{len(rows)} elements within {a.r:g} px of {fmt(a.x)},{fmt(a.y)}')
+    emit(a, rows, text)
+
+
+def cmd_floor(a):
+    d = drawing(a)
+    g = d.floor(a.layer)
+    if a.simplify:
+        g = g.simplify(a.simplify)
+    g = shapely.set_precision(g, 0.01) if not g.is_empty else g
+    if a.json:
+        print(json.dumps({'type': 'Feature', 'properties': {'layer': a.layer, 'file': d.label, 'area_px2':
+                                                            round(g.area, 1), 'bounds': [round(v, 1) for v in g.bounds]
+                                                            if not g.is_empty else None},
+                          'geometry': mapping(g)}))
+    else:
+        print(shapely.to_wkt(g, rounding_precision=2, trim=True))
+
+
+# ---- edits -----------------------------------------------------------------------------------------------------------------
+
+def _remove(el):
+    """Take an element out with its line: the whitespace before it goes, the tail after it stays."""
+    parent, prev = el.getparent(), el.getprevious()
+    tail = el.tail
+    if prev is not None:
+        prev.tail = (prev.tail or '') if tail is None else tail
+    else:
+        parent.text = tail if tail is not None else parent.text
+    parent.remove(el)
+
+
+def cmd_rm(a):
+    path = edit_target(a)
+    d = Doc(path, show_path(path))
+    missing = [i for i in a.ids if i not in d.by_id]
+    if missing:
+        raise Wrong(f'no element {", ".join(missing)} in {d.label}: nothing removed')
+    for i in a.ids:
+        _remove(d.by_id[i])
+    save(d)
+    emit(a, {'file': d.label, 'removed': a.ids}, [f'{d.label}: removed {", ".join(a.ids)}'])
+
+
+def cmd_set(a):
+    path = edit_target(a)
+    d = Doc(path, show_path(path))
+    el = d.by_id.get(a.id)
+    if el is None:
+        raise Wrong(f'no element {a.id} in {d.label}: nothing set')
+    changes = []
+    for kv in a.pairs:
+        if '=' not in kv:
+            raise Wrong(f'{kv!r}: give KEY=VALUE (points="x,y x,y ...", d="M..", class=..., KEY= to remove one)')
+        k, v = kv.split('=', 1)
+        v = v.strip().strip('"\'')
+        if k == 'd' and v:
+            try:
+                path_commands(v)
+            except ValueError as e:
+                raise Wrong(f'd: {e}')
+        if k == 'points' and v:
+            nums = re.findall(_NUM, v)
+            if len(nums) < 4 or len(nums) % 2 or re.sub(_NUM, '', v).strip(' ,\t\n'):
+                raise Wrong(f'points: give x,y pairs, at least two: {v[:60]!r}')
+        if k == 'id' and v in d.by_id and d.by_id[v] is not el:
+            raise Wrong(f'id {v} is taken in {d.label}')
+        changes.append((k, v))
+    for k, v in changes:
+        name = XLINK if k in ('href', 'xlink:href') and el.get(XLINK) is not None else k
+        if v == '':
+            el.attrib.pop(name, None)
+        else:
+            el.set(name, v)
+    save(d)
+    emit(a, {'file': d.label, 'id': a.id, 'set': dict(changes)},
+         [f'{d.label}: {a.id}: ' + ', '.join(f'{k}={v!r}' if v else f'{k} removed' for k, v in changes)])
+
+
+def cmd_add(a):
+    path = edit_target(a)
+    d = Doc(path, show_path(path))
+    group = d.by_id.get(a.area)
+    if group is None or local(group) != 'g':
+        raise Wrong(f'no group {a.area} in {d.label}: name the area (or flight) group it goes in')
+    try:
+        el = etree.fromstring(f'<g xmlns="{NS}" xmlns:xlink="http://www.w3.org/1999/xlink">{a.xml}</g>')
+    except etree.XMLSyntaxError as e:
+        raise Wrong(f'the element does not parse: {e}')
+    new = [c for c in el if isinstance(c.tag, str)]
+    if not new:
+        raise Wrong('no element given')
+    for c in new:
+        for x in c.iter():
+            if x.get('id') in d.by_id:
+                raise Wrong(f'id {x.get("id")} is taken in {d.label}')
+    after = d.by_id.get(a.after) if a.after else None
+    if a.after and (after is None or after.getparent() is not group):
+        raise Wrong(f'--after {a.after}: no such element in {a.area}')
+    kids = [c for c in group if isinstance(c.tag, str)]
+    indent = (group.text if not kids or kids[0].getprevious() is None else kids[0].getprevious().tail) or '\n  '
+    if after is not None:
+        pos, closing = list(group).index(after) + 1, after.tail
+        after.tail = indent
+    else:
+        pos, last = len(group), (group[-1] if len(group) else None)
+        closing = (last.tail if last is not None else group.text) or '\n'
+        if last is not None:
+            last.tail = indent
+        else:
+            group.text = indent
+    for n, c in enumerate(new):
+        c.tail = closing if n == len(new) - 1 else indent
+        group.insert(pos + n, c)
+    save(d)
+    emit(a, {'file': d.label, 'added': [c.get('id') for c in new], 'area': a.area},
+         [f'{d.label}: added {", ".join(c.get("id") or "<" + local(c) + ">" for c in new)} to {a.area}'])
+
+
+# ---- lint ------------------------------------------------------------------------------------------------------------------
+
+def exit_points(path):
+    """Exit anchors from exits.json and zone lines and doors from features.geojson beside the drawing or this file."""
+    pts = []
+    for d in (os.path.dirname(os.path.abspath(path)), os.path.dirname(os.path.dirname(os.path.abspath(path))), HERE):
+        p = os.path.join(d, 'exits.json')
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as fh:
+                for e in json.load(fh).get('exits', []):
+                    m = (e.get('anchor') or {}).get('map')
+                    if m:
+                        pts.append(('exit', e.get('id'), Point(m)))
+            break
+    for d in (os.path.dirname(os.path.abspath(path)), os.path.dirname(os.path.dirname(os.path.abspath(path))), HERE):
+        p = os.path.join(d, 'features.geojson')
+        if os.path.exists(p):
+            from shapely.geometry import shape
+            with open(p, encoding='utf-8') as fh:
+                fc = json.load(fh)
+            px = fc.get('units') == 'px' or os.path.exists(os.path.join(d, 'MANIFEST.txt'))
+            for f in fc.get('features', []):
+                kind = (f.get('properties') or {}).get('kind')
+                if kind in ('zone_line', 'door') and f.get('geometry'):
+                    g = shape(f['geometry'])
+                    if not px:
+                        g = shapely.affinity.scale(g, 4, 4, origin=(0, 0))
+                    pts.append((kind, f.get('id') or f['properties'].get('id'), g))
+            break
+    return pts
+
+
+def lint(d, decor=None, join=3.0, gap=None, opening=None, stub=None, width=None, min_area=None, near=None,
+         hidden=False):
+    """Findings [{kind, ids, at, size, text}] of a drawing in px; the thresholds default to yalm from frame.json."""
+    Y = px_per_yalm(d.path)
+    gap = 2 * Y if gap is None else gap
+    opening = 8 * Y if opening is None else opening
+    stub = 2 * Y if stub is None else stub
+    width = Y if width is None else width
+    min_area = 4 * Y * Y if min_area is None else min_area
+    near = 6 * Y if near is None else near
+    kinds = ('walls', 'walls-hidden') if hidden else ('walls',)
+    walls = [(it, ln) for it in d.items if it.layer in kinds for ln in it.lines]
+    out, stubs = [], set()
+    for it in {id(i): i for i, _ in walls}.values():
+        ln = sum(g.length for g in it.lines)
+        if ln < stub:
+            stubs.add(id(it))
+            c = it.geom.centroid
+            out.append({'kind': 'stub', 'ids': [it.name], 'at': [round(c.x, 1), round(c.y, 1)], 'size': round(ln, 1),
+                        'text': f'{it.name}: a wall {ln:.1f} px long (under {stub:.1f})'})
+    tree = shapely.STRtree([ln for _, ln in walls])
+    ends = []                                   # (item, point, its line index)
+    for k, (it, ln) in enumerate(walls):
+        if ln.is_ring or id(it) in stubs:
+            continue
+        for p in (Point(ln.coords[0]), Point(ln.coords[-1])):
+            ends.append((it, p, k))
+    floors = [it for it in d.items if it.layer in AREA_LAYERS[:2] or FLOOR_LAYER.match(it.layer)]
+    floor_edges = [(it, it.area.boundary) for it in floors if not it.area.is_empty]
+    extras = exit_points(d.path)
+    if decor is not None:
+        extras += [('stairs', it.parent or it.name, it.geom) for it in decor.items if it.layer == 'stairs']
+    free = []
+    for it, p, k in ends:
+        others = [j for j in tree.query(p.buffer(max(gap, join) + 1e-6)) if j != k]
+        dist = min((walls[j][1].distance(p) for j in others), default=math.inf)
+        own, excl = walls[k][1], 3 * max(gap, join)
+        if own.length > 2 * excl:           # its own line, away from this end, may meet it (a loop drawn open)
+            start = p.equals(Point(own.coords[0]))
+            far = shapely.ops.substring(own, excl, own.length) if start else shapely.ops.substring(own, 0, own.length - excl)
+            dist = min(dist, far.distance(p))
+        if dist <= join:
+            continue
+        if dist <= gap:
+            j = min(others, key=lambda j: walls[j][1].distance(p)) if others else k
+            pair = sorted({it.name, walls[j][0].name})
+            if any(f['kind'] == 'gap' and f['ids'] == pair and Point(f['at']).distance(p) <= gap for f in out):
+                continue                            # the other end of the same near miss
+            out.append({'kind': 'gap', 'ids': sorted({it.name, walls[j][0].name}), 'at': [round(p.x, 1), round(p.y, 1)],
+                        'size': round(dist, 1), 'text': f'{it.name} ends {dist:.1f} px from {walls[j][0].name}: they '
+                        f'nearly meet (join them, or open it to a door\'s width)'})
+            continue
+        free.append((it, p, k))
+    for n, (it, p, k) in enumerate(free):
+        partner = min(((q.distance(p), other) for m, (other, q, kk) in enumerate(free) if m != n and kk != k),
+                      default=(math.inf, None), key=lambda t: t[0])
+        if partner[0] <= opening:
+            continue
+        why = next((f'{kind} {name}' for kind, name, g in extras if g.distance(p) <= near), None)
+        if why is None:
+            seams = {f.name for f, edge in floor_edges if edge.distance(p) <= 2 * join}
+            if len(seams) >= 2:
+                why = 'floor seam ' + ' / '.join(sorted(seams))
+        if why is None:
+            out.append({'kind': 'loose end', 'ids': [it.name], 'at': [round(p.x, 1), round(p.y, 1)],
+                        'size': round(partner[0], 1) if partner[1] is not None else None,
+                        'text': f'{it.name}: a free end at {fmt(p.x)},{fmt(p.y)}, no other wall within '
+                        f'{opening:.0f} px and no exit, stairs or walkway join near it'})
+    for it in floors:
+        if it.area.is_empty:
+            continue
+        for part in getattr(it.area, 'geoms', [it.area]):
+            if part.area < min_area:
+                c = part.representative_point()
+                out.append({'kind': 'sliver', 'ids': [it.name], 'at': [round(c.x, 1), round(c.y, 1)],
+                            'size': round(part.area, 1), 'text': f'{it.name}: a floor piece of {part.area:.1f} px² '
+                            f'(under {min_area:.0f})'})
+                continue
+            thin = part.difference(part.buffer(-width / 2, join_style='mitre').buffer(width / 2 + 0.01,
+                                                                                    join_style='mitre'))
+            for t in getattr(thin, 'geoms', [thin]):
+                if t.geom_type != 'Polygon' or t.area < width * width * 2:
+                    continue
+                c = t.representative_point()
+                b = t.bounds
+                out.append({'kind': 'sliver', 'ids': [it.name], 'at': [round(c.x, 1), round(c.y, 1)],
+                            'size': round(t.area, 1), 'bounds': [round(v, 1) for v in b],
+                            'text': f'{it.name}: a part narrower than {width:.1f} px, {t.area:.1f} px² in '
+                            f'{fmt_box(b)}'})
+    order = {'gap': 0, 'loose end': 1, 'stub': 2, 'sliver': 3}
+    out.sort(key=lambda f: (order[f['kind']], f['at'][1], f['at'][0]))
+    return out
+
+
+def cmd_lint(a):
+    d = drawing(a)
+    dec = None
+    if not a.file:
+        p = placed('decor.svg')
+        dec = Doc(p) if p else None
+    elif a.decor:
+        dec = Doc(find(a.decor))
+    found = lint(d, dec, join=a.join, gap=a.gap, opening=a.opening, stub=a.stub, width=a.width, min_area=a.min_area,
+                 hidden=a.hidden)
+    text = [f'{f["kind"]}: {f["text"]}  at {fmt(f["at"][0])},{fmt(f["at"][1])}' for f in found]
+    counts = {}
+    for f in found:
+        counts[f['kind']] = counts.get(f['kind'], 0) + 1
+    text.append(f'{d.label}: ' + (', '.join(f'{v} {k}{"s" if v > 1 else ""}' for k, v in counts.items()) or 'nothing found'))
+    emit(a, found, text)
+
+
+# ---- diff ------------------------------------------------------------------------------------------------------------------
+
+def signature(it):
+    return (it.tag, it.layer, tuple(tuple(round(c, 2) for p in pts for c in p) for pts, _ in it.rings))
+
+
+def diff(old, new):
+    """{added, removed, changed, anonymous} between two Docs: elements by id, with their bounds; a changed one says what
+    changed (geometry: bounds before and after and how far it moved; class, layer, area, other attributes)."""
+    oi = {it.id: it for it in old.items if it.id}
+    ni = {it.id: it for it in new.items if it.id}
+    out = {'old': old.label, 'new': new.label, 'added': [], 'removed': [], 'changed': []}
+    for i in ni:
+        if i not in oi:
+            out['added'].append({'id': i, 'layer': ni[i].layer, 'area': ni[i].area_id, 'bounds': ni[i].bounds()})
+    for i in oi:
+        if i not in ni:
+            out['removed'].append({'id': i, 'layer': oi[i].layer, 'area': oi[i].area_id, 'bounds': oi[i].bounds()})
+    for i in oi:
+        if i not in ni:
+            continue
+        a, b = oi[i], ni[i]
+        what = []
+        if signature(a) != signature(b):
+            ga, gb = a.geom, b.geom
+            far = round(ga.hausdorff_distance(gb), 1) if not ga.is_empty and not gb.is_empty else None
+            what.append({'what': 'geometry', 'before': a.bounds(), 'after': b.bounds(), 'moved_px': far,
+                         'points': [a.vertices, b.vertices]})
+        for k in ('layer', 'area_id'):
+            if getattr(a, k) != getattr(b, k):
+                what.append({'what': k.replace('_id', ''), 'before': getattr(a, k), 'after': getattr(b, k)})
+        skip = {'d', 'points', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height',
+                'transform', 'data-layer'}
+        for k in sorted(set(a.el.attrib) | set(b.el.attrib)):
+            if k not in skip and a.el.get(k) != b.el.get(k):
+                what.append({'what': etree.QName(k).localname, 'before': a.el.get(k), 'after': b.el.get(k)})
+        if a.parent != b.parent:
+            what.append({'what': 'group', 'before': a.parent, 'after': b.parent})
+        if what:
+            out['changed'].append({'id': i, 'layer': b.layer, 'area': b.area_id, 'changes': what})
+    sa = [signature(it) for it in old.items if not it.id]
+    sb = [signature(it) for it in new.items if not it.id]
+    gone = [s for s in sa if s not in sb]
+    came = [s for s in sb if s not in sa]
+    out['anonymous'] = {'removed': len(gone), 'added': len(came)}
+    groups = lambda doc: {g.get('id') for g in doc.root.iter() if local(g) == 'g' and g.get('id')}
+    out['groups'] = {'added': sorted(groups(new) - groups(old)), 'removed': sorted(groups(old) - groups(new))}
+    return out
+
+
+def label_diff(old, new):
+    oi = {lab.get('id'): lab for lab in old}
+    ni = {lab.get('id'): lab for lab in new}
+    out = {'added': [i for i in ni if i not in oi], 'removed': [i for i in oi if i not in ni], 'changed': []}
+    for i in oi:
+        if i in ni and oi[i] != ni[i]:
+            keys = sorted(k for k in set(oi[i]) | set(ni[i]) if oi[i].get(k) != ni[i].get(k))
+            out['changed'].append({'id': i, 'keys': keys})
+    return out
+
+
+def diff_text(r):
+    t = [f'{r["old"]} -> {r["new"]}']
+    for x in r['added']:
+        t.append(f'  added    {x["id"]}  {x["layer"]}  {x["area"] or "-"}  bounds {fmt_box(x["bounds"]) if x["bounds"] else "-"}')
+    for x in r['removed']:
+        t.append(f'  removed  {x["id"]}  {x["layer"]}  {x["area"] or "-"}  bounds {fmt_box(x["bounds"]) if x["bounds"] else "-"}')
+    for x in r['changed']:
+        parts = []
+        for c in x['changes']:
+            if c['what'] == 'geometry':
+                parts.append(f'moved {c["moved_px"]} px, bounds {fmt_box(c["before"]) if c["before"] else "-"} -> '
+                             f'{fmt_box(c["after"]) if c["after"] else "-"}, {c["points"][0]} -> {c["points"][1]} pts')
+            else:
+                parts.append(f'{c["what"]} {c["before"]!r} -> {c["after"]!r}')
+        t.append(f'  changed  {x["id"]}  {x["layer"]}  {x["area"] or "-"}: ' + '; '.join(parts))
+    an = r['anonymous']
+    if an['added'] or an['removed']:
+        t.append(f'  elements with no id: {an["removed"]} removed, {an["added"]} added')
+    if r['groups']['added'] or r['groups']['removed']:
+        t.append(f'  groups added {r["groups"]["added"]}, removed {r["groups"]["removed"]}')
+    t.append(f'  {len(r["added"])} added, {len(r["removed"])} removed, {len(r["changed"])} changed')
+    return t
+
+
+def cmd_diff(a):
+    pairs = []
+    if a.files:
+        if len(a.files) != 2:
+            raise Wrong('diff OLD NEW: two files, or none for the placed files against out/')
+        pairs.append((find(a.files[0]), find(a.files[1])))
+    else:
+        for name in ('drawing.svg', 'decor.svg', 'labels.json'):
+            for o, n in ((os.path.join(HERE, name), os.path.join(HERE, 'out', name)),
+                         (os.path.join(HERE, 'previous', name), os.path.join(HERE, name))):
+                if os.path.exists(o) and os.path.exists(n):
+                    pairs.append((o, n))
+                    break
+        if not pairs:
+            raise Wrong(f'no placed file with a copy in out/ (or in previous/) beside {HERE}: give OLD NEW')
+    data, text = [], []
+    for o, n in pairs:
+        if o.endswith('.json'):
+            r = label_diff(read_labels(o), read_labels(n))
+            r.update(old=show_path(o), new=show_path(n))
+            text.append(f'{r["old"]} -> {r["new"]}')
+            text += [f'  added    {i}' for i in r['added']] + [f'  removed  {i}' for i in r['removed']]
+            text += [f'  changed  {c["id"]}: {", ".join(c["keys"])}' for c in r['changed']]
+            text.append(f'  {len(r["added"])} added, {len(r["removed"])} removed, {len(r["changed"])} changed')
+        else:
+            r = diff(Doc(o, show_path(o)), Doc(n, show_path(n)))
+            text += diff_text(r)
+        data.append(r)
+    emit(a, data, text)
+
+
+# ---- labels ----------------------------------------------------------------------------------------------------------------
+
+def read_labels(path):
+    with open(path, encoding='utf-8') as fh:
+        doc = json.load(fh)
+    labels = doc.get('labels', doc) if isinstance(doc, dict) else doc
+    if isinstance(doc, dict) and doc.get('units') == 'map':           # an old file in map units
+        labels = json.loads(json.dumps(labels))
+        for lab in labels:
+            a = lab.get('anchor', {})
+            if 'map' in a:
+                a['map'] = [v * 4 for v in a['map']]
+    return labels
+
+
+def text_of(text):
+    if text is None:
+        return ''
+    if isinstance(text, str):
+        return text
+    if 'en' in text:
+        return text['en']
+    key, args = text.get('key'), text.get('args', {})
+    if key in STRINGS:
+        return STRINGS[key].format(**{k: v for k, v in args.items() if not isinstance(v, dict)})
+    return None                                    # a zone's name: not known here
+
+
+def wrap(text, width, size):
+    out = []
+    for para in text.split('\n'):
+        if not width:
+            out.append(para)
+            continue
+        lines, cur = [], ''
+        for word in para.split():
+            trial = f'{cur} {word}'.strip()
+            if cur and len(trial) * GLYPH_EM * size > width:
+                lines.append(cur)
+                cur = word
+            else:
+                cur = trial
+        out += lines + [cur]
+    return out
+
+
+def label_class(lab):
+    return STYLE_CLASS.get(lab.get('style')) or TYPE_CLASS.get(lab.get('type'), 'area')
+
+
+def label_layout(lab):
+    """{x, y, cx, cy, size, lines, box (x0, y0, x1, y1), rotate} of a label in px, as compose lays it out (draw.py's
+    label_layout at 4 px a map unit), or None without an anchor or with a text only the pipeline knows."""
+    a = lab.get('anchor') or {}
+    if 'map' not in a:
+        return None
+    x, y = a['map']
+    lb = lab.get('label') or {}
+    size, sub_px = LABEL_SIZE[label_class(lab)]
+    sub_size = sub_px if sub_px else size * 0.67
+    text = text_of(lb.get('text'))
+    sub = text_of(lb.get('sub'))
+    if text is None or sub is None:
+        return None
+    dx, dy = lb.get('offset', [0, 0])
+    cx, cy = x + dx, y + dy
+    lines = wrap(text, lb.get('wrap'), size)
+    anchor = {'left': 'start', 'right': 'end'}.get(lb.get('align'), 'middle')
+    total = len(lines) + (1 if sub else 0)
+    top = {'top': cy + size * 0.8, 'bottom': cy - size * (total - 1) - size * 0.2}.get(
+        lb.get('valign'), cy - size * (total - 1) / 2 + size * 0.35)
+    w = max([len(t) * GLYPH_EM * size for t in lines] + [len(sub) * GLYPH_EM * sub_size if sub else 0])
+    x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
+    y0 = top - size * 0.8
+    return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'size': size, 'lines': lines, 'rotate': lb.get('rotate'),
+            'box': (x0, y0, x0 + w, y0 + total * size * 1.05)}
+
+
+def label_shape(lay):
+    r = box(*lay['box'])
+    if lay['rotate']:
+        r = shapely.affinity.rotate(r, lay['rotate'], origin=(lay['cx'], lay['cy']))
+    return r
+
+
+def leader_line(lab, lay):
+    """The leader as a line in px (a curve as its elbow), or None."""
+    ld = lab.get('leader')
+    if ld is None:
+        return None
+    x, y = lay['x'], lay['y']
+    pts = [(x, y)] + [(x + p[0], y + p[1]) for p in ld.get('points', [])]
+    x0, y0, x1, y1 = lay['box']
+    gap = lay['size'] * 0.2
+    lx, ly = pts[-1]
+    side = ld.get('attach', 'auto')
+    if side == 'auto':
+        side = 'left' if lx < x0 else 'right' if lx > x1 else 'top' if ly < y0 else 'bottom'
+    mid = min(max(ly, y0 + lay['size'] * 0.5), y1 - lay['size'] * 0.5) if y1 - y0 > lay['size'] else (y0 + y1) / 2
+    end = {'left': (x0 - gap, mid), 'right': (x1 + gap, mid), 'top': (min(max(lx, x0), x1), y0 - gap),
+           'bottom': (min(max(lx, x0), x1), y1 + gap)}[side]
+    if ld.get('shape', 'straight') in ('elbow', 'curve'):
+        corner = (lx, end[1]) if side in ('left', 'right') else (end[0], ly)
+        if math.dist(corner, pts[-1]) > 1e-6 and math.dist(corner, end) > 1e-6:
+            pts.append(corner)
+    pts.append(end)
+    pts = [p for i, p in enumerate(pts) if i == 0 or p != pts[i - 1]]
+    return LineString(pts) if len(pts) >= 2 else None
+
+
+def grid_lines(y0, y1):
+    """The horizontal grid lines strictly inside y0..y1, as (y, name)."""
+    out = []
+    for k in range(CELLS + 1):
+        y = ORIGIN + k * CELL
+        if y0 + 0.01 < y < y1 - 0.01:
+            where = ('the top line of row 1' if k == 0 else f'the bottom line of row {CELLS}' if k == CELLS
+                     else f'the line between rows {k} and {k + 1}')
+            out.append((y, where))
+    return out
+
+
+def obstacles(ds, skip=()):
+    """[(what, name, geometry)] a label must keep clear of: every line of the drawing and decor (not the floor fills,
+    the context or the water), and buildings whole."""
+    out = []
+    for d in ds:
+        for it in d.items:
+            if it.name in skip or FLOOR_LAYER.match(it.layer) or it.layer in ('context', 'water'):
+                continue
+            if 'rm-f-building' in it.cls or it.layer == 'buildings' or (it.tag == 'use' and it.layer != 'doors'):
+                g = it.area if not it.area.is_empty else it.geom
+            else:
+                g = shapely.union_all(it.lines) if it.lines else it.geom
+            if not g.is_empty:
+                out.append((it.layer, it.parent or it.name, g))
+    return out
+
+
+def labels_file(a):
+    if a.labels:
+        return find(a.labels)
+    p = placed('labels.json')
+    if not p:
+        raise Wrong(f'no labels.json beside {HERE}: give it with -l')
+    return p
+
+
+def exit_labels():
+    """The exit labels compose draws (exits.json beside this file) whose text is known here."""
+    p = os.path.join(HERE, 'exits.json')
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding='utf-8') as fh:
+        return json.load(fh).get('exits', [])
+
+
+def label_rows(labels, ds, others=()):
+    obs = obstacles(ds)
+    shapes = {}
+    for lab in list(labels) + list(others):
+        lay = label_layout(lab)
+        if lay is not None:
+            shapes[lab.get('id')] = (label_shape(lay), leader_line(lab, lay))
+    rows = []
+    for lab in labels:
+        lid = lab.get('id')
+        lay = label_layout(lab)
+        if lay is None:
+            rows.append({'id': lid, 'text': None, 'box': None, 'problem': 'no anchor, or a text only compose knows'})
+            continue
+        r, lead = shapes[lid]
+        b = r.bounds
+        grid = grid_lines(b[1], b[3])
+        walls = sorted({n for what, n, g in obs if what == 'walls' and r.intersects(g)})
+        lines = sorted({f'{what} {n}' for what, n, g in obs if what != 'walls' and r.intersects(g)})
+        over = sorted(o for o, (g, ld) in shapes.items() if o != lid and (r.intersects(g) or (ld is not None
+                                                                                                 and r.intersects(ld))))
+        lead_walls = sorted({n for what, n, g in obs if what == 'walls' and lead is not None
+                             and lead.intersects(g)}) if lead is not None else []
+        rows.append({'id': lid, 'text': ' / '.join(lay['lines']), 'box': [round(v, 1) for v in b],
+                     'gridlines': [{'y': y, 'where': w} for y, w in grid], 'walls': walls, 'lines': lines,
+                     'labels': over, 'leader_walls': lead_walls,
+                     'ok': not grid and not walls})
+    return rows
+
+
+def cmd_labels(a):
+    labels = read_labels(labels_file(a))
+    if a.label:
+        labels_all = labels
+        labels = [lab for lab in labels if lab.get('id') in a.label]
+        missing = set(a.label) - {lab.get('id') for lab in labels}
+        if missing:
+            raise Wrong(f'no label {", ".join(sorted(missing))}')
+        others = [lab for lab in labels_all if lab not in labels] + exit_labels()
+    else:
+        others = exit_labels()
+    rows = label_rows(labels, docs(a), others)
+    text = []
+    for r in rows:
+        if r['box'] is None:
+            text.append(f'{r["id"]}: {r["problem"]}')
+            continue
+        bad = []
+        bad += [f'grid line y={g["y"]} ({g["where"]}) runs through it' for g in r['gridlines']]
+        bad += [f'crosses the wall {w}' for w in r['walls']]
+        note = [f'touches {x}' for x in r['lines']] + [f'overlaps label {x}' for x in r['labels']]
+        note += [f'its leader crosses the wall {w}' for w in r['leader_walls']]
+        text.append(f'{r["id"]}  "{r["text"]}"  box {fmt_box(r["box"])}  ' + ('OK' if r['ok'] else 'NOT OK'))
+        text += [f'    {x}' for x in bad + note]
+    text.append(f'{sum(1 for r in rows if r.get("ok"))} of {len(rows)} labels clear of grid lines and walls')
+    emit(a, rows, text)
+
+
+# ---- labelspot -------------------------------------------------------------------------------------------------------------
+
+def spots(size, target, ds, area=None, radius=160.0, step=2.0, clear=2.0, keep=5, avoid=(), spread=None):
+    """Boxes of `size` (w, h) near `target` that sit between two horizontal grid lines, inside `area` and clear of every
+    line and box in `avoid` + the drawing's and decor's lines, nearest (by the box's centre) first; one per
+    neighbourhood of `spread` px."""
+    import numpy as np
+    w, h = size
+    tx, ty = target
+    obs = [g for _, _, g in obstacles(ds)] + list(avoid)
+    blocked = shapely.union_all(obs).buffer(clear) if obs else Polygon()
+    shapely.prepare(blocked)
+    inside = area.buffer(1e-6) if area is not None else box(0, 0, SIZE, SIZE)
+    shapely.prepare(inside)
+    r = int(radius / step)
+    offs = np.arange(-r, r + 1) * step
+    dx, dy = np.meshgrid(offs, offs)
+    cx, cy = (tx + dx).ravel(), (ty + dy).ravel()
+    dist = np.hypot(cx - tx, cy - ty)
+    ok = dist <= radius
+    y0, y1 = cy - h / 2, cy + h / 2
+    row0 = np.floor((y0 - ORIGIN) / CELL)
+    row1 = np.floor((y1 - ORIGIN - 0.01) / CELL)
+    ok &= row0 == row1
+    idx = np.nonzero(ok)[0]
+    idx = idx[np.argsort(dist[idx], kind='stable')]
+    boxes = shapely.box(cx[idx] - w / 2, y0[idx], cx[idx] + w / 2, y1[idx])
+    good = shapely.contains(inside, boxes) & ~shapely.intersects(blocked, boxes)
+    spread = max(w, h) / 2 if spread is None else spread
+    out = []
+    for j in np.nonzero(good)[0]:
+        x, y = float(cx[idx[j]]), float(cy[idx[j]])
+        if any(math.hypot(x - o['centre'][0], y - o['centre'][1]) < spread for o in out):
+            continue
+        out.append({'box': [round(x - w / 2, 1), round(y - h / 2, 1), round(x + w / 2, 1), round(y + h / 2, 1)],
+                    'centre': [round(x, 1), round(y, 1)], 'distance': round(float(dist[idx[j]]), 1)})
+        if len(out) >= keep:
+            break
+    return out
+
+
+def cmd_labelspot(a):
+    ds = docs(a)
+    lab, lay, avoid = None, None, []
+    labels = []
+    if a.label or not a.size:
+        try:
+            labels = read_labels(labels_file(a))
+        except Wrong:
+            if a.label:
+                raise
+    for other in list(labels) + exit_labels():
+        if a.label and other.get('id') == a.label:
+            lab = other
+            continue
+        ol = label_layout(other)
+        if ol is not None:
+            avoid.append(label_shape(ol))
+            ld = leader_line(other, ol)
+            if ld is not None:
+                avoid.append(ld)
+    if a.label:
+        if lab is None:
+            raise Wrong(f'no label {a.label} in the labels file')
+        lay = label_layout(lab)
+        if lay is None:
+            raise Wrong(f'{a.label}: no anchor, or a text only compose knows')
+        b = lay['box']
+        size = (b[2] - b[0], b[3] - b[1])
+    elif a.text:
+        fake = {'type': a.type, 'anchor': {'map': [0, 0]}, 'label': {'text': a.text.replace('\\n', '\n'),
+                                                                     'wrap': a.wrap}}
+        if a.style:
+            fake['style'] = a.style
+        b = label_layout(fake)['box']
+        size = (b[2] - b[0], b[3] - b[1])
+    elif a.size:
+        size = tuple(a.size)
+    else:
+        raise Wrong('give the label: --label ID, --text TEXT (with --type), or --size W H')
+    target = tuple(a.at) if a.at else (tuple(lab['anchor']['map']) if lab else None)
+    area = None
+    if a.area:
+        area = box(*a.area)
+    elif a.within:
+        for d in ds:
+            el = d.by_id.get(a.within)
+            if el is None:
+                continue
+            its = [it for it in d.items if it.el is el or el in it.el.iterancestors()]
+            area = shapely.union_all([it.area for it in its if not it.area.is_empty])
+            break
+        if area is None or area.is_empty:
+            raise Wrong(f'--within {a.within}: no element or area group with floor of that id')
+    if target is None:
+        if area is None:
+            raise Wrong('where? give --at X Y, --area or --within (or --label, whose anchor is the target)')
+        c = area.representative_point()
+        target = (c.x, c.y)
+    found = spots(size, target, ds, area, a.radius, a.step, a.clear, a.n, avoid)
+    for f in found:
+        if lay is not None:
+            dx, dy = (lab.get('label') or {}).get('offset', [0, 0])
+            f['offset'] = [round(dx + f['box'][0] - lay['box'][0], 1), round(dy + f['box'][1] - lay['box'][1], 1)]
+    text = [f'a box of {size[0]:.0f} x {size[1]:.0f} px near {fmt(target[0])},{fmt(target[1])}'
+            + (f' ({a.label})' if a.label else '')]
+    for f in found:
+        text.append(f'  {f["distance"]:6.1f} px  box {fmt_box(f["box"])}' + (f'  offset {fmt(f["offset"][0])} '
+                                                                             f'{fmt(f["offset"][1])}' if 'offset' in f else ''))
+    if not found:
+        text.append(f'  none within {a.radius:g} px: widen --radius, wrap the text, or loosen --clear')
+    emit(a, {'size': [round(v, 1) for v in size], 'target': list(target), 'spots': found}, text)
+
+
+# ---- the command line ------------------------------------------------------------------------------------------------------
+
+def parser():
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument('-f', '--file', action='append', help='an SVG to read (repeatable); default the placed ones')
+    common.add_argument('--json', action='store_true', help='print JSON')
+    p = argparse.ArgumentParser(prog='svgq', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest='cmd', required=True)
+    s = sub.add_parser('list', parents=[common], help='the elements in a box')
+    s.add_argument('--box', type=float, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'))
+    s.add_argument('--layer', action='append', help='only these layers (walls, walls-hidden, floor, L1, interiors, '
+                   'stairs, ...; comma-separated or repeated)')
+    s.add_argument('--area', help='only this area group')
+    s.add_argument('--points', action='store_true', help='print every point too')
+    s = sub.add_parser('show', parents=[common], help='elements by id')
+    s.add_argument('ids', nargs='+')
+    s = sub.add_parser('at', parents=[common], help='what is drawn at a point')
+    s.add_argument('x', type=float)
+    s.add_argument('y', type=float)
+    s.add_argument('--r', type=float, default=2.0, help='how far from the point, px (default 2)')
+    s = sub.add_parser('floor', parents=[common], help='the drawn floor of a layer')
+    s.add_argument('layer', help='L0, L1, ... (or floor-L0), rooms, context, or all (floors, rooms and context: what '
+                   'decorcheck counts as drawn floor)')
+    s.add_argument('--simplify', type=float, help='simplify the outline at this many px')
+    s = sub.add_parser('rm', parents=[common], help='remove elements (out/ files only)')
+    s.add_argument('ids', nargs='+')
+    s = sub.add_parser('set', parents=[common], help='set attributes of an element (out/ files only)')
+    s.add_argument('id')
+    s.add_argument('pairs', nargs='+', metavar='KEY=VALUE')
+    s = sub.add_parser('add', parents=[common], help='add elements to an area group (out/ files only)')
+    s.add_argument('area', help='the area group (or flight group) it goes in')
+    s.add_argument('xml', help="the element(s), e.g. '<polyline id=\"wall-400\" class=\"rm-s-wall_built\" "
+                   "points=\"10,10 20,10\"/>'")
+    s.add_argument('--after', help='put it after this element (default: at the end of the group)')
+    s = sub.add_parser('lint', parents=[common], help='loose wall ends, stubs, slivers and small gaps in the drawing')
+    s.add_argument('--hidden', action='store_true', help='walls-hidden too')
+    s.add_argument('--decor', help='with -f: the decor.svg whose flights excuse a free end')
+    s.add_argument('--join', type=float, default=3.0, help='px: an end this near another wall is joined: the strokes meet (3)')
+    s.add_argument('--gap', type=float, help='px: an end this near another wall nearly meets it (default 2 yalm)')
+    s.add_argument('--opening', type=float, help='px: two free ends this near face each other (default 8 yalm)')
+    s.add_argument('--stub', type=float, help='px: a shorter wall is a stub (default 2 yalm)')
+    s.add_argument('--width', type=float, help='px: a narrower part of a floor is a sliver (default 1 yalm)')
+    s.add_argument('--min-area', type=float, help='px²: a smaller floor piece is a sliver (default 4 yalm²)')
+    s = sub.add_parser('diff', parents=[common], help='what changed between two SVGs (or labels files)')
+    s.add_argument('files', nargs='*', metavar='OLD NEW', help='default: each placed file against its copy in out/')
+    for name in ('labels', 'labelspot'):
+        s = sub.add_parser(name, parents=[common], help={'labels': 'each label\'s text box and what crosses it',
+                                                         'labelspot': 'where a label fits'}[name])
+        s.add_argument('-l', '--labels', help='the labels.json (default out/labels.json, else labels.json)')
+    s = sub.choices['labels']
+    s.add_argument('--label', action='append', help='only this label (repeatable)')
+    s = sub.choices['labelspot']
+    s.add_argument('--label', help='the label to place: its size from its text, the target its anchor')
+    s.add_argument('--text', help='or a text (\\n breaks a line) ...')
+    s.add_argument('--type', default='place', help='... of this type (place, building, region, door, water_name, ...)')
+    s.add_argument('--style', help='... or style (label.exit, label.exit.city)')
+    s.add_argument('--wrap', type=float, help='... wrapped at this many px')
+    s.add_argument('--size', type=float, nargs=2, metavar=('W', 'H'), help='or the text box\'s size in px')
+    s.add_argument('--at', type=float, nargs=2, metavar=('X', 'Y'), help='the target point')
+    s.add_argument('--area', type=float, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'), help='the box must lie in this box')
+    s.add_argument('--within', help='or inside this element or area group (its floors and rooms)')
+    s.add_argument('--radius', type=float, default=160.0, help='px from the target to look (160)')
+    s.add_argument('--step', type=float, default=2.0, help='px between tries (2)')
+    s.add_argument('--clear', type=float, default=2.0, help='px to keep from every line (2)')
+    s.add_argument('-n', type=int, default=5, help='how many to print (5)')
+    return p
+
+
+COMMANDS = {'list': cmd_list, 'show': cmd_show, 'at': cmd_at, 'floor': cmd_floor, 'rm': cmd_rm, 'set': cmd_set,
+            'add': cmd_add, 'lint': cmd_lint, 'diff': cmd_diff, 'labels': cmd_labels, 'labelspot': cmd_labelspot}
+
+
+def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors='backslashreplace')
+        except (AttributeError, ValueError):
+            pass
+    a = parser().parse_args(argv)
+    try:
+        COMMANDS[a.cmd](a)
+    except Wrong as e:
+        print(f'svgq {a.cmd}: {e}', file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
