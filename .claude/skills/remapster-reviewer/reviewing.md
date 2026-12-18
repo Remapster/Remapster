@@ -6,7 +6,7 @@ The aim of the map is an SVG version of the game's own map, made better: floor t
 
 Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/`, the path in your prompt, called `<sandbox>` below). Everything you may look at is in it. You write `out/findings.json` and `out/review.md`, and may keep throwaway scripts in `scratch/`.
 
-`ximap` below means `uv run -q --with numpy,pillow python <sandbox>/ximap.py` and `cells` means `uv run -q --with numpy,pillow python <sandbox>/skill/cells.py`, run from the repository root. Type them out in full each time.
+`ximap` below means `uv run -q --with numpy,pillow python <sandbox>/ximap.py`, `cells` means `uv run -q --with numpy,pillow python <sandbox>/skill/cells.py` and `svgq` means `uv run -q --with numpy,shapely,lxml python <sandbox>/svgq.py`, run from the repository root. Type them out in full each time.
 
 ## Rules
 
@@ -31,6 +31,8 @@ Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/
 | `features.geojson`, `exits.json`, `frame.json` | doors, exits, sub-areas (rooms) and markers; the exit labels `compose` draws; the scale (`px_per_yalm`) |
 | `rules/` | the roles' instructions: `surveyor/trimming.md`, `cartographer/drawing.md`, `decorator/decorating.md`, `decorator/labels.md` |
 | `style/` | the style sheet and the stencils |
+| `previous/` | from the second review on: the `drawing.svg`, `decor.svg` and `labels.json` the last review saw (`svgq diff` compares them) |
+| `svgq.py` | the SVG tool (below) |
 
 **Pixels and cells.** The map is 2048 × 2048 px, x east, y south. Its grid has cells A-1 to O-15 of 128 px, the first starting at (64, 64): H-9 is x 960 to 1088, y 1088 to 1216. Each cell splits into 4 x 4 sub-cells of 32 px, columns `a` to `d` from west to east and rows `1` to `4` from north to south: write a place as `H-9/b3`. `px_per_yalm` in `frame.json` turns yalm into px.
 
@@ -53,6 +55,21 @@ Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/
 | `sheet.webp` | all of them side by side, smaller |
 
    For any other box or zoom use `ximap` itself, for example `ximap crop <zone> <map> H-9/a1 H-9/b2 --zoom 16 --gridlines --maps map,height,texture,original-overlay`. `ximap types` lists the types.
+
+**The SVGs by element.** To name the elements in a place, read their points or see what changed, use `svgq`, not regex listings of the SVG:
+
+```
+svgq list --box 836 798 872 832 [--layer walls] [--points]   # the elements of drawing.svg and decor.svg in a box: id, element, layer, area, bounds, points
+svgq show wall-45 flight.north                              # elements by id: attributes, bounds, every point
+svgq at 864 913 [--r 4]                                     # what is drawn at a point, nearest first
+svgq list -f map.svg --box 836 798 872 832                  # the same in the composed map (read in px)
+svgq floor L1                                               # the drawn floor of a layer (or rooms, context, all), as WKT
+svgq lint                                                   # the drawing's loose wall ends, walls that nearly meet, stubs, floor slivers
+svgq diff                                                   # what changed since the last review (previous/ against the files here), by id
+svgq labels                                                 # each label's text box, the grid lines through it, the lines and labels it touches
+```
+
+`list --box` finds every element whose lines cross the box, not only those with a point in it. `lint` is a list of places to look at, not of issues: confirm each in the pictures before you write it down. On a second or third review, `diff` shows which fix notes were acted on and where to look first. `svgq --help` has the options.
 
 **Limits of the pictures.** A layer's height and texture map show one surface at each place; floor under a gallery, a bridge or an upper room shows only in a lower layer, if any. The texture map joins several pictures, so a tree top may be cut off. The game map can sit a few px off the data even after its shift; that alone is not an issue.
 
@@ -109,7 +126,7 @@ Earlier reviews missed labels laid over lines. Check every label in `labels.json
 - **Between two grid lines**: no horizontal line of the map grid runs through the text (`decorcheck` refuses it too, unless the coordinator accepted it).
 - **Named as the game map names it**, where the game map names it.
 
-In `review.md` list every label with `ok` or the finding it led to, so none is skipped.
+`svgq labels` gives each label's text box in px, the grid lines through it, the walls it crosses and the other lines, labels and leaders it touches: start from it, then look at each label in the picture, which also shows what is too close without touching. In `review.md` list every label with `ok` or the finding it led to, so none is skipped.
 
 ## Whose work it is
 

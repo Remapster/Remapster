@@ -1071,6 +1071,21 @@ A failed stage within a step waits for the coordinator, who reruns it or accepts
 | `review <map> --by WHO [--why W]` | open a new review loop on a finished map |
 | `notes add <map> --role reviewer ...` | a person's note for the reviewer to check |
 
+## 28. Agent tools: `svgq`, `measure profile` and `measure treads`
+
+Added 2026-12-18, approved by the owner from an audit of the Southern San d'Oria (230) run. In that run every role wrote its own throwaway scripts for the same jobs: the reviewers listed drawing.svg's elements by box or id with regular expressions (one missed every element whose lines crossed the box without a point in it, another took the `d="` at the end of `id="` for path data until it was fixed), the decorator wrote a floor reader, a height sampler, a label-box search and contour treads, and the fix runs edited the SVG by string replacement (`scratch/edit*.py`, `fix_r3.py`), one of them after `chmod u+w` on a placed file. These tools replace them.
+
+**`svgq.py`** (`tools/mapgen/agent/`) is placed in every role's sandbox, pinned like `ximap.py`, and runs in the repository on any SVG given with `-f`. It reads a file by element in px of the 2048 px map, whatever its viewBox (curves, arcs and transforms included), and prints text or `--json`:
+- `list [--box X0 Y0 X1 Y1] [--layer L] [--area A] [--points]`: id, element, layer, area group, bounds and point count of each element whose geometry meets the box; `show ID...`; `at X Y [--r R]`, nearest first, with whether the point is inside; `floor LAYER`: the union of a layer's floors (`L1`, `rooms`, `context`, or `all`, what decorcheck counts as drawn floor), as WKT or GeoJSON.
+- `rm ID...`, `set ID KEY=VALUE...`, `add AREA XML [--after ID]`: edits to a file in an `out/` folder only, never a placed input; an id that is wrong writes nothing; the file is written beside itself and renamed over, so a hardlinked original is untouched.
+- `lint`: wall ends with no other wall within 3 px are free; a free end within 2 yalm of another wall is a gap (they nearly meet), one facing another free end within 8 yalm is an opening, one near an exit (`exits.json`), a zone line or door (`features.geojson`), a stair flight (decor.svg) or a seam between two floor pieces is fine, and the rest are loose ends; walls under 2 yalm are stubs; floor pieces under 4 yalm² and parts narrower than 1 yalm are slivers. Advice only: drawcheck decides.
+- `diff [OLD NEW]`: added, removed and changed elements by id (bounds before and after, how far it moved, class, layer and area changes), and labels by id. Without files, each placed file against its copy in `out/`, else the copy in `previous/` against the placed file: the reviewer's sandbox keeps the `drawing.svg`, `decor.svg` and `labels.json` the last review saw in `previous/` when `agent-in` refills it.
+- `labels`: each label's text box as compose lays it out (the label classes' sizes in `docs/style/tokens.json` and `draw.label_layout`, which a test compares with svgq's copy), the horizontal grid lines through it, the walls it crosses, and the other lines, labels and leaders it touches. `labelspot`: boxes for a label (by id, by text and type, or by size) near a point or in an area or element, between two grid lines and clear of every line of the drawing and decor, every building and every other label and leader, nearest first, with the `offset` to write.
+
+**`measure.py profile`** samples each layer's height at N + 1 points along a line. **`measure.py treads`** draws a flight in a box: a plane fitted to the layer's heights gives the climb (snapped to the map's sides or diagonals within 5°), treads run square to it every `--every` px (at least 8) across the stretch that climbs, cut to the drawn floor and the box; `--curved` takes straight pieces of the height contours instead, for a flight that turns. Each tread is checked as decorcheck checks it (TREAD_ANGLE, FLAT_SLOPE, ON_FLOOR, TREAD_NEAR) and dropped with its reason when it fails; the flight is printed as SVG or written into an area group of `out/decor.svg` (`--into`, `--area`), replacing a flight of the same id.
+
+The cartographer's, decorator's and reviewer's skills name these tools where the agents wrote scripts before.
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.

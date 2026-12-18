@@ -382,7 +382,7 @@ class Sandbox(unittest.TestCase):
     def test_files(self):
         self.assertTrue(self.folder.endswith('review-in'))
         man = sandbox.read_manifest(self.folder)
-        for rel in ('skill/SKILL.md', 'skill/reviewing.md', 'skill/cells.py', 'ximap.py', 'style/style-sheet.md',
+        for rel in ('skill/SKILL.md', 'skill/reviewing.md', 'skill/cells.py', 'ximap.py', 'svgq.py', 'style/style-sheet.md',
                     'rules/cartographer/drawing.md', 'rules/decorator/decorating.md', 'rules/decorator/labels.md',
                     'rules/surveyor/trimming.md', 'map.svg', 'roles.svg', 'drawing.svg', 'decor.svg', 'labels.json',
                     'cartographer.notes.json', 'round.json', 'brief.md', 'frame.json', 'features.geojson',
@@ -410,6 +410,22 @@ class Sandbox(unittest.TestCase):
         self.assertEqual((rd['loop'], rd['review'], rd['of'], rd['new_notes']), (1, 1, 3, ['cartographer:street']))
         self.assertEqual(rd['sends_back'], ['critical', 'high', 'med'])
         self.assertEqual(R.record(self.b)['loops'][0]['why'], 'after the decorator')
+
+    def test_previous_review_kept_for_diff(self):
+        """SPEC 28: refilled, the sandbox keeps what the last review saw in previous/, and `svgq diff` compares it."""
+        self.assertFalse(os.path.exists(self.path('previous')))
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+            fh.write(TS.PX_DRAWING.replace('L880,480 L80,480 L80,320', 'L880,480 L80,480'))
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer', force=True)
+        with open(self.path('previous', 'drawing.svg')) as fh:
+            self.assertIn('L80,320', fh.read())
+        self.assertIn('previous/drawing.svg', sandbox.read_manifest(self.folder))
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        r = subprocess.run([sys.executable, self.path('svgq.py'), 'diff', '--json'], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        diffs = json.loads(r.stdout)
+        self.assertEqual((diffs[0]['old'], diffs[0]['new']), ('previous/drawing.svg', 'drawing.svg'))
+        self.assertEqual([c['id'] for c in diffs[0]['changed']], ['wall-1'])
 
     def test_hand_work_never_reaches_it(self):
         with open(self.path('map.svg')) as fh:

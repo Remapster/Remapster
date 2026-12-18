@@ -9,12 +9,13 @@ Every sandbox holds:
   which must equal the committed version;
 - the role's notes (<role>.notes.json, SPEC 18), copied from zones/, so people can edit them while the sandbox stands;
 - frame.json without the check settings (`params.art_style`, `params.client_style`); for the drawing roles in px;
-- the game map (gamemap.webp and its sidecar, from the map's cache folder).
+- the game map (gamemap.webp and its sidecar, from the map's cache folder);
+- svgq.py from tools/mapgen/agent/ (the SVGs by element, SPEC 28), pinned like the skill.
 
 The surveyor's also holds its previous trim.json, if any. The cartographer and the decorator build their SVGs on one
 canvas of 2048 x 2048 px, so every position in their sandboxes is in px (SPEC 25): the copies of the data here are
 converted from map units, and so is a drawing from before that. Their sandboxes also hold:
-- ximap.py (the viewer, SPEC 26) and measure.py from tools/mapgen/agent/, style/ (style-sheet.md and assets/stencils/), pinned like the skill,
+- ximap.py (the viewer, SPEC 26), measure.py and svgq.py from tools/mapgen/agent/, style/ (style-sheet.md and assets/stencils/), pinned like the skill,
   tokens.css with the px classes only, and stencils.json, each stencil's size and anchor;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
   labels; each anchor in px) and brief.md, which agent-in regenerates in the run folder and hardlinks;
@@ -25,6 +26,8 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
 - the cartographer: its previous drawing.svg, or the prepared file to start from (layout.prepared: the canvas, the
   styles and an empty group per room; nothing drawn);
+- the reviewer: in previous/, the drawing.svg, decor.svg and labels.json its last sandbox held (what the last review
+  saw), when there was one, for `svgq diff`;
 - after `agent-in --from-failed` (a send-back after agent-out refused the attempt, SPEC 22): the failed attempt's outputs
   in place of the previous ones, and previous/ with its notes.md, findings.json and last check report;
 - the decorator: the approved drawing.svg (its input, never its output), the water seen from
@@ -59,7 +62,8 @@ from .imgio import atomic_write, json_text
 SKILLS = '.claude/skills'
 WRITABLE = ('out', 'scratch', 'views', 'preview')
 STENCILS = 'assets/stencils'
-COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'),
+SVGQ = ('svgq.py', 'tools/mapgen/agent/svgq.py')         # every role's: the SVGs by element (SPEC 28)
+COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), SVGQ,
                ('style/style-sheet.md', 'docs/style/style-sheet.md')]
 TOKENS, TOKENS_CSS = 'docs/style/tokens.json', 'docs/style/tokens.css'
 WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
@@ -122,7 +126,7 @@ class Role:
                      for n in sorted(os.listdir(os.path.join(repo, SKILLS, f'remapster-{r}')))
                      if n.endswith('.md') and n != 'SKILL.md']
             return skill + [d for d in COMMON_DOCS if d[0] != 'measure.py'] + rules
-        return skill + (COMMON_DOCS if self.draws else [])
+        return skill + (COMMON_DOCS if self.draws else [SVGQ])
 
     @property
     def in_px(self):
@@ -142,6 +146,7 @@ RULES = ('surveyor', 'cartographer', 'decorator')
 # The reviewer (SPEC 27): what it may see of the map's folder, besides the brief, the pictures and the game map.
 REVIEW_NOTES = tuple(f'{r}.notes.json' for r in RULES + (REVIEWER,))
 REVIEW_FILES = ('map.svg', 'drawing.svg', 'decor.svg', 'labels.json')
+REVIEWED = ('drawing.svg', 'decor.svg', 'labels.json')    # kept in previous/ when the reviewer's sandbox is refilled
 ROLES[REVIEWER] = Role(REVIEWER, 'review-in', 'review', ('findings.json', 'review.md'), (),
                        REVIEW_NOTES + REVIEW_FILES + DATA + SURVEYED, inputs=REVIEW_FILES, draws=False)
 ORDER = tuple(ROLES)
@@ -306,6 +311,10 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     for name in R.inputs:
         if not os.path.exists(os.path.join(bundle.zone, name)):
             raise SystemExit(f'{os.path.join(bundle.zone, name)}: the {R.name} needs it; run the step before')
+    carried = {}
+    if R.name == REVIEWER:                        # what the last review saw, for `svgq diff` (SPEC 28)
+        carried = {f'{PREVIOUS}/{n}': _read(os.path.join(folder, n)) for n in REVIEWED
+                  if os.path.isfile(os.path.join(folder, n))}
     if os.path.exists(folder):
         _unlock(folder)
         shutil.rmtree(folder)
@@ -360,9 +369,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         from . import review
         atomic_write(os.path.join(folder, review.ROUND), json_text(review.round_doc(bundle)))
         placed[review.ROUND] = None
-    if failed:
+    if failed or carried:
         os.makedirs(os.path.join(folder, PREVIOUS))
-    for rel, data in failed.items():               # the failed attempt over the previous outputs from zones/
+    for rel, data in {**failed, **carried}.items():    # the failed attempt over the previous outputs from zones/
         if R.draws and not failed_px:              # an attempt from before SPEC 25, in map units
             data = (_px_text(os.path.basename(rel), data, LY.px_css(css), repo) if not rel.endswith('.md')
                     else LY.px_text(data).replace('map units', 'px'))
@@ -390,6 +399,11 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11:\n  ' + '\n  '.join(problems))
     return folder
+
+
+def _read(path):
+    with open(path, encoding='utf-8') as fh:
+        return fh.read()
 
 
 def _prepare(bundle, R, folder, css, placed):
