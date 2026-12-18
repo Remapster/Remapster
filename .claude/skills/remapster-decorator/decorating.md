@@ -35,11 +35,11 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 | `texturemap.<layer>.webp`, `heightmap.<layer>.webp` | the place from above, per layer, and its heights (8-bit; the sidecar `.json` has the min and max in yalm). The height maps show where the floor rises with no wall: where you look for stairs |
 | `features.geojson` | doors, exits, sub-areas (rooms) and markers |
 | `exits.json` | the exit labels compose draws already. Do not repeat them |
-| `decor.svg`, `labels.json` | the files you start from: your earlier ones if there are any, else an empty canvas with its size, styles and the drawing's areas set up, and an empty list. Copy them into `out/` and work in them |
+| `decor.svg`, `labels.json` | the files you start from: your earlier ones if there are any, else an empty canvas with its size, styles and the drawing's areas set up, and an empty list. `agent-in` puts writable copies of them in `out/`: work in those, in place (do not copy the read-only ones over them) |
 | `skill/labels.md` | the label format |
 | `style/`, `gallery/` | the style sheet, `tokens.css`, the stencils with their sizes (`stencils.json`); the style lesson |
 | `ximap.py`, `measure.py`, `svgq.py` | the viewer, the measuring tool (`measure line` and `measure profile` for the rise along a line, `measure outline` for a landmark's footprint, `measure treads` for a flight; below) and the SVG tool (below) |
-| `previous/` | only on a send-back after `agent-out` refused an attempt: `decor.svg` and `labels.json` here are that attempt's, and `previous/` holds its `notes.md`, `findings.json` and last `decorcheck.md`. Copy them into `out/` and fix what the report and the feedback name; do not start over |
+| `previous/` | only on a send-back after `agent-out` refused an attempt: `decor.svg` and `labels.json` here are that attempt's, and `previous/` holds its `notes.md`, `findings.json` and last `decorcheck.md`. `out/` holds writable copies of them; fix what the report and the feedback name; do not start over |
 | `skill/` | these instructions |
 
 **Pixels.** The map is 2048 × 2048 px, x east, y south, and the finished picture has the same size. Every position you read or write here is in these px: both SVGs, `labels.json`, the brief, `ximap`, `measure`, the reports. `px_per_yalm` in `frame.json` turns yalm into px.
@@ -80,7 +80,7 @@ First look at the gallery, then the whole game map two cells at a time (`ximap c
 
 ### `out/decor.svg`
 
-Copy the prepared `decor.svg` into `out/` and keep its size, viewBox and styles. It has the drawing's areas as groups: put each thing in the area it belongs to. Add a group for what lies in none of them (the open sea, a far tower), and remove groups you leave empty. Every element directly in an area names its layer in `data-layer`; `compose` stacks them:
+Work in `out/decor.svg`, the writable copy `agent-in` made of the file you start from, and keep its size, viewBox and styles. It has the drawing's areas as groups: put each thing in the area it belongs to. Add a group for what lies in none of them (the open sea, a far tower), and remove groups you leave empty. Every element directly in an area names its layer in `data-layer`; `compose` stacks them:
 
 ```xml
 <g id="victory-square" data-name="Victory Square">

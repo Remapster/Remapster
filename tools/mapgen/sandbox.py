@@ -35,7 +35,9 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   (the canvas with the drawing's areas, no labels).
 
 Every placed file is read-only. The images are hardlinks (copies on Windows, or across file systems), so their
-originals are read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's. The role's check (drawcheck or
+originals are read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's;
+out/ starts with a writable copy of each output the role starts from (`# seeded:` in MANIFEST.txt), which the agent
+edits in place. The role's check (drawcheck or
 decorcheck) writes <check>.json and <check>.md beside them and appends one line per run to <check>.log;
 `compose --preview` appends one line per run to preview.log. MANIFEST.txt names the role and lists each placed file
 with its hash; `verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the
@@ -296,7 +298,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     if R.name == REVIEWER:
         if from_failed:
             raise SystemExit('agent-in --role reviewer: a review starts afresh; use --force')
-        if os.path.isdir(out) and os.listdir(out) and not force:
+        if holds_work(folder) and not force:
             raise SystemExit(f'{out} holds work: run agent-out first, or --force to discard it')
         from . import review
         review.open_for_review(bundle, by or 'runner')
@@ -305,7 +307,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         review.may_rerun(bundle, role)            # the cap on extra runs after failures (SPEC 22.7)
     failed = failed_attempt(folder, R) if from_failed else {}
     failed_px = LY.px_folder(folder)
-    if os.path.isdir(out) and os.listdir(out) and not (force or from_failed):
+    if holds_work(folder) and not (force or from_failed):
         raise SystemExit(f'{out} holds work: run agent-out first, pass --from-failed to start from it, or --force to '
                          'discard it')
     for name in R.inputs:
@@ -385,9 +387,11 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
             os.chmod(os.path.join(folder, d), 0o555)
     for d in WRITABLE:
         os.makedirs(os.path.join(folder, d), exist_ok=True)
+    seeded = _seed_out(folder, R, placed)
     lines = [f'# {R.folder} for {bundle.map} ({R.name}), written by `python -m tools.mapgen agent-in`. One line per '
              'placed file: sha256 (first 16 hex), size, path, and for copied documents the git blob of the committed '
              'version.', f'# role: {R.name}']
+    lines += [f'# seeded: {sha(os.path.join(folder, rel))} {rel}' for rel in seeded]
     for rel in sorted(placed):
         p = os.path.join(folder, rel)
         blob = f'  blob {git_blob(p)}' if placed[rel] else ''
@@ -404,6 +408,46 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
 def _read(path):
     with open(path, encoding='utf-8') as fh:
         return fh.read()
+
+
+def _seed_out(folder, R, placed):
+    """out/ starts with a writable copy of each output the role starts from (its previous one, the failed attempt's,
+    or the prepared file), so the agent edits it there directly: the placed file is read-only, and a copy that kept
+    its mode could not be written (SPEC 28). The reviewer starts from nothing. Returns the paths, relative."""
+    if R.name == REVIEWER:
+        return []
+    seeded = []
+    for name in R.outputs:
+        if name in placed:
+            dst = os.path.join(folder, 'out', name)
+            shutil.copyfile(os.path.join(folder, name), dst)
+            os.chmod(dst, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+            seeded.append(f'out/{name}')
+    return seeded
+
+
+def seeded_files(folder):
+    """{rel: sha} of the files agent-in seeded into out/ (MANIFEST.txt's `# seeded:` lines)."""
+    p = os.path.join(folder, 'MANIFEST.txt')
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding='utf-8') as fh:
+        return {parts[3]: parts[2] for parts in (line.split() for line in fh if line.startswith('# seeded: '))}
+
+
+def holds_work(folder):
+    """Whether out/ holds the agent's work: any file there but the seeded copies, unchanged."""
+    out = os.path.join(folder, 'out')
+    if not os.path.isdir(out):
+        return False
+    seeded = seeded_files(folder)
+    for d, _, files in os.walk(out):
+        for name in files:
+            p = os.path.join(d, name)
+            rel = os.path.relpath(p, folder).replace(os.sep, '/')
+            if seeded.get(rel) != sha(p):
+                return True
+    return False
 
 
 def _prepare(bundle, R, folder, css, placed):

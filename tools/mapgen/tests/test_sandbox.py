@@ -230,7 +230,22 @@ class AgentInTests(Sandbox):
             sandbox.build(self.b, self.repo.root, pin=False)                  # work in out/
         folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
         self.assertTrue(os.path.exists(os.path.join(folder, 'drawing.svg')))
-        self.assertEqual(os.listdir(os.path.join(folder, 'out')), [])
+        # out/ starts with a writable copy of the drawing to start from, which is no work of the agent's (SPEC 28)
+        self.assertEqual(os.listdir(os.path.join(folder, 'out')), ['drawing.svg'])
+        seed = os.path.join(folder, 'out', 'drawing.svg')
+        self.assertTrue(os.access(seed, os.W_OK))
+        self.assertFalse(os.access(os.path.join(folder, 'drawing.svg'), os.W_OK))
+        with open(seed) as fh, open(os.path.join(folder, 'drawing.svg')) as fp:
+            self.assertEqual(fh.read(), fp.read())
+        self.assertIn('out/drawing.svg', sandbox.seeded_files(folder))
+        self.assertFalse(sandbox.holds_work(folder))
+        self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        folder = sandbox.build(self.b, self.repo.root, pin=False)               # no --force needed
+        with open(seed, 'a') as fh:
+            fh.write('<!-- edited -->')
+        self.assertTrue(sandbox.holds_work(folder))
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False)
 
     def test_verify_finds(self):
         v = lambda: sandbox.verify(self.folder, self.repo.root, pin=False)
@@ -398,9 +413,12 @@ class AgentOutTests(Sandbox):
             self.assertIn(rel, sandbox.read_manifest(folder))
         with open(os.path.join(folder, 'previous', 'drawcheck.md')) as fh:
             self.assertIn('# drawcheck: FAIL', fh.read())
-        self.assertEqual(os.listdir(os.path.join(folder, 'out')), [])
+        self.assertEqual(os.listdir(os.path.join(folder, 'out')), ['drawing.svg'])      # the writable copy
+        with open(os.path.join(folder, 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), failed)
         self.assertEqual(sandbox.rounds_used(folder), 0)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        os.remove(os.path.join(folder, 'out', 'drawing.svg'))
         with self.assertRaises(SystemExit) as e:                                 # nothing to resume from
             sandbox.build(self.b, self.repo.root, pin=False, from_failed=True)
         self.assertIn('no drawing.svg to start from', str(e.exception))
@@ -429,6 +447,8 @@ class SurveyorTests(Sandbox):
         with open(os.path.join(folder, 'scratch', 'm.py'), 'w') as fh:
             fh.write('from skimage.measure import label\n')    # the surveyor measures; it draws nothing
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        self.assertTrue(os.access(os.path.join(folder, 'out', 'trim.json'), os.W_OK))   # its writable copy
+        os.remove(os.path.join(folder, 'out', 'trim.json'))
         with self.assertRaises(SystemExit):
             sandbox.take_out(self.b, self.repo.root, role='surveyor')      # nothing in out/
 

@@ -43,7 +43,7 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 | `gallery/` | the style lesson: pairs of a height map crop and the artist's drawing of the same spot, from other places, each with a caption in `gallery.json`. `<id>.texture.png` adds the texture map crop |
 | `exits.json` | where the exits are marked (their labels exist already; you draw none) |
 | `style/` | the style sheet, `tokens.css` and the stencils |
-| `drawing.svg` | the file you start from: your earlier drawing if there is one, else an empty canvas with its size, styles and a group per room set up. Copy it into `out/` and draw in it |
+| `drawing.svg` | the file you start from: your earlier drawing if there is one, else an empty canvas with its size, styles and a group per room set up. `agent-in` puts a writable copy of it in `out/`: edit that one in place (do not copy the read-only one over it) |
 | `previous/` | only on a send-back after a failed attempt: that attempt's `notes.md`, `findings.json` and last `drawcheck.md` (see "Starting from a failed attempt") |
 | `ximap.py`, `measure.py`, `svgq.py` | the viewer, the measuring tool and the SVG tool (below) |
 | `skill/` | these instructions |
@@ -90,7 +90,7 @@ First look at every image in `gallery/` with its caption. Then make one pass ove
 
 ## What you draw
 
-Copy the prepared `drawing.svg` into `out/` and keep its size, viewBox and styles. Group what you draw by place, the way a person would name it: one top-level group per area (a square, a street, a shop, a guild), holding that area's floors, walls and ledges together.
+Draw in `out/drawing.svg`, the writable copy `agent-in` made of the file you start from, and keep its size, viewBox and styles. Group what you draw by place, the way a person would name it: one top-level group per area (a square, a street, a shop, a guild), holding that area's floors, walls and ledges together.
 
 ```xml
 <g id="woodworkers-guild" data-name="Woodworkers' Guild">
@@ -200,7 +200,7 @@ Then look at the preview beside the texture map, the game map and the gallery. A
 
 ## Starting from a failed attempt
 
-If `previous/` exists, an earlier attempt failed `agent-out` and you are its send-back. `drawing.svg` here is that attempt's drawing, `previous/notes.md` its notes, `previous/findings.json` its findings and `previous/drawcheck.md` its last check report (its crops are gone). Your rounds start afresh. Copy `drawing.svg` into `out/`, read the report and the feedback in your prompt, and fix what they name; do not redraw the map from nothing. Carry over the notes and findings that still hold into `out/`.
+If `previous/` exists, an earlier attempt failed `agent-out` and you are its send-back. `drawing.svg` here is that attempt's drawing, `previous/notes.md` its notes, `previous/findings.json` its findings and `previous/drawcheck.md` its last check report (its crops are gone). Your rounds start afresh. `out/drawing.svg` is already a writable copy of it. Read the report and the feedback in your prompt, and fix what they name; do not redraw the map from nothing. Carry over the notes and findings that still hold into `out/`.
 
 ## When you finish
 
