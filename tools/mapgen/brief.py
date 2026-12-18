@@ -224,8 +224,9 @@ def text(bundle, repo='.'):
             dest = 'the Mog House (residential)'
         lines.append(f'| {pr["rid"]} | {dest} | {pr.get("angle", "-")} | {_at(f["geometry"])} |')
     doors = sorted((f for f in ff if f['properties']['kind'] == 'door'), key=lambda f: f['id'])
-    lines += ['', '## Doors', '', f'{len(doors)} doors. Each needs an opening in the wall, as wide as the door; the '
-              'door symbols are the decorator\'s.', '', '| id | at (px) |', '|---|---|']
+    lines += ['', '## Doors', '', f'{len(doors)} doors. Each needs an opening in the wall or the room\'s outline, as wide '
+              'as the door (the cartographer\'s; a room outline is open at its doors and nowhere else); the decorator '
+              'puts a door symbol in every opening.', '', '| id | at (px) |', '|---|---|']
     lines += [f'| {f["properties"]["rid"]} | {_at(f["geometry"])} |' for f in doors]
     markers = sorted((f for f in ff if f['properties']['kind'] == 'marker'), key=lambda f: f['id'])
     if markers:

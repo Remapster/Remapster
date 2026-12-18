@@ -599,6 +599,31 @@ class EmptyRoomTests(Base):
                 self.assertEqual(len(got), 1, got)
                 self.assertTrue(26 <= got[0][1][0] <= 34 and 68 <= got[0][1][1] <= 72, got)
 
+    def door(self, *b):
+        ff = self.b.read_features('geometry', 'features.geojson')
+        self.b.write_features(ff + [bundle.feature('door.d2', 'door', box(*b), rid='d2')], 'geometry',
+                              'features.geojson')
+        self.data = DC.Data(self.b)
+
+    def test_a_room_outline_open_at_its_door(self):
+        """SPEC 28: a room is one outline, open at each door and nowhere else. Open at its door it counts as closed;
+        closed across its door it passes with a warning; open anywhere else it is an open line."""
+        self.door(29, 59.8, 31, 60.2)
+        opened = self.check(self.good(interiors='M31,60 L40,60 L40,80 L20,80 L20,60 L29,60'))
+        self.assertEqual(opened['errors'], [])
+        self.assertFalse([w for w in opened['warnings'] if w[0] == 'doors'], opened['warnings'])
+        two = self.check(self.good(interiors='M31,60 L40,60 L40,80 L30,80 M30,80 L20,80 L20,60 L29,60'))
+        self.assertEqual(two['errors'], [])                                   # drawn in two pieces
+        shut = self.check(self.good(interiors=self.ROOM))
+        self.assertEqual(shut['errors'], [])
+        (m,) = [m for c, m, _ in shut['warnings'] if c == 'doors']
+        self.assertIn('door.d2: a room outline runs across it', m)
+        elsewhere = self.errors(self.good(interiors='M31,60 L40,60 L40,80 L20,80 L20,70'))
+        self.assertIn('empty rooms', elsewhere)
+        self.assertIn('rooms', elsewhere)
+        wide = self.errors(self.good(interiors='M36,60 L40,60 L40,80 L20,80 L20,60 L24,60'))   # wider than the door
+        self.assertIn('empty rooms', wide)
+
     def test_a_counter_in_the_height_map_is_no_edge(self):
         os.makedirs(self.b.extract, exist_ok=True)
         heights(self.b, 0, (STREET, 0.0), ((20, 60, 40, 80), 0.0), ((25, 69, 35, 71), 1.4), name='ground')

@@ -109,7 +109,7 @@ Copy the prepared `drawing.svg` into `out/` and keep its size, viewBox and style
 |---|---|---|
 | `floor-L0`, `floor-L1`, ... | the floor of each level, walked on or not, simplified and filled | `rm-f-floor_built` (towns, dungeons), `rm-f-floor_field` (fields) |
 | `context` | faint surroundings outside the walkable floor: a neighbouring road, a gatehouse | `rm-f-*` fills |
-| `interiors` | rooms (shops, inns, houses, stables) and floor behind doors, each as one closed faint outline of its real floor, with nothing inside it | `rm-s-detail` |
+| `interiors` | rooms (shops, inns, houses, stables) and floor behind doors, each as one faint outline of its real floor, open at each of its doors and nowhere else, with nothing inside it | `rm-s-detail` |
 | `walls` | the edges of the floor, and ledges | `rm-s-wall_built`, `rm-s-wall` or `rm-s-water_edge` (see "Lines follow the floor") |
 | `walls-hidden` | level-0 edges that run under an upper floor (dashed by `compose`) | as `walls` |
 
@@ -140,9 +140,9 @@ This is a judgement for each stretch of wall, not a rule for the whole map: a to
 - This is about floors, not objects. A door post, a sign, a porch roof, a kerb, a counter or a planter never needs a line, however tall, and gets none. A low terrace outside rooms (a step of about 0.5 to 1 yalm) may get a line in `walls` if it is significant enough; it never needs one.
 - Where the floor drops into a sunken channel or court (the height map steps down, the texture map shows a kerb or wall), draw the channel's walls as their own long lines in `walls`. Each of the channel's two long walls is one line from end to end. Where a bar crosses the channel, the wall goes on under it in `walls-hidden`; do not break it into pieces between the bars.
 - A bar the brief marks as crossing the street is a plain bar in `floor-L1` from one side to the other, square to the street, the width the texture map shows. Do not follow its outline step by step.
-- Rooms are not street. The brief's Rooms table gives each room's floor area, height, box, the layer that shows it and the doors that open on it. Find the room's floor in that layer's texture map and draw its real outline, one closed shape per room, in `interiors`. The `sub_area` boxes in `features.geojson` are trigger boxes, not rooms: do not draw them. Rooms stacked one above another (a shop over a shop; the brief's Rooms table shows them sharing a box) get ONE outline: the union of their floors, drawn once. Two outlines crossing each other read as a mess. Only when their shapes differ a lot (one room much smaller than the other, or set well apart) does each get its own outline.
-- A room is otherwise empty: its walls and floor, with the opening of its door. Draw nothing else in it: no counter, shelf, rail, stair, raised floor or ledge, on any layer. drawcheck refuses an open line or a second shape in a room.
-- Floor the brief lists as behind a door (a back passage, yard or stair down behind shops) goes in `interiors` too, as one closed outline, unless the game map draws it as street. Leave it out of `floor-L0`. Its outline is its edge: it needs no walls.
+- Rooms are not street. The brief's Rooms table gives each room's floor area, height, box, the layer that shows it and the doors that open on it. Find the room's floor in that layer's texture map and draw its real outline, one outline per room, in `interiors`. The `sub_area` boxes in `features.geojson` are trigger boxes, not rooms: do not draw them. Rooms stacked one above another (a shop over a shop; the brief's Rooms table shows them sharing a box) get ONE outline: the union of their floors, drawn once. Two outlines crossing each other read as a mess. Only when their shapes differ a lot (one room much smaller than the other, or set well apart) does each get its own outline.
+- A room is one outline, open at each of its doors and nowhere else: leave a gap in the outline as wide as the door's box, in its place, and close it everywhere else. drawcheck counts an outline open only at doors as closed; it refuses an outline open anywhere else, and warns where an outline runs across a door. A room is otherwise empty: its walls and floor. Draw nothing else in it: no counter, shelf, rail, stair, raised floor or ledge, on any layer. drawcheck refuses an open line or a second shape in a room.
+- Floor the brief lists as behind a door (a back passage, yard or stair down behind shops) goes in `interiors` too, as one outline open only at its doors, unless the game map draws it as street. Leave it out of `floor-L0`. Its outline is its edge: it needs no walls.
 - Follow the doors: a room, the passage behind it, a stair down and the room below it form one chain the reader must be able to follow, with an opening at each link.
 - Floor the brief lists as past an exit is the way on beyond the zone line: a road, a bridge, a stairway. Draw it faintly in `context`, for its whole length as the texture map shows it. Not past a `residential` exit (the brief's Exits table says "the Mog House"): it leads to the Mog House, not a road, so draw nothing past it, in `context` or anywhere. Other unreached floor is not walkable: leave it out (roofs, closed ledges) unless the game map draws it.
 - A thin block with only a narrow band of floor round it (under 2 yalm) is a wall: draw it as one line in `walls`, not as two walls with floor between. Leave it out if it is only an object (a stall, a sign).
@@ -162,7 +162,7 @@ You may write throwaway scripts in `scratch/`, for example to write the SVG from
 
 ### Doors and exits
 
-- At every door in `features.geojson`, leave a plain opening in the wall, as wide as the door's box and in its place. Draw no symbol in it: the decorator does. drawcheck refuses a wall that runs through a door's box by more than 0.5 yalm.
+- At every door in `features.geojson` (the brief's Doors table), leave a plain opening in the wall or the room's outline, as wide as the door's box and in its place. Draw no symbol in it: the decorator puts one in every opening. drawcheck refuses a wall that runs through a door's box by more than 0.5 yalm.
 - Leave the wall open across every exit (zone line) that leads out of the zone. No wall run may cross it.
 
 ## Order of work
@@ -189,9 +189,9 @@ mapgen compose <map> --preview --no-labels   # writes agent-in/preview/map.png a
 | walls on the edge | 95% of wall points within 1 yalm of the measured edge or of a height step over 0.5 yalm outside rooms, none over 2.5 yalm |
 | edge covered | 95% of the measured edge within 2 yalm of a wall, an exit gap or the outline of a closed shape in `interiors`; every stretch further than that is listed |
 | ledges | where a walkway or terrace drops by more than the climb to another level beside or under it, outside rooms, a line in `walls` or `walls-hidden` within 2 yalm; every stretch of 2 yalm or more without one is an error. Edges where a stair, ramp, door, room or walkway joins at the same height need none, and small objects (posts, signs, porch roofs) are never asked for |
-| rooms | at least 85% of each room's floor (with the part behind its counter) inside a closed shape in `interiors`; under 10% of the `interiors` shapes where there is no room or floor. Rooms the notes exclude are not expected |
+| rooms | at least 85% of each room's floor (with the part behind its counter) inside a shape in `interiors` that is closed, or open only at doors; under 10% of the `interiors` shapes where there is no room or floor. Rooms the notes exclude are not expected |
 | walls and floors | no door symbol, stencil, block or decor anywhere |
-| empty rooms | no line or shape inside a room besides its own outline; `interiors` holds closed outlines only |
+| empty rooms | no line or shape inside a room besides its own outline; `interiors` holds outlines closed everywhere but at doors |
 | exits, doors, markers | as above: no wall across an exit or through a door; home points, waypoints and survival guides inside your floor |
 | levels | no level-0 wall over 1 yalm long inside an upper floor in `walls`: move it to `walls-hidden` |
 | long walls, crossings | warnings: under half the wall length in runs of 8 yalm or more (towns); a street edge under an upper floor not in `walls-hidden` |

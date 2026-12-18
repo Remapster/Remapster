@@ -28,8 +28,10 @@ DECOR_T = TC.HEAD + '''
 <g id="stairs">
 <g id="flight.east"><desc>treads seen as straight lines in the texture map</desc>{flight}</g>
 </g>
+<g id="doors"><use id="door.east" href="#rm-door" x="217" y="68.75" width="6" height="2.5"/></g>
 </svg>
 '''
+DOORS = '<g id="doors"><use id="door.east" href="#rm-door" x="217" y="68.75" width="6" height="2.5"/></g>\n'
 
 
 def treads(xs, y0=30, y1=50):
@@ -134,17 +136,22 @@ class CheckTests(Decorator):
     DOOR = '<use id="door.east" href="#rm-door" x="217" y="68.75" width="6" height="2.5"/>'
 
     def with_doors(self, *doors):
-        return DECOR.replace('</svg>', f'<g id="doors">{"".join(doors)}</g>\n</svg>')
+        return DECOR.replace(DOORS, '').replace('</svg>', f'<g id="doors">{"".join(doors)}</g>\n</svg>')
 
-    def test_door_symbols_are_optional_and_stand_at_doors(self):
-        """SPEC 18: the cartographer leaves the opening, the decorator may draw the symbol in it."""
+    def test_a_door_symbol_in_every_opening(self):
+        """SPEC 18, 28: the cartographer leaves the opening, the decorator draws a symbol in each one."""
         self.assertEqual(self.errors(decor=self.with_doors(self.DOOR)), [])
-        self.assertEqual(self.errors(decor=self.with_doors()), [])
-        (c, m), = self.errors(decor=self.with_doors(self.DOOR.replace('x="217"', 'x="100"')))
-        self.assertEqual((c, 'no door within' in m), ('doors', True), m)
-        (c, m), = self.errors(decor=self.with_doors('<rect class="rm-m-detail" x="219" y="68" width="2" height="4"/>'))
+        for decor in (self.with_doors(), DECOR.replace(DOORS, '')):
+            (c, m), = self.errors(decor=decor)
+            self.assertEqual((c, 'door._1: no door symbol' in m), ('doors', True), m)
+        got = self.errors(decor=self.with_doors(self.DOOR.replace('x="217"', 'x="100"')))
+        self.assertEqual(sorted(c for c, _ in got), ['doors', 'doors'], got)
+        self.assertTrue(any('no door within' in m for _, m in got), got)
+        (c, m), = self.errors(decor=self.with_doors(self.DOOR, '<rect class="rm-m-detail" x="219" y="68" width="2" '
+                                                                'height="4"/>'))
         self.assertEqual((c, 'holds only the `door` stencil' in m), ('structure', True), m)
-        (c, m), = self.errors(decor=DECOR.replace('<path id="counter"', self.DOOR + '<path id="counter"'))
+        (c, m), = self.errors(decor=DECOR.replace('<path id="counter"', self.DOOR.replace('east', 'twice')
+                                                  + '<path id="counter"'))
         self.assertEqual((c, 'go in `doors`' in m), ('structure', True), m)
 
     def test_a_door_symbol_the_drawing_has_is_not_drawn_twice(self):
@@ -154,7 +161,7 @@ class CheckTests(Decorator):
                                                               '<g id="decorations"/>'))
         self.approve()
         self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
-        self.assertEqual(self.errors(), [])
+        self.assertEqual(self.errors(decor=self.with_doors()), [])          # the old symbol counts for its door
         (c, m), = self.errors(decor=self.with_doors(self.DOOR))
         self.assertEqual((c, 'already has a door symbol' in m), ('doors', True), m)
 

@@ -84,7 +84,7 @@ svgq labels                                                 # each label's text 
 
 - **Walls and floors only, from the cartographer**: the floor, its walls (hidden ones under bridges dashed), room outlines with a plain opening at each door, and the faint approaches past the exits. Nothing else from the cartographer: a door symbol, post, sign, porch, kerb, counter, block or anything inside a room in its drawing is `wrong`.
 - **Rooms are empty**: walls and floor. Decor in rooms is the decorator's and never required: a counter, table, shelf, rail or raised floor not drawn, or drawn without an edge line, is never an issue. Do not check its exact place or shape.
-- **Doors**: the door symbols are the decorator's (optional, each on a door); the cartographer's part is the opening.
+- **Doors**: the cartographer leaves an opening at each door, in the wall or the room's outline (the outline is open there and nowhere else); the decorator puts a door symbol in every opening. A room outline or wall with no opening at a door is the cartographer's; a missing door symbol is the decorator's.
 - **Edge lines (ledges) only for cliff edges and pathways that drop suddenly**, outside rooms. Not for posts, signs, porches, kerbs or counters. A low terrace under about 1 yalm may have a line; a missing one there is no fault.
 - **Dashed lines** that come from the style guide (the trail style) are fine. A line that looks like a wall to a player is still an issue.
 - **No shading by the agents.** The only shading is `compose`'s tone by height. A shade, wash, hatch or drop shadow drawn by a role is `wrong`, for that role.
@@ -107,7 +107,7 @@ They come before the roles' rules and their checks. A map can pass every check a
 2. **Walkways** (check 1).
 3. **Walls** (check 2).
 4. **Edges** (check 3), and no edge line where there is no drop.
-5. **Rooms and doors.** Outline, opening, and nothing else from the cartographer inside. Report only what is wrong under the rules above, clutter, what looks like an artifact, or what misleads a player.
+5. **Rooms and doors.** One outline per room, open at each door and nowhere else, a door symbol from the decorator in each opening, and nothing else from the cartographer inside. Report only what is wrong under the rules above, clutter, what looks like an artifact, or what misleads a player.
 6. **Stairs.**
 7. **Water, landmarks and decorations**, outside rooms. What the game map shows as a landmark is there, in its true place and shape.
 8. **Labels** (below).
@@ -135,8 +135,8 @@ Earlier reviews missed labels laid over lines. Check every label in `labels.json
 | agent | owns |
 |---|---|
 | surveyor | which surfaces the height and texture maps show: a roof left over walkable floor, a floor cut away |
-| cartographer | floors, walls, hidden walls, edge lines at cliffs and sudden drops, levels, room outlines and their door openings, approaches past the exits |
-| decorator | water, landmarks, stairs, door symbols, decorations, decor in rooms, one-way lines, labels and leader lines |
+| cartographer | floors, walls, hidden walls, edge lines at cliffs and sudden drops, levels, room outlines and their door openings (an outline with no opening at a door), approaches past the exits |
+| decorator | water, landmarks, stairs, door symbols (one in every door's opening; a missing one is the decorator's), decorations, decor in rooms, one-way lines, labels and leader lines |
 
 - If the height and texture maps themselves are at fault, the issue is the surveyor's, even if it shows in the drawing.
 - Landmarks are the decorator's alone. The cartographer draws plain floor under them and leaves no hole: a missing fountain is the decorator's issue, a hole under it the cartographer's.
@@ -149,7 +149,7 @@ Use only these five. Take the first that fits, from the top.
 | category | means |
 |---|---|
 | `missing` | something the map should show is not drawn, or a stretch of it is left out: part of a passage, a cliff edge without its line, a label the game map has |
-| `wrong` | something is drawn that is not there, is the wrong kind of thing, has the wrong name, or breaks a rule above: a wall across a walkway, a door symbol in the drawing, shading by a role |
+| `wrong` | something is drawn that is not there, is the wrong kind of thing, has the wrong name, or breaks a rule above: a wall across a walkway, a room outline drawn shut across its door (the cartographer's), a door symbol in the drawing, shading by a role |
 | `correctness` | the right thing is drawn, but its place, shape, size, direction or level is off, or its ends do not meet what they should: a short gap or an overshoot at a corner |
 | `readability` | it is right, but a reader cannot make it out: a label on a line or squeezed against steps, overlaps, clutter, too small, unclear which floor is on top |
 | `design` | it is right and clear, but against the map's drawing style: ragged lines, uneven spacing, too much detail |
