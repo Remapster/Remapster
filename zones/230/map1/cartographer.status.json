@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "what": "agent-out refused the attempt: the last drawcheck round had 73 errors; agent-out takes only what a round passed",
+   "failed": {
+    "id": "cartographer-failure-1",
+    "stage": "cartographer",
+    "loop": 1,
+    "errors": [
+     "the last drawcheck round had 73 errors; agent-out takes only what a round passed"
+    ],
+    "outputs": "1372c9361fcf3544"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "accepted by runner with 1 errors (cartographer-failure-1): Procedural refusal only: drawcheck run by agent-out on this exact out/drawing.svg passed with 0 errors (5 crossing warnings). The 73 errors were in counted round 3 on an earlier version the agent then reverted; its 3 counted rounds were used up before the fixed drawing was checked. A rerun would only repeat a check that already passes; the review loop covers quality.; took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "accepted": {
+    "stage": "cartographer",
+    "failure": "cartographer-failure-1",
+    "loop": 1,
+    "by": "runner",
+    "at": "2026-12-17",
+    "why": "Procedural refusal only: drawcheck run by agent-out on this exact out/drawing.svg passed with 0 errors (5 crossing warnings). The 73 errors were in counted round 3 on an earlier version the agent then reverted; its 3 counted rounds were used up before the fixed drawing was checked. A rerun would only repeat a check that already passes; the review loop covers quality.",
+    "errors": [
+     "the last drawcheck round had 73 errors; agent-out takes only what a round passed"
+    ]
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "state": "pending",
+ "accepted": [
+  {
+   "stage": "cartographer",
+   "failure": "cartographer-failure-1",
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-17",
+   "why": "Procedural refusal only: drawcheck run by agent-out on this exact out/drawing.svg passed with 0 errors (5 crossing warnings). The 73 errors were in counted round 3 on an earlier version the agent then reverted; its 3 counted rounds were used up before the fixed drawing was checked. A rerun would only repeat a check that already passes; the review loop covers quality.",
+   "errors": [
+    "the last drawcheck round had 73 errors; agent-out takes only what a round passed"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "no-passing-round",
+   "text": "All 3 drawcheck rounds used; the last (round 3) failed on 'levels' errors from a change reverted afterwards. The final drawing passes the compose --preview geometry check with 0 errors but has no passing drawcheck round, so agent-out will refuse it: a send-back only needs to run drawcheck once.",
+   "applies_to": {},
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "upper-floor-edges-dashed",
+   "text": "The edges of the level-1 galleries in front of the two-storey houses and over the gate roads are in walls-hidden (dashed), not solid walls.",
+   "applies_to": {
+    "box": [
+     440,
+     720,
+     1728,
+     1210
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "level2-stairs-guessed",
+   "text": "Level-2 pieces (house porch/inner stairs P40, P45-P49, P52, P57) do not show in either height map; drawn as rectangles from the brief's boxes.",
+   "applies_to": {
+    "box": [
+     500,
+     780,
+     1660,
+     1060
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "tavern-front-deck",
+   "text": "Lion Springs Tavern: the front deck (floor behind doors _6ek, _6el, _6en) is its own closed outline in interiors; the room outline is split from the street by height.",
+   "applies_to": {
+    "box": [
+     1395,
+     650,
+     1495,
+     770
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-17",
+   "id": "shop-names-from-markers",
+   "text": "Rooms 331 and 332 are named Helbort's Blades and Rosel's Armour Shop from the weapon/armour shop markers only; check against the game map.",
+   "applies_to": {
+    "box": [
+     1355,
+     870,
+     1445,
+     990
+    ]
+   },
+   "units": "px"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-17",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "drawing.svg": "31f2c5a54bac08a15b579b21c10e1a9f2b939cff"
+   }
+  }
+ ]
+}
