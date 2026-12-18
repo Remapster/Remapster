@@ -115,6 +115,24 @@
    "by": "runner",
    "at": "2026-12-18",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-18",
+   "what": "drawcheck passed with 29 warnings in 1 rounds and 0 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "c680209b6b37dc6f8b50317dbd537926b7ba3500",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-18",
+   "what": "pending: pipeline run"
   }
  ],
  "state": "pending",
@@ -135,14 +153,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-18",
-   "id": "review-2-1-02",
-   "text": "Removed floor-36, the context floor past the Residential Area exit (owner note no-residential-approach). Lion Square ends at the zone line at (1680,561), which stays open.",
+   "id": "review-2-2-02",
+   "text": "Tanners' gallery: the edge line wall-357 now runs on from (572,1012) to (577,1005) and joins wall-371, so floor-18's east side has an edge line where the gallery (about 8.9 yalm) stands over the street in E-8/a2 (about 3 yalm). Nothing else changed.",
    "applies_to": {
     "box": [
-     1600,
-     380,
-     1830,
-     600
+     530,
+     995,
+     582,
+     1022
     ]
    },
    "units": "px"
@@ -165,23 +183,8 @@
   {
    "by": "cartographer",
    "at": "2026-12-18",
-   "id": "review-2-1-03",
-   "text": "Tanners' Guild: floor-318 removed, and floor-317 is one outline, the union of 326 and 327 (94% of 326's floor, all of 327's). Dropped the upper piece at D-8/c1 (floor-16, wall-169, dashes wall-225/356) and the stub 529,978-531,993 of wall-52. wall-52 is now the flights' NW/SW side only. Dropped the hooked L1 piece at E-8/a3 (floor-19, wall-176, wall-231). wall-371 runs on as the street edge to 640,1062. The gallery over the landing is floor-18, with the one edge line wall-357.",
-   "applies_to": {
-    "box": [
-     497,
-     950,
-     610,
-     1112
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
    "id": "tanners-one-room",
-   "text": "Done: one room outline (floor-317) for the stacked rooms 326/327. The gallery is one shape with one edge line, and the small upper pieces and their stubs and dashes at D-8/c1 and E-8/a3 are gone. The height map still has an 8.9 yalm surface at D-8/c1, and drawcheck wants a ledge line on its outer side. The street wall wall-50 now follows that edge round the guild corner (499,960-510,971-520,960-528,958-532,965).",
+   "text": "Done: one room outline (floor-317) for the stacked rooms 326/327. The gallery is one shape (floor-18) with its edge lines wall-357 and wall-371, now joined (review-2-2-02). The small upper pieces and their stubs and dashes at D-8/c1 and E-8/a3 are gone. The street wall wall-50 follows the 8.9 yalm edge round the guild corner at D-8/c1.",
    "applies_to": {
     "box": [
      504,
@@ -195,8 +198,38 @@
   {
    "by": "cartographer",
    "at": "2026-12-18",
+   "id": "review-2-1-02",
+   "text": "floor-36, the context floor past the Residential Area exit, stays removed. Lion Square ends at the zone line at (1680,561), which stays open.",
+   "applies_to": {
+    "box": [
+     1600,
+     380,
+     1830,
+     600
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-18",
+   "id": "review-2-1-03",
+   "text": "Tanners' Guild: floor-317 is one outline, the union of 326 and 327. floor-16, floor-19 and their walls and dashes stay removed. wall-371 runs on as the street edge to 640,1062.",
+   "applies_to": {
+    "box": [
+     497,
+     950,
+     610,
+     1112
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-18",
    "id": "review-2-1-07",
-   "text": "Lower gallery: removed the stubs wall-233, wall-234, wall-361 (E-8/d4, F-8/a4), wall-236, wall-185 (vertical stub at 776), wall-183 and the duplicate wall-235. The south face is wall-232, wall-182 and wall-184, with gaps at the upper doors _6ea and _6ec. The diagonal wall-181 now goes on to 783,1062 and joins wall-58. The lone dash wall-278 at F-8/c1 is removed.",
+   "text": "Lower gallery stubs stay removed. The south face is wall-232, wall-182 and wall-184, with gaps at doors _6ea and _6ec. wall-181 joins wall-58. The dash wall-278 stays removed.",
    "applies_to": {
     "box": [
      660,
@@ -211,7 +244,7 @@
    "by": "cartographer",
    "at": "2026-12-18",
    "id": "review-1-3-01",
-   "text": "D-7/d1: the wall across the top of the flight from Pikeman's Way to the porch gallery stays removed. The strip's side walls are wall-355 and wall-380.",
+   "text": "D-7/d1: no wall across the top of the flight to the porch gallery. The strip's side walls are wall-355 and wall-380.",
    "applies_to": {
     "box": [
      544,
@@ -226,12 +259,12 @@
    "by": "cartographer",
    "at": "2026-12-18",
    "id": "review-1-3-03",
-   "text": "D-8: the Tanners' entrance is cleaned up. The flights' outline is wall-52 (NW/SW sides only), and the gallery edge over the landing is wall-357. The two crossing room outlines are now one (see review-2-1-03).",
+   "text": "D-8: the Tanners' entrance stays clean. The flights' outline is wall-52 (NW/SW sides). The gallery edge over the landing is wall-357, now joined to wall-371.",
    "applies_to": {
     "box": [
      497,
      975,
-     575,
+     580,
      1036
     ]
    },
@@ -256,7 +289,7 @@
    "by": "cartographer",
    "at": "2026-12-18",
    "id": "review-1-2-02",
-   "text": "The listed stubs and fragments stay removed. The wall-walks at both gates are two straight lines each. The two L2 stair sides stay as single dashed lines (wall-378, wall-379) because drawcheck asks for them. The measured gate-tower notch at H-9/a4 is kept.",
+   "text": "The listed stubs and fragments stay removed. The two L2 stair sides stay as single dashed lines (wall-378, wall-379). The measured gate-tower notch at H-9/a4 is kept.",
    "applies_to": {
     "box": [
      495,
@@ -286,7 +319,7 @@
    "by": "cartographer",
    "at": "2026-12-18",
    "id": "review-1-1-01",
-   "text": "The gallery street edges are solid walls; the street edges under them stay dashed where drawn. drawcheck's 'crossings' warnings follow from this choice, and from the dropped hidden stubs under the lower gallery (review-2-1-07).",
+   "text": "The gallery street edges are solid walls; the street edges under them stay dashed where drawn. drawcheck's 'crossings' warnings follow from this choice.",
    "applies_to": {
     "box": [
      440,
@@ -406,7 +439,7 @@
    "by": "cartographer",
    "at": "2026-12-18",
    "id": "level2-stairs-guessed",
-   "text": "The level-2 pieces (house porch and inner stairs P40, P45-P49, P52, P57) do not show in either height map. They are drawn as rectangles from the brief's boxes.",
+   "text": "The level-2 pieces (P40, P45-P49, P52, P57) do not show in either height map. They are drawn as rectangles from the brief's boxes.",
    "applies_to": {
     "box": [
      500,
@@ -526,6 +559,22 @@
    },
    "outputs": {
     "drawing.svg": "aa90decd6efc771bd8785c34ed7f7c2a8f10e817"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-18",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "c680209b6b37dc6f8b50317dbd537926b7ba3500",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "drawing.svg": "3ab74179e1915cbd775cb0aca69bfbdbb6bb24e7"
    }
   }
  ]
