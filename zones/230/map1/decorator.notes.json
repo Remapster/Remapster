@@ -221,6 +221,70 @@
      928
     ]
    }
+  },
+  {
+   "id": "auction-label-side",
+   "by": "Akaden",
+   "at": "2026-12-18",
+   "kind": "draw",
+   "text": "Keep the South Auction House leader as it is, but put the label on the other side of its bend: to the left of the bend at about (912,1668) px, right-aligned, so the leader does not double back under the text.",
+   "why": "owner review of PR #34",
+   "applies_to": {
+    "box": [
+     165.0,
+     412.0,
+     230.0,
+     428.0
+    ]
+   }
+  },
+  {
+   "id": "no-auction-block",
+   "by": "Akaden",
+   "at": "2026-12-18",
+   "kind": "draw",
+   "text": "Take out the filled auction house block south of Victory Square (`auction.house` on `landmarks`). The hall stays as the floorplan's outline round it, with its label and leader.",
+   "why": "owner review of PR #34",
+   "applies_to": {
+    "box": [
+     258.0,
+     301.0,
+     318.0,
+     324.0
+    ]
+   }
+  },
+  {
+   "id": "tanners-one-flight",
+   "by": "Akaden",
+   "at": "2026-12-18",
+   "kind": "draw",
+   "text": "Tanners' Guild: show the climb from the landing to the gallery as one flight symbol, not two tread sets, and keep the door symbol small and on the guild's wall, not across the gallery edge.",
+   "why": "owner review of PR #34",
+   "applies_to": {
+    "box": [
+     124.0,
+     244.0,
+     140.0,
+     262.0
+    ]
+   }
+  },
+  {
+   "id": "raimbroy-on-room-333",
+   "by": "Akaden",
+   "at": "2026-12-18",
+   "kind": "draw",
+   "text": "Raimbroy's Grocery is the shop in room 333 (south-east of the Watchdog courtyard, where the food-shop marker is), not the lawn. Anchor its label inside the room 333 outline and give the label the room.",
+   "why": "owner review of PR #34",
+   "applies_to": {
+    "box": [
+     170.0,
+     233.0,
+     181.0,
+     252.0
+    ]
+   }
   }
  ]
 }
