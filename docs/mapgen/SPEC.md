@@ -1086,6 +1086,30 @@ Added 2026-12-18, approved by the owner from an audit of the Southern San d'Oria
 
 The cartographer's, decorator's and reviewer's skills name these tools where the agents wrote scripts before.
 
+## 29. Fixes after the Southern San d'Oria run
+
+Added 2026-12-18, from the audit of the first full run with the reviewer (230, map 1). Each point is one change.
+
+**Doors: a room outline is open at its doors.** The cartographer leaves an opening at each door, in the wall or in the room's outline; the decorator puts a door symbol in each opening. A room is one outline in `interiors`, open at each door and nowhere else: an open polyline or path that follows the room with a gap across each door's box. `drawcheck` treats such a line as closed across those gaps (it bridges the ends that lie in door boxes, each grown by `door_near`, and takes the room's floor from the face they close), so the rooms check counts it as one closed room; a gap anywhere else is still an open line and an error. The door check stays: a wall through a door's box for more than 0.5 yalm is an error, and a room outline drawn shut across a door's box is a warning. `decorcheck` requires a door symbol (a `door` stencil, or on an old drawing its own symbol) within `door_near` of every door. The reviewer gives a room outline with no opening at a door to the cartographer, and a missing door symbol to the decorator.
+
+**Fix runs start from a writable copy.** `agent-in` copies the role's previous outputs (those it places in the sandbox) into `out/`, writable, and records them in `MANIFEST.txt` as `# seeded:`. A fix run edits them in place. A sandbox whose `out/` holds only the seed holds no work, so `agent-in` rebuilds it without `--force`. The reviewer gets no seed.
+
+**agent-out's own check decides.** `agent-out` runs the role's check (`drawcheck`, `decorcheck`) uncounted on `out/` as it is; that run decides, whatever the last counted round saw. The cap of 3 counted rounds stays. The skills say not to spend a round only to confirm that nothing changed.
+
+**A pending floorplan is not the agent's business.** `decorcheck` no longer warns that the floorplan waits for the owner's check. `mapgen next`, `mapgen stale` and the PR summary show each pending role.
+
+**The reviewer's pictures are cut by agent-in, in parallel, with a cache.** `agent-in --role reviewer` runs `skill/cells.py`, which cuts the cells in up to 6 processes and keeps the height, texture and original pictures in the run's `cells-cache/`, keyed by the sha of their input files (and of `ximap.py` and `cells.py`); a later review reuses those whose inputs did not change and recuts the map pictures. On 230 (60 cells) cutting took 284 s before, 68 s with an empty cache and 27 s with a full one.
+
+**`mapgen advance <map>` drives a run.** It is the normal way to run the pipeline. In one command it: ends the agent in flight (the role whose last `agent-in` in the run's `log.txt` has no `agent-out`), records the agent's wall time from `agent-in` to now in `log.txt` (the reviewer's starts after its pictures are cut), runs `agent-out`, records the outputs as pending (`notes pending`), and commits the stage's files as the owner; then it runs the data steps that come next (`compose`, `check`), runs `agent-in` for the next agent and prints the exact prompt to give it. The owner is `ownerName` and `ownerEmail` in `local.settings.json`, else git's `user.name` and `user.email`; nothing is written in the code. `commitTrailer` in `local.settings.json`, if set, ends each commit message. It refuses to end an agent whose `out/` holds only the seed. It stops and prints `mapgen next`'s choices when a stage fails (22.7; `advance --rerun` reruns the role from its failed work, `mapgen accept` lets it through and a later `advance` goes on), and when a review loop ends.
+
+**Wrappers.** The repository root has `mg` (mapgen), `mgpy` (Python with every package the tools need: numpy, shapely, scipy, pillow, pyyaml, jsonschema, lxml, moderngl) and `xi` (ximap on the repository's maps), with `.cmd` twins for Windows; each runs `uv run` from any folder. `agent-in` writes the same three into each sandbox (`xi` only for the roles that see pictures), bound to that sandbox and the repository, so an agent never changes folder or types the `uv run` line. The skills and the agents use them. Python's own name `py` is taken by the Windows launcher, hence `mgpy`.
+
+**ximap.** A map is `1` or `map1`. `--zoom` takes any whole number from 1 to 16. When a cartographer or decorator asks for `map` and its sandbox has no preview, `ximap` runs `mg compose <map> --preview` first.
+
+**The brief folds what is done.** Notes that are done, and earlier rounds' findings with the role's answer, go in a short `## Done` list, one line each with the note's id; open notes stay in full. On 230 the brief went from 40.4 KB to 30.6 KB.
+
+**The reviewer's notes files.** The reviewer skill says the notes files are in the sandbox only when `round.json` lists notes.
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.
