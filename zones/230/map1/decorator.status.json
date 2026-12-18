@@ -96,20 +96,39 @@
    "by": "runner",
    "at": "2026-12-18",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-18",
+   "what": "decorcheck passed with 1 warnings in 1 rounds and 1 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "0ad052d2c2e5570526309944849498883c73510a",
+    "drawing.svg": "3ab74179e1915cbd775cb0aca69bfbdbb6bb24e7",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-18",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
   {
    "by": "decorator",
    "at": "2026-12-18",
-   "id": "raimbroy-on-room-333",
-   "text": "Raimbroy's Grocery label anchored inside room 333 at (715,960) with \"room\": 333. The label keeps the game map's place (text ending at x 470, y 551); the leader now runs straight north from the room at x 715 to y 551, then level west to the label, so it no longer crosses the lawn.",
+   "id": "review-2-2-01",
+   "text": "Raimbroy's Grocery leader re-routed: anchor (710,945) in room 333, out east to x 728, north at x 728 clear of the walls at x 717 and x 742 (at least 11 px), then level at y 551 to the unchanged label. It crosses walls and never follows one.",
    "applies_to": {
     "box": [
-     680,
+     700,
      540,
-     724,
-     1008
+     740,
+     960
     ]
    },
    "units": "px"
@@ -117,284 +136,14 @@
   {
    "by": "decorator",
    "at": "2026-12-18",
-   "id": "review-2-1-01",
-   "text": "Done with raimbroy-on-room-333: room 333, anchor (715,960) inside floor-324, leader rerouted as an elbow (north from the room, then level) instead of the diagonal over the lawn and gallery. The vertical still crosses the small L1 bridge P26 (703-732, 872-900) and the street north of the room; no route to the game map's label place avoids all floor.",
+   "id": "review-2-2-03",
+   "text": "flight.tanners: all six tread pieces moved 4 px west and 4 px south (down the runs), so the top tread of the south-east run is about 4 px clear of the gallery edge wall-357. Still one flight symbol (owner note tanners-one-flight).",
    "applies_to": {
     "box": [
-     640,
-     540,
-     724,
-     1008
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "tanners-one-flight",
-   "text": "flight.tanners-a and flight.tanners-b replaced by one flight, flight.tanners: three treads 8.5 px apart, each across the whole walled strip (x 502-541, y 991-1036) and broken only at the rail between the two runs, so the switchback reads as one stair. door.tanners-upper is the door stencil at half size (scale 0.5 in its transform), centred at (552,1028) on the guild's wall (floor-317 edge 543,1021-556,1031), turned 38 deg along it, clear of the gallery edge corner at (542,1018).",
-   "applies_to": {
-    "box": [
-     496,
-     976,
-     560,
-     1048
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-2-1-04",
-   "text": "Done with tanners-one-flight: one flight symbol (flight.tanners) and a small door on the guild wall. Treads spanning the strip without a break failed the square-to-rise check at the rail (the two runs differ by up to 7 yalm side to side there), hence the break at the rail.",
-   "applies_to": {
-    "box": [
-     496,
-     976,
-     560,
-     1048
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "no-auction-block",
-   "text": "Removed auction.house from landmarks. The hall shows only as the floorplan's outline; the South Auction House label and its leader stay.",
-   "applies_to": {
-    "box": [
-     1032,
-     1204,
-     1272,
-     1296
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-2-1-05",
-   "text": "Done with no-auction-block: the auction.house polygon is gone from decor.svg.",
-   "applies_to": {
-    "box": [
-     1032,
-     1204,
-     1272,
-     1296
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "auction-label-side",
-   "text": "South Auction House: the leader is unchanged (1120,1195) to the bend (912,1668); the label is now right-aligned with offset (-220,473), so its text ends at x 900, left of the bend. The note gives the bend as (3648,6672) px, which is 4 times (912,1668); I took it as the 512-px game map scaled wrongly and used (912,1668), as the reviewer did.",
-   "applies_to": {
-    "box": [
-     660,
-     1620,
-     920,
-     1712
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-2-1-06",
-   "text": "Done with auction-label-side: the label sits west of the bend, right-aligned, ending at x 900; the leader no longer doubles back under the text.",
-   "applies_to": {
-    "box": [
-     660,
-     1620,
-     920,
-     1712
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-2-1-08",
-   "text": "terrace-edge.westgate.2 now starts at y 1268 instead of 1262 (and terrace-edge.eastgate.2 the same, to keep the gates alike). The 'g' of Westgate (to about y 1253) is about 15 px clear of the line. The label itself did not move, as the grid line at y 1216 sits just above it.",
-   "applies_to": {
-    "box": [
-     864,
-     1216,
-     920,
-     1300
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-1-04",
-   "text": "Still fixed: Victory Square label at (1152,991), clear of the treads at y 1028.",
-   "applies_to": {
-    "box": [
-     1184,
-     992,
-     1216,
-     1024
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-2-06",
-   "text": "Still fixed: as review-1-1-04, about 25 px between the text and the top treads.",
-   "applies_to": {
-    "box": [
-     1088,
-     992,
-     1120,
-     1024
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-1-05",
-   "text": "Still fixed: Rosel's Armour leader passes east of the Northern San d'Oria label.",
-   "applies_to": {
-    "box": [
-     1280,
-     640,
-     1312,
-     672
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-1-06",
-   "text": "Still fixed: Watchdog Alley label starts at x 958.",
-   "applies_to": {
-    "box": [
-     960,
-     864,
-     992,
-     896
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-1-12",
-   "text": "Still fixed: lawn.watchdog stays south of the gallery (its north edge follows wall-166).",
-   "applies_to": {
-    "box": [
-     608,
-     864,
-     640,
-     896
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-1-13",
-   "text": "Moot now: the auction.house polygon is removed (no-auction-block).",
-   "applies_to": {
-    "box": [
-     1216,
-     1280,
-     1248,
-     1312
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-1-14",
-   "text": "Still fixed: Westgate and Eastgate labels sit on the gate squares.",
-   "applies_to": {
-    "box": [
-     640,
-     1248,
-     672,
-     1280
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-2-03",
-   "text": "Still fixed: the terrace lines stop short of the gate labels (and .2 now starts lower, review-2-1-08).",
-   "applies_to": {
-    "box": [
-     864,
-     1216,
-     896,
-     1248
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-2-04",
-   "text": "Still fixed: flight.cavalry-a and -b are three short treads each, clear of the street walls.",
-   "applies_to": {
-    "box": [
-     1504,
-     1024,
-     1536,
-     1056
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-3-02",
-   "text": "Still fixed: the west-quarter flights have treads; the two Tanners flights at D-8 are now one flight (tanners-one-flight).",
-   "applies_to": {
-    "box": [
-     672,
-     800,
-     704,
-     832
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "review-1-3-04",
-   "text": "Still fixed: flight.watchdog-north is three short treads clear of both walls.",
-   "applies_to": {
-    "box": [
-     832,
-     896,
-     864,
-     928
+     500,
+     995,
+     545,
+     1035
     ]
    },
    "units": "px"
@@ -403,13 +152,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.porch-stair",
-   "text": "3 treads. Texture L0/L1: straight treads across the narrow stair at x 551-562, climbing north from Pikeman's Way (about 2.5 yalm) to the porch gallery (about 8 yalm).",
+   "text": "Flight, 3 tread pieces over a rise of 2.78 yalm. Texture L0/L1: straight treads across the narrow stair at x 551-562, climbing north from Pikeman's Way (about 2.5 yalm) to the porch gallery (about 8 yalm).",
    "applies_to": {
     "box": [
-     551,
-     853,
-     563,
-     870
+     549,
+     851,
+     565,
+     872
     ]
    },
    "units": "px"
@@ -418,13 +167,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.pikeman-steps",
-   "text": "2 treads. Texture L0: four straight treads across Pikeman's Way at x 513-544, climbing north from about 1.0 to 2.0 yalm.",
+   "text": "Flight, 2 tread pieces over a rise of 0.88 yalm. Texture L0: four straight treads across Pikeman's Way at x 513-544, climbing north from about 1.0 to 2.0 yalm.",
    "applies_to": {
     "box": [
-     513,
-     897,
-     545,
-     910
+     511,
+     895,
+     547,
+     912
     ]
    },
    "units": "px"
@@ -433,13 +182,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.tanners",
-   "text": "6 treads. Texture L0: straight treads across a switchback of two narrow runs side by side in one walled strip (x 502-541, y 991-1036), both running NE-SW with a thin rail between: the SE run climbs south-west from the landing under the gallery (1.0) to the turn (5.1), the NW run climbs north-east from the turn to the gallery and the guild (8.7). Drawn as one flight: three treads 8.5 px apart, each running across the whole strip and broken only at the rail, so both runs share one set of treads.",
+   "text": "Flight, 6 tread pieces over a rise of 2.61 yalm. Texture L0: straight treads across a switchback of two narrow runs side by side in one walled strip (x 502-541, y 991-1036), both running NE-SW with a thin rail between: the SE run climbs south-west from the landing under the gallery (1.0) to the turn (5.1), the NW run climbs north-east from the turn to the gallery and the guild (8.7). Drawn as one flight: three treads 8.5 px apart, each running across the whole strip and broken only at the rail, so both runs share one set of treads. Set about 6 px south-west down the runs so the top tread of the south-east run stays clear of the gallery edge wall-357 (review-2-2-03).",
    "applies_to": {
     "box": [
-     512,
-     998,
-     541,
-     1027
+     506,
+     1000,
+     539,
+     1033
     ]
    },
    "units": "px"
@@ -448,13 +197,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.e6-stair",
-   "text": "3 treads. Texture L0: straight treads across the narrow stair at x 660-670, climbing north from about 6 to 8.7 yalm.",
+   "text": "Flight, 3 tread pieces over a rise of 2.54 yalm. Texture L0: straight treads across the narrow stair at x 660-670, climbing north from about 6 to 8.7 yalm.",
    "applies_to": {
     "box": [
-     660,
-     810,
-     672,
-     831
+     658,
+     808,
+     674,
+     833
     ]
    },
    "units": "px"
@@ -463,13 +212,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.e7-passage",
-   "text": "5 treads. Texture L0/L1: straight treads across the passage at y 834-844, climbing east from about 9 to 12.8 yalm.",
+   "text": "Flight, 5 tread pieces over a rise of 3.45 yalm. Texture L0/L1: straight treads across the passage at y 834-844, climbing east from about 9 to 12.8 yalm.",
    "applies_to": {
     "box": [
-     676,
-     834,
-     713,
-     845
+     674,
+     832,
+     715,
+     847
     ]
    },
    "units": "px"
@@ -478,13 +227,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.e7-lawn-east",
-   "text": "3 treads. Texture L0: straight treads (lines running north-south) at x 691-705, climbing east from the lawn's street (3.0) to about 4.5 yalm.",
+   "text": "Flight, 3 tread pieces over a rise of 2.04 yalm. Texture L0: straight treads (lines running north-south) at x 691-705, climbing east from the lawn's street (3.0) to about 4.5 yalm.",
    "applies_to": {
     "box": [
-     691,
-     885,
-     712,
-     908
+     689,
+     883,
+     714,
+     910
     ]
    },
    "units": "px"
@@ -493,13 +242,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.f7-stair",
-   "text": "2 treads. Texture L0: straight treads across the street at x 717-741, partly under the gallery bridge, climbing north from about 4.2 to 5.9 yalm (y 837-851).",
+   "text": "Flight, 2 tread pieces over a rise of 0.7 yalm. Texture L0: straight treads across the street at x 717-741, partly under the gallery bridge, climbing north from about 4.2 to 5.9 yalm (y 837-851).",
    "applies_to": {
     "box": [
-     719,
-     846,
-     741,
-     856
+     717,
+     844,
+     743,
+     858
     ]
    },
    "units": "px"
@@ -508,13 +257,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.e8-twin-a",
-   "text": "4 treads. Texture L0: straight lines across the west of the two plank strips at x 653-665, climbing north from the square (about 3) to about 5.5 yalm.",
+   "text": "Flight, 4 tread pieces over a rise of 3.17 yalm. Texture L0: straight lines across the west of the two plank strips at x 653-665, climbing north from the square (about 3) to about 5.5 yalm.",
    "applies_to": {
     "box": [
-     654,
-     962,
-     666,
-     991
+     652,
+     960,
+     668,
+     993
     ]
    },
    "units": "px"
@@ -523,13 +272,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.e8-twin-b",
-   "text": "4 treads. Texture L0: straight lines across the east of the two plank strips at x 666-678, climbing north from about 5 to 8 yalm.",
+   "text": "Flight, 4 tread pieces over a rise of 3.24 yalm. Texture L0: straight lines across the east of the two plank strips at x 666-678, climbing north from about 5 to 8 yalm.",
    "applies_to": {
     "box": [
-     666,
-     962,
-     679,
-     991
+     664,
+     960,
+     681,
+     993
     ]
    },
    "units": "px"
@@ -538,13 +287,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.e8-south",
-   "text": "3 treads. Texture L0: straight treads (lines running north-south) at x 655-668, climbing east from about 1 to 2.5 yalm.",
+   "text": "Flight, 3 tread pieces over a rise of 0.99 yalm. Texture L0: straight treads (lines running north-south) at x 655-668, climbing east from about 1 to 2.5 yalm.",
    "applies_to": {
     "box": [
-     654,
-     1014,
-     675,
-     1040
+     652,
+     1012,
+     677,
+     1042
     ]
    },
    "units": "px"
@@ -553,13 +302,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.watchdog-north",
-   "text": "3 treads. Texture: straight treads across the street at y 908-922, climbing north from 4.0 to 5.9 yalm. Three short treads, 5 px apart as at Cavalry Way, clear of both walls.",
+   "text": "Flight, 3 tread pieces over a rise of 1.83 yalm. Texture: straight treads across the street at y 908-922, climbing north from 4.0 to 5.9 yalm. Three short treads, 5 px apart as at Cavalry Way, clear of both walls.",
    "applies_to": {
     "box": [
-     851,
-     908,
-     878,
-     923
+     849,
+     906,
+     880,
+     925
     ]
    },
    "units": "px"
@@ -568,13 +317,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.watchdog-steps",
-   "text": "4 treads. Texture: two side-by-side flights of straight treads across the diagonal street, climbing north-west from -2.0 to 2.1 yalm.",
+   "text": "Flight, 4 tread pieces over a rise of 3.17 yalm. Texture: two side-by-side flights of straight treads across the diagonal street, climbing north-west from -2.0 to 2.1 yalm.",
    "applies_to": {
     "box": [
-     819,
-     1011,
-     891,
-     1083
+     817,
+     1009,
+     893,
+     1085
     ]
    },
    "units": "px"
@@ -583,13 +332,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.westgate-wall",
-   "text": "3 treads. Texture: straight treads, climbing east from the wall walk (6.3) to 8.6 yalm.",
+   "text": "Flight, 3 tread pieces over a rise of 1.9 yalm. Texture: straight treads, climbing east from the wall walk (6.3) to 8.6 yalm.",
    "applies_to": {
     "box": [
-     948,
-     1201,
-     969,
-     1213
+     946,
+     1199,
+     971,
+     1215
     ]
    },
    "units": "px"
@@ -598,13 +347,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.stage-west",
-   "text": "4 treads. Texture: straight treads, climbing east from the square (-2.0) to the auction house terrace (3.0).",
+   "text": "Flight, 4 tread pieces over a rise of 4.02 yalm. Texture: straight treads, climbing east from the square (-2.0) to the auction house terrace (3.0).",
    "applies_to": {
     "box": [
-     1070,
-     1198,
-     1099,
-     1215
+     1068,
+     1196,
+     1101,
+     1217
     ]
    },
    "units": "px"
@@ -613,13 +362,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.stage-east",
-   "text": "4 treads. Texture: straight treads, climbing west from the square (-2.0) to the auction house terrace (3.0).",
+   "text": "Flight, 4 tread pieces over a rise of 4.02 yalm. Texture: straight treads, climbing west from the square (-2.0) to the auction house terrace (3.0).",
    "applies_to": {
     "box": [
-     1206,
-     1198,
-     1235,
-     1215
+     1204,
+     1196,
+     1237,
+     1217
     ]
    },
    "units": "px"
@@ -628,27 +377,12 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.victory-west",
-   "text": "7 treads. Texture: terraced steps in straight tiers wrapping the west lawn on its north and west sides, bending round a cut corner, from the upper square (0.0) down to the lawn (-2.1). Treads follow the tier edges (height contours).",
+   "text": "Flight, 7 tread pieces over a rise of 0.7 yalm. Texture: terraced steps in straight tiers wrapping the west lawn on its north and west sides, bending round a cut corner, from the upper square (0.0) down to the lawn (-2.1). Treads follow the tier edges (height contours).",
    "applies_to": {
     "box": [
-     1036,
-     1026,
-     1119,
-     1088
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "stairs flight.victory-east",
-   "text": "9 treads. Texture: terraced steps in straight tiers wrapping the east lawn on its north and east sides, bending round a cut corner, from the upper square (0.0) down to the lawn (-2.1). Treads follow the tier edges (height contours).",
-   "applies_to": {
-    "box": [
-     1186,
-     1026,
-     1276,
+     1034,
+     1024,
+     1121,
      1090
     ]
    },
@@ -657,14 +391,29 @@
   {
    "by": "decorator",
    "at": "2026-12-18",
-   "id": "stairs flight.lion-southwest",
-   "text": "4 treads. Texture: straight treads across the street, climbing south-west from the sunken street (-4.1) to -2.0 yalm.",
+   "id": "stairs flight.victory-east",
+   "text": "Flight, 9 tread pieces over a rise of 1.13 yalm. Texture: terraced steps in straight tiers wrapping the east lawn on its north and east sides, bending round a cut corner, from the upper square (0.0) down to the lawn (-2.1). Treads follow the tier edges (height contours).",
    "applies_to": {
     "box": [
-     1408,
-     1016,
-     1479,
-     1087
+     1184,
+     1024,
+     1278,
+     1092
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-18",
+   "id": "stairs flight.lion-southwest",
+   "text": "Flight, 4 tread pieces over a rise of 1.69 yalm. Texture: straight treads across the street, climbing south-west from the sunken street (-4.1) to -2.0 yalm.",
+   "applies_to": {
+    "box": [
+     1406,
+     1014,
+     1481,
+     1089
     ]
    },
    "units": "px"
@@ -673,13 +422,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.cavalry-a",
-   "text": "3 treads. Texture: close straight treads across the street (x 1499-1510), climbing east from -4.1 to -2.0 yalm.",
+   "text": "Flight, 3 tread pieces over a rise of 1.83 yalm. Texture: close straight treads across the street (x 1499-1510), climbing east from -4.1 to -2.0 yalm.",
    "applies_to": {
     "box": [
-     1498,
-     1029,
-     1513,
-     1058
+     1496,
+     1027,
+     1515,
+     1060
     ]
    },
    "units": "px"
@@ -688,13 +437,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.cavalry-b",
-   "text": "3 treads. Texture: close straight treads across the street (x 1538-1549), climbing east from -2.0 to 0.0 yalm.",
+   "text": "Flight, 3 tread pieces over a rise of 1.9 yalm. Texture: close straight treads across the street (x 1538-1549), climbing east from -2.0 to 0.0 yalm.",
    "applies_to": {
     "box": [
-     1537,
-     1029,
-     1552,
-     1058
+     1535,
+     1027,
+     1554,
+     1060
     ]
    },
    "units": "px"
@@ -703,13 +452,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.eastgate-wall",
-   "text": "3 treads. Texture: straight treads, climbing west from the wall walk (6.3) to 8.6 yalm.",
+   "text": "Flight, 3 tread pieces over a rise of 1.9 yalm. Texture: straight treads, climbing west from the wall walk (6.3) to 8.6 yalm.",
    "applies_to": {
     "box": [
-     1336,
-     1201,
-     1357,
-     1214
+     1334,
+     1199,
+     1359,
+     1216
     ]
    },
    "units": "px"
@@ -718,28 +467,13 @@
    "by": "decorator",
    "at": "2026-12-18",
    "id": "stairs flight.lion-north",
-   "text": "5 treads. Texture: two flights of straight treads across the street, climbing north-east from the sunken street (-4.1) to Lion Square (0.0).",
+   "text": "Flight, 5 tread pieces over a rise of 3.73 yalm. Texture: two flights of straight treads across the street, climbing north-east from the sunken street (-4.1) to Lion Square (0.0).",
    "applies_to": {
     "box": [
-     1447,
-     817,
-     1525,
-     895
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-18",
-   "id": "floorplan-changes",
-   "text": "Checked the decor against this loop's floorplan: the Tanners' Guild is one outline (floor-317), the door and the flight sit on it; nothing of mine was past the Residential Area exit; decorcheck finds no tread off the drawn floor.",
-   "applies_to": {
-    "box": [
-     496,
-     940,
-     620,
-     1110
+     1445,
+     815,
+     1527,
+     897
     ]
    },
    "units": "px"
@@ -833,6 +567,24 @@
    "outputs": {
     "decor.svg": "0a17b1f11b19bd34073a8d5c176ab979784a4ca4",
     "labels.json": "76a98a87852f648e947f7db050d6bc2af67a9a67"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-18",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "0ad052d2c2e5570526309944849498883c73510a",
+    "drawing.svg": "3ab74179e1915cbd775cb0aca69bfbdbb6bb24e7",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "decor.svg": "ae4f5301ea47d8031f3ea44f311a975f283af8cc",
+    "labels.json": "7245f57d05cb8ae16e3ce1223aa4013877386ea7"
    }
   }
  ]
