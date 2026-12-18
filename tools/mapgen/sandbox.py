@@ -34,7 +34,10 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, or prepared ones
   (the canvas with the drawing's areas, no labels).
 
-Every placed file is read-only. The images are hardlinks (copies on Windows, or across file systems), so their
+Every sandbox also holds wrappers that work from any folder (SPEC 28): `mg` (mapgen), `mgpy` (Python with every
+package the pipeline uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap); `.cmd` files on Windows.
+
+Every placed file is read-only (the wrappers read and run). The images are hardlinks (copies on Windows, or across file systems), so their
 originals are read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's;
 out/ starts with a writable copy of each output the role starts from (`# seeded:` in MANIFEST.txt), which the agent
 edits in place. The role's check (drawcheck or
@@ -77,6 +80,9 @@ PREVIEWS = 3                                # `compose --preview` runs per round
 PREVIEW_LOG = 'preview.log'
 FINDINGS = 'findings.json'                  # an optional output of every role: findings for its status file (SPEC 21)
 PREVIOUS = 'previous'                       # agent-in --from-failed: the failed attempt's notes, findings, check report
+WRAPPERS = {'mg': 'mapgen from any folder, through the repository\'s mg',
+            'mgpy': 'Python with every package the pipeline uses, from any folder',
+            'xi': 'this sandbox\'s ximap, from any folder'}
 LINK = os.name != 'nt'                      # Windows: copies, so no read-only flag reaches a file in zones/
 
 # What each role reads from the map's folder in zones/ (SPEC 21): its approval records these files' git blobs, and the
@@ -379,8 +385,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
                     else LY.px_text(data).replace('map units', 'px'))
         atomic_write(os.path.join(folder, rel), data)
         placed[rel] = None
+    _wrappers(folder, R, repo, placed)
     for rel in placed:
-        os.chmod(os.path.join(folder, rel), 0o444)
+        os.chmod(os.path.join(folder, rel), 0o555 if rel.removesuffix('.cmd') in WRAPPERS else 0o444)
     for d in [os.path.join('rules', r) for r in RULES] + ['rules', 'skill', 'style/stencils', 'style', 'gallery',
                                                           PREVIOUS]:
         if os.path.isdir(os.path.join(folder, d)):
@@ -429,6 +436,33 @@ def cut_cells(bundle, folder=None, workers=None):
     if r.returncode:
         return 'the cell pictures failed (the reviewer can run skill/cells.py itself): ' + ' | '.join(lines)
     return lines[0]
+
+
+def wrapper_text(kind, folder, repo, nt=None):
+    """A sandbox's wrapper, `mg` (mapgen through the repository's mg), `mgpy` (Python with the pipeline's packages)
+    or `xi` (the sandbox's ximap.py, with REMAPSTER_REPO set so `map` can run the preview), each working from any
+    folder: a sh script, or on Windows a .cmd (SPEC 28)."""
+    nt = os.name == 'nt' if nt is None else nt
+    if nt:
+        run = {'mg': f'call "{repo}\\mg.cmd" %*', 'mgpy': f'call "{repo}\\mgpy.cmd" %*',
+               'xi': f'set "REMAPSTER_REPO={repo}"\r\ncall "{repo}\\mgpy.cmd" "{folder}\\ximap.py" %*'}[kind]
+        return f'@echo off\r\nrem {WRAPPERS[kind]} (agent-in)\r\nsetlocal\r\n{run}\r\nexit /b %ERRORLEVEL%\r\n'
+    q = lambda p: "'" + p.replace("'", "'\\''") + "'"
+    run = {'mg': f'exec {q(repo + "/mg")} "$@"', 'mgpy': f'exec {q(repo + "/mgpy")} "$@"',
+           'xi': f'REMAPSTER_REPO={q(repo)}; export REMAPSTER_REPO\nexec {q(repo + "/mgpy")} {q(folder + "/ximap.py")} "$@"'
+           }[kind]
+    return f'#!/bin/sh\n# {WRAPPERS[kind]} (agent-in)\n{run}\n'
+
+
+def _wrappers(folder, R, repo, placed):
+    """The role's wrappers in its sandbox: mg and mgpy for every role, xi where there is a ximap.py."""
+    for kind in WRAPPERS:
+        if kind == 'xi' and not R.in_px:
+            continue
+        rel = kind + ('.cmd' if os.name == 'nt' else '')
+        with open(os.path.join(folder, rel), 'w', encoding='utf-8', newline='') as fh:
+            fh.write(wrapper_text(kind, os.path.abspath(folder), os.path.abspath(repo)))
+        placed[rel] = None
 
 
 def _seed_out(folder, R, placed):

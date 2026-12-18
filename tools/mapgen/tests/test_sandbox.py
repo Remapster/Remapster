@@ -247,6 +247,34 @@ class AgentInTests(Sandbox):
         with self.assertRaises(SystemExit):
             sandbox.build(self.b, self.repo.root, pin=False)
 
+    def test_wrappers_work_from_any_folder(self):
+        """SPEC 28: mg, mgpy and xi in the sandbox, read and run, in the manifest; each runs from another folder."""
+        man = sandbox.read_manifest(self.folder)
+        for name in ('mg', 'mgpy', 'xi'):
+            p = self.path(name)
+            self.assertIn(name, man)
+            self.assertTrue(os.access(p, os.X_OK) and not os.access(p, os.W_OK), name)
+        with open(self.path('xi')) as fh:
+            text = fh.read()
+        self.assertIn('REMAPSTER_REPO=', text)
+        self.assertIn(os.path.join(self.folder, 'ximap.py'), text)
+        win = sandbox.wrapper_text('xi', 'C:\\runs\\agent-in', 'C:\\repo', nt=True)
+        self.assertIn('set "REMAPSTER_REPO=C:\\repo"\r\ncall "C:\\repo\\mgpy.cmd" "C:\\runs\\agent-in\\ximap.py" %*', win)
+        self.assertTrue(win.endswith('exit /b %ERRORLEVEL%\r\n'))
+        with open(os.path.join(self.repo.root, 'mgpy'), 'w') as fh:       # a stand-in for the repository's mgpy
+            fh.write('#!/bin/sh\necho "$REMAPSTER_REPO" "$@"\n')
+        os.chmod(os.path.join(self.repo.root, 'mgpy'), 0o755)
+        r = subprocess.run([self.path('xi'), 'types'], capture_output=True, text=True, cwd=tempfile.gettempdir())
+        self.assertEqual(r.stdout.split(), [os.path.abspath(self.repo.root), os.path.join(self.folder, 'ximap.py'),
+                                            'types'])
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_the_repository_wrappers_name_every_package(self):
+        for name, cmd in (('mg', 'mg.cmd'), ('mgpy', 'mgpy.cmd')):
+            for n in (name, cmd):
+                with open(os.path.join(TC.REPO, n)) as fh:
+                    self.assertIn('DEPS=numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl', fh.read(), n)
+
     def test_verify_finds(self):
         v = lambda: sandbox.verify(self.folder, self.repo.root, pin=False)
         with open(self.path('scratch', 'art.png'), 'wb') as fh:

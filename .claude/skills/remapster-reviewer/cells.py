@@ -1,6 +1,6 @@
 """The reviewer's pictures: one folder per map cell with something drawn in it, cut with ximap (SPEC 26, 27, 28).
 
-    py <sandbox>/skill/cells.py [--cells H-9 I-9] [--workers N] [--cache DIR]
+    <sandbox>/mgpy <sandbox>/skill/cells.py [--cells H-9 I-9] [--workers N] [--cache DIR]
 
 `agent-in --role reviewer` runs it, so the folders are there when the reviewer starts; run it again only to recut
 some cells. It reads only the sandbox (review-in/), through the sandbox's own ximap.py, and writes views/cells/<cell>/,

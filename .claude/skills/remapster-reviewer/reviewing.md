@@ -6,7 +6,7 @@ The aim of the map is an SVG version of the game's own map, made better: floor t
 
 Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/`, the path in your prompt, called `<sandbox>` below). Everything you may look at is in it. You write `out/findings.json` and `out/review.md`, and may keep throwaway scripts in `scratch/`.
 
-`ximap` below means `uv run -q --with numpy,pillow python <sandbox>/ximap.py`, `cells` means `uv run -q --with numpy,pillow python <sandbox>/skill/cells.py` and `svgq` means `uv run -q --with numpy,shapely,lxml python <sandbox>/svgq.py`, run from the repository root. Type them out in full each time.
+`ximap` below means `<sandbox>/xi`, `cells` means `<sandbox>/mgpy <sandbox>/skill/cells.py` and `svgq` means `<sandbox>/mgpy <sandbox>/svgq.py` (on Windows `xi.cmd` and `mgpy.cmd`): wrappers `agent-in` put in your sandbox. They work from any folder, so never `cd` first. A scratch script runs as `<sandbox>/mgpy scratch/<script>.py`.
 
 ## Rules
 

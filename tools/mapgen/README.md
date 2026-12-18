@@ -12,29 +12,31 @@ The FFXI install is a machine setting, never committed: set `FFXI_DIR`, or write
 
 The same file names the work root, where everything the pipeline writes outside git goes (SPEC 24): `"workDir": "<folder>"` (`~` expanded, a relative path taken from the repository; default `build/` in the repository), and optionally `"workDirCapacity": <GB>`, the work root's size budget for pruning archived runs (without it, the disk's own fullness counts). `python -m tools.mapgen workdir` prints the work root. Below, `<run>` is `<work root>/runs/<zone>/map<N>/` and `<cache>` is `<work root>/cache/<zone>/map<N>/`.
 
+Three wrappers at the repository root run it from any folder, on Linux, macOS and Windows (`.cmd` there): `./mg` is mapgen (`uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, run in the repository root, so give paths in full), `./mgpy` is Python with all those packages (for scratch scripts and the tests), and `./xi` is ximap on the repository's maps. `agent-in` puts a sandbox's own `mg`, `mgpy` and `xi` in each sandbox (SPEC 28). `./mg advance <map>` drives a pipeline run, one stage at a time (SPEC 28).
+
 Build Recast once; it is fetched into `build/third_party/` and checked against a pinned SHA-256:
 
 ```
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen build-recast
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen all 245
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen regress
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen agent-in 245 --role surveyor|cartographer|decorator|reviewer [--force | --from-failed]
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen agent-out 245 --role surveyor|cartographer|decorator|reviewer
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen stale 245
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen next 245
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen review 245 --by Akaden
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen workdir
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen archive 245
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen notes approve 245 --role decorator --by Akaden --pr <PR URL>
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen sheets 245
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen compose 245 [--preview]
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen texprobe 245
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen extract view|meshes|cover|build|sheet 245 [...]
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen drawcheck 245 --dir <folder with out/drawing.svg>
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen.tests.calibrate 245
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python tools/mapgen/agent/ximap.py crop 245 1 H-8 I-9 --zoom 2 --maps texture,original-overlay   # SPEC 26
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python tools/mapgen/agent/svgq.py list -f zones/230/map1/drawing.svg --box 800 900 900 1000   # SPEC 28
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m unittest discover -s tools/mapgen/tests -t .
+./mg build-recast
+./mg all 245
+./mg regress
+./mg agent-in 245 --role surveyor|cartographer|decorator|reviewer [--force | --from-failed]
+./mg agent-out 245 --role surveyor|cartographer|decorator|reviewer
+./mg stale 245
+./mg next 245
+./mg review 245 --by Akaden
+./mg workdir
+./mg archive 245
+./mg notes approve 245 --role decorator --by Akaden --pr <PR URL>
+./mg sheets 245
+./mg compose 245 [--preview]
+./mg texprobe 245
+./mg extract view|meshes|cover|build|sheet 245 [...]
+./mg drawcheck 245 --dir <folder with out/drawing.svg>
+./mgpy -m tools.mapgen.tests.calibrate 245
+./xi crop 245 1 H-8 I-9 --zoom 2 --maps texture,original-overlay   # SPEC 26
+./mgpy tools/mapgen/agent/svgq.py list -f zones/230/map1/drawing.svg --box 800 900 900 1000   # SPEC 28
+./mgpy -m unittest discover -s tools/mapgen/tests -t .
 ```
 
 The tests never write into the configured work root: `tools/mapgen/tests/__init__.py` points this checkout's work root at a temporary folder for the run, so the tests that need a built 245 in the work root (the texture probe and texture map) skip.

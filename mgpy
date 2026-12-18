@@ -1,0 +1,5 @@
+#!/bin/sh
+# Python with every package the map pipeline uses, from any folder: ./mgpy script.py ... (tools/mapgen/README.md).
+# On Windows: mgpy.cmd.
+DEPS=numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl
+exec uv run -q --with "$DEPS" python "$@"
