@@ -29,7 +29,7 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 |---|---|
 | `decorator.notes.json` | the notes for this map (above) |
 | `drawing.svg` | the approved floorplan, in groups by area. Its pieces on the layer `interiors` are the rooms |
-| `brief.md` | the earlier roles' findings, the map's kind and scale, levels, exits, doors, the Rooms table, markers (shopkeepers stand at the shop markers), and "The pictures": each layer and the scenery the surveyor marked in it (towers, arcs, ramparts, stairways past the exits) |
+| `brief.md` | the earlier roles' findings (those answering earlier reviews, done, one line each under Done), the map's kind and scale, levels, exits, doors, the Rooms table, markers (shopkeepers stand at the shop markers), and "The pictures": each layer and the scenery the surveyor marked in it (towers, arcs, ramparts, stairways past the exits) |
 | `water.webp` | the water seen from above, with the floor and walkways over it: grey where there is water (its height; the sidecar `.json` has the min and max in yalm), transparent elsewhere. Missing when no water shows. It runs on to the map's edge where the water is open sea or a lake with no shore |
 | `gamemap.webp` | the game's own map: its landmarks and its names. Offset from the data; `ximap`'s `original` types line it up |
 | `texturemap.<layer>.webp`, `heightmap.<layer>.webp` | the place from above, per layer, and its heights (8-bit; the sidecar `.json` has the min and max in yalm). The height maps show where the floor rises with no wall: where you look for stairs |

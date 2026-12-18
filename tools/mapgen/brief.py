@@ -3,11 +3,13 @@
 Written from the data stages only: frame.json, the geojsons in zones/, the height map sidecars, the game map's
 sidecar (its measured shift), the geometry summary in the map's cache and, when the map has one, the extraction's trim.json,
 layer sidecars and floor.geojson (SPEC 16, 18), and the cartographer's notes (SPEC 18, leak-checked like the sandbox).
-It never reads the status files, the art, check output or any earlier attempt's report. Deterministic: a rerun on the
+It reads the roles' findings from their status files and the review record (the open fix notes; earlier ones fold into one
+line each under Done, SPEC 28), never the art, check output or any earlier attempt's report. Deterministic: a rerun on the
 same data writes the same file. It is generated, so it is not committed. Every position is in px of the 2048 px map,
 the drawing roles' one space (SPEC 25), and every area in yalm²; the data is in map units, converted here.
 """
 import os
+import re
 import time
 
 from . import imgio
@@ -120,9 +122,37 @@ def shapely_box_union(boxes):
     return shapely.union_all([shapely.box(*b) for b in boxes] or [shapely.Polygon()])
 
 
-def notes_section(notes):
+FIX_ID = re.compile(r'review-\d+-\d+-\d+$')
+SHORT = 110                                   # characters of a done note or finding in the Done list
+
+
+def open_fixes(bundle):
+    """The ids of the `fix` notes still to do: those of the open loop's last review, when it sent them back. Every
+    earlier review's fix notes are done: the next review checked them, and repeats one under a new id if it still
+    holds (SPEC 27)."""
+    from . import review as RV
+    loop = RV.active(RV.record(bundle))
+    rnd = loop['rounds'][-1] if loop and loop['rounds'] else None
+    return {f['id'] for f in rnd['findings']} if rnd and rnd.get('sent_back') else set()
+
+
+def short(text):
+    """The first sentence of a text, at most SHORT characters, for the Done list."""
+    t = ' '.join(str(text).split())
+    m = re.match(r'(.+?[.!?])(\s|$)', t)
+    t = m.group(1) if m else t
+    return t if len(t) <= SHORT else t[:SHORT - 3].rstrip() + '...'
+
+
+def is_done(item, open_ids):
+    return bool(FIX_ID.match(str(item.get('id', '')))) and item['id'] not in open_ids
+
+
+def notes_section(notes, open_ids=frozenset()):
     """The cartographer's notes for this map (SPEC 18), as written: when, what they apply to, and why. Not who: the
-    leak check skips the `by` field (SPEC 21), so it stays out of the agent's files."""
+    leak check skips the `by` field (SPEC 21), so it stays out of the agent's files. Fix notes of earlier reviews are
+    done: they go to the Done list (done_section), one line each (SPEC 28)."""
+    notes = [n for n in notes if not is_done(n, open_ids)]
     if not notes:
         return []
     out = ['', '## Notes for this map', '', 'From `cartographer.notes.json`: instructions for this map from the owner. '
@@ -135,14 +165,17 @@ def notes_section(notes):
     return out
 
 
-def findings_section(bundle):
+def findings_section(bundle, open_ids=frozenset()):
     """The findings of the roles before the decorator (the surveyor's and the cartographer's, SPEC 21): what the
-    earlier runs found, for the cartographer and the decorator. A finding that fails the leak check is left out."""
+    earlier runs found, for the cartographer and the decorator. A finding that fails the leak check is left out; one
+    that answers an earlier review's fix note goes to the Done list (SPEC 28)."""
     from . import notes as N
     from .sandbox import TRACES
     rows, left_out = [], 0
     for role in ('surveyor', 'cartographer'):
         for f in map(px_entry, N.status(bundle, role).get('findings', [])):
+            if is_done(f, open_ids):
+                continue
             at = ', '.join(f'{k} {v}' for k, v in (f.get('applies_to') or {}).items())
             line = f'- **{f["id"]}** ({role}{"; " + at if at else ""}; {f.get("at", "")}): {f["text"]}'
             if TRACES.search(line):
@@ -154,6 +187,36 @@ def findings_section(bundle):
     return ['', '## Findings of the earlier roles', '', 'From the surveyor\'s and the cartographer\'s status files: '
             'what their runs found and left for the owner or for you.', ''] + rows + \
         ([f'- ({left_out} finding(s) left out: they fail the leak check)'] if left_out else [])
+
+
+def done_section(bundle, notes, open_ids=frozenset()):
+    """One line per fix note of an earlier review, with the cartographer's answer to it: what the map was asked and
+    what was done. The full texts are in the notes and status files; the next review re-reports what still holds."""
+    from . import notes as N
+    from .sandbox import TRACES
+    said = {}
+    for role in ('surveyor', 'cartographer'):
+        for f in N.status(bundle, role).get('findings', []):
+            if is_done(f, open_ids):
+                said.setdefault(f['id'], []).append((role, f.get('text', '')))
+    ids = [n['id'] for n in notes if is_done(n, open_ids)]
+    ids += sorted(i for i in said if i not in ids)
+    if not ids:
+        return []
+    asked = {n['id']: n for n in notes}
+    out = ['', '## Done', '', 'Fix notes of earlier reviews and the answers to them, one line each: the next review '
+           'checked them and repeats under a new id what still holds. Keep them fixed.', '']
+    for i in ids:
+        parts = []
+        if i in asked:
+            cell = (asked[i].get('applies_to') or {}).get('cell')
+            parts.append((f'{cell}: ' if cell else '') + short(re.sub(r'^[A-O]-\d+(/[a-d][1-4])?:\s*', '',
+                                                                      asked[i].get('text', ''))))
+        parts += [f'{role}: {short(t)}' for role, t in said.get(i, [])]
+        line = f'- {i}: ' + ' / '.join(parts)
+        if not TRACES.search(line):
+            out.append(line)
+    return out
 
 
 def zone_title(frame, repo):
@@ -271,8 +334,11 @@ def text(bundle, repo='.'):
             lines.append(f'| {sa} | {yalm2(g.area)} | {h} | {_bbox(g.bounds)} | {sub_layer(trim, sa) or "-"} | '
                          f'{", ".join(near_ids(g, door_feats, s)) or "-"} |')
 
-    lines += notes_section(N.notes(bundle, 'cartographer'))
-    lines += findings_section(bundle)
+    open_ids = open_fixes(bundle)
+    notes = N.notes(bundle, 'cartographer')
+    lines += notes_section(notes, open_ids)
+    lines += findings_section(bundle, open_ids)
+    lines += done_section(bundle, notes, open_ids)
     free = [x for x in unwalked(bundle, ex_sa, shapely_box_union(ex_boxes), N.floor_reasons(bundle))
             if not x['context']]
     if free:

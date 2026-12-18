@@ -118,6 +118,34 @@ class BriefTests(Sandbox):
         self.assertIn('draw nothing past it', text)
         self.assertNotIn('Floor past exit zmru', text)
 
+    def test_done_notes_fold_into_one_line(self):
+        """SPEC 28: fix notes of earlier reviews, and the findings that answer them, fold into one line each under
+        Done; the open review's fix notes and people's notes stay in full."""
+        from tools.mapgen import notes as N, review as R
+        long = 'H-8/b3: The west wall of the square stops short of its corner. ' + 'More words. ' * 40
+        for i in ('review-1-1-01', 'review-1-2-01'):
+            N.add_note(self.b, 'cartographer', {'id': i, 'by': 'reviewer', 'kind': 'fix', 'why': 'review',
+                                                'text': long, 'applies_to': {'cell': 'H-8/b3'}})
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'owner', 'kind': 'note', 'why': 'x',
+                                            'text': 'Keep the gate open. ' * 10})
+        N.record_run(self.b, 'cartographer', 'run', [{'id': 'review-1-1-01', 'text': 'Joined the wall at its corner. '
+                                                      'And more.'}, {'id': 'note-x', 'text': 'A guess.'}])
+        R.start(self.b, 'runner', 'test')
+        doc = R.record(self.b)
+        doc['loops'][-1]['rounds'] = [{'round': 1, 'findings': [{'id': 'review-1-1-01'}], 'sent_back': True},
+                                      {'round': 2, 'findings': [{'id': 'review-1-2-01'}], 'sent_back': True}]
+        R._write(self.b, doc)
+        text = brief.text(self.b, self.repo.root)
+        done = text[text.index('## Done'):]
+        self.assertIn('- review-1-1-01: H-8/b3: The west wall of the square stops short of its corner. / '
+                      'cartographer: Joined the wall at its corner.', done)
+        self.assertNotIn('More words', done)
+        self.assertIn('**review-1-2-01** (fix', text)                     # open: in full
+        self.assertIn('More words. ' * 39, text[:text.index('## Done')])
+        self.assertIn('**gate** (note', text)
+        self.assertIn('**note-x** (cartographer', text)
+        self.assertEqual(text.count('review-1-1-01'), 1)
+
     def test_no_shift_stands_out(self):
         game, _ = imgio.read_image(self.b.cache, 'gamemap')
         imgio.write_image(self.b.cache, 'gamemap', game, {'shift': None})

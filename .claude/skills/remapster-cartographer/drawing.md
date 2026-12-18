@@ -34,7 +34,7 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 | file | what it is |
 |---|---|
 | `cartographer.notes.json` | the notes for this map (above) |
-| `brief.md` | start here: the map's kind and scale, levels and their heights, exits, doors, markers, warnings, the game map's measured offset, and the surveyor's findings |
+| `brief.md` | start here: the map's kind and scale, levels and their heights, exits, doors, markers, warnings, the game map's measured offset, and the surveyor's findings; the fix notes of earlier reviews, done, are one line each under Done (the open ones stay in full) |
 | `frame.json` | the map's scale, `px_per_yalm`, and its settings |
 | `texturemap.<layer>.webp` | the place rendered from above with its own textures, one picture per layer. A layer shows a set of floors with everything over them taken away: roofs, ceilings, a room stacked above. The brief's "The pictures" says what each layer shows |
 | `gamemap.webp` | the game's own map of this place. Often names shops, squares and bridges. It is offset from the data (see the brief) |
