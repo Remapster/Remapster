@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -332,6 +332,21 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "Akaden",
+   "at": "2026-12-18",
+   "why": "owner review of PR #34",
+   "new_notes": [
+    "cartographer:no-residential-approach",
+    "cartographer:tanners-one-room",
+    "decorator:auction-label-side",
+    "decorator:no-auction-block",
+    "decorator:tanners-one-flight",
+    "decorator:raimbroy-on-room-333"
+   ],
+   "rounds": []
   }
  ],
  "history": [
@@ -359,6 +374,11 @@
    "by": "reviewer",
    "at": "2026-12-17",
    "what": "loop 1 completed: 3 reviews, and the fixes for the last one made"
+  },
+  {
+   "by": "Akaden",
+   "at": "2026-12-18",
+   "what": "loop 2 started: owner review of PR #34"
   }
  ]
 }
