@@ -221,6 +221,46 @@
      1248
     ]
    }
+  },
+  {
+   "id": "review-1-3-01",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "high",
+   "category": "wrong",
+   "text": "D-7/d1: The stair up from Pikeman's Way to the porch gallery at D-6/b3-D-7/d1 is closed by a solid wall. The level-1 texture and height maps show a flight of about 10 treads at x 551-563, y 832-872 (D-7/d1-d2), rising from about 3 yalm at y 872 to about 8 yalm at y 832, and joining the level-1 strip at D-7/d1 (x 548-562, y 832-852). Our map closes the bottom of that strip with a wall at y ~850, right across the top of the flight, so the gallery (which leads to the door of house 337 and on over the landing at E-6/a4 to the E-7 gallery) reads as unreachable from the street. Remove the wall across the stair and leave the join of strip and stair open; keep the strip's side walls. Also in: D-6.",
+   "why": "review loop 1, round 3: high wrong",
+   "applies_to": {
+    "cell": "D-7/d1",
+    "box": [
+     544,
+     832,
+     576,
+     864
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-03",
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "design",
+   "text": "D-8/c1: Repeats review-1-2-02. The Tanners' Guild entrance is still a jumble of lines: a hooked zigzag stub at D-8/c1 (x 514-525, y 972-995), a hook at D-8/d3 (x 553-567, y 1010-1028), a short dash at D-8/c2 (x 515-522, y 1004-1010), and a walled diamond round the two flights at D-8/b3-c2 (x 497-545, y 985-1035) crossed by the room outlines of 326 and 327. A player cannot tell how the landing at D-8/d2 (about 3 yalm) leads up the flights into the guild. Drop the stubs and the hook, and draw one clean outline round the flights that is open where they meet the landing and the guild floor.",
+   "why": "review loop 1, round 3: med design",
+   "applies_to": {
+    "cell": "D-8/c1",
+    "box": [
+     512,
+     960,
+     544,
+     992
+    ]
+   }
   }
  ]
 }
