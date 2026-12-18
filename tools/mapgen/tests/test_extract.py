@@ -166,6 +166,17 @@ class SurveyTests(unittest.TestCase):
             self.assertEqual(X.vehicles(trim), [boat])
             sp['vehicle'] = X.in_box(sp['u'], sp['v'], boat['box'])            # SPEC 23: a deck is not floor
             self.assertEqual(X.survey(b, sp, per, trim), [])
+            sp['vehicle'] = np.zeros(len(h), bool)
+            trim['layers'][0]['ops'] = []
+            for role, reason in (('departure', 'past an exit'), ('residential', 'past a residential exit')):
+                with self.subTest(role=role):          # the island, past an exit: the way on, or the Mog House's
+                    b.write_features([bundle.feature('zone_line.z1', 'zone_line', box(58, 440, 60, 455), rid='z1',
+                                                     dest_zone=2 if role == 'departure' else 900, role=role)],
+                                     'geometry', 'features.geojson')
+                    island = [f for f in X.survey(b, sp, per, trim) if f['geometry'].bounds[0] == 60.0]
+                    self.assertEqual(len(island), 1)
+                    self.assertTrue(island[0]['properties']['context'])
+                    self.assertTrue(island[0]['properties']['reason'].startswith(reason), island[0]['properties'])
 
 
     def test_water_seen_from_above(self):

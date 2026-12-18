@@ -53,6 +53,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
 from . import bake as B, imgio, reach as R
+from . import made as MADE
 from .bundle import Bundle
 from .frame import grids, project
 from .heights import fill_nearest
@@ -429,9 +430,11 @@ def survey(bundle, sp, per, trim):
     walk = bundle.read_features('geometry', 'walkable.geojson')
     rooms = [f for f in walk if f['properties']['kind'] == 'interior']
     levels = [f for f in walk if f['properties']['kind'] == 'walkable']
-    exits = shapely.union_all([f['geometry'] for f in bundle.read_features('geometry', 'features.geojson')
-                               if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
-                              or [shapely.Polygon()])
+    lines = [f for f in bundle.read_features('geometry', 'features.geojson')
+             if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
+    exits = shapely.union_all([f['geometry'] for f in lines] or [shapely.Polygon()])
+    roads = shapely.union_all([f['geometry'] for f in lines if f['properties'].get('role') != 'residential']
+                              or [shapely.Polygon()])   # a residential exit leads to the Mog House, not a road
     pieces = []
     for src in np.unique(sp['source'][pick]):
         sel = pick & (sp['source'] == src)
@@ -458,14 +461,16 @@ def survey(bundle, sp, per, trim):
                     touch[f['properties']['level']] = touch.get(f['properties']['level'], 0.0) + a
         p['level'] = max(touch, key=touch.get) if touch else 0
         p['context'] = p['sub_area'] is None and g.distance(exits) <= EXIT_NEAR * Y
+        p['home'] = p['context'] and (roads.is_empty or g.distance(roads) > EXIT_NEAR * Y)
     grew = True
     while grew:                     # floor joined to the way past an exit is the way on too
         grew = False
         for p in pieces:
-            if not p['context'] and p['sub_area'] is None and any(
-                    q['context'] and q['level'] == p['level'] and q['geom'].distance(p['geom']) <= 0.5 * Y
-                    for q in pieces):
+            joined = [q for q in pieces if q['context'] and q['level'] == p['level']
+                      and q['geom'].distance(p['geom']) <= 0.5 * Y] if not p['context'] and p['sub_area'] is None else []
+            if joined:
                 p['context'] = grew = True
+                p['home'] = all(q['home'] for q in joined)
     # floor joined to no walkable floor or room (an island: ground outside the place, a roof at floor height) is not
     # this place's floor, unless it is the way past an exit
     placed = shapely.union_all([f['geometry'] for f in walk if f['properties']['kind'] in ('walkable', 'interior')])
@@ -473,7 +478,9 @@ def survey(bundle, sp, per, trim):
     for p in pieces:
         if not p['context'] and p['geom'].distance(placed) > JOINED * Y:
             continue
-        reason = ('water' if p['water'] else 'past an exit: the way on beyond the zone line' if p['context'] else
+        reason = ('water' if p['water'] else
+                  'past a residential exit: the way to the Mog House, not a road; nothing is drawn there' if p['home']
+                  else 'past an exit: the way on beyond the zone line' if p['context'] else
                   'in a room but not reached: behind a counter, or on furniture' if p['sub_area'] is not None else
                   'not reached: raised, blocked or closed off')
         props = {'level': p['level'], 'h': p['h'], 'area_yalm2': round(p['geom'].area / (Y * Y), 1),
@@ -774,6 +781,7 @@ def build(bundle, client=None):
     coverage in the sidecars, overlays and cover.json in the run's extract/."""
     from .texture import context
     t0 = time.time()
+    MADE.forget(bundle, 'extract')
     frame = bundle.frame()
     trim = read_trim(bundle)
     if not trim['layers']:
@@ -831,6 +839,7 @@ def build(bundle, client=None):
     bundle.write_json(report, OUT_DIR, 'cover.json')
     with open(bundle.path(OUT_DIR, 'cover.md'), 'w', encoding='utf-8') as fh:
         fh.write(text + '\n')
+    MADE.record(bundle, 'extract')
     bundle.log('extract', t0, layers=len(trim['layers']), visible=report['overall']['visible_share'],
                passed=report['passed'])
     return text, report
