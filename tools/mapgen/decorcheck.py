@@ -12,7 +12,7 @@ Errors:
   no other group draws a step;
 - water (SPEC 23): the filled shapes of `water` lie inside the water seen from above (extract/water.webp, grown by
   WATER_NEAR yalm) and never over the drawn floor (floors and rooms, shrunk by WATER_NEAR yalm);
-- doors (SPEC 18, 28): `doors` holds only the `door` stencil, each within DC.TOL's door_near of a door, and none where
+- doors (SPEC 18, 29): `doors` holds only the `door` stencil, each within DC.TOL's door_near of a door, and none where
   an old drawing has its own; every door of the data (the brief's Doors table, less what the notes exclude) has one,
   in the cartographer's opening, or an old drawing's own symbol;
 - plain lines (SPEC 18): line styles come only from the style guide's classes, so a dashed line is the trail class
@@ -450,7 +450,7 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
     if have is not None and have == want:
         pass
     elif change and have == change[0]:            # pending: approved or not, the decorator may build on it (SPEC 21)
-        pass                                      # no warning to the agent: `next`, `stale` and the PR say so (SPEC 28)
+        pass                                      # no warning to the agent: `next`, `stale` and the PR say so (SPEC 29)
     elif want is None:
         E('floorplan', "the cartographer's drawing has no owner approval and no pending entry in "
                        'cartographer.status.json')
@@ -466,7 +466,7 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
         E('structure', f'ids of the drawing reused in decor.svg: {clash[:5]}')
     m['stairs'] = stair_rows(decor, drawing, bundle, Y, E)
     m['water'] = water_rows(decor, drawing, bundle, Y, E)
-    # a door symbol in the opening of every door (the brief's Doors table, less what the notes exclude, SPEC 28)
+    # a door symbol in the opening of every door (the brief's Doors table, less what the notes exclude, SPEC 29)
     near = DC.TOL['door_near'] * Y
     for name, p in decor.doors:
         at = (round(p.x, 2), round(p.y, 2))

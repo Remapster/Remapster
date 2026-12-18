@@ -606,7 +606,7 @@ class EmptyRoomTests(Base):
         self.data = DC.Data(self.b)
 
     def test_a_room_outline_open_at_its_door(self):
-        """SPEC 28: a room is one outline, open at each door and nowhere else. Open at its door it counts as closed;
+        """SPEC 29: a room is one outline, open at each door and nowhere else. Open at its door it counts as closed;
         closed across its door it passes with a warning; open anywhere else it is an open line."""
         self.door(29, 59.8, 31, 60.2)
         opened = self.check(self.good(interiors='M31,60 L40,60 L40,80 L20,80 L20,60 L29,60'))

@@ -4,7 +4,7 @@ Written from the data stages only: frame.json, the geojsons in zones/, the heigh
 sidecar (its measured shift), the geometry summary in the map's cache and, when the map has one, the extraction's trim.json,
 layer sidecars and floor.geojson (SPEC 16, 18), and the cartographer's notes (SPEC 18, leak-checked like the sandbox).
 It reads the roles' findings from their status files and the review record (the open fix notes; earlier ones fold into one
-line each under Done, SPEC 28), never the art, check output or any earlier attempt's report. Deterministic: a rerun on the
+line each under Done, SPEC 29), never the art, check output or any earlier attempt's report. Deterministic: a rerun on the
 same data writes the same file. It is generated, so it is not committed. Every position is in px of the 2048 px map,
 the drawing roles' one space (SPEC 25), and every area in yalm²; the data is in map units, converted here.
 """
@@ -151,7 +151,7 @@ def is_done(item, open_ids):
 def notes_section(notes, open_ids=frozenset()):
     """The cartographer's notes for this map (SPEC 18), as written: when, what they apply to, and why. Not who: the
     leak check skips the `by` field (SPEC 21), so it stays out of the agent's files. Fix notes of earlier reviews are
-    done: they go to the Done list (done_section), one line each (SPEC 28)."""
+    done: they go to the Done list (done_section), one line each (SPEC 29)."""
     notes = [n for n in notes if not is_done(n, open_ids)]
     if not notes:
         return []
@@ -168,7 +168,7 @@ def notes_section(notes, open_ids=frozenset()):
 def findings_section(bundle, open_ids=frozenset()):
     """The findings of the roles before the decorator (the surveyor's and the cartographer's, SPEC 21): what the
     earlier runs found, for the cartographer and the decorator. A finding that fails the leak check is left out; one
-    that answers an earlier review's fix note goes to the Done list (SPEC 28)."""
+    that answers an earlier review's fix note goes to the Done list (SPEC 29)."""
     from . import notes as N
     from .sandbox import TRACES
     rows, left_out = [], 0

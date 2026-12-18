@@ -155,7 +155,7 @@ class Sizes(Base):
                     self.assertEqual(self.image(out[label]).shape[:2], (48 * zoom, 32 * zoom))
 
     def test_any_whole_zoom_and_map_as_map1(self):
-        """SPEC 28: --zoom takes any whole number from 1 to 16, and the map `1` or `map1`."""
+        """SPEC 29: --zoom takes any whole number from 1 to 16, and the map `1` or `map1`."""
         out = self.run_x('crop', '900', 'map1', '992,992', '1024,1040', '--zoom', '3', '--maps', 'texture')
         self.assertEqual(self.image(out['texture:L0']).shape[:2], (48 * 3, 32 * 3))
         for zoom in ('0', '17'):
@@ -165,7 +165,7 @@ class Sizes(Base):
         self.assertEqual(self.x.map_number('Map2'), 2)
 
     def test_map_runs_the_preview_when_there_is_none(self):
-        """SPEC 28: in a drawing role's sandbox, `map` with no preview yet runs `mg compose --preview` for it (through
+        """SPEC 29: in a drawing role's sandbox, `map` with no preview yet runs `mg compose --preview` for it (through
         the repository REMAPSTER_REPO names), then draws it."""
         repo = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, repo)

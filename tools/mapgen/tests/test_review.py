@@ -510,7 +510,7 @@ class Sandbox(unittest.TestCase):
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
     def test_agent_in_cuts_the_cells_and_reuses_what_did_not_change(self):
-        """SPEC 28: agent-in cuts the cells in parallel before the reviewer starts; the next review copies the
+        """SPEC 29: agent-in cuts the cells in parallel before the reviewer starts; the next review copies the
         height, texture and original pictures from the run folder's cells-cache/ when their inputs are the same."""
         line = sandbox.cut_cells(self.b, self.folder, workers=2)
         self.assertRegex(line, r'^\d+ cells in .* 2 workers, 0 pictures from the cache\)')

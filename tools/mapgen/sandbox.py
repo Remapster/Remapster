@@ -34,7 +34,7 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, or prepared ones
   (the canvas with the drawing's areas, no labels).
 
-Every sandbox also holds wrappers that work from any folder (SPEC 28): `mg` (mapgen), `mgpy` (Python with every
+Every sandbox also holds wrappers that work from any folder (SPEC 29): `mg` (mapgen), `mgpy` (Python with every
 package the pipeline uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap); `.cmd` files on Windows.
 
 Every placed file is read-only (the wrappers read and run). The images are hardlinks (copies on Windows, or across file systems), so their
@@ -417,11 +417,11 @@ def _read(path):
         return fh.read()
 
 
-CELLS_CACHE = 'cells-cache'                 # the run folder's: the reviewer's cached cell pictures (SPEC 28)
+CELLS_CACHE = 'cells-cache'                 # the run folder's: the reviewer's cached cell pictures (SPEC 29)
 
 
 def cut_cells(bundle, folder=None, workers=None):
-    """The reviewer's pictures, cut before it starts (SPEC 28): the sandbox's skill/cells.py, run on it with the
+    """The reviewer's pictures, cut before it starts (SPEC 29): the sandbox's skill/cells.py, run on it with the
     run folder's cells-cache/, so the height, texture and original pictures of cells whose inputs did not change are
     copied from the last review. Returns its summary line; a failure is a line too, and the reviewer can cut them."""
     import sys
@@ -441,7 +441,7 @@ def cut_cells(bundle, folder=None, workers=None):
 def wrapper_text(kind, folder, repo, nt=None):
     """A sandbox's wrapper, `mg` (mapgen through the repository's mg), `mgpy` (Python with the pipeline's packages)
     or `xi` (the sandbox's ximap.py, with REMAPSTER_REPO set so `map` can run the preview), each working from any
-    folder: a sh script, or on Windows a .cmd (SPEC 28)."""
+    folder: a sh script, or on Windows a .cmd (SPEC 29)."""
     nt = os.name == 'nt' if nt is None else nt
     if nt:
         run = {'mg': f'call "{repo}\\mg.cmd" %*', 'mgpy': f'call "{repo}\\mgpy.cmd" %*',
@@ -468,7 +468,7 @@ def _wrappers(folder, R, repo, placed):
 def _seed_out(folder, R, placed):
     """out/ starts with a writable copy of each output the role starts from (its previous one, the failed attempt's,
     or the prepared file), so the agent edits it there directly: the placed file is read-only, and a copy that kept
-    its mode could not be written (SPEC 28). The reviewer starts from nothing. Returns the paths, relative."""
+    its mode could not be written (SPEC 29). The reviewer starts from nothing. Returns the paths, relative."""
     if R.name == REVIEWER:
         return []
     seeded = []
@@ -758,7 +758,7 @@ def count_round(folder, role):
 
 
 def close_round(folder, role, res):
-    """Write a counted round's result on its log line: its error count and the outputs it checked (SPEC 9.3, 28)."""
+    """Write a counted round's result on its log line: its error count and the outputs it checked (SPEC 9.3, 29)."""
     R = ROLES[role]
     lines = _log_lines(folder, R.log)
     lines[-1] = f'{lines[-1].rstrip()} errors={len(res["errors"])} outputs={_outputs_sha(folder, R)}\n'
@@ -772,7 +772,7 @@ def _outputs_sha(folder, R):
 
 def round_problem(folder, R):
     """What sets the last counted round apart from the outputs agent-out takes, or None: it passed on them as they
-    are now. Since SPEC 28 only a note in agent-out's summary: its own check of out/ decides."""
+    are now. Since SPEC 29 only a note in agent-out's summary: its own check of out/ decides."""
     lines = _log_lines(folder, R.log)
     m = re.search(r'errors=(\d+) outputs=(\S+)', lines[-1]) if lines else None
     if not m:
@@ -894,7 +894,7 @@ def role_check(bundle, folder, R, repo='.'):
               for e in res['errors']]
     if errors:
         return errors, f'{R.check} has {len(errors)} errors, see {os.path.join(folder, R.check + ".md")}'
-    # Its own run on out/ as it is decides (SPEC 28): a clean drawing passes even when the last counted round was
+    # Its own run on out/ as it is decides (SPEC 29): a clean drawing passes even when the last counted round was
     # of another version (one the agent then reverted) or found errors it fixed after. The cap still limits rounds.
     return [], (f'{R.check} passed with {len(res["warnings"])} warnings in {rounds_used(folder, R)} rounds and '
                 f'{len(_log_lines(folder, PREVIEW_LOG))} previews' + (f' (agent-out\'s own run; {problem})'

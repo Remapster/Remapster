@@ -139,7 +139,7 @@ class CheckTests(Decorator):
         return DECOR.replace(DOORS, '').replace('</svg>', f'<g id="doors">{"".join(doors)}</g>\n</svg>')
 
     def test_a_door_symbol_in_every_opening(self):
-        """SPEC 18, 28: the cartographer leaves the opening, the decorator draws a symbol in each one."""
+        """SPEC 18, 29: the cartographer leaves the opening, the decorator draws a symbol in each one."""
         self.assertEqual(self.errors(decor=self.with_doors(self.DOOR)), [])
         for decor in (self.with_doors(), DECOR.replace(DOORS, '')):
             (c, m), = self.errors(decor=decor)
@@ -238,7 +238,7 @@ class CheckTests(Decorator):
         self.assertEqual(self.errors(), [])
 
     def test_floorplan_change_pending_recheck(self):
-        """SPEC 20, 28: a change to the approved drawing recorded as pending the owner's re-check passes, with no
+        """SPEC 20, 29: a change to the approved drawing recorded as pending the owner's re-check passes, with no
         warning to the decorator (the owner approves at the PR; `next` and `stale` say so), and is no problem for
         `notes`; an unrecorded change is an error."""
         old = sandbox.git_blob(os.path.join(self.b.zone, 'drawing.svg'))

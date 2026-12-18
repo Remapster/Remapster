@@ -119,7 +119,7 @@ class BriefTests(Sandbox):
         self.assertNotIn('Floor past exit zmru', text)
 
     def test_done_notes_fold_into_one_line(self):
-        """SPEC 28: fix notes of earlier reviews, and the findings that answer them, fold into one line each under
+        """SPEC 29: fix notes of earlier reviews, and the findings that answer them, fold into one line each under
         Done; the open review's fix notes and people's notes stay in full."""
         from tools.mapgen import notes as N, review as R
         long = 'H-8/b3: The west wall of the square stops short of its corner. ' + 'More words. ' * 40
@@ -258,7 +258,7 @@ class AgentInTests(Sandbox):
             sandbox.build(self.b, self.repo.root, pin=False)                  # work in out/
         folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
         self.assertTrue(os.path.exists(os.path.join(folder, 'drawing.svg')))
-        # out/ starts with a writable copy of the drawing to start from, which is no work of the agent's (SPEC 28)
+        # out/ starts with a writable copy of the drawing to start from, which is no work of the agent's (SPEC 29)
         self.assertEqual(os.listdir(os.path.join(folder, 'out')), ['drawing.svg'])
         seed = os.path.join(folder, 'out', 'drawing.svg')
         self.assertTrue(os.access(seed, os.W_OK))
@@ -276,7 +276,7 @@ class AgentInTests(Sandbox):
             sandbox.build(self.b, self.repo.root, pin=False)
 
     def test_wrappers_work_from_any_folder(self):
-        """SPEC 28: mg, mgpy and xi in the sandbox, read and run, in the manifest; each runs from another folder."""
+        """SPEC 29: mg, mgpy and xi in the sandbox, read and run, in the manifest; each runs from another folder."""
         man = sandbox.read_manifest(self.folder)
         for name in ('mg', 'mgpy', 'xi'):
             p = self.path(name)
@@ -361,7 +361,7 @@ class AgentOutTests(Sandbox):
             self.assertEqual(fh.read(), PX_DRAWING)
 
     def test_its_own_check_of_out_decides(self):
-        """SPEC 28: agent-out passes a clean drawing even when the last counted round was of another version (one
+        """SPEC 29: agent-out passes a clean drawing even when the last counted round was of another version (one
         the agent reverted) or had errors; it records the failure only when its own check of out/ has errors."""
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(HALF)

@@ -15,7 +15,7 @@ an approval, `notes pending <map> --role R --by WHO --what WHY` a role's outputs
 next on the map, review loop included, and `review <map> --by WHO` starts a new review loop on a finished map (SPEC
 27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `advance <map> [--rerun]` ends the
 agent in flight (its time into log.txt, agent-out, the pending note, a commit as the owner) and starts the next one,
-printing its prompt; it stops at a failed stage or a review loop's end (SPEC 28). `workdir` prints the work root
+printing its prompt; it stops at a failed stage or a review loop's end (SPEC 29). `workdir` prints the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run. Writes under the work root,
 zones/ and docs/mapgen/sheets/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
@@ -335,7 +335,7 @@ def main(argv=None):
     if a.stage == 'advance':
         from . import advance
         if len(a.maps) != 1:
-            p.error('advance <map> [--rerun]: drive the run to the next agent (SPEC 28)')
+            p.error('advance <map> [--rerun]: drive the run to the next agent (SPEC 29)')
         code, lines = advance.advance(Bundle(a.maps[0]), rerun=a.rerun, client=Client(a.client) if a.client else None,
                                       by=a.by or 'runner')
         print('\n'.join(lines))
@@ -378,7 +378,7 @@ def main(argv=None):
             if a.stage == 'agent-in':
                 folder = sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)
                 print(f'{m}: {folder}')
-                if a.role == 'reviewer':                  # the pictures are ready when the reviewer starts (SPEC 28)
+                if a.role == 'reviewer':                  # the pictures are ready when the reviewer starts (SPEC 29)
                     print(f'{m}: {sandbox.cut_cells(Bundle(m), folder)}')
             elif a.role == 'reviewer':
                 from . import review

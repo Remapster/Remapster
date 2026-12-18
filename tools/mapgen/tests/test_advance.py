@@ -1,4 +1,4 @@
-"""SPEC 28: `mapgen advance` drives a run from one agent to the next: the agent's time, agent-out, the pending entry,
+"""SPEC 29: `mapgen advance` drives a run from one agent to the next: the agent's time, agent-out, the pending entry,
 the owner's commit, then agent-in for the next step and the prompt; it stops on a failed stage."""
 import json
 import os

@@ -1,4 +1,4 @@
-"""The reviewer's pictures: one folder per map cell with something drawn in it, cut with ximap (SPEC 26, 27, 28).
+"""The reviewer's pictures: one folder per map cell with something drawn in it, cut with ximap (SPEC 26, 27, 29).
 
     <sandbox>/mgpy <sandbox>/skill/cells.py [--cells H-9 I-9] [--workers N] [--cache DIR]
 

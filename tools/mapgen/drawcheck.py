@@ -772,7 +772,7 @@ def ledges(drawing, data, gaps, E):
 
 
 def close_at_doors(drawing, data):
-    """A room's outline in `interiors` is open at each of its doors and nowhere else (SPEC 28): join the open lines'
+    """A room's outline in `interiors` is open at each of its doors and nowhere else (SPEC 29): join the open lines'
     ends that lie in one door's box (grown by door_near) across it, and take each outline this closes as a closed
     shape, its area into `interiors`. Lines left open stay open lines (`empty rooms`). Changes `drawing`."""
     t, Y = data.tol, data.Y
@@ -809,7 +809,7 @@ def close_at_doors(drawing, data):
 
 
 def shut_doors(drawing, data, W):
-    """A warning for each door a room outline in `interiors` runs straight across: leave an opening there (SPEC 28)."""
+    """A warning for each door a room outline in `interiors` runs straight across: leave an opening there (SPEC 29)."""
     t, Y = data.tol, data.Y
     lines = [drawing.open_at_doors.get(i) or (shapely.boundary(g) if closed else g)
              for i, (gid, _, g, closed) in enumerate(drawing.shapes) if gid == 'interiors']
@@ -926,7 +926,7 @@ def check(drawing, data, repo='.', finished=False):
     m = {}
     E = lambda c, msg, at=None: errors.append((c, msg, at))
     W = lambda c, msg, at=None: warnings.append((c, msg, at))
-    close_at_doors(drawing, data)                 # a room outline open at its doors is closed (SPEC 28)
+    close_at_doors(drawing, data)                 # a room outline open at its doors is closed (SPEC 29)
     walls_all = drawing.walls + drawing.hidden
     wall_geom = shapely.union_all(walls_all) if walls_all else MultiLineString()
     floors = drawing.floors

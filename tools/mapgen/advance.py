@@ -1,4 +1,4 @@
-"""`mapgen advance <map>` (SPEC 28): one command that drives a pipeline run from one agent to the next.
+"""`mapgen advance <map>` (SPEC 29): one command that drives a pipeline run from one agent to the next.
 
 The coordinator runs it once to start, and once each time an agent it started has finished. In order:
 
