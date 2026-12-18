@@ -1,6 +1,7 @@
-"""`drawcheck` (SPEC.md 9.3): the agent's drawing.svg and labels.json against the data. Our own code.
+"""`drawcheck` (SPEC.md 9.3): the cartographer's drawing.svg against the data. Our own code. Labels are the
+decorator's (decorcheck).
 
-python -m tools.mapgen drawcheck <map> [--dir D] checks D/out/drawing.svg and D/out/labels.json (D defaults to
+python -m tools.mapgen drawcheck <map> [--dir D] checks D/out/drawing.svg (D defaults to
 <work root>/runs/<zone>/map<N>/agent-in) and writes D/drawcheck.json, a short D/drawcheck.md (one line per problem with its place),
 D/drawcheck-details.md (the measures and the floor nobody walks) and a crop for every problem with a place in
 D/views/drawcheck/. Errors stop agent-out and compose; warnings go to the report. Nothing here reads Spalose's art.
@@ -57,7 +58,7 @@ TOL = {
     'marker_slack': 0.5,
     'hidden_inset': 0.1, 'hidden_max': 1.0,
     'detail_vpm': 40.0, 'detail_short': 0.10, 'short_seg': 1.0,
-    'long_seg': 8.0, 'long_min': 0.5, 'crossing_hidden': 0.5, 'label_gap': 2.0,
+    'long_seg': 8.0, 'long_min': 0.5, 'crossing_hidden': 0.5,
     'axis_deg': 2.0,
     'sample_mu': 0.5, 'seam': 1.0,
     'room_min': 0.85, 'room_spill_max': 0.10,
@@ -863,7 +864,7 @@ def ledge_at(pts, data):
 
 # ---- the checks --------------------------------------------------------------------------------------------------
 
-def check(drawing, data, labels=None, repo='.', finished=False):
+def check(drawing, data, repo='.', finished=False):
     """{'errors': [...], 'warnings': [...], 'measures': {...}}; each finding is (check, message, (u, v) or None).
     `finished` is for a map already in zones/: door symbols and blocks from before SPEC 18's rule only warn."""
     t, Y = data.tol, data.Y
@@ -1030,19 +1031,6 @@ def check(drawing, data, labels=None, repo='.', finished=False):
                           'at': _at(p['geom']), 'reason': p['reason'], 'note': p['note'], 'context': p['context'],
                           'drawn': round(p['geom'].intersection(held).area / p['geom'].area, 2)}
                          for p in data.unwalked]
-    # labels
-    if labels is not None:
-        errors += label_errors(labels, data, drawing, repo)
-        drawn = shapely.union_all([all_floor, drawing.interiors, drawing.buildings])
-        for lab in labels:
-            a = (lab.get('anchor') or {}).get('map')
-            if not a or drawn.is_empty:
-                continue
-            gap = drawn.distance(Point(a)) / Y
-            if gap > t['label_gap']:
-                to = put(a, drawing.px)
-                W('label anchor', f'{lab.get("id", "?")}: its anchor ({to[0]}, {to[1]}) is {gap:.1f} yalm from anything '
-                  f'drawn (max {t["label_gap"]}): anchor it on what it names', (float(a[0]), float(a[1])))
     m['main_axis_deg'] = round(data.axes, 1)
     return {'errors': errors, 'warnings': warnings, 'measures': m}
 
@@ -1075,31 +1063,6 @@ def _at(geom):
         return None
     p = geom.representative_point() if geom.geom_type in ('Polygon', 'MultiPolygon') else geom.centroid
     return (round(p.x, 2), round(p.y, 2))
-
-
-def label_errors(labels, data, drawing, repo='.'):
-    """Labels pass validate.py (as written into `generated`), carry a source `note`, and cross no `walls` line."""
-    from . import compose as C
-    from .draw import label_box
-    out = []
-    v = C.ornament_validator(os.path.realpath(os.path.join(repo, C.VALIDATE)))
-    tokens = C.load_tokens(repo)
-    names = C.zone_namer(repo)
-    walls = shapely.union_all(drawing.walls) if drawing.walls else None
-    seen = set()
-    for lab in labels:
-        lid = lab.get('id', '?')
-        if lid in seen:
-            out.append(('labels', f'duplicate label id {lid}', None))
-        seen.add(lid)
-        for e in v.iter_errors(C.agent_ornament(lab)):
-            out.append(('labels', f'{lid}: {e.message}', None))
-        if not str(lab.get('note', '')).strip():
-            out.append(('labels', f'{lid}: no `note` saying where its name comes from', None))
-        r = label_box(lab, data.frame, tokens, names)
-        if r is not None and walls is not None and r.intersects(walls):
-            out.append(('labels', f'{lid}: its box crosses a `walls` line', _at(r)))
-    return out
 
 
 # ---- reports and crops -------------------------------------------------------------------------------------------
@@ -1219,7 +1182,7 @@ def sandbox_errors(folder, drawing):
 
 
 def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
-    """Check folder/out/drawing.svg and labels.json; write folder/drawcheck.json, the short drawcheck.md, the details
+    """Check folder/out/drawing.svg; write folder/drawcheck.json, the short drawcheck.md, the details
     (DETAILS) and a crop in views/drawcheck/ for every finding, roof piece and stretch of uncovered edge with a place.
 
     With `count` (the agent's runs) the run is a round: it is appended to folder/drawcheck.log, and a run past the
@@ -1231,9 +1194,7 @@ def run(bundle, folder=None, repo='.', tol=None, crops=True, count=True):
         sandbox.count_round(folder, 'cartographer')
     data = Data(bundle, tol)
     drawing = read_drawing(os.path.join(folder, 'out', 'drawing.svg'), repo)
-    lp = os.path.join(folder, 'out', 'labels.json')
-    labels = LY.read_labels(lp)[0] if os.path.exists(lp) else None
-    raw = check(drawing, data, labels, repo)
+    raw = check(drawing, data, repo)
     raw['errors'] += sandbox_errors(folder, drawing)
     left = [g for g in drawing.root.iter() if g.get('data-area') == LY.UNSORTED[0]] if drawing.px else []
     if left:

@@ -319,9 +319,7 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
     Y, size = frame['s'], frame['grid']
     data = DC.Data(bundle)
     drawing = DC.read_drawing(path, repo)
-    lp = os.path.join(folder, 'labels.json')
-    labels = C.read_labels(lp) if os.path.exists(lp) else None
-    dc = DC.check(drawing, data, labels, repo, finished=True)
+    dc = DC.check(drawing, data, repo, finished=True)
     names = lambda key: sorted({c for c, _, _ in dc[key]})
     out = {'drawcheck': {'errors': [m for _, m, _ in dc['errors']], 'warnings': [m for _, m, _ in dc['warnings']],
                          'error_checks': names('errors'), 'warning_checks': names('warnings'),
@@ -404,8 +402,6 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
         problems = SB.verify(dbox, repo, pin=False) if os.path.isdir(dbox) else []
         out['decor'] = {'errors': [m for _, m, _ in dk['errors']], 'warnings': [m for _, m, _ in dk['warnings']],
                         'sandbox': problems, 'elements': dk['measures']['decor_elements'],
-                        'labels': len(dk['measures']['labels']),
-                        'explained': sum(bool(r['by']) for r in dk['measures']['explained'] if not r['in_room']),
-                        'pieces': sum(not r['in_room'] for r in dk['measures']['explained'])}
+                        'labels': len(dk['measures']['labels'])}
         out['decor']['ok'] = not dk['errors'] and not problems
     return out

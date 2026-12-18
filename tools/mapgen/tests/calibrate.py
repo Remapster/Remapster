@@ -61,8 +61,8 @@ def real(data, path, repo='.'):
     """A real drawing's errors at the current tolerances, the share of the reference outline within each of
     DC.EDGE_AT of a wall, and its spill pieces over 2 yalm² (no roofs)."""
     d = DC.read_drawing(path, repo)
-    r = DC.check(d, data, None, repo)
-    low = DC.check(d, _with(data, roof_max=2.0), None, repo)
+    r = DC.check(d, data, repo)
+    low = DC.check(d, _with(data, roof_max=2.0), repo)
     e = r['measures'].get('edge_covered', {})
     return {'drawing': os.path.basename(path), 'errors': sorted({c for c, _, _ in r['errors']}),
             'edge_p95': e.get('p95'), 'edge_within': e.get('within', {}),

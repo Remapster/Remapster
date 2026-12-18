@@ -61,7 +61,7 @@ Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/
 - The **height and texture maps** come from the game's data. They decide where floor, walls, levels, stairs and landmarks are.
 - The **game map** shows how the place is meant to read: what it draws as a landmark, what it names and where, what it leaves out. Follow its composition, but where its shapes differ from the data, the data wins.
 - A difference in style from the game map (icons, colours, fonts, paper, thin lines) is not an issue, nor is floor, levels or shading that it lacks.
-- **What the game map leaves out** (trees, planters, crates) may stay out. Outside rooms the decorator must explain it where it blocks more than about 9 square yalm of floor that our map shows as open.
+- **What the game map leaves out** (trees, planters, crates) may stay out. Where something blocks more than about 9 square yalm of floor outside rooms that our map shows as open, and a reader would walk into it, say so (`missing`, for the decorator).
 
 ## The rules the map is drawn by
 
@@ -105,7 +105,8 @@ Earlier reviews missed labels laid over lines. Check every label in `labels.json
 
 - **Clear of lines.** No letter touches or crosses any line: a wall, a hidden or dashed wall, an edge line, the line of a terrace or a step, a stair tread, a landmark's outline, a water edge, a leader, or another label. Leave about half a letter's height of clear paper or floor round the text; a label squeezed against treads or a line is an issue even if nothing overlaps. Example: a gate's name written across a terrace line, or a square's name pressed against the steps beside it, is `readability`, `med`, for the decorator.
 - **Readable**: large enough at the map's size, not covered, not on a dark tone where it vanishes.
-- **In its place**: on or beside what it names, and its leader ends on that place.
+- **In its place**: on or beside what it names. A leader is optional; one that is drawn ends on that place.
+- **Between two grid lines**: no horizontal line of the map grid runs through the text (`decorcheck` refuses it too, unless the coordinator accepted it).
 - **Named as the game map names it**, where the game map names it.
 
 In `review.md` list every label with `ok` or the finding it led to, so none is skipped.

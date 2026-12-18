@@ -270,15 +270,21 @@ def _merge(items, new, role):
         [{'by': role, 'at': today(), **n} for n in new]
 
 
-def record_run(bundle, role, what, findings=()):
+def record_run(bundle, role, what, findings=(), accepted=None):
     """agent-out's record of a run (SPEC 21): a history entry with the blobs of the role's inputs (so `mapgen next`
     knows the run covers them, SPEC 27), state `review`, and the role's findings (replacing its earlier ones). Roles
-    hand facts forward as findings, never as notes: notes are for people and, as `fix` notes, the reviewer's."""
+    hand facts forward as findings, never as notes: notes are for people and, as `fix` notes, the reviewer's. A run the
+    coordinator accepted despite its check's errors (`mapgen accept`) carries `accepted` (who, when, why, the errors),
+    in its history entry and in the `accepted` list the report and the PR show."""
     from .sandbox import ROLES as R
     doc = status(bundle, role)
     doc['state'] = 'review'
-    doc['history'] = doc.get('history', []) + [{'by': role, 'at': today(), 'what': what,
-                                                'inputs': blobs(bundle, R[role].reads)}]
+    entry = {'by': accepted['by'] if accepted else role, 'at': today(), 'what': what,
+             'inputs': blobs(bundle, R[role].reads)}
+    if accepted:
+        entry['accepted'] = accepted
+        doc['accepted'] = doc.get('accepted', []) + [accepted]
+    doc['history'] = doc.get('history', []) + [entry]
     if findings:
         doc['findings'] = _merge(doc.get('findings', []), findings, role)
     _write_status(bundle, role, doc)

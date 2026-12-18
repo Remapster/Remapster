@@ -219,7 +219,7 @@ For each claimed issue, with zone `z`:
       3. Start the role agent. Its prompt holds the map key, the sandbox path, and on a send-back the feedback text (6.2). Nothing else.
          - Claude Code: the Agent tool with `subagent_type: remapster-<role>`. Don't override the model or effort. The agent definition pins Opus at medium effort.
          - Codex: one `codex exec` per attempt, as in SPEC 22.5, with the body of `.claude/agents/remapster-<role>.md` as `developer_instructions`. Not `spawn_agent`, which gives the child the parent's tools. The orchestrator reads the role's reply from the `-o` file.
-      4. When it returns, run `agent-out <map> --role <role>`. If it refuses, send the role back (6.2). If it passes, commit the outputs as they are: `Map generation: <zone name> <role>, attempt <k>, pipeline run for #<n>`.
+      4. When it returns, run `agent-out <map> --role <role>`. If its check fails, `agent-out` records the failure and the orchestrator decides, rerun or accept (6.2, SPEC 22.7). If it passes, or the orchestrator accepts the attempt, commit the outputs as they are: `Map generation: <zone name> <role>, attempt <k>, pipeline run for #<n>`.
       5. Review the output (6.2). On a pass, record it under `pending` in the role's status file (who: `runner`, why: "queue run, awaiting PR"), so the next role can build on it, and commit that.
    3. **Review loop** (SPEC 27). After the decorator: `compose`, `check`, then the reviewer, and the loop of 6.2 until it ends as completed. `python -m tools.mapgen next <map>` names each step and its commands; follow it until it says `done`. Commit after each step as in 4.2.4.
    4. Run the sheets command for the map and commit `docs/mapgen/sheets/<z>/map<N>/`. Then check the `review` notes against the sheets (6.2).
@@ -237,19 +237,21 @@ For each claimed issue, with zone `z`:
 After each role, the orchestrator checks the output against the notes diff, the notes for that role that changed since its last approval. The approval records the notes file's blob, so the diff is `git diff <approved blob> <blob at base>`: two blobs, no commit needed, which still works after a squash merge. For a role with no approval, every note counts. For each note in the diff it finds evidence that the role handled it:
 
 - a decision or finding in the role's status file that names the note's id;
-- for `draw` notes, an element of the role's output inside the note's box (`data-explains` for the decorator). A note that names a sub-area uses the sub-area's box from `features.geojson`; for the cartographer, drawcheck's `rooms` row for it is enough;
+- for `draw` notes, the output where the note asks, judged by eye on the sheets or with `ximap`: a note is an instruction the role follows with judgement, with exact px ranges, none, or a direction in words (SPEC 18, amended 2026-12-17). Nothing in the output carries the note's id;
 - for `exclude` and `floor` notes, the check's own row for them;
 - for `review` notes, the spot's crop in the sheets. The sheets are built after the last role, so these are checked then. A missing crop sends back the last role that ran.
 
 A note the role declined, with a reason in its status file, counts as handled. The PR table shows it as declined.
 
-**Send-back.** If a note lacks evidence, or `agent-out` refused the attempt, the orchestrator sends the role back: a fresh role agent with a new sandbox (step 4.2.2) and feedback text. The text names each unhandled note by id and says what is missing, in words. For an `agent-out` failure it quotes the check's errors and can point at the stretches and pieces the check report lists, which the new sandbox holds in `previous/`. It adds no measurements beyond what that report prints. It follows the notes' leak rule: no Spalose art, no description of his map of the zone, and none of the words in `sandbox.TRACES`.
+**Failures: the orchestrator decides** (SPEC 22.7, the owner's decision of 2026-12-17). When a stage fails (`agent-out` of a role, `compose`, the final `check`), the failure is recorded and `mapgen next <map>` shows the errors and two choices with their commands: rerun the stage (for a role `agent-in --from-failed`; for a failed check, a rerun of the role its errors point at, then compose and check), or `mapgen accept <map> <stage> --by runner --why '...'`, which takes the result as it is. The orchestrator picks, and for a rerun how many more runs to try, up to the cap: at most 3 extra runs per stage per review loop, unless the owner raises it (`mapgen reruns <map> --cap N --by OWNER`). After the cap only an accept goes on. An accept is recorded in the role's status file (for check, `reviewer.status.json`) with who, when, why and the errors let through, and the check report and `mapgen stale <map>` list it; the PR body lists every accept (6.4). A failing final check comes before the review: the reviewer reviews only a map whose check passed or was accepted.
+
+**Send-back.** If a note lacks evidence, or the orchestrator reruns a role whose `agent-out` failed, the role is sent back: a fresh role agent with a new sandbox (step 4.2.2) and feedback text. The text names each unhandled note by id and says what is missing, in words. For an `agent-out` failure it quotes the check's errors and can point at the stretches and pieces the check report lists, which the new sandbox holds in `previous/`. It adds no measurements beyond what that report prints. It follows the notes' leak rule: no Spalose art, no description of his map of the zone, and none of the words in `sandbox.TRACES`.
 
 What the new sandbox starts from:
 - after a review failure, the rejected attempt, which step 4.2.4 committed and `agent-in --force` places as the previous output;
 - after an `agent-out` failure, the failed attempt. `agent-in --from-failed` puts its outputs where the previous ones go, and its notes, findings and, for the cartographer and decorator, last check report in `previous/` (SPEC 22.3). The attempt gets fresh rounds.
 
-A role may be sent back at most 2 times, so it gets at most 3 attempts. Each attempt gets its own 3 check rounds, so the two limits don't share a count. If the third attempt fails, the orchestrator gives up on the map (section 7).
+Before 2026-12-17 a role could be sent back at most 2 times, and a failed third attempt gave up on the map. Now a stage gets its first run and at most 3 extra runs after failures per review loop (the cap above); each attempt has its own 3 check rounds, so the two limits don't share a count. When the cap is used, the orchestrator accepts the result with its reason; no stage failure gives up on the map.
 
 **The review loop** (SPEC 27). After the decorator, `compose` and `check`, the reviewer role reviews the composed map. Its `agent-out` decides, by the owner's rule:
 - any finding of medium severity or worse: every finding of the review, low ones included, becomes a `fix` note in the notes of the role it names. The earliest role named runs next (a send-back with `agent-in --force`, its feedback naming the note ids), then every later role, `compose`, `check` and the reviewer again. Each role's run is reviewed against its notes as above, so it must name each `fix` note's id in a finding;
@@ -284,6 +286,9 @@ Pipeline run for Lower Jeuno (245), map `245`, from master at <base>.
 | note | role | asked | how it was handled | evidence |
 |---|---|---|---|---|
 | tenshodo-hall | cartographer | draw the Tenshodo HQ hall | drawn as room 456 with doors _6tc, _6tf | finding tenshodo-hall; sheet room-456.webp |
+
+### Failures the orchestrator accepted
+(only when there are any: each accept from `mapgen stale <map>`, with the stage, the loop, who, when, why and every error let through; SPEC 22.7)
 
 ### Review sheets
 docs/mapgen/sheets/245/map1/ (links to each image)
@@ -323,7 +328,7 @@ A run may find a bug in the tools, a check or a skill. The fix never goes on a z
 
 ## 7. Giving up
 
-The orchestrator gives up on a map when a role fails its third attempt, when something outside the roles fails (the surveyor's data stages, `gh`, a push), or when the map needs a tool fix whose PR is not merged yet (6.6). Before it releases the claim, it:
+The orchestrator gives up on a map when something outside the roles fails (the surveyor's data stages, `gh`, a push), or when the map needs a tool fix whose PR is not merged yet (6.6). Before it releases the claim, it:
 
 1. pushes the branch as it is;
 2. keeps the failed role's sandbox. It never runs `agent-in --force` on it, so the resumed session can start from the failed attempt. A new run on the map starts each role with `--force` and discards it (step 4.2.2); the comment keeps the evidence;

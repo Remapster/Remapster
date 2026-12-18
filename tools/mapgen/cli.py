@@ -132,7 +132,10 @@ def print_next(bundle):
     """`mapgen next`: the step that comes next on the map, why, and its commands (SPEC 27)."""
     from . import review
     n = review.next_step(bundle)
-    print(f'{bundle.map}: next: {n["step"]} ({n["why"]})')
+    print(f'{bundle.map}: next: {n["step"]}' + (f' on {n["stage"]}' if n.get('stage') else '') + f' ({n["why"]})')
+    if n.get('errors'):
+        print('  errors:')
+        print('\n'.join(f'    - {e}' for e in n['errors']))
     for c in n['commands']:
         print(f'  {c}')
 
@@ -148,7 +151,7 @@ def main(argv=None):
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'decorcheck', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'review', 'next'],
+                                                'archive', 'review', 'next', 'accept', 'reruns'],
                    help='extract: see `extract -h` (SPEC 16)')
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
@@ -158,13 +161,16 @@ def main(argv=None):
     p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator', 'reviewer'],
                    help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21); '
                    'notes add: whose notes (reviewer: for the reviewer to check, SPEC 27)')
-    p.add_argument('--by', help='notes approve, notes pending, notes add, review: who records it')
+    p.add_argument('--by', help='notes approve, notes pending, notes add, review, accept, reruns: who records it')
     p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why')
     p.add_argument('--pr', help='notes approve: the pull request whose merge is the approval')
     p.add_argument('--id', help='notes add: the note\'s id')
     p.add_argument('--kind', help='notes add: exclude, floor, review, draw, note, ... (notes.py)')
     p.add_argument('--text', help='notes add: the instruction')
-    p.add_argument('--why', help='notes add: the reason for it; review: why the map is reviewed again')
+    p.add_argument('--why', help='notes add: the reason for it; review: why the map is reviewed again; accept: why the '
+                   'failure is let through')
+    p.add_argument('--cap', type=int, help='reruns: extra runs per failed stage per review loop (the owner\'s; default '
+                   '3, SPEC 22.7)')
     p.add_argument('--reason', help='notes add, kind floor: why the floor is not walkable')
     p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='notes add: applies to a box, in map units (a place in px, from a drawing or a report, divided by 4)')
     p.add_argument('--sub-area', type=int, help='notes add: applies to a sub-area')
@@ -263,6 +269,10 @@ def main(argv=None):
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'approved, up to date'))
             print(f'{m}: reviewer: {review.summary(Bundle(m)) or "never reviewed"}')
+            acc = review.accepted_md(Bundle(m))
+            if acc:                                   # what the coordinator let through, for the PR (SPEC 22.7)
+                print(f'{m}: failures the coordinator accepted:')
+                print('\n'.join(acc))
         return 0
     if a.stage == 'review':
         from . import review
@@ -277,6 +287,25 @@ def main(argv=None):
     if a.stage == 'next':
         for m in a.maps:
             print_next(Bundle(m))
+        return 0
+    if a.stage == 'accept':
+        from . import review
+        if len(a.maps) != 2 or not a.by or not a.why:
+            p.error("accept <map> <stage> --by WHO --why '...': let a failed stage through (SPEC 22.7)")
+        b = Bundle(a.maps[0])
+        acc = review.accept(b, a.maps[1], a.by, a.why)
+        print(f'{b.map}: {acc["stage"]} accepted with {len(acc["errors"])} errors ({acc["failure"]}), recorded for the '
+              'report and the PR')
+        print_next(b)
+        return 0
+    if a.stage == 'reruns':
+        from . import review
+        if len(a.maps) != 1 or a.cap is None or not a.by:
+            p.error('reruns <map> --cap N --by OWNER: the extra runs per failed stage per review loop')
+        b = Bundle(a.maps[0])
+        review.set_cap(b, a.cap, a.by)
+        print(f'{b.map}: {a.cap} extra runs per failed stage per review loop')
+        print_next(b)
         return 0
     if a.stage == 'sheets':
         from . import sheets
@@ -302,7 +331,15 @@ def main(argv=None):
                 print(f'{m}: {review.summary(Bundle(m))}' + (f'; fix notes added to {", ".join(wrote)}' if wrote else ''))
                 print_next(Bundle(m))
             else:
-                print(f'{m}: copied {", ".join(sandbox.take_out(Bundle(m), role=a.role)) or "nothing"} to zones/')
+                try:
+                    copied = sandbox.take_out(Bundle(m), role=a.role)
+                except SystemExit as e:
+                    if 'Recorded as' in str(e):                     # the coordinator's choices follow
+                        print(e, file=sys.stderr)
+                        print_next(Bundle(m))
+                        return 1
+                    raise
+                print(f'{m}: copied {", ".join(copied) or "nothing"} to zones/')
         return 0
     if a.stage in ('all', 'regress'):               # a pipeline run starts: archive the runs whose map PR merged
         from . import archive
@@ -327,10 +364,20 @@ def main(argv=None):
                 from . import sandbox
                 box = sandbox.folder_of(Bundle(m), a.role)
                 sandbox.count_preview(box)
-            r = compose.build(Bundle(m), preview=a.preview, labels=not a.no_labels, role=a.role)
+            final = not a.preview and not a.no_labels
+            try:
+                r = compose.build(Bundle(m), preview=a.preview, labels=not a.no_labels, role=a.role)
+            except SystemExit as e:
+                if final:                         # the coordinator decides (SPEC 22.7)
+                    from . import review
+                    f = review.fail(Bundle(m), 'compose', [str(e)], 'compose failed')
+                    print(f'{m}: compose failed, recorded as {f["id"]}')
+                    print_next(Bundle(m))
+                raise
             print(f'{m}: {r or "no drawing.svg, nothing composed"}')
-            if r and not a.preview and not a.no_labels:
+            if r and final:
                 from . import review
+                review.passed(Bundle(m), 'compose')
                 review.step_done(Bundle(m), 'compose')
             if a.preview and r:
                 if a.role == 'decorator':
@@ -342,8 +389,13 @@ def main(argv=None):
             r = run_stage(a.stage, Bundle(m), client)
             if a.stage == 'check':
                 from . import review
-                review.step_done(Bundle(m), 'check')
+                review.check_done(Bundle(m), r)
         if a.stage in ('all', 'check'):
             ok &= r['passed']
             print(f'{m}: passed {r["passed"]}; report {os.path.join(Bundle(m).root, "check", "report.md")}')
+        if a.stage == 'check':
+            from . import review
+            if review.open_failure(Bundle(m), 'check'):
+                ok = False
+                print_next(Bundle(m))
     return 0 if ok else 1

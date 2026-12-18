@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 from shapely.geometry import Point, box
 
-from tools.mapgen import brief, imgio, sandbox
+from tools.mapgen import brief, imgio, notes, review, sandbox
 from tools.mapgen import drawcheck as DC
 from tools.mapgen import layout as LY
 from tools.mapgen.bundle import Bundle, feature
@@ -293,8 +293,52 @@ class AgentOutTests(Sandbox):
         DC.run(self.b, self.folder, self.repo.root, crops=False)
         with self.assertRaises(SystemExit) as e:
             sandbox.take_out(self.b, self.repo.root)
-        self.assertIn('errors; agent-out takes only what a round passed', str(e.exception))
+        self.assertIn('drawcheck has 1 errors', str(e.exception))
+        self.assertIn('Recorded as cartographer-failure-3', str(e.exception))
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+        f = review.open_failure(self.b, 'cartographer')                  # the coordinator decides (SPEC 22.7)
+        self.assertEqual(len(f['errors']), 1)
+        self.assertTrue(f['errors'][0].startswith('coverage: '), f['errors'])
+        self.assertEqual([x['errors'] for x in review.failures(self.b, 'cartographer')][:2],
+                         [['no drawcheck round has finished in ' + os.path.join(self.folder, 'drawcheck.log')],
+                          ['out/ changed after the last drawcheck round passed; agent-out takes only what a round '
+                           'passed']])
+
+    def test_the_coordinator_accepts_a_failed_attempt(self):
+        """SPEC 22.7: agent-out records the failure and copies nothing; `accept` takes the attempt as it was, with
+        who, when, why and the errors in the role's status file."""
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(HALF)
+        DC.run(self.b, self.folder, self.repo.root, crops=False)
+        with self.assertRaises(SystemExit):
+            sandbox.take_out(self.b, self.repo.root)
+        nxt = review.next_step(self.b)
+        self.assertEqual((nxt['step'], nxt['stage']), ('decide', 'cartographer'))
+        self.assertTrue(any(e.startswith('coverage: ') for e in nxt['errors']), nxt['errors'])
+        with open(self.path('out', 'drawing.svg'), 'a') as fh:                     # not what agent-out saw
+            fh.write('\n')
+        with self.assertRaises(SystemExit) as e:
+            review.accept(self.b, 'drawcheck', 'coordinator', 'the gap is a closed gate')
+        self.assertIn('out/ changed', str(e.exception))
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(HALF)
+        with self.assertRaises(SystemExit):
+            review.accept(self.b, 'drawcheck', 'coordinator', ' ')                 # a reason is required
+        acc = review.accept(self.b, 'drawcheck', 'coordinator', 'the gap is a closed gate')
+        self.assertEqual((acc['stage'], acc['failure'], acc['by']), ('cartographer', 'cartographer-failure-1',
+                                                                    'coordinator'))
+        with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), HALF)
+        doc = notes.status(self.b, 'cartographer')
+        self.assertEqual(doc['accepted'], [acc])
+        self.assertEqual(doc['history'][-1]['accepted'], acc)
+        self.assertIn('inputs', doc['history'][-1])
+        self.assertIsNone(review.open_failure(self.b, 'cartographer'))
+        self.assertNotEqual(review.next_step(self.b)['step'], 'decide')
+        self.assertIn('the gap is a closed gate', '\n'.join(review.accepted_md(self.b)))
+        self.assertEqual(notes.problems(self.b), [])
+        with self.assertRaises(SystemExit):
+            review.accept(self.b, 'cartographer', 'coordinator', 'again')         # nothing open any more
 
     def test_findings_are_checked(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:

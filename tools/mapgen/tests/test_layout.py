@@ -210,7 +210,7 @@ class ShapeTests(Files):
                 el = piece(name, 'basin', 'rm-s-decoration', data_layer='landmarks')
                 d = decorcheck.read_decor(self.write(drawing(area(el)), 'decor.svg'), TC.REPO)
                 self.assertEqual(d.errors, [])
-                (group, _, geom, _), = d.items
+                (group, _, geom), = d.items
                 self.assertEqual(group, 'landmarks')
                 if want:
                     self.assertAlmostEqual(geom.area * 16 / want, 1, delta=0.02)
@@ -369,8 +369,7 @@ class DecoratorFiles(TD.Decorator):
                                     decorcheck.run(self.b, self.folder, self.repo.root, count=False)['errors']])
 
     def test_px_gives_the_findings_of_map_units(self):
-        bad = dict(decor=TD.DECOR.replace('data-explains="floor.0.planter"', ''),
-                   labels=({**TD.SHOP, 'anchor': {'map': [300, 300]}}, TD.STREET))
+        bad = dict(labels=({**TD.SHOP, 'anchor': {'map': [300, 300]}}, TD.STREET))
         found = []
         for px in (False, True):
             self.write(**bad, px=px)

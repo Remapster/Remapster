@@ -215,6 +215,119 @@ class BeforeTheLoop(unittest.TestCase):
         self.assertEqual(R.next_step(self.b)['step'], 'decorator')
 
 
+class Failures(unittest.TestCase):
+    """SPEC 22.7: a failed stage waits for the coordinator, who reruns it or accepts it, at most RERUNS extra runs
+    per stage per review loop."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.b = Bundle('900', repo=self.tmp.name)
+        os.makedirs(self.b.zone)
+        for name in ('frame.json', 'walkable.geojson', 'edges.geojson', 'features.geojson', 'trim.json',
+                     'drawing.svg', 'decor.svg', 'labels.json'):
+            with open(os.path.join(self.b.zone, name), 'w') as fh:
+                fh.write('{}\n')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def composed_and_checked(self):
+        for role in R.AGENTS:
+            N.record_run(self.b, role, 'agent-out')
+        with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:
+            fh.write('<svg/>')
+        os.makedirs(os.path.join(self.b.root, 'check'), exist_ok=True)
+        with open(os.path.join(self.b.root, 'check', 'report.md'), 'w') as fh:
+            fh.write('x')
+
+    def test_a_failed_role_waits_for_the_coordinator(self):
+        N.record_run(self.b, 'surveyor', 'agent-out')
+        f = R.fail(self.b, 'cartographer', ['coverage: a gap at (100, 200)'], 'agent-out refused the attempt',
+                   outputs='abc')
+        self.assertEqual((f['id'], f['loop']), ('cartographer-failure-1', 1))
+        nxt = R.next_step(self.b)
+        self.assertEqual((nxt['step'], nxt['stage'], nxt['errors']), ('decide', 'cartographer',
+                                                                      ['coverage: a gap at (100, 200)']))
+        self.assertIn('extra runs left: 3 of 3', nxt['why'])
+        self.assertEqual(nxt['commands'][0], 'rerun: mapgen agent-in 900 --role cartographer --from-failed')
+        self.assertEqual(nxt['commands'][-1], "or accept the failed attempt as it is: mapgen accept 900 cartographer "
+                                              "--by WHO --why '...'")
+        N.mark_pending(self.b, 'surveyor', 'runner', 'x')                   # no run of its own: still open
+        N.status(self.b, 'cartographer')
+        self.assertEqual(R.next_step(self.b)['step'], 'decide')
+        N.record_run(self.b, 'cartographer', 'agent-out')                   # a rerun passed
+        self.assertIsNone(R.open_failure(self.b, 'cartographer'))
+        self.assertEqual(R.next_step(self.b)['step'], 'decorator')
+
+    def test_the_cap(self):
+        for n in range(1, 5):
+            R.fail(self.b, 'decorator', [f'labels: error {n}'], 'refused')
+            self.assertEqual(R.reruns_left(self.b, 'decorator'), 4 - n)
+        nxt = R.next_step(self.b)
+        self.assertFalse([c for c in nxt['commands'] if c.startswith('rerun')])
+        self.assertIn('no rerun left: 3 extra runs used in review loop 1', nxt['commands'][-1])
+        self.assertIn('mapgen reruns 900 --cap N --by OWNER', nxt['commands'][-1])
+        with self.assertRaises(SystemExit) as e:
+            R.may_rerun(self.b, 'decorator')
+        self.assertIn('accept it', str(e.exception))
+        R.may_rerun(self.b, 'cartographer')                                 # another stage has its own count
+        R.set_cap(self.b, 4, 'Akaden')
+        self.assertEqual(R.reruns_left(self.b, 'decorator'), 1)
+        R.may_rerun(self.b, 'decorator')
+        R.start(self.b, 'runner', 'x')
+        R.take(self.b, [], {})
+        self.assertEqual(R.loop_number(self.b), 2)                          # a new loop counts afresh
+        self.assertEqual(R.reruns_left(self.b, 'decorator'), 4)
+        self.assertEqual(R.problems(self.b), [])
+
+    def test_a_failed_check_waits_for_the_coordinator(self):
+        self.composed_and_checked()
+        result = {'gate': {'zone_lines': True, 'markers': True, 'svg': True},
+                  'gate_enforced': ['zone_lines', 'markers', 'svg'], 'passed': True,
+                  'criteria': {'drawcheck': {'errors': []},
+                               'decor': {'errors': ['street: a grid line runs through its text (y = 48)'],
+                                         'sandbox': []}}}
+        self.assertEqual(R.check_done(self.b, result), ['decorcheck: street: a grid line runs through its text '
+                                                        '(y = 48)'])
+        nxt = R.next_step(self.b)
+        self.assertEqual((nxt['step'], nxt['stage']), ('decide', 'check'))
+        self.assertEqual(nxt['commands'][0], 'rerun the decorator: mapgen agent-in 900 --role decorator --force')
+        self.assertIn('the final check of the map failed: decorcheck: street', nxt['commands'][1])
+        self.assertEqual(nxt['commands'][-1], 'or accept the check as it is and go on to the review: mapgen accept 900 '
+                                              "check --by WHO --why '...'")
+        acc = R.accept(self.b, 'check', 'coordinator', 'the label moves in the next decorator run')
+        self.assertEqual(R.record(self.b)['accepted'], [acc])
+        self.assertEqual(R.next_step(self.b)['step'], 'review')
+        self.assertTrue(R.accepted_md(self.b)[0].startswith('- check, loop 1: accepted by coordinator on ' + N.today()))
+        R.check_done(self.b, {**result, 'criteria': {}})                    # a later pass leaves nothing open
+        self.assertIsNone(R.open_failure(self.b, 'check'))
+
+    def test_a_failed_check_in_a_loop(self):
+        self.composed_and_checked()
+        R.start(self.b, 'runner', 'x')
+        R.take(self.b, [finding('decorator')], {})
+        self.assertTrue(R.step_done(self.b, 'decorator'))
+        self.assertTrue(R.step_done(self.b, 'compose'))
+        bad = {'gate': {'svg': False}, 'gate_enforced': ['svg'], 'criteria': {}}
+        R.check_done(self.b, bad)
+        nxt = R.next_step(self.b)
+        self.assertEqual((nxt['step'], nxt['stage'], nxt['errors']), ('decide', 'check', ['gate: svg failed']))
+        self.assertTrue(nxt['commands'][0].startswith('rerun the cartographer: '))
+        R.accept(self.b, 'check', 'coordinator', 'ok')
+        self.assertEqual(R.next_step(self.b)['why'], 'review loop 1, review 2 of 3')
+
+    def test_a_failed_compose(self):
+        self.composed_and_checked()
+        R.fail(self.b, 'compose', ['drawing.svg: not a valid drawing'], 'compose failed')
+        nxt = R.next_step(self.b)
+        self.assertEqual((nxt['step'], nxt['stage']), ('decide', 'compose'))
+        self.assertFalse([c for c in nxt['commands'] if 'mapgen accept' in c])
+        with self.assertRaises(SystemExit):
+            R.accept(self.b, 'compose', 'coordinator', 'x')
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:          # the cartographer ran again
+            fh.write('{"new": 1}\n')
+        self.assertIsNone(R.open_failure(self.b, 'compose'))
+
+
 MAP = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g id="terrain"><g id="terrain.gen">'
        '<path id="floor.street" class="rm-f-floor_built" style="fill:#f1daa4" d="M20,20 L220,20 L220,120 L20,120 Z"/>'
        '</g><g id="terrain.art"/></g><g id="walls"><g id="walls.gen.walls"><path d="M20,20 L220,20" '

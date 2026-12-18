@@ -27,8 +27,7 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   styles and an empty group per room; nothing drawn);
 - after `agent-in --from-failed` (a send-back after agent-out refused the attempt, SPEC 22): the failed attempt's outputs
   in place of the previous ones, and previous/ with its notes.md, findings.json and last check report;
-- the decorator: the approved drawing.svg (its input, never its output), unwalked.json (the floor nobody walks, each
-  piece with its reason, box and how much of it the drawing holds, from decorcheck.unwalked_doc), the water seen from
+- the decorator: the approved drawing.svg (its input, never its output), the water seen from
   above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, or prepared ones
   (the canvas with the drawing's areas, no labels).
 
@@ -281,7 +280,7 @@ def _room_areas(bundle):
 
 def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_failed=False, by=None):
     """Fill the role's sandbox. Refuses to replace one whose out/ holds work, unless `force` or `from_failed`. With
-    `from_failed` (a send-back after agent-out refused the attempt, SPEC 22) the new sandbox starts from the old one's
+    `from_failed` (a rerun after agent-out refused the attempt, SPEC 22) the new sandbox starts from the old one's
     out/: its outputs replace the previous outputs from zones/, and previous/ holds its notes, findings and last check
     report. The rounds start afresh. The reviewer's sandbox opens a review loop when the map has never been reviewed
     (`by` opens it), and is refused unless a review is what comes next (review.next_step). Returns the folder."""
@@ -296,6 +295,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
             raise SystemExit(f'{out} holds work: run agent-out first, or --force to discard it')
         from . import review
         review.open_for_review(bundle, by or 'runner')
+    else:
+        from . import review
+        review.may_rerun(bundle, role)            # the cap on extra runs after failures (SPEC 22.7)
     failed = failed_attempt(folder, R) if from_failed else {}
     failed_px = LY.px_folder(folder)
     if os.path.isdir(out) and os.listdir(out) and not (force or from_failed):
@@ -423,8 +425,8 @@ def failed_attempt(folder, R):
 
 
 def _drawing_files(bundle, repo, R, folder, placed, link):
-    """The files of the roles in px beyond the common ones: stencils, gallery (the drawing roles), exits, brief, the
-    decorator's unwalked.json, features and the layer maps (and the water, for the decorator and the reviewer)."""
+    """The files of the roles in px beyond the common ones: stencils, gallery (the drawing roles), exits, brief,
+    features and the layer maps (and the water, for the decorator and the reviewer)."""
     from . import brief
 
     def place(rel, text):
@@ -456,9 +458,6 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     place('exits.json', json_text(_px_exits(exits_doc(bundle, repo), bundle.frame())))
     brief.build(bundle, repo)                     # from the notes and trim as they are now
     link(brief.path(bundle), 'brief.md')
-    if R.name == 'decorator':
-        from . import decorcheck
-        place('unwalked.json', json_text(decorcheck.unwalked_doc(bundle, repo)))
     extracted = bundle.extract
     has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
     if has_layers:
@@ -726,8 +725,11 @@ def process_problems(folder, role=None):
 
 def take_out(bundle, repo='.', role='cartographer'):
     """agent-out: the role's check on its sandbox, then (no errors, sandbox clean) its outputs to zones/, with its
-    findings and the run recorded in its status file (SPEC 21). The
-    surveyor's check is `extract cover` on out/trim.json, and its trim is replayed (`extract build`) once copied."""
+    findings and the run recorded in its status file (SPEC 21). The surveyor's check is `extract cover` on
+    out/trim.json, and its trim is replayed (`extract build`) once copied. A check with errors copies nothing: the
+    failure is recorded in the role's status file (review.fail) and the coordinator decides, rerun or accept
+    (`mapgen next`, `mapgen accept`, SPEC 22.7). A sandbox that fails L11 is refused outright: a leak is never
+    accepted."""
     t0 = time.time()
     R = ROLES[role]
     folder = folder_of(bundle, role)
@@ -739,31 +741,60 @@ def take_out(bundle, repo='.', role='cartographer'):
         raise SystemExit(f'{folder}: the sandbox fails L11, nothing copied:\n  ' + '\n  '.join(problems))
     if role == REVIEWER:
         return _take_review(bundle, folder, t0)
-    from . import notes as N
     findings = _read_findings(folder)
+    errors, summary = role_check(bundle, folder, R, repo)
+    if errors:
+        from . import review
+        f = review.fail(bundle, role, errors, f'agent-out refused the attempt: {summary}',
+                        outputs=_outputs_sha(folder, R))
+        bundle.log('agent-out', t0, role=role, failed=f['id'], errors=len(errors))
+        raise SystemExit(f'{bundle.map}: {summary}; nothing copied. Recorded as {f["id"]} in {role}.status.json: the '
+                         f'coordinator reruns or accepts it, `mapgen next {bundle.map}` gives both commands')
+    copied = _copy_out(bundle, folder, R, findings, lambda took: f'{summary}; agent-out took {took} into zones/')
+    bundle.log('agent-out', t0, role=role, copied=','.join(copied), findings=len(findings))
+    return copied
+
+
+def role_check(bundle, folder, R, repo='.'):
+    """([error lines], summary) of the role's check on its sandbox outputs: extract cover for the surveyor, else the
+    last counted round (round_problem) and drawcheck or decorcheck run on out/ as it is."""
+    if R.name == 'surveyor':
+        from . import extract
+        _, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, os.path.join(folder, 'out',
+                                                                                             R.outputs[0])))
+        shares = ', '.join(f"{x['layer']} {x['visible_share']:.3f}" for x in report['layers'])
+        if report['passed']:
+            return [], (f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f})")
+        errors = [f"cover: layer {x['layer']} shows {x['visible_share']:.3f} of its floor (goal {report['goal']})"
+                  for x in report['layers'] if x['visible_share'] < report['goal']]
+        if report['overall']['visible_share'] < report['goal']:
+            errors.append(f"cover: all layers show {report['overall']['visible_share']:.3f} of the floor (goal "
+                          f"{report['goal']})")
+        return errors, f'extract cover fails ({shares})'
+    if R.name == 'decorator':
+        from . import decorcheck as check
+    else:
+        from . import drawcheck as check
+    problem = round_problem(folder, R)
+    res = check.run(bundle, folder, repo, count=False)
+    errors = [f'{e["check"]}: {e["message"]}' + (f' at ({e["at"][0]:.0f}, {e["at"][1]:.0f})' if e.get('at') else '')
+              for e in res['errors']]
+    if errors:                                    # the round's own problem says no more than these
+        return errors, f'{R.check} has {len(errors)} errors, see {os.path.join(folder, R.check + ".md")}'
+    if problem:
+        return [problem], problem
+    return [], (f'{R.check} passed with {len(res["warnings"])} warnings in {rounds_used(folder, R)} rounds and '
+                f'{len(_log_lines(folder, PREVIEW_LOG))} previews')
+
+
+def _copy_out(bundle, folder, R, findings, what, accepted=None):
+    """The role's outputs from out/ to zones/ (read-only copies), the surveyor's trim replayed, the run recorded
+    (notes.record_run, with `accepted` when the coordinator let a failure through) and the open review loop told.
+    `what` gives the history line from the names copied. Returns them."""
+    from . import notes as N
+    from . import review
     if R.draws and LY.px_folder(folder):          # their boxes and words are in px (layout.units_box)
         findings = [{**f, 'units': 'px'} for f in findings]
-    if role == 'surveyor':
-        from . import extract
-        text, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, main))
-        if not report['passed']:
-            raise SystemExit(f'{bundle.map}: extract cover fails on {main}; nothing copied\n{text}')
-        shares = ', '.join(f"{x['layer']} {x['visible_share']:.3f}" for x in report['layers'])
-        summary = f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f})"
-    else:
-        if role == 'decorator':
-            from . import decorcheck as check
-        else:
-            from . import drawcheck as check
-        problem = round_problem(folder, R)
-        if problem:
-            raise SystemExit(f'{bundle.map}: {problem}; nothing copied')
-        res = check.run(bundle, folder, repo, count=False)
-        if res['errors']:
-            raise SystemExit(f'{bundle.map}: {R.check} has {len(res["errors"])} errors, see '
-                             f'{os.path.join(folder, R.check + ".md")}; nothing copied')
-        summary = (f'{R.check} passed with {len(res["warnings"])} warnings in {rounds_used(folder, R)} rounds and '
-                   f'{len(_log_lines(folder, PREVIEW_LOG))} previews')
     copied = []
     for name in R.outputs:
         p = os.path.join(folder, 'out', name)
@@ -777,13 +808,32 @@ def take_out(bundle, repo='.', role='cartographer'):
             os.chmod(tmp, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
             os.replace(tmp, dst)
             copied.append(name)
-    if role == 'surveyor':
+    if R.name == 'surveyor':
         from . import extract
         extract.build(bundle)
-    N.record_run(bundle, role, f'{summary}; agent-out took {", ".join(copied)} into zones/', findings)
-    from . import review
-    review.step_done(bundle, role)                # a fix of the open review loop, if there is one (SPEC 27)
-    bundle.log('agent-out', t0, role=role, copied=','.join(copied), findings=len(findings))
+    N.record_run(bundle, R.name, what(', '.join(copied)), findings, accepted=accepted)
+    review.step_done(bundle, R.name)              # a fix of the open review loop, if there is one (SPEC 27)
+    return copied
+
+
+def accept(bundle, role, failure, accepted, repo='.'):
+    """`mapgen accept` for a role: the failed attempt still in its sandbox (out/ as it was when agent-out recorded
+    `failure`) goes to zones/ as agent-out would have taken it, with the accept recorded. Returns the files copied."""
+    t0 = time.time()
+    R = ROLES[role]
+    folder = folder_of(bundle, role)
+    if not os.path.exists(os.path.join(folder, 'out', R.outputs[0])):
+        raise SystemExit(f'{folder}: out/ holds no {R.outputs[0]}: the failed attempt is gone, nothing to accept')
+    if failure.get('outputs') and _outputs_sha(folder, R) != failure['outputs']:
+        raise SystemExit(f'{folder}: out/ changed since agent-out recorded {failure["id"]}: run agent-out again, then '
+                         'accept what it records')
+    problems = verify(folder, repo, pin=False)
+    if problems:
+        raise SystemExit(f'{folder}: the sandbox fails L11, a leak is never accepted:\n  ' + '\n  '.join(problems))
+    copied = _copy_out(bundle, folder, R, _read_findings(folder),
+                       lambda took: f'accepted by {accepted["by"]} with {len(failure["errors"])} errors '
+                                    f'({failure["id"]}): {accepted["why"]}; took {took} into zones/', accepted)
+    bundle.log('accept', t0, role=role, failure=failure['id'], copied=','.join(copied))
     return copied
 
 

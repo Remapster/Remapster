@@ -22,7 +22,7 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 - `gallery/` shows how the style's artist draws other places. Learn the style from it. It never shows this place.
 - Write only into `out/`, `scratch/`, `views/` and `preview/`. Everything else here is read-only.
 - No raster images, fonts, scripts, filters, clip paths, inline styles, transforms or stencils (`<use>`) in the SVG. Colours and widths come from the token classes in the file you start from, never from attributes.
-- Do not draw shading, the grid, the title banner, the compass or labels into the SVG. Do not write `labels.json`: labels are a later step.
+- Do not draw shading, the grid, the title banner, the compass or labels into the SVG. Labels are the decorator's, a later step.
 - Do not draw anything that is not a wall or floor: no door symbol, post, sign, porch, kerb, block, fountain, statue, tower, building, tree or counter, and nothing at all inside a room. drawcheck rejects each one. A thin block that is really a wall is drawn as a wall. The floor under a landmark is still yours: draw it.
 - Do not draw floor where the pictures show none (a roof, the top of a wall), except faintly as `context`.
 - Do not draw stairs. Where the floor rises or falls with no wall (a flight, a ramp), it is plain floor in your drawing.
