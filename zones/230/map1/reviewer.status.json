@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "fixing",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -273,10 +273,65 @@
      "done": [
       "cartographer",
       "decorator",
-      "compose"
+      "compose",
+      "check"
      ]
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-17",
+    "how": "3 reviews, and the fixes for the last one made",
+    "seen": [
+     "cartographer:review-1-1-01",
+     "cartographer:review-1-1-02",
+     "cartographer:review-1-1-03",
+     "cartographer:review-1-1-07",
+     "cartographer:review-1-1-08",
+     "cartographer:review-1-1-09",
+     "cartographer:review-1-1-10",
+     "cartographer:review-1-1-11",
+     "cartographer:review-1-2-01",
+     "cartographer:review-1-2-02",
+     "cartographer:review-1-2-05",
+     "cartographer:review-1-3-01",
+     "cartographer:review-1-3-03",
+     "decorator:review-1-1-04",
+     "decorator:review-1-1-05",
+     "decorator:review-1-1-06",
+     "decorator:review-1-1-12",
+     "decorator:review-1-1-13",
+     "decorator:review-1-1-14",
+     "decorator:review-1-2-03",
+     "decorator:review-1-2-04",
+     "decorator:review-1-2-06",
+     "decorator:review-1-3-02",
+     "decorator:review-1-3-04"
+    ],
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+      "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "48e009216c4fcc8b0402dcac768dbd47dea3d159",
+      "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+      "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+      "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+     },
+     "decorator": {
+      "decorator.notes.json": "5178d95304d9e2b909b5f9f8d7f84d4c1184b46c",
+      "drawing.svg": "9319ce24a30b04e09024de0bd5337cc09f2d816b",
+      "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+      "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+      "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -299,6 +354,11 @@
    "by": "reviewer",
    "at": "2026-12-17",
    "what": "loop 1 review 3: 4 findings, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-17",
+   "what": "loop 1 completed: 3 reviews, and the fixes for the last one made"
   }
  ]
 }
