@@ -10,9 +10,9 @@ from PIL import Image, ImageDraw
 from . import compose, imgio
 from .bundle import file_hash
 
+from .agent.ximap import MAKERS   # noqa: E402  each maker's colour (one table for the repository and the sandbox)
+
 NEAR = 1.0                        # yalm round a layer's target floor still taken from that layer (railings, walls)
-# Each maker's colour, which its darkest ink takes; lighter fills become tints of it.
-MAKERS = {'cartographer': (0, 70, 210), 'decorator': (225, 60, 0), 'compose': (90, 90, 90), 'by hand': (0, 135, 60)}
 INK, PALE = 0.2, 0.95             # the luminance that becomes the full colour, and the one that becomes white
 
 
@@ -159,17 +159,6 @@ def role_svg(svg, labels):
     return etree.tostring(root, encoding='unicode')
 
 
-def role_key():
-    f = _ximap().font(19)
-    key = Image.new('RGB', (160, 14 + 28 * len(MAKERS)), (255, 255, 255))
-    d = ImageDraw.Draw(key)
-    d.rectangle((0, 0, key.width - 1, key.height - 1), outline=(0, 0, 0))
-    for k, (name, rgb) in enumerate(MAKERS.items()):
-        d.rectangle((10, 12 + 28 * k, 32, 30 + 28 * k), fill=rgb)
-        d.text((42, 21 + 28 * k), name, fill=(0, 0, 0), font=f, anchor='lm')
-    return key
-
-
 def roles(view):
     x = _ximap()
     path = view.use(view.place.svg('map.svg'))
@@ -180,7 +169,7 @@ def roles(view):
     labels = compose.read_labels(view.use(found)) if os.path.exists(found) else []
     img = view.paint(x.rsvg(x.viewport(role_svg(path, labels), view.box, view.size), view.size))
     px = np.asarray(img).astype(int)
-    return x.Picture(img, ', '.join(MAKERS), role_key(), np.ptp(px, axis=-1) == 0)     # grey: compose's paper
+    return x.Picture(img, ', '.join(MAKERS), x.role_key(), np.ptp(px, axis=-1) == 0)     # grey: compose's paper
 
 
 # ---- where a file came from, and whether it is out of date ----------------------------------------------------------------

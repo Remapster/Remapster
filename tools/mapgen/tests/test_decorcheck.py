@@ -22,8 +22,8 @@ DRAWING = TS.DRAWING.replace('<g id="walls">', f'<g id="interiors"><path id="roo
 DECOR_T = TC.HEAD + '''
 <g id="landmarks"><rect id="fountain" class="rm-f-water_city rm-m-water_edge" x="90" y="60" width="10" height="10"/></g>
 <g id="decorations">
-<rect id="planter" class="rm-m-decoration" x="60" y="50" width="10" height="10" data-explains="floor.0.planter"/>
-<path id="counter" class="rm-m-detail" d="M185,50 L185,90" data-explains="counter-note"/>
+<rect id="planter" class="rm-m-decoration" x="60" y="50" width="10" height="10"/>
+<path id="counter" class="rm-m-detail" d="M185,50 L185,90"/>
 </g>
 <g id="stairs">
 <g id="flight.east"><desc>treads seen as straight lines in the texture map</desc>{flight}</g>
@@ -116,15 +116,11 @@ class Decorator(unittest.TestCase):
 class SandboxTests(Decorator):
     def test_inputs(self):
         names = set(os.listdir(self.folder))
-        self.assertLessEqual({'skill', 'decorator.notes.json', 'drawing.svg', 'unwalked.json', 'brief.md',
+        self.assertLessEqual({'skill', 'decorator.notes.json', 'drawing.svg', 'brief.md',
                               'exits.json', 'gamemap.webp'}, names)
-        self.assertFalse({'cartographer.notes.json', 'walkable.geojson'} & names)
+        self.assertFalse({'cartographer.notes.json', 'walkable.geojson', 'unwalked.json'} & names)
         self.assertIn('decorating.md', os.listdir(self.path('skill')))
         self.assertFalse(os.access(self.path('drawing.svg'), os.W_OK))
-        with open(self.path('unwalked.json')) as fh:
-            pieces = {p['id']: p for p in json.load(fh)['pieces']}
-        self.assertIsNone(pieces['floor.0.planter']['explained_by'])
-        self.assertIn('zone_line.z1', pieces['floor.0.way']['explained_by'])
         self.assertEqual(sandbox.role_of(self.folder).name, 'decorator')
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
@@ -179,49 +175,6 @@ class CheckTests(Decorator):
 
     def test_good_decor_passes(self):
         self.assertEqual(self.errors(), [])
-        self.write()
-        r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
-        rows = {x['id']: x['by'] for x in r['measures']['explained']}
-        self.assertEqual(rows, {'floor.0.planter': ['planter'], 'floor.0.way': ['exit label zone_line.z1']})
-
-    def test_unexplained_floor_and_note(self):
-        bare = DECOR.replace(' data-explains="floor.0.planter"', '').replace(' data-explains="counter-note"', '')
-        msgs = [m for c, m in self.errors(decor=bare) if c == 'explained']
-        self.assertTrue(any('floor.0.planter' in m for m in msgs))
-        self.assertTrue(any('counter-note' in m for m in msgs))
-        far = DECOR.replace('x="60" y="50"', 'x="120" y="100"')          # named, but away from the planter
-        self.assertTrue(any('too far' in m for c, m in self.errors(decor=far)))
-        self.assertTrue(any('nothing' in m or 'no piece' in m
-                            for c, m in self.errors(decor=DECOR.replace('floor.0.planter', 'floor.0.planter x'))))
-
-    def test_rooms_need_no_decor(self):
-        """SPEC 18: a piece in a sub-area's room, or in a passage drawn in `interiors`, needs nothing; a `draw` note in
-        a room is still required."""
-        path = os.path.join(self.b.extract, 'floor.geojson')
-        bundle.write_geojson(path, bundle.read_geojson(path) + [piece('floor.0.strip', box(186, 50, 198, 90), sub_area=5)])
-        self.assertEqual(self.errors(), [])
-        doc = {p['id']: p['explained_by'] for p in decorcheck.unwalked_doc(self.b, self.repo.root)['pieces']}
-        self.assertEqual(doc['floor.0.strip'], 'in a room: none needed')
-        self.assertIsNone(doc['floor.0.planter'])
-        self.write()
-        r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
-        rows = {x['id']: (x['by'], x['in_room']) for x in r['measures']['explained']}
-        self.assertEqual(rows['floor.0.strip'], ([], True))
-        self.assertEqual(rows['floor.0.planter'], (['planter'], False))
-        msgs = [m for c, m in self.errors(decor=DECOR.replace(' data-explains="counter-note"', ''))]
-        self.assertEqual(len(msgs), 1)
-        self.assertIn('counter-note', msgs[0])
-
-    def test_a_passage_drawn_as_a_room_needs_no_decor(self):
-        from shapely.geometry import Polygon
-        d = decorcheck.DC.Drawing()
-        d.floors, d.interiors = {0: box(0, 0, 50, 50)}, box(60, 0, 80, 20)
-        p = {'sub_area': None, 'context': False, 'level': 0, 'geom': box(62, 2, 70, 10)}
-        self.assertTrue(decorcheck.in_room(p, d))
-        self.assertFalse(decorcheck.in_room({**p, 'level': 1}, d))             # a walkway over the passage
-        self.assertFalse(decorcheck.in_room({**p, 'geom': box(2, 2, 9, 9)}, d))
-        d.interiors = Polygon()
-        self.assertFalse(decorcheck.in_room(p, d))
 
     def test_water(self):
         """SPEC 23: decor water lies inside the water seen from above and off the drawn floor (1 yalm of slack)."""
@@ -314,6 +267,9 @@ class CheckTests(Decorator):
 
     def test_labels(self):
         cases = [({**SHOP, 'anchor': {'map': [300, 300]}}, 'off any floor region'),
+                 ({**STREET, 'note': ''}, 'no `note`'),
+                 ({**STREET, 'anchor': {'map': [60, 20]}}, 'crosses a `walls` line'),
+                 ({**STREET, 'anchor': {'map': [60, 48]}}, 'a grid line runs through its text (the line between rows 1 and 2, y = 192 px)'),
                  ({**SHOP, 'room': 7}, 'not in that room'),
                  ({k: v for k, v in SHOP.items() if k != 'room'}, 'say so with "room"'),
                  ({**STREET, 'note': 'I know this street'}, 'does not start with a source'),
@@ -322,6 +278,32 @@ class CheckTests(Decorator):
             others = [x for x in (SHOP, STREET) if x['id'] != lab['id']]
             msgs = [m for c, m in self.errors(labels=[lab, *others])]
             self.assertTrue(any(want in m for m in msgs), (want, msgs))
+        self.assertTrue(any('duplicate label id street' in m for c, m in self.errors(labels=[SHOP, STREET, STREET])))
+
+    def test_leaders_are_optional(self):
+        """A label may have no leader; one that has a leader ends on floor."""
+        bare = {k: v for k, v in SHOP.items() if k != 'leader'}
+        self.assertEqual(self.errors(labels=[bare, STREET]), [])
+        off = {**STREET, 'anchor': {'map': [300, 30]}}
+        self.assertEqual([c for c, m in self.errors(labels=[SHOP, off]) if 'off any floor' in m], [])
+        msgs = [m for c, m in self.errors(labels=[SHOP, {**off, 'leader': {'points': [[0, 10]]}}])]
+        self.assertTrue(any('off any floor region' in m for m in msgs), msgs)
+
+    def test_grid_lines(self):
+        """The text box sits between two horizontal grid lines (32 map units from 16, as compose draws them), in
+        map units and in px."""
+        self.assertEqual(decorcheck.grid_lines_through(box(20, 50, 60, 78)), [])
+        self.assertEqual(decorcheck.grid_lines_through(box(20, 70, 60, 90)), [80.0])
+        self.assertEqual(decorcheck.grid_lines_through(box(20, 80, 60, 90)), [])          # touching a line is fine
+        self.assertEqual(decorcheck.grid_lines_through(box(500, 70, 510, 90)), [])        # beside the grid
+        across = {**STREET, 'anchor': {'map': [60, 48]}}
+        self.write(labels=[SHOP, across], px=True)
+        r = decorcheck.run(self.b, self.folder, self.repo.root, count=False)
+        msgs = [e['message'] for e in r['errors'] if 'grid line' in e['message']]
+        self.assertEqual(len(msgs), 1, r['errors'])
+        self.assertIn('(the line between rows 1 and 2, y = 192 px)', msgs[0])     # the same in px
+        self.assertEqual(decorcheck.grid_line_name(16), 'the top line of row 1, y = 64 px')
+        self.assertEqual(decorcheck.grid_line_name(496), 'the bottom line of row 15, y = 1984 px')
 
     def test_rounds_and_agent_out(self):
         self.write(px=True)

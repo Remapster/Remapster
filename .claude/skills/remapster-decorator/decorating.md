@@ -4,7 +4,7 @@ You are the decorator. The cartographer has drawn the floorplan of one place in 
 
 **The game's own map is the composition to follow.** What it draws as a landmark, you draw. What it names, you label, where it puts the name. What it leaves out, you leave out. Keep its hand-drawn look: a few clear shapes, not a plan.
 
-**Notes.** `decorator.notes.json` holds instructions for this map from the owner. They override the general rules below where they differ. A note of kind `draw` asks for a decoration: name the note's id in that decoration's `data-explains` (below).
+**Notes.** `decorator.notes.json` holds instructions for this map from the owner. They override the general rules below where they differ. Notes are instructions to follow with judgement, not a rigid system: a note may give exact px ranges, none at all, or a direction in words ("the fountain sits a little north of the square's middle"). A note of kind `draw` asks for a decoration: draw it where the note and the place say, and say in `out/notes.md` what you drew for it. A note of kind `fix` is a problem the reviewer found in the finished map (its cell, severity, category and what to change, SPEC 27): fix each one, keep the earlier ones fixed, and name each `fix` note's id in a finding saying what you changed, or why you did not.
 
 Your folder is `decor-in/` (in full: `<work root>/runs/<zone>/map<N>/decor-in/`, the path in your prompt, called `<sandbox>` below; `uv run -q python -m tools.mapgen workdir` prints the work root, and map key `245` is `245/map1`, `151_2` is `151/map2`). Everything you may look at is in it. You write `out/decor.svg`, `out/labels.json`, `out/notes.md` and `out/findings.json`, and may keep throwaway scripts.
 
@@ -29,7 +29,6 @@ Read `brief.md` once, at the start, with the Read tool, and note what you need f
 |---|---|
 | `decorator.notes.json` | the notes for this map (above) |
 | `drawing.svg` | the approved floorplan, in groups by area. Its pieces on the layer `interiors` are the rooms |
-| `unwalked.json` | the floor nobody walks: each piece's id, reason (water, behind a counter, raised or closed off, past an exit), box, room, area and how much of it the floorplan holds. Pieces with `explained_by` need nothing from you (an exit label explains them, or they are in a room) |
 | `brief.md` | the earlier roles' findings, the map's kind and scale, levels, exits, doors, the Rooms table, markers (shopkeepers stand at the shop markers), and "The pictures": each layer and the scenery the surveyor marked in it (towers, arcs, ramparts, stairways past the exits) |
 | `water.webp` | the water seen from above, with the floor and walkways over it: grey where there is water (its height; the sidecar `.json` has the min and max in yalm), transparent elsewhere. Missing when no water shows. It runs on to the map's edge where the water is open sea or a lake with no shore |
 | `gamemap.webp` | the game's own map: its landmarks and its names. Offset from the data; `ximap`'s `original` types line it up |
@@ -58,7 +57,7 @@ A box runs from its top-left to its bottom-right corner: px of the map (`1200,64
 
 The types you use most: `original` (the game's map, already moved to line up with the data: take landmark and label positions from it), `original-decor` and `texture-decor` (the floorplan as red lines and your current decor in blue over the game map or the texture map), `decor` (your decor in its own style over the faded floorplan), `texture`, `height` (blue low to red high: where it climbs with no wall, look for stairs), `steps`, `water` and `map` (the last `compose --preview`). Name a layer after a colon (`texture:upper`) or `all`. Your decor means `out/decor.svg`, or the `decor.svg` you started from while `out/` has none. A type whose file is missing is left out with one line saying why (exit code 3).
 
-First look at the gallery, then the whole game map two cells at a time (`ximap crop <zone> <map> A-1 B-2 --zoom 2 --maps original,texture`): list its landmarks and its names with where it prints them. Then go to each piece in `unwalked.json` and each note.
+First look at the gallery, then the whole game map two cells at a time (`ximap crop <zone> <map> A-1 B-2 --zoom 2 --maps original,texture`): list its landmarks and its names with where it prints them. Then go to each note, and to the floor nobody walks that the brief lists.
 
 ## What you draw
 
@@ -85,9 +84,9 @@ A stencil is `<use href="#rm-<name>" x=".." y=".." width=".." height=".."/>`: wi
 
 **Plain lines and shapes.** Draw everything with lines, circles, rectangles, ellipses, polygons and arcs, filled flat where a fill helps. Put points on whole px where you can. Line styles come only from the style guide's classes: most are solid, and `rm-s-trail` is the dashed one, for a trail or wherever the game map dashes a line. Never write `stroke-dasharray` or opacity by hand. No shading, no hatching that imitates shading, no soft edges: `compose` shades from the height maps. `decorcheck` refuses hand-written dashes and opacity, shading washes and pattern fills.
 
-**Explain every piece of floor nobody walks outside rooms.** Each piece in `unwalked.json` without `explained_by` gets a decoration within 2 yalm of it whose `data-explains` names the piece's id (several ids, space-separated, if one decoration explains several pieces). Pick what the place shows: water for water, a planter or a plinth for raised floor, a rail or an outline for a slope nobody can climb. A note of kind `draw` is named the same way, inside its box. Give your elements short ids (`fountain.basin`, `counter.kshama`).
+**Floor nobody walks.** The brief lists the floor nobody walks, with the reason for each piece. Outside rooms, where the game map or the place shows why nobody walks there, draw it: water for water, a planter or a plinth for raised floor, a rail or an outline for a slope nobody can climb, trees. Nothing checks this piece by piece: draw what helps the reader. Give your elements short ids (`fountain.basin`, `counter.kshama`).
 
-**Rooms are free.** The cartographer leaves rooms empty, and nothing in them is required of you: counters, shelves and other short raises need no line. Draw something in a room only where it helps the reader, in simple lines, circles, squares and polygons. A note of kind `draw` is still required, in a room too.
+**Rooms are free.** The cartographer leaves rooms empty, and nothing in them is required of you: counters, shelves and other short raises need no line. Draw something in a room only where it helps the reader, in simple lines, circles, squares and polygons. A note of kind `draw` asks for one there all the same.
 
 **Doors.** The cartographer leaves a plain opening in the wall at each door. Where the symbol helps the reader, place the `door` stencil in the opening: `<use href="#rm-door" .../>` in `doors`, its point on the door (the brief's Doors table), within 1 yalm of it, turned along the wall with `transform="rotate(a cx cy)"`. Doors are optional. An older `drawing.svg` may have its own symbols on a `doors` layer: do not draw those again.
 
@@ -99,7 +98,7 @@ The cartographer draws no water; you do. `compose` puts your `water` layer under
 
 - Draw water where the game map shows it, inside `water.webp`, and only there. Do not draw it over the drawn floor, not even under a bridge: stop it at the floor's edge (`decorcheck` allows 1 yalm).
 - Water that is only endless water (the open sea round a harbour, a lake that runs off the map) is not drawn to the map's edge. Draw it a little way out from the shore and stop, the way the hand-drawn maps let the sea fade into the paper. `compose` fades your water out along every edge that does not touch the floor.
-- A fountain's basin or a channel in a street is water too, if `water.webp` shows it. Floor in `unwalked.json` with the reason water is explained by the water shape over it (`data-explains`).
+- A fountain's basin or a channel in a street is water too, if `water.webp` shows it.
 
 ### Stairs
 
@@ -129,8 +128,9 @@ The cartographer drew every rise or fall with no wall as plain floor. You find t
  "note": "gamemap: printed at (1124, 1200)"}
 ```
 
-- Types: `place` for squares and streets (no leader, inside the place, rotated along a street that is not level), `building` for shops and buildings (with a leader), `region` for districts, `door` for named doors.
-- **Every leader ends on floor**: the anchor is on drawn floor or inside a room. A shop's leader ends inside its own room in `interiors`, and the label says which room in `room`.
+- Types: `place` for squares and streets (no leader, inside the place, rotated along a street that is not level), `building` for shops and buildings (usually with a leader), `region` for districts, `door` for named doors.
+- **Leaders are optional.** Leave `leader` out where the label sits on or right by what it names. **A leader you draw ends on floor**: its anchor is on drawn floor or inside a room. A shop's leader ends inside its own room in `interiors`, and the label says which room in `room`.
+- **Between two grid lines.** The map grid's horizontal lines run every 128 px from y = 64 (64, 192, 320, ... 1984), the lines `compose` draws and `ximap crop ... --gridlines` shows. A label's text box sits between two of them: no grid line runs through its text. Touching a line is fine. Check it on the preview or with `--gridlines`; `decorcheck` refuses a label a line runs through and names the line.
 - Follow the style sheet: building labels stack in tidy columns beside the town, each leader runs level and bends once into its building. Labels never cross a wall line; leaders may.
 - Do not repeat the exit labels in `exits.json`.
 
@@ -139,7 +139,7 @@ The cartographer drew every rise or fall with no wall as plain floor. You find t
 1. Water.
 2. Landmarks.
 3. Stairs: candidates from the height maps, then the texture map for each. Then the doors.
-4. Decorations, one for each piece of floor nobody walks outside rooms and each `draw` note.
+4. Decorations: what the game map shows on the floor nobody walks, and each `draw` note.
 5. Labels and leader lines.
 
 ## Checking and revising
@@ -149,7 +149,7 @@ mapgen decorcheck <map>                              # one round: writes decor-i
 mapgen compose <map> --preview --role decorator      # writes decor-in/preview/map.png and prints a free check; 3 per round
 ```
 
-`decorcheck` errors: the floorplan changed; water outside `water.webp` or over the drawn floor (more than 1 yalm² beyond a 1-yalm margin); a piece of floor nobody walks outside rooms, or a `draw` note, with nothing that explains it; a door symbol with no door, or one the floorplan already has; a hand-written dash or opacity, a shading wash or a pattern fill; a label with no source, a box across a wall, a leader that does not end on floor, a room label off its room; a tread off the drawn floor, a flight whose treads are not square to the rise under them (within 15° of the level height map's slope) or that stands on flat floor; any trace of material you were never given. Warnings: labels that overlap. Fix every error. `decorcheck-details.md` has the tables (what explains each piece, the notes, the stairs, the labels); open it only when a line is not enough.
+`decorcheck` errors: the floorplan changed; water outside `water.webp` or over the drawn floor (more than 1 yalm² beyond a 1-yalm margin); a door symbol with no door, or one the floorplan already has; a hand-written dash or opacity, a shading wash or a pattern fill; a label with no source or a duplicate id, a box across a wall, a grid line through its text, a leader that does not end on floor, a room label off its room; a tread off the drawn floor, a flight whose treads are not square to the rise under them (within 15° of the level height map's slope) or that stands on flat floor; any trace of material you were never given. Warnings: labels that overlap. Fix every error. `decorcheck-details.md` has the tables (the stairs, the labels); open it only when a line is not enough.
 
 Then look at the preview beside the game map and the gallery. Ask whether it reads like the game map: the same landmarks, the same names in the same places, stairs where the place climbs, hand-drawn and uncluttered. Stop after 3 rounds, or when a round changes nothing.
 

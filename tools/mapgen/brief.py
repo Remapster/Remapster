@@ -272,7 +272,7 @@ def text(bundle, repo='.'):
         lines += ['', '## Floor nobody walks', '', 'Floor the pictures show that no path reaches: a fountain\'s basin, '
                   'the strip behind a counter, a planter, a raised plinth. It is still floor: draw it as floor (in '
                   'its room\'s outline when it is in a room). Water is the decorator\'s: draw no water. Someone '
-                  'else explains later why it is not walkable (a tree, a basin). drawcheck counts it '
+                  'else draws later why nobody walks there (a tree, a basin). drawcheck counts it '
                   'as floor.', '',
                   '| piece | level | room | yalm² | box (px) | reason |', '|---|---|---|---|---|---|']
         lines += [f'| {x["id"]} | {x["level"]} | {x["sub_area"] or ""} | {x["area"]} | {_bbox(x["geom"].bounds)} | '

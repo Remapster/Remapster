@@ -27,8 +27,7 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   styles and an empty group per room; nothing drawn);
 - after `agent-in --from-failed` (a send-back after agent-out refused the attempt, SPEC 22): the failed attempt's outputs
   in place of the previous ones, and previous/ with its notes.md, findings.json and last check report;
-- the decorator: the approved drawing.svg (its input, never its output), unwalked.json (the floor nobody walks, each
-  piece with its reason, box and how much of it the drawing holds, from decorcheck.unwalked_doc), the water seen from
+- the decorator: the approved drawing.svg (its input, never its output), the water seen from
   above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, or prepared ones
   (the canvas with the drawing's areas, no labels).
 
@@ -118,7 +117,17 @@ class Role:
         root = os.path.join(repo, self.skill)
         skill = [(f'skill/{n}', f'{self.skill}/{n}') for n in sorted(os.listdir(root))
                  if os.path.isfile(os.path.join(root, n))]
+        if self.name == REVIEWER:                 # the viewer, the style, and the rules of the roles it reviews
+            rules = [(f'rules/{r}/{n}', f'{SKILLS}/remapster-{r}/{n}') for r in RULES
+                     for n in sorted(os.listdir(os.path.join(repo, SKILLS, f'remapster-{r}')))
+                     if n.endswith('.md') and n != 'SKILL.md']
+            return skill + [d for d in COMMON_DOCS if d[0] != 'measure.py'] + rules
         return skill + (COMMON_DOCS if self.draws else [])
+
+    @property
+    def in_px(self):
+        """Whether the sandbox is in px of the 2048 px map (SPEC 25): the drawing roles' and the reviewer's."""
+        return self.draws or self.name == REVIEWER
 
 
 ROLES = {'surveyor': Role('surveyor', 'survey-in', 'cover', ('trim.json',), SURVEYED,
@@ -128,6 +137,13 @@ ROLES = {'surveyor': Role('surveyor', 'survey-in', 'cover', ('trim.json',), SURV
          'decorator': Role('decorator', 'decor-in', 'decorcheck', ('decor.svg', 'labels.json'),
                            ('decor.svg', 'labels.json'), ('decorator.notes.json', 'drawing.svg') + DATA + SURVEYED,
                            inputs=('drawing.svg',))}
+REVIEWER = 'reviewer'
+RULES = ('surveyor', 'cartographer', 'decorator')
+# The reviewer (SPEC 27): what it may see of the map's folder, besides the brief, the pictures and the game map.
+REVIEW_NOTES = tuple(f'{r}.notes.json' for r in RULES + (REVIEWER,))
+REVIEW_FILES = ('map.svg', 'drawing.svg', 'decor.svg', 'labels.json')
+ROLES[REVIEWER] = Role(REVIEWER, 'review-in', 'review', ('findings.json', 'review.md'), (),
+                       REVIEW_NOTES + REVIEW_FILES + DATA + SURVEYED, inputs=REVIEW_FILES, draws=False)
 ORDER = tuple(ROLES)
 # Calls that run a check without its log: importing the pipeline's code instead of running its CLI (SPEC 19).
 BYPASS = re.compile(r'\b(?:from|import)\s+tools\b|preview_check|tools\.mapgen\.(?:drawcheck|decorcheck|compose)\b')
@@ -262,15 +278,26 @@ def _room_areas(bundle):
     return [(f'room-{sa}', f'Room {sa}') for sa in sorted(r for r in rooms if r is not None and r not in out)]
 
 
-def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_failed=False):
+def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_failed=False, by=None):
     """Fill the role's sandbox. Refuses to replace one whose out/ holds work, unless `force` or `from_failed`. With
-    `from_failed` (a send-back after agent-out refused the attempt, SPEC 22) the new sandbox starts from the old one's
+    `from_failed` (a rerun after agent-out refused the attempt, SPEC 22) the new sandbox starts from the old one's
     out/: its outputs replace the previous outputs from zones/, and previous/ holds its notes, findings and last check
-    report. The rounds start afresh. Returns the folder."""
+    report. The rounds start afresh. The reviewer's sandbox opens a review loop when the map has never been reviewed
+    (`by` opens it), and is refused unless a review is what comes next (review.next_step). Returns the folder."""
     t0 = time.time()
     R = ROLES[role]
     folder = folder_of(bundle, role)
     out = os.path.join(folder, 'out')
+    if R.name == REVIEWER:
+        if from_failed:
+            raise SystemExit('agent-in --role reviewer: a review starts afresh; use --force')
+        if os.path.isdir(out) and os.listdir(out) and not force:
+            raise SystemExit(f'{out} holds work: run agent-out first, or --force to discard it')
+        from . import review
+        review.open_for_review(bundle, by or 'runner')
+    else:
+        from . import review
+        review.may_rerun(bundle, role)            # the cap on extra runs after failures (SPEC 22.7)
     failed = failed_attempt(folder, R) if from_failed else {}
     failed_px = LY.px_folder(folder)
     if os.path.isdir(out) and os.listdir(out) and not (force or from_failed):
@@ -295,12 +322,14 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         placed[rel] = src
     frame = bundle.frame()
     frame['params'] = {k: v for k, v in frame['params'].items() if k not in CHECK_PARAMS}
-    atomic_write(os.path.join(folder, 'frame.json'), json_text(_px_frame(frame) if R.draws else frame))
+    atomic_write(os.path.join(folder, 'frame.json'), json_text(_px_frame(frame) if R.in_px else frame))
     placed['frame.json'] = None
-    if R.draws:
+    if R.in_px:
         _drawing_files(bundle, repo, R, folder, placed, link)
+    if R.name == REVIEWER:
+        _review_maps(bundle, folder, placed)
     for name in sorted(os.listdir(bundle.cache)) if os.path.isdir(bundle.cache) else []:
-        if name == 'gamemap.json' and R.draws:
+        if name == 'gamemap.json' and R.in_px:
             with open(os.path.join(bundle.cache, name), encoding='utf-8') as fh:
                 side = json.load(fh)
             side.pop('grid', None)
@@ -313,16 +342,24 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         css = fh.read()
     for name in sorted(os.listdir(bundle.zone)):
-        if name == R.notes or name in R.inputs + R.outputs:  # copies: people edit notes while a sandbox stands
-            src, dst = os.path.join(bundle.zone, name), os.path.join(folder, name)
-            if R.draws:
-                with open(src, encoding='utf-8') as fh:
-                    atomic_write(dst, _px_text(name, fh.read(), LY.px_css(css), repo))
-            else:
-                shutil.copyfile(src, dst)
-            placed[name] = None
+        if R.name == REVIEWER:
+            if name not in REVIEW_NOTES + REVIEW_FILES or name == 'map.svg':
+                continue                          # map.svg: _review_files places it, without hand work
+        elif not (name == R.notes or name in R.inputs + R.outputs):
+            continue
+        src, dst = os.path.join(bundle.zone, name), os.path.join(folder, name)   # copies: people edit notes meanwhile
+        if R.in_px:
+            with open(src, encoding='utf-8') as fh:
+                atomic_write(dst, _px_text(name, fh.read(), LY.px_css(css), repo))
+        else:
+            shutil.copyfile(src, dst)
+        placed[name] = None
     if R.draws:
         _prepare(bundle, R, folder, css, placed)
+    if R.name == REVIEWER:
+        from . import review
+        atomic_write(os.path.join(folder, review.ROUND), json_text(review.round_doc(bundle)))
+        placed[review.ROUND] = None
     if failed:
         os.makedirs(os.path.join(folder, PREVIOUS))
     for rel, data in failed.items():               # the failed attempt over the previous outputs from zones/
@@ -333,7 +370,8 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         placed[rel] = None
     for rel in placed:
         os.chmod(os.path.join(folder, rel), 0o444)
-    for d in ('skill', 'style/stencils', 'style', 'gallery', PREVIOUS):
+    for d in [os.path.join('rules', r) for r in RULES] + ['rules', 'skill', 'style/stencils', 'style', 'gallery',
+                                                          PREVIOUS]:
         if os.path.isdir(os.path.join(folder, d)):
             os.chmod(os.path.join(folder, d), 0o555)
     for d in WRITABLE:
@@ -387,8 +425,8 @@ def failed_attempt(folder, R):
 
 
 def _drawing_files(bundle, repo, R, folder, placed, link):
-    """The cartographer's and the decorator's files beyond the common ones: stencils, gallery, exits, brief, the
-    decorator's unwalked.json, features and the layer maps."""
+    """The files of the roles in px beyond the common ones: stencils, gallery (the drawing roles), exits, brief,
+    features and the layer maps (and the water, for the decorator and the reviewer)."""
     from . import brief
 
     def place(rel, text):
@@ -406,8 +444,9 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
         sizes = json.load(fh)['stencils']
     place('style/stencils.json', json_text({k: {n: v[n] for n in ('size_px', 'anchor_px') if n in v}
                                             for k, v in sizes.items() if k != 'note'}))
-    os.makedirs(os.path.join(folder, 'gallery'))
-    for rel, src in gallery_files(bundle.frame()['zone'], repo):
+    if R.draws:
+        os.makedirs(os.path.join(folder, 'gallery'))
+    for rel, src in gallery_files(bundle.frame()['zone'], repo) if R.draws else []:
         if src == f'{GALLERY}/gallery.json':       # the captions; where each spot lies is for the script that cut it
             with open(os.path.join(repo, src), encoding='utf-8') as fh:
                 doc = json.load(fh)
@@ -419,14 +458,11 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     place('exits.json', json_text(_px_exits(exits_doc(bundle, repo), bundle.frame())))
     brief.build(bundle, repo)                     # from the notes and trim as they are now
     link(brief.path(bundle), 'brief.md')
-    if R.name == 'decorator':
-        from . import decorcheck
-        place('unwalked.json', json_text(decorcheck.unwalked_doc(bundle, repo)))
     extracted = bundle.extract
     has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
     if has_layers:
         for name in sorted(os.listdir(extracted)):
-            if name.startswith(IMAGES) or (R.name == 'decorator' and name.startswith('water.')):
+            if name.startswith(IMAGES) or (R.name in ('decorator', REVIEWER) and name.startswith('water.')):
                 link(os.path.join(extracted, name), name)
     # The level maps of SPEC 7 give way to the extracted layers: the height maps are committed, the texture maps cached.
     for d, level_maps in ((bundle.zone, 'heightmap.'), (bundle.cache, 'texturemap.')):
@@ -436,6 +472,33 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
                     place(name, json_text(LY.px_geojson(json.load(fh))))
             elif (name.startswith(level_maps) and not has_layers):
                 link(os.path.join(d, name), name)
+
+
+def without_hand_work(path):
+    """map.svg as text with every `.art` group (hand work kept from an older map, SPEC v1 9.4) taken out, and how
+    many of them held something. The reviewer judges the pipeline's work only and never sees the old maps."""
+    from lxml import etree
+    root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
+    held = 0
+    for g in list(root.iter('{http://www.w3.org/2000/svg}g')):
+        if (g.get('id') or '').endswith('.art'):
+            held += len(g) > 0
+            g.getparent().remove(g)
+    return etree.tostring(root, encoding='unicode') + '\n', held
+
+
+def _review_maps(bundle, folder, placed):
+    """The reviewer's composed map (map.svg, no hand work) and the same tinted by each shape's maker (roles.svg, for
+    ximap's `roles`)."""
+    from . import compose
+    from .ximap_repo import role_svg
+    text, _ = without_hand_work(os.path.join(bundle.zone, 'map.svg'))
+    atomic_write(os.path.join(folder, 'map.svg'), text)
+    placed['map.svg'] = None
+    lab = os.path.join(bundle.zone, 'labels.json')
+    labels = compose.read_labels(lab) if os.path.exists(lab) else []
+    atomic_write(os.path.join(folder, 'roles.svg'), role_svg(os.path.join(folder, 'map.svg'), labels) + '\n')
+    placed['roles.svg'] = None
 
 
 def gallery_files(zone, repo='.'):
@@ -472,6 +535,9 @@ def pinned_source(R, rel):
     for prefix, src in (('skill/', R.skill), ('style/stencils/', STENCILS), ('gallery/', GALLERY)):
         if rel.startswith(prefix):
             return f'{src}/{rel[len(prefix):]}'
+    m = re.match(r'rules/(\w+)/(.+)$', rel)
+    if m:
+        return f'{SKILLS}/remapster-{m.group(1)}/{m.group(2)}'
     return dict(COMMON_DOCS).get(rel)
 
 
@@ -659,8 +725,11 @@ def process_problems(folder, role=None):
 
 def take_out(bundle, repo='.', role='cartographer'):
     """agent-out: the role's check on its sandbox, then (no errors, sandbox clean) its outputs to zones/, with its
-    findings and the run recorded in its status file (SPEC 21). The
-    surveyor's check is `extract cover` on out/trim.json, and its trim is replayed (`extract build`) once copied."""
+    findings and the run recorded in its status file (SPEC 21). The surveyor's check is `extract cover` on
+    out/trim.json, and its trim is replayed (`extract build`) once copied. A check with errors copies nothing: the
+    failure is recorded in the role's status file (review.fail) and the coordinator decides, rerun or accept
+    (`mapgen next`, `mapgen accept`, SPEC 22.7). A sandbox that fails L11 is refused outright: a leak is never
+    accepted."""
     t0 = time.time()
     R = ROLES[role]
     folder = folder_of(bundle, role)
@@ -670,31 +739,62 @@ def take_out(bundle, repo='.', role='cartographer'):
     problems = verify(folder, repo, pin=False)   # before the check's own run writes its json
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11, nothing copied:\n  ' + '\n  '.join(problems))
-    from . import notes as N
+    if role == REVIEWER:
+        return _take_review(bundle, folder, t0)
     findings = _read_findings(folder)
+    errors, summary = role_check(bundle, folder, R, repo)
+    if errors:
+        from . import review
+        f = review.fail(bundle, role, errors, f'agent-out refused the attempt: {summary}',
+                        outputs=_outputs_sha(folder, R))
+        bundle.log('agent-out', t0, role=role, failed=f['id'], errors=len(errors))
+        raise SystemExit(f'{bundle.map}: {summary}; nothing copied. Recorded as {f["id"]} in {role}.status.json: the '
+                         f'coordinator reruns or accepts it, `mapgen next {bundle.map}` gives both commands')
+    copied = _copy_out(bundle, folder, R, findings, lambda took: f'{summary}; agent-out took {took} into zones/')
+    bundle.log('agent-out', t0, role=role, copied=','.join(copied), findings=len(findings))
+    return copied
+
+
+def role_check(bundle, folder, R, repo='.'):
+    """([error lines], summary) of the role's check on its sandbox outputs: extract cover for the surveyor, else the
+    last counted round (round_problem) and drawcheck or decorcheck run on out/ as it is."""
+    if R.name == 'surveyor':
+        from . import extract
+        _, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, os.path.join(folder, 'out',
+                                                                                             R.outputs[0])))
+        shares = ', '.join(f"{x['layer']} {x['visible_share']:.3f}" for x in report['layers'])
+        if report['passed']:
+            return [], (f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f})")
+        errors = [f"cover: layer {x['layer']} shows {x['visible_share']:.3f} of its floor (goal {report['goal']})"
+                  for x in report['layers'] if x['visible_share'] < report['goal']]
+        if report['overall']['visible_share'] < report['goal']:
+            errors.append(f"cover: all layers show {report['overall']['visible_share']:.3f} of the floor (goal "
+                          f"{report['goal']})")
+        return errors, f'extract cover fails ({shares})'
+    if R.name == 'decorator':
+        from . import decorcheck as check
+    else:
+        from . import drawcheck as check
+    problem = round_problem(folder, R)
+    res = check.run(bundle, folder, repo, count=False)
+    errors = [f'{e["check"]}: {e["message"]}' + (f' at ({e["at"][0]:.0f}, {e["at"][1]:.0f})' if e.get('at') else '')
+              for e in res['errors']]
+    if errors:                                    # the round's own problem says no more than these
+        return errors, f'{R.check} has {len(errors)} errors, see {os.path.join(folder, R.check + ".md")}'
+    if problem:
+        return [problem], problem
+    return [], (f'{R.check} passed with {len(res["warnings"])} warnings in {rounds_used(folder, R)} rounds and '
+                f'{len(_log_lines(folder, PREVIEW_LOG))} previews')
+
+
+def _copy_out(bundle, folder, R, findings, what, accepted=None):
+    """The role's outputs from out/ to zones/ (read-only copies), the surveyor's trim replayed, the run recorded
+    (notes.record_run, with `accepted` when the coordinator let a failure through) and the open review loop told.
+    `what` gives the history line from the names copied. Returns them."""
+    from . import notes as N
+    from . import review
     if R.draws and LY.px_folder(folder):          # their boxes and words are in px (layout.units_box)
         findings = [{**f, 'units': 'px'} for f in findings]
-    if role == 'surveyor':
-        from . import extract
-        text, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, main))
-        if not report['passed']:
-            raise SystemExit(f'{bundle.map}: extract cover fails on {main}; nothing copied\n{text}')
-        shares = ', '.join(f"{x['layer']} {x['visible_share']:.3f}" for x in report['layers'])
-        summary = f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f})"
-    else:
-        if role == 'decorator':
-            from . import decorcheck as check
-        else:
-            from . import drawcheck as check
-        problem = round_problem(folder, R)
-        if problem:
-            raise SystemExit(f'{bundle.map}: {problem}; nothing copied')
-        res = check.run(bundle, folder, repo, count=False)
-        if res['errors']:
-            raise SystemExit(f'{bundle.map}: {R.check} has {len(res["errors"])} errors, see '
-                             f'{os.path.join(folder, R.check + ".md")}; nothing copied')
-        summary = (f'{R.check} passed with {len(res["warnings"])} warnings in {rounds_used(folder, R)} rounds and '
-                   f'{len(_log_lines(folder, PREVIEW_LOG))} previews')
     copied = []
     for name in R.outputs:
         p = os.path.join(folder, 'out', name)
@@ -708,12 +808,75 @@ def take_out(bundle, repo='.', role='cartographer'):
             os.chmod(tmp, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
             os.replace(tmp, dst)
             copied.append(name)
-    if role == 'surveyor':
+    if R.name == 'surveyor':
         from . import extract
         extract.build(bundle)
-    N.record_run(bundle, role, f'{summary}; agent-out took {", ".join(copied)} into zones/', findings)
-    bundle.log('agent-out', t0, role=role, copied=','.join(copied), findings=len(findings))
+    N.record_run(bundle, R.name, what(', '.join(copied)), findings, accepted=accepted)
+    review.step_done(bundle, R.name)              # a fix of the open review loop, if there is one (SPEC 27)
     return copied
+
+
+def accept(bundle, role, failure, accepted, repo='.'):
+    """`mapgen accept` for a role: the failed attempt still in its sandbox (out/ as it was when agent-out recorded
+    `failure`) goes to zones/ as agent-out would have taken it, with the accept recorded. Returns the files copied."""
+    t0 = time.time()
+    R = ROLES[role]
+    folder = folder_of(bundle, role)
+    if not os.path.exists(os.path.join(folder, 'out', R.outputs[0])):
+        raise SystemExit(f'{folder}: out/ holds no {R.outputs[0]}: the failed attempt is gone, nothing to accept')
+    if failure.get('outputs') and _outputs_sha(folder, R) != failure['outputs']:
+        raise SystemExit(f'{folder}: out/ changed since agent-out recorded {failure["id"]}: run agent-out again, then '
+                         'accept what it records')
+    problems = verify(folder, repo, pin=False)
+    if problems:
+        raise SystemExit(f'{folder}: the sandbox fails L11, a leak is never accepted:\n  ' + '\n  '.join(problems))
+    copied = _copy_out(bundle, folder, R, _read_findings(folder),
+                       lambda took: f'accepted by {accepted["by"]} with {len(failure["errors"])} errors '
+                                    f'({failure["id"]}): {accepted["why"]}; took {took} into zones/', accepted)
+    bundle.log('accept', t0, role=role, failure=failure['id'], copied=','.join(copied))
+    return copied
+
+
+def _take_review(bundle, folder, t0):
+    """agent-out for the reviewer (SPEC 27): its findings checked and recorded as a review of the open loop, each
+    sent back as a `fix` note when the review sends them back, and its report kept in the run's review/ folder.
+    Returns the notes files it wrote to."""
+    from . import review
+    out = os.path.join(folder, 'out')
+    rep, got = os.path.join(out, review.REPORT), os.path.join(out, review.FINDINGS)
+    for p in (rep, got):
+        if not os.path.exists(p):
+            raise SystemExit(f'{p}: the review must leave it (an empty list when there are no findings)')
+    with open(got, encoding='utf-8') as fh:
+        try:
+            findings = review.check_findings(json.load(fh), got)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f'{got}: not JSON: {e}') from None
+    with open(os.path.join(folder, review.ROUND), encoding='utf-8') as fh:
+        asked = json.load(fh)
+    with open(rep, encoding='utf-8') as fh:
+        text = fh.read()
+    now = review.round_doc(bundle, check=False)
+    if (now['loop'], now['review']) != (asked['loop'], asked['review']):
+        raise SystemExit(f'{folder}: this sandbox is for loop {asked["loop"]}, review {asked["review"]}, but the loop is '
+                         f'at loop {now["loop"]}, review {now["review"]}; run agent-in again')
+    if now['reviewed'] != asked['reviewed']:
+        changed = sorted(k for k in set(now['reviewed']) | set(asked['reviewed'])
+                         if now['reviewed'].get(k) != asked['reviewed'].get(k))
+        raise SystemExit(f'{bundle.map}: {", ".join(changed)} changed in zones/ since agent-in: the review is of an '
+                         'older map; run agent-in again')
+    unsaid = [n for n in asked['new_notes'] if n.split(':', 1)[1] not in text]
+    if unsaid:
+        raise SystemExit(f'{rep}: say for each note to check whether the map follows it; not named: '
+                         f'{", ".join(unsaid)}')
+    rnd = review.take(bundle, findings, asked['reviewed'])
+    os.makedirs(bundle.review, exist_ok=True)
+    stem = os.path.join(bundle.review, f'loop-{asked["loop"]}-review-{asked["review"]}')
+    shutil.copyfile(rep, stem + '.md')
+    atomic_write(stem + '.json', json_text(rnd['findings']))
+    sent = sorted({f['agent'] for f in rnd['findings']}, key=review.AGENTS.index) if rnd['sent_back'] else []
+    bundle.log('agent-out', t0, role=REVIEWER, findings=len(rnd['findings']), sent_back=rnd['sent_back'])
+    return [ROLES[a].notes for a in sent]
 
 
 def _read_findings(folder):

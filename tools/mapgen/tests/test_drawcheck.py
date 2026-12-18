@@ -86,14 +86,14 @@ class Base(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def check(self, text, labels=None, **kw):
+    def check(self, text, **kw):
         p = os.path.join(self.folder, 'out', 'drawing.svg')
         with open(p, 'w') as fh:
             fh.write(text)
-        return DC.check(DC.read_drawing(p), self.data, labels, **kw)
+        return DC.check(DC.read_drawing(p), self.data, **kw)
 
-    def errors(self, text, labels=None):
-        return sorted({c for c, _, _ in self.check(text, labels)['errors']})
+    def errors(self, text):
+        return sorted({c for c, _, _ in self.check(text)['errors']})
 
     def good(self, **kw):
         args = dict(walls=GOOD_WALLS, hidden=GOOD_HIDDEN)
@@ -269,21 +269,16 @@ class DrawcheckTests(Base):
         r = self.check(self.good(walls=GOOD_WALLS.replace('M10,10 L50,10', zig)))
         self.assertIn('over-detail', [c for c, _, _ in r['warnings']])
 
-    # labels
-    def test_labels(self):
-        ok = {'id': 'square', 'type': 'place', 'anchor': {'map': [80, 30]}, 'label': {'text': 'Square'},
-              'note': 'brief: square'}
-        self.assertEqual(self.errors(self.good(), [ok]), [])
-        self.assertIn('labels', self.errors(self.good(), [{**ok, 'note': ''}]))
-        self.assertIn('labels', self.errors(self.good(), [{**ok, 'anchor': {'map': [80, 10]}}]))
-        self.assertIn('labels', self.errors(self.good(), [ok, ok]))
-
-    def test_label_anchor_far_from_drawing(self):
-        far = {'id': 'shop', 'type': 'place', 'anchor': {'map': [80, 60]}, 'label': {'text': 'Shop'}, 'note': 'brief'}
-        r = self.check(self.good(), [far])
-        self.assertIn('label anchor', [c for c, _, _ in r['warnings']])
-        near = {**far, 'anchor': {'map': [80, 51.5]}}
-        self.assertNotIn('label anchor', [c for c, _, _ in self.check(self.good(), [near])['warnings']])
+    # labels are the decorator's: drawcheck reads none, even when a labels.json lies in out/
+    def test_labels_are_not_checked(self):
+        with open(os.path.join(self.folder, 'out', 'drawing.svg'), 'w') as fh:
+            fh.write(self.good())
+        bad = {'id': 'shop', 'type': 'place', 'anchor': {'map': [80, 60]}, 'label': {'text': 'Shop'}, 'note': ''}
+        with open(os.path.join(self.folder, 'out', 'labels.json'), 'w') as fh:
+            json.dump([bad, bad], fh)
+        r = DC.run(self.b, self.folder, crops=False, count=False)
+        rows = {f['check'] for f in r['errors'] + r['warnings']}
+        self.assertFalse(rows & {'labels', 'label anchor'}, rows)
 
     def test_floor_in_interiors_counts_as_covered(self):
         cut = poly_d(10, 10, 100, 50)
@@ -341,19 +336,11 @@ class DrawcheckTests(Base):
     def test_run_writes_report_and_crops(self):
         with open(os.path.join(self.folder, 'out', 'drawing.svg'), 'w') as fh:
             fh.write(self.good(floor0=poly_d(10, 10, 100, 50)))
-        with open(os.path.join(self.folder, 'out', 'labels.json'), 'w') as fh:
-            json.dump([], fh)
         r = DC.run(self.b, self.folder)
         self.assertFalse(r['passed'])
         cov = [e for e in r['errors'] if e['check'] == 'coverage'][0]
+        self.assertTrue(cov['crop'].startswith(os.path.join('views', 'drawcheck', 'e')))
         self.assertTrue(os.path.exists(os.path.join(self.folder, cov['crop'])))
-        with open(os.path.join(self.folder, 'out', 'labels.json'), 'w') as fh:
-            json.dump([{'id': 'shop', 'type': 'place', 'anchor': {'map': [80, 60]}, 'label': {'text': 'Shop'},
-                        'note': 'brief'}], fh)
-        r = DC.run(self.b, self.folder)
-        far = [w for w in r['warnings'] if w['check'] == 'label anchor'][0]
-        self.assertTrue(far['crop'].startswith(os.path.join('views', 'drawcheck', 'w')))
-        self.assertTrue(os.path.exists(os.path.join(self.folder, far['crop'])))
         with open(os.path.join(self.folder, 'drawcheck.json')) as fh:
             self.assertEqual(json.load(fh)['passed'], False)
         with open(os.path.join(self.folder, 'drawcheck.md')) as fh:

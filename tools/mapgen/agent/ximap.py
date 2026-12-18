@@ -19,7 +19,8 @@ Exit codes: 0 all drawn; 2 wrong arguments, nothing drawn; 3 some types not avai
 available. (1 is a crash: a bug to report.)
 
 The file works in two places. Beside a sandbox's frame.json it reads only that folder. In the repository
-(tools/mapgen/agent/) it reads zones/ and the work root; only there are `roles` and the layer `merged`. No type reads
+(tools/mapgen/agent/) it reads zones/ and the work root; only there is the layer `merged`, and `roles` only there and in
+the reviewer's sandbox. No type reads
 the old hand-drawn maps. Needs numpy and Pillow, rsvg-convert for the vector types, and in the repository also shapely,
 scipy and lxml.
 """
@@ -279,7 +280,9 @@ class Sandbox(Place):
         self.zone, self.n = int(zone), int(n or 1)
         here = functools.partial(os.path.join, folder)
         self.svgs = {'drawing.svg': [here('out', 'drawing.svg'), here('drawing.svg')],
-                     'decor.svg': [here('out', 'decor.svg'), here('decor.svg')], 'map.svg': [here('preview', 'map.svg')]}
+                     'decor.svg': [here('out', 'decor.svg'), here('decor.svg')],
+                     # a drawing role's last preview; the reviewer's sandbox holds the composed map and its roles.svg
+                     'map.svg': [here('preview', 'map.svg'), here('map.svg')], 'roles.svg': [here('roles.svg')]}
         self.css, self.stencils = here('style', 'tokens.css'), here('style', 'stencils', 'stencils.svg')
         self.out = here('views')
 
@@ -289,6 +292,8 @@ class Sandbox(Place):
     def step(self, name):
         if name == 'map.svg':
             return f'`mapgen compose {self.key} --preview`'
+        if name == 'roles.svg':
+            return 'agent-in, in the reviewer\'s sandbox only'
         if name == 'water':
             return 'the surveyor; only the decorator gets it, and only where water shows'
         return super().step(name)
@@ -871,7 +876,30 @@ def draw_texture_decor(v, layer):
 
 
 def draw_roles(v, _):
-    return v.place.more.roles(v)
+    if not v.place.sandbox:
+        return v.place.more.roles(v)
+    path = v.use(v.place.svg('roles.svg'))          # the reviewer's: tinted by agent-in (ximap_repo.role_svg)
+    v.used['roles.svg'] = path
+    with open(path, encoding='utf-8') as fh:
+        text = fh.read()
+    img = v.paint(rsvg(viewport(text, v.box, v.size), v.size))
+    px = np.asarray(img).astype(int)
+    return Picture(img, ', '.join(MAKERS), role_key(), np.ptp(px, axis=-1) == 0)
+
+
+# Each maker's colour in `roles`, which its darkest ink takes; lighter fills become tints of it.
+MAKERS = {'cartographer': (0, 70, 210), 'decorator': (225, 60, 0), 'compose': (90, 90, 90), 'by hand': (0, 135, 60)}
+
+
+def role_key():
+    f = font(19)
+    key = Image.new('RGB', (160, 14 + 28 * len(MAKERS)), (255, 255, 255))
+    d = ImageDraw.Draw(key)
+    d.rectangle((0, 0, key.width - 1, key.height - 1), outline=(0, 0, 0))
+    for k, (name, rgb) in enumerate(MAKERS.items()):
+        d.rectangle((10, 12 + 28 * k, 32, 30 + 28 * k), fill=rgb)
+        d.text((42, 21 + 28 * k), name, fill=(0, 0, 0), font=f, anchor='lm')
+    return key
 
 
 @dataclass(frozen=True)
@@ -883,6 +911,7 @@ class Type:
     draw: object
     merge: bool = True            # a type with layers can show them merged
     repo: bool = False            # not in a sandbox
+    boxed: tuple = None           # what it needs in a sandbox instead of `needs`, when that differs
 
     @property
     def layered(self):
@@ -890,7 +919,8 @@ class Type:
 
 
 TYPES = {t.key: t for t in (
-    Type('map', 'the composed map with shading, grid and labels; in a sandbox the last `compose --preview`',
+    Type('map', 'the composed map with shading, grid and labels; in a drawing role\'s sandbox the last `compose '
+         '--preview`',
          ('map.svg',), draw_map),
     Type('floorplan', 'the cartographer\'s drawing alone, in its own style', ('drawing.svg',), draw_floorplan),
     Type('decor', 'the decorator\'s decor in its own style over the faded floorplan', ('drawing.svg', 'decor.svg'),
@@ -911,7 +941,8 @@ TYPES = {t.key: t for t in (
          draw_texture_decor),
     Type('height-overlay', 'the height map with the floorplan as red lines', ('heightmap', 'drawing.svg'),
          draw_height_overlay),
-    Type('roles', 'the composed map in the colour of each shape\'s maker', ('map.svg',), draw_roles, repo=True),
+    Type('roles', 'the composed map in the colour of each shape\'s maker; in a sandbox the reviewer\'s only',
+         ('map.svg',), draw_roles, boxed=('roles.svg',)),
 )}
 
 
@@ -919,10 +950,10 @@ def check_needs(place, t, layer=None):
     """Raise Missing for the first thing a type lacks."""
     if place.sandbox and (t.repo or layer == 'merged'):
         raise Missing(f'`{t.key}{":" + layer if layer else ""}` is not for a sandbox', None)
-    for name in t.needs:
+    for name in (t.boxed or t.needs) if place.sandbox else t.needs:
         if name.endswith('.svg'):
             paths = place.svg_all(name)
-            if name != 'map.svg':
+            if name not in ('map.svg', 'roles.svg'):
                 if all(empty(p) for p in paths):
                     raise Missing(f'nothing is drawn in {place.show(paths[0])} yet', None)
                 Svg(next(p for p in paths if not empty(p)), place.show(paths[0]))

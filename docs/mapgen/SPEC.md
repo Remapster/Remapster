@@ -345,7 +345,7 @@ Stairs left this list on 2026-12-15: the decorator draws them (section 20).
 **Labels.**
 - `labels.json` holds ornament entries in the existing format, without `source`, as in v1 8.2. `compose` writes them into the `generated` section of `metadata/ornaments/<map>.json` with the rule `mapgen.agent`.
 - A label's text must come from a file in `agent-in`: a name printed on `gamemap.webp` (the client map names 245's shops, squares and bridges), a zone name, or a name in the brief. Each entry says where in a `note`: for example `"note": "gamemap: printed at (248, 330)"`.
-- The agent does not repeat the exit labels in `exits.json`. It may set `leader`, and `compose` draws leaders.
+- The agent does not repeat the exit labels in `exits.json`. It may set `leader`, and `compose` draws leaders. A leader is optional (2026-12-17); one that is drawn ends on floor (section 19).
 
 **What it must not do:**
 - read any file outside `agent-in/`;
@@ -369,7 +369,7 @@ Stairs left this list on 2026-12-15: the decorator draws them (section 20).
 - **Crossbars and channels.** The brief marks each upper piece that crosses the street (`structure.overlaps`, kind `crossing`). The agent draws such a piece as a plain bar in `floor-L1`, square to the street. Each of a sunken channel's two long walls is one line end to end; under a bar it goes on in `walls-hidden` instead of breaking.
 - **Bridges and approaches in `context`.** What the game map draws outside the walkable floor (a bridge, an approach beyond an exit) goes faintly in `context`, in the game map's shape. The brief's unreached-floor warnings say so.
 - **Floor behind doors.** The brief lists level-0 pieces other than the largest, of at least 20 map units², that a door box touches (within 1 yalm): back passages and yards. They go faintly in `interiors`, not in `floor-L0`, unless the game map draws them as street. `drawcheck` counts closed shapes in `interiors` as covering level 0.
-- **Labels on what they name.** Shop markers stand where the shopkeeper is. A shop's label is anchored on the shop as drawn. `drawcheck` warns (`label anchor`) when an anchor is more than 2 yalm from drawn floor, `interiors` or `buildings`.
+- **Labels on what they name.** Shop markers stand where the shopkeeper is. A shop's label is anchored on the shop as drawn. `drawcheck` warned (`label anchor`) when an anchor was more than 2 yalm from drawn floor, `interiors` or `buildings`, until labels became the decorator's alone (2026-12-17, 9.3).
 
 ### 9.3 Seeing the map, and `drawcheck`
 
@@ -381,9 +381,11 @@ Stairs left this list on 2026-12-15: the decorator draws them (section 20).
   - For `gamemap`, `--shifted` applies the measured shift from the brief, to a quarter of a map unit, so the game map lines up with the data. It refuses when no shift stands out. Walls and label anchors are taken from the shifted view, never from the raw one.
 - PROMPT.md asks for a pass over the map in tiles of 64 map units, then closer views where needed.
 
-**`drawcheck`.** `python -m tools.mapgen drawcheck <map>` checks `agent-in/out/drawing.svg` and `labels.json` against the data. It writes `agent-in/drawcheck.json` and a short `drawcheck.md`, with a viewer crop for every error location.
+**`drawcheck`.** `python -m tools.mapgen drawcheck <map>` checks `agent-in/out/drawing.svg` against the data. It writes `agent-in/drawcheck.json` and a short `drawcheck.md`, with a viewer crop for every error location.
 
-There are no pictures of the art and no art-based numbers. **Errors** stop `agent-out` and `compose`. **Warnings** go to the report.
+There are no pictures of the art and no art-based numbers. **Errors** stop `agent-out` and `compose`; amended 2026-12-17, the coordinator then reruns the cartographer or accepts the attempt (22.7). **Warnings** go to the report.
+
+Amended 2026-12-17: labels are the decorator's alone. `drawcheck` reads no `labels.json` and has no `labels` or `label anchor` row; the label rules are `decorcheck`'s (section 19).
 
 **Structure (errors):**
 - The SVG parses, and has only the groups of 9.2, in that order.
@@ -391,7 +393,6 @@ There are no pictures of the art and no art-based numbers. **Errors** stop `agen
 - No `<image>`, `<foreignObject>`, script or external reference.
 - Every class is in `tokens.css`; every `<use>` names a token stencil.
 - No stairs: no `stairs` group, no `rm-m-step` line, no `stairs` stencil (section 20).
-- The labels pass `docs/ornaments/validate.py` (checked without their `note`, which the ornament schema does not have; `compose` keeps it out of the ornament file), and each has its source `note`.
 
 **Geometry.** The drawing is compared per level with the walkable area of kind `walkable` in `walkable.geojson`. That area comes from the bake; `interior` and `unreached` features are not counted. Walls (`walls` and `walls-hidden`) are sampled every 0.5 map units. Tolerances are in yalm, converted with the frame's `s`.
 
@@ -411,8 +412,6 @@ Two shapes are derived from the walkable area, so a simplified drawing passes an
 | markers | hand-placed home points, waypoints and survival guides inside drawn floor (0.5 yalm slack) | any fails |
 | levels | level-0 walls inside a drawn upper floor (inset 0.1 yalm, so the upper floor's own edges do not count) are in `walls-hidden`, not `walls` | any over 1 yalm long |
 | over-detail | wall vertices per 100 yalm of wall, and the share of wall segments shorter than 1 yalm | warning over 40 per 100 yalm, or over 10% |
-| labels | no label box crosses a `walls` line (v1's rule) | any fails |
-| label anchor | a label's anchor lies within 2 yalm of drawn floor, `interiors` or `buildings` (attempt 4) | warning |
 | rooms | each sub-area's reached floor (eroded by 0.5 yalm) at least 85% inside closed `interiors` shapes; at most 10% of the `interiors` area off every room and level-0 floor grown by 1 yalm (section 17) | any fails |
 
 **Calibration (build step 2, 245).** `python -m tools.mapgen.tests.calibrate 245` runs drawcheck on a scripted simplified drawing (`tools/mapgen/tests/scripted.py`: reference outline, Douglas-Peucker, runs within 10° of the main axis snapped onto it, walls less the exit and door gaps) and on broken variants. Its report is `calib/report.md` in 245's run folder. The table above holds the calibrated values; two changed from the first guesses:
@@ -431,7 +430,7 @@ The over-detail limits (40 vertices per 100 yalm, 10% of segments under 1 yalm) 
 
 It stops after 3 rounds or when a round changes nothing.
 
-Amended for attempt 4: `drawcheck` writes a crop for every finding with a place, warnings included (`views/drawcheck/e00-*.png` for errors, `w00-*.png` for warnings), so a `crossings` or `label anchor` warning comes with a picture.
+Amended for attempt 4: `drawcheck` writes a crop for every finding with a place, warnings included (`views/drawcheck/e00-*.png` for errors, `w00-*.png` for warnings), so a `crossings` warning comes with a picture.
 
 **As built (build step 6).**
 - **`refs`** also writes `gamemap.webp` at the client map's own size (512 px for 245) with a sidecar whose `shift` is the measured offset: (11, 2) px at 2048 for 245, (2.75, 0.5) map units. It is measured against the client map only, never the art. A viewer lines the game map up with the data by sampling it at (u + dx, v + dy): a feature at (u, v) in the data shows there on the game map.
@@ -439,11 +438,11 @@ Amended for attempt 4: `drawcheck` writes a crop for every finding with a place,
   - The shift is null when none stands out: the lines along the edge are less than 7 of 255 grey levels darker than their surroundings, the best offset is at the search limit, or a half of the map (west, east, north, south) finds one more than 1 map unit away. The brief then says so and sends the agent to the texture and height maps for positions, `view.py --shifted` refuses, and `zoom` and `drawsheet` caption the unshifted map. Measured on six maps, the floor's own map fits at 8.8 to 24.7, and another or a moved map's floor at 5.4 at most.
   - `check` measures it with the same function for its client map row (G2, reported, not gated), and says when `gamemap.json` holds another value: then run `refs` and `brief` again.
 - **`brief`** is a stage after `refs`. It writes `brief.md` from `frame.json`, the geojsons, the height map and game map sidecars and the geometry summary: the map's kind and scale, levels with heights, upper-level pieces over 2 map units², exits with their destinations, doors, markers, warnings (unreached floor over 20 map units², water, interiors) and the game map's shift. It reads no findings, no art and no check output.
-- **`agent-in`** (`sandbox.py`) places the files of the table above. The copied documents and `style/stencils/` are pinned: `MANIFEST.txt` gives each one's git blob, and `agent-in` stops if a blob is not the committed version (commit first). The previous `drawing.svg` and `labels.json` are copied read-only into the folder's root; the agent copies them into `out/` to revise them.
+- **`agent-in`** (`sandbox.py`) places the files of the table above. The copied documents and `style/stencils/` are pinned: `MANIFEST.txt` gives each one's git blob, and `agent-in` stops if a blob is not the committed version (commit first). The previous `drawing.svg` is copied read-only into the folder's root; the agent copies them into `out/` to revise them.
   - Files are read-only and `style/` is not writable. The root itself stays writable, because `drawcheck` writes `drawcheck.json` and `drawcheck.md` there; `verify` flags any other file the agent leaves outside its four folders.
   - `agent-in` refuses to replace a sandbox whose `out/` holds work, unless `--force`.
   - `verify` (criterion L11) rechecks every manifest hash and pin, looks for art files anywhere in the sandbox (`art.*`, anything under `img/maps`), and greps the generated text files and `drawcheck.*`. On 245 it finds nothing.
-- **`agent-out`** runs `drawcheck` and `verify`; with no errors it copies `out/drawing.svg` and `out/labels.json` to `zones/` by rename.
+- **`agent-out`** runs `drawcheck` and `verify`; with no errors it copies `out/drawing.svg` to `zones/` by rename. With errors it copies nothing and records the failure for the coordinator (22.7).
 - **`view.py`** needs numpy and Pillow, and `rsvg-convert` for `--over drawing`. `--level full` shows `texturemap.full`. A crop is shown at its source resolution up to 1024 px, and enlarged to at least 512 px; the texture map of 245 (16 px per map unit) gives 1024 px for a 64-unit tile. `view.py zoom <u0> <v0> <size>` (or `<u0> <v0> <u1> <v1>`) puts every image of the sandbox for one box in one picture: the texture map of each layer, the drawing (and decor) over one of them, the height map of each layer and the shifted game map, each a panel in the same frame with its own ruler, at most 1024 px.
 - **PROMPT.md** asks the agent for `out/notes.md`: what it was unsure of and the scripts it wrote in `scratch/`.
 - **Not built:** the R0 fallback picture of section 7 (`agent-in` gets R0 where the texture map has holes). 245's texture map has none, so nothing calls for it yet.
@@ -735,10 +734,10 @@ Added 2026-12-15 after the owner accepted the extraction (section 16). Step 3 of
 
 Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's agents get names: the **surveyor** gathers the floor data (texture maps, height maps, the walkable mesh, the trims: section 16), the **cartographer** designs the floorplan (floors, walls, ledges, edges, rooms in the walls: sections 9 and 17), and the **decorator** adds the flourish of the original map and the notes from people (step 5, section 19). `agent/EXTRACT.md` becomes `agent/SURVEYOR.md` and `agent/PROMPT.md` becomes `agent/CARTOGRAPHER.md` (both skills since section 21).
 
-**The cartographer draws floor, not just walkable floor.** A fountain's basin is floor, with no hole under it. Floor nobody walks stays in the drawing, and outside rooms the decorator later says why (a hill curve, trees, a river). `drawcheck`'s target is the surveyor's floor: the walkable area plus `extract/floor.geojson`, which `extract build` (or `extract floor`) writes from the bake: unreached floor and water spans that a layer shows, within the agent height of that layer's floor surface, in pieces of 9 yalm² or more. Each piece has a level, the room that holds it and a reason (water; in a room, behind a counter or on furniture; raised, blocked or closed off; past an exit). Coverage, spill, the edge and rooms are measured on that floor; the walkable area stays for levels, exits and doors. A piece past an exit and water are allowed but not required. `drawcheck.md` lists each piece for the decorator with its reason and how much of it is drawn.
+**The cartographer draws floor, not just walkable floor.** A fountain's basin is floor, with no hole under it. Floor nobody walks stays in the drawing, and outside rooms the decorator later says why where the game map or the place shows it (a hill curve, trees, a river; not checked since 2026-12-17, section 19). `drawcheck`'s target is the surveyor's floor: the walkable area plus `extract/floor.geojson`, which `extract build` (or `extract floor`) writes from the bake: unreached floor and water spans that a layer shows, within the agent height of that layer's floor surface, in pieces of 9 yalm² or more. Each piece has a level, the room that holds it and a reason (water; in a room, behind a counter or on furniture; raised, blocked or closed off; past an exit). Coverage, spill, the edge and rooms are measured on that floor; the walkable area stays for levels, exits and doors. A piece past an exit and water are allowed but not required. `drawcheck.md` lists each piece for the decorator with its reason and how much of it is drawn.
 
 **Notes and status files**, in the map's folder, one pair per role (`tools/mapgen/notes.py`):
-- `<role>.notes.json`: instructions and things to look at for that role on this map. Each note says who wrote it, when, why, its `kind` and what it `applies_to` (a sub-area id, a box, a feature id). Since section 21 only people write notes; a role hands facts forward as findings in its status file. Kinds the tools act on: `exclude` (drawcheck and the brief expect nothing there; drawing it is not an error), `floor` (the reason a piece of floor is not walkable) and `review` (a spot the review sheets crop). The brief prints the cartographer's notes and `agent-in` places `cartographer.notes.json`.
+- `<role>.notes.json`: instructions and things to look at for that role on this map. Each note says who wrote it, when, why, its `kind` and, when it helps, what it `applies_to` (a sub-area id, a box, a feature id). Amended 2026-12-17 (the owner): notes are instructions the role follows with judgement, not a rigid system. A note may give exact px ranges, none, or a direction in words; `applies_to` is required only for the kinds the tools act on, and nothing checks that an element of the output is tagged with a note's id. Since section 21 only people write notes; a role hands facts forward as findings in its status file. Kinds the tools act on: `exclude` (drawcheck and the brief expect nothing there; drawing it is not an error), `floor` (the reason a piece of floor is not walkable) and `review` (a spot the review sheets crop). The brief prints the cartographer's notes and `agent-in` places `cartographer.notes.json`.
 - `<role>.status.json`: the role's state, decisions, findings and history, and the owner's approvals: who, when, the commit, and the git blobs of the approved inputs, so a rerun can tell whether they changed (`notes.stale`). `check` reads the findings from here.
 - Notes are agent inputs, so the sandbox's leak check (`sandbox.TRACES`) covers them: no Spalose art and no description of his map of the zone. `python -m tools.mapgen notes <map>` checks the format, the leak and the approvals.
 
@@ -757,16 +756,17 @@ Added 2026-12-15 after the owner approved cartographer pass 2 of 245 ("looks rig
 
 **Its own layers.** The decorator never edits `drawing.svg`. It writes `decor.svg` (groups `landmarks`, `decorations`, `stairs` (section 20) and optionally `doors` (section 18); the element rules of 9.2, no floor or wall class, steps only in `stairs`, and no id of the drawing's) and `labels.json` (9.2's labels, plus `room`, the sub-area a label names). `compose` places `landmarks` in `buildings.gen.landmarks`, `decorations` in `decorations.gen.decor` and `stairs` in `steps.gen.stairs`, above the cartographer's groups, and drops `note` and `room` from the ornaments it writes.
 
-**Its sandbox**, `decor-in/` in the map's run folder (`agent-in --role decorator`), holds what the cartographer's holds, with its own skill and `decorator.notes.json` in place of the cartographer's, and: the approved `drawing.svg` (read-only; `agent-in` refuses to build without it), and `unwalked.json`, the floor nobody walks: each piece's id, reason, box, room and drawn share, but no outline. A piece past an exit within 3 yalm of the exit's box is explained by the exit's label (`explained_by`), and a piece in a room needs nothing. The surveyor's scenery notes reach it through the brief.
+**Its sandbox**, `decor-in/` in the map's run folder (`agent-in --role decorator`), holds what the cartographer's holds, with its own skill and `decorator.notes.json` in place of the cartographer's, and the approved `drawing.svg` (read-only; `agent-in` refuses to build without it). The surveyor's scenery notes reach it through the brief, which lists the floor nobody walks. Until 2026-12-17 it also held `unwalked.json`, the floor nobody walks for the *explained* check; both are gone.
 
 **`decorcheck`** (`python -m tools.mapgen decorcheck <map>`), each run a round. Errors:
 - *structure*: as above;
 - *floorplan*: the sandbox's `drawing.svg` is the blob the owner approved in `cartographer.status.json`;
-- *explained*: every piece of floor nobody walks outside rooms (section 18) is named in the `data-explains` of a decor element within 2 yalm of it, or explained by an exit label; every `draw` note in `decorator.notes.json` is named by an element within its box;
-- *labels*: drawcheck's label errors; the `note` starts with its source (`gamemap:`, `brief:`, `notes:`, `zone:`, `exits:`); a leader ends on a floor region (drawn floor or a closed `interiors` shape, within 0.25 yalm); a label anchored in a room names it in `room`, and a label with `room` is anchored in that room as drawn;
+- *labels*: the labels pass `docs/ornaments/validate.py` (checked without their `note` and `room`, which `compose` keeps out of the ornament file), ids are unique, each has a source `note` starting with its source (`gamemap:`, `brief:`, `notes:`, `zone:`, `exits:`), and no label box crosses a `walls` line (until 2026-12-17 these were drawcheck's); a leader is optional, and one that is drawn ends on a floor region (drawn floor or a closed `interiors` shape, within 0.25 yalm); a label anchored in a room names it in `room`, and a label with `room` is anchored in that room as drawn; **grid lines** (2026-12-17): a label's text box sits between two horizontal lines of the map grid, so no grid line runs through the text. The grid is the one `compose` draws (`draw.grid_lines`) and `ximap --gridlines` shows: a line every 32 map units from 16 (128 px from 64 on the 2048 px map), the squares of `criteria.grid_ref`. A box that only touches a line, or lies beside the grid, passes. The rule is an error wherever decorcheck runs, the final check of a finished map included: every existing map is redrawn under it;
 - *stairs* (section 20): each flight is a `<g id>` of `rm-m-step` treads; every tread lies on drawn floor; the level height map rises under it, square to the tread within 15°; no flight stands on flat floor;
 - *leak*: no trace of the art in `decor.svg`, `labels.json` or the notes, and the sandbox's `verify` (its inputs, its process) is clean.
-Overlapping label boxes are a warning. `agent-out --role decorator` runs it uncounted and copies `decor.svg` and `labels.json` to `zones/`. `check` runs it on `zones/` as the row "decorator" of the criteria table.
+Overlapping label boxes are a warning. `agent-out --role decorator` runs it uncounted and copies `decor.svg` and `labels.json` to `zones/`; with errors it records the failure for the coordinator (22.7). `check` runs it on `zones/` as the row "decorator" of the criteria table.
+
+Dropped 2026-12-17 (the owner: superfluous): the *explained* check, that every piece of floor nobody walks outside rooms is named in the `data-explains` of a decor element within 2 yalm of it, and the check that every `draw` note is named by an element within its box. `data-explains` has no meaning any more; old decor that carries it still passes. Notes reach the decorator as instructions (section 18).
 
 **Process, both roles.** Each role has 3 rounds of its check (`drawcheck.log`, `decorcheck.log`). `compose --preview` (`--role decorator` for the decorator, which prints decorcheck's errors instead of drawcheck's geometry) runs at most 3 times per round: it logs each run to `preview.log` with the round it leads up to and refuses a fourth. `verify` fails on more than 3 previews before any round, on a `preview/map.png` with no `preview.log`, and on a scratch file that imports the pipeline's code (`tools.mapgen`, `preview_check`), which would run a check without its log. This is remy's default after cartographer pass 2 used the free check as a search (`probe_edges.py`); the owner may change `sandbox.PREVIEWS`.
 
@@ -796,7 +796,9 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 | command | what it does |
 |---|---|
 | `agent-in <map> --role surveyor\|cartographer\|decorator [--force]` | build the role's sandbox: `survey-in/`, `agent-in/` or `decor-in/` in the map's run folder |
-| `agent-out <map> --role R` | check the sandbox; for the cartographer and decorator, refuse unless the last counted round of the role's check passed on `out/` as it is now (each counted round writes its error count and a hash of the outputs on its round-log line); run the role's check uncounted; on success copy the outputs to `zones/`, merge `out/findings.json` into the role's status file and record the run (state `review`) |
+| `agent-out <map> --role R` | check the sandbox; for the cartographer and decorator, refuse unless the last counted round of the role's check passed on `out/` as it is now (each counted round writes its error count and a hash of the outputs on its round-log line); run the role's check uncounted; on success copy the outputs to `zones/`, merge `out/findings.json` into the role's status file and record the run (state `review`). Amended 2026-12-17: a failed check copies nothing and records the failure; the coordinator reruns or accepts it (22.7) |
+| `accept <map> <stage> --by WHO --why '...'` | the coordinator lets a failed stage through: a role's failed attempt goes to `zones/`, a failed check goes on to the reviewer; recorded for the report and the PR (22.7) |
+| `reruns <map> --cap N --by OWNER` | the owner raises the extra runs per failed stage per review loop (default 3, 22.7) |
 | `stale <map>` | each role, stale or not, and why |
 | `notes <map>` | check the notes and status files: format, leaks, approved outputs changed since |
 | `notes pending <map> --role R --by WHO --what WHY` | record the role's current outputs as pending, so a later role may build on them |
@@ -805,7 +807,7 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 
 **Skills.** Each role is a folder `.claude/skills/remapster-<role>/`: `SKILL.md` (frontmatter `name` and `description`) opens with an overview an orchestrator can plan from (what the role reads and writes, when it reruns, its commands, what done means), and a detail file holds the role's instructions (`trimming.md`, `drawing.md`, `decorating.md`, the former `tools/mapgen/agent/*.md`, made map-independent). The scripts stay in `tools/mapgen/`; the skills call the CLI. `agent-in` copies the skill folder into the sandbox's `skill/`, pinned by its committed git blob like the style files, so `verify` (L11) still checks the agent's instructions and leaves them out of the leak grep. `view.py` stays in `tools/mapgen/agent/`. Commands in the skills are written as `mapgen <args>`, one alias for the full `uv run ... python -m tools.mapgen`, so they read the same in every shell. What was particular to 245 in the surveyor's instructions (the five problems, what to keep) moved to 245's `surveyor.notes.json`.
 
-**The surveyor's sandbox.** `survey-in/` holds the skill, `surveyor.notes.json`, `frame.json` without the check settings, the game map and the previous `trim.json`. The surveyor writes `out/trim.json`; `extract view`, `meshes` and `cover` read it once it exists (they print which trim they read), and `view` writes into the sandbox's `views/`. Its scratch scripts are free: the process rules are for the roles that draw. In every sandbox the notes (and the decorator's `drawing.svg`) are copies, not hardlinks, so a person can edit a notes file while a sandbox stands; only the images stay hardlinked. `agent-out --role surveyor` runs `extract cover` on `out/trim.json`, refuses unless it passes, copies it and replays it (`extract build`). A rerun that keeps the approved trim copies `trim.json` to `out/` and runs `agent-out`.
+**The surveyor's sandbox.** `survey-in/` holds the skill, `surveyor.notes.json`, `frame.json` without the check settings, the game map and the previous `trim.json`. The surveyor writes `out/trim.json`; `extract view`, `meshes` and `cover` read it once it exists (they print which trim they read), and `view` writes into the sandbox's `views/`. Its scratch scripts are free: the process rules are for the roles that draw. In every sandbox the notes (and the decorator's `drawing.svg`) are copies, not hardlinks, so a person can edit a notes file while a sandbox stands; only the images stay hardlinked. `agent-out --role surveyor` runs `extract cover` on `out/trim.json`, refuses unless it passes (since 2026-12-17 the coordinator may accept a failed cover, 22.7), copies it and replays it (`extract build`). A rerun that keeps the approved trim copies `trim.json` to `out/` and runs `agent-out`.
 
 **Findings, not notes.** Notes are for people: only people write them. A role writes `out/notes.md` (its report) and, optionally, `out/findings.json` (a list of `{id, text, applies_to}`), which `agent-out` merges into its status file, replacing the role's earlier findings (a renamed or dropped one does not linger), stamped with the role and the date. This narrows section 18's "any role may write notes for a later one". The brief prints the surveyor's and the cartographer's findings under "Findings of the earlier roles", leaving out any that fail the leak check.
 
@@ -873,7 +875,7 @@ The scripted cases built for 245 do not all hold on the other maps (`tests/scrip
 
 ### 22.3 Resume from the failed attempt
 
-`agent-in <map> --role R --from-failed` builds a fresh sandbox from the old one's work, for a send-back after `agent-out` refused the attempt. The old sandbox's outputs (`drawing.svg`; `decor.svg` and `labels.json`; `trim.json`) take the place of the previous outputs from `zones/`, and `previous/` holds its `out/notes.md`, `out/findings.json` and last check report (`<check>.md` and the details). All are read-only, listed in the manifest and grepped by `verify`. The logs start empty, so the attempt gets fresh rounds and previews. It refuses when `out/` has no main output. The skills say what `previous/` means: copy the drawing to `out/`, fix what the report and the feedback name, carry over the notes and findings that hold, and do not redraw from nothing.
+`agent-in <map> --role R --from-failed` builds a fresh sandbox from the old one's work, for a send-back after `agent-out` refused the attempt (since 2026-12-17 the coordinator's rerun, 22.7). The old sandbox's outputs (`drawing.svg`; `decor.svg` and `labels.json`; `trim.json`) take the place of the previous outputs from `zones/`, and `previous/` holds its `out/notes.md`, `out/findings.json` and last check report (`<check>.md` and the details). All are read-only, listed in the manifest and grepped by `verify`. The logs start empty, so the attempt gets fresh rounds and previews. It refuses when `out/` has no main output. The skills say what `previous/` means: copy the drawing to `out/`, fix what the report and the feedback name, carry over the notes and findings that hold, and do not redraw from nothing.
 
 ### 22.4 Tracing is allowed
 
@@ -909,6 +911,15 @@ codex exec --cd <repo> -s workspace-write -c model_reasoning_effort="medium" \
 ### 22.6 Reading less
 
 Both drawing skills and the role agents say to read `brief.md` once, with the Read tool, and to keep what is needed in `out/notes.md`. In the runs the agents read the 25k-character brief twice, once through the persisted-output file of a `cat`. The short check reports (22.2) and `measure` (22.4) replace the other large tool outputs the audit found.
+
+### 22.7 The coordinator decides on any failure
+
+Added 2026-12-17, the owner's decision (Akaden). The coordinator, the agent running the pipeline, has the final say whenever a stage fails: the surveyor (`extract cover`), the cartographer (`drawcheck`), the decorator (`decorcheck`), `compose`, or the final `check`. It sends the stage back for another run, or takes the result as it is. Nothing refuses for good, and nothing goes on silently.
+
+- **A failure is recorded.** `agent-out` with errors copies nothing, as before, but records the failure in the role's status file: a history entry with `failed` (its id, such as `cartographer-failure-2`, the stage, the review loop, the errors and the hash of the outputs in the sandbox). A failed `compose` (it refuses an invalid drawing) and a failed final `check` are recorded the same way in `reviewer.status.json`, the pipeline's own record. The final check fails when an enforced gate fails or when drawcheck or decorcheck finds errors on `zones/` (`review.check_errors`; the rows compared with the art stay out of it, since they would reach the roles' feedback). A sandbox that fails L11 is still refused outright: a leak is never accepted.
+- **`mapgen next` offers both choices** while a failure is open, with the errors and the exact commands: step `decide`. For a role: rerun it from the failed attempt (`agent-in <map> --role R --from-failed`, the agent with feedback naming its check report in `previous/`, `agent-out`, `notes pending`), or `mapgen accept <map> <stage> --by WHO --why '...'`. For a failed final check: rerun the role its errors point at (drawcheck and the gates the cartographer, decorcheck the decorator; any other role the same way), after which compose and check follow; or accept the check and go on to the reviewer. A failed compose has no map to accept: rerun a role. A role's later run, an accept or an approval closes its failure; a later pass or accept closes a check's; a change to what compose reads closes a compose failure.
+- **An accept is recorded** in that role's status file (for check, `reviewer.status.json`): `accepted` holds the stage, the failure's id, the loop, who, when, why and the errors let through, and the history entry says the same. For a role, `accept` takes the failed attempt from the sandbox exactly as `agent-out` saw it (it refuses if `out/` changed since), copies it to `zones/` and records the run, so the next stage can start. `check` lists every accept in its report ("Failures the coordinator accepted"), `mapgen stale <map>` prints them, and the run's PR lists them (SPEC-queue 6.2), so the owner sees what was let through.
+- **A safety cap.** A stage has at most 3 extra runs after failures per review loop (`review.RERUNS`): its first run, then up to 3 reruns. When the 4th run of a stage fails in the same loop, `next` offers only the accept, and `agent-in` refuses to rerun the role (also a rerun after a failed final check that has used its 3). The owner may raise it for a map with `mapgen reruns <map> --cap N --by OWNER`, recorded in `reviewer.status.json`. The failures before the first review count towards loop 1; each new loop counts afresh.
 
 ## 23. Water, shading from the main floor, vehicles
 
@@ -975,7 +986,7 @@ Added 2026-12-17, the owner's request: "name the walls and floors and try to kee
 
 **The prepared files.** `agent-in` writes the file an agent starts from: the canvas, the styles and empty area groups (a group `room-<sub-area>` per room for the cartographer, the drawing's areas for the decorator). It draws nothing: the owner decided against a scripted pre-fill. A map drawn before starts from its own drawing. One in the 512 layout is converted in the sandbox's copy, every shape the same, its pieces numbered, with their old ids as `data-name`, in one group `unsorted` (`drawcheck` warns until it is sorted out). The decorator's converted copy counts as the approved drawing (`decorcheck.original_blob`).
 
-**The sandbox in px.** `frame.json` gives `px_per_yalm`. `features.geojson`, `exits.json`, `unwalked.json`, the game map's shift, the role's notes, the brief, `view.py`, `measure.py` and the check reports are in px, areas in yalm². `layout.px_text` converts the coordinates that notes, findings and `trim.json` give in their words. `style/tokens.css` holds the px classes only, `style/stencils.json` replaces `tokens.json`, and the decorator's `skill/labels.md` replaces `format.md`. A drawing role's findings are stored with `"units": "px"`, and the brief and the sheets read both. `notes add --box` and the surveyor, who draws no SVG, stay in map units.
+**The sandbox in px.** `frame.json` gives `px_per_yalm`. `features.geojson`, `exits.json`, the game map's shift, the role's notes, the brief, `view.py`, `measure.py` and the check reports are in px, areas in yalm². `layout.px_text` converts the coordinates that notes, findings and `trim.json` give in their words. `style/tokens.css` holds the px classes only, `style/stencils.json` replaces `tokens.json`, and the decorator's `skill/labels.md` replaces `format.md`. A drawing role's findings are stored with `"units": "px"`, and the brief and the sheets read both. `notes add --box` and the surveyor, who draws no SVG, stay in map units.
 
 **Shapes.** Every reader takes `rect` (with `rx`, `ry`), `polygon`, `polyline`, `line`, `circle`, `ellipse` and `path`, arcs included, filled or stroked. In the area layout a shape that returns to its start is closed, and the over-detail and long-wall measures count a curve by the points it is drawn with. `drawcheck` reports the share of coordinates on whole px; it is never an error.
 
@@ -993,14 +1004,14 @@ Added 2026-12-17. `tools/mapgen/agent/ximap.py` replaces the agents' `view.py`, 
 
 | key | shows |
 |---|---|
-| `map` | the composed map; in a sandbox the last `compose --preview`, which now also leaves `preview/map.svg` |
+| `map` | the composed map; in a sandbox the last `compose --preview`, which now also leaves `preview/map.svg`, or in the reviewer's the `map.svg` agent-in places |
 | `floorplan`, `decor` | the drawing in its own style; the decor over the faded floorplan |
 | `texture`, `height`, `steps` | the place from above; the height on one Turbo scale for all layers (blue low, red high, white above the highest floor, grey nothing) with its key; the texture with the height steps over 1 yalm in blue |
 | `water` | the water seen from above, with the floorplan's lines |
 | `original` | the game's own map, moved by its measured shift (512 to 2048 px at zoom 1) |
 | `original-overlay`, `texture-overlay`, `height-overlay` | the floorplan's walls, hidden walls (dashed), rooms and ledges as red lines over each |
 | `original-decor`, `texture-decor` | the same, with the decor's outlines in blue |
-| `roles` | outside a sandbox: the composed map tinted by each shape's maker |
+| `roles` | the composed map tinted by each shape's maker: outside a sandbox, and in the reviewer's from the `roles.svg` agent-in places (section 27) |
 
 No type reads the old hand-drawn maps (`img/maps/`, `ref/art.png`), and none reads `walkable.geojson`, `edges.geojson` or `floor.geojson` in a sandbox.
 
@@ -1013,6 +1024,49 @@ No type reads the old hand-drawn maps (`img/maps/`, `ref/art.png`), and none rea
 **Missing data and exit codes.** A type whose data is not there is left out, with one line naming the type, the missing file and the step that makes it. 0: every type drawn. 2: wrong arguments, nothing drawn. 3: some types not available, the others drawn. 4: none available. A crash (1, with its traceback) is a bug.
 
 **Not moved onto it.** The surveyor's `extract view` renders the 3D scene with a candidate trim, not files, so it stays. `drawcheck`'s crops show the reference floor, which no `ximap` type may show in a sandbox, so they stay. `sheets` makes the committed review sheets, which must stay byte-identical.
+
+## 27. The reviewer and the review loop
+
+Added 2026-12-17, the owner's words: "Let's add the reviewer to the pipeline first. The reviewer can activate 3 times. After the decorator, the reviewer runs and the notes are passed to the earliest stage. Every stage runs after, including the Reviewer again until the reviewer finds no problems. After completing the fixes for the 3rd review, the reviewer is skipped and the loop ends (not rejected, but completed)." And: a map that finished can be reviewed again when Akaden or Spalose add notes before its PR is published. The owner's rule for problems: a review with any finding of medium severity or worse sends all its findings back, low ones included; a review with only low findings ends the loop, and they stay in the report.
+
+**The role.** The reviewer is a fourth role, after the decorator, with the skill `remapster-reviewer` and the agent `.claude/agents/remapster-reviewer.md` (Opus, medium effort, like the others). It changes no map file; its findings become notes.
+
+**Its sandbox**, `review-in/` in the run folder (`agent-in --role reviewer`), in px of the 2048 px map: the composed `map.svg` with every `.art` group taken out (no hand work), `roles.svg` (the same tinted by maker, `ximap_repo.role_svg`), `drawing.svg`, `decor.svg`, `labels.json`, the four notes files (the roles' and `reviewer.notes.json`), the brief, each layer's texture and height map, the water, the game map with the shift `refs` measured, `features.geojson`, `exits.json`, `frame.json`, the style and `ximap.py`, the skill, the three roles' instructions in `rules/` (all pinned), and `round.json`: the loop and review number, the notes to check first, this loop's earlier reviews and their findings, and the git blobs of the files reviewed. Never the old hand-drawn maps, `walkable.geojson`, `edges.geojson`, `floor.geojson` or `trim.json`. `verify` (L11) checks it like the others. In the sandbox `ximap` draws `map` from `map.svg` and `roles` from `roles.svg`; `skill/cells.py` is a thin loop that cuts one folder per drawn cell (the cell and its 8 neighbours at zoom 4: `map`, `roles`, `height` and `texture` of every layer, `original`, and the sheet), as WebP in `views/cells/`. Cells and sub-cells are named as `ximap` names them (`H-9/b3`).
+
+**Its output**, in `out/`: `findings.json`, a list of `{agent, cell, severity, category, description}` (`agent` the surveyor, cartographer or decorator; severities `critical`, `high`, `med`, `low`; categories `missing`, `wrong`, `correctness`, `readability`, `design`, defined in the skill), and `review.md`, its report, which names every note `round.json` asks about.
+
+**`agent-out --role reviewer`** checks the sandbox and each finding (its cell, agent, severity, category, and the leak rule), refuses when `review.md` leaves out a note it was asked about or when a reviewed file in `zones/` changed since `agent-in`, and records the review in `reviewer.status.json`. When the review sends its findings back, each becomes a note in the named role's notes file, through `notes.add_note`:
+
+```json
+{"id": "review-1-2-03", "by": "reviewer", "at": "2026-12-17", "kind": "fix", "units": "px",
+ "severity": "med", "category": "readability", "text": "I-7/a1: The Westgate label crosses the terrace line ...",
+ "why": "review loop 1, round 2: med readability", "applies_to": {"cell": "I-7/a1", "box": [1088, 832, 1120, 864]}}
+```
+
+The id is `review-<loop>-<review>-<n>`. A role reads its `fix` notes in its sandbox like any note (the surveyor's in px, marked so), fixes them, and names each id in a finding. The reviewer is the one role that writes notes, and only through `agent-out`. The report and the findings are kept in the run's `review/loop-<k>-review-<n>.md` and `.json`.
+
+**The loop.**
+1. After the decorator: `compose`, `check`, then the reviewer. On a map never reviewed, `agent-in --role reviewer` opens loop 1.
+2. A review with a `med`, `high` or `critical` finding sends every finding back. The earliest role named reruns, then every later role, `compose`, `check` and the reviewer again. A step undoes the ones after it (a decorator rerun after `compose` means `compose` again).
+3. A review with only `low` findings, or none, ends the loop as completed at once. Low findings stay in the report for the owner.
+4. A loop has at most 3 reviews. After the fixes for the 3rd (the roles, `compose` and `check`), the loop ends as completed without a 4th review: not rejected. The run is then ready for the owner.
+
+A failed stage within a step waits for the coordinator, who reruns it or accepts it (22.7): at most 3 extra runs per stage per review loop, after which only an accept goes on. The loop's own reruns after a review are new steps, not failures, and use none of them. A failing final `check` is a failure too: the coordinator reruns a role or accepts the check, and only then does the review come.
+
+**`reviewer.status.json`**, in the map's folder, written only by `review.py`: per loop who opened it and why, the notes it checks first (`new_notes`: every note not seen when the last loop ended; all of them in loop 1), and per review its findings, whether it sent them back, the steps to redo and those done; and how the loop ended. Earlier loops stay on record; each loop has its own count. `stale` and `notes` print a line on it; `notes` checks its format, its count and the leak rule. It is not an approval and makes no role stale; the `fix` notes do, through the role's notes blob.
+
+**What comes next: `mapgen next <map>`.** One command gives the runner the next step, why, and its commands, so the order is not left to memory. Before any loop: the first role whose last run, pending entry or approval does not hold its inputs as they are now (`agent-out` now records the input blobs of each run), then `compose` (map.svg missing, or older than the drawing, decor or labels), then `check` (no report newer than map.svg), then the reviewer. During a loop: the steps left of the last review, then the next review. After it: `done`, ready for the owner, until inputs change. Whenever a stage has an open failure, the next step is `decide` on that stage, with its errors and both choices (22.7). If only notes changed since the last loop ended, the next step is a new review loop, not the roles; a loop's end records each role's inputs, so a note the review found the map already follows sends no role back. `agent-out`, `compose` and `check` record their step in the open loop.
+
+**Starting again at review.** On a finished map, people add notes with `mapgen notes add <map> --role R ...` (`--role reviewer` for something only to look at, `reviewer.notes.json`), then `mapgen review <map> --by WHO [--why ...]` opens a new loop of up to 3 reviews. The reviewer checks the existing map against each new note first and sends back what it finds the same way.
+
+| command | what it does |
+|---|---|
+| `next <map>` | the next step on the map, why, and its commands; on a failed stage, the errors and both choices |
+| `accept <map> <stage> --by WHO --why '...'` | the coordinator lets a failed stage through (22.7) |
+| `agent-in <map> --role reviewer --force` | build `review-in/`; refused unless a review is next; opens loop 1 on a map never reviewed |
+| `agent-out <map> --role reviewer` | check and record the review, write the `fix` notes, print what is next |
+| `review <map> --by WHO [--why W]` | open a new review loop on a finished map |
+| `notes add <map> --role reviewer ...` | a person's note for the reviewer to check |
 
 ## Review responses
 

@@ -17,12 +17,10 @@ Errors:
 - plain lines (SPEC 18): line styles come only from the style guide's classes, so a dashed line is the trail class
   (rm-m-trail), never a stroke-dasharray or opacity written by hand; no pattern fill or shading class (SOFT);
 - floorplan: the drawing beside it is the one the owner approved (the git blob in cartographer.status.json);
-- explained: every piece of floor nobody walks outside rooms (extract/floor.geojson, as drawcheck reads it) is named in
-  the `data-explains` of a decor element within EXPLAIN_NEAR yalm of it; a piece past an exit is explained by the exit's
-  own label, and one in a room (`in_room`) needs nothing (SPEC 18). Every `draw` note in decorator.notes.json is named the same way, within its box;
-- labels: as drawcheck (validate.py, a `note`, no box across a `walls` line), and the note starts with its source
-  (SOURCES); a label with a leader is anchored on a floor region (drawn floor or a closed `interiors` shape); a label
-  anchored in a room names it in `room`, and a label with `room` is anchored in that room's outline;
+- labels: validate.py, a `note` starting with its source (SOURCES), no box across a `walls` line (label_errors); a
+  leader is optional, and a label with one is anchored on a floor region (drawn floor or a closed `interiors` shape); a
+  label anchored in a room names it in `room`, and a label with `room` is anchored in that room's outline; the text box
+  sits between two horizontal lines of the map grid (GRID: no grid line runs through the text);
 - stairs (SPEC 20): every tread lies on drawn floor (floors, rooms, context; ON_FLOOR of its length within half a
   yalm), and the height under it rises across it: its normal within TREAD_ANGLE of the gradient of a plane fitted to
   the strip round it (its middle 60%, out to the next tread either side, at most TREAD_NEAR), and a flight with most of its
@@ -60,15 +58,14 @@ TREAD_NEAR = 1.5                       # yalm: at most this far either side of a
 FLAT_SLOPE = 0.1                       # yalm per yalm: under this a tread is on flat floor
 ON_FLOOR = 0.9                         # share of each tread's length on drawn floor (half a yalm slack)
 SOURCES = ('gamemap:', 'brief:', 'notes:', 'zone:', 'exits:')
-EXPLAIN_NEAR = 2.0                     # yalm: a decoration this close to a piece of floor may explain it
-EXIT_NEAR = 3.0                        # yalm: a piece past an exit this close to the exit box is the exit label's
+GRID = (32.0, 16.0, 15)                # the map grid in map units: square side, first line, squares a side (criteria.grid_ref)
 ROOM_SLACK = 1.0                       # yalm round a room's floor where its label may sit
 FLOOR_SLACK = 0.25                     # yalm round a floor region where a leader may end
 WATER_NEAR = 1.0                       # yalm: water may stray this far past the water layer, or onto the drawn floor
 
 
 class Decor:
-    """decor.svg: its elements per group as (group, element, geometry, explains), its flights as (id, [treads]), and
+    """decor.svg: its elements per group as (group, element, geometry), its flights as (id, [treads]), and
     the structure errors."""
 
     def __init__(self):
@@ -149,7 +146,7 @@ def read_decor(path, repo='.'):
             except ValueError as e:
                 err(('structure', f'{g.get("id")}: {e}', None))
                 continue
-            d.items.append((g.get('id'), el, geom, (el.get('data-explains') or '').split()))
+            d.items.append((g.get('id'), el, geom))
     return d
 
 
@@ -336,7 +333,7 @@ def water_rows(decor, drawing, bundle, Y, E):
     from scipy import ndimage
     from .compose import poly_mask
     from .extract import WATER
-    shapes = [(el.get('id') or 'water', geom) for group, el, geom, _ in decor.items
+    shapes = [(el.get('id') or 'water', geom) for group, el, geom in decor.items
               if group == 'water' and geom.area > 0]
     if not shapes:
         return []
@@ -367,51 +364,51 @@ def water_rows(decor, drawing, bundle, Y, E):
     return rows
 
 
-def unwalked(bundle, data=None):
-    """The floor nobody walks as drawcheck reads it, each piece with its box and, past an exit, the exit whose label
-    explains it."""
-    data = data or DC.Data(bundle)
-    Y = data.Y
+def label_errors(labels, data, drawing, repo='.'):
+    """Labels pass validate.py (as written into `generated`), carry a source `note`, and cross no `walls` line."""
+    from . import compose as C
+    from .draw import label_box
     out = []
-    for p in data.unwalked:
-        exit_id = None
-        if p['context']:
-            near = [(f['geometry'].distance(p['geom']), f['id']) for f in data.exits]
-            near = [x for x in near if x[0] <= EXIT_NEAR * Y]
-            exit_id = min(near)[1] if near else None
-        out.append({**p, 'box': [round(v, 1) for v in p['geom'].bounds], 'exit': exit_id})
+    v = C.ornament_validator(os.path.realpath(os.path.join(repo, C.VALIDATE)))
+    tokens = C.load_tokens(repo)
+    names = C.zone_namer(repo)
+    walls = shapely.union_all(drawing.walls) if drawing.walls else None
+    seen = set()
+    for lab in labels:
+        lid = lab.get('id', '?')
+        if lid in seen:
+            out.append(('labels', f'duplicate label id {lid}', None))
+        seen.add(lid)
+        for e in v.iter_errors(C.agent_ornament(lab)):
+            out.append(('labels', f'{lid}: {e.message}', None))
+        if not str(lab.get('note', '')).strip():
+            out.append(('labels', f'{lid}: no `note` saying where its name comes from', None))
+        r = label_box(lab, data.frame, tokens, names)
+        if r is not None and walls is not None and r.intersects(walls):
+            out.append(('labels', f'{lid}: its box crosses a `walls` line', DC._at(r)))
     return out
 
 
-def in_room(piece, drawing):
-    """A piece of floor nobody walks lies in a room: a sub-area's, or a passage the cartographer drew in `interiors`
-    instead of its level's floor. Decor there is free, never required (SPEC 18)."""
-    if piece['sub_area'] is not None:
-        return True
-    g = piece['geom']
-    floor = drawing.floors.get(piece['level'], shapely.Polygon())
-    return (not piece['context'] and piece['level'] == 0 and g.intersection(drawing.interiors).area >= 0.5 * g.area
-            and g.intersection(floor).area < 0.5 * g.area)
+def grid_lines_through(r):
+    """The horizontal lines of the map grid (GRID, as compose and ximap --gridlines draw it) that run through the
+    text box r (map units), touching its edge aside."""
+    from shapely.geometry import LineString
+    side, first, n = GRID
+    inner = r.buffer(-0.01)
+    if inner.is_empty:
+        return []
+    ys = [first + k * side for k in range(n + 1)]
+    return [y for y in ys if inner.intersects(LineString([(first, y), (first + n * side, y)]))]
 
 
-def unwalked_doc(bundle, repo='.'):
-    """unwalked.json for the decorator's sandbox: each piece of floor nobody walks with its reason, box, the room that
-    holds it and how much of it the approved drawing holds. No outlines: the floor is the checks' reference."""
-    data = DC.Data(bundle)
-    drawing = DC.read_drawing(os.path.join(bundle.zone, 'drawing.svg'), repo)
-    held = shapely.union_all([*drawing.floors.values(), drawing.interiors, *drawing.context])
-    pieces = []
-    for p in unwalked(bundle, data):
-        pieces.append({'id': p['id'], 'level': p['level'], 'room': p['sub_area'], 'area_yalm2': p['area'],
-                       'box': LY.px_box(p['box']), 'at': LY.px_box(DC._at(p['geom'])), 'reason': LY.px_text(p['reason']), 'note': p['note'],
-                       'water': p['water'], 'past_exit': p['context'],
-                       'drawn': round(p['geom'].intersection(held).area / p['geom'].area, 2),
-                       'explained_by': (f'the exit label of {p["exit"]}' if p['exit'] else
-                                        'in a room: none needed' if in_room(p, drawing) else None)})
-    return {'about': 'Floor the layers show that nobody walks, from the surveyor, with the reason for each piece. '
-                     'Give every piece without `explained_by` a decoration that says why nobody walks there, and name '
-                     'the piece in its data-explains. Pieces in rooms need none. Boxes are [u0, v0, u1, v1] in px.',
-            'pieces': pieces}
+def grid_line_name(y):
+    """A horizontal grid line by the rows it parts and its px, the same in map units and in px: 'the line between
+    rows 4 and 5, y = 576 px'."""
+    side, first, n = GRID
+    k = round((y - first) / side)
+    where = ('the top line of row 1' if k == 0 else f'the bottom line of row {n}' if k == n
+             else f'the line between rows {k} and {k + 1}')
+    return f'{where}, y = {y * LY.PX:g} px'
 
 
 def anchor_point(lab, frame):
@@ -476,41 +473,9 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
             E('doors', f'{name}: no door within {DC.TOL["door_near"]} yalm of it', at)
         elif any(q.distance(p) <= 2 * near for q in drawing.doors):
             E('doors', f'{name}: the drawing already has a door symbol there', at)
-    # every piece of floor nobody walks outside rooms, and every draw note, is explained
-    pieces = unwalked(bundle, data)
-    draw_notes = [n for n in N.notes(bundle, 'decorator') if n.get('kind') == 'draw']
-    known = {p['id'] for p in pieces} | {n['id'] for n in draw_notes}
-    named = {}
-    for group, el, geom, ex in decor.items:
-        for t in ex:
-            if t not in known:
-                E('explained', f'{el.get("id") or group}: data-explains names {t!r}, which is no piece of floor nobody '
-                  'walks and no draw note')
-            named.setdefault(t, []).append((el.get('id') or group, geom))
-    rows = []
-    for p in pieces:
-        near = [i for i, g in named.get(p['id'], []) if g.distance(p['geom']) <= EXPLAIN_NEAR * Y]
-        by = near or ([f'exit label {p["exit"]}'] if p['exit'] else [])
-        free = in_room(p, drawing)
-        rows.append({'id': p['id'], 'reason': p['reason'], 'at': DC._at(p['geom']), 'by': by, 'in_room': free})
-        if not by and not free:
-            far = ' (named, but too far from it)' if p['id'] in named else ''
-            E('explained', f'{p["id"]} ({p["reason"]}, {p["area"]} yalm²) has no decoration that explains it{far}',
-              DC._at(p['geom']))
-    m['explained'] = rows
-    note_rows = []
-    for n in draw_notes:
-        b = n.get('applies_to', {}).get('box')
-        zone = shapely.box(*b).buffer(EXPLAIN_NEAR * Y) if b else None
-        hits = [i for i, g in named.get(n['id'], []) if zone is None or g.intersects(zone)]
-        note_rows.append({'id': n['id'], 'by': hits})
-        if not hits:
-            E('explained', f'note {n["id"]}: no decor element names it in data-explains' + (' within its box' if b else ''),
-              DC._at(zone) if zone is not None else None)
-    m['notes'] = note_rows
     # labels
     labels = C.read_labels(labels_path)
-    errors += DC.label_errors(labels, data, drawing, repo)
+    errors += label_errors(labels, data, drawing, repo)
     regions = shapely.union_all([*drawing.floors.values(), drawing.interiors])
     rooms = {sa: g for sa, g in data.rooms.items() if not g.is_empty}
     lab_rows = []
@@ -541,6 +506,11 @@ def check(bundle, drawing_path, decor_path, labels_path, repo='.'):
         r = label_box(lab, data.frame, tokens, names)
         if r is None:
             continue
+        across = grid_lines_through(r)
+        if across:
+            errors.append(
+                ('labels', f'{lab.get("id", "?")}: a grid line runs through its text ({"; ".join(map(grid_line_name, across))}): '
+                 'move it to sit between two grid lines', DC._at(r)))
         for other, rb in boxes:
             if r.intersects(rb) and r.intersection(rb).area > 0.1 * min(r.area, rb.area):
                 warnings.append(('label overlap', f'{lab.get("id")} overlaps {other}', DC._at(r)))
@@ -562,14 +532,14 @@ def _ids(path):
     return [el.get('id') for el in root.iter() if isinstance(el.tag, str) and el.get('id') not in groups | {None}]
 
 
-DETAILS = 'decorcheck-details.md'               # the tables of what explains what, read on demand
+DETAILS = 'decorcheck-details.md'               # the tables of the stairs and the labels, read on demand
 
 
 def report_md(res):
     """The short report: a summary, then one line per error and warning with its place. The tables are in DETAILS."""
     lines = [f'# decorcheck: {"pass" if not res["errors"] else "FAIL"}', '',
              f'{len(res["errors"])} errors, {len(res["warnings"])} warnings. One line per problem, with its place in '
-             f'{res.get("units", "map units")}. {DETAILS} has the tables (floor nobody walks, notes, stairs, labels); read it only when a '
+             f'{res.get("units", "map units")}. {DETAILS} has the tables (stairs, labels); read it only when a '
              'line here is not enough.', '']
     for title, key in (('Errors', 'errors'), ('Warnings', 'warnings')):
         if res[key]:
@@ -582,15 +552,9 @@ def report_md(res):
 
 
 def details_md(res):
-    """What the short report leaves out: what explains each piece of floor nobody walks, the notes, the stairs and
-    the labels."""
+    """What the short report leaves out: the stairs and the labels."""
     m = res['measures']
-    lines = ['# decorcheck details', '', '## Floor nobody walks, explained', '', '| piece | reason | at | explained by |', '|---|---|---|---|']
-    lines += [f'| {r["id"]} | {r["reason"]} | {tuple(round(v) for v in r["at"]) if r["at"] else ""} | '
-              f'{", ".join(r["by"]) or "**nothing**"} |' for r in m.get('explained', [])]
-    lines += ['', '## Notes', '', '| note | answered by |', '|---|---|']
-    lines += [f'| {r["id"]} | {", ".join(r["by"]) or "**nothing**"} |' for r in m.get('notes', [])]
-    lines += ['', '## Stairs', '', '| flight | level | treads | at | rise (yalm) | treads on flat floor | worst angle off '
+    lines = ['# decorcheck details', '', '## Stairs', '', '| flight | level | treads | at | rise (yalm) | treads on flat floor | worst angle off '
               'the gradient (°) |', '|---|---|---|---|---|---|---|']
     lines += [f'| {r["id"]} | {r["level"]} | {r["treads"]} | {tuple(round(v) for v in r["at"]) if r["at"] else ""} | '
               f'{r["rise_yalm"]} | {r["flat_treads"]} | {r["worst_off_deg"]} |' for r in m.get('stairs', [])]

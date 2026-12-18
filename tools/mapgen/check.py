@@ -416,7 +416,10 @@ def build(bundle, client, repo='.', baselines=None):
         result['seed_fallback'] = rj['main'].get('fallback')
         result['unseeded'] = unseeded_doors(rj)
     from .notes import findings
+    from .review import accepted
     result['findings'] = findings(bundle)
+    if accepted(bundle):
+        result['accepted'] = accepted(bundle)
     svg_path = os.path.join(bundle.zone, 'map.svg')
     result['svg'] = os.path.exists(svg_path)
     result['svg_missing_ids'] = svg_missing(bundle, svg_path, repo) if result['svg'] else []
@@ -520,8 +523,7 @@ def criteria_md(c):
                f'{_pf(c["L12"]["ok"])} |')
     if 'decor' in c:
         k = c['decor']
-        out.append(f'| decorator (SPEC 19) | {k["elements"]} decor elements, {k["labels"]} labels, {k["explained"]}/'
-                   f'{k["pieces"]} pieces of floor nobody walks outside rooms explained; '
+        out.append(f'| decorator (SPEC 19) | {k["elements"]} decor elements, {k["labels"]} labels; '
                    f'{"; ".join((k["errors"] + k["sandbox"])[:5]) or "decorcheck and its sandbox clean"} | '
                    f'{_pf(k["ok"])} |')
     out.append('| L13 human review | owner checklist | owner |')
@@ -658,6 +660,9 @@ def report(bundle, frame, r):
     lines += [f'| {k} | {v} | {k in r["gate_enforced"]} |' for k, v in r['gate'].items()]
     if r['svg_missing_ids']:
         lines += ['', f'Missing SVG ids: {", ".join(r["svg_missing_ids"])}']
+    if r.get('accepted'):                         # what the coordinator let through (SPEC 22.7)
+        from .review import accepted_lines
+        lines += ['', '## Failures the coordinator accepted', ''] + accepted_lines(r['accepted'])
     lines += ['', 'Images: `overlay.png` (walkable red, interiors blue, water green), `diff.png` (grey both, red '
                   'geometry only, blue art only, black art walls), `structure.png` and `structure_r0.png` (levels '
                   'red/blue/purple, unreached grey, water cyan, inner edges green, hidden edges orange dashed, RID '

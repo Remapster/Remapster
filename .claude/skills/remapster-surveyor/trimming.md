@@ -28,7 +28,7 @@ Heights are in yalms, up positive. `frame.json` holds the map's scale and levels
 
 | file | what it is |
 |---|---|
-| `surveyor.notes.json` | instructions for this map from the owner. Read it first |
+| `surveyor.notes.json` | instructions for this map from the owner. Read it first. A note of kind `fix` is a problem the reviewer found in the finished map (SPEC 27), its box in px of the 2048 px map (`"units": "px"`; divide by 4 for map units): fix each one and name its id in a finding |
 | `trim.json` | the map's previous trim, if there is one. Copy it to `out/trim.json` to revise it |
 | `previous/` | only on a send-back after `agent-out` refused an attempt: `trim.json` here is that attempt's trim, and `previous/` holds its `notes.md` and `findings.json`. Start from them and fix what the feedback names; carry over what still holds into `out/` |
 | `gamemap.webp` | the game's own map, 1 px per map unit. The sidecar's `shift` says how far it is off the data: sample it at (u + dx, v + dy) |
@@ -76,7 +76,7 @@ Vehicles are not floor. The walkable deck of an airship or a boat moored in the 
 - `mapgen extract cover <map>` reports `passed: True`: every layer shows at least 98% of its target floor, and at least 98% of all walkable floor is visible in some layer. If a share stays under 98%, say where and why it cannot be reached.
 - Every note in `surveyor.notes.json` is done or answered.
 - `out/notes.md` holds your notes for people: the layers and why, what you removed and kept and why, each note and what you did with it (where it is in map units, what hid it, what you did), and anything you were unsure of.
-- `out/findings.json` (optional) holds what the owner should decide or know and what the later roles must know (a sealed room, a room that only opens in a cutscene, floor behind a counter): a list of `{"id", "text", "applies_to"}`, where `applies_to` is an object naming a sub-area (`{"sub_area": 456}`), a box (`{"box": [u0, v0, u1, v1]}`, map units: the review sheets crop it) or a feature (`{"feature": "_6j0"}`). It goes into `surveyor.status.json`, and the cartographer and decorator read it in their brief, so it must not mention or describe the hand-drawn art. Never write a notes file: notes are for people.
+- `out/findings.json` (optional) holds what the owner should decide or know and what the later roles must know (a sealed room, a room that only opens in a cutscene, floor behind a counter): a list of `{"id", "text", "applies_to"}`, where `applies_to` is an object naming a sub-area (`{"sub_area": 456}`), a box (`{"box": [u0, v0, u1, v1]}`, map units: the review sheets crop it) or a feature (`{"feature": "_6j0"}`). It goes into `surveyor.status.json`, and the cartographer and decorator read it in their brief, so it must not mention or describe the hand-drawn art. Never write a notes file: notes are for people and the reviewer.
 
 Someone then runs `agent-out --role surveyor`, which checks the coverage and replays your trim into the map's cache folder in the work root. The replay also writes `extract/floor.geojson`: the floor the layers show that nobody reaches (a fountain's basin, the strip behind a counter).
 
