@@ -23,6 +23,7 @@ from PIL import Image
 from scipy import ndimage
 
 from . import imgio
+from . import made as MADE
 
 ART_DIR = 'img/maps'
 SHIFT_MAX = 4.0       # map units searched each way for the client map's shift
@@ -100,6 +101,7 @@ def client_shift(bundle, game=None):
 
 def build(bundle, client, repo='.'):
     t0 = time.time()
+    MADE.forget(bundle, 'refs')
     frame = bundle.frame()
     size = frame['grid']
     with open(client.path(frame['record']['file_id']), 'rb') as fh:
@@ -118,4 +120,5 @@ def build(bundle, client, repo='.'):
         if img.size != (size, size):
             img = img.resize((size, size), Image.BICUBIC)
         img.save(bundle.path('ref', 'art.png'))
+    MADE.record(bundle, 'refs', [os.path.join(bundle.cache, 'gamemap.json')])
     bundle.log('refs', t0, game=f'{game.shape[1]}x{game.shape[0]}', art=has_art, shift=shift)

@@ -21,6 +21,7 @@ from shapely.geometry import Point, Polygon
 from tools.gatherers.maps import load_lenient
 
 from . import collision, imgio, refs
+from . import made as MADE
 from . import criteria as CR
 from . import drawcheck as DC
 from .compose import gen_ids
@@ -465,6 +466,7 @@ def build(bundle, client, repo='.', baselines=None):
         save_cropped(Image.alpha_composite(white, Image.fromarray(img)), bundle.path('check', name), sbox, 1600)
     with open(bundle.path('check', 'report.md'), 'w', encoding='utf-8') as fh:
         fh.write(report(bundle, frame, result))
+    MADE.record(bundle, 'check', [bundle.path('check', 'report.md')])
     bundle.log('check', t0, passed=result['passed'], within4=result.get('art', {}).get('share_within_4px'),
                edges_within4=(result.get('art_edges', {}).get('all') or {}).get('share_within_4px'),
                client_shift=shift)
