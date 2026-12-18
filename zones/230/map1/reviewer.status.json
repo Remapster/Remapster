@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -435,6 +435,50 @@
       "compose",
       "check"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-18",
+     "reviewed": {
+      "decor.svg": "0a17b1f11b19bd34073a8d5c176ab979784a4ca4",
+      "drawing.svg": "aa90decd6efc771bd8785c34ed7f7c2a8f10e817",
+      "labels.json": "76a98a87852f648e947f7db050d6bc2af67a9a67",
+      "map.svg": "d7249cf81326d5f51ba88f9288990d4e9f81abdb"
+     },
+     "findings": [
+      {
+       "id": "review-2-2-01",
+       "agent": "decorator",
+       "cell": "F-7/a1",
+       "severity": "med",
+       "category": "readability",
+       "description": "The new leader of Raimbroy's Grocery (shop.raimbroys-grocery) runs straight down x 715 from the label row at y 551 to its dot at (715,960) in room 333, and on its way it lies 2 px beside the cartographer's walls at x 717: wall-103/wall-281 (y 819-833, F-6/a4) and wall-106/wall-282 (y 844-871, F-7/a1-a2), the side of the upper passage and stair east of the Watchdog lawn. For about 50 px the thin leader and the wall merge into one doubled wall line, so it is unclear what is wall and what is leader, and the leader seems to end there rather than in the shop. The anchor in room 333 is right (owner note raimbroy-on-room-333) and the leader no longer crosses the lawn (review-2-1-01); only its route needs changing: move the vertical run at least about 8 px clear of every wall it runs along (for example x 725-730 through F-6/a3-F-7/a4, or bend it), so it only crosses walls, never follows them. Also in: F-6."
+      },
+      {
+       "id": "review-2-2-02",
+       "agent": "cartographer",
+       "cell": "D-8/d2",
+       "severity": "low",
+       "category": "correctness",
+       "description": "Tanners' Guild gallery: the edge line wall-357 (532,1008)-(542,1018)-(562,1018)-(572,1012) ends free at (572,1012), about 8 px short of wall-371 at (577,1005). floor-18's east side (572,1002)-(572,1012)-(577,1005) has no line there, although the gallery (about 8.9 yalm in height L1) stands over the street in E-8/a2 (about 3 yalm in height L0). Run wall-357 on to (577,1005) so it joins wall-371."
+      },
+      {
+       "id": "review-2-2-03",
+       "agent": "decorator",
+       "cell": "D-8/c2",
+       "severity": "low",
+       "category": "readability",
+       "description": "flight.tanners: the top tread of the south-east run, (533,1007)-(538,1012), lies on the first stretch of the cartographer's gallery edge wall-357 (532,1008)-(542,1018), in the same direction. The two lines merge into one short, thick dash at the head of the flight, which looks like a blob rather than a tread. Drop that tread or move the three tread rows about 4 px south-west, so all treads stay clear of the gallery edge. The flight is otherwise one symbol, as owner note tanners-one-flight asks."
+      }
+     ],
+     "sent_back": true,
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose",
+      "check"
+     ],
+     "done": []
     }
    ]
   }
@@ -474,6 +518,11 @@
    "by": "reviewer",
    "at": "2026-12-18",
    "what": "loop 2 review 1: 8 findings, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "what": "loop 2 review 2: 3 findings, sent back from the cartographer"
   }
  ]
 }

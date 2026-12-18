@@ -353,6 +353,26 @@
      1088
     ]
    }
+  },
+  {
+   "id": "review-2-2-02",
+   "by": "reviewer",
+   "at": "2026-12-18",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "D-8/d2: Tanners' Guild gallery: the edge line wall-357 (532,1008)-(542,1018)-(562,1018)-(572,1012) ends free at (572,1012), about 8 px short of wall-371 at (577,1005). floor-18's east side (572,1002)-(572,1012)-(577,1005) has no line there, although the gallery (about 8.9 yalm in height L1) stands over the street in E-8/a2 (about 3 yalm in height L0). Run wall-357 on to (577,1005) so it joins wall-371.",
+   "why": "review loop 2, round 2: low correctness",
+   "applies_to": {
+    "cell": "D-8/d2",
+    "box": [
+     544,
+     992,
+     576,
+     1024
+    ]
+   }
   }
  ]
 }
