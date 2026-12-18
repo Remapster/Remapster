@@ -276,6 +276,70 @@ class TextTests(unittest.TestCase):
         self.assertEqual(LY.px_entry({**px, 'units': 'px'}), px)
         self.assertEqual((LY.units_box(f), LY.units_box({**px, 'units': 'px'})), ([1, 2, 3, 4], [1, 2, 3, 4]))
 
+    # People's notes of 230 (zones/230/map1 on the branch of its run): one gives px in its words, two none.
+    NOTES_230 = (
+        'Keep the South Auction House leader as it is, but put the label on the other side of its bend: to the left '
+        'of the bend at about (912,1668) px, right-aligned, so the leader does not double back under the text.',
+        'Take out the filled auction house block south of Victory Square (`auction.house` on `landmarks`). The hall '
+        'stays as the floorplan\'s outline round it, with its label and leader.',
+        'Tanners\' Guild: draw the two stacked rooms (sub-areas 326 and 327, one above the other) as one room outline, '
+        'the union of their floors, not two crossing outlines. Keep the gallery over the entrance landing as one '
+        'simple shape with one edge line, and drop the small upper pieces and their stubs and dashes at D-8/c1 and '
+        'E-8/a3 unless the texture shows a real walkway there.')
+
+    def test_peoples_words_stay(self):
+        """A person's note may give px, map units or only directions: px and unmarked numbers stay as written, and a
+        place marked as map units keeps its words with its px beside them."""
+        for text in self.NOTES_230 + ('the bend at x 900-920, y 1660-1680', 'rooms 454, 455, 464', 'SPEC v2',
+                                      'a little north of the square\'s middle', 'printed at (350-395, 222-242)'):
+            self.assertEqual(LY.px_gloss(text), text)
+        for old, new in {
+                'the bend at (228, 417) map units': 'the bend at (228, 417) map units (912, 1668 px)',
+                'box 10 20 30 40 in map units, west': 'box 10 20 30 40 in map units (box 40 80 120 160 px), west',
+                'the floor u>289 and v 233-240': 'the floor u>289 (x >1156 px) and v 233-240 (y 932-960 px)',
+                'about 8 map units wide': 'about 8 map units (32 px) wide',
+                '2,046 m.u.² of it': '2,046 m.u.² (32736 px²) of it'}.items():
+            self.assertEqual(LY.px_gloss(old), new)
+
+    def test_px_stays_px(self):
+        """Neither people's notes nor the roles' findings in map units have a place marked px multiplied again."""
+        for text in ('at about (912,1668) px', 'box 100 200 300 400 px', '[10, 20, 30, 40] px', '8 px wide'):
+            self.assertEqual(LY.px_text(text), text)
+        self.assertEqual(LY.px_text('at (228, 417) map units and (1, 2)'), 'at (912, 1668) px and (4, 8)')
+        note = {'id': 'auction-label-side', 'by': 'Akaden', 'kind': 'draw', 'text': self.NOTES_230[0],
+                'why': 'owner review of PR #34', 'applies_to': {'box': [165.0, 412.0, 230.0, 428.0]}}
+        px = LY.px_entry(note, person=True)
+        self.assertEqual((px['text'], px['applies_to']['box']), (note['text'], [660, 1648, 920, 1712]))
+        self.assertEqual(note['applies_to']['box'], [165.0, 412.0, 230.0, 428.0])
+        finding = {'id': 'f', 'by': 'surveyor', 'text': 'the deck at (100, 50), seen at (400,200) px'}
+        self.assertEqual(LY.px_entry(finding)['text'], 'the deck at (400, 200), seen at (400,200) px')
+
+    def test_sandbox_notes(self):
+        """agent-in's copy of a notes file: people's words as written, their boxes in px; the reviewer's notes (in
+        px, marked so) as they are; the findings of a status file in px."""
+        fix = {'id': 'review-2-1-06', 'by': 'reviewer', 'kind': 'fix', 'units': 'px', 'text': 'ending near (900,1668)',
+               'applies_to': {'cell': 'G-13/c3', 'box': [896, 1664, 928, 1696]}}
+        notes = [{'id': f'n{i}', 'by': 'Akaden', 'kind': 'draw', 'text': t, 'why': 'owner review',
+                  'applies_to': {'box': [165.0, 412.0, 230.0, 428.0]}} for i, t in enumerate(self.NOTES_230)]
+        notes.append({'id': 'mu', 'by': 'Akaden', 'kind': 'draw', 'text': 'the bend at (228, 417) map units',
+                      'why': 'x'})
+        doc = json.loads(sandbox._px_text('decorator.notes.json', json.dumps(
+            {'format': 'remapster-notes/1', 'role': 'decorator', 'notes': notes + [fix]}), '', '.'))
+        self.assertEqual([n['text'] for n in doc['notes']],
+                         list(self.NOTES_230) + ['the bend at (228, 417) map units (912, 1668 px)', fix['text']])
+        self.assertEqual([n['applies_to']['box'] for n in doc['notes'][:3]], [[660, 1648, 920, 1712]] * 3)
+        self.assertEqual(doc['notes'][-1], {k: v for k, v in fix.items() if k != 'units'})
+        status = json.loads(sandbox._px_text('surveyor.status.json', json.dumps(
+            {'findings': [{'id': 'f', 'by': 'surveyor', 'text': 'the deck at (100, 50)'}]}), '', '.'))
+        self.assertEqual(status['findings'][0]['text'], 'the deck at (400, 200)')
+
+    def test_brief_notes(self):
+        """The brief prints the cartographer's notes as their writers wrote them, the box in px."""
+        from tools.mapgen import brief
+        lines = brief.notes_section([{'id': 'bend', 'by': 'Akaden', 'at': '2026-12-18', 'kind': 'draw',
+                                      'text': self.NOTES_230[0], 'applies_to': {'box': [165, 412, 230, 428]}}])
+        self.assertIn(f'- **bend** (draw; box [660, 1648, 920, 1712]; 2026-12-18): {self.NOTES_230[0]}', lines)
+
 
 class AgentFiles(TS.Sandbox):
     """What the drawing roles are given and what they get back is in px."""

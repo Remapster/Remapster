@@ -166,7 +166,8 @@ def main(argv=None):
     p.add_argument('--pr', help='notes approve: the pull request whose merge is the approval')
     p.add_argument('--id', help='notes add: the note\'s id')
     p.add_argument('--kind', help='notes add: exclude, floor, review, draw, note, ... (notes.py)')
-    p.add_argument('--text', help='notes add: the instruction')
+    p.add_argument('--text', help='notes add: the instruction, in your own words; a place in it is kept as written, so say px '
+                   '(2048 px map) or map units')
     p.add_argument('--why', help='notes add: the reason for it; review: why the map is reviewed again; accept: why the '
                    'failure is let through')
     p.add_argument('--cap', type=int, help='reruns: extra runs per failed stage per review loop (the owner\'s; default '

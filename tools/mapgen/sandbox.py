@@ -261,9 +261,9 @@ def _px_text(name, text, css, repo):
     if name == 'labels.json':
         return json_text(LY.px_labels(text))
     doc = json.loads(text)
-    for k in ('notes', 'findings'):
+    for k in ('notes', 'findings'):                # notes: people's words, as written (layout.px_entry)
         if isinstance(doc, dict) and k in doc:
-            doc[k] = [LY.px_entry(n) for n in doc[k]]
+            doc[k] = [LY.px_entry(n, person=k == 'notes') for n in doc[k]]
     return json_text(doc if isinstance(doc, dict) else [LY.px_entry(f) for f in doc])
 
 

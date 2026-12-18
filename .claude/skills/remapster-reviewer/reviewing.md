@@ -20,7 +20,7 @@ Your folder is `review-in/` (in full: `<work root>/runs/<zone>/map<N>/review-in/
 | file | what it is |
 |---|---|
 | `round.json` | this review: `loop`, `review` (1 to 3) of `of`, `new_notes` (the notes to check first, as `role:id`), `earlier` (this loop's earlier reviews and their findings), and the severities, categories and agents allowed |
-| `<role>.notes.json` | the notes for each role and for you (`reviewer.notes.json`). Notes of kind `fix` are earlier reviews' findings; the rest are from people. Boxes are px `[x0, y0, x1, y1]` |
+| `<role>.notes.json` | the notes for each role and for you (`reviewer.notes.json`). Notes of kind `fix` are earlier reviews' findings; the rest are from people. Boxes are px `[x0, y0, x1, y1]`. A person's note is in their own words, kept as written: a place it marks px is on the 2048 px map; one it marks as map units (or as `u`, `v`) has its px added in brackets, "(228, 417) map units (912, 1668 px)"; a number it does not mark is as its writer gave it, so read it against the note's box, which is in px (numbers about a quarter of the box's are in map units). |
 | `brief.md` | the map's kind and scale, levels, exits, doors, rooms, the game map's measured shift, and the roles' findings. Read it once, with the Read tool |
 | `map.svg` | the composed map: what you review |
 | `roles.svg` | the same, each shape tinted by its maker |

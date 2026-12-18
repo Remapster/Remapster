@@ -28,7 +28,7 @@ Heights are in yalms, up positive. `frame.json` holds the map's scale and levels
 
 | file | what it is |
 |---|---|
-| `surveyor.notes.json` | instructions for this map from the owner. Read it first. A note of kind `fix` is a problem the reviewer found in the finished map (SPEC 27), its box in px of the 2048 px map (`"units": "px"`; divide by 4 for map units): fix each one and name its id in a finding |
+| `surveyor.notes.json` | instructions for this map from the owner. Read it first. A person's note is in their own words, as written: its box is in map units, and a place its words give may be in map units or in px of the 2048 px map (divide by 4); it says which, or read it against the box. A note of kind `fix` is a problem the reviewer found in the finished map (SPEC 27), its box in px of the 2048 px map (`"units": "px"`; divide by 4 for map units): fix each one and name its id in a finding |
 | `trim.json` | the map's previous trim, if there is one. Copy it to `out/trim.json` to revise it |
 | `previous/` | only on a send-back after `agent-out` refused an attempt: `trim.json` here is that attempt's trim, and `previous/` holds its `notes.md` and `findings.json`. Start from them and fix what the feedback names; carry over what still holds into `out/` |
 | `gamemap.webp` | the game's own map, 1 px per map unit. The sidecar's `shift` says how far it is off the data: sample it at (u + dx, v + dy) |

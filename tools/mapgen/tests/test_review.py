@@ -355,7 +355,8 @@ class Sandbox(unittest.TestCase):
         with open(os.path.join(z, 'trim.json'), 'w') as fh:
             fh.write('{"layers": []}\n')
         N.add_note(self.b, 'cartographer', {'id': 'street', 'by': 'owner', 'kind': 'note', 'why': 'first run',
-                                            'text': 'The street is box 20 20 220 120.'})
+                                            'text': 'The street is box 20 20 220 120 in map units, the gate at '
+                                                    '(500,400) px.'})
         for role in R.AGENTS:
             N.record_run(self.b, role, 'agent-out')
         with open(os.path.join(z, 'map.svg'), 'w') as fh:
@@ -402,7 +403,8 @@ class Sandbox(unittest.TestCase):
         with open(self.path('frame.json')) as fh:
             self.assertEqual(json.load(fh)['units'], 'px')
         with open(self.path('cartographer.notes.json')) as fh:
-            self.assertIn('box 80 80 880 480', fh.read())                 # in px
+            self.assertIn('box 20 20 220 120 in map units (box 80 80 880 480 px), the gate at (500,400) px.',
+                          json.load(fh)['notes'][0]['text'])               # as written, map units glossed in px
         with open(self.path('round.json')) as fh:
             rd = json.load(fh)
         self.assertEqual((rd['loop'], rd['review'], rd['of'], rd['new_notes']), (1, 1, 3, ['cartographer:street']))
