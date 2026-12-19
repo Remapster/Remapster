@@ -29,7 +29,8 @@ Rebuilt from the DATs, so never here: they go to the map's cache folder in the w
   texturemap.full.webp .json the same with no cut
   gamemap.webp .json         the client's own map, decoded
   extract/                   the replay of trim.json: heightmap.<layer> and texturemap.<layer> per layer; floor.geojson,
-                             the floor nobody walks (SPEC 18); water.webp .json, the water seen from above (SPEC 23)
+                             the floor nobody walks (SPEC 18); water.webp .json, the water seen from above (SPEC 23);
+                             walls.svg, each layer's wall lines traced from its trimmed geometry (SPEC 30)
 ```
 
 Rules:

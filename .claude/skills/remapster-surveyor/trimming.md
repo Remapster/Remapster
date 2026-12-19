@@ -59,7 +59,7 @@ Heights are in yalms, up positive. `frame.json` holds the map's scale and levels
 - **cut.** Drop everything above the layer's floor surface plus `above` yalms (the floor surface is the highest target floor at each point, smoothed), or above a fixed height `h`. Add `box` to limit it to an area. This is the old fixed cut; use it where it works.
 - **drop.** Remove meshes by `ids`, or the triangles whose centre lies in a `box` and an `h` range (of the meshes in `ids`, or of every mesh).
 - **keep.** Spare meshes or triangles (same keys) from every drop and cut.
-- **scenery.** Tag meshes as scenery: context that is not part of the place (a rampart of the next zone). It renders as usual; the tag reaches the later agents. With a `box` (and `h`) instead of `ids`, it marks the floor there as a vehicle's deck, not floor (below).
+- **scenery.** Tag meshes as scenery: context that is not part of the place (a rampart of the next zone). It renders as usual; the tag reaches the later agents, and the traced wall lines leave it out. With a `box` (and `h`) instead of `ids`, it marks the floor there as a vehicle's deck, not floor (below).
 - A mesh id is `<source>:<placement>`: `0:401` is a zone object, `458:36` an object of sub-area 458.
 - Every operation gets a `why` that a person can check: what the geometry is and why it goes or stays.
 
@@ -78,7 +78,7 @@ Vehicles are not floor. The walkable deck of an airship or a boat moored in the 
 - `out/notes.md` holds your notes for people: the layers and why, what you removed and kept and why, each note and what you did with it (where it is in map units, what hid it, what you did), and anything you were unsure of.
 - `out/findings.json` (optional) holds what the owner should decide or know and what the later roles must know (a sealed room, a room that only opens in a cutscene, floor behind a counter): a list of `{"id", "text", "applies_to"}`, where `applies_to` is an object naming a sub-area (`{"sub_area": 456}`), a box (`{"box": [u0, v0, u1, v1]}`, map units: the review sheets crop it) or a feature (`{"feature": "_6j0"}`). It goes into `surveyor.status.json`, and the cartographer and decorator read it in their brief, so it must not mention or describe the hand-drawn art. Never write a notes file: notes are for people and the reviewer.
 
-Someone then runs `agent-out --role surveyor`, which checks the coverage and replays your trim into the map's cache folder in the work root. The replay also writes `extract/floor.geojson`: the floor the layers show that nobody reaches (a fountain's basin, the strip behind a counter).
+Someone then runs `agent-out --role surveyor`, which checks the coverage and replays your trim into the map's cache folder in the work root. The replay also writes `extract/floor.geojson`: the floor the layers show that nobody reaches (a fountain's basin, the strip behind a counter), and `extract/walls.svg`: the wall lines of each layer, traced from the geometry your trim leaves, which the cartographer starts from. A layer that keeps geometry nobody walks (a ground plane under water, terrain beyond the path) gets lines round it; the cartographer cuts those, so you need not trim for them.
 
 ## Rules
 
