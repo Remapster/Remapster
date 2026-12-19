@@ -34,8 +34,9 @@ are rebuilt from trim.json and the DATs): texturemap.<layer>.webp (texture grid)
 heightmap.<layer>.webp (height grid, the trimmed visual mesh's height) with sidecars holding the layer's coverage.
 A height map's range is its layer's walkable floor range (the target spans) widened by PAD_BELOW and PAD_ABOVE, the
 same for every zone; heights outside it are clamped to its ends, and the sidecar records the range and what was clamped.
-It also writes extract/floor.geojson, the surveyor's floor that nobody walks (SPEC 18, `survey`), and
-extract/water.webp, the water seen from above with the floor over it (SPEC 23, `water`).
+It also writes extract/floor.geojson, the surveyor's floor that nobody walks (SPEC 18, `survey`),
+extract/water.webp, the water seen from above with the floor over it (SPEC 23, `water`), and extract/walls.svg, the
+wall lines of each layer traced from the same trimmed geometry (SPEC 30, `walls`; tools/mapgen/geolines).
 The scene cache goes to the map's cache folder, views and overlays to the run's extract/ (<work root>/runs/<zone>/map<N>/),
 and the review sheet to the run's review/extract/.
 """
@@ -79,6 +80,7 @@ EXIT_NEAR = 3.0             # yalm from an exit box: unreached floor there is th
 JOINED = 1.0                # yalm: floor nobody walks must lie this close to walkable floor or a room to be this place's
 WATER = 'water'             # extract/water.webp: the water seen from above, under the floor and walkways
 WATER_TOL = 1.0             # yalm a layer's top surface may stand over the water and still show it (the water mesh)
+WALLS = 'walls.svg'         # extract/walls.svg: each layer's wall lines from its trimmed geometry (SPEC 30)
 
 
 # ---- data --------------------------------------------------------------------------------------------------------
@@ -547,6 +549,14 @@ def write_water(bundle, tops):
     return round(float(shows.mean()), 4)
 
 
+# ---- walls ---------------------------------------------------------------------------------------------------------
+
+def write_walls(bundle, sc, sp, trim):
+    """extract/walls.svg: the wall lines of each layer of the trim (geolines). Returns {layer: the tracer's stats}."""
+    from .geolines import walls
+    return walls.write(os.path.join(bundle.extract, WALLS), sc, sp, trim, bundle.frame())
+
+
 def layer_tops(bundle, sc, sp, trim, ctx):
     """{layer: its top surface height on the height grid}, as build writes them."""
     frame = bundle.frame()
@@ -836,6 +846,7 @@ def build(bundle, client=None):
         if os.path.basename(p)[:-5] not in keep:
             imgio.remove_image(folder, os.path.basename(p)[:-5])
     report['floor'] = len(write_floor(bundle, sp, per, trim))
+    report['walls'] = write_walls(bundle, sc, sp, trim)
     bundle.write_json(report, OUT_DIR, 'cover.json')
     with open(bundle.path(OUT_DIR, 'cover.md'), 'w', encoding='utf-8') as fh:
         fh.write(text + '\n')
@@ -947,7 +958,7 @@ def sheet(bundle, client=None, px=560):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen extract', description=__doc__.split('\n\n')[0])
-    p.add_argument('action', choices=['view', 'meshes', 'cover', 'floor', 'water', 'build', 'sheet'])
+    p.add_argument('action', choices=['view', 'meshes', 'cover', 'floor', 'water', 'walls', 'build', 'sheet'])
     p.add_argument('map')
     p.add_argument('--layer', help='a layer of trim.json, or none for the untrimmed scene (view, meshes)')
     p.add_argument('--kind', default='tex', choices=['tex', 'depth', 'cover'], help='view: texture, height or coverage')
@@ -992,6 +1003,12 @@ def main(argv=None):
             ctx.release()
         print(f'{os.path.join(b.extract, WATER)}.webp: water {share:.2%} of the map' if share else
               f'{b.map}: no water shows from above')
+    elif a.action == 'walls':
+        trim = read_trim(b)
+        for name, st in write_walls(b, scene(b), floor_spans(b, trim), trim).items():
+            print(f'{name}: {st["lines"]} lines, {st["length_px"]:.0f} px, {st["clean_rounds"]} clean-up rounds, '
+                  f'check {st["check"]}')
+        print(os.path.join(b.extract, WALLS))
     elif a.action == 'sheet':
         print('\n'.join(sheet(b)))
     else:

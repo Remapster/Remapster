@@ -25,7 +25,8 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
 - gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
   texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
 - the cartographer: its previous drawing.svg, or the prepared file to start from (layout.prepared: the canvas, the
-  styles and an empty group per room; nothing drawn);
+  styles and an empty group per room; nothing drawn), and walls.svg, the wall lines traced from each layer's trimmed
+  geometry (extract/walls.svg, SPEC 30), when the replay has one;
 - the reviewer: in previous/, the drawing.svg, decor.svg and labels.json its last sandbox held (what the last review
   saw), when there was one, for `svgq diff`;
 - after `agent-in --from-failed` (a send-back after agent-out refused the attempt, SPEC 22): the failed attempt's outputs
@@ -571,11 +572,13 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     place('exits.json', json_text(_px_exits(exits_doc(bundle, repo), bundle.frame())))
     brief.build(bundle, repo)                     # from the notes and trim as they are now
     link(brief.path(bundle), 'brief.md')
+    from .extract import WALLS
     extracted = bundle.extract
     has_layers = os.path.isdir(extracted) and any(n.startswith('heightmap.') for n in os.listdir(extracted))
     if has_layers:
         for name in sorted(os.listdir(extracted)):
-            if name.startswith(IMAGES) or (R.name in ('decorator', REVIEWER) and name.startswith('water.')):
+            if (name.startswith(IMAGES) or (R.name in ('decorator', REVIEWER) and name.startswith('water.'))
+                    or (R.name == 'cartographer' and name == WALLS)):
                 link(os.path.join(extracted, name), name)
     # The level maps of SPEC 7 give way to the extracted layers: the height maps are committed, the texture maps cached.
     for d, level_maps in ((bundle.zone, 'heightmap.'), (bundle.cache, 'texturemap.')):

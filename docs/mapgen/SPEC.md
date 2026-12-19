@@ -1110,6 +1110,20 @@ Added 2026-12-18, from the audit of the first full run with the reviewer (230, m
 
 **The reviewer's notes files.** The reviewer skill says the notes files are in the sandbox only when `round.json` lists notes.
 
+## 30. Wall lines from the textured geometry
+
+Added 2026-12-19. The owner compared, on all eight cities (230, 231, 234, 235, 239, 244, 245, 246), wall lines traced from the navmesh, from the height maps and from the textured geometry, and chose the textured geometry: "way better than the others and a great starting point for the cartographer". The tracer becomes part of the surveyor's replay, and the cartographer starts from its lines.
+
+**Where.** `extract build` traces each layer of `trim.json` after its texture and height maps and writes `<work root>/cache/<zone>/map<N>/extract/walls.svg` (not committed: it is derived from the DATs). `extract walls <map>` traces them again alone. The file is on the 2048 px frame: one group `walls-<layer>` per layer, each line a `<path id="wall-<n>" class="rm-s-wall_built" data-layer="walls" data-h="...">` with its median height in yalm. `cover.json` in the run's `extract/` records each layer's counts per step, time and hard checks under `walls`. `agent-in` gives `walls.svg` to the cartographer only. `ximap`'s type `walls` draws a layer's lines in magenta over its texture map, in the repository and in the cartographer's sandbox: the surveyor's review looks at it.
+
+**How** (`tools/mapgen/geolines/`). The source is the visual meshes of the scene, trimmed per layer exactly as the texture map is (drops, keeps, the cut rebuilt from the trim; the bake's spans are read only to rebuild that cut). Alpha-tested and blended submeshes and the trim's scenery are left out. A line is where a floor-ish triangle (slope up to 35°) meets a wall-ish one (60° or more), plus open floor edges with nothing beyond them. Each piece must stand 1.5 yalm over the floor it meets or drop 1.5 yalm off it, have floor 1.5 yalm in on one side, lie under the layer's cut and no more than 8 yalm under the top surface, and fall inside the frame. The pieces are chained into lines, columns along walls are flattened and those in corners cornered, and lines too small for walls are dropped. Then, in rounds (at most 4) until the hard checks pass: of two lines side by side (closer than 5 px, within 30° of parallel) the piece of the one that does not face floor goes; of two lines that cross on one level (heights within 2 yalm) the smaller piece goes; ends closer than 2 px on one level become one shared point; and a corner within 10° of a right angle is squared by moving its point alone, at most 1 px. Nothing else moves a line. The cutoffs and their reasons are the constants at the top of `detect.py`, `clean.py` and `walls.py`.
+
+**Hard checks**, per layer: no crossings on one level, nothing side by side, no two ends of different lines within 2 px on one level, and every squared corner at 90° (to within 1e-10° in memory; the SVG's 4 decimals read 90 ± 0.02°). On the eight cities every layer passes after 2 or 3 rounds, in 6 to 70 s a layer.
+
+**Decided by the owner (2026-12-19).** No filter by the bake's reachability. Lines round geometry nobody walks stay (the ground planes under 235's river and 231's moat, 239's outer terrain tiles, 244's ring scenery when its trim does not tag it), and missing bridge edges stay missing: the cartographer cuts and adds.
+
+**The cartographer** (its skill) keeps, cuts or adds lines, and never moves one it keeps: a line is where the geometry puts it. Its aims, in the owner's words: "making sure everything is readable, that walkable areas are well-represented, and the artistic choices of the original map (related to walkable area) is maintained". The straight-run and whole-px rules of 9.2 apply to the lines it adds.
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.
