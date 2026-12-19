@@ -37,20 +37,38 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 28 warnings in 2 rounds and 1 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "66cddd60124e1b8137015424594e8ecbee4482bd",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-01",
-   "text": "Westgate and Eastgate arcades: the arch-top edges across both mouths of each passage between the blocks are now dashed (walls-hidden: wall-286..294, wall-288..291, wall-405, wall-406), so the street runs through to the Westgate/Eastgate squares at street level under the arch tops (floor-354..359 kept on floor-L1). Each of the two square planter blocks per arcade is now one closed outline (corners joined; solid outer faces, dashed faces under the arches). Duplicate lines removed (wall-42, wall-295, the duplicate middle of wall-291 and of wall-287, wall-281). The ramp-end blocks at each end of the arcades are unchanged.",
+   "id": "review-1-2-01",
+   "text": "L-7/L-8: drew the raised walkway on the west face of the block east of the sunken street as its own floor piece (floor-407, 1474-1497 x 902-1011, in 'verandas') with one solid drop edge (wall-408) on its north, west and south sides. Cut the street-level clutter on it: wall-319 (alcove frame), wall-161 (bracket), and the jogs at the start of wall-26 and wall-27 (cut, not moved); the block face is now one solid line, wall-27, which takes a straight joining segment across the recess at 918-938. Two departures from the note: (1) floor-407 is on floor-L0, not floor-L1. On floor-L1 drawcheck failed it as spill/roof (206 yalm^2), because the measured data counts this slab as unreached level-0 floor (floor.0.791decaa), not level 1. (2) No flight joins it: the heights drop from about 2.8 to -4 yalm on its north end (measure line at x 1485), so the north side is a drop edge too.",
    "applies_to": {
     "box": [
-     835,
-     1095,
-     1470,
-     1215
+     1472,
+     896,
+     1500,
+     1016
     ]
    },
    "units": "px"
@@ -58,14 +76,74 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-02",
-   "text": "Tanners' Guild veranda: one band with a continuous solid street-side edge (wall-274, wall-219, wall-262, wall-144 joined; the hook of wall-219 across the band cut). The stubs inside it are gone (wall-148, wall-149, wall-222, wall-254, wall-255, wall-263, wall-283, wall-284, wall-296, wall-337). What stays inside is dashed: the edges of the street-level porch passage under the stone slab (wall-145 now hidden, wall-146, wall-147, wall-220, wall-221, wall-182). The passage runs from the street under the slab to the guild door _6e6/_6e7, which stays open. The stair edge wall-181/wall-150 is kept (a real 6 yalm drop).",
+   "id": "review-1-2-02",
+   "text": "F-7: removed wall-247; the hidden wall-94 stays, so the bridge floor-363 is no longer closed by a solid line.",
+   "applies_to": {
+    "box": [
+     704,
+     826,
+     750,
+     852
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-2-05",
+   "text": "D-8 Tanners' Guild: dropped wall-220, wall-221, wall-146, wall-145, wall-147, wall-181, wall-182 and wall-183. The L0 passage under the veranda slab now has two straight dashed edges: wall-409 (SE side, from the corner of wall-144 at 579,1004 to the door's SE jamb on the guild outline at 554,1027) and wall-410 (NW side, from the veranda's street-edge corner at 558,982 to the stair's side at 537,1003). Both sit on the measured edge. One solid line, wall-412 (534,1009 to the door's NW jamb at 546,1020), is the end of the slab over the passage. drawcheck asks for it: the slab drops 7.8 yalm there. So the chain is street, passage under the veranda, then the guild door (_6e6/_6e7) between wall-412 and wall-409.",
+   "applies_to": {
+    "box": [
+     520,
+     975,
+     590,
+     1035
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-2-06",
+   "text": "Removed the solid copy in each listed pair (wall-237, 239, 247, 248, 250, 251, 273, 244, 252, 282, 231, 232, 236, 277, 278). A script check found 16 more solid/hidden pairs; I kept only one line of each. Where the line is a walkway's drop over the street (street on both sides), I kept the solid line and dropped the hidden one (wall-69, 346, 92, 17). Where it is a building face under a walkway, I kept a single dashed line: dropped wall-241, 240, 249, 253, 233, 234, and turned wall-238, wall-245 and wall-235 to walls-hidden in place of their shorter hidden copies (wall-63, 86, 87, 223, 343). The 2 px hidden speck wall-88 went too. drawcheck still warns that some street edges under upper floors are only partly dashed (the crossings warnings), as before.",
+   "applies_to": {
+    "box": [
+     495,
+     760,
+     1670,
+     1045
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-2-08",
+   "text": "Removed wall-13 (Lion Square bench), wall-108 and wall-109 (kerb boxes).",
+   "applies_to": {
+    "box": [
+     836,
+     742,
+     1549,
+     968
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-2-09",
+   "text": "Removed the specks wall-61, 162, 237, 280, 81, 84, 246, 258, 271, 243, 269, 308, 10, 165, 188, 190, 266 and 339, the J-9/d4 stub (it is wall-152 in this file, 1323,1182-1190), and the hidden fragments wall-158, wall-171, wall-62, wall-163, wall-187, wall-25, wall-166 and wall-189. Cut the tick at the start of wall-133 (G-10/c3) and the corner tick of wall-114 (K-10/b3). Three specks were joints: wall-271 (now a segment of wall-270, merged with wall-178), wall-81 (wall-82 now runs on to wall-242's corner), and wall-308 (now part of the stable wall, see review-1-2-10). wall-243 covered a veranda drop at 707-722,1005-1007; that is now one 7-yalm line, wall-411.",
    "applies_to": {
     "box": [
      500,
-     955,
-     605,
-     1040
+     760,
+     1670,
+     1300
     ]
    },
    "units": "px"
@@ -73,14 +151,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-06",
-   "text": "Joined the walls that stopped 3 to 6 px short of the wall they meet (svgq lint: 173 gaps down to 2) by adding one point at the free end on the other wall, without moving any traced point. Covers the Mog House street (wall-3..7, wall-316..318), the E-6 passage (wall-106, wall-297, wall-155), the hook of wall-59 at D-6 (cut, so wall-59 now meets wall-60) and the U ramp at F-7. The 2 left are deliberate: wall-253 meets wall-328 through its dashed twin wall-83 (a solid join there would be a level-0 wall under the veranda), and wall-244 by room 330.",
+   "id": "review-1-2-10",
+   "text": "J-11/I-11: the stable square's outer wall is now one line, wall-198, made of wall-198, wall-56, wall-308, wall-55 and wall-48 with every traced point kept. Both 8 px gaps (1253,1372-1380 and 1206-1214,1420) are closed by straight joining segments.",
    "applies_to": {
     "box": [
-     240,
-     540,
-     1720,
-     1430
+     1170,
+     1310,
+     1260,
+     1425
     ]
    },
    "units": "px"
@@ -88,14 +166,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-07",
-   "text": "Removed wall-21 and wall-32, the two kerb brackets in the street south of the octagonal block.",
+   "id": "review-1-2-12",
+   "text": "Not drawn. The heights do not support it: measure line along y 1080 and y 1100 across both lawn beds and the central strip reads -2.0 to -2.1 yalm all the way, with no step. Down x 1080 the bed rises evenly from -2.1 to 0, again with no step. The only steps are at the pedestals (about 1060,1120). A kerb line would mark a drop that is not there. The decorator may want to show the lawns as grass beds.",
    "applies_to": {
     "box": [
-     1504,
-     1024,
-     1536,
-     1062
+     1020,
+     1040,
+     1290,
+     1120
     ]
    },
    "units": "px"
@@ -103,29 +181,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-08",
-   "text": "Count Caffaule's manor (sub-area 335): doors _6e0 (211,758) and _6ez (211,790) are interior doors in the thin partition at x 211 between the manor's west room (173-211) and its hall (211-262), not on the outer outline. A room must be one outline with nothing inside, so the partition is not drawn, and drawcheck fails an outline split there. Decorator: drop the symbols for _6e0 and _6ez (they lead nowhere on this map), or show them as interior doors. The room's only way in is _6e1 on its east side, which is open.",
+   "id": "east-walkway-level",
+   "text": "The east walkway in the sunken street (floor-407) is drawn on floor-L0, because the data counts it as unreached level-0 floor; the west walkway (floor-353) is on floor-L1. They look alike in the game but take different tints. Its solid edge sets it apart from the street. The owner may want the data to treat it as level 1.",
    "applies_to": {
     "box": [
-     173,
-     750,
-     270,
-     800
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-1-09",
-   "text": "Removed wall-57, the loose stub at (1150-1158, 1392) in the stable square. The square's floor now runs on to the stable outline there.",
-   "applies_to": {
-    "box": [
-     1145,
-     1385,
-     1165,
-     1398
+     1472,
+     896,
+     1500,
+     1016
     ]
    },
    "units": "px"
@@ -164,7 +227,7 @@
    "by": "cartographer",
    "at": "2026-12-19",
    "id": "tanners-guild-union",
-   "text": "Tanners' Guild: the ground room 326 and the smaller upper room 327 are drawn as one outline (the union). The doorway (_6e6/_6e7) is the opening on its NE side, onto the porch under the veranda.",
+   "text": "Tanners' Guild: the ground room 326 and the smaller upper room 327 are drawn as one outline (the union). The doorway (_6e6/_6e7) is the opening on its NE side, onto the passage under the veranda.",
    "applies_to": {
     "box": [
      520,
@@ -209,7 +272,7 @@
    "by": "cartographer",
    "at": "2026-12-19",
    "id": "verandas-for-decorator",
-   "text": "The wooden verandas and porch stairs are on floor-L1/L2 in the group 'verandas'. Their street-side edges are solid lines, and the street edges under them are dashed (walls-hidden). The porch stairs are plain floor: treads are the decorator's.",
+   "text": "The wooden verandas and porch stairs are on floor-L1/L2 in the group 'verandas'. Their street-side edges are solid lines, and the street edges under them are dashed (walls-hidden). Where a building face runs under a veranda only the dashed line is kept. The porch stairs are plain floor: treads are the decorator's.",
    "applies_to": {
     "box": [
      440,
@@ -251,6 +314,22 @@
    },
    "outputs": {
     "drawing.svg": "c01a368c5b7d0badbedec809975fb37e1b2e3bd9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "66cddd60124e1b8137015424594e8ecbee4482bd",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "drawing.svg": "03ae4cac70997b997ff07a410a1aca52608a0f2b"
    }
   }
  ]
