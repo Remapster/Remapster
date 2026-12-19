@@ -1,0 +1,66 @@
+{
+ "format": "remapster-notes/1",
+ "role": "decorator",
+ "notes": [
+  {
+   "id": "review-1-1-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "L-6/c2: Several short flights are drawn as two long parallel lines across the full width of the way, and they read as a pair of walls closing the street, not as steps: flight.lion-ne (L-6/c2 to d3, two lines 56 and 63 px long), flight.ring-e (G-7/a3-b3, two lines 37 px across the ring street), flight.ring-s (E-8/c3, two lines 39 px), flight.ring-sw (D-7/c3, 37 px), flight.ring-se (F-7/d4 to G-8/a1), flight.ring-mid (E-7/d3) and flight.octagon-s (L-8/b3 and c3, 2 + 2 lines across the street, between the cartographer's kerb brackets). The texture map shows several tread lines at each of these places. Draw at least 3 to 4 treads, spaced more closely than they are long so that they read as steps, or leave the small flights out, as the rules allow in towns. Also in: D-7, E-7, E-8, F-7, G-7, L-8.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "L-6/c2",
+    "box": [
+     1536,
+     736,
+     1568,
+     768
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-04",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "G-7/d2: The label 'Watchdog Alley' (box 922-1058, 867-939) is laid over the outline of house 343 (floor-403, the thin room outline at about 884-944, 862-893): the 'W' crosses the outline's east side and bottom edge at G-7/d2. Move the label east or south, for example to start at about x 950, so that no letter touches the outline and about half a letter's height stays clear. Also in: H-7.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "G-7/d2",
+    "box": [
+     928,
+     864,
+     960,
+     896
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "K-7/d1: The leaders of 'Helbort's Blades' and 'Rosel's Armour Shop' (and nearby that of 'Lion Springs Tavern') come down from the labels at the top almost vertically. From K-7/c1 to K-8/d1 (x about 1420-1445, y 840-966) they run within a few px of, and nearly parallel to, the veranda's west wall (x about 1434) and the porch walls. Rosel's leader also crosses the weapon shop's outline (room 331). Over that stretch they read as extra wall lines beside the sunken street. Route the leaders as the style sheet asks (level, with one bend into the building) so that no stretch runs along a wall, for example by bending into each door from the west across open paper south of the shop outline. Also in: K-5, K-6, K-8.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "K-7/d1",
+    "box": [
+     1440,
+     832,
+     1472,
+     864
+    ]
+   }
+  }
+ ]
+}

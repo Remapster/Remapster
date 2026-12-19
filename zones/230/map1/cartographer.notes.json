@@ -1,0 +1,126 @@
+{
+ "format": "remapster-notes/1",
+ "role": "cartographer",
+ "notes": [
+  {
+   "id": "review-1-1-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "critical",
+   "category": "wrong",
+   "text": "G-9/b2: The arcade between the Westgate street and the Westgate square (G-9/a1 to G-9/d4, px about 835,1095 to 965,1215) is drawn as a closed double wall: walls wall-113, wall-130, wall-135, wall-136, wall-139, wall-140, wall-142, wall-143, wall-276, wall-279, wall-288 to wall-291, wall-300, wall-327, plus the arch-top boxes floor-357/358/359. Only gaps of a few px are left, so the square (and the exit to West Ronfaure on its SW side, F-10/c2) reads as walled off from the street and Victory Square. The height map (L0) and the steps:L0 view show the street level running straight through the arcade: the only raised parts are the planter blocks (about 5 to 7 yalm, at about 860-885,1100-1135; 878-905,1130-1160; 900-925,1155-1180; 920-945,1180-1205) and the thin arch pillars. Between the blocks the floor is at street level (about 0 yalm) with no step edge, at about (880,1127), (906,1163) and (930,1186), and the square's NE side has no edge between the blocks. Draw each planter block as a small closed shape, leave the floor between them open from the street to the square, and keep the arch tops (L1) as a plain bar or a dashed line that does not read as a barrier. Also in: K-9, L-9 (Eastgate, mirrored: wall-120, wall-124, wall-126, wall-127, wall-275, wall-281, wall-286, wall-287, wall-292 to wall-295, floor-354/355/356). I am fairly sure about the open ground between the blocks; how wide each opening should be needs a close look at the height map.",
+   "why": "review loop 1, round 1: critical wrong",
+   "applies_to": {
+    "cell": "G-9/b2",
+    "box": [
+     864,
+     1120,
+     896,
+     1152
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "D-8/d2: The Tanners' Guild veranda and porch (D-8/c1 to E-8/a3, px about 520,960 to 600,1040) are drawn as a tangle of short wall stubs and dashed pieces: wall-145, wall-148, wall-150, wall-181, wall-183, wall-219, wall-254, wall-255, wall-262, wall-263, wall-274, wall-283, wall-284, wall-296, wall-337 and the hidden walls wall-146, wall-147, wall-149, wall-182, wall-220, wall-221. Several of them stand inside the veranda floor (floor-367), for example the V shape at D-8/d2 and the stubs at D-8/c2. The height map (L1) shows one simple band at about 9 yalm from D-8/c1 diagonally to E-8/a3, with the guild's upper room (about 12 to 15 yalm) on its SW side. A reader cannot follow the way from the street up to the guild door. Redraw the veranda as one band with a solid edge on the street side, the street edge under it dashed, and an opening at the guild door (_6e6/_6e7), with no stubs inside it.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "D-8/d2",
+    "box": [
+     544,
+     992,
+     576,
+     1024
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "M-4/c4: Many walls stop 3 to 6 px short of the wall they meet (svgq lint lists 173 such gaps, most of them about 5.5 px). At map size, several of them make a solid wall read as a dashed one, which on this map means a hidden wall under an upper floor. Examples: the Mog House street at M-4/c4 and M-5 (wall-5, wall-3, wall-4, wall-6, wall-7, wall-316, wall-317, wall-318); the west wall of the passage at E-6/c4 (wall-106, wall-297 and wall-155, drawn as three dashes); the hook in Pikeman's Way's north wall at D-6/a2 (wall-59 has a loose end at 469,760, 5 px from wall-60); and the U ramp walls at F-7/b1-b2. Join each wall to the one it meets, except where a door, exit or walkway opening is meant. Also in: D-6, E-6, F-7, M-5.",
+   "why": "review loop 1, round 1: low correctness",
+   "applies_to": {
+    "cell": "M-4/c4",
+    "box": [
+     1664,
+     544,
+     1696,
+     576
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-07",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "L-8/b3: wall-21 (1519-1528, 1028-1034) and wall-32 (1519-1528, 1052-1058) are two small U-shaped brackets standing inside the street south of the octagonal block (L-8/b3 and b4). The texture map shows only low kerb or bench outlines there, and the height map shows no step over 1 yalm (steps:L0 has no edge). Kerbs and blocks are not drawn by the cartographer: remove them.",
+   "why": "review loop 1, round 1: low wrong",
+   "applies_to": {
+    "cell": "L-8/b3",
+    "box": [
+     1504,
+     1024,
+     1536,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-08",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "B-6/a2: Count Caffaule's manor room (sub-area 335, floor-395, outline 173-270 x 750-800) has doors _6e0 (211,758) and _6ez (211,790) about 8 to 10 px inside its north and south edges, but the outline is closed there. As a result, the decorator's two door symbols float inside the room. The height and texture maps show the doors on the room's inner walls toward the side rooms. Either open the outline where the doors are (move them onto it if needed) or say in a finding that these doors lead nowhere on this map so that the decorator can drop the symbols. I am unsure where these doors lead.",
+   "why": "review loop 1, round 1: low correctness",
+   "applies_to": {
+    "cell": "B-6/a2",
+    "box": [
+     192,
+     736,
+     224,
+     768
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-09",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "I-11/c2: In the stable square, wall-57 starts with a loose stub at about (1150-1163, 1391), detached from the stable outline, and then runs to (1190,1420). The steps:L0 view shows no edge along the stub. The square's floor runs on to the stable outline there. Remove the stub, or join it to the stable outline if it closes a real edge.",
+   "why": "review loop 1, round 1: low correctness",
+   "applies_to": {
+    "cell": "I-11/c2",
+    "box": [
+     1152,
+     1376,
+     1184,
+     1408
+    ]
+   }
+  }
+ ]
+}
