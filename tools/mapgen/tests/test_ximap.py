@@ -70,6 +70,16 @@ DECOR = '''<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" vi
 </g>
 </svg>
 '''
+# The surveyor's traced wall lines (extract/walls.svg): one group per layer, presentation on the group.
+WALLS = '''<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<g id="walls-L0" fill="none" stroke="#e020c0">
+<path id="wall-1" class="rm-s-wall_built" data-layer="walls" data-h="0.00" d="M1008.0000,960.0000 L1008.0000,1056.0000"/>
+</g>
+<g id="walls-L1" fill="none" stroke="#e020c0">
+<path id="wall-2" class="rm-s-wall_built" data-layer="walls" data-h="5.00" d="M960.0000,1040.0000 L1056.0000,1040.0000"/>
+</g>
+</svg>
+'''
 
 
 class Base(unittest.TestCase):
@@ -99,6 +109,7 @@ class Base(unittest.TestCase):
             os.makedirs(os.path.join(self.dir, d))
         self.put('drawing.svg', PX_DRAWING)
         self.put('decor.svg', DECOR)
+        self.put('walls.svg', WALLS)
         self.x = load(os.path.join(self.dir, 'ximap.py'))
 
     def put(self, name, text):
@@ -267,6 +278,19 @@ class Types(Base):
         dec = self.image(out['texture-decor:L0'])
         self.assertTrue(((dec[..., 2] > 150) & (dec[..., 0] < 60)).any())   # the fountain in blue
         self.assertIn('decor: from decor.svg (', self.err)
+
+    def test_walls_of_each_layer(self):
+        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'walls:all')
+        self.assertEqual(set(out), {'walls:L0', 'walls:L1', 'sheet'})
+        for layer, (x, y) in (('L0', (96, 20)), ('L1', (20, 160))):      # wall-1 at x 1008, wall-2 at y 1040
+            a = self.image(out[f'walls:{layer}'])
+            magenta = (a[..., 0] > 180) & (a[..., 1] < 80) & (a[..., 2] > 150)
+            with self.subTest(layer=layer):
+                self.assertTrue(magenta[y - 4:y + 5, x - 4:x + 5].any())
+                self.assertLess(magenta.mean(), 0.05)                    # only that layer's line
+        self.put('walls.svg', WALLS.replace('walls-L1', 'walls-L7'))
+        self.run_x('crop', '900', '1', '960,960', '1056,1056', '--maps', 'walls:L1', code=X.ALL_MISSING)
+        self.assertIn('walls.svg has no lines for layer L1', self.err)
 
     def test_out_first(self):
         self.put(os.path.join('out', 'drawing.svg'), PX_DRAWING.replace('x1="1008" y1="900" x2="1008"',

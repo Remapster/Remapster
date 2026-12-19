@@ -183,22 +183,28 @@ class AgentInTests(Sandbox):
             self.assertNotEqual(fh.read(), '{}')                             # the sandbox keeps its copy
 
     def test_extracted_layers_replace_the_level_maps(self):
-        """With the replay in the cache's extract/, agent-in places its layer maps and not the level maps or
-        texturemap.full."""
+        """With the replay in the cache's extract/, agent-in places its layer maps and traced wall lines, not the level
+        maps or texturemap.full."""
         ex = self.b.extract
         os.makedirs(ex)
         h = TC.street(lambda x, y: np.where(x < 120, 0.0, 6.0))
         imgio.write_height(ex, 'heightmap.ground', h, {'layer': 'ground', 'range': {'floor': [0.0, 6.0]}})
         imgio.write_image(ex, 'texturemap.ground', np.zeros((TC.SIZE, TC.SIZE, 3), np.uint8), {'layer': 'ground'})
+        from tools.mapgen.geolines import clean, walls
+        with open(os.path.join(ex, 'walls.svg'), 'w', encoding='utf-8') as fh:
+            fh.write(walls.svg([('ground', [clean.Line([(100, 100, 0.0), (900, 100, 0.0)])])]))
         folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
         man = sandbox.read_manifest(folder)
-        for rel in ('heightmap.ground.webp', 'heightmap.ground.json', 'texturemap.ground.webp', 'gamemap.webp'):
+        self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+        for rel in ('heightmap.ground.webp', 'heightmap.ground.json', 'texturemap.ground.webp', 'gamemap.webp',
+                    'walls.svg'):
             self.assertIn(rel, man)
         for rel in ('heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.webp'):
             self.assertNotIn(rel, man)
         r = subprocess.run([sys.executable, os.path.join(folder, 'ximap.py'), 'types'], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn('yes: ground', r.stdout)
+        self.assertRegex(r.stdout, r'walls\[:layer\] .*\n +yes: ground')
 
     def test_cartographer_notes_are_placed_briefed_and_leak_checked(self):
         """SPEC 18: cartographer.notes.json goes into agent-in, the brief prints it, the room it excludes is not in

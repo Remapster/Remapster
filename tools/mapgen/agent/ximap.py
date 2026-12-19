@@ -64,6 +64,7 @@ WORKERS = 3                       # types drawn at once: each may hold a decoded
 
 WHITE, OFF_MAP, NO_HEIGHT = (255, 255, 255), (58, 60, 68), (150, 150, 150)
 PURPLE, RED, BLUE, STEP_BLUE, WATER = (128, 0, 190), '#e00000', '#0046d2', (40, 90, 230), (95, 150, 205)
+MAGENTA = '#e020c0'
 # Blue (low) to red (high), Google's Turbo: the hue tells levels a yalm or two apart.
 TURBO = np.array([(48, 18, 59), (70, 98, 215), (53, 171, 248), (27, 229, 181), (116, 254, 93), (202, 239, 51),
                   (251, 185, 56), (245, 105, 24), (202, 42, 4), (122, 4, 3)], float)
@@ -203,6 +204,7 @@ def safe_output():
 
 REPLAY = "the surveyor's replay, `mapgen extract build {map}`"
 STEPS = {'texturemap': REPLAY, 'heightmap': REPLAY, 'water': REPLAY + ' (none where no water shows)',
+         'walls.svg': REPLAY,
          'gamemap': '`mapgen refs {map}`', 'drawing.svg': 'the cartographer', 'decor.svg': 'the decorator',
          'map.svg': '`mapgen compose {map}`', 'trim.json': 'the surveyor',
          'reach.npz': '`mapgen bake {map}` and `mapgen reach {map}`'}
@@ -283,7 +285,8 @@ class Sandbox(Place):
         self.svgs = {'drawing.svg': [here('out', 'drawing.svg'), here('drawing.svg')],
                      'decor.svg': [here('out', 'decor.svg'), here('decor.svg')],
                      # a drawing role's last preview; the reviewer's sandbox holds the composed map and its roles.svg
-                     'map.svg': [here('preview', 'map.svg'), here('map.svg')], 'roles.svg': [here('roles.svg')]}
+                     'map.svg': [here('preview', 'map.svg'), here('map.svg')], 'roles.svg': [here('roles.svg')],
+                     'walls.svg': [here('walls.svg')]}
         self.css, self.stencils = here('style', 'tokens.css'), here('style', 'stencils', 'stencils.svg')
         self.out = here('views')
 
@@ -297,6 +300,8 @@ class Sandbox(Place):
             return 'agent-in, in the reviewer\'s sandbox only'
         if name == 'water':
             return 'the surveyor; only the decorator gets it, and only where water shows'
+        if name == 'walls.svg':
+            return 'the surveyor\'s replay; only the cartographer gets it'
         return super().step(name)
 
     def inside(self, path):
@@ -383,6 +388,7 @@ class Repository(Place):
         at = os.path.join
         self.source = source
         self.svgs = {name: [at(b.zone, name)] for name in ('drawing.svg', 'decor.svg', 'map.svg', 'labels.json')}
+        self.svgs['walls.svg'] = [at(b.extract, 'walls.svg')]
         if source == 'run':                       # the run's newest work, then what agent-in placed, then zones/
             for name, box in (('drawing.svg', 'agent-in'), ('decor.svg', 'decor-in'), ('labels.json', 'decor-in')):
                 self.svgs[name] = [at(b.root, box, 'out', name), at(b.root, box, name), at(b.zone, name)]
@@ -898,6 +904,24 @@ def draw_texture_overlay(v, layer):
     return Picture(v.over(v.texture(layer), 'drawing.svg', RED, LINES), 'red: the floorplan')
 
 
+def draw_walls(v, layer):
+    """The layer's texture map with its group of walls.svg, the lines traced from its geometry, on top."""
+    path = v.use(v.place.svg('walls.svg'))
+    v.used['walls.svg'] = path
+    g = ET.parse(path).getroot().find(f'{{{SVG}}}g[@id="walls-{layer}"]')
+    if g is None:
+        raise Missing(f'{v.place.show(path)} has no lines for layer {layer}', v.place.step('walls.svg'))
+    ET.register_namespace('', SVG)
+    lines = ET.Element(f'{{{SVG}}}g', {'fill': 'none', 'stroke': MAGENTA, 'stroke-width': f'{v.width:g}',
+                                        'stroke-linejoin': 'round'})
+    lines.extend(bare(el) for el in g)
+    text = f'<svg xmlns="{SVG}" viewBox="0 0 {SIZE} {SIZE}">{ET.tostring(lines, encoding="unicode")}</svg>'
+    top = rsvg(viewport(text, v.box, v.size), v.size)
+    img = v.texture(layer).copy()
+    img.paste(top, mask=top.getchannel('A'))
+    return Picture(img, 'magenta: the wall lines traced from the geometry')
+
+
 def draw_texture_decor(v, layer):
     img = v.over(v.over(v.texture(layer), 'drawing.svg', RED, LINES), 'decor.svg', BLUE)
     return Picture(img, 'red: the floorplan, blue: the decor')
@@ -963,6 +987,8 @@ TYPES = {t.key: t for t in (
          ('gamemap', 'drawing.svg'), draw_original_overlay),
     Type('original-decor', 'original-overlay with the decor\'s outlines in blue', ('gamemap', 'drawing.svg', 'decor.svg'),
          draw_original_decor),
+    Type('walls', 'the texture map with the wall lines traced from that layer\'s geometry (walls.svg) in magenta; '
+         'the cartographer starts from them', ('texturemap', 'walls.svg'), draw_walls, merge=False),
     Type('texture-overlay', 'the texture map with the floorplan as red lines', ('texturemap', 'drawing.svg'),
          draw_texture_overlay),
     Type('texture-decor', 'texture-overlay with the decor\'s outlines in blue', ('texturemap', 'drawing.svg', 'decor.svg'),
