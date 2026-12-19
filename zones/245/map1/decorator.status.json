@@ -39,125 +39,39 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 1 rounds and 2 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "a3b26bff69a95d98b3c6952767704ba5b8059fd1",
+    "drawing.svg": "e6d2b1067d2718421d8285fedba77840009bfdec",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs flight.mog",
-   "text": "Mog House flight (review-1-1-03): straight plank treads on the texture, rising 1.0 to 4.9 yalm; drawn as 6 treads 8 px apart, square to the walkway, between wall-1200 and wall-1201.",
+   "id": "review-1-2-07",
+   "text": "Leader ends moved off walls and outlines. Open room outlines do not count as floor for a leader end, so each shop dot sits on drawn floor at its own door: inn beside _6tb (1174,847), reached from the ESE under the corridor, crossing no room 455 outline or door symbol; Garments/Magic on _6t6 (1043,1106), crossing only room 458's SE side; Gems on the passage floor under room 459 (1029,1229), crossing only 459's SE side and the hidden wall-1311 beside it; Chamber in the _6ta doorway (1079,862), crossing the block square to the door, no longer its NE corner or wall-917; meadhouse on _6t8, stables in the _6t1 doorway. Each leader still crosses its own shop once. Inn, Chamber and meadhouse each cross one wall: wall-912, wall-1082 and wall-947 (wall-947 lies inside room 462).",
    "applies_to": {
     "box": [
-     1212,
-     604,
-     1268,
-     660
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.plaza_n",
-   "text": "Kept: broad flight from the street (0) down to the sunken market (-6), straight treads; 4 treads.",
-   "applies_to": {
-    "box": [
-     1004,
-     990,
-     1046,
-     1036
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.plaza_s",
-   "text": "Kept: broad flight from the sunken market (-6) up to the street (0), straight treads; 3 treads.",
-   "applies_to": {
-    "box": [
-     885,
-     1206,
-     924,
-     1243
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.deck_n",
-   "text": "Kept: narrow framed flight from the street (0) up to the east deck (6); 3 short treads. Its foot now opens on the street after wall-1029 was cut back.",
-   "applies_to": {
-    "box": [
-     1140,
-     851,
-     1166,
-     879
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.deck_c",
-   "text": "Kept: narrow flight from the street up to the east deck (6); 3 treads.",
-   "applies_to": {
-    "box": [
-     1024,
-     1048,
-     1053,
-     1079
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.deck_m",
-   "text": "Kept: narrow flight from the street (about 1) up to the east deck (6); 3 treads.",
-   "applies_to": {
-    "box": [
-     945,
-     1190,
-     970,
-     1219
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.deck_s",
-   "text": "Kept: narrow flight from the street (0) up to the deck's south end (5.6); 3 treads.",
-   "applies_to": {
-    "box": [
-     854,
-     1347,
-     879,
-     1380
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-1-03",
-   "text": "Fixed: added flight.mog, 6 treads across the walkway from J-5/a3 to J-5/b2 (1.0 to 4.9 yalm), fitted with measure treads.",
-   "applies_to": {
-    "box": [
-     1212,
-     604,
-     1268,
-     660
+     960,
+     800,
+     1330,
+     1300
     ]
    },
    "units": "px"
@@ -166,13 +80,28 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "review-1-1-05",
-   "text": "Fixed: no leader crosses a door symbol now. Inn: label at (1415, 860) under Port Jeuno; leader runs level, then over the inn's upper rooms to the street just north of door _6tb, clear of the corridor and doors _6td/_6te. Garments and Magic: one end at the rooms' west tip by door _6t7, a 45° leg and a bracket to both names, as the game map draws them; it no longer crosses rooms 459/460. Gems: end on the deck north-west of rooms 459/460, a steep leg between doors _6ti and _6tj, label at y 1380. Chamber: end moved off door _6ta. Owner to decide: which of Garments and Magic is upper (458) and which lower (461); the data does not say, so they share one end.",
+   "text": "Kept fixed by the review-1-2-07 changes: no leader lies along a room outline or crosses another shop's door symbol.",
    "applies_to": {
     "box": [
      960,
-     760,
-     1420,
-     1400
+     800,
+     1330,
+     1300
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-1-03",
+   "text": "flight.mog (6 treads) kept.",
+   "applies_to": {
+    "box": [
+     1216,
+     610,
+     1264,
+     664
     ]
    },
    "units": "px"
@@ -181,7 +110,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "review-1-1-08",
-   "text": "Fixed: chamber.block is one plain gold quad, as on the game map; the zigzag hole that followed room 464's floor is gone. The room's own outline and doors still draw over it.",
+   "text": "chamber.block kept as one plain gold quad.",
    "applies_to": {
     "box": [
      983,
@@ -195,14 +124,134 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "decor-stacked-shops",
-   "text": "Othon's Garments and Waag-Deeg's Magic Shop share one leader into the stacked rooms 458 (6.1) / 461 (-5.9): no marker height or texture says which shop is which level. Give each its own end if the owner knows.",
+   "id": "245-room-leader-ends",
+   "text": "Owner: with room outlines open at their doors, decorcheck no longer treats a point inside a room as floor (svgq floor rooms is empty), so shop leaders cannot end inside their shops. They end at the doors. Decide whether this is the intended rule.",
    "applies_to": {
     "box": [
-     1005,
-     1077,
+     830,
+     800,
+     1330,
+     1540
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "245-stacked-shop-labels",
+   "text": "Othon's Garments and Waag-Deeg's Magic Shop share one dot at 458's door _6t6 (one bracket, as on the game map). The files do not say which of the stacked rooms 458/461 each shop is.",
+   "applies_to": {
+    "box": [
+     1012,
+     1080,
      1112,
      1160
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.plaza_n",
+   "text": "Flight, 4 broad treads, street 0 down to the sunken floor -6. Straight treads in the texture.",
+   "applies_to": {
+    "box": [
+     1009,
+     996,
+     1042,
+     1031
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.plaza_s",
+   "text": "Flight, 3 broad treads, -6 up to 0. Straight treads in the texture.",
+   "applies_to": {
+    "box": [
+     890,
+     1212,
+     919,
+     1238
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_n",
+   "text": "Flight, 3 narrow treads, 0 up to 6, between wall-1029 and the new stair side wall-1310. Still on drawn floor.",
+   "applies_to": {
+    "box": [
+     1145,
+     856,
+     1161,
+     875
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_c",
+   "text": "Flight, 3 narrow treads, 0 up to 6.",
+   "applies_to": {
+    "box": [
+     1029,
+     1052,
+     1048,
+     1074
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_m",
+   "text": "Flight, 3 narrow treads, about 1 up to 6.",
+   "applies_to": {
+    "box": [
+     950,
+     1194,
+     965,
+     1214
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_s",
+   "text": "Flight, 3 narrow treads, 0 up to 5.6.",
+   "applies_to": {
+    "box": [
+     859,
+     1351,
+     874,
+     1376
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.mog",
+   "text": "Flight, 6 plank treads across the walkway, 1 up to 5, toward the Mog House.",
+   "applies_to": {
+    "box": [
+     1220,
+     615,
+     1261,
+     660
     ]
    },
    "units": "px"
@@ -242,6 +291,24 @@
    "outputs": {
     "decor.svg": "336459a7d52153e1c4d44cbd66a389cb9b8eb1e1",
     "labels.json": "63099426e877631524a86525f8ba9f63fa1a9f83"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "a3b26bff69a95d98b3c6952767704ba5b8059fd1",
+    "drawing.svg": "e6d2b1067d2718421d8285fedba77840009bfdec",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "decor.svg": "336459a7d52153e1c4d44cbd66a389cb9b8eb1e1",
+    "labels.json": "1596322bcb186aa4d101227da67b7c9e2ef740a4"
    }
   }
  ]

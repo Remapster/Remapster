@@ -32,16 +32,16 @@
     {
       "anchor": {
         "map": [
-          1090,
-          842
+          1079,
+          862
         ]
       },
       "id": "bldg.chamber",
       "label": {
         "align": "right",
         "offset": [
-          -235,
-          -62
+          -224,
+          -82
         ],
         "text": "Chamber of Commerce and Industry",
         "wrap": 330
@@ -49,14 +49,14 @@
       "leader": {
         "points": [
           [
-            -100,
-            -34
+            -94,
+            -54
           ]
         ],
         "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed in two lines west of the street at about (740, 780), its leader running into the gold block; ends on the street by door _6ta, clear of it (room 464's outline is open, not drawn floor)",
+      "note": "gamemap: printed in two lines west of the street at about (740, 780), its leader running into the gold block; dot on the street in the doorway of door _6ta, the leader crossing the block square to the door",
       "type": "building"
     },
     {
@@ -105,36 +105,40 @@
     {
       "anchor": {
         "map": [
-          1196,
-          821
+          1174,
+          847
         ]
       },
       "id": "bldg.inn",
       "label": {
         "align": "left",
         "offset": [
-          219,
-          39
+          241,
+          73
         ],
         "text": "Neptune's Spire Inn"
       },
       "leader": {
         "points": [
           [
-            104,
-            39
+            41,
+            42
+          ],
+          [
+            156,
+            73
           ]
         ],
         "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed east of the town at about (1520, 917), its leader running into the inn; ends on the street just north of the inn's street door _6tb, crossing the inn's upper rooms from the east, clear of the corridor and of doors _6td, _6te and _6tb (room 455's outline is open, not drawn floor)",
+      "note": "gamemap: printed east of the town at about (1520, 917), its leader running to the inn; dot on the street beside the inn's street door _6tb, the leader coming in from the east-south-east outside the inn's outline (under the corridor), clear of doors _6tb/_6tc/_6td/_6te",
       "type": "building"
     },
     {
       "anchor": {
         "map": [
-          1090,
+          1060,
           1028
         ]
       },
@@ -142,148 +146,170 @@
       "label": {
         "align": "left",
         "offset": [
-          200,
-          122
+          230,
+          124
         ],
         "text": "Merry Minstrel Meadhouse"
       },
       "leader": {
         "points": [
           [
-            120,
-            122
+            80,
+            8
+          ],
+          [
+            196,
+            124
           ]
         ],
         "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed east of the town in two lines at about (1450, 1110), its leader running into the domed room",
-      "room": 462,
-      "type": "building"
+      "note": "gamemap: printed east of the town in two lines at about (1450, 1110), its leader running into the domed room 462; dot on the walkway in the doorway of door _6t8, the leader running across the room and out its east side",
+      "type": "building",
+      "room": 462
     },
     {
       "anchor": {
         "map": [
-          1009,
-          1108
+          1043,
+          1106
         ]
       },
       "id": "bldg.garments",
       "label": {
         "align": "left",
         "offset": [
-          281,
-          134
+          247,
+          136
         ],
         "text": "Othon's Garments"
       },
       "leader": {
         "points": [
           [
-            161,
-            161
+            78,
+            45
           ],
           [
-            161,
-            134
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      },
-      "note": "gamemap: printed east of the town, sharing one leader with Waag-Deeg's Magic Shop into the stacked rooms 458/461 (the game map joins the two names with one bracket); ends on the deck floor at the rooms' west tip by door _6t7 and runs off south-east at 45° like the game map's, clear of the doors and of rooms 459/460 (the rooms' outline is open, not drawn floor)",
-      "type": "building"
-    },
-    {
-      "anchor": {
-        "map": [
-          1009,
-          1108
-        ]
-      },
-      "id": "bldg.magic",
-      "label": {
-        "align": "left",
-        "offset": [
-          281,
-          206
-        ],
-        "text": "Waag-Deeg's Magic Shop"
-      },
-      "leader": {
-        "points": [
-          [
-            161,
-            161
-          ],
-          [
-            161,
-            206
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      },
-      "note": "gamemap: printed east of the town, sharing one leader with Othon's Garments into the stacked rooms 458/461 (the game map joins the two names with one bracket); ends on the deck floor at the rooms' west tip by door _6t7 and runs off south-east at 45° like the game map's, clear of the doors and of rooms 459/460 (the rooms' outline is open, not drawn floor)",
-      "type": "building"
-    },
-    {
-      "anchor": {
-        "map": [
-          995,
-          1162
-        ]
-      },
-      "id": "bldg.gems",
-      "label": {
-        "align": "left",
-        "offset": [
-          295,
-          218
-        ],
-        "text": "Gems by Kshama"
-      },
-      "leader": {
-        "points": [
-          [
-            87,
-            218
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      },
-      "note": "gamemap: printed east of the town at about (1410, 1428), its leader running into rooms 459/460; ends on the deck floor north-west of the rooms, crossing them between doors _6ti and _6tj clear of both (the rooms' outline is open, not drawn floor)",
-      "type": "building"
-    },
-    {
-      "anchor": {
-        "map": [
-          872,
-          1482
-        ]
-      },
-      "id": "bldg.stables",
-      "label": {
-        "align": "left",
-        "offset": [
-          178,
-          136
-        ],
-        "text": "Chocobo Stables"
-      },
-      "leader": {
-        "points": [
-          [
-            128,
+            169,
             136
           ]
         ],
         "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed south-east of the town at about (1230, 1618), its leader running into the stables",
-      "room": 454,
+      "note": "gamemap: printed east of the town, Othon's Garments and Waag-Deeg's Magic Shop joined by one bracket to the stacked rooms 458 (upper) / 461 (lower); dot on the walkway in the doorway of 458's door _6t6, the leader running across room 458 and out its SE side, clear of doors _6t7 and wall-975",
+      "type": "building",
+      "room": 458
+    },
+    {
+      "anchor": {
+        "map": [
+          1043,
+          1106
+        ]
+      },
+      "id": "bldg.magic",
+      "label": {
+        "align": "left",
+        "offset": [
+          247,
+          208
+        ],
+        "text": "Waag-Deeg's Magic Shop"
+      },
+      "leader": {
+        "points": [
+          [
+            78,
+            45
+          ],
+          [
+            169,
+            136
+          ],
+          [
+            169,
+            208
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed east of the town, Othon's Garments and Waag-Deeg's Magic Shop joined by one bracket to the stacked rooms 458 (upper) / 461 (lower); dot on the walkway in the doorway of 458's door _6t6, the leader running across room 458 and out its SE side, clear of doors _6t7 and wall-975",
+      "type": "building",
+      "room": 458
+    },
+    {
+      "anchor": {
+        "map": [
+          1029,
+          1229
+        ]
+      },
+      "id": "bldg.gems",
+      "label": {
+        "align": "left",
+        "offset": [
+          261,
+          151
+        ],
+        "text": "Gems by Kshama"
+      },
+      "leader": {
+        "points": [
+          [
+            77,
+            21
+          ],
+          [
+            207,
+            151
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed east of the town at about (1410, 1428), its leader running into the stacked rooms 459/460; dot on the drawn floor of the passage under room 459 (between doors _6ti and _6tj), the leader leaving across 459's SE side and passing north-east of room 463",
+      "type": "building",
+      "room": 459
+    },
+    {
+      "anchor": {
+        "map": [
+          859,
+          1414
+        ]
+      },
+      "id": "bldg.stables",
+      "label": {
+        "align": "left",
+        "offset": [
+          191,
+          204
+        ],
+        "text": "Chocobo Stables"
+      },
+      "leader": {
+        "points": [
+          [
+            9,
+            11
+          ],
+          [
+            31,
+            85
+          ],
+          [
+            141,
+            204
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed south-east of the town at about (1230, 1618), its leader running into the stables; dot on the street in the doorway of door _6t1, the leader running through the vestibule into room 454 and out its south-east side",
       "type": "building"
     }
   ],
