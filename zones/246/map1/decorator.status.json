@@ -58,6 +58,25 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 3 rounds and 3 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "1ddb27dcfcbaa7d47729d48d2f94db0884993488",
+    "drawing.svg": "a325ae8aa5a367e4d4df7fe3a25a58edaf3b2c12",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
@@ -65,58 +84,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ata-nw-lower",
-   "text": "flight: straight treads, street 0 to landing -3.9; 3 treads 8 px apart (unchanged)",
+   "text": "Kept from the earlier round, unchanged: flight, 3 treads, 8 px apart, street (0) down to the agency landing (-3.9); straight treads on the texture map.",
    "applies_to": {
     "box": [
      984,
      958,
      1008,
      989
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ata-ne-lower",
-   "text": "flight: straight treads, street 0 to landing -3.9; 3 treads 8 px apart (unchanged)",
-   "applies_to": {
-    "box": [
-     1188,
-     958,
-     1212,
-     989
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ata-sw-lower",
-   "text": "flight: straight treads, street 0 to landing -3.9; 3 treads 8 px apart (unchanged)",
-   "applies_to": {
-    "box": [
-     984,
-     1059,
-     1008,
-     1090
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ata-se-lower",
-   "text": "flight: straight treads, street 0 to landing -3.9; 3 treads 8 px apart (unchanged)",
-   "applies_to": {
-    "box": [
-     1188,
-     1059,
-     1212,
-     1090
     ]
    },
    "units": "px"
@@ -125,7 +99,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ata-nw-upper",
-   "text": "flight: straight treads, landing -3.9 to hall -7.0; 4 treads 8 px apart (unchanged)",
+   "text": "Kept from the earlier round, unchanged: flight, 4 treads, 8 px apart, landing (-3.9) down to the hall (-7.0); straight treads on the texture map.",
    "applies_to": {
     "box": [
      970,
@@ -139,8 +113,23 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
+   "id": "stairs flight.ata-ne-lower",
+   "text": "Kept from the earlier round, unchanged: flight, 3 treads, 8 px apart, street (0) down to the agency landing (-3.9); straight treads.",
+   "applies_to": {
+    "box": [
+     1188,
+     958,
+     1211,
+     989
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
    "id": "stairs flight.ata-ne-upper",
-   "text": "flight: straight treads, landing -3.9 to hall -7.0; 4 treads 8 px apart (unchanged)",
+   "text": "Kept from the earlier round, unchanged: flight, 4 treads, 8 px apart, landing (-3.9) down to the hall (-7.0); straight treads.",
    "applies_to": {
     "box": [
      1194,
@@ -154,8 +143,23 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
+   "id": "stairs flight.ata-sw-lower",
+   "text": "Kept from the earlier round, unchanged: flight, 3 treads, 8 px apart, street (0) down to the agency landing (-3.9); straight treads.",
+   "applies_to": {
+    "box": [
+     984,
+     1059,
+     1008,
+     1090
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
    "id": "stairs flight.ata-sw-upper",
-   "text": "flight: straight treads, landing -3.9 to hall -7.0; 4 treads 8 px apart (unchanged)",
+   "text": "Kept from the earlier round, unchanged: flight, 4 treads, 8 px apart, landing (-3.9) down to the hall (-7.0); straight treads.",
    "applies_to": {
     "box": [
      970,
@@ -169,8 +173,23 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
+   "id": "stairs flight.ata-se-lower",
+   "text": "Kept from the earlier round, unchanged: flight, 3 treads, 8 px apart, street (0) down to the agency landing (-3.9); straight treads.",
+   "applies_to": {
+    "box": [
+     1187,
+     1059,
+     1211,
+     1090
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
    "id": "stairs flight.ata-se-upper",
-   "text": "flight: straight treads, landing -3.9 to hall -7.0; 4 treads 8 px apart (unchanged)",
+   "text": "Kept from the earlier round, unchanged: flight, 4 treads, 8 px apart, landing (-3.9) down to the hall (-7.0); straight treads.",
    "applies_to": {
     "box": [
      1194,
@@ -185,7 +204,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.passage-north",
-   "text": "flight: straight treads, street 0 down to sunken passage -8; 6 treads 8 px apart (unchanged)",
+   "text": "Kept from the earlier round, unchanged: flight, 6 treads, 8 px apart, street down the stairwell slot to the sunken passage (-8); straight treads.",
    "applies_to": {
     "box": [
      1071,
@@ -200,7 +219,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.passage-south",
-   "text": "flight: straight treads, street 0 down to sunken passage -8; 5 treads 8 px apart (unchanged)",
+   "text": "Kept from the earlier round, unchanged: flight, 5 treads, 8 px apart, street down the stairwell slot to the sunken passage (-8); straight treads.",
    "applies_to": {
     "box": [
      1084,
@@ -215,7 +234,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.residential-bridge",
-   "text": "flight: straight treads, junction 1.3 up to bridge 5.0; 5 treads 8 px apart (unchanged)",
+   "text": "Kept from the earlier round, unchanged: flight, 5 treads, 8 px apart, junction (1.3) up to the Residential Area bridge (5.0); straight treads.",
    "applies_to": {
     "box": [
      665,
@@ -229,14 +248,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "review-1-2-02",
-   "text": "Duty-Free Shop label moved west and up (box 778-932 x 1096-1167, 15 px clear of the agency wall at 947). Leader now level west along the street from the shop to x 855, one bend down into the label: clear of the agency stairs and of wall-123/wall-99; it crosses only the street kerb wall-12 once, square on, which any leader from this walled-in room to a label on paper must. ring.band-inner trimmed at 780,1151 to keep clear of the label.",
+   "id": "review-1-3-01",
+   "text": "Chocobo Stables label moved 14 px east (text now starts at x 1268, 20 px clear of the agency block's east wall at 1248). The leader no longer runs along wall-11/174/107: it goes straight from the dot in the stables (1238,1040) south-east across the street's south wall at about x 1254, bends at (1262,1072) and drops on clear paper at x 1262 to end at (1262,1100), beside the label's 'C'. It touches no wall but the street wall it crosses.",
    "applies_to": {
     "box": [
-     770,
+     1216,
      1030,
-     1035,
-     1180
+     1290,
+     1130
     ]
    },
    "units": "px"
@@ -244,14 +263,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "review-1-2-05",
-   "text": "All twelve gangway door symbols turned 90 degrees along the opening and centred on its wall line, inside the platform edge (NW x 939-949, NE 1144-1154, SW 1041.5-1051.5, SE 1246-1256); outer _ou4 symbols pulled up to 2.9 px towards the middle one. Three 24 px stencils at points 10-11 px apart in a 30 px opening must overlap: they now lie end to end on one line as a single gate. Owner: accept this, or allow fewer/smaller symbols for the _ou4 doors.",
+   "id": "review-1-3-02",
+   "text": "Gangway doors, all four docks (also fixes review-1-2-05 and review-1-1-07). decorcheck needs a symbol within 1 yalm of each of the three triggers (_6us/_6uv/_6ut/_6uu and the two _ou4): one symbol for the whole opening failed (decorcheck round 1, the _ou4 doors had no symbol). So each gangway now has three door stencils shrunk to 0.4 (9.6 x 4 px) by a scale about the door point in the <use> transform, each turned along the opening and centred on its own trigger (about 10.7 px apart). They do not overlap (gaps of about 1 px), lie wholly within the opening between the wall ends (y 634.6 to 664.5 and the like) and inside the platform edge (x 943.5 to 947.5 at San d'Oria). The owner should judge whether three small doors read as one opening; decorcheck does not accept fewer.",
    "applies_to": {
     "box": [
      928,
-     625,
-     960,
-     675
+     628,
+     1160,
+     672
     ]
    },
    "units": "px"
@@ -259,14 +278,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "ne-gangway-wall",
-   "text": "Kazham gangway: wall-54 has a short piece at x 1152, y 642.8-656.6 inside the gangway opening that the other three gangways lack; the door symbols touch it. Cartographer's call whether it belongs.",
+   "id": "nook-937-1088",
+   "text": "Checked the closed nook at (937.6,1088) (cartographer's wall-373) and the Kazham gangway after wall-54 was cut: no door lies at the nook, and the Kazham door symbols sit in the now-open opening at x 1150, y 634.6 to 664.6, like the other three. The Duty-Free leader crosses wall-12's level run at y 1072 (as before), not the nook.",
    "applies_to": {
     "box": [
-     1136,
-     625,
-     1166,
-     675
+     928,
+     1056,
+     960,
+     1096
     ]
    },
    "units": "px"
@@ -324,6 +343,24 @@
    "outputs": {
     "decor.svg": "a27b8602f33e32efd67bb071fd668c7cdf6f8b32",
     "labels.json": "669edf3a69bba7a9cd36a6d16b9a086e123ac0f3"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "1ddb27dcfcbaa7d47729d48d2f94db0884993488",
+    "drawing.svg": "a325ae8aa5a367e4d4df7fe3a25a58edaf3b2c12",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   },
+   "outputs": {
+    "decor.svg": "66b3bce7f9cf933b4e207dad3d56637705614415",
+    "labels.json": "ab735863ad4e27f480e34eb880be96eae8fe1576"
    }
   }
  ]
