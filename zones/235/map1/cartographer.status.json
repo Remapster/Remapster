@@ -15,6 +15,118 @@
     ],
     "outputs": "5053bc7149951bd9"
    }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 12 warnings in 1 rounds and 0 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "state": "pending",
+ "findings": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "shop-back-halves-not-floor",
+   "text": "The dark back halves of the Gold Street shops (280, 281, 282, 277 ends, 283 north, 284 east, 278 west) are not floor per drawcheck; room outlines cover only the shop part. Building outlines are the street walls round them.",
+   "applies_to": {
+    "box": [
+     940,
+     540,
+     1650,
+     1290
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "room-doors-in-wall",
+   "text": "Most room outlines are closed: their doors stand in the building's thick wall, outside the outline. Put door symbols on the street wall at each door box.",
+   "applies_to": {
+    "box": [
+     940,
+     540,
+     1650,
+     1290
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "l1-pieces-guessed",
+   "text": "Level-1 pieces at the West Gate shops (roof terraces P18-P20, small pieces P23-P25) and the two carts P21/P22 are drawn as fitted guesses, not traced outlines; the carts are objects the measure counts as level 1.",
+   "applies_to": {
+    "box": [
+     620,
+     1120,
+     1110,
+     1380
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "fountain-pool",
+   "text": "Firewater Circle: the fountain's inner pool (r 34.5 px) is cut from the floor and edged by a circle; the basin round it is floor. The fountain itself is the decorator's.",
+   "applies_to": {
+    "box": [
+     750,
+     985,
+     875,
+     1115
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "auction-ring",
+   "text": "The Auction House's outer ring walkway (x < 599) is not floor and is left out; the platform with its three stairs and the stand rims (L1) are drawn.",
+   "applies_to": {
+    "box": [
+     540,
+     940,
+     700,
+     1160
+    ]
+   },
+   "units": "px"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   },
+   "outputs": {
+    "drawing.svg": "e713eaefdf767a27567a81a4971913505bfd3be7"
+   }
   }
  ]
 }
