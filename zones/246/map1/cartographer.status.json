@@ -37,20 +37,38 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 31 warnings in 2 rounds and 1 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "62b569b179af1e1e1fc85487dd9924ec73050bb5",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-01",
-   "text": "Fixed: the ramp from each ATA dock corridor onto its walkway is open at all four docks. The solid '^'/'V' pieces of wall-42, wall-53, wall-65 and wall-75 are cut between x 988.8-1001.6 / 1193.6-1206.4, and the hidden bits in the opening are removed.",
+   "id": "review-1-2-01",
+   "text": "Fixed: the Qufim passage is open. Cut wall-37's piece across the passage mouth (it now starts at the gatehouse's east corner 705.6,724.4; points kept, none moved). Added the passage's south-east side wall-365 (traced wall-139 up to where it meets the zone line's box, joined to wall-37's corner) and north-west side wall-366 (from wall-36's end across the 5 px corner gap to the gatehouse corner, then along the rock edge to the zone line at about 706,705). Both are rm-s-wall (rock tunnel). floor-307 already reached the zone line; floor-353 is the context past it.",
    "applies_to": {
     "box": [
-     940,
-     760,
-     1260,
-     1280
+     676,
+     696,
+     736,
+     768
     ]
    },
    "units": "px"
@@ -58,14 +76,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-02",
-   "text": "Fixed: one straight line closes each of the eight quay strip ends (wall-354..361), joined to both side walls.",
+   "id": "review-1-2-03",
+   "text": "Fixed: the ATA corridor end walls under the four L1 quay decks are now in walls-hidden at all four docks. North (y 800-811): wall-47, wall-48, wall-59, wall-60 are hidden up to the deck edge at y 811 and their solid rest below is wall-367..370; the 4 px gaps in wall-48/wall-60 (806.8-810.7) are closed. South (y 1238-1248): wall-70 and wall-81 are hidden from the deck edge at y 1238, their solid rest above is wall-371/372, and stubs wall-254 and wall-277 are hidden.",
    "applies_to": {
     "box": [
-     899,
-     520,
-     1296,
-     1528
+     956,
+     790,
+     1240,
+     1250
     ]
    },
    "units": "px"
@@ -73,13 +91,13 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-03",
-   "text": "Fixed: floor-352 (context) is now the whole road to Lower Jeuno past z6u2, from the stair foot to where the road ends at about (446-487, 1379-1480). It is drawn continuous under the wooden walkway that crosses it.",
+   "id": "review-1-2-04",
+   "text": "Fixed: every gap in the quay edge walls (wall-42, wall-53, wall-65, wall-75, at x 914, 1076, 1119, 1281, north and south) is joined, and the hidden duplicates wall-153 and wall-162's two x-1076 pieces are removed. At the seven gaps by a railing post (1076/1119/1281 at y 574-585, 1076/1281 at y 1412-1423 and 1463-1475) the L1 quay bulges about 3 px (1 yalm) over the straight line, so a straight solid join lay under the upper floor (drawcheck levels error); there the join follows the measured quay edge round the post (e.g. 1076.1,574.3 1073,576 1073,583 1076.1,584.7), a small notch.",
    "applies_to": {
     "box": [
-     446,
-     1095,
-     782,
+     910,
+     565,
+     1290,
      1480
     ]
    },
@@ -88,44 +106,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-06",
-   "text": "Fixed: each side of the Residential Area bridge is one unbroken straight line along the deck edge (wall-362 y 1005.1, wall-363 y 1042.9), from x 587 to the traced stair walls. The slanted stubs and the old notched pieces are cut.",
+   "id": "review-1-2-06",
+   "text": "Fixed: floor-352 (context, the road to Lower Jeuno) has its south-east edge moved out to the road's outer edge as the texture shows it, dark rim included: 782,1121 758,1207 753,1243 726,1298 690,1351 648,1396 600,1437 547,1470 492,1493. The north-west edge and the stair end are unchanged.",
    "applies_to": {
     "box": [
-     587,
-     1000,
-     660,
-     1048
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-1-08",
-   "text": "Fixed by cutting: both west-junction strips are planters at street height with only 1 px rims, so their outlines (wall-6, wall-13 and the kerb ends of wall-1/wall-3) are cut. The street's west edge stays closed (wall-364).",
-   "applies_to": {
-    "box": [
-     826,
-     985,
-     870,
-     1064
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-1-09",
-   "text": "Fixed: removed all standalone hidden stubs, the hidden subpaths under 2 yalm, and the solid cross ticks at the quay strip seams in the four docks (incl. wall-196, 199, 200, 205, 206, 209, 212). Stubs that carry a line on, and short zigzags inside the traced walkway walls, are kept.",
-   "applies_to": {
-    "box": [
-     899,
-     520,
-     1296,
-     1528
+     440,
+     1110,
+     790,
+     1500
     ]
    },
    "units": "px"
@@ -251,6 +239,22 @@
    },
    "outputs": {
     "drawing.svg": "356555913c71bbb98b7f306540549e9ace210efa"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "62b569b179af1e1e1fc85487dd9924ec73050bb5",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   },
+   "outputs": {
+    "drawing.svg": "b2d8cdbf4d96a889a32e080d415372375dbec151"
    }
   }
  ]
