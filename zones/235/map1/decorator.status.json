@@ -20,6 +20,25 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 2 rounds and 2 previews (agent-out's own run; the last decorcheck round had 4 errors); agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "fdb2bfa509f63ae2c056c320128cd1222175574b",
+    "drawing.svg": "b0ecb17ce7233e25dea1857e536addbba46bf7a4",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
@@ -27,13 +46,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.port-road",
-   "text": "flight. Rise -2.0 to -0.1 yalm; texture: straight treads across the road at the north exit. 3 treads, 8 px apart, straight; partly past the exit line, on the road drawn in context.",
+   "text": "Flight kept as before: straight treads across the rise; 3 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     925,
-     520,
-     970,
-     552
+     928,
+     528,
+     966,
+     544
     ]
    },
    "units": "px"
@@ -42,12 +61,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.plaza-ne",
-   "text": "flight. Rise 0.3 to 4.5 yalm; texture: straight treads. 3 treads, 8 px, narrow and steep.",
+   "text": "Flight kept as before: straight treads across the rise; 3 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     1043,
-     535,
-     1070,
+     1050,
+     538,
+     1066,
      566
     ]
    },
@@ -57,13 +76,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.plaza-mid",
-   "text": "flight. Rise -0.1 to 2.9 yalm; texture: straight treads. 2 treads, 8 px; kept though short: the texture draws it clearly.",
+   "text": "Flight kept as before: straight treads across the rise; 2 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
      962,
-     598,
+     605,
      996,
-     617
+     613
     ]
    },
    "units": "px"
@@ -72,12 +91,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.plaza-e",
-   "text": "flight. Rise 1.9 to 4.9 yalm; texture: straight treads. 2 treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 2 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     1066,
+     1072,
      623,
-     1084,
+     1080,
      656
     ]
    },
@@ -86,44 +105,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs ramp plaza-w",
-   "text": "left out: a 1-yalm rise, 2 treads at most (town, 4 or fewer). Rise -0.1 to 0.9 yalm; texture: three faint lines. none.",
-   "applies_to": {
-    "box": [
-     862,
-     624,
-     918,
-     638
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs ramp plaza-sw",
-   "text": "left out: only 1 tread passes the check. Rise 0.9 to 2.3 yalm; texture: short lines. none.",
-   "applies_to": {
-    "box": [
-     912,
-     648,
-     931,
-     682
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
    "id": "stairs flight.spiral",
-   "text": "flight. Rise about 0.5 to 5 yalm; texture: wedge treads fanning round a round pier (quarter-round flight). 5 radial treads every 15 degrees round (910, 708), hand-placed; measure treads could not fit the fan.",
+   "text": "Flight kept as before: a quarter-round flight of wedge treads fanning round a round pier; 5 treads, 6.8 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     850,
-     700,
-     918,
-     745
+     868,
+     710,
+     905,
+     743
     ]
    },
    "units": "px"
@@ -132,12 +121,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.walk-nw",
-   "text": "flight. Rise 4.1 to 8.6 yalm; texture: straight treads. 6 treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 6 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     927,
-     713,
-     980,
+     930,
+     717,
+     974,
      745
     ]
    },
@@ -147,12 +136,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.res-n",
-   "text": "flight. Rise 4.3 to 8.1 yalm; texture: straight treads on the walkway to the Residential Area. 5 treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 5 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     1132,
-     713,
-     1173,
+     1136,
+     717,
+     1168,
      755
     ]
    },
@@ -162,58 +151,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.bridge-n",
-   "text": "flight. Rise 8.1 to 10.0 yalm; texture: straight treads. 2 treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 2 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
      1035,
-     753,
+     756,
      1077,
-     769
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.bridge-s",
-   "text": "flight. Rise 8.1 to 10.0 yalm; texture: straight treads. 2 treads, 8 px.",
-   "applies_to": {
-    "box": [
-     1035,
-     894,
-     1077,
-     910
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.res-s",
-   "text": "flight. Rise 4.3 to 8.1 yalm; texture: straight treads. 5 treads, 8 px.",
-   "applies_to": {
-    "box": [
-     1132,
-     905,
-     1173,
-     952
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.firewater-ne",
-   "text": "flight. Rise 8.3 to 12.0 yalm; texture: straight treads. 5 treads, 8 px, short.",
-   "applies_to": {
-    "box": [
-     952,
-     926,
-     992,
-     948
+     765
     ]
    },
    "units": "px"
@@ -222,12 +166,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.auction-n",
-   "text": "flight. Rise 12.0 to 15.8 yalm; texture: straight treads (one of the Auction House's three stairs). 3 treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 3 treads, 8.2 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     670,
+     673,
      974,
-     704,
+     698,
      1008
     ]
    },
@@ -237,12 +181,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.auction-m",
-   "text": "flight. Rise 12.0 to 16.2 yalm; texture: straight treads. 2 treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 2 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     680,
+     691,
      1032,
-     710,
+     699,
      1068
     ]
    },
@@ -252,12 +196,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.auction-s",
-   "text": "flight. Rise 12.0 to 16.2 yalm; texture: straight treads. 2 treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 2 treads, 8.1 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     670,
+     681,
      1087,
-     704,
+     697,
      1125
     ]
    },
@@ -266,14 +210,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs ramp firewater-e",
-   "text": "left out: the fitted climb runs diagonal, against the texture's lines; unsure. Rise 6.7 to 13.0 yalm; texture: short lines across a narrow strip. none.",
+   "id": "stairs flight.firewater-ne",
+   "text": "Flight kept as before: straight treads across the rise; 5 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     910,
-     1022,
-     932,
-     1062
+     956,
+     926,
+     989,
+     948
     ]
    },
    "units": "px"
@@ -282,58 +226,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.firewater-s",
-   "text": "flight. Rise 10.0 to 12.0 yalm; texture: straight treads. 2 treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 2 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
      777,
-     1143,
+     1149,
      823,
-     1161
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.terrace",
-   "text": "flight, only its middle. Rise about 6.7 to 10.8 yalm; texture: a curved walkway of radial treads, climbing west along the arc. 6 treads on the middle of the arc, each square to the fitted local climb (close to radial); the two ends climb under 0.1 yalm per yalm and fail the check, so they are left bare.",
-   "applies_to": {
-    "box": [
-     845,
-     1186,
-     984,
-     1244
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.galkan-n",
-   "text": "flight. Rise -1.7 to 6.1 yalm; texture: straight treads. 8 treads, 8 px.",
-   "applies_to": {
-    "box": [
-     1043,
-     1212,
-     1070,
-     1283
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.galkan-s",
-   "text": "flight. Rise -4.0 to -2.0 yalm; texture: straight treads. 3 treads, 8 px.",
-   "applies_to": {
-    "box": [
-     1028,
-     1342,
-     1072,
-     1372
+     1158
     ]
    },
    "units": "px"
@@ -342,7 +241,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.kulatz-1",
-   "text": "flight. Rise 9.2 to 13.6 yalm; texture: diagonal treads between the weapon and armour shops (to the upper floors). 6 short diagonal treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 6 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
      716,
@@ -357,7 +256,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.kulatz-2",
-   "text": "flight. Rise 9.2 to 13.6 yalm; texture: diagonal treads between the armour and item shops. 6 short diagonal treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 6 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
      661,
@@ -371,14 +270,74 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs ramp gold-w",
-   "text": "left out: slope 0.12 to 0.3, the fit and the texture disagree; unsure. Rise 4.1 to 6.9 yalm; texture: lines in a strip, but the fit says it climbs across them. none.",
+   "id": "stairs flight.galkan-n",
+   "text": "Flight kept as before: straight treads across the rise; 8 treads, 8.0 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     1104,
-     1056,
-     1135,
-     1143
+     1043,
+     1219,
+     1070,
+     1276
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.galkan-s",
+   "text": "Flight kept as before: straight treads across the rise; 3 treads, 8.0 px apart; still passes against the changed drawing.",
+   "applies_to": {
+    "box": [
+     1028,
+     1351,
+     1071,
+     1368
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.terrace",
+   "text": "Flight kept as before: a curved walkway of radial treads, climbing west along the arc; drawn on its middle, where it climbs; 6 treads, 9.8 px apart; still passes against the changed drawing.",
+   "applies_to": {
+    "box": [
+     883,
+     1203,
+     937,
+     1232
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.bridge-s",
+   "text": "Flight kept as before: straight treads across the rise; 2 treads, 8.0 px apart; still passes against the changed drawing.",
+   "applies_to": {
+    "box": [
+     1035,
+     899,
+     1077,
+     908
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.res-s",
+   "text": "Flight kept as before: straight treads across the rise; 5 treads, 8.0 px apart; still passes against the changed drawing.",
+   "applies_to": {
+    "box": [
+     1136,
+     909,
+     1168,
+     947
     ]
    },
    "units": "px"
@@ -387,7 +346,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.gold-ne",
-   "text": "flight. Rise 4.1 to 6.1 yalm; texture: diagonal treads. 2 long treads, 8 px.",
+   "text": "Flight kept as before: straight treads across the rise; 2 treads, 8.2 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
      1488,
@@ -402,12 +361,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.gold-s",
-   "text": "flight. Rise -1.7 to 4.9 yalm; texture: diagonal treads. 6 treads, 8 px, slanted along the street (fit not snapped).",
+   "text": "Flight kept as before: straight treads across the rise; 6 treads, 8.1 px apart; still passes against the changed drawing.",
    "applies_to": {
     "box": [
-     1190,
+     1197,
      1236,
-     1246,
+     1241,
      1278
     ]
    },
@@ -416,14 +375,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs ramp gold-s2",
-   "text": "left out: 2 treads at most, one 16 degrees off square. Rise 1.9 to 4.7 yalm; texture: short treads. none.",
+   "id": "review-1-1-02",
+   "text": "Drew the octagonal tower at (1413, 831) as tower.oct with its inner ring, traced from the height map; resblock.outline now encloses it to x 1500, with a chamfered east end that keeps both Residential Area labels clear.",
    "applies_to": {
     "box": [
-     1308,
-     1273,
-     1340,
-     1304
+     1360,
+     766,
+     1502,
+     898
     ]
    },
    "units": "px"
@@ -431,14 +390,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "exit-label-metalworks",
-   "text": "The Metalworks exit label (exits.json, drawn by compose 192 px west of the exit) lands on the great tower, over its outline and inner rings. The game map prints Metalworks north-east, with a leader. Worth moving in the exit labels.",
+   "id": "review-1-1-06",
+   "text": "Added fountain.rim (r 56, the raised basin) and fountain.planters (r 62, the unreached planter ring) round the pool at (812, 1049).",
    "applies_to": {
     "box": [
-     560,
-     780,
-     1020,
-     880
+     750,
+     987,
+     874,
+     1111
     ]
    },
    "units": "px"
@@ -446,14 +405,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "rooms-275-280-open-outlines",
-   "text": "Rooms 275 (weapon shop) and 280 (Carmelide's Jewelry) are drawn as open polylines in interiors, so no point counts as inside them: their labels are anchored on the street at their doors (_6j8, _6j3) with no room field. Closing those outlines would let the leaders end in the rooms.",
+   "id": "review-1-1-07",
+   "text": "Drew the two Port Bastok gate towers as filled elongated octagons gatetower.w and gatetower.e, from the L1 height map.",
    "applies_to": {
     "box": [
-     737,
-     1037,
-     1240,
-     1300
+     906,
+     494,
+     989,
+     565
     ]
    },
    "units": "px"
@@ -461,14 +420,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "left-out-landmarks",
-   "text": "Left out for readability: the big round chimney (con_roof_big) at (1413, 831), under the compose's Residential Area labels, and the four small turret circles the game map draws at the great tower's corners (not in the data; the south pair sat where the Firewater Circle name has to go). The residential block's outline stops at x 1406.",
+   "id": "review-1-1-15",
+   "text": "Drew the carts as small rotated boxes cart.1 and cart.2. Their L1 floor patches are still in the drawing (owner decision on cartographer review-1-1-14).",
    "applies_to": {
     "box": [
-     680,
-     720,
-     1470,
-     940
+     976,
+     1120,
+     1110,
+     1192
     ]
    },
    "units": "px"
@@ -476,14 +435,59 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "firewater-name-placement",
-   "text": "Firewater Circle is set along the square's north side (668-940, 924-960): one line of 34 px is 272 px by the check's measure and the square is only about 210 px wide between the auction stairs and its north-east wall above and below the pool.",
+   "id": "review-1-1-16",
+   "text": "Moved the jewelry anchor to (1197, 1087), in door _6j3 at the shop front. With the open room outlines, decorcheck counts no floor inside shop 280, so the leader cannot end inside the outline. The owner may want decorcheck to count the room inside as floor.",
    "applies_to": {
     "box": [
-     660,
-     910,
-     950,
-     1090
+     1180,
+     1036,
+     1238,
+     1092
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-1-17",
+   "text": "Drew the two half-discs on the north edge of Firewater Circle as planter.n1 and planter.n2 (r 24), in thin lines so the place label over them stays readable.",
+   "applies_to": {
+    "box": [
+     672,
+     920,
+     788,
+     948
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-1-18",
+   "text": "Removed buoy.1 and pier.1 to pier.3. The game map draws none of that far scenery.",
+   "applies_to": {
+    "box": [
+     1790,
+     930,
+     1930,
+     1550
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "room-leaders-open-outlines",
+   "text": "Now that room outlines are open, decorcheck counts no floor inside rooms but still checks room labels against the drawn room. Magic, music, jewelry and Goldsmiths leaders end in their door openings without a room field. West Gate shop leaders end on the P23-P25 diamonds, which move if those are excluded.",
+   "applies_to": {
+    "box": [
+     620,
+     600,
+     1620,
+     1420
     ]
    },
    "units": "px"
@@ -505,6 +509,24 @@
    "outputs": {
     "decor.svg": "efbfbdd47ff4204a80e3f5b35424713d8aca23b5",
     "labels.json": "ac2244851a583776f6028a61a69ff20318846cfa"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "fdb2bfa509f63ae2c056c320128cd1222175574b",
+    "drawing.svg": "b0ecb17ce7233e25dea1857e536addbba46bf7a4",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   },
+   "outputs": {
+    "decor.svg": "7beea18594fda39d935e9f557028290204722791",
+    "labels.json": "371cad58868cf5d16d5e9e88f2f29fbfc8d0585f"
    }
   }
  ]
