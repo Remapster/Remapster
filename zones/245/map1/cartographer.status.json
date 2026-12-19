@@ -37,20 +37,38 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 7 warnings in 2 rounds and 2 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "bf50fab2e3c0762a97e73632b16c419832dd07f1",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-01",
-   "text": "Mog House ramp: cut the stray bars and hooks and the fragmented side walls (wall-949, -950, -988..-992, -1110..-1116); added one straight wall per side along the measured floor edge (wall-1200 west, wall-1201 east).",
+   "id": "review-1-2-01",
+   "text": "wall-945 cut back on its own line to (1131.9,758.05)-(1127.5,753.45), where it meets wall-1094; the stray run along the sunken ring band is gone.",
    "applies_to": {
     "box": [
-     1215,
-     536,
-     1316,
-     670
+     1080,
+     684,
+     1135,
+     760
     ]
    },
    "units": "px"
@@ -58,14 +76,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-02",
-   "text": "wall-1029 cut back to (1149.7, 860) on its own line, the stair side; wall-909 and wall-902 cut. The inn door strip and the stair foot now open onto the street.",
+   "id": "review-1-2-02",
+   "text": "Upper rooms 458 (floor-21) and 459 (floor-1307) each have their own rectangle outline, open at _6t6 / _6t4 onto the walkway; landings floor-1310/1311 bring the walkway floor to those doors. Lower rooms 461 (floor-1305/1306) and 460 (floor-24/25) are drawn only where they reach past the upper room, open at _6t7 and _6t5. Their parts under the walkway stay: 15-33% of each lower room lies there and the rooms check needs 85% (461 would drop to about 67%). Passage-b is outlined only south of room 459; its sides under 459 and 460's SE side are walls-hidden. Decorator: door symbols at _6t6 and _6t4 now sit in real gaps.",
    "applies_to": {
     "box": [
-     1130,
-     815,
-     1180,
-     890
+     960,
+     1075,
+     1112,
+     1275
     ]
    },
    "units": "px"
@@ -73,14 +91,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-04",
-   "text": "Every near-miss joined by a short added piece between the two traced ends (no traced line moved); doubled lines removed (wall-1003, -1006, -1001, -918, -952, -937, -1023, -1025, -1024, -1014, -1009). Remaining lint gaps are door openings (_6t3, _6t8).",
+   "id": "review-1-2-03",
+   "text": "Added wall-1310, the deck_n stair's SE side, from wall-912's end (1164.4,856.66) parallel to wall-1029 to (1151.5,879), where the stair reaches deck height; it ends open at that join.",
    "applies_to": {
     "box": [
-     720,
-     540,
-     1310,
-     1480
+     1140,
+     850,
+     1170,
+     885
     ]
    },
    "units": "px"
@@ -88,14 +106,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-06",
-   "text": "Wall stubs on the street, pillar rings under 9 yalm² and duplicates cut (wall-1092, -1093, -1070, -1118, -1056, -1117, -1057, -1034, -1035, -1037, -1040, -1041, -1043, -1085, -1087..-1091, -1022, -1080, -1081, -1122, -1107 and others). The short walls lint still counts as stubs are the joining pieces between two walls.",
+   "id": "review-1-2-04",
+   "text": "Rolanberry approach extended as context (floor-1312) along the measured road to the map's bottom edge (387-492, 2048), under the exit label.",
    "applies_to": {
     "box": [
-     760,
-     750,
-     1230,
-     1480
+     387,
+     1485,
+     812,
+     2048
     ]
    },
    "units": "px"
@@ -103,14 +121,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-07",
-   "text": "West street edge ruled as one straight line from (891.6, 1179.1) to (765.3, 1389.6) along the outer floor edge, the pillar notches cut; in G-8/H-8 the collinear traced pieces kept and joined by straight fills. Replaces finding 245-west-edge-pillars.",
+   "id": "review-1-2-05",
+   "text": "Room 462 (floor-20) is open at _6t8. Room 454 (floor-29) now takes in its entry vestibule and is open at _6t1 on the vestibule's NW side. Also cut wall-923, an exact copy of part of wall-1004.",
    "applies_to": {
     "box": [
-     760,
-     950,
-     1020,
-     1395
+     825,
+     1003,
+     1118,
+     1537
     ]
    },
    "units": "px"
@@ -118,29 +136,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-09",
-   "text": "The inn cellar outline now runs on the corridor's north side (one line), as two pieces open at doors _6tf and _6tg (floor-16, floor-1301).",
+   "id": "review-1-2-06",
+   "text": "wall-1065 cut. wall-1119 cut: the piece it bounded east of room 466 is at the room's floor height (6.1 yalm) with the same floor, so room 466's outline (floor-28) now runs round it along the chevron's points, and floor-3 is removed.",
    "applies_to": {
     "box": [
-     1193,
-     935,
-     1306,
-     1037
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-1-10",
-   "text": "P13 and P17 each drawn as one strip in floor-L1 (floor-1213, floor-1214) with the edge under them in walls-hidden. They are 1-yalm lips of the deck along the street rather than bars across it, so they stay narrow.",
-   "applies_to": {
-    "box": [
-     910,
-     1145,
-     985,
-     1268
+     866,
+     1315,
+     958,
+     1400
     ]
    },
    "units": "px"
@@ -164,7 +167,7 @@
    "by": "cartographer",
    "at": "2026-12-19",
    "id": "245-stacked-room-outlines",
-   "text": "Stacked rooms 458/461 and 459/460 are each one union outline; the lower rooms 461 and 460 reach under the east walkway, so their outlines cross the walkway floor. Room 457 shares one outline with the cellar corridor behind door _6th.",
+   "text": "Stacked rooms: each upper room (458, 459) is its own outline; each lower room (461, 460) is outlined only where it reaches past the upper room. The side they share is a second copy 0.4 px off, so the rooms check can close both rings. Room 457 shares one outline with the cellar corridor behind door _6th.",
    "applies_to": {
     "box": [
      960,
@@ -179,13 +182,13 @@
    "by": "cartographer",
    "at": "2026-12-19",
    "id": "245-exit-z6t0-context",
-   "text": "Past the z6t0 line (inside the west kerbed enclosure) the street, and the insides of both kerbed enclosures, are context (the brief lists them as past the exit).",
+   "text": "Past the z6t0 line (inside the west kerbed enclosure), the street, the insides of both kerbed enclosures and the road on SW to the map edge are context.",
    "applies_to": {
     "box": [
-     689,
+     387,
      1390,
      860,
-     1569
+     2048
     ]
    },
    "units": "px"
@@ -221,6 +224,22 @@
    },
    "outputs": {
     "drawing.svg": "aa9b4afb5d8f618f426a4e6f14fc242c736c654a"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "bf50fab2e3c0762a97e73632b16c419832dd07f1",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "drawing.svg": "e6d2b1067d2718421d8285fedba77840009bfdec"
    }
   }
  ]
