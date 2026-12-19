@@ -1,0 +1,331 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 1 rounds and 1 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4de67f1f694345fd1e18ba7ecd889a5b016156f1",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "findings": [
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-nw-lower",
+   "text": "Flight, 3 straight treads: street (0) down to the agency landing (-3.9); one of four mirrored switchbacks (ne/sw/se boxes in notes.md).",
+   "applies_to": {
+    "box": [
+     982,
+     962,
+     1014,
+     985
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-ne-lower",
+   "text": "Flight, 3 straight treads, mirror of ata-nw-lower.",
+   "applies_to": {
+    "box": [
+     1181,
+     962,
+     1213,
+     985
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-sw-lower",
+   "text": "Flight, 3 straight treads, mirror of ata-nw-lower.",
+   "applies_to": {
+    "box": [
+     982,
+     1063,
+     1014,
+     1086
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-se-lower",
+   "text": "Flight, 3 straight treads, mirror of ata-nw-lower.",
+   "applies_to": {
+    "box": [
+     1181,
+     1063,
+     1213,
+     1086
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-nw-upper",
+   "text": "Flight, 4 straight treads: landing (-3.9) down to the hall (-7.0).",
+   "applies_to": {
+    "box": [
+     966,
+     943,
+     1006,
+     961
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-ne-upper",
+   "text": "Flight, 4 straight treads, mirror of ata-nw-upper.",
+   "applies_to": {
+    "box": [
+     1189,
+     943,
+     1229,
+     961
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-sw-upper",
+   "text": "Flight, 4 straight treads, mirror of ata-nw-upper.",
+   "applies_to": {
+    "box": [
+     966,
+     1087,
+     1006,
+     1105
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-se-upper",
+   "text": "Flight, 4 straight treads, mirror of ata-nw-upper.",
+   "applies_to": {
+    "box": [
+     1189,
+     1087,
+     1229,
+     1105
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.passage-north",
+   "text": "Flight, 6 narrow treads down the north stairwell to the sunken passage under the Harbor Bridge (-0.6 to -8.0).",
+   "applies_to": {
+    "box": [
+     1050,
+     992,
+     1132,
+     1008
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.passage-south",
+   "text": "Flight, 5 narrow treads down the south stairwell to the sunken passage (-2.1 to -8.0).",
+   "applies_to": {
+    "box": [
+     1082,
+     1044,
+     1150,
+     1056
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.residential-bridge",
+   "text": "Flight, 5 broad treads from the junction (1.3) up to the Residential Area bridge (5.0); the texture shows clear treads.",
+   "applies_to": {
+    "box": [
+     658,
+     1011,
+     711,
+     1037
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp.qufim-walk",
+   "text": "Ramp, nothing drawn: the walkway to Qufim climbs 13 yalm over ~75 yalm; the texture shows fine plank seams (~1 yalm apart) on a boardwalk, read as planks, not treads; the game map draws a plain walkway. Owner may prefer a flight.",
+   "applies_to": {
+    "box": [
+     640,
+     700,
+     750,
+     1000
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp.lower-jeuno-stub",
+   "text": "Ramp, nothing drawn: the stub toward Lower Jeuno rises 0.9 to 3.6 yalm with the same plank seams as the Qufim walk.",
+   "applies_to": {
+    "box": [
+     720,
+     1048,
+     748,
+     1100
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp.dock-legs",
+   "text": "Left out: the short legs from each dock's gangway platform up to the hall (-9.5 to -8), 1-2 treads, under the town's 5-tread threshold.",
+   "applies_to": {
+    "box": [
+     960,
+     815,
+     1030,
+     840
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp.gangway-step",
+   "text": "Left out: a 1-yalm step on the dock walkway below the lift, walked over.",
+   "applies_to": {
+    "box": [
+     918,
+     684,
+     940,
+     698
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp.hall-entry",
+   "text": "Left out: a 2-3 tread step from the upper switchback leg into each agency hall.",
+   "applies_to": {
+    "box": [
+     946,
+     933,
+     972,
+     943
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "airships",
+   "text": "The dock pits are drawn as water (the game map's pale wash) with only the airship cabins (sub-areas 474-477) as small building blocks, because water.webp has a hole there. The decks have no mesh and are not drawn. The owner should decide whether to draw the airships themselves or leave the cabins out.",
+   "applies_to": {
+    "box": [
+     940,
+     568,
+     1256,
+     1480
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "dock-names",
+   "text": "San d'Oria, Kazham, Bastok and Windurst are printed upright inside the pits on the game map; rotated they would cross a grid line, so they sit level at each pit's open end.",
+   "applies_to": {
+    "box": [
+     900,
+     470,
+     1290,
+     1580
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "tower-ring",
+   "text": "The tower ring west of the port is drawn as the game map's four arcs (decoration lines), clipped off the drawn floor; the texture's roof pieces of the ring are not traced.",
+   "applies_to": {
+    "box": [
+     400,
+     640,
+     880,
+     1520
+    ]
+   },
+   "units": "px"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "4de67f1f694345fd1e18ba7ecd889a5b016156f1",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   },
+   "outputs": {
+    "decor.svg": "580cb22ef57bac601c7289b9ce8983eaf66138e6",
+    "labels.json": "08f459ad28c0b97485a5e1495efcdf6edf4781bf"
+   }
+  }
+ ]
+}
