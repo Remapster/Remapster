@@ -1,485 +1,337 @@
 {
  "format": "remapster-status/1",
  "role": "decorator",
- "state": "approved",
- "approvals": [
+ "state": "pending",
+ "history": [
   {
-   "by": "Akaden (owner)",
-   "at": "2026-12-15",
-   "what": "pass 2: \"looks right\" at the eye check of docs/mapgen/reports/245-decor-2.md, keeping the auction-house strip as a counter",
-   "commit": "5bb6a24",
-   "outputs": {
-    "decor.svg": "8ab6acd264c2a499df9313475997e6f55d7b8fee",
-    "labels.json": "4bd286aa3744d5bf80e63c8fdd3ab4da613bafa9"
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 3 rounds and 3 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "115f2453b120bd5fdb204f585c614c77c6ee319b",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
    }
   },
   {
-   "by": "Akaden (owner)",
-   "at": "2026-12-15",
-   "what": "pass 3, the stairs (SPEC 20): approved at the eye check of docs/mapgen/reports/245-decor-3.md; the Tenshodo hall stairs stay a decoration and the shallow context stairways stay shaded",
-   "commit": "a1367fe",
-   "outputs": {
-    "decor.svg": "38b6ce11dc2b0a8cb14451c57471ddd9be8b449c",
-    "labels.json": "4bd286aa3744d5bf80e63c8fdd3ab4da613bafa9"
-   },
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 2 rounds and 3 previews; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "decorator.notes.json": "a81a14667f5317566c78c4d42fdeaddfed9f5681",
-    "drawing.svg": "7809f3f1cdbe82167390e264d25bde1369dac9cc",
+    "decorator.notes.json": "4aa5e1f5a218d9bc076c411b576c0adaf9240df4",
+    "drawing.svg": "aa9b4afb5d8f618f426a4e6f14fc242c736c654a",
     "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
-    "extract/floor.geojson": "8f0133bb50413640a4c7900ed01a5fa3d30c21d3",
-    "extract/heightmap.ground.json": "afe466c97cbd37b02d32437e4e54885922a04506",
-    "extract/heightmap.ground.webp": "e5ca8692919bd3f088010fb284aadc73f842b4f7",
-    "extract/heightmap.upper.json": "370922dca46ac1c2d86fbcbea01b68a7f55dbc4c",
-    "extract/heightmap.upper.webp": "12f31db2e4077c5fb9e3df26435cc1214ca25ab9",
     "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
     "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
-    "trim.json": "f132d073c47fa3b291441af1db3de5bdb3764cee",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
     "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
-   },
-   "migrated": "2026-12-15, SPEC 21: inputs and the outputs the replay or the check builds on recorded from the files at the owner's approval of e04853f; this approval had recorded its outputs only"
+   }
   },
   {
-   "by": "Akaden (owner)",
-   "at": "2026-12-15",
-   "commit": "e93cd3b",
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 1 rounds and 2 previews; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "decorator.notes.json": "a81a14667f5317566c78c4d42fdeaddfed9f5681",
-    "drawing.svg": "41d1fe65fa7c652dccd56a1f1bea952b5c7a00ee",
+    "decorator.notes.json": "a3b26bff69a95d98b3c6952767704ba5b8059fd1",
+    "drawing.svg": "e6d2b1067d2718421d8285fedba77840009bfdec",
     "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
-    "extract/floor.geojson": "8f0133bb50413640a4c7900ed01a5fa3d30c21d3",
-    "extract/heightmap.ground.json": "afe466c97cbd37b02d32437e4e54885922a04506",
-    "extract/heightmap.ground.webp": "e5ca8692919bd3f088010fb284aadc73f842b4f7",
-    "extract/heightmap.upper.json": "370922dca46ac1c2d86fbcbea01b68a7f55dbc4c",
-    "extract/heightmap.upper.webp": "12f31db2e4077c5fb9e3df26435cc1214ca25ab9",
     "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
     "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
-    "trim.json": "f132d073c47fa3b291441af1db3de5bdb3764cee",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
     "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
-   },
-   "outputs": {
-    "decor.svg": "38b6ce11dc2b0a8cb14451c57471ddd9be8b449c",
-    "labels.json": "4bd286aa3744d5bf80e63c8fdd3ab4da613bafa9"
-   },
-   "what": "chose the phase 1 rerun"
-  }
- ],
- "decisions": [
-  {
-   "by": "Akaden (owner)",
-   "at": "2026-12-15",
-   "applies_to": {
-    "name": "Lower Auction House",
-    "box": [
-     266,
-     210,
-     286,
-     244
-    ]
-   },
-   "text": "Answers finding auction-vs-chamber: the Lower Auction House is the narrow room on the east side of the street opposite the Chamber; the gold block (with room 464) is only the Chamber of Commerce and Industry. Note lower-auction-house."
+   }
   },
   {
-   "by": "Akaden (owner)",
-   "at": "2026-12-15",
-   "applies_to": {
-    "name": "Lower Auction House",
-    "box": [
-     266,
-     210,
-     286,
-     244
-    ]
-   },
-   "text": "The strip nobody walks in the Lower Auction House (floor.0.dd22dbc9) stays drawn as the auction counter (counter.auction-house), not the pass-1 planter. Closes the counter-or-planter question of pass 2."
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   },
   {
-   "by": "Akaden (owner)",
-   "at": "2026-12-15",
-   "applies_to": {
-    "name": "Tenshodo hall stairs",
-    "box": [
-     303,
-     236,
-     311,
-     246
-    ]
-   },
-   "text": "Answers finding \"stairs tenshodo-hall\": the Tenshodo hall stairs stay the decoration stairs.tenshodo, \"perfect as-is\"; they do not move into the stairs group."
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 2 rounds and 3 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "d7b40ed589339c94e3488adb237833753c5b9acd",
+    "drawing.svg": "f7e26d8033a4adacfd64d844bfd94a42b0dfdfab",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   }
   },
   {
-   "by": "Akaden (owner)",
-   "at": "2026-12-15",
-   "applies_to": {
-    "name": "Upper Jeuno and Port Jeuno stairways (context)",
-    "box": [
-     256,
-     121,
-     369,
-     190
-    ]
-   },
-   "text": "Answers findings \"stairs ramp.upper-jeuno-high\" and \"stairs flight.port-jeuno\": shading is enough for the shallow, banked stretches of the context stairways to Upper and Port Jeuno. They stay without treads, and decorcheck keeps its 15 degree limit there, no looser angle in context."
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
   {
-   "id": "othon-waag-deeg",
    "by": "decorator",
-   "at": "2026-12-15",
+   "at": "2026-12-19",
+   "id": "review-1-3-02",
+   "text": "Fixed both leaders. Holy Owen's Square: the dot moved from (1088,790) on the planter's inner edge to (1085,803), on open paving between the planter and the monument's plinth (about 7 px from each, off the x=1088 grid line). The leader now runs north-north-west midway between tree rings owen.shrub3 and owen.shrub4 (about 6 px from each), then level into the label, which has not moved. Neptune's Spire Inn: the dot can not go inside room 455 as suggested. The inn's floor is drawn only as room outline (floor-12/floor-13), not as drawn floor, and decorcheck refused a dot at (1245,828): 12.7 yalm off any floor. So the dot is on the street at (1197,804), at the inn's north-west front, about 12 px from wall-984 and wall-905. The leader crosses wall-905 once and runs over open paper north of the inn, between the two ring arcs. It then goes down east of the inn and level into the label. It no longer crosses wall-912, the inn's room outline, the corridor outline or any door symbol. Owner: if the leader should end inside the inn, room 455 needs drawn floor that decorcheck counts.",
    "applies_to": {
-    "sub_area": [
-     458,
-     461
+    "box": [
+     1040,
+     740,
+     1440,
+     960
     ]
    },
-   "text": "The game map joins Othon's Garments and Waag-Deeg's Magic Shop with one bracketed leader; Othon's is put on 458 (upper) and Waag-Deeg's on 461 (lower), a guess."
+   "units": "px"
   },
   {
-   "id": "auction-vs-chamber",
    "by": "decorator",
-   "at": "2026-12-15",
+   "at": "2026-12-19",
+   "id": "review-1-2-07",
+   "text": "Kept: the leader dots stay off walls (the inn dot as in review-1-3-02). The shop dots are on their doorways and floor, as in the previous round.",
    "applies_to": {
-    "sub_area": 464
+    "box": [
+     960,
+     820,
+     1320,
+     1260
+    ]
    },
-   "text": "Room 464 is taken as the Lower Auction House (two booths; the game map's leader ends at its door); the rest of the gold block is the Chamber of Commerce and Industry, whose leader ends on the square at the block's corner. Answered by the owner on 2026-12-15 (note lower-auction-house): wrong, see decisions."
+   "units": "px"
   },
   {
-   "id": "raised-pieces",
    "by": "decorator",
-   "at": "2026-12-15",
-   "text": "What floor.0.89733def and floor.0.b0ceb4d7 (under walkway P9) and the curved pieces in rooms 460 and 463 are is unclear; drawn as a hatched slope and half-round counters."
-  },
-  {
-   "id": "place-labels",
-   "by": "decorator",
-   "at": "2026-12-15",
-   "text": "Holy Owen's Square has a leader (the square is too small for its name) and Market Bridge sits beside the street, as the game map prints them."
-  },
-  {
-   "id": "stairs ramp.upper-jeuno-high",
-   "by": "decorator",
-   "at": "2026-12-15",
-   "text": "no treads, context past exit z6t2: rise 13.8 to 19.1 (ground); dotted lines across every 10 map units or so, which reads as treads, but the height map is banked across the band and rises only about 0.2 yalm per yalm along it, so a square tread runs 30 to 80 degrees off the gradient (decorcheck round 1 failed one at 82). Left plain; compose shades it",
+   "at": "2026-12-19",
+   "id": "review-1-1-05",
+   "text": "Kept: the inn leader crosses no door symbol or room outline. The shop leaders are unchanged from the previous round.",
    "applies_to": {
     "box": [
-     256,
-     121,
-     275,
-     149
+     960,
+     820,
+     1320,
+     1260
     ]
-   }
+   },
+   "units": "px"
   },
   {
-   "id": "stairs tenshodo-hall",
    "by": "decorator",
-   "at": "2026-12-15",
-   "text": "a flight (straight lines across, rise -6.4 to -4.4), already drawn in pass 2 as the decoration stairs.tenshodo (explaining floor.0.2d51a0c1); not repeated in the stairs group, so compose does not shade it as a flight. Open question for the owner: move its treads into a stairs flight",
+   "at": "2026-12-19",
+   "id": "review-1-1-03",
+   "text": "Kept: flight.mog (6 treads) on the walkway up to the Mog House.",
    "applies_to": {
     "box": [
-     303,
-     236,
-     311,
-     246
+     1216,
+     610,
+     1265,
+     664
     ]
-   }
+   },
+   "units": "px"
   },
   {
-   "id": "stairs ramp.square-tower",
    "by": "decorator",
-   "at": "2026-12-15",
-   "text": "ramp: rise 0.0 to 1.0; nothing across in the texture map, flat green and grey paving. Not drawn",
+   "at": "2026-12-19",
+   "id": "review-1-1-08",
+   "text": "Kept: chamber.block is unchanged from the previous round.",
    "applies_to": {
     "box": [
-     286,
-     173,
-     305,
-     200
+     983,
+     810,
+     1084,
+     919
     ]
-   }
+   },
+   "units": "px"
   },
   {
-   "id": "stairs ramp.meadhouse-dais",
    "by": "decorator",
-   "at": "2026-12-15",
-   "text": "ramp: rise 0.1 to 1.8 in room 462; a curved dais edge and tables, nothing across. Not drawn",
+   "at": "2026-12-19",
+   "id": "stairs flight.plaza_n",
+   "text": "flight, 4 straight broad treads: the street (0) down south-west into the sunken market floor (-6), rise 4.25 yalm; unchanged this round.",
    "applies_to": {
     "box": [
-     268,
-     251,
-     280,
-     262
+     1009,
+     996,
+     1042,
+     1031
     ]
-   }
+   },
+   "units": "px"
   },
   {
-   "id": "stairs ramp.tenshodo-walkway",
    "by": "decorator",
-   "at": "2026-12-15",
-   "text": "ramp: rise -4.0 to -3.5 from the Tenshodo hall to Aldo's Room; plain floor with lamp light. Not drawn",
+   "at": "2026-12-19",
+   "id": "stairs flight.plaza_s",
+   "text": "flight, 3 straight broad treads: the sunken market floor (-6) up south-west to the street (0), rise 3.46 yalm; unchanged this round.",
    "applies_to": {
     "box": [
-     302,
-     246,
-     320,
-     258
+     890,
+     1212,
+     919,
+     1238
     ]
-   }
+   },
+   "units": "px"
   },
   {
-   "id": "stairs ramp.under-merchant-walk",
    "by": "decorator",
-   "at": "2026-12-15",
-   "text": "ramp: rise 0.0 to 2.7 under the walk by the Merchant's House; plain street, nothing across. Already hatched in pass 2 as ramp.under-walk",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_n",
+   "text": "flight, 3 short close treads: a narrow framed flight from the street (0) up onto the east deck (6), rise 4.25 yalm; unchanged this round.",
    "applies_to": {
     "box": [
-     213,
-     322,
-     224,
-     337
+     1145,
+     856,
+     1161,
+     875
     ]
-   }
+   },
+   "units": "px"
   },
   {
-   "id": "stairs ramp.rolanberry-gate",
    "by": "decorator",
-   "at": "2026-12-15",
-   "text": "ramp or edge: rise 0.0 to 2.3 along pillar and platform edges; plank lines along the gatehouse platforms, nothing across. Not drawn",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_c",
+   "text": "flight, 3 short treads: a narrow flight from the street (0) up onto the east deck (6), rise 4.78 yalm; unchanged this round.",
    "applies_to": {
     "box": [
-     181,
-     349,
-     210,
-     379
+     1029,
+     1052,
+     1048,
+     1074
     ]
-   }
-  },
-  {
-   "id": "stairs other-rises",
-   "by": "decorator",
-   "at": "2026-12-15",
-   "text": "other rises the height-map scan found are not stairs: the fountain plinth (the fountain landmark), the raised beds and hedge in Holy Owen's Square (kerbs along them), counters and crates in the lower shops 460, 461, 463, counters and lamp booths in the upper shops 458, 459, the gutters by the sunken court (water), small rises in rooms 454, 455, 464, 465, and the bridge to the Residential Area (flat along it)"
+   },
+   "units": "px"
   },
   {
    "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs flight.court-ne",
-   "text": "Flight: the north stair out of the sunken court, -5.2 to 0 yalm, 5 treads 2 map units apart.",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_m",
+   "text": "flight, 3 short treads: a narrow flight from the street (about 1) up onto the east deck (6), rise 3.52 yalm; unchanged this round.",
    "applies_to": {
     "box": [
-     249,
-     246,
-     263,
-     260
+     950,
+     1194,
+     965,
+     1214
     ]
-   }
+   },
+   "units": "px"
   },
   {
    "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs flight.court-sw",
-   "text": "Flight: the south stair out of the sunken court, -5.2 to 0 yalm, 5 treads 2 map units apart.",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_s",
+   "text": "flight, 3 short treads: a narrow flight from the street (0) up onto the south end of the east deck (5.6), rise 4.52 yalm; unchanged this round.",
    "applies_to": {
     "box": [
-     219,
-     299,
-     232,
-     314
+     859,
+     1351,
+     874,
+     1376
     ]
-   }
+   },
+   "units": "px"
   },
   {
    "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs flight.walk-ne",
-   "text": "Flight: narrow stair from the street up to the north-east end of the east walkway (+6), 4 short treads.",
+   "at": "2026-12-19",
+   "id": "stairs flight.mog",
+   "text": "flight, 6 straight plank treads across the walkway from the north junction (1) up toward the Mog House (5), rise 2.99 yalm in the check; unchanged this round.",
    "applies_to": {
     "box": [
-     283,
-     211,
-     293,
-     222
+     1220,
+     615,
+     1261,
+     660
     ]
-   }
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs flight.walk-mid",
-   "text": "Flight: narrow stair from the street up to the east walkway by the Meadhouse (+6), 4 short treads.",
-   "applies_to": {
-    "box": [
-     254,
-     261,
-     264,
-     272
-    ]
-   }
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs flight.walk-sw",
-   "text": "Flight: narrow stair from the street up to the walkway by Gems by Kshama (+6), 4 short treads.",
-   "applies_to": {
-    "box": [
-     234,
-     297,
-     243,
-     308
-    ]
-   }
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs flight.walk-merchant",
-   "text": "Flight: narrow stair from the street up to the walk by the Merchant's House (+6), 4 short treads.",
-   "applies_to": {
-    "box": [
-     211,
-     336,
-     221,
-     347
-    ]
-   }
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs flight.tower-north",
-   "text": "Flight: the tower steps from the tower floor (+1.3) up to the Residential Area bridge (+5), 5 broad treads.",
-   "applies_to": {
-    "box": [
-     303,
-     151,
-     318,
-     168
-    ]
-   }
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs flight.tenshodo-passage",
-   "text": "Flight: the back passage from Neptune's Spire Inn down towards the Tenshodo hall, -0.9 to -3.4 yalm, 3 short treads.",
-   "applies_to": {
-    "box": [
-     314,
-     227,
-     323,
-     236
-    ]
-   }
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs flight.upper-jeuno",
-   "text": "Flight, curved: from the tower floor (+1.4) towards Upper Jeuno (+6), 9 treads fanned round the curve. decorcheck counts 2 treads on flat floor (worst 8.6 degrees, within its limits); kept because the planks run across the whole curve.",
-   "applies_to": {
-    "box": [
-     273,
-     146,
-     301,
-     170
-    ]
-   }
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs ramp upper-jeuno-high",
-   "text": "Left plain: the high stairway to Upper Jeuno past the exit (+13 to +19) shows dotted lines across, but its slope is banked and too shallow to square treads to.",
-   "applies_to": {
-    "box": [
-     250,
-     116,
-     282,
-     152
-    ]
-   }
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs flight.port-jeuno",
-   "text": "Flight: the stairway down to Port Jeuno past the exit, +5.5 to +1.5 yalm, 6 treads up to the ring arch; plain beyond it, where the fall is too shallow.",
-   "applies_to": {
-    "box": [
-     314,
-     174,
-     339,
-     188
-    ]
-   }
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "id": "stairs stairs.tenshodo",
-   "text": "The stair in the Tenshodo hall (-4.4 to -6.4) is on floor nobody walks: drawn as a decoration explaining floor.0.2d51a0c1, not as a flight.",
-   "applies_to": {
-    "box": [
-     305,
-     236,
-     313,
-     246
-    ]
-   }
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "id": "othon-vs-magic-shop",
-   "text": "Owner: the game map brackets Othon's Garments and Waag-Deeg's Magic Shop into one block; Othon's is put on the upper shop 458 and the Magic Shop on the lower shop 461, a guess.",
-   "applies_to": {
-    "box": [
-     253,
-     269,
-     277,
-     289
-    ]
-   }
+   },
+   "units": "px"
   }
  ],
- "history": [
+ "pending": [
   {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "what": "pass 1: 3 decorcheck rounds (rounds 1 and 2 failed only on a decorcheck bug, the drawing's empty decorations group counted as a reused id; fixed, round 3 passed with the files unchanged), 5 previews; 39 decor elements, 10 labels; taken out with agent-out; report docs/mapgen/reports/245-decor-1.md"
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "115f2453b120bd5fdb204f585c614c77c6ee319b",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "decor.svg": "3b08fb3a0fbb9ab74417e5b6943135198bf37620",
+    "labels.json": "2377a99fb50fa051a5ff00949afa42a6367360c5"
+   }
   },
   {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "what": "pass 2, the owner's correction (note lower-auction-house): the Lower Auction House leader now crosses the street and ends in the narrow east room (no room id); the planter there became the auction house counter (counter.auction-house); the booths in room 464 renamed counter.chamber-1/-2; everything else as pass 1. 1 decorcheck round, 1 preview; report docs/mapgen/reports/245-decor-2.md"
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "4aa5e1f5a218d9bc076c411b576c0adaf9240df4",
+    "drawing.svg": "aa9b4afb5d8f618f426a4e6f14fc242c736c654a",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "decor.svg": "336459a7d52153e1c4d44cbd66a389cb9b8eb1e1",
+    "labels.json": "63099426e877631524a86525f8ba9f63fa1a9f83"
+   }
   },
   {
-   "by": "Akaden (owner)",
-   "at": "2026-12-15",
-   "what": "approved decor pass 2 (\"looks right\"), the auction-house strip kept as a counter",
-   "commit": "5bb6a24"
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "a3b26bff69a95d98b3c6952767704ba5b8059fd1",
+    "drawing.svg": "e6d2b1067d2718421d8285fedba77840009bfdec",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "decor.svg": "336459a7d52153e1c4d44cbd66a389cb9b8eb1e1",
+    "labels.json": "1596322bcb186aa4d101227da67b7c9e2ef740a4"
+   }
   },
   {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "what": "pass 3, stairs moved to the decorator (SPEC 20): 10 flights in the new stairs group (49 treads), 7 ramps and other rises recorded as findings; pass 2's landmarks, decorations and labels unchanged. 2 decorcheck rounds (round 1: two treads on the banked context stairways off the gradient), 2 previews; taken out with agent-out; report docs/mapgen/reports/245-decor-3.md"
-  },
-  {
-   "by": "Akaden (owner)",
-   "at": "2026-12-15",
-   "what": "approved decor pass 3, the stairs; answered the Tenshodo hall and context stairway questions",
-   "commit": "a1367fe"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-15",
-   "what": "decorcheck passed with 1 warnings in 1 rounds and 1 previews; agent-out took decor.svg, labels.json into zones/"
-  },
-  {
-   "by": "Akaden (owner)",
-   "at": "2026-12-15",
-   "commit": "e93cd3b",
-   "what": "approved: chose the phase 1 rerun"
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "d7b40ed589339c94e3488adb237833753c5b9acd",
+    "drawing.svg": "f7e26d8033a4adacfd64d844bfd94a42b0dfdfab",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "decor.svg": "336459a7d52153e1c4d44cbd66a389cb9b8eb1e1",
+    "labels.json": "909ac40101ffbf1e3d36cab024f1951eeafe074e"
+   }
   }
  ]
 }

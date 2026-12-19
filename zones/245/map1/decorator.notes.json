@@ -54,225 +54,104 @@
    "why": "owner eye check of decor pass 1: the Lower Auction House label pointed into the gold Chamber block"
   },
   {
-   "id": "review-chamber",
-   "by": "remy",
-   "at": "2026-12-15",
-   "kind": "review",
+   "id": "review-1-1-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "J-5/a3: The flight up to the Mog House is not drawn. The texture map shows treads across the walkway from J-5/a3 to J-5/b2 (about (1220,660) to (1260,610)), and the height map rises from 0 to 5 yalm along it. That is far more than 4 treads. On our map the stretch is plain floor between two walls, so a reader cannot tell that it climbs. Draw a flight there, square to the walkway.",
+   "why": "review loop 1, round 1: med missing",
    "applies_to": {
-    "name": "chamber",
+    "cell": "J-5/a3",
     "box": [
-     200,
-     176,
-     296,
-     240
+     1216,
+     640,
+     1248,
+     672
     ]
-   },
-   "text": "the Chamber of Commerce block, the Lower Auction House and their labels",
-   "why": "a close-up on the decorator review sheet"
+   }
   },
   {
-   "id": "review-shop-labels",
-   "by": "remy",
-   "at": "2026-12-15",
-   "kind": "review",
+   "id": "review-1-1-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "J-7/a1: Leaders run over room outlines and door symbols. The Neptune's Spire Inn leader runs from K-7/c3 into the inn's corridor and lies along its outline from (1300,895) to (1189,838), across the door symbols door.6te (1229-1255, 848-868) and door.6td (1206-1232, 835-855). On the map the leader and the corridor wall read as one line. The three shop leaders also cross room outlines and doors: the Othon's Garments and Waag-Deeg's Magic Shop leaders leave one shared dot at (1009,1108) and cross the outlines of rooms 458/461 and 459/460 in H-9 and H-10. The Gems by Kshama leader from (974,1164) passes over door.6ti at (1035,1205) and across passage-b and room 463. Run the inn leader to the inn's street door clear of the corridor, for example ending at the door from the east-south-east outside the outline, and route the shop leaders so they cross no door symbol. If both shops stay on one dot, a reader cannot tell which of the two stacked shops is which. Also in: H-9, H-10.",
+   "why": "review loop 1, round 1: med readability",
    "applies_to": {
-    "name": "shop-labels",
+    "cell": "J-7/a1",
     "box": [
-     236,
-     196,
-     428,
-     388
+     1216,
+     832,
+     1248,
+     864
     ]
-   },
-   "text": "the shop labels and their leaders into the shop rooms",
-   "why": "a close-up on the decorator review sheet"
+   }
   },
   {
-   "id": "review-exits-north",
-   "by": "remy",
-   "at": "2026-12-15",
-   "kind": "review",
+   "id": "review-1-1-08",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "H-7/b2: The Chamber of Commerce block (chamber.block, 983-1084 by 810-919) is filled gold only on its west part. Its inner edge zigzags through H-7/c1-c3, so half of room 464 is gold and half is paper. This reads as an artifact. The game map draws the building as one plain gold square. Fill the whole block evenly, or give it a straight inner edge.",
+   "why": "review loop 1, round 1: low design",
    "applies_to": {
-    "name": "exits-north",
+    "cell": "H-7/b2",
     "box": [
-     228,
-     84,
-     388,
-     212
+     992,
+     864,
+     1024,
+     896
     ]
-   },
-   "text": "the exits to Upper Jeuno, Port Jeuno and the Residential Area",
-   "why": "a close-up on the decorator review sheet"
+   }
   },
   {
-   "id": "review-exits-south",
-   "by": "remy",
-   "at": "2026-12-15",
-   "kind": "review",
+   "id": "review-1-2-07",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "J-7/a1: Leader ends still sit on lines or cross outlines (repeats review-1-1-05). Inn: the dot at (1196,821) sits on street wall wall-905, about 19 px north of door _6tb, and the leader crosses room 455's outline twice. Garments/Magic: the shared dot at (1009,1108) presses on heavy wall-975, and the leader leaves along room 458's outline from (1012,1112) to (1086,1155). Gems: the leader crosses the outlines of rooms 459/460, passage-b and room 463, which are the same thin brown. Chamber: the leader crosses the block's NE corner and walls wall-1082/wall-917 and ends on the street at (1090,842), not at door _6ta. Put each dot on its door or room floor, clear of walls, and route leaders over open ground where possible. Also in: H-9, H-10, H-7.",
+   "why": "review loop 1, round 2: low readability",
    "applies_to": {
-    "name": "exits-south",
+    "cell": "J-7/a1",
     "box": [
-     136,
-     332,
-     244,
-     436
+     1216,
+     832,
+     1248,
+     864
     ]
-   },
-   "text": "the exit to Rolanberry Fields and the stables",
-   "why": "a close-up on the decorator review sheet"
+   }
   },
   {
-   "id": "review-auction-house",
-   "by": "remy",
-   "at": "2026-12-15",
-   "kind": "review",
+   "id": "review-1-3-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "I-6/a3: Two leaders still end on or cross lines (repeats review-1-2-07). Holy Owen's Square: the dot at (1088,790) sits on the inner outline of the planter landmark, and the leader crosses the planter strip and one of its tree rings. The square's monument (the pentagon) is at about (1100,812), and the note says the leader runs to it. End the dot on open paving beside the monument, for example at (1088,800), clear of the planter. Neptune's Spire Inn: the dot at (1174,847) is on the street, but the leader crosses wall-912 (the deck stair's top edge) at about (1180,853), and then crosses the inn's outline and the corridor outline in J-7/a2-c3 before it reaches the label. End the dot inside room 455's floor (for example near (1225,875)) so that the leader crosses only the corridor's outline, or run it in over open paper. Also in: I-7, J-7.",
+   "why": "review loop 1, round 3: low readability",
    "applies_to": {
-    "name": "auction-house",
+    "cell": "I-6/a3",
     "box": [
-     244,
-     192,
-     292,
-     248
+     1088,
+     768,
+     1120,
+     800
     ]
-   },
-   "text": "the Lower Auction House on the east side of the street, its leader across the street, and the gold Chamber block with only its own label",
-   "why": "a close-up on the decorator review sheet (pass 2, the owner's lower-auction-house note)"
-  },
-  {
-   "id": "review-stairs-court-north",
-   "by": "Claude (pipeline)",
-   "at": "2026-12-15",
-   "kind": "review",
-   "applies_to": {
-    "name": "stairs-court-north",
-    "box": [
-     242,
-     240,
-     274,
-     272
-    ]
-   },
-   "text": "the north stair out of the sunken court (flight.court-ne) and the stair up to the walkway by the Meadhouse (flight.walk-mid)",
-   "why": "decor pass 3 (SPEC 20): a close-up of each stair area for the owner's review"
-  },
-  {
-   "id": "review-stairs-court-south",
-   "by": "Claude (pipeline)",
-   "at": "2026-12-15",
-   "kind": "review",
-   "applies_to": {
-    "name": "stairs-court-south",
-    "box": [
-     216,
-     292,
-     248,
-     324
-    ]
-   },
-   "text": "the south stair out of the sunken court (flight.court-sw) and the stair up to the walkway by Gems by Kshama (flight.walk-sw)",
-   "why": "decor pass 3 (SPEC 20): a close-up of each stair area for the owner's review"
-  },
-  {
-   "id": "review-stairs-walk-ne",
-   "by": "Claude (pipeline)",
-   "at": "2026-12-15",
-   "kind": "review",
-   "applies_to": {
-    "name": "stairs-walk-ne",
-    "box": [
-     276,
-     205,
-     300,
-     229
-    ]
-   },
-   "text": "the narrow stair up to the walkway's north-east end (flight.walk-ne)",
-   "why": "decor pass 3 (SPEC 20): a close-up of each stair area for the owner's review"
-  },
-  {
-   "id": "review-stairs-walk-merchant",
-   "by": "Claude (pipeline)",
-   "at": "2026-12-15",
-   "kind": "review",
-   "applies_to": {
-    "name": "stairs-walk-merchant",
-    "box": [
-     204,
-     330,
-     228,
-     354
-    ]
-   },
-   "text": "the narrow stair up to the walk by the Merchant's House (flight.walk-merchant)",
-   "why": "decor pass 3 (SPEC 20): a close-up of each stair area for the owner's review"
-  },
-  {
-   "id": "review-stairs-tower",
-   "by": "Claude (pipeline)",
-   "at": "2026-12-15",
-   "kind": "review",
-   "applies_to": {
-    "name": "stairs-tower",
-    "box": [
-     272,
-     144,
-     320,
-     172
-    ]
-   },
-   "text": "the tower steps up to the Residential Area bridge (flight.tower-north) and the curved flight towards Upper Jeuno (flight.upper-jeuno)",
-   "why": "decor pass 3 (SPEC 20): a close-up of each stair area for the owner's review"
-  },
-  {
-   "id": "review-stairs-upper-jeuno-high",
-   "by": "Claude (pipeline)",
-   "at": "2026-12-15",
-   "kind": "review",
-   "applies_to": {
-    "name": "stairs-upper-jeuno-high",
-    "box": [
-     250,
-     116,
-     282,
-     152
-    ]
-   },
-   "text": "the high Upper Jeuno stairway past the exit, left without treads (the slope is banked)",
-   "why": "decor pass 3 (SPEC 20): a close-up of each stair area for the owner's review"
-  },
-  {
-   "id": "review-stairs-port-jeuno",
-   "by": "Claude (pipeline)",
-   "at": "2026-12-15",
-   "kind": "review",
-   "applies_to": {
-    "name": "stairs-port-jeuno",
-    "box": [
-     310,
-     168,
-     372,
-     196
-    ]
-   },
-   "text": "the stairway to Port Jeuno past the exit (flight.port-jeuno), plain beyond the ring arch",
-   "why": "decor pass 3 (SPEC 20): a close-up of each stair area for the owner's review"
-  },
-  {
-   "id": "review-stairs-tenshodo",
-   "by": "Claude (pipeline)",
-   "at": "2026-12-15",
-   "kind": "review",
-   "applies_to": {
-    "name": "stairs-tenshodo",
-    "box": [
-     298,
-     222,
-     326,
-     250
-    ]
-   },
-   "text": "the back passage down to the Tenshodo (flight.tenshodo-passage) and the hall stairs drawn in pass 2 as a decoration (stairs.tenshodo)",
-   "why": "decor pass 3 (SPEC 20): a close-up of each stair area for the owner's review"
+   }
   }
  ]
 }

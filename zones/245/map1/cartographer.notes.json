@@ -57,6 +57,306 @@
    },
    "text": "Leave out the Merchant's House above the Chocobo Stables (sub-area 466, behind door _6t2). Keep the door on the outside: a door stencil, with no room behind it.",
    "why": "its door only plays a cutscene and never opens: players never stand in it"
+  },
+  {
+   "id": "review-1-1-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "J-4/c4: The ramp up to the Mog House exit (J-5/a3 to J-4/c4) has stray lines on its walkable floor, and its west wall is drawn inside the floor. The height map shows one even ramp, about 5 yalm, from x 1243 to 1310 at y 560. On it the map draws wall-1116 (1282-1287, 571-585), a hook made of wall-1113 (1268-1277, 563-571), and wall-1115 (1276-1280, 557-564). These are bars and hooks in the middle of the ramp; the texture map shows no wall there, only a low ridge. The west wall wall-949 (1260-1270, 554-572) runs about 12 px inside the floor edge, leaving a strip of drawn floor outside it, while the real west edge from (1243,566) to (1256,548) has no line. Cut the three stray pieces and wall-949, and add the west edge along the floor. Also in: J-5.",
+   "why": "review loop 1, round 1: med wrong",
+   "applies_to": {
+    "cell": "J-4/c4",
+    "box": [
+     1280,
+     544,
+     1312,
+     576
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "I-7/c1: wall-1029 is one straight line from (1175,817) to (1133,889). Its north half, from about (1150,860) to (1175,817) in I-7/b1-c1 and I-6/d4, runs across open street: the height map reads 0 yalm on both sides, and the texture map shows plain paving. The line cuts the strip in front of the inn's street door _6tb (1196,840) and the foot of the stair up to the east deck (flight deck_n) off from the street. Cut wall-1029 back to where the stair's side rises, at about y 860; south of that it is the side of the stair and the deck. Also check the short pieces wall-909 and wall-902 (1135-1158, 858-880) beside the stair: on the map they make it look boxed in. Also in: I-6.",
+   "why": "review loop 1, round 1: med wrong",
+   "applies_to": {
+    "cell": "I-7/c1",
+    "box": [
+     1152,
+     832,
+     1184,
+     864
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-04",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "correctness",
+   "text": "J-4/b4: Across the map, walls that meet are drawn as separate pieces with 3 to 6 px gaps between them. svgq lint lists 65 such near-misses. At the map's size the walls look broken, and in places dashed like the hidden walls under the bridges, so a reader cannot tell real walls from hidden ones. Examples: the Mog House ramp, where both sides are dashed (wall-949/989 at 1270,554, wall-950/988, wall-990/991, wall-992/1114, wall-1111/1110); the north plaza (wall-1097/1102 at 1180,649, wall-941/1095 at 1160,703); the east deck's west edge in I-7 (wall-919 and wall-1003, which also run doubled one over the other from (1136,883) to (1095,949)); the Chamber of Commerce corner (wall-1083/1001 at 1047,828); and the west street edge from G-8 to F-11. Join every pair lint names, so each wall reaches the wall it meets with no gap, and keep only one of the doubled lines. Also in: J-5, I-5, I-6, H-6, I-7, H-7, H-8, I-8, G-8, H-9, G-9, G-10, F-11.",
+   "why": "review loop 1, round 1: med correctness",
+   "applies_to": {
+    "cell": "J-4/b4",
+    "box": [
+     1248,
+     544,
+     1280,
+     576
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "H-6/d3: About 40 wall stubs of 2 to 16 px stand on the street floor. They draw as black dots, triangles and small hooks where the height and texture maps show open paving. Examples: wall-1092 (1076,792), wall-1093 (1105-1111, 782-786), wall-1070 (915-918, 1135-1138), wall-1118 (874-878, 1291-1295), wall-1056 (855-859, 1327-1330), wall-1117 (844-852, 1274-1282), wall-1057 (859-865, 1221-1227), wall-1034/1035, wall-1037, wall-1040/1041 and wall-1043 on the west edge. There are also short bits inside room 464 (wall-1085, wall-1089, wall-1090, wall-1091) and duplicated pairs: wall-965/1022, wall-1080/1081/1122, wall-1103/1104, wall-1106/1107. Cut the stubs that are not a real corner of a wall, and keep one of each duplicate. Holes under 9 square yalm (pillars) are left out. Also in: I-6, H-7, I-7, H-8, G-9, G-10, F-11, G-11.",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "H-6/d3",
+    "box": [
+     1056,
+     768,
+     1088,
+     800
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-07",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "F-10/d3: The street's west edge from G-9 to F-11 follows every pillar notch: F-10/d3-d4, G-10/a2-a3 and F-11/c1-c2 step in and out by 3 to 10 px. The game map rules this edge straight, and the notches are under 1.5 yalm. The cartographer's own finding 245-west-edge-pillars names this. Rule the edge as long straight runs along the floor, keeping the traced runs that are straight and cutting the notches. Also in: G-9, G-10, F-11.",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "F-10/d3",
+    "box": [
+     800,
+     1280,
+     832,
+     1312
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-09",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "J-8/a2: The inn cellar outline (floor-16) and the cellar corridor outline (floor-17) overlap. From J-8/a1 to J-8/c2 the two run side by side as a doubled line, and the corridor outline cuts into the cellar's box. Draw the shared side once, so each room reads as one outline.",
+   "why": "review loop 1, round 1: low readability",
+   "applies_to": {
+    "cell": "J-8/a2",
+    "box": [
+     1216,
+     992,
+     1248,
+     1024
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-10",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "H-9/a3: The upper bar P13 ((958,1148) to (982,1188), 6.2 yalm, which the brief marks as crossing the street) is drawn as two fragments: floor-1127 (972-982, 1149-1164) and floor-1128 (959-962, 1180-1188, 3 px wide). P17 is drawn as one 7 px sliver, floor-1129 (915-922, 1250-1265). Neither reads as a bar. Draw each as one plain bar in floor-L1 from wall to wall, square to the street, with the street's edge under it in walls-hidden. I am not sure how much of P13 a reader would notice under the tangle of walls at G-9/d4-H-9/a4.",
+   "why": "review loop 1, round 1: low correctness",
+   "applies_to": {
+    "cell": "H-9/a3",
+    "box": [
+     960,
+     1152,
+     992,
+     1184
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "I-6/a1: Wall wall-945 runs about 85 px from (1082,687) in H-5/d4 to (1128,752) in I-6/a2, along the NE side of the low ring band. Nothing walkable is beside it. The band west of it is at -5 to -6 yalm in heightmap, below the street. The ground east of it is empty in heightmap, and our map draws no floor there (svgq finds no floor at 1112,735). So it is a stray line round unwalked geometry, and its north end is loose. Cut wall-945 back to where the street floor begins, at about (1130,755), and join what is left to the street walls. Also in: H-5.",
+   "why": "review loop 1, round 2: med wrong",
+   "applies_to": {
+    "cell": "I-6/a1",
+    "box": [
+     1088,
+     704,
+     1120,
+     736
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "H-9/b1: The stacked rooms are drawn as union outlines: floor-21 for rooms 458/461 and floor-24/floor-25 for rooms 459/460. Their west tips reach onto the raised east walkway. heightmap reads 6.0 yalm at (1015,1105), (1020,1115) and (980,1190), and (1020,1115) lies inside walkway floor floor-1. The thin south side of floor-21, from (1012,1112) to (1030,1123), crosses the walkway, and its outline runs into the leader dot at (1009,1108). Doors _6t6 (1043,1106) and _6t4 (991,1195) sit inside the outlines with no opening; only _6t7 and _6t5 are open. Per the brief (one outline per room when the shapes differ a lot, and your own finding 245-stacked-room-outlines), give each upper room its own outline, open at _6t6/_6t4 onto the walkway. Leave out the parts of the lower rooms that lie under the walkway, or put them in the hidden layer. Also in: H-10.",
+   "why": "review loop 1, round 2: med wrong",
+   "applies_to": {
+    "cell": "H-9/b1",
+    "box": [
+     992,
+     1088,
+     1024,
+     1120
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "I-7/c2: The deck_n stair (rebuilt along wall-1029) has no edge line on its SE side, from about (1160,858) to (1142,884). heightmap shows the stair rising from 0 yalm at (1158,852) to 6 yalm at (1140,882), while the deck beside it stays at 6 yalm. That makes a drop beside the lower steps, and texturemap shows a stone side there. Draw a wall along this side, joined to the deck walls at the top and to wall-1029's foot.",
+   "why": "review loop 1, round 2: low missing",
+   "applies_to": {
+    "cell": "I-7/c2",
+    "box": [
+     1152,
+     864,
+     1184,
+     896
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-04",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "E-12/d4: The Rolanberry approach (context floors floor-5, floor-6, floor-7) stops at about y 1569 in F-12/E-12. texturemap and heightmap show the road going on SW through E-13 and E-14 to about D-15 (y about 1980), under the 'Rolanberry Fields' exit label. Draw the approach as context for its whole length, so it reaches the exit label. Also in: F-12.",
+   "why": "review loop 1, round 2: low missing",
+   "applies_to": {
+    "cell": "E-12/d4",
+    "box": [
+     672,
+     1568,
+     704,
+     1600
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "H-8/d3: The outlines of room 462 (floor-20, door _6t8 at about 1058,1027) and room 454 (floor-29, door _6t1, G-11) are closed polygons drawn shut across their doors, so each door symbol sits on a closed line. Open each outline at its door, the way rooms 458 and 459 are open at _6t7 and _6t5. Also in: G-11.",
+   "why": "review loop 1, round 2: low wrong",
+   "applies_to": {
+    "cell": "H-8/d3",
+    "box": [
+     1056,
+     1024,
+     1088,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "G-10/b4: wall-1065 is a ring about 1.5 px across at (872-877, 1319-1321). Beside the awning walls wall-1031, wall-1060 and wall-1063 it draws as a black arrowhead (left from review-1-1-06). wall-1119, a heavy chevron at (946-955, 1372-1395) east of room 466, has two loose ends round the raised piece floor.0.64a5e29c. Cut wall-1065. Cut wall-1119, or join it to the walls it meets if it marks a real edge.",
+   "why": "review loop 1, round 2: low design",
+   "applies_to": {
+    "cell": "G-10/b4",
+    "box": [
+     864,
+     1312,
+     896,
+     1344
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "H-9/b1: The outline of the lower room 461 is still drawn as a solid room line on top of the raised east walkway (repeats review-1-2-02 in part). floor-1306 runs (1020,1098)-(1013,1109)-(1012,1112)-(1033,1123)-(1040,1109), and floor-1305 runs (1024,1091)-(1036,1082)-(1051,1092)-(1044,1103). The height map (L0) reads 6 yalm over all of H-9/b1-c2 here, and the texture map shows plain walkway paving with no room edge; room 461 is at -6 yalm under it. On the map the stretch (1012,1112)-(1033,1123) cuts across the walkway, leaving only an 11 px gap against wall-975, and the two lines box in the walkway landing floor-1310 and the door to the upper room _6t6 as if they were inside room 461. The same happens with floor-25 of room 460 at H-9/a4-b4 ((972,1180) to (1002,1178) to (993,1192)), which lies on the walkway beside landing floor-1311. Draw the parts of rooms 461 and 460 that lie under the walkway in walls-hidden (dashed), as you did for passage-b under room 459, so that on the walkway only the upper rooms' outlines read as solid. If the rooms check then fails for 461 and 460, say so in your status for the coordinator rather than keep a solid line across the walkway.",
+   "why": "review loop 1, round 3: med wrong",
+   "applies_to": {
+    "cell": "H-9/b1",
+    "box": [
+     992,
+     1088,
+     1024,
+     1120
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "G-11/a3: Small wall stubs still stand on the street (repeats review-1-1-06). At G-11/a3, wall-1049 (828-838, 1423-1430), wall-1053 (842-846, 1420-1426) and wall-1295 (838-843, 1425-1426) make a black squiggle on the paving beside home point 1 and the stables door. The texture map shows only crates there and the height map shows level street (0 yalm). Cut them. svgq lint lists about 50 more walls under 6.4 px (for example wall-1230 to wall-1234 in the north plaza and wall-1218 to wall-1220 in G-10). I did not check each of them in the pictures: cut those that are not a real corner, and join the rest to the walls they belong to.",
+   "why": "review loop 1, round 3: low design",
+   "applies_to": {
+    "cell": "G-11/a3",
+    "box": [
+     832,
+     1408,
+     864,
+     1440
+    ]
+   }
   }
  ]
 }
