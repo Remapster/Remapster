@@ -1,0 +1,20 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "agent-out refused the attempt: drawcheck has 1 errors, see ~/work/runs/235/map1/agent-in/drawcheck.md",
+   "failed": {
+    "id": "cartographer-failure-1",
+    "stage": "cartographer",
+    "loop": 1,
+    "errors": [
+     "edge covered: p95 2.07 yalm (max 2.0): 342 of 6343 edge points lie over 2.0 yalm from a wall, at most 317 may, in 50 stretches at (1181, 1035)"
+    ],
+    "outputs": "5053bc7149951bd9"
+   }
+  }
+ ]
+}
