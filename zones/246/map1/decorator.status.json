@@ -39,6 +39,25 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 1 rounds and 2 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "58ad4b02998dc369339961c5af54080f22d8ad46",
+    "drawing.svg": "b2d8cdbf4d96a889a32e080d415372375dbec151",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
@@ -46,28 +65,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ata-nw-lower",
-   "text": "3 straight treads, street (0) to agency landing (-3.9)",
+   "text": "flight: straight treads, street 0 to landing -3.9; 3 treads 8 px apart (unchanged)",
    "applies_to": {
     "box": [
-     988,
-     962,
-     1004,
-     985
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ata-nw-upper",
-   "text": "4 straight treads, landing (-3.9) to agency hall (-7.0)",
-   "applies_to": {
-    "box": [
-     974,
-     943,
-     998,
-     961
+     984,
+     958,
+     1008,
+     989
     ]
    },
    "units": "px"
@@ -76,28 +80,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ata-ne-lower",
-   "text": "3 straight treads, street (0) to agency landing (-3.9)",
+   "text": "flight: straight treads, street 0 to landing -3.9; 3 treads 8 px apart (unchanged)",
    "applies_to": {
     "box": [
-     1191,
-     962,
-     1208,
-     985
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ata-ne-upper",
-   "text": "4 straight treads, landing (-3.9) to agency hall (-7.0)",
-   "applies_to": {
-    "box": [
-     1198,
-     943,
-     1222,
-     961
+     1188,
+     958,
+     1212,
+     989
     ]
    },
    "units": "px"
@@ -106,28 +95,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ata-sw-lower",
-   "text": "3 straight treads, street (0) to agency landing (-3.9)",
+   "text": "flight: straight treads, street 0 to landing -3.9; 3 treads 8 px apart (unchanged)",
    "applies_to": {
     "box": [
-     988,
-     1063,
-     1004,
-     1086
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ata-sw-upper",
-   "text": "4 straight treads, landing (-3.9) to agency hall (-7.0)",
-   "applies_to": {
-    "box": [
-     974,
-     1087,
-     998,
-     1105
+     984,
+     1059,
+     1008,
+     1090
     ]
    },
    "units": "px"
@@ -136,13 +110,58 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ata-se-lower",
-   "text": "3 straight treads, street (0) to agency landing (-3.9)",
+   "text": "flight: straight treads, street 0 to landing -3.9; 3 treads 8 px apart (unchanged)",
    "applies_to": {
     "box": [
-     1191,
-     1063,
-     1207,
-     1086
+     1188,
+     1059,
+     1212,
+     1090
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-nw-upper",
+   "text": "flight: straight treads, landing -3.9 to hall -7.0; 4 treads 8 px apart (unchanged)",
+   "applies_to": {
+    "box": [
+     970,
+     939,
+     1002,
+     965
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-ne-upper",
+   "text": "flight: straight treads, landing -3.9 to hall -7.0; 4 treads 8 px apart (unchanged)",
+   "applies_to": {
+    "box": [
+     1194,
+     939,
+     1226,
+     965
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.ata-sw-upper",
+   "text": "flight: straight treads, landing -3.9 to hall -7.0; 4 treads 8 px apart (unchanged)",
+   "applies_to": {
+    "box": [
+     970,
+     1083,
+     1002,
+     1109
     ]
    },
    "units": "px"
@@ -151,13 +170,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ata-se-upper",
-   "text": "4 straight treads, landing (-3.9) to agency hall (-7.0)",
+   "text": "flight: straight treads, landing -3.9 to hall -7.0; 4 treads 8 px apart (unchanged)",
    "applies_to": {
     "box": [
-     1198,
-     1087,
-     1222,
-     1105
+     1194,
+     1083,
+     1226,
+     1109
     ]
    },
    "units": "px"
@@ -166,13 +185,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.passage-north",
-   "text": "6 straight treads down the slot from the street (0) to the sunken passage (-8)",
+   "text": "flight: straight treads, street 0 down to sunken passage -8; 6 treads 8 px apart (unchanged)",
    "applies_to": {
     "box": [
-     1075,
-     992,
-     1115,
-     1008
+     1071,
+     988,
+     1119,
+     1012
     ]
    },
    "units": "px"
@@ -181,13 +200,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.passage-south",
-   "text": "5 straight treads down the slot from the street (0) to the sunken passage (-8)",
+   "text": "flight: straight treads, street 0 down to sunken passage -8; 5 treads 8 px apart (unchanged)",
    "applies_to": {
     "box": [
-     1088,
-     1044,
-     1121,
-     1056
+     1084,
+     1040,
+     1125,
+     1060
     ]
    },
    "units": "px"
@@ -196,13 +215,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.residential-bridge",
-   "text": "5 straight treads, junction (about 1) up to the Residential bridge (5.0)",
+   "text": "flight: straight treads, junction 1.3 up to bridge 5.0; 5 treads 8 px apart (unchanged)",
    "applies_to": {
     "box": [
-     669,
-     1012,
-     701,
-     1036
+     665,
+     1008,
+     705,
+     1040
     ]
    },
    "units": "px"
@@ -210,14 +229,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs ramp.lower-jeuno-walk",
-   "text": "ramp: planked walkway rising smoothly 1.3 to 4.0 yalm; no treads drawn",
+   "id": "review-1-2-02",
+   "text": "Duty-Free Shop label moved west and up (box 778-932 x 1096-1167, 15 px clear of the agency wall at 947). Leader now level west along the street from the shop to x 855, one bend down into the label: clear of the agency stairs and of wall-123/wall-99; it crosses only the street kerb wall-12 once, square on, which any leader from this walled-in room to a label on paper must. ring.band-inner trimmed at 780,1151 to keep clear of the label.",
    "applies_to": {
     "box": [
-     720,
-     1047,
-     748,
-     1112
+     770,
+     1030,
+     1035,
+     1180
     ]
    },
    "units": "px"
@@ -225,59 +244,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs ramp.qufim-walk",
-   "text": "ramp: planked walkway rising smoothly -10 to +1 yalm; no treads drawn",
-   "applies_to": {
-    "box": [
-     680,
-     760,
-     745,
-     990
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-1-04",
-   "text": "Fixed: both 'Air Travel Agency' labels moved off the room outlines to clear paper just east of the eastern agency pair (boxes 1258-1547 x 855-890 and x 1163-1198); they touch no line. No spot across or between the pairs fits the text. The owner may prefer them elsewhere, since they now sit beside the east pair only.",
-   "applies_to": {
-    "box": [
-     953,
-     850,
-     1550,
-     1200
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-1-05",
-   "text": "Fixed: the Duty-Free leader no longer runs south (label moved next to its room, short leader), and ring.outer-south is broken where the 'Lower Jeuno' exit label sits.",
-   "applies_to": {
-    "box": [
-     575,
-     1240,
-     835,
-     1345
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-1-07",
-   "text": "Fixed in part: at all four gangway platforms the three door symbols are now separate horizontal symbols 12 px apart that do not overlap, each within 2.8 px of its door. They still reach about 5 px past the platform's open edge: a 24 px symbol within 1 yalm of doors 1-5 px from that edge cannot fit inside it. The owner should decide whether that is acceptable.",
+   "id": "review-1-2-05",
+   "text": "All twelve gangway door symbols turned 90 degrees along the opening and centred on its wall line, inside the platform edge (NW x 939-949, NE 1144-1154, SW 1041.5-1051.5, SE 1246-1256); outer _ou4 symbols pulled up to 2.9 px towards the middle one. Three 24 px stencils at points 10-11 px apart in a 30 px opening must overlap: they now lie end to end on one line as a single gate. Owner: accept this, or allow fewer/smaller symbols for the _ou4 doors.",
    "applies_to": {
     "box": [
      928,
-     630,
-     1260,
-     1420
+     625,
+     960,
+     675
     ]
    },
    "units": "px"
@@ -285,14 +259,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "labels-near-rooms",
-   "text": "Coordinator ask: Duty-Free Shop (two lines, SW of room 469) and Chocobo Stables (SE of room 468) now sit beside their rooms with short leaders, not in the game map's far-off spots; the tower-ring arcs are broken under the Duty-Free label. Harbor Bridge moved from over the east gate to just north of the bridge deck, between the north agencies, in two lines.",
+   "id": "ne-gangway-wall",
+   "text": "Kazham gangway: wall-54 has a short piece at x 1152, y 642.8-656.6 inside the gangway opening that the other three gangways lack; the door symbols touch it. Cartographer's call whether it belongs.",
    "applies_to": {
     "box": [
-     787,
-     890,
-     1510,
-     1175
+     1136,
+     625,
+     1166,
+     675
     ]
    },
    "units": "px"
@@ -332,6 +306,24 @@
    "outputs": {
     "decor.svg": "a737342e18afaabc38d812f6b993f6a31b0f64f6",
     "labels.json": "1adbde331b0bc629082332095dad5f80fff9c793"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "58ad4b02998dc369339961c5af54080f22d8ad46",
+    "drawing.svg": "b2d8cdbf4d96a889a32e080d415372375dbec151",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   },
+   "outputs": {
+    "decor.svg": "a27b8602f33e32efd67bb071fd668c7cdf6f8b32",
+    "labels.json": "669edf3a69bba7a9cd36a6d16b9a086e123ac0f3"
    }
   }
  ]
