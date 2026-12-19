@@ -1,422 +1,434 @@
 {
- "units": "px",
- "labels": [
-  {
-   "id": "street.pikemans-way",
-   "type": "place",
-   "anchor": {
-    "map": [
-     333,
-     928
-    ]
-   },
-   "label": {
-    "text": "Pikeman's Way",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center"
-   },
-   "note": "gamemap: printed at (190-480, 930), west of the street"
-  },
-  {
-   "id": "street.watchdog-alley",
-   "type": "place",
-   "anchor": {
-    "map": [
-     990,
-     900
-    ]
-   },
-   "label": {
-    "text": "Watchdog Alley",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "wrap": 200
-   },
-   "note": "gamemap: printed on two lines at (897-1090, 880-930)"
-  },
-  {
-   "id": "square.victory",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1152,
-     1157
-    ]
-   },
-   "label": {
-    "text": "Victory Square",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center"
-   },
-   "note": "gamemap: printed at (1000-1290, 1015), over what are stairs here; moved down into the open square between the plinths"
-  },
-  {
-   "id": "street.westgate",
-   "type": "place",
-   "anchor": {
-    "map": [
-     708,
-     1238
-    ]
-   },
-   "label": {
-    "text": "Westgate",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center"
-   },
-   "note": "gamemap: printed at (660-835, 1205), just off the gate block, clear of its walls and the grid"
-  },
-  {
-   "id": "street.eastgate",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1597,
-     1238
-    ]
-   },
-   "label": {
-    "text": "Eastgate",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center"
-   },
-   "note": "gamemap: printed at (1470-1640, 1205), just off the gate block, clear of its walls and the grid"
-  },
-  {
-   "id": "square.lion",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1703,
-     803
-    ]
-   },
-   "label": {
-    "text": "Lion Square",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center"
-   },
-   "note": "gamemap: printed at (1555-1795, 808), beside the fountain's diamond"
-  },
-  {
-   "id": "street.squire-alley",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1808,
-     938
-    ]
-   },
-   "label": {
-    "text": "Squire Alley",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center"
-   },
-   "note": "gamemap: printed at (1685-1930, 945)"
-  },
-  {
-   "id": "street.cavalry-way",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1660,
-     1115
-    ]
-   },
-   "label": {
-    "text": "Cavalry Way",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center"
-   },
-   "note": "gamemap: printed at (1540-1780, 1115)"
-  },
-  {
-   "id": "shop.raimbroy",
-   "type": "building",
-   "anchor": {
-    "map": [
-     688,
-     1007
-    ]
-   },
-   "label": {
-    "text": "Raimbroy's Grocery",
-    "offset": [
-     -218,
-     -453
-    ],
-    "align": "right"
-   },
-   "leader": {
-    "points": [
-     [
-      -131,
-      -453
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   },
-   "room": 333,
-   "note": "gamemap: printed at (105-470, 555), leader to the door of shop in the ring (restaurant marker 724,985)"
-  },
-  {
-   "id": "guild.tanners",
-   "type": "building",
-   "anchor": {
-    "map": [
-     554,
-     1025
-    ]
-   },
-   "label": {
-    "text": "Tanners' Guild",
-    "offset": [
-     -184,
-     125
-    ],
-    "align": "right"
-   },
-   "leader": {
-    "points": [
-     [
-      -139,
-      125
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   },
-   "room": 326,
-   "note": "gamemap: printed at (150-370, 1150), leader to the door of guild"
-  },
-  {
-   "id": "shop.taumila",
-   "type": "building",
-   "anchor": {
-    "map": [
-     691,
-     1056
-    ]
-   },
-   "label": {
-    "text": "Taumila's Sundries",
-    "offset": [
-     -176,
-     184
-    ],
-    "align": "right"
-   },
-   "leader": {
-    "points": [
-     [
-      -126,
-      184
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   },
-   "room": 330,
-   "note": "gamemap: printed at (175-515, 1232), leader to the door of shop (itemshop marker 724,1123)"
-  },
-  {
-   "id": "inn.lion-springs",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1455,
-     750
-    ]
-   },
-   "label": {
-    "text": "Lion Springs Tavern",
-    "offset": [
-     -135,
-     -357
-    ],
-    "align": "right"
-   },
-   "leader": {
-    "points": [
-     [
-      -45,
-      -357
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   },
-   "room": 329,
-   "note": "gamemap: printed at (940-1320, 393), leader to the door of tavern by Lion Square"
-  },
-  {
-   "id": "shop.helbort",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1440,
-     906
-    ]
-   },
-   "label": {
-    "text": "Helbort's Blades",
-    "offset": [
-     -225,
-     -414
-    ],
-    "align": "right"
-   },
-   "leader": {
-    "points": [
-     [
-      -40,
-      -414
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   },
-   "room": 331,
-   "note": "gamemap: printed at (905-1210, 492), leader to the door of weapon shop"
-  },
-  {
-   "id": "shop.rosel",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1440,
-     966
-    ]
-   },
-   "label": {
-    "text": "Rosel's Armour Shop",
-    "offset": [
-     -335,
-     -413
-    ],
-    "align": "right"
-   },
-   "leader": {
-    "points": [
-     [
-      -80,
-      -413
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   },
-   "room": 332,
-   "note": "gamemap: printed at (700-1100, 553), leader to the door of armour shop"
-  },
-  {
-   "id": "stable.chocobo",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1126,
-     1380
-    ]
-   },
-   "label": {
-    "text": "Chocobo Stables",
-    "offset": [
-     69,
-     155
-    ],
-    "align": "left"
-   },
-   "leader": {
-    "points": [
-     [
-      0,
-      155
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   },
-   "room": 328,
-   "note": "gamemap: printed at (1195-1555, 1535), leader to the door of stables"
-  },
-  {
-   "id": "hall.auction",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1110,
-     1318
-    ]
-   },
-   "label": {
-    "text": "South Auction House",
-    "offset": [
-     -125,
-     347
-    ],
-    "align": "left",
-    "wrap": 260
-   },
-   "leader": {
-    "points": [
-     [
-      -198,
-      182
-     ],
-     [
-      -198,
-      347
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   },
-   "note": "gamemap: printed on two lines at (985-1300, 1635-1695); leader ends on the floor just south of the hall, which has no floor"
-  },
-  {
-   "id": "manor.caffaule",
-   "type": "building",
-   "anchor": {
-    "map": [
-     110,
-     643
-    ]
-   },
-   "label": {
-    "text": "Count Caffaule's Manor",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "left",
-    "wrap": 300
-   },
-   "note": "gamemap: printed at (100-400, 665-710) over the manor"
-  }
- ]
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          333,
+          928
+        ]
+      },
+      "id": "street.pikemans-way",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Pikeman's Way"
+      },
+      "note": "gamemap: printed at (190-480, 930), west of the street",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1024,
+          897
+        ]
+      },
+      "id": "street.watchdog-alley",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Watchdog Alley",
+        "wrap": 200
+      },
+      "note": "gamemap: printed on two lines at (897-1090, 880-930); shifted east to x 956-1092 to clear house 343's outline (review-1-1-04)",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1152,
+          1157
+        ]
+      },
+      "id": "square.victory",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Victory Square"
+      },
+      "note": "gamemap: printed at (1000-1290, 1015), over what are stairs here; moved down into the open square between the plinths",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          708,
+          1238
+        ]
+      },
+      "id": "street.westgate",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Westgate"
+      },
+      "note": "gamemap: printed at (660-835, 1205), just off the gate block, clear of its walls and the grid",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1597,
+          1238
+        ]
+      },
+      "id": "street.eastgate",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Eastgate"
+      },
+      "note": "gamemap: printed at (1470-1640, 1205), just off the gate block, clear of its walls and the grid",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1703,
+          803
+        ]
+      },
+      "id": "square.lion",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Lion Square"
+      },
+      "note": "gamemap: printed at (1555-1795, 808), beside the fountain's diamond",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1808,
+          938
+        ]
+      },
+      "id": "street.squire-alley",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Squire Alley"
+      },
+      "note": "gamemap: printed at (1685-1930, 945)",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1660,
+          1115
+        ]
+      },
+      "id": "street.cavalry-way",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Cavalry Way"
+      },
+      "note": "gamemap: printed at (1540-1780, 1115)",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          688,
+          1007
+        ]
+      },
+      "id": "shop.raimbroy",
+      "label": {
+        "align": "right",
+        "offset": [
+          -218,
+          -453
+        ],
+        "text": "Raimbroy's Grocery"
+      },
+      "leader": {
+        "points": [
+          [
+            -131,
+            -453
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (105-470, 555), leader to the door of shop in the ring (restaurant marker 724,985)",
+      "room": 333,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          554,
+          1025
+        ]
+      },
+      "id": "guild.tanners",
+      "label": {
+        "align": "right",
+        "offset": [
+          -184,
+          125
+        ],
+        "text": "Tanners' Guild"
+      },
+      "leader": {
+        "points": [
+          [
+            -139,
+            125
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (150-370, 1150), leader to the door of guild",
+      "room": 326,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          691,
+          1056
+        ]
+      },
+      "id": "shop.taumila",
+      "label": {
+        "align": "right",
+        "offset": [
+          -176,
+          184
+        ],
+        "text": "Taumila's Sundries"
+      },
+      "leader": {
+        "points": [
+          [
+            -126,
+            184
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (175-515, 1232), leader to the door of shop (itemshop marker 724,1123)",
+      "room": 330,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          1468,
+          712.2
+        ]
+      },
+      "id": "inn.lion-springs",
+      "label": {
+        "align": "right",
+        "offset": [
+          -26,
+          -315
+        ],
+        "text": "Lion Springs Tavern"
+      },
+      "leader": {
+        "points": [
+          [
+            -18,
+            0
+          ],
+          [
+            -18,
+            -315
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (940-1320, 393); leader from the tavern's door _6en runs level into the tavern (room 329), then straight up at x 1450 (review-1-1-05)",
+      "room": 329,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          1440,
+          906
+        ]
+      },
+      "id": "shop.helbort",
+      "label": {
+        "align": "right",
+        "offset": [
+          -108,
+          -412
+        ],
+        "text": "Helbort's Blades"
+      },
+      "leader": {
+        "points": [
+          [
+            -100,
+            0
+          ],
+          [
+            -100,
+            -412
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (905-1210, 492); leader from the weapon shop's door runs level west through the shop (room 331), then up through open paper at x 1340, clear of the veranda (review-1-1-05)",
+      "room": 331,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          1440,
+          966
+        ]
+      },
+      "id": "shop.rosel",
+      "label": {
+        "align": "right",
+        "offset": [
+          -123,
+          -413
+        ],
+        "text": "Rosel's Armour Shop"
+      },
+      "leader": {
+        "points": [
+          [
+            -115,
+            0
+          ],
+          [
+            -115,
+            -413
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (700-1100, 553); leader from the armour shop's door runs level west through the shop (room 332), then up through open paper at x 1325, clear of the veranda and of room 331 (review-1-1-05)",
+      "room": 332,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          1126,
+          1380
+        ]
+      },
+      "id": "stable.chocobo",
+      "label": {
+        "align": "left",
+        "offset": [
+          69,
+          155
+        ],
+        "text": "Chocobo Stables"
+      },
+      "leader": {
+        "points": [
+          [
+            0,
+            155
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1195-1555, 1535), leader to the door of stables",
+      "room": 328,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          1110,
+          1318
+        ]
+      },
+      "id": "hall.auction",
+      "label": {
+        "align": "left",
+        "offset": [
+          -125,
+          347
+        ],
+        "text": "South Auction House",
+        "wrap": 260
+      },
+      "leader": {
+        "points": [
+          [
+            -198,
+            182
+          ],
+          [
+            -198,
+            347
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed on two lines at (985-1300, 1635-1695); leader ends on the floor just south of the hall, which has no floor",
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          110,
+          643
+        ]
+      },
+      "id": "manor.caffaule",
+      "label": {
+        "align": "left",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Count Caffaule's Manor",
+        "wrap": 300
+      },
+      "note": "gamemap: printed at (100-400, 665-710) over the manor",
+      "type": "building"
+    }
+  ],
+  "units": "px"
 }

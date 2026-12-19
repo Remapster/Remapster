@@ -20,170 +20,39 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 2 rounds and 1 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "7713b99ba73dcd5cf464a9688a3a8e3fd2b9ec23",
+    "drawing.svg": "c01a368c5b7d0badbedec809975fb37e1b2e3bd9",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs flight.victory-w",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     1022,
-     1008,
-     1122,
-     1090
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.victory-e",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     1182,
-     1008,
-     1282,
-     1090
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.victory-sw",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     1068,
-     1193,
-     1113,
-     1216
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.victory-se",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     1190,
-     1193,
-     1236,
-     1216
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
    "id": "stairs flight.pikeman",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
+   "text": "Flight across Pikeman's Way, 2.2 to 3.8 yalm, straight treads in the texture: 3 treads 8 px apart.",
    "applies_to": {
     "box": [
-     378,
+     384,
      752,
-     414,
-     792
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.lion-ne",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     1555,
-     735,
-     1605,
-     780
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.lion-sw",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     1455,
-     825,
-     1515,
-     885
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.cavalry",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     1415,
-     1015,
-     1470,
-     1075
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.octagon-s",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     1497,
-     1027,
-     1550,
-     1060
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.westgate-n",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     823,
-     1013,
-     900,
-     1073
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ring-sw",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     513,
-     892,
-     550,
-     911
+     407,
+     795
     ]
    },
    "units": "px"
@@ -192,103 +61,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ring-n",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
+   "text": "Flight on the north of the ring, 4.5 to 12.8 yalm: 3 treads.",
    "applies_to": {
     "box": [
-     713,
-     828,
-     744,
-     858
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ring-mid",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     688,
-     881,
-     712,
-     911
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ring-s",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     650,
-     1010,
-     670,
-     1049
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ring-e",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     846,
-     903,
-     884,
-     927
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.ring-se",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     823,
-     948,
-     862,
-     984
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.porch-pikeman",
-   "text": "Flight on L1: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     552,
-     834,
-     563,
-     868
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "stairs flight.porch-lion",
-   "text": "Flight on L1: treads on the texture map, drawn with measure treads at 8 px.",
-   "applies_to": {
-    "box": [
-     1602,
-     843,
-     1611,
-     864
+     710,
+     829,
+     747,
+     851
     ]
    },
    "units": "px"
@@ -297,13 +76,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ring-nw",
-   "text": "Flight on L0: treads on the texture map, drawn with measure treads at 8 px.",
+   "text": "Flight on the north of the ring, 9.3 to 12.1 yalm: 4 short treads, narrow.",
    "applies_to": {
     "box": [
-     674,
-     832,
-     712,
-     845
+     677,
+     830,
+     707,
+     847
     ]
    },
    "units": "px"
@@ -311,13 +90,163 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs ramp.lion-nw",
-   "text": "Lion Square NW: texture shows treads, but the rise is only about 1 yalm and measure finds it flat; left out.",
+   "id": "stairs flight.ring-se",
+   "text": "Diagonal flight on the south-east of the ring, 2.1 to 4.0 yalm: redrawn with 3 treads 8 px apart, 36 px long (review-1-1-03).",
    "applies_to": {
     "box": [
-     1450,
-     735,
-     1515,
+     815,
+     940,
+     865,
+     992
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp ring-sw",
+   "text": "Short rise 1.0 to 2.2 yalm on the ring street: only 2 treads fit at 8 px, left out as a small town flight (review-1-1-03).",
+   "applies_to": {
+    "box": [
+     508,
+     885,
+     556,
+     915
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp ring-mid",
+   "text": "Short rise 2.1 to 4.0 yalm in the passage into the ring court: 2 treads only, left out (review-1-1-03).",
+   "applies_to": {
+    "box": [
+     684,
+     880,
+     712,
+     912
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp ring-s",
+   "text": "Short rise 1.0 to 2.2 yalm on the south of the ring: 2 treads only, left out (review-1-1-03).",
+   "applies_to": {
+    "box": [
+     645,
+     1005,
+     676,
+     1052
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp ring-e",
+   "text": "Short rise 4.0 to 5.9 yalm on the east of the ring: 2 treads only, left out (review-1-1-03).",
+   "applies_to": {
+    "box": [
+     842,
+     898,
+     888,
+     932
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.westgate-n",
+   "text": "Broad diagonal flight toward Victory Square, -2.0 to 2.1 yalm: 4 treads.",
+   "applies_to": {
+    "box": [
+     820,
+     1010,
+     893,
+     1076
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.victory-w",
+   "text": "L-shaped flight round the west grass bed of Victory Square, -2.1 to 0.0 yalm: 3 treads turning the corner.",
+   "applies_to": {
+    "box": [
+     1022,
+     1017,
+     1124,
+     1089
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.victory-e",
+   "text": "L-shaped flight round the east grass bed, -2.1 to 0.0 yalm: 3 treads, mirrored.",
+   "applies_to": {
+    "box": [
+     1180,
+     1017,
+     1282,
+     1089
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.victory-sw",
+   "text": "Flight down beside the auction counter, -2.0 to 3.0 yalm: 4 treads.",
+   "applies_to": {
+    "box": [
+     1067,
+     1190,
+     1102,
+     1219
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.victory-se",
+   "text": "Flight down beside the auction counter, -2.0 to 1.7 yalm: 3 treads.",
+   "applies_to": {
+    "box": [
+     1210,
+     1190,
+     1237,
+     1219
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp lion-ne",
+   "text": "Rise 0.0 to 2.2 yalm from Lion Square to the Mog House street within about 12 px: 2 treads only at 8 px, left out (review-1-1-03).",
+   "applies_to": {
+    "box": [
+     1548,
+     722,
+     1620,
      790
     ]
    },
@@ -326,14 +255,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs ramp.manor",
-   "text": "Manor entrance: 3.7 to 6.8 yalm, but no tread passes the square check; left out.",
+   "id": "stairs flight.lion-sw",
+   "text": "Broad diagonal flight down to the sunken street, -4.1 to 0.0 yalm: 4 treads.",
    "applies_to": {
     "box": [
-     266,
-     760,
-     296,
-     784
+     1452,
+     822,
+     1518,
+     888
     ]
    },
    "units": "px"
@@ -341,14 +270,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs ramp.auction",
-   "text": "The curved ramps round the auction hall: nothing across them on the texture map; ramps, nothing drawn.",
+   "id": "stairs ramp octagon-s",
+   "text": "Two short rises of about 2 yalm south of the octagonal block: 2 treads each, left out (review-1-1-03).",
    "applies_to": {
     "box": [
-     1010,
-     1215,
-     1290,
-     1300
+     1494,
+     1027,
+     1554,
+     1062
     ]
    },
    "units": "px"
@@ -356,14 +285,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs ramp.gate-passage",
-   "text": "The passage up to the gate to Northern San d'Oria: a ramp with no lines across it; nothing drawn.",
+   "id": "stairs flight.cavalry",
+   "text": "Broad diagonal flight to the sunken street, -4.1 to -2.0 yalm: 3 treads.",
    "applies_to": {
     "box": [
-     1136,
-     775,
-     1168,
-     1000
+     1413,
+     1014,
+     1473,
+     1078
     ]
    },
    "units": "px"
@@ -371,14 +300,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "auction-hall",
-   "text": "The South Auction House hall is drawn as a gold building block in the hole between the ramps (the game map shades it). The owner may prefer an outline only.",
+   "id": "stairs flight.porch-pikeman",
+   "text": "Wooden porch stair to the veranda along Pikeman's Way (L1), 2.1 to 8.5 yalm: 4 short plank treads.",
    "applies_to": {
     "box": [
-     1038,
-     1219,
-     1266,
-     1290
+     549,
+     837,
+     566,
+     867
     ]
    },
    "units": "px"
@@ -386,14 +315,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "fountain-water",
-   "text": "The Lion Square fountain's water lies inside the drawn street floor, so it is drawn on landmarks (water_city fill and a water_edge rim), not on the water layer.",
+   "id": "stairs flight.porch-lion",
+   "text": "Wooden porch stair east of Lion Square (L1), 0.0 to 3.3 yalm: 2 short plank treads.",
    "applies_to": {
     "box": [
-     1520,
-     790,
-     1550,
-     822
+     1599,
+     847,
+     1614,
+     861
     ]
    },
    "units": "px"
@@ -401,14 +330,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "shop-leaders",
-   "text": "Room outlines are open at the doors, so decorcheck does not count a room's inside as floor: every shop leader ends in its doorway instead of inside the room.",
+   "id": "review-1-1-03",
+   "text": "Removed the two-line flights lion-ne, ring-e, ring-s, ring-sw, ring-mid and octagon-s: each rises about 2 yalm within 10-16 px, so only 2 treads fit at the 8 px minimum (measure treads drops a third as flat floor); left out as small town flights, shaded by compose. Redrew ring-se with 3 treads 8 px apart.",
    "applies_to": {
     "box": [
-     440,
-     640,
-     1740,
-     1440
+     500,
+     720,
+     1625,
+     1065
     ]
    },
    "units": "px"
@@ -416,14 +345,59 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "victory-square-label",
-   "text": "Victory Square's label moved from the game map's spot (on the stairs here) down to the open middle between the plinths.",
+   "id": "review-1-1-04",
+   "text": "Moved 'Watchdog Alley' east: its box is now 956-1092 x 865-936, 12 px clear of house 343's outline (x 944), between grid lines and clear of the gate terrace walls.",
    "applies_to": {
     "box": [
-     1030,
-     1000,
-     1275,
-     1180
+     940,
+     860,
+     1100,
+     940
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-1-05",
+   "text": "Helbort's and Rosel's leaders now start at their doors, run level west through their shops into open paper and rise at x 1340 and x 1325; nothing runs along the veranda wall and Rosel's no longer crosses room 331. The tavern's leader starts at the corner by door _6en, runs 18 px level into the tavern and rises at x 1450. Labels stay where the game map prints them.",
+   "applies_to": {
+    "box": [
+     990,
+     370,
+     1475,
+     980
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "manor-interior-doors",
+   "text": "Doors _6e0 and _6ez of Count Caffaule's Manor are interior doors in an undrawn partition (cartographer, review-1-1-08). Kept their symbols, turned to lie along the partition at x 211, since decorcheck wants a symbol for every door; the owner may prefer them dropped.",
+   "applies_to": {
+    "box": [
+     195,
+     740,
+     230,
+     805
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "tavern-leader-anchor",
+   "text": "The tavern outline (room 329) and the drawn floor touch only at the corner by door _6en, so the tavern label's leader is anchored there (1468, 712.2), 0.2 px outside the closed outline.",
+   "applies_to": {
+    "box": [
+     1440,
+     690,
+     1490,
+     730
     ]
    },
    "units": "px"
@@ -445,6 +419,24 @@
    "outputs": {
     "decor.svg": "3bf97a55d1e7ad21c02cb77bd60d2e73ab41d800",
     "labels.json": "11667f148272ed25a8a432d7698fd79134c1e1fa"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "7713b99ba73dcd5cf464a9688a3a8e3fd2b9ec23",
+    "drawing.svg": "c01a368c5b7d0badbedec809975fb37e1b2e3bd9",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "decor.svg": "9dbb49922810b46f8b36444ddbc0f64b934194ff",
+    "labels.json": "a5485274506475b6962908ab55c4e7b43552d466"
    }
   }
  ]
