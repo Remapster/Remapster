@@ -121,6 +121,166 @@
      1408
     ]
    }
+  },
+  {
+   "id": "review-1-2-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "high",
+   "category": "missing",
+   "text": "L-7: The raised walkway along the west face of the block east of the sunken Lion Square street is not drawn. Height L1 shows a walkway at about 3 yalm, x 1475-1497, y 910-1020 (L-7/a3 to L-8/a2), standing about 6 yalm above the street (L0 about -3). It mirrors the walkway on the west side (floor-353, x 1434-1457), which is drawn. The map shows the strip in the same dark tint as the street below it, with only the block wall, the wall-27/wall-319 alcove and a loose bracket (wall-161) on it. Draw it as an L1 walkway with its drop edge facing the street, joined to the Lion Square flights at its north end. Also in: L-8/a1-a2.",
+   "why": "review loop 1, round 2: high missing",
+   "applies_to": {
+    "cell": "L-7",
+    "box": [
+     1472,
+     832,
+     1600,
+     960
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "high",
+   "category": "wrong",
+   "text": "F-7: wall-247 is a solid wall at x 717.4, y 830.5-847.4. It copies the hidden wall-94 and cuts across the L1 bridge walkway floor-363 (718-744 x 833-845). The bridge links the E-7/d1 walkway to the ramp at F-7/b1, and there is no drop at that joint, so the line reads as a wall closing the bridge. Remove wall-247 and keep wall-94 dashed.",
+   "why": "review loop 1, round 2: high wrong",
+   "applies_to": {
+    "cell": "F-7",
+    "box": [
+     704,
+     832,
+     832,
+     960
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "D-8: Repeats review-1-1-02. The street-side edge of the Tanners' walkway is now solid, but inside it the hidden walls wall-220, wall-221 and wall-146 are still crooked zigzag polylines. They show as about seven scattered dash knots lying across the passage. wall-181 (solid) and wall-182 (hidden) cross the stair block, and wall-183 is a loose solid stub. The L0 passage under the slab runs from the street at about (565,1000) to the guild door at about (550,1025). Draw its two edges as two straight dashed lines and drop the rest.",
+   "why": "review loop 1, round 2: med readability",
+   "applies_to": {
+    "cell": "D-8",
+    "box": [
+     448,
+     960,
+     576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "F-8: 15 solid walls lie exactly on top of hidden walls, so edges that should be dashed draw solid: wall-237/62, 239/66, 247/94, 248/101, 250/107, 251/104, 273/71, 244/79, 252/217, 282/218, 231/11, 232/14, 236/25, 277/208 and 278/210. At the porches (F-6/c3 wall-251, about 40 px; F-8/a4 wall-282 and 252), at the K-7 walkway edge (wall-231 and 236) and at Squire Alley (wall-232, 277 and 278), these close openings under overhangs. Delete the solid copy in each pair; wall-247 is reported on its own above. Also in: F-6, K-7, M-7, B-6, D-7.",
+   "why": "review loop 1, round 2: med readability",
+   "applies_to": {
+    "cell": "F-8",
+    "box": [
+     704,
+     960,
+     832,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-08",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "L-6: Small kerb and bench boxes are drawn as walls, like the brackets removed for review-1-1-07: wall-13 (1523-1549 x 743-749, Lion Square, a bench under 2 yalm in L1), wall-108 (836-847 x 939-951) and wall-109 (854-866 x 957-968). Height shows only outlines under 1 yalm. Remove them. Also in: G-7, G-8.",
+   "why": "review loop 1, round 2: low wrong",
+   "applies_to": {
+    "cell": "L-6",
+    "box": [
+     1472,
+     704,
+     1600,
+     832
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-09",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "F-8: 18 solid walls are under 6 px long and read as specks: wall-61, 162, 237, 280, 81, 84, 246, 258, 271, 243, 269, 308, 10, 165, 188, 190, 266 and 339. Also the stub wall-159 at J-9/d4 (1323,1181-1200), the tick off the courtyard wall at G-10/c3 and K-10/b3, and isolated hidden fragments such as wall-158 (2 px, F-8/a2) and wall-171. Delete them or join them to the wall they belong to. Also in: B-6, C-6, E-8, J-9, K-7, M-7, I-11.",
+   "why": "review loop 1, round 2: low readability",
+   "applies_to": {
+    "cell": "F-8",
+    "box": [
+     704,
+     960,
+     832,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-10",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "J-11: The stable square's outer wall has two 8 px gaps that open onto ground that is not walkable: wall-48 to wall-55 at (1253,1372-1380), J-11/b2, and wall-198 to wall-56 at (1206-1214,1420), I-11/d3. Lint does not flag them because they are over 6 px. Close them. Also in: I-11.",
+   "why": "review loop 1, round 2: low wrong",
+   "applies_to": {
+    "cell": "J-11",
+    "box": [
+     1216,
+     1344,
+     1344,
+     1472
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-12",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "I-8: The two Victory Square lawn beds (H-8/c4 to I-9, I-8/c4 to J-9) sit about 2 yalm below the paving (L0 about -1 against about 1). The flights mark their north and outer sides, but their inner sides on the central N-S strip and their south sides are not drawn, so the drop is invisible there. Draw a light edge (kerb) on those sides.",
+   "why": "review loop 1, round 2: low missing",
+   "applies_to": {
+    "cell": "I-8",
+    "box": [
+     1088,
+     960,
+     1216,
+     1088
+    ]
+   }
   }
  ]
 }

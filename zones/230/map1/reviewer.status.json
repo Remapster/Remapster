@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -106,6 +106,130 @@
       "compose",
       "check"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-19",
+     "reviewed": {
+      "decor.svg": "9dbb49922810b46f8b36444ddbc0f64b934194ff",
+      "drawing.svg": "c01a368c5b7d0badbedec809975fb37e1b2e3bd9",
+      "labels.json": "a5485274506475b6962908ab55c4e7b43552d466",
+      "map.svg": "d10f8fbab0258db7b87539469e6fecd46f1fd4d7"
+     },
+     "findings": [
+      {
+       "id": "review-1-2-01",
+       "agent": "cartographer",
+       "cell": "L-7",
+       "severity": "high",
+       "category": "missing",
+       "description": "The raised walkway along the west face of the block east of the sunken Lion Square street is not drawn. Height L1 shows a walkway at about 3 yalm, x 1475-1497, y 910-1020 (L-7/a3 to L-8/a2), standing about 6 yalm above the street (L0 about -3). It mirrors the walkway on the west side (floor-353, x 1434-1457), which is drawn. The map shows the strip in the same dark tint as the street below it, with only the block wall, the wall-27/wall-319 alcove and a loose bracket (wall-161) on it. Draw it as an L1 walkway with its drop edge facing the street, joined to the Lion Square flights at its north end. Also in: L-8/a1-a2."
+      },
+      {
+       "id": "review-1-2-02",
+       "agent": "cartographer",
+       "cell": "F-7",
+       "severity": "high",
+       "category": "wrong",
+       "description": "wall-247 is a solid wall at x 717.4, y 830.5-847.4. It copies the hidden wall-94 and cuts across the L1 bridge walkway floor-363 (718-744 x 833-845). The bridge links the E-7/d1 walkway to the ramp at F-7/b1, and there is no drop at that joint, so the line reads as a wall closing the bridge. Remove wall-247 and keep wall-94 dashed."
+      },
+      {
+       "id": "review-1-2-03",
+       "agent": "decorator",
+       "cell": "J-7",
+       "severity": "med",
+       "category": "readability",
+       "description": "Repeats review-1-1-05 in a new form. The Helbort and Rosel leaders now run as two parallel lines 15 px apart, about 400 px north through the paper (x 1325 and 1340, J-6 to J-8). They use the same colour and weight as room outlines, so the pair reads as a walled lane. The Helbort leader then runs level at y 906 inside room 331 (floor-392), 6 px above and parallel to its south edge (y 912), for 70 px (x 1368-1438). The Rosel leader cuts through the middle of room 332 at y 966. The Chocobo Stables leader likewise runs about 110 px straight down through the stable room (x 1126, I-11/b2 to I-12/b3), splitting the room. Bring the labels closer, or use short leaders that do not run along or through outlines, and make leaders visibly lighter than outlines. Also in: J-6, K-7, K-8, I-11."
+      },
+      {
+       "id": "review-1-2-04",
+       "agent": "decorator",
+       "cell": "F-7",
+       "severity": "med",
+       "category": "readability",
+       "description": "The three flight.ring-n treads (y 832, 840 and 848, x 713-744) lie on the L1 bridge (floor-363, y 833-845), not on the stairs. One runs down the middle of the bridge and two sit on its edges, so the bridge reads as a flight of stairs. The real flight is on the L0 street under and south of the bridge, about y 848-870. Move the treads south of the bridge."
+      },
+      {
+       "id": "review-1-2-05",
+       "agent": "cartographer",
+       "cell": "D-8",
+       "severity": "med",
+       "category": "readability",
+       "description": "Repeats review-1-1-02. The street-side edge of the Tanners' walkway is now solid, but inside it the hidden walls wall-220, wall-221 and wall-146 are still crooked zigzag polylines. They show as about seven scattered dash knots lying across the passage. wall-181 (solid) and wall-182 (hidden) cross the stair block, and wall-183 is a loose solid stub. The L0 passage under the slab runs from the street at about (565,1000) to the guild door at about (550,1025). Draw its two edges as two straight dashed lines and drop the rest."
+      },
+      {
+       "id": "review-1-2-06",
+       "agent": "cartographer",
+       "cell": "F-8",
+       "severity": "med",
+       "category": "readability",
+       "description": "15 solid walls lie exactly on top of hidden walls, so edges that should be dashed draw solid: wall-237/62, 239/66, 247/94, 248/101, 250/107, 251/104, 273/71, 244/79, 252/217, 282/218, 231/11, 232/14, 236/25, 277/208 and 278/210. At the porches (F-6/c3 wall-251, about 40 px; F-8/a4 wall-282 and 252), at the K-7 walkway edge (wall-231 and 236) and at Squire Alley (wall-232, 277 and 278), these close openings under overhangs. Delete the solid copy in each pair; wall-247 is reported on its own above. Also in: F-6, K-7, M-7, B-6, D-7."
+      },
+      {
+       "id": "review-1-2-07",
+       "agent": "decorator",
+       "cell": "B-6",
+       "severity": "low",
+       "category": "wrong",
+       "description": "Repeats review-1-1-08. door._6e0 and door._6ez are now upright (206-216 x 746-770 and 778-802) but still float inside the manor room outline (floor-395, 173-270 x 750-800), with no wall to sit in, and stick out 2-4 px past the outline. The cartographer reports them as interior doors. Drop them, or draw them as interior doors on the room's partition."
+      },
+      {
+       "id": "review-1-2-08",
+       "agent": "cartographer",
+       "cell": "L-6",
+       "severity": "low",
+       "category": "wrong",
+       "description": "Small kerb and bench boxes are drawn as walls, like the brackets removed for review-1-1-07: wall-13 (1523-1549 x 743-749, Lion Square, a bench under 2 yalm in L1), wall-108 (836-847 x 939-951) and wall-109 (854-866 x 957-968). Height shows only outlines under 1 yalm. Remove them. Also in: G-7, G-8."
+      },
+      {
+       "id": "review-1-2-09",
+       "agent": "cartographer",
+       "cell": "F-8",
+       "severity": "low",
+       "category": "readability",
+       "description": "18 solid walls are under 6 px long and read as specks: wall-61, 162, 237, 280, 81, 84, 246, 258, 271, 243, 269, 308, 10, 165, 188, 190, 266 and 339. Also the stub wall-159 at J-9/d4 (1323,1181-1200), the tick off the courtyard wall at G-10/c3 and K-10/b3, and isolated hidden fragments such as wall-158 (2 px, F-8/a2) and wall-171. Delete them or join them to the wall they belong to. Also in: B-6, C-6, E-8, J-9, K-7, M-7, I-11."
+      },
+      {
+       "id": "review-1-2-10",
+       "agent": "cartographer",
+       "cell": "J-11",
+       "severity": "low",
+       "category": "wrong",
+       "description": "The stable square's outer wall has two 8 px gaps that open onto ground that is not walkable: wall-48 to wall-55 at (1253,1372-1380), J-11/b2, and wall-198 to wall-56 at (1206-1214,1420), I-11/d3. Lint does not flag them because they are over 6 px. Close them. Also in: I-11."
+      },
+      {
+       "id": "review-1-2-11",
+       "agent": "decorator",
+       "cell": "I-10",
+       "severity": "low",
+       "category": "design",
+       "description": "The gold auction-hall landmark is outlined 3-5 px inside the cartographer's ramp and courtyard walls on its south, west and east sides. The two thick parallel lines read as one doubled wall. Inset the landmark further, or drop its stroke where it runs along a wall. Also in: H-10, J-10."
+      },
+      {
+       "id": "review-1-2-12",
+       "agent": "cartographer",
+       "cell": "I-8",
+       "severity": "low",
+       "category": "missing",
+       "description": "The two Victory Square lawn beds (H-8/c4 to I-9, I-8/c4 to J-9) sit about 2 yalm below the paving (L0 about -1 against about 1). The flights mark their north and outer sides, but their inner sides on the central N-S strip and their south sides are not drawn, so the drop is invisible there. Draw a light edge (kerb) on those sides."
+      },
+      {
+       "id": "review-1-2-13",
+       "agent": "decorator",
+       "cell": "E-8",
+       "severity": "low",
+       "category": "missing",
+       "description": "Two side-by-side stair flights at E-8/c1-d2 (x 653-680, y 956-1000) rise about 3 yalm from the street, per the texture and L0. They are drawn only as two narrow walled dead ends with no treads. Add treads, or confirm with the cartographer that they are not walkable."
+      }
+     ],
+     "sent_back": true,
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose",
+      "check"
+     ],
+     "done": []
     }
    ]
   }
@@ -120,6 +244,11 @@
    "by": "reviewer",
    "at": "2026-12-19",
    "what": "loop 1 review 1: 9 findings, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "what": "loop 1 review 2: 13 findings, sent back from the cartographer"
   }
  ]
 }
