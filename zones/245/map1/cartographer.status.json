@@ -19,9 +19,132 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 7 warnings in 2 rounds and 1 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "602305d910a65c5776bfd789e2008cbd18e1da83",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-01",
+   "text": "Mog House ramp: cut the stray bars and hooks and the fragmented side walls (wall-949, -950, -988..-992, -1110..-1116); added one straight wall per side along the measured floor edge (wall-1200 west, wall-1201 east).",
+   "applies_to": {
+    "box": [
+     1215,
+     536,
+     1316,
+     670
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-02",
+   "text": "wall-1029 cut back to (1149.7, 860) on its own line, the stair side; wall-909 and wall-902 cut. The inn door strip and the stair foot now open onto the street.",
+   "applies_to": {
+    "box": [
+     1130,
+     815,
+     1180,
+     890
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-04",
+   "text": "Every near-miss joined by a short added piece between the two traced ends (no traced line moved); doubled lines removed (wall-1003, -1006, -1001, -918, -952, -937, -1023, -1025, -1024, -1014, -1009). Remaining lint gaps are door openings (_6t3, _6t8).",
+   "applies_to": {
+    "box": [
+     720,
+     540,
+     1310,
+     1480
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-06",
+   "text": "Wall stubs on the street, pillar rings under 9 yalm² and duplicates cut (wall-1092, -1093, -1070, -1118, -1056, -1117, -1057, -1034, -1035, -1037, -1040, -1041, -1043, -1085, -1087..-1091, -1022, -1080, -1081, -1122, -1107 and others). The short walls lint still counts as stubs are the joining pieces between two walls.",
+   "applies_to": {
+    "box": [
+     760,
+     750,
+     1230,
+     1480
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-07",
+   "text": "West street edge ruled as one straight line from (891.6, 1179.1) to (765.3, 1389.6) along the outer floor edge, the pillar notches cut; in G-8/H-8 the collinear traced pieces kept and joined by straight fills. Replaces finding 245-west-edge-pillars.",
+   "applies_to": {
+    "box": [
+     760,
+     950,
+     1020,
+     1395
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-09",
+   "text": "The inn cellar outline now runs on the corridor's north side (one line), as two pieces open at doors _6tf and _6tg (floor-16, floor-1301).",
+   "applies_to": {
+    "box": [
+     1193,
+     935,
+     1306,
+     1037
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-10",
+   "text": "P13 and P17 each drawn as one strip in floor-L1 (floor-1213, floor-1214) with the edge under them in walls-hidden. They are 1-yalm lips of the deck along the street rather than bars across it, so they stay narrow.",
+   "applies_to": {
+    "box": [
+     910,
+     1145,
+     985,
+     1268
+    ]
+   },
+   "units": "px"
+  },
   {
    "by": "cartographer",
    "at": "2026-12-19",
@@ -33,21 +156,6 @@
      833,
      1086,
      918
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "245-west-edge-pillars",
-   "text": "The street's west edge follows the pillar notches as traced (no traced line existed there; added from the height map). The game map rules this edge straight; a later pass could rule it if the edge-cover check allows.",
-   "applies_to": {
-    "box": [
-     720,
-     820,
-     1020,
-     1480
     ]
    },
    "units": "px"
@@ -97,6 +205,22 @@
    },
    "outputs": {
     "drawing.svg": "115f2453b120bd5fdb204f585c614c77c6ee319b"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "602305d910a65c5776bfd789e2008cbd18e1da83",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "drawing.svg": "aa9b4afb5d8f618f426a4e6f14fc242c736c654a"
    }
   }
  ]
