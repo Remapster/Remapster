@@ -1,0 +1,146 @@
+{
+ "format": "remapster-notes/1",
+ "role": "decorator",
+ "notes": [
+  {
+   "id": "review-1-1-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "high",
+   "category": "missing",
+   "text": "K-6/c4: The big octagonal tower (chimney cap) at about (1413, 831), radius about 50 px, spanning K-6/b3 to K-7/d2, is not drawn. The texture map shows the octagon and the height map shows it as a raised white ring. Draw it as a landmark. resblock.outline also stops at x about 1407 and cuts through the tower; the block should enclose it. Also in: K-7.",
+   "why": "review loop 1, round 1: high missing",
+   "applies_to": {
+    "cell": "K-6/c4",
+    "box": [
+     1408,
+     800,
+     1440,
+     832
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "F-8/d3: The fountain is drawn only as the pool of radius 35 px around (812, 1049). The raised basin and planter ring out to about radius 55-60 px is floor nobody walks (580 yalm in the brief) and shows as open plaza on our map. The height map shows the raised ring. Draw the basin ring as part of the fountain landmark. Also in: F-9, G-8.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "F-8/d3",
+    "box": [
+     800,
+     1024,
+     832,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-07",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "G-4/c3: The pair of octagonal gate towers on either side of the Port Bastok road, at about G-4/c3-c4 and H-4/a3-a4, is not drawn. Both show in the L1 height map and in the texture map as solid octagons. Draw them as two landmarks. Also in: H-4.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "G-4/c3",
+    "box": [
+     896,
+     512,
+     928,
+     544
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-15",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "H-9/a2: The two carts at (980-1002, 1125-1143) and (1086-1104, 1168-1189) are not drawn as landmarks; once the cartographer removes their floor patches, draw them as small boxes. Also in: H-9/d3.",
+   "why": "review loop 1, round 1: low missing",
+   "applies_to": {
+    "cell": "H-9/a2",
+    "box": [
+     960,
+     1120,
+     992,
+     1152
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-16",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "I-9/d1: The jewelry shop label's leader ends at (1196, 1093) on the street just outside shop 280 (outline 1181-1237 x 1037-1090), so it does not point at the shop. Move the anchor inside the shop outline.",
+   "why": "review loop 1, round 1: low readability",
+   "applies_to": {
+    "cell": "I-9/d1",
+    "box": [
+     1184,
+     1088,
+     1216,
+     1120
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-17",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "E-7/d3: Two round raised features at about (695, 918) and (770, 918) on the north edge of Firewater Circle are not drawn. The brief lists unreached half-discs there and the L1 height map shows arcs. Draw them as small round landmarks. Unsure whether they are planters or pillars. Also in: F-7.",
+   "why": "review loop 1, round 1: low missing",
+   "applies_to": {
+    "cell": "E-7/d3",
+    "box": [
+     672,
+     896,
+     704,
+     928
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-18",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "N-8/c3: buoy.1 (1806-1836, 935-965) and pier.1 to pier.3 (1876-1925, 1345-1548) are drawn as gold landmarks far outside the town, on scenery nobody reaches, and the coverage is uneven: the second hexagonal pillar at about (1790, 1155) is not drawn. Remove these landmarks, or draw all of that scenery the same way. Also in: O-11, N-10.",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "N-8/c3",
+    "box": [
+     1792,
+     1024,
+     1824,
+     1056
+    ]
+   }
+  }
+ ]
+}

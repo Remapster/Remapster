@@ -1,0 +1,226 @@
+{
+ "format": "remapster-notes/1",
+ "role": "cartographer",
+ "notes": [
+  {
+   "id": "review-1-1-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "high",
+   "category": "wrong",
+   "text": "I-8/d4: The shop doors are not open. At door _6j0 wall-242 (x 1111) runs through the door box; at _6j1 wall-230 runs along the top of the box (y 641-642); at _6j2 wall-234 runs along the bottom of the box (x 1025-1056, y 1047); at _6j3 wall-166 crosses the box (x 1191-1207, y 1088); at _6j4 wall-260 crosses the bottom of the box (x 1370-1406, y 1124-1125). The room outlines are also closed polygons where the doors are: floor-274, floor-275, floor-276, floor-278, floor-280, floor-281, floor-284 and floor-285, and floor-282 with floor-283 forms a closed loop with almost no gap at _6j8 and _6j9. floor-277 and floor-279 have openings of only about 10-11 px, narrower than the 24 px door boxes. Zoomed in, the thick wall runs under each door symbol, so every shop reads as sealed. Cut the wall lines at each door box and open each room outline exactly as wide as its door box (drawing.md: an outline is open at each door and nowhere else). Also in: H-5, H-8, I-4, I-5, I-9, K-9, K-10, L-8, E-10, E-11, F-10.",
+   "why": "review loop 1, round 1: high wrong",
+   "applies_to": {
+    "cell": "I-8/d4",
+    "box": [
+     1184,
+     1056,
+     1216,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "H-5/b4: The rim of the raised oval plaza (Sororo's area) is broken. Our map has no line along its south side from about x 964 to 1036 at y 688, and gaps on the west side at about (947-951, 651-661) and (946-951, 676-681) and on the east side near (1051-1054, 651-673). The height map shows a continuous rim of about 5 yalm, and door _6j1 is the only way in. floor-1 also runs south to y 700 over ground the height map shows as lower (grey below about y 690). Add the traced rim lines so that the edge is closed except at the door, and keep the floor inside the rim. Also in: H-4.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "H-5/b4",
+    "box": [
+     992,
+     672,
+     1024,
+     704
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-04",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "H-8/b2: The edge between the street (about 1 yalm) and the Goldsmiths' platform (about 5 yalm) is left out along y about 996 from x 1001 to 1079, the gap between the loose ends of wall-117 (1001, 996) and wall-118 (1078.8, 996). Only the thin room outline about 8 px inside shows there, so the drop reads as level ground. Add the traced edge line between wall-117 and wall-118, leaving the door _6j2 opening clear. Also in: H-8/d2.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "H-8/b2",
+    "box": [
+     992,
+     992,
+     1024,
+     1024
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "F-10/b3: The three two-storey West Gate shops (E-10/d3 to F-10/b3, E-11/c1 to d1, F-10/a1 to b1) do not read as buildings. Each shop is only a faint room outline inside a dense tangle of short thick wall pieces, L1 landing bars and tread groups. The texture and height maps show three compact buildings with stairs between them. Cut the short leftover pieces that do not follow a building's wall or a stair's edge, so that each shop's wall and each stair reads on its own. I am unsure which of the short pieces are real railings. Also in: E-10, E-11.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "F-10/b3",
+    "box": [
+     736,
+     1280,
+     768,
+     1312
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-08",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "G-5/a2: Small faults on the plaza's west wall: a 9 px gap at (864, 627-636) between wall-58 and wall-59 that opens onto nothing; wall-161, a 7 px cross tick at (860-867, 576); and wall-224, a small closed triangle at (851-864, 697-704) in G-5/a4 to G-6/a1 that reads like a post. Close the gap with its traced line, and cut wall-161 and wall-224 unless the data shows a real post there. Also in: G-6.",
+   "why": "review loop 1, round 1: low correctness",
+   "applies_to": {
+    "cell": "G-5/a2",
+    "box": [
+     832,
+     608,
+     864,
+     640
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-09",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "M-9/a2: The east end of shop 282 is drawn as jagged zigzag walls (wall-182, wall-189, wall-190, wall-191, wall-107, wall-108) with loose ends, and there is a 15 px gap at (1632, 1125-1140) between the building and wall-103. Cut the zigzag pieces that do not follow the building's traced edge and join the remaining lines. Similar small spiky joins at J-9/d3-d4, K-9/a3-d4, H-6/c2 and H-11/c2-c3. Also in: L-9, J-9, K-9, H-6, H-11.",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "M-9/a2",
+    "box": [
+     1600,
+     1120,
+     1632,
+     1152
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-10",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "G-3/d4: The Port Bastok approach (floor-270) starts at y 440, but the texture and height maps show the road continuing north to at least y 192. Draw the approach for the road's whole length (drawing.md: draw the approach past each exit for its whole length).",
+   "why": "review loop 1, round 1: low missing",
+   "applies_to": {
+    "cell": "G-3/d4",
+    "box": [
+     928,
+     416,
+     960,
+     448
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-11",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "D-11/c3: The West Gate approach (floor-273) is a rotated square (497-539, 1412-1455) that does not follow the road's sides (the road is about 25 px wide in the texture map) and ends about 25 px short; the road runs to at least (480, 1470). wall-162 is a stub at (544, 1420-1430) by the gate. Draw the approach along the road for its length and cut the stub.",
+   "why": "review loop 1, round 1: low correctness",
+   "applies_to": {
+    "cell": "D-11/c3",
+    "box": [
+     512,
+     1408,
+     544,
+     1440
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-12",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "E-8/b3: The Auction House platform's back edge is a row of small boxes drawn around each pillar (wall-171 to wall-203). The height map shows one continuous rounded back. Keep the traced line along the back edge and cut the small pillar boxes, or keep them only where a pillar stands out from the edge. Also in: E-9.",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "E-8/b3",
+    "box": [
+     608,
+     1024,
+     640,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-13",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "F-10/a4: The small pale diamond-shaped L1 pieces P23 (652-665, 1361-1375), P24 (706-720, 1306-1320) and P25 (760-774, 1252-1266) are drawn as floor inside the West Gate shop outlines; they are objects, not upper floors. Remove them from the L1 floor. Unsure: they may be roof lanterns. Also in: E-11, F-10/c2.",
+   "why": "review loop 1, round 1: low wrong",
+   "applies_to": {
+    "cell": "F-10/a4",
+    "box": [
+     704,
+     1312,
+     736,
+     1344
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-14",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "H-9/a2: The carts P21 (980-1002, 1125-1143) and P22 (1086-1104, 1168-1189) are drawn as pale floor-L1 patches with no edge. They are objects standing on the street. Remove them from the floor; the decorator draws them. Also in: H-9/d3.",
+   "why": "review loop 1, round 1: low wrong",
+   "applies_to": {
+    "cell": "H-9/a2",
+    "box": [
+     960,
+     1120,
+     992,
+     1152
+    ]
+   }
+  }
+ ]
+}
