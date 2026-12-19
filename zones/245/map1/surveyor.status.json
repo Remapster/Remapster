@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-19",
+   "what": "extract cover passed (L0 0.988, lower 0.993; all floor 0.990); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "findings": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-19",
+   "id": "245-stacked-rooms",
+   "text": "The east-side shop rooms are stacked: sa458 (ju305, floor 6.1) sits over sa461 (ju308, floor -5.9), and sa459 (ju306, floor 6.1) over sa460 (ju307, floor -5.9). The upper rooms are drawn in layer L0 and the lower rooms in layer lower.",
+   "applies_to": {
+    "box": [
+     244,
+     269,
+     278,
+     312
+    ]
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-19",
+   "id": "245-ceiling-floor",
+   "text": "Reached 'floor' at about -1.8 to 0.8 inside the upper rooms sa458/sa459 matches the ceilings of the sunken rooms sa461/sa460 under them. It is probably not real floor, and it shows in no layer (about 20 m.u.²).",
+   "applies_to": {
+    "box": [
+     244,
+     269,
+     278,
+     312
+    ]
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-19",
+   "id": "245-under-deck",
+   "text": "The Chocobo Stables, the sa465 shop and the passages into the domed shop (sa462) and by the sa458 shop are at street level 0 under the 6-high street deck and east walkway. They are drawn in layer lower, not L0.",
+   "applies_to": {
+    "box": [
+     216,
+     249,
+     274,
+     339
+    ]
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-19",
+   "id": "245-scenery-sw",
+   "text": "The landscape in the south-west corner (en_a04, en_a05) is Rolanberry Fields beyond the city, tagged scenery.",
+   "applies_to": {
+    "box": [
+     0,
+     455,
+     45,
+     512
+    ]
+   }
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d"
+   }
+  }
+ ]
+}
