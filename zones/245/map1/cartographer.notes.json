@@ -141,6 +141,126 @@
      1184
     ]
    }
+  },
+  {
+   "id": "review-1-2-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "I-6/a1: Wall wall-945 runs about 85 px from (1082,687) in H-5/d4 to (1128,752) in I-6/a2, along the NE side of the low ring band. Nothing walkable is beside it. The band west of it is at -5 to -6 yalm in heightmap, below the street. The ground east of it is empty in heightmap, and our map draws no floor there (svgq finds no floor at 1112,735). So it is a stray line round unwalked geometry, and its north end is loose. Cut wall-945 back to where the street floor begins, at about (1130,755), and join what is left to the street walls. Also in: H-5.",
+   "why": "review loop 1, round 2: med wrong",
+   "applies_to": {
+    "cell": "I-6/a1",
+    "box": [
+     1088,
+     704,
+     1120,
+     736
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "H-9/b1: The stacked rooms are drawn as union outlines: floor-21 for rooms 458/461 and floor-24/floor-25 for rooms 459/460. Their west tips reach onto the raised east walkway. heightmap reads 6.0 yalm at (1015,1105), (1020,1115) and (980,1190), and (1020,1115) lies inside walkway floor floor-1. The thin south side of floor-21, from (1012,1112) to (1030,1123), crosses the walkway, and its outline runs into the leader dot at (1009,1108). Doors _6t6 (1043,1106) and _6t4 (991,1195) sit inside the outlines with no opening; only _6t7 and _6t5 are open. Per the brief (one outline per room when the shapes differ a lot, and your own finding 245-stacked-room-outlines), give each upper room its own outline, open at _6t6/_6t4 onto the walkway. Leave out the parts of the lower rooms that lie under the walkway, or put them in the hidden layer. Also in: H-10.",
+   "why": "review loop 1, round 2: med wrong",
+   "applies_to": {
+    "cell": "H-9/b1",
+    "box": [
+     992,
+     1088,
+     1024,
+     1120
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "I-7/c2: The deck_n stair (rebuilt along wall-1029) has no edge line on its SE side, from about (1160,858) to (1142,884). heightmap shows the stair rising from 0 yalm at (1158,852) to 6 yalm at (1140,882), while the deck beside it stays at 6 yalm. That makes a drop beside the lower steps, and texturemap shows a stone side there. Draw a wall along this side, joined to the deck walls at the top and to wall-1029's foot.",
+   "why": "review loop 1, round 2: low missing",
+   "applies_to": {
+    "cell": "I-7/c2",
+    "box": [
+     1152,
+     864,
+     1184,
+     896
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-04",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "E-12/d4: The Rolanberry approach (context floors floor-5, floor-6, floor-7) stops at about y 1569 in F-12/E-12. texturemap and heightmap show the road going on SW through E-13 and E-14 to about D-15 (y about 1980), under the 'Rolanberry Fields' exit label. Draw the approach as context for its whole length, so it reaches the exit label. Also in: F-12.",
+   "why": "review loop 1, round 2: low missing",
+   "applies_to": {
+    "cell": "E-12/d4",
+    "box": [
+     672,
+     1568,
+     704,
+     1600
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "H-8/d3: The outlines of room 462 (floor-20, door _6t8 at about 1058,1027) and room 454 (floor-29, door _6t1, G-11) are closed polygons drawn shut across their doors, so each door symbol sits on a closed line. Open each outline at its door, the way rooms 458 and 459 are open at _6t7 and _6t5. Also in: G-11.",
+   "why": "review loop 1, round 2: low wrong",
+   "applies_to": {
+    "cell": "H-8/d3",
+    "box": [
+     1056,
+     1024,
+     1088,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "G-10/b4: wall-1065 is a ring about 1.5 px across at (872-877, 1319-1321). Beside the awning walls wall-1031, wall-1060 and wall-1063 it draws as a black arrowhead (left from review-1-1-06). wall-1119, a heavy chevron at (946-955, 1372-1395) east of room 466, has two loose ends round the raised piece floor.0.64a5e29c. Cut wall-1065. Cut wall-1119, or join it to the walls it meets if it marks a real edge.",
+   "why": "review loop 1, round 2: low design",
+   "applies_to": {
+    "cell": "G-10/b4",
+    "box": [
+     864,
+     1312,
+     896,
+     1344
+    ]
+   }
   }
  ]
 }
