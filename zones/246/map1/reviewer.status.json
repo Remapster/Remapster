@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "fixing",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -225,10 +225,59 @@
      "done": [
       "cartographer",
       "decorator",
-      "compose"
+      "compose",
+      "check"
      ]
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-19",
+    "how": "3 reviews, and the fixes for the last one made",
+    "seen": [
+     "cartographer:review-1-1-01",
+     "cartographer:review-1-1-02",
+     "cartographer:review-1-1-03",
+     "cartographer:review-1-1-06",
+     "cartographer:review-1-1-08",
+     "cartographer:review-1-1-09",
+     "cartographer:review-1-2-01",
+     "cartographer:review-1-2-03",
+     "cartographer:review-1-2-04",
+     "cartographer:review-1-2-06",
+     "cartographer:review-1-3-03",
+     "decorator:review-1-1-04",
+     "decorator:review-1-1-05",
+     "decorator:review-1-1-07",
+     "decorator:review-1-2-02",
+     "decorator:review-1-2-05",
+     "decorator:review-1-3-01",
+     "decorator:review-1-3-02"
+    ],
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+      "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "4d1964a2c1e834007e10897b92e4fe29e1cd73e3",
+      "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+      "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+      "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+     },
+     "decorator": {
+      "decorator.notes.json": "1ddb27dcfcbaa7d47729d48d2f94db0884993488",
+      "drawing.svg": "a325ae8aa5a367e4d4df7fe3a25a58edaf3b2c12",
+      "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+      "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+      "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -251,6 +300,11 @@
    "by": "reviewer",
    "at": "2026-12-19",
    "what": "loop 1 review 3: 3 findings, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "what": "loop 1 completed: 3 reviews, and the fixes for the last one made"
   }
  ]
 }
