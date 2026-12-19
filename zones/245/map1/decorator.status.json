@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 3 rounds and 3 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "115f2453b120bd5fdb204f585c614c77c6ee319b",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "findings": [
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.plaza_n",
+   "text": "Flight: 4 broad treads from the street (0) down into the sunken market floor (-5.2); the texture shows straight treads.",
+   "applies_to": {
+    "box": [
+     1002,
+     990,
+     1048,
+     1038
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.plaza_s",
+   "text": "Flight: 3 broad treads from the sunken market floor (-4.8) up to the street (0); the top quarter under the P11 bar has none.",
+   "applies_to": {
+    "box": [
+     884,
+     1198,
+     928,
+     1246
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_n",
+   "text": "Flight: 3 short close treads, narrow steep stair from the street (0) onto the east deck (6).",
+   "applies_to": {
+    "box": [
+     1140,
+     850,
+     1168,
+     881
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_c",
+   "text": "Flight: 3 treads, narrow stair from the street (0) onto the east deck (6).",
+   "applies_to": {
+    "box": [
+     1025,
+     1046,
+     1052,
+     1080
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_m",
+   "text": "Flight: 3 treads, narrow stair from the street (about 1) onto the east deck (6).",
+   "applies_to": {
+    "box": [
+     946,
+     1188,
+     971,
+     1218
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.deck_s",
+   "text": "Flight: 3 treads, narrow stair from the street (0) onto the south end of the east deck (5.6).",
+   "applies_to": {
+    "box": [
+     854,
+     1345,
+     878,
+     1382
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs ramp.ne_walkway",
+   "text": "Ramp: the plank walkway toward the Residential exit rises gently (1.5 to 5 yalm over 20); no treads in the texture, nothing drawn.",
+   "applies_to": {
+    "box": [
+     1212,
+     596,
+     1262,
+     668
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs inn.stairs",
+   "text": "A flight (texture treads, 0 to -3.9 yalm) from the inn down to its cellar, not drawn: the inn-stairs room outline is two open polylines, which are not drawn floor, so treads there would fail decorcheck. Closing that outline in the drawing would let it be drawn.",
+   "applies_to": {
+    "box": [
+     1262,
+     905,
+     1294,
+     940
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "245-open-room-outlines",
+   "text": "Rooms 455, 464 and the upper rooms 458/459 are drawn as open polylines, so decorcheck does not count them as floor. The leaders for the inn, the Chamber, Othon's Garments, Waag-Deeg's Magic Shop and Gems by Kshama end at each shop's door on the street (or in the lower rooms 461/460) instead of inside the shop.",
+   "applies_to": {
+    "box": [
+     960,
+     800,
+     1280,
+     1250
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "245-stacked-shop-names",
+   "text": "The game map gives Othon's Garments and Waag-Deeg's Magic Shop one leader into rooms 458/461, and Gems by Kshama a leader into 459/460 (the jewelry marker sits in 463). Which shop is upstairs and which below, and whether Gems is 459/460 or 463, is a guess from the game map.",
+   "applies_to": {
+    "box": [
+     960,
+     1070,
+     1100,
+     1310
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "245-no-water",
+   "text": "water.webp shows a water plane (-6 to -4 yalm) all round the town, but the game map draws no water, so none is drawn.",
+   "applies_to": {
+    "box": [
+     680,
+     480,
+     1500,
+     1600
+    ]
+   },
+   "units": "px"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "115f2453b120bd5fdb204f585c614c77c6ee319b",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "decor.svg": "3b08fb3a0fbb9ab74417e5b6943135198bf37620",
+    "labels.json": "2377a99fb50fa051a5ff00949afa42a6367360c5"
+   }
+  }
+ ]
+}
