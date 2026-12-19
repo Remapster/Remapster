@@ -61,6 +61,46 @@
      672
     ]
    }
+  },
+  {
+   "id": "review-1-2-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "G-9/d3: 'Duty-Free Shop' is squeezed against the agency block. 'Shop' ends at x 939, 5.5 px from the room outline at 944.5. 'Free' ends 8.5 px from the block wall at 947.5. The cap height is about 19 px. The leader starts right at the 'e' and runs diagonally through the agency stair treads at H-8/a4-b4, crossing wall-123 and wall-99. Move the label at least 6 px west, and route the leader so it crosses no walls, for example level with one bend. Also in: F-9, H-8.",
+   "why": "review loop 1, round 2: med readability",
+   "applies_to": {
+    "cell": "G-9/d3",
+    "box": [
+     928,
+     1152,
+     960,
+     1184
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "G-5/d3: The three gangway door symbols (door.6us.0, door.ou4.0, door.ou4.1) no longer overlap, but all three are drawn horizontal, across the opening in the vertical wall at x 944, instead of turned along it. They stick out to x 955, past the platform edge, and read as ladder rungs. Turn them along the opening and keep them inside the edge. The same applies to the other gangways. This repeats review-1-1-07. Also in: I-5, H-11, J-11.",
+   "why": "review loop 1, round 2: low readability",
+   "applies_to": {
+    "cell": "G-5/d3",
+    "box": [
+     928,
+     640,
+     960,
+     672
+    ]
+   }
   }
  ]
 }
