@@ -58,20 +58,54 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 2 rounds and 3 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "d7b40ed589339c94e3488adb237833753c5b9acd",
+    "drawing.svg": "f7e26d8033a4adacfd64d844bfd94a42b0dfdfab",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
   {
    "by": "decorator",
    "at": "2026-12-19",
+   "id": "review-1-3-02",
+   "text": "Fixed both leaders. Holy Owen's Square: the dot moved from (1088,790) on the planter's inner edge to (1085,803), on open paving between the planter and the monument's plinth (about 7 px from each, off the x=1088 grid line). The leader now runs north-north-west midway between tree rings owen.shrub3 and owen.shrub4 (about 6 px from each), then level into the label, which has not moved. Neptune's Spire Inn: the dot can not go inside room 455 as suggested. The inn's floor is drawn only as room outline (floor-12/floor-13), not as drawn floor, and decorcheck refused a dot at (1245,828): 12.7 yalm off any floor. So the dot is on the street at (1197,804), at the inn's north-west front, about 12 px from wall-984 and wall-905. The leader crosses wall-905 once and runs over open paper north of the inn, between the two ring arcs. It then goes down east of the inn and level into the label. It no longer crosses wall-912, the inn's room outline, the corridor outline or any door symbol. Owner: if the leader should end inside the inn, room 455 needs drawn floor that decorcheck counts.",
+   "applies_to": {
+    "box": [
+     1040,
+     740,
+     1440,
+     960
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
    "id": "review-1-2-07",
-   "text": "Leader ends moved off walls and outlines. Open room outlines do not count as floor for a leader end, so each shop dot sits on drawn floor at its own door: inn beside _6tb (1174,847), reached from the ESE under the corridor, crossing no room 455 outline or door symbol; Garments/Magic on _6t6 (1043,1106), crossing only room 458's SE side; Gems on the passage floor under room 459 (1029,1229), crossing only 459's SE side and the hidden wall-1311 beside it; Chamber in the _6ta doorway (1079,862), crossing the block square to the door, no longer its NE corner or wall-917; meadhouse on _6t8, stables in the _6t1 doorway. Each leader still crosses its own shop once. Inn, Chamber and meadhouse each cross one wall: wall-912, wall-1082 and wall-947 (wall-947 lies inside room 462).",
+   "text": "Kept: the leader dots stay off walls (the inn dot as in review-1-3-02). The shop dots are on their doorways and floor, as in the previous round.",
    "applies_to": {
     "box": [
      960,
-     800,
-     1330,
-     1300
+     820,
+     1320,
+     1260
     ]
    },
    "units": "px"
@@ -80,13 +114,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "review-1-1-05",
-   "text": "Kept fixed by the review-1-2-07 changes: no leader lies along a room outline or crosses another shop's door symbol.",
+   "text": "Kept: the inn leader crosses no door symbol or room outline. The shop leaders are unchanged from the previous round.",
    "applies_to": {
     "box": [
      960,
-     800,
-     1330,
-     1300
+     820,
+     1320,
+     1260
     ]
    },
    "units": "px"
@@ -95,12 +129,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "review-1-1-03",
-   "text": "flight.mog (6 treads) kept.",
+   "text": "Kept: flight.mog (6 treads) on the walkway up to the Mog House.",
    "applies_to": {
     "box": [
      1216,
      610,
-     1264,
+     1265,
      664
     ]
    },
@@ -110,7 +144,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "review-1-1-08",
-   "text": "chamber.block kept as one plain gold quad.",
+   "text": "Kept: chamber.block is unchanged from the previous round.",
    "applies_to": {
     "box": [
      983,
@@ -124,38 +158,8 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "245-room-leader-ends",
-   "text": "Owner: with room outlines open at their doors, decorcheck no longer treats a point inside a room as floor (svgq floor rooms is empty), so shop leaders cannot end inside their shops. They end at the doors. Decide whether this is the intended rule.",
-   "applies_to": {
-    "box": [
-     830,
-     800,
-     1330,
-     1540
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "245-stacked-shop-labels",
-   "text": "Othon's Garments and Waag-Deeg's Magic Shop share one dot at 458's door _6t6 (one bracket, as on the game map). The files do not say which of the stacked rooms 458/461 each shop is.",
-   "applies_to": {
-    "box": [
-     1012,
-     1080,
-     1112,
-     1160
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
    "id": "stairs flight.plaza_n",
-   "text": "Flight, 4 broad treads, street 0 down to the sunken floor -6. Straight treads in the texture.",
+   "text": "flight, 4 straight broad treads: the street (0) down south-west into the sunken market floor (-6), rise 4.25 yalm; unchanged this round.",
    "applies_to": {
     "box": [
      1009,
@@ -170,7 +174,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.plaza_s",
-   "text": "Flight, 3 broad treads, -6 up to 0. Straight treads in the texture.",
+   "text": "flight, 3 straight broad treads: the sunken market floor (-6) up south-west to the street (0), rise 3.46 yalm; unchanged this round.",
    "applies_to": {
     "box": [
      890,
@@ -185,7 +189,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.deck_n",
-   "text": "Flight, 3 narrow treads, 0 up to 6, between wall-1029 and the new stair side wall-1310. Still on drawn floor.",
+   "text": "flight, 3 short close treads: a narrow framed flight from the street (0) up onto the east deck (6), rise 4.25 yalm; unchanged this round.",
    "applies_to": {
     "box": [
      1145,
@@ -200,7 +204,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.deck_c",
-   "text": "Flight, 3 narrow treads, 0 up to 6.",
+   "text": "flight, 3 short treads: a narrow flight from the street (0) up onto the east deck (6), rise 4.78 yalm; unchanged this round.",
    "applies_to": {
     "box": [
      1029,
@@ -215,7 +219,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.deck_m",
-   "text": "Flight, 3 narrow treads, about 1 up to 6.",
+   "text": "flight, 3 short treads: a narrow flight from the street (about 1) up onto the east deck (6), rise 3.52 yalm; unchanged this round.",
    "applies_to": {
     "box": [
      950,
@@ -230,7 +234,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.deck_s",
-   "text": "Flight, 3 narrow treads, 0 up to 5.6.",
+   "text": "flight, 3 short treads: a narrow flight from the street (0) up onto the south end of the east deck (5.6), rise 4.52 yalm; unchanged this round.",
    "applies_to": {
     "box": [
      859,
@@ -245,7 +249,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.mog",
-   "text": "Flight, 6 plank treads across the walkway, 1 up to 5, toward the Mog House.",
+   "text": "flight, 6 straight plank treads across the walkway from the north junction (1) up toward the Mog House (5), rise 2.99 yalm in the check; unchanged this round.",
    "applies_to": {
     "box": [
      1220,
@@ -309,6 +313,24 @@
    "outputs": {
     "decor.svg": "336459a7d52153e1c4d44cbd66a389cb9b8eb1e1",
     "labels.json": "1596322bcb186aa4d101227da67b7c9e2ef740a4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "d7b40ed589339c94e3488adb237833753c5b9acd",
+    "drawing.svg": "f7e26d8033a4adacfd64d844bfd94a42b0dfdfab",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "decor.svg": "336459a7d52153e1c4d44cbd66a389cb9b8eb1e1",
+    "labels.json": "909ac40101ffbf1e3d36cab024f1951eeafe074e"
    }
   }
  ]
