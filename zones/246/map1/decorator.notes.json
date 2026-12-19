@@ -1,0 +1,66 @@
+{
+ "format": "remapster-notes/1",
+ "role": "decorator",
+ "notes": [
+  {
+   "id": "review-1-1-04",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "H-7/b2: Both 'Air Travel Agency' labels are laid across the thin room outlines of the four agency rooms: ata.north (box 953 to 1242, 855 to 890) crosses the outlines at about x 993, 997, 1044, 1151, 1198 and 1202, and ata.south (box 953 to 1242, 1163 to 1198) does the same; letters such as the 'A', 'T', 'g' and 'y' sit on the lines (svgq labels: touches floor-297 to floor-304). Move each label onto clear paper or floor with half a letter's height clear of every line, for example as two shorter labels, one per pair of agencies, or set beside the blocks; no letter may touch an outline. Also in: I-7, H-9, I-9.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "H-7/b2",
+    "box": [
+     992,
+     864,
+     1024,
+     896
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "F-10/d4: Two of the decorator's lines run through the compose exit label 'Lower Jeuno' (F-10/a3 to d4, about x 590 to 830, y 1300 to 1335): the Duty-Free Shop leader (vertical at x 802 from y 1240 to 1612) passes between the 'n' and the 'o', and the tower-ring arc ring.outer-south crosses the 'r J' at about (700 to 720, 1300 to 1330). Reroute the leader so it keeps clear of the label (for example bend it west of x 760 or east of x 840 before y 1290), and break the ring arc where it meets the label, as it is already broken at the walkways.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "F-10/d4",
+    "box": [
+     800,
+     1312,
+     832,
+     1344
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-07",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "G-5/d3: At each gangway platform the three door symbols (door.ou4.0, door.ou4.1 horizontal and door.6us.0 turned 90 degrees, all at about 933 to 957, 634 to 665) overlap into one 'H' glyph that sticks about 8 px past the platform edge (x 949) into the water. It reads as a gangway drawing rather than doors. Place each symbol in its own opening without overlapping the others, inside the platform's edge. Also in: I-5, H-11, J-11.",
+   "why": "review loop 1, round 1: low readability",
+   "applies_to": {
+    "cell": "G-5/d3",
+    "box": [
+     928,
+     640,
+     960,
+     672
+    ]
+   }
+  }
+ ]
+}
