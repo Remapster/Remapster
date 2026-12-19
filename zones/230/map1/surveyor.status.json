@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-19",
+   "what": "extract cover passed (L0 0.995, L1 0.984; all floor 0.990); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "findings": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-19",
+   "id": "porch-canopy-tops",
+   "text": "The flat tops of the porch canopies over the upper doors of the houses (zone levels 2 and 3, 77 m.u.2 in total, about 16 yalms) are reached in the bake but are roofs. They are in no layer's target and are cut from both layers so the porch stairs below show. Do not draw them as floor.",
+   "applies_to": {
+    "box": [
+     190,
+     194,
+     222,
+     224
+    ]
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-19",
+   "id": "stacked-upper-rooms",
+   "text": "Two-storey shops and houses: the upper rooms are in L1, the ground-floor rooms under them in L0. This covers sub-area 327 over 326, the upper storey of 329, and the upper floors of the houses 330, 333 and 336-344. The stairs between the storeys are in L0.",
+   "applies_to": {
+    "box": [
+     105,
+     160,
+     435,
+     285
+    ]
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-19",
+   "id": "north-backdrop-scenery",
+   "text": "The castle, bridge, fountain and walls north of the gate to Northern San d'Oria (u 240-335, v 0-151) are tagged scenery. They belong to the next zone, seen through the gate, and nobody here reaches them. The passage up to the gate (u 287-298, v 193-235) is part of this map.",
+   "applies_to": {
+    "box": [
+     240,
+     0,
+     335,
+     151
+    ]
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-19",
+   "id": "stable-underfloor",
+   "text": "A 13 m.u.2 strip of reached floor at -1.9 lies under the chocobo stable floor (sub-area 328) and stays hidden. It looks like a navmesh piece under the floor, not a room.",
+   "applies_to": {
+    "box": [
+     283,
+     348,
+     288,
+     356
+    ]
+   }
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456"
+   }
+  }
+ ]
+}
