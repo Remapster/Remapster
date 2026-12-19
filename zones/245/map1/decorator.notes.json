@@ -1,0 +1,66 @@
+{
+ "format": "remapster-notes/1",
+ "role": "decorator",
+ "notes": [
+  {
+   "id": "review-1-1-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "J-5/a3: The flight up to the Mog House is not drawn. The texture map shows treads across the walkway from J-5/a3 to J-5/b2 (about (1220,660) to (1260,610)), and the height map rises from 0 to 5 yalm along it. That is far more than 4 treads. On our map the stretch is plain floor between two walls, so a reader cannot tell that it climbs. Draw a flight there, square to the walkway.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "J-5/a3",
+    "box": [
+     1216,
+     640,
+     1248,
+     672
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "J-7/a1: Leaders run over room outlines and door symbols. The Neptune's Spire Inn leader runs from K-7/c3 into the inn's corridor and lies along its outline from (1300,895) to (1189,838), across the door symbols door.6te (1229-1255, 848-868) and door.6td (1206-1232, 835-855). On the map the leader and the corridor wall read as one line. The three shop leaders also cross room outlines and doors: the Othon's Garments and Waag-Deeg's Magic Shop leaders leave one shared dot at (1009,1108) and cross the outlines of rooms 458/461 and 459/460 in H-9 and H-10. The Gems by Kshama leader from (974,1164) passes over door.6ti at (1035,1205) and across passage-b and room 463. Run the inn leader to the inn's street door clear of the corridor, for example ending at the door from the east-south-east outside the outline, and route the shop leaders so they cross no door symbol. If both shops stay on one dot, a reader cannot tell which of the two stacked shops is which. Also in: H-9, H-10.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "J-7/a1",
+    "box": [
+     1216,
+     832,
+     1248,
+     864
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-08",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "H-7/b2: The Chamber of Commerce block (chamber.block, 983-1084 by 810-919) is filled gold only on its west part. Its inner edge zigzags through H-7/c1-c3, so half of room 464 is gold and half is paper. This reads as an artifact. The game map draws the building as one plain gold square. Fill the whole block evenly, or give it a straight inner edge.",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "H-7/b2",
+    "box": [
+     992,
+     864,
+     1024,
+     896
+    ]
+   }
+  }
+ ]
+}

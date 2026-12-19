@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-19",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-19",
+     "reviewed": {
+      "decor.svg": "3b08fb3a0fbb9ab74417e5b6943135198bf37620",
+      "drawing.svg": "115f2453b120bd5fdb204f585c614c77c6ee319b",
+      "labels.json": "2377a99fb50fa051a5ff00949afa42a6367360c5",
+      "map.svg": "560488b43f05166493b179b3e88997b5d3de537d"
+     },
+     "findings": [
+      {
+       "id": "review-1-1-01",
+       "agent": "cartographer",
+       "cell": "J-4/c4",
+       "severity": "med",
+       "category": "wrong",
+       "description": "The ramp up to the Mog House exit (J-5/a3 to J-4/c4) has stray lines on its walkable floor, and its west wall is drawn inside the floor. The height map shows one even ramp, about 5 yalm, from x 1243 to 1310 at y 560. On it the map draws wall-1116 (1282-1287, 571-585), a hook made of wall-1113 (1268-1277, 563-571), and wall-1115 (1276-1280, 557-564). These are bars and hooks in the middle of the ramp; the texture map shows no wall there, only a low ridge. The west wall wall-949 (1260-1270, 554-572) runs about 12 px inside the floor edge, leaving a strip of drawn floor outside it, while the real west edge from (1243,566) to (1256,548) has no line. Cut the three stray pieces and wall-949, and add the west edge along the floor. Also in: J-5."
+      },
+      {
+       "id": "review-1-1-02",
+       "agent": "cartographer",
+       "cell": "I-7/c1",
+       "severity": "med",
+       "category": "wrong",
+       "description": "wall-1029 is one straight line from (1175,817) to (1133,889). Its north half, from about (1150,860) to (1175,817) in I-7/b1-c1 and I-6/d4, runs across open street: the height map reads 0 yalm on both sides, and the texture map shows plain paving. The line cuts the strip in front of the inn's street door _6tb (1196,840) and the foot of the stair up to the east deck (flight deck_n) off from the street. Cut wall-1029 back to where the stair's side rises, at about y 860; south of that it is the side of the stair and the deck. Also check the short pieces wall-909 and wall-902 (1135-1158, 858-880) beside the stair: on the map they make it look boxed in. Also in: I-6."
+      },
+      {
+       "id": "review-1-1-03",
+       "agent": "decorator",
+       "cell": "J-5/a3",
+       "severity": "med",
+       "category": "missing",
+       "description": "The flight up to the Mog House is not drawn. The texture map shows treads across the walkway from J-5/a3 to J-5/b2 (about (1220,660) to (1260,610)), and the height map rises from 0 to 5 yalm along it. That is far more than 4 treads. On our map the stretch is plain floor between two walls, so a reader cannot tell that it climbs. Draw a flight there, square to the walkway."
+      },
+      {
+       "id": "review-1-1-04",
+       "agent": "cartographer",
+       "cell": "J-4/b4",
+       "severity": "med",
+       "category": "correctness",
+       "description": "Across the map, walls that meet are drawn as separate pieces with 3 to 6 px gaps between them. svgq lint lists 65 such near-misses. At the map's size the walls look broken, and in places dashed like the hidden walls under the bridges, so a reader cannot tell real walls from hidden ones. Examples: the Mog House ramp, where both sides are dashed (wall-949/989 at 1270,554, wall-950/988, wall-990/991, wall-992/1114, wall-1111/1110); the north plaza (wall-1097/1102 at 1180,649, wall-941/1095 at 1160,703); the east deck's west edge in I-7 (wall-919 and wall-1003, which also run doubled one over the other from (1136,883) to (1095,949)); the Chamber of Commerce corner (wall-1083/1001 at 1047,828); and the west street edge from G-8 to F-11. Join every pair lint names, so each wall reaches the wall it meets with no gap, and keep only one of the doubled lines. Also in: J-5, I-5, I-6, H-6, I-7, H-7, H-8, I-8, G-8, H-9, G-9, G-10, F-11."
+      },
+      {
+       "id": "review-1-1-05",
+       "agent": "decorator",
+       "cell": "J-7/a1",
+       "severity": "med",
+       "category": "readability",
+       "description": "Leaders run over room outlines and door symbols. The Neptune's Spire Inn leader runs from K-7/c3 into the inn's corridor and lies along its outline from (1300,895) to (1189,838), across the door symbols door.6te (1229-1255, 848-868) and door.6td (1206-1232, 835-855). On the map the leader and the corridor wall read as one line. The three shop leaders also cross room outlines and doors: the Othon's Garments and Waag-Deeg's Magic Shop leaders leave one shared dot at (1009,1108) and cross the outlines of rooms 458/461 and 459/460 in H-9 and H-10. The Gems by Kshama leader from (974,1164) passes over door.6ti at (1035,1205) and across passage-b and room 463. Run the inn leader to the inn's street door clear of the corridor, for example ending at the door from the east-south-east outside the outline, and route the shop leaders so they cross no door symbol. If both shops stay on one dot, a reader cannot tell which of the two stacked shops is which. Also in: H-9, H-10."
+      },
+      {
+       "id": "review-1-1-06",
+       "agent": "cartographer",
+       "cell": "H-6/d3",
+       "severity": "low",
+       "category": "design",
+       "description": "About 40 wall stubs of 2 to 16 px stand on the street floor. They draw as black dots, triangles and small hooks where the height and texture maps show open paving. Examples: wall-1092 (1076,792), wall-1093 (1105-1111, 782-786), wall-1070 (915-918, 1135-1138), wall-1118 (874-878, 1291-1295), wall-1056 (855-859, 1327-1330), wall-1117 (844-852, 1274-1282), wall-1057 (859-865, 1221-1227), wall-1034/1035, wall-1037, wall-1040/1041 and wall-1043 on the west edge. There are also short bits inside room 464 (wall-1085, wall-1089, wall-1090, wall-1091) and duplicated pairs: wall-965/1022, wall-1080/1081/1122, wall-1103/1104, wall-1106/1107. Cut the stubs that are not a real corner of a wall, and keep one of each duplicate. Holes under 9 square yalm (pillars) are left out. Also in: I-6, H-7, I-7, H-8, G-9, G-10, F-11, G-11."
+      },
+      {
+       "id": "review-1-1-07",
+       "agent": "cartographer",
+       "cell": "F-10/d3",
+       "severity": "low",
+       "category": "design",
+       "description": "The street's west edge from G-9 to F-11 follows every pillar notch: F-10/d3-d4, G-10/a2-a3 and F-11/c1-c2 step in and out by 3 to 10 px. The game map rules this edge straight, and the notches are under 1.5 yalm. The cartographer's own finding 245-west-edge-pillars names this. Rule the edge as long straight runs along the floor, keeping the traced runs that are straight and cutting the notches. Also in: G-9, G-10, F-11."
+      },
+      {
+       "id": "review-1-1-08",
+       "agent": "decorator",
+       "cell": "H-7/b2",
+       "severity": "low",
+       "category": "design",
+       "description": "The Chamber of Commerce block (chamber.block, 983-1084 by 810-919) is filled gold only on its west part. Its inner edge zigzags through H-7/c1-c3, so half of room 464 is gold and half is paper. This reads as an artifact. The game map draws the building as one plain gold square. Fill the whole block evenly, or give it a straight inner edge."
+      },
+      {
+       "id": "review-1-1-09",
+       "agent": "cartographer",
+       "cell": "J-8/a2",
+       "severity": "low",
+       "category": "readability",
+       "description": "The inn cellar outline (floor-16) and the cellar corridor outline (floor-17) overlap. From J-8/a1 to J-8/c2 the two run side by side as a doubled line, and the corridor outline cuts into the cellar's box. Draw the shared side once, so each room reads as one outline."
+      },
+      {
+       "id": "review-1-1-10",
+       "agent": "cartographer",
+       "cell": "H-9/a3",
+       "severity": "low",
+       "category": "correctness",
+       "description": "The upper bar P13 ((958,1148) to (982,1188), 6.2 yalm, which the brief marks as crossing the street) is drawn as two fragments: floor-1127 (972-982, 1149-1164) and floor-1128 (959-962, 1180-1188, 3 px wide). P17 is drawn as one 7 px sliver, floor-1129 (915-922, 1250-1265). Neither reads as a bar. Draw each as one plain bar in floor-L1 from wall to wall, square to the street, with the street's edge under it in walls-hidden. I am not sure how much of P13 a reader would notice under the tangle of walls at G-9/d4-H-9/a4."
+      }
+     ],
+     "sent_back": true,
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose",
+      "check"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "what": "loop 1 review 1: 10 findings, sent back from the cartographer"
+  }
+ ]
+}
