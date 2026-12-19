@@ -243,6 +243,332 @@
         }
       },
       "angle": 300.0
+    },
+    {
+      "id": "agent:place.holy_owens_square",
+      "type": "place",
+      "anchor": {
+        "map": [
+          272,
+          197.5
+        ]
+      },
+      "label": {
+        "text": "Holy Owen's Square",
+        "offset": [
+          -40.75,
+          -32
+        ],
+        "align": "right"
+      },
+      "leader": {
+        "points": [
+          [
+            -28.25,
+            -32
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "place.holy_owens_square",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:bldg.chamber",
+      "type": "building",
+      "anchor": {
+        "map": [
+          270,
+          215.5
+        ]
+      },
+      "label": {
+        "text": "Chamber of Commerce and Industry",
+        "offset": [
+          -56.25,
+          -20.5
+        ],
+        "align": "right",
+        "wrap": 82.5
+      },
+      "leader": {
+        "points": [
+          [
+            -22.5,
+            -13.5
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "bldg.chamber",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:bldg.auction",
+      "type": "building",
+      "anchor": {
+        "map": [
+          271,
+          232
+        ]
+      },
+      "label": {
+        "text": "Lower Auction House",
+        "offset": [
+          -57.25,
+          -1.5
+        ],
+        "align": "right"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "bldg.auction",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:place.market_bridge",
+      "type": "place",
+      "anchor": {
+        "map": [
+          240,
+          282.5
+        ]
+      },
+      "label": {
+        "text": "Market Bridge",
+        "offset": [
+          -20,
+          3.5
+        ],
+        "align": "right"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "place.market_bridge",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:bldg.inn",
+      "type": "building",
+      "anchor": {
+        "map": [
+          297.25,
+          209.5
+        ]
+      },
+      "label": {
+        "text": "Neptune's Spire Inn",
+        "offset": [
+          56.5,
+          19.75
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            35.25,
+            19.75
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "bldg.inn",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:bldg.meadhouse",
+      "type": "building",
+      "anchor": {
+        "map": [
+          272.5,
+          257
+        ]
+      },
+      "label": {
+        "text": "Merry Minstrel Meadhouse",
+        "offset": [
+          50,
+          30.5
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            30,
+            30.5
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "bldg.meadhouse",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:bldg.garments",
+      "type": "building",
+      "anchor": {
+        "map": [
+          252.25,
+          277
+        ]
+      },
+      "label": {
+        "text": "Othon's Garments",
+        "offset": [
+          70.25,
+          33
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            45.75,
+            33
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "bldg.garments",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:bldg.magic",
+      "type": "building",
+      "anchor": {
+        "map": [
+          252.25,
+          277
+        ]
+      },
+      "label": {
+        "text": "Waag-Deeg's Magic Shop",
+        "offset": [
+          70.25,
+          51
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            49,
+            51
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "bldg.magic",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:bldg.gems",
+      "type": "building",
+      "anchor": {
+        "map": [
+          243.5,
+          291
+        ]
+      },
+      "label": {
+        "text": "Gems by Kshama",
+        "offset": [
+          79,
+          66
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            69,
+            66
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "bldg.gems",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:bldg.stables",
+      "type": "building",
+      "anchor": {
+        "map": [
+          218,
+          370.5
+        ]
+      },
+      "label": {
+        "text": "Chocobo Stables",
+        "offset": [
+          44.5,
+          34
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            32,
+            34
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "bldg.stables",
+        "confidence": "medium"
+      }
     }
   ],
   "manual": [],
