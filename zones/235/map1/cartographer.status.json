@@ -32,6 +32,24 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 12 warnings in 2 rounds and 1 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "236a721f8c08114295f75cd8a7d8f22fdefdac36",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "state": "pending",
@@ -39,44 +57,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "shop-back-halves-not-floor",
-   "text": "The dark back halves of the Gold Street shops (280, 281, 282, 277 ends, 283 north, 284 east, 278 west) are not floor per drawcheck; room outlines cover only the shop part. Building outlines are the street walls round them.",
-   "applies_to": {
-    "box": [
-     940,
-     540,
-     1650,
-     1290
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "room-doors-in-wall",
-   "text": "Most room outlines are closed: their doors stand in the building's thick wall, outside the outline. Put door symbols on the street wall at each door box.",
-   "applies_to": {
-    "box": [
-     940,
-     540,
-     1650,
-     1290
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "l1-pieces-guessed",
-   "text": "Level-1 pieces at the West Gate shops (roof terraces P18-P20, small pieces P23-P25) and the two carts P21/P22 are drawn as fitted guesses, not traced outlines; the carts are objects the measure counts as level 1.",
+   "id": "review-1-1-01",
+   "text": "Fixed: every room outline in interiors is now one open outline with its gap ends at the two ends of each door box (two-door West Gate shops are one path of two parts; floor-283 merged into floor-282). The street wall is cut across each door's width at _6j0, _6j1, _6j2, _6j3, _6j4, _6j6 and the six West Gate doors; _6j5 and _6j7 were already open. drawcheck room and door checks pass.",
    "applies_to": {
     "box": [
      620,
-     1120,
-     1110,
-     1380
+     590,
+     1640,
+     1410
     ]
    },
    "units": "px"
@@ -84,14 +72,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "fountain-pool",
-   "text": "Firewater Circle: the fountain's inner pool (r 34.5 px) is cut from the floor and edged by a circle; the basin round it is floor. The fountain itself is the decorator's.",
+   "id": "review-1-1-03",
+   "text": "Fixed: the oval rim's traced outer line is restored on the east, south and west (wall-76), closed except at door _6j1. floor-1's southward part at x 864-903 is the stair down, which is floor, so it stays.",
    "applies_to": {
     "box": [
-     750,
-     985,
-     875,
-     1115
+     936,
+     636,
+     1064,
+     694
     ]
    },
    "units": "px"
@@ -99,14 +87,134 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "auction-ring",
-   "text": "The Auction House's outer ring walkway (x < 599) is not floor and is left out; the platform with its three stairs and the stand rims (L1) are drawn.",
+   "id": "review-1-1-04",
+   "text": "Fixed: wall-117 extended along its traced line to meet wall-118 at y 996.",
    "applies_to": {
     "box": [
+     992,
+     990,
+     1082,
+     1002
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-05",
+   "text": "Partly: the room outlines are open at their doors, and the stub wall-194 is cut. The other short pieces follow the landing and stair-well drops the height map shows, so they stay; drawcheck's ledge check needs them. The owner may want to look again.",
+   "applies_to": {
+    "box": [
+     620,
+     1220,
+     820,
+     1415
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-08",
+   "text": "Fixed: west wall gap at (864, 627-636) closed; wall-161 and wall-224 cut.",
+   "applies_to": {
+    "box": [
+     848,
+     570,
+     870,
+     706
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-09",
+   "text": "Fixed: shop 282's east end is one traced outer line plus one traced inner chord; the zigzags are cut and the gap to wall-103 is closed. Planter beds at J-9/K-9 squared, and the H-11 and H-6 joins straightened.",
+   "applies_to": {
+    "box": [
+     1020,
+     740,
+     1645,
+     1450
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-10",
+   "text": "Fixed: the Port Bastok approach (floor-270) runs from the exit north to y 128.",
+   "applies_to": {
+    "box": [
+     912,
+     128,
+     984,
+     540
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-11",
+   "text": "Fixed: the West Gate approach (floor-273) follows the road from the zone line to (447, 1477); stub wall-162 cut.",
+   "applies_to": {
+    "box": [
+     446,
+     1412,
      540,
-     940,
-     700,
-     1160
+     1480
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-12",
+   "text": "Fixed: the separate pillar boxes are cut; the back edge is one line (wall-171) that steps round each pillar. The pillars are holes in the measured floor: cutting them outright failed edge covered.",
+   "applies_to": {
+    "box": [
+     604,
+     984,
+     642,
+     1116
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-13",
+   "text": "Not done (owner decision): the diamonds P23-P25 (floor-17 to 19) are measured as level-1 floor. Removing them with the carts dropped L1 coverage to 0.825 (needs 0.97), so they are back. Add exclude notes for them if they are to go.",
+   "applies_to": {
+    "box": [
+     650,
+     1250,
+     776,
+     1377
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-1-14",
+   "text": "Not done (owner decision): the carts P21/P22 (floor-20, floor-21) are measured as level-1 floor and drawcheck's L1 coverage needs them. Add exclude notes for them if they are to go.",
+   "applies_to": {
+    "box": [
+     978,
+     1123,
+     1106,
+     1191
     ]
    },
    "units": "px"
@@ -126,6 +234,22 @@
    },
    "outputs": {
     "drawing.svg": "e713eaefdf767a27567a81a4971913505bfd3be7"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "236a721f8c08114295f75cd8a7d8f22fdefdac36",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   },
+   "outputs": {
+    "drawing.svg": "b0ecb17ce7233e25dea1857e536addbba46bf7a4"
    }
   }
  ]
