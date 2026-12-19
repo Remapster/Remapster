@@ -1,0 +1,103 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 8 warnings in 3 rounds and 8 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "findings": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "245-p5-not-drawn",
+   "text": "Upper piece P5 (35 yalm², over room 464) shows in no layer of the pictures; it is not drawn in floor-L1. drawcheck only warns (crossing at 1032, 910).",
+   "applies_to": {
+    "box": [
+     1020,
+     833,
+     1086,
+     918
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "245-west-edge-pillars",
+   "text": "The street's west edge follows the pillar notches as traced (no traced line existed there; added from the height map). The game map rules this edge straight; a later pass could rule it if the edge-cover check allows.",
+   "applies_to": {
+    "box": [
+     720,
+     820,
+     1020,
+     1480
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "245-stacked-room-outlines",
+   "text": "Stacked rooms 458/461 and 459/460 are each one union outline; the lower rooms 461 and 460 reach under the east walkway, so their outlines cross the walkway floor. Room 457 shares one outline with the cellar corridor behind door _6th.",
+   "applies_to": {
+    "box": [
+     960,
+     1075,
+     1112,
+     1250
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "245-exit-z6t0-context",
+   "text": "Past the z6t0 line (inside the west kerbed enclosure) the street, and the insides of both kerbed enclosures, are context (the brief lists them as past the exit).",
+   "applies_to": {
+    "box": [
+     689,
+     1390,
+     860,
+     1569
+    ]
+   },
+   "units": "px"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "7cd6da24eb2cceacda792f29024e48ea0631766e",
+    "trim.json": "b6dc2daf82f81a316de296d0602b6e420604186d",
+    "walkable.geojson": "c21fa20fa6d1a31d4051f054d6b1479722a667f9"
+   },
+   "outputs": {
+    "drawing.svg": "115f2453b120bd5fdb204f585c614c77c6ee319b"
+   }
+  }
+ ]
+}
