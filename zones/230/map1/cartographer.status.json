@@ -1,0 +1,133 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 26 warnings in 3 rounds and 10 previews (agent-out's own run; the last drawcheck round had 1 errors); agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "findings": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "gate-terraces-not-floor",
+   "text": "The two raised terraces beside the gate to Northern San d'Oria (2.05 yalm) are not drawn as floor: they are unreached and not in 'Floor nobody walks', and drawcheck read them as roofs. The square's edge runs in front of them.",
+   "applies_to": {
+    "box": [
+     1070,
+     920,
+     1235,
+     962
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "tavern-one-outline",
+   "text": "The tavern by Lion Square (sub-area 329) and the floor behind its doors (back stair and passage) are one outline in interiors. Its doors _6ek and _6en may sit inside that outline, not in an opening.",
+   "applies_to": {
+    "box": [
+     1395,
+     650,
+     1495,
+     765
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "tanners-guild-union",
+   "text": "Tanners' Guild: the ground room 326 and the smaller upper room 327 are drawn as one outline (the union). The doorway (_6e6/_6e7) is the opening on its NE side, onto the veranda.",
+   "applies_to": {
+    "box": [
+     520,
+     1015,
+     595,
+     1112
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "landing-level2",
+   "text": "The landing on the walkway in front of Rosel's Armour Shop (brief P79) is level 1 in the brief, but drawcheck counts its top as level 2. It is drawn on floor-L1 and floor-L2.",
+   "applies_to": {
+    "box": [
+     1436,
+     960,
+     1455,
+     982
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "auction-hall-not-drawn",
+   "text": "The game map shades the auction house hall between the two curved ramps south of Victory Square. The pictures show no floor there, so it is left empty. The decorator may want to mark the building.",
+   "applies_to": {
+    "box": [
+     1010,
+     1215,
+     1290,
+     1300
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "verandas-for-decorator",
+   "text": "The wooden verandas and porch stairs are on floor-L1/L2 in the group 'verandas'. Their street-side edges are solid lines, and the street edges under them are dashed (walls-hidden). The porch stairs are plain floor: treads are the decorator's.",
+   "applies_to": {
+    "box": [
+     440,
+     720,
+     1700,
+     1080
+    ]
+   },
+   "units": "px"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "drawing.svg": "8bb1c247af36879666f8f82a85e2691a5fb49796"
+   }
+  }
+ ]
+}
