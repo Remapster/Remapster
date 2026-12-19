@@ -1,0 +1,226 @@
+{
+ "format": "remapster-notes/1",
+ "role": "cartographer",
+ "notes": [
+  {
+   "id": "review-1-1-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "critical",
+   "category": "wrong",
+   "text": "H-6/b3: The only way from the agency corridor onto the San d'Oria dock walkway is closed by a wall. At H-6/b3, x 989 to 1001, y 788 to 803, the height map L0 runs smoothly from the walkway (-11) to the corridor (-10): it is a short ramp about 4 yalm wide (sampled along x 994: -11.0, -10.8, -10.5, -10.0). Our map draws a solid wall across it: wall-42 goes 988.8,793.6 -> 995.2,787.2 -> 998.4,790.4 (the little '^'), with only a 2 px hidden piece (wall-196) before the solid wall-42 carries on east. Every other side of the walkway is walled too, so a player cannot see how to reach the gangway and the airship. Cut the solid pieces of wall-42 between x 988.8 and 1001.6 at y 787 to 794 (the '^') so the walkway and the corridor read as one open way; keep the walkway's own sides up to the ramp. The same closed ramp is at all four docks: Kazham at I-6/d3 (x 1193 to 1206, y 788 to 803), Bastok at H-10/b2 (x 988 to 1002, y 1252 to 1262) and Windurst at I-10/d2 (x 1192 to 1206, y 1252 to 1262), each with the same 'V' or '^' of solid wall. Also in: I-6, H-10, I-10.",
+   "why": "review loop 1, round 1: critical wrong",
+   "applies_to": {
+    "cell": "H-6/b3",
+    "box": [
+     992,
+     768,
+     1024,
+     800
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "G-4/c3: The far ends of the eight quay strips along the dock pits have no line. The north strips end at y 525 (x 899 to 918 at G-4/c3, x 1071 to 1091 at H-4/d3, x 1104 to 1123 at I-4/a3, x 1277 to 1296 at J-4/c3) and the south strips at y 1523 (same x, G-12/c2, H-12/d2, I-12/a2, J-12/c2). Our map shows the floor simply stopping at paper, with the side walls ending loose (lint: wall-40 at 899.2,524.8, wall-52 at 1296,524.8, wall-63 at 899.2,1523.2, wall-73 at 1296,1523.2). The height maps L0 and L1 show the quay at about -4 yalm ending there with nothing beyond (the water is at -17), a sudden drop; the game map closes each strip with a short cross line. Add a line across each strip end, joined to both side walls. Also in: H-4, I-4, J-4, G-12, H-12, I-12, J-12.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "G-4/c3",
+    "box": [
+     896,
+     512,
+     928,
+     544
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "F-9/a1: The faint approach past the Lower Jeuno exit (z6u2, 733,1097) is only a 20 x 10 px stub (floor-352, x 722 to 743, y 1095 to 1105). The texture map L0 shows the road carrying on beyond the zone line as a wide paved way to the south-west, from about (690 to 800, 1110) down to (610 to 700, 1340), and the brief lists it as floor past exit z6u2 at (654,1099) to (741,1284). On our map the compose arrow points into blank paper. Draw the road faintly in context for its whole length, both its sides, as the texture map shows it, up to where it leaves the picture. Also in: F-10.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "F-9/a1",
+    "box": [
+     704,
+     1088,
+     736,
+     1120
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "correctness",
+   "text": "E-8/b2: Both side walls of the bridge to the Residential Area have a gap at x 619 to 627 (y 1006 north, y 1041 south), and the south wall has two short slanted stubs at (590 to 600, 1042) and (636 to 648, 1042). The height and texture maps L0 show the bridge deck running on unbroken past these points with nothing outside it, so the gaps read as openings off the bridge onto nothing. Add the missing pieces so each side wall runs unbroken from x 587 to the stairs at x 660, and cut the two slanted stubs. Also in E-8/b3.",
+   "why": "review loop 1, round 1: med correctness",
+   "applies_to": {
+    "cell": "E-8/b2",
+    "box": [
+     608,
+     992,
+     640,
+     1024
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-08",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "G-8/a2: Two kerb outlines in the street at the west junction end loose: the north one (G-8/a2 to b2, about 838 to 868, 990 to 1004, loose end of wall-6 at 867.2,1000) and the south one (G-8/a3 to b4, about 838 to 870, 1043 to 1060). The texture and steps maps L1 show low rims round two raised strips nobody walks (brief: floor.0.6123ccb4 and floor.0.14618712). As drawn they read as two stray wall ends in the street. Add the closing side of each so it reads as a closed raised strip, or cut both lines.",
+   "why": "review loop 1, round 1: low correctness",
+   "applies_to": {
+    "cell": "G-8/a2",
+    "box": [
+     832,
+     992,
+     864,
+     1024
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-09",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "H-5/d1: Tiny wall pieces (lint stubs under 6 px and 2 to 4 px hidden-wall pieces such as wall-196, wall-205, wall-206, wall-209, wall-212, wall-199, wall-200) show as dark blobs and specks: at H-5/d1 (1072 to 1080, 576 to 590), along the bottom of each dock U (H-6/b3 to c4, I-6/c3 to d4, H-10/a2 to b2, I-10/c2 to d2) and at the walkway ends (H-11/d4, I-11/a3, J-11/c4). Cut these stubs; keep the lines they hang from. Also in: H-6, I-5, I-6, H-10, I-10, H-11, I-11.",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "H-5/d1",
+    "box": [
+     1056,
+     576,
+     1088,
+     608
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "critical",
+   "category": "wrong",
+   "text": "F-6/a2: wall-37's segment (696.2,715.2)->(703.8,725.7), with its jog to (705.6,724.4), runs straight across the passage from the Qufim gatehouse to the exit z6u4 stub (L0 floor at 700-722 x 697-724). The only opening is a 5 px gap at the corner (693.8,709.9 to 697.5,713.4) over empty ground, so the exit to Qufim cannot be reached. Cut that piece of wall-37 so the passage opens onto the floor out to the zone line at (713,704). Add the passage's two side lines from the gatehouse face to the zone line. Close the 5 px corner gap by adding a line that joins wall-36 to the passage's NW side. Review 1 missed this, and the diff leaves it unchanged. Also in: E-6/d1.",
+   "why": "review loop 1, round 2: critical wrong",
+   "applies_to": {
+    "cell": "F-6/a2",
+    "box": [
+     704,
+     736,
+     736,
+     768
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "H-6/a4: The agency corridor walls under the L1 quay decks are solid in the north docks (wall-47, wall-48, wall-59, wall-60 under floor-336/floor-317, y 790-811). In the south docks the matching walls are partly hidden (wall-164, wall-165, wall-169, wall-170), but wall-70 and wall-81 stay solid from 1238 to 1248, and so do stubs wall-254 and wall-277. Under the deck these solid lines half-close each end of the deck crossing. wall-48 and wall-60 also have 4 px gaps at y 806.8-810.7, left after the stub removal. Cut the pieces under the deck from the solid walls and add them to walls-hidden. Also in: I-6, H-10, I-10.",
+   "why": "review loop 1, round 2: low correctness",
+   "applies_to": {
+    "cell": "H-6/a4",
+    "box": [
+     960,
+     800,
+     992,
+     832
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-04",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "H-5/d1: The quay edge wall between the -11 walkway and the -4 quay has 4-11 px gaps where stubs were removed. Places: wall-42 at 1076,574-585 (hidden wall-153 shows there as a light patch), wall-53 at 1119,573-577 and 1281,573, wall-65/68 at 1076,1463-1474, and wall-75 at 1281,1412 and 1469-1475. Add short lines that join each wall across its gap. This repeats part of review-1-1-09. Also in: I-5, J-5, H-11, J-11.",
+   "why": "review loop 1, round 2: low correctness",
+   "applies_to": {
+    "cell": "H-5/d1",
+    "box": [
+     1056,
+     576,
+     1088,
+     608
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "F-10/a4: On the lower stretch of the Lower Jeuno road (context floor-352, x 576-700, y 1290-1440), the south-east edge lies 12-15 px inside the road surface the texture shows. At x 640 the map edge is at y ~1390 and the texture at ~1405; at x 576 it is ~1428 against ~1440. The north-west edge and the road's end match. Trace the south-east edge to the textured road. Also in: E-11.",
+   "why": "review loop 1, round 2: low correctness",
+   "applies_to": {
+    "cell": "F-10/a4",
+    "box": [
+     704,
+     1312,
+     736,
+     1344
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "G-8/d4: wall-12 ends loose at (937.6,1088) (lint: loose end). It runs down from the street's south wall at (938,1072) beside the raised strip floor.0.39ea04ac. floor-307 goes on south of the wall's end to y 1093 in a 6 to 10 px wide strip (x 938-949). The agency block's west wall starts at (949,1085.5). The height map L0 shows this strip at street height ending at about y 1093 against the block, so it is a dead-end nook. On our map the wall stops 11 px short of the block wall and leaves a loose end and a speck of floor at G-8/d4 to G-9/d1. Add a short line from wall-12's end across the strip's south end to the block wall at about (949,1088), so the nook is closed. Cut nothing.",
+   "why": "review loop 1, round 3: low correctness",
+   "applies_to": {
+    "cell": "G-8/d4",
+    "box": [
+     928,
+     1056,
+     960,
+     1088
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 31 warnings in 2 rounds and 3 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 31 warnings in 1 rounds and 1 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "b839f695aeaa644a09c9628cc1faeab3a0b53663",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 31 warnings in 2 rounds and 1 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "62b569b179af1e1e1fc85487dd9924ec73050bb5",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 31 warnings in 1 rounds and 0 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "4d1964a2c1e834007e10897b92e4fe29e1cd73e3",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "findings": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-3-03",
+   "text": "Fixed: added wall-373 (port-street), a short line from wall-12's loose end (937.6,1088) across the south end of the dead-end nook to the agency block's west wall at (948.8,1088), where wall-173 and wall-101 meet. The nook is now closed. Nothing was cut.",
+   "applies_to": {
+    "box": [
+     928,
+     1056,
+     960,
+     1096
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "ne-gangway-wall",
+   "text": "Fixed (decorator's finding): cut the stray piece of wall-54 at x 1152, y 642.8 to 656.6. It was what was left of the traced platform edge, and it ran across the Kazham airship gangway opening (door _6uv at 1150,650). The other three docks leave this opening empty, so now all four gangways match. Cut only, nothing moved.",
+   "applies_to": {
+    "box": [
+     1136,
+     628,
+     1160,
+     668
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "dock-walkways-as-floor",
+   "text": "The four dock U-walkways, gangway platforms and the short corridors to the ATA rooms' dock doors are listed by the brief as floor behind doors. They are drawn as floor-L0 with walls, because the game map draws them as walkways like the street. The owner should confirm.",
+   "applies_to": {
+    "box": [
+     899,
+     525,
+     1296,
+     1523
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "dock-pits-open",
+   "text": "The airship decks and cabins (sub-areas 474-477) are not drawn: the four pits stay open for the decorator's airships.",
+   "applies_to": {
+    "box": [
+     940,
+     568,
+     1256,
+     1480
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "rooms-under-street",
+   "text": "The Chocobo Stables (468) and shop 469 are interiors outlines over the street floor. The Harbor Bridge deck over the sunken passage is the only floor-L1 piece of the street, and the passage walls under it are dashed.",
+   "applies_to": {
+    "box": [
+     984,
+     976,
+     1256,
+     1064
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "east-gate",
+   "text": "At the Sauromogue gate the street runs through the arch to the zone line at x 1392, and the gate legs' outlines are kept as walls. The road beyond is context. The decorator draws the gate itself.",
+   "applies_to": {
+    "box": [
+     1350,
+     980,
+     1525,
+     1066
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "tower-ring",
+   "text": "Jeuno's tower ring is not drawn (no floor or walls). The game map draws its arcs, which is the decorator's call.",
+   "applies_to": {
+    "box": [
+     400,
+     640,
+     880,
+     1480
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "hidden-under-overhang",
+   "text": "drawcheck warns 30 times about street edges under upper floors. These are the walkways' back walls under the narrow quay overhangs, left out because they would lie 2 px from the quay edge.",
+   "applies_to": {
+    "box": [
+     899,
+     525,
+     1296,
+     1523
+    ]
+   },
+   "units": "px"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   },
+   "outputs": {
+    "drawing.svg": "4de67f1f694345fd1e18ba7ecd889a5b016156f1"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "b839f695aeaa644a09c9628cc1faeab3a0b53663",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   },
+   "outputs": {
+    "drawing.svg": "356555913c71bbb98b7f306540549e9ace210efa"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "62b569b179af1e1e1fc85487dd9924ec73050bb5",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   },
+   "outputs": {
+    "drawing.svg": "b2d8cdbf4d96a889a32e080d415372375dbec151"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "4d1964a2c1e834007e10897b92e4fe29e1cd73e3",
+    "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "b3ef264344017095dd06ac29f73fa63f9d728684",
+    "trim.json": "bcfc6cf77e364c37940afe7426d690e992df80f7",
+    "walkable.geojson": "5db4183a4f69a0830de427e830940fbacecf6aa8"
+   },
+   "outputs": {
+    "drawing.svg": "a325ae8aa5a367e4d4df7fe3a25a58edaf3b2c12"
+   }
+  }
+ ]
+}

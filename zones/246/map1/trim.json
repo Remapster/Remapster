@@ -1,0 +1,575 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "L0",
+   "why": "the docks, the Air Travel Agency halls, the sunken passage under the Harbor Bridge, and the chocobo stables and shop under the street: everything but the street deck over those rooms",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      246,
+      246,
+      314,
+      266
+     ],
+     "h": [
+      -1,
+      1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "roofs and ceilings over the floor, the room roofs (ryo_box tops, sroom roofs) and the street deck (way02, way03, Harbor Bridge) over the stables (sa468), the shop (sa469) and the passage tuuro03; 2.0 rather than 3.0 so the ryo_box frames over the Air Travel Agency halls' edges go"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      237,
+      155.5,
+      262.5,
+      166.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the docked airship's deck in the north-west dock: walkable collision with no visual mesh, from the gangway platform across the pit; a vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      244.5,
+      142.5,
+      255,
+      156
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the airship's cabin (sub-area sroom) on that deck in the north-west dock: part of the vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      288.2,
+      155.5,
+      313.7,
+      166.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the docked airship's deck in the north-east dock: walkable collision with no visual mesh, from the gangway platform across the pit; a vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      295.7,
+      142.5,
+      306.2,
+      156
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the airship's cabin (sub-area sroom) on that deck in the north-east dock: part of the vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      235,
+      345.5,
+      260.5,
+      356.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the docked airship's deck in the south-west dock: walkable collision with no visual mesh, from the gangway platform across the pit; a vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      242.5,
+      356,
+      253,
+      369.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the airship's cabin (sub-area sroom) on that deck in the south-west dock: part of the vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      286.2,
+      345.5,
+      311.7,
+      356.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the docked airship's deck in the south-east dock: walkable collision with no visual mesh, from the gangway platform across the pit; a vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      293.7,
+      356,
+      304.2,
+      369.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the airship's cabin (sub-area sroom) on that deck in the south-east dock: part of the vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "474:0",
+      "474:1",
+      "474:2",
+      "474:3",
+      "474:4",
+      "474:5",
+      "474:6",
+      "474:7",
+      "474:8",
+      "474:9",
+      "474:10",
+      "474:11",
+      "474:12",
+      "474:13",
+      "474:14",
+      "474:15",
+      "474:16",
+      "474:17"
+     ],
+     "why": "the airship cabin meshes (sub-area 474, sroom_*) in the north-west dock: the vehicle renders but gets no wall lines"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "477:0",
+      "477:1",
+      "477:2",
+      "477:3",
+      "477:4",
+      "477:5",
+      "477:6",
+      "477:7",
+      "477:8",
+      "477:9",
+      "477:10",
+      "477:11",
+      "477:12",
+      "477:13",
+      "477:14",
+      "477:15",
+      "477:16",
+      "477:17"
+     ],
+     "why": "the airship cabin meshes (sub-area 477, sroom_*) in the north-east dock: the vehicle renders but gets no wall lines"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "475:0",
+      "475:1",
+      "475:2",
+      "475:3",
+      "475:4",
+      "475:5",
+      "475:6",
+      "475:7",
+      "475:8",
+      "475:9",
+      "475:10",
+      "475:11",
+      "475:12",
+      "475:13",
+      "475:14",
+      "475:15",
+      "475:16",
+      "475:17"
+     ],
+     "why": "the airship cabin meshes (sub-area 475, sroom_*) in the south-west dock: the vehicle renders but gets no wall lines"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "476:0",
+      "476:1",
+      "476:2",
+      "476:3",
+      "476:4",
+      "476:5",
+      "476:6",
+      "476:7",
+      "476:8",
+      "476:9",
+      "476:10",
+      "476:11",
+      "476:12",
+      "476:13",
+      "476:14",
+      "476:15",
+      "476:16",
+      "476:17"
+     ],
+     "why": "the airship cabin meshes (sub-area 476, sroom_*) in the south-east dock: the vehicle renders but gets no wall lines"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "0:35",
+      "0:36"
+     ],
+     "why": "en_hasi, the far bridge at the map's south-west corner (u 0-45, v 345-430), distant geometry outside Port Jeuno that nobody reaches"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:266",
+      "0:261",
+      "0:262",
+      "0:259",
+      "0:260"
+     ],
+     "why": "the great tower ring of Jeuno west of the port (tower_a2, tower_b1, tower_b2, tower_f1, tower_f2, 55 to 150 yalms up): the game map draws its arcs; nothing walked lies under these pieces"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:265"
+     ],
+     "box": [
+      139,
+      206,
+      172,
+      240
+     ],
+     "why": "tower_a1, the same ring north of the Residential Area bridge; spared only well north of the bridge (hasi, v 251-256), which it would roof"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "0:265",
+      "0:266",
+      "0:261",
+      "0:262",
+      "0:259",
+      "0:260"
+     ],
+     "why": "the tower ring is Lower Jeuno's, high over the port: context, not walls of the port's floor"
+    }
+   ]
+  },
+  {
+   "name": "L1",
+   "why": "the street at height 0 (way02, way03 and the Harbor Bridge over the sunken passage), stacked over the stables, the shop and the passage of L0",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "main",
+     "box": [
+      246,
+      246,
+      314,
+      266
+     ],
+     "h": [
+      -1,
+      1
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3.0,
+     "why": "the walls, gates and roofs over the street and the dock walkways"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      237,
+      155.5,
+      262.5,
+      166.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the docked airship's deck in the north-west dock: walkable collision with no visual mesh, from the gangway platform across the pit; a vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      244.5,
+      142.5,
+      255,
+      156
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the airship's cabin (sub-area sroom) on that deck in the north-west dock: part of the vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      288.2,
+      155.5,
+      313.7,
+      166.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the docked airship's deck in the north-east dock: walkable collision with no visual mesh, from the gangway platform across the pit; a vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      295.7,
+      142.5,
+      306.2,
+      156
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the airship's cabin (sub-area sroom) on that deck in the north-east dock: part of the vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      235,
+      345.5,
+      260.5,
+      356.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the docked airship's deck in the south-west dock: walkable collision with no visual mesh, from the gangway platform across the pit; a vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      242.5,
+      356,
+      253,
+      369.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the airship's cabin (sub-area sroom) on that deck in the south-west dock: part of the vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      286.2,
+      345.5,
+      311.7,
+      356.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the docked airship's deck in the south-east dock: walkable collision with no visual mesh, from the gangway platform across the pit; a vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      293.7,
+      356,
+      304.2,
+      369.5
+     ],
+     "h": [
+      -13,
+      -7
+     ],
+     "why": "the airship's cabin (sub-area sroom) on that deck in the south-east dock: part of the vehicle, not floor"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "474:0",
+      "474:1",
+      "474:2",
+      "474:3",
+      "474:4",
+      "474:5",
+      "474:6",
+      "474:7",
+      "474:8",
+      "474:9",
+      "474:10",
+      "474:11",
+      "474:12",
+      "474:13",
+      "474:14",
+      "474:15",
+      "474:16",
+      "474:17"
+     ],
+     "why": "the airship cabin meshes (sub-area 474, sroom_*) in the north-west dock: the vehicle renders but gets no wall lines"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "477:0",
+      "477:1",
+      "477:2",
+      "477:3",
+      "477:4",
+      "477:5",
+      "477:6",
+      "477:7",
+      "477:8",
+      "477:9",
+      "477:10",
+      "477:11",
+      "477:12",
+      "477:13",
+      "477:14",
+      "477:15",
+      "477:16",
+      "477:17"
+     ],
+     "why": "the airship cabin meshes (sub-area 477, sroom_*) in the north-east dock: the vehicle renders but gets no wall lines"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "475:0",
+      "475:1",
+      "475:2",
+      "475:3",
+      "475:4",
+      "475:5",
+      "475:6",
+      "475:7",
+      "475:8",
+      "475:9",
+      "475:10",
+      "475:11",
+      "475:12",
+      "475:13",
+      "475:14",
+      "475:15",
+      "475:16",
+      "475:17"
+     ],
+     "why": "the airship cabin meshes (sub-area 475, sroom_*) in the south-west dock: the vehicle renders but gets no wall lines"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "476:0",
+      "476:1",
+      "476:2",
+      "476:3",
+      "476:4",
+      "476:5",
+      "476:6",
+      "476:7",
+      "476:8",
+      "476:9",
+      "476:10",
+      "476:11",
+      "476:12",
+      "476:13",
+      "476:14",
+      "476:15",
+      "476:16",
+      "476:17"
+     ],
+     "why": "the airship cabin meshes (sub-area 476, sroom_*) in the south-east dock: the vehicle renders but gets no wall lines"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "0:35",
+      "0:36"
+     ],
+     "why": "en_hasi, the far bridge at the map's south-west corner (u 0-45, v 345-430), distant geometry outside Port Jeuno that nobody reaches"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:266",
+      "0:261",
+      "0:262",
+      "0:259",
+      "0:260"
+     ],
+     "why": "the great tower ring of Jeuno west of the port (tower_a2, tower_b1, tower_b2, tower_f1, tower_f2, 55 to 150 yalms up): the game map draws its arcs; nothing walked lies under these pieces"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:265"
+     ],
+     "box": [
+      139,
+      206,
+      172,
+      240
+     ],
+     "why": "tower_a1, the same ring north of the Residential Area bridge; spared only well north of the bridge (hasi, v 251-256), which it would roof"
+    },
+    {
+     "op": "scenery",
+     "ids": [
+      "0:265",
+      "0:266",
+      "0:261",
+      "0:262",
+      "0:259",
+      "0:260"
+     ],
+     "why": "the tower ring is Lower Jeuno's, high over the port: context, not walls of the port's floor"
+    }
+   ]
+  }
+ ]
+}
