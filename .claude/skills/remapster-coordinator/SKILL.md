@@ -30,7 +30,7 @@ Both commands can be stopped and run again at any time. Never wrap them in the m
 | a session failed (usage limit, API error, reboot) | fix the cause or wait, then `./mg run <map>`: the session goes on |
 | the data stages failed | read the error; often a missing install or too little memory (`./mg doctor`). Then `./mg run <map>` |
 | no owner to commit as, or git refuses the commit | fix git or `local.settings.json`, then `./mg run <map>` |
-| a stage used its 3 extra runs, or a review was sent too often | you decide: send the role back for more runs (`./mg reruns <map> --cap N --by YOU`), or accept a surveyor's trim as it is, with your reason (`./mg accept <map> surveyor --by YOU --why W`). The pull request says which, and that it was you |
+| a stage used its 3 extra runs, or a review was sent too often | you decide: send the role back for more runs (`./mg reruns <map> --cap N --by YOU`; N is the new total per stage and review loop, not an addition: 3 at first, so 5 allows two more), or accept a surveyor's trim as it is, with your reason (`./mg accept <map> surveyor --by YOU --why W`). The pull request says which, and that it was you |
 | a crash in mg itself | stop the run. Fix the tool in its own pull request from `master`, then start the map over (below) on a branch that has the fix. Going on with the same run is the owner's choice |
 
 Then `./mg wait <map>` again.
@@ -41,7 +41,7 @@ The owner's: findings for `data` and `compose`, findings still open at the end (
 
 - **A person's wish for a role**: `./mg notes add <map> --role R --by WHO --id ID --kind K --text T --why W [--box U0 V0 U1 V1] [--finding F012]`. Only what a person asked for, in their words. The box is in map units (px / 4).
 - **A person's word on a finding**: `./mg findings reply <map> F012 --by WHO --text T [--status accepted]`. It settles the finding. To have a low finding fixed, add `--severity med`, or write a note: on its own, an open low finding sends nobody back.
-- **What you saw or decided yourself**: `./mg decide <map> --what W --why Y --by WHO`. It goes in the pull request and reaches no role.
+- **What you saw or decided yourself**: `./mg decide <map> --what W --why Y --by WHO`. It goes in the pull request's text and reaches no role. After the run has ended it writes `pr/body.md` again: update the pull request from it.
 - **Read the findings**: `./mg findings list <map> --open`.
 
 **A run that is going is never changed.** Notes and replies go in before it starts. Once it runs, add one only when the owner says to apply it to this run; otherwise it waits for the next one.
@@ -69,8 +69,10 @@ Only the owner approves, and merging the pull request is the approval. There is 
 Ask the owner first when the map is already on `master`.
 
 1. Branch first, as in step 1 above. When the last run's pull request has not merged, branch from its branch instead and merge `origin/master` in: people's notes and the findings are there.
-2. `./mg fresh <map> --by WHO` archives the run and commits, on this branch, the removal of everything its runs made. People's notes, hand work in `map.svg` and the findings stay, the open ones withdrawn.
-3. Go on from step 2 of "Run a map".
+2. Add the notes people have for the new run and commit them: `fresh` refuses while the map has uncommitted changes.
+3. `./mg fresh <map> --by WHO` archives the run and commits, on this branch, the removal of everything its runs made. People's notes, hand work in `map.svg` and the findings stay, the open ones withdrawn.
+4. Go on from step 2 of "Run a map".
+5. When the last run's pull request has not merged, close it once the new one is open, with a comment that names the new one.
 
 `fresh` and `archive` refuse while an agent may be at work. Add `--force` only when you know that agent is dead.
 

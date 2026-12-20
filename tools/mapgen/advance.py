@@ -415,7 +415,7 @@ def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, h
             settle(bundle, 'files', out, repo, by)
         while True:                               # compose, then an agent or a stop
             n = next_step(bundle)
-            if n['step'] == 'owner':
+            if n['step'] == 'coordinator':
                 out.append(f'stop: {n["why"]}')
                 out += [f'  errors: {e}' for e in n.get('errors', [])[:10]] + [f'  {c}' for c in n['commands']]
                 trace = SN.crash(bundle)

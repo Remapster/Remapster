@@ -842,7 +842,7 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 
 The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no run on record (a new map), or one of the inputs its last run recorded (or the end of the last review loop, which checked the notes added since) differs from the file as checked out (HEAD in a clean checkout; an uncommitted edit counts too, so `stale` shows the effect of a notes edit before it is committed), or a new file matches (a new layer); every later role is stale after it. Skill and tool edits never make a role stale. The game map and texture maps are not in git and are not recorded.
 
-**Approval.** Only the owner approves, and approving is merging the map's pull request. Nothing records it: outputs that are the files on `origin/master` are approved, outputs that differ are pending (git blobs, no network: a stale `origin/master` only delays it). `stale` and `notes` list the pending ones. `notes approve` is for the owner, to approve outputs no merge has brought there yet: it writes `by`, `at`, `commit`, `inputs`, `outputs` and `what` or `pr` from the files as committed. Older status files hold such approvals; their `inputs` still count for `stale`.
+**Approval.** Only the owner approves, and approving is merging the map's pull request. Nothing records it: outputs that are the files on `origin/master` are approved, outputs that differ or were deleted are pending, and so is `map.svg` (git blobs, no network: a stale `origin/master` only delays it). `stale` and `notes` list the pending ones. `notes approve` is for the owner, to approve outputs no merge has brought there yet: it writes `by`, `at`, `commit`, `inputs`, `outputs` and `what` or `pr` from the files as committed. Older status files hold such approvals; their `inputs` still count for `stale`.
 
 **The leak check skips `by`.** In notes and status files, and in the findings a role leaves, the leak check (`sandbox.TRACES`) reads every key and value except the `by` fields, so a runner named Spalose can sign them. The brief prints no `by`.
 
@@ -941,7 +941,7 @@ Two stages can fail: the surveyor (its trim fails `extract cover` at `agent-out`
 
 - The failure is recorded in the role's status file, `compose`'s in `reviewer.status.json`. Nothing is copied to `zones/`.
 - `run` sends it back by itself (section 29). A stage has at most 3 extra runs per review loop (`review.RERUNS`), then the run stops for the coordinator, who has the final say (the owner, 2026-12-17). `--by` names the coordinator, and the PR says what they did.
-- `reruns <map> --cap N --by WHO` sends the role back for more runs.
+- `reruns <map> --cap N --by WHO` sends the role back for more runs. N is the new total, not an addition.
 - `accept <map> surveyor --by WHO --why W` accepts the failed trim as it is, with a written reason, before the cap is reached too. It is recorded with the errors and listed by `check`, `stale` and the PR. A failed `compose` made no map, so there is nothing to accept.
 
 ### 22.8 The rooms' floors are given
@@ -996,7 +996,7 @@ Recast (`build/third_party/`) is a build tool, not pipeline output, and stays in
 
 **Out of git.** The run reports (`docs/mapgen/reports/`) and the replay of `trim.json` (`zones/<zone>/map<N>/extract/`) leave git. The review sheets (`docs/mapgen/sheets/`, written by `sheets <map>` for the map's PR) stay. ~~`drawcheck`, `decorcheck`,~~ the brief, `agent-in`, the sheets and `extract sheet` read the replay from the cache. Approvals (section 21) recorded the replay's blobs as the surveyor's outputs and the later roles' inputs. The records have `trim.json` alone now, which stands for its replay since tool edits never make a role stale; `stale` and `notes` ignore the extract entries of older ones.
 
-**Archive.** When a map's PR has merged, its run is archived: one `tar.xz` (Python's `tarfile`, on every platform) in `archive/`, read back whole before `runs/<zone>/map<N>/` is deleted. `archive <map>` does one by hand, `archive --sweep` every run that has ended and whose map PR has merged; no other command archives. A run at work is never archived, nor one whose agent got its sandbox and has not finished (an attempt `agent-out` refused has finished), unless `--force` says that agent is dead (`fresh` too). Only one archiving runs at a time (`archive/.lock`). The folder is set aside as `.map<N>.archiving` meanwhile; after a stop the next archiving, or the next command on the map, puts it back or ends its deletion. A run is merged when the decorator's outputs in its `decor-in/out/` are the files on `origin/master` in the map's `zones/` folder (git blobs, no network; a stale `origin/master` only delays it). A run that never reached the decorator, or whose outputs were edited by hand after `agent-out`, waits for `archive <map>`.
+**Archive.** When a map's PR has merged, its run is archived: one `tar.xz` (Python's `tarfile`, on every platform) in `archive/`, read back whole before `runs/<zone>/map<N>/` is deleted. `archive <map>` does one by hand, `archive --sweep` every run that has ended and whose map PR has merged; no other command archives. A run at work is never archived, nor one whose agent got its sandbox and has not finished (an attempt `agent-out` refused has finished), unless `--force` says that agent is dead (`fresh` too). Only one archiving runs at a time (`archive/.lock`). The folder is set aside as `.map<N>.archiving` meanwhile; after a stop the next archiving, or the next command on the map, puts it back or ends its deletion. A run is merged when every role's outputs in its sandboxes (`out/`) are the files on `origin/master` in the map's `zones/` folder (git blobs, no network; a stale `origin/master` only delays it). A run that never reached the decorator, or whose outputs were edited by hand after `agent-out`, waits for `archive <map>`.
 
 **Prune.** After the sweep, when the work root is at or above 90% full, the oldest archives are deleted until it is at or below 50%: every `.tar.xz` in `archive/`, whatever follows its date, ordered by its leading date and then its name, with undated ones first. Full means the work root's own size against `workDirCapacity` (GB) in `local.settings.json` when that is set, else the disk that holds it. `runs/` and `cache/` are never pruned; if no archive is left and it is still above 90%, `mapgen` warns. Each archive and deletion is logged and appended to `archive/archive.log`.
 
@@ -1152,7 +1152,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 | `wait <map>` | steps until the run ends or stops; run it in the background |
 | `advance <map> --done ROLE` | the step for agents started by hand |
 | `accept <map> surveyor --by WHO --why W` | let a trim through that fails its cover |
-| `reruns <map> --cap N --by WHO` | more extra runs |
+| `reruns <map> --cap N --by WHO` | more extra runs: N in all per stage and loop |
 | `decide <map> --what W --why Y --by WHO` | log a decision for the owner; it goes in the PR and reaches no role |
 | `timings <map>` | the run's times and costs |
 | `doctor [--smoke]` | what this machine lacks for a run |

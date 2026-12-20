@@ -238,18 +238,21 @@ def on_main(bundle, ref=MAIN):
 
 def pending(bundle):
     """{role: [outputs]} that wait for the owner, who approves by merging the map's pull request: those that are not the
-    files on origin/master, unless the role's last approval by hand (`approve`) holds them all."""
+    files on origin/master, deleted ones too, unless the role's last approval by hand (`approve`) holds them all. Also
+    `compose`: map.svg, which people draw in."""
     from .sandbox import ROLES as R
     out, main = {}, on_main(bundle) if os.path.isdir(bundle.zone) else {}
     for role in ROLES:
         now = blobs(bundle, R[role].made)
         apps = status(bundle, role).get('approvals', [])
-        if not now or apps and not _diff(_current(apps[-1].get('outputs', {}), R[role].made), now):
+        if now and apps and not _diff(_current(apps[-1].get('outputs', {}), R[role].made), now):
             continue
         was = _current(main, R[role].made)
         left = sorted(k for k in set(now) | set(was) if now.get(k) != was.get(k))
         if left:
             out[role] = left
+    if blobs(bundle, ['map.svg']) != _current(main, ['map.svg']):
+        out['compose'] = ['map.svg']
     return out
 
 
