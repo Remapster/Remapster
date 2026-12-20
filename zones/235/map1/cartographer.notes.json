@@ -221,6 +221,186 @@
      1152
     ]
    }
+  },
+  {
+   "id": "review-1-2-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "high",
+   "category": "missing",
+   "text": "I-9/b4: The edge where Gold Street (about 4.1 yalm) drops to the walkway down to Galkan Bridge (about -2.0 yalm) has no line from the end of the wall at (1118, 1203) to the shop wall wall-248 at (1163.6, 1200.9), along y about 1202 (I-9/a4 to I-9/c4). floor-8 runs street and walkway together, so only the height tone shows a 6-yalm drop. The texture map shows a kerb along this line and the steps map marks it as a sudden step; the way down is the stair at I-10/d2 to J-10/a3. Add the traced edge line from (1118, 1203) to wall-248, joined at both ends. A player on the street would otherwise walk straight off it.",
+   "why": "review loop 1, round 2: high missing",
+   "applies_to": {
+    "cell": "I-9/b4",
+    "box": [
+     1120,
+     1184,
+     1152,
+     1216
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "H-5/d1: Several terrace kerbs that drop by 2 to 6 yalm have no edge line. The height map shows each drop, the steps map marks it, and the texture map shows a stone kerb. Only the stairs are drawn there. (1) North plaza: the raised south part (about 1.9 yalm) and the north-east terrace (about 4.1 yalm) above the plaza (about -0.1). There is no line from (1046, 568) through (1070, 600) to (1070, 623) (H-4/d4 to H-5/d2), none along y about 603 from x 1066 to 1000 and from 960 west to about 930, and none down the west side at x about 928 to the stair at G-5/d3. (2) G-8/c2 to c4: the west side of the sunken stair at x 915, y 1011 to 1071 (plaza 12 yalm, stair 11 down to 6). (3) I-8/a2 to a4: the kerb at x about 1134, y 1000 to 1062 (6.1 above 4.1). (4) K-10/c3 to L-10/b3: the kerb from (1232, 1258) to (1290, 1283) and along y 1283 to x 1335 (4.1 above 1.9). (5) L-9 to M-9: the kerb round the shop 282 terrace from (1484, 1050) to the stair at (1490, 1088), from (1532, 1127) to (1550, 1137), and along y 1137 to x 1632 (6.1 above 4.1). Add the traced edge lines along each kerb, open only at the stairs (H-5/a2, H-5/d3, H-4/d4, G-5/d3, G-8/c4 north end, I-8/b4, K-10/d4, L-9/a1). Also in: G-5, H-4, G-8, I-8, K-10, L-10, L-9, M-9.",
+   "why": "review loop 1, round 2: med missing",
+   "applies_to": {
+    "cell": "H-5/d1",
+    "box": [
+     1056,
+     576,
+     1088,
+     608
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "K-8/b4: The north wall of Gold Street has a 44-px gap behind shop 284, between the loose ends of wall-119 at (1356.3, 1072.7) and wall-120 at (1399.9, 1072.8). North of the gap is the dark drop (height -0.1). Shop 284 and the street are at 4 to 5 yalm. The texture map shows the shop's back wall running unbroken along y 1072. Only the thin room outline about 8 px inside shows there, so the gap reads as an opening onto nothing. This is the same fault as review-1-1-04 at the Goldsmiths. Add the traced line between wall-119 and wall-120.",
+   "why": "review loop 1, round 2: med missing",
+   "applies_to": {
+    "cell": "K-8/b4",
+    "box": [
+     1376,
+     1056,
+     1408,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-04",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "F-10/b3: This repeats review-1-1-05, which was only partly done. The three two-storey West Gate shops (E-10/d3 to F-10/c3, E-11/c1 to d1) still do not read as buildings. Round each outdoor stair and landing there is a dense block of short thick wall pieces, pale L1 landing squares, door symbols and treads, while the shops themselves are only thin room outlines. A player cannot tell walls from stairs. Cut the pieces that only box in a landing or stair well and that no player would read as a wall, keep one line along each stair's open side, and keep the shop outlines. If drawcheck's ledge check needs a drop line, keep the longest traced line along each drop and cut the short parallel ones beside it. I am unsure which pieces the ledge check needs. Also in: E-10, E-11.",
+   "why": "review loop 1, round 2: med readability",
+   "applies_to": {
+    "cell": "F-10/b3",
+    "box": [
+     736,
+     1280,
+     768,
+     1312
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "H-8/c3: The Goldsmiths' front (door _6j2, box 1042 to 1051 at y 1042) is cluttered. wall-164 is a 7 px cross tick at (1004.8, 1043.5 to 1050.5) and wall-165 another at (1056, 1043.5 to 1050.5). wall-234 is a 5.7 px stub (1051 to 1056). Between wall-165 and wall-66 (which starts at 1064.6) is an 8.6 px gap at y about 1046 that opens onto nothing; the texture map shows a pillar and wall there, not a door. Cut the two ticks and close the gap with its traced line, leaving only the door's opening at 1042 to 1051.",
+   "why": "review loop 1, round 2: low correctness",
+   "applies_to": {
+    "cell": "H-8/c3",
+    "box": [
+     1024,
+     1024,
+     1056,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-07",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "I-4/b4: Some loose and spiky ends are left. (1) Shop 283's outer ring wall ends in sharp spikes at I-4/b4 (about 1117, 548) and I-4/c4 (about 1155, 563). (2) Inside the Sororo oval, wall-196 (947 to 951, 661 to 676) and wall-159 (near 1047.7, 673.9) are short hooks with loose ends that read as stray marks (lint: loose end at 951.5, 676.3). (3) Inside Harmodios's music shop, the inner C-shaped lines end loosely at (1420.8, 1278.5) (wall-270), at (1473.9, 1278.1) (wall-96) and near the door at (1421, 1236). (4) Shop 282's inner chord wall-297 stops about 5 px short of wall-108 at both ends, at (1633.9, 1103.3) and (1613.6, 1123.6). Join each piece to the wall it meets, or cut it where it follows no wall of the data. Also in: G-5, H-5, K-10, L-10, M-9.",
+   "why": "review loop 1, round 2: low design",
+   "applies_to": {
+    "cell": "I-4/b4",
+    "box": [
+     1120,
+     544,
+     1152,
+     576
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-08",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "E-8/b1: Short pieces float on the Auction House platform's ends, joined to nothing: wall-178 (626 to 645, y 973), wall-138 (632 to 647, 985 to 989), wall-179 (620 to 645, 1120 to 1126), wall-139 (632 to 647, 1111 to 1114) and the 6 px stub wall-27 (614 to 621, y 1139). They read as clutter beside the stepped back edge wall-171. Cut them unless the data shows a wall there. Also in: E-9.",
+   "why": "review loop 1, round 2: low design",
+   "applies_to": {
+    "cell": "E-8/b1",
+    "box": [
+     608,
+     960,
+     640,
+     992
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-09",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "H-12/c2: The Bastok Mines approach floor-271 is a plain strip from 1030 to 1069 by 1466 to 1540. The texture map shows the bridge widening past the zone line into a T, about 1005 to 1093 by 1505 to 1547 (H-12/b2 to d3). Its sides are about 25 px outside our approach. Draw the approach in the shape the texture shows, T included.",
+   "why": "review loop 1, round 2: low correctness",
+   "applies_to": {
+    "cell": "H-12/c2",
+    "box": [
+     1024,
+     1504,
+     1056,
+     1536
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-10",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "F-10/a4: This repeats review-1-1-13. The small pale L1 diamonds P23 (652 to 665, 1361 to 1375), P24 (706 to 720, 1306 to 1320) and P25 (760 to 774, 1252 to 1266) are still drawn as floor inside the West Gate shops, and the shop leaders end on them. The cartographer says they are measured level-1 floor and drawcheck's L1 coverage needs them, so they can go only after the owner adds exclude notes for them. Unsure whether they are roof lanterns or real floor. Also in: E-11, F-10/c2.",
+   "why": "review loop 1, round 2: low wrong",
+   "applies_to": {
+    "cell": "F-10/a4",
+    "box": [
+     704,
+     1312,
+     736,
+     1344
+    ]
+   }
   }
  ]
 }
