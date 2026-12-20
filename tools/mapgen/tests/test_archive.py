@@ -104,6 +104,42 @@ class ArchiveTests(Base):
         with open(os.path.join(self.work, 'archive', 'archive.log'), encoding='utf-8') as fh:
             self.assertIn('2026-12-16-245-map1.tar.xz', fh.read())
 
+    def test_the_run_stays_unless_its_archive_holds_the_same(self):
+        """Damaged on disk, also where only the checksum at its end tells, cut short, or another file's text."""
+        b = self.run_folder()
+        big = os.path.join(b.root, 'decor-in', 'scratch', 'b.bin')
+        with open(big, 'wb') as fh:
+            fh.write(os.urandom(400_000))
+        os.link(big, os.path.join(b.root, 'same.bin'))                             # links are compared too
+        os.symlink('log.txt', os.path.join(b.root, 'link'))
+        same = A._same
+
+        def damaged(edit):
+            def check(path, src, top):
+                with open(path, 'rb') as fh:
+                    data = fh.read()
+                with open(path, 'wb') as fh:
+                    fh.write(edit(data))
+                same(path, src, top)
+            return check
+
+        def changed(path, src, top):
+            self.put(os.path.join(b.root, 'log.txt'), 'stage 2\n')
+            same(path, src, top)
+
+        def added(path, src, top):
+            self.put(os.path.join(b.root, 'new.txt'))
+            same(path, src, top)
+        for check in (damaged(lambda d: d[:200_000] + b'\0' * 99 + d[200_099:]), damaged(lambda d: d[:-30]),
+                      damaged(lambda d: d[:-8] + b'\0' * 8), damaged(lambda d: b''), changed, added):
+            with unittest.mock.patch.object(A, '_same', check), self.assertRaises(SystemExit) as e:
+                A.archive(b, today='2026-12-16')
+            self.assertIn('does not read back as the run folder', str(e.exception))
+            self.assertTrue(os.path.exists(big))
+            self.assertEqual([n for n in os.listdir(os.path.join(self.work, 'archive')) if '.tar' in n], [])
+        A.archive(b, today='2026-12-16')
+        self.assertFalse(os.path.exists(b.root))
+
     def test_same_day_gets_a_number(self):
         self.run_folder('151_2')
         A.archive(Bundle('151_2', self.repo), today='2026-12-16')

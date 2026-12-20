@@ -1,9 +1,9 @@
 """Archiving finished runs and pruning old archives in the work root (bundle.work_root). Our own code.
 
 A run, <work root>/runs/<zone>/map<N>/, becomes one file, <work root>/archive/<YYYY-MM-DD>-<zone>-map<N>.tar.xz (the
-archive date; `-2`, `-3`, ... when that name is taken), and is deleted once the archive reads back whole. `archive`
-does one run (`mapgen archive <map>`); `sweep` (`mapgen archive --sweep`) archives every run that has ended and whose
-map pull request has merged: the decorator's outputs in the run's decor-in/out/ are the files on origin/master in the
+archive date; `-2`, `-3`, ... when that name is taken), and is deleted once the archive reads back to its end and holds
+the same files, byte for byte. `archive` does one run (`mapgen archive <map>`); `sweep` (`mapgen archive --sweep`)
+archives every run that has ended and whose map pull request has merged: the decorator's outputs in the run's decor-in/out/ are the files on origin/master in the
 map's zones/ folder (git blobs; no network, so a stale origin/master only delays it). A run that never reached the
 decorator, or whose outputs were edited by hand after agent-out, stays until archived by hand.
 
@@ -107,6 +107,39 @@ def _archive(bundle, today=None, ended=False):
         raise SystemExit(f'{bundle.root}: not archived: {e}') from None
 
 
+def _same(path, src, top):
+    """Read the archive at `path` to its end and compare it with the folder `src` it was made of: the same entries, every
+    file byte for byte. tarfile.TarError when they differ."""
+    def same_bytes(fh, p):
+        with open(p, 'rb') as was:
+            while True:
+                a, b = fh.read(1 << 20), was.read(1 << 20)
+                if a != b:
+                    return False
+                if not a:
+                    return True
+    got = set()
+    with tarfile.open(path, 'r:xz') as tf:
+        for m in tf:
+            p = os.path.join(src, os.path.relpath(m.name, top))
+            got.add(m.name)
+            if m.isfile():
+                with tf.extractfile(m) as fh:
+                    ok = os.path.isfile(p) and same_bytes(fh, p)
+            elif m.issym():
+                ok = os.path.islink(p) and os.readlink(p) == m.linkname
+            elif m.islnk():                       # a second name of a file that was compared under its first
+                ok = m.linkname in got and os.path.samefile(p, os.path.join(src, os.path.relpath(m.linkname, top)))
+            else:
+                ok = not m.isdir() or os.path.isdir(p)
+            if not ok:
+                raise tarfile.TarError(f'{m.name} differs from the folder')
+        _drain(tf)
+    missing = ({top} | {f'{top}/{e}' for e in _entries(src)}) - got
+    if missing:
+        raise tarfile.TarError(f'{len(missing)} entries missing, {min(missing)} first')
+
+
 def _pack(bundle, today):
     from .sandbox import _unlock
     src = bundle.root
@@ -118,30 +151,18 @@ def _pack(bundle, today):
     while os.path.exists(path):
         path, k = os.path.join(folder, f'{base}-{k}.tar.xz'), k + 1
     top = f'{zone}/{n}'
-    tmp = f'{path}.tmp'
+    tmp = f'{path}.tmp{os.getpid()}'                 # nobody else's: two sweeps once wrote one file, and broke it
     try:
         with tarfile.open(tmp, 'w:xz') as tf:
             tf.add(src, arcname=top)
-    except BaseException:
-        os.remove(tmp)
-        raise
-    want = {top} | {f'{top}/{e}' for e in _entries(src)}
-    try:
-        with tarfile.open(tmp, 'r:xz') as tf:             # read every byte back: xz checks its own CRC
-            got = set()
-            for m in tf:
-                got.add(m.name)
-                if m.isfile():
-                    with tf.extractfile(m) as fh:
-                        while fh.read(1 << 20):
-                            pass
-            _drain(tf)
-        if got != want:
-            raise tarfile.TarError(f'{len(want - got)} entries missing')
+        _same(tmp, src, top)
     except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:
-        os.remove(tmp)
-        raise SystemExit(f'{path}: the archive does not read back ({e}); {src} kept')
-    os.replace(tmp, path)
+        raise SystemExit(f'{path}: the archive does not read back as the run folder ({e}); {src} kept') from None
+    else:
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
     _unlock(src)                                    # sandboxes are read-only
     shutil.rmtree(src)
     _note(bundle.repo, f'archived {src} to {os.path.basename(path)} ({os.path.getsize(path) // 1024} KiB)')
