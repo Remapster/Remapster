@@ -25,7 +25,6 @@ import numpy as np
 KEYS = ('source', 'box', 'h', 'ids', 'names')
 TOL = 0.5                   # yalm between a floor span and the surface of a mesh it lies on
 PART_YALM2 = 1.0            # smaller scraps of an op are not listed, unless it has nothing else
-NOTE_ROLES = ('surveyor', 'cartographer')
 
 
 def ops(bundle, trim):
@@ -38,16 +37,15 @@ def ops(bundle, trim):
             if op.get('op') == 'notfloor':
                 out.append({'by': f'{lay["name"]}.ops[{i}]', 'why': op.get('why', ''),
                             **{k: op[k] for k in KEYS if k in op}})
-    for role in NOTE_ROLES:
-        for n in N.notes(bundle, role):
-            at = n.get('applies_to') or {}
-            if n.get('kind') != 'exclude' or not ('sub_area' in at or ('box' in at and 'feature' not in at)):
-                continue                                # a note about a door or an exit names no floor
-            if 'sub_area' in at:                        # the whole room; its box and h only say where it is
-                sel = {'source': f'sa{int(at["sub_area"])}'}
-            else:
-                sel = {'box': units_box(n), **({'h': at['h']} if 'h' in at else {})}
-            out.append({'by': f'note {n["id"]}', 'why': n.get('why') or n.get('text', ''), **sel})
+    for n in N.excludes(bundle):
+        at = n.get('applies_to') or {}
+        if not ('sub_area' in at or ('box' in at and 'feature' not in at)):
+            continue                                    # a note about a door or an exit names no floor
+        if 'sub_area' in at:                            # the whole room: its box only says where it is, an h is
+            sel = {'source': f'sa{int(at["sub_area"])}'}     # ignored (notes.problems reports it)
+        else:
+            sel = {'box': units_box(n), **({'h': at['h']} if 'h' in at else {})}
+        out.append({'by': f'note {n["id"]}', 'why': n.get('why') or n.get('text', ''), **sel})
     return out
 
 

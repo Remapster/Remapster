@@ -25,9 +25,10 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
 without `units` is the same) or `px`; the surveyor's sandbox has `box_mu`, the box in map units, beside it. Note
 kinds that tools act on:
 - `exclude`: no floor, room or door is expected there (the brief, the criteria). On a `sub_area` (the whole
-  room; a `box` beside it only says where it is) or a `box` (`h`, [lo, hi] yalm, limits it to those heights), in the surveyor's or the
-  cartographer's notes, it counts as a `notfloor` op of the trim (notfloor.py): the next `extract build` takes the
-  floor out of walkable.geojson and the level height maps;
+  room; a `box` beside it only says where it is, and an `h` is ignored: `problems` reports it) or a `box` (`h`,
+  [lo, hi] yalm, limits it to those heights), in the surveyor's or the cartographer's notes (`excludes`), it counts
+  as a `notfloor` op of the trim (notfloor.py): the next `extract build` takes the floor out of walkable.geojson and
+  the level height maps;
 - `floor`: floor there is not walkable, for the reason in `reason`; the brief lists it with that reason;
 - `review`: a spot (`name`, `box`) the review sheets crop.
 Other kinds (`draw`, `confirm`, `note`, ...) are read by the agent and by people.
@@ -65,6 +66,7 @@ OWNER = 'owner'
 NOTE_ROLES = ROLES + ('reviewer',)          # reviewer.notes.json: what people ask the reviewer to look at (SPEC 27)
 NOTES_FORMAT = 'remapster-notes/1'
 STATUS_FORMAT = 'remapster-status/1'
+EXCLUDE_ROLES = ('surveyor', 'cartographer')    # whose `exclude` notes count
 ACTIONS = ('exclude', 'floor', 'review')
 
 
@@ -96,17 +98,23 @@ def status(bundle, role):
     return _read(status_path(bundle, role)) or {'format': STATUS_FORMAT, 'role': role}
 
 
+def excludes(bundle):
+    """The `exclude` notes that count, for the checks (`excluded`) and for the floor (notfloor.ops) alike."""
+    return [n for r in EXCLUDE_ROLES for n in notes(bundle, r) if n.get('kind') == 'exclude']
+
+
 def excluded(bundle):
-    """(sub-area ids, boxes, feature ids) that the cartographer's `exclude` notes take out of the checks."""
+    """(sub-area ids, boxes, feature ids) that the `exclude` notes take out of the checks, as notfloor.ops reads
+    them: a note on a sub-area takes the room, and its box only says where that is, so the street floor in the box stays.
+    The checks cut a box at every height, so one with an `h` is not returned: only the floor at those heights goes,
+    with the next `extract build`."""
     from .layout import units_box
     sas, boxes, feats = set(), [], set()
-    for n in notes(bundle, 'cartographer'):
-        if n.get('kind') != 'exclude':
-            continue
-        a = n.get('applies_to', {})
+    for n in excludes(bundle):
+        a = n.get('applies_to') or {}
         if 'sub_area' in a:
             sas.add(int(a['sub_area']))
-        if 'box' in a:
+        elif 'box' in a and 'h' not in a:
             boxes.append(units_box(n))
         if 'feature' in a:
             feats.add(a['feature'])
@@ -413,6 +421,10 @@ def problems(bundle):
                                f'findings migrate {bundle.map}`')
                 if n.get('kind') in ACTIONS and not n.get('applies_to'):
                     out.append(f'{rel}: note {n["id"]} ({n["kind"]}) says nothing about what it applies to')
+                at = n.get('applies_to') or {}
+                if role in EXCLUDE_ROLES and n.get('kind') == 'exclude' and 'sub_area' in at and 'h' in at:
+                    out.append(f'{rel}: note {n.get("id", "?")}: h is ignored on a sub_area, the whole room is left '
+                               'out; use a box, or a notfloor op with source and h')
         if role not in ROLES:
             continue
         waiting = pending(bundle, role)
