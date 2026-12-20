@@ -4,9 +4,11 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 
 from tools.mapgen import findings as F
 from tools.mapgen.bundle import Bundle
+from tools.mapgen.sandbox import TRACES
 
 
 def new(agent='cartographer', severity='med', cell='H-9/b3', category='missing', text='The wall is left out.',
@@ -298,6 +300,138 @@ class Reading(unittest.TestCase):
         self.assertIn('4 findings, 3 open, 1 fixed, 0 withdrawn, 0 accepted.', pr)
         self.assertIn('Open lows, for the owner:', pr)
         self.assertIn('| F001 | low | cartographer | H-9/b3 |', pr)
+
+
+BROKEN = 'half \ud83d a face'
+LEAKY = "As on Spalose's map."
+NAN, DEEP = float('nan'), json.loads('[' * 300 + ']' * 300)
+
+# what a reviewer may write instead of a delta's fields, and a word of the report line it must get (None: no line)
+ODD_DELTAS = [
+    ({'new': 5}, 'new: want a list'), ({'new': True}, 'new: want a list'), ({'new': new()}, 'new: want a list'),
+    ({'new': 'x'}, 'new: want a list'), ({'new': None, 'changes': None}, None), ({'format': None}, None),
+    ({'changes': 5}, 'changes: want a list'), ({'changes': True}, 'changes: want a list'),
+    ({'changes': {'id': 'F001'}}, 'changes: want a list'), ({'new': [None, 3, []]}, 'new finding 3: not an object'),
+    ({'new': [new(cell=['H-9', 'I-5'])]}, 'is no cell'), ({'new': [new(cell={'a': 1})]}, 'is no cell'),
+    ({'new': [new(cell=7)]}, 'is no cell'), ({'new': [new(agent=['decorator'])]}, 'agent'),
+    ({'new': [new(severity={})]}, 'severity'), ({'new': [new(text=5)]}, 'text'),
+    ({'new': [new(title=['a'])]}, 'title'), ({'new': [new(ids='wall')]}, 'ids'), ({'new': [new(ids=[1])]}, 'ids'),
+    ({'new': [new(box=[NAN, 0, 5, 5])]}, 'box'), ({'new': [new(box=[False, False, True, True])]}, 'box'),
+    ({'new': [new(box='x')]}, 'box'), ({'new': [new(ids=None, title=None, box=None, status=None)]}, None),
+    ({'new': [new(text=BROKEN)]}, 'broken character'), ({'new': [new(text=DEEP)]}, 'cannot be kept'),
+    ({'new': [new(text='a' * 73 + ' artful wall, and more of it')]}, None),       # cut where it would read as a leak
+    ({'changes': [{'id': ['F001'], 'why': 'x'}]}, 'no finding'), ({'changes': [{'id': 1, 'why': 'x'}]}, 'no finding'),
+    ({'changes': [{'id': 'F001', 'why': 5}]}, 'no why'), ({'changes': [{'id': 'F001', 'why': BROKEN}]}, 'broken'),
+    ({'changes': [{'id': 'F001', 'why': 'x', 'cell': ['A-1']}]}, 'is no cell'),
+    ({'changes': [{'id': 'F001', 'why': 'x', 'status': ['open']}]}, 'status'),
+    ({'changes': [{'id': 'F001', 'why': 'x', 'status': None, 'ids': None, 'title': None}]}, None),
+    ({'changes': [{'id': 'F001', 'why': LEAKY}]}, 'change 1 (F001): why'),
+    ({'changes': [{'id': LEAKY, 'why': 'x'}]}, 'no finding'),
+    ({'summary': 5}, 'summary'), ({'summary': ['a']}, 'summary'), ({'summary': BROKEN}, 'broken'),
+    ({'summary': LEAKY}, 'summary: '), ({'notes': {'cartographer:a': LEAKY}}, 'notes.cartographer:a'),
+    ({'notes': {LEAKY: 'x'}}, 'notes: a key'), ({'notes': ['x']}, 'notes: want an object'),
+    ({'coverage': {'opened': ['H-9', LEAKY], 'by': LEAKY}}, 'coverage.opened[2]'), ({'coverage': 5}, 'coverage'),
+    ({'coverage': {'drawn': NAN, 'deep': DEEP}}, 'coverage.drawn'), ({'reviewed': {'drawing.svg': LEAKY}}, 'reviewed'),
+    ({'reviewed': 'all', 'notes': None}, 'reviewed'), ({'notes': {BROKEN: BROKEN}}, 'broken'),
+]
+# the same for a role's replies, with the `changed` the entry must have (no entry: False)
+ODD_REPLIES = [
+    (None, None, False), (5, 'want a list', False), ({'id': 'F001'}, 'want a list', False),
+    ([5], 'not an object', False), ([{'id': ['F001'], 'reply': 'fixed'}], 'no finding', False),
+    ([{'id': 'F001', 'reply': ['fixed']}], 'reply', False),
+    ([{'id': 'F001', 'reply': 'fixed', 'text': 5}], 'is not text', None),
+    ([{'id': 'F001', 'reply': 'fixed', 'text': None, 'changed': None}], None, None),
+    ([{'id': 'F001', 'reply': 'fixed', 'text': BROKEN}], 'broken', None),
+    ([{'id': 'F001', 'reply': 'fixed', 'text': LEAKY}], 'text: ', None),
+    ([{'id': 'F001', 'reply': 'fixed', 'changed': 5}], 'changed: want a list', None),
+    ([{'id': 'F001', 'reply': 'fixed', 'changed': 'wall'}], 'changed: want a list', None),
+    ([{'id': 'F001', 'reply': 'fixed', 'changed': ['w1', 7, LEAKY, BROKEN]}], 'changed', ['w1', 'half \ufffd a face']),
+]
+
+
+class OddOutput(unittest.TestCase):
+    """Whatever an agent writes, its round is kept, the file can be saved and read, and nothing leaks."""
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.b = Bundle('900', repo=tmp.name)
+        self.doc = F.new('900')
+        F.merge_delta(self.doc, delta([new()]), 1, 1)
+
+    def kept(self, doc, report, word):
+        F.save(self.b, doc)
+        self.assertEqual(F.load(self.b), doc)
+        with open(F.path(self.b), encoding='utf-8') as fh:
+            for out in [*fh, *report, *F.render(doc).splitlines(), F.render_pr(doc)]:
+                self.assertIsNone(TRACES.search(out), out)
+        if word:
+            self.assertTrue(any(word in x for x in report), report)
+
+    def test_deltas(self):
+        good = new(text='A good one.', cell='A-1')
+        for odd, word in ODD_DELTAS:
+            with self.subTest(odd=str(odd)[:90]):
+                doc = json.loads(json.dumps(self.doc))
+                odd = dict(odd)
+                if isinstance(odd.get('new', []), list):
+                    odd['new'] = (odd.get('new') or []) + [good]                  # the rest is still taken
+                report = F.merge_delta(doc, odd, 1, 2)
+                self.kept(doc, report, word)
+                self.assertEqual(len(doc['rounds']), 2)
+                self.assertTrue(doc['rounds'][1]['summary'])
+                if isinstance(odd['new'], list):
+                    self.assertEqual(doc['findings'][-1]['text'], 'A good one.')
+                if word is None:
+                    self.assertFalse([x for x in report if 'no word on' not in x], report)
+
+    def test_replies(self):
+        for odd, word, changed in ODD_REPLIES:
+            with self.subTest(odd=str(odd)[:90]):
+                doc = json.loads(json.dumps(self.doc))
+                report = F.add_replies(doc, 'cartographer', odd, 1, 1)
+                self.kept(doc, report, word)
+                h = doc['findings'][0]['history']
+                self.assertEqual(len(h), 1 if changed is False else 2)
+                if changed is not False:
+                    self.assertEqual((h[1]['reply'], h[1].get('changed')), ('fixed', changed))
+
+    def test_null_fields_are_absent(self):
+        F.merge_delta(self.doc, delta([new(ids=None, title=None)],
+                                      [{'id': 'F001', 'status': None, 'ids': None, 'why': 'same'}]), 1, 2)
+        self.assertEqual(self.doc['findings'][0]['status'], 'open')
+        self.assertNotIn('ids', self.doc['findings'][1])
+        self.assertEqual(self.doc['findings'][1]['title'], 'The wall is left out.')
+
+    def test_a_crash_leaves_the_file_as_it_was(self):
+        before = json.loads(json.dumps(self.doc))
+        for name, call in (('open_medplus', lambda: F.merge_delta(self.doc, delta([new()]), 1, 2)),
+                           ('open_for', lambda: F.add_replies(self.doc, 'cartographer',
+                                                              [{'id': 'F001', 'reply': 'fixed'}], 1, 1))):
+            with mock.patch.object(F, name, side_effect=RuntimeError), self.assertRaises(RuntimeError):
+                call()
+            self.assertEqual(self.doc, before)
+        for _ in range(2):                                                        # a retry does not double a reply
+            F.add_replies(self.doc, 'cartographer', [{'id': 'F001', 'reply': 'fixed'}], 1, 1)
+        self.assertEqual(len(self.doc['findings'][0]['history']), 2)
+
+    def test_a_persons_words(self):
+        with self.assertRaises(SystemExit):
+            F.person(self.doc, 'F001', 'Akaden', LEAKY, status='accepted')
+        self.assertEqual(self.doc['findings'][0]['status'], 'open')               # nothing written
+        F.person(self.doc, 'F001', 'Akaden', BROKEN)
+        self.kept(self.doc, [], None)
+
+    def test_the_reviewer_cannot_reopen_what_a_person_accepted(self):
+        F.person(self.doc, 'F001', 'Akaden', 'Fine as it is.', status='accepted')
+        F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'why': 'noted'}]), 1, 2)          # a comment is fine
+        for k, status in enumerate(('open', 'withdrawn'), 3):
+            rep = F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': status, 'why': 'no'}]), 1, k)
+            self.assertIn('a person accepted it', rep[0])
+            self.assertEqual(self.doc['findings'][0]['status'], 'accepted')
+        F.person(self.doc, 'F001', 'Akaden', 'On second thought.', status='open')               # a person can
+        F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': 'accepted', 'why': 'ok'}]), 1, 5)
+        F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': 'open', 'why': 'no'}]), 1, 6)
+        self.assertEqual(self.doc['findings'][0]['status'], 'open')               # its own accept it may take back
 
 
 if __name__ == '__main__':

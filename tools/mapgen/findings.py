@@ -37,8 +37,16 @@ The reviewer never writes this file. It writes only its round, out/review-delta.
 `merge_delta` appends it: new ids from `next_id`, one history entry per change. Nothing is refused: an entry that
 cannot be taken (an unknown id, a bad cell, a leak) is skipped and listed in the report the reviewer gets next round.
 A change with only `why` is a comment ("still open, because ..."). `open_medplus` is what the loop-end rule reads.
+A finding a person accepted stays accepted: the reviewer may comment on it, not reopen it.
+
+What agents write is untrusted: `merge_delta` and `add_replies` check every type, replace broken characters, blank
+what leaks in a round's or a reply's free fields (the round or reply is kept), and work on a copy that replaces the
+document only at the end, so odd output never loses a round and never half-applies one. The report goes back into a
+sandbox, so it never repeats a leak either.
 """
+import copy
 import json
+import math
 import os
 import re
 import time
@@ -59,6 +67,9 @@ SIZE = 2048                                 # px of the map
 ID_RE = re.compile(r'F(\d{3,})$')
 EDITABLE = ('agent', 'cell', 'box', 'ids', 'severity', 'category', 'title', 'text')   # what a change may set
 TITLE_MAX = 80
+DEPTH = 20                                  # nesting kept in what an agent writes
+LEAK = 'names a source no agent may know of'            # worded to pass the leak check itself
+SURROGATE = re.compile('[\ud800-\udfff]')    # half a character: JSON can hold one, UTF-8 cannot
 
 
 # ---- the file -------------------------------------------------------------------------------------------------------
@@ -102,7 +113,7 @@ def now():
 
 
 def number(fid):
-    m = ID_RE.match(fid or '')
+    m = ID_RE.match(fid) if isinstance(fid, str) else None
     return int(m.group(1)) if m else None
 
 
@@ -117,18 +128,96 @@ def find(doc, fid):
     return next((f for f in doc['findings'] if f.get('id') == fid), None)
 
 
+# ---- what agents write ----------------------------------------------------------------------------------------------
+
+def _clean(v, where, report, depth=0):
+    """A JSON value that can be written: lone surrogates replaced, NaN, infinities and over-deep nesting null."""
+    if isinstance(v, str):
+        if SURROGATE.search(v):
+            report.append(f'{where}: a broken character was replaced')
+            return SURROGATE.sub('\ufffd', v)
+        return v
+    if v is None or isinstance(v, (bool, int)) or (isinstance(v, float) and math.isfinite(v)):
+        return v
+    if isinstance(v, (dict, list, tuple)) and depth < DEPTH:
+        if isinstance(v, dict):
+            return {_clean(str(k), where, report): _clean(x, f'{where}.{k}', report, depth + 1) for k, x in v.items()}
+        return [_clean(x, f'{where}[{i}]', report, depth + 1) for i, x in enumerate(v, 1)]
+    report.append(f'{where}: a value that cannot be kept was dropped')
+    return None
+
+
+def _blank(v, where, report):
+    """The value with every leaking string blanked, and every entry with a leaking key dropped."""
+    if isinstance(v, str):
+        if N.leaks(v):
+            report.append(f'{where}: {LEAK}; left blank')
+            return ''
+        return v
+    if isinstance(v, dict):
+        out = {}
+        for k, x in v.items():
+            if N.leaks(k):
+                report.append(f'{where}: a key {LEAK}; dropped')
+            else:
+                out[k] = _blank(x, f'{where}.{k}', report)
+        return out
+    if isinstance(v, list):
+        return [_blank(x, f'{where}[{i}]', report) for i, x in enumerate(v, 1)]
+    return v
+
+
+def _free_text(v, where, report):
+    """A free text field: '' when absent, not text, or leaking."""
+    if v is None:
+        return ''
+    if not isinstance(v, str):
+        report.append(f'{where}: {_show(v)} is not text; left blank')
+        return ''
+    return _blank(v.strip(), where, report)
+
+
+def _items(v, where, report):
+    """A list field: [] when absent or no list."""
+    if v is None:
+        return []
+    if not isinstance(v, list):
+        report.append(f'{where}: want a list; nothing taken from it')
+        return []
+    return v
+
+
+def _present(d):
+    """An entry's fields, text stripped; null is the same as absent."""
+    return {k: (v.strip() if isinstance(v, str) else v) for k, v in d.items() if v is not None}
+
+
+def _show(v):
+    s = repr(v)
+    return s if len(s) <= TITLE_MAX else s[:TITLE_MAX] + '…'
+
+
+def _reported(report):
+    """The report as it may enter a sandbox: no broken characters, no leaks."""
+    from .sandbox import TRACES
+    return [TRACES.sub('[...]', SURROGATE.sub('\ufffd', line)) for line in report]
+
+
 # ---- checks ---------------------------------------------------------------------------------------------------------
 
 def _box_problem(box):
-    if not (isinstance(box, list) and len(box) == 4 and all(isinstance(v, (int, float)) for v in box)):
-        return f'box {box!r} is not [x0, y0, x1, y1]'
+    if not (isinstance(box, list) and len(box) == 4 and all(
+            isinstance(v, (int, float)) and not isinstance(v, bool) for v in box)):
+        return f'box {_show(box)} is not [x0, y0, x1, y1]'
     x0, y0, x1, y1 = box
     if not (0 <= x0 < x1 <= SIZE and 0 <= y0 < y1 <= SIZE):
-        return f'box {box!r} is not a box inside the {SIZE} px map'
+        return f'box {_show(box)} is not a box inside the {SIZE} px map'
     return None
 
 
 def _cell_problem(cell):
+    if cell is not None and not isinstance(cell, str):
+        return f'{_show(cell)} is no cell'
     try:
         cell_box(cell)
     except ValueError as e:
@@ -144,7 +233,7 @@ def finding_problems(f, new_one=True, leaks=True):
     want = {'agent': AGENTS, 'severity': SEVERITIES, 'category': CATEGORIES}
     for k, allowed in want.items():
         if (new_one or k in f) and f.get(k) not in allowed:
-            out.append(f'{k} {f.get(k)!r} is not one of {", ".join(allowed)}')
+            out.append(f'{k} {_show(f.get(k))} is not one of {", ".join(allowed)}')
     if f.get('cell') is not None or (new_one and f.get('agent') in ROLES):
         p = _cell_problem(f.get('cell'))
         if p:
@@ -154,14 +243,14 @@ def finding_problems(f, new_one=True, leaks=True):
         if p:
             out.append(p)
     if 'ids' in f and not (isinstance(f['ids'], list) and all(isinstance(i, str) and i for i in f['ids'])):
-        out.append(f'ids {f["ids"]!r} is not a list of element ids')
+        out.append(f'ids {_show(f["ids"])} is not a list of element ids')
     for k in ('title', 'text'):
         if k in f and not (isinstance(f[k], str) and f[k].strip()):
-            out.append(f'{k} is empty')
+            out.append(f'{k} is empty or no text')
     if new_one and 'text' not in f:
         out.append('no text')
-    for where, m in (N.leaks({k: f[k] for k in EDITABLE if k in f}) if leaks else ()):
-        out.append(f'{where[1:]}: "{m}": findings reach the roles and must not draw on the art')
+    for where, _ in (N.leaks({k: f[k] for k in EDITABLE if k in f}) if leaks else ()):
+        out.append(f'{where[1:]} {LEAK}')
     return out
 
 
@@ -176,6 +265,8 @@ def problems(doc):
         out.append('next_id is not a positive number')
     if not isinstance(doc.get('rounds'), list) or not isinstance(doc.get('findings'), list):
         return out + ['rounds and findings must be lists']
+    if not all(isinstance(r, dict) for r in doc['rounds']):
+        out.append('a round is not an object')
     seen = set()
     for f in doc['findings']:
         fid = f.get('id') if isinstance(f, dict) else None
@@ -212,7 +303,10 @@ def _title(f):
     if f.get('title'):
         return f['title'].strip()
     first = re.split(r'(?<=[.!?])\s', f['text'].strip(), maxsplit=1)[0]
-    return first if len(first) <= TITLE_MAX else first[:TITLE_MAX - 1].rstrip() + '…'
+    if len(first) <= TITLE_MAX:
+        return first
+    title = first[:TITLE_MAX - 1].rsplit(None, 1)[0] + '…'           # at a word's end
+    return f'{f["category"]} finding' if N.leaks(title) else title   # a cut word may read as a leak
 
 
 def _counts(findings):
@@ -227,35 +321,55 @@ def _overlap(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
+def _commit(target, doc):
+    """Put the finished copy in the caller's document."""
+    target.clear()
+    target.update(doc)
+
+
+def _person_accepted(f):
+    """Did a person set the finding's present `accepted`? (Only a person's entry has no round.)"""
+    for h in reversed(f['history']):
+        if h.get('status', 'accepted') != 'accepted':
+            return False
+        if 'status' in h and 'round' not in h:
+            return f['status'] == 'accepted'
+    return False
+
+
 def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
-    """Append one review's delta to the findings file (in place). Returns the report: a list of lines about what was
-    skipped or needs the reviewer's eye next round ([] when everything was taken). SystemExit on a delta that is no
-    delta, or on a round the file already has."""
-    if not isinstance(delta, dict) or delta.get('format', DELTA_FORMAT) != DELTA_FORMAT:
+    """Append one review's delta to the findings file (doc changes only once the whole delta is merged). Returns the
+    report: a list of lines about what was skipped or needs the reviewer's eye next round ([] when everything was
+    taken). SystemExit, with doc untouched, on a delta that is no delta, or on a round the file already has."""
+    if not isinstance(delta, dict) or delta.get('format') not in (None, DELTA_FORMAT):
         raise SystemExit(f'{DELTA}: want a {DELTA_FORMAT} object')
     if any(r.get('loop') == loop and r.get('round') == rnd for r in doc['rounds']):
         raise SystemExit(f'{doc["map"]}: loop {loop} review {rnd} is in {FILE} already')
+    target, doc = doc, copy.deepcopy(doc)
     at = at or now()
     report = []
     stamp = {'loop': loop, 'round': rnd}
+    delta = _clean(delta, 'delta', report)
 
-    for i, c in enumerate(delta.get('changes') or [], 1):
+    for i, c in enumerate(_items(delta.get('changes'), 'changes', report), 1):
         if not isinstance(c, dict):
             report.append(f'change {i}: not an object; skipped')
             continue
+        c = _present(c)
         f = find(doc, c.get('id'))
         if f is None:
-            report.append(f'change {i}: no finding {c.get("id")!r}; skipped')
+            report.append(f'change {i}: no finding {_show(c.get("id"))}; skipped')
             continue
-        why = c.get('why') if isinstance(c.get('why'), str) else ''
-        if not why.strip():
+        why = c.get('why')
+        if not isinstance(why, str) or not why:
             report.append(f'change {i} ({f["id"]}): no why; skipped')
             continue
-        sets = {k: c[k] for k in EDITABLE if c.get(k) is not None}
-        bad = finding_problems(sets, new_one=False) + \
-            [f'why: "{m}": findings reach the roles and must not draw on the art' for _, m in N.leaks(why)]
+        sets = {k: c[k] for k in EDITABLE if k in c}
+        bad = finding_problems(sets, new_one=False) + ([f'why {LEAK}'] if N.leaks(why) else [])
         if 'status' in c and c['status'] not in STATUSES:
-            bad.append(f'status {c["status"]!r} is not one of {", ".join(STATUSES)}')
+            bad.append(f'status {_show(c["status"])} is not one of {", ".join(STATUSES)}')
+        elif c.get('status', 'accepted') != 'accepted' and _person_accepted(f):
+            bad.append('a person accepted it, which settles it')
         if not bad:
             if 'cell' in sets and 'box' not in sets:
                 sets['box'] = cell_box(sets['cell'])
@@ -267,17 +381,17 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
         if 'status' in c:
             f['status'] = c['status']
         f.update({k: v for k, (_, v) in changed.items()})
-        entry = {**stamp, 'by': by, 'status': f['status'], 'text': why.strip()}
+        entry = {**stamp, 'by': by, 'status': f['status'], 'text': why}
         if changed:
             entry['set'] = changed
         f['history'].append(entry)
 
     raised = []
-    for i, n in enumerate(delta.get('new') or [], 1):
+    for i, n in enumerate(_items(delta.get('new'), 'new', report), 1):
         if not isinstance(n, dict):
             report.append(f'new finding {i}: not an object; skipped')
             continue
-        n = {k: (v.strip() if isinstance(v, str) else v) for k, v in n.items()}
+        n = _present(n)
         bad = finding_problems(n)
         if bad:
             report.append(f'new finding {i}: {"; ".join(bad)}; skipped')
@@ -297,16 +411,20 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
             near = [g['id'] for g in doc['findings'] if g['agent'] == f['agent'] and g.get('box')
                     and g['status'] in ('fixed', 'accepted') and _overlap(g['box'], box)]
             if near:
-                report.append(f'{f["id"]} lies on {", ".join(near)} (fixed or accepted): reopen that one instead '
-                              f'if it is the same point, and withdraw {f["id"]}')
+                report.append(f'{f["id"]} lies on {", ".join(near)} (fixed or accepted): if it is the same point, '
+                              f'withdraw {f["id"]} and reopen that one, unless a person accepted it')
         doc['findings'].append(f)
         raised.append(f)
 
     entry = {**stamp, 'at': at}
     for k in ('reviewed', 'coverage', 'notes'):
-        if delta.get(k):
-            entry[k] = delta[k]
-    entry['summary'] = (delta.get('summary') or '').strip() or \
+        if isinstance(delta.get(k), dict):
+            kept = _blank(delta[k], k, report)
+            if kept:
+                entry[k] = kept
+        elif delta.get(k) is not None:
+            report.append(f'{k}: want an object; left out')
+    entry['summary'] = _free_text(delta.get('summary'), 'summary', report) or \
         f'{len(raised)} new ({counts_text(_counts(raised))}); open med+: {len(open_medplus(doc))}'
     doc['rounds'].append(entry)
     silent = [f['id'] for f in doc['findings'] if f['status'] == 'open' and f['agent'] in ROLES
@@ -314,41 +432,55 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
                           for h in f['history'])]
     if silent:
         report.append(f'open findings you gave no word on this round: {", ".join(silent)}')
-    return report
+    _commit(target, doc)
+    return _reported(report)
 
 
 def add_replies(doc, role, replies, loop, rnd):
-    """Append a role's replies, [{id, reply, text, changed}], verbatim as history entries (in place). Status never
-    changes. Returns the report: replies skipped, and the role's open findings it did not answer."""
+    """Append a role's replies, [{id, reply, text, changed}], verbatim as history entries (doc changes only once all
+    are in; a reply the round already has is not doubled). Status never changes. Returns the report: what was skipped
+    or blanked, and the role's open findings it did not answer."""
+    target, doc = doc, copy.deepcopy(doc)
     report = []
     answered = set()
-    if not isinstance(replies, list):
-        return ['replies: want a list of {id, reply, text, changed}; nothing taken']
-    for i, r in enumerate(replies, 1):
-        f = find(doc, r.get('id')) if isinstance(r, dict) else None
+    for i, r in enumerate(_items(_clean(replies, 'replies', report), 'replies', report), 1):
+        if not isinstance(r, dict):
+            report.append(f'reply {i}: not an object; skipped')
+            continue
+        r = _present(r)
+        f = find(doc, r.get('id'))
         if f is None:
-            report.append(f'reply {i}: no finding {r.get("id") if isinstance(r, dict) else r!r}; skipped')
+            report.append(f'reply {i}: no finding {_show(r.get("id"))}; skipped')
             continue
+        where = f'reply {i} ({f["id"]})'
         if r.get('reply') not in REPLIES:
-            report.append(f'reply {i} ({f["id"]}): reply {r.get("reply")!r} is not one of {", ".join(REPLIES)}; '
-                          'skipped')
+            report.append(f'{where}: reply {_show(r.get("reply"))} is not one of {", ".join(REPLIES)}; skipped')
             continue
-        entry = {'loop': loop, 'round': rnd, 'by': role, 'reply': r['reply'], 'text': str(r.get('text') or '')}
-        if r.get('changed'):
-            entry['changed'] = list(r['changed'])
+        entry = {'loop': loop, 'round': rnd, 'by': role, 'reply': r['reply'],
+                 'text': _free_text(r.get('text'), f'{where}: text', report)}
+        changed = []
+        for x in _items(r.get('changed'), f'{where}: changed', report):
+            x = _free_text(x, f'{where}: changed', report)
+            if x:
+                changed.append(x)
+        if changed:
+            entry['changed'] = changed
         if f['agent'] != role:
-            report.append(f'reply {i}: {f["id"]} is for the {f["agent"]}; taken as a comment')
-        f['history'].append(entry)
+            report.append(f'{where}: it is for the {f["agent"]}; taken as a comment')
+        if entry not in f['history']:
+            f['history'].append(entry)
         answered.add(f['id'])
     missing = [f['id'] for f in open_for(doc, role) if f['id'] not in answered]
     if missing:
         report.append(f'no reply from the {role} to {", ".join(missing)}')
-    return report
+    _commit(target, doc)
+    return _reported(report)
 
 
 def person(doc, fid, by, text, status=None, severity=None, at=None):
     """A person's word on a finding (`mg findings reply`): a history entry, and the status or severity it sets.
-    A person's entry settles the point. Returns the entry."""
+    A person's entry settles the point. Returns the entry. SystemExit, with nothing written, on text that leaks: the
+    person is there to reword it (as `notes add`)."""
     f = find(doc, fid)
     if f is None:
         raise SystemExit(f'{doc["map"]}: no finding {fid}')
@@ -358,7 +490,10 @@ def person(doc, fid, by, text, status=None, severity=None, at=None):
         raise SystemExit(f'severity {severity!r} is not one of {", ".join(SEVERITIES)}')
     if not (by and text and text.strip()):
         raise SystemExit('findings reply: give who (--by) and the text')
-    entry = {'by': by, 'at': at or now(), 'text': text.strip()}
+    by, text = (SURROGATE.sub('\ufffd', v).strip() for v in (by, text))
+    for _, m in N.leaks(text):
+        raise SystemExit(f'findings reply: "{m}": findings reach the agents, they must not draw on the art')
+    entry = {'by': by, 'at': at or now(), 'text': text}
     if status:
         f['status'] = entry['status'] = status
     if severity and severity != f['severity']:
