@@ -555,27 +555,35 @@ class HandedTests(Sandbox):
         self.put('out/findings.json', [{'id': 'F001', 'text': 'moved it'}, {'id': 'well', 'text': 'a well'}])
         sandbox.take_out(self.b, self.repo.root)
         self.assertEqual(self.handed_on(), [('well', 'a well')])
-        self.put('out/handoff.json', [{'id': 'well', 'text': 'a dry well'}])        # both written: both count
+        self.put('out/handoff.json', [{'id': 'well', 'text': 'a dry well'}])        # both written: this one is whole
         self.put('out/findings.json', [{'id': 'well', 'text': 'a well'}, {'id': 'nook', 'text': 'a nook'},
                                        {'id': 'F001', 'text': 'old'}, {'id': 'F002', 'text': 'left it'}])
         self.put('out/replies.json', [{'id': 'F001', 'reply': 'fixed', 'text': 'new'}])
         sandbox.take_out(self.b, self.repo.root)
-        self.assertEqual(self.handed_on(), [('well', 'a dry well'), ('nook', 'a nook')])
+        self.assertEqual(self.handed_on(), [('well', 'a dry well')])
         self.assertEqual(self.history('F001')[-1], ('cartographer', 'fixed', 'new'))
         self.assertEqual(self.history('F002')[-1], ('cartographer', None, 'left it'))
 
-    def test_the_seeded_handoff_stands_only_until_the_run_has_its_own(self):
-        answer = {'id': 'F001', 'text': 'moved it'}
-        for mine, last in (([{'id': 'well', 'text': 'a well'}], [answer]), ([], [answer]), ([answer], [])):
+    def test_saying_nothing_about_handoffs_takes_none_back(self):
+        """Rounds of a second run, by what the role leaves in out/; None: the file stays as it was."""
+        answer, well, dry = {'id': 'F001', 'text': 'moved it'}, {'id': 'well', 'text': 'a well'}, \
+            {'id': 'dry', 'text': 'a dry well'}
+        for rounds in (
+                [([answer], None, ['nook']), ([answer, well], None, ['well']), ([answer], None, ['well']),
+                 ([{**answer, 'text': 'again'}, dry], None, ['dry']), ([], None, []), ([answer], None, [])],
+                [([], None, []), ([answer], None, []), (None, None, [])],
+                [([well], None, ['well']), (None, [dry], ['dry']), ([answer], None, ['dry']), (None, [], []),
+                 ([answer, well], None, ['well']), (None, None, ['well'])]):
             self.put('out/findings.json', [{'id': 'nook', 'text': 'a nook'}])
             sandbox.take_out(self.b, self.repo.root)
             self.second_run()
-            for entries in (mine, last):
-                self.put('out/findings.json', entries)
-                sandbox.take_out(self.b, self.repo.root)
-                want = [('nook', 'a nook')] if mine == [answer] == entries else [
-                    (f['id'], f['text']) for f in entries if f['id'] != 'F001']
-                self.assertEqual(self.handed_on(), want)
+            for old, hand, want in rounds:
+                for name, entries in (('findings.json', old), ('handoff.json', hand)):
+                    if entries is not None:
+                        self.put(f'out/{name}', entries)
+                for _ in range(2):                                                  # agent-out may run twice
+                    sandbox.take_out(self.b, self.repo.root)
+                    self.assertEqual([i for i, _ in self.handed_on()], want, rounds)
                 sandbox.build(self.b, self.repo.root, pin=False)
 
     def test_a_handoff_of_before_the_first_review_is_not_added_again(self):

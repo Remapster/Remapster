@@ -81,7 +81,7 @@ import shutil
 import stat
 import subprocess
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from . import layout as LY
 from .imgio import atomic_write, json_text
@@ -1663,14 +1663,12 @@ def _review_taken(bundle, asked, rnd, text, told, t0):
 class Handed:
     """What a role left beside its outputs: `replies` as it wrote them (None: no file; agent-out reports, it refuses
     none), `comments` (some are from an out/findings.json of before 2026-12-19, whose entries have no `reply`),
-    `handoff` checked (None: no file), the shas of replies.json and of that findings.json, and whether the handoff is the
-    role's `own` (not the one mg seeded)."""
+    `handoff` checked (None: it says nothing new about one, so the last recorded stands), and the shas of the three
+    files as run.json keeps them."""
     replies: object = None
     comments: bool = False
     handoff: object = None
-    sha: str = None
-    old: str = None
-    own: bool = False
+    taken: dict = field(default_factory=dict)
 
 
 def _json_of(p):
@@ -1682,37 +1680,37 @@ def _json_of(p):
 
 def _read_handed(bundle, folder):
     """out/replies.json and out/handoff.json, and the out/findings.json that was both before 2026-12-19 (an entry with
-    the id of one of the map's findings answers it). Its handoff entries replace a handoff.json mg seeded and nobody
-    changed, and join one the role wrote; an entry of the same id in the newer files wins. The seeded one stands until
-    this run has a handoff of the role's own: entries in either file, or an empty list. Left as an earlier round's
-    agent-out took it, it answers nothing again. SystemExit when one does not parse, or the handoff is not right."""
+    the id of one of the map's findings answers it). SystemExit when one does not parse, or the handoff is not right.
+
+    The handoff is the whole of a handoff.json the role wrote, else the handoff entries of a findings.json it wrote; an
+    empty list in either takes every one back. Answers alone say nothing about the handoff, nor does a file left as mg
+    seeded it or as an earlier round's agent-out took it, and such a findings.json answers nothing again."""
     from . import findings as F
     from . import session as SN
     rep, hand, old = (os.path.join(folder, 'out', n) for n in (REPLIES, HANDOFF, FINDINGS))
     replies, handoff = (_json_of(p) if os.path.exists(p) else None for p in (rep, hand))
     comments, known = False, F.load(bundle)       # a broken file stops here, before anything is copied
+    taken = {k: sha(p) if os.path.exists(p) else None
+             for k, p in (('replies_taken', rep), ('handoff_taken', hand), ('old_taken', old))}
+    runs = SN.runs(bundle, role_of(folder).name)
+
+    def new(key):                                 # not this round's own: its agent-out may run again
+        return taken[key] != next((e[key] for e in reversed(runs[:-1]) if e.get(key)), None)
     if handoff is not None:
         handoff = _check_handoff(handoff, hand)
-    runs = SN.runs(bundle, role_of(folder).name)
-    seeded = handoff is not None and sha(hand) in [e.get('handoff_seeded') for e in runs]
-    if seeded and any(e.get('handed_on') for e in runs):
-        handoff, seeded = None, False
+        if not new('handoff_taken') or taken['handoff_taken'] in [e.get('handoff_seeded') for e in runs]:
+            handoff = None
     if os.path.exists(old):
-        took = next((e['old_taken'] for e in reversed(runs[:-1]) if e.get('old_taken')), None)
-        stale = took == sha(old)
         entries = _check_handoff(_json_of(old), old)
-        said = [f for f in entries if F.find(known, f['id'])]
-        rest = [f for f in entries if f not in said]
-        if handoff is None or seeded and (rest or not entries):
-            handoff, seeded = rest, False
-        elif not seeded and not stale:
-            handoff = handoff + [f for f in rest if f['id'] not in {h['id'] for h in handoff}]
-        if said and not stale and (replies is None or isinstance(replies, list)):
-            done = {r.get('id') for r in replies or () if isinstance(r, dict) and isinstance(r.get('id'), str)}
-            replies = (replies or []) + [{'id': f['id'], 'text': f['text']} for f in said if f['id'] not in done]
-            comments = True
-    return Handed(replies, comments, handoff, *(sha(p) if os.path.exists(p) else None for p in (rep, old)),
-                  own=handoff is not None and not seeded)
+        if new('old_taken'):
+            said = [f for f in entries if F.find(known, f['id'])]
+            if handoff is None and (len(said) < len(entries) or not entries):
+                handoff = [f for f in entries if f not in said]
+            if said and (replies is None or isinstance(replies, list)):
+                done = {r.get('id') for r in replies or () if isinstance(r, dict) and isinstance(r.get('id'), str)}
+                replies = (replies or []) + [{'id': f['id'], 'text': f['text']} for f in said if f['id'] not in done]
+                comments = True
+    return Handed(replies, comments, handoff, taken)
 
 
 def _check_handoff(entries, p):
@@ -1745,14 +1743,14 @@ def _take_replies(bundle, folder, R, handed):
     from . import findings as F
     from . import session as SN
     doc = F.load(bundle)
-    SN.update_run(bundle, R.name, old_taken=handed.old, **({'handed_on': True} if handed.own else {}))
+    SN.update_run(bundle, R.name, **handed.taken)
     if not doc['findings'] and handed.replies is None:
         return
     before = F.text(doc)
     report = F.add_replies(doc, R.name, handed.replies, *F.latest(doc), comments=handed.comments)
     if F.text(doc) != before:
         F.save(bundle, doc)
-    SN.update_run(bundle, R.name, report=report, replies_taken=handed.sha)
+    SN.update_run(bundle, R.name, report=report)
 
 
 def checked_in(bundle, role):
