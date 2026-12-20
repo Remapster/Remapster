@@ -18,7 +18,9 @@
         after a retrace: gives the drawing's traced ids the names the new walls.svg has for the same lines. OLD and NEW
         default to previous/walls.svg and walls.svg beside svgq.py. A line of OLD and a line of NEW are the same when
         neither has a point more than --max px (2) from the other. A changed line keeps its id in the drawing and gets
-        data-trace-gone="1": from then on it counts as no traced line. agent-in runs this when it refreshes the
+        data-trace-gone="1": from then on it counts as no traced line. A line whose ends and length stay and only its
+        middle moves keeps its id, however far. The drawing's root records the trace it was remapped to
+        (data-trace-sha), and a second remap to that trace changes nothing. agent-in runs this when it refreshes the
         cartographer's sandbox with a new walls.svg, and START.md lists the result.
     svgq traced adopt [--walls FILE] [-f DRAWING] [--max PX] [--dry-run]
         once for a map drawn before traced ids: the hand-numbered walls and ledges (wall-57) that lie on a traced line
@@ -39,6 +41,7 @@ drawing.svg beside svgq.py; copy, remap and adopt write out/drawing.svg.
 
 This module is a part of svgq (svgq.py loads it from beside itself and hands itself over as Q); run it as `svgq traced`.
 """
+import hashlib
 import os
 import re
 
@@ -54,6 +57,7 @@ HAND = re.compile(r'(wall|ledge)-\d+(?:\.\d+)*$')
 TOL = 0.5                                        # px: a piece this close to its traced line everywhere is "as traced"
 SAME = 2.0                                       # px: two lines this close everywhere are one line (remap, adopt)
 LEVEL_DH = 2.0                                   # yalm: lines on two layers further apart in height are not one line
+SHA = 'data-trace-sha'                           # on walls.svg: which trace it is; on the drawing: the last remapped to
 GONE = 'data-trace-gone'                         # on a piece whose traced line a retrace changed
 
 
@@ -351,8 +355,9 @@ def _ends(ln):
 
 def match(old, new, most=SAME):
     """{key of an old line: the new Line that is the same one}: at most one each way, nowhere more than `most` px apart;
-    on the same layer first, then under the same id, then the nearest. A line on another layer counts when its height
-    is within LEVEL_DH (the surveyor split or merged a layer)."""
+    at its height first (within LEVEL_DH: the surveyor may insert, rename or reorder layers, and stacked walls then swap
+    layer names), then on the same layer, under the same id, the nearest. At another height a line only matches on its
+    own layer, when nothing at its height does; remap reports those."""
     geoms = [ln.geom for ln in new]
     tree = shapely.STRtree(geoms)
     found = []
@@ -364,7 +369,7 @@ def match(old, new, most=SAME):
                 continue
             d = apart(o.geom, n.geom)
             if d <= most:
-                found.append((o.layer != n.layer, o.key != n.key, round(d, 2), dh, i, int(j)))
+                found.append((dh > LEVEL_DH, o.layer != n.layer, o.key != n.key, round(d, 2), dh, i, int(j)))
     out, taken = {}, set()
     for *_, i, j in sorted(found):
         if old[i].key not in out and j not in taken:
@@ -430,7 +435,7 @@ def remap(old, new, doc, most=SAME):
         for k in clash:
             del to[k]
     names = {el: named(el) for el in els}
-    renamed, gone = {}, {}
+    renamed, gone, heights = {}, {}, {}          # heights: {id now: [yalm before, after]} of lines over LEVEL_DH apart
     for el, name in names.items():
         k = key.get(el)
         if k is None:
@@ -439,7 +444,11 @@ def remap(old, new, doc, most=SAME):
             el.set(GONE, '1')
             why = [f'its new id {same[k].id} is taken'] if k in taken else near(was[k], new, most) if k in was else []
             gone[el.get('id')] = why
-        elif name != el.get('id'):
+            continue
+        h = [was[k].height if k in was else None, to[k].height]
+        if None not in h and abs(h[0] - h[1]) > LEVEL_DH:
+            heights[name] = h
+        if name != el.get('id'):
             renamed[el.get('id')] = name
             el.set('id', name)
             for attr, v in (('data-trace', to[k].layer), ('data-h', to[k].h)):
@@ -463,12 +472,14 @@ def remap(old, new, doc, most=SAME):
             el.set('data-joined', text)
     used = {ln.key for ln in same.values()}
     return {'kept': sum(len(es) for k, es in mine.items() if k in to and to[k].key == k), 'renamed': renamed,
-            'gone': gone, 'back': back, 'joined_gone': lost,
+            'gone': gone, 'back': back, 'joined_gone': lost, 'heights': heights,
             'new': [ln.id for ln in new if ln.key not in used]}
 
 
 def report(r):
     """remap's report as lines (svgq traced remap; START.md after a refresh)."""
+    if r['already']:
+        return [f'already remapped to this trace ({r["trace"]}): nothing changed']
     some = lambda ids: ', '.join(ids[:40]) + (f' and {len(ids) - 40} more' if len(ids) > 40 else '')
     out = [f'{r["kept"]} drawn pieces keep their traced ids, {len(r["renamed"])} renamed, {len(r["gone"])} on lines '
            'the retrace changed']
@@ -477,6 +488,9 @@ def report(r):
     if r['gone']:
         out.append(f'changed by the retrace, id kept and marked {GONE}="1" (new lines there): ' + ', '.join(
             f'{i} ({", ".join(w) or "none"})' for i, w in r['gone'].items()))
+    if r['heights']:
+        out.append('at another height than before, look whether each is still the same wall: ' + ', '.join(
+            f'{i} ({a:g} -> {b:g} yalm)' for i, (a, b) in r['heights'].items()))
     if r['back']:
         out.append(f'traced again as before, {GONE} removed: ' + ', '.join(r['back']))
     if r['joined_gone']:
@@ -488,15 +502,27 @@ def report(r):
 
 
 def remap_files(old_walls, new_walls, drawing, most=SAME, dry_run=False):
-    """remap on files; the drawing is written only when something in it changes."""
-    old, new = read_walls(old_walls)[1], read_walls(new_walls)[1]
+    """remap on files. The drawing records the new trace (SHA on its root), also when no id changes; one that records it
+    already is left as it is: its ids are the new trace's, and reading them as the old one's would rename them again."""
+    (od, old), (nd, new) = read_walls(old_walls), read_walls(new_walls)
     d = Q.Doc(drawing, Q.show_path(drawing))
-    before = etree.tostring(d.root)
-    r = remap(old, new, d, most)
-    r['file'] = d.label
-    if not dry_run and etree.tostring(d.root) != before:
+    sha = trace_sha(nd)
+    r = {'file': d.label, 'trace': sha, 'already': d.root.get(SHA) == sha or trace_sha(od) == sha}
+    if r['already']:
+        return r
+    r.update(remap(old, new, d, most))
+    d.root.set(SHA, sha)
+    if not dry_run:
         Q.save(d)
     return r
+
+
+def trace_sha(walls):
+    """Which trace a walls.svg is: its data-trace-sha, else a hash of the file."""
+    if walls.root.get(SHA):
+        return walls.root.get(SHA)
+    with open(walls.path, 'rb') as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:12]
 
 
 def remap_hook(old_walls, new_walls, drawing):
@@ -507,11 +533,11 @@ def remap_hook(old_walls, new_walls, drawing):
         return []
     try:
         d = Q.Doc(drawing, Q.show_path(drawing))
-        if not any(key_of(i) for i in d.by_id) and not any(TRACED_REF.search(it.el.get('data-joined') or '')
-                                                           for it in d.items):
+        ids = [*d.by_id, *(it.el.get('data-joined') or '' for it in d.items)]
+        if not d.root.get(SHA) and not any(TRACED_REF.search(i) for i in ids):
             return []
         return report(remap_files(old_walls, new_walls, drawing))
-    except (Q.Wrong, OSError) as e:
+    except (Q.Wrong, OSError, ValueError, IndexError, shapely.errors.ShapelyError) as e:
         return [f'not remapped, out/drawing.svg is as it was: {e}']
 
 
