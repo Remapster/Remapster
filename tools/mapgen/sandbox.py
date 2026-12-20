@@ -1213,7 +1213,9 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     for name in sorted(os.listdir(stencils)):
         if name == 'stencils.svg':          # all of them in one file: without the symbols the map draws none of,
             with open(os.path.join(stencils, name), encoding='utf-8') as fh:     # and without the authors' titles
-                text = re.sub(r'<symbol id="rm-(?:%s)".*?</symbol>\n?' % '|'.join(NO_STENCILS), '', fh.read(), flags=re.S)
+                no = '|'.join(NO_STENCILS)
+                text = re.sub(r'<symbol id="rm-(?:%s)".*?</symbol>\n?' % no, '', fh.read(), flags=re.S)
+            text = re.sub(r'<use href="#rm-(?:%s)"[^>]*/>\n(?:<text[^>]*>(?:%s)</text>\n)?' % (no, no), '', text)   # its sheet
             place(f'style/stencils/{name}', re.sub(r'[ \t]*<title>[^<]*</title>\n?', '', text))
         elif os.path.isfile(os.path.join(stencils, name)) and name.removesuffix('.svg') not in NO_STENCILS:
             shutil.copyfile(os.path.join(stencils, name), os.path.join(folder, 'style', 'stencils', name))
