@@ -70,8 +70,7 @@ Besides its main outputs a role leaves, in out/ (tooling plan C.3):
   replaces the one in its status file (notes.record_run), and the brief and round.json give it to those it is for;
 - notes.md, its own notes, which agent-out checks in as notes/<role>.md.
 A sandbox made anew starts with the last two from the map's last run, and with the scratch files of its last archive.
-Roles never write notes files: those are people's (SPEC 21). The skills do not use out/findings.json; one that
-is there is read as both: an entry with the id of a finding is an answer, any other a handoff.
+Roles never write notes files: those are people's (SPEC 21).
 """
 import hashlib
 import json
@@ -94,6 +93,7 @@ START = 'START.md'                          # the round message, placed (session
 LEGACY = tuple(f'{c}{x}' for c in ('drawcheck', 'decorcheck') for x in ('.json', '.md', '-details.md', '.log')) + \
     ('preview.log',)
 STENCILS = 'assets/stencils'
+NO_STENCILS = ('door', 'stairs', 'ladder')     # the map draws none (2026-12-19): not among a role's stencils
 SVGEDIT = ('svgedit.py', 'tools/mapgen/agent/svgedit.py')   # svgq's path editing: not the surveyor's, who draws no SVG
 SVGQ = [('svgq.py', 'tools/mapgen/agent/svgq.py'),      # every role's: the SVGs by element (SPEC 28), and the
         ('svgreach.py', 'tools/mapgen/agent/svgreach.py')]  # module of its reach, doors and diff --cells
@@ -108,7 +108,7 @@ ROOMS = 'rooms.geojson'                     # the rooms' floors from walkable.ge
 GALLERY = 'docs/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
 CHECK_PARAMS = ('art_style', 'client_style')
-FINDINGS = 'findings.json'                  # the map's findings, placed; in out/, a role's handoff of before 2026-12-19
+FINDINGS = 'findings.json'                  # the map's findings, placed
 REPLIES = 'replies.json'                    # in out/: a role's answers to its findings (findings.add_replies)
 HANDOFF = 'handoff.json'                    # in out/: what a role hands on (notes.record_run)
 NOTES = 'notes.md'                          # in out/: a role's own notes, checked in as notes/<role>.md
@@ -178,7 +178,7 @@ RULES = ('surveyor', 'cartographer', 'decorator')
 REVIEW_NOTES = tuple(f'{r}.notes.json' for r in RULES + (REVIEWER,))
 REVIEW_FILES = ('map.svg', 'drawing.svg', 'decor.svg', 'labels.json')
 REVIEWED = ('drawing.svg', 'decor.svg', 'labels.json')    # kept in previous/ when the reviewer's sandbox is refilled
-ROLES[REVIEWER] = Role(REVIEWER, 'review-in', None, ('review-delta.json', 'findings.json', 'review.md'), (),
+ROLES[REVIEWER] = Role(REVIEWER, 'review-in', None, ('review-delta.json',), (),
                        REVIEW_NOTES + REVIEW_FILES + DATA + SURVEYED, inputs=REVIEW_FILES, draws=False)
 ORDER = tuple(ROLES)
 TRACES = re.compile(r'mapgen\.agent|img/maps|art\.png|spalose|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
@@ -336,8 +336,8 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     the agent's and stay, except that an output a person changed in zones/ since the role's last refresh or agent-out
     replaces out/'s copy, once (people's edits win; the old one goes to previous/r<k>/out/). What would be placed is
     verified first: a refused agent-in leaves the sandbox as it was, and records no run. The reviewer's last
-    out/findings.json and review.md go to previous/r<k>/out/ once that review is taken, so each review writes its own;
-    before, they stay. A sandbox with work in it but no MANIFEST.txt is refused. `force` starts over from nothing;
+    out/review-delta.json goes to previous/r<k>/out/ once that review is taken, so each review writes its own; before,
+    it stays. A sandbox with work in it but no MANIFEST.txt is refused. `force` starts over from nothing;
     `from_failed` is a refresh (kept for old commands: out/ already holds the failed attempt). The reviewer's sandbox
     opens a review loop when the map has never been reviewed (`by` opens it), and is refused unless a review is what
     comes next (review.next_step). Returns the folder."""
@@ -352,6 +352,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         review.open_for_review(bundle, by or 'runner')
     else:
         review.may_rerun(bundle, role)            # the cap on extra runs after failures (SPEC 22.7)
+        review.open_for_notes(bundle, role, by or 'runner')
     for name in R.inputs:
         if not os.path.exists(os.path.join(bundle.zone, name)):
             raise SystemExit(f'{os.path.join(bundle.zone, name)}: the {R.name} needs it; run the step before')
@@ -933,9 +934,8 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     skill/cells.py, run on it with the run folder's cells-cache/, so the height, texture and original pictures of cells
     whose inputs did not change are copied from the last review. views/cells/cut.json says what the pictures there were
     made of. The first review gets every drawn cell; a later one the cells whose map changed since the last review and
-    their neighbours, or every cell again when the layers or the traced lines changed (a surveyor rerun). Each changed
-    cell has before.webp, the same view of previous/map.svg (the map the last review saw); the others lose an older
-    one. A cell with nothing drawn in it any more loses its folder, and index.json lists the drawn ones.
+    their neighbours, or every cell again when the layers or the traced lines changed (a surveyor rerun). The map the
+    last review saw is drawn only when the reviewer asks for it (`cells.py before`). A cell with nothing drawn in it any more loses its folder, and index.json lists the drawn ones.
     Then come the larger pictures (views/blocks/), 2 by 2 cells each, few enough to show every cell this review needs
     (looked.needed, kept in run.json for the count at its end).
     Returns (its summary line, the cells changed since the last review: 'all' before the first one is taken, or a list
@@ -1030,11 +1030,10 @@ def _cut_cells(bundle, folder, workers):
         SN.update_run(bundle, REVIEWER, cells_changed=told)
         return told
     for c in folders():
-        crop = os.path.join(root, c, 'before.webp')
         if todo == 'all' or c in todo:            # cut again, or nothing is drawn there now
             drop(c)
-        elif c not in changed and os.path.exists(crop):
-            os.remove(crop)
+        elif os.path.exists(os.path.join(root, c, 'before.webp')):     # mg cut these until 2026-12-20; now stale
+            os.remove(os.path.join(root, c, 'before.webp'))
     if not todo:
         if was.get('map') != state['map'] or was.get('prev') != state['prev']:      # they show this map too
             atomic_write(made, json_text({**was, **state}))
@@ -1048,9 +1047,6 @@ def _cut_cells(bundle, folder, workers):
         asked = doc_of(os.path.join(folder, 'round.json'))
         atomic_write(index, json_text({'drawn': sorted(folders(), key=lambda c: (int(c[2:]), c[0])),
                                        'review': f'{asked.get("loop", 1)}.{asked.get("review")}', 'at': SN.now()}))
-    for c in folders():
-        if c in changed:
-            before_picture(prev, c, os.path.join(root, c, 'before.webp'))
     state['files'] = sorted({n for c in folders() for n in os.listdir(os.path.join(root, c))})    # mg's names there
     atomic_write(made, json_text(state))
     again = ' (every cell again: the layers, the traced lines or the viewer changed)' if todo == 'all' and was else ''
@@ -1088,17 +1084,6 @@ def cells_differing(a, b, cell=128, origin=64, n=15):
                 hit |= {(c + dc, r + dr) for dc in (-1, 0, 1) for dr in (-1, 0, 1)
                         if 0 <= c + dc < n and 0 <= r + dr < n}
     return [_cell_name(c, r) for c, r in sorted(hit, key=lambda t: (t[1], t[0]))]
-
-
-def before_picture(old_svg, cell, dst, zoom=4):
-    """before.webp: the cell and its 8 neighbours of the map the last review saw, as cells.py frames the cell."""
-    from .agent import ximap as X
-    c, r = ord(cell[0]) - 65, int(cell.split('-')[1]) - 1
-    x, y = X.ORIGIN + (c - 1) * X.CELL, X.ORIGIN + (r - 1) * X.CELL
-    side = 3 * X.CELL * zoom
-    with open(old_svg, encoding='utf-8') as fh:
-        img = X.rsvg(X.viewport(fh.read(), (x, y, x + 3 * X.CELL, y + 3 * X.CELL), (side, side)), (side, side))
-    img.convert('RGB').save(dst, 'WEBP', lossless=True)
 
 
 def wrapper_text(kind, folder, repo, nt=None):
@@ -1226,7 +1211,13 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     os.makedirs(os.path.join(folder, 'style', 'stencils'), exist_ok=True)
     stencils = os.path.join(repo, STENCILS)
     for name in sorted(os.listdir(stencils)):
-        if os.path.isfile(os.path.join(stencils, name)):
+        if name == 'stencils.svg':          # all of them in one file: without the symbols the map draws none of,
+            with open(os.path.join(stencils, name), encoding='utf-8') as fh:     # and without the authors' titles
+                no = '|'.join(NO_STENCILS)
+                text = re.sub(r'<symbol id="rm-(?:%s)".*?</symbol>\n?' % no, '', fh.read(), flags=re.S)
+            text = re.sub(r'<use href="#rm-(?:%s)"[^>]*/>\n(?:<text[^>]*>(?:%s)</text>\n)?' % (no, no), '', text)   # its sheet
+            place(f'style/stencils/{name}', re.sub(r'[ \t]*<title>[^<]*</title>\n?', '', text))
+        elif os.path.isfile(os.path.join(stencils, name)) and name.removesuffix('.svg') not in NO_STENCILS:
             shutil.copyfile(os.path.join(stencils, name), os.path.join(folder, 'style', 'stencils', name))
             placed[f'style/stencils/{name}'] = f'{STENCILS}/{name}'
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
@@ -1234,7 +1225,7 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
         sizes = json.load(fh)['stencils']
     place('style/stencils.json', json_text({k: {n: v[n] for n in ('size_px', 'anchor_px') if n in v}
-                                            for k, v in sizes.items() if k != 'note'}))
+                                            for k, v in sizes.items() if k != 'note' and k not in NO_STENCILS}))
     if R.draws:
         os.makedirs(os.path.join(folder, 'gallery'))
     for rel, src in gallery_files(bundle.frame()['zone'], repo) if R.draws else []:
@@ -1438,12 +1429,12 @@ def take_out(bundle, repo='.', role='cartographer'):
     t0 = time.time()
     R = ROLES[role]
     folder = folder_of(bundle, role)
-    mains = [os.path.join(folder, 'out', n) for n in (R.outputs[:2] if role == REVIEWER else R.outputs[:1])]
-    if not any(os.path.exists(p) for p in mains):
+    main = os.path.join(folder, 'out', R.outputs[0])
+    if not os.path.exists(main):
         from . import session as SN
         gone = SN.refresh_state(bundle, role).get('deleted', [])          # by a person, in zones/: the rest is taken
         if R.outputs[0] not in gone or not any(os.path.exists(os.path.join(folder, 'out', n)) for n in R.outputs):
-            raise SystemExit(f'{mains[0]}: nothing to take out')
+            raise SystemExit(f'{main}: nothing to take out')
     clear_torn(folder)
     problems = verify(folder, repo, pin=False)
     if problems:
@@ -1453,7 +1444,8 @@ def take_out(bundle, repo='.', role='cartographer'):
     _people_first(bundle, folder, R, repo)        # before a long check; again just before the copy (_copy_out)
     _parses(bundle, folder, R, repo)
     handed = _read_handed(bundle, folder)
-    errors, summary = role_check(bundle, folder, R, repo)
+    measured = {}                                 # the surveyor's cover, for the replay of the same trim
+    errors, summary = role_check(bundle, folder, R, repo, measured)
     if errors:
         from . import review
         f = review.fail(bundle, role, errors, f'agent-out refused the attempt: {summary}',
@@ -1462,7 +1454,8 @@ def take_out(bundle, repo='.', role='cartographer'):
         bundle.log('agent-out', t0, role=role, failed=f['id'], errors=len(errors))
         raise SystemExit(f'{bundle.map}: {summary}; nothing copied. Recorded as {f["id"]} in {role}.status.json: the '
                          f'coordinator reruns or accepts it, `mapgen next {bundle.map}` gives both commands')
-    copied = _copy_out(bundle, folder, R, handed, lambda took: f'{summary}; agent-out took {took} into zones/', repo=repo)
+    copied = _copy_out(bundle, folder, R, handed, lambda took: f'{summary}; agent-out took {took} into zones/', repo=repo,
+                       measured=measured)
     _ran(bundle, role, t0, ok=True)               # first: the log says the run is over
     bundle.log('agent-out', t0, role=role, copied=','.join(copied), handoff=len(handed.handoff or ()),
                replies=len(handed.replies) if isinstance(handed.replies, list) else 0)
@@ -1553,15 +1546,15 @@ def _ran(bundle, role, t0, **kw):
     SN.step(bundle, 'agent-out', t0, role=role)
 
 
-def role_check(bundle, folder, R, repo='.'):
+def role_check(bundle, folder, R, repo='.', keep=None):
     """([error lines], summary) of the role's check on its sandbox outputs: extract cover on the surveyor's trim.
-    The other roles have no check: ([], a summary)."""
+    The other roles have no check: ([], a summary). `keep`: as extract.cover_all's."""
     if R.name != 'surveyor':
         return [], 'sandbox clean'
     from . import extract
     trim = extract.read_trim(bundle, os.path.join(folder, 'out', R.outputs[0]))
     try:
-        _, report, _ = extract.cover_all(bundle, trim=trim)
+        _, report, _ = extract.cover_all(bundle, trim=trim, keep=keep)
     except Exception:
         from .extract_tools import check_trim
         bad = check_trim(trim)
@@ -1582,11 +1575,12 @@ def role_check(bundle, folder, R, repo='.'):
     return errors, f'extract cover fails ({shares}){out}'
 
 
-def _copy_out(bundle, folder, R, handed, what, accepted=None, repo='.'):
+def _copy_out(bundle, folder, R, handed, what, accepted=None, repo='.', measured=None):
     """The role's outputs from out/ to zones/ (read-only copies), the surveyor's trim replayed, its answers added to
     findings.json, its notes checked in, the run recorded with its handoff (notes.record_run, with `accepted` when the
     coordinator let a failure through) and the open review loop told.
-    `what` gives the history line from the names copied. Returns them."""
+    `what` gives the history line from the names copied; `measured`, the trim's cover as role_check just took it. Returns
+    the names."""
     from . import notes as N
     from . import review
     handoff = handed.handoff
@@ -1611,7 +1605,7 @@ def _copy_out(bundle, folder, R, handed, what, accepted=None, repo='.'):
     SN.took(bundle, R.name, took, outputs_changed=[n for n in copied if took[n] != was[n]])
     if R.name == 'surveyor':
         from . import extract
-        extract.build(bundle)
+        extract.build(bundle, measured=measured)
     _take_replies(bundle, folder, R, handed)
     check_in_notes(bundle, folder, R)
     N.record_run(bundle, R.name, what(', '.join(copied)), handoff, accepted=accepted)
@@ -1645,35 +1639,27 @@ def accept(bundle, role, failure, accepted, repo='.'):
 
 
 def _take_review(bundle, folder, t0):
-    """agent-out for the reviewer (SPEC 27): its round (out/review-delta.json, or the whole list of findings in
-    out/findings.json with review.md, the form of before 2026-12-19) merged into the map's findings.json and recorded as
-    a review of the open loop (review.take), and its report kept in the run's review/ folder. What the merge skipped or
+    """agent-out for the reviewer (SPEC 27): its round (out/review-delta.json) merged into the map's findings.json and
+    recorded as a review of the open loop (review.take), and the findings as they then stand kept in the run's review/ folder. What the merge skipped or
     has to say goes into run.json, for the reviewer's next round message. Returns the roles with open findings to fix."""
     from . import findings as F
     from . import review
-    out = os.path.join(folder, 'out')
-    rep, got, sent = (os.path.join(out, n) for n in (review.REPORT, review.FINDINGS, F.DELTA))
-    whole = not os.path.exists(sent)
-    if whole and not os.path.exists(rep):
-        raise SystemExit(f'{rep}: the review must leave it')
+    sent = os.path.join(folder, 'out', F.DELTA)
     try:
-        delta = json.loads(_read(got if whole else sent))
+        delta = json.loads(_read(sent))
     except ValueError as e:
-        raise SystemExit(f'{got if whole else sent}: not JSON: {e}') from None
-    if whole:
-        delta = review.check_findings(delta, got)
-    elif not isinstance(delta, dict):             # a list would read as the whole list of old: it closes the rest
+        raise SystemExit(f'{sent}: not JSON: {e}') from None
+    if not isinstance(delta, dict):
         raise SystemExit(f'{sent}: want an object, {{"format": "{F.DELTA_FORMAT}", "new": [...], "changes": [...], '
                          '"notes": {...}, "summary": "..."}, not a list: nothing taken')
     asked = json.loads(_read(os.path.join(folder, review.ROUND)))
-    text = _read(rep) if os.path.exists(rep) else ''
     from . import session as SN
     from .advance import in_flight
     rnd = review.taken(bundle, asked) if (in_flight(bundle) or [None])[0] == REVIEWER else None
     if rnd:                                       # stopped after the review was recorded: only the rest is left
         last = F.load(bundle)['rounds'][-1]
-        return _review_taken(bundle, asked, rnd, text, {'report': (SN.last_run(bundle, REVIEWER) or {}).get('report', []),
-                                                        'skipped': last.get('skipped', [])}, t0)
+        return _review_taken(bundle, asked, rnd, {'report': (SN.last_run(bundle, REVIEWER) or {}).get('report', []),
+                                                  'skipped': last.get('skipped', [])}, t0)
     now = review.round_doc(bundle, check=False)
     if (now['loop'], now['review']) != (asked['loop'], asked['review']):
         raise SystemExit(f'{folder}: this sandbox is for loop {asked["loop"]}, review {asked["review"]}, but the loop is '
@@ -1683,24 +1669,23 @@ def _take_review(bundle, folder, t0):
                          if now['reviewed'].get(k) != asked['reviewed'].get(k))
         raise SystemExit(f'{bundle.map}: {", ".join(changed)} changed in zones/ since agent-in: the review is of an '
                          f'older map; {STALE}')
-    said = text if whole else text + json.dumps([delta.get(k) for k in ('notes', 'summary')] if isinstance(delta, dict)
-                                                else '', ensure_ascii=False)
+    said = json.dumps([delta.get(k) for k in ('notes', 'summary')], ensure_ascii=False)
     unsaid = [n for n in asked['new_notes'] if n.split(':', 1)[1] not in said]
     if unsaid:
-        raise SystemExit(f'{rep if whole else sent}: say for each note to check whether the map follows it'
-                         f'{"" if whole else " (in notes)"}; not named: {", ".join(unsaid)}')
+        raise SystemExit(f'{sent}: say for each note to check whether the map follows it (in notes); not named: '
+                         f'{", ".join(unsaid)}')
     told = {}
     rnd = review.take(bundle, delta, asked['reviewed'], notes=asked.get('notes'), told=told)
-    return _review_taken(bundle, asked, rnd, text, told, t0)
+    return _review_taken(bundle, asked, rnd, told, t0)
 
 
-def _review_taken(bundle, asked, rnd, text, told, t0):
+def _review_taken(bundle, asked, rnd, told, t0):
     """What agent-out does once a review is recorded; run again when it was stopped on the way."""
     from . import findings as F
     from . import review
     os.makedirs(bundle.review, exist_ok=True)
     stem = os.path.join(bundle.review, f'loop-{asked["loop"]}-review-{asked["review"]}')
-    atomic_write(stem + '.md', text or F.render(F.load(bundle)))
+    atomic_write(stem + '.md', F.render(F.load(bundle)))
     atomic_write(stem + '.json', json_text(rnd['findings']))
     back = [a for a in review.AGENTS if rnd['sent_back'] and any(f['agent'] == a for f in rnd['findings'])]
     from . import session as SN
@@ -1714,11 +1699,9 @@ def _review_taken(bundle, asked, rnd, text, told, t0):
 @dataclass(frozen=True)
 class Handed:
     """What a role left beside its outputs: `replies` as it wrote them (None: no file; agent-out reports, it refuses
-    none), `comments` (some are from an out/findings.json of before 2026-12-19, whose entries have no `reply`),
-    `handoff` checked (None: it says nothing new about one, so the last recorded stands), and the shas of the three
+    none), `handoff` checked (None: it says nothing new about one, so the last recorded stands), and the shas of the two
     files as run.json keeps them."""
     replies: object = None
-    comments: bool = False
     handoff: object = None
     taken: dict = field(default_factory=dict)
 
@@ -1731,40 +1714,24 @@ def _json_of(p):
 
 
 def _read_handed(bundle, folder):
-    """out/replies.json and out/handoff.json, and the out/findings.json that was both before 2026-12-19 (an entry with
-    the id of one of the map's findings answers it). SystemExit when one does not parse, or the handoff is not right.
+    """out/replies.json and out/handoff.json. SystemExit when one does not parse, or the handoff is not right.
 
-    The handoff is the whole of a handoff.json the role wrote, else the handoff entries of a findings.json it wrote; an
-    empty list in either takes every one back. Answers alone say nothing about the handoff, nor does a file left as mg
-    seeded it or as an earlier round's agent-out took it, and such a findings.json answers nothing again."""
+    A handoff.json the role wrote is its whole handoff: an empty list takes every one back. One left as mg seeded it or
+    as an earlier round's agent-out took it says nothing."""
     from . import findings as F
     from . import session as SN
-    rep, hand, old = (os.path.join(folder, 'out', n) for n in (REPLIES, HANDOFF, FINDINGS))
+    rep, hand = (os.path.join(folder, 'out', n) for n in (REPLIES, HANDOFF))
     replies, handoff = (_json_of(p) if os.path.exists(p) else None for p in (rep, hand))
-    comments, known = False, F.load(bundle)       # a broken file stops here, before anything is copied
+    F.load(bundle)                                # a broken file stops here, before anything is copied
     taken = {k: sha(p) if os.path.exists(p) else None
-             for k, p in (('replies_taken', rep), ('handoff_taken', hand), ('old_taken', old))}
-    runs = SN.runs(bundle, role_of(folder).name)
-
-    def unchanged(key, runs, seeded=None):        # since the newest of `runs` that took, or seeded, the file
-        last = next((e.get(key) or e.get(seeded) for e in reversed(runs) if e.get(key) or e.get(seeded)), None)
-        return last == taken[key]
+             for k, p in (('replies_taken', rep), ('handoff_taken', hand))}
     if handoff is not None:
         handoff = _check_handoff(handoff, hand)
-        if unchanged('handoff_taken', runs, 'handoff_seeded'):
+        last = next((e.get('handoff_taken') or e.get('handoff_seeded') for e in SN.runs(bundle, role_of(folder).name)[::-1]
+                     if e.get('handoff_taken') or e.get('handoff_seeded')), None)
+        if last == taken['handoff_taken']:        # as the newest run that took, or seeded, the file left it
             handoff = None
-    if os.path.exists(old):
-        entries = _check_handoff(_json_of(old), old)
-        same = unchanged('old_taken', runs)
-        if not same or not unchanged('old_taken', runs[:-1]):      # this round's own: agent-out again reports the same
-            said = [f for f in entries if F.find(known, f['id'])]
-            if handoff is None and not same and (len(said) < len(entries) or not entries):
-                handoff = [f for f in entries if f not in said]
-            if said and (replies is None or isinstance(replies, list)):
-                done = {r.get('id') for r in replies or () if isinstance(r, dict) and isinstance(r.get('id'), str)}
-                replies = (replies or []) + [{'id': f['id'], 'text': f['text']} for f in said if f['id'] not in done]
-                comments = True
-    return Handed(replies, comments, handoff, taken)
+    return Handed(replies, handoff, taken)
 
 
 def _check_handoff(entries, p):
@@ -1803,7 +1770,7 @@ def _take_replies(bundle, folder, R, handed):
     if not doc['findings'] and handed.replies is None:
         return
     before = F.text(doc)
-    report = F.add_replies(doc, R.name, handed.replies, *F.latest(doc), comments=handed.comments)
+    report = F.add_replies(doc, R.name, handed.replies, *F.latest(doc))
     if F.text(doc) != before:
         F.save(bundle, doc)
     SN.update_run(bundle, R.name, report=report)

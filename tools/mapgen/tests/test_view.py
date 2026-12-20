@@ -119,8 +119,10 @@ class AtAndOutTests(unittest.TestCase):
             self.assertEqual(view.sandbox_out(b, 'v.png', folder=d), os.path.join(d, 'views', 'v.png'))
             mine = os.path.join(d, 'scratch', 'a.png')
             self.assertEqual(view.sandbox_out(b, 'v.png', mine, folder=d), mine)
-            with self.assertRaises(ValueError):
-                view.sandbox_out(b, 'v.png', os.path.join(d, 'out', 'a.png'), folder=d)
+            self.assertEqual(view.sandbox_out(b, 'v.png', 'scratch/a.png', folder=d), mine)      # not mg's own folder
+            for bad in (os.path.join(d, 'out', 'a.png'), 'out/a.png', 'scratch/../out/a.png', '../a.png'):
+                with self.assertRaises(ValueError, msg=bad):
+                    view.sandbox_out(b, 'v.png', bad, folder=d)
             with self.assertRaises(ValueError):
                 view.sandbox_out(types.SimpleNamespace(map='245'), 'v.png', folder=d)
             with unittest.mock.patch.dict(os.environ, {view.SANDBOX_ENV: d}):
@@ -161,6 +163,23 @@ class HeightTests(unittest.TestCase):
         self.assertEqual((h, what, floor), (6.0 + view.EYE, 'L1', 6.0))
         with self.assertRaisesRegex(ValueError, 'L1 has no walkable floor.*levels there: L0.*--height'):
             view.eye_height(rasters(), 100, 100, level=1)
+
+    def test_level_in_a_room(self):
+        """The height maps leave the rooms out: --level takes the bake's floor in a room of that level."""
+        under, rooms = [(2.0, 'sa461'), (9.0, 'main')], [(1, 1.8, 2.2)]
+        self.assertEqual(view.eye_height(rasters(), 100, 100, level=1, under=under, rooms=rooms),
+                         (2.0 + view.EYE, 'L1', 2.0))
+        for other in ([(2, 1.8, 2.2)], [(1, 5.0, 6.0)]):
+            with self.assertRaisesRegex(ValueError, 'L1 has no walkable floor'):
+                view.eye_height(rasters(), 100, 100, level=1, under=under, rooms=other)
+
+    def test_rooms_at(self):
+        square = {'type': 'Polygon', 'coordinates': [[[20, 20], [30, 20], [30, 30], [20, 30], [20, 20]]]}
+        feats = [{'geometry': square, 'properties': {'kind': k, 'level': 1, 'h': [1.8, 2.2]}} for k in ('interior', 'walkable')]
+        b = types.SimpleNamespace(exists=lambda *p: True, read_features=lambda *p: feats)
+        self.assertEqual(view.rooms_at(b, 100, 100), [(1, 1.8, 2.2)])
+        self.assertEqual(view.rooms_at(b, 200, 100), [])
+        self.assertEqual(view.rooms_at(types.SimpleNamespace(exists=lambda *p: False), 100, 100), [])
 
     def test_height_outright(self):
         self.assertEqual(view.eye_height(rasters(), 1500, 100, height=40), (40.0, 'given', None))

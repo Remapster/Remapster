@@ -98,6 +98,7 @@ Ask the owner first when the map is already on `master`.
 | `./mg timings <map>` | time and cost per role and step |
 | `./mg stale <map>` | roles whose inputs changed since they ran, and what waits for the owner's merge |
 | `./mg archive <map>` | archive one run by hand |
-| `./mg check <map>`, `./mg sheets <map>` | the report and the review sheets again |
+| `./mg check <map>` | the report against the game's map and the criteria, only when someone asks for it |
+| `./mg sheets <map>` | the review sheets again |
 
 How a run works inside: `docs/mapgen/SPEC.md`, sections 27 and 29.

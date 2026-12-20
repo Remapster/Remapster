@@ -445,7 +445,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
         reran = e.get('roles_reran', [])
         cells = e.get('cells_changed') if cells is None else cells
         cells_text = ('all drawn cells' if cells == 'all' else 'not known yet' if cells is None else
-                      _list(cells) + (' (before/after crops cut)' if cells else ''))
+                      _list(cells) + (' (`cells.py before CELL` shows one as the last review saw it)' if cells else ''))
         return '\n'.join([
             f'Review {n} of {MAX_REVIEWS} for map {bundle.map}{again}. {_session(e)}, same folder; START.md repeats this.',
             *_prior(e),
@@ -476,7 +476,10 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
                      'out/replies.json: [{"id", "reply": "fixed|partly|refused|question", "text", "changed": [element ids]}].')
     lines += _answers(bundle, role)
     lines += _failed(e)
-    lines.append(f'Notes changed since your last run: {_list(e.get("notes_changed", []))}.')
+    if k == 1 and not e.get('changed_inputs') and 'notes' in e:
+        lines.append(f'Notes for you, in {role}.notes.json: {_list(e["notes"])}.')
+    else:
+        lines.append(f'Notes changed since your last run: {_list(e.get("notes_changed", []))}.')
     for w in e.get('remap', []):
         lines.append(f'Traced ids: {w}')
     lines += _saved(e)

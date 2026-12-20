@@ -210,9 +210,23 @@ def nearest_floor(rasters, x, y, reach=FIND_PX):
     return None if best is None or best[0] > reach ** 2 else (round(best[1]), round(best[2]), best[3])
 
 
-def eye_height(rasters, x, y, level=None, height=None, under=()):
+def rooms_at(bundle, x, y):
+    """[(level, lowest, highest height)] of the rooms whose baked floor (walkable.geojson) holds drawing pixel (x, y)."""
+    if not bundle.exists('geometry', 'walkable.geojson'):
+        return []
+    from shapely.geometry import Point, shape
+    p, out = Point(x * 512 / DRAWING, y * 512 / DRAWING), []
+    for f in bundle.read_features('geometry', 'walkable.geojson'):
+        q = f['properties']
+        if q.get('kind') == 'interior' and q.get('level') is not None and shape(f['geometry']).covers(p):
+            out.append((q['level'], *(q.get('h') or (-math.inf, math.inf))))
+    return out
+
+
+def eye_height(rasters, x, y, level=None, height=None, under=(), rooms=()):
     """(camera height, what it stands on, floor height) at drawing pixel (x, y). --height: as given. --level n: EYE
-    over level n's floor (its height map: the level's top floor there). Otherwise EYE over the lowest floor there,
+    over level n's floor (its height map: the level's top floor there; in a room, which those maps leave out, the bake's
+    floor of a room of that level, `rooms` from rooms_at). Otherwise EYE over the lowest floor there,
     from the level rasters and `under`, the bake's floors at the pixel (spans_at), which also hold the rooms under a
     walkway of the same level. ValueError when there is no floor to stand on."""
     if height is not None:
@@ -220,6 +234,10 @@ def eye_height(rasters, x, y, level=None, height=None, under=()):
     here = floor_at(rasters, x, y)
     if level is not None:
         if level not in here:
+            inside_ = [(h, src) for h, src in under if any(k == level and lo - SAME_FLOOR <= h <= hi + SAME_FLOOR
+                                                           for k, lo, hi in rooms)]
+            if inside_:
+                return min(inside_)[0] + EYE, f'L{level}', min(inside_)[0]
             raise ValueError(f'level L{level} has no walkable floor at {x:g},{y:g}'
                              + (f'; levels there: {", ".join(f"L{k}" for k in sorted(here))}' if here else '')
                              + '; give --height')
@@ -358,6 +376,7 @@ def sandbox_out(bundle, name, out=None, folder=None):
         raise ValueError(f'this sandbox ({folder}) holds map {key}, not {bundle.map}')
     if out is None:
         return os.path.join(folder, 'views', name)
+    out = os.path.join(folder, out)               # a relative one is the sandbox's: mg itself runs in the repository
     if not any(inside(out, os.path.join(folder, d)) for d in ('views', 'scratch')):
         raise ValueError(f'--out {out}: in a sandbox pictures go in its views/ or scratch/')
     return out
@@ -393,7 +412,8 @@ def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=N
     rasters, under = floors(bundle), spans_at(spans(bundle), x, y)
     here = sorted([(round(h, 2), f'L{k}') for k, h in floor_at(rasters, x, y).items()]
                   + [(round(h, 2), src) for h, src in under])
-    cam_h, stand, floor_h = eye_height(rasters, x, y, level, height, under)
+    cam_h, stand, floor_h = eye_height(rasters, x, y, level, height, under,
+                                       rooms_at(bundle, x, y) if level is not None else ())
     wx, wn = pixel_to_world(frame, x, y)
     eye = (float(wx), float(wn), cam_h)
     t1 = time.time()

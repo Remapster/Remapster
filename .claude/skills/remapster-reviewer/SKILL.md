@@ -33,7 +33,7 @@ Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder
 2. Look at the whole map once, as a player who wants to find a shop.
 3. Go through the cells. In reviews 1 and 8, every drawn cell. In between, the changed cells (their neighbours are in the list), the place of every open finding, and of every new note and handoff. `START.md` lists them.
    - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` and `sheet.webp` (heights, texture, the game's map) of every one.
-   - `views/cells/<cell>/` has each cell with its 8 neighbours; judge the middle one. `roles.webp` there shows who drew what, `before.webp` the map at the last review.
+   - `views/cells/<cell>/` has each cell with its 8 neighbours; judge the middle one. `roles.webp` there shows who drew what; `./mgpy skill/cells.py before H-8` draws the map as the last review saw it.
    - mg counts the pictures you Read, not what you list. A picture of the map counts for the cells it shows whole at zoom 4 or closer, up to six; a wider one only for its middle cell.
 4. Write each fault down as you see it, and a few words on every cell.
 

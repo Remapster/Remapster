@@ -173,7 +173,7 @@ One file per stencil in [`../../assets/stencils/`](../../assets/stencils/), each
 - The symbol's `viewBox` is `0 0 w h` in px at 2048: the size it is drawn at on a 2048 map.
 - `rm:anchor="x y"` is the point that lands on the map position: the foot of a tree, the centre of a building, the start of a cliff segment, the centre of the compass. `tokens.json` repeats size and anchor, and `build.py` stops if they disagree.
 - Colours come only from classes (`rm-f-tree`, `rm-s-detail`, `rm-c-ink`...). No colour is written in a stencil, so a palette change in the tokens reaches every stencil.
-- North is up, light from the north-west. Stairs climb towards the top of the symbol; doors, bridges and cliff segments lie along x and are rotated by the generator.
+- North is up, light from the north-west. Bridges and cliff segments lie along x and are rotated by the generator.
 
 Place one like this, at its size, with its anchor on the point (px, py):
 
@@ -194,5 +194,7 @@ Place one like this, at its size, with its anchor on the point (px, py):
 | cliff-edge | not in the art | | waterfall | Gemini Falls (drawn as a stream) |
 | dune | Valkurm Dunes | | crystal | not in the art |
 | compass | every map | | | |
+
+The map draws no stairs, ladder or door stencil (2026-12-19). Their files stay here; the roles' folders leave them out, and their symbols in `stencils.svg`.
 
 No hand-drawn map has a scale bar, so there is no stencil for one.

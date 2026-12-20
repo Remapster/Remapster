@@ -87,6 +87,7 @@ FLOOR = 'floor.geojson'     # the surveyor's floor that is not walkable (SPEC 18
 FLOOR_MIN = 9.0             # yalm²: smaller unreached pieces are furniture, posts and kerbs (svgread's hole size)
 EXIT_NEAR = 3.0             # yalm from an exit box: unreached floor there is the way on past the exit (the brief's rule)
 JOINED = 1.0                # yalm: floor nobody walks must lie this close to walkable floor or a room to be this place's
+TRACES = ('geometry', 'traces')     # in the map's cache: the layers traced before (geolines.walls.trace)
 WATER = 'water'             # extract/water.webp: the water seen from above, under the floor and walkways
 WATER_TOL = 1.0             # yalm a layer's top surface may stand over the water and still show it (the water mesh)
 WALLS = 'walls.svg'         # extract/walls.svg: each layer's wall lines from its trimmed geometry (SPEC 30)
@@ -578,7 +579,8 @@ def write_walls(bundle, sc, sp, trim):
     """extract/walls.svg: the wall lines of each layer of the trim (geolines). Returns {layer: the tracer's stats}."""
     from .extract_tools import resolve_names
     from .geolines import walls
-    return walls.write(os.path.join(bundle.extract, WALLS), sc, sp, resolve_names(trim, sc), bundle.frame())
+    return walls.write(os.path.join(bundle.extract, WALLS), sc, sp, resolve_names(trim, sc), bundle.frame(),
+                       cache=bundle.path(*TRACES))
 
 
 def layer_tops(bundle, sc, sp, trim, ctx):
@@ -804,9 +806,9 @@ def summary_text(summs, tot=None, rooms=None):
     return '\n'.join(lines)
 
 
-def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None):
+def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=None):
     """Coverage of every layer of `trim` (default zones' trim.json) and overall: (text, report dict, per-layer
-    (status, hider, render))."""
+    (status, hider, render)). `keep`, a dict, gets all of it, for a `build` of the same trim."""
     from .texture import context
     frame = bundle.frame()
     sc = sc or scene(bundle, client)
@@ -834,15 +836,19 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None):
         report['rooms'] = room_report(bundle, sc, sp, per, trim)
     report['notfloor'] = NF.rows(sp)
     report['notfloor_u2'] = round(sp.get('notfloor_reached', 0) * sp['cell_u2'], 1)
-    return summary_text(summs, tot, report.get('rooms')) + NF.text(report['notfloor']) + \
-        f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}', report, per
+    text = summary_text(summs, tot, report.get('rooms')) + NF.text(report['notfloor']) + \
+        f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}'
+    if keep is not None:
+        keep.update(trim=trim, sc=sc, sp=sp, text=text, report=report, per=per)
+    return text, report, per
 
 
 # ---- build ---------------------------------------------------------------------------------------------------------
 
-def build(bundle, client=None):
+def build(bundle, client=None, measured=None):
     """Replays trim.json: texture and height map per layer in the map's cache folder (Bundle.extract),
-    coverage in the sidecars, overlays and cover.json in the run's extract/."""
+    coverage in the sidecars, overlays and cover.json in the run's extract/. `measured`: what cover_all kept a moment
+    ago (agent-out's check), used as it is when it is of this very trim and the data's floor did not change since."""
     from .texture import context
     t0 = time.time()
     MADE.forget(bundle, 'extract')
@@ -851,8 +857,10 @@ def build(bundle, client=None):
     if not trim['layers']:
         raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no layers')
     redone = NF.refresh(bundle, trim)          # the data's floor without what is not floor, before anything reads it
-    sc = scene(bundle, client)
-    sp = floor_spans(bundle, trim, sc)
+    if redone or not measured or measured['trim'] != trim:
+        measured = None
+    sc = measured['sc'] if measured else scene(bundle, client)
+    sp = measured['sp'] if measured else floor_spans(bundle, trim, sc)
     notfloor = NF.sidecar(bundle, sp)
     gr = grids(frame['s'])
     folder = bundle.extract
@@ -862,7 +870,8 @@ def build(bundle, client=None):
     from .extract_tools import resolve_names
     named = {lay['name']: lay for lay in resolve_names(trim, sc)['layers']}
     try:
-        text, report, per = cover_all(bundle, sc=sc, sp=sp, ctx=ctx)
+        text, report, per = [measured[k] for k in ('text', 'report', 'per')] if measured else \
+            cover_all(bundle, sc=sc, sp=sp, ctx=ctx)
         by_name = {s['layer']: s for s in report['layers']}
         for lay in trim['layers']:
             name = lay['name']

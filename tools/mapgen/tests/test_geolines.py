@@ -3,11 +3,14 @@ squaring moves a corner at most 1 px, tidy leaves whole pixels without sub-pixel
 written, its ids from each line's content; layers traced in parallel as serially. Made-up lines only, in px with heights
 in yalm."""
 import hashlib
+import os
 import random
 import re
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from types import SimpleNamespace
+from unittest import mock
 
 import numpy as np
 import shapely
@@ -392,6 +395,54 @@ class Parallel(unittest.TestCase):
         groups = lambda res: [(lay.name, lines) for lay, (lines, _) in zip(layers, res)]
         self.assertEqual(W.svg(groups(ser)), W.svg(groups(par)))
         self.assertIsNone(W._LAYERS)
+
+
+class Kept(unittest.TestCase):
+    """A layer traced before comes from the map's cache; anything the trace depends on makes another key."""
+
+    FRAME = {'s': 1.5, 'record': {'off_x': 0, 'off_y': 0}}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        p = mock.patch.object(W, 'layer_lines', side_effect=fake_lines)
+        self.traced = p.start()
+        self.addCleanup(p.stop)
+
+    def lay(self, name='L1', **kw):
+        a = {'tri': np.zeros((2, 3, 3)), 'alpha': np.zeros(2, bool), 'scenery': np.zeros(2, bool), 'cut': None, **kw}
+        return D.Layer(name, **a)
+
+    def trace(self, layers, frame=None):
+        """(walls.svg of the layers, how many were traced for it)"""
+        n = self.traced.call_count
+        got = W.trace(layers, frame or self.FRAME, workers=1, cache=self.tmp.name)
+        return W.svg([(lay.name, lines) for lay, (lines, _) in zip(layers, got)]), self.traced.call_count - n
+
+    def test_once(self):
+        first, n = self.trace([self.lay(), self.lay('L2', tri=np.ones((2, 3, 3)))])
+        self.assertEqual(n, 2)
+        self.assertEqual(self.trace([self.lay(), self.lay('L2', tri=np.ones((2, 3, 3)))]), (first, 0))
+        self.assertEqual(self.trace([self.lay(), self.lay('L2', tri=np.full((2, 3, 3), 2.0))])[1], 1)   # the other stands
+        st = W.trace([self.lay()], self.FRAME, workers=1, cache=self.tmp.name)[0][1]
+        self.assertEqual((st['kept'], st['seconds']), (True, 0.0))      # cover.json's times are this run's
+
+    def test_what_makes_it_another(self):
+        self.trace([self.lay()])
+        for kw in ({'alpha': np.ones(2, bool)}, {'scenery': np.ones(2, bool)}, {'cut': np.zeros((4, 4))}):
+            self.assertEqual(self.trace([self.lay(**kw)])[1], 1, kw)
+        self.assertEqual(self.trace([self.lay()], {**self.FRAME, 's': 2.0})[1], 1)
+        self.assertEqual(self.trace([self.lay()], {**self.FRAME, 'record': {'off_x': 4, 'off_y': 0}})[1], 1)
+        self.assertEqual(self.trace([self.lay()])[1], 0)
+
+    def test_a_torn_file_is_traced_again_and_old_ones_go(self):
+        self.trace([self.lay()])
+        with open(os.path.join(self.tmp.name, os.listdir(self.tmp.name)[0]), 'wb') as fh:
+            fh.write(b'x')
+        self.assertEqual(self.trace([self.lay()])[1], 1)
+        for k in range(W.KEPT + 3):
+            self.trace([self.lay(tri=np.full((2, 3, 3), float(k + 5)))])
+        self.assertEqual(len(os.listdir(self.tmp.name)), W.KEPT)
 
 
 class SurfaceBlocks(unittest.TestCase):

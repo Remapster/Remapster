@@ -208,8 +208,8 @@ Hand-placed keys count under their own key (`zone_1`); generated ones under the 
 | 96 | Fort Karugo-Narugo [S] | travel | 0 | 0 | 0 | 1 | 0 | 1 |
 | 97 | Meriphataud Mountains [S] | zonelines | 6 | 5 | 1 | 0 | 0 | 0 |
 | 97 | Meriphataud Mountains [S] | travel | 0 | 0 | 0 | 1 | 0 | 1 |
-| 98 | Sauromogue Champaign [S] | zonelines | 4 | 3 | 0 | 1 | 1 | 0 |
-| 98 | Sauromogue Champaign [S] | travel | 0 | 0 | 0 | 1 | 0 | 1 |
+| 98 | Sauromugue Champaign [S] | zonelines | 4 | 3 | 0 | 1 | 1 | 0 |
+| 98 | Sauromugue Champaign [S] | travel | 0 | 0 | 0 | 1 | 0 | 1 |
 | 99 | Castle Oztroja [S] | zonelines | 1 | 0 | 1 | 0 | 0 | 0 |
 | 99 | Castle Oztroja [S] | travel | 0 | 0 | 0 | 0 | 0 | 0 |
 | 100 | West Ronfaure | zonelines | 8 | 3 | 5 | 0 | 0 | 0 |
@@ -252,8 +252,8 @@ Hand-placed keys count under their own key (`zone_1`); generated ones under the 
 | 118 | Buburimu Peninsula | travel | 0 | 0 | 0 | 3 | 0 | 4 |
 | 119 | Meriphataud Mountains | zonelines | 4 | 2 | 2 | 0 | 0 | 0 |
 | 119 | Meriphataud Mountains | travel | 0 | 0 | 0 | 4 | 0 | 5 |
-| 120 | Sauromogue Champaign | zonelines | 5 | 3 | 1 | 1 | 1 | 0 |
-| 120 | Sauromogue Champaign | travel | 0 | 0 | 0 | 4 | 0 | 4 |
+| 120 | Sauromugue Champaign | zonelines | 5 | 3 | 1 | 1 | 1 | 0 |
+| 120 | Sauromugue Champaign | travel | 0 | 0 | 0 | 4 | 0 | 4 |
 | 121 | The Sanctuary of Zi'Tah | zonelines | 5 | 4 | 1 | 0 | 0 | 0 |
 | 121 | The Sanctuary of Zi'Tah | travel | 0 | 0 | 0 | 3 | 0 | 4 |
 | 122 |  | zonelines | 2 | 0 | 0 | 0 | 2 | 0 |
@@ -1190,7 +1190,7 @@ Unplaced: `survival_guide` x1 (no position from live_capture).
 
 Unplaced: `survival_guide` x1 (no position from live_capture).
 
-### 98 Sauromogue Champaign [S]
+### 98 Sauromugue Champaign [S]
 
 3 matched (median 31 px).
 
@@ -1531,7 +1531,7 @@ Unplaced: `survival_guide` x1 (no position from live_capture); `unity_junction` 
 
 Unplaced: `geomagnetic_fount` x1 (no position from live_capture); `survival_guide` x1 (no position from live_capture); `unity_junction` x3 (no position from live_capture).
 
-### 120 Sauromogue Champaign
+### 120 Sauromugue Champaign
 
 3 matched (median 31 px).
 

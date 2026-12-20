@@ -1669,7 +1669,7 @@ def parser():
     s.add_argument('--scale', type=float, default=2.0, help='raster cells a px (2)')
     s.add_argument('--features', help='the features.geojson (default beside the drawing, else beside svgq)')
     s.add_argument('--walkable', help='a walkable.geojson: the walls that cut a data floor piece (default beside the '
-                   'drawing, in the repository; a sandbox has none)')
+                   'drawing; in a sandbox rooms.geojson, the rooms\' floors only)')
     s.add_argument('--no-walkable', action='store_true', help='do not look for data floor cuts')
     s = sub.add_parser('doors', parents=[common], help='each door: the lines at it and its opening (svgreach.py)')
     s.add_argument('--box', type=float, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'), help='only doors in this box')

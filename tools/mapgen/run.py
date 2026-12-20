@@ -71,9 +71,23 @@ def _flock(path, wait=True):
         yield
 
 
-def heavy_lock(repo='.'):
+LOCK_WAIT = 1.0                             # seconds: a shorter wait for the heavy lock is not logged
+
+
+def heavy_lock(repo='.', bundle=None):
+    """The heavy lock as a context factory, `heavy(role)`: a wait for it of LOCK_WAIT or more goes into the bundle's run
+    log and run.json's steps as `lock wait`, with the role it was for, if any."""
     path = os.path.expanduser(local_settings(repo).get('heavyLock') or HEAVY_LOCK)
-    return lambda: _flock(path)
+
+    @contextlib.contextmanager
+    def heavy(role=None):
+        t0 = time.time()
+        with _flock(path):
+            if bundle is not None and time.time() - t0 >= LOCK_WAIT:
+                bundle.log('lock-wait', t0, **({'role': role} if role else {}))
+                SN.step(bundle, 'lock wait', t0, role=role)
+            yield
+    return heavy
 
 
 # ---- claude -p ----------------------------------------------------------------------------------------------------------
@@ -492,7 +506,8 @@ def timing_rows(bundle):
     for role, x in doc.get('roles', {}).items():
         for e, (api, usd) in zip(x.get('runs', []), SN.spent(x.get('runs', []))):
             for i, p in enumerate(e.get('parts') or [{**e, 'duration_api_ms': api, 'cost_usd': usd}]):
-                rows.append((p.get('start', ''), role, e['round'] if not i else f'{e["round"]}, sent back',
+                began = p.get('start', '') if i else e.get('launched_at') or e.get('start', '')    # not agent-in's
+                rows.append((began, role, e['round'] if not i else f'{e["round"]}, sent back',
                              e.get('why', '') if not i else 'cells', p.get('wall_s', ''), sec(p.get('duration_ms')),
                              sec(p.get('duration_api_ms')), p.get('num_turns') or '',
                              '' if p.get('cost_usd') is None else round(p['cost_usd'], 2)))

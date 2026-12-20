@@ -1212,8 +1212,8 @@ def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_p
 # ---- walls ---------------------------------------------------------------------------------------------------------
 
 def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=None, px=1200):
-    """Traces the wall lines of the trim (one layer, or all) into views/, never the cache: walls-<tag>.svg and a PNG
-    of the lines over the layer's texture. With a box, only geometry near it is traced (lines at the box's edge may
+    """Traces the wall lines of the trim (one layer, or all) into views/: walls-<tag>.svg and a PNG of the lines over
+    the layer's texture; a whole trace also keeps its layers in the cache's geometry/traces/ for agent-out. With a box, only geometry near it is traced (lines at the box's edge may
     be cut short). Returns (text, svg path, png paths)."""
     from PIL import ImageDraw
     from .geolines import detect as D, walls as W
@@ -1225,14 +1225,16 @@ def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=No
     if layer_name:
         t = {**t, 'layers': [X.layer_named(t, layer_name)]}
     groups, lines = [], []
-    for lay in D.load_layers(sc, sp, t, frame):
+    layers = D.load_layers(sc, sp, t, frame)
+    whole = None if box is not None else W.trace(layers, frame, cache=bundle.path(*X.TRACES))      # agent-out's replay finds them
+    for k, lay in enumerate(layers):
         if box is not None:
             uv = D.to_px(frame, lay.tri.reshape(-1, 3), 512).reshape(-1, 3, 2)
             pad = 8.0
             keep = ((uv[:, :, 0].max(1) >= box[0] - pad) & (uv[:, :, 0].min(1) <= box[2] + pad) &
                     (uv[:, :, 1].max(1) >= box[1] - pad) & (uv[:, :, 1].min(1) <= box[3] + pad))
             lay = dataclasses.replace(lay, tri=lay.tri[keep], alpha=lay.alpha[keep], scenery=lay.scenery[keep])
-        ln, st = W.layer_lines(lay, frame)
+        ln, st = whole[k] if whole else W.layer_lines(lay, frame)
         if box is not None:
             b = [x * 4 for x in box]
             ln = [x for x in ln if (x.pts[:, 0].max() >= b[0]) and (x.pts[:, 0].min() <= b[2]) and
