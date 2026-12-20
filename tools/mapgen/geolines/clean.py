@@ -17,6 +17,21 @@ Steps, in this order (the only rules that touch a line):
    dropped. A detour round floor (a niche, a doorway) stays. (Akaden, 2026-12-19: flatten/cornerize columns.)
 6. corners: a corner within SQUARE_MOVE px of exactly 90 degrees is squared by moving the corner point alone, the least
    distance (onto the circle over its two neighbours).
+7. tidy, last in every round of 3 to 6 (a, the straightening, in the first round only): whole pixels and no
+   sub-pixel zigzags (Akaden, 2026-12-19). In this order:
+   a. straighten: an open line's end segment shorter than STUB px goes (its end is free); a segment shorter than STUB
+      between two that turn (a clipped corner) becomes the corner where those two meet, when that is within JOG px;
+      then Douglas-Peucker at JOG px merges near-straight runs and drops jogs and nicks. A point dropped is at most JOG
+      px from the line kept; real corners (further off than JOG) stay where they are, and a curve stays a chain of
+      chords no further than JOG px from it.
+   b. round: every point to a whole pixel. Points that are one point (shared by lines) stay one; a near-upright or
+      near-level segment (at most AXIS px and AXIS_DEG off) keeps its ends on one column or row, so a straight wall
+      does not tip over by rounding. Before that, a free end within TEE px of another line on its level is put on it
+      and the two share that point, so a T keeps touching (and does not cross) once rounded.
+   c. drop repeated points, points left exactly on the line of their neighbours, and lines that collapse (an open line
+      under 1 px, a closed one with no area).
+   a and b move a line at most TIDY_MOVE px (Hausdorff distance); a T's end moves at most TEE px more. Nothing else
+   changes. The hard checks run after it, so they hold for the lines as written.
 """
 import numpy as np
 import shapely
@@ -37,13 +52,24 @@ COLUMN_PATH = 20.0    # px: about 6 yalm round the column (two sides and its fac
 COLUMN_TURN = 30.0    # degrees: walls either side of a corner column meet at 90 +- this
 GAP = JOIN + 1.0      # px: the narrowest gap step 3 leaves where it drops a piece
 MIN_PIECE = 2.0       # px: shorter leftovers of steps 3 and 4 are dropped
+STUB = 1.5            # px: an end hook or clipped corner this short is mesh seam noise, not wall; rounding would turn
+                      # one of 1 to 1.5 px into a 1 px tick (Akaden: drop stubs "under about 1 px")
+JOG = 0.75            # px: Douglas-Peucker tolerance; jogs and nicks in the traced meshes are 0.4 to 0.7 px deep, and
+                      # a curve keeps chords within 0.75 px of it (a 60 px radius keeps a point every 19 px or closer)
+AXIS = 1.0            # px: a segment at most this far and at most AXIS_DEG off upright or level ...
+AXIS_DEG = 5.0        # degrees: ... is drawn exactly upright or level once rounded
+TIDY_MOVE = max(STUB, JOG) + float(np.hypot(AXIS / 2 + 0.5, 0.5))   # px: the most 7a and 7b move a line (2.6)
 
 
 class Line:
-    __slots__ = ('pts', 'closed')
+    __slots__ = ('pts', 'closed', 'h')
 
-    def __init__(self, pts, closed=False):
+    def __init__(self, pts, closed=False, h=None):
         self.pts, self.closed = np.asarray(pts, float), closed
+        self.h = h            # the line's height in yalm for walls.svg when set (tidy keeps the traced one)
+
+    def height(self):
+        return float(np.median(self.pts[:, 2])) if self.h is None else self.h
 
     def ring(self):
         return np.vstack([self.pts, self.pts[:1]]) if self.closed else self.pts
@@ -211,8 +237,9 @@ def walk(E, nodes, straight_deg=60.0):
 
 # ---- 2. collinear ----------------------------------------------------------------------------------------------------
 
-def _dp(P, tol):
-    """Indices kept by Douglas-Peucker over P (N,2): every dropped point is within tol of the kept chord over it."""
+def _dp(P, tol, segment=False):
+    """Indices kept by Douglas-Peucker over P (N,2): every dropped point is within tol of the kept chord's line over it
+    (of the chord itself with `segment`, so a point past the chord's end is not dropped)."""
     keep = np.zeros(len(P), bool)
     keep[[0, -1]] = True
     stack = [(0, len(P) - 1)]
@@ -224,7 +251,11 @@ def _dp(P, tol):
         d = b - a
         L = np.hypot(*d)
         q = P[i + 1:j] - a
-        dist = np.abs(q[:, 0] * d[1] - q[:, 1] * d[0]) / L if L > 1e-12 else np.hypot(q[:, 0], q[:, 1])
+        if segment and L > 1e-12:
+            t = np.clip((q @ d) / L ** 2, 0, 1)
+            dist = np.hypot(*(q - t[:, None] * d).T)
+        else:
+            dist = np.abs(q[:, 0] * d[1] - q[:, 1] * d[0]) / L if L > 1e-12 else np.hypot(q[:, 0], q[:, 1])
         k = int(np.argmax(dist))
         if dist[k] > tol:
             keep[i + 1 + k] = True
@@ -232,15 +263,15 @@ def _dp(P, tol):
     return np.flatnonzero(keep)
 
 
-def collinear(lines, tol=COLLINEAR):
+def collinear(lines, tol=COLLINEAR, segment=False):
     out = []
     for ln in lines:
         P = ln.pts
         if ln.closed:
             far = int(np.argmax(np.linalg.norm(P[:, :2] - P[0, :2], axis=1)))
             R = np.vstack([P, P[:1]])
-            k1 = _dp(R[:far + 1, :2], tol)
-            k2 = _dp(R[far:, :2], tol) + far
+            k1 = _dp(R[:far + 1, :2], tol, segment)
+            k2 = _dp(R[far:, :2], tol, segment) + far
             keep = np.unique(np.r_[k1, k2]) % len(P)
             keep = np.unique(keep)
             # the seam point (index 0) also goes when it is on the line of its neighbours
@@ -252,7 +283,7 @@ def collinear(lines, tol=COLLINEAR):
             if len(keep) >= 3:
                 out.append(Line(P[keep], True))
         else:
-            out.append(Line(P[_dp(P[:, :2], tol)], False))
+            out.append(Line(P[_dp(P[:, :2], tol, segment)], False))
     return out
 
 
@@ -465,14 +496,15 @@ def _segments(lines):
 
 # ---- 3. duplicates ---------------------------------------------------------------------------------------------------
 
-def duplicates(lines, is_floor, probe, min_win, beside=BESIDE):
+def duplicates(lines, is_floor, probe, min_win, beside=BESIDE, reach=None):
     """Where two lines run side by side, drop one's piece there: the one that does not face floor. Each line of a pair
     is probed `probe` px off on its side away from the other. The shorter goes, unless the two are the faces of one
     wall (no floor between them) and the shorter faces floor (floor at its own height in at least half the probes: the
     face to the street) while the longer does not (its back, or the rim beyond it), and it is at least `min_win` px
     long. With floor between (a kerb in front of a wall) the shorter always goes. A line that folds back beside itself
     gives up one of the two places. A dropped piece leaves a gap of at least GAP px.
-    is_floor(points px (K,2), h (K,)) -> mask. Returns (lines, lines cut)."""
+    is_floor(points px (K,2), h (K,)) -> mask. reach: how near counts as side by side (default `beside`).
+    Returns (lines, lines cut)."""
     if len(lines) < 2:
         return lines, 0
     lens = np.array([ln.length() for ln in lines])
@@ -486,7 +518,7 @@ def duplicates(lines, is_floor, probe, min_win, beside=BESIDE):
     samp = [_samples(ln) for ln in lines]
     near = {}       # line i -> per side-by-side sample: sample index, partner line, away unit vector, midpoint, foot arc
     for i, (P, s, D) in enumerate(samp):
-        si, sj = tree.query(shapely.points(P[:, :2]), predicate='dwithin', distance=beside)
+        si, sj = tree.query(shapely.points(P[:, :2]), predicate='dwithin', distance=beside if reach is None else reach)
         o = own[sj]
         d = (B[sj] - A[sj])[:, :2]
         L = np.maximum(np.linalg.norm(d, axis=1), 1e-12)
@@ -762,14 +794,253 @@ def square(lines, move=SQUARE_MOVE, window=SQUARE_WINDOW):
     return out, squared, refused
 
 
+# ---- 7. tidy ---------------------------------------------------------------------------------------------------------
+
+TEE = 1.0             # px: a free end this close to another line on its level ends on it (a T): step 4's cuts end
+                      # exactly on the other line, and a round's collinear step can take the point there away again
+CORNER_TURN = 20.0    # degrees: neighbours of a short segment turning less than this are a jog or a curve, not a corner
+
+
+def _key(p):
+    return (round(float(p[0]), 6), round(float(p[1]), 6))
+
+
+def _tees(lines, level_dh=LEVEL_DH):
+    """A free end within TEE px of another line on its level is put on it, at the nearest point, and that point
+    becomes a point of both lines (a vertex of the other line when it is within TEE of one), so the two keep touching
+    through rounding. In place; returns how many ends were put on a line."""
+    if len(lines) < 2:
+        return 0
+    use = {}
+    for ln in lines:
+        for p in ln.pts:
+            use[_key(p)] = use.get(_key(p), 0) + 1
+    made = 0
+    for i in range(len(lines)):
+        if lines[i].closed:
+            continue
+        for e in (0, -1):
+            segs, own, A, B = _segments(lines)
+            first = np.r_[0, np.flatnonzero(np.diff(own)) + 1]
+            P = lines[i].pts
+            if use[_key(P[e])] > 1:                          # already a point of another line (or of its own)
+                continue
+            best = None
+            for sj in shapely.STRtree(segs).query(shapely.Point(P[e, :2]), predicate='dwithin', distance=TEE):
+                j = own[sj]
+                if j == i:
+                    continue
+                d = (B[sj] - A[sj])[:2]
+                t = float(np.clip(np.dot(P[e, :2] - A[sj, :2], d) / max(np.dot(d, d), 1e-12), 0, 1))
+                foot = A[sj] + t * (B[sj] - A[sj])
+                dist = float(np.hypot(*(foot[:2] - P[e, :2])))
+                if abs(foot[2] - P[e, 2]) <= level_dh and dist <= TEE and (best is None or dist < best[0]):
+                    best = (dist, j, sj - first[j], t, foot)
+            if best is None:
+                continue
+            _, j, k, t, foot = best
+            Q = lines[j].ring()
+            L = np.hypot(*(Q[k + 1, :2] - Q[k, :2]))
+            if t * L <= TEE:
+                foot = Q[k]
+            elif (1 - t) * L <= TEE:
+                foot = Q[k + 1]
+            else:
+                R = np.insert(Q, k + 1, foot, 0)
+                lines[j] = Line(R[:-1] if lines[j].closed else R, lines[j].closed, lines[j].h)
+            P = P.copy()
+            P[e, :2] = foot[:2]
+            lines[i] = Line(P, False, lines[i].h)
+            use[_key(foot)] = use.get(_key(foot), 0) + 2
+            made += 1
+    return made
+
+
+def _dp_pinned(P, tol, pinned):
+    """Douglas-Peucker over an open chain P, keeping the pinned indices (and both ends)."""
+    cuts = sorted({0, len(P) - 1} | set(int(k) for k in pinned))
+    keep = []
+    for a, b in zip(cuts[:-1], cuts[1:]):
+        keep += list(_dp(P[a:b + 1, :2], tol, True)[:-1] + a)
+    return np.array(keep + [len(P) - 1])
+
+
+def _corners(P, closed, shared, counts):
+    """Step 7a's clipped corners: a segment under STUB px between two that turn becomes their meeting point."""
+    k = 0
+    while len(P) >= 4 and k < len(P):
+        n = len(P)
+        i, j = k, (k + 1) % n
+        k += 1
+        if not closed and (i < 1 or j > n - 2):
+            continue
+        a0, a1, b0, b1 = P[(i - 1) % n, :2], P[i, :2], P[j, :2], P[(j + 1) % n, :2]
+        if np.hypot(*(b0 - a1)) >= STUB or shared[i] or shared[j]:
+            continue
+        da, db = a1 - a0, b1 - b0
+        c = np.dot(da, db) / max(np.hypot(*da) * np.hypot(*db), 1e-12)
+        x = _line_x(a0, a1, b0, b1)
+        if np.degrees(np.arccos(np.clip(c, -1, 1))) < CORNER_TURN or x is None:
+            continue
+        X = x[0]
+        if np.hypot(*(X - a1)) > JOG or np.hypot(*(X - b0)) > JOG:
+            continue
+        P = P.copy()
+        P[i] = np.r_[X, (P[i, 2] + P[j, 2]) / 2]
+        P, shared = np.delete(P, j, 0), np.delete(shared, j)
+        counts['corners'] += 1
+        k = i
+    return P, shared
+
+
+def _straighten(P, closed, shared, counts):
+    """One line's points after step 7a. shared[k]: point k is also a point of another line (it stays put)."""
+    if not closed and not shared.any() and Line(P).length() < STUB:
+        return P[:0]                                         # a stub on its own
+    # end stubs: the end goes back over segments while they stay within STUB px of where it was
+    if not closed:
+        for side in (0, 1):
+            Q = P if side == 0 else P[::-1]
+            S = shared if side == 0 else shared[::-1]
+            k = 0
+            while k + 2 < len(Q) and not S[k] and np.hypot(*(Q[k + 1, :2] - Q[0, :2])) < STUB:
+                k += 1
+            if k:
+                counts['stubs'] += 1
+                Q, S = Q[k:], S[k:]
+            P, shared = (Q, S) if side == 0 else (Q[::-1], S[::-1])
+    P, shared = _corners(P, closed, shared, counts)
+    # Douglas-Peucker at JOG, shared points pinned
+    if closed:
+        if len(P) < 3:
+            return P
+        if shared.any():
+            r = int(np.flatnonzero(shared)[0])
+            R = np.vstack([np.roll(P, -r, 0), np.roll(P, -r, 0)[:1]])
+            S = np.r_[np.roll(shared, -r), True]
+            keep = _dp_pinned(R, JOG, np.flatnonzero(S))[:-1]
+            P, shared = R[keep], S[keep]
+        else:
+            c = collinear([Line(P, True)], JOG, True)
+            if not c:
+                return P[:0]
+            P = c[0].pts
+            shared = np.zeros(len(P), bool)
+    else:
+        keep = _dp_pinned(P, JOG, np.flatnonzero(shared))
+        P, shared = P[keep], shared[keep]
+    return _corners(P, closed, shared, counts)[0]
+
+
+def _round(lines):
+    """Every point to a whole pixel (step 7b), in place. One point stays one point; near-upright and near-level
+    segments keep their ends on one column or row."""
+    ids, xy = {}, []
+    idx = []
+    for ln in lines:
+        row = []
+        for p in ln.pts:
+            k = _key(p)
+            if k not in ids:
+                ids[k] = len(xy)
+                xy.append(p[:2])
+            row.append(ids[k])
+        idx.append(np.array(row, int))
+    xy = np.array(xy).reshape(-1, 2)
+    out = np.floor(xy + 0.5)
+    for ax in (0, 1):                                        # ax 0: upright segments share x; 1: level ones share y
+        par = list(range(len(xy)))
+
+        def find(a):
+            while par[a] != a:
+                par[a] = par[par[a]]
+                a = par[a]
+            return a
+        for ln, row in zip(lines, idx):
+            ring = np.r_[row, row[:1]] if ln.closed else row
+            for a, b in zip(ring[:-1], ring[1:]):
+                d = np.abs(xy[b] - xy[a])
+                if d[ax] <= AXIS and d[ax] <= d[1 - ax] * np.tan(np.radians(AXIS_DEG)):
+                    par[find(a)] = find(b)
+        groups = {}
+        for a in range(len(xy)):
+            groups.setdefault(find(a), []).append(a)
+        for g in groups.values():
+            v = xy[g, ax]
+            if np.all(v == np.floor(v)):                     # whole already (a later round): left as it is
+                continue
+            if len(g) > 1 and v.max() - v.min() <= AXIS:
+                out[g, ax] = np.floor((v.max() + v.min()) / 2 + 0.5)
+    for ln, row in zip(lines, idx):
+        ln.pts = np.c_[out[row], ln.pts[:, 2]]
+
+
+def _final(P, closed):
+    """Step 7c on one rounded line: no repeated points, none exactly on the straight line of its neighbours. None when
+    the line collapses."""
+    keep = [p for k, p in enumerate(P) if k == 0 or not np.array_equal(p[:2], P[k - 1, :2])]
+    P = np.array(keep)
+    if closed and len(P) > 1 and np.array_equal(P[0, :2], P[-1, :2]):
+        P = P[:-1]
+    changed = True
+    while changed and len(P) >= 3:
+        changed = False
+        n = len(P)
+        for k in (range(n) if closed else range(1, n - 1)):
+            a, b, c = P[k - 1, :2], P[k, :2], P[(k + 1) % n, :2]
+            u, v = b - a, c - b
+            if u[0] * v[1] - u[1] * v[0] == 0 and np.dot(u, v) > 0:
+                P = np.delete(P, k, 0)
+                changed = True
+                break
+    if closed:
+        if len(P) < 3 or shapely.Polygon(P[:, :2]).area == 0:
+            return None
+    elif len(P) < 2:
+        return None
+    return P
+
+
+def tidy(lines, straighten=True):
+    """Step 7: straighten, round to whole pixels, drop what collapses (see the module notes). Heights in walls.svg stay
+    the traced ones. Without `straighten` (the rounds after the first) only new points are rounded: straightening
+    lines already straightened and rounded would move them again. Returns (lines, counts: stubs, corners, tees, collapsed, and move_px, the most any line moved
+    (Hausdorff distance between it before and after))."""
+    counts = {'stubs': 0, 'corners': 0, 'tees': 0, 'collapsed': 0, 'move_px': 0.0}
+    lines = [Line(ln.pts, ln.closed, ln.height()) for ln in lines]
+    counts['tees'] = _tees(lines)
+    before = [shapely.LineString(ln.ring()[:, :2]) for ln in lines]
+    use = {}
+    for ln in lines:
+        for p in ln.pts:
+            use[_key(p)] = use.get(_key(p), 0) + 1
+    for ln in lines:
+        own = {}
+        for p in ln.pts:
+            own[_key(p)] = own.get(_key(p), 0) + 1
+        shared = np.array([use[_key(p)] > own[_key(p)] for p in ln.pts])
+        if straighten:
+            ln.pts = _straighten(ln.pts, ln.closed, shared, counts)
+    alive = [k for k, ln in enumerate(lines) if len(ln.pts) >= 2]
+    lines = [lines[k] for k in alive]
+    _round(lines)
+    out = []
+    for k, ln in zip(alive, lines):
+        P = _final(ln.pts, ln.closed)
+        if P is None:
+            continue
+        new = Line(P, ln.closed, ln.h)
+        counts['move_px'] = max(counts['move_px'], shapely.hausdorff_distance(before[k], shapely.LineString(new.ring()[:, :2])))
+        out.append(new)
+    counts['collapsed'] = len(before) - len(out)
+    counts['move_px'] = round(float(counts['move_px']), 3)
+    return out, counts
+
+
 # ---- checks ----------------------------------------------------------------------------------------------------------
 
-def check(lines, squared):
-    """Hard checks: same-level crossings, lines still side by side another, pairs of ends of different lines left
-    unjoined within JOIN on one level, max squared-corner error (degrees)."""
-    beside = 0
-    if len(lines) > 1:
-        _, beside = duplicates([Line(ln.pts, ln.closed) for ln in lines], lambda q, h: np.zeros(len(q), bool), 1.0, 0.0)
+def square_errs(lines, squared):
+    """How far from 90 degrees each squared corner (x, y) still in the lines is."""
     want = set(squared)
     errs = []
     for ln in lines:
@@ -777,6 +1048,18 @@ def check(lines, squared):
         for k in range(n) if ln.closed else range(1, n - 1):
             if tuple(ln.pts[k, :2]) in want:
                 errs.append(abs(_angle(ln.pts[k - 1], ln.pts[k], ln.pts[(k + 1) % n]) - 90))
+    return errs
+
+
+def check(lines, squared):
+    """Hard checks: same-level crossings, lines still side by side another, pairs of ends of different lines left
+    unjoined within JOIN on one level, max squared-corner error (degrees)."""
+    beside = 0
+    if len(lines) > 1:
+        # strictly closer than BESIDE: whole-pixel lines exactly BESIDE apart are where step 3 left them
+        _, beside = duplicates([Line(ln.pts, ln.closed) for ln in lines], lambda q, h: np.zeros(len(q), bool), 1.0, 0.0,
+                               reach=BESIDE - 0.01)
+    errs = square_errs(lines, squared)
     E = np.array([e for ln in lines if not ln.closed for e in (ln.pts[0], ln.pts[-1])]).reshape(-1, 3)
     pr = cKDTree(E[:, :2]).query_pairs(JOIN, output_type='ndarray') if len(E) else np.zeros((0, 2), int)
     loose = int(sum(abs(E[a, 2] - E[b, 2]) <= LEVEL_DH and a // 2 != b // 2 for a, b in pr))
