@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-20",
+   "what": "extract cover passed (L0 0.990, L1 0.983, L2 0.997; all floor 0.991); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "houses-under-95",
+   "text": "Eight houses show 90-95% of their floor across L0 and L1: sa337, sa338, sa343, sa340, sa331, sa339, sa336, sa341. What is missing is the floor right under the upper gallery's edge, and the lower part of the inside stairs where the flight turns back over itself, mostly next to the stairwell hole. Each room's two storeys (L0 ground, L1 upper) read whole. Do not draw walls around these red patches.",
+   "applies_to": {
+    "box": [
+     110,
+     180,
+     430,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "tavern-under-ledge",
+   "text": "Part of the Lion Springs Tavern's ground floor (sa329, about 0 yalm) lies under a street-level ledge of the zone (about 6.9 yalm). In L0 the ledge shows. In L1 the ledge is cut away so the tavern's floor shows there. L1 is the layer that shows this part of the tavern whole.",
+   "applies_to": {
+    "sub_area": "sa329"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "guild-stacked",
+   "text": "The guild house has two stacked rooms: sa327 (upper, 8.8 and 13.5 yalm) lies over sa326 (lower, about 1 yalm). L0 shows sa327. The part of sa326 under it shows in L1.",
+   "applies_to": {
+    "box": [
+     130,
+     254,
+     148,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "l2-small",
+   "text": "L2 only targets the short stairs and top landings over the upper storeys (about 79 square map units in the house groups near Watchdog Alley, Pikeman's Way and Squire Alley). Everywhere else in L2 the roofs still stand, because L2 has no floor there to cut against. Take only those stairs from L2.",
+   "applies_to": {
+    "box": [
+     110,
+     180,
+     430,
+     282
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "north-gate-court",
+   "text": "The courtyard and passage at the top of the map, about u 255-300 and v 0-155, lead to Northern San d'Oria. The game's map only draws an arrow there. The floor there is unreached and is not trimmed.",
+   "applies_to": {
+    "box": [
+     240,
+     0,
+     335,
+     155
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-20"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f"
+   }
+  }
+ ]
+}
