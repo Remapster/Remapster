@@ -885,9 +885,11 @@ def _cells_made_of(folder):
 
 
 def first_review(bundle):
-    """Whether no review of the map was ever taken."""
+    """Whether no review of the map was ever taken, or none in this run: its reviewer is new to the map."""
     from . import review
-    return not any(lp.get('rounds') for lp in review.record(bundle).get('loops', []))
+    from . import session as SN
+    return not (any(lp.get('rounds') for lp in review.record(bundle).get('loops', []))
+                and any(e.get('end') for e in SN.runs(bundle, REVIEWER)))
 
 
 def cut_cells(bundle, folder=None, workers=None, repo='.'):

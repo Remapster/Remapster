@@ -276,8 +276,8 @@ def changed_notes(old, new):
 
 
 def open_findings(bundle, role):
-    """The findings open for the role, verbatim but for their history: zones/findings.json (remapster-findings/1) when there is one, else
-    the `fix` notes the open review loop's last review sent the role."""
+    """The findings open for the role, verbatim but for their history: zones/findings.json (remapster-findings/1) when
+    there is one, else the `fix` notes the open review loop's last review sent the role."""
     from . import notes as N
     from . import review as R
     p = os.path.join(bundle.zone, 'findings.json')
@@ -367,7 +367,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
                if e.get('out_kept') else []) + _saved(e))
     lines = [f'Round {k} of map {bundle.map}. {_session(e)}, same folder; START.md repeats this.']
     if k == 1 and not e.get('changed_inputs'):
-        lines.append('This is a first run (no send-back).')
+        lines.append('This is a first run' + ('.' if e.get('findings') or e.get('feedback') else ' (no send-back).'))
     else:
         lines.append('Inputs changed since your last run: '
                      + (', '.join(e['changed_inputs']) + (' (old copies in previous/)' if e.get('previous') or

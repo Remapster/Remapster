@@ -6,6 +6,7 @@ import io
 import json
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -256,6 +257,23 @@ class Loops(Base):
         self.assertEqual(self.ran(), ['reviewer2'])                        # the same session
         self.assertEqual([x['loop'] for x in F.load(self.b)['rounds']], [1, 2])
         self.assertEqual(SN.load(self.b)['state'], 'ended')
+
+    def test_a_new_run_on_a_reviewed_map(self):
+        """The run folder is new, the map's record is not: its reviewer has seen no cell, and a role's first run may
+        come with findings."""
+        self.review(1)
+        self.assertEqual(self.go()[0], 0)
+        sandbox._unlock(self.b.root)
+        shutil.rmtree(self.b.root)
+        self.assertTrue(sandbox.first_review(self.b))
+        R.start(self.b, 'Akaden', 'people added notes')
+        self.review(1, [MED])
+        self.review(2, changes=FIXED)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['reviewer1', 'cartographer1', 'decorator1', 'reviewer2'])
+        self.assertIn('This is a first run.\nOpen findings for you, verbatim: \n{"id": "F001"',
+                      self.message('cartographer', 1))
 
     def test_one_run_at_a_time(self):
         self.said = []
