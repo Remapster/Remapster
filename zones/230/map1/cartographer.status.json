@@ -55,95 +55,38 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 29 warnings in 1 rounds and 3 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "1fddaf2d950b2cc93a18609c7e90cabee239c4da",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-2-01",
-   "text": "L-7/L-8: drew the raised walkway on the west face of the block east of the sunken street as its own floor piece (floor-407, 1474-1497 x 902-1011, in 'verandas') with one solid drop edge (wall-408) on its north, west and south sides. Cut the street-level clutter on it: wall-319 (alcove frame), wall-161 (bracket), and the jogs at the start of wall-26 and wall-27 (cut, not moved); the block face is now one solid line, wall-27, which takes a straight joining segment across the recess at 918-938. Two departures from the note: (1) floor-407 is on floor-L0, not floor-L1. On floor-L1 drawcheck failed it as spill/roof (206 yalm^2), because the measured data counts this slab as unreached level-0 floor (floor.0.791decaa), not level 1. (2) No flight joins it: the heights drop from about 2.8 to -4 yalm on its north end (measure line at x 1485), so the north side is a drop edge too.",
-   "applies_to": {
-    "box": [
-     1472,
-     896,
-     1500,
-     1016
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-2-02",
-   "text": "F-7: removed wall-247; the hidden wall-94 stays, so the bridge floor-363 is no longer closed by a solid line.",
-   "applies_to": {
-    "box": [
-     704,
-     826,
-     750,
-     852
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-2-05",
-   "text": "D-8 Tanners' Guild: dropped wall-220, wall-221, wall-146, wall-145, wall-147, wall-181, wall-182 and wall-183. The L0 passage under the veranda slab now has two straight dashed edges: wall-409 (SE side, from the corner of wall-144 at 579,1004 to the door's SE jamb on the guild outline at 554,1027) and wall-410 (NW side, from the veranda's street-edge corner at 558,982 to the stair's side at 537,1003). Both sit on the measured edge. One solid line, wall-412 (534,1009 to the door's NW jamb at 546,1020), is the end of the slab over the passage. drawcheck asks for it: the slab drops 7.8 yalm there. So the chain is street, passage under the veranda, then the guild door (_6e6/_6e7) between wall-412 and wall-409.",
-   "applies_to": {
-    "box": [
-     520,
-     975,
-     590,
-     1035
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-2-06",
-   "text": "Removed the solid copy in each listed pair (wall-237, 239, 247, 248, 250, 251, 273, 244, 252, 282, 231, 232, 236, 277, 278). A script check found 16 more solid/hidden pairs; I kept only one line of each. Where the line is a walkway's drop over the street (street on both sides), I kept the solid line and dropped the hidden one (wall-69, 346, 92, 17). Where it is a building face under a walkway, I kept a single dashed line: dropped wall-241, 240, 249, 253, 233, 234, and turned wall-238, wall-245 and wall-235 to walls-hidden in place of their shorter hidden copies (wall-63, 86, 87, 223, 343). The 2 px hidden speck wall-88 went too. drawcheck still warns that some street edges under upper floors are only partly dashed (the crossings warnings), as before.",
-   "applies_to": {
-    "box": [
-     495,
-     760,
-     1670,
-     1045
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-2-08",
-   "text": "Removed wall-13 (Lion Square bench), wall-108 and wall-109 (kerb boxes).",
-   "applies_to": {
-    "box": [
-     836,
-     742,
-     1549,
-     968
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-2-09",
-   "text": "Removed the specks wall-61, 162, 237, 280, 81, 84, 246, 258, 271, 243, 269, 308, 10, 165, 188, 190, 266 and 339, the J-9/d4 stub (it is wall-152 in this file, 1323,1182-1190), and the hidden fragments wall-158, wall-171, wall-62, wall-163, wall-187, wall-25, wall-166 and wall-189. Cut the tick at the start of wall-133 (G-10/c3) and the corner tick of wall-114 (K-10/b3). Three specks were joints: wall-271 (now a segment of wall-270, merged with wall-178), wall-81 (wall-82 now runs on to wall-242's corner), and wall-308 (now part of the stable wall, see review-1-2-10). wall-243 covered a veranda drop at 707-722,1005-1007; that is now one 7-yalm line, wall-411.",
+   "id": "review-1-3-08",
+   "text": "D-8 Tanners' Guild gallery: replaced the three ragged L1 pieces (floor-369, floor-367, floor-366), the stubs and dashes at D-8/c1 (wall-274, wall-71) and E-8/a3 (wall-261, wall-336) and the split street edge (wall-219, wall-262, wall-144) with one L1 polygon, floor-413 (the crossing over the passage to the Tanners' door), and one edge line, wall-414, along the gallery's whole street side. The rest of the band is level 0 at 8.7 yalm in the data and stays in floor-347: one L1 shape over the whole band fails spill/roofs.",
    "applies_to": {
     "box": [
      500,
-     760,
-     1670,
-     1300
+     950,
+     610,
+     1060
     ]
    },
    "units": "px"
@@ -151,13 +94,13 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-2-10",
-   "text": "J-11/I-11: the stable square's outer wall is now one line, wall-198, made of wall-198, wall-56, wall-308, wall-55 and wall-48 with every traced point kept. Both 8 px gaps (1253,1372-1380 and 1206-1214,1420) are closed by straight joining segments.",
+   "id": "review-1-3-10",
+   "text": "I-11: cut the 13 px stub (1163,1391)-(1163,1404) off the start of wall-58; it now starts at its corner (1162.9,1403.9).",
    "applies_to": {
     "box": [
-     1170,
-     1310,
-     1260,
+     1150,
+     1385,
+     1195,
      1425
     ]
    },
@@ -166,14 +109,59 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-2-12",
-   "text": "Not drawn. The heights do not support it: measure line along y 1080 and y 1100 across both lawn beds and the central strip reads -2.0 to -2.1 yalm all the way, with no step. Down x 1080 the bed rises evenly from -2.1 to 0, again with no step. The only steps are at the pedestals (about 1060,1120). A kerb line would mark a drop that is not there. The decorator may want to show the lawns as grass beds.",
+   "id": "review-1-3-11",
+   "text": "L-6: removed wall-203, the inner diamond inside the fountain; the fountain is the decorator's.",
    "applies_to": {
     "box": [
-     1020,
-     1040,
-     1290,
-     1120
+     1520,
+     790,
+     1552,
+     822
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "tanners-one-room",
+   "text": "Tanners' Guild: one union outline for rooms 326 and 327 (floor-386), open at _6e6/_6e7; the gallery is one shape (floor-413) with one edge line (wall-414); the small L1 tips P50 (D-8/c1) and P54 (E-8/a3) are dropped as floor, their faces are in wall-414.",
+   "applies_to": {
+    "box": [
+     504,
+     952,
+     608,
+     1112
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "no-residential-approach",
+   "text": "Nothing is drawn past the residential exit zmr0; floor-36 stays removed.",
+   "applies_to": {
+    "box": [
+     1644,
+     396,
+     1816,
+     580
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "tanners-gallery-level",
+   "text": "The Tanners' Guild gallery is one band in the game, but the data counts only its crossing over the passage as level 1 (floor-413); the rest is level-0 floor at 8.7 yalm, so the band takes two tints. The owner may want the data to treat it as level 1.",
+   "applies_to": {
+    "box": [
+     505,
+     955,
+     606,
+     1055
     ]
    },
    "units": "px"
@@ -182,7 +170,7 @@
    "by": "cartographer",
    "at": "2026-12-19",
    "id": "east-walkway-level",
-   "text": "The east walkway in the sunken street (floor-407) is drawn on floor-L0, because the data counts it as unreached level-0 floor; the west walkway (floor-353) is on floor-L1. They look alike in the game but take different tints. Its solid edge sets it apart from the street. The owner may want the data to treat it as level 1.",
+   "text": "The east walkway in the sunken street (floor-407) is drawn on floor-L0, because the data counts it as unreached level-0 floor; the west walkway (floor-353) is on floor-L1. The owner may want the data to treat it as level 1.",
    "applies_to": {
     "box": [
      1472,
@@ -197,7 +185,7 @@
    "by": "cartographer",
    "at": "2026-12-19",
    "id": "gate-terraces-not-floor",
-   "text": "The two raised terraces beside the gate to Northern San d'Oria (2.05 yalm) are not drawn as floor: they are unreached and not in 'Floor nobody walks', and drawcheck read them as roofs. The square's edge runs in front of them.",
+   "text": "The two raised terraces beside the gate to Northern San d'Oria (2.05 yalm) are not drawn as floor: unreached and read as roofs by drawcheck. The square's edge runs in front of them.",
    "applies_to": {
     "box": [
      1070,
@@ -212,7 +200,7 @@
    "by": "cartographer",
    "at": "2026-12-19",
    "id": "tavern-one-outline",
-   "text": "The tavern by Lion Square (sub-area 329) and the floor behind its doors (back stair and passage) are one outline in interiors. Its doors _6ek and _6en may sit inside that outline, not in an opening.",
+   "text": "The tavern by Lion Square (sub-area 329) and the floor behind its doors are one outline in interiors. Its doors _6ek and _6en may sit inside that outline, not in an opening.",
    "applies_to": {
     "box": [
      1395,
@@ -227,7 +215,7 @@
    "by": "cartographer",
    "at": "2026-12-19",
    "id": "tanners-guild-union",
-   "text": "Tanners' Guild: the ground room 326 and the smaller upper room 327 are drawn as one outline (the union). The doorway (_6e6/_6e7) is the opening on its NE side, onto the passage under the veranda.",
+   "text": "Tanners' Guild: the ground room 326 and the smaller upper room 327 are drawn as one outline (the union). The doorway (_6e6/_6e7) is the opening on its NE side, onto the passage under the gallery.",
    "applies_to": {
     "box": [
      520,
@@ -272,7 +260,7 @@
    "by": "cartographer",
    "at": "2026-12-19",
    "id": "verandas-for-decorator",
-   "text": "The wooden verandas and porch stairs are on floor-L1/L2 in the group 'verandas'. Their street-side edges are solid lines, and the street edges under them are dashed (walls-hidden). Where a building face runs under a veranda only the dashed line is kept. The porch stairs are plain floor: treads are the decorator's.",
+   "text": "The wooden verandas and porch stairs are on floor-L1/L2 in the group 'verandas'. Their street-side edges are solid lines, and the street edges under them are dashed (walls-hidden). The porch stairs are plain floor: treads are the decorator's.",
    "applies_to": {
     "box": [
      440,
@@ -330,6 +318,22 @@
    },
    "outputs": {
     "drawing.svg": "03ae4cac70997b997ff07a410a1aca52608a0f2b"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "1fddaf2d950b2cc93a18609c7e90cabee239c4da",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "drawing.svg": "14ec26be16a9f1b3c61327f04de3c0650367f028"
    }
   }
  ]
