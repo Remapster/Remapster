@@ -240,7 +240,7 @@ def check_op(where, op, extra_ops=()):
     kind = op.get('op')
     if kind in extra_ops:
         return []                                   # an op a later step adds (notfloor): its own checker
-    if kind not in OP_KEYS:
+    if not isinstance(kind, str) or kind not in OP_KEYS:
         return [f'{where}.op: one of {", ".join(TRIM_OPS)}, got {json.dumps(kind)}']
     errs = [f'{where}: unknown key {k!r} for {kind} ({", ".join(sorted(OP_KEYS[kind] - {"op"}))})'
             for k in op if k not in OP_KEYS[kind]]
@@ -286,11 +286,12 @@ def check_trim(trim, extra_ops=()):
             continue
         name = lay.get('name')
         w = name if isinstance(name, str) and name else f'layers[{i}]'
-        if not (isinstance(name, str) and re.match(r'^[A-Za-z0-9_-]+$', name)):
+        if not (isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9_-]+', name)):
             errs.append(f'{w}.name: letters, digits, - and _, got {json.dumps(name)}')
         elif name in seen:
             errs.append(f'{w}.name: two layers named {name!r}')
-        seen.add(name)
+        if isinstance(name, str):
+            seen.add(name)
         errs += [f'{w}: unknown key {k!r} (name, why, target, exclude, ops)' for k in lay
                  if k not in ('name', 'why', 'target', 'exclude', 'ops')]
         if 'why' in lay and not isinstance(lay['why'], str):

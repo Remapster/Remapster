@@ -37,6 +37,7 @@ import io
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -192,6 +193,9 @@ def label_problems(doc, bundle=None, repo='.'):
             out.append(f'label {i} has no id: {json.dumps(lab, ensure_ascii=False)[:80]}')
         elif fid in seen:
             out.append(f'label {i}: the id {fid} is there twice')
+        elif _not_xml(lab):
+            out.append(f'label {i} ({json.dumps(fid)}) has a control character, which no SVG can hold, in '
+                       + ', '.join(_not_xml(lab)))
         elif bundle is not None:
             try:
                 _draw_label(lab, isinstance(doc, dict) and doc.get('units') == 'px', bundle.frame(), repo)
@@ -207,7 +211,19 @@ def _draw_label(lab, px, frame, repo):
     """One label of labels.json as `build` draws it."""
     o = agent_ornament(LY.labels_scaled([lab], 1 / LY.PX)[0] if px else lab)
     for item in label_items({'generated': [o], 'manual': []}):
-        D.label_svg(item, frame, load_tokens(repo), zone_namer(repo))
+        fragment(D.label_svg(item, frame, load_tokens(repo), zone_namer(repo)))       # and it is XML
+
+
+NOT_XML = re.compile('[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]')
+
+
+def _not_xml(v, where=''):
+    """['<key>: U+0001'] for each string in a label with a character no SVG can hold."""
+    if isinstance(v, str):
+        m = NOT_XML.search(v)
+        return [f'{where}: U+{ord(m[0]):04X}'] if m else []
+    items = v.items() if isinstance(v, dict) else enumerate(v) if isinstance(v, list) else ()
+    return [x for k, w in items for x in _not_xml(w, f'{where}.{k}' if where else str(k))]
 
 
 def unreadable(bundle, repo='.'):

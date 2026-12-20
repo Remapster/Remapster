@@ -89,6 +89,13 @@ class TrimSchemaTests(unittest.TestCase):
         self.assertEqual(XT.check_trim({**TRIM, 'layers': [{**TRIM['layers'][0], 'ops': [
             {'op': 'notfloor', 'box': [0, 0, 1, 1]}]}]}, extra_ops=('notfloor',)), [])
 
+    def test_names_and_ops_of_any_type(self):
+        """A name or an op that is a list is said to be wrong; it does not crash the check."""
+        for name in (['L0'], {}, None, 'L0\n'):
+            errs = XT.check_trim({**TRIM, 'layers': [{**TRIM['layers'][0], 'name': name}]})
+            self.assertIn('.name: letters, digits, - and _', errs[0])
+        self.assertIn('.op: one of', XT.check_op('L0.ops[0]', {'op': ['cut'], 'why': 'x'})[0])
+
     def test_paths_and_edits(self):
         self.assertEqual(XT.parse_path('L0.ops[2].above'), ['L0', 'ops', 2, 'above'])
         with self.assertRaises(SystemExit):
