@@ -184,9 +184,12 @@ class AgentInTests(Sandbox):
         self.assertFalse(any('art' in rel.split('/')[-1].split('.')[0] for rel in man))
         sizes = json.load(open(self.path('style', 'stencils.json')))
         self.assertIn('tower', sizes)
+        sprite = open(self.path('style', 'stencils', 'stencils.svg')).read()
+        self.assertIn('id="rm-tower"', sprite)
         for name in sandbox.NO_STENCILS:                                       # the map draws none of these
             self.assertNotIn(f'style/stencils/{name}.svg', man)
             self.assertNotIn(name, sizes)
+            self.assertNotIn(f'id="rm-{name}"', sprite)
         for d in sandbox.WRITABLE:
             self.assertTrue(os.access(self.path(d), os.W_OK), d)
         self.assertFalse(os.access(self.path('brief.md'), os.W_OK))

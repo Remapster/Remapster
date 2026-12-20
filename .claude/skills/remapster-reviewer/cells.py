@@ -107,11 +107,14 @@ def file_sha(path, memo={}):
 
 def key_of(label, kind, cell, zoom=ZOOM):
     """The cache key of a cached type's picture of a cell: its inputs' contents (of its own layer: height:L1's are
-    heightmap.L1.*), the code, the cell and the zoom."""
+    heightmap.L1.*, and every layer's sidecar, since all height pictures share one colour scale), the code, the cell
+    and the zoom."""
     h = hashlib.sha256(f'{label}|{cell}|{zoom}|{TYPES}'.encode())
     layer = label.partition(':')[2]
     own = KEPT[kind] + (f'{layer}.' if layer else '')
-    names = sorted(n for n in os.listdir(BOX) if n.startswith(own) or n == 'frame.json')
+    shared = kind == 'height'
+    names = sorted(n for n in os.listdir(BOX) if n.startswith(own) or n == 'frame.json'
+                   or (shared and n.startswith(KEPT[kind]) and n.endswith('.json')))
     for n in names + ['ximap.py', os.path.join('skill', 'cells.py')]:
         h.update(n.encode() + file_sha(os.path.join(BOX, n)).encode())
     return h.hexdigest()[:32]

@@ -257,7 +257,7 @@ def _kept(path):
         with open(path, 'rb') as fh:
             lines, st = pickle.load(fh)
         os.utime(path)                            # used: among the newest again
-        return [C.Line(*x) for x in lines], st
+        return [C.Line(*x) for x in lines], {**st, 'seconds': 0.0, 't': {}, 'kept': True}   # no time spent this run
     except (OSError, ValueError, TypeError, EOFError, pickle.UnpicklingError):
         return None
 
@@ -273,9 +273,17 @@ def trace(layers, frame, workers=None, cache=None):
     for k, (lines, st) in zip(todo, _trace([layers[k] for k in todo], frame, workers) if todo else ()):
         got[k] = (lines, st)
         atomic_write(paths[k], pickle.dumps(([(ln.pts, ln.closed, ln.h) for ln in lines], st)))
-    old = sorted(glob.glob(os.path.join(glob.escape(cache), '*.pkl')), key=os.path.getmtime)[:-KEPT]
+    def mtime(p):
+        try:
+            return os.path.getmtime(p)
+        except OSError:                           # another trace of the map removed it
+            return 0.0
+    old = sorted(glob.glob(os.path.join(glob.escape(cache), '*.pkl')), key=mtime)[:-KEPT]
     for p in set(old) - set(paths):
-        os.remove(p)
+        try:
+            os.remove(p)
+        except FileNotFoundError:
+            pass
     return got
 
 

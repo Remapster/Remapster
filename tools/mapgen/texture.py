@@ -290,7 +290,8 @@ def made_from(bundle, client, levels):
                                                   sorted(frame['client'].get('sub_area_dats', {}), key=int)]
     dats = [p for p in map(client.path, ids) if p]
     cuts = [bundle.path('render', f'cut_L{lev}.npy') for lev in levels]
-    code = [__file__, mmb.__file__, imgio.__file__]
+    from . import bundle as B, check, collision, frame as F
+    code = [__file__, mmb.__file__, imgio.__file__, B.__file__, check.__file__, collision.__file__, F.__file__]
     return {'frame': [frame['s'], frame['record'], frame['params']['cut_above'], frame['tiers']], 'pillow': pillow,
             'levels': levels, 'files': [_sha(p) for p in dats + cuts + [bundle.path('geometry', 'walkable.geojson')] + code]}
 

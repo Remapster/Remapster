@@ -290,6 +290,8 @@ class BeforeTheLoop(unittest.TestCase):
         loop = R.start(self.b, 'runner', 'notes')
         self.assertEqual(loop['redo'], ['cartographer', 'decorator', 'compose'])
         self.assertEqual(loop['new_notes'], ['cartographer:gate', 'decorator:label'])
+        self.assertTrue(R.summary(self.b).endswith(
+            'open: the notes are for cartographer, decorator, compose first, then the review'))
         R.step_done(self.b, 'decorator')                                   # not in its turn: nothing
         self.assertEqual(R.next_step(self.b)['step'], 'cartographer')
 
@@ -695,20 +697,28 @@ class Sandbox(unittest.TestCase):
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
     def test_a_cached_picture_is_keyed_on_its_own_layer(self):
-        """245.md: a change to one layer's maps left the other layer's pictures to be drawn again."""
+        """245.md: a change to one layer's maps left the other layer's pictures to be drawn again. A height sidecar
+        still counts for every height picture: they share one colour scale, the floor range of all layers."""
         code = ('import sys; sys.path.insert(0, sys.argv[1]); import cells; '
                 'print(*(cells.key_of(l, l.split(":")[0], "H-8") for l in ("height:L0", "height:L1", "original")))')
         keys = lambda: subprocess.run([sys.executable, '-c', code, self.path('skill')], capture_output=True, text=True,
                                       check=True).stdout.split()
+
+        def with_file(name):
+            p = self.path(name)
+            with open(p, 'w') as fh:
+                fh.write('{}')
+            try:
+                return keys()
+            finally:
+                os.remove(p)
         was = keys()
-        p = self.path('heightmap.L1.json')
-        with open(p, 'w') as fh:
-            fh.write('{}')
-        try:
-            now = keys()
-        finally:
-            os.remove(p)
+        now = with_file('heightmap.L1.p9.webp')
         self.assertEqual((now[0], now[2]), (was[0], was[2]))
+        self.assertNotEqual(now[1], was[1])
+        now = with_file('heightmap.L1.json')
+        self.assertEqual(now[2], was[2])
+        self.assertNotEqual(now[0], was[0])
         self.assertNotEqual(now[1], was[1])
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
@@ -767,7 +777,10 @@ class Sandbox(unittest.TestCase):
         with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:        # a person's edit in the same review
             fh.write(MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,64"'))
         self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        stale = self.path('views', 'cells', next(c for c in cells if c not in drawn), 'before.webp')
+        open(stale, 'wb').close()                                          # what an older mg cut, in a cell that stands
         line, again = sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.assertFalse(os.path.exists(stale))
         self.assertIn('B-2', again)
         self.assertNotIn('every cell again', line)
         self.assertEqual(sorted(os.listdir(cache)), kept)

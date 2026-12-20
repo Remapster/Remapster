@@ -424,6 +424,8 @@ class Kept(unittest.TestCase):
         self.assertEqual(n, 2)
         self.assertEqual(self.trace([self.lay(), self.lay('L2', tri=np.ones((2, 3, 3)))]), (first, 0))
         self.assertEqual(self.trace([self.lay(), self.lay('L2', tri=np.full((2, 3, 3), 2.0))])[1], 1)   # the other stands
+        st = W.trace([self.lay()], self.FRAME, workers=1, cache=self.tmp.name)[0][1]
+        self.assertEqual((st['kept'], st['seconds']), (True, 0.0))      # cover.json's times are this run's
 
     def test_what_makes_it_another(self):
         self.trace([self.lay()])

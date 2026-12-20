@@ -1212,8 +1212,8 @@ def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_p
 # ---- walls ---------------------------------------------------------------------------------------------------------
 
 def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=None, px=1200):
-    """Traces the wall lines of the trim (one layer, or all) into views/, never the cache: walls-<tag>.svg and a PNG
-    of the lines over the layer's texture. With a box, only geometry near it is traced (lines at the box's edge may
+    """Traces the wall lines of the trim (one layer, or all) into views/: walls-<tag>.svg and a PNG of the lines over
+    the layer's texture; a whole trace also keeps its layers in the cache's geometry/traces/ for agent-out. With a box, only geometry near it is traced (lines at the box's edge may
     be cut short). Returns (text, svg path, png paths)."""
     from PIL import ImageDraw
     from .geolines import detect as D, walls as W

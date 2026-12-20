@@ -767,7 +767,9 @@ def summary(bundle):
     if 'end' in last:
         return f'{head}, completed: {last["end"]["how"]}'
     if not rounds:
-        return f'{head}, open: the first review is next'
+        left = [s for s in last.get('redo', []) if s not in last.get('done', [])]
+        return f'{head}, open: ' + (f'the notes are for {", ".join(left)} first, then the review' if left
+                                    else 'the first review is next')
     r = rounds[-1]
     if held(last):
         return f'{head}, open: the reviewer sends review {r["round"]} again'

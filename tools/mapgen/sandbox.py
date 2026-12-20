@@ -1032,6 +1032,8 @@ def _cut_cells(bundle, folder, workers):
     for c in folders():
         if todo == 'all' or c in todo:            # cut again, or nothing is drawn there now
             drop(c)
+        elif os.path.exists(os.path.join(root, c, 'before.webp')):     # mg cut these until 2026-12-20; now stale
+            os.remove(os.path.join(root, c, 'before.webp'))
     if not todo:
         if was.get('map') != state['map'] or was.get('prev') != state['prev']:      # they show this map too
             atomic_write(made, json_text({**was, **state}))
@@ -1209,7 +1211,11 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     os.makedirs(os.path.join(folder, 'style', 'stencils'), exist_ok=True)
     stencils = os.path.join(repo, STENCILS)
     for name in sorted(os.listdir(stencils)):
-        if os.path.isfile(os.path.join(stencils, name)) and name.removesuffix('.svg') not in NO_STENCILS:
+        if name == 'stencils.svg':          # all of them in one file: without the symbols the map draws none of,
+            with open(os.path.join(stencils, name), encoding='utf-8') as fh:     # and without the authors' titles
+                text = re.sub(r'<symbol id="rm-(?:%s)".*?</symbol>\n?' % '|'.join(NO_STENCILS), '', fh.read(), flags=re.S)
+            place(f'style/stencils/{name}', re.sub(r'[ \t]*<title>[^<]*</title>\n?', '', text))
+        elif os.path.isfile(os.path.join(stencils, name)) and name.removesuffix('.svg') not in NO_STENCILS:
             shutil.copyfile(os.path.join(stencils, name), os.path.join(folder, 'style', 'stencils', name))
             placed[f'style/stencils/{name}'] = f'{STENCILS}/{name}'
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
