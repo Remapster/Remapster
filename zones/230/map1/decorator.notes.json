@@ -7,7 +7,7 @@
    "by": "Akaden",
    "at": "2026-12-18",
    "kind": "draw",
-   "text": "Keep the South Auction House leader as it is, but put the label on the other side of its bend: to the left of the bend at about (912,1668) px, right-aligned, so the leader does not double back under the text.",
+   "text": "South Auction House: label it as the game map does, with a leader from the hall's south-west corner (about (1046,1292) px) running diagonally south-west, then straight down to a bend at about (912,1668) px. Put the text to the left of that bend, right-aligned, so the leader does not double back under the text.",
    "why": "owner review of PR #34",
    "applies_to": {
     "box": [
@@ -23,7 +23,7 @@
    "by": "Akaden",
    "at": "2026-12-18",
    "kind": "draw",
-   "text": "Take out the filled auction house block south of Victory Square (`auction.house` on `landmarks`). The hall stays as the floorplan's outline round it, with its label and leader.",
+   "text": "Draw no filled block for the auction house south of Victory Square, between the two curved ramps, although the game map shades it. The hall stays as the floorplan's outline round it, with its label and leader.",
    "why": "owner review of PR #34",
    "applies_to": {
     "box": [
@@ -35,27 +35,11 @@
    }
   },
   {
-   "id": "tanners-one-flight",
-   "by": "Akaden",
-   "at": "2026-12-18",
-   "kind": "draw",
-   "text": "Tanners' Guild: show the climb from the landing to the gallery as one flight symbol, not two tread sets, and keep the door symbol small and on the guild's wall, not across the gallery edge.",
-   "why": "owner review of PR #34",
-   "applies_to": {
-    "box": [
-     124.0,
-     244.0,
-     140.0,
-     262.0
-    ]
-   }
-  },
-  {
    "id": "raimbroy-on-room-333",
    "by": "Akaden",
    "at": "2026-12-18",
    "kind": "draw",
-   "text": "Raimbroy's Grocery is the shop in room 333 (south-east of the Watchdog courtyard, where the food-shop marker is), not the lawn. Anchor its label inside the room 333 outline and give the label the room.",
+   "text": "Raimbroy's Grocery is the shop in room 333 (south-east of the Watchdog courtyard, by the `restaurant` marker at about (724,985) px), not the lawn. Anchor its label inside the room 333 outline and give the label the room.",
    "why": "owner review of PR #34",
    "applies_to": {
     "box": [
