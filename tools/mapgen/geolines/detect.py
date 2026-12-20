@@ -26,6 +26,7 @@ WALL_MIN_DEG = 60.0       # house walls are 90, cliffs and rock banks 60 to 85
 CONTACT = 0.02            # yalm: touching faces sit within 0.001 (float noise); past that, gaps are just nearby faces
 EPS = 1e-4                # yalm: a vertex this close to the level is on it
 CELL = 4.0                # yalm: pairing grid
+PAIR_BLOCK = 500_000      # candidate pairs (boxes, or a point and a triangle, in one grid cell) held at once: 0.1 GB
 
 
 @dataclasses.dataclass
@@ -105,20 +106,38 @@ def _bins(lo, hi):
     return (cx + (1 << 20)) * (1 << 21) + (cy + (1 << 20)), idx
 
 
+def _runs(cnt):
+    """(i, j) ranges over the counts `cnt`, in order, each summing to at most PAIR_BLOCK (a range of one may be more)."""
+    end = np.cumsum(cnt)
+    i = 0
+    while i < len(cnt):
+        done = end[i - 1] if i else 0
+        j = max(int(np.searchsorted(end, done + PAIR_BLOCK, 'right')), i + 1)
+        yield i, j
+        i = j
+
+
+def _spread(start, cnt):
+    """start[k], start[k] + 1, ... (cnt[k] of them) for each k, end to end."""
+    return np.repeat(start, cnt) + np.arange(cnt.sum()) - np.repeat(np.cumsum(cnt) - cnt, cnt)
+
+
 def pairs(boxA, boxB):
-    """(a, b) index pairs whose 3D boxes (lo (N,3), hi (N,3)) overlap."""
+    """(a, b) index pairs whose 3D boxes (lo (N,3), hi (N,3)) overlap, sorted. Boxes sharing a grid cell are compared in
+    blocks, and only the overlapping pairs are kept (once, whatever cells they share)."""
     ka, ia = _bins(boxA[0][:, :2], boxA[1][:, :2])
     kb, ib = _bins(boxB[0][:, :2], boxB[1][:, :2])
     o = np.argsort(kb, kind='stable')
     kb, ib = kb[o], ib[o]
     lo, hi = np.searchsorted(kb, ka, 'left'), np.searchsorted(kb, ka, 'right')
     cnt = hi - lo
-    a = np.repeat(ia, cnt)
-    b = ib[np.repeat(lo, cnt) + np.arange(cnt.sum()) - np.repeat(np.cumsum(cnt) - cnt, cnt)]
-    key = np.unique(a.astype(np.int64) * len(boxB[0]) + b)
-    a, b = key // len(boxB[0]), key % len(boxB[0])
-    ok = np.all((boxA[0][a] <= boxB[1][b]) & (boxB[0][b] <= boxA[1][a]), axis=1)
-    return a[ok], b[ok]
+    keys = [np.zeros(0, np.int64)]
+    for i, j in _runs(cnt):
+        a, b = np.repeat(ia[i:j], cnt[i:j]), ib[_spread(lo[i:j], cnt[i:j])]
+        ok = np.all((boxA[0][a] <= boxB[1][b]) & (boxB[0][b] <= boxA[1][a]), axis=1)
+        keys.append(a[ok].astype(np.int64) * len(boxB[0]) + b[ok])
+    key = np.unique(np.concatenate(keys))
+    return key // len(boxB[0]), key % len(boxB[0])
 
 
 def boxes(tri, pad):
@@ -190,7 +209,8 @@ class Meetings:
     gmax: np.ndarray
 
 
-def meetings(tri, floor, wall, chunk=1_000_000):
+def meetings(tri, floor, wall, chunk=100_000):
+    """The Meetings of every floor and wall triangle pair, `chunk` pairs at a time (_meet holds some 2.5 KB a pair)."""
     fi, wi = np.flatnonzero(floor), np.flatnonzero(wall)
     a, b = pairs(boxes(tri[fi], CONTACT), boxes(tri[wi], CONTACT))
     out = []
@@ -282,14 +302,20 @@ class Surfaces:
         self.key, self.idx = key[o], idx[o]
         self.hlo, self.hhi = lo[:, 2], hi[:, 2]
 
-    def _under(self, q):
-        """(point index, triangle index, height there) of every triangle under each plan point."""
+    def _blocks(self, q):
+        """(point index, triangle index) of every triangle in each plan point's grid cell, in blocks of whole points,
+        in order, with at most PAIR_BLOCK pairs each (more only where one point alone has more). A big map has tens of
+        millions of these pairs, at some 0.2 KB each: never hold them all."""
         c = np.floor(q / CELL).astype(np.int64)
         k = (c[:, 0] + (1 << 20)) * (1 << 21) + (c[:, 1] + (1 << 20))
         s0, s1 = np.searchsorted(self.key, k, 'left'), np.searchsorted(self.key, k, 'right')
         cnt = s1 - s0
-        a = np.repeat(np.arange(len(q)), cnt)
-        b = self.idx[np.repeat(s0, cnt) + np.arange(cnt.sum()) - np.repeat(np.cumsum(cnt) - cnt, cnt)]
+        for i, j in _runs(cnt):
+            n = cnt[i:j]
+            yield np.repeat(np.arange(i, j), n), self.idx[_spread(s0[i:j], n)]
+
+    def _heights(self, q, a, b):
+        """(mask, height) per pair: whether triangle b lies over or under plan point a, and its height there."""
         P = self.T[b]
         v0, v1, v2 = P[:, 0], P[:, 1], P[:, 2]
         e1, e2, d = v1[:, :2] - v0[:, :2], v2[:, :2] - v0[:, :2], q[a] - v0[:, :2]
@@ -299,46 +325,32 @@ class Surfaces:
         u = (d[:, 0] * e2[:, 1] - d[:, 1] * e2[:, 0]) / den
         v = (e1[:, 0] * d[:, 1] - e1[:, 1] * d[:, 0]) / den
         ok &= (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
-        hz = v0[:, 2] + u * (v1[:, 2] - v0[:, 2]) + v * (v2[:, 2] - v0[:, 2])
-        return a[ok], b[ok], hz[ok]
+        return ok, v0[:, 2] + u * (v1[:, 2] - v0[:, 2]) + v * (v2[:, 2] - v0[:, 2])
 
     def top(self, q, ceiling):
         """Highest surface under each plan point at or below its ceiling (the layer's cut there); -inf where none."""
         q = np.asarray(q, float)
         out = np.full(len(q), -np.inf)
         if len(q) and len(self.T):
-            a, _, hz = self._under(q)
-            ok = hz <= ceiling[a]
-            np.maximum.at(out, a[ok], hz[ok])
+            for a, b in self._blocks(q):
+                ok, hz = self._heights(q, a, b)
+                ok &= hz <= ceiling[a]
+                np.maximum.at(out, a[ok], hz[ok])
         return out
 
     def near(self, q, h, lo, hi):
         """Mask: a triangle lies under the plan point q (Q,2) at a height within [h - lo, h + hi] there."""
         q = np.asarray(q, float)
-        if not len(q) or not len(self.T):
-            return np.zeros(len(q), bool)
-        c = np.floor(q / CELL).astype(np.int64)
-        k = (c[:, 0] + (1 << 20)) * (1 << 21) + (c[:, 1] + (1 << 20))
-        s0, s1 = np.searchsorted(self.key, k, 'left'), np.searchsorted(self.key, k, 'right')
-        cnt = s1 - s0
-        a = np.repeat(np.arange(len(q)), cnt)
-        b = self.idx[np.repeat(s0, cnt) + np.arange(cnt.sum()) - np.repeat(np.cumsum(cnt) - cnt, cnt)]
-        hq = np.asarray(h, float)
-        m = (self.hhi[b] >= hq[a] - lo) & (self.hlo[b] <= hq[a] + hi)
-        a, b = a[m], b[m]
-        P = self.T[b]
-        v0, v1, v2 = P[:, 0], P[:, 1], P[:, 2]
-        e1, e2, d = v1[:, :2] - v0[:, :2], v2[:, :2] - v0[:, :2], q[a] - v0[:, :2]
-        den = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]
-        ok = np.abs(den) > 1e-12
-        den = np.where(ok, den, 1)
-        u = (d[:, 0] * e2[:, 1] - d[:, 1] * e2[:, 0]) / den
-        v = (e1[:, 0] * d[:, 1] - e1[:, 1] * d[:, 0]) / den
-        ok &= (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
-        hz = v0[:, 2] + u * (v1[:, 2] - v0[:, 2]) + v * (v2[:, 2] - v0[:, 2])
-        ok &= (hz >= hq[a] - lo) & (hz <= hq[a] + hi)
         out = np.zeros(len(q), bool)
-        out[a[ok]] = True
+        if not len(q) or not len(self.T):
+            return out
+        hq = np.asarray(h, float)
+        for a, b in self._blocks(q):
+            m = (self.hhi[b] >= hq[a] - lo) & (self.hlo[b] <= hq[a] + hi)
+            a, b = a[m], b[m]
+            ok, hz = self._heights(q, a, b)
+            ok &= (hz >= hq[a] - lo) & (hz <= hq[a] + hi)
+            out[a[ok]] = True
         return out
 
 
