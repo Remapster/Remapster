@@ -1,0 +1,180 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "L0",
+   "why": "the streets, plazas and every shop's ground floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    },
+    {
+     "source": "main",
+     "box": [
+      155,
+      237,
+      175,
+      288
+     ],
+     "h": [
+      13,
+      16.3
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa285"
+    },
+    {
+     "source": "sa286"
+    },
+    {
+     "source": "sa287"
+    },
+    {
+     "source": "main",
+     "box": [
+      150,
+      300,
+      205,
+      356
+     ],
+     "h": [
+      15.8,
+      23
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "shop roofs and canopies over the streets and ground floors"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "shp_center_h",
+      "shp_cen_cap_h",
+      "shp_prt1_h",
+      "shp_prt2_h",
+      "shp_prt3_h",
+      "shp_prt2_cap_h"
+     ],
+     "why": "the roofs of the eight oval shops, centre and wings: no one walks on them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "tent_b_h"
+     ],
+     "h": [
+      8.4,
+      9.8
+     ],
+     "why": "the canvas tops of the two market stalls on Gold Street, at about (248, 283) and (274, 295)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      150,
+      300,
+      205,
+      356
+     ],
+     "h": [
+      20.5,
+      23
+     ],
+     "why": "the domed roofs of the three West Gate shops and the caps on them"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "main_tower",
+      "main_tower_w",
+      "big_pipe2",
+      "sidetower",
+      "sidetower_p",
+      "mini_tower",
+      "con_roof_big",
+      "con_roof_min"
+     ],
+     "why": "the main tower, its pipes, the side towers and the Metalworks chimneys, as the game map draws them; they stand over no floor"
+    },
+    {
+     "op": "keep",
+     "box": [
+      278,
+      186,
+      372,
+      228
+     ],
+     "h": [
+      12,
+      40
+     ],
+     "why": "the Metalworks block east of the north road, a closed building the game map draws"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "divmdl_001",
+      "divmdl_003"
+     ],
+     "box": [
+      138,
+      236,
+      155.5,
+      288
+     ],
+     "h": [
+      15,
+      30
+     ],
+     "why": "the body of the West Auction House west of its arcade, a closed building the game map draws"
+    }
+   ]
+  },
+  {
+   "name": "L1",
+   "why": "the upper storeys of the three West Gate shops and their open terraces",
+   "target": [
+    {
+     "source": "sa285"
+    },
+    {
+     "source": "sa286"
+    },
+    {
+     "source": "sa287"
+    },
+    {
+     "source": "main",
+     "box": [
+      150,
+      300,
+      205,
+      356
+     ],
+     "h": [
+      15.8,
+      17.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 18.6,
+     "why": "the domed roofs, the upper ceilings and the terrace awnings, all over 18.6 yalm; the upper floors lie at 16 to 18"
+    }
+   ]
+  }
+ ]
+}
