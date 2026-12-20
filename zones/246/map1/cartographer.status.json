@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "eb44986f1e21ce49432dc8771037f8dac7cdc7a0",
+    "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "a4f333d7ff2f49a3660908afdccaec6fbab30948",
+    "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
+    "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -123,9 +141,9 @@
    "applies_to": {
     "box": [
      898,
-     530,
+     524,
      1298,
-     1518
+     1523
     ]
    },
    "for": [
@@ -142,9 +160,9 @@
    "applies_to": {
     "box": [
      898,
-     530,
+     524,
      1298,
-     1518
+     1523
     ]
    },
    "for": [
@@ -172,6 +190,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-20"
+  },
+  {
+   "id": "shared-edges",
+   "text": "Where a hall or the passage under the bridge meets a room (y 902, y 1146, x 1032, x 1163), the thin room outline is the only line of the shared wall. The thick or dashed wall ends there on purpose.",
+   "applies_to": {
+    "box": [
+     945,
+     902,
+     1251,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
   }
  ],
  "pending": [
@@ -189,6 +226,22 @@
    },
    "outputs": {
     "drawing.svg": "c51a13e7987cddcc536b019cbaee139c9fa54176"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "eb44986f1e21ce49432dc8771037f8dac7cdc7a0",
+    "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "a4f333d7ff2f49a3660908afdccaec6fbab30948",
+    "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
+    "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+   },
+   "outputs": {
+    "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459"
    }
   }
  ]

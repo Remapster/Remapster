@@ -15,3 +15,8 @@
 - Whether the narrow strip round each pit should count as floor. It is drawn, closed off by a line.
 - How far the bridge should run on past the Sauromogue exit: drawn to x 1521.
 - The boarding doors: the opening is 15 px of their 32.
+
+## Round 2
+- F017: the dock walls' arms, end lines and foot strips run out to y 524 and y 1523.
+- F018: shared room edges are drawn once, by the room outline; the wall pieces on top of them are gone. Door openings are unchanged.
+- The brief's only change is my own handed-on notes; nothing to redraw for it.
