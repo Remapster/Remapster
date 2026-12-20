@@ -59,19 +59,14 @@ HAVE_RSVG = shutil.which('rsvg-convert') is not None
 ROOM = 'M150,40 L200,40 L200,100 L150,100 Z'
 DRAWING = TS.DRAWING.replace('<g id="walls">', f'<g id="interiors"><path id="room.5" class="rm-m-detail" d="{ROOM}"/>'
                              '</g>\n<g id="walls">').replace('</svg>', '<g id="decorations"/>\n</svg>')
-DECOR_T = TC.HEAD + '''
+DECOR = TC.HEAD + '''
 <g id="landmarks"><rect id="fountain" class="rm-f-water_city rm-m-water_edge" x="90" y="60" width="10" height="10"/></g>
 <g id="decorations">
 <rect id="planter" class="rm-m-decoration" x="60" y="50" width="10" height="10"/>
 <path id="counter" class="rm-m-detail" d="M185,50 L185,90"/>
 </g>
-<g id="stairs">
-<g id="flight.east"><desc>treads seen as straight lines in the texture map</desc>{flight}</g>
-</g>
-<g id="doors"><use id="door.east" href="#rm-door" x="217" y="68.75" width="6" height="2.5"/></g>
 </svg>
 '''
-DOORS = '<g id="doors"><use id="door.east" href="#rm-door" x="217" y="68.75" width="6" height="2.5"/></g>\n'
 
 
 def treads(xs, y0=30, y1=50):
@@ -79,9 +74,13 @@ def treads(xs, y0=30, y1=50):
     return '<path class="rm-m-step" d="' + ' '.join(f'M{x},{y0} L{x},{y1}' for x in xs) + '"/>'
 
 
-# The street climbs east from x 110 to 130 (0.3 yalm per yalm, a yalm is a map unit); the flight covers it.
-GOOD_FLIGHT = treads(range(112, 130, 2))
-DECOR = DECOR_T.replace('{flight}', GOOD_FLIGHT)
+# What an older decor.svg also held over the street's climb (x 110 to 130): the map draws no stairs and no door
+# symbols now (2026-12-19), so compose skips these groups.
+OLD_DECOR = DECOR.replace('</svg>', f'''<g id="stairs">
+<g id="flight.east"><desc>treads seen as straight lines in the texture map</desc>{treads(range(112, 130, 2))}</g>
+</g>
+<g id="doors"><use id="door.east" href="#rm-door" x="217" y="68.75" width="6" height="2.5"/></g>
+</svg>''')
 SHOP = {'id': 'shop', 'type': 'building', 'anchor': {'map': [175, 70]}, 'room': 5,
         'label': {'text': 'Shop', 'offset': [0, 30]}, 'leader': {'points': [[0, 10]]}, 'note': 'gamemap: printed at (175, 95)'}
 STREET = {'id': 'street', 'type': 'place', 'anchor': {'map': [60, 30]}, 'label': {'text': 'Street'},
@@ -102,7 +101,7 @@ def write_json(path, doc):
 
 class Decorator(unittest.TestCase):
     """A street with a room (sub-area 5), a planter nobody walks, the way past the exit, an approved drawing and a
-    draw note; the decorator's sandbox built from it."""
+    draw note; the decorator's sandbox built from it. The street climbs east from x 110 to 130 map units."""
 
     def setUp(self):
         self.repo = TC.TempRepo().__enter__()

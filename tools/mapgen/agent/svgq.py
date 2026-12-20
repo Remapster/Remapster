@@ -50,20 +50,20 @@ when any id is wrong. The file is replaced whole (written beside it, then rename
 stays as it was.
 
 Layers: a piece's data-layer; in the drawing a piece with none is a wall (walls), or a floor (floor-L0) when it has a fill
-class or a floor-<n> id. A flight's treads take the flight's layer (stairs).
+class or a floor-<n> id. A piece inside a group takes the group's layer.
 
 `lint` (the drawing): a free wall end (no other wall within --join px) is a gap when another wall is within --gap px
-(they nearly meet), fine when it faces another free end within --opening px (an opening, a door) or lies near an exit,
-a stair flight, a door feature or a seam between two floor pieces (a walkway joins), and loose otherwise; a stub is a wall
+(they nearly meet), fine when it faces another free end within --opening px (an opening, a door) or lies near an exit
+or zone line, a door feature or a seam between two floor pieces (a walkway joins), and loose otherwise; a stub is a wall
 shorter than --stub px; a sliver is a floor piece under --area px² or a part of one narrower than --width px.
 
 `labels`: the text box of each label as compose draws it (the font sizes of the style guide's label classes, half an em
 a glyph), the horizontal grid lines through its text (every 128 px from 64: no grid line may run through it), the
-walls it crosses (decorcheck refuses those) and the other lines, label boxes and leaders it touches.
+walls it crosses and the other lines, label boxes and leaders it touches.
 
 `labelspot` tries boxes every --step px within --radius of the target (default the label's anchor) and keeps those
 that lie between two grid lines, inside the area, and clear (by --clear px) of every line of the drawing and the decor
-(walls, ledges, room outlines, treads, decorations, landmarks, doors), every building, and every other label's box and
+(walls, ledges, room outlines, decorations, landmarks), every building, and every other label's box and
 leader. With --label it prints the `offset` that puts the label there.
 
 The label commands (leaders, room, inside, decor-vs-drawing, label, labels --full, labelspot --rank/--all) live in
@@ -97,7 +97,8 @@ SHAPES = ('path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse', 'u
 CELL, ORIGIN, CELLS = 128, 64, 15                 # the map's grid in px: cell side, first line, cells a side
 FLOOR_LAYER = re.compile(r'floor-L\d+$')
 DRAWING_LAYERS = ('context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations')
-DECOR_LAYERS = ('water', 'landmarks', 'decorations', 'stairs', 'doors')
+DECOR_LAYERS = ('water', 'landmarks', 'decorations')
+DECOR_DROPPED = ('stairs', 'doors')               # older decor files: the map draws no stairs or door symbols now
 AREA_LAYERS = ('interiors', 'context', 'water')   # closed shapes there are areas, whatever their class
 # The labels as compose draws them (tools/mapgen/draw.py and docs/style/tokens.json, which the tests compare with):
 # the class of each type or style, its font size and sub-line size in px, and the average glyph width in font sizes.
@@ -404,7 +405,7 @@ class Doc:
         self.kind = 'decor' if os.path.basename(path).startswith('decor') else 'drawing'
         tops = [g for g in self.root if local(g) == 'g']
         self.layered = any(FLOOR_LAYER.match(g.get('id') or '') or (g.get('id') or '') in DRAWING_LAYERS + DECOR_LAYERS
-                           for g in tops)
+                           + DECOR_DROPPED for g in tops)
         self.areas = [] if self.layered else [g.get('id') for g in tops if g.get('id')]
         self.items, self.by_id = [], {}
         for el in self.root.iter():
@@ -846,7 +847,7 @@ def exit_points(path):
     return pts
 
 
-def lint(d, decor=None, join=3.0, gap=None, opening=None, stub=None, width=None, min_area=None, near=None,
+def lint(d, join=3.0, gap=None, opening=None, stub=None, width=None, min_area=None, near=None,
          hidden=False):
     """Findings [{kind, ids, at, size, text}] of a drawing in px; the thresholds default to yalm from frame.json."""
     Y = px_per_yalm(d.path)
@@ -875,9 +876,7 @@ def lint(d, decor=None, join=3.0, gap=None, opening=None, stub=None, width=None,
             ends.append((it, p, k))
     floors = [it for it in d.items if it.layer in AREA_LAYERS[:2] or FLOOR_LAYER.match(it.layer)]
     floor_edges = [(it, it.area.boundary) for it in floors if not it.area.is_empty]
-    extras = exit_points(d.path)
-    if decor is not None:
-        extras += [('stairs', it.parent or it.name, it.geom) for it in decor.items if it.layer == 'stairs']
+    extras = exit_points(d.path)                # exits, zone lines and door features: the data, not the drawing
     free = []
     for it, p, k in ends:
         others = [j for j in tree.query(p.buffer(max(gap, join) + 1e-6)) if j != k]
@@ -913,7 +912,7 @@ def lint(d, decor=None, join=3.0, gap=None, opening=None, stub=None, width=None,
             out.append({'kind': 'loose end', 'ids': [it.name], 'at': [round(p.x, 1), round(p.y, 1)],
                         'size': round(partner[0], 1) if partner[1] is not None else None,
                         'text': f'{it.name}: a free end at {fmt(p.x)},{fmt(p.y)}, no other wall within '
-                        f'{opening:.0f} px and no exit, stairs or walkway join near it'})
+                        f'{opening:.0f} px and no exit, door or walkway join near it'})
     for it in floors:
         if it.area.is_empty:
             continue
@@ -942,13 +941,7 @@ def lint(d, decor=None, join=3.0, gap=None, opening=None, stub=None, width=None,
 
 def cmd_lint(a):
     d = drawing(a)
-    dec = None
-    if not a.file:
-        p = placed('decor.svg')
-        dec = Doc(p) if p else None
-    elif a.decor:
-        dec = Doc(find(a.decor))
-    found = lint(d, dec, join=a.join, gap=a.gap, opening=a.opening, stub=a.stub, width=a.width, min_area=a.min_area,
+    found = lint(d, join=a.join, gap=a.gap, opening=a.opening, stub=a.stub, width=a.width, min_area=a.min_area,
                  hidden=a.hidden)
     text = [f'{f["kind"]}: {f["text"]}  at {fmt(f["at"][0])},{fmt(f["at"][1])}' for f in found]
     counts = {}
@@ -1499,7 +1492,7 @@ def parser():
     s.add_argument('--r', type=float, default=2.0, help='how far from the point, px (default 2)')
     s = sub.add_parser('floor', parents=[common], help='the drawn floor of a layer')
     s.add_argument('layer', help='L0, L1, ... (or floor-L0), rooms, context, or all (floors, rooms and context: what '
-                   'decorcheck counts as drawn floor)')
+                   'counts as drawn floor)')
     s.add_argument('--simplify', type=float, help='simplify the outline at this many px')
     s = sub.add_parser('rm', parents=[common], help='remove elements (out/ files only)')
     s.add_argument('ids', nargs='+')
@@ -1513,7 +1506,6 @@ def parser():
     s.add_argument('--after', help='put it after this element (default: at the end of the group)')
     s = sub.add_parser('lint', parents=[common], help='loose wall ends, stubs, slivers and small gaps in the drawing')
     s.add_argument('--hidden', action='store_true', help='walls-hidden too')
-    s.add_argument('--decor', help='with -f: the decor.svg whose flights excuse a free end')
     s.add_argument('--join', type=float, default=3.0, help='px: an end this near another wall is joined: the strokes meet (3)')
     s.add_argument('--gap', type=float, help='px: an end this near another wall nearly meets it (default 2 yalm)')
     s.add_argument('--opening', type=float, help='px: two free ends this near face each other (default 8 yalm)')

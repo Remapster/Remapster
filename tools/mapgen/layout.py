@@ -33,9 +33,12 @@ NS = 'http://www.w3.org/2000/svg'
 XLINK = 'http://www.w3.org/1999/xlink'
 STYLE_ID = 'rm-tokens'
 DRAWING_LAYERS = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations']
-DECOR_LAYERS = ['water', 'landmarks', 'decorations', 'stairs', 'doors']
-DECOR_ALWAYS = ('landmarks', 'decorations', 'stairs')
-OLD_LAYERS = ('doors', 'buildings', 'decorations')       # the decorator's since SPEC 18; drawcheck says so
+DECOR_LAYERS = ['water', 'landmarks', 'decorations']
+DECOR_ALWAYS = ('landmarks', 'decorations')
+# The map draws no door symbols and no stairs (2026-12-19): pieces on these layers are read into their own groups,
+# which compose skips and names in compose.json, never drawn as decorations.
+DECOR_DROPPED = ('stairs', 'doors')
+OLD_LAYERS = ('doors', 'buildings', 'decorations')       # the decorator's since SPEC 18, not the cartographer's
 FLOOR_LAYER = re.compile(r'floor-L\d+$')
 PIECE = re.compile(r'(floor|wall|ledge)-\d+$')
 SLUG = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*$')
@@ -251,7 +254,7 @@ def from_px(root, kind='drawing'):
         aid = g.get('id') or ''
         if not SLUG.match(aid) or PIECE.match(aid):
             wrong('a top-level group is an area: give it a short id such as victory-square', aid or 'a group with no id')
-        elif aid in DRAWING_LAYERS + DECOR_LAYERS or FLOOR_LAYER.match(aid):
+        elif aid in DRAWING_LAYERS + DECOR_LAYERS + list(DECOR_DROPPED) or FLOOR_LAYER.match(aid):
             wrong('top-level groups are areas, not layers: put the layer in each piece\'s data-layer', aid)
         for k in g.attrib:
             if k not in ('id', 'data-name'):
@@ -294,7 +297,7 @@ def _drawing_layer(el, wrong):
     if local(el) == 'g':
         wrong('an area group holds its pieces themselves, no groups', name)
     if layer in OLD_LAYERS or layer in ('stairs', 'water'):
-        return layer                                      # not the cartographer's: drawcheck says so, by layer
+        return layer                                      # not the cartographer's: kept on its layer
     m = PIECE.match(el.get('id') or '')
     if not m:
         wrong('name each piece by its kind and a number, such as floor-149, wall-388 or ledge-232', name)
@@ -316,6 +319,8 @@ def _drawing_layer(el, wrong):
 
 def _decor_layer(el, wrong):
     layer = el.get('data-layer')
+    if layer in DECOR_DROPPED:
+        return layer
     if layer not in DECOR_LAYERS:
         wrong(f'each element in an area names its layer, data-layer="{"|".join(DECOR_LAYERS)}"',
               (el.get('id') or f'<{local(el)}>') + (f' ({layer})' if layer else ''))

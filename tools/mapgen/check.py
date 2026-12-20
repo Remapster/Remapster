@@ -490,25 +490,11 @@ def criteria_md(c):
                    f'{a["quadrant_shifts"]}, {a.get("quadrants_used")} used, consistent {a["consistent"]}): {_s(a["judged"])}; at zero shift '
                    f'{_s(a["zero"])}; floor IoU {a["iou_zero"]} at zero, {a["iou_shift"]} at the shift | '
                    f'{_pf(a["ok"])} |')
-    out.append(f'| L2 drawcheck geometry | failed: {", ".join(c["L2"]["failed"]) or "none"} | {_pf(c["L2"]["ok"])} |')
-    out.append(f'| L3 exits | {", ".join(c["L3"]["exits"])}; {"; ".join(c["L3"]["errors"]) or "all touch floor"} | '
-               f'{_pf(c["L3"]["ok"])} |')
-    out.append(f'| L4 known points | {", ".join(c["L4"]["markers"])}; {"; ".join(c["L4"]["errors"]) or "all inside"} '
-               f'| {_pf(c["L4"]["ok"])} |')
     out.append(f'| L5 no roofs | largest spill piece yalm² {c["L5"]["largest_spill_yalm2"]} (max {CR.ROOF_MAX}) | '
                f'{_pf(c["L5"]["ok"])} |')
-    out.append(f'| L6 interiors | {c["L6"]["reached"]}/{c["L6"]["sub_areas"]} bakes reach floor, '
-               f'{c["L6"]["drawn_shapes"]} interior lines drawn, rooms with 85% of their floor drawn '
-               f'{sum(v >= 0.85 for v in c["L6"].get("room_floor_drawn", {}).values())}/'
-               f'{len(c["L6"].get("room_floor_drawn", {}))} | {_pf(c["L6"]["ok"])} |')
     out.append('| L7 crossings | ' + '; '.join(f'{r["id"]} ({r["grid"]}) cover {r["cover"]}, hidden {r["hidden"]}, '
                                                 f'in walls {r["in_walls"]}' for r in c['L7']['rows'])
                + f' | {_pf(c["L7"]["ok"])} |')
-    s = c['L8']
-    out.append('| L8 stairs | ' + (s['note'] if 'note' in s else
-                                   f'{len(s["flights"])} flights, {sum(f["treads"] for f in s["flights"])} treads '
-                                   f'(decorcheck); {"; ".join(s["errors"]) or "on drawn floor, across the rise"}')
-               + f' | {_pf(s["ok"])} |')
     h = c['L9']
     out.append('| L9 height reads | ' + (f'{h["ok_walls"]}/{h["walls"]} walls with a rise over climb in order; points '
                                           f'in order at 2 yalm {h["strict"][0]}/{h["strict"][1]}, on terraces '
@@ -523,11 +509,6 @@ def criteria_md(c):
                f'{d.get("short_share")} short, {d.get("axis_share")} on the axes; attempt 1 '
                f'{a1.get("vertices_per_100_yalm")}, {a1.get("short_share")}, {a1.get("axis_share")} | '
                f'{_pf(c["L12"]["ok"])} |')
-    if 'decor' in c:
-        k = c['decor']
-        out.append(f'| decorator (SPEC 19) | {k["elements"]} decor elements, {k["labels"]} labels; '
-                   f'{"; ".join((k["errors"] + k["sandbox"])[:5]) or "decorcheck and its sandbox clean"} | '
-                   f'{_pf(k["ok"])} |')
     out.append('| L13 human review | owner checklist | owner |')
     if a and a.get('miss_regions'):
         out += ['', 'Where L1 misses (grid squares by off-art wall length at the judged shift):', '',
@@ -651,7 +632,7 @@ def report(bundle, frame, r):
         lines += [f'| {o["id"]} | {o["link"]} | {o["style"]} | {o["angle"]} | {o["at"]} |' for o in r['ornaments']]
     if ag.get('composed'):
         t = ag.get('tone') or {}
-        lines += ['', '## Compose', '', f'Tone regions {t.get("regions")}, ramps on flights {t.get("ramps")}, regions in '
+        lines += ['', '## Compose', '', f'Tone regions {t.get("regions")}, regions in '
                   f'isobands {t.get("isoband_regions")}, shapes {t.get("shapes")}. '
                   f'Hidden ids that point at nothing: {", ".join(ag["hidden_missing"]) or "none"}.']
     if r.get('criteria'):

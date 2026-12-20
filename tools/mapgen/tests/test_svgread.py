@@ -9,10 +9,8 @@ from shapely.geometry import LineString, box
 
 from tools.mapgen import bundle, svgread as SR
 from tools.mapgen.tests.fixtures import STREET_BOX as STREET, make_map, poly_d
-from tools.mapgen.tests.test_ximap import load
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-Q = load(os.path.join(HERE, '..', 'agent', 'svgq.py'), 'svgq')
+from tools.mapgen.tests.test_svgq import Q          # the one svgq module: a second load under its name would take
+                                                     # sys.modules['svgq'] from the copy svglabels' tests patch
 
 
 class UsePointTests(unittest.TestCase):

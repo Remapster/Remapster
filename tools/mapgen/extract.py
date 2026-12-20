@@ -25,7 +25,7 @@ highest target floor per pixel, filled from the nearest floor and smoothed over 
   Jeuno rampart band at +122. It changes no pixel. The height range below never comes from geometry, so scenery cannot
   stretch it; the tag is recorded for the later steps and in the height map's sidecar. With a `box` (and `h`) it
   marks a vehicle's deck instead (an airship, a boat): floor there is not floor to draw, so coverage, the floor
-  nobody walks and drawcheck leave it out (SPEC 23).
+  nobody walks and the criteria leave it out (SPEC 23).
 A mesh id is "<source>:<placement>": source 0 is the zone DAT, otherwise the sub-area; the placement indexes the DAT's
 object list. Box is (u0, v0, u1, v1) in map units, h in yalm, up positive.
 
@@ -75,7 +75,7 @@ VIEW_PX = 1200
 TRIM = 'trim.json'
 OUT_DIR = 'extract'
 FLOOR = 'floor.geojson'     # the surveyor's floor that is not walkable (SPEC 18), next to the layer maps
-FLOOR_MIN = 9.0             # yalm²: smaller unreached pieces are furniture, posts and kerbs (drawcheck's hole size)
+FLOOR_MIN = 9.0             # yalm²: smaller unreached pieces are furniture, posts and kerbs (svgread's hole size)
 EXIT_NEAR = 3.0             # yalm from an exit box: unreached floor there is the way on past the exit (the brief's rule)
 JOINED = 1.0                # yalm: floor nobody walks must lie this close to walkable floor or a room to be this place's
 WATER = 'water'             # extract/water.webp: the water seen from above, under the floor and walkways

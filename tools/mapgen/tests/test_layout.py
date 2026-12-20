@@ -13,7 +13,7 @@ from lxml import etree
 from PIL import Image
 from shapely.geometry import LineString, Point, Polygon, box
 
-from tools.mapgen import compose, decorcheck, drawcheck as DC, draw as D, layout as LY, sandbox, svgread as SR
+from tools.mapgen import compose, draw as D, layout as LY, notes, sandbox, svgread as SR
 from tools.mapgen.bundle import feature
 from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import fixtures as FX
@@ -218,17 +218,21 @@ class ShapeTests(Files):
 
 class DecorLayoutTests(Files):
     def decor(self, *els):
-        return decorcheck.read_decor(self.write(drawing(area(*els)), 'decor.svg'), TC.REPO)
+        return SR.read_decor(self.write(drawing(area(*els)), 'decor.svg'), TC.REPO)
 
-    def test_layers_flights_and_doors(self):
+    def test_layers_and_no_stairs_or_doors(self):
+        """The map draws no stairs and no door symbols (2026-12-19): such pieces are noted and skipped, never read
+        as decorations."""
         d = self.decor('<g id="flight.a" data-layer="stairs"><line class="rm-s-step" x1="0" y1="0" x2="0" y2="40"/></g>',
                        '<use id="door.a" data-layer="doors" href="#rm-door" x="400" y="400"/>',
                        '<g id="tree.a" data-layer="decorations"><circle class="rm-f-tree" cx="8" cy="8" r="4"/></g>')
-        self.assertEqual(d.errors, [])
-        self.assertEqual([(i, t[0].length) for i, t in d.flights], [('flight.a', 10)])
-        ax, ay = SR.stencil_anchors(TC.REPO)['door']
-        self.assertEqual(d.doors[0][1].coords[0], (100 + ax, 100 + ay))
+        self.assertEqual([g for g, _, _ in d.items], ['decorations'])                   # the tree alone
+        self.assertEqual(len(d.errors), 2, d.errors)
+        self.assertTrue(any('`stairs` group: the map draws no stairs' in m for _, m, _ in d.errors), d.errors)
+        self.assertTrue(any('`doors` group: the map draws no door symbols' in m for _, m, _ in d.errors), d.errors)
         self.assertNotIn('market-street', d.ids)                                  # the drawing has the same area
+        doc = LY.read(self.write(drawing(area('<g id="flight.a" data-layer="stairs"/>')), 'decor.svg'), 'decor')
+        self.assertEqual(doc.errors, [])                                          # an older file reads as it is
 
     def test_rules(self):
         says = lambda *els: ' / '.join(m for _, m, _ in self.decor(*els).errors)
@@ -373,7 +377,7 @@ class AgentFiles(TS.Sandbox):
             with open(self.path(name), encoding='utf-8') as fh:
                 self.assertNotRegex(fh.read(), r'map.units', name)
 
-    def test_an_old_drawing_comes_converted_and_an_old_one_does_not_pass(self):
+    def test_an_old_drawing_comes_converted(self):
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
             fh.write(TS.DRAWING)
         folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
@@ -381,26 +385,10 @@ class AgentFiles(TS.Sandbox):
             self.assertIn('viewBox="0 0 2048 2048"', fh.read())
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), TS.DRAWING)                              # zones/ is left alone
-        shutil.copyfile(os.path.join(folder, 'drawing.svg'), os.path.join(folder, 'out', 'drawing.svg'))
-        res = DC.run(self.b, folder, self.repo.root, crops=False)
-        self.assertEqual(res['errors'], [])
-        self.assertTrue(any('still in `unsorted`' in w['message'] for w in res['warnings']))
-        shutil.copyfile(os.path.join(self.b.zone, 'drawing.svg'), os.path.join(folder, 'out', 'drawing.svg'))
-        res = DC.run(self.b, folder, self.repo.root, crops=False)
-        self.assertTrue(any('must keep the canvas' in e['message'] for e in res['errors']))
-
-    def test_report_is_in_px(self):
-        """The half street misses floor round (170, 70) map units: the report says where in px, and the crop is there."""
-        with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(TS.HALF)
-        res = DC.run(self.b, self.folder, self.repo.root, crops=HAVE_RSVG)
-        e = next(e for e in res['errors'] if e['check'] == 'coverage')
-        self.assertTrue(480 < e['at'][0] < 880 and 80 < e['at'][1] < 480, e)
-        with open(self.path('drawcheck.md')) as fh:
-            text = fh.read()
-        self.assertIn(f'at ({e["at"][0]:.1f}, {e["at"][1]:.1f})', text)
-        self.assertIn('with its place in px', text)
-        self.assertIn('100% of the drawing\'s coordinates are whole px', text)
+        d = SR.read_drawing(os.path.join(folder, 'drawing.svg'), self.repo.root)
+        self.assertEqual(d.errors, [])
+        self.assertTrue(d.px)
+        self.assertEqual(LY.areas_of(LY.parse(os.path.join(folder, 'drawing.svg')))[0][0], LY.UNSORTED[0])
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
     def test_ximap_shows_each_shape_and_stacks_the_layers(self):
@@ -422,34 +410,34 @@ class AgentFiles(TS.Sandbox):
 
 
 class DecoratorFiles(FX.Decorator):
-    def test_converted_drawing_counts_as_the_approved_one(self):
-        with open(self.path('drawing.svg')) as fh:
-            self.assertIn('viewBox="0 0 2048 2048"', fh.read())
-        self.write(px=True)
-        self.assertEqual(decorcheck.run(self.b, self.folder, self.repo.root, count=False)['errors'], [])
-        with open(os.path.join(self.b.zone, 'drawing.svg'), 'a') as fh:          # the drawing changed under it
-            fh.write('\n<!-- -->')
-        self.assertIn('floorplan', [e['check'] for e in
-                                    decorcheck.run(self.b, self.folder, self.repo.root, count=False)['errors']])
+    def test_inputs(self):
+        names = set(os.listdir(self.folder))
+        self.assertLessEqual({'skill', 'decorator.notes.json', 'drawing.svg', 'brief.md',
+                              'exits.json', 'gamemap.webp'}, names)
+        self.assertFalse({'cartographer.notes.json', 'walkable.geojson', 'unwalked.json'} & names)
+        self.assertIn('decorating.md', os.listdir(self.path('skill')))
+        self.assertFalse(os.access(self.path('drawing.svg'), os.W_OK))
+        self.assertEqual(sandbox.role_of(self.folder).name, 'decorator')
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
-    def test_px_gives_the_findings_of_map_units(self):
-        bad = dict(labels=({**FX.SHOP, 'anchor': {'map': [300, 300]}}, FX.STREET))
-        found = []
-        for px in (False, True):
-            self.write(**bad, px=px)
-            r = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
-            found.append([(c, at) for c, _, at in r['errors']])
-        self.assertTrue(found[0])
-        self.assertEqual(found[0], found[1])
-        self.assertTrue(any('(1200, 1200)' in m for _, m, _ in r['errors']))     # the words are in px
-        res = decorcheck.run(self.b, self.folder, self.repo.root, count=False)
-        self.assertIn([1200, 1200], [e['at'] for e in res['errors']])
+    def test_needs_the_drawing(self):
+        os.remove(os.path.join(self.b.zone, 'drawing.svg'))
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
 
-    def test_map_units_are_refused(self):
-        self.write()
-        msgs = [e['message'] for e in decorcheck.run(self.b, self.folder, self.repo.root, count=False)['errors']]
-        self.assertTrue(any('decor.svg must keep the canvas' in m for m in msgs))
-        self.assertTrue(any('"units": "px"' in m for m in msgs))
+    def test_agent_out_takes_the_outputs_with_no_check(self):
+        """No software check decides on the decorator's files: agent-out takes them once the sandbox is clean, here
+        with a stairs group and a door symbol an older decor.svg had, and with labels compose would refuse nothing
+        for."""
+        self.write(decor=FX.OLD_DECOR, labels=({**FX.SHOP, 'anchor': {'map': [300, 300]}}, FX.STREET), px=True)
+        FX.write_json(self.path('out', 'findings.json'), [{'id': 'east-steps', 'text': 'steps east of the shop',
+                                                           'applies_to': {'box': [400, 160, 480, 400]}}])
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root, role='decorator'), ['decor.svg', 'labels.json'])
+        st = notes.status(self.b, 'decorator')
+        self.assertEqual(st['findings'][0]['by'], 'decorator')
+        self.assertEqual(LY.units_box(st['findings'][0]), [100, 40, 120, 100])      # kept in px, and says so
+        self.assertIn('sandbox clean', st['history'][-1]['what'])
+        self.assertFalse([n for n in os.listdir(self.folder) if n.startswith(('decorcheck', 'preview.log'))])
 
     def test_prepared_decor_has_the_drawings_areas(self):
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
@@ -457,7 +445,7 @@ class DecoratorFiles(FX.Decorator):
         folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
         p = os.path.join(folder, 'decor.svg')
         self.assertEqual(LY.areas_of(LY.parse(p)), [('market-street', 'Market Street')])
-        self.assertEqual(decorcheck.read_decor(p, self.repo.root).errors, [])
+        self.assertEqual(SR.read_decor(p, self.repo.root).errors, [])
         with open(os.path.join(folder, 'labels.json')) as fh:
             self.assertEqual(json.load(fh), {'units': 'px', 'labels': []})
 
@@ -530,6 +518,43 @@ class WobbleTests(unittest.TestCase):
             self.assertLess(max(steps), 0.8)                                      # the last point meets the first
         band = Polygon(outer).symmetric_difference(Polygon(inner))
         self.assertFalse(band.contains(Point(50, 50)))
+
+
+
+@unittest.skipUnless(HAVE_RSVG, 'rsvg-convert not installed')
+class DecorComposeTests(FX.Decorator):
+    def compose(self, decor):
+        self.write(decor=decor)
+        for name in ('decor.svg', 'labels.json'):
+            shutil.copyfile(self.path('out', name), os.path.join(self.b.zone, name))
+        return etree.parse(compose.build(self.b, self.repo.root)).getroot()
+
+    def test_decor_goes_on_top(self):
+        root = self.compose(FX.DECOR)
+        ids = lambda gid: [e.get('id') for e in compose.by_id(root, gid)]
+        self.assertEqual(ids('buildings.gen.landmarks'), ['fountain'])
+        self.assertEqual(ids('decorations.gen.decor'), ['planter', 'counter'])
+        self.assertIn('agent:shop', [e.get('id') for e in root.iter() if e.get('id')])
+        info = self.b.read_json('compose', 'compose.json')
+        self.assertEqual(info['decor_skipped'], [])
+        self.assertNotIn('ramps', info['tone'])
+
+    def test_stairs_and_door_symbols_are_skipped_and_named(self):
+        """A `stairs` or `doors` group in decor.svg is skipped and named in compose.json; their map.svg groups stay
+        in the layer contract, empty (plan A.6)."""
+        root = self.compose(FX.OLD_DECOR)
+        self.assertEqual(self.b.read_json('compose', 'compose.json')['decor_skipped'], ['stairs', 'doors'])
+        for gid in ('steps.gen.stairs', 'buildings.gen.doors'):
+            g = compose.by_id(root, gid)
+            self.assertEqual([c for c in g if isinstance(c.tag, str)], [], gid)
+        self.assertFalse([e for e in root.iter() if (e.get('id') or '').startswith(('flight.', 'door.east'))])
+
+    def test_decorator_preview(self):
+        self.write()
+        png = compose.build(self.b, self.repo.root, preview=True, png_size=512, role='decorator')
+        self.assertEqual(png, self.path('preview', 'map.png'))
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'map.svg')))
+        self.assertFalse(os.path.exists(self.path('preview.log')))           # previews are not counted
 
 
 if __name__ == '__main__':

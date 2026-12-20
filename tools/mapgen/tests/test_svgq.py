@@ -1,5 +1,5 @@
 """SPEC 28: agent/svgq.py (the SVGs by element: list, show, at, floor, edits in out/ only, lint, diff, labels and
-labelspot) and measure.py's profile and treads, alone and in the sandboxes agent-in fills."""
+labelspot) and measure.py's profile and line, alone and in the sandboxes agent-in fills."""
 import contextlib
 import io
 import json
@@ -14,7 +14,7 @@ import unittest
 import numpy as np
 from shapely.geometry import box
 
-from tools.mapgen import decorcheck, draw, sandbox
+from tools.mapgen import draw, sandbox
 from tools.mapgen.tests import fixtures as FX
 from tools.mapgen.tests import test_sandbox as TS
 from tools.mapgen.tests.test_ximap import load
@@ -403,7 +403,7 @@ class CartographerSandboxTests(TS.Sandbox):
 
 
 class DecoratorTests(FX.Decorator):
-    """measure.py profile and treads in the decorator's sandbox: the street climbs east from x 440 to 520 px."""
+    """measure.py profile in the decorator's sandbox: the street climbs east from x 440 to 520 px."""
 
     def measure(self, *args, code=0):
         return run(self.path('measure.py'), *args, code=code)
@@ -418,51 +418,6 @@ class DecoratorTests(FX.Decorator):
         self.assertAlmostEqual(hs[4], 6.0, delta=0.2)
         off = json.loads(self.measure('profile', 1000, 1000, 1100, 1000, '--json'))
         self.assertIsNone(off['samples'][0]['L0'])
-
-    def test_treads_pass_decorcheck(self):
-        shutil.copyfile(self.path('decor.svg'), self.path('out', 'decor.svg'))
-        r = json.loads(self.measure('treads', 400, 80, 560, 480, '--id', 'flight.east', '--json'))
-        kept = [t for t in r['treads'] if not t['dropped']]
-        self.assertGreaterEqual(len(kept), 6)
-        for t in kept:
-            self.assertEqual(t['from'][0], t['to'][0])                       # square to the climb east: upright
-            self.assertGreaterEqual(t['from'][0], 440)
-            self.assertLessEqual(t['from'][0], 520)
-        xs = sorted(t['from'][0] for t in kept)
-        self.assertEqual({round(b - a) for a, b in zip(xs, xs[1:])}, {8})
-        self.assertEqual(r['uphill_deg'], 0)
-        self.assertIn('<g id="flight.east" data-layer="stairs">', r['svg'])
-        self.measure('treads', 400, 80, 560, 480, '--id', 'flight.east', '--into', 'out/decor.svg', code=1)  # no area
-        target = sandbox.LY.areas_of(sandbox.LY.parse(self.path('out', 'decor.svg')))[0][0]
-        self.measure('treads', 400, 80, 560, 480, '--id', 'flight.east', '--into', 'out/decor.svg', '--area', target,
-                     '--desc', 'straight lines across the street in the texture map')
-        self.measure('treads', 400, 80, 560, 480, '--id', 'flight.east', '--every', 10, '--into', 'out/decor.svg')
-        with open(self.path('out', 'decor.svg')) as fh:
-            self.assertEqual(fh.read().count('id="flight.east"'), 1)          # replaced where it was
-        FX.write_json(self.path('out', 'labels.json'), {'units': 'px', 'labels': []})
-        res = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
-        self.assertEqual([e for e in res['errors'] if e[0] in ('stairs', 'structure')], [])
-        row = next(x for x in res['measures']['stairs'] if x['id'] == 'flight.east')
-        self.assertEqual(row['flat_treads'], 0)
-        self.measure('treads', 40, 80, 400, 480, code=1)                      # flat floor: no stairs
-        self.measure('treads', 400, 80, 560, 480, '--every', 4, code=1)
-
-    def test_curved_treads(self):
-        r = json.loads(self.measure('treads', 400, 80, 560, 480, '--curved', '--json'))
-        kept = [t for t in r['treads'] if not t['dropped']]
-        self.assertTrue(kept)
-        for t in kept:
-            self.assertLessEqual(t['off_deg'], decorcheck.TREAD_ANGLE)
-            self.assertGreaterEqual(t['slope'], decorcheck.FLAT_SLOPE)
-
-    def test_constants_match_decorcheck(self):
-        sys.path.insert(0, self.folder)
-        try:
-            m = load(self.path('measure.py'), 'measure_under_test')
-        finally:
-            sys.path.remove(self.folder)
-        self.assertEqual((m.FLAT_SLOPE, m.TREAD_ANGLE, m.TREAD_NEAR, m.ON_FLOOR),
-                         (decorcheck.FLAT_SLOPE, decorcheck.TREAD_ANGLE, decorcheck.TREAD_NEAR, decorcheck.ON_FLOOR))
 
 
 if __name__ == '__main__':

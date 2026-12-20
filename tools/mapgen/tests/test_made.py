@@ -1,5 +1,5 @@
 """made.py: a stage's inputs recorded by content. Committing map.svg after check, decor.svg after compose, trim.json
-after its replay or frame.json after refs never makes anything out of date (`review.checked`, `review.composed`,
+after its replay or frame.json after refs never makes anything out of date (`review.composed`,
 `mapgen next`, ximap's OUT OF DATE); changing a file's content does. Real git, made-up files."""
 import os
 import shutil
@@ -52,26 +52,23 @@ class Base(unittest.TestCase):
 
 
 class Checked(Base):
-    def test_commit_after_check_is_not_stale(self):
+    """check is a report, no step of the loop (2026-12-19); its record still says whether it holds the map."""
+    def test_commit_after_check_still_holds(self):
         self.write('map.svg', '<svg/>\n')
         rep = self.write('report.md', 'x', os.path.join(self.b.root, 'check'))
         MADE.record(self.b, 'check', [rep])
-        self.assertTrue(R.checked(self.b))
+        self.assertEqual(MADE.holds(self.b, 'check', [rep]), [])
         self.commit('map.svg')                    # committed an hour after the check ran
-        self.assertTrue(R.checked(self.b))
-        os.remove(MADE.path(self.b, 'check'))     # the times alone (a check before records) read it as stale
-        self.assertFalse(R.checked(self.b))
-        MADE.record(self.b, 'check', [rep])
-        self.write('map.svg', '<svg id="new"/>\n')  # a new map.svg: check again
-        self.assertFalse(R.checked(self.b))
+        self.assertEqual(MADE.holds(self.b, 'check', [rep]), [])
+        self.write('map.svg', '<svg id="new"/>\n')  # a new map.svg: the report is of the old one
+        self.assertEqual(MADE.holds(self.b, 'check', [rep]), ['changed map.svg'])
 
-    def test_a_record_of_another_report_falls_back(self):
+    def test_a_record_of_another_report(self):
         self.write('map.svg', '<svg/>\n')
         rep = self.write('report.md', 'x', os.path.join(self.b.root, 'check'))
         MADE.record(self.b, 'check', [rep])
         self.write('report.md', 'y', os.path.join(self.b.root, 'check'))
         self.assertIsNone(MADE.holds(self.b, 'check', [rep]))
-        self.assertTrue(R.checked(self.b))        # the report's time is newer than the uncommitted map.svg
 
 
 class Composed(Base):

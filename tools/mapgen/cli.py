@@ -1,12 +1,12 @@
 """python -m tools.mapgen <stage> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
 
 Stages: frame, collision, bake, reach, features, walkable, heights, render, texture, refs, brief, compose, check,
-all (every stage in order), and regress (all + check on the regression set, one table against the POC and survey
-numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and skips maps with no drawing;
-`compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `texprobe <map>` runs the texture
-map probe (SPEC 7) and `drawcheck <map> [--dir D]` checks the agent's drawing (SPEC 9.3). `agent-in <map>` fills
-a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and `agent-out <map>` takes its outputs into
-zones/ once its check passes. `drawsheet <map> <name> [--against map.png ...]` writes the owner's local review sheet
+all (the data stages in order, frame to brief), and regress (all + check on the regression set, one table against the
+POC and survey numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and skips maps with no
+drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `check` is a report for the
+owner, run once after the review loop ends; nothing in the loop waits on it. `texprobe <map>` runs the texture map
+probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and
+`agent-out <map>` takes its outputs into zones/ (the surveyor's once its cover check passes). `drawsheet <map> <name> [--against map.png ...]` writes the owner's local review sheet
 for the composed map into the run's review/<name>/, and `sheets <map>` the committed one for the map's pull request
 into docs/mapgen/sheets/ (SPEC 21). `notes <map>` checks the map's notes and status files (SPEC 18), `stale <map>` lists
 the roles whose approval no longer stands, `notes approve <map> --role R --by WHO (--what ANSWER | --pr URL)` records
@@ -39,6 +39,7 @@ REGRESS = ['151_1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
 STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'refs',
           'brief', 'compose', 'check']
+DATA_STAGES = STAGES[:STAGES.index('brief') + 1]          # `all`: the data, before any agent (no compose, no check)
 
 
 def baselines():
@@ -83,9 +84,10 @@ def run_stage(stage, bundle, client):
 
 
 def run_all(map_key, client):
+    """`mapgen all`: the data stages, frame to brief. Returns the brief's result."""
     bundle = Bundle(map_key)
     result = None
-    for stage in STAGES:
+    for stage in DATA_STAGES:
         result = run_stage(stage, bundle, client)
     return result
 
@@ -104,7 +106,8 @@ def regress(maps, client):
     rows = []
     for m in maps:
         t0 = time.time()
-        r = run_all(m, client)
+        run_all(m, client)
+        r = run_stage('check', Bundle(m), client)
         rows.append((m, r, time.time() - t0))
     keys = ('share_within_4px', 'edge_p90', 'share_beyond_24px', 'iou', 'best_edge_shift')
     lines = ['# Regression, build step 3', '',
@@ -171,15 +174,6 @@ def final_compose(bundle):
     return True, f'{bundle.map}: {r or "no drawing.svg, nothing composed"}'
 
 
-def final_check(bundle, client):
-    """`mapgen check <map>`, recorded for the review loop (review.check_done). Returns (passed, line)."""
-    from . import review
-    r = run_stage('check', bundle, client)
-    review.check_done(bundle, r)
-    ok = r['passed'] and not review.open_failure(bundle, 'check')
-    return ok, f'{bundle.map}: passed {r["passed"]}; report {os.path.join(bundle.root, "check", "report.md")}'
-
-
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
@@ -191,7 +185,7 @@ def main(argv=None):
         from . import view
         return view.main(argv[1:])
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
-    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'decorcheck', 'agent-in',
+    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
                                                 'archive', 'review', 'next', 'accept', 'reruns', 'advance', 'view'],
@@ -199,8 +193,6 @@ def main(argv=None):
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', help='FFXI install folder (read-only; default $FFXI_DIR or local.settings.json)')
-    p.add_argument('--dir', help='drawcheck, decorcheck: the sandbox to check (default the role\'s, in the map\'s '
-                   'run folder, <work root>/runs/<zone>/map<N>/)')
     p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator', 'reviewer'],
                    help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21); '
                    'notes add: whose notes (reviewer: for the reviewer to check, SPEC 27)')
@@ -225,7 +217,7 @@ def main(argv=None):
     p.add_argument('--against', nargs='*', default=[], help='drawsheet: earlier map.png files to set beside it')
     p.add_argument('--force', action='store_true', help='agent-in: discard the work in the sandbox\'s out/')
     p.add_argument('--from-failed', action='store_true', help='agent-in: start the new sandbox from the work in its '
-                   'out/ that agent-out refused, with fresh rounds (SPEC 22)')
+                   'out/ that agent-out refused (SPEC 22)')
     p.add_argument('--rerun', action='store_true', help='advance: rerun the failed role from its attempt (agent-in '
                    '--from-failed) and print its prompt')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
@@ -249,24 +241,6 @@ def main(argv=None):
         for path in gallery.build():
             print(path)
         return 0
-    if a.stage == 'drawcheck':
-        from . import drawcheck
-        ok = True
-        for m in a.maps:
-            r = drawcheck.run(Bundle(m), a.dir)
-            folder = a.dir or os.path.join(Bundle(m).root, 'agent-in')
-            print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "drawcheck.md")}')
-            ok &= r['passed']
-        return 0 if ok else 1
-    if a.stage == 'decorcheck':
-        from . import decorcheck, sandbox
-        ok = True
-        for m in a.maps:
-            r = decorcheck.run(Bundle(m), a.dir)
-            folder = a.dir or sandbox.folder_of(Bundle(m), 'decorator')
-            print(f'{m}: {len(r["errors"])} errors, {len(r["warnings"])} warnings; {os.path.join(folder, "decorcheck.md")}')
-            ok &= r['passed']
-        return 0 if ok else 1
     if a.stage == 'notes' and a.maps[:1] == ['add']:
         from . import notes
         if len(a.maps) != 2:
@@ -340,8 +314,7 @@ def main(argv=None):
         from . import advance
         if len(a.maps) != 1:
             p.error('advance <map> [--rerun]: drive the run to the next agent (SPEC 29)')
-        code, lines = advance.advance(Bundle(a.maps[0]), rerun=a.rerun, client=Client(a.client) if a.client else None,
-                                      by=a.by or 'runner')
+        code, lines = advance.advance(Bundle(a.maps[0]), rerun=a.rerun, by=a.by or 'runner')
         print('\n'.join(lines))
         return code
     if a.stage == 'accept':
@@ -419,10 +392,6 @@ def main(argv=None):
             r = run_all(m, client)
         elif a.stage == 'compose':
             from . import compose
-            if a.preview:
-                from . import sandbox
-                box = sandbox.folder_of(Bundle(m), a.role)
-                sandbox.count_preview(box)
             final = not a.preview and not a.no_labels
             try:
                 r = compose.build(Bundle(m), preview=a.preview, labels=not a.no_labels, role=a.role)
@@ -438,23 +407,11 @@ def main(argv=None):
                 from . import review
                 review.passed(Bundle(m), 'compose')
                 review.step_done(Bundle(m), 'compose')
-            if a.preview and r:
-                if a.role == 'decorator':
-                    from . import decorcheck as free
-                else:
-                    from . import drawcheck as free
-                print('\n'.join(free.preview_check(Bundle(m), box)))
         else:
             r = run_stage(a.stage, Bundle(m), client)
-            if a.stage == 'check':
-                from . import review
-                review.check_done(Bundle(m), r)
-        if a.stage in ('all', 'check'):
-            ok &= r['passed']
-            print(f'{m}: passed {r["passed"]}; report {os.path.join(Bundle(m).root, "check", "report.md")}')
-        if a.stage == 'check':
-            from . import review
-            if review.open_failure(Bundle(m), 'check'):
-                ok = False
-                print_next(Bundle(m))
+        if a.stage == 'all':
+            print(f'{m}: the data stages ran, frame to brief')
+        if a.stage == 'check':                    # a report for the owner: it fails nothing (plan A.4)
+            print(f'{m}: report {os.path.join(Bundle(m).root, "check", "report.md")} (gates for the owner: '
+                  + ', '.join(f'{k} {"ok" if r["gate"].get(k) else "missed"}' for k in r['gate_enforced']) + ')')
     return 0 if ok else 1

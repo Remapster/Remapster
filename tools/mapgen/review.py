@@ -1,8 +1,8 @@
 """The reviewer's loop (SPEC.md section 27). Our own code.
 
-After the decorator the map is composed, checked and reviewed. A review whose findings include one of medium severity
+After the decorator the map is composed and reviewed. A review whose findings include one of medium severity
 or worse sends every finding of it back, as notes for the roles they name (kind `fix`, written through notes.add_note),
-and the earliest role named reruns, then every later role, compose, check and the reviewer again. A review with only
+and the earliest role named reruns, then every later role, compose and the reviewer again. A review with only
 low findings, or none, ends the loop as completed; its findings stay in the report for the owner. A loop holds at most
 REVIEWS reviews: after the fixes for the last one the loop ends as completed, not rejected, and the run is ready for
 the owner. `mapgen review <map>` starts a new loop on a finished map, after people have added notes.
@@ -15,16 +15,17 @@ The loop's record is reviewer.status.json in the map's folder, written only here
                 "rounds": [{"round": 1, "at": ..., "reviewed": {"map.svg": "<git blob>", ...},
                             "findings": [{"id": "review-1-1-01", "agent": "cartographer", "cell": "H-9/b3",
                                           "severity": "high", "category": "missing", "description": "..."}],
-                            "sent_back": true, "redo": ["cartographer", "decorator", "compose", "check"],
+                            "sent_back": true, "redo": ["cartographer", "decorator", "compose"],
                             "done": ["cartographer"]}],
                 "end": {"at": ..., "how": "...", "seen": ["cartographer:westgate", ...]}}],
      "history": [{"at": ..., "by": ..., "what": ...}]}
 
 `next_step` tells the runner what comes next, from the roles' records before any loop and from this file during one.
 
-**Failures** (SPEC 22.7): when a stage fails (a role's check at agent-out, compose, the final check) the coordinator,
-the agent running the pipeline, decides: rerun the stage or accept the result as it is. `fail` records the failure in
-the role's status file (compose and check: in this file), `accept` records the coordinator's accept there (who, when,
+**Failures** (SPEC 22.7): two stages can fail. The surveyor's trim fails its cover check at agent-out; compose fails
+on a drawing it cannot read. The coordinator, the agent running the pipeline, decides: rerun the stage (compose: the
+role whose file failed) or accept the surveyor's trim as it is. `fail` records the failure in the role's status file
+(compose: in this file), `accept` records the coordinator's accept there (who, when,
 why, the errors let through), and `next_step` offers both with their commands while the failure is open. A stage has
 at most RERUNS extra runs after failures per review loop (the owner may raise it with `mapgen reruns`); then only an
 accept is offered.
@@ -35,14 +36,14 @@ import subprocess
 
 from . import notes as N
 
-REVIEWS = 3                                 # reviews per loop (the owner, 2026-12-17)
+REVIEWS = 8                                 # reviews per loop (the owner, 2026-12-19; 3 before)
 SEVERITIES = ('critical', 'high', 'med', 'low')
 CATEGORIES = ('missing', 'wrong', 'correctness', 'readability', 'design')
 AGENTS = ('surveyor', 'cartographer', 'decorator')
 # The owner's rule (2026-12-17): a review with any finding of these severities sends all its findings back, low ones
 # included; a review with only low findings ends the loop, and they stay in the report.
 SENDS_BACK = ('critical', 'high', 'med')
-AFTER = ('compose', 'check')                # the steps after the roles, before the next review
+AFTER = ('compose',)                        # the steps after the roles, before the next review
 ROLE = 'reviewer'
 FINDINGS = 'findings.json'
 REPORT = 'review.md'
@@ -52,7 +53,7 @@ CELL_RE = re.compile(r'([A-O])-(\d{1,2})(?:/([a-d])([1-4]))?$')
 CELL, ORIGIN, CELLS, SUB = 128, 64, 15, 4   # the map's grid in px of the 2048 px map, as ximap draws it
 RERUNS = 3                                  # extra runs of a failed stage per review loop (the owner, 2026-12-17)
 STAGES = AGENTS + AFTER                     # the stages that can fail, for the coordinator to decide on
-CHECKS = {'cover': 'surveyor', 'drawcheck': 'cartographer', 'decorcheck': 'decorator'}   # a role by its check's name
+CHECKS = {'cover': 'surveyor'}                            # a role by its check's name: the only role check left
 COMPOSED = ('drawing.svg', 'decor.svg', 'labels.json')                                   # compose's inputs
 
 
@@ -221,18 +222,23 @@ def take(bundle, findings, reviewed, by=ROLE):
     return rnd
 
 
+def redo(rnd):
+    """A round's steps to redo, without `check`, which left the loop (2026-12-19) but older rounds still list."""
+    return [s for s in rnd.get('redo', []) if s in STAGES]
+
+
 def step_done(bundle, step):
-    """Note that a step of the open loop's fixes is done (a role's agent-out, compose, check). A step undoes the ones
+    """Note that a step of the open loop's fixes is done (a role's agent-out, compose). A step undoes the ones
     after it, which must run again. After the fixes of the loop's last review, the loop ends as completed. Returns
     True when it recorded something."""
     doc = record(bundle)
     loop = active(doc)
     rnd = loop['rounds'][-1] if loop and loop['rounds'] else None
-    if not rnd or not rnd.get('sent_back') or step not in rnd['redo']:
+    if not rnd or not rnd.get('sent_back') or step not in redo(rnd):
         return False
     i = rnd['redo'].index(step)
     rnd['done'] = [s for s in rnd['done'] if rnd['redo'].index(s) < i] + [step]
-    if rnd['done'] == rnd['redo']:
+    if rnd['done'] == redo(rnd):
         if rnd['round'] >= REVIEWS:
             _end(bundle, doc, loop, f'{REVIEWS} reviews, and the fixes for the last one made')
         else:
@@ -244,10 +250,10 @@ def step_done(bundle, step):
 # ---- failures: the coordinator decides --------------------------------------------------------------------------------
 
 def stage_of(name):
-    """A stage by its name or its check's (drawcheck is the cartographer's); SystemExit for anything else."""
+    """A stage by its name or its check's (cover is the surveyor's); SystemExit for anything else."""
     stage = CHECKS.get(name, name)
     if stage not in STAGES:
-        raise SystemExit(f'{name!r} is no stage: one of {", ".join(STAGES)} (or drawcheck, decorcheck, cover)')
+        raise SystemExit(f'{name!r} is no stage: one of {", ".join(STAGES)} (or cover)')
     return stage
 
 
@@ -288,7 +294,7 @@ def fail(bundle, stage, errors, what, outputs=None):
 
 
 def passed(bundle, stage):
-    """compose or check ran without errors: closes the stage's open failure, if any."""
+    """compose ran without errors: closes its open failure, if any."""
     if open_failure(bundle, stage):
         doc = _doc(bundle, stage)
         doc['history'] = doc.get('history', []) + [{'by': 'pipeline', 'at': N.today(), 'what': f'{stage} passed',
@@ -298,7 +304,7 @@ def passed(bundle, stage):
 
 def open_failure(bundle, stage):
     """The stage's last failure while nothing has closed it (a role's later run, accept or approval; a later pass or
-    accept of compose or check; for compose, a change to what it composes), else None."""
+    pass of compose, or a change to what it composes), else None."""
     for h in reversed(_doc(bundle, stage).get('history', [])):
         f = h.get('failed')
         if f and f['stage'] == stage:
@@ -325,9 +331,9 @@ def reruns_left(bundle, stage):
 
 
 def may_rerun(bundle, role):
-    """agent-in for a role: refuse when the role's open failure, or the final check's, has used this loop's extra
-    runs. Only an accept, or the owner raising the cap, goes on from there."""
-    for stage in (role, 'check'):
+    """agent-in for a role: refuse when the role's open failure has used this loop's extra runs. Only an accept, or
+    the owner raising the cap, goes on from there."""
+    for stage in (role,):
         if open_failure(bundle, stage) and not reruns_left(bundle, stage):
             raise SystemExit(f'{bundle.map}: {stage} failed {len(failures(bundle, stage))} times in review loop '
                              f'{loop_number(bundle)}, its {cap(bundle)} extra runs are used: accept it '
@@ -336,9 +342,9 @@ def may_rerun(bundle, role):
 
 
 def accept(bundle, name, by, why, repo='.'):
-    """`mapgen accept <map> <stage> --by WHO --why WHY`: the coordinator lets the stage's open failure through. A
-    role's failed attempt goes to zones/ from its sandbox; a failed check lets the map go on to the review. Recorded
-    with who, when, why and the errors, for the report and the PR. Returns the accept."""
+    """`mapgen accept <map> <stage> --by WHO --why WHY`: the coordinator lets the stage's open failure through: the
+    role's failed attempt goes to zones/ from its sandbox. Recorded with who, when, why and the errors, for the report
+    and the PR. Returns the accept."""
     stage = stage_of(name)
     if not (by and why and why.strip()):
         raise SystemExit('accept: say who accepts (--by) and why (--why)')
@@ -350,17 +356,8 @@ def accept(bundle, name, by, why, repo='.'):
         raise SystemExit(f'{bundle.map}: compose made no map to accept: rerun the role its errors name')
     acc = {'stage': stage, 'failure': f['id'], 'loop': f['loop'], 'by': by, 'at': N.today(), 'why': why.strip(),
            'errors': f['errors']}
-    if stage in AGENTS:
-        from . import sandbox
-        sandbox.accept(bundle, stage, f, acc, repo)
-        return acc
-    doc = _doc(bundle, stage)
-    doc['accepted'] = doc.get('accepted', []) + [acc]
-    doc['history'] = doc.get('history', []) + [{'by': by, 'at': acc['at'], 'what': f'{stage} accepted with '
-                                                f'{len(f["errors"])} errors ({f["id"]}): {acc["why"]}',
-                                                'accepted': acc}]
-    _save(bundle, stage, doc)
-    step_done(bundle, stage)
+    from . import sandbox
+    sandbox.accept(bundle, stage, f, acc, repo)
     return acc
 
 
@@ -392,29 +389,6 @@ def accepted_lines(accepts):
                    f'errors ({a["failure"]}): {a["why"]}')
         out += [f'  - {e}' for e in a['errors']]
     return out
-
-
-def check_errors(result):
-    """The final check's errors, from check's result: the enforced gates that failed, and drawcheck's and decorcheck's
-    errors on zones/. The rows compared with the art stay out: they would reach the roles' feedback."""
-    c = result.get('criteria') or {}
-    errs = [f'gate: {k} failed' for k in result.get('gate_enforced', []) if not result.get('gate', {}).get(k)]
-    errs += [f'drawcheck: {m}' for m in (c.get('drawcheck') or {}).get('errors', [])]
-    d = c.get('decor') or {}
-    errs += [f'decorcheck: {m}' for m in d.get('errors', []) + d.get('sandbox', [])]
-    return errs
-
-
-def check_done(bundle, result):
-    """After `mapgen check`: a check with errors is recorded as a failure for the coordinator; one without closes any
-    open failure and counts as the loop's check step. Returns the errors."""
-    errs = check_errors(result)
-    if errs:
-        fail(bundle, 'check', errs, f'check failed with {len(errs)} errors')
-    else:
-        passed(bundle, 'check')
-        step_done(bundle, 'check')
-    return errs
 
 
 # ---- what comes next -------------------------------------------------------------------------------------------------
@@ -487,21 +461,6 @@ def composed(bundle):
                if os.path.exists(p))
 
 
-def checked(bundle):
-    """Whether `check` ran on this map.svg: the map.svg blob `check` recorded is the one there now (committing
-    map.svg changes no blob). With no record (a check before records were kept), its report in the run folder is
-    newer than map.svg. A check with errors is an open failure (`check_done`), for the coordinator to decide on
-    before the review."""
-    rep, m = os.path.join(bundle.root, 'check', 'report.md'), os.path.join(bundle.zone, 'map.svg')
-    if not (os.path.exists(rep) and os.path.exists(m)):
-        return False
-    from . import made as MADE
-    held = MADE.holds(bundle, 'check', [rep])
-    if held is not None:
-        return not held
-    return os.path.getmtime(rep) >= _made_at(bundle, m)
-
-
 def mapgen(*args):
     return 'mapgen ' + ' '.join(args)
 
@@ -516,8 +475,8 @@ def role_commands(bundle, role, feedback):
 
 
 def next_step(bundle):
-    """{step, why, commands}: what the runner does next on this map. step is a role, `compose`, `check`, `review`,
-    `done`, or `decide` (with `stage` and `errors`) when a stage failed and the coordinator chooses: rerun or accept."""
+    """{step, why, commands}: what the runner does next on this map. step is a role, `compose`, `review`, `done`, or
+    `decide` (with `stage` and `errors`) when a stage failed and the coordinator chooses: rerun or accept."""
     doc = record(bundle)
     loop = active(doc)
     for stage in AGENTS:                          # a role's failed agent-out waits for the coordinator, loop or not
@@ -529,13 +488,11 @@ def next_step(bundle):
         return _decide(bundle, 'compose', f)
     if loop:
         rnd = loop['rounds'][-1] if loop['rounds'] else None
-        if rnd and rnd.get('sent_back') and rnd['done'] != rnd['redo']:
-            step = next(s for s in rnd['redo'] if s not in rnd['done'])
-            if step == 'check' and checked(bundle) and open_failure(bundle, 'check'):
-                return _decide(bundle, 'check', open_failure(bundle, 'check'))
+        if rnd and rnd.get('sent_back') and rnd['done'] != redo(rnd):
+            step = next(s for s in redo(rnd) if s not in rnd['done'])
             why = (f'review loop {loop["loop"]}, round {rnd["round"]} of {REVIEWS} sent {len(rnd["findings"])} findings '
                    f'back ({", ".join(sorted({f["agent"] for f in rnd["findings"]}, key=AGENTS.index))}); fixes '
-                   f'left: {", ".join(s for s in rnd["redo"] if s not in rnd["done"])}')
+                   f'left: {", ".join(s for s in redo(rnd) if s not in rnd["done"])}')
             return _step(bundle, step, why, rnd)
         k = len(loop['rounds']) + 1
         return _step(bundle, 'review', f'review loop {loop["loop"]}, review {k} of {REVIEWS}', None)
@@ -550,10 +507,6 @@ def next_step(bundle):
                                        'are now', None)
     if not composed(bundle):
         return _step(bundle, 'compose', 'map.svg is missing or older than the drawing, decor or labels', None)
-    if not checked(bundle):
-        return _step(bundle, 'check', 'no check of this map.svg in the run folder', None)
-    if open_failure(bundle, 'check'):
-        return _decide(bundle, 'check', open_failure(bundle, 'check'))
     loops = doc.get('loops', [])
     if not loops:
         return _step(bundle, 'review', 'the map has never been reviewed: loop 1 starts with the first review', None)
@@ -574,8 +527,6 @@ def _step(bundle, step, why, rnd):
         return {'step': step, 'why': why, 'commands': cmds, 'feedback': {step: feedback}}
     elif step == 'compose':
         cmds = [mapgen('compose', bundle.map)]
-    elif step == 'check':
-        cmds = [mapgen('check', bundle.map)]
     else:
         from .sandbox import folder_of
         cmds = [mapgen('agent-in', bundle.map, '--role', ROLE, '--force'),
@@ -589,9 +540,9 @@ def _decide(bundle, stage, f):
     """The coordinator's choice on a failed stage: rerun it (while reruns are left in this loop) or accept it."""
     n, left, k = len(failures(bundle, stage)), reruns_left(bundle, stage), cap(bundle)
     loop = loop_number(bundle)
-    head = {'surveyor': 'agent-out refused the surveyor\'s trim', 'cartographer': 'agent-out refused the '
-            'cartographer\'s drawing (drawcheck)', 'decorator': 'agent-out refused the decorator\'s decor and labels '
-            '(decorcheck)', 'compose': 'compose failed', 'check': 'the final check failed'}[stage]
+    head = {'surveyor': 'agent-out refused the surveyor\'s trim (cover)', 'cartographer': 'agent-out refused the '
+            'cartographer\'s drawing', 'decorator': 'agent-out refused the decorator\'s decor and labels',
+            'compose': 'compose failed'}[stage]
     why = (f'{head} with {len(f["errors"])} errors ({f["id"]}); failed runs in review loop {loop}: {n}, extra runs '
            f'left: {left} of {k}. The coordinator decides: ' + ('rerun or accept' if left and stage != 'compose' else
                                                                 'rerun' if left else 'accept' if stage != 'compose'
@@ -599,10 +550,9 @@ def _decide(bundle, stage, f):
     cmds, feedback = [], {}
     accept_cmd = mapgen('accept', bundle.map, stage, '--by', 'WHO', '--why', "'...'")
     if stage in AGENTS:
-        from .sandbox import ROLES as R
         if left:
-            fb = (f'agent-out refused your last attempt; previous/ holds its {R[stage].check} report: fix its errors'
-                  if stage != 'surveyor' else 'extract cover failed on your last trim: ' + '; '.join(f['errors']))
+            fb = ('agent-out refused your last attempt: ' + '; '.join(f['errors']) if stage != 'surveyor'
+                  else 'extract cover failed on your last trim: ' + '; '.join(f['errors']))
             feedback[stage] = fb
             rerun = role_commands(bundle, stage, fb)
             rerun[0] = mapgen('agent-in', bundle.map, '--role', stage, '--from-failed')
@@ -611,14 +561,12 @@ def _decide(bundle, stage, f):
     else:
         roles = _blamed(f['errors'])
         if left:
-            fb = (f'the final check of the map failed: ' if stage == 'check' else 'compose failed: ') + \
-                '; '.join(f['errors'][:5]) + (f' (and {len(f["errors"]) - 5} more)' if len(f['errors']) > 5 else '')
+            fb = 'compose failed: ' + '; '.join(f['errors'][:5]) + \
+                (f' (and {len(f["errors"]) - 5} more)' if len(f['errors']) > 5 else '')
             for r in roles:
                 feedback[r] = fb
                 cmds += [f'rerun the {r}: {c}' for c in role_commands(bundle, r, fb)]
-            cmds.append(f'(or rerun another role the same way; compose and check follow, `mapgen next` lists them)')
-        if stage == 'check':
-            cmds.append(f'or accept the check as it is and go on to the review: {accept_cmd}')
+            cmds.append('(then every later role and compose again; `mapgen next` lists them)')
     if not left:
         cmds.append(f'no rerun left: {k} extra runs used in review loop {loop}; the owner may raise the cap: '
                     + mapgen('reruns', bundle.map, '--cap', 'N', '--by', 'OWNER'))
@@ -627,11 +575,12 @@ def _decide(bundle, stage, f):
 
 
 def _blamed(errors):
-    """The roles a failed compose or check points at: drawcheck and the gates the cartographer, decorcheck the
-    decorator."""
+    """The roles a failed compose points at: the role whose file it could not read (drawing.svg the cartographer's;
+    decor.svg and labels.json the decorator's). A cover failure is the surveyor's, through its own stage."""
     roles = []
     for e in errors:
-        r = 'decorator' if e.startswith('decorcheck') else 'cartographer'
+        r = ('surveyor' if e.startswith('cover') else
+             'decorator' if any(n in e for n in ('decor.svg', 'labels.json')) else 'cartographer')
         if r not in roles:
             roles.append(r)
     return sorted(roles, key=AGENTS.index) or ['cartographer']
@@ -653,7 +602,7 @@ def summary(bundle):
     r = rounds[-1]
     to = ', '.join(f'{a} {sum(f["agent"] == a for f in r["findings"])}' for a in AGENTS
                    if any(f['agent'] == a for f in r['findings']))
-    left = [s for s in r.get('redo', []) if s not in r.get('done', [])]
+    left = [s for s in redo(r) if s not in r.get('done', [])]
     return f'{head}, open: review {r["round"]} sent findings to {to}; ' + \
         (f'fixes left: {", ".join(left)}' if left else 'the next review is due')
 

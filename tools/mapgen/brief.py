@@ -287,8 +287,8 @@ def text(bundle, repo='.'):
         lines.append(f'| {pr["rid"]} | {dest} | {pr.get("angle", "-")} | {_at(f["geometry"])} |')
     doors = sorted((f for f in ff if f['properties']['kind'] == 'door'), key=lambda f: f['id'])
     lines += ['', '## Doors', '', f'{len(doors)} doors. Each needs an opening in the wall or the room\'s outline, as wide '
-              'as the door (the cartographer\'s; a room outline is open at its doors and nowhere else); the decorator '
-              'puts a door symbol in every opening.', '', '| id | at (px) |', '|---|---|']
+              'as the door (the cartographer\'s; a room outline is open at its doors and nowhere else). The map draws '
+              'no door symbols.', '', '| id | at (px) |', '|---|---|']
     lines += [f'| {f["properties"]["rid"]} | {_at(f["geometry"])} |' for f in doors]
     markers = sorted((f for f in ff if f['properties']['kind'] == 'marker'), key=lambda f: f['id'])
     if markers:
@@ -317,10 +317,9 @@ def text(bundle, repo='.'):
     if rooms:
         import shapely
         lines += ['', '## Rooms', '', 'The floor of each sub-area (shop, inn, house, stable), measured by its own '
-                  'bake. Draw each room\'s own floor as one closed outline in `interiors`, in the shape the texture '
+                  'bake. Draw each room\'s own floor as one outline in `interiors`, open at its doors and nowhere else, in the shape the texture '
                   'map shows, not the trigger box in `features.geojson`, and nothing else in it. A room\'s floor includes the part nobody '
-                  'reaches (behind its counter, under its furniture): see "Floor nobody walks". Rooms the notes exclude are not listed. Rooms that share a box sit one above the other: draw them as ONE outline, the union of their floors, '
-                  'unless their shapes differ a lot (then one outline each). '
+                  'reaches (behind its counter, under its furniture): see "Floor nobody walks". Rooms the notes exclude are not listed. Rooms that share a box sit one above the other: draw one outline each, even where they cross. '
                   '`doors` lists the doors within 1 yalm of the room: follow them to see how rooms and back passages '
                   'join.', '',
                   '| sub-area | floor (yalm²) | height (yalm) | box (px) | layer | doors |',
@@ -373,11 +372,11 @@ def text(bundle, repo='.'):
             warn.append(f'Water: {yalm2(w["area_u2"])} yalm² at {_bbox(w["bbox"])}, height {w["h"]}. The decorator '
                         'draws it: draw only the floor and walls round it.')
     if rooms and not trim:
-        warn.append(f'{len(rooms)} rooms (see Rooms): not street. Draw each as a closed outline in `interiors`.')
+        warn.append(f'{len(rooms)} rooms (see Rooms): not street. Draw each as an outline in `interiors`, open at its doors.')
     for k, area, b, g in behind_doors(feats, door_feats, s):
         warn.append(f'Floor behind a door: {yalm2(area)} yalm² at {_bbox(b)}, a separate piece of level 0 that doors '
                     f'{", ".join(near_ids(g, door_feats, s))} open onto (a back passage, yard or stair down). Draw it '
-                    'as one closed outline in `interiors`, not as street, unless the game map draws '
+                    'as one outline in `interiors`, open at those doors, not as street, unless the game map draws '
                     'it as street. No wall is needed round it.')
     lines += ['', '## Warnings', '']
     lines += [f'- {w}' for w in warn] or ['None.']
