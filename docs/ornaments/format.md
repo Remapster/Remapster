@@ -61,6 +61,8 @@ An override is a JSON merge patch (RFC 7386): objects merge key by key, arrays a
 
 Overrides survive regeneration because generated ids are stable: `<rule id>:<data key>`, where the data key comes from the client data, not from list order. A zone line is keyed by its RID box id (`exit.zone_line:z470`), a floor seam by the two mapIds and a run index (`floor_link.seam:1-2#0`), an entity by its entity id. When a run no longer produces an id that has an override, the generator keeps the override and lists the id in `generator.orphans`, so a person can delete or re-key it. Nothing is lost silently.
 
+**Exit labels placed on a generated map.** On a map mapgen made, the decorator places the exit labels in `zones/<zone>/map<N>/labels.json`, and `compose` draws those in `map.svg`. This file still has the generator's entry for each exit. A reader of `metadata/ornaments/` applies `labels.json` by id: an entry there (px of the 2048 map when the file says `"units": "px"`, else map units) replaces the `generated` entry with the same id.
+
 Manual ornaments use ids starting with `m:`.
 
 Options I considered and did not pick:

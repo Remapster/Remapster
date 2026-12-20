@@ -1,57 +1,92 @@
 # tools/mapgen
 
-Generates Remapster SVG maps from the game's own data. The design is `docs/mapgen/SPEC.md` (v2), built to its step 8 (attempt 3): the `zones/` layout and image formats (`imgio.py`), ~~`drawcheck` with its calibration,~~ the texture map probe (`mmb.py`, `texture.py`), the texture map, `compose`, which turns the cartographer's `drawing.svg` into `map.svg` with height shading, labels and the hand-work rules, the one boundary between the agents' px and the code's map units (`layout.py`, SPEC 25), and the agent's contract: `brief`, the sandbox (`agent-in`, `agent-out`), the role skills in `.claude/skills/remapster-*` (SPEC 21) `agent/ximap.py` (SPEC 26), `agent/measure.py` and `agent/svgq.py` (SPEC 28: the SVGs by element, lint, diff, label boxes; `measure profile` ~~and `measure treads`~~), the role agents in `.claude/agents/remapster-*` (SPEC 22), the wall lines traced from the textured geometry (`geolines/`, SPEC 30), the section 13 criteria for a drawing (`criteria.py`, run by `check`), and the style gallery (`gallery.py`). Steps 1-3 of v1 ([`SPEC-v1.md`](../../docs/mapgen/SPEC-v1.md)) are underneath: Recast bakes, reachability, levels, pieces, edges, heights, the R0 render, features, cuts and exit ornaments.
+Generates Remapster SVG maps from the game's own data. The design is [`docs/mapgen/SPEC.md`](../../docs/mapgen/SPEC.md). To run a map, read the skill [`remapster-coordinator`](../../.claude/skills/remapster-coordinator/SKILL.md).
 
-**Removed 2026-12-19** (tooling plan, P2): `drawcheck`, `decorcheck` and their calibration, the decorator's stairs and door symbols, compose's stair ramps and `measure treads`. The only role check left is the surveyor's `extract cover`. `all` runs the data stages up to `brief`; `check` is a report, run on its own; a review loop has up to 8 reviews. Struck text below is kept for the record.
+A map goes through the data stages, three agents (surveyor, cartographer, decorator), `compose`, and a reviewer whose findings go back to the agents until none of medium severity or worse is open (SPEC 27).
 
-**Changed 2026-12-19** (tooling plan, P3): sandboxes persist for the whole run. `agent-in` makes a role's sandbox on its first run and refreshes it after: only changed inputs are rewritten, old copies go to `previous/r<k>/` and `previous/<name>`, and out/, scratch/, views/ and notes stay (an output a person changed in zones/ since the role's last refresh or `agent-out` replaces out/'s copy, once; one changed while the agent works stops `agent-out`, which then copies nothing and names both files). What would be placed is checked first: a refused `agent-in` changes nothing. A sandbox with work in it but no MANIFEST.txt is refused, not started over. Placed files are copies, not hardlinks. `--from-failed` is the same as a plain `agent-in`; `--force` starts over. START.md and the round message come from one generator (`session.py`), run.json records the run, and `mapgen advance` waits for the done signal (`--done <role>` or `<run>/sessions/<role>.done`).
+## Setup
 
-**Changed 2026-12-19** (tooling plan, P4): `mapgen run <map>` takes a run one step on and launches the role sessions itself (`claude -p`, one session per role for the whole run, resumed each round; `run.py`); `mapgen wait <map>`, in the background, goes on until the run ends or stops for the owner. `mapgen advance <map> [--done ROLE]` is the same step for agents started by hand. `mapgen timings <map>` writes the run's times and `mapgen decide <map>` logs a decision for the owner. SPEC 22.7, 27 and 29.
+[`docs/mapgen/INSTALL.md`](../../docs/mapgen/INSTALL.md) has every step for Linux, macOS and Windows (only Linux is tested). `./mg doctor` says what is missing.
 
-Run from the repo root on Windows, Linux or macOS (needs numpy, shapely, scipy, pillow, pyyaml, jsonschema, lxml, `rsvg-convert`, a C++ compiler for Recast (`$CXX`, else `g++` or `clang++`; on Windows MinGW or LLVM), and moderngl with a headless OpenGL context for the texture render: EGL on Linux, the platform's own elsewhere; its tests skip without it). Only Linux is tested so far. [`docs/mapgen/INSTALL.md`](../../docs/mapgen/INSTALL.md) says how to install all of it on each system.
+Machine settings go in `local.settings.json` at the repository root (git ignores it; copy it into each new worktree):
 
-The FFXI install is a machine setting, never committed: set `FFXI_DIR`, or write `local.settings.json` at the repository root (git ignores it), or pass `--client`:
+| key | what |
+|---|---|
+| `ffxi_dir` | the FFXI install, read-only (or `$FFXI_DIR`, or `--client`) |
+| `workDir` | the work root, for everything written outside git (default `build/`; SPEC 24) |
+| `workDirCapacity` | its size budget in GB, for pruning archives (default: the disk's) |
+| `ownerName`, `ownerEmail` | who a run commits as (default: git's user) |
+| `commitTrailer` | a line added to each of those commits |
+| `heavyLock` | the machine's lock for heavy stages (default `/tmp/remapster-heavy.lock`) |
 
-```
-{"ffxi_dir": "C:/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI"}
-```
+Below, `<run>` is `<work root>/runs/<zone>/map<N>/` and `<cache>` is `<work root>/cache/<zone>/map<N>/`. A map key is the zone, with `_<n>` on a zone of several maps (`151_1`).
 
-The same file names the work root, where everything the pipeline writes outside git goes (SPEC 24): `"workDir": "<folder>"` (`~` expanded, a relative path taken from the repository; default `build/` in the repository), and optionally `"workDirCapacity": <GB>`, the work root's size budget for pruning archived runs (without it, the disk's own fullness counts). `python -m tools.mapgen workdir` prints the work root. Below, `<run>` is `<work root>/runs/<zone>/map<N>/` and `<cache>` is `<work root>/cache/<zone>/map<N>/`.
+Three wrappers at the repository root work from any folder: `./mg` (mapgen), `./mgpy` (Python with the packages the tools need) and `./xi` (ximap).
 
-Three wrappers at the repository root run it from any folder, on Linux, macOS and Windows (`.cmd` there): `./mg` is mapgen (`uv run -q --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen`, run in the repository root, so give paths in full), `./mgpy` is Python with all those packages (for scratch scripts and the tests), and `./xi` is ximap on the repository's maps. `agent-in` puts a sandbox's own `mg`, `mgpy` and `xi` in each sandbox (SPEC 29). `./mg advance <map>` is the normal way to drive a pipeline run: it ends the agent in flight (agent-out, the pending note, a commit as the owner) and starts the next one, printing its prompt (SPEC 29). The commit's author comes from `"ownerName"` and `"ownerEmail"` in `local.settings.json`, else git's `user.name` and `user.email`; `"commitTrailer"` adds a line to each message.
+## Commands
 
-Build Recast once; it is fetched into `build/third_party/` and checked against a pinned SHA-256:
+Run a map (SPEC 27, 29; the coordinator skill says when):
 
-```
-./mg build-recast
-./mg all 245
-./mg regress
-./mg agent-in 245 --role surveyor|cartographer|decorator|reviewer [--force | --from-failed]
-./mg agent-out 245 --role surveyor|cartographer|decorator|reviewer
-./mg stale 245
-./mg next 245
-./mg run 245 [--launcher claude-p|agent-tool|fake] [--fake DIR]
-./mg wait 245
-./mg timings 245
-./mg decide 245 --what W --why Y --by WHO
-./mg review 245 --by Akaden
-./mg findings list 245 [--agent decorator] [--open] [--cell H-9]
-./mg findings reply 245 F012 --by Akaden --text T [--status accepted] [--severity low]
-./mg findings render 245
-./mg workdir
-./mg archive 245 | --sweep
-./mg doctor [--smoke]
-./mg fresh 245 --by Akaden
-./mg notes approve 245 --role decorator --by Akaden --pr <PR URL>
-./mg sheets 245
-./mg compose 245 [--preview]
-./mg texprobe 245
-./mg extract view|meshes|cover|floor|water|walls|build|sheet 245 [...]
-./mg view 246 map1 --at 1300,1024 --yaw 90 --pitch 5 [--fov 90] [--size 1024x768] [--level L1 | --height 4] [--out PATH]
-./xi crop 245 1 H-8 I-9 --zoom 2 --maps texture,original-overlay   # SPEC 26
-./mgpy tools/mapgen/agent/svgq.py list -f zones/230/map1/drawing.svg --box 800 900 900 1000   # SPEC 28
-./mgpy -m unittest discover -s tools/mapgen/tests -t .
-```
+| command | what it does |
+|---|---|
+| `./mg run 246` | take the run one step on, starting the next agent |
+| `./mg wait 246` | go on until the run ends or stops; in the background |
+| `./mg advance 246 --done ROLE` | the same step for agents started by hand |
+| `./mg next 246` | what comes next, and why |
+| `./mg accept 246 surveyor --by WHO --why W`, `./mg reruns 246 --cap N --by OWNER` | let a failed trim through; allow more extra runs |
+| `./mg review 246 --by WHO` | a new review loop on a finished map |
+| `./mg notes add 246 --role R --by WHO --id ID --kind K --text T --why W` | a person's note |
+| `./mg findings list\|reply\|render 246` | the map's findings |
+| `./mg decide 246 --what W --why Y --by WHO` | log a decision for the owner |
+| `./mg notes approve 246 --role R --by WHO --pr URL` | record an approval (SPEC 21) |
+| `./mg notes 246`, `./mg stale 246` | check the notes and status files; which approvals no longer stand |
+| `./mg timings 246` | times and costs |
+| `./mg sheets 246` | the PR's review sheets, in `docs/mapgen/sheets/` |
+| `./mg fresh 246 --by WHO` | start the map over, keeping people's notes and the findings |
+| `./mg archive 246`, `./mg archive --sweep` | archive a run; every ended run whose map PR has merged, then prune old archives |
+| `./mg doctor [--smoke]` | what this machine lacks; `--smoke` also asks claude for an answer |
+| `./mg agent-in\|agent-out 246 --role R` | one role's sandbox by hand (`run` does this) |
+
+Data and tools:
+
+| command | what it does |
+|---|---|
+| `./mg build-recast` | fetch and build Recast into `build/third_party/` (checked against a pinned SHA-256) |
+| `./mg all 246` | the data stages, `frame` to `brief` |
+| `./mg compose 246 [--preview --role R]` | `map.svg` from the agents' files; `--preview` from a sandbox, into its `preview/` |
+| `./mg check 246` | the report against the client map and the criteria (SPEC 13); it fails nothing |
+| `./mg regress` | data stages and `check` on 151_1, 230, 235, 100 and 245 against `baselines.json` |
+| `./mg extract -h`, `./mg trim -h` | the surveyor's tools (SPEC 16) |
+| `./mg view -h` | a perspective picture (below) |
+| `./mg drawsheet 246 NAME`, `./mg gallery`, `./mg texprobe 246` | a local side-by-side sheet; the gallery of SPEC 9.5; the texture probe of SPEC 7 |
+| `./mg workdir` | print the work root |
+| `./xi crop 246 1 H-8 I-9 --zoom 2 --maps texture,original-overlay` | pictures of any part (SPEC 26) |
+| `./mgpy tools/mapgen/agent/svgq.py list -f FILE --box 800 900 900 1000` | the SVGs by element (SPEC 28) |
+| `./mgpy -m unittest discover -s tools/mapgen/tests -t .` | the tests |
+
+## Data stages
+
+Each needs the ones before it; `frame` alone resets what later stages add to `frame.json`.
+
+| stage | what it makes |
+|---|---|
+| `frame` | the map's frame and scale |
+| `collision`, `bake`, `reach` | the collision, Recast's walkable spans for the zone and each sub-area, and what is reachable, by level and piece |
+| `features` | the RID boxes and markers, zone-line destinations, exit ornaments |
+| `walkable`, `heights` | the floor, rooms, unreached and water pieces and their edges; the height maps |
+| `render`, `texture` | the top-down views and level cuts; the texture maps |
+| `refs` | the client's own map and its shift against the data |
+| `brief` | the facts and notes the cartographer reads |
+
+## Where things go
+
+- **Committed**, in `zones/<zone>/map<N>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `<role>.notes.json` (people's), `<role>.status.json`, `findings.json`, `notes/<role>.md`. Also the review sheets, the `generated` section of `metadata/ornaments/<map>.json`, and per-map settings in `metadata/mapgen/<map>.json` (`params`, and `hidden`: ids `compose` hides).
+- **`<cache>`**, rebuilt from the DATs: texture maps, game map, collision, bake, heights, renders and the replay of `trim.json` (`extract/`).
+- **`<run>`**: the sandboxes, `run.json`, `sessions/`, `brief.md`, `check/`, `review/`, `pr/`.
+
+Renders and decoded images are Square Enix data: they stay in the work root, never in git or on GitHub. `collision.py` and `mmb.py` are GordianXI-derived (MIT) and Recast (Zlib) is fetched at build time: [`THIRD_PARTY.md`](THIRD_PARTY.md).
+
+The tests write into a temporary work root, so those that need a built 245 skip.
 
 ## view: a perspective picture from a place on a map
 
@@ -66,11 +101,3 @@ Build Recast once; it is fetched into `build/third_party/` and checked against a
 - Output: `<work root>/runs/<zone>/map<N>/views/view_<X>_<Y>_yaw<..>_pitch<..>_<low|Ln|h..>.png` and a `.json` sidecar with the camera, the floors at the pixel and the timings; `--out` may name another PNG outside the repository (inside it only under the work root). The renders are Square Enix data: never commit them or attach them to GitHub.
 - Speed: the first view of a map decodes the zone and sub-area DATs into `<cache>/scene.pkl` (the untrimmed scene `extract` caches too, keyed by the zone and sub-area DATs), about 1 s on 245 and 246; after that a view takes about half a second plus Python's start.
 - Limits: there is no sky, fog or lighting beyond the vertex colours: where no mesh is (the open dock pits of 246, past the zone's edge) the picture shows a flat sky colour; blended surfaces (water, decals) are drawn in texture order, not back to front; faces are not culled, so a camera inside a wall sees through it. A pixel at a room's edge can put the camera in its wall: move it a few pixels in.
-
-The tests never write into the configured work root: `tools/mapgen/tests/__init__.py` points this checkout's work root at a temporary folder for the run, so the tests that need a built 245 in the work root (the texture probe and texture map) skip.
-
-Stages: `frame`, `collision`, `bake`, `reach`, `features`, `walkable`, `heights`, `render`, `texture`, `refs`, `brief`, `compose`, `check` ~~(`all` runs them in order;~~ a single stage needs the ones before it, and `frame` alone resets what later stages add to `frame.json`). `bake` runs `build/third_party/bin/bake` on the main zone and on each sub-area; `reach` floods from the RID boxes and labels levels and pieces; `features` writes the RID boxes and markers, zone-line destinations and the exit ornaments; `walkable` writes the fill, interiors, unreached and water components and the edges, with door and exit cuts; `render` writes the R0 top-down views and the level cut rasters; `texture` renders the zone's and sub-areas' visual meshes per level on the texture grid (`texturemap.L<k>` and `texturemap.full`, in `<cache>`); `refs` decodes the client map (`gamemap.webp`, in `<cache>`) and measures its shift against the data from its dark lines (`refs.game_map_shift`, the one measurement `brief`, `ximap`'s `original` types, `drawsheet` and `check` all use; null when no shift stands out); `brief` writes `<run>/brief.md`, the cartographer's facts, from the data stages and its notes; `compose` builds `map.svg` and `map.png` from `drawing.svg`, the height maps, `labels.json` and the ornament file, carries hand work over from the previous `map.svg` and applies the hide hook; it skips a map with no drawing. ~~`compose` also places the decorator's `decor.svg` above the drawing, its flights of stairs in `steps.gen.stairs` and shaded as slopes (SPEC 19, 20).~~ `compose --preview [--role decorator]` reads the role's sandbox instead and writes only its `preview/map.svg` and `preview/map.png`~~, at most 3 times per round~~. `agent-in <map> [--role surveyor|decorator]` fills the role's sandbox, `<run>/survey-in/` for the surveyor, `agent-in/` for the cartographer or `decor-in/` for the decorator (the role's skill and read-only copies and hardlinks, `MANIFEST.txt` with pins, the art grep of SPEC 9.1, 21); `agent-out <map> [--role surveyor|decorator]` copies the role's outputs (`trim.json`, replayed by `extract build`; `drawing.svg`; or `decor.svg` and `labels.json`) to `zones/` ~~once its check passes~~, and records the run and its findings in the role's status file; ~~with errors it copies nothing and records the failure, and~~ the coordinator reruns the role (`agent-in --from-failed`) or takes the attempt as it is with `accept <map> <stage> --by WHO --why '...'`, which is recorded with the errors it lets through and listed in the check report and by `stale` (SPEC 22.7). ~~A failed `compose` or final `check` is recorded the same way in `reviewer.status.json`.~~ A stage has at most 3 extra runs after failures per review loop; `reruns <map> --cap N --by OWNER` raises it. ~~`decorcheck <map>` is the decorator's check, stairs included (SPEC 19, 20; instructions in the skill `remapster-decorator`). Stairs are the decorator's alone: drawcheck refuses a drawing with stairs.~~ `gallery` builds the wall-simplification examples of SPEC 9.5 from `docs/mapgen/gallery/gallery.json`: the committed height-and-art pairs and `contact.webp` in `docs/mapgen/gallery/`, and the texture-map triples in `<work root>/cache/gallery/`. `agent-in` copies them, leaving out the target zone's spots, and never copies `walkable.geojson` or `edges.geojson`. `extract` is SPEC 16: the surveyor's tools (`view`, `meshes`, `cover`, reading the trim in its sandbox `survey-in/out/` once there is one; its instructions are the skill `remapster-surveyor`), `build`, which replays `zones/<zone>/map<N>/trim.json` into `<cache>/extract/texturemap.<layer>` and `extract/heightmap.<layer>` and writes `extract/floor.geojson`, the floor nobody walks (SPEC 18; `floor` writes it alone), `extract/water.webp`, the water seen from above (SPEC 23; `water` writes it alone), and `extract/walls.svg`, each layer's wall lines traced from its trimmed geometry by `geolines/` (SPEC 30; `walls` writes it alone, and `agent-in` gives it to the cartographer only), and `sheet`, the owner's review images in `<run>/review/extract/`. `texprobe <map>` decodes the zone's visual meshes and textures, renders level 0 at the height grid and reports the SPEC 7 gate (`<cache>/texture/probe.json`, `probe_L0.png`, `probe_full.png`, `probe_coverage.png`). ~~`drawcheck <map> [--dir D]` checks `D/out/drawing.svg` against the data (labels are decorcheck's) and writes `D/drawcheck.json`, a short `D/drawcheck.md` (one line per problem: each error and warning, each stretch of uncovered edge and each roof piece, with its place and crop), `D/drawcheck-details.md` (the measures) and the crops; `python -m tools.mapgen.tests.calibrate <map> [drawing.svg ...]` runs it on scripted drawings and measures real ones (`<run>/calib/report.md`, SPEC 23).~~ A map key is the zone, with `_<n>` for the nth Remapster map of a multi-map zone (`151_1`). The client is read-only. The roles (surveyor, cartographer, decorator) run only through `agent-in <map> --role R` and `agent-out <map> --role R`, after `all <map>` on that machine; `stale <map>` lists the roles to rerun, `notes approve` and `notes pending` record approvals and pending outputs, `notes add` writes a person's note with who, when and why, and `sheets <map>` writes the PR's review sheets to `docs/mapgen/sheets/` (SPEC 21). `drawsheet <map> <name>` writes a local review sheet with the texture and game maps and the art to `<run>/review/<name>/`. The reviewer (SPEC 27) runs after the decorator, ~~`compose` and `check`:~~ `agent-in <map> --role reviewer` fills `<run>/review-in/` (the composed map without hand work, the drawing, decor, labels, notes, layer maps, game map and brief, in px) and `agent-out <map> --role reviewer` records its review in `reviewer.status.json` and, when any finding is medium or worse, writes every finding as a `fix` note for the role it names; ~~up to 3 reviews per loop~~ (`review.py`). `next <map>` names the next step of a map's run, the loop included (on a failed stage: its errors and both choices, rerun or accept), and `review <map> --by WHO` opens a new loop on a finished map after people add notes. `archive <map>` packs `<run>` into `<work root>/archive/<date>-<zone>-map<N>.tar.xz` and deletes it; `archive --sweep` does that for every run that has ended and whose map PR has merged (its decorator outputs are on `origin/master`), and prunes the oldest archives when the work root is 90% full (SPEC 24). `doctor` says what the machine lacks for a run. `fresh <map> --by WHO` archives the map's run, removes what its runs made and commits that; people's notes and `findings.json` stay, its open findings withdrawn.
-
-Named outputs go to `zones/<zone>/map<N>/` (`zones/README.md`): `frame.json`, `walkable.geojson`, `edges.geojson`, `features.geojson` and `heightmap.L<k>.webp` with sidecars, `trim.json`, and, once there is a drawing, `map.svg` and `map.png` (ignored). Caches rebuilt from the DATs go to `<cache>`: `texturemap.*` and `gamemap.*` (Square Enix data), `extract/` (the replay of `trim.json`, `walls.svg` included), `collision.npz`, `nav/` (spans and reach), `geometry/` (`summary.json`, `kept.npz`), `heights/` (float rasters and previews), `render/` (`R0_full`, `R0_L0`, `R0_L1`, `cut_L<k>.npy`), `texture/` (probe files), `ref/`, `ornaments.json` and `scene.pkl`. The run's files go to `<run>`: the sandboxes, `brief.md`, `compose/compose.json`, `check/` (report, overlay, diff, structure images), `extract/` (views and coverage overlays), `review/` and `log.txt`. `regress` runs 151_1, 230, 235, 100 and 245 and compares them with `baselines.json` in `<work root>/runs/regress.md`.
-
-Renders and decoded images are Square Enix data: they stay in the work root and are never committed. `collision.py` and `mmb.py` are GordianXI-derived (MIT) and Recast (Zlib) is fetched at build time, see `THIRD_PARTY.md`. Per-map settings and the hide hook's `hidden` list live in `metadata/mapgen/<map>.json`. The agents' notes and status files (surveyor, cartographer, decorator: instructions, decisions, findings, approvals) live in the map's folder in `zones/` (SPEC 18, `notes.py`); `notes <map>` checks them, the leak check included. `compose` writes the agent's labels into the `generated` section of `metadata/ornaments/<map>.json` with the rule `mapgen.agent`. `features` rewrites the `generated` section of `metadata/ornaments/<map>.json` only for maps that have a settings file or an ornament file (245 today); every map gets the bundle copy `ornaments.json`.

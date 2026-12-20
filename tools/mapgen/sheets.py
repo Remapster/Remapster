@@ -59,15 +59,16 @@ def render(svg_text, box, width):
 
 def street_box(bundle, repo='.'):
     """The drawn floor and the labels around it, in map units: the walkable area's box joined with each label's text
-    block (the exits and labels.json), padded and clipped to the map."""
+    block (labels.json, and the exits it does not place), padded and clipped to the map."""
     import shapely
     from . import compose as C
     from .draw import label_box
     feats = bundle.read_features('geometry', 'walkable.geojson')
     parts = [f['geometry'] for f in feats if f['properties'].get('kind') == 'walkable']
     from .sandbox import exits_doc
-    labels = exits_doc(bundle, repo)['exits']
-    labels += C.read_labels(os.path.join(bundle.zone, 'labels.json'))
+    labels = C.read_labels(os.path.join(bundle.zone, 'labels.json'))
+    placed = {lab.get('id') for lab in labels}
+    labels += [o for o in exits_doc(bundle, repo)['exits'] if o['id'] not in placed]
     tokens, names = C.load_tokens(repo), C.zone_namer(repo)
     parts += [r for r in (label_box(lab, bundle.frame(), tokens, names) for lab in labels) if r is not None]
     u0, v0, u1, v1 = shapely.union_all(parts).bounds if parts else (0, 0, 512, 512)

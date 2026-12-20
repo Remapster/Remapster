@@ -4,6 +4,9 @@ import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
+
+import shapely
 
 from tools.mapgen import sheets
 from tools.mapgen.bundle import Bundle
@@ -39,6 +42,18 @@ class SheetTests(unittest.TestCase):
             {'id': 'no box', 'text': 'nowhere'}]})
         self.assertEqual([(s['name'], s['slug']) for s in sheets.spots(self.b)],
                          [('a', 'a'), ('decorator-stairs flight.out', 'decorator-stairs-flight-out')])
+
+    def test_street_box_leaves_out_the_exits_labels_json_places(self):
+        """The generated label of an exit the decorator placed is drawn nowhere."""
+        exits = [{'id': 'exit.a', 'at': 400}, {'id': 'exit.b', 'at': 300}]
+        box = lambda lab, *a: shapely.box(lab['at'], 100, lab['at'] + 10, 110)
+        with mock.patch('tools.mapgen.sandbox.exits_doc', return_value={'exits': exits}), \
+                mock.patch('tools.mapgen.compose.read_labels', return_value=[{'id': 'exit.a', 'at': 200}]), \
+                mock.patch('tools.mapgen.compose.load_tokens'), mock.patch('tools.mapgen.compose.zone_namer'), \
+                mock.patch('tools.mapgen.draw.label_box', side_effect=box), \
+                mock.patch.object(Bundle, 'frame'), mock.patch.object(Bundle, 'read_features', return_value=[]):
+            p = sheets.STREET_PAD
+            self.assertEqual(sheets.street_box(self.b, self.tmp.name), (200 - p, 100 - p, 310 + p, 110 + p))
 
     @unittest.skipUnless(shutil.which('rsvg-convert'), 'rsvg-convert not installed')
     def test_render_crops_the_viewbox(self):

@@ -1,21 +1,21 @@
 # Map generation pipeline, phase 2: the queue
 
-Status: draft, 2026-12-15, updated 2026-12-16 for the process changes of PR #21 (SPEC section 22) and 2026-12-17 for the reviewer's loop (SPEC section 27, 6.2). Nothing in it is built. Phase 1 is [SPEC.md](SPEC.md) on branch `remapster-mapgen` (PR #8): the surveyor, cartographer and decorator, their sandboxes, notes and status files (sections 16 to 20). This spec adds the queue that runs those three roles on many maps, started by hand. Phase 3 (scheduled runs, priority) is out of scope; section 10 says where it would plug in.
+Status: draft, 2026-12-15, updated 2026-12-16 for the process changes of PR #21 (SPEC section 22) and 2026-12-17 for the reviewer's loop (SPEC section 27, 6.2). Nothing in it is built. [SPEC.md](SPEC.md) has the pipeline for one map: the roles, the review loop (section 27) and the run (section 29). This spec adds the queue that runs it on many maps, started by hand. Phase 3 (scheduled runs, priority) is out of scope; section 10 says where it would plug in.
 
 ## 1. What phase 2 adds
 
-Today a person runs each role on one map and approves each step. Phase 2 lets Akaden or Spalose tell their agent (Claude Code or Codex) "pick 5 more maps for the pipeline", and the agent runs every stale role on those maps with no human in between. The one human check is the pull request at the end. Merging it is the approval.
+Today a coordinator runs one map at a time (`mg run`, `mg wait`). Phase 2 lets Akaden or Spalose tell their agent (Claude Code or Codex) "pick 5 more maps for the pipeline", and the agent runs every stale role on those maps with no human in between. The one human check is the pull request at the end. Merging it is the approval.
 
 Phase 2 adds four things:
 
 - **An Action** that opens or updates one issue per zone when someone pushes a change to a zone's notes on `master` (section 4).
 - **An orchestrator skill**, `.claude/skills/remapster-pipeline/`, that any main agent in the repo can load (section 3).
-- **The run flow**: claim an issue, run the stale roles as fresh role agents, review their output against the notes, open one PR per map, or give up with a comment (sections 5 to 7).
+- **The run flow**: claim an issue, run its maps, open one PR per map, or give up with a comment (sections 5 to 7).
 - **Setup notes** for a second runner, Spalose (section 8).
 
 The default branch of this repo is `master`. The owner's decisions say "main"; this spec means `master` wherever they say main.
 
-**What does not change.** The roles, their sandboxes, their checks and their 3 rounds stay as phase 1 has them, with the changes of SPEC section 22. Phase 2 changes no file under `tools/mapgen/`, except for the requests in section 11 that PR #8 does not cover. A fix to the tools found during a run goes in its own PR (6.6).
+**What does not change.** The roles, their sandboxes, the review loop and the run stay as SPEC.md has them. Phase 2 changes no file under `tools/mapgen/`, except for the requests in section 11 that PR #8 does not cover. A fix to the tools found during a run goes in its own PR (6.6).
 
 **Never, by rule:**
 
@@ -27,17 +27,14 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
 
 | Command or file | Phase 2 uses it to |
 |---|---|
-| `zones/<zone>/map<N>/<role>.notes.json` | know what people asked for. Only people edit notes. A change on `master` triggers the Action. The orchestrator reviews against the notes diff. |
+| `zones/<zone>/map<N>/<role>.notes.json` | know what people asked for. Only people edit notes. A change on `master` triggers the Action. |
 | `zones/<zone>/map<N>/<role>.status.json`, with the real input blobs of each run (notes and upstream files) | let `stale` decide what to run, and record each run's approval |
 | `python -m tools.mapgen stale <map>` | list the roles to run on a map: every role with an input blob that differs from HEAD, and every role after it. Skill edits never count. A role with no status file counts as stale (section 11). |
-| `python -m tools.mapgen notes <map>` | check the format and leak rule of starter notes, and of the status files once the approvals are recorded (6.4). Mid-run it reports the approvals the run is replacing, so the orchestrator doesn't use it as a gate there. |
-| the data stages (`python -m tools.mapgen all <map>`, then `brief`) | fill `build/mapgen/<map>/`, which `agent-in` and the checks read and git ignores. Every runner builds it, for every role. |
+| `python -m tools.mapgen notes <map>` | check the format and leak rule of starter notes, and of the status files once the approvals are recorded (6.4). Mid-run it reports the approvals the run is replacing. |
 | `.claude/skills/remapster-surveyor`, `-cartographer`, `-decorator` (SKILL.md and detail files) | give each role its instructions. `agent-in` pins a copy in the sandbox, and the role agent reads that copy. |
 | `.claude/agents/remapster-<role>.md` (SPEC 22.5) | define each role agent: tools `Bash, Read, Write, Edit`, Opus at medium effort, and a short body that points at the pinned skill |
-| `agent-in <map> --role <role> [--force \| --from-failed]` | build the role's sandbox, which is the role agent's working folder. `--force` discards the old sandbox. `--from-failed` starts the new one from the attempt `agent-out` refused (SPEC 22.3). |
-| `next <map>`, `review <map> --by WHO`, `agent-in`/`agent-out --role reviewer` (SPEC 27) | name the next step of a map's run, review loop included; open a new review loop on a finished map; run the reviewer |
-| `agent-out <map> --role <role>` | gate the role's output into `zones/`. The orchestrator runs it after the role agent returns; the role agent never does. If it refuses, that attempt has failed. |
-| `pending` in a status file (SPEC 20) | let a later role build on an earlier role's output before any human has approved it |
+| `run <map>`, `wait <map>` (SPEC 29) | run the map: the data stages, the roles, the review loop, the commits, the review sheets and the PR's text. `wait` goes on until the run ends or stops |
+| `next <map>`, `accept`, `reruns`, `review`, `decide` (SPEC 27, 29) | say why a run stopped; let it go on; open a new review loop after a change request; log a decision |
 | an approval that records a merged PR URL | record that merging the map's PR approves every role run in it |
 | the sheets command, writing `docs/mapgen/sheets/<zone>/map<N>/` | give the PR its review sheets |
 | the surveyor's local settings (FFXI install path, Recast fetch) | let the surveyor run on each runner's machine (section 8) |
@@ -52,7 +49,7 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
  person: "pick 5 maps, pipeline" ──► orchestrator (main agent + remapster-pipeline skill)
                                        │  claims issues (assigns itself)
                                        │  per map: stale ──► surveyor? ──► cartographer? ──► decorator?
-                                       │           each a fresh role agent in its sandbox, reviewed against the notes diff
+                                       │           then the reviewer, until no medium finding is open (`mg run`, `mg wait`)
                                        ▼
                                      one PR per map: Closes #n, review sheets, notes table
                                        │
@@ -71,10 +68,10 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
 
 | File | Holds |
 |---|---|
-| `SKILL.md` | When to load it ("pipeline", "new maps", "pick N maps", "continue PR #m"). The two modes and the rule to ask when the person names neither. The run loop in ten lines. The hard rules: roles never touch notes, and the orchestrator writes one only for a PR change request; never pass art or a description of the zone's art to a role, no mass rerun, no priority, at most 2 send-backs per role. Signing (section 6.4). Links to the files below. |
+| `SKILL.md` | When to load it ("pipeline", "new maps", "pick N maps", "continue PR #m"). The two modes and the rule to ask when the person names neither. The run loop in ten lines. The hard rules: roles never touch notes, and the orchestrator writes one only for a PR change request; never pass art or a description of the zone's art to a role, no mass rerun, no priority. Signing (section 6.4). Links to the files below. |
 | `queue.md` | Pickup in both modes, claiming, counting maps toward N, starter notes for new maps, and the exact `gh` commands. |
-| `run.md` | One map: `stale`, building a sandbox (`--force` or `--from-failed`), starting a role agent (Claude Code and Codex), what its prompt holds, recording `pending`, checking the issue between roles. |
-| `review.md` | Reviewing a role against the notes diff, what counts as handled, writing feedback, send-backs, and the give-up comment. |
+| `run.md` | One map: `stale`, `mg run` and `mg wait`, checking the issue between roles, and what to do at a stop. The rest is the skill `remapster-coordinator`. |
+| `review.md` | Change requests on the PR (6.5) and the give-up comment. |
 | `pr.md` | Branch name, commits, sheets, recording the approval, the PR body template, the issue's labels after the PR, and change requests on the PR (6.5). |
 | `setup.md` | A new runner's setup (section 8). |
 
@@ -201,67 +198,32 @@ The starter note is written by the person's agent on the person's word. It is a 
 
 ## 6. Running one issue
 
-**Removed 2026-12-19** (tooling plan, P2): `drawcheck` and `decorcheck` are gone, so the cartographer's and decorator's `agent-out` copies after `verify`; the surveyor's cover check and `compose` are the stages that can fail. `check` is a report and no step of the review loop. A loop has up to 8 reviews. Struck text is kept for the record; this section is rewritten with the loop and session work (the agent launch, `--force`, `--from-failed`).
+How one map runs, and what a stop means, is the skill `remapster-coordinator` and SPEC 27 and 29; this section has only what the queue adds. `mg` is `./mg` at the repository root.
 
 For each claimed issue, with zone `z`:
 
 1. `git switch master` and `git pull`. Note HEAD as the base.
 2. Read the zone's maps from the marker and `metadata/zones/<z>.json`, never from the issue's prose.
-3. For each map, run `python -m tools.mapgen stale <map>`.
+3. `mg stale <map>` for each map.
    - **Nothing stale on every map**: comment "Nothing is stale at `<base>`; closing.", unassign, and close the issue.
    - A map with nothing stale gets no PR, and the zone's PRs say so.
-4. For each map with stale roles, on branch `pipeline/<map key>-<n>` from the base:
-   1. **Data.** Run the data stages for the map (1.1). If they fail, give up on the map (section 7).
-   2. For each stale role, in pipeline order (surveyor, cartographer, decorator):
-      1. **Issue check.** Read the issue state. If it was closed meanwhile, stop (6.3).
-      2. Build the sandbox with `agent-in <map> --role <role>`:
-         - first attempt: `--force`, since `agent-out` leaves `out/` in place and an earlier run's sandbox would block a plain `agent-in`. This discards any sandbox kept from an earlier give-up; its comment keeps the evidence. The one exception is the same session resumed after a give-up whose role failed `agent-out` (section 7), which uses `--from-failed`;
-         - send-back after an `agent-out` failure: `--from-failed`. If the attempt left no main output in `out/`, `--from-failed` refuses, and the send-back uses `--force`;
-         - send-back after a review failure: `--force`. `agent-out` already put the rejected attempt in `zones/`, so `agent-in` places it as the previous output.
-      3. Start the role agent. Its prompt holds the map key, the sandbox path, and on a send-back the feedback text (6.2). Nothing else.
-         - Claude Code: the Agent tool with `subagent_type: remapster-<role>`. Don't override the model or effort. The agent definition pins Opus at medium effort.
-         - Codex: one `codex exec` per attempt, as in SPEC 22.5, with the body of `.claude/agents/remapster-<role>.md` as `developer_instructions`. Not `spawn_agent`, which gives the child the parent's tools. The orchestrator reads the role's reply from the `-o` file.
-      4. When it returns, run `agent-out <map> --role <role>`. ~~If its check fails, `agent-out` records the failure and the orchestrator decides, rerun or accept (6.2, SPEC 22.7). If it passes, or the orchestrator accepts the attempt, commit~~ the outputs as they are: `Map generation: <zone name> <role>, attempt <k>, pipeline run for #<n>`.
-      5. Review the output (6.2). On a pass, record it under `pending` in the role's status file (who: `runner`, why: "queue run, awaiting PR"), so the next role can build on it, and commit that.
-   3. **Review loop** (SPEC 27). After the decorator: `compose`, ~~`check`,~~ then the reviewer, and the loop of 6.2 until it ends as completed. `python -m tools.mapgen next <map>` names each step and its commands; follow it until it says `done`. Commit after each step as in 4.2.4.
-   4. Run the sheets command for the map and commit `docs/mapgen/sheets/<z>/map<N>/`. Then check the `review` notes against the sheets (6.2).
+4. For each map with stale roles, on branch `pipeline/<map key>-<n>` from the base: `mg run <map>`, then `mg wait <map>`, until the run ends. mg decides what runs: the roles whose inputs changed and every later one, or, on a finished map where only notes changed, a review loop. It also makes the commits and the review sheets. Meanwhile the orchestrator:
+   - reads the issue's state now and then, and stops if it was closed (6.3);
+   - answers a stop (6.2).
 5. When every map has run, open the zone's PRs (6.4), one per map that finished.
 6. If every map has a PR or nothing stale, remove the `pipeline` label from the issue. A later notes change then opens a new issue, which waits in step 5.1.2 until these PRs are merged or closed. The issue stays assigned and open until a PR closes it.
 
 ### 6.1 Branches, commits and the notes rule
 
 - One branch and one PR per map: `pipeline/<map key>-<issue n>` (`pipeline/245-12`, `pipeline/151_2-31`). The issue number keeps the name new even when an old branch from a merged or abandoned run still exists.
-- Commit messages follow the house style (`Map generation: ...`) and the runner's own trailer rules.
-- **No notes from roles.** A role output that changes a `*.notes.json` fails review. Under the queue, roles hand facts forward in their status files, never as notes (section 11). The orchestrator writes a note on a pipeline branch only to record a reviewer's change request (6.5). The one exception is the reviewer role: its `agent-out` writes its findings as `fix` notes (SPEC 27, 6.2).
+- mg commits as the runner's `ownerName` and `ownerEmail`, with `commitTrailer`.
+- **No notes from roles.** Roles answer findings and hand facts on in their own files (SPEC 29), never as notes. The orchestrator writes a note on a pipeline branch only to record a person's change request (6.5). What it sees or decides itself goes to `mg decide`.
 
-### 6.2 Review
+### 6.2 Review and stops
 
-After each role, the orchestrator checks the output against the notes diff, the notes for that role that changed since its last approval. The approval records the notes file's blob, so the diff is `git diff <approved blob> <blob at base>`: two blobs, no commit needed, which still works after a squash merge. For a role with no approval, every note counts. For each note in the diff it finds evidence that the role handled it:
+The reviewer reviews (SPEC 27). It answers every note that is new since the map's last loop, so the orchestrator checks nothing against the notes itself, and sends no role back.
 
-- a decision or finding in the role's status file that names the note's id;
-- for `draw` notes, the output where the note asks, judged by eye on the sheets or with `ximap`: a note is an instruction the role follows with judgement, with exact px ranges, none, or a direction in words (SPEC 18, amended 2026-12-17). Nothing in the output carries the note's id;
-- for `exclude` and `floor` notes, the check's own row for them;
-- for `review` notes, the spot's crop in the sheets. The sheets are built after the last role, so these are checked then. A missing crop sends back the last role that ran.
-
-A note the role declined, with a reason in its status file, counts as handled. The PR table shows it as declined.
-
-**Failures: the orchestrator decides** (SPEC 22.7, the owner's decision of 2026-12-17). When a stage fails (`agent-out` of a role, `compose`~~, the final `check`~~), the failure is recorded and `mapgen next <map>` shows the errors and two choices with their commands: rerun the stage (for a role `agent-in --from-failed`~~; for a failed check, a rerun of the role its errors point at, then compose and check~~), or `mapgen accept <map> <stage> --by runner --why '...'`, which takes the result as it is. The orchestrator picks, and for a rerun how many more runs to try, up to the cap: at most 3 extra runs per stage per review loop, unless the owner raises it (`mapgen reruns <map> --cap N --by OWNER`). After the cap only an accept goes on. An accept is recorded in the role's status file ~~(for check, `reviewer.status.json`)~~ with who, when, why and the errors let through, and the check report and `mapgen stale <map>` list it; the PR body lists every accept (6.4). ~~A failing final check comes before the review: the reviewer reviews only a map whose check passed or was accepted.~~
-
-**Send-back.** If a note lacks evidence, or the orchestrator reruns a role whose `agent-out` failed, the role is sent back: a fresh role agent with a new sandbox (step 4.2.2) and feedback text. The text names each unhandled note by id and says what is missing, in words. For an `agent-out` failure it quotes the check's errors and can point at the stretches and pieces the check report lists, which the new sandbox holds in `previous/`. It adds no measurements beyond what that report prints. It follows the notes' leak rule: no Spalose art, no description of his map of the zone, and none of the words in `sandbox.TRACES`.
-
-What the new sandbox starts from:
-- after a review failure, the rejected attempt, which step 4.2.4 committed and `agent-in --force` places as the previous output;
-- after an `agent-out` failure, the failed attempt. `agent-in --from-failed` puts its outputs where the previous ones go, and its notes, findings and~~, for the cartographer and decorator, last check report~~ in `previous/` (SPEC 22.3). ~~The attempt gets fresh rounds.~~
-
-Before 2026-12-17 a role could be sent back at most 2 times, and a failed third attempt gave up on the map. Now a stage gets its first run and at most 3 extra runs after failures per review loop (the cap above)~~; each attempt has its own 3 check rounds, so the two limits don't share a count~~. When the cap is used, the orchestrator accepts the result with its reason; no stage failure gives up on the map.
-
-**The review loop** (SPEC 27). After the decorator, `compose` ~~and `check`~~, the reviewer role reviews the composed map. Its `agent-out` decides, by the owner's rule:
-- any finding of medium severity or worse: every finding of the review, low ones included, becomes a `fix` note in the notes of the role it names. The earliest role named runs next (a send-back with `agent-in --force`, its feedback naming the note ids), then every later role, `compose`, `check` and the reviewer again. Each role's run is reviewed against its notes as above, so it must name each `fix` note's id in a finding;
-- only low findings, or none: the loop ends as completed, and the low findings go in the PR body for the owner.
-
-~~A loop has at most 3 reviews. After the fixes for the 3rd, the loop ends as completed without a 4th review~~, never as a give-up. `mapgen next <map>` names every step of the loop, and `reviewer.status.json` records each review, its findings and the role each went to. The PR body adds a "Review loop" table: per review its findings by severity and the roles they went to, and the low findings left for the owner.
-
-**Reviewing again before the PR is published.** When Akaden or Spalose see a problem in a finished run, they add notes (`notes add <map> --role R ...`, or `--role reviewer` for something only to look at) and run `mapgen review <map> --by WHO`. That opens a new loop of up to 3 reviews, which checks the map against the new notes first. Earlier loops stay on record.
+When a stage has used its extra runs, only the owner raises the cap (SPEC 22.7). The orchestrator may let a surveyor's trim through (`mg accept <map> surveyor --by runner --why '...'`); the PR lists it. On any other stop it cannot clear itself, it gives up on the map (section 7).
 
 ### 6.3 Issue closed meanwhile
 
@@ -269,38 +231,19 @@ If the issue is closed before a role starts or before the PRs open, the orchestr
 
 ### 6.4 The PRs
 
-Once every map of the zone has run, for each map that finished, the orchestrator pushes its branch, opens the PR, then records the approvals. For each role run, it adds an approval to the role's status file with the PR URL and the input blobs on the branch (phase 1's format). The approval takes effect when the PR merges. Until then it exists only on the branch. Now `python -m tools.mapgen notes <map>` must be clean. It commits as `Map generation: <zone name> approvals point at <PR URL>`, then pushes again.
+Once every map of the zone has run, for each map that finished, the orchestrator pushes its branch, opens the PR, then records the approvals: `mg notes approve <map> --role R --by runner --pr <PR URL>` for each role that ran. The approval takes effect when the PR merges. `mg notes <map>` must be clean. It commits as `Map generation: <zone name> approvals point at <PR URL>`, then pushes again.
 
-Title: `Map generation: <zone name> (<map key>), pipeline run for #<n>`. Body:
+Title: `Map generation: <zone name> (<map key>), pipeline run for #<n>`. Body: the run's `pr/body.md`, with this before it and the signature after it:
 
 ```
 Closes #<n>
 
-Pipeline run for Lower Jeuno (245), map `245`, from master at <base>.
+Pipeline run for <zone name> (<zone>), map `<map key>`, from master at <base>.
 
-### Roles run
-| role | stale because | attempts | result |
-|---|---|---|---|
-| cartographer | cartographer.notes.json changed | 2 | agent-out passed after 2 check rounds; review passed |
-| decorator | follows the cartographer | 1 | agent-out passed after 1 check round; review passed |
+Merging approves every role run here. To ask for changes, comment on this PR: <runner> goes on with this run
+(`<run>` on their machine), records your request as a note and pushes the fixes here.
 
-### Notes
-| note | role | asked | how it was handled | evidence |
-|---|---|---|---|---|
-| tenshodo-hall | cartographer | draw the Tenshodo HQ hall | drawn as room 456 with doors _6tc, _6tf | finding tenshodo-hall; sheet room-456.webp |
-
-### Failures the orchestrator accepted
-(only when there are any: each accept from `mapgen stale <map>`, with the stage, the loop, who, when, why and every error let through; SPEC 22.7)
-
-### Review sheets
-docs/mapgen/sheets/245/map1/ (links to each image)
-
-### Merging
-Merging approves every role run here. The status files record this PR's URL as the approval.
-To ask for changes, comment on this PR. <runner> resumes this run, which records your request as a note and pushes the fixes here.
-Resume: <agent> session `<session id>`, `<resume command>` in `<folder>` on <runner>'s machine.
-
-<signature>
+Review sheets: docs/mapgen/sheets/<zone>/map<N>/
 ```
 
 **Multi-map zones.** The PRs open only after every map of the zone has run (step 5), so the orchestrator knows the outcome when it writes them. If every map finished, each PR says `Closes #<n>`. The first merge closes the issue; the other PRs stand on their own and still block pickup of their maps (5.1.2). If it gave up on any map, the PRs say `Refs #<n>`, the issue stays open with `needs-human`, and the resumed run's PR says `Closes #<n>`.
@@ -311,14 +254,14 @@ Resume: <agent> session `<session id>`, `<resume command>` in `<folder>` on <run
 
 ### 6.5 Change requests on the PR
 
-The PR body records how to resume the run: the agent (Claude Code or Codex), its session id, the command (`claude --resume <id>` or `codex resume <id>`), the folder, and the runner. A reviewer who wants changes comments on the PR. The runner resumes that session on the same branch. If the session is gone, any runner may start a fresh orchestrator on the branch with "continue PR #<m>"; it reads the PR and its comments and does the same.
+A reviewer who wants changes comments on the PR. The runner goes on with the same run on the same branch. On another machine, or with the run archived, any runner may start a new orchestrator on the branch with "continue PR #<m>"; the roles then start new sessions from what is in `zones/`.
 
-The resumed orchestrator:
-1. **Records the request as a note.** It adds a note for each role the request is about to that role's `<role>.notes.json` on the PR branch: `by` is `reviewer` (or `owner` for Akaden), `why` is "review of PR #<m>", and the text says what the reviewer asked, in the notes' leak rule. The instruction stays on record, so a later rerun of the map does the same. It runs `notes <map>` and commits the notes alone.
-2. **Runs what is stale.** The new notes blob differs from the approval the PR recorded, so `stale <map>` lists that role and every later one. It runs them as in step 4.2 of section 6, with review against the new notes. A change request resets the send-back count.
-3. **Updates the PR.** It rebuilds the sheets, replaces the approvals with new ones holding the new input blobs and the same PR URL, pushes to the same branch, edits the PR body's tables, and replies on the PR with what changed.
+The orchestrator:
+1. **Records the request as a note** for each role it is about: `mg notes add <map> --role R --by <who asked>` (never `reviewer`: that is the role), with `--why "review of PR #<m>"` and the request in the reviewer's words, within the notes' leak rule. A request about one finding is `mg findings reply`.
+2. **Runs a new review loop**: `mg review <map> --by runner`, then `mg run` and `mg wait`. The reviewer checks the map against the new notes first.
+3. **Updates the PR**: pushes to the same branch, records the approvals again with the same PR URL, replaces the body with the new `pr/body.md`, and replies on the PR with what changed.
 
-If the run can't meet the request in 3 attempts, it replies on the PR with the evidence, as in section 7, and leaves the PR open for the reviewer. A request that is a question, not a change, gets a reply and no note.
+If the loop ends without meeting the request, it replies on the PR with the open findings and leaves the PR open for the reviewer. A request that is a question, not a change, gets a reply and no note.
 
 A zone PR goes through as many rounds of change requests as it needs. It merges only once the reviewer finds the map good.
 
@@ -330,20 +273,16 @@ A run may find a bug in the tools, a check or a skill. The fix never goes on a z
 
 ## 7. Giving up
 
-The orchestrator gives up on a map when something outside the roles fails (the surveyor's data stages, `gh`, a push), or when the map needs a tool fix whose PR is not merged yet (6.6). Before it releases the claim, it:
+The orchestrator gives up on a map when a stop stays after 6.2, when something outside the roles fails (the data stages, `gh`, a push), or when the map needs a tool fix whose PR is not merged yet (6.6). Before it releases the claim, it:
 
 1. pushes the branch as it is;
-2. keeps the failed role's sandbox. It never runs `agent-in --force` on it, so the resumed session can start from the failed attempt. A new run on the map starts each role with `--force` and discards it (step 4.2.2); the comment keeps the evidence;
-3. comments on the issue with:
-   - the map and role, and each attempt's result: agent-out's errors, or the notes the review found unhandled, with the feedback it sent;
-   - what needs a human: an approval, a decision, a note to change, or a tool-fix PR to merge, with its link;
-   - how to resume: the agent (Claude Code or Codex), its session id, the command (`claude --resume <id>` or `codex resume <id>`), the folder to run it in, and whose machine it is on. After an `agent-out` failure it also says that `agent-in <map> --role <role> --from-failed` starts from the kept sandbox;
-   - the branch name;
+2. keeps the run folder: the sandboxes and sessions in it are what a resumed run goes on from;
+3. comments on the issue with the map, what `mg next <map>` says, what needs a human (a decision, a note to change, or a tool-fix PR to merge, with its link), the branch, and whose machine the run is on;
 4. adds `needs-human` and removes itself as assignee.
 
 The other maps of the zone go on, and get PRs as in 6.4.
 
-**Resuming.** When a human answers on the issue, the runner resumes that session. The orchestrator reads the answer, removes `needs-human`, assigns itself again, and goes on from the failed role. If that role failed `agent-out`, its next attempt starts with `agent-in --from-failed`. The answer may grant one more attempt or approve the output as it stands. A human answer resets the send-back count for that role. If the answer is a notes change on `master`, the Action comments on this issue, and the resumed run takes the new notes from `stale`.
+**Resuming.** When a human has answered on the issue, the runner removes `needs-human`, assigns itself again, carries out the answer (a higher cap, an accept, a note) and runs `mg run <map>`. If the answer is a notes change on `master`, the Action comments on this issue, and the branch takes the notes from `master` first.
 
 Pickup never takes a `needs-human` issue (5.1.1).
 
@@ -353,7 +292,7 @@ Pickup never takes a `needs-human` issue (5.1.1).
 
 1. **Repo and tools.** Clone with write access, including direct push to `master` for starter notes. Install Python with `uv`, and the tools in `tools/mapgen/README.md`.
 2. **GitHub.** `gh auth login` as yourself, with the `repo` scope. Check with `gh issue list --label pipeline`.
-3. **Role agents.** Claude Code finds `.claude/agents/` in the checkout, so it needs no setup. Codex needs nothing beyond the link below: each role runs as its own `codex exec` and reads its pinned skill in the sandbox.
+3. **Role agents.** Claude Code finds `.claude/agents/` in the checkout, so it needs no setup. Codex needs nothing beyond the link below: each role runs as its own `codex exec`, started by hand (SPEC 22.5, 29), and reads its pinned skill in the sandbox.
    - Role agents still load the runner's global CLAUDE.md files and auto-memory (SPEC 22.5). Keep them free of anything that conflicts with the role, or run where there are none.
 4. **Codex only.** Codex reads `.agents/skills`, not `.claude/skills` (tested with Codex 0.177.4). Make the link once from the repo root (create the `.agents` folder first), then keep it out of git with a line `.agents/skills` in `.git/info/exclude`:
    - Linux and macOS: `mkdir .agents` then `ln -s ../.claude/skills .agents/skills`
@@ -388,14 +327,13 @@ A scheduler would start the orchestrator with "pick N maps for the pipeline" and
 
 **Asked of PR #8 by this spec.** If PR #8 lands without them, the phase 2 implementation adds them:
 - `stale` counts a role with no status file as stale, so a new map runs every role.
-- Each role's check accepts an upstream `pending` output with a warning, also when the upstream role has no approval at all. ~~Today `decorcheck` fails `floorplan` on a map whose drawing was never approved, before it looks at `pending`. The cartographer's approval or `pending` entry must still carry the `drawing.svg` blob for `decorcheck` to compare.~~
+- Each role's check accepts an upstream `pending` output with a warning, also when the upstream role has no approval at all.
 - Under the queue, the role skills say that roles write findings to their status file, never to a notes file. This narrows SPEC 18's "any role may write notes for a later one" to people only. `agent-in` or the brief then gives each role the upstream roles' findings, leak-checked, since today the brief never reads status files.
 - The leak check skips the `by` field of notes and status entries, so a runner named Spalose can sign them. Until then the queue writes `runner`.
 - The tools write `pending` and approvals through a command (`notes pending`, `notes approve --pr <url>`), so the orchestrator never edits status JSON by hand.
 
 **Settled by PR #21 (SPEC 22).** Phase 2 builds on these and repeats none of the old rules:
 - Tracing is allowed when it speeds the work up. `measure.py` sits in the cartographer's and decorator's sandboxes beside `view.py`. A scratch script still may not import the pipeline's code.
-- `agent-in --from-failed`, and short check reports that list every problem.
 - The role agents in `.claude/agents/`, on Opus at medium effort until results are consistent.
 
 **The phase 2 implementation:**
@@ -413,7 +351,7 @@ Akaden answered Q1 to Q3 on 2026-12-15 and Q4 and Q5 on 2026-12-16. The text abo
 | Q1 | Can starter notes go straight to `master`? | Yes, direct push (5.2). |
 | Q2 | How does a PR reviewer ask for changes? | Comment on the PR; the runner resumes the run, which records the request as a note and pushes fixes to the same branch (6.5). |
 | Q3 | Should new-maps mode skip some zones? | No skip list. Lowest zone id first (5.2). |
-| Q4 | May a new run discard a sandbox kept from an earlier give-up? | Yes. A new run starts each role with `agent-in --force`; the give-up comment keeps the evidence (6, step 4.2.2; 7). |
+| Q4 | May a new run discard a sandbox kept from an earlier give-up? | Yes (`mg archive <map>` first keeps it). |
 | Q5 | What does a run do while a tool-fix PR waits for a human merge? | It gives up on the map with `needs-human`, and the comment links the fix PR (6.6, 7). |
 
 Akaden's direction of 2026-12-16, with PR #21:
