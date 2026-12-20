@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -299,6 +299,74 @@
       "compose",
       "check"
      ]
+    },
+    {
+     "round": 3,
+     "at": "2026-12-19",
+     "reviewed": {
+      "decor.svg": "270a68b9c0fcfd2fed26f1cab7ac6cd573fa832b",
+      "drawing.svg": "1f142617e21ce3e15127f6671e60124ed4f6efcd",
+      "labels.json": "72e83e326119c2ca2550344603ee2df28990d4f0",
+      "map.svg": "2c3fc27cbee53b484d97d348468250fb78823cad"
+     },
+     "findings": [
+      {
+       "id": "review-1-3-01",
+       "agent": "decorator",
+       "cell": "G-8/c3",
+       "severity": "med",
+       "category": "missing",
+       "description": "Four flights of stairs have no treads; our map shows plain floor between the walls there. The texture map shows clear tread lines across each rise, and the height map shows the rise. (1) G-8/c2 to c4: the sunken stair between Firewater Circle and the Goldsmiths' street, x 915 to 926, y 1024 to 1062. It drops from 12 to 6 yalm with about 15 treads, entered from the plaza through the landing at y 1011 to 1022. It is the only link there, and without treads it reads as a closed slot between wall-308 and wall-54. (2) I-8/a4 to b4: x 1108 to 1132, y 1062 to 1088, from 6 down to 4 yalm, at the open end of the kerb wall-309. (3) I-9/a2 to b2: x 1108 to 1132, y 1120 to 1142, from 6 down to 4 yalm, at the open end of the kerb wall-301. (4) K-10/c3 to d3: x 1312 to 1336, y 1281 to 1306, from 1.9 up to 4.1 yalm, below the east end of wall-310. Draw each as a flight with treads across the direction of travel shown in the texture map: east-west treads in (1), north-south treads in (2), (3) and (4). Also in: I-8, I-9, K-10."
+      },
+      {
+       "id": "review-1-3-02",
+       "agent": "decorator",
+       "cell": "F-7/a4",
+       "severity": "med",
+       "category": "readability",
+       "description": "This repeats review-1-2-05, which was not done: only the label's note changed. The label 'Firewater Circle' is still in the same place (box 668 to 940 by 924 to 960). Its letters 'Fi' and 'ewa' still cross the arcs of planter.n1 and planter.n2 at E-7/d4 to F-7/c4 (svgq labels: touches planter.n1, planter.n2), and its top is pressed against the raised strip line at y 912 to 921. Move the label off the planters with half a letter's height of clear floor round it. For example, lower it into the open plaza between the planters' south edge (y about 943) and the fountain's outer ring (top at y about 990), clear of the Auction House stairs at x 673 to 698. If it does not fit, set it smaller or on two lines. svgq labelspot finds no spot of the full size within 160 px, so a smaller or wrapped box is probably needed. Also in: E-7, G-7."
+      },
+      {
+       "id": "review-1-3-03",
+       "agent": "cartographer",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "readability",
+       "description": "This repeats review-1-2-04, which was partly done: the landing ticks wall-292, 220, 294, 221, 215, 296 and 216 are cut. The three West Gate shops (E-10/d3 to F-10/c3, E-11/c1 to d1) are still a dense block. There are pit outlines, the landing drop lines wall-150 and wall-153, pale L1 bars and squares, door symbols and treads, and the shops show only as thin room outlines. The cartographer says drawcheck's edge and L1 coverage need what is left, so this is left for the owner rather than sent back. If coverage allows, cut any remaining short parallel piece beside a longer traced drop line. Also in: E-10, E-11."
+      },
+      {
+       "id": "review-1-3-04",
+       "agent": "cartographer",
+       "cell": "F-10/a4",
+       "severity": "low",
+       "category": "wrong",
+       "description": "This repeats review-1-2-10 and review-1-1-14, still not done. The small L1 pieces P23 (652 to 665, 1361 to 1375), P24 (706 to 720, 1306 to 1320) and P25 (760 to 774, 1252 to 1266) are still pale L1 floor inside the West Gate shops, and the shop leaders end on them. The cart patches P21 (980 to 1002, 1125 to 1143) and P22 (1086 to 1104, 1168 to 1189) are also still L1 floor (svgq floor L1 contains them), under the decorator's cart.1 and cart.2. They show as a pale square offset behind each cart at H-9/b2 and I-9/a3. The cartographer says L1 coverage needs them: an owner decision (exclude notes) is needed before they can go. Also in: E-11, F-10/c2, H-9, I-9."
+      },
+      {
+       "id": "review-1-3-05",
+       "agent": "decorator",
+       "cell": "I-9/c2",
+       "severity": "low",
+       "category": "missing",
+       "description": "The canal along Gold Street is not drawn as water. It runs x 940 to 1058 and 1082 to 1325, y 1088 to about 1190, from H-9/a1 to K-9/a4. The water map shows water in it, and the game map draws it as a darker band. On our map it is a bare paper strip between two walls that looks like a lower lane. river.water covers the pit north of Gold Street (ring 1, 1108 to 1502 by 963 to 1072) but not the canal, nor the sunken pit east of the G-8 stair (x 926 to 980, y 1000 to 1060). Add the canal (and, for consistency, that pit) to the water, following the floor's edges. Also in: H-8, H-9, J-9, K-9, G-8."
+      },
+      {
+       "id": "review-1-3-06",
+       "agent": "decorator",
+       "cell": "K-9/b2",
+       "severity": "low",
+       "category": "readability",
+       "description": "The label 'Gold Street' is now on the street, as review-1-2-12 asked (box 1300 to 1487 by 1129 to 1164). But it is squeezed: the tops of 'l' and 'd' come within about 7 px of shop 284's front wall and door (y about 1124), and the letters' feet within about 8 px of the planter boxes (top at y 1165). That is less than half a letter's height on either side. Set it a little smaller, or shift it to where the street is widest, so it has clear floor above and below."
+      }
+     ],
+     "sent_back": true,
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose",
+      "check"
+     ],
+     "done": []
     }
    ]
   }
@@ -318,6 +386,11 @@
    "by": "reviewer",
    "at": "2026-12-19",
    "what": "loop 1 review 2: 12 findings, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "what": "loop 1 review 3: 6 findings, sent back from the cartographer"
   }
  ]
 }
