@@ -87,12 +87,15 @@ class NotFloorTests(unittest.TestCase):
         self.assertNotIn('Rooms left out', text)
 
     def test_a_room_left_out_is_one_row(self):
-        text = B.not_floor({'notfloor': [{'by': 'note house', 'why': 'a cutscene', 'source': 'sa466', 'pieces': [
+        room = {'notfloor': [{'by': 'note house', 'why': 'a cutscene', 'source': 'sa466', 'pieces': [
             {'h': [6.1, 10.1], 'bbox': [222.0, 338.0, 235.5, 351.0], 'area_u2': 80.0},
-            {'h': [6.0, 6.2], 'bbox': [236.0, 340.0, 237.0, 341.5], 'area_u2': 1.5}]}]})
+            {'h': [6.0, 6.2], 'bbox': [236.0, 340.0, 237.0, 341.5], 'area_u2': 1.5}]}]}
+        text = B.not_floor(room)
         self.assertEqual([x for x in text if x.startswith('| note')],
                          ['| note house (sub-area 466) | a cutscene | 6.0 to 10.1 | (888, 1352) to (948, 1404) |'])
         self.assertIn('Rooms left out', '\n'.join(text))
+        self.assertNotIn('in the notes', '\n'.join(text))            # a surveyor's note: the brief does not print it
+        self.assertIn('is in the notes: house.', '\n'.join(B.not_floor(room, ['door', 'house'])))
         self.assertNotIn('runs on under them', '\n'.join(text))
 
 

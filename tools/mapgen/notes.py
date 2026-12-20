@@ -115,7 +115,7 @@ def excluded(bundle):
         a = n.get('applies_to') or {}
         if 'sub_area' in a:
             sas.add(int(a['sub_area']))
-        elif 'box' in a and 'h' not in a:
+        elif 'box' in a and 'h' not in a and 'feature' not in a:      # a door's or an exit's box says where it is
             boxes.append(units_box(n))
         if 'feature' in a:
             feats.add(a['feature'])

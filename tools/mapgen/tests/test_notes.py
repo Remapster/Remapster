@@ -30,7 +30,7 @@ class NotesTests(unittest.TestCase):
     def test_excluded_reasons_and_review_spots(self):
         self.write('cartographer.notes.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
             self.note('house', 'exclude', {'sub_area': 466, 'box': [1, 2, 3, 4]}),
-            self.note('door', 'exclude', {'feature': 'door._6t2'}),
+            self.note('door', 'exclude', {'feature': 'door._6t2', 'box': [0, 0, 5, 5]}),         # only where it is
             self.note('strip', 'floor', {'box': [5, 6, 7, 8]}, reason='behind a counter')]})
         self.write('surveyor.notes.json', {'format': N.NOTES_FORMAT, 'role': 'surveyor', 'notes': [
             self.note('review-a', 'review', {'name': 'a', 'box': [0, 0, 9, 9]}, text='spot a')]})

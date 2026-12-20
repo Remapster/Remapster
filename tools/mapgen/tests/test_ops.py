@@ -246,6 +246,22 @@ class Fresh(Base):
             self.assertEqual([[h.get('fresh') for h in f['history']].count(True) for f in F.load(self.b)['findings']], [1, 1])
         self.assertGreater(k, 8)
 
+    def test_a_crash_after_the_last_review_still_ends_and_is_swept(self):
+        self.review(1, [MED])
+        self.review(2, changes=[{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}])
+        real = sandbox._review_taken
+
+        def late(bundle, asked, *a, **kw):
+            if asked['review'] == 2:
+                raise RuntimeError('late')
+            return real(bundle, asked, *a, **kw)
+        with mock.patch.object(sandbox, '_review_taken', late):
+            self.assertEqual(self.go()[0], 0, self.said)
+        self.b.repo = self.root
+        self.assertNotIn('end', SN.last_run(self.b, 'reviewer'))
+        with mock.patch.object(archive, 'merged', return_value=True):
+            self.assertEqual(len(archive.sweep(self.root)), 1)
+
     def test_agent_in_by_hand_takes_the_run_off_ended(self):
         """So the sweep leaves it between two roles; `mapgen run` ends it again."""
         self.drawn()

@@ -218,7 +218,7 @@ def fresh(bundle, by, repo='.', force=False):
     doc, composed = F.load(bundle), os.path.join(bundle.zone, 'map.svg')
     hand = hand_work(composed, repo) if os.path.exists(composed) else []
     worked = os.path.isdir(bundle.root) and set(os.listdir(bundle.root)) - {'seed', 'run.lock'}
-    out = [f'archived: {archive.archive(bundle, force=force)}'] if worked else []
+    out = [f'archived: {archive.archive(bundle, force=force, command='fresh')}'] if worked else []
     os.makedirs(os.path.join(bundle.root, 'seed'), exist_ok=True)      # empty: archive.seed_scratch has nothing to give
     before = F.text(doc)
     gone = F.withdraw_open(doc, by, 'fresh run')
