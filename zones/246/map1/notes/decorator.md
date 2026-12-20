@@ -1,0 +1,15 @@
+# Port Jeuno, decor, round 1
+
+There are no notes for this map from people, and no open findings.
+
+- Water: the four dock pits, as on the game map, up to the quays and the dock walls. The open sea round the port is left out, as on the game map.
+- Landmarks: the plinth in the west hall, the pillar of the round court, the awning on each quay, the arcs of the Jeuno towers.
+- Decorations: the bridge's outer cornice lines. The agency rooms stay empty; the game map draws no counters.
+- Labels: every name on the game map. "Air Travel Agency" stands between each pair of agencies, so that it crosses no room outline. The Duty-Free Shop label is nearer to its shop than on the game map.
+
+Unsure of:
+
+- The exit is spelled "Sauromugue" after the game map; exits.json has "Sauromogue".
+- The court pillar is smaller than on the game map, because people walk where the game map draws its western half.
+- The arcs are fitted to the game map by eye, to within a few px.
+- The preview shows no marker icons, so the gaps between them and the leaders are unchecked.
