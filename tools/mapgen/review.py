@@ -167,8 +167,9 @@ def round_doc(bundle, check=True):
     """round.json, what the reviewer's sandbox says about this review: the loop and review number, the notes to check
     first, the earlier reviews of this loop with their findings, and the git blobs of the files reviewed. It is made
     afresh at every refresh: the notes to check are, for the loop's first review, every note not seen when the last
-    loop ended, and for a later one every note added or changed since the last review (the reviewer's own `fix` notes
-    are findings, not notes); `notes` keeps their hashes for the next review."""
+    loop ended, and for a later one every note added or changed since the last review; `notes` keeps their hashes for
+    the next review. `handoffs` is what the roles hand the reviewer, a word on an earlier role's work included: only
+    the reviewer makes it a finding."""
     from .sandbox import REVIEW_FILES
     loop = active(record(bundle))
     if loop is None:
@@ -189,6 +190,7 @@ def round_doc(bundle, check=True):
     return {'map': bundle.map, 'loop': loop['loop'], 'review': k, 'of': REVIEWS, 'why': loop['why'],
             'new_notes': new, 'notes': hashes,
             'again': bool(held(loop)), 'sends': (held(loop) or {}).get('sends', 1 if held(loop) else 0),
+             'handoffs': N.handoffs_to_reviewer(bundle),
             'earlier': [{'review': r['round'], 'sent_back': r['sent_back'], 'findings': r['findings']}
                         for r in loop['rounds']],
             'severities': list(SEVERITIES), 'categories': list(CATEGORIES), 'agents': list(AGENTS),

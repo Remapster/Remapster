@@ -21,8 +21,9 @@ map, with its history, across review loops, runs and `mg fresh`:
 - `status`: open, fixed, withdrawn or accepted. Only the reviewer (`merge_delta`) or a person (`person`) sets it.
   `accepted` is "looked at, it is OK". A repeat reopens the same id; it never gets a new one.
 - Role replies (`add_replies`) are history entries with `reply` (fixed, partly, refused, question). They never change
-  `status`: a role's "fixed" stays open until the reviewer or a person rules.
-- Ids are F<nnn> from `next_id`, unique per map and never reused.
+  `status`: a role's "fixed" stays open until the reviewer or a person rules. One answers the round it carries.
+- Ids are F<nnn> from `next_id`, unique per map and never reused. `migrated` ({"review-1-2-03": "F007"}) maps the ids
+  of before 2026-12-19, the reviewer's `fix` notes, to them (findings_migrate.py).
 - `loop` and `raised` are the loop and round a finding was first raised in; every history entry from a review or a
   role carries its loop and round (round numbers restart with each loop).
 
@@ -586,10 +587,17 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
     return Merged(_reported(report), skipped)
 
 
-def add_replies(doc, role, replies, loop, rnd):
+def latest(doc):
+    """(loop, round) of the file's latest review, which a role's replies answer; (0, 0) before any."""
+    last = doc['rounds'][-1] if doc['rounds'] else {}
+    return last.get('loop', 0), last.get('round', 0)
+
+
+def add_replies(doc, role, replies, loop, rnd, comments=False):
     """Append a role's replies, [{id, reply, text, changed}], verbatim as history entries (doc changes only once all
-    are in; a reply the round already has is not doubled). Status never changes. Returns the report: what was skipped
-    or blanked, and the role's open findings it did not answer."""
+    are in; a reply the round already has is not doubled). Status never changes. `comments`: an entry may lack `reply`
+    (a role's out/findings.json of before 2026-12-19, which only says what was done). Returns the report: what was
+    skipped or blanked, and the role's open findings it did not answer."""
     target, doc = doc, copy.deepcopy(doc)
     report = []
     answered = set()
@@ -606,10 +614,10 @@ def add_replies(doc, role, replies, loop, rnd):
         unknown = _unknown(r, REPLY)
         if unknown:
             report.append(f'{where}: {unknown}')
-        if r.get('reply') not in REPLIES:
+        if r.get('reply') not in REPLIES and not (comments and 'reply' not in r):
             report.append(f'{where}: reply {_show(r.get("reply"))} is not one of {", ".join(REPLIES)}; skipped')
             continue
-        entry = {'loop': loop, 'round': rnd, 'by': role, 'reply': r['reply'],
+        entry = {'loop': loop, 'round': rnd, 'by': role, **({'reply': r['reply']} if 'reply' in r else {}),
                  'text': _free_text(r.get('text'), f'{where}: text', report)}
         changed = []
         for x in _items(r.get('changed'), f'{where}: changed', report):
@@ -675,6 +683,15 @@ def taken(doc):
     at = [(r['loop'], r['round']) for r in doc['rounds'][-1:]]
     return [f'{f["id"]} ({f["title"]})' for f in doc['findings']
             if any(h.get('by') == REVIEWER and (h.get('loop'), h.get('round')) in at for h in f['history'])]
+
+
+def replies_since(doc):
+    """The ids of the findings a role answered, or a person spoke on, since the latest review."""
+    at = latest(doc)
+    when = doc['rounds'][-1].get('at', '') if doc['rounds'] else ''
+    return [f['id'] for f in doc['findings'] if any(
+        (h.get('loop'), h.get('round')) == at if h['by'] in ROLES else
+        'round' not in h and not h.get('fresh') and h.get('at', '') >= when for h in f['history'])]
 
 
 # ---- reading --------------------------------------------------------------------------------------------------------

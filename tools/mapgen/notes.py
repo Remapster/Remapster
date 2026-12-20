@@ -1,20 +1,21 @@
 """Notes and status files of the three map agents (SPEC.md section 18). Our own code.
 
 Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer, decorator):
-- <role>.notes.json: instructions and things to look at for that role on this map, written by people (SPEC 21) and,
-  as `fix` notes, by the reviewer's agent-out (SPEC 27); reviewer.notes.json holds people's notes for the reviewer;
-- <role>.status.json: the role's state, decisions, findings, the owner's approvals and the revision history, for the
-  next agent.
+- <role>.notes.json: instructions and things to look at for that role on this map, written by people only (SPEC 21);
+  reviewer.notes.json holds people's notes for the reviewer. What the reviewer finds is in findings.json (findings.py);
+- <role>.status.json: the role's state, decisions, handoff, the owner's approvals and the revision history, for the
+  next agent;
+- notes/<role>.md: the notes the role's agent keeps for itself and for people (its out/notes.md), from its last run.
 
     notes:  {"format": "remapster-notes/1", "role": "cartographer",
              "notes": [{"id": "tenshodo-hall", "by": "owner", "at": "2026-12-15", "kind": "draw",
-                        "applies_to": {"sub_area": 456}, "text": "...", "why": "..."}]}
+                        "applies_to": {"sub_area": 456}, "text": "...", "why": "...", "refs": ["F012"]}]}
     status: {"format": "remapster-status/1", "role": "surveyor", "state": "approved",
              "approvals": [{"by": "owner", "at": "2026-12-15", "what": "...", "pr": "<PR URL>", "commit": "<sha>",
                             "inputs": {"surveyor.notes.json": "<git blob>", "frame.json": "<git blob>", ...},
                             "outputs": {"trim.json": "<git blob>", ...}}],
              "decisions": [{"at": ..., "by": ..., "text": ..., "applies_to": ...}],
-             "findings": [{"id": ..., "at": ..., "by": ..., "text": ..., "applies_to": ...}],
+             "handoff": [{"id": ..., "at": ..., "by": ..., "for": ["decorator"], "text": ..., "applies_to": ...}],
              "history": [{"at": ..., "by": ..., "what": ..., "commit": ...}],
              "pending": [{"at": ..., "by": ..., "what": ..., "outputs": {"drawing.svg": "<git blob>"}}]}
 
@@ -22,9 +23,10 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
 (a feature id of features.geojson) and `name`. Note kinds that tools act on:
 - `exclude`: no floor, room or door is expected there (the brief, the criteria);
 - `floor`: floor there is not walkable, for the reason in `reason`; the brief lists it with that reason;
-- `review`: a spot (`name`, `box`) the review sheets crop;
-- `fix`: a problem the reviewer found (`severity`, `category`, `applies_to` its `cell` and `box` in px, `units`: px).
+- `review`: a spot (`name`, `box`) the review sheets crop.
 Other kinds (`draw`, `confirm`, `note`, ...) are read by the agent and by people.
+
+`refs` names findings of findings.json the note is about (`notes add --finding F012`).
 
 A person's `text` is an instruction in their own words: it may give px of the 2048 px map, map units or only
 directions. Nothing converts it (layout.px_gloss adds the px of a place marked as map units in the sandboxes).
@@ -40,8 +42,10 @@ files the role reads or makes today count: older approvals also recorded the ext
 are no longer committed (trim.json stands for them), and those entries are ignored. An approved
 output that changed since is a problem (`changed`), unless the change is recorded under `pending` with its reason and
 the new blobs: made on purpose, the owner has yet to check it, and the decorator may build on it (`pending`).
-`record_run` is agent-out's entry: the run in the history and the role's findings, which is how a role hands facts to
-the later ones (the brief prints them). `mark_pending` records a role's outputs as pending before an approval.
+`record_run` is agent-out's entry: the run in the history and the role's `handoff` (its out/handoff.json), which is how
+a role hands facts to the later ones (the brief prints them), to the reviewer (round.json) and to the owner. An entry's
+`for` says whom: roles, `reviewer` or `owner`; without it, everyone later. A status file written before 2026-12-19 has
+`findings` instead, until the role's next run. `mark_pending` records a role's outputs as pending before an approval.
 """
 import fnmatch
 import glob
@@ -51,6 +55,7 @@ import subprocess
 import time
 
 ROLES = ('surveyor', 'cartographer', 'decorator')
+OWNER = 'owner'
 NOTE_ROLES = ROLES + ('reviewer',)          # reviewer.notes.json: what people ask the reviewer to look at (SPEC 27)
 NOTES_FORMAT = 'remapster-notes/1'
 STATUS_FORMAT = 'remapster-status/1'
@@ -113,9 +118,38 @@ def review_spots(bundle):
             for n in notes(bundle) if n.get('kind') == 'review' and 'box' in n.get('applies_to', {})]
 
 
+def handoff(bundle, role):
+    """What the role handed on: its status file's `handoff`, or the `findings` of before 2026-12-19."""
+    doc = status(bundle, role)
+    return doc.get('handoff', doc.get('findings', []))
+
+
+def meant_for(entry, role, reader):
+    """Whether a handoff entry of `role` is for `reader`: named in its `for`, or without one, anyone after the role."""
+    to = entry.get('for')
+    if to:
+        return reader in to
+    return reader == OWNER or NOTE_ROLES.index(reader) > NOTE_ROLES.index(role)
+
+
+def handoffs_to_reviewer(bundle):
+    """[{from, id, for, at, text, applies_to}] for round.json: the handoff entries the brief does not show the reviewer,
+    those for it and those for an earlier role (a decorator's word on the drawing, say), which only the reviewer can
+    raise as a finding. In px. Not the `findings` of before 2026-12-19, which the reviewer of their run had."""
+    from .layout import px_entry
+    out = []
+    for role in ROLES:
+        for e in status(bundle, role).get('handoff', []):
+            to = e.get('for') or (['reviewer'] if role == ROLES[-1] else [])
+            if any(x in NOTE_ROLES and (x == 'reviewer' or ROLES.index(x) <= ROLES.index(role)) for x in to):
+                e = px_entry(e)
+                out.append({'from': role, **{k: e[k] for k in ('id', 'for', 'at', 'text', 'applies_to') if k in e}})
+    return out
+
+
 def findings(bundle):
-    """{id: text} of every role's status findings."""
-    return {f['id']: f['text'] for r in ROLES for f in status(bundle, r).get('findings', [])}
+    """{id: text} of what every role handed on."""
+    return {f['id']: f['text'] for r in ROLES for f in handoff(bundle, r)}
 
 
 def blobs(bundle, patterns):
@@ -246,17 +280,23 @@ def mark_pending(bundle, role, by, what):
 
 def add_note(bundle, role, note):
     """Append a person's note (id, kind, text, why, applies_to, ...) to <role>.notes.json, stamped with today's date;
-    `by` says who. Refuses an id the file already has. Returns the note as written."""
+    `by` says who. Refuses an id the file already has, and `refs` to findings the map has not. Returns the note as
+    written."""
     if not all(note.get(k) for k in ('id', 'by', 'kind', 'text', 'why')):
         raise SystemExit('notes add: give --id, --by, --kind, --text and --why')
     if note['kind'] in ACTIONS and not note.get('applies_to'):
         raise SystemExit(f'notes add: a {note["kind"]} note needs what it applies to (--box, --sub-area or --feature)')
+    from . import findings as F
+    known = F.load(bundle) if note.get('refs') else None
+    for fid in note.get('refs') or ():
+        if F.find(known, fid) is None:
+            raise SystemExit(f'notes add: {bundle.map} has no finding {fid}')
     path = notes_path(bundle, role)
     doc = _read(path) or {'format': NOTES_FORMAT, 'role': role, 'notes': []}
     if any(n.get('id') == note['id'] for n in doc['notes']):
         raise SystemExit(f'{path}: a note {note["id"]!r} is there already')
     note = {'id': note['id'], 'by': note['by'], 'at': today(),
-            **{k: v for k, v in note.items() if k not in ('id', 'by') and v not in (None, {}, '')}}
+            **{k: v for k, v in note.items() if k not in ('id', 'by') and v not in (None, {}, '', [])}}
     for where, m in leaks(note):
         raise SystemExit(f'notes add: {where[1:]}: "{m}": notes reach agents, they must not draw on the art')
     doc['notes'].append(note)
@@ -265,18 +305,17 @@ def add_note(bundle, role, note):
     return note
 
 
-def _merge(items, new, role):
-    """items with `new` (stamped with by and at when it has none) replacing the role's earlier findings and any item of
-    the same id: a run's findings are the role's whole word, so one it renames or drops does not linger."""
-    ids = {n['id'] for n in new}
-    return [x for x in items if x.get('id') not in ids and x.get('by') != role] + \
-        [{'by': role, 'at': today(), **n} for n in new]
+def _stamped(items, old, role):
+    """The run's handoff, each entry with by and at; one that says what an `old` entry said keeps its date."""
+    bare = lambda x: {k: v for k, v in x.items() if k not in ('by', 'at')}
+    since = {json.dumps(bare(x), sort_keys=True): x.get('at') for x in old}
+    return [{**bare(x), 'by': role, 'at': since.get(json.dumps(bare(x), sort_keys=True)) or today()} for x in items]
 
 
-def record_run(bundle, role, what, findings=(), accepted=None):
+def record_run(bundle, role, what, handoff=None, accepted=None):
     """agent-out's record of a run (SPEC 21): a history entry with the blobs of the role's inputs (so `mapgen next`
-    knows the run covers them, SPEC 27), state `review`, and the role's findings (replacing its earlier ones). Roles
-    hand facts forward as findings, never as notes: notes are for people and, as `fix` notes, the reviewer's. A run the
+    knows the run covers them, SPEC 27), state `review`, and the role's handoff, its whole word: it replaces the earlier
+    one (None: the run left no file, so the earlier one stands). Notes are people's, never a role's. A run the
     coordinator accepted despite its check's errors (`mapgen accept`) carries `accepted` (who, when, why, the errors),
     in its history entry and in the `accepted` list the report and the PR show."""
     from .sandbox import ROLES as R
@@ -288,8 +327,8 @@ def record_run(bundle, role, what, findings=(), accepted=None):
         entry['accepted'] = accepted
         doc['accepted'] = doc.get('accepted', []) + [accepted]
     doc['history'] = doc.get('history', []) + [entry]
-    if findings:
-        doc['findings'] = _merge(doc.get('findings', []), findings, role)
+    if handoff is not None:
+        doc['handoff'] = _stamped(handoff, doc.get('handoff', doc.pop('findings', [])), role)
     _write_status(bundle, role, doc)
 
 
@@ -317,8 +356,14 @@ def leaks(doc, where=''):
 
 
 def problems(bundle):
-    """Format, leak and approval problems of a map's notes and status files; [] when clean."""
-    out = []
+    """Format, leak and approval problems of a map's notes, status and findings files; [] when clean."""
+    from . import findings as F
+    out, found = [], _read(F.path(bundle)) if os.path.exists(F.path(bundle)) else None
+    if found is not None:
+        out += [f'{F.FILE}: {p}' for p in F.problems(found)]
+        out += [f'{F.FILE}: {where[1:]}: "{m}": findings reach agents, they must not draw on the art'
+                for where, m in leaks(found)]
+    cited = {f.get('id') for f in (found or {}).get('findings', []) if isinstance(f, dict)}
     for role in NOTE_ROLES:
         for path, fmt, key in ((notes_path(bundle, role), NOTES_FORMAT, 'notes'),
                                (status_path(bundle, role), STATUS_FORMAT, None) if role in ROLES else (None,) * 3):
@@ -335,6 +380,11 @@ def problems(bundle):
                 miss = [k for k in ('id', 'by', 'at', 'kind', 'text') if not n.get(k)]
                 if miss:
                     out.append(f'{rel}: note {n.get("id", "?")} lacks {", ".join(miss)}')
+                out += [f'{rel}: note {n.get("id", "?")} cites {x}, which is not in {F.FILE}'
+                        for x in n.get('refs', []) if x not in cited]
+                if n.get('kind') == 'fix' and n.get('by') == 'reviewer':
+                    out.append(f'{rel}: note {n.get("id", "?")} is a review finding of before 2026-12-19: run `mapgen '
+                               f'findings migrate {bundle.map}`')
                 if n.get('kind') in ACTIONS and not n.get('applies_to'):
                     out.append(f'{rel}: note {n["id"]} ({n["kind"]}) says nothing about what it applies to')
         if role not in ROLES:

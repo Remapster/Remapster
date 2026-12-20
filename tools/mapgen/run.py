@@ -36,6 +36,7 @@ import time
 import uuid
 
 from . import advance as A
+from . import notes as N
 from . import review as R
 from . import sandbox as S
 from . import session as SN
@@ -466,6 +467,9 @@ def write_pr(bundle):
     acc = R.accepted_md(bundle)
     if acc:
         out += ['', '### Failures let through', '', *acc]
+    told = [(r, e) for r in N.ROLES for e in N.handoff(bundle, r) if N.OWNER in e.get('for', [])]
+    if told:
+        out += ['', '### From the roles, for the owner', ''] + [f'- {r}, {e["id"]}: {e["text"]}' for r, e in told]
     if doc.get('decisions'):
         out += ['', '### Decisions', ''] + [f'- {d["by"]}, {d["at"]}: {d["what"]} ({d["why"]})' for d in doc['decisions']]
     out += ['', '### Time', '', timings_md(bundle).rstrip(), '', '### Sessions', '']

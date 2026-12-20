@@ -119,33 +119,46 @@ class BriefTests(Sandbox):
         self.assertIn('draw nothing past it', text)
         self.assertNotIn('Floor past exit zmru', text)
 
-    def test_done_notes_fold_into_one_line(self):
-        """SPEC 29: fix notes of earlier reviews, and the findings that answer them, fold into one line each under
-        Done; the open review's fix notes and people's notes stay in full."""
-        from tools.mapgen import notes as N, review as R
-        long = 'H-8/b3: The west wall of the square stops short of its corner. ' + 'More words. ' * 40
-        for i in ('review-1-1-01', 'review-1-2-01'):
-            N.add_note(self.b, 'cartographer', {'id': i, 'by': 'reviewer', 'kind': 'fix', 'why': 'review',
-                                                'text': long, 'applies_to': {'cell': 'H-8/b3'}})
+    def test_handoffs_and_answers(self):
+        """Tooling plan C.2: the brief prints what the surveyor and the cartographer hand to later roles, and one line
+        per finding that was answered or settled; an entry for an earlier role or the reviewer is in round.json only."""
+        from tools.mapgen import findings as F, notes as N
         N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'owner', 'kind': 'note', 'why': 'x',
-                                            'text': 'Keep the gate open. ' * 10})
-        N.record_run(self.b, 'cartographer', 'run', [{'id': 'review-1-1-01', 'text': 'Joined the wall at its corner. '
-                                                      'And more.'}, {'id': 'note-x', 'text': 'A guess.'}])
-        R.start(self.b, 'runner', 'test')
-        doc = R.record(self.b)
-        doc['loops'][-1]['rounds'] = [{'round': 1, 'findings': [{'id': 'review-1-1-01'}], 'sent_back': True},
-                                      {'round': 2, 'findings': [{'id': 'review-1-2-01'}], 'sent_back': True}]
-        R._write(self.b, doc)
+                                            'text': 'Keep the gate open.'})
+        N.record_run(self.b, 'surveyor', 'run', [
+            {'id': 'deck', 'text': 'the deck at (100, 50) hides a room'},
+            {'id': 'stall', 'for': ['decorator'], 'text': 'a stall'}, {'id': 'cost', 'for': ['owner'], 'text': 'slow'}])
+        N.record_run(self.b, 'cartographer', 'run', [
+            {'id': 'trim', 'for': ['surveyor'], 'text': 'cut the roof', 'units': 'px'},
+            {'id': 'look', 'for': ['reviewer', 'decorator'], 'text': 'the nook', 'units': 'px'}])
+        N.record_run(self.b, 'decorator', 'run', [{'id': 'wall', 'text': 'a wall crosses the gate', 'units': 'px'}])
+        doc = F.new('1')
+        new = {'agent': 'cartographer', 'cell': 'H-8/b3', 'severity': 'med', 'category': 'missing'}
+        F.merge_delta(doc, {'new': [{**new, 'text': 'The wall stops short. ' + 'More words. ' * 40},
+                                    {**new, 'text': 'No ledge.'}, {**new, 'text': 'A loose end.'}]}, 1, 1)
+        F.add_replies(doc, 'cartographer', [{'id': 'F001', 'reply': 'fixed', 'text': 'Joined it. And more.'},
+                                            {'id': 'F002', 'reply': 'question', 'text': 'Which one?'}], 1, 1)
+        F.merge_delta(doc, {'new': [], 'changes': [{'id': 'F001', 'status': 'fixed', 'why': 'joined'}]}, 1, 2)
+        F.person(doc, 'F002', 'Spalose', 'The east one.')
+        F.save(self.b, doc)
         text = brief.text(self.b, self.repo.root)
-        done = text[text.index('## Done'):]
-        self.assertIn('- review-1-1-01: H-8/b3: The west wall of the square stops short of its corner. / '
-                      'cartographer: Joined the wall at its corner.', done)
-        self.assertNotIn('More words', done)
-        self.assertIn('**review-1-2-01** (fix', text)                     # open: in full
-        self.assertIn('More words. ' * 39, text[:text.index('## Done')])
         self.assertIn('**gate** (note', text)
-        self.assertIn('**note-x** (cartographer', text)
-        self.assertEqual(text.count('review-1-1-01'), 1)
+        handed = text[text.index('## Handed on'):text.index('## Open findings already answered')]
+        self.assertIn('- **deck** (surveyor; ', handed)
+        self.assertIn('the deck at (400, 200) hides a room', handed)                # in px
+        self.assertIn('- **stall** (surveyor for the decorator; ', handed)
+        self.assertIn('- **look** (cartographer for the decorator; ', handed)
+        for x in ('cost', 'trim', 'wall'):
+            self.assertNotIn(f'**{x}**', text)
+        self.assertIn('- F002 (cartographer, H-8/b3, open): No ledge. / cartographer, question: Which one? / '
+                      'a person: The east one.', text)
+        self.assertIn('- F001 (cartographer, H-8/b3, fixed): The wall stops short. / cartographer, fixed: Joined it. / '
+                      'reviewer: joined', text[text.index('## Done'):])
+        self.assertNotIn('More words', text)
+        self.assertNotIn('F003', text)                                              # open, not answered: in the message
+        self.assertIsNone(sandbox.TRACES.search(text))
+        self.assertEqual([(x['from'], x['id']) for x in N.handoffs_to_reviewer(self.b)],
+                         [('cartographer', 'trim'), ('cartographer', 'look'), ('decorator', 'wall')])
 
     def test_no_shift_stands_out(self):
         game, _ = imgio.read_image(self.b.cache, 'gamemap')
@@ -226,7 +239,7 @@ class AgentInTests(Sandbox):
             text = fh.read()
         self.assertIn('**house** (exclude; sub_area 466; 2026-12-15): Leave out the cutscene house.', text)
         self.assertNotIn('| 466 |', text)
-        with open(os.path.join(self.b.zone, 'surveyor.status.json'), 'w') as fh:     # SPEC 21: findings go forward
+        with open(os.path.join(self.b.zone, 'surveyor.status.json'), 'w') as fh:     # SPEC 21: a file of before handoffs
             json.dump({'format': 'remapster-status/1', 'role': 'surveyor', 'findings': [
                 {'id': 'sealed', 'by': 'surveyor', 'at': '2026-12-15', 'text': 'room 466 is sealed',
                  'applies_to': {'sub_area': 466}},
@@ -235,7 +248,7 @@ class AgentInTests(Sandbox):
         with open(os.path.join(folder, 'brief.md')) as fh:
             text = fh.read()
         self.assertIn('**sealed** (surveyor; sub_area 466; 2026-12-15): room 466 is sealed', text)
-        self.assertIn('1 finding(s) left out', text)
+        self.assertIn('1 left out: they fail the leak check', text)
         doc['notes'][0]['text'] = 'The art draws it.'
         atomic_write(os.path.join(self.b.zone, 'cartographer.notes.json'), json.dumps(doc))
         with self.assertRaises(SystemExit):
@@ -405,6 +418,16 @@ class AgentOutTests(Sandbox):
         with open(self.path('out', 'findings.json'), 'w') as fh:
             json.dump([{'id': 'x', 'text': 'a wall I was unsure of', 'by': 'Spalose'}], fh)   # `by` is not grepped
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        with open(self.path('out', 'handoff.json'), 'w') as fh:
+            json.dump([{'id': 'x', 'text': 'a wall', 'for': 'artist'}], fh)
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('for must name one or more of surveyor, cartographer', str(e.exception))
+        with open(self.path('out', 'handoff.json'), 'w') as fh:
+            fh.write('[{')
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('handoff.json: does not parse', str(e.exception))
 
     def test_a_rerun_keeps_the_attempt(self):
         """A rerun after a failed stage refreshes the sandbox: out/ keeps the attempt, its notes and findings, and
@@ -430,6 +453,107 @@ def extracted(b, y=100):
     imgio.write_height(ex, 'heightmap.ground', h, {'layer': 'ground', 'range': {'floor': [0.0, 6.0]}})
     imgio.write_image(ex, 'texturemap.ground', np.zeros((TC.SIZE, TC.SIZE, 3), np.uint8), {'layer': 'ground'})
     atomic_write(os.path.join(ex, 'walls.svg'), walls.svg([('ground', [clean.Line([(100, y, 0.0), (900, y, 0.0)])])]))
+
+
+class HandedTests(Sandbox):
+    """Tooling plan C.3, C.5: a role's answers, handoff and notes at agent-out, and what a new sandbox starts with."""
+    def setUp(self):
+        super().setUp()
+        from tools.mapgen import findings as F, notes as N
+        self.F, self.N = F, N
+        doc = F.new(self.b.map)
+        new = {'agent': 'cartographer', 'cell': 'H-9', 'severity': 'med', 'category': 'missing'}
+        F.merge_delta(doc, {'new': [{**new, 'text': 'One.'}, {**new, 'text': 'Two.'},
+                                    {**new, 'agent': 'decorator', 'text': 'Three.'}]}, 1, 1)
+        F.person(doc, 'F001', 'Spalose', 'The west wall.')
+        F.save(self.b, doc)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.put('out/drawing.svg', PX_DRAWING)
+
+    def put(self, rel, text):
+        with open(self.path(*rel.split('/')), 'w') as fh:
+            fh.write(text if isinstance(text, str) else json.dumps(text))
+
+    def history(self, fid):
+        return [(h['by'], h.get('reply'), h['text']) for h in self.F.find(self.F.load(self.b), fid)['history']]
+
+    def start(self):
+        with open(self.path('START.md')) as fh:
+            return fh.read()
+
+    def test_the_findings_are_placed_with_their_history(self):
+        """Read-only, and whoever signs an entry is no leak."""
+        with open(self.path('findings.json')) as fh:
+            self.assertEqual(json.load(fh)['findings'][0]['history'][1]['by'], 'Spalose')
+        self.assertFalse(os.access(self.path('findings.json'), os.W_OK))
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        self.assertIn('is in findings.json. Answer each in out/replies.json', self.start())
+        doc = self.F.load(self.b)
+        doc['findings'][0]['history'][1]['text'] = 'as Spalose drew it'
+        self.F.save(self.b, doc)
+        with self.assertRaises(SystemExit) as e:
+            sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('findings.json: findings[0].history[1].text: "Spalose"', str(e.exception))
+
+    def test_answers_go_into_the_history_once(self):
+        self.put('out/replies.json', [{'id': 'F001', 'reply': 'fixed', 'text': 'drew it', 'changed': ['wall-1']},
+                                      {'id': 'F009', 'reply': 'fixed', 'text': 'x'}])
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(self.history('F001')[-1], ('cartographer', 'fixed', 'drew it'))
+        doc = self.F.load(self.b)
+        self.assertEqual(doc['findings'][0]['status'], 'open')                      # a claim closes nothing
+        self.assertEqual(self.F.replies_since(doc), ['F001'])
+        self.assertTrue(os.path.exists(self.path('out', 'replies.json')))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertFalse(os.path.exists(self.path('out', 'replies.json')))
+        self.assertTrue(os.path.exists(self.path('previous', 'r2', 'out', 'replies.json')))
+        self.assertIn("About your last replies:\n- reply 2: no finding 'F009'; skipped\n- no reply from the cartographer "
+                      'to F002', self.start())
+        self.assertIn('Inputs changed since your last run: brief.md', self.start())  # findings.json is the message's own
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(len(self.history('F001')), 3)                              # not taken twice
+
+    def test_answers_that_do_not_parse_are_refused(self):
+        self.put('out/replies.json', '[{"id": ')
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('replies.json: does not parse, nothing copied', str(e.exception))
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+
+    def test_answers_of_a_refused_run_stay(self):
+        """Only what agent-out took moves aside at the next refresh."""
+        self.put('out/replies.json', [{'id': 'F001', 'reply': 'fixed', 'text': 'x'}])
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertTrue(os.path.exists(self.path('out', 'replies.json')))
+
+    def test_the_old_findings_file_is_both(self):
+        """Until the skills are rewritten: an entry with a finding's id answers it, the rest is handed on."""
+        self.put('out/findings.json', [{'id': 'F002', 'text': 'moved it'}, {'id': 'nook', 'text': 'a nook'}])
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(self.history('F002')[-1], ('cartographer', None, 'moved it'))
+        self.assertEqual([x['id'] for x in self.N.status(self.b, 'cartographer')['handoff']], ['nook'])
+
+    def test_notes_are_checked_in_and_a_new_run_starts_with_them(self):
+        self.put('out/notes.md', 'line one\nas the art shows\n')
+        self.put('out/handoff.json', [{'id': 'nook', 'for': 'decorator', 'text': 'a nook at (400, 200)',
+                                       'applies_to': {'box': [400, 160, 480, 400]}}])
+        sandbox.take_out(self.b, self.repo.root)
+        with open(os.path.join(self.b.zone, 'notes', 'cartographer.md')) as fh:
+            self.assertEqual(fh.read(), 'line one\nas the [...] shows\n')
+        sandbox._unlock(self.b.root)
+        shutil.rmtree(self.b.root)
+        with mock.patch('tools.mapgen.archive.seed_scratch', return_value=2) as seed:
+            sandbox.build(self.b, self.repo.root, pin=False)
+            sandbox.build(self.b, self.repo.root, pin=False)
+        seed.assert_called_once()
+        with open(self.path('out', 'notes.md')) as fh:
+            self.assertEqual(fh.read(), 'line one\nas the [...] shows\n')
+        self.assertTrue(os.access(self.path('out', 'notes.md'), os.W_OK))
+        with open(self.path('out', 'handoff.json')) as fh:
+            self.assertEqual(json.load(fh), [{'id': 'nook', 'for': ['decorator'], 'text': 'a nook at (400, 200)',
+                                              'applies_to': {'box': [400, 160, 480, 400]}}])
+        self.assertIn('From the map\'s last run, for you to go on from: out/notes.md, out/handoff.json, scratch/.',
+                      self.start())                                                # also after a second refresh
 
 
 class RefreshTests(Sandbox):

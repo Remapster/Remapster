@@ -7,6 +7,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+import unittest.mock
 
 from tools.mapgen import archive as A
 from tools.mapgen.bundle import Bundle
@@ -44,6 +45,25 @@ class Base(unittest.TestCase):
 
 
 class ArchiveTests(Base):
+    def test_scratch_files_seed_the_next_run(self):
+        """Tooling plan C.5: from the newest archive, each role its own, without what a sandbox may not hold."""
+        self.assertEqual(A.seed_scratch(Bundle('235', self.repo), 'decor-in', os.path.join(self.work, 'x')), 0)
+        for day, text in (('2026-12-16', 'old'), ('2026-12-17', 'new')):
+            b = self.run_folder()
+            for rel in ('decor-in/scratch/a/build.py', 'decor-in/scratch/art.png', 'decor-in/scratch/walkable.geojson',
+                        'agent-in/scratch/mine.py', 'decor-in/views/v.txt'):
+                self.put(os.path.join(b.root, *rel.split('/')), text)
+            self.put(os.path.join(b.root, 'decor-in', 'scratch', 'big.bin'), 'x' * 99)
+            A.archive(b, today=day)
+        dst = os.path.join(b.root, 'decor-in', 'scratch')
+        with unittest.mock.patch.object(A, 'SEED_MAX', 50):
+            self.assertEqual(A.seed_scratch(b, 'decor-in', dst), 2)                # a/ and its file
+        self.assertEqual(sorted(os.listdir(dst)), ['a'])
+        with open(os.path.join(dst, 'a', 'build.py')) as fh:
+            self.assertEqual(fh.read(), 'new')
+        shutil.rmtree(os.path.join(self.work, 'archive'))                          # read once for every role
+        self.assertEqual(A.seed_scratch(b, 'agent-in', os.path.join(b.root, 'agent-in', 'scratch')), 1)
+
     def test_round_trip(self):
         b = self.run_folder()
         p = A.archive(b, today='2026-12-16')

@@ -14,6 +14,7 @@ archive/ counts, whatever follows its date (`-2`, `-<worktree>`, a misc archive)
 then by name; one with no leading date goes first. It never touches runs/ or cache/, and only warns if still above
 PRUNE_AT. Each archive and deletion is logged and appended to archive/archive.log.
 """
+import contextlib
 import datetime
 import logging
 import os
@@ -93,6 +94,54 @@ def archive(bundle, today=None):
     shutil.rmtree(src)
     _note(bundle.repo, f'archived {src} to {os.path.basename(path)} ({os.path.getsize(path) // 1024} KiB)')
     return path
+
+
+SEED_MAX = 5_000_000                        # bytes: a bigger scratch file is a picture or a dump, not a script
+
+
+def last_archive(bundle):
+    """The map's newest archived run, or None."""
+    zone, n = map_parts(bundle.map)
+    folder, best = archive_dir(bundle.repo), []
+    for name in os.listdir(folder) if os.path.isdir(folder) else []:
+        m = re.fullmatch(rf'(\d{{4}}-\d{{2}}-\d{{2}})-{zone}-{n}(?:-(\d+))?\.tar\.xz', name)
+        if m:
+            best.append((m.group(1), int(m.group(2) or 1), name))
+    return os.path.join(folder, max(best)[2]) if best else None
+
+
+def seed_scratch(bundle, sandbox, dst):
+    """Copy the scratch files a role's sandbox had in the map's last archived run into `dst` (tooling plan C.5). The
+    archive is read once per run, for every role: <run>/seed/<sandbox>/. Left out: what a sandbox may not hold
+    (sandbox.verify), links, and files over SEED_MAX. Returns how many files were copied."""
+    from .sandbox import WITHHELD
+    seeds = os.path.join(bundle.root, 'seed')
+    if not os.path.isdir(seeds):
+        src, tmp = last_archive(bundle), seeds + '.tmp'
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        top = '/'.join(map_parts(bundle.map))
+        try:
+            with tarfile.open(src, 'r:xz') if src else contextlib.nullcontext(()) as tf:
+                for m in tf:
+                    got = re.fullmatch(rf'{top}/([\w-]+)/scratch/(.+)', m.name)
+                    name = os.path.basename(m.name)
+                    if not got or not m.isfile() or m.size > SEED_MAX or '..' in m.name.split('/') \
+                            or name.startswith('art.') or name in WITHHELD or 'img/maps' in m.name \
+                            or '__pycache__' in m.name:
+                        continue
+                    p = os.path.join(tmp, got.group(1), *got.group(2).split('/'))
+                    os.makedirs(os.path.dirname(p), exist_ok=True)
+                    with tf.extractfile(m) as fh, open(p, 'wb') as to:
+                        shutil.copyfileobj(fh, to)
+        except (tarfile.TarError, OSError, EOFError) as e:            # a convenience: no reason to stop the run
+            log.warning(f'{src}: scratch files not read: {e}')
+        os.replace(tmp, seeds)
+    mine = os.path.join(seeds, sandbox)
+    if not os.path.isdir(mine):
+        return 0
+    shutil.copytree(mine, dst, dirs_exist_ok=True)
+    return len(_entries(mine))
 
 
 def runs(repo='.'):

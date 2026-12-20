@@ -90,6 +90,32 @@ class NotesTests(unittest.TestCase):
         self.assertNotEqual(now, blob)
         self.assertTrue(any('changed since its approval' in p for p in N.problems(self.b)))
 
+    def test_a_handoff_replaces_the_findings_of_before(self):
+        """The old key goes; an entry that says the same keeps its date."""
+        old = {'id': 'w', 'by': 'surveyor', 'at': '2026-12-15', 'text': 'west strip'}
+        self.write('surveyor.status.json', {'format': N.STATUS_FORMAT, 'role': 'surveyor', 'findings': [old]})
+        self.assertEqual(N.handoff(self.b, 'surveyor'), [old])
+        N.record_run(self.b, 'surveyor', 'run', [{'id': 'w', 'text': 'west strip'}, {'id': 'e', 'text': 'east'}])
+        st = N.status(self.b, 'surveyor')
+        self.assertNotIn('findings', st)
+        self.assertEqual([x['at'] for x in st['handoff']], ['2026-12-15', N.today()])
+
+    def test_a_note_cites_findings(self):
+        from tools.mapgen import findings as F
+        doc = F.new('1')
+        F.merge_delta(doc, {'new': [{'agent': 'decorator', 'cell': 'H-9', 'severity': 'low', 'category': 'design',
+                                     'text': 'A label.'}]}, 1, 1)
+        F.save(self.b, doc)
+        note = {'id': 'n', 'by': 'owner', 'kind': 'note', 'text': 'Leave it.', 'why': 'x'}
+        with self.assertRaises(SystemExit) as e:
+            N.add_note(self.b, 'decorator', {**note, 'refs': ['F002']})
+        self.assertIn('has no finding F002', str(e.exception))
+        self.assertEqual(N.add_note(self.b, 'decorator', {**note, 'refs': ['F001']})['refs'], ['F001'])
+        self.assertNotIn('refs', N.add_note(self.b, 'decorator', {**note, 'id': 'm', 'refs': None}))
+        self.assertEqual(N.problems(self.b), [])
+        os.remove(F.path(self.b))
+        self.assertIn('cites F001, which is not in findings.json', N.problems(self.b)[0])
+
     def test_crlf_blob(self):
         """A Windows checkout's CRLF text has the blob git stores (LF), so pins and approvals hold there too."""
         a, b = (os.path.join(self.b.zone, n) for n in ('a.md', 'b.md'))
@@ -203,9 +229,13 @@ class ApprovalTests(unittest.TestCase):
         N.record_run(self.b, 'surveyor', 'cover passed', [{'id': 'old', 'text': 'renamed next run'}])
         N.record_run(self.b, 'surveyor', 'cover passed again', [{'id': 'w', 'text': 'west strip, wider'}])
         st = N.status(self.b, 'surveyor')
-        self.assertEqual([(f['id'], f['text'], f['by']) for f in st['findings']], [('w', 'west strip, wider',
-                                                                                    'surveyor')])
+        self.assertEqual([(f['id'], f['text'], f['by']) for f in st['handoff']], [('w', 'west strip, wider',
+                                                                                   'surveyor')])
+        N.record_run(self.b, 'surveyor', 'no file', None)
+        self.assertEqual(N.status(self.b, 'surveyor')['handoff'], st['handoff'])      # the last one stands
         self.assertEqual([h['what'] for h in st['history']], ['cover passed', 'cover passed', 'cover passed again'])
+        N.record_run(self.b, 'surveyor', 'nothing to hand on', [])
+        self.assertEqual(N.status(self.b, 'surveyor')['handoff'], [])
         self.assertEqual(st['state'], 'review')
 
 if __name__ == '__main__':

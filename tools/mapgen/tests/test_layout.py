@@ -452,8 +452,8 @@ class DecoratorFiles(FX.Decorator):
                                                            'applies_to': {'box': [400, 160, 480, 400]}}])
         self.assertEqual(sandbox.take_out(self.b, self.repo.root, role='decorator'), ['decor.svg', 'labels.json'])
         st = notes.status(self.b, 'decorator')
-        self.assertEqual(st['findings'][0]['by'], 'decorator')
-        self.assertEqual(LY.units_box(st['findings'][0]), [100, 40, 120, 100])      # kept in px, and says so
+        self.assertEqual(st['handoff'][0]['by'], 'decorator')
+        self.assertEqual(LY.units_box(st['handoff'][0]), [100, 40, 120, 100])      # kept in px, and says so
         self.assertIn('sandbox clean', st['history'][-1]['what'])
         self.assertFalse([n for n in os.listdir(self.folder) if n.startswith(('decorcheck', 'preview.log'))])
 
