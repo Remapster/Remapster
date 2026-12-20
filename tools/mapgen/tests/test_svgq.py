@@ -325,8 +325,14 @@ class LabelTests(Folder):
             ours = Q.label_shape(Q.label_layout(lab))
             np.testing.assert_allclose(np.array(ours.exterior.coords), np.array(theirs.exterior.coords) * 4,
                                        atol=1e-6, err_msg=json.dumps(lab))
-        self.assertIsNone(Q.label_layout({'type': 'exit', 'anchor': {'map': [0, 0]},
-                                          'label': {'text': {'key': 'zone.name', 'args': {'zone': 2}}}}))
+        exit_ = {'type': 'exit', 'anchor': {'map': [0, 0]}, 'label': {'text': {'key': 'zone.name', 'args': {'zone': 2}}}}
+        self.assertEqual(Q.label_layout(exit_)['lines'], ["Carpenter's Landing"])     # read from metadata/zones
+        root, names = Q.repo_root, dict(Q._NAMES)
+        try:                                       # a sandbox: no repository, so the exit's text is unknown
+            Q.repo_root, Q._NAMES = (lambda: None), {}
+            self.assertIsNone(Q.label_layout(exit_))
+        finally:
+            Q.repo_root, Q._NAMES = root, names
 
     def test_labels(self):
         rows = {r['id']: r for r in self.json_q('labels')}
