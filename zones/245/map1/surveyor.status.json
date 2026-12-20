@@ -1,0 +1,206 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-20",
+   "what": "extract cover passed (L0 0.996, L1 0.995; all floor 0.996); marked not floor, in none of these shares: 289.6 m.u.² of reached floor: L0.ops[6] 29.6 (basin and figure of the fountain); L0.ops[7] 7.2 (crates by the north stairs of the walkway); L0.ops[8] 7.6 (crates by the south stairs of the walkway); L0.ops[10] 29.4 (top of the cornice under the vault of sa458, over 5 yalms above its floor; nobody can get up there); L0.ops[11] 29.4 (top of the cornice under the vault of sa459, over 5 yalms above its floor; nobody can get up there); L0.ops[12] 29 (top of the cornice under the vault of sa460, over 5 yalms above its floor; nobody can get up there); L0.ops[13] 29.8 (top of the cornice under the vault of sa461, over 5 yalms above its floor; nobody can get up there); L0.ops[14] 29.6 (top of the cornice under the vault of sa463, over 5 yalms above its floor; nobody can get up there); L0.ops[15] 14.8 (upper side of the flat ceiling plates roof_01 to roof_03 of shop 465); note merchants-house 83.2 (its door only plays a cutscene and never opens: players never stand in it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "surveyor.notes.json": "ed86cedc96d7431724fb1cb033eb6d976ae8cc77",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "layers",
+   "text": "L0 is the main picture: street, sunken middle (-6), walkway (+6) and the upper shops 458 and 459. L1 is only for what lies under L0: lower shops 460 and 461, the corridor at -6 to room 463, all of rooms 462 and 465, and the street under the walkway. Outside this box use L0; in L1 the walkway is cut away on purpose, stairs end in a ragged edge, and rooms 456 and 457 and the flights to the north still have ceilings or are cut short.",
+   "applies_to": {
+    "box": [
+     180,
+     230,
+     300,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "rooms-half-under-walkway",
+   "text": "Rooms 462 and 465 lie at street level (0) and half of each is under the walkway at +6. L0 shows only their east halves (45% and 53%); take their full outline from L1.",
+   "applies_to": {
+    "box": [
+     230,
+     250,
+     280,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "stacked-shops",
+   "text": "458 (+6) lies over 461 (-6), and 459 (+6) over 460 (-6). In L0 only the upper one shows, in L1 only the lower one. The lower rooms reach about 5 map units further west, under the walkway.",
+   "applies_to": {
+    "box": [
+     240,
+     268,
+     278,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "kshama-strip",
+   "text": "Note review-kshama: the strip behind the counter at the east end of 459 is real floor at +6.1 and is shown whole in L0, but the walk data does not reach it: the counter closes it off. It belongs to the room's outline and is not open to players.",
+   "applies_to": {
+    "sub_area": "sa459"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "inn-room-6td",
+   "text": "Note inn-room-6td: not confirmed. The geometry has an ordinary furnished room behind door _6td (the west guest room, about 302-312 by 202-213), and the walk data counts it as reached, but that data takes doors as open, so it does not show that players can enter. The only evidence on the door is the do-not-disturb message the note cites. Treat it as probably locked: draw the room, do not mark it as enterable.",
+   "applies_to": {
+    "feature": "door._6td"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "merchants-house",
+   "text": "Room 466 is drawn in the pictures but is not in the floor count: by note merchants-house its door never opens.",
+   "applies_to": {
+    "sub_area": "sa466"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "tower-arcs",
+   "text": "Walls of the city, not floor (note keep-context). Tower's ring: the band from (262,145) to (280,195) and from (304,195) to (336,187); it passes about 15 yalms over the street between them, where it is cut out so the square shows. Residential Area: the two wide brown bands, cut open between x 300 and 331 for the Mog House ramp; their straight cut ends are no real edges. The slab crossing the ring at (255-280,143-168) is the foot of a wall cut at floor height.",
+   "applies_to": {
+    "box": [
+     225,
+     55,
+     430,
+     200
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "gate-towers",
+   "text": "White holes in and beside the street, such as (257,238), (269,245), (235,276), (247,284), (212,315), (225,322) and at the south gate (190,355), (202,363), are solid gate towers and pillars cut at head height. They are not openings in the floor.",
+   "applies_to": {
+    "box": [
+     178,
+     234,
+     276,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "central-tower-hole",
+   "text": "The white hole in the octagonal landing north of the square is a solid block, cut at head height. It is no opening.",
+   "applies_to": {
+    "box": [
+     293,
+     177,
+     302,
+     185
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "north-stairs",
+   "text": "L0 shows the flights whole, from the landing to where the model ends: Upper Jeuno at (275,150), Port Jeuno at (368,187), Residential Area at (346,98). Players change zone before those ends.",
+   "applies_to": {
+    "box": [
+     270,
+     90,
+     370,
+     190
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "surveyor.notes.json": "ed86cedc96d7431724fb1cb033eb6d976ae8cc77",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   },
+   "outputs": {
+    "trim.json": "754e7caeddb8663224e3f85d5ba0e07f259c5554"
+   }
+  }
+ ]
+}
