@@ -1622,11 +1622,18 @@ def extension(name):
         mod = importlib.import_module(name)
     except ImportError as e:
         raise Wrong(f'{name}.py is not beside {HERE} ({e})')
-    mod.Q = _SELF
+    mod.Q = _self()
     return mod
 
 
-_SELF = sys.modules[__name__]               # this module, however it was loaded (__main__, svgq, a test's copy)
+def _self():
+    """This module, however it was loaded (__main__, svgq, ximap's or a test's copy, unregistered or since replaced in
+    sys.modules): its own globals when sys.modules does not hold it."""
+    m = sys.modules.get(__name__)
+    if m is not None and vars(m) is globals():
+        return m
+    import types
+    return types.SimpleNamespace(**globals())
 
 
 def main(argv=None):
