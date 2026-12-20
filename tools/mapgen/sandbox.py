@@ -1564,6 +1564,7 @@ def _copy_out(bundle, folder, R, handed, what, accepted=None, repo='.'):
     _take_replies(bundle, folder, R, handed)
     check_in_notes(bundle, folder, R)
     N.record_run(bundle, R.name, what(', '.join(copied)), handoff, accepted=accepted)
+    SN.update_run(bundle, R.name, **handed.taken)      # last: what a stop before this left unsaved is still new
     review.step_done(bundle, R.name)              # a fix of the open review loop, if there is one (SPEC 27)
     return copied
 
@@ -1694,17 +1695,19 @@ def _read_handed(bundle, folder):
              for k, p in (('replies_taken', rep), ('handoff_taken', hand), ('old_taken', old))}
     runs = SN.runs(bundle, role_of(folder).name)
 
-    def new(key):                                 # not this round's own: its agent-out may run again
-        return taken[key] != next((e[key] for e in reversed(runs[:-1]) if e.get(key)), None)
+    def unchanged(key, runs, seeded=None):        # since the newest of `runs` that took, or seeded, the file
+        last = next((e.get(key) or e.get(seeded) for e in reversed(runs) if e.get(key) or e.get(seeded)), None)
+        return last == taken[key]
     if handoff is not None:
         handoff = _check_handoff(handoff, hand)
-        if not new('handoff_taken') or taken['handoff_taken'] in [e.get('handoff_seeded') for e in runs]:
+        if unchanged('handoff_taken', runs, 'handoff_seeded'):
             handoff = None
     if os.path.exists(old):
         entries = _check_handoff(_json_of(old), old)
-        if new('old_taken'):
+        same = unchanged('old_taken', runs)
+        if not same or not unchanged('old_taken', runs[:-1]):      # this round's own: agent-out again reports the same
             said = [f for f in entries if F.find(known, f['id'])]
-            if handoff is None and (len(said) < len(entries) or not entries):
+            if handoff is None and not same and (len(said) < len(entries) or not entries):
                 handoff = [f for f in entries if f not in said]
             if said and (replies is None or isinstance(replies, list)):
                 done = {r.get('id') for r in replies or () if isinstance(r, dict) and isinstance(r.get('id'), str)}
@@ -1743,7 +1746,6 @@ def _take_replies(bundle, folder, R, handed):
     from . import findings as F
     from . import session as SN
     doc = F.load(bundle)
-    SN.update_run(bundle, R.name, **handed.taken)
     if not doc['findings'] and handed.replies is None:
         return
     before = F.text(doc)

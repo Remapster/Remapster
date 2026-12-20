@@ -586,6 +586,41 @@ class HandedTests(Sandbox):
                     self.assertEqual([i for i, _ in self.handed_on()], want, rounds)
                 sandbox.build(self.b, self.repo.root, pin=False)
 
+    def test_the_seeded_file_put_back_as_it_was_counts(self):
+        """Only the newest bytes seeded or taken say nothing."""
+        self.put('out/findings.json', [{'id': 'nook', 'text': 'a nook'}])
+        sandbox.take_out(self.b, self.repo.root)
+        self.second_run()
+        with open(self.path('out', 'handoff.json')) as fh:
+            seeded = fh.read()
+        for text, want in ((json.dumps(json.loads(seeded) + [{'id': 'well', 'text': 'a well'}]), ['nook', 'well']),
+                           (seeded, ['nook']), ('[]', []), (seeded, ['nook'])):
+            self.put('out/handoff.json', text)
+            sandbox.take_out(self.b, self.repo.root)
+            self.assertEqual([i for i, _ in self.handed_on()], want)
+            sandbox.build(self.b, self.repo.root, pin=False)
+
+    def test_what_a_stopped_agent_out_did_not_save_is_still_new(self):
+        """agent-out stops before the answers or the handoff are saved, and the sandbox is refreshed."""
+        from tools.mapgen import findings as F
+        for i, (where, what) in enumerate(((F, 'save'), (self.N, 'record_run'))):
+            for j, name in enumerate(('findings.json', 'handoff.json')):
+                with self.subTest(what, file=name):
+                    text = f'did {i} {j}'
+                    answer, nook = {'id': 'F001', 'text': text}, {'id': 'nook', 'text': text}
+                    if name == 'findings.json':
+                        self.put('out/findings.json', [answer, nook])
+                    else:
+                        self.put('out/handoff.json', [nook])
+                        self.put('out/replies.json', [{**answer, 'reply': 'fixed'}])
+                    with mock.patch.object(where, what, side_effect=OSError('disk full')), self.assertRaises(OSError):
+                        sandbox.take_out(self.b, self.repo.root)
+                    sandbox.build(self.b, self.repo.root, pin=False)
+                    sandbox.take_out(self.b, self.repo.root)
+                    self.assertEqual(self.handed_on(), [('nook', text)])
+                    self.assertEqual([h[2] for h in self.history('F001')].count(text), 1)
+                    sandbox.build(self.b, self.repo.root, pin=False)
+
     def test_a_handoff_of_before_the_first_review_is_not_added_again(self):
         os.remove(os.path.join(self.b.zone, 'findings.json'))
         self.put('out/findings.json', [{'id': 'nook', 'text': 'a nook'}])
@@ -608,6 +643,7 @@ class HandedTests(Sandbox):
         for _ in range(2):
             self.next_review()
             sandbox.build(self.b, self.repo.root, pin=False)
+            sandbox.take_out(self.b, self.repo.root)
             sandbox.take_out(self.b, self.repo.root)
         self.assertEqual([h for h in self.history('F001') if h[0] == 'cartographer'],
                          [('cartographer', None, 'moved it')])
