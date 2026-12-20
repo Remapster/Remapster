@@ -13,10 +13,10 @@ from lxml import etree
 from PIL import Image
 from shapely.geometry import LineString, Point, Polygon, box
 
-from tools.mapgen import compose, decorcheck, drawcheck as DC, draw as D, layout as LY, sandbox
+from tools.mapgen import compose, decorcheck, drawcheck as DC, draw as D, layout as LY, sandbox, svgread as SR
 from tools.mapgen.bundle import feature
 from tools.mapgen.tests import test_compose as TC
-from tools.mapgen.tests import test_decorcheck as TD
+from tools.mapgen.tests import fixtures as FX
 from tools.mapgen.tests import test_sandbox as TS
 
 HAVE_RSVG = shutil.which('rsvg-convert') is not None
@@ -65,7 +65,7 @@ class Files(unittest.TestCase):
         return p
 
     def read(self, *areas, **kw):
-        return DC.read_drawing(self.write(drawing(*areas, **kw)), TC.REPO)
+        return SR.read_drawing(self.write(drawing(*areas, **kw)), TC.REPO)
 
     def errors(self, *areas, **kw):
         return ' / '.join(m for _, m, _ in self.read(*areas, **kw).errors)
@@ -128,13 +128,13 @@ class LayoutTests(Files):
         doc = LY.read(p)
         self.assertFalse(doc.px)
         self.assertEqual(etree.tostring(doc.root), etree.tostring(LY.parse(p)))
-        d = DC.read_drawing(p, TC.REPO)
+        d = SR.read_drawing(p, TC.REPO)
         self.assertEqual((d.errors, d.px, d.plain), ([], False, []))
 
     def test_old_drawing_converts_to_the_same_shapes(self):
-        old = DC.read_drawing(self.write(TC.TERRACES), TC.REPO)
+        old = SR.read_drawing(self.write(TC.TERRACES), TC.REPO)
         text = LY.to_px(TC.TERRACES, 'drawing', '')
-        new = DC.read_drawing(self.write(text), TC.REPO)
+        new = SR.read_drawing(self.write(text), TC.REPO)
         self.assertEqual(new.errors, [])
         self.assertTrue(new.px)
         for k in old.floors:
@@ -146,7 +146,7 @@ class LayoutTests(Files):
         self.assertEqual((names['wall.mid'], names['floor.walkway']), ('wall-2', 'floor-2'))
 
     def test_prepared_file_draws_nothing(self):
-        with open(os.path.join(TC.REPO, DC.TOKENS_CSS), encoding='utf-8') as fh:
+        with open(os.path.join(TC.REPO, SR.TOKENS_CSS), encoding='utf-8') as fh:
             css = fh.read()
         text = LY.prepared(LY.px_css(css, LY.CARTOGRAPHER_CLASSES), [('room-454', 'Room 454')])
         root = LY.parse(self.write(text))
@@ -154,7 +154,7 @@ class LayoutTests(Files):
         self.assertEqual({LY.local(e) for e in root.iter()}, {'svg', 'defs', 'style', 'g'})
         self.assertIn('.rm-s-wall_built{', text)
         self.assertNotIn('rm-m-', text)
-        self.assertEqual(DC.read_drawing(self.write(text), TC.REPO).errors, [])
+        self.assertEqual(SR.read_drawing(self.write(text), TC.REPO).errors, [])
         self.assertEqual(LY.areas_of(root), [('room-454', 'Room 454')])
         self.assertEqual(LY.without_styles(text), LY.without_styles(LY.prepared('', [('room-454', 'Room 454')])))
 
@@ -191,7 +191,7 @@ class ShapeTests(Files):
 
     def test_arcs(self):
         """Both sweeps, large arcs, radii too small for the chord, a turned ellipse."""
-        ends = lambda d: DC.path_rings(d)[0][0]
+        ends = lambda d: SR.path_rings(d)[0][0]
         top, bottom = ends('M0,0 A5,5 0 0 1 10,0'), ends('M0,0 A5,5 0 0 0 10,0')
         self.assertAlmostEqual(min(y for _, y in top), -5)                        # y south: sweep 1 goes over the top
         self.assertAlmostEqual(max(y for _, y in bottom), 5)
@@ -208,7 +208,7 @@ class ShapeTests(Files):
         for name, (_, want) in SHAPES.items():
             with self.subTest(name):
                 el = piece(name, 'basin', 'rm-s-decoration', data_layer='landmarks')
-                d = decorcheck.read_decor(self.write(drawing(area(el)), 'decor.svg'), TC.REPO)
+                d = SR.read_decor(self.write(drawing(area(el)), "decor.svg"), TC.REPO)
                 self.assertEqual(d.errors, [])
                 (group, _, geom), = d.items
                 self.assertEqual(group, 'landmarks')
@@ -226,7 +226,7 @@ class DecorLayoutTests(Files):
                        '<g id="tree.a" data-layer="decorations"><circle class="rm-f-tree" cx="8" cy="8" r="4"/></g>')
         self.assertEqual(d.errors, [])
         self.assertEqual([(i, t[0].length) for i, t in d.flights], [('flight.a', 10)])
-        ax, ay = DC.stencil_anchors(TC.REPO)['door']
+        ax, ay = SR.stencil_anchors(TC.REPO)['door']
         self.assertEqual(d.doors[0][1].coords[0], (100 + ax, 100 + ay))
         self.assertNotIn('market-street', d.ids)                                  # the drawing has the same area
 
@@ -421,7 +421,7 @@ class AgentFiles(TS.Sandbox):
                 self.assertAlmostEqual(xs.max() / 2 + 180, 360, delta=5)
 
 
-class DecoratorFiles(TD.Decorator):
+class DecoratorFiles(FX.Decorator):
     def test_converted_drawing_counts_as_the_approved_one(self):
         with open(self.path('drawing.svg')) as fh:
             self.assertIn('viewBox="0 0 2048 2048"', fh.read())
@@ -433,7 +433,7 @@ class DecoratorFiles(TD.Decorator):
                                     decorcheck.run(self.b, self.folder, self.repo.root, count=False)['errors']])
 
     def test_px_gives_the_findings_of_map_units(self):
-        bad = dict(labels=({**TD.SHOP, 'anchor': {'map': [300, 300]}}, TD.STREET))
+        bad = dict(labels=({**FX.SHOP, 'anchor': {'map': [300, 300]}}, FX.STREET))
         found = []
         for px in (False, True):
             self.write(**bad, px=px)
@@ -524,7 +524,7 @@ class WobbleTests(unittest.TestCase):
         t = np.linspace(0, 2 * np.pi, 33)
         ring = [(50 + 10 * math.cos(a), 50 + 10 * math.sin(a)) for a in t[:-1]]
         d = D.wobble_d(ring + ring[:1], TC.TOKENS, 'seed', closed=True)
-        outer, inner = (pts for pts, _ in DC.path_rings(d))
+        outer, inner = (pts for pts, _ in SR.path_rings(d))
         for r in (outer, inner):
             steps = [math.dist(a, b) for a, b in zip(r, r[1:] + r[:1])]
             self.assertLess(max(steps), 0.8)                                      # the last point meets the first

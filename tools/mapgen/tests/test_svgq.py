@@ -15,8 +15,7 @@ import numpy as np
 from shapely.geometry import box
 
 from tools.mapgen import decorcheck, draw, sandbox
-from tools.mapgen import drawcheck as DC
-from tools.mapgen.tests import test_decorcheck as TD
+from tools.mapgen.tests import fixtures as FX
 from tools.mapgen.tests import test_sandbox as TS
 from tools.mapgen.tests.test_ximap import load
 
@@ -176,16 +175,6 @@ class ReadTests(Folder):
         self.assertIn('-f', self.err)
         rows = self.json_q('list', '-f', self.path('drawing.svg'), '--box', 90, 180, 110, 200)
         self.assertIn('wall-1', {r['id'] for r in rows})
-
-    def test_path_parsing_matches_drawcheck(self):
-        for d in ('M10,10 L50,10 L50,40 Z', 'm10 10 h40 v30 h-40 z', 'M0,0 C10,20 30,20 40,0 S70,-20 80,0',
-                  'M0,0 Q10,20 20,0 T40,0', 'M0,0 A20,10 30 0 1 40,10 a5,5 0 1,0 10,0', 'M1e1,5 L.5,-3'):
-            ours = [(pts, closed) for pts, closed, _ in Q.path_rings(d)]
-            theirs = DC.path_rings(d)
-            self.assertEqual(len(ours), len(theirs), d)
-            for (p, c), (q, k) in zip(ours, theirs):
-                self.assertEqual(c, k, d)
-                np.testing.assert_allclose(np.array(p), np.array(q), atol=1e-9, err_msg=d)
 
 
 class EditTests(Folder):
@@ -407,7 +396,7 @@ class CartographerSandboxTests(TS.Sandbox):
         self.assertNotIn('measure.py', dict(sandbox.ROLES['surveyor'].docs(self.repo.root)))
 
 
-class DecoratorTests(TD.Decorator):
+class DecoratorTests(FX.Decorator):
     """measure.py profile and treads in the decorator's sandbox: the street climbs east from x 440 to 520 px."""
 
     def measure(self, *args, code=0):
@@ -444,7 +433,7 @@ class DecoratorTests(TD.Decorator):
         self.measure('treads', 400, 80, 560, 480, '--id', 'flight.east', '--every', 10, '--into', 'out/decor.svg')
         with open(self.path('out', 'decor.svg')) as fh:
             self.assertEqual(fh.read().count('id="flight.east"'), 1)          # replaced where it was
-        TD.write_json(self.path('out', 'labels.json'), {'units': 'px', 'labels': []})
+        FX.write_json(self.path('out', 'labels.json'), {'units': 'px', 'labels': []})
         res = decorcheck.check(self.b, *decorcheck._paths(self.folder), self.repo.root)
         self.assertEqual([e for e in res['errors'] if e[0] in ('stairs', 'structure')], [])
         row = next(x for x in res['measures']['stairs'] if x['id'] == 'flight.east')
