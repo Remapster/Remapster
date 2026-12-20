@@ -277,6 +277,26 @@ class TinyJogs(unittest.TestCase):
         self.assertLessEqual(shapely.hausdorff_distance(shapely.LineString(pts), shapely.LineString(Q[:, :2])),
                              C.STEP + 1e-9)
 
+    def test_jogs_never_make_a_line_cross_itself(self):
+        """Review of PR #49: this hook's jog, straightened, ran through the line's own start (fuzzed)."""
+        pts = [(0, 0), (0.4, 0.3), (2.4, 0.3), (3.5, 1.4), (3.8, -1), (-2.2, -1)]
+        for P in (pts, pts[::-1]):
+            P = np.array([(x, y, 0.0) for x, y in P])
+            self.assertTrue(shapely.LineString(P[:, :2]).is_simple)
+            Q, _ = C._jogs(P, False, np.zeros(len(P), bool), {'jogs': 0})
+            self.assertTrue(shapely.LineString(Q[:, :2]).is_simple)
+        rng = random.Random(1)
+        for _ in range(3000):
+            closed, P = rng.random() < 0.3, [(0.0, 0.0)]
+            for _ in range(rng.randint(4, 10)):
+                s, a = rng.choice([0.5, 1, 1.5, 2, 2.4, 6, 12]), np.radians(rng.choice([0, 90, 180, 270, 45, 200]))
+                P.append((P[-1][0] + s * np.cos(a), P[-1][1] + s * np.sin(a)))
+            P = np.array([(x, y, 0.0) for x, y in P])
+            if not shapely.LineString(C.Line(P, closed).ring()[:, :2]).is_simple:
+                continue
+            Q, _ = C._jogs(P, closed, np.zeros(len(P), bool), {'jogs': 0})
+            self.assertTrue(shapely.LineString(C.Line(Q, closed).ring()[:, :2]).is_simple, P.tolist())
+
     def test_a_closed_line_loses_its_step(self):
         out, _ = tidy1(line((0, 0), (40, 0), (40, 30), (20, 30), (20, 32), (0, 32), closed=True))
         self.assertEqual(len(out[0].pts), 4)

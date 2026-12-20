@@ -1,18 +1,34 @@
-"""svgq traced: the lines traced from the geometry (walls.svg) and what the drawing made of them (plan D, F.1 #2).
+"""svgq traced: the lines traced from the geometry (walls.svg) and what the drawing made of them (plan D, F.1 #2), and
+`svgq diff --traced`.
 
     svgq traced list [--box X0 Y0 X1 Y1] [--layer L] [--unused | --used | --moved] [--walls FILE] [-f DRAWING]
         each traced line: id, layer, height, length, bounds, and what the drawing made of it:
           unused         no piece of the drawing carries its id
-          as traced      one piece carries it, where it was traced (within --tol px, default 0.5)
+          as traced      one piece carries it, where it was traced (within 0.5 px)
           moved N px     one piece carries it, its furthest point N px off the traced line
           cut into K     K pieces carry it (wall-t3f9a.1, .2, ...), "moved N px" too when one lies off it
-          joined into ID another piece took it in (its data-joined names it)
+          joined into ID another piece took it in (its data-joined names it), "moved N px" too when it lies off it
         then the totals by status (lines and px), and the drawing's traced ids that walls.svg no longer has (a retrace
         changed those lines).
     svgq traced copy (ID ... | --box X0 Y0 X1 Y1 | --all) --area AREA [--layer L] [--hidden] [--dry-run]
         adds traced lines to the drawing (out/drawing.svg, or -f out/FILE) in the area group AREA, each as it was traced,
         with its traced id, class rm-s-wall_built, data-layer walls (walls-hidden with --hidden), and its data-trace and
         data-h. A line the drawing already carries is left out and listed. --box takes the lines that touch the box.
+    svgq traced remap [OLD NEW] [-f DRAWING] [--max PX] [--dry-run]
+        after a retrace: gives the drawing's traced ids the names the new walls.svg has for the same lines. OLD and NEW
+        default to previous/walls.svg and walls.svg beside svgq.py. A line of OLD and a line of NEW are the same when
+        neither has a point more than --max px (2) from the other. A changed line keeps its id in the drawing and gets
+        data-trace-gone="1": from then on it counts as no traced line. A line whose ends and length stay and only its
+        middle moves keeps its id, however far. The drawing's root records the trace it was remapped to
+        (data-trace-sha), and a second remap to that trace changes nothing. agent-in runs this when it refreshes the
+        cartographer's sandbox with a new walls.svg, and START.md lists the result.
+    svgq traced adopt [--walls FILE] [-f DRAWING] [--max PX] [--dry-run]
+        once for a map drawn before traced ids: the hand-numbered walls and ledges (wall-57) that lie on a traced line
+        (within --max px, 2) get its id; a piece on part of a line gets .1, .2, ... along it. Needs a fresh walls.svg.
+        Writes out/drawing.svg, or the -f file: in out/, or a map's drawing.svg in the repository.
+    svgq diff --traced [WALLS DRAWING]
+        per traced id, what became of it: as traced, moved N px, cut into K, joined into ID, dropped; then the totals by
+        length, the lines drawn by hand, and the pieces whose traced line a retrace changed.
 
 A traced line's id is `wall-t<5 hex>` (`x2`, `x3` after it on a hash collision); it comes from the line's layer, ends
 and length, so a retrace keeps the ids of the lines it does not change. A drawing piece carries a traced line when its
@@ -21,10 +37,12 @@ straighten a traced line or make it a ledge; a cut gives .1, .2; a join keeps th
 data-joined. Pieces you draw yourself are wall-<n>.
 
 walls.svg: --walls FILE, else out/walls.svg or walls.svg beside svgq.py. The drawing: -f FILE, else out/drawing.svg or
-drawing.svg beside svgq.py.
+drawing.svg beside svgq.py; copy, remap and adopt write out/drawing.svg.
 
 This module is a part of svgq (svgq.py loads it from beside itself and hands itself over as Q); run it as `svgq traced`.
 """
+import hashlib
+import os
 import re
 
 import shapely
@@ -34,7 +52,13 @@ from shapely.geometry import box
 Q = None                                         # svgq, set by svgq when it loads this module
 
 TRACED = re.compile(r'(?:wall|ledge|floor)-(t[0-9a-f]+(?:x\d+)?)((?:\.\d+)*)$')
+TRACED_REF = re.compile(r'\b(wall|ledge|floor)-(t[0-9a-f]+(?:x\d+)?)(?![\w-])')     # a traced id inside data-joined
+HAND = re.compile(r'(wall|ledge)-\d+(?:\.\d+)*$')
 TOL = 0.5                                        # px: a piece this close to its traced line everywhere is "as traced"
+SAME = 2.0                                       # px: two lines this close everywhere are one line (remap, adopt)
+LEVEL_DH = 2.0                                   # yalm: lines on two layers further apart in height are not one line
+SHA = 'data-trace-sha'                           # on walls.svg: which trace it is; on the drawing: the last remapped to
+GONE = 'data-trace-gone'                         # on a piece whose traced line a retrace changed
 
 
 def key_of(ident):
@@ -43,7 +67,7 @@ def key_of(ident):
     return m.group(1) if m else None
 
 
-# ---- reading ---------------------------------------------------------------------------------------------------------------
+# ---- reading ---------------------------------------------------------------------------------------------------------
 
 class Line:
     """One line of walls.svg."""
@@ -53,7 +77,10 @@ class Line:
         self.key = key_of(it.id)
         self.layer = it.el.get('data-trace') or (it.area_id or '').removeprefix('walls-') or None
         self.h = it.el.get('data-h')
-        self.geom = shapely.union_all(it.lines) if it.lines else shapely.LineString()
+        self.height = float(self.h) if self.h else None
+        self.geom = _line(it)
+        self.path = max(it.lines, key=lambda g: g.length, default=shapely.LineString())     # its points in order
+        self.closed = any(c for _, c in it.rings)
         self.length = round(self.geom.length, 1)
         self.bounds = it.bounds()
 
@@ -68,7 +95,11 @@ def walls_file(a):
 
 
 def traced_lines(a):
-    path = walls_file(a)
+    return read_walls(walls_file(a))
+
+
+def read_walls(path):
+    """The Doc of a walls.svg and its [Line]."""
     d = Q.Doc(path, Q.show_path(path))
     lines = [Line(it) for it in d.items if key_of(it.id)]
     if not lines:
@@ -80,43 +111,89 @@ def off(piece, line):
     """px: the furthest point of the piece from the traced line."""
     if piece.is_empty:
         return 0.0
-    pts = shapely.get_coordinates(shapely.segmentize(piece, 1.0))
-    return float(max(line.distance(shapely.points(pts)))) if len(pts) else 0.0
+    if line.is_empty:
+        return float('inf')
+    return float(shapely.distance(line, shapely.points(shapely.get_coordinates(shapely.segmentize(piece, 1.0)))).max())
+
+
+def apart(a, b):
+    """px: the furthest any point of either line lies from the other."""
+    return max(off(a, b), off(b, a))
+
+
+def made_of(lines, pieces):
+    """What the drawing made of the traced lines: the one place that tells, for svgq and ximap --ids.
+
+    lines: [(key, geometry)] of walls.svg. pieces: [(id, geometry, data-joined, gone)] of the drawing, `gone` its
+    data-trace-gone. Returns ({key: {status, moved (px, None when unused), by [index of a piece carrying it], joined
+    (index of the piece that took it in, or None)}}, [px each piece lies off its traced lines: None for a piece with
+    no traced id, inf for one whose line walls.svg no longer has])."""
+    at = dict(lines)
+    carriers, joined, offs = {}, {}, []
+    for n, (ident, geom, took, gone) in enumerate(pieces):
+        k = key_of(ident)
+        others = [m.group(2) for m in TRACED_REF.finditer(took or '') if m.group(2) in at]
+        for o in others:
+            joined.setdefault(o, n)
+        if not k:
+            offs.append(None)
+            continue
+        if gone or k not in at:
+            offs.append(float('inf'))
+            continue
+        carriers.setdefault(k, []).append(n)
+        offs.append(off(geom, shapely.union_all([at[k], *(at[o] for o in others)])))
+    rows = {}
+    for k, geom in lines:
+        mine, into = carriers.get(k, []), joined.get(k)
+        whole = len(mine) == 1 and not TRACED.match(pieces[mine[0]][0]).group(2)
+        if whole:
+            offs[mine[0]] = max(offs[mine[0]], off(geom, pieces[mine[0]][1]))  # a whole copy covers the whole line
+        moved = None
+        if mine:
+            moved = round(max(offs[n] for n in mine), 1)
+            st = [] if whole else [f'cut into {len(mine)}']
+        elif into is not None:
+            moved = round(off(geom, pieces[into][1]), 1)
+            st = [f'joined into {pieces[into][0]}']
+        else:
+            st = ['unused']
+        if moved is not None and moved > TOL:
+            st.append(f'moved {moved:g} px')
+        rows[k] = {'status': ', '.join(st) or 'as traced', 'moved': moved, 'by': mine,
+                   'joined': None if mine else into}
+    return rows, offs
+
+
+def _line(it):
+    return shapely.union_all(it.lines) if it.lines else shapely.LineString()
 
 
 def status(lines, drawing):
-    """{traced key: row} and the drawing's traced ids with no traced line."""
-    carriers, joined = {}, {}
-    for it in drawing.items:
-        k = key_of(it.id)
-        if k:
-            carriers.setdefault(k, []).append(it)
-        for other in re.split(r'[\s,]+', it.el.get('data-joined') or ''):
-            if key_of(other):
-                joined.setdefault(key_of(other), it.id)
-    known = {ln.key for ln in lines}
+    """{traced key: row} and the ids of the drawing's pieces whose traced line walls.svg no longer has."""
+    items = drawing.items
+    made, offs = made_of([(ln.key, ln.geom) for ln in lines],
+                         [(it.id, _line(it), it.el.get('data-joined'), it.el.get(GONE)) for it in items])
     rows = {}
     for ln in lines:
-        mine = carriers.get(ln.key, [])
-        geom = [shapely.union_all(it.lines) if it.lines else shapely.LineString() for it in mine]
-        moved = round(max((off(g, ln.geom) for g in geom), default=0.0), 1)
-        whole = len(mine) == 1 and not TRACED.match(mine[0].id).group(2)
-        if whole:
-            moved = round(max(moved, off(ln.geom, geom[0])), 1)    # a whole copy also covers the whole traced line
-        if not mine:
-            st = f'joined into {joined[ln.key]}' if ln.key in joined else 'unused'
-        elif whole:
-            st = 'as traced' if moved <= TOL else f'moved {moved:g} px'
-        else:
-            st = f'cut into {len(mine)}' + (f', moved {moved:g} px' if moved > TOL else '')
-        rows[ln.key] = {'id': ln.id, 'layer': ln.layer, 'h': float(ln.h) if ln.h else None, 'length': ln.length,
-                        'bounds': ln.bounds, 'status': st, 'moved': moved if mine else None,
-                        'carried_by': [it.id for it in mine]}
-    stale = sorted(it.id for k, its in carriers.items() if k not in known for it in its)
-    return rows, stale
+        m = made[ln.key]
+        rows[ln.key] = {'id': ln.id, 'layer': ln.layer, 'h': ln.height, 'length': ln.length, 'bounds': ln.bounds,
+                        'status': m['status'], 'moved': m['moved'], 'carried_by': [items[n].id for n in m['by']],
+                        'drawn': round(sum(_line(items[n]).length for n in m['by']), 1)}
+    return rows, sorted(it.id for it, d in zip(items, offs) if d == float('inf'))
 
 
-# ---- list ------------------------------------------------------------------------------------------------------------------
+def total(rows):
+    """{kind: [lines, px]}: unused, as traced, moved, cut, joined."""
+    out = {}
+    for r in rows:
+        t = out.setdefault('as traced' if r['status'] == 'as traced' else r['status'].split()[0], [0, 0.0])
+        t[0] += 1
+        t[1] += r['length']
+    return out
+
+
+# ---- list ------------------------------------------------------------------------------------------------------------
 
 def layers_wanted(a):
     return {x for v in (a.layer or []) for x in v.split(',') if x}
@@ -139,12 +216,7 @@ def cmd_list(a):
         if (a.unused and used) or (a.used and not used) or (a.moved and not (r['moved'] or 0) > TOL):
             continue
         out.append(r)
-    totals = {}
-    for r in out:
-        kind = r['status'].split()[0] if not r['status'].startswith('as') else 'as traced'
-        t = totals.setdefault(kind, [0, 0.0])
-        t[0] += 1
-        t[1] += r['length']
+    totals = total(out)
     text = []
     for r in out:
         b = Q.fmt_box(r['bounds']) if r['bounds'] else '-'
@@ -160,7 +232,7 @@ def cmd_list(a):
                'totals': {k: {'lines': n, 'px': round(L, 1)} for k, (n, L) in totals.items()}, 'gone': stale}, text)
 
 
-# ---- copy ------------------------------------------------------------------------------------------------------------------
+# ---- copy ------------------------------------------------------------------------------------------------------------
 
 def _append(group, els):
     """Put elements at the end of a group, indented like its other children."""
@@ -177,11 +249,22 @@ def _append(group, els):
         group.append(c)
 
 
+def target(a):
+    """The drawing an edit writes: -f FILE in an out/ folder, else out/drawing.svg whatever the sandbox's role."""
+    if a.file:
+        return Q.writable(Q.find(a.file[0]))
+    p = os.path.join(Q.HERE, 'out', 'drawing.svg')
+    if not os.path.exists(p):
+        raise Q.Wrong('out/drawing.svg is not there: traced lines go in the drawing. Copy drawing.svg into out/ and '
+                      'edit that, or give a file with -f out/FILE')
+    return p
+
+
 def cmd_copy(a):
     if bool(a.ids) + bool(a.box) + bool(a.all) != 1:
         raise Q.Wrong('give the traced ids, or --box X0 Y0 X1 Y1, or --all (one of them)')
     wd, lines = traced_lines(a)
-    path = Q.edit_target(a)
+    path = target(a)
     d = Q.Doc(path, Q.show_path(path))
     group = d.by_id.get(a.area)
     if group is None or Q.local(group) != 'g' or group.getparent() is not d.root:
@@ -219,7 +302,7 @@ def cmd_copy(a):
     text = [f'{d.label}: {verb} {len(new)} traced lines to {a.area} ({sum(ln.length for ln in new):.0f} px)'
             + (f': {", ".join(ln.id for ln in new)}' if new else '')]
     if have:
-        text.append(f'already in the drawing, left out: ' + ', '.join(
+        text.append('already in the drawing, left out: ' + ', '.join(
             f'{ln.id} ({rows[ln.key]["status"]})' for ln in have))
     if other:
         text.append('on another layer than --layer, left out: ' + ', '.join(f'{ln.id} ({ln.layer})' for ln in other))
@@ -227,11 +310,320 @@ def cmd_copy(a):
                'left_out': [ln.id for ln in have], 'other_layer': [ln.id for ln in other]}, text)
 
 
-# ---- the command line ------------------------------------------------------------------------------------------------------
+# ---- diff --traced ---------------------------------------------------------------------------------------------------
+
+def cmd_diff(a):
+    """svgq diff --traced [WALLS DRAWING]."""
+    if a.files and len(a.files) != 2:
+        raise Q.Wrong('diff --traced WALLS DRAWING: two files, or none for walls.svg and the drawing')
+    wd, lines = read_walls(Q.find(a.files[0])) if a.files else traced_lines(a)
+    dr = Q.Doc(Q.find(a.files[1]), a.files[1]) if a.files else Q.drawing(a)
+    rows, gone = status(lines, dr)
+    for r in rows.values():
+        if r['status'] == 'unused':
+            r['status'] = 'dropped'
+    order = ['moved', 'cut', 'joined', 'dropped', 'as traced']
+    kind = lambda r: 'as traced' if r['status'] == 'as traced' else r['status'].split()[0]
+    out = sorted(rows.values(), key=lambda r: order.index(kind(r)))
+    totals = total(out)
+    whole = sum(t[1] for t in totals.values()) or 1.0
+    hand = [it for it in dr.items if it.layer in ('walls', 'walls-hidden') and not key_of(it.id)]
+    hand_px = sum(_line(it).length for it in hand)
+    text = [f'{wd.label} -> {dr.label}']
+    for r in out:
+        drawn = f', {r["drawn"]:g} px drawn' if kind(r) == 'cut' else ''
+        ids = f'  ({", ".join(r["carried_by"])})' if r['carried_by'] and r['carried_by'] != [r['id']] else ''
+        text.append(f'  {r["id"]}  {r["layer"] or "-"}  {r["length"]:g} px{drawn}  '
+                    f'bounds {Q.fmt_box(r["bounds"]) if r["bounds"] else "-"}  {r["status"]}{ids}')
+    text.append(f'{len(out)} traced lines, {whole:.0f} px: ' + ', '.join(
+        f'{k} {totals[k][0]} ({totals[k][1]:.0f} px, {100 * totals[k][1] / whole:.0f}%)' for k in order if k in totals))
+    text.append(f'drawn by hand: {len(hand)} walls ({hand_px:.0f} px)')
+    if gone:
+        text.append(f'{len(gone)} pieces carry a traced id of a line a retrace changed: ' + ', '.join(gone))
+    Q.emit(a, {'walls': wd.label, 'drawing': dr.label, 'lines': out,
+               'totals': {k: {'lines': totals[k][0], 'px': round(totals[k][1], 1)} for k in order if k in totals},
+               'hand': {'lines': len(hand), 'px': round(hand_px, 1)}, 'gone': gone}, text)
+
+
+# ---- remap -----------------------------------------------------------------------------------------------------------
+
+def _ends(ln):
+    """What a line's id is hashed from but its length: its two ends, or a closed line's bounds."""
+    pts = shapely.get_coordinates(ln.path)
+    return tuple(ln.bounds) if ln.closed else tuple(sorted((tuple(pts[0]), tuple(pts[-1]))))
+
+
+def match(old, new, most=SAME):
+    """{key of an old line: the new Line that is the same one}: at most one each way, nowhere more than `most` px apart;
+    at its height first (within LEVEL_DH: the surveyor may insert, rename or reorder layers, and stacked walls then swap
+    layer names), then on the same layer, under the same id, the nearest. At another height a line only matches on its
+    own layer, when nothing at its height does; remap reports those."""
+    geoms = [ln.geom for ln in new]
+    tree = shapely.STRtree(geoms)
+    found = []
+    for i, o in enumerate(old):
+        for j in sorted(tree.query(o.geom, predicate='dwithin', distance=most)):
+            n = new[j]
+            dh = abs(o.height - n.height) if o.height is not None and n.height is not None else 0.0
+            if o.layer != n.layer and dh > LEVEL_DH:
+                continue
+            d = apart(o.geom, n.geom)
+            if d <= most:
+                found.append((dh > LEVEL_DH, o.layer != n.layer, o.key != n.key, round(d, 2), dh, i, int(j)))
+    out, taken = {}, set()
+    for *_, i, j in sorted(found):
+        if old[i].key not in out and j not in taken:
+            out[old[i].key] = new[j]
+            taken.add(j)
+    # the tracer's own id says it is the same line when its ends, length and layer are: only its middle moved
+    for o in old:
+        for j, n in enumerate(new):
+            if o.key == n.key and o.key not in out and j not in taken and o.layer == n.layer and _ends(o) == _ends(n):
+                out[o.key] = n
+                taken.add(j)
+    return out
+
+
+def near(line, new, most=SAME):
+    """The ids of the new lines that run along a part of the line, the longest part first."""
+    out = []
+    for n in new:
+        if n.geom.dwithin(line.geom, most):
+            along = n.geom.intersection(line.geom.buffer(most)).length
+            if along > max(4 * most, 0.25 * min(n.length, line.length)):
+                out.append((-along, n.id))
+    return [i for _, i in sorted(out)]
+
+
+def remap(old, new, doc, most=SAME):
+    """Rename the Doc's traced ids from the old trace's to the new one's (in place, not saved). Returns the report."""
+    same = match(old, new, most)
+    was, now = {ln.key: ln for ln in old}, {ln.key: ln for ln in new}
+    mine = {}                                    # {traced key: its elements}, but for those an earlier retrace lost
+    back = []
+    for el in doc.root.iter():
+        k = key_of(el.get('id')) if isinstance(el.tag, str) else None
+        if not k:
+            continue
+        if el.get(GONE):
+            if k not in now or k in was:
+                continue
+            del el.attrib[GONE]                  # the line is back as it was when it got this id
+            back.append(el.get('id'))
+        mine.setdefault(k, []).append(el)
+    to = {k: same[k] for k in mine if k in same}
+    to.update({k: now[k] for k in mine if k not in was and k in now})
+    # An id is free when nothing keeps it: a new name that another element holds leaves its line unmapped.
+    els = [el for el in doc.root.iter() if isinstance(el.tag, str) and el.get('id')]
+    key = {el: k for k, es in mine.items() for el in es}
+
+    def named(el):
+        k = key.get(el)
+        if k not in to or to[k].key == k:
+            return el.get('id')
+        m = TRACED.match(el.get('id'))
+        return f'{el.get("id").split("-", 1)[0]}-{to[k].key}{m.group(2)}'
+    taken = set()
+    while True:
+        holds = {}
+        for el in els:
+            holds.setdefault(named(el), []).append(el)
+        clash = {key[el] for i, es in holds.items() if len(es) > 1 for el in es if named(el) != el.get('id')}
+        if not clash:
+            break
+        taken |= clash
+        for k in clash:
+            del to[k]
+    names = {el: named(el) for el in els}
+    renamed, gone, heights = {}, {}, {}          # heights: {id now: [yalm before, after]} of lines over LEVEL_DH apart
+    for el, name in names.items():
+        k = key.get(el)
+        if k is None:
+            continue
+        if k not in to:
+            el.set(GONE, '1')
+            why = [f'its new id {same[k].id} is taken'] if k in taken else near(was[k], new, most) if k in was else []
+            gone[el.get('id')] = why
+            continue
+        h = [was[k].height if k in was else None, to[k].height]
+        if None not in h and abs(h[0] - h[1]) > LEVEL_DH:
+            heights[name] = h
+        if name != el.get('id'):
+            renamed[el.get('id')] = name
+            el.set('id', name)
+            for attr, v in (('data-trace', to[k].layer), ('data-h', to[k].h)):
+                if el.get(attr) is not None and v is not None:
+                    el.set(attr, v)
+    lost = {}                                    # {id of a joined piece: the lines in it that the retrace changed}
+    for el in els:
+        took = el.get('data-joined')
+        if not took:
+            continue
+
+        def new_name(m):
+            k = m.group(2)
+            if k in same:
+                return f'{m.group(1)}-{same[k].key}'
+            if k in was:
+                lost.setdefault(el.get('id'), []).append(m.group(0))
+            return m.group(0)
+        text = TRACED_REF.sub(new_name, took)
+        if text != took:
+            el.set('data-joined', text)
+    used = {ln.key for ln in same.values()}
+    return {'kept': sum(len(es) for k, es in mine.items() if k in to and to[k].key == k), 'renamed': renamed,
+            'gone': gone, 'back': back, 'joined_gone': lost, 'heights': heights,
+            'new': [ln.id for ln in new if ln.key not in used]}
+
+
+def report(r):
+    """remap's report as lines (svgq traced remap; START.md after a refresh)."""
+    if r['already']:
+        return [f'already remapped to this trace ({r["trace"]}): nothing changed']
+    some = lambda ids: ', '.join(ids[:40]) + (f' and {len(ids) - 40} more' if len(ids) > 40 else '')
+    out = [f'{r["kept"]} drawn pieces keep their traced ids, {len(r["renamed"])} renamed, {len(r["gone"])} on lines '
+           'the retrace changed']
+    if r['renamed']:
+        out.append('renamed: ' + ', '.join(f'{a} -> {b}' for a, b in r['renamed'].items()))
+    if r['gone']:
+        out.append(f'changed by the retrace, id kept and marked {GONE}="1" (new lines there): ' + ', '.join(
+            f'{i} ({", ".join(w) or "none"})' for i, w in r['gone'].items()))
+    if r['heights']:
+        out.append('at another height than before, look whether each is still the same wall: ' + ', '.join(
+            f'{i} ({a:g} -> {b:g} yalm)' for i, (a, b) in r['heights'].items()))
+    if r['back']:
+        out.append(f'traced again as before, {GONE} removed: ' + ', '.join(r['back']))
+    if r['joined_gone']:
+        out.append('joined pieces with a line the retrace changed: ' + ', '.join(
+            f'{i} ({", ".join(w)})' for i, w in r['joined_gone'].items()))
+    if r['new']:
+        out.append(f'{len(r["new"])} new lines in walls.svg: {some(r["new"])}')
+    return out
+
+
+def remap_files(old_walls, new_walls, drawing, most=SAME, dry_run=False):
+    """remap on files. The drawing records the new trace (SHA on its root), also when no id changes; one that records it
+    already is left as it is: its ids are the new trace's, and reading them as the old one's would rename them again."""
+    (od, old), (nd, new) = read_walls(old_walls), read_walls(new_walls)
+    d = Q.Doc(drawing, Q.show_path(drawing))
+    sha = trace_sha(nd)
+    r = {'file': d.label, 'trace': sha, 'already': d.root.get(SHA) == sha or trace_sha(od) == sha}
+    if r['already']:
+        return r
+    r.update(remap(old, new, d, most))
+    d.root.set(SHA, sha)
+    if not dry_run:
+        Q.save(d)
+    return r
+
+
+def trace_sha(walls):
+    """Which trace a walls.svg is: its data-trace-sha, else a hash of the file."""
+    if walls.root.get(SHA):
+        return walls.root.get(SHA)
+    with open(walls.path, 'rb') as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:12]
+
+
+def remap_hook(old_walls, new_walls, drawing):
+    """For agent-in's refresh (sandbox.remap_traced): the report's lines for START.md; [] when there is nothing to
+    remap (no drawing yet, or none of its ids is a traced one). Never fails the refresh: a file it cannot read is a
+    line of the report, and the drawing stays as it was."""
+    if not all(os.path.exists(p) for p in (old_walls, new_walls, drawing)):
+        return []
+    try:
+        d = Q.Doc(drawing, Q.show_path(drawing))
+        ids = [*d.by_id, *(it.el.get('data-joined') or '' for it in d.items)]
+        if not d.root.get(SHA) and not any(TRACED_REF.search(i) for i in ids):
+            return []
+        return report(remap_files(old_walls, new_walls, drawing))
+    except (Q.Wrong, OSError, ValueError, IndexError, shapely.errors.ShapelyError) as e:
+        return [f'not remapped, out/drawing.svg is as it was: {e}']
+
+
+def cmd_remap(a):
+    if a.walls_files and len(a.walls_files) != 2:
+        raise Q.Wrong('traced remap OLD NEW: two walls.svg files, or none for previous/walls.svg and walls.svg')
+    old, new = a.walls_files or (os.path.join('previous', 'walls.svg'), 'walls.svg')
+    r = remap_files(Q.find(old), Q.find(new), target(a), a.max, a.dry_run)
+    Q.emit(a, r, [r['file'] + (' (dry run, nothing written)' if a.dry_run else '') + ':'] + report(r))
+
+
+# ---- adopt -----------------------------------------------------------------------------------------------------------
+
+def adopt(lines, doc, most=SAME):
+    """Give the Doc's hand-numbered walls and ledges that lie on a traced line its id (in place, not saved).
+    Returns {old id: new id}."""
+    had = {key_of(i) for i in doc.by_id}
+    free = [ln for ln in lines if ln.key not in had]
+    tree = shapely.STRtree([ln.geom for ln in free])
+    whole, part = [], []
+    items = [it for it in doc.items if HAND.match(it.id or '') and it.lines]
+    for n, it in enumerate(items):
+        geom = _line(it)
+        h = float(it.el.get('data-h') or 'nan')
+        for j in tree.query(geom, predicate='dwithin', distance=most):
+            ln = free[j]
+            d = off(geom, ln.geom)
+            if d > most:
+                continue
+            dh = abs(h - ln.height) if ln.height is not None and h == h else 0.0
+            back = off(ln.geom, geom)
+            if back <= most:
+                whole.append((dh > LEVEL_DH, round(max(d, back), 2), dh, n, int(j)))
+            elif geom.length > 3 * most:         # a shorter piece may only stand across the line
+                part.append((dh > LEVEL_DH, round(d, 2), dh, n, int(j)))
+    names, taken = {}, set()
+    for *_, n, j in sorted(whole):
+        if n not in names and j not in taken:
+            names[n] = free[j], ''
+            taken.add(j)
+    cuts = {}
+    for *_, n, j in sorted(part):
+        if n not in names and j not in taken:
+            names[n] = free[j], None
+            cuts.setdefault(j, []).append(n)
+    for j, ns in cuts.items():
+        along = free[j].path
+        ns.sort(key=lambda n: min(along.project(shapely.Point(c)) for c in shapely.get_coordinates(_line(items[n]))))
+        for c, n in enumerate(ns):
+            names[n] = free[j], f'.{c + 1}'
+    out = {}
+    for n, (ln, cut) in sorted(names.items()):
+        it = items[n]
+        out[it.id] = f'{it.id.split("-", 1)[0]}-{ln.key}{cut}'
+        it.el.set('id', out[it.id])
+        if ln.layer:
+            it.el.set('data-trace', ln.layer)
+    return out
+
+
+def cmd_adopt(a):
+    wd, lines = traced_lines(a)
+    path = Q.find(a.file[0]) if a.file else target(a)
+    if not (a.file and os.path.basename(path) == 'drawing.svg'
+            and os.path.basename(os.path.dirname(os.path.dirname(os.path.dirname(path)))) == 'zones'):
+        path = Q.writable(path)                  # a map's drawing.svg in the repository, or an output
+    d = Q.Doc(path, Q.show_path(path))
+    hand = [it for it in d.items if HAND.match(it.id or '') and it.lines]
+    px = {it.id: _line(it).length for it in hand}
+    ids = adopt(lines, d, a.max)
+    if ids and not a.dry_run:
+        Q.save(d)
+    left = [i for i in px if i not in ids]
+    text = [f'{d.label}: {"would give" if a.dry_run else "gave"} {len(ids)} of {len(px)} hand-numbered walls and '
+            f'ledges the id of their line in {wd.label} ({sum(px[i] for i in ids):.0f} of {sum(px.values()):.0f} px)']
+    text += [f'  {i} -> {n}' for i, n in ids.items()]
+    if left:
+        text.append(f'on no traced line, left as they are: {", ".join(left)}')
+    Q.emit(a, {'file': d.label, 'walls': wd.label, 'renamed': ids, 'left': left}, text)
+
+
+# ---- the command line ------------------------------------------------------------------------------------------------
 
 def add_parser(sub, common):
-    """`traced` and its two commands, in svgq's parser."""
-    t = sub.add_parser('traced', help='the lines traced from the geometry (walls.svg): list, copy')
+    """`traced` and its commands, in svgq's parser."""
+    t = sub.add_parser('traced', help='the lines traced from the geometry (walls.svg): list, copy, remap, adopt')
     ts = t.add_subparsers(dest='traced_cmd', required=True)
     s = ts.add_parser('list', parents=[common], help='each traced line and what the drawing made of it')
     s.add_argument('--box', type=float, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'), help='only lines touching this box')
@@ -252,6 +644,18 @@ def add_parser(sub, common):
     s.add_argument('--dry-run', action='store_true', help='print what would be added, change nothing')
     s.add_argument('--walls', help='the walls.svg (default out/walls.svg, else walls.svg)')
 
+    s = ts.add_parser('remap', parents=[common], help='after a retrace: the drawing\'s traced ids as the new walls.svg '
+                      'names them')
+    s.add_argument('walls_files', nargs='*', metavar='OLD NEW', help='the walls.svg the drawing\'s ids come from, and '
+                   'the new one (default previous/walls.svg and walls.svg)')
+    s.add_argument('--max', type=float, default=SAME, help=f'px: lines this close everywhere are one line ({SAME:g})')
+    s.add_argument('--dry-run', action='store_true', help='print what would change, change nothing')
+    s = ts.add_parser('adopt', parents=[common], help='once for an older map: hand-numbered walls on a traced line get '
+                      'its id')
+    s.add_argument('--walls', help='a fresh walls.svg (default out/walls.svg, else walls.svg)')
+    s.add_argument('--max', type=float, default=SAME, help=f'px a wall may lie off its traced line ({SAME:g})')
+    s.add_argument('--dry-run', action='store_true', help='print what would be renamed, change nothing')
+
 
 def run(a):
-    {'list': cmd_list, 'copy': cmd_copy}[a.traced_cmd](a)
+    {'list': cmd_list, 'copy': cmd_copy, 'remap': cmd_remap, 'adopt': cmd_adopt}[a.traced_cmd](a)
