@@ -106,7 +106,7 @@ class Loop(unittest.TestCase):
         for _ in range(R.RERUNS):
             self.assertEqual(R.next_step(self.b)['step'], 'review')
             R.take(self.b, {'new': 5}, {})
-        self.assertEqual(R.next_step(self.b)['step'], 'owner')
+        self.assertEqual(R.next_step(self.b)['step'], 'coordinator')
         R.set_cap(self.b, 4, 'Akaden')
         self.assertEqual(R.next_step(self.b)['step'], 'review')
         R.take(self.b, delta([finding()]), {})
@@ -331,7 +331,7 @@ class Failures(unittest.TestCase):
             R.fail(self.b, 'surveyor', [f'cover: error {n}'], 'refused')
             self.assertEqual(R.reruns_left(self.b, 'surveyor'), 4 - n)
         nxt = R.next_step(self.b)
-        self.assertEqual((nxt['step'], nxt['errors']), ('owner', ['cover: error 4']))
+        self.assertEqual((nxt['step'], nxt['errors']), ('coordinator', ['cover: error 4']))
         self.assertIn('has used its 3 extra runs', nxt['why'])
         self.assertIn('mapgen accept 900 surveyor', nxt['commands'][0])
         self.assertIn('mapgen reruns 900 --cap N --by WHO', nxt['commands'][-1])
@@ -339,6 +339,10 @@ class Failures(unittest.TestCase):
             R.may_rerun(self.b, 'surveyor')
         self.assertIn('accept it', str(e.exception))
         R.may_rerun(self.b, 'cartographer')                                 # another stage has its own count
+        self.assertIn('N is the total, now 3', nxt['commands'][-1])
+        R.set_cap(self.b, 3, 'Akaden')
+        self.assertEqual(R.raised_md(self.b), [])                           # before this run: no run.json yet
+        session.save(self.b, session.load(self.b))
         R.set_cap(self.b, 4, 'Akaden')
         self.assertEqual(R.raised_md(self.b), [f'- extra runs per stage per loop set to 4, by Akaden on {N.today()}'])
         self.assertEqual(R.reruns_left(self.b, 'surveyor'), 1)
@@ -377,7 +381,7 @@ class Failures(unittest.TestCase):
         for _ in range(4):
             R.fail(self.b, 'compose', ['drawing.svg: not a valid drawing'], 'compose failed')
         nxt = R.next_step(self.b)
-        self.assertEqual(nxt['step'], 'owner')
+        self.assertEqual(nxt['step'], 'coordinator')
         self.assertFalse([c for c in nxt['commands'] if 'mapgen accept' in c])
 
 

@@ -33,7 +33,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg wait 246` | go on until the run ends or stops; in the background |
 | `./mg advance 246 --done ROLE` | the same step for agents started by hand |
 | `./mg next 246` | what comes next, and why |
-| `./mg accept 246 surveyor --by WHO --why W`, `./mg reruns 246 --cap N --by WHO` | the coordinator's: accept a failed trim; allow more extra runs |
+| `./mg accept 246 surveyor --by WHO --why W`, `./mg reruns 246 --cap N --by WHO` | the coordinator's: accept a failed trim; set how many extra runs a stage has in all |
 | `./mg review 246 --by WHO` | a new review loop on a finished map |
 | `./mg notes add 246 --role R --by WHO --id ID --kind K --text T --why W` | a person's note |
 | `./mg findings list\|reply\|render 246` | the map's findings |

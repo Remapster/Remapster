@@ -182,6 +182,19 @@ class SweepTests(Base):
         self.assertEqual(len(A.sweep(self.repo)), 1)
         self.assertFalse(os.path.exists(b.root))
 
+    def test_every_role_s_outputs_must_be_on_master(self):
+        """A new loop on a merged map changed only the drawing: its pull request is open."""
+        b = self.run_folder()
+        self.put(os.path.join(b.root, 'decor-in', 'out', 'labels.json'), '{}\n')
+        self.put(os.path.join(b.root, 'agent-in', 'out', 'drawing.svg'), '<svg/>\n')
+        self.assertFalse(A.merged(b))
+        self.assertEqual(A.sweep(self.repo), [])
+        self.put(os.path.join(b.zone, 'drawing.svg'), '<svg/>\n')
+        self.git('add', 'zones')
+        self.git('commit', '-qm', 'map')
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+        self.assertTrue(A.merged(b))
+
     def test_a_live_run_stays(self):
         """Merged, but not ended (a new review loop, say), or at work."""
         b = self.run_folder()

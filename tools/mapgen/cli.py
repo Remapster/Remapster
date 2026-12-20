@@ -158,9 +158,11 @@ def print_next(bundle):
 
 
 def pending_lines(bundle):
-    """One line per role whose outputs are not on origin/master: the owner approves them by merging the PR."""
+    """One line per role (and compose) whose outputs are not on origin/master: the owner approves them by merging the
+    PR."""
     from . import notes
-    return [f'{role}: pending, the owner approves by merging the pull request: {", ".join(files)}'
+    return [f'{role}: pending, the owner approves by merging the pull request: '
+            + ', '.join(n if os.path.exists(os.path.join(bundle.zone, n)) else f'{n} (deleted)' for n in files)
             for role, files in notes.pending(bundle).items()]
 
 
@@ -441,8 +443,12 @@ def main(argv=None):
         from . import run
         if len(a.maps) != 1:
             p.error('decide <map> --what W --why Y --by WHO')
-        d = run.decide(Bundle(a.maps[0]), a.what, a.why, a.by)
+        from . import session
+        b = Bundle(a.maps[0])
+        d = run.decide(b, a.what, a.why, a.by)
         print(f'{a.maps[0]}: decided by {d["by"]}: {d["what"]}')
+        if session.load(b).get('state') == 'ended':
+            print(f'  the PR\'s text has it: {os.path.join(b.root, "pr", "body.md")}')
         return 0
     if a.stage == 'accept':
         from . import review

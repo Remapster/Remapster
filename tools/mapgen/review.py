@@ -527,14 +527,17 @@ def accept(bundle, name, by, why, repo='.'):
 
 
 def set_cap(bundle, n, by):
-    """`mapgen reruns <map> --cap N --by WHO`: the coordinator raises (or lowers) the extra runs per stage per loop. The
-    PR says so (`raised_md`)."""
+    """`mapgen reruns <map> --cap N --by WHO`: the coordinator sets how many extra runs a stage has per loop. The run
+    notes it, for the PR (`raised_md`)."""
+    from . import session as SN
     if n < 0:
         raise SystemExit('reruns: the cap is 0 or more')
     doc = record(bundle)
     doc.update({'format': N.STATUS_FORMAT, 'role': ROLE, 'reruns': n})
     _history(doc, by, f'{CAP_SET} {n}')
     _write(bundle, doc)
+    if os.path.exists(SN.path(bundle)):
+        SN.put(bundle, caps=SN.load(bundle).get('caps', []) + [{'n': n, 'by': by, 'at': N.today()}])
 
 
 def accepted(bundle):
@@ -549,9 +552,9 @@ def accepted_md(bundle):
 
 
 def raised_md(bundle):
-    """The changes of the cap on extra runs as markdown lines (none: []), for the PR."""
-    return [f'- {h["what"]}, by {h["by"]} on {h["at"]}' for h in record(bundle).get('history', [])
-            if str(h.get('what', '')).startswith(CAP_SET)]
+    """The changes of the cap on extra runs during this run as markdown lines (none: []), for the PR."""
+    from . import session as SN
+    return [f'- {CAP_SET} {c["n"]}, by {c["by"]} on {c["at"]}' for c in SN.load(bundle).get('caps', [])]
 
 
 def accepted_lines(accepts):
@@ -643,7 +646,7 @@ def mapgen(*args):
 
 
 def next_step(bundle):
-    """What comes next on this map: {step, why, commands}, with step a role, `compose`, `review`, `done`, or `owner` when
+    """What comes next on this map: {step, why, commands}, with step a role, `compose`, `review`, `done`, or `coordinator` when
     a stage has used its extra runs and the coordinator decides. `done` has `left`: lines on the med+ findings still open.
     After a failure also `cause` (cover, compose: the failed stage itself, upstream: a later role after it, resend), and
     for the failed stage's role `errors`."""
@@ -662,7 +665,7 @@ def next_step(bundle):
             if not _blamed(f['errors']):          # everyone who reruns may be the one: each gets the errors
                 got = _again(bundle, 'compose', left[0], f, f'compose failed ({f["id"]}) and its errors name no file: the '
                              f'{left[0]} runs again', 'compose')
-                return got if got['step'] == 'owner' else {**got, 'errors': got['errors'] + [
+                return got if got['step'] == 'coordinator' else {**got, 'errors': got['errors'] + [
                     'no file could be named as the cause: look whether something in yours is']}
             return _again(bundle, 'compose', left[0], f, f'compose failed ({f["id"]}): '
                           + (f'the {left[0]}, whose file it could not read, runs again' if first else
@@ -727,8 +730,8 @@ def _step(bundle, step, why):
 
 
 def _owner(bundle, why, commands):
-    return {'step': 'owner', 'why': why + ': the coordinator decides', 'commands': commands + [
-        'allow more extra runs: ' + mapgen('reruns', bundle.map, '--cap', 'N', '--by', 'WHO')
+    return {'step': 'coordinator', 'why': why + ': the coordinator decides', 'commands': commands + [
+        f'allow more extra runs (N is the total, now {cap(bundle)}): ' + mapgen('reruns', bundle.map, '--cap', 'N', '--by', 'WHO')
         + ', then ' + mapgen('run', bundle.map)]}
 
 

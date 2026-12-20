@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tools.mapgen import notes as N
+from tools.mapgen import cli, notes as N
 from tools.mapgen import sandbox
 from tools.mapgen.bundle import Bundle
 
@@ -232,7 +232,14 @@ class ApprovalTests(unittest.TestCase):
         self.assertEqual(N.pending(self.b), {'decorator': ['labels.json']})
         os.remove(os.path.join(self.b.zone, 'labels.json'))
         self.assertEqual(N.pending(self.b), {'decorator': ['labels.json']})
+        os.remove(os.path.join(self.b.zone, 'trim.json'))                # a role's only output
+        self.assertEqual(N.pending(self.b), {'surveyor': ['trim.json'], 'decorator': ['labels.json']})
+        self.assertIn('surveyor: pending, the owner approves by merging the pull request: trim.json (deleted)',
+                      cli.pending_lines(self.b))
         self.git('checkout', '--', '.')
+        self.put('map.svg', '<svg/>')                                     # a person drew in it
+        self.assertEqual(N.pending(self.b), {'compose': ['map.svg']})
+        os.remove(os.path.join(self.b.zone, 'map.svg'))
         self.put('decorator.notes.json', '{"notes": [{}]}')             # a note on a merged map: that role runs
         self.assertEqual(N.pending(self.b), {})
         self.assertEqual(self.stale(), {'surveyor': [], 'cartographer': [], 'decorator': ['changed decorator.notes.json']})

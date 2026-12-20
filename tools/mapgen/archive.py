@@ -430,18 +430,21 @@ def runs(repo='.', asides=False):
 
 
 def merged(bundle, ref=MAIN):
-    """True when the decorator's outputs in the run's decor-in/out/ are all, byte for byte, the files at `ref` in the
-    map's zones/ folder: the run's map pull request has merged."""
+    """True when every role's outputs in the run's sandboxes (`out/`) are, byte for byte, the files at `ref` in the map's
+    zones/ folder: the run's map pull request has merged. The decorator's must all be there; a role that did not run in
+    this run has none."""
+    from .notes import ROLES as AGENTS
     from .sandbox import ROLES, folder_of, git_blob
-    out = os.path.join(folder_of(bundle, 'decorator'), 'out')
-    names = ROLES['decorator'].outputs
-    if not all(os.path.exists(os.path.join(out, n)) for n in names):
+    files = [(r, n, os.path.join(folder_of(bundle, r), 'out', n)) for r in AGENTS for n in ROLES[r].outputs]
+    if not all(os.path.exists(p) for r, _, p in files if r == 'decorator'):
         return False
     rel = os.path.relpath(bundle.zone, bundle.repo).replace(os.sep, '/')
-    for n in names:
+    for _, n, p in files:
+        if not os.path.exists(p):
+            continue
         r = subprocess.run(['git', '-C', bundle.repo, 'rev-parse', '--verify', '-q', f'{ref}:{rel}/{n}'],
                            capture_output=True, text=True)
-        if r.returncode or r.stdout.strip() != git_blob(os.path.join(out, n)):
+        if r.returncode or r.stdout.strip() != git_blob(p):
             return False
     return True
 

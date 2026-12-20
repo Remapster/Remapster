@@ -407,13 +407,16 @@ def wait(bundle, step, poll=POLL, say=print):
 # ---- the coordinator's and the PR's --------------------------------------------------------------------------------------
 
 def decide(bundle, what, why, by):
-    """`mapgen decide`: the coordinator's log for the owner. It reaches no role."""
+    """`mapgen decide`: the coordinator's log for the owner. It reaches no role. On a run that has ended the PR's text is
+    written again with it."""
     if not (what and what.strip() and why and why.strip() and by):
         raise SystemExit('decide <map> --what ... --why ... --by WHO')
     doc = SN.load(bundle)
     d = {'at': SN.now(), 'by': by, 'what': what.strip(), 'why': why.strip()}
     doc.setdefault('decisions', []).append(d)
     SN.save(bundle, doc)
+    if doc.get('state') == 'ended':
+        write_pr(bundle)
     return d
 
 

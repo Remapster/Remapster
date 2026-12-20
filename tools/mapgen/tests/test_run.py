@@ -670,7 +670,7 @@ class Loops(Base):
         with self.assertRaises(SystemExit):
             U.decide(self.b, 'x', '', 'coordinator')
         U.decide(self.b, 'left the pier out', 'no floor there', 'coordinator')
-        with open(U.write_pr(self.b)) as fh:
+        with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:              # written again: the run had ended
             self.assertIn('left the pier out (no floor there)', fh.read())
         tsv, _ = U.write_timings(self.b)
         with open(tsv) as fh:
