@@ -82,6 +82,21 @@
     "cartographer:terminal-rooms": "not followed yet: the rooms are still thin outlines without floor, see the new finding"
    },
    "summary": "The map is as it was at the last review: clear, with every exit and dock in reach. It does not follow the new note terminal-rooms yet: the eight terminal rooms between the halls and the docks are still empty thin outlines, so the way from the street to the airships breaks off in blank paper."
+  },
+  {
+   "loop": 3,
+   "round": 2,
+   "at": "2026-12-20T19:07Z",
+   "reviewed": {
+    "decor.svg": "307bdfb1c9b984abdc69377721036c91e7ce35a6",
+    "drawing.svg": "4e7bb23b038ca2e5cc07f82fd62a41ee3a43abaf",
+    "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
+    "map.svg": "1042ffa92738b62b69382282f9079233ce955bdc"
+   },
+   "notes": {
+    "decorator:terminal-counters": "followed"
+   },
+   "summary": "The map is clear and complete. The eight terminal rooms are now filled, walled floor with their counters, and the way from the street through the halls and rooms to the docks can be followed without a break. Nothing new is wrong."
   }
  ],
  "findings": [
@@ -942,7 +957,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "The eight terminal rooms are drawn as hidden rooms, not as walkable map",
@@ -991,6 +1006,13 @@
       "floor-15",
       "wall-ta024c"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight terminal rooms are filled floor with solid walls, in the tone of the halls, and all 16 doors are open 7 px. Each shared wall is one line. This is not the point of F018: F018 was about two lines on top of each other, which has not come back; F019 was about rooms drawn as hidden rooms, as note terminal-rooms says. So F018 stays fixed."
     }
    ]
   }

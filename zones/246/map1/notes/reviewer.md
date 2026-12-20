@@ -1,9 +1,8 @@
-# Review 1 (third loop), map 246
+# Review 2 (third loop), map 246
 
-- The drawing has not changed since the last review; only the note terminal-rooms is new.
-- surveyor:terminal-rooms counts as followed: layer L0 already shows the floor of all eight rooms at -8.0, with the roofs cut (brief: 100% visible). The low rings left in the rooms are the counters, about 1.1 yalms high.
-- In rooms 473, 498, 471 and 472 the texture shows two floors, dark stone and a pale floor with a carpet, in ragged patches. The 3D view shows the same: both lie at one height in the game's data. It is no roof and nothing for the surveyor to remove.
-- F018 asked for one line at the shared edges, and the thin outline was kept. With the new note the solid wall is the one to keep. F018 is not opened again.
-- Unsure: whether the counters should be drawn in the rooms once these are walkable map. The note does not ask for it, so there is no finding.
-- How the cells were looked at: the sheets of H-5, J-5, F-6, F-8, H-8, K-8, H-11 and J-11, which together show all 46 drawn cells. The other cells' own sheets were not opened.
+- terminal-counters: each of the eight rooms has its four counters, 32 in all, in the place and shape that texture L0 shows. The gap of 10 px between them leads from door to door.
+- The counters are 4 px wide, about 1 px more than measured, so that they can be read. That is fine.
+- With the rooms filled, the shading of the passages between rooms and docks is now a little lighter than the quays. That fits their heights (-8 to -11) and is no fault.
+- F018 and F019 share a place but not a point, so F018 was not opened again.
+- How the cells were looked at: the rooms and passages (rows 6, 7, 9 and 10) in crops at zoom 3 beside the texture, one at zoom 8, the cell picture of I-8, and the rest of the changed cells in the whole map at zoom 1 with the list of changes, which names only G-7 to J-7 and G-9 to J-9. The other cells' own sheets were not opened.
 - Still for the owner of the data: exits.json spells "Sauromogue", the game's map "Sauromugue".
