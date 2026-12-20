@@ -4,7 +4,7 @@ Stages: frame, collision, bake, reach, features, walkable, heights, render, text
 all (the data stages in order, frame to brief), and regress (all + check on the regression set, one table against the
 POC and survey numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and skips maps with no
 drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `check` is a report for the
-owner, run once after the review loop ends; nothing in the loop waits on it. `texprobe <map>` runs the texture map
+owner, made only when asked for; nothing in a run waits on it. `texprobe <map>` runs the texture map
 probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and
 `agent-out <map>` takes its outputs into zones/ (the surveyor's once its cover check passes). `drawsheet <map> <name> [--against map.png ...]` writes the owner's local review sheet
 for the composed map into the run's review/<name>/, and `sheets <map>` the committed one for the map's pull request
@@ -418,7 +418,8 @@ def main(argv=None):
         from . import advance, run
         if len(a.maps) != 1:
             p.error('advance <map> [--done ROLE]: take the run to the next agent, started by hand (SPEC 29)')
-        code, lines = advance.advance(Bundle(a.maps[0]), by=a.by or 'runner', done=a.done, heavy=run.heavy_lock())
+        code, lines = advance.advance(Bundle(a.maps[0]), by=a.by or 'runner', done=a.done,
+                                        heavy=run.heavy_lock(bundle=Bundle(a.maps[0])))
         print('\n'.join(lines))
         return code
     if a.stage == 'run' and a.maps[:1] == ['note']:
@@ -434,7 +435,7 @@ def main(argv=None):
         b = Bundle(a.maps[0])
         how = run.launcher_of(b, a.launcher, a.fake) if a.launcher or a.fake else None
         if a.stage == 'run':
-            code, lines = run.run(b, launcher=how, done=a.done, by=a.by or 'runner', heavy=run.heavy_lock())
+            code, lines = run.run(b, launcher=how, done=a.done, by=a.by or 'runner', heavy=run.heavy_lock(bundle=b))
             print('\n'.join(lines), flush=True)
             return code
         import subprocess                         # each step in its own process: what it loaded goes with it

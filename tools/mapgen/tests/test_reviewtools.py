@@ -107,6 +107,23 @@ class TestReachPortJeuno(unittest.TestCase):
         code, _ = run_q('reach', '-f', os.path.join(self.shut, 'drawing.svg'), '--from', '5', '5')
         self.assertEqual(code, 2)                                    # no floor there
 
+    def test_a_sandbox_has_the_rooms_floors_only(self):
+        """No walkable.geojson: the walls that cut a room's floor are looked for in rooms.geojson, and the text says so."""
+        folder = os.path.join(self.tmp, 'rooms')
+        os.makedirs(folder)
+        for name in ('drawing.svg', 'features.geojson', 'frame.json'):
+            shutil.copyfile(os.path.join(self.shut, name), os.path.join(folder, name))
+        with open(os.path.join(self.shut, 'walkable.geojson')) as fh:
+            doc = json.load(fh)
+        doc['features'] = [f for f in doc['features'] if f['properties']['kind'] == 'interior']
+        with open(os.path.join(folder, 'rooms.geojson'), 'w') as fh:
+            json.dump(doc, fh)
+        r = self.reach(folder)
+        self.assertTrue(r['rooms_only'])
+        self.assertFalse([s for s in r['splits'] if s['wall'] == 'wall-37'])          # the street's floor: not known here
+        self.assertIn("the rooms' floors only", run_q('reach', '-f', os.path.join(folder, 'drawing.svg'))[1])
+        self.assertNotIn('rooms_only', self.reach(self.shut))
+
     def test_text(self):
         code, out = run_q('reach', '-f', os.path.join(self.shut, 'drawing.svg'), '--no-walkable')
         self.assertEqual(code, 0)

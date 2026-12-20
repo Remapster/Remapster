@@ -2,7 +2,9 @@
 Render tests need moderngl and a headless EGL context; they are skipped without them."""
 import os
 import struct
+import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -257,6 +259,63 @@ def profile(depth, px_per_mu, a, b, n=400):
     pts = a + (b - a) * np.linspace(0, 1, n)[:, None]
     h = np.array([depth[int(p[1] * px_per_mu), int(p[0] * px_per_mu)] for p in pts])
     return np.linspace(0, np.linalg.norm(b - a), n), h
+
+
+class StandsTests(unittest.TestCase):
+    """The texture stage draws nothing when nothing it reads changed and its files are as it left them."""
+
+    def setUp(self):
+        from tools.mapgen.bundle import Bundle, feature
+        from shapely.geometry import box
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dat = os.path.join(self.tmp.name, 'zone.dat')
+        with open(self.dat, 'wb') as fh:
+            fh.write(b'dat')
+        self.b = Bundle('900', repo=self.tmp.name)
+        self.b.write_json({'s': 1.0, 'zone': 900, 'client': {}, 'record': {'off_x': 0, 'off_y': 0}, 'tiers': ['own'],
+                           'params': {'cut_above': 3.0}}, 'frame.json')
+        self.b.write_features([feature('w', 'walkable', box(20, 20, 220, 120), level=0, piece=0, h=[0, 6])],
+                              'geometry', 'walkable.geojson')
+        np.save(self.b.path('render', 'cut_L0.npy'), np.zeros((2048, 2048), np.float32))
+        self.client = mock.Mock(path=lambda fid: self.dat)
+        self.drawn = 0
+
+        def render(placed, lookup, frame, w, view, cut, ctx):
+            self.drawn += 1
+            return np.zeros((w, w, 3), np.uint8), np.zeros((w, w), np.float32), None
+        for p in (mock.patch.object(texture.mmb, 'load_zone'), mock.patch.object(texture, 'gather', return_value=([], {}, {})),
+                  mock.patch.object(texture, 'context'), mock.patch.object(texture, 'render', side_effect=render),
+                  mock.patch.object(texture, 'grids', return_value={'texture': 2048, 'height': 2048})):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def builds(self):
+        was, out = self.drawn, texture.build(self.b, self.client)
+        self.assertEqual(out['levels'], 'L0')
+        return self.drawn > was
+
+    def test_stands_until_something_changes(self):
+        self.assertTrue(self.builds())
+        self.assertFalse(self.builds())
+        with open(self.dat, 'wb') as fh:                                       # the game's data
+            fh.write(b'other')
+        self.assertTrue(self.builds())
+        np.save(self.b.path('render', 'cut_L0.npy'), np.ones((2048, 2048), np.float32))
+        self.assertTrue(self.builds())
+        self.b.write_json({**self.b.frame(), 's': 1.5}, 'frame.json')
+        self.assertTrue(self.builds())
+        self.assertFalse(self.builds())
+        os.remove(os.path.join(self.b.cache, 'texturemap.full.webp'))
+        self.assertTrue(self.builds())
+
+    def test_a_stage_that_stopped_is_run_again(self):
+        self.assertTrue(self.builds())
+        with open(self.dat, 'wb') as fh:
+            fh.write(b'other')
+        with mock.patch.object(texture.imgio, 'write_parts', side_effect=OSError('disk full')), self.assertRaises(OSError):
+            self.builds()
+        self.assertTrue(self.builds())
 
 
 @unittest.skipUnless(HAVE_GL, 'no moderngl or headless EGL')

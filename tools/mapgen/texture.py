@@ -14,6 +14,7 @@ data and stay in the work root (Q1).
 """
 import collections
 import glob
+import hashlib
 import json
 import os
 import sys
@@ -276,20 +277,56 @@ def tile_cut(cut, g, x, y, w, h):
     return cut[int(y * k):int(np.ceil((y + h) * k)), int(x * k):int(np.ceil((x + w) * k))]
 
 
+def _sha(path):
+    with open(path, 'rb') as fh:
+        return hashlib.file_digest(fh, 'sha256').hexdigest()
+
+
+def made_from(bundle, client, levels):
+    """What the texture maps are made from, by content: the DATs, the cuts, the floor, the frame's numbers, the code."""
+    from PIL import __version__ as pillow
+    frame = bundle.frame()
+    ids = [mmb.zone_model_file(frame['zone'])] + [mmb.interior_file_id(int(k)) for k in
+                                                  sorted(frame['client'].get('sub_area_dats', {}), key=int)]
+    dats = [p for p in map(client.path, ids) if p]
+    cuts = [bundle.path('render', f'cut_L{lev}.npy') for lev in levels]
+    code = [__file__, mmb.__file__, imgio.__file__]
+    return {'frame': [frame['s'], frame['record'], frame['params']['cut_above'], frame['tiers']], 'pillow': pillow,
+            'levels': levels, 'files': [_sha(p) for p in dats + cuts + [bundle.path('geometry', 'walkable.geojson')] + code]}
+
+
+def _standing(bundle):
+    """{file: sha} of the texture maps and their sidecars in the cache folder."""
+    return {os.path.basename(p): _sha(p) for p in
+            sorted(glob.glob(os.path.join(glob.escape(bundle.cache), 'texturemap.*')))}
+
+
 def build(bundle, client):
     """The `texture` stage (SPEC.md 7): texturemap.L<k> for each level with floor (cut as the R0 level render),
     texturemap.full without a cut, on the texture grid G_t, drawn one imgio part at a time (at most 8192 px a side).
     The log records, per level, the share of its walkable floor the visual mesh covers. The maps are Square Enix
-    data: they go to the map's cache folder, never zones/ (Q1)."""
+    data: they go to the map's cache folder, never zones/ (Q1). When nothing they are made from changed since the last
+    time and they are all there as it left them (made/texture.json), they stand."""
+    from . import made as MADE
     from .check import fill_mask
     from .heights import floor_levels
     t0 = time.time()
     frame = bundle.frame()
     g = grids(frame['s'])['texture']
     ppy = frame['s'] * g / 512
+    levels = [lev for lev in floor_levels(bundle) if bundle.exists('render', f'cut_L{lev}.npy')]
+    of, record = made_from(bundle, client, levels), MADE.path(bundle, 'texture')
+    try:
+        with open(record, encoding='utf-8') as fh:
+            was = json.load(fh)
+    except (OSError, ValueError):
+        was = {}
+    if was.get('of') == of and was.get('made') == _standing(bundle):
+        bundle.log('texture', t0, unchanged=True)
+        return was['out']
+    MADE.forget(bundle, 'texture')
     subs = [int(k) for k in frame['client'].get('sub_area_dats', {})]
     placed, lookup, counts = gather(mmb.load_zone(client, frame['zone'], subs))
-    levels = [lev for lev in floor_levels(bundle) if bundle.exists('render', f'cut_L{lev}.npy')]
     walk = bundle.read_features('geometry', 'walkable.geojson')
     ctx = context()
     out = {'grid': g, 'instances': len(placed)}
@@ -331,5 +368,7 @@ def build(bundle, client):
             imgio.remove_image(bundle.cache, os.path.basename(p)[:-5])
     out['levels'] = ','.join(f'L{lev}' for lev in levels)
     out['render_s'] = round(t_render, 1)
+    os.makedirs(os.path.dirname(record), exist_ok=True)
+    imgio.atomic_write(record, imgio.json_text({'of': of, 'made': _standing(bundle), 'out': out}))
     bundle.log('texture', t0, **out)
     return out

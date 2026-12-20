@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest import mock
@@ -170,7 +171,8 @@ class Loops(Base):
                      'fake-cartographer, 2 runs', '| cartographer | 2 |'):
             self.assertIn(word, body)
         self.assertEqual(self.step(), 0)                                   # nothing more to do, and nothing done twice
-        self.assertEqual(sum(x.startswith('check') for x in self.said), 1)
+        self.assertFalse([x for x in self.said if x.startswith('check')])          # a report only on request
+        self.assertEqual(sum(x.startswith('sheets') for x in self.said), 1)
 
     def test_answers_and_handoffs_reach_those_they_are_for(self):
         """Tooling plan C.3, G16: a role's replies land in findings.json and the reviewer's message names them; what
@@ -292,6 +294,19 @@ class Loops(Base):
         self.assertEqual([x['loop'] for x in F.load(self.b)['rounds']], [1, 2])
         self.assertEqual(SN.load(self.b)['state'], 'ended')
 
+    def test_notes_for_a_role_start_the_loop_with_it(self):
+        """Fixes after the Jeuno runs, 12: no review first; the cartographer, the decorator, compose, then the review."""
+        self.review(1)
+        self.assertEqual(self.go()[0], 0)
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'before the PR',
+                                            'text': 'The gate is open.'})
+        self.can('cartographer', 2, **{'drawing.svg': TS.PX_DRAWING.replace('L80,320', 'L80,330')})
+        self.review(2, notes={'cartographer:gate': 'followed'})
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['cartographer2', 'decorator2', 'reviewer2'])
+        self.assertEqual([(x['loop'], x['round']) for x in F.load(self.b)['rounds']], [(1, 1), (2, 1)])
+
     def test_a_new_run_on_a_reviewed_map(self):
         """The run folder is new, the map's record is not: its reviewer has seen no cell, and a role's first run may
         come with findings."""
@@ -370,7 +385,7 @@ class Loops(Base):
             code, text = self.go()
         self.assertEqual(code, 0, text)
         cut.assert_called_once()
-        self.assertIn('Cells changed: H-9 (before/after crops cut).', self.message('reviewer', 2))
+        self.assertIn('Cells changed: H-9 (`cells.py before CELL` shows one as the last review saw it).', self.message('reviewer', 2))
         self.assertIn('Failed stage, verbatim: agent-out refused your last attempt: ', self.message('reviewer', 2))
         self.assertEqual(self.ran(), ['reviewer2'])
         self.assertNotIn('starting', SN.load(self.b))
@@ -419,7 +434,7 @@ class Loops(Base):
                 self.assertEqual(self.ran(), ['cartographer2', 'decorator2', 'reviewer2'])
                 self.assertEqual(SN.load(self.b)['end']['how'], 'review 2: no open med+')
 
-    def after_ran(self, bundle, asked, rnd, text, told, t0):
+    def after_ran(self, bundle, asked, rnd, told, t0):
         SN.update_run(bundle, 'reviewer', report=[], skipped=[])
         sandbox._ran(bundle, 'reviewer', t0, ok=True)
         raise KeyboardInterrupt
@@ -445,7 +460,7 @@ class Loops(Base):
         self.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': LABELS})
         self.review(1)
 
-        def cover(bundle, trim):
+        def cover(bundle, trim, keep=None):
             return None, (trim['layers'], PASSES)[1], None
         with mock.patch('tools.mapgen.extract.read_trim', side_effect=self.read_trim), \
                 mock.patch('tools.mapgen.extract.cover_all', side_effect=cover):
@@ -692,6 +707,33 @@ class Loops(Base):
         self.assertEqual(lines[0], list(U.COLUMNS))
         self.assertLessEqual({'surveyor', 'reviewer', 'mg compose', 'mg commit', 'mg agent-out (decorator)'},
                              {x[1] for x in lines})
+        e = SN.last_run(self.b, 'reviewer')
+        self.assertLessEqual(e['start'], e['launched_at'])                     # its cells come before its launch
+        self.assertIn(e['launched_at'], [x[0] for x in lines if x[1] == 'reviewer'])
+
+    def test_a_wait_for_the_heavy_lock_is_logged(self):
+        lock = os.path.join(self.root, 'heavy.lock')
+        with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
+            json.dump({'heavyLock': lock}, fh)
+        heavy, held = U.heavy_lock(self.root, self.b), threading.Event()
+
+        def hold():
+            with U._flock(lock):
+                held.set()
+                time.sleep(U.LOCK_WAIT + 0.3)
+        t = threading.Thread(target=hold)
+        t.start()
+        held.wait()
+        with heavy('reviewer'):
+            pass
+        t.join()
+        with heavy('reviewer'):                                                # no wait: nothing logged
+            pass
+        waits = [x for x in SN.load(self.b)['steps'] if x['step'] == 'lock wait']
+        self.assertEqual([x['role'] for x in waits], ['reviewer'])
+        self.assertGreaterEqual(waits[0]['s'], U.LOCK_WAIT)
+        with open(os.path.join(self.b.root, 'log.txt')) as fh:
+            self.assertIn('lock-wait', fh.read())
 
 
 class Data(Base):

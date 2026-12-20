@@ -47,8 +47,6 @@ AGENTS = ('surveyor', 'cartographer', 'decorator')
 SENDS_BACK = ('critical', 'high', 'med')
 AFTER = ('compose',)                        # the steps after the roles, before the next review
 ROLE = 'reviewer'
-FINDINGS = 'findings.json'
-REPORT = 'review.md'
 ROUND = 'round.json'                        # what agent-in tells the reviewer about this review
 CELL_RE = re.compile(r'([A-O])-(\d{1,2})(?:/([a-d])([1-4]))?$')
 CELL, ORIGIN, CELLS, SUB = 128, 64, 15, 4   # the map's grid in px of the 2048 px map, as ximap draws it
@@ -108,8 +106,15 @@ def _next_loop(bundle, doc):
     return max([len(doc.get('loops', []))] + [x.get('loop', 0) for x in F.load(bundle)['rounds']]) + 1
 
 
+def named_roles(new_notes):
+    """The roles the new notes are for, in their order: those that rerun before the loop's first review."""
+    return [r for r in AGENTS if any(n.split(':', 1)[0] == r for n in new_notes)]
+
+
 def start(bundle, by, why):
-    """Open a new loop. Refuses while one is open. Returns it."""
+    """Open a new loop. Refuses while one is open. When its new notes name a role, the loop starts with the earliest
+    one named, every later role after it and compose (`redo`, done as a round's are), then the review; notes for the
+    reviewer alone start with the review. Returns the loop."""
     doc = record(bundle)
     if active(doc):
         raise SystemExit(f'{bundle.map}: review loop {active(doc)["loop"]} is still open; `mapgen next {bundle.map}` '
@@ -117,10 +122,19 @@ def start(bundle, by, why):
     loops = doc.get('loops', [])
     loop = {'loop': _next_loop(bundle, doc), 'by': by, 'at': N.today(), 'why': why,
             'new_notes': _unseen(bundle, loops), 'rounds': []}
+    named = named_roles(loop['new_notes']) if loops else []          # loop 1 follows the roles' first runs
+    if named:
+        loop.update(redo=list(AGENTS[AGENTS.index(named[0]):] + AFTER), done=[])
     doc.update({'format': N.STATUS_FORMAT, 'role': ROLE, 'state': 'review', 'loops': loops + [loop]})
-    _history(doc, by, f'loop {loop["loop"]} started: {why}')
+    _history(doc, by, f'loop {loop["loop"]} started: {why}' + (f'; first the {named[0]}' if named else ''))
     _write(bundle, doc)
     return loop
+
+
+def open_for_notes(bundle, role, by):
+    """agent-in for a role: when people's notes for it are why it runs (next_step), the new loop opens now."""
+    if active(record(bundle)) is None and next_step(bundle).get('opens') and next_step(bundle)['step'] == role:
+        start(bundle, by, 'notes changed since the last loop')
 
 
 def begin(bundle, by, why):
@@ -226,61 +240,12 @@ def due(loop):
     return held(loop)['round'] if held(loop) else len(loop['rounds']) + 1
 
 
-def check_findings(findings, where=FINDINGS):
-    """The reviewer's findings, checked and normalised: a list of {agent, cell, severity, category, description}.
-    SystemExit on a problem."""
-    if not isinstance(findings, list):
-        raise SystemExit(f'{where}: want a list of findings')
-    out = []
-    for i, f in enumerate(findings, 1):
-        if not isinstance(f, dict):
-            raise SystemExit(f'{where}: finding {i} is not an object')
-        f = {k: (v.strip() if isinstance(v, str) else v) for k, v in f.items()}
-        want = {'agent': AGENTS, 'severity': SEVERITIES, 'category': CATEGORIES}
-        for k, allowed in want.items():
-            if f.get(k) not in allowed:
-                raise SystemExit(f'{where}: finding {i}: {k} {f.get(k)!r} is not one of {", ".join(allowed)}')
-        try:
-            cell_box(f.get('cell'))
-        except ValueError as e:
-            raise SystemExit(f'{where}: finding {i}: {e}') from None
-        if not f.get('description'):
-            raise SystemExit(f'{where}: finding {i}: no description')
-        out.append({k: f[k] for k in ('agent', 'cell', 'severity', 'category', 'description')})
-    bad = N.leaks(out)
-    if bad:
-        raise SystemExit(f'{where}: {bad[0][0][1:]}: "{bad[0][1]}": findings become notes, which reach the roles, and '
-                         'must not draw on the art')
-    return sorted(out, key=lambda f: SEVERITIES.index(f['severity']))
-
-
-def as_delta(doc, findings, by=FINDINGS):
-    """A review in the form of before 2026-12-19, out/findings.json's whole list, as a delta for the findings file `doc`
-    (the reviewer's skill still writes it). Such a list says everything that is wrong, so an open finding it does not
-    repeat (same role, same cell, same category) is fixed, and one it repeats keeps its id."""
-    left = [f for f in doc['findings'] if f['status'] == 'open']
-    new, changes = [], []
-    for f in findings:
-        top = f['cell'].split('/')[0]
-        same = next((g for g in left if (g['agent'], g['category']) == (f['agent'], f['category'])
-                     and (g.get('cell') or '').split('/')[0] == top), None)
-        if same is None:
-            new.append({**{k: f[k] for k in ('agent', 'cell', 'severity', 'category')}, 'text': f['description']})
-            continue
-        left.remove(same)
-        sets = {'cell': f['cell'], 'severity': f['severity'], 'text': f['description']}
-        changes.append({'id': same['id'], 'status': 'open', 'why': 'still there',
-                        **{k: v for k, v in sets.items() if same.get(k) != v}})
-    changes += [{'id': g['id'], 'status': 'fixed', 'why': f'not in this review\'s {by}'} for g in left]
-    return {'new': new, 'changes': changes, 'summary': f'{len(findings)} findings listed'}
-
-
 def take(bundle, delta, reviewed, by=ROLE, notes=None, told=None):
-    """Record one review of the open loop: its delta (or a list of findings, `as_delta`) merged into findings.json, and
-    from what is open then, the steps to redo, or the loop's end, or the round held for the reviewer to send again.
-    `notes` (round.json's) are the people's notes as this review saw them, so the next review is asked about those
-    changed since. `told` (a dict) gets the merge's `report` and `skipped`, for the reviewer. Returns the round. SystemExit, with nothing
-    written, on a delta with nothing in it that is known."""
+    """Record one review of the open loop: its delta merged into findings.json, and from what is open then, the steps to
+    redo, or the loop's end, or the round held for the reviewer to send again. `notes` (round.json's) are the people's
+    notes as this review saw them, so the next review is asked about those changed since. `told` (a dict) gets the
+    merge's `report` and `skipped`, for the reviewer. Returns the round. SystemExit, with nothing written, on a delta
+    with nothing in it that is known."""
     from . import findings as F
     doc = record(bundle)
     loop = active(doc)
@@ -291,8 +256,6 @@ def take(bundle, delta, reviewed, by=ROLE, notes=None, told=None):
     if k > REVIEWS:
         raise SystemExit(f'{bundle.map}: loop {loop["loop"]} has had its {REVIEWS} reviews')
     found = F.load(bundle)
-    if isinstance(delta, list):
-        delta = as_delta(found, delta)
     if isinstance(delta, dict) and reviewed and any(delta.get(x) is not None for x in F.CONTENT):
         delta = {**delta, 'reviewed': reviewed}   # mg's own record of the files, not the agent's
     last = found['rounds'][-1] if found['rounds'] else {}
@@ -369,13 +332,13 @@ def step_done(bundle, step):
         f.update(again=again_of(f), done=f.get('done', [])[:again_of(f).index(step)] + [step])
         _write(bundle, doc)
     loop = active(doc)
-    rnd = loop['rounds'][-1] if loop and loop['rounds'] else None
-    if not rnd or not rnd.get('sent_back') or step not in redo(rnd):
+    rnd = loop['rounds'][-1] if loop and loop['rounds'] else loop if loop and loop.get('redo') else None
+    if not rnd or not (rnd.get('sent_back') or rnd is loop) or step not in redo(rnd):
         return False
     i = rnd['redo'].index(step)
     rnd['done'] = [s for s in done_of(rnd) if rnd['redo'].index(s) < i] + [step]
     if rnd['done'] == redo(rnd):
-        if rnd['round'] >= REVIEWS:
+        if rnd is not loop and rnd['round'] >= REVIEWS:
             _end(bundle, doc, loop, f'{REVIEWS} reviews; fixes after review {REVIEWS} unreviewed')
         else:
             doc['state'] = 'review'
@@ -714,6 +677,10 @@ def next_step(bundle):
                          f'{len(rnd["findings"])} findings open '
                          f'({", ".join(sorted({f["agent"] for f in rnd["findings"]}, key=_agent))}); fixes left: '
                          f'{", ".join(s for s in redo(rnd) if s not in done_of(rnd))}')
+        if not rnd and done_of(loop) != redo(loop):                   # people's notes named a role
+            step = next(s for s in redo(loop) if s not in done_of(loop))
+            return _step(bundle, step, f'review loop {loop["loop"]} began with notes for the {redo(loop)[0]}; before '
+                         f'its first review: {", ".join(s for s in redo(loop) if s not in done_of(loop))}')
         why = f'review loop {loop["loop"]}, review {due(loop)} of {REVIEWS}'
         if rnd and rnd.get('late_notes'):
             why += f': notes written while the reviewer worked ({", ".join(rnd["late_notes"])})'
@@ -725,7 +692,10 @@ def next_step(bundle):
             return {**_step(bundle, 'review', why), 'cause': 'resend'}
         return _step(bundle, 'review', why)
     if notes_only(bundle):
-        n = doc['loops'][-1]['loop']
+        n, named = doc['loops'][-1]['loop'], named_roles(_unseen(bundle, doc['loops']))
+        if named:
+            return {**_step(bundle, named[0], f'notes for the {" and the ".join(named)} changed since review loop {n} '
+                                              f'ended: a new loop starts with the {named[0]}'), 'opens': True}
         return _step(bundle, 'review', f'notes changed since review loop {n} ended: a new loop checks the map against '
                                        'them')
     for role in AGENTS:

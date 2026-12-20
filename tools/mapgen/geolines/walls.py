@@ -12,13 +12,16 @@ line's id (layout.PIECE), so `wall-t3f9a` in drawing.svg is that line of walls.s
 data-trace-sha, the first 12 hex digits of the sha256 of the file after its first line: which trace a copy is.
 
 The layers are traced in parallel, one process each (forked, where the platform forks); the file is the same as a
-serial trace's, byte for byte.
+serial trace's, byte for byte. A layer traced before from the very same triangles, cut, frame and code comes from the
+map's cache (`geometry/traces/`, trace_digest): the surveyor's last preview and agent-out's replay trace it once.
 """
 import concurrent.futures
+import glob
 import hashlib
 import logging
 import multiprocessing
 import os
+import pickle
 import time
 
 import numpy as np
@@ -233,7 +236,50 @@ def _trace_one(k, frame):
     return layer_lines(_LAYERS[k], frame)
 
 
-def trace(layers, frame, workers=None):
+KEPT = 12               # traces kept per map: two or three layers, a few trims back
+
+
+def trace_digest(layer, frame):
+    """What layer_lines' result depends on, as a digest: the layer's arrays, the frame's place and scale, the code."""
+    r = frame['record']
+    h = hashlib.sha256(repr((frame['s'], r['off_x'], r['off_y'])).encode())
+    for a in (layer.tri, layer.alpha, layer.scenery, layer.cut):
+        a = np.zeros(0) if a is None else np.ascontiguousarray(a)
+        h.update(f'{a.dtype}{a.shape}'.encode() + a.tobytes())
+    for p in (__file__, C.__file__, D.__file__):
+        with open(p, 'rb') as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:32]
+
+
+def _kept(path):
+    try:
+        with open(path, 'rb') as fh:
+            lines, st = pickle.load(fh)
+        os.utime(path)                            # used: among the newest again
+        return [C.Line(*x) for x in lines], st
+    except (OSError, ValueError, TypeError, EOFError, pickle.UnpicklingError):
+        return None
+
+
+def trace(layers, frame, workers=None, cache=None):
+    """[(lines, stats)] per layer, in order. With `cache` (a folder) a layer traced before comes from there."""
+    if not cache:
+        return _trace(layers, frame, workers)
+    os.makedirs(cache, exist_ok=True)
+    paths = [os.path.join(cache, f'{trace_digest(lay, frame)}.pkl') for lay in layers]
+    got = [_kept(p) for p in paths]
+    todo = [k for k, g in enumerate(got) if g is None]
+    for k, (lines, st) in zip(todo, _trace([layers[k] for k in todo], frame, workers) if todo else ()):
+        got[k] = (lines, st)
+        atomic_write(paths[k], pickle.dumps(([(ln.pts, ln.closed, ln.h) for ln in lines], st)))
+    old = sorted(glob.glob(os.path.join(glob.escape(cache), '*.pkl')), key=os.path.getmtime)[:-KEPT]
+    for p in set(old) - set(paths):
+        os.remove(p)
+    return got
+
+
+def _trace(layers, frame, workers=None):
     """[(lines, stats)] per layer, in order: one process a layer where the platform forks, else one after another."""
     global _LAYERS
     n = min(len(layers), workers or os.cpu_count() or 1)
@@ -247,13 +293,13 @@ def trace(layers, frame, workers=None):
         _LAYERS = None
 
 
-def write(path, sc, sp, trim, frame, workers=None):
+def write(path, sc, sp, trim, frame, workers=None, cache=None):
     """Trace every layer of the trim and write walls.svg at `path`. Returns {layer: stats} (counts per step, seconds,
     and the hard checks: crossings, beside, loose_ends all 0 when the clean-up converged). `workers`: most processes
-    (default one a layer, up to the CPUs; 1 traces in this process)."""
+    (default one a layer, up to the CPUs; 1 traces in this process); `cache`: as trace's."""
     layers = D.load_layers(sc, sp, trim, frame)
     groups, stats = [], {}
-    for lay, (lines, st) in zip(layers, trace(layers, frame, workers)):
+    for lay, (lines, st) in zip(layers, trace(layers, frame, workers, cache)):
         log.info('walls %s: %d lines, %.0f px, check %s', lay.name, st['lines'], st['length_px'], st['check'])
         groups.append((lay.name, lines))
         stats[lay.name] = st

@@ -28,11 +28,13 @@ For the reviewer:
     <sandbox>/mgpy <sandbox>/skill/cells.py findings [--id F012] [--zoom Z] [--maps TYPES]
                                                                 each open finding's box with its ids (ximap --finding),
                                                                 cropped into views/findings/<id>/
+    <sandbox>/mgpy <sandbox>/skill/cells.py before CELL ...      the map the last review saw (previous/map.svg) at each
+                                                                cell and its 8 neighbours: views/before/<cell>.webp
 
 mg counts the pictures that are read, from the session itself: nothing here logs a cell.
 
 The cut writes views/cells/index.json (the drawn cells). Findings are read from
-out/findings.json, else findings.json: a list, or {"findings": [...]}, each open one (no status, or "open") with a
+findings.json, {"findings": [...]}: each open one (no status, or "open") with a
 `box` in px or a `cell` (H-6 or H-6/b3), and optionally `evidence`, the picture types to crop.
 """
 import argparse
@@ -104,9 +106,12 @@ def file_sha(path, memo={}):
 
 
 def key_of(label, kind, cell, zoom=ZOOM):
-    """The cache key of a cached type's picture of a cell: its inputs' contents, the code, the cell and the zoom."""
+    """The cache key of a cached type's picture of a cell: its inputs' contents (of its own layer: height:L1's are
+    heightmap.L1.*), the code, the cell and the zoom."""
     h = hashlib.sha256(f'{label}|{cell}|{zoom}|{TYPES}'.encode())
-    names = sorted(n for n in os.listdir(BOX) if n.startswith(KEPT[kind]) or n == 'frame.json')
+    layer = label.partition(':')[2]
+    own = KEPT[kind] + (f'{layer}.' if layer else '')
+    names = sorted(n for n in os.listdir(BOX) if n.startswith(own) or n == 'frame.json')
     for n in names + ['ximap.py', os.path.join('skill', 'cells.py')]:
         h.update(n.encode() + file_sha(os.path.join(BOX, n)).encode())
     return h.hexdigest()[:32]
@@ -287,14 +292,12 @@ def box_cells(b):
 
 
 def read_findings():
-    """[{id, box, cells, evidence, text}] of the open findings in out/findings.json, else findings.json."""
-    for p in (os.path.join(BOX, 'out', 'findings.json'), os.path.join(BOX, 'findings.json')):
-        if os.path.exists(p):
-            with open(p, encoding='utf-8') as fh:
-                doc = json.load(fh)
-            break
-    else:
+    """[{id, box, cells, evidence, text}] of the open findings in findings.json."""
+    p = os.path.join(BOX, 'findings.json')
+    if not os.path.exists(p):
         return []
+    with open(p, encoding='utf-8') as fh:
+        doc = json.load(fh)
     items = doc.get('findings', []) if isinstance(doc, dict) else doc
     out = []
     for i, f in enumerate(items if isinstance(items, list) else [], 1):
@@ -456,6 +459,29 @@ def cmd_findings(a):
     return 0
 
 
+def cmd_before(a):
+    old = os.path.join(BOX, 'previous', 'map.svg')
+    if not os.path.exists(old):
+        print('cells before: no previous/map.svg: this is the first review of this sandbox', file=sys.stderr)
+        return 2
+    with open(old, encoding='utf-8') as fh:
+        text = fh.read()
+    out = os.path.join(BOX, 'views', 'before')
+    os.makedirs(out, exist_ok=True)
+    for cell in a.cells:
+        got = parse_cell(cell.split('/')[0])
+        if got is None:
+            print(f'cells before: {cell} is not a cell (A-1 to O-15)', file=sys.stderr)
+            return 2
+        c, r, _ = got
+        x, y, side = X.ORIGIN + (c - 1) * X.CELL, X.ORIGIN + (r - 1) * X.CELL, 3 * X.CELL * ZOOM
+        img = X.rsvg(X.viewport(text, (x, y, x + 3 * X.CELL, y + 3 * X.CELL), (side, side)), (side, side))
+        path = os.path.join(out, f'{name(c, r)}.webp')
+        img.convert('RGB').save(path, 'WEBP', lossless=True)
+        print(os.path.relpath(path, BOX))
+    return 0
+
+
 def picker(argv):
     p = argparse.ArgumentParser(prog='cells.py', description='the pictures of a review')
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -469,12 +495,14 @@ def picker(argv):
     s.add_argument('--id', action='append', help='only this finding (repeatable)')
     s.add_argument('--zoom', type=int, help='zoom (default: ximap --finding\'s, at most 8)')
     s.add_argument('--maps', help=f'picture types (default the finding\'s evidence, else {TYPES})')
+    s = sub.add_parser('before', help='the map the last review saw, at these cells: views/before/<cell>.webp')
+    s.add_argument('cells', nargs='+')
     a = p.parse_args(argv)
     X.safe_output()
-    return {'pictures': cmd_pictures, 'blocks': cmd_blocks, 'findings': cmd_findings}[a.cmd](a)
+    return {'pictures': cmd_pictures, 'blocks': cmd_blocks, 'findings': cmd_findings, 'before': cmd_before}[a.cmd](a)
 
 
-PICKING = ('pictures', 'blocks', 'findings')
+PICKING = ('pictures', 'blocks', 'findings', 'before')
 
 
 def main(argv=None):
@@ -487,6 +515,7 @@ def main(argv=None):
   pictures [--left]               the pictures that show the cells this review needs
   blocks CELL [CELL ...]          cut the larger pictures that show these cells
   findings [--id F012]            crop each open finding's box into views/findings/<id>/
+  before CELL [CELL ...]          the map the last review saw, at these cells
 Without a command it cuts the pictures of the cells again.''', formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--cells', nargs='*', help='only these cells (H-9)')
     p.add_argument('--workers', type=int, help=f'processes cutting cells at once (default: the CPUs, at most '

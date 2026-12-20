@@ -174,7 +174,7 @@ class AgentInTests(Sandbox):
         man = sandbox.read_manifest(self.folder)
         for rel in ('skill/SKILL.md', 'ximap.py', 'brief.md', 'frame.json', 'exits.json', 'features.geojson', 'drawing.svg', 'style/stencils.json',
                     'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
-                    'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/door.svg'):
+                    'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/tower.svg'):
             self.assertIn(rel, man, rel)
         self.assertTrue(man['skill/SKILL.md']['blob'])
         self.assertIsNone(man['brief.md']['blob'])
@@ -182,6 +182,11 @@ class AgentInTests(Sandbox):
             self.assertNotIn(name, man)
             self.assertFalse(os.path.exists(self.path(name)))
         self.assertFalse(any('art' in rel.split('/')[-1].split('.')[0] for rel in man))
+        sizes = json.load(open(self.path('style', 'stencils.json')))
+        self.assertIn('tower', sizes)
+        for name in sandbox.NO_STENCILS:                                       # the map draws none of these
+            self.assertNotIn(f'style/stencils/{name}.svg', man)
+            self.assertNotIn(name, sizes)
         for d in sandbox.WRITABLE:
             self.assertTrue(os.access(self.path(d), os.W_OK), d)
         self.assertFalse(os.access(self.path('brief.md'), os.W_OK))
@@ -405,19 +410,19 @@ class AgentOutTests(Sandbox):
         self.assertIn('fails L11', str(e.exception))
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
 
-    def test_findings_are_checked(self):
+    def test_the_handoff_is_checked(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(PX_DRAWING)
         for bad, want in (({'id': 'x'}, 'want a list'), ([{'id': 'x', 'text': 'as the art shows'}], '"art"'),
                           ([{'id': 'x', 'text': 'a wall', 'applies_to': [0, 0, 10, 10]}], 'must be an object'),
                           ([{'id': 'x', 'text': 'a wall', 'applies_to': {'box': 'H-8'}}], 'four numbers')):
-            with open(self.path('out', 'findings.json'), 'w') as fh:
+            with open(self.path('out', 'handoff.json'), 'w') as fh:
                 json.dump(bad, fh)
             with self.assertRaises(SystemExit) as e:
                 sandbox.take_out(self.b, self.repo.root)
             self.assertIn(want, str(e.exception))
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
-        with open(self.path('out', 'findings.json'), 'w') as fh:
+        with open(self.path('out', 'handoff.json'), 'w') as fh:
             json.dump([{'id': 'x', 'text': 'a wall I was unsure of', 'by': 'Spalose'}], fh)   # `by` is not grepped
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
         with open(self.path('out', 'handoff.json'), 'w') as fh:
@@ -528,13 +533,6 @@ class HandedTests(Sandbox):
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertTrue(os.path.exists(self.path('out', 'replies.json')))
 
-    def test_the_old_findings_file_is_both(self):
-        """Until the skills are rewritten: an entry with a finding's id answers it, the rest is handed on."""
-        self.put('out/findings.json', [{'id': 'F002', 'text': 'moved it'}, {'id': 'nook', 'text': 'a nook'}])
-        sandbox.take_out(self.b, self.repo.root)
-        self.assertEqual(self.history('F002')[-1], ('cartographer', None, 'moved it'))
-        self.assertEqual([x['id'] for x in self.N.status(self.b, 'cartographer')['handoff']], ['nook'])
-
     def second_run(self):
         sandbox._unlock(self.b.root)
         shutil.rmtree(self.b.root)
@@ -543,53 +541,34 @@ class HandedTests(Sandbox):
     def handed_on(self):
         return [(x['id'], x['text']) for x in self.N.status(self.b, 'cartographer')['handoff']]
 
-    def test_the_old_findings_file_counts_on_a_second_run(self):
-        """The new sandbox holds the last run's handoff.json; the current skills still write out/findings.json."""
-        self.put('out/findings.json', [{'id': 'nook', 'text': 'a nook'}])
-        sandbox.take_out(self.b, self.repo.root)
-        self.second_run()
-        self.assertTrue(os.path.exists(self.path('out', 'handoff.json')))
-        self.put('out/findings.json', [{'id': 'F001', 'text': 'moved it'}])
-        sandbox.take_out(self.b, self.repo.root)
-        self.assertEqual(self.history('F001')[-1], ('cartographer', None, 'moved it'))
-        self.assertEqual(self.handed_on(), [('nook', 'a nook')])                    # it named no other
-        self.put('out/findings.json', [{'id': 'F001', 'text': 'moved it'}, {'id': 'well', 'text': 'a well'}])
-        sandbox.take_out(self.b, self.repo.root)
-        self.assertEqual(self.handed_on(), [('well', 'a well')])
-        self.put('out/handoff.json', [{'id': 'well', 'text': 'a dry well'}])        # both written: this one is whole
-        self.put('out/findings.json', [{'id': 'well', 'text': 'a well'}, {'id': 'nook', 'text': 'a nook'},
-                                       {'id': 'F001', 'text': 'old'}, {'id': 'F002', 'text': 'left it'}])
-        self.put('out/replies.json', [{'id': 'F001', 'reply': 'fixed', 'text': 'new'}])
-        sandbox.take_out(self.b, self.repo.root)
-        self.assertEqual(self.handed_on(), [('well', 'a dry well')])
-        self.assertEqual(self.history('F001')[-1], ('cartographer', 'fixed', 'new'))
-        self.assertEqual(self.history('F002')[-1], ('cartographer', None, 'left it'))
-
     def test_saying_nothing_about_handoffs_takes_none_back(self):
-        """Rounds of a second run, by what the role leaves in out/; None: the file stays as it was."""
-        answer, well, dry = {'id': 'F001', 'text': 'moved it'}, {'id': 'well', 'text': 'a well'}, \
-            {'id': 'dry', 'text': 'a dry well'}
-        for rounds in (
-                [([answer], None, ['nook']), ([answer, well], None, ['well']), ([answer], None, ['well']),
-                 ([{**answer, 'text': 'again'}, dry], None, ['dry']), ([], None, []), ([answer], None, [])],
-                [([], None, []), ([answer], None, []), (None, None, [])],
-                [([well], None, ['well']), (None, [dry], ['dry']), ([answer], None, ['dry']), (None, [], []),
-                 ([answer, well], None, ['well']), (None, None, ['well'])]):
-            self.put('out/findings.json', [{'id': 'nook', 'text': 'a nook'}])
+        """Rounds of a second run, by what the role leaves in out/handoff.json; None: the file stays as it was. Answers
+        alone say nothing about the handoff."""
+        well, dry = {'id': 'well', 'text': 'a well'}, {'id': 'dry', 'text': 'a dry well'}
+        for rounds in ([(None, ['nook']), ([well], ['well']), (None, ['well']), ([well, dry], ['well', 'dry'])],
+                       [([], []), (None, []), ([dry], ['dry'])]):
+            self.put('out/handoff.json', [{'id': 'nook', 'text': 'a nook'}])
             sandbox.take_out(self.b, self.repo.root)
             self.second_run()
-            for old, hand, want in rounds:
-                for name, entries in (('findings.json', old), ('handoff.json', hand)):
-                    if entries is not None:
-                        self.put(f'out/{name}', entries)
+            for i, (hand, want) in enumerate(rounds):
+                self.put('out/replies.json', [{'id': 'F001', 'reply': 'fixed', 'text': f'moved it {i}'}])
+                if hand is not None:
+                    self.put('out/handoff.json', hand)
                 for _ in range(2):                                                  # agent-out may run twice
                     sandbox.take_out(self.b, self.repo.root)
                     self.assertEqual([i for i, _ in self.handed_on()], want, rounds)
                 sandbox.build(self.b, self.repo.root, pin=False)
 
+    def test_a_findings_file_in_out_is_no_answer(self):
+        """Roles wrote out/findings.json before 2026-12-19; mg does not read it now."""
+        self.put('out/findings.json', [{'id': 'F002', 'text': 'moved it'}, {'id': 'nook', 'text': 'a nook'}])
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertFalse([h for h in self.history('F002') if h[0] == 'cartographer'])
+        self.assertFalse(self.N.status(self.b, 'cartographer').get('handoff'))
+
     def test_the_seeded_file_put_back_as_it_was_counts(self):
         """Only the newest bytes seeded or taken say nothing."""
-        self.put('out/findings.json', [{'id': 'nook', 'text': 'a nook'}])
+        self.put('out/handoff.json', [{'id': 'nook', 'text': 'a nook'}])
         sandbox.take_out(self.b, self.repo.root)
         self.second_run()
         with open(self.path('out', 'handoff.json')) as fh:
@@ -605,26 +584,21 @@ class HandedTests(Sandbox):
         """agent-out stops before the answers or the handoff are saved, and the sandbox is refreshed."""
         from tools.mapgen import findings as F
         for i, (where, what) in enumerate(((F, 'save'), (self.N, 'record_run'))):
-            for j, name in enumerate(('findings.json', 'handoff.json')):
-                with self.subTest(what, file=name):
-                    text = f'did {i} {j}'
-                    answer, nook = {'id': 'F001', 'text': text}, {'id': 'nook', 'text': text}
-                    if name == 'findings.json':
-                        self.put('out/findings.json', [answer, nook])
-                    else:
-                        self.put('out/handoff.json', [nook])
-                        self.put('out/replies.json', [{**answer, 'reply': 'fixed'}])
-                    with mock.patch.object(where, what, side_effect=OSError('disk full')), self.assertRaises(OSError):
-                        sandbox.take_out(self.b, self.repo.root)
-                    sandbox.build(self.b, self.repo.root, pin=False)
+            with self.subTest(what):
+                text = f'did {i}'
+                self.put('out/handoff.json', [{'id': 'nook', 'text': text}])
+                self.put('out/replies.json', [{'id': 'F001', 'reply': 'fixed', 'text': text}])
+                with mock.patch.object(where, what, side_effect=OSError('disk full')), self.assertRaises(OSError):
                     sandbox.take_out(self.b, self.repo.root)
-                    self.assertEqual(self.handed_on(), [('nook', text)])
-                    self.assertEqual([h[2] for h in self.history('F001')].count(text), 1)
-                    sandbox.build(self.b, self.repo.root, pin=False)
+                sandbox.build(self.b, self.repo.root, pin=False)
+                sandbox.take_out(self.b, self.repo.root)
+                self.assertEqual(self.handed_on(), [('nook', text)])
+                self.assertEqual([h[2] for h in self.history('F001')].count(text), 1)
+                sandbox.build(self.b, self.repo.root, pin=False)
 
     def test_a_handoff_of_before_the_first_review_is_not_added_again(self):
         os.remove(os.path.join(self.b.zone, 'findings.json'))
-        self.put('out/findings.json', [{'id': 'nook', 'text': 'a nook'}])
+        self.put('out/handoff.json', [{'id': 'nook', 'text': 'a nook'}])
         sandbox.take_out(self.b, self.repo.root)
         sandbox.build(self.b, self.repo.root, pin=False)
         self.put('out/handoff.json', [{'id': 'well', 'text': 'a well'}])
@@ -636,19 +610,6 @@ class HandedTests(Sandbox):
         self.F.merge_delta(doc, {'changes': [{'id': 'F001', 'status': 'open', 'why': 'still there'}]}, 1,
                            self.F.latest(doc)[1] + 1)
         self.F.save(self.b, doc)
-
-    def test_an_old_findings_file_left_as_it_was_answers_nothing_again(self):
-        self.put('out/findings.json', [{'id': 'F001', 'text': 'moved it'}, {'id': 'nook', 'text': 'a nook'}])
-        sandbox.take_out(self.b, self.repo.root)
-        sandbox.take_out(self.b, self.repo.root)                                    # the same round, again
-        for _ in range(2):
-            self.next_review()
-            sandbox.build(self.b, self.repo.root, pin=False)
-            sandbox.take_out(self.b, self.repo.root)
-            sandbox.take_out(self.b, self.repo.root)
-        self.assertEqual([h for h in self.history('F001') if h[0] == 'cartographer'],
-                         [('cartographer', None, 'moved it')])
-        self.assertEqual(self.handed_on(), [('nook', 'a nook')])
 
     def test_the_same_answers_again_are_not_moved_aside_unread(self):
         same = [{'id': 'F001', 'reply': 'fixed', 'text': 'drew it'}]
@@ -1144,6 +1105,17 @@ class RefreshTests(Sandbox):
         os.remove(session.path(self.b))
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertIn('Notes changed since your last run: cartographer:gate.', self.start())
+
+    def test_a_first_run_names_its_notes(self):
+        """Not "Notes changed: none" on a first run that has notes (fixes after the Jeuno runs, 18)."""
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x',
+                                            'text': 'The gate is open.'})
+        sandbox._unlock(self.b.root)
+        shutil.rmtree(self.b.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('This is a first run', self.start())
+        self.assertIn('Notes for you, in cartographer.notes.json: cartographer:gate.', self.start())
+        self.assertNotIn('Notes changed', self.start())
 
     def test_an_output_that_does_not_parse_is_refused(self):
         self.out(PX_DRAWING.replace('</g>', ''))

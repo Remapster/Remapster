@@ -449,8 +449,8 @@ class DecoratorFiles(FX.Decorator):
         with a stairs group and a door symbol an older decor.svg had, and with labels compose would refuse nothing
         for."""
         self.write(decor=FX.OLD_DECOR, labels=({**FX.SHOP, 'anchor': {'map': [300, 300]}}, FX.STREET), px=True)
-        FX.write_json(self.path('out', 'findings.json'), [{'id': 'east-steps', 'text': 'steps east of the shop',
-                                                           'applies_to': {'box': [400, 160, 480, 400]}}])
+        FX.write_json(self.path('out', 'handoff.json'), [{'id': 'east-steps', 'text': 'steps east of the shop',
+                                                          'applies_to': {'box': [400, 160, 480, 400]}}])
         self.assertEqual(sandbox.take_out(self.b, self.repo.root, role='decorator'), ['decor.svg', 'labels.json'])
         st = notes.status(self.b, 'decorator')
         self.assertEqual(st['handoff'][0]['by'], 'decorator')

@@ -18,7 +18,8 @@ same step for a coordinator that starts the agents by hand (the fallback, the on
 Nothing waits for a decision: an attempt agent-out refuses (a missing or broken output, a trim that fails its cover)
 goes back to the same session with the refusal verbatim, and a compose that fails goes to the role whose file it could
 not read, then through every later role again. After review.RERUNS extra runs it stops for the coordinator. When the review
-loop ends, `check` (a report), the review sheets and the PR's text are made (`wrap_up`). Every step's time goes into
+loop ends, the review sheets and the PR's text are made (`wrap_up`); `mapgen check <map>`, a report for the owner, runs
+only when asked for. Every step's time goes into
 run.json.
 """
 import contextlib
@@ -252,7 +253,7 @@ def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contex
     out += [f'warning: {w}' for w in e.get('pin_warnings', [])]
     cells, found = None, e.get('findings') or []
     if role == S.REVIEWER:
-        with heavy():
+        with heavy(S.REVIEWER):
             line, cells = S.cut_cells(bundle, folder, repo=repo)
         out.append(line)
     why = n.get('cause') or ('review' if role == S.REVIEWER else 'findings' if found else 'build'
@@ -268,6 +269,8 @@ def launch(bundle, role, launcher, out, repo='.'):
     e = SN.last_run(bundle, role) or {}
     if SN.part_due(e) and not e.get('part_start'):
         SN.update_run(bundle, role, part_start=SN.now(), part_start_s=int(time.time()))
+    elif not e.get('launched_at'):                # its time starts here, not at agent-in: the cells come between
+        SN.update_run(bundle, role, launched_at=SN.now())
     launcher.launch(bundle, role, SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo), out, repo)
     SN.put(bundle, starting=None)
 
@@ -312,7 +315,7 @@ def finish_agent(bundle, role, started, launcher, out, repo='.', heavy=contextli
         bundle.log('agent', time.time() - wall, role=role)
         out.append(f'{role}: agent time {wall:.0f} s (in the run log)')
     try:
-        with heavy() if role == 'surveyor' else contextlib.nullcontext():      # cover, and the trim's replay
+        with heavy(role) if role == 'surveyor' else contextlib.nullcontext():      # cover, and the trim's replay
             took = S.take_out(bundle, repo, role=role)
     except SystemExit as e:
         out.append(f'agent-out: {e}')
@@ -548,12 +551,12 @@ def report(bundle, name, repo='.'):
 
 
 def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
-    """The end of a run (B.4): `check` and the review sheets, each a report whose failure stops nothing, the PR's text
-    in <run>/pr/, and run.json's end. Opening the pull request is the coordinator's."""
+    """The end of a run (B.4): the review sheets, whose failure stops nothing, the PR's text in <run>/pr/, and run.json's
+    end. Opening the pull request is the coordinator's."""
     from . import session as SN
     from . import sheets
     from .run import write_pr
-    for name in ('check', 'sheets'):
+    for name in ('sheets',):
         with heavy():                             # a process of its own: its memory goes with it
             t0 = time.time()
             r = report(bundle, name, repo)
