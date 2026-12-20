@@ -9,11 +9,17 @@ in the layer contract, empty. It writes the layer contract (every layer of the t
 for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table below), then adds:
 
 - the height shading of SPEC 10 in `shading.gen`: flat tone regions between the drawn walls in towns and dungeons
-  (isobands where a region spans more than one band), 12-band isobands in fields
-  and the hillshade in fields;
+  (darker isobands where a region spans more than one band; every step where it holds levels of different steps,
+  such as two terraces joined by a stair, or a deck over a street parted from it by a drop no wall follows), 12-band
+  isobands in fields and the hillshade in fields;
 - the token wobble on natural `rm-m-wall` lines in fields, and on every such line of an area-layout drawing;
 - the grid, and the labels with leaders and line breaks: the exit ornaments of metadata/ornaments/<map>.json plus the
-  agent's labels, which are written into its `generated` section with the rule `mapgen.agent`.
+  agent's labels, which are written into its `generated` section with the rule `mapgen.agent`. An exit label in
+  labels.json (the exit's id, type `exit`; agent-in seeds the missing ones, `exit_labels`) replaces the generated one;
+  the passage stubs stay.
+
+compose.json reports, besides the counts, the layer contract ids map.svg lacks (`contract_missing`): a report row,
+never a failure.
 
 Then, from the previous map.svg: every `.art` subtree, unknown top-level layers, `<defs>` children not named `rm-*`
 and Inkscape's namedview are copied through, and the hide hook (`hidden` in metadata/mapgen/<map>.json) sets
@@ -91,6 +97,8 @@ WALL_CLEAR = 0.75         # yalm: heights this close to a drawn wall are left ou
 MIN_DROP = 1.0            # yalm: a lower raise gets no tone of its own
 MIN_PATCH = 40.0          # square yalm: nor does a smaller patch inside a region, whatever its height. On 230 and
                           # 245 the scraps reach 31, the one real patch (230's sunken street) is 1,095
+LEVEL_FLAT = 0.5          # yalm: a patch whose heights lie within this (10th to 90th percentile) and within a third of
+                          # a tone step is a level, not a slope
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
 HIDDEN_DASH = {'stroke-dasharray': '1 1.5', 'stroke-opacity': '0.8'}   # square caps add 0.75 to each dash
 
@@ -186,11 +194,36 @@ def ornaments(bundle, labels, repo='.', write=False):
         if not labels:
             return None
         write = False                    # no ornament file to keep them in: drawn only
-    gen = [o for o in doc['generated'] if o.get('source', {}).get('rule') != 'mapgen.agent']
+    supplied = {lab['id'] for lab in labels}
+    # the decorator places the exit labels (labels.json, type `exit`, the generated id kept): its entry replaces the
+    # generated one; the passage stubs stay
+    gen = [o for o in doc['generated'] if o.get('source', {}).get('rule') != 'mapgen.agent'
+           and not (o.get('type') == 'exit' and o['id'] in supplied)]
     gen += [agent_ornament(lab) for lab in labels]
     if write:
         return features.save_ornaments(bundle, bundle.frame(), gen, doc.get('generator', {}).get('client'), repo)
     return {**doc, 'generated': gen}
+
+
+EXIT_KEYS = ('id', 'type', 'anchor', 'label', 'link', 'arrow', 'style', 'comment')
+
+
+def exit_labels(labels_doc, exits_doc):
+    """labels.json (a dict, as read) with an entry for every exit label of exits.json (the sandbox's, sandbox.exits_doc)
+    it does not hold yet, by id: `type: exit` with the exit's id, anchor, label, link, arrow and style, and a `note`
+    naming its source. Both files in the same units (the sandbox's px). The decorator places them as it places any
+    label; compose then draws its entry instead of the generated one. Returns (the document, the ids added)."""
+    doc = copy.deepcopy(labels_doc) if isinstance(labels_doc, dict) else {'labels': list(labels_doc or [])}
+    have = {lab.get('id') for lab in doc.setdefault('labels', [])}
+    added = []
+    for o in exits_doc.get('exits', []):
+        if o.get('type') != 'exit' or o['id'] in have:
+            continue
+        lab = {k: copy.deepcopy(o[k]) for k in EXIT_KEYS if k in o}
+        lab['note'] = f'exits.json: the exit label compose generates ({o.get("source", {}).get("key", o["id"])})'
+        doc['labels'].append(lab)
+        added.append(o['id'])
+    return doc, added
 
 
 def label_items(doc):
@@ -337,6 +370,10 @@ class Heights:
         b = np.clip(np.trunc((np.asarray(v, float) - self.main) / span * n), -n, n).astype(int)
         return b if np.ndim(v) else int(b)
 
+    def step(self):
+        """The height of one tone step (Heights.band), in yalm; 0 on a flat map."""
+        return max(self.main - self.lo, self.hi - self.main) / max(self.bands - 1, 1)
+
     def values(self, level, geom):
         h = self.h.get(level)
         if h is None or geom.is_empty:
@@ -456,6 +493,39 @@ def level_low_raises(bands, h, mask, small=0):
     return out
 
 
+def cliffs(h, inside, climb):
+    """The pixels of `inside` on the high side of a drop of more than `climb` to a neighbour also inside (4-connected):
+    the edges of decks and terraces that no wall needs to follow (SPEC 10.1)."""
+    out = np.zeros(h.shape, bool)
+    for lo, hi in (((slice(None, -1), slice(None)), (slice(1, None), slice(None))),
+                   ((slice(None), slice(None, -1)), (slice(None), slice(1, None)))):
+        both = inside[lo] & inside[hi]
+        d = h[hi] - h[lo]
+        out[hi] |= both & (d > climb)
+        out[lo] |= both & (d < -climb)
+    return out
+
+
+def level_bands(bands, h, inside, cliff, small, flat):
+    """The steps of the levels in a region: its connected parts of one step that cross no cliff, have at least `small`
+    pixels and whose heights lie within `flat` (10th to 90th percentile). A slope's steps are not flat; a deck, a
+    terrace or a sunken yard is."""
+    out = set()
+    for b in np.unique(bands[inside]):
+        part, n = ndimage.label(inside & (bands == b) & ~cliff)
+        if not n:
+            continue
+        area = np.bincount(part.ravel(), minlength=n + 1)
+        for i in np.flatnonzero(area >= small):
+            if i == 0:
+                continue
+            lo, hi = np.percentile(h[part == i], (10, 90))
+            if hi - lo <= flat:
+                out.add(int(b))
+                break
+    return out
+
+
 def nearest(a, known):
     """The array with the pixels outside `known` taking the value of the nearest one inside it."""
     return a[tuple(ndimage.distance_transform_edt(~known, return_distances=False, return_indices=True))]
@@ -487,7 +557,9 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
     Y = frame['s']
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
     bands, size = heights.bands, heights.size
-    paths, light, info = [], [], {'regions': 0, 'isoband_regions': 0}
+    climb = frame['params'].get('climb', 1.0)
+    level_flat = min(LEVEL_FLAT, heights.step() / 3)
+    paths, light, info = [], [], {'regions': 0, 'isoband_regions': 0, 'level_regions': 0}
     for k in drawing.levels:
         floor, raster = drawing.floors.get(k), heights.h.get(k)
         if floor is None or floor.is_empty or raster is None:
@@ -512,22 +584,32 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             use = next((u for u in (clear[win] & inside, known[win] & inside) if u.any()), None)
             filled = np.full(inside.shape, np.median(v)) if use is None else nearest(raster[win], use)
             b = heights.band(float(np.median(v)))
-            split = not town or heights.band(float(np.percentile(v, 10))) != heights.band(float(np.percentile(v, 90)))
+            p = [heights.band(float(t)) for t in np.percentile(v, (1, 10, 90, 99))]
+            split = not town or p[1] != p[2]
             h[win][inside] = filled[inside]      # holes and the pixels beside walls: the nearest height in the region
             raw[win][inside] = b
-            if split:
-                raw[win][inside] = level_low_raises(heights.band(filled), filled, inside,
-                                                    MIN_PATCH * (Y * size / 512) ** 2)[inside]
+            levels = False
+            cliff = cliffs(filled, inside, climb) if town else None
+            if split or (town and (p[0] != p[3] or cliff.any())):
+                small = MIN_PATCH * (Y * size / 512) ** 2
+                steps = level_low_raises(heights.band(filled), filled, inside, small)
+                # levels joined by a stair or a ramp with no wall between (and decks over a street, parted from it by
+                # a cliff no wall follows) keep their own tone: the region is shaded step by step, as in fields
+                levels = town and len(level_bands(steps, filled, inside, cliff, small, level_flat)) > 1
+                if split or levels:
+                    raw[win][inside] = steps[inside]
             mask |= m
-            regions.append((grown, m, b, split))
+            regions.append((grown, m, b, split or levels, levels))
         raw = level_low_raises(raw, h, mask)
         flat, shapes = [], {}
-        for grown, m, b, split in regions:
+        for grown, m, b, split, levels in regions:
             steps = np.unique(raw[m])
             if split:
-                # in towns steps lighter than the region's own do not show: its flat tone lies over them
-                b = b if town else int(steps.max())
+                # in towns steps lighter than the region's own do not show: its flat tone lies over them, unless the
+                # region holds levels of different steps
+                b = b if town and not levels else int(steps.max())
                 info['isoband_regions'] += 1
+                info['level_regions'] += levels
                 for b2 in steps[steps < b]:
                     shapes.setdefault(int(b2), []).append(traced(raw <= b2, m, grown, Y))
             else:
@@ -773,6 +855,26 @@ def walls_index(drawing, Y):
     return out
 
 
+def contract_missing(root, bundle, levels, repo='.'):
+    """A report row, never a failure (no agent can fix it): the ids of the layer contract (gen_ids) map.svg lacks for
+    the levels the surveyor's floor needs drawn (those with floor left after eroding it by the core, as svgread.Data's
+    `required`), or for the drawn levels where there is no walkable.geojson."""
+    need = levels
+    try:
+        feats = bundle.read_features('geometry', 'walkable.geojson')
+    except (OSError, ValueError):
+        feats = None
+    if feats:
+        Y, core = bundle.frame()['s'], SR.FLOOR_TOL['core']
+        by = {}
+        for f in feats:
+            if f['properties']['kind'] == 'walkable':
+                by.setdefault(f['properties']['level'], []).append(f['geometry'])
+        need = [k for k in sorted(by) if shapely.union_all(by[k]).buffer(-core * Y).area] or [0]
+    ids = {el.get('id') for el in root.iter() if isinstance(el.tag, str)}
+    return [i for i in gen_ids(need, repo) if i not in ids]
+
+
 def render_png(svg_path, png_path, size):
     subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size), svg_path, '-o', png_path], check=True)
 
@@ -870,6 +972,7 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
             copied = carry_over(root, etree.parse(prev, etree.XMLParser(huge_tree=True)).getroot(),
                                 {lid for lid, _ in layer_ids(repo)})
         missing = apply_hidden(root, hidden_ids(bundle.map, repo))
+    contract = contract_missing(root, bundle, levels, repo)
     size = png_size or (max(4096, heights.size) if preview else frame['grid'])
     if preview:
         os.makedirs(os.path.join(sandbox, 'preview'), exist_ok=True)
@@ -888,8 +991,8 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
         render_png(svg_path, os.path.join(bundle.zone, 'map.png'), size)
         out = svg_path
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()),
-            'decor_skipped': decor_skipped, 'copied': copied,
-            'hidden_missing': missing, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
+            'decor_skipped': decor_skipped, 'copied': copied, 'hidden_missing': missing,
+            'contract_missing': contract, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2)}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:
