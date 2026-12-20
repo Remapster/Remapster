@@ -1025,12 +1025,10 @@ ACTIONS = ['view', 'meshes', 'cover', 'floor', 'water', 'walls', 'build', 'sheet
            'hidden', 'bare', 'trim']
 
 
-def main(argv=None):
-    import sys
-    argv = sys.argv[1:] if argv is None else list(argv)
-    if argv[:1] == ['trim']:
-        from .extract_tools import trim_main
-        return trim_main(argv[1:])
+def parse(argv):
+    """The command line. `walls --diff` takes exactly two files; elsewhere --diff takes at most one value, and since
+    the map is always needed, a lone value after it is the map: `cover --diff 230` is `cover 230 --diff prev`."""
+    walls = argv[:1] == ['walls']
     p = argparse.ArgumentParser(prog='python -m tools.mapgen extract', description=__doc__.split('\n\n')[0],
                                 epilog='The surveyor\'s helpers (probe, rooms, floors, hidden, bare, meshes --name, '
                                 'view --kind compare|gamemap, walls --preview|--diff, cover --diff, trim): '
@@ -1047,7 +1045,8 @@ def main(argv=None):
     p.add_argument('--trim', help='the trim to read: out (the surveyor\'s out/trim.json), zones, or a path '
                    '(default: out/trim.json when there is one, else zones\')')
     p.add_argument('--json', action='store_true', help='cover, rooms: the report as JSON')
-    p.add_argument('--diff', nargs='*', metavar='N|prev|OLD NEW',
+    p.add_argument('--diff', **({'nargs': 2, 'metavar': ('OLD', 'NEW')} if walls else
+                                {'nargs': '?', 'const': 'prev', 'metavar': 'N|prev'}),
                    help='cover: compare with cover run N or the previous one (default prev); '
                    'walls: compare two walls.svg files OLD NEW')
     p.add_argument('--history', action='store_true', help='cover: list the kept cover runs')
@@ -1062,15 +1061,28 @@ def main(argv=None):
     p.add_argument('--name', help='meshes: a regex on the mesh name')
     p.add_argument('--ids', action='store_true', help='meshes --name: print only a JSON list of ids')
     a = p.parse_args(argv)
+    if a.diff is not None and not walls:
+        if not a.map and a.diff != 'prev':
+            a.map, a.diff = a.diff, 'prev'
+        if a.diff != 'prev' and not a.diff.isdigit():
+            p.error(f'--diff takes a cover run number or prev, not {a.diff!r}')
+    if not a.map and not (walls and a.diff):
+        p.error('the map key is required')
+    return a
+
+
+def main(argv=None):
+    import sys
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ['trim']:
+        from .extract_tools import trim_main
+        return trim_main(argv[1:])
+    a = parse(argv)
     logging.basicConfig(level=logging.WARNING, format='%(message)s')
     from . import extract_tools as XT
-    if a.action == 'walls' and a.diff is not None:
-        if len(a.diff) != 2:
-            raise SystemExit('walls --diff OLD.svg NEW.svg')
+    if a.action == 'walls' and a.diff:
         print(XT.walls_diff(*a.diff)[0])
         return 0
-    if not a.map:
-        p.error('the map key is required')
     b = Bundle(a.map)
     work = trim_arg(b, a.trim) if a.action in ('view', 'meshes', 'cover', 'probe', 'rooms', 'hidden', 'bare') or \
         (a.action == 'walls' and a.preview) else None
@@ -1109,13 +1121,15 @@ def main(argv=None):
         trim = read_trim(b, work)
         text, report, _ = cover_all(b, trim=trim)
         n = None if a.no_history else XT.save_history(folder, trim, report, work)
-        print(json.dumps(report, indent=1) if a.json else text)
-        if n is not None and not a.json:
+        old = XT.load_history(folder, a.diff, n) if a.diff else None
+        if a.json:
+            print(json.dumps({**report, 'diff': XT.cover_changes(report, old[1], old[0])} if old else report, indent=1))
+            return 0
+        print(text)
+        if n is not None:
             print(f'cover run {n} kept in {folder} (`--diff` compares, `mg trim <map> restore {n}` brings it back)')
-        if a.diff is not None:
-            which = a.diff[0] if a.diff else 'prev'
-            m, old, _ = XT.load_history(folder, which, n)
-            print(XT.cover_diff(report, old, m))
+        if old:
+            print(XT.cover_diff(report, old[1], old[0]))
     elif a.action == 'probe':
         if not (a.layer and a.at):
             raise SystemExit('probe needs --layer and --at U V')

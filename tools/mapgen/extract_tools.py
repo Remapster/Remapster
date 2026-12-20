@@ -13,7 +13,8 @@ changing trim.json, and change it through a schema check instead of by hand.
     mg extract view   <map> --kind compare|gamemap ...    the game map beside the untrimmed and trimmed texture
     mg extract walls  <map> --trim out [--layer L] [--box ...] --preview    trace into views/, never the cache
     mg extract walls  --diff OLD.svg NEW.svg              lines kept, moved, added and removed between two traces
-    mg extract cover  <map> [--json] [--diff [N|prev]]    each run is kept in the cover history (scratch/cover-history)
+    mg extract cover  <map> [--json] [--diff [N|prev]]    each run is kept in the cover history (scratch/cover-history);
+                                                          --json --diff puts the change in the report as `diff`
     mg extract trim   <map> show|validate|add-op|rm-op|set|unset|add-sel|rm-sel|layer|restore ...
                                                           (`mg trim` once cli.py routes it)
 
@@ -31,7 +32,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
 import time
 
 import numpy as np
@@ -405,6 +405,9 @@ def edit(trim, action, args):
         if action == 'set':
             if isinstance(key, int) and not (isinstance(parent, list) and -len(parent) <= key < len(parent)):
                 raise SystemExit(f'no item [{key}] to set')
+            if isinstance(key, str) and not isinstance(parent, dict):
+                what = 'a list: give an index, as ops[0]' if isinstance(parent, list) else 'a plain value'
+                raise SystemExit(f'cannot set {key!r} in {args[0]}: what holds it is {what}')
             parent[key] = value(args[1])
         else:
             try:
@@ -436,20 +439,24 @@ def diff_text(before, after, label='trim.json'):
 
 
 def edit_target(bundle, path=None):
-    """The trim file the surveyor edits: --file, else out/trim.json in its sandbox (seeded from zones' when the
-    sandbox has none yet). zones/ itself is never edited here."""
+    """The trim file the surveyor edits: --file, else out/trim.json in its sandbox (which may not exist yet: see
+    edit_source). Writes nothing; zones/ itself is never edited here."""
     if path:
         return path
     from .sandbox import folder_of
     out = os.path.join(folder_of(bundle, 'surveyor'), 'out')
     if not os.path.isdir(out):
         raise SystemExit(f'no surveyor sandbox ({out}); give the trim to edit with --file')
-    p = os.path.join(out, X.TRIM)
-    if not os.path.exists(p):
-        z = os.path.join(bundle.zone, X.TRIM)
-        if os.path.exists(z):
-            shutil.copyfile(z, p)
-    return p
+    return os.path.join(out, X.TRIM)
+
+
+def edit_source(bundle, target, path=None):
+    """The file an edit starts from: the target, or zones' trim when the sandbox has none yet. Only an edit that
+    passes the checks writes the target."""
+    if path or os.path.exists(target):
+        return target
+    z = os.path.join(bundle.zone, X.TRIM)
+    return z if os.path.exists(z) else target
 
 
 def read_file(path):
@@ -529,9 +536,9 @@ def load_history(folder, which, current=None):
             raise SystemExit('no earlier cover run to compare with')
         n = max(older)
     else:
-        n = int(which)
+        n = int(which) if str(which).isdigit() else None
         if n not in have:
-            raise SystemExit(f'no cover run {n}; kept: {", ".join(map(str, sorted(have)))}')
+            raise SystemExit(f'no cover run {which}; kept: {", ".join(map(str, sorted(have)))}')
     with open(os.path.join(have[n], 'cover.json'), encoding='utf-8') as fh:
         rep = json.load(fh)
     with open(os.path.join(have[n], X.TRIM), encoding='utf-8') as fh:
@@ -551,42 +558,61 @@ def history_text(folder):
     return '\n'.join(lines)
 
 
-def cover_diff(new, old, n_old):
-    """Per layer and per room changes from an earlier cover report to this one."""
-    lines = [f'change since cover run {n_old} (now - then)', 'layer | visible | hidden | empty | target m.u.²']
+def cover_changes(new, old, n_old):
+    """What changed from an earlier cover report (run n_old) to this one, now - then, as data: {against, layers:
+    [{layer, change: new|removed|compared, ...}], overall, rooms: the rooms that moved, worst first}."""
+    r4 = (lambda x: round(x, 4) + 0.0)
+    layers = []
     olds = {s['layer']: s for s in old.get('layers', [])}
     for s in new.get('layers', []):
         o = olds.pop(s['layer'], None)
         if o is None:
-            lines.append(f'{s["layer"]} | new layer: visible {s["visible_share"]:.4f}')
+            layers.append({'layer': s['layer'], 'change': 'new', 'visible_share': s['visible_share']})
             continue
-        lines.append(f'{s["layer"]} | {s["visible_share"] - o["visible_share"]:+.4f} | '
-                     f'{s["hidden_share"] - o["hidden_share"]:+.4f} | {s["empty_share"] - o["empty_share"]:+.4f} | '
-                     f'{s["target_u2"] - o["target_u2"]:+.1f}')
-    lines += [f'{name} | layer removed' for name in olds]
+        layers.append({'layer': s['layer'], 'change': 'compared',
+                       **{k: r4(s[k] - o[k]) for k in ('visible_share', 'hidden_share', 'empty_share', 'target_u2')}})
+    layers += [{'layer': name, 'change': 'removed'} for name in olds]
     on, oo = new.get('overall', {}), old.get('overall', {})
-    if on and oo:
-        lines.append(f'all floor | {on["visible_share"] - oo["visible_share"]:+.4f} | untargeted '
-                     f'{on["untargeted_share"] - oo["untargeted_share"]:+.4f}')
+    tot = {k: r4(on[k] - oo[k]) for k in ('visible_share', 'untargeted_share')} if on and oo else None
     ro = {r['room']: r for r in old.get('rooms', [])}
-    moved = []
+    rooms = []
     for r in new.get('rooms', []):
         o = ro.get(r['room'])
         if o is None:
             continue
         d = r['visible_share'] - o['visible_share']
-        per = {k: v['visible'] - o.get('layers', {}).get(k, {}).get('visible', 0.0)
+        per = {k: r4(v['visible'] - o.get('layers', {}).get(k, {}).get('visible', 0.0))
                for k, v in r.get('layers', {}).items()}
         if abs(d) >= 0.005 or any(abs(x) >= 0.02 for x in per.values()):
-            moved.append((d, r['room'], o['visible_share'], r['visible_share'], per))
-    if moved:
-        lines.append('rooms that changed (visible in some layer, then -> now; per layer change of the share shown there)')
-        for d, room, a, b, per in sorted(moved):
-            flag = ' FLAG' if b < FLAG <= a else (' ok now' if a < FLAG <= b else '')
-            lines.append(f'  {room}: {a:.3f} -> {b:.3f} ({d:+.3f}){flag}; ' +
-                         ', '.join(f'{k} {x:+.3f}' for k, x in per.items() if abs(x) >= 0.005))
-    else:
-        lines.append('no room changed by 0.5% or more')
+            rooms.append({'room': r['room'], 'then': o['visible_share'], 'now': r['visible_share'], 'change': r4(d),
+                          'layers': per})
+    rooms.sort(key=lambda r: (r['change'], r['room']))
+    return {'against': n_old, 'layers': layers, 'overall': tot, 'rooms': rooms}
+
+
+def cover_diff(new, old, n_old):
+    """cover_changes as text."""
+    ch = cover_changes(new, old, n_old)
+    lines = [f'change since cover run {n_old} (now - then)', 'layer | visible | hidden | empty | target m.u.²']
+    for c in ch['layers']:
+        if c['change'] == 'new':
+            lines.append(f'{c["layer"]} | new layer: visible {c["visible_share"]:.4f}')
+        elif c['change'] == 'removed':
+            lines.append(f'{c["layer"]} | layer removed')
+        else:
+            lines.append(f'{c["layer"]} | {c["visible_share"]:+.4f} | {c["hidden_share"]:+.4f} | '
+                         f'{c["empty_share"]:+.4f} | {c["target_u2"]:+.1f}')
+    if ch['overall']:
+        lines.append(f'all floor | {ch["overall"]["visible_share"]:+.4f} | untargeted '
+                     f'{ch["overall"]["untargeted_share"]:+.4f}')
+    if not ch['rooms']:
+        return '\n'.join(lines + ['no room changed by 0.5% or more'])
+    lines.append('rooms that changed (visible in some layer, then -> now; per layer change of the share shown there)')
+    for r in ch['rooms']:
+        a, b = r['then'], r['now']
+        flag = ' FLAG' if b < FLAG <= a else (' ok now' if a < FLAG <= b else '')
+        lines.append(f'  {r["room"]}: {a:.3f} -> {b:.3f} ({r["change"]:+.3f}){flag}; ' +
+                     ', '.join(f'{k} {x:+.3f}' for k, x in r['layers'].items() if abs(x) >= 0.005))
     return '\n'.join(lines)
 
 
@@ -620,9 +646,12 @@ def storeys(h, gap=1.0, step=0.5, share=0.08):
     return res
 
 
-def scenery_subareas(trim):
-    """Sub-areas the trim marks as scenery by mesh id (an airship's cabin): {sub-area}."""
+def scenery_subareas(trim, sc=None):
+    """Sub-areas the trim marks as scenery by mesh id or name (an airship's cabin): {sub-area}. Names need the scene
+    `sc`; without it only ids count."""
     out = set()
+    if trim and sc is not None:
+        trim = resolve_names(trim, sc)
     for lay in (trim or {}).get('layers', []):
         for op in lay.get('ops', []):
             if op['op'] == 'scenery':
@@ -630,11 +659,11 @@ def scenery_subareas(trim):
     return out
 
 
-def room_geometry(bundle, trim=None):
+def room_geometry(bundle, trim=None, sc=None):
     """The rooms of a map from its data alone (walkable.geojson interiors, features.geojson doors and markers, the
     trim's scenery): [{room, sub_area, pieces, geom, area_u2, h, level, doors, markers, stacked: {over, under},
     scenery}] in sub-area order. Stacked rooms: floors that overlap by STACK_SHARE of the smaller one with medians
-    more than the agent height apart; the higher is upper."""
+    more than the agent height apart; the higher is upper. Scenery ops by `names` need the scene `sc`."""
     import shapely
     frame = bundle.frame()
     Y, gap = frame['s'], frame['params'].get('agent_height', 2.0)
@@ -647,7 +676,7 @@ def room_geometry(bundle, trim=None):
         p = f['properties']
         if p['kind'] == 'interior' and p.get('sub_area') is not None:
             by.setdefault(int(p['sub_area']), []).append(f)
-    scen = scenery_subareas(trim)
+    scen = scenery_subareas(trim, sc)
     rooms = []
     for sa in sorted(by):
         fs = by[sa]
@@ -679,7 +708,8 @@ def room_geometry(bundle, trim=None):
 def brief_rooms(bundle, trim=None):
     """{sub-area: {layers, stacked, markers, scenery}} for the brief's Rooms table: the layers that show a room with
     the share of its floor visible in each (from the run's extract/cover.json, written by `extract build`; '' when
-    there is none), which stacked room is upper, the markers on its floor, and whether the trim makes it scenery."""
+    there is none), which stacked room is upper, the markers on its floor, and whether the trim makes it scenery (by
+    `names`: as cover.json says, which had the scene)."""
     cover = {}
     p = os.path.join(bundle.root, X.OUT_DIR, 'cover.json')
     if os.path.exists(p):
@@ -710,7 +740,7 @@ def room_report(bundle, sc, sp, per, trim, ceilings=False):
     some layer (flagged under FLAG), the mesh hiding most of it, and the vehicle share. With ceilings, also the
     lowest surface of the untrimmed scene over its floor (ceiling or lintel). Sorted by visible share, lowest first."""
     out = []
-    for rm in room_geometry(bundle, trim):
+    for rm in room_geometry(bundle, trim, sc):
         m = room_spans(sp, rm)
         allsp = (sp['source'] == rm['room']) & (sp['reached'] | sp['vehicle'])
         veh = float((allsp & sp['vehicle']).sum() / max(allsp.sum(), 1))
@@ -1309,10 +1339,11 @@ def trim_main(argv=None):
         print(history_text(history_dir(b)))
         return 0
     if a.action in ('show', 'validate') and not a.file:
-        path = X.working_trim(b)
+        path = source = X.working_trim(b)
     else:
         path = edit_target(b, a.file)
-    trim = read_file(path)
+        source = edit_source(b, path, a.file)
+    trim = read_file(source)
     if a.action == 'show':
         print(f'trim: {path}')
         print(show(trim, a.args[0] if a.args else None))
@@ -1332,7 +1363,7 @@ def trim_main(argv=None):
         except (IndexError, ValueError) as e:
             raise SystemExit(f'{a.action}: missing or bad arguments ({e}); see --help') from None
     errs = check_trim(new)
-    print(f'trim: {path}')
+    print(f'trim: {path}' + ('' if source == path else f' (not there yet: starting from {source})'))
     print(diff_text(trim, new))
     if errs:
         print('not written, the result does not check:\n' + '\n'.join(f'  {e}' for e in errs))
