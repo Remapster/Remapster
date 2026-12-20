@@ -74,19 +74,6 @@ def trim_doc(bundle):
         return json.load(fh)
 
 
-def sub_layer(trim, sub_area):
-    """The extracted layer that shows a sub-area's rooms (its target names `sub` or `sa<n>`, and no exclusion does)."""
-    if not trim:
-        return None
-    me = f'sa{sub_area}'
-    for lay in trim['layers']:
-        if any(sel.get('source') == me for sel in lay.get('exclude', [])):
-            continue
-        if any(sel.get('source') in ('sub', me) for sel in lay.get('target', [])):
-            return lay['name']
-    return None
-
-
 def pictures(bundle, trim):
     """The section on the extracted layers: what each shows, its floor and height range, and what it keeps."""
     lines = ['', '## The pictures', '',
@@ -314,22 +301,38 @@ def text(bundle, repo='.'):
         if f['properties']['kind'] == 'interior' and f['properties'].get('sub_area') not in ex_sa:
             sa = f['properties'].get('sub_area')
             rooms.setdefault(sa, []).append(f)
+    from .extract_tools import brief_rooms
+    info = brief_rooms(bundle, trim) if rooms else {}
+    scenery = sorted(sa for sa in rooms if info.get(sa, {}).get('scenery'))
+    rooms = {sa: v for sa, v in rooms.items() if sa not in scenery}
     if rooms:
         import shapely
         lines += ['', '## Rooms', '', 'The floor of each sub-area (shop, inn, house, stable), measured by its own '
                   'bake. Draw each room\'s own floor as one outline in `interiors`, open at its doors and nowhere else, in the shape the texture '
                   'map shows, not the trigger box in `features.geojson`, and nothing else in it. A room\'s floor includes the part nobody '
-                  'reaches (behind its counter, under its furniture): see "Floor nobody walks". Rooms the notes exclude are not listed. Rooms that share a box sit one above the other: draw one outline each, even where they cross. '
+                  'reaches (behind its counter, under its furniture): see "Floor nobody walks". Rooms the notes '
+                  'exclude are not listed. Rooms stacked one above the other get one outline each, even where the '
+                  'outlines cross: `stacked` says which is upper and which room it lies over. `layers` lists the '
+                  'layers that show the room\'s floor, with the share of it visible in each (the surveyor\'s cover): '
+                  'find the room in those layers. `markers` are the markers on the room\'s floor (a stacked room '
+                  'shares them with the room under or over it: the marker holds no height). '
                   '`doors` lists the doors within 1 yalm of the room: follow them to see how rooms and back passages '
                   'join.', '',
-                  '| sub-area | floor (yalm²) | height (yalm) | box (px) | layer | doors |',
-                  '|---|---|---|---|---|---|']
+                  '| sub-area | floor (yalm²) | height (yalm) | box (px) | layers | stacked | markers | doors |',
+                  '|---|---|---|---|---|---|---|---|']
         for sa in sorted(rooms):
             g = shapely.union_all([f['geometry'] for f in rooms[sa]])
             hs = [f['properties']['h'] for f in rooms[sa]]
             h = [min(x[0] for x in hs), max(x[1] for x in hs)]
-            lines.append(f'| {sa} | {yalm2(g.area)} | {h} | {_bbox(g.bounds)} | {sub_layer(trim, sa) or "-"} | '
+            r = info.get(sa, {})
+            lines.append(f'| {sa} | {yalm2(g.area)} | {h} | {_bbox(g.bounds)} | {r.get("layers") or "-"} | '
+                         f'{r.get("stacked") or "-"} | {", ".join(r.get("markers", [])) or "-"} | '
                          f'{", ".join(near_ids(g, door_feats, s)) or "-"} |')
+    if scenery:
+        one = len(scenery) == 1
+        lines += ['', f'Sub-area{"" if one else "s"} {", ".join(map(str, scenery))} {"is" if one else "are"} scenery '
+                  'in the trim (a vehicle\'s cabin, a neighbour\'s building): not rooms of this map. Draw nothing for '
+                  f'{"it" if one else "them"}.']
 
     open_ids = open_fixes(bundle)
     notes = N.notes(bundle, 'cartographer')

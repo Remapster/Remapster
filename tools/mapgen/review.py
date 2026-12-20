@@ -139,7 +139,10 @@ def open_for_review(bundle, by):
 
 def round_doc(bundle, check=True):
     """round.json, what the reviewer's sandbox says about this review: the loop and review number, the notes to check
-    first, the earlier reviews of this loop with their findings, and the git blobs of the files reviewed."""
+    first, the earlier reviews of this loop with their findings, and the git blobs of the files reviewed. It is made
+    afresh at every refresh: the notes to check are, for the loop's first review, every note not seen when the last
+    loop ended, and for a later one every note added or changed since the last review (the reviewer's own `fix` notes
+    are findings, not notes); `notes` keeps their hashes for the next review."""
     from .sandbox import REVIEW_FILES
     loop = active(record(bundle))
     if loop is None:
@@ -147,8 +150,22 @@ def round_doc(bundle, check=True):
     k = len(loop['rounds']) + 1
     if check and k > REVIEWS:
         raise SystemExit(f'{bundle.map}: loop {loop["loop"]} has had its {REVIEWS} reviews')
+    from . import session as SN
+    hashes = SN.note_hashes(bundle, N.NOTE_ROLES)
+    last = loop['rounds'][-1] if loop['rounds'] else None
+    if last is not None and 'notes' in last:
+        new = SN.changed_notes(last['notes'], hashes)
+    elif last is not None:                        # a review recorded before round.json kept the notes
+        new = []
+    else:
+        doc = record(bundle)
+        ended = [x for x in doc.get('loops', []) if 'end' in x]
+        seen = set(ended[-1]['end'].get('seen', [])) if ended else set()
+        new = list(dict.fromkeys(loop['new_notes'] + [n for n in note_ids(bundle) if n not in seen
+                                                      and n.split(':', 1)[0] in N.NOTE_ROLES
+                                                      and n in hashes]))
     return {'map': bundle.map, 'loop': loop['loop'], 'review': k, 'of': REVIEWS, 'why': loop['why'],
-            'new_notes': loop['new_notes'],
+            'new_notes': new, 'notes': hashes,
             'earlier': [{'review': r['round'], 'sent_back': r['sent_back'], 'findings': r['findings']}
                         for r in loop['rounds']],
             'severities': list(SEVERITIES), 'categories': list(CATEGORIES), 'agents': list(AGENTS),
@@ -188,9 +205,11 @@ def check_findings(findings, where=FINDINGS):
     return sorted(out, key=lambda f: SEVERITIES.index(f['severity']))
 
 
-def take(bundle, findings, reviewed, by=ROLE):
+def take(bundle, findings, reviewed, by=ROLE, notes=None):
     """Record one review of the open loop: its findings, and when it sends them back, a `fix` note for each in the
-    notes of the role it names, and the steps to redo. Ends the loop when it sends nothing back. Returns the round."""
+    notes of the role it names, and the steps to redo. Ends the loop when it sends nothing back. `notes` (round.json's)
+    are the people's notes as this review saw them, so the next review is asked about those changed since. Returns
+    the round."""
     doc = record(bundle)
     loop = active(doc)
     if loop is None:
@@ -201,6 +220,8 @@ def take(bundle, findings, reviewed, by=ROLE):
     findings = [{'id': f'review-{loop["loop"]}-{k}-{i:02d}', **f} for i, f in enumerate(findings, 1)]
     back = sends_back(findings)
     rnd = {'round': k, 'at': N.today(), 'reviewed': reviewed, 'findings': findings, 'sent_back': back}
+    if notes is not None:
+        rnd['notes'] = notes
     if back:
         for f in findings:
             N.add_note(bundle, f['agent'], {
@@ -227,6 +248,11 @@ def redo(rnd):
     return [s for s in rnd.get('redo', []) if s in STAGES]
 
 
+def done_of(rnd):
+    """A round's steps done, without `check` (as `redo`): a round saved before 2026-12-19 may list it in both."""
+    return [s for s in rnd.get('done', []) if s in STAGES]
+
+
 def step_done(bundle, step):
     """Note that a step of the open loop's fixes is done (a role's agent-out, compose). A step undoes the ones
     after it, which must run again. After the fixes of the loop's last review, the loop ends as completed. Returns
@@ -237,7 +263,7 @@ def step_done(bundle, step):
     if not rnd or not rnd.get('sent_back') or step not in redo(rnd):
         return False
     i = rnd['redo'].index(step)
-    rnd['done'] = [s for s in rnd['done'] if rnd['redo'].index(s) < i] + [step]
+    rnd['done'] = [s for s in done_of(rnd) if rnd['redo'].index(s) < i] + [step]
     if rnd['done'] == redo(rnd):
         if rnd['round'] >= REVIEWS:
             _end(bundle, doc, loop, f'{REVIEWS} reviews, and the fixes for the last one made')
@@ -467,7 +493,7 @@ def mapgen(*args):
 
 def role_commands(bundle, role, feedback):
     from .sandbox import folder_of
-    return [mapgen('agent-in', bundle.map, '--role', role, '--force'),
+    return [mapgen('agent-in', bundle.map, '--role', role),
             f'start a remapster-{role} agent with the map key {bundle.map}, the sandbox {folder_of(bundle, role)}'
             + (f' and the feedback: {feedback}' if feedback else ''),
             mapgen('agent-out', bundle.map, '--role', role),
@@ -488,11 +514,11 @@ def next_step(bundle):
         return _decide(bundle, 'compose', f)
     if loop:
         rnd = loop['rounds'][-1] if loop['rounds'] else None
-        if rnd and rnd.get('sent_back') and rnd['done'] != redo(rnd):
-            step = next(s for s in redo(rnd) if s not in rnd['done'])
+        if rnd and rnd.get('sent_back') and done_of(rnd) != redo(rnd):
+            step = next(s for s in redo(rnd) if s not in done_of(rnd))
             why = (f'review loop {loop["loop"]}, round {rnd["round"]} of {REVIEWS} sent {len(rnd["findings"])} findings '
                    f'back ({", ".join(sorted({f["agent"] for f in rnd["findings"]}, key=AGENTS.index))}); fixes '
-                   f'left: {", ".join(s for s in redo(rnd) if s not in rnd["done"])}')
+                   f'left: {", ".join(s for s in redo(rnd) if s not in done_of(rnd))}')
             return _step(bundle, step, why, rnd)
         k = len(loop['rounds']) + 1
         return _step(bundle, 'review', f'review loop {loop["loop"]}, review {k} of {REVIEWS}', None)
@@ -529,7 +555,7 @@ def _step(bundle, step, why, rnd):
         cmds = [mapgen('compose', bundle.map)]
     else:
         from .sandbox import folder_of
-        cmds = [mapgen('agent-in', bundle.map, '--role', ROLE, '--force'),
+        cmds = [mapgen('agent-in', bundle.map, '--role', ROLE),
                 f'start a remapster-reviewer agent with the map key {bundle.map} and the sandbox '
                 f'{folder_of(bundle, ROLE)}',
                 mapgen('agent-out', bundle.map, '--role', ROLE)]
@@ -554,9 +580,7 @@ def _decide(bundle, stage, f):
             fb = ('agent-out refused your last attempt: ' + '; '.join(f['errors']) if stage != 'surveyor'
                   else 'extract cover failed on your last trim: ' + '; '.join(f['errors']))
             feedback[stage] = fb
-            rerun = role_commands(bundle, stage, fb)
-            rerun[0] = mapgen('agent-in', bundle.map, '--role', stage, '--from-failed')
-            cmds += [f'rerun: {c}' for c in rerun]
+            cmds += [f'rerun: {c}' for c in role_commands(bundle, stage, fb)]
         cmds.append(f'or accept the failed attempt as it is: {accept_cmd}')
     else:
         roles = _blamed(f['errors'])
@@ -602,7 +626,7 @@ def summary(bundle):
     r = rounds[-1]
     to = ', '.join(f'{a} {sum(f["agent"] == a for f in r["findings"])}' for a in AGENTS
                    if any(f['agent'] == a for f in r['findings']))
-    left = [s for s in redo(r) if s not in r.get('done', [])]
+    left = [s for s in redo(r) if s not in done_of(r)]
     return f'{head}, open: review {r["round"]} sent findings to {to}; ' + \
         (f'fixes left: {", ".join(left)}' if left else 'the next review is due')
 
