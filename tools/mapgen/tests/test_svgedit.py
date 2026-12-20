@@ -3,6 +3,8 @@ id="auto" in svgq add), and the ids it keeps (plan D.3)."""
 import json
 import os
 import shutil
+import subprocess
+import sys
 import unittest
 
 import shapely
@@ -308,6 +310,34 @@ class JoinTests(EditFolder):
         self.assertTrue(status()[0].startswith('cut into 2'))
 
 
+    def test_edits_read_by_diff_traced_and_remap(self):
+        """T1b's svgq diff --traced and traced remap follow the ids cut, join, move and straighten leave."""
+        from tools.mapgen.geolines import clean, walls
+        ln = lambda *pts: clean.Line([(x, y, 0) for x, y in pts])
+
+        def trace(name, shift):
+            with open(self.path(name), 'w') as fh:
+                fh.write(walls.svg([('L0', [ln((700 + shift, 700), (800, 700)), ln((800, 700), (800, 800)),
+                                            ln((900, 700), (950, 700.4), (1000, 700)), ln((900, 900), (1000, 900))])]))
+            return [r['id'] for r in self.json_q('traced', 'list', '--walls', name)['lines']]
+        a, b, c, d = trace('walls.svg', 0)
+        self.run_q('traced', 'copy', '--all', '--area', 'market')
+        self.run_q('join', a, b)
+        self.run_q('cut', a, '--box', 740, 690, 750, 710)
+        self.run_q('straighten', c)
+        self.run_q('move', d, '--dy', 5)
+        rows = {r['id']: r['status'] for r in self.json_q('diff', '--traced')['lines']}
+        self.assertTrue(rows[a].startswith('cut into 2'), rows)
+        self.assertTrue(rows[b].startswith('joined into'), rows)
+        self.assertEqual((rows[c], rows[d]), ('as traced', 'moved 5 px'))
+        os.makedirs(self.path('previous'), exist_ok=True)
+        shutil.copyfile(self.path('walls.svg'), self.path('previous', 'walls.svg'))
+        a2 = trace('walls.svg', 1)[0]                                      # a retrace changes a's end, so its id
+        self.assertNotEqual(a, a2)
+        self.run_q('traced', 'remap')
+        ids = {it.id for it in self.doc().items}
+        self.assertTrue({f'{a2}.1', f'{a2}.2', c, d} <= ids, ids)
+
     def test_a_line_closed_by_a_straight_piece(self):
         """The points stay, only the closing piece is new: written, and shown by diff."""
         for xml in (f'<path id="wall-32" {W} d="M1300,300 L1400,300 L1400,400"/>',
@@ -421,6 +451,23 @@ class NumberTests(EditFolder):
                      ('join', 'wall-5', 'wall-6', '--gap', 'nan'), ('split-hidden', '--box', 0, 0, 1, '-inf')):
             self.assertIn('is not a number of px', self.refused(*args), args)
         self.assertIn('0 px or more', self.refused('snap', '--gap', -1))
+
+
+class AloneTests(EditFolder):
+    def test_without_svgedit_any_arguments_get_the_message(self):
+        """A sandbox with svgq.py but no svgedit.py says so for each command, whatever follows it."""
+        shutil.copyfile(os.path.join(REPO, 'tools', 'mapgen', 'agent', 'svgq.py'), self.path('svgq.py'))
+        was = self.read()
+        for args in (('cut', 'wall-2', '--box', '1', '2', '3', '4'), ('path',), ('move', 'wall-2', '--dx', '-5'),
+                     ('straighten', '-h'), ('join', 'wall-5', 'wall-6', '--json'), ('snap', '--apply'),
+                     ('split-hidden', '--under', 'L1'), ('nextid', 'wall')):
+            r = subprocess.run([sys.executable, self.path('svgq.py'), *args], capture_output=True, text=True)
+            self.assertEqual((r.returncode, r.stderr.strip()), (
+                2, f'svgq {args[0]}: svgedit.py is not beside {self.dir}: this sandbox has no `svgq {args[0]}`'), args)
+        r = subprocess.run([sys.executable, self.path('svgq.py'), 'add', 'market', f'<path id="auto" {W} d="M0,0 L9,9"/>'],
+                           capture_output=True, text=True)
+        self.assertEqual((r.returncode, 'svgedit.py is not beside' in r.stderr), (2, True))
+        self.assertEqual(self.read(), was)
 
 
 class CommittedDrawingTests(unittest.TestCase):
