@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "e71ca175be770ff7c38aa506600a330bc7bc63ed",
+    "edges.geojson": "767593b1b57de291b23652ea3069ac65b22f0d2e",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "trim.json": "754e7caeddb8663224e3f85d5ba0e07f259c5554",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sunken-middle",
+   "text": "The middle of the bridge is sunken (-6). `svgq reach` calls it an island, but it is reached by the two stair wells in the platforms and then under the platform edge. The wells need treads down towards the middle.",
+   "applies_to": {
+    "box": [
+     876,
+     990,
+     1046,
+     1250
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "walkway-stairs",
+   "text": "Four flights rise from the street to the east walkway (+6): feet at about (1160,856), (1046,1054), (947,1224), (860,1376). Two lines with open ends stand there with no treads; the loose ends lint reports are the feet of these flights and of the two wells.",
+   "applies_to": {
+    "box": [
+     850,
+     850,
+     1166,
+     1384
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "lower-shops",
+   "text": "Doors _6t8, _6t7, _6t5 and _6t3 are under the east walkway. Their rooms (462, 461, 460, 465) are open at the door, about 5 px behind the walkway's edge. That edge is a 6 yalm drop seen from above, so it runs on solid in front of them: people walk in below it. Where a room's front is the street's wall under the walkway there is no second dashed wall on top of it.",
+   "applies_to": {
+    "box": [
+     916,
+     1000,
+     1120,
+     1306
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "gate-towers",
+   "text": "The closed boxes at the street's sides, the block in the octagonal landing and the two in the south gate are solid towers. The game's map joins each street pair with an arch across the street; the arches are overhead and not drawn here.",
+   "applies_to": {
+    "box": [
+     706,
+     710,
+     1210,
+     1514
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "chamber-void",
+   "text": "The Chamber of Commerce is an outer wall with the hall (room 464) inside it. Between the two is an open pit, not floor: it is left empty on purpose. The game's map fills the whole block gold.",
+   "applies_to": {
+    "box": [
+     983,
+     808,
+     1086,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "merchants-house",
+   "text": "Note merchants-house: the wall is closed at door _6t2 on purpose, and no room is drawn behind it, although the game's map shows one.",
+   "applies_to": {
+    "box": [
+     886,
+     1348,
+     956,
+     1408
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "city-rings",
+   "text": "The tower's ring and the Residential Area arc are walls of the city, not floor, so they are not in the drawing. The game's map shows them as large arcs round the north end.",
+   "applies_to": {
+    "box": [
+     900,
+     220,
+     1720,
+     800
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "e71ca175be770ff7c38aa506600a330bc7bc63ed",
+    "edges.geojson": "767593b1b57de291b23652ea3069ac65b22f0d2e",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "trim.json": "754e7caeddb8663224e3f85d5ba0e07f259c5554",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   },
+   "outputs": {
+    "drawing.svg": "5802839f9d44c31fbfd600e5ea0cccb952b80431"
+   }
+  }
+ ]
+}
