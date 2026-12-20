@@ -40,6 +40,25 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "1e89affa94857d45d0f765a83b9b790c25c0d5e6",
+    "drawing.svg": "4e7bb23b038ca2e5cc07f82fd62a41ee3a43abaf",
+    "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "a4f333d7ff2f49a3660908afdccaec6fbab30948",
+    "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
+    "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -132,6 +151,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-20"
+  },
+  {
+   "id": "terminal-counters",
+   "text": "Note terminal-counters: each of the eight terminal rooms has four counters, two desks on the dock side and two angled ones beside the hall door. They are drawn as bands 4 px wide (measured about 3) with their ends on the walls. The gap of 10 px between them is the way through and stays open.",
+   "applies_to": {
+    "box": [
+     945,
+     839,
+     1250,
+     1209
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
   }
  ],
  "pending": [
@@ -168,6 +205,24 @@
    },
    "outputs": {
     "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
+    "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "1e89affa94857d45d0f765a83b9b790c25c0d5e6",
+    "drawing.svg": "4e7bb23b038ca2e5cc07f82fd62a41ee3a43abaf",
+    "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "a4f333d7ff2f49a3660908afdccaec6fbab30948",
+    "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
+    "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+   },
+   "outputs": {
+    "decor.svg": "307bdfb1c9b984abdc69377721036c91e7ce35a6",
     "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23"
    }
   }
