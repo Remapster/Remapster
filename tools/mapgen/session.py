@@ -156,6 +156,52 @@ def took(bundle, role, blobs, **fields):
         start_run(bundle, role, None, why='before run.json', took=blobs, **fields)
 
 
+def base_run(bundle, role):
+    """The round of the run a refresh compares with: the last one that ended (agent-out, or the review taken), or that
+    started the sandbox afresh; 0 for a sandbox from before run.json. A run refreshed again before its agent-out is not
+    one: its agent may not have started, so what changed for it still counts."""
+    for e in reversed(runs(bundle, role)):
+        if e.get('end') or e.get('fresh'):
+            return e['round']
+    return 0
+
+
+def _manifest_path(bundle, role, k):
+    return os.path.join(bundle.root, SESSIONS, f'{role}-r{k}.manifest')
+
+
+def save_manifest(bundle, role, k, text):
+    """What run k's sandbox held (its MANIFEST.txt)."""
+    os.makedirs(os.path.join(bundle.root, SESSIONS), exist_ok=True)
+    atomic_write(_manifest_path(bundle, role, k), text)
+
+
+def load_manifest(bundle, role, k):
+    from .sandbox import parse_manifest
+    p = _manifest_path(bundle, role, k)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding='utf-8') as fh:
+        return parse_manifest(fh.read())
+
+
+def refresh_state(bundle, role):
+    """What mg itself wrote into the role's sandbox, so nothing of it is taken for the agent's work: `placed` ({rel:
+    [shas]} since the last manifest, for a refused refresh), `applied` ({output: sha} of people's versions put in
+    out/), `kept` ({output: where the agent's version went}), `saved` ({placed file the agent changed: its copy}),
+    `deleted` (outputs a person deleted in zones/) and `remap` (the remap's lines)."""
+    p = os.path.join(bundle.root, SESSIONS, f'{role}.refresh.json')
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def save_refresh_state(bundle, role, st):
+    os.makedirs(os.path.join(bundle.root, SESSIONS), exist_ok=True)
+    atomic_write(os.path.join(bundle.root, SESSIONS, f'{role}.refresh.json'), json_text(st))
+
+
 def baseline(bundle, role, name):
     """(whether it is recorded, blob): the role's output as zones/ had it when mg last read or wrote it, its refresh or
     its agent-out (None: not there). Anything else in zones/ now is a person's edit."""
@@ -246,6 +292,13 @@ def header(bundle, role, folder, repo='.'):
             'command through the wrappers in it (mg, xi, mgpy; .cmd on Windows), from any folder.')
 
 
+def _saved(e):
+    """The line on placed files the agent changed itself (they are inputs, and were put back)."""
+    s = e.get('saved') or {}
+    return ['You changed placed files; they are inputs and were put back, agent-out takes only out/. Your versions: '
+            + ', '.join(f'{rel} in {at}' for rel, at in sorted(s.items())) + '.'] if s else []
+
+
 def round_text(bundle, role, repo='.', cells=None, entry=None):
     """The round message for the role's last run (run.json; `entry`: the one agent-in is about to record), B.5: what
     changed and what is open, verbatim."""
@@ -262,14 +315,16 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
             counts[f['severity']] = counts.get(f['severity'], 0) + 1
         reran = e.get('roles_reran', [])
         cells = e.get('cells_changed') if cells is None else cells
-        cells_text = ('all drawn cells (first review)' if cells == 'all' else 'not known yet' if cells is None else
+        cells_text = ('all drawn cells' if cells == 'all' else 'not known yet' if cells is None else
                       _list(cells) + (' (before/after crops cut)' if cells else ''))
         return '\n'.join([
             f'Review {n} of {MAX_REVIEWS} for map {bundle.map}. Same session, same folder; START.md repeats this.',
             f'Roles that reran: {_list(reran)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
             f'Cells changed: {cells_text}.',
             f'Open findings: {", ".join(f"{v} {s}" for s, v in counts.items()) or "none"}; replies since your last '
-            f'review: {_list(e.get("replies", []))}. Notes changed: {_list(e.get("notes_changed", []))}.'])
+            f'review: {_list(e.get("replies", []))}. Notes changed: {_list(e.get("notes_changed", []))}.']
+            + (['The inputs changed before this review was taken: your out/ is as you left it, bring it up to date.']
+               if e.get('out_kept') else []) + _saved(e))
     lines = [f'Round {k} of map {bundle.map}. Same session, same folder; START.md repeats this.']
     if k == 1 and not e.get('changed_inputs'):
         lines.append('This is a first run (no send-back).')
@@ -281,10 +336,11 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
     lines.append('Open findings for you, verbatim: ' + ('none.' if not found else ''))
     lines += [json.dumps(f, ensure_ascii=False) for f in found]
     if e.get('feedback'):
-        lines.append(f'Failed stage, verbatim: {e["feedback"]}')
+        lines.append(f'{"Failed stage, verbatim" if e.get("failed") else "Sent back"}: {e["feedback"]}')
     lines.append(f'Notes changed since your last run: {_list(e.get("notes_changed", []))}.')
     for w in e.get('remap', []):
         lines.append(f'Traced ids: {w}')
+    lines += _saved(e)
     return '\n'.join(lines)
 
 

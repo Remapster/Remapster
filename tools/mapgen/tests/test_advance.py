@@ -173,6 +173,15 @@ class Advance(unittest.TestCase):
         with open(os.path.join(self.folder, 'out', 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), TS.PX_DRAWING)
 
+    def test_a_send_back_is_no_failed_stage(self):
+        out = []
+        self.put(TS.PX_DRAWING)
+        self.assertEqual(self.advance(done='cartographer')[0], 0)
+        A.start_agent(self.b, 'cartographer', 'fix the reviewer\'s notes review-1-1-01', out, self.root, pin=False)
+        self.assertIn('Sent back: fix the reviewer\'s notes review-1-1-01', '\n'.join(out))
+        self.assertNotIn('Failed stage', '\n'.join(out))
+        self.assertEqual(session.last_run(self.b, 'cartographer')['why'], 'findings')
+
     def test_no_next_command_starts_a_sandbox_over(self):
         for step in R.AGENTS + ('review', 'compose'):
             self.assertNotIn('--force', ' '.join(R._step(self.b, step, '', None)['commands']), step)

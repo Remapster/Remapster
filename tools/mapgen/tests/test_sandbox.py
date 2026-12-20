@@ -461,12 +461,17 @@ class RefreshTests(Sandbox):
         self.assertIn('cartographer.notes.json', start)
         self.assertIn('Notes changed since your last run: cartographer:gate.', start)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
-        sandbox.build(self.b, self.repo.root, pin=False)                       # nothing changed
+        sandbox.build(self.b, self.repo.root, pin=False)       # again before the agent started: it still has to hear
+        self.assertRegex(self.start(), r'Inputs changed since your last run: [^\n]*brief\.md')
+        self.assertIn('Notes changed since your last run: cartographer:gate.', self.start())
+        self.assertTrue(os.path.exists(self.path('previous', 'brief.md')))
+        session.update_run(self.b, 'cartographer', end='then')
+        sandbox.build(self.b, self.repo.root, pin=False)                       # its run ended, and nothing changed
         self.assertIn('Inputs changed since your last run: none.', self.start())
         self.assertFalse(os.path.exists(self.path('previous', 'brief.md')))   # an older change is not "the last"
         self.assertTrue(os.path.exists(self.path('previous', 'r1', 'brief.md')))
         runs = session.runs(self.b, 'cartographer')
-        self.assertEqual([r['round'] for r in runs], [1, 2, 3])
+        self.assertEqual([r['round'] for r in runs], [1, 2, 3, 4])
 
     def test_peoples_edits_win(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
@@ -548,6 +553,7 @@ class RefreshTests(Sandbox):
         """Review of #58, 4: the run is recorded once verify passes, so the retry reports the same changes."""
         extracted(self.b, 100)
         sandbox.build(self.b, self.repo.root, pin=False)
+        session.update_run(self.b, 'cartographer', end='then')
         with open(self.path('walls.svg')) as fh:
             seen = fh.read()
         mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
@@ -619,6 +625,83 @@ class RefreshTests(Sandbox):
         self.assertIn('yours is previous/r2/out/drawing.svg', self.start())
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
 
+    def test_work_in_a_placed_file_is_saved(self):
+        """Second review of #58, 1: the agent changed the placed drawing.svg; the refresh keeps it and says where."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        os.chmod(self.path('drawing.svg'), 0o644)
+        with open(self.path('drawing.svg'), 'w') as fh:
+            fh.write(mine)
+        with self.assertRaises(SystemExit):
+            sandbox.take_out(self.b, self.repo.root)
+        with open(self.path('stray.txt'), 'w') as fh:                          # a refused refresh in between
+            fh.write('x')
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False)
+        os.remove(self.path('stray.txt'))
+        for _ in range(2):                                                     # and one refresh more than needed
+            sandbox.build(self.b, self.repo.root, pin=False)
+            with open(self.path('previous', 'r2', 'yours', 'drawing.svg')) as fh:
+                self.assertEqual(fh.read(), mine)
+            self.assertIn('drawing.svg in previous/r2/yours/drawing.svg', self.start())
+            self.assertIn('previous/r2/yours/drawing.svg', session.message(self.b, 'cartographer', self.folder))
+        yours = [n for d, _, f in os.walk(self.path('previous')) if 'yours' in d for n in f]
+        self.assertEqual(yours, ['drawing.svg'])                               # mg's own files are not taken for it
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('yours', self.start())
+
+    def test_a_second_edit_after_a_refused_refresh_names_the_agents_version(self):
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        self.edit('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        with open(self.path('stray.txt'), 'w') as fh:
+            fh.write('x')
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False)
+        os.remove(self.path('stray.txt'))
+        self.edit('L880,480 L80,480', 'L860,480 L80,480')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('L860,480', self.out())
+        self.assertIn('yours is previous/r1/out/drawing.svg)', self.start())
+        with open(self.path('previous', 'r1', 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), mine)
+        self.assertEqual(os.listdir(self.path('previous', 'r1', 'out')), ['drawing.svg'])
+
+    def test_an_output_that_does_not_parse_is_refused(self):
+        self.out(PX_DRAWING.replace('</g>', ''))
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('does not parse, nothing copied', str(e.exception))
+        self.assertRegex(str(e.exception), r'out/drawing\.svg: .*(mismatch|tag)')
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+
+    def test_an_output_a_person_deleted_stays_deleted(self):
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        z = os.path.join(self.b.zone, 'drawing.svg')
+        os.remove(z)
+        with self.assertRaises(SystemExit) as e:                               # while the agent works
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('deleted there', str(e.exception))
+        for _ in range(2):
+            sandbox.build(self.b, self.repo.root, pin=False)
+            self.assertFalse(os.path.exists(self.path('out', 'drawing.svg')))
+            self.assertIn('a person deleted it in zones/', self.start())
+            self.assertIn('yours is previous/r2/out/drawing.svg', self.start())
+        with self.assertRaises(SystemExit):
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertFalse(os.path.exists(z))
+        self.out(PX_DRAWING)                                                   # drawn again on purpose
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('deleted', self.start())
+
     def test_a_refresh_leaves_the_agents_modes_and_links(self):
         tool = self.path('scratch', 'run.sh')
         with open(tool, 'w') as fh:
@@ -636,6 +719,7 @@ class RefreshTests(Sandbox):
             fh.write(PX_DRAWING)
         sandbox.build(self.b, self.repo.root, pin=False)
         sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
+        session.update_run(self.b, 'cartographer', end='then')
         extracted(self.b, 140)
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertTrue(os.path.exists(self.path('previous', 'r2', 'walls.svg')))
@@ -666,6 +750,7 @@ class RefreshTests(Sandbox):
         extracted(self.b, 100)
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertIn('walls.svg', sandbox.read_manifest(self.folder))
+        session.update_run(self.b, 'cartographer', end='then')
         extracted(self.b, 140)                                                 # the surveyor reran
         with mock.patch('tools.mapgen.sandbox.remap_traced', return_value=['3 ids kept, 1 new']) as hook:
             sandbox.build(self.b, self.repo.root, pin=False)
@@ -706,6 +791,22 @@ class CoverTests(Sandbox):
                   mock.patch('tools.mapgen.extract.build')):
             p.start()
             self.addCleanup(p.stop)
+
+    def test_an_edit_while_cover_runs_is_not_overwritten(self):
+        z = os.path.join(self.b.zone, 'trim.json')
+        theirs = '{"format": "remapster-trim/1", "layers": [], "by": "a person"}'
+
+        def slow(*a, **kw):                                                    # a person saves while cover runs
+            os.remove(z)
+            with open(z, 'w') as fh:
+                fh.write(theirs)
+            return None, {**COVER_FAILS, 'passed': True}, None
+        with mock.patch('tools.mapgen.extract.cover_all', side_effect=slow):
+            with self.assertRaises(SystemExit) as e:
+                sandbox.take_out(self.b, self.repo.root, role='surveyor')
+        self.assertIn('their edit wins', str(e.exception))
+        with open(z) as fh:
+            self.assertEqual(fh.read(), theirs)
 
     def test_the_coordinator_accepts_a_failed_trim(self):
         with self.assertRaises(SystemExit) as e:

@@ -40,14 +40,18 @@ A sandbox lasts the whole run (tooling plan B.2). agent-in makes it on the role'
 later one (`build`): only the placed files that changed are rewritten, each old copy kept in previous/r<k>/ (k the
 round of the role's last run, 0 for a sandbox from before run.json) and previous/<name> (the last run's copy, for
 `svgq diff`); out/, scratch/, views/, preview/ and the agent's notes stay. MANIFEST.txt and run.json's new run are
-written only once the refreshed sandbox passes `verify`: a refused refresh, run again, finds the same changes. START.md
+written only once the refreshed sandbox passes `verify`: a refused refresh, run again, finds the same changes. "Changed"
+is against the last run that ended (agent-out, or the review taken), so a second refresh before that, after a person's
+edit say, still reports everything since (session.base_run). A placed file the agent changed itself is saved in
+previous/r<k>/yours/ before it is put back, and START.md names it. START.md
 holds the round message (session.py). After a surveyor rerun the cartographer's refresh calls the traced-id remap hook
 (`remap_traced`, a stub until T1b).
 
 People's edits win. run.json keeps the git blob each output had in zones/ at the refresh, and the one agent-out took
 (session.baseline). An output that differs from it at the next refresh was changed by a person: it replaces out/'s copy,
 once, and the agent's goes to previous/r<k>/out/. An output that differs from it at agent-out was changed while the
-agent worked: nothing is copied, and the message names both files. A sandbox with no such record takes zones/.
+agent worked: nothing is copied, and the message names both files. One a person deleted there goes from out/ too. A
+sandbox with no such record takes zones/.
 
 Every placed file is a read-only copy (the wrappers read and run), never a hardlink: a mode set here reaches no other
 sandbox and no original. out/, scratch/, views/, preview/ and previous/ are the agent's;
@@ -312,7 +316,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     the agent's and stay, except that an output a person changed in zones/ since the role's last refresh or agent-out
     replaces out/'s copy, once (people's edits win; the old one goes to previous/r<k>/out/). The run is recorded, and
     MANIFEST.txt written, only when `verify` passes. The reviewer's last out/findings.json and
-    review.md go to previous/r<k>/out/ too, so each review writes its own. `force` starts over from nothing;
+    review.md go to previous/r<k>/out/ once that review is taken, so each review writes its own; before, they stay. `force` starts over from nothing;
     `from_failed` is a refresh (kept for old commands: out/ already holds the failed attempt). The reviewer's sandbox
     opens a review loop when the map has never been reviewed (`by` opens it), and is refused unless a review is what
     comes next (review.next_step). Returns the folder."""
@@ -340,35 +344,52 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
             shutil.rmtree(d)
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         css = fh.read()
+    last = SN.last_run(bundle, role)
+    open_run = last if last and not last.get('end') else None         # refreshed again before its agent-out
+    base = SN.base_run(bundle, role)              # the run whose inputs the agent last worked from
+    st = {} if fresh else SN.refresh_state(bundle, role)
     zones = _zones_blobs(bundle, R)               # before they are read: a later edit is then seen next time
     placed = _fill(bundle, repo, R, target, css, folder)
-    changed, edits, remap = [], [], []
+    changed, edits, remap = [], {}, []
+    same = bool(open_run) and R.name == REVIEWER and _same_review(bundle, open_run)
     if not fresh:
-        changed, edits = _sync(bundle, R, folder, target, placed, k - 1, css, repo, zones)
+        changed, edits, old_walls = _sync(bundle, R, folder, target, placed, base, k - 1, css, repo, zones, st, same)
+        if R.name == 'cartographer' and old_walls:
+            remap = _remap(bundle, role, folder, old_walls, st)
         shutil.rmtree(target)
-        old_walls = os.path.join(folder, PREVIOUS, 'walls.svg')
-        if R.name == 'cartographer' and 'walls.svg' in changed and os.path.exists(old_walls):
-            remap = remap_traced(bundle, folder, old_walls, os.path.join(folder, 'walls.svg'))
     for d in WRITABLE:
         os.makedirs(os.path.join(folder, d), exist_ok=True)
-    seeded = _seed_out(folder, R, placed, only_missing=not fresh)
-    inputs = [c for c in changed if c not in R.outputs and c not in (START, 'round.json')] + edits
-    entry = {'why': 'build' if k == 1 else 'rerun', 'changed_inputs': inputs, 'previous': f'{PREVIOUS}/r{k - 1}'
-             if changed or edits else None, 'zones': zones, 'remap': remap, 'pin_warnings': SN.pin_changes(bundle, role, repo)}
+    seeded = _seed_out(folder, R, placed, only_missing=not fresh, leave=st.get('deleted', []))
+    for rel in seeded:                            # mg's, until the agent changes it
+        st.setdefault('applied', {})[rel.split('/', 1)[1]] = sha(os.path.join(folder, rel))
+    saved = {**st.get('saved', {})}
+    if open_run and not fresh:                    # what its message said still holds: the agent may not have read it
+        edits = {**{n: line for n, line in open_run.get('edits', {}).items() if _untouched(folder, n, st)}, **edits}
+        saved = {**open_run.get('saved', {}), **saved}
+        remap = open_run.get('remap', []) + st.get('remap', [])
+    else:
+        remap = st.get('remap', [])
+    inputs = [c for c in changed if c not in R.outputs and c not in (START, 'round.json')] + list(edits.values())
+    entry = {'why': 'build' if k == 1 else 'rerun', 'fresh': fresh, 'base': base, 'changed_inputs': inputs, 'edits': edits,
+             'saved': saved, 'previous': f'{PREVIOUS}/r{base}' if changed else None, 'zones': zones, 'remap': remap, 'pin_warnings': SN.pin_changes(bundle, role, repo)}
     if R.name == REVIEWER:
         doc = review.round_doc(bundle)
-        last = SN.last_run(bundle, REVIEWER)
-        since = last['start'] if last else ''
-        entry.update(notes_changed=doc['new_notes'], review=doc['review'],
+        since = next((e['start'] for e in SN.runs(bundle, REVIEWER) if e['round'] == base and e.get('end')), '')
+        entry.update(notes_changed=doc['new_notes'], review=doc['review'], loop=doc['loop'],
+                     out_kept=same and any(os.path.exists(os.path.join(folder, 'out', n)) for n in R.outputs),
                      roles_reran=[r for r in RULES if any(e.get('start', '') > since for e in SN.runs(bundle, r))])
     else:
-        old = (SN.last_run(bundle, role) or {}).get('notes')
+        old = next((e.get('notes') for e in SN.runs(bundle, role) if e['round'] == base), None)
         hashes = SN.note_hashes(bundle, (role,))
         entry.update(notes=hashes, notes_changed=SN.changed_notes(old, hashes) if old is not None else [],
                      findings=SN.open_findings(bundle, role))
+        if open_run:                              # the reason it was sent back stands too
+            entry.update({x: open_run[x] for x in ('why', 'feedback', 'failed') if x in open_run})
     entry = {'round': k, 'start': SN.now(), **entry}
     placed[START] = None
     atomic_write(os.path.join(folder, START), SN.start_md(bundle, role, os.path.abspath(folder), repo, entry=entry))
+    st.setdefault('placed', {}).setdefault(START, []).append(sha(os.path.join(folder, START)))
+    SN.save_refresh_state(bundle, role, st)
     _lock(folder, placed)
     manifest = _manifest(bundle, R, folder, placed, seeded)
     problems = verify(folder, repo, pin=pin, man=parse_manifest(manifest), role=role)
@@ -376,7 +397,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         bundle.log('agent-in-refused', t0, role=role, problems=len(problems))
         raise SystemExit(f'{folder}: the sandbox fails L11:\n  ' + '\n  '.join(problems))
     SN.start_run(bundle, role, os.path.abspath(folder), **entry)      # first: without it the next refresh would take
-    _write_manifest(folder, manifest)             # zones/ over out/; without the manifest it only looks again
+    SN.save_manifest(bundle, role, k, manifest)   # zones/ over out/; without the manifest it only looks again
+    _write_manifest(folder, manifest)
+    SN.save_refresh_state(bundle, role, {x: v for x, v in st.items() if x in ('applied', 'kept', 'deleted')})
     bundle.log('agent-in', t0, role=role, files=len(placed), problems=0, round=k, refreshed=not fresh,
                changed=len(inputs))
     SN.step(bundle, 'agent-in' if fresh else 'refresh', t0, role=role)
@@ -468,41 +491,68 @@ def _copy_old(src, dst):
     os.chmod(dst, 0o644)
 
 
-def _keep_old(folder, rel, k):
-    """Copy the sandbox's placed `rel` to previous/r<k>/<rel>, unless a refused refresh put the last run's there
-    already, and that to previous/<rel>."""
-    rk = os.path.join(folder, PREVIOUS, f'r{k}', rel)
-    if not os.path.exists(rk):
-        _copy_old(os.path.join(folder, rel), rk)
-    _copy_old(rk, os.path.join(folder, PREVIOUS, rel))
-
-
-def _keep_out(folder, name, k):
-    """Copy the agent's out/<name> to previous/r<k>/out/, beside a different one already there (drawing.2.svg): the
-    agent's work is never written over. Returns the copy's path in the sandbox."""
-    src = os.path.join(folder, 'out', name)
-    stem, ext = os.path.splitext(name)
+def _keep_beside(src, folder, rel):
+    """Copy `src` to `rel` in the sandbox, beside a different file already there (drawing.2.svg): the agent's work is
+    never written over. Returns the copy's path in the sandbox."""
+    stem, ext = os.path.splitext(rel)
     n = 1
     while True:
-        rel = f'{PREVIOUS}/r{k}/out/{stem}{f".{n}" if n > 1 else ""}{ext}'
-        dst = os.path.join(folder, rel)
+        to = f'{stem}{f".{n}" if n > 1 else ""}{ext}'
+        dst = os.path.join(folder, to)
         if not os.path.exists(dst):
             _copy_old(src, dst)
-            return rel
+            return to
         if sha(dst) == sha(src):
-            return rel
+            return to
         n += 1
 
 
-def _sync(bundle, R, folder, staging, placed, k, css, repo, zones):
-    """Bring the sandbox to the staging folder's placed files (a refresh): only what changed is rewritten, each old
-    copy kept in previous/r<k>/ and previous/; files no longer placed go the same way; previous/<name> of an input that
-    did not change this time is removed (it would show an older change). Changed means: not as MANIFEST.txt has it,
-    which the last recorded run wrote, so a refresh after a refused one reports the same. Then people's edits to the
-    outputs in zones/ replace out/'s copies; `zones` gets the blobs of what was applied. Returns (changed rels, [the
-    edits, as lines])."""
+def _keep_out(folder, name, k):
+    """Keep the agent's out/<name> in previous/r<k>/out/."""
+    return _keep_beside(os.path.join(folder, 'out', name), folder, f'{PREVIOUS}/r{k}/out/{name}')
+
+
+def _untouched(folder, name, st):
+    """Whether out/<name> is still as mg left it: else the agent has worked on it, so it knows of the edit."""
+    p = os.path.join(folder, 'out', name)
+    return sha(p) == st.get('applied', {}).get(name) if os.path.exists(p) else name in st.get('deleted', [])
+
+
+def _same_review(bundle, run):
+    """Whether the reviewer's run is for the review that is due now: it was refreshed, not taken."""
+    from . import review
+    doc = review.round_doc(bundle, check=False)
+    return (run.get('loop', doc['loop']), run.get('review')) == (doc['loop'], doc['review'])
+
+
+def _remap(bundle, role, folder, old_walls, st):
+    """remap_traced on out/, its lines kept in the refresh state: a refresh refused after it does not run it twice."""
     from . import session as SN
-    old = read_manifest(folder)
+    p = os.path.join(folder, 'out', 'drawing.svg')
+    ours = os.path.exists(p) and sha(p) == st.get('applied', {}).get('drawing.svg')
+    lines = remap_traced(bundle, folder, old_walls, os.path.join(folder, 'walls.svg'))
+    if ours:                                      # still no work of the agent's in it
+        st['applied']['drawing.svg'] = sha(p)
+    st['remap'] = st.get('remap', []) + lines
+    SN.save_refresh_state(bundle, role, st)
+    return lines
+
+
+def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, same):
+    """Bring the sandbox to the staging folder's placed files (a refresh): only what changed is rewritten; files no
+    longer placed go. Changed means: not as the manifest of run `base` has it, the last run that ended. That run's copy
+    of each changed input is in previous/r<base>/ and previous/; previous/<name> of one that did not change is removed
+    (it would show an older change). A placed file that is neither what mg wrote last nor what a refused refresh left
+    (`st`, the refresh state) was changed by the agent: it goes to previous/r<last>/yours/ first. Then people's edits
+    to the outputs in zones/ replace out/'s copies, and one deleted there goes from out/; `zones` gets the blobs of what
+    was applied. The reviewer's out/ moves aside unless this is the `same` review, refreshed. Returns (changed rels,
+    {output: the edit, as a line}, the walls.svg that was replaced, if one was)."""
+    from . import session as SN
+    now = read_manifest(folder)
+    old = SN.load_manifest(bundle, R.name, base)
+    if old is None:                               # a sandbox from before run.json: what it holds is all there is
+        SN.save_manifest(bundle, R.name, base, _read(os.path.join(folder, 'MANIFEST.txt')))
+        old = now
     _unlock(folder, skip=WRITABLE)
     for d in WRITABLE:
         if os.path.isdir(os.path.join(folder, d)):
@@ -511,63 +561,101 @@ def _sync(bundle, R, folder, staging, placed, k, css, repo, zones):
         p = os.path.join(folder, name)
         if os.path.isfile(p):
             os.remove(p)
-    changed = []
-    for rel in sorted(set(old) | set(placed)):
+    ours, yours = st.setdefault('placed', {}), st.setdefault('saved', {})
+    for rel in now:
+        p = os.path.join(folder, rel)
+        if rel.startswith(f'{PREVIOUS}/') or not os.path.isfile(p):
+            continue
+        if sha(p) not in [now[rel]['sha'], *ours.get(rel, [])]:
+            yours[rel] = _keep_beside(p, folder, f'{PREVIOUS}/r{last}/yours/{rel}')
+    for rel in placed:
+        ours.setdefault(rel, []).append(sha(os.path.join(staging, rel)))
+    SN.save_refresh_state(bundle, R.name, st)     # before anything is replaced
+    changed, old_walls = [], None
+    for rel in sorted(set(old) | set(now) | set(placed)):
         if rel == 'MANIFEST.txt' or rel.startswith(f'{PREVIOUS}/'):
             continue
         cur, new = os.path.join(folder, rel), os.path.join(staging, rel)
-        keep = _kept(rel, placed.get(rel) if rel in placed else old[rel]['blob'])
-        differs = rel not in old or rel not in placed or old[rel]['sha'] != sha(new)
-        if keep and differs:
+        keep = (rel in old or rel in placed) and _kept(rel, placed.get(rel) if rel in placed else old[rel]['blob'])
+        was = old[rel]['sha'] if rel in old else None
+        rk, prev = os.path.join(folder, PREVIOUS, f'r{base}', rel), os.path.join(folder, PREVIOUS, rel)
+        if keep and was != (sha(new) if rel in placed else None):
             changed.append(rel)
-            if rel in old and os.path.exists(cur):
-                _keep_old(folder, rel, k)
-        elif keep:                                # not changed since the last run; a refused refresh may have kept one
-            for stale in (os.path.join(folder, PREVIOUS, rel), os.path.join(folder, PREVIOUS, f'r{k}', rel)):
+            if was and not os.path.exists(rk) and os.path.isfile(cur) and sha(cur) == was:
+                _copy_old(cur, rk)
+            if was and os.path.exists(rk):
+                _copy_old(rk, prev)
+            elif os.path.isfile(prev):
+                os.remove(prev)
+        elif keep:                                # as the last run saw it
+            for stale in (prev, rk):
                 if os.path.isfile(stale):
                     os.remove(stale)
         if rel not in placed:
             if os.path.exists(cur):
                 os.remove(cur)
         elif not os.path.exists(cur) or sha(cur) != sha(new) or os.stat(cur).st_nlink > 1:
+            if rel == 'walls.svg' and os.path.exists(cur) and rel not in yours and sha(cur) != sha(new):
+                old_walls = prev if os.path.exists(prev) and sha(prev) == sha(cur) else os.path.join(staging, 'walls.old.svg')
+                if old_walls != prev:             # the ids in out/ are of this trace, not the last run's
+                    shutil.copyfile(cur, old_walls)
             os.makedirs(os.path.dirname(cur), exist_ok=True)
             os.replace(new, cur)
-    edits = []
+    edits = {}
+    applied, kept, deleted = (st.setdefault(x, v) for x, v in (('applied', {}), ('kept', {}), ('deleted', [])))
+
+    def set_aside(name, p):
+        """The agent's out/<name> to previous/, unless mg wrote it: then the agent's is where it went before."""
+        if sha(p) != applied.get(name):
+            kept[name] = _keep_out(folder, name, last)
+            _copy_old(p, os.path.join(folder, PREVIOUS, 'out', name))
+        os.remove(p)
     for name in R.outputs:
         p = os.path.join(folder, 'out', name)
         if R.name == REVIEWER:                    # each review writes its own findings and report
-            if os.path.exists(p):
-                _keep_out(folder, name, k)
+            if os.path.exists(p) and not same:
+                _keep_out(folder, name, last)
                 os.remove(p)
             continue
         z = os.path.join(bundle.zone, name)
+        known, at = SN.baseline(bundle, R.name, name)
         if not os.path.exists(z):
+            if known and at is not None:
+                if name not in deleted:
+                    deleted.append(name)
+                    if os.path.exists(p):
+                        set_aside(name, p)
+                mine = f'; yours is {kept[name]}' if name in kept else ''
+                edits[name] = (f'{name} (a person deleted it in zones/ since your last run, so out/{name} is gone '
+                               f'too{mine}; nothing puts it back unless you write it again)')
             continue
-        known, base = SN.baseline(bundle, R.name, name)
+        if name in deleted:
+            deleted.remove(name)
         with open(z, 'rb') as fh:
             data = fh.read()
         zones[name] = blob_of(data)
-        if known and zones[name] == base:         # nobody touched it: out/ is the agent's
+        if known and zones[name] == at:           # nobody touched it: out/ is the agent's
             continue
         text = _as_placed(R, name, data, css, repo)
-        kept = f'{PREVIOUS}/r{k}/out/{name}'      # there already when a refused refresh applied the edit
         if os.path.exists(p) and sha_of(text) != sha(p) and git_blob(p) != zones[name]:
-            kept = _keep_out(folder, name, k)
-            _copy_old(p, os.path.join(folder, PREVIOUS, 'out', name))
-            os.remove(p)
+            set_aside(name, p)
+        elif os.path.exists(p) and sha(p) != applied.get(name):
+            kept.pop(name, None)                  # the agent has the same version
         if not os.path.exists(p):
             os.makedirs(os.path.dirname(p), exist_ok=True)
             with open(p, 'wb') as fh:
                 fh.write(text)
             os.chmod(p, 0o644)
-        mine = f', yours is {kept}' if os.path.exists(os.path.join(folder, kept)) else ''
+        applied[name] = sha(p)
+        mine = f', yours is {kept[name]}' if name in kept else ''
         if known:
-            edits.append(f'{name} (a person changed it in zones/ since your last run; out/{name} is now that '
-                         f'version{mine})')
+            edits[name] = (f'{name} (a person changed it in zones/ since your last run; out/{name} is now that '
+                           f'version{mine})')
         elif mine:
-            edits.append(f'{name} (zones/ differs from your out/ and no record says who changed it last; out/{name} is '
-                         f'now the zones/ version{mine})')
-    return changed, edits
+            edits[name] = (f'{name} (zones/ differs from your out/ and no record says who changed it last; out/{name} '
+                           f'is now the zones/ version{mine})')
+    SN.save_refresh_state(bundle, R.name, st)
+    return changed, edits, old_walls
 
 
 def remap_traced(bundle, folder, old_walls, new_walls):
@@ -644,6 +732,12 @@ def _cells_made_of(folder):
                             if os.path.exists(os.path.join(folder, n))).encode())
 
 
+def first_review(bundle):
+    """Whether no review of the map was ever taken."""
+    from . import review
+    return not any(lp.get('rounds') for lp in review.record(bundle).get('loops', []))
+
+
 def cut_cells(bundle, folder=None, workers=None, repo='.'):
     """The reviewer's pictures, cut by mg when its sandbox is refreshed (SPEC 29, tooling plan B.2): the sandbox's
     skill/cells.py, run on it with the run folder's cells-cache/, so the height, texture and original pictures of cells
@@ -652,7 +746,7 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     their neighbours, or every cell again when the layers or the traced lines changed (a surveyor rerun). Each changed
     cell has before.webp, the same view of previous/map.svg (the map the last review saw); the others lose an older
     one. A cell with nothing drawn in it any more loses its folder, and index.json lists the drawn ones. Returns (its
-    summary line, the changed cells: 'all' at the first review, or a list); a failure is a line too, and the reviewer
+    summary line, the changed cells since the last review: 'all' before the first one is taken, or a list); a failure is a line too, and the reviewer
     can cut them."""
     import sys
     from . import session as SN
@@ -661,7 +755,8 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     root = os.path.join(folder, 'views', 'cells')
     prev, now_map = os.path.join(folder, PREVIOUS, 'map.svg'), os.path.join(folder, 'map.svg')
     index, made = os.path.join(root, 'index.json'), os.path.join(root, 'cut.json')
-    state = {'map': sha(now_map), 'of': _cells_made_of(folder)}
+    before = sha(prev) if os.path.exists(prev) else sha(now_map)      # the map the last review saw
+    state = {'map': sha(now_map), 'prev': before, 'of': _cells_made_of(folder)}
 
     def doc_of(p):
         try:
@@ -673,24 +768,33 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
         return [n for n in (os.listdir(root) if os.path.isdir(root) else []) if re.fullmatch(r'[A-O]-\d{1,2}', n)
                 and os.path.isdir(os.path.join(root, n))]
     was, drawn = doc_of(made), doc_of(index).get('drawn')
-    cells = 'all'
-    if folders():
-        cells = changed_cells(prev, now_map) if os.path.exists(prev) else []
-    if cells == 'all' or drawn is None or was.get('of') != state['of'] or (
-            was.get('map') != state['map'] and not (os.path.exists(prev) and sha(prev) == was.get('map'))):
+    changed = changed_cells(prev, now_map) if os.path.exists(prev) else []
+    state['cells'] = changed
+    if not folders() or drawn is None or was.get('of') != state['of']:
         todo = 'all'
+    elif was.get('map') == state['map']:
+        todo = []
+    elif was.get('map') == before:
+        todo = changed
+    elif was.get('prev') == before:               # a second refresh in one review: both differ from the last review's
+        todo = sorted(set(changed) | set(was.get('cells', [])))
     else:
-        gone = [c for c in drawn if not os.path.exists(os.path.join(root, c, 'sheet.webp'))]
-        todo = sorted(set(gone) | set(cells if was['map'] != state['map'] else []))
+        todo = 'all'
+    if todo != 'all':
+        todo = sorted(set(todo) | {c for c in drawn if not os.path.exists(os.path.join(root, c, 'sheet.webp'))})
+    first = first_review(bundle)
+    # no old map to compare with, and the pictures are of neither: every cell may have changed
+    cells = 'all' if first or (todo == 'all' and not os.path.exists(prev) and was.get('map') not in (None, state['map'])) \
+        else changed
     SN.update_run(bundle, REVIEWER, cells_changed=cells)
     for c in folders():
-        before = os.path.join(root, c, 'before.webp')
+        crop = os.path.join(root, c, 'before.webp')
         if todo == 'all' or c in todo:            # cut again, or nothing is drawn there now
             shutil.rmtree(os.path.join(root, c))
-        elif c not in cells and os.path.exists(before):
-            os.remove(before)
+        elif c not in changed and os.path.exists(crop):
+            os.remove(crop)
     if not todo:
-        return 'no cell changed since the last review: the cell pictures stand', cells
+        return 'no cell to cut again: the cell pictures stand', cells
     if os.path.exists(made):                      # until this cut is through
         os.remove(made)
     args = [sys.executable, os.path.join(folder, 'skill', 'cells.py'), '--cache', os.path.join(bundle.root, CELLS_CACHE)]
@@ -708,11 +812,11 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
         asked = doc_of(os.path.join(folder, 'round.json'))
         atomic_write(index, json_text({'drawn': sorted(folders(), key=lambda c: (int(c[2:]), c[0])),
                                        'review': f'{asked.get("loop", 1)}.{asked.get("review")}', 'at': SN.now()}))
-    for c in folders() if cells != 'all' else []:
-        if c in cells:
+    for c in folders():
+        if c in changed:
             before_picture(prev, c, os.path.join(root, c, 'before.webp'))
     atomic_write(made, json_text(state))
-    again = ' (every cell again: the layers, the traced lines or the viewer changed)' if todo == 'all' != cells else ''
+    again = ' (every cell again: the layers, the traced lines or the viewer changed)' if todo == 'all' and was else ''
     return lines[0] + again, cells
 
 
@@ -788,16 +892,17 @@ def _wrappers(folder, R, repo, placed, home):
         placed[rel] = None
 
 
-def _seed_out(folder, R, placed, only_missing=False):
+def _seed_out(folder, R, placed, only_missing=False, leave=()):
     """out/ starts with a writable copy of each output the role starts from (its previous one or the prepared file),
     so the agent edits it there directly: the placed file is read-only, and a copy that kept its mode could not be
-    written (SPEC 29). On a refresh only a missing one is seeded: out/ is the agent's. The reviewer starts from
+    written (SPEC 29). On a refresh only a missing one is seeded: out/ is the agent's
+    (and one a person deleted in zones/, in `leave`, is not). The reviewer starts from
     nothing. Returns the paths, relative."""
     if R.name == REVIEWER:
         return []
     seeded = []
     for name in R.outputs:
-        if name in placed and not (only_missing and os.path.exists(os.path.join(folder, 'out', name))):
+        if name in placed and name not in leave and not (only_missing and os.path.exists(os.path.join(folder, 'out', name))):
             dst = os.path.join(folder, 'out', name)
             shutil.copyfile(os.path.join(folder, name), dst)
             os.chmod(dst, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
@@ -1036,7 +1141,8 @@ def take_out(bundle, repo='.', role='cartographer'):
         raise SystemExit(f'{folder}: the sandbox fails L11, nothing copied:\n  ' + '\n  '.join(problems))
     if role == REVIEWER:
         return _take_review(bundle, folder, t0)
-    _people_first(bundle, folder, R, repo)
+    _people_first(bundle, folder, R, repo)        # before a long check; again just before the copy (_copy_out)
+    _parses(bundle, folder, R, repo)
     findings = _read_findings(folder)
     errors, summary = role_check(bundle, folder, R, repo)
     if errors:
@@ -1047,40 +1153,68 @@ def take_out(bundle, repo='.', role='cartographer'):
         _ran(bundle, role, t0, ok=False, failed=f['id'])
         raise SystemExit(f'{bundle.map}: {summary}; nothing copied. Recorded as {f["id"]} in {role}.status.json: the '
                          f'coordinator reruns or accepts it, `mapgen next {bundle.map}` gives both commands')
-    copied = _copy_out(bundle, folder, R, findings, lambda took: f'{summary}; agent-out took {took} into zones/')
+    copied = _copy_out(bundle, folder, R, findings, lambda took: f'{summary}; agent-out took {took} into zones/', repo=repo)
     bundle.log('agent-out', t0, role=role, copied=','.join(copied), findings=len(findings))
     _ran(bundle, role, t0, ok=True)
     return copied
 
 
+def _parses(bundle, folder, R, repo='.'):
+    """Refuse outputs that do not parse, or that the next agent-in could not read, with the parser's words."""
+    from lxml import etree
+    bad = []
+    with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
+        css = fh.read()
+    for name in R.outputs:
+        p = os.path.join(folder, 'out', name)
+        if not os.path.exists(p):
+            continue
+        with open(p, 'rb') as fh:
+            data = fh.read()
+        try:
+            if name.endswith('.svg'):
+                etree.fromstring(data, etree.XMLParser(huge_tree=True))
+            else:
+                json.loads(data.decode('utf-8'))
+            _as_placed(R, name, data, css, repo)
+        except (Exception, SystemExit) as e:      # whatever it stumbles on, the agent gets to read it
+            bad.append(f'out/{name}: {e or type(e).__name__}')
+    if bad:
+        raise SystemExit(f'{folder}: an output does not parse, nothing copied:\n  ' + '\n  '.join(bad))
+
+
 def _people_first(bundle, folder, R, repo='.'):
-    """Refuse an agent-out that would write over a person's edit: an output that changed in zones/ since the refresh
-    (session.baseline; a sandbox with no record: that is no longer what agent-in placed). Nothing is copied; the
-    agent's versions are kept in previous/r<k>/out/ too, and the message names both files."""
+    """Refuse an agent-out that would write over a person's edit: an output that changed in zones/, or went, since the
+    refresh (session.baseline; a sandbox with no record: that is no longer what agent-in placed). Nothing is copied;
+    the agent's versions are kept in previous/r<k>/out/ too, and the message names both files."""
     from . import session as SN
     clash, man = [], read_manifest(folder)
     k = (SN.last_run(bundle, R.name) or {'round': 0})['round']
     for name in R.outputs:
         p, z = os.path.join(folder, 'out', name), os.path.join(bundle.zone, name)
-        if not (os.path.exists(p) and os.path.exists(z)):
+        known, at = SN.baseline(bundle, R.name, name)
+        if not os.path.exists(p):
             continue
-        with open(z, 'rb') as fh:
-            data = fh.read()
-        if blob_of(data) == git_blob(p):
-            continue
-        known, base = SN.baseline(bundle, R.name, name)
-        if known:
-            same = blob_of(data) == base
+        theirs = 'theirs'
+        if not os.path.exists(z):
+            same, theirs = not known or at is None, 'deleted there'
         else:
-            with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
-                same = name in man and sha_of(_as_placed(R, name, data, fh.read(), repo)) == man[name]['sha']
+            with open(z, 'rb') as fh:
+                data = fh.read()
+            if blob_of(data) == git_blob(p):
+                continue
+            if known:
+                same = blob_of(data) == at
+            else:
+                with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
+                    same = name in man and sha_of(_as_placed(R, name, data, fh.read(), repo)) == man[name]['sha']
         if not same:
-            clash.append(f'{z} (theirs) and {os.path.join(folder, _keep_out(folder, name, k))} (the {R.name}\'s)')
+            clash.append(f'{z} ({theirs}) and {os.path.join(folder, _keep_out(folder, name, k))} (the {R.name}\'s)')
     if clash:
         raise SystemExit(
             f'{bundle.map}: a person changed the {R.name}\'s output in zones/ since its sandbox was refreshed; their edit '
             'wins, nothing copied:\n  ' + '\n  '.join(clash) + f'\nRun `mapgen agent-in {bundle.map} --role {R.name}` '
-            f'(out/ becomes their version, the {R.name}\'s stays in previous/), then resume the {R.name} with the new '
+            f'(out/ follows zones/, the {R.name}\'s version stays in previous/), then resume the {R.name} with the new '
             f'{os.path.join(folder, START)}')
 
 
@@ -1109,7 +1243,7 @@ def role_check(bundle, folder, R, repo='.'):
     return errors, f'extract cover fails ({shares})'
 
 
-def _copy_out(bundle, folder, R, findings, what, accepted=None):
+def _copy_out(bundle, folder, R, findings, what, accepted=None, repo='.'):
     """The role's outputs from out/ to zones/ (read-only copies), the surveyor's trim replayed, the run recorded
     (notes.record_run, with `accepted` when the coordinator let a failure through) and the open review loop told.
     `what` gives the history line from the names copied. Returns them."""
@@ -1117,6 +1251,7 @@ def _copy_out(bundle, folder, R, findings, what, accepted=None):
     from . import review
     if R.draws and LY.px_folder(folder):          # their boxes and words are in px (layout.units_box)
         findings = [{**f, 'units': 'px'} for f in findings]
+    _people_first(bundle, folder, R, repo)
     copied, was = [], _zones_blobs(bundle, R)
     for name in R.outputs:
         p = os.path.join(folder, 'out', name)
@@ -1155,10 +1290,10 @@ def accept(bundle, role, failure, accepted, repo='.'):
     problems = verify(folder, repo, pin=False)
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11, a leak is never accepted:\n  ' + '\n  '.join(problems))
-    _people_first(bundle, folder, R, repo)
+    _parses(bundle, folder, R, repo)
     copied = _copy_out(bundle, folder, R, _read_findings(folder),
                        lambda took: f'accepted by {accepted["by"]} with {len(failure["errors"])} errors '
-                                    f'({failure["id"]}): {accepted["why"]}; took {took} into zones/', accepted)
+                                    f'({failure["id"]}): {accepted["why"]}; took {took} into zones/', accepted, repo=repo)
     bundle.log('accept', t0, role=role, failure=failure['id'], copied=','.join(copied))
     from . import session as SN
     SN.update_run(bundle, role, accepted=failure['id'])
@@ -1217,7 +1352,10 @@ def _read_findings(folder):
     if not os.path.exists(p):
         return []
     with open(p, encoding='utf-8') as fh:
-        findings = json.load(fh)
+        try:
+            findings = json.load(fh)
+        except ValueError as e:
+            raise SystemExit(f'{p}: does not parse, nothing copied: {e}') from None
     if not isinstance(findings, list) or any(not (isinstance(f, dict) and f.get('id') and f.get('text'))
                                               for f in findings):
         raise SystemExit(f'{p}: want a list of findings, each with an id and a text')

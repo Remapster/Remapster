@@ -8,9 +8,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest import mock
 
-from tools.mapgen import cli, notes as N, review as R, sandbox
+from tools.mapgen import cli, notes as N, review as R, sandbox, session
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import test_sandbox as TS
@@ -382,6 +384,45 @@ class Sandbox(unittest.TestCase):
         with open(self.path('out', 'review.md'), 'w') as fh:
             fh.write(report)
 
+    def reviewed(self):
+        """Stand in for a review taken: run.json's run ends, and the loop has had a review."""
+        session.update_run(self.b, 'reviewer', end='then')
+        p = mock.patch('tools.mapgen.sandbox.first_review', return_value=False)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_an_edit_during_a_review_keeps_what_changed(self):
+        """Second review of #58, 2: until the review is taken a refresh compares with the last one taken, and leaves
+        the reviewer's out/ alone."""
+        self.write_out([finding('cartographer', 'high', 'B-2')], '## Notes\n- street: followed\n')
+        sandbox.take_out(self.b, self.repo.root, role='reviewer')
+        with open(self.path('map.svg')) as fh:
+            seen = fh.read()
+        time.sleep(1.1)                                                    # run.json's times are in seconds
+        session.start_run(self.b, 'cartographer', None, end='then')
+        for step in ('cartographer', 'decorator', 'compose'):
+            R.step_done(self.b, step)
+
+        def put(name, text):
+            with open(os.path.join(self.b.zone, name), 'w') as fh:
+                fh.write(text)
+        put('map.svg', MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,60"'))
+        sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        self.write_out([], '## mine\n')
+        put('labels.json', json.dumps({'units': 'px', 'labels': []}))      # a person, during review 2
+        for _ in range(2):
+            sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+            with open(self.path('previous', 'map.svg')) as fh:
+                self.assertEqual(fh.read(), seen)
+            with open(self.path('START.md')) as fh:
+                start = fh.read()
+            self.assertIn('Roles that reran: cartographer.', start)
+            self.assertRegex(start, r'Inputs changed: [^\n]*labels\.json, map\.svg')
+            self.assertIn('your out/ is as you left it', start)
+            with open(self.path('out', 'review.md')) as fh:
+                self.assertEqual(fh.read(), '## mine\n')
+        self.assertTrue(sandbox.changed_cells(self.path('previous', 'map.svg'), self.path('map.svg')))
+
     def test_files(self):
         self.assertTrue(self.folder.endswith('review-in'))
         man = sandbox.read_manifest(self.folder)
@@ -455,6 +496,7 @@ class Sandbox(unittest.TestCase):
         TS.extracted(self.b, 100)                                         # the surveyor's replay, with walls.svg
         self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
         self.assertIn('walls.svg', sandbox.read_manifest(self.folder))
+        self.reviewed()
         TS.extracted(self.b, 140)                                         # a surveyor rerun retraced it
         self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
         self.assertTrue(os.path.exists(self.path('previous', 'walls.svg')))
@@ -564,6 +606,9 @@ class Sandbox(unittest.TestCase):
         for name in ('map', 'roles', 'height.L0', 'sheet'):           # with its sidecar (`xi px` on a cell picture)
             with open(self.path('views', 'cells', cells[0], f'{name}.json')) as fh:
                 self.assertEqual(json.load(fh)['format'], 'ximap-picture/1')
+        self.assertIn('the cell pictures stand', sandbox.cut_cells(self.b, self.folder, workers=1)[0])
+        self.assertEqual(session.last_run(self.b, 'reviewer')['cells_changed'], 'all')    # the first review: every cell
+        self.reviewed()
         self.assertEqual(sandbox.cut_cells(self.b, self.folder, workers=1)[1], [])    # nothing changed
         with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:
             fh.write(MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,60"'))
@@ -576,6 +621,13 @@ class Sandbox(unittest.TestCase):
         self.assertIn(f'{3 * len(drawn)} pictures from the cache', line)
         for c in drawn:
             self.assertTrue(os.path.exists(self.path('views', 'cells', c, 'before.webp')), c)
+        with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:        # a person's edit in the same review
+            fh.write(MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,64"'))
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        line, again = sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.assertIn('B-2', again)
+        self.assertNotIn('every cell again', line)
+        self.assertTrue(os.path.exists(self.path('views', 'cells', 'B-2', 'before.webp')))
         self.assertEqual(sorted(os.listdir(cache)), kept)
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
         with open(os.path.join(self.b.root, 'log.txt')) as fh:
@@ -603,6 +655,7 @@ class Sandbox(unittest.TestCase):
                 '</g></svg>')
         compose(MAP.replace('</svg>', spot), TS.PX_DRAWING.replace('</svg>', wall))
         sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.reviewed()
         self.assertIn('M-13', there())
         self.assertIn('M-13', index()['drawn'])
         compose(MAP, TS.PX_DRAWING)                                                       # the spot is gone
@@ -613,6 +666,7 @@ class Sandbox(unittest.TestCase):
         self.assertEqual(sorted(index()['drawn']), there())
         self.assertIn('A-1', there())
 
+        self.reviewed()
         TS.extracted(self.b, 100)                                         # the surveyor reran: new layers, a trace
         self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
         self.assertTrue(os.path.exists(self.path('walls.svg')))

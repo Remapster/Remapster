@@ -152,9 +152,10 @@ def prompt(bundle, role, repo='.'):
     return SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo)
 
 
-def start_agent(bundle, role, feedback, out, repo='.', pin=True):
+def start_agent(bundle, role, feedback, out, repo='.', pin=True, failed=False):
     """agent-in for the role (its sandbox made, or refreshed: never discarded), the reviewer's cells, and the message
-    to start or resume its agent with. A failed stage's errors go into the message verbatim."""
+    to start or resume its agent with. A `failed` stage's errors go into the message verbatim; other `feedback` says
+    why a review sent the role back."""
     from . import session as SN
     SN.clear_done(bundle, role)
     folder = S.build(bundle, repo, role=role, by='runner', pin=pin)
@@ -166,7 +167,7 @@ def start_agent(bundle, role, feedback, out, repo='.', pin=True):
         line, cells = S.cut_cells(bundle, folder, repo=repo)
         out.append(line)
     if feedback:
-        SN.update_run(bundle, role, feedback=feedback, why='failed stage')
+        SN.update_run(bundle, role, feedback=feedback, failed=failed, why='failed stage' if failed else 'findings')
     if feedback or cells is not None:
         S.set_start(bundle, role, folder, repo, cells)
     out.append(f'next: start (or resume) the remapster-{role} agent with this message, then run '
@@ -253,7 +254,7 @@ def advance(bundle, repo='.', rerun=False, by='runner', pin=True, done=None):
             if n['step'] != 'decide' or not n['feedback']:
                 raise Stop(f'--rerun: no failed role to rerun; next: {n["step"]} ({n["why"]})')
             role = next(r for r in R.AGENTS if r in n['feedback'])     # a failed compose: the first role it names
-            start_agent(bundle, role, n['feedback'][role], out, repo, pin=pin)
+            start_agent(bundle, role, n['feedback'][role], out, repo, pin=pin, failed=True)
             return 0, out
         for _ in range(8):                        # compose, then an agent or a stop
             n = R.next_step(bundle)
