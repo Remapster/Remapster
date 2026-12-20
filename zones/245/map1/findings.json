@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "245",
- "next_id": 23,
+ "next_id": 24,
  "rounds": [
   {
    "loop": 1,
@@ -69,6 +69,18 @@
     "decorator:lower-auction-house": "followed"
    },
    "summary": "The map is close to the game's own map and reads well: every shop, landmark and name is there, the rooms open at their doors, and no wall crosses a way people walk. One thing must be put right: the stairway to Upper Jeuno is cut off at about half its length, in the pictures and so on the map. The rest are blemishes."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-20T19:08Z",
+   "reviewed": {
+    "decor.svg": "05c30a9ef149b6d8415f7b540bb3c3ba516c7c5c",
+    "drawing.svg": "fbd8b3e5dc7d9fe39d574195bc0749acf3926ab7",
+    "labels.json": "8e061f8fa7131520b3f69aaaa2cc50d87946c0e4",
+    "map.svg": "555fff94fa1ea2a1ba1df749d9c83a233ac3b9ad"
+   },
+   "summary": "The stairway to Upper Jeuno now runs its whole length, so the notes keep-context and five-problems and the place in review-stairs, marked not followed in review 1, are now followed. Every finding for a role is fixed. What is left is a tiny overshoot in the Chocobo Stables and the ragged height tones, which are for compose."
   }
  ],
  "findings": [
@@ -850,7 +862,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The stairway to Upper Jeuno is cut off at (1100,600); it goes on to about (1025,486)",
@@ -873,6 +885,13 @@
       "L0.ops",
       "north-stairs"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "L0 now shows the flight climbing evenly to about +13 at (1032,488), and floor-11 follows it as one curved band to that end. The ring lines stop short of it and the arrow stands clear."
     }
    ]
   },
@@ -888,7 +907,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "A ceiling still covers the lower part of the Port Jeuno stairway in the pictures",
@@ -911,6 +930,13 @@
       "L0.ops",
       "north-stairs"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "height L0 falls evenly from the hall to below -6 at the far end, with no jump at x 1304, and the texture shows treads all the way to (1476,753)."
     }
    ]
   },
@@ -930,7 +956,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The Chamber's gold fill and the hedge cover the Chamber's walls",
@@ -953,6 +979,13 @@
       "chamber.block",
       "hedge.square"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The Chamber's outline shows at full width all round and the hedge stands clear of it. This is not the point of F008, which was about a gold fill on only half of the block; that stays fixed."
     }
    ]
   },
@@ -971,7 +1004,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The label Aldo's Room stands nearer to the passage than to the room",
@@ -993,6 +1026,13 @@
      "changed": [
       "place.aldos-room"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A short leader now ends inside room 457 and crosses only that room's outline."
     }
    ]
   },
@@ -1012,7 +1052,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Some leaders have a small kink or a slant where they should run level",
@@ -1038,6 +1078,13 @@
       "shop.gems",
       "building.stables"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All the leaders named run level into their text, with one clean bend. This is not the point of F003 (a flight not drawn) or F008 (the Chamber's fill); both stay as they are."
     }
    ]
   },
@@ -1062,6 +1109,43 @@
     {
      "loop": 2,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the pale patch still lies on the street west of ledge-ta5cc5, and the dark tone still stops short of the corner at (1032,1062). It is for compose."
+    }
+   ]
+  },
+  {
+   "id": "F023",
+   "agent": "decorator",
+   "cell": "G-12/b1",
+   "box": [
+    868,
+    1462,
+    908,
+    1500
+   ],
+   "ids": [
+    "stalls.454"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 2,
+   "title": "Two stall lines in the Chocobo Stables stick out through the room's wall",
+   "text": "The stall lines of stalls.454 end at (892,1497) and (904,1477), 1 to 2 px outside the east side of the room's outline floor-15, so two small stubs show beyond the wall. Right: end both on the outline, at about (891,1496) and (903,1476).",
+   "history": [
+    {
+     "loop": 2,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
