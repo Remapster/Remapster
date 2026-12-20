@@ -445,12 +445,16 @@ class DecoratorFiles(FX.Decorator):
             sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
 
     def test_agent_out_takes_the_outputs_with_no_check(self):
-        """No software check decides on the decorator's files: agent-out takes them once the sandbox is clean, here
-        with a stairs group and a door symbol an older decor.svg had, and with labels compose would refuse nothing
-        for."""
+        """No software check decides on the decorator's files: agent-out takes them once the sandbox is clean, with
+        labels compose would refuse nothing for. The one rule it holds them to: a stairs group and a door symbol an
+        older decor.svg had are refused, by name, until the decorator takes them out (2026-12-20)."""
         self.write(decor=FX.OLD_DECOR, labels=({**FX.SHOP, 'anchor': {'map': [300, 300]}}, FX.STREET), px=True)
         FX.write_json(self.path('out', 'handoff.json'), [{'id': 'east-steps', 'text': 'steps east of the shop',
                                                           'applies_to': {'box': [400, 160, 480, 400]}}])
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root, role='decorator')
+        self.assertIn('flight.east (stairs), door.east (doors)', str(e.exception))
+        self.write(decor=FX.DECOR, px=True)
         self.assertEqual(sandbox.take_out(self.b, self.repo.root, role='decorator'), ['decor.svg', 'labels.json'])
         st = notes.status(self.b, 'decorator')
         self.assertEqual(st['handoff'][0]['by'], 'decorator')

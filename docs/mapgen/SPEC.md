@@ -455,11 +455,11 @@ It stops after 3 rounds or when a round changes nothing.
 
 ### 9.5 The gallery (attempt 3)
 
-`docs/mapgen/gallery/` holds 8 to 12 curated pairs. Each is a height map crop (lighter is higher, dark lines where the floor ends or steps by more than 1 yalm) beside Spalose's art at the same spot, with a one-line caption saying what the simplification is: straight street walls, a plaza, a stairwell, a bridge, a raised walkway, a building block, a natural edge, a water edge. `gallery.json` lists the spots (map key, centre and size in map units, caption). `python -m tools.mapgen gallery` builds them from the zones that have both data and art. The art crop is taken at the art's measured offset, or at a spot's own `art_shift` where a map's art is drawn off the data.
+`docs/mapgen/gallery/` holds 8 to 12 curated pairs. Each is a height map crop (lighter is higher, dark lines where the floor ends or steps by more than 1 yalm) beside Spalose's art at the same spot, with a one-line caption saying what the simplification is: straight street walls, a plaza, a stairwell, a bridge, a raised walkway, a building block, a natural edge, a water edge. The map draws no stairs and no door symbols (2026-12-19), so a caption of a spot with a flight says what is still wanted there (straight side walls, plain floor) and never describes treads (2026-12-20); a test holds every caption to it. `contact.webp` keeps the captions it was built with until the next `gallery` build. `gallery.json` lists the spots (map key, centre and size in map units, caption). `python -m tools.mapgen gallery` builds them from the zones that have both data and art. The art crop is taken at the art's measured offset, or at a spot's own `art_shift` where a map's art is drawn off the data.
 
 - Committed: `gallery.json`, each pair as `<map>-<id>.webp`, and `contact.webp` with every pair and caption. The height map is our measurement (Q5), and the art is the project's.
 - Not committed: `<map>-<id>.texture.png`, the same pair with the texture map crop in front. It is a Square Enix render, so it stays in the work root's `cache/gallery/`. `agent-in` copies it when it exists.
-- **Never from the target zone.** `agent-in` copies `gallery.json` and the pairs and triples of every spot whose zone is not the one being drawn. `verify` fails on a gallery file whose name starts with the target zone. For 245 there are no 245 spots at all: the first gallery uses 230, 235 and 100.
+- **Never from the target zone.** `agent-in` copies `gallery.json` and the pairs and triples of every spot whose zone is not the one being drawn; its copy of `gallery.json` holds only those spots' captions (2026-12-20). `verify` fails on a gallery file whose name starts with the target zone. For 245 there are no 245 spots at all: the first gallery uses 230, 235 and 100.
 
 Amended for attempt 4: the gallery grows to 11 spots, adding a terrace with fanned steps and a row of market stalls from 235. Zones 236, 244 and 246 were built for it, but Spalose's art for them is drawn at another scale and place than the data (its Port Jeuno docks are much narrower than the data's and sit further east), so a crop at the same spot does not show the same place. They give no spots. A crossbar over a sunken channel has no aligned example in the zones built so far.
 
@@ -770,7 +770,7 @@ Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's 
 
 ## 19. The decorator (pipeline step 5)
 
-**Removed 2026-12-19** (tooling plan, P2): `decorcheck` and the decorator's `stairs` and `doors` groups are gone; `agent-out --role decorator` copies after `verify`.
+**Removed 2026-12-19** (tooling plan, P2): `decorcheck` and the decorator's `stairs` and `doors` groups are gone; `agent-out --role decorator` copies after `verify`. Amended 2026-12-20: `agent-out` refuses a `decor.svg` or `drawing.svg` with shapes on a `stairs` or `doors` layer (data-layer or group), a stair tread or a door symbol, naming each, and copies nothing; the role gets the refusal back like any other and takes them out itself.
 
 Added 2026-12-15 after the owner approved cartographer pass 2 of 245 ("looks right"). The decorator adds the flourish of the game's own map on top of the approved floorplan: landmarks first, then the decorations that say why floor outside rooms is not walked, then labels and leader lines. Its instructions are the skill `remapster-decorator` (section 21; `agent/DECORATOR.md` before).
 
@@ -818,7 +818,7 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 | command | what it does |
 |---|---|
 | `agent-in <map> --role R [--force]` | make or refresh a role's sandbox in the map's run folder (section 29) |
-| `agent-out <map> --role R` | check the sandbox and the outputs (the surveyor's trim by `extract cover`), copy them to `zones/`, take the role's answers and handoff, and record the run; a failure copies nothing (22.7) |
+| `agent-out <map> --role R` | check the sandbox and the outputs (the surveyor's trim by `extract cover`; no stairs or door symbols in a drawing or decor, section 19), copy them to `zones/`, take the role's answers and handoff, and record the run; a failure copies nothing (22.7) |
 | `stale <map>` | each role, stale or not, and why; the outputs that wait for the owner's merge |
 | `notes <map>` | check the notes and status files: format, leaks; the outputs that wait for the owner's merge |
 | `notes pending <map> --role R --by WHO --what WHY` | record the role's current inputs and outputs by hand (`run` does it) |
@@ -1149,7 +1149,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 **Commits.** One after each `agent-out`, each `compose` and each review, with the map's folder in `zones/` and its ornament file, by `ownerName` and `ownerEmail` of `local.settings.json` (else git's user), ending with `commitTrailer` if set. Merging the PR approves the roles' outputs (section 21).
 
-**The end.** `sheets` runs, the sheets are committed, and `<run>/pr/body.md` has the PR's text: how the run ended, the findings, failures let through, decisions, times and session ids.
+**The end.** `sheets` runs, the sheets are committed, and `<run>/pr/body.md` has the PR's text: how the run ended, the findings, failures let through, decisions, times and session ids. The findings are counted for this run only, those raised since the last `mg fresh` and older ones the reviewer or a person ruled on again since; the earlier runs' get one short line of their own (2026-12-20).
 
 **Files of a run** (`<run>/`): `run.json` (mg's record), `run.lock`, `sessions/<role>-r<k>.msg`, `.json` and `.err`, `agents.json` and `role-settings.json`, the sandboxes, `timings.tsv`, `pr/`.
 

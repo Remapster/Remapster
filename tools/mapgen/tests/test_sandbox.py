@@ -1129,6 +1129,39 @@ class RefreshTests(Sandbox):
         self.assertRegex(str(e.exception), r'out/drawing\.svg: .*(mismatch|tag)')
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
 
+    def test_stairs_and_door_symbols_are_refused(self):
+        """The map draws neither (2026-12-19): agent-out names every such shape and copies nothing, so the role gets
+        it back and takes them out itself; nothing is removed for it."""
+        self.out(PX_DRAWING.replace('</g>', '<rect id="door-1" data-layer="doors" class="rm-s-wall_built" x="80" '
+                                            'y="240" width="8" height="80"/></g>'))
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('the map draws no stairs and no door symbols, nothing copied', str(e.exception))
+        self.assertIn('out/drawing.svg: 1 shapes', str(e.exception))
+        self.assertIn('door-1 (doors)', str(e.exception))
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+        self.out(PX_DRAWING)
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
+        decor = ('<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">\n'
+                 '<g id="market-street">\n'
+                 '<g id="flight.a" data-layer="stairs"><path class="rm-s-step" d="M100,100 L120,100"/></g>\n'
+                 '<use id="door.b" data-layer="doors" href="#rm-door" x="80" y="240"/>\n'
+                 '<g id="fountain" data-layer="landmarks"><use href="#rm-door" x="300" y="300"/>'
+                 '<path class="rm-s-step" d="M300,320 L320,320"/></g>\n'
+                 '<use id="well" data-layer="decorations" href="#rm-well" x="400" y="300"/>\n'
+                 '</g>\n</svg>\n')
+        with open(os.path.join(folder, 'out', 'decor.svg'), 'w') as fh:
+            fh.write(decor)
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root, role='decorator')
+        self.assertIn('out/decor.svg: 4 shapes', str(e.exception))
+        for want in ('flight.a (stairs)', 'door.b (doors)', 'fountain (a door symbol)', 'fountain (a stair)'):
+            self.assertIn(want, str(e.exception))
+        self.assertNotIn('well', str(e.exception))
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'decor.svg')))
+        self.assertEqual(len(sandbox.stairs_or_doors(os.path.join(folder, 'out', 'decor.svg'), 'decor')), 4)
+
     def test_an_output_a_person_deleted_stays_deleted(self):
         self.out(PX_DRAWING)
         sandbox.take_out(self.b, self.repo.root)
@@ -1391,6 +1424,8 @@ class GalleryTests(Sandbox):
         self.assertIn('gallery/gallery.json', man)
         self.assertNotIn('gallery/1-own.webp', man)
         self.assertFalse(os.path.exists(self.path('gallery', '1-own.webp')))
+        with open(self.path('gallery', 'gallery.json'), encoding='utf-8') as fh:
+            self.assertEqual([s['id'] for s in json.load(fh)['spots']], ['street'])   # nor the left-out one's caption
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
     def test_target_zone_crop_fails_verify(self):
