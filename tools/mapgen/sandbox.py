@@ -46,8 +46,8 @@ written only once the refreshed sandbox passes `verify`: a refused refresh, run 
 is against the last run that ended (agent-out, or the review taken), so a second refresh before that, after a person's
 edit say, still reports everything since (session.base_run). A placed file the agent changed itself is saved in
 previous/r<k>/yours/ before it is put back, and START.md names it. START.md
-holds the round message (session.py). After a surveyor rerun the cartographer's refresh calls the traced-id remap hook
-(`remap_traced`, a stub until T1b).
+holds the round message (session.py). After a surveyor rerun the cartographer's refresh gives the drawing's traced
+ids the new trace's names (`remap_traced`).
 
 People's edits win. run.json keeps the git blob each output had in zones/ at the refresh, and the one agent-out took
 (session.baseline). An output that differs from it at the next refresh was changed by a person: it replaces out/'s copy,
@@ -836,8 +836,10 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
 
 def remap_traced(bundle, folder, old_walls, new_walls):
     """The traced-id remap hook (tooling plan B.2, D.4): after a surveyor rerun retraced walls.svg, map the drawing's
-    traced ids from the old trace to the new one. A stub until T1b fills it: no lines."""
-    return []
+    traced ids in out/drawing.svg from the old trace to the new one (svgtraced.remap_hook). Returns the report's lines
+    for START.md: ids renamed, pieces whose line the retrace changed (data-trace-gone), new lines."""
+    from .agent import svgq
+    return svgq.extension('svgtraced').remap_hook(old_walls, new_walls, os.path.join(folder, 'out', 'drawing.svg'))
 
 
 def _lock(folder, placed):
