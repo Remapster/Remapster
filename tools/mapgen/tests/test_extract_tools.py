@@ -86,8 +86,6 @@ class TrimSchemaTests(unittest.TestCase):
                      'L0.ops[6].op: one of', 'L1.target[0].source', 'L1.target[0].h: lo > hi',
                      "L0.name: two layers named 'L0'"):
             self.assertIn(want, errs)
-        self.assertEqual(XT.check_trim({**TRIM, 'layers': [{**TRIM['layers'][0], 'ops': [
-            {'op': 'notfloor', 'box': [0, 0, 1, 1]}]}]}, extra_ops=('notfloor',)), [])
 
     def test_names_and_ops_of_any_type(self):
         """A name or an op that is a list is said to be wrong; it does not crash the check."""
@@ -341,14 +339,13 @@ class RoomTests(unittest.TestCase):
             self.assertEqual([f['id'] for f in XT.small_pieces(b)], ['walkable.1.b'])
             with mock.patch.multiple(X, read_trim=mock.DEFAULT, scene=mock.DEFAULT, floor_spans=mock.DEFAULT,
                                      cover_all=mock.Mock(return_value=(None, None, {}))), _cwd(d), \
-                    mock.patch.object(XT, 'room_report', return_value=[{'room': 'sa1'}]):
-                for argv, want in ((['--small'], {'rooms': [{'room': 'sa1'}], 'small': ['walkable.1.b']}),
+                    mock.patch.object(XT, 'room_report', return_value=[{'room': 'sa1'}]), \
+                    mock.patch.object(X.NF, 'candidates', side_effect=lambda b, sp, feats, sc: [{'id': f['id']} for f in feats]):
+                for argv, want in ((['--small'], {'rooms': [{'room': 'sa1'}], 'small': [{'id': 'walkable.1.b'}]}),
                                    ([], [{'room': 'sa1'}])):
                     with redirect_stdout(io.StringIO()) as out:
                         X.main(['rooms', b.map, '--json', *argv])
                     got = json.loads(out.getvalue())                     # JSON and nothing after it
-                    if argv:
-                        got['small'] = [x['id'] for x in got['small']]
                     self.assertEqual(got, want)
             text = XT.floors_text(b, level=0)
             self.assertIn('walkable.0.a | 0 | 0 |', text)

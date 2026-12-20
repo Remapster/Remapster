@@ -254,6 +254,36 @@ class OutlineTests(Folder):
         self.assertIn('--into needs --area', self.err)
 
 
+class NotFloorTests(Folder):
+    """A cart (1.5 yalm) on the street, marked as not floor in the layer's sidecar (notfloor.py), and an unmarked one."""
+    CART, CRATE = (200, 200, 260, 240), (300, 200, 360, 240)
+
+    def layer(self, marked):
+        write_layer(self.dir, 'L0', [((80, 80, 480, 480), 0.0), (self.CART, 1.5), (self.CRATE, 1.5)])
+        p = os.path.join(self.dir, 'heightmap.L0.json')
+        with open(p, encoding='utf-8') as fh:
+            side = json.load(fh)
+        if marked:
+            side['notfloor'] = [{'why': 'a cart', 'h': [1.4, 1.5],
+                                 'px': [[list(c) for c in box(*self.CART).buffer(1, join_style='mitre').exterior.coords]]}]
+        with open(p, 'w', encoding='utf-8') as fh:
+            json.dump(side, fh)
+
+    def test_outline_drops_and_at(self):
+        self.layer(False)
+        plain = self.json('outline', 0, 0, 1024, 1024)
+        self.assertEqual((len(plain['floors']), plain['not_floor']), (3, []))
+        self.assertEqual(len(self.json('drops', 0, 0, 1024, 1024)['drops']), 2)
+        self.layer(True)
+        data = self.json('outline', 0, 0, 1024, 1024)
+        self.assertEqual(data['not_floor'], ['a cart'])
+        self.assertEqual(sorted(f['box'] for f in data['floors']), [[80, 80, 480, 480], list(self.CRATE)])
+        self.assertIn('left out, not floor: a cart', self.measure('outline', 0, 0, 1024, 1024))
+        self.assertEqual(len(self.json('drops', 0, 0, 1024, 1024)['drops']), 1)
+        pts = self.json('at', 230, 220, 330, 220)['points']
+        self.assertEqual((pts[0].get('not_floor'), pts[1].get('not_floor')), ({'L0': 'a cart'}, None))
+
+
 class HeightTests(Folder):
     def test_at(self):
         data = self.json('at', 200, 200, 600, 200, 1500, 1500)

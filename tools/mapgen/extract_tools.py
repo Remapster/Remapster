@@ -40,10 +40,10 @@ from . import extract as X
 from .frame import project
 
 FLAG = 0.95                 # rooms with less of their floor visible in some layer are flagged (R5, report only)
-SMALL_YALM2 = 9.0           # walkable pieces above level 0 smaller than this are candidates for not-floor
+SMALL_YALM2 = 20.0          # walkable pieces above level 0 smaller than this are candidates for notfloor (235's carts: 19)
 STACK_SHARE = 0.25          # two rooms are stacked when their floors overlap by this share of the smaller one ...
 HISTORY = 'cover-history'
-TRIM_OPS = ('cut', 'drop', 'keep', 'scenery')
+TRIM_OPS = ('cut', 'drop', 'keep', 'scenery', 'notfloor')
 MESH_ID = re.compile(r'^\d+:\d+$')
 SOURCE = re.compile(r'^(main|sub|sa\d+)$')
 
@@ -230,16 +230,15 @@ def check_selector(where, sel):
 OP_KEYS = {'cut': {'op', 'why', 'above', 'h', 'box'},
            'drop': {'op', 'why', 'ids', 'names', 'box', 'h', 'overlap'},
            'keep': {'op', 'why', 'ids', 'names', 'box', 'h', 'overlap'},
-           'scenery': {'op', 'why', 'ids', 'names', 'box', 'h'}}
+           'scenery': {'op', 'why', 'ids', 'names', 'box', 'h'},
+           'notfloor': {'op', 'why', 'ids', 'names', 'source', 'box', 'h'}}
 
 
-def check_op(where, op, extra_ops=()):
+def check_op(where, op):
     """Errors in one op of a layer."""
     if not isinstance(op, dict):
         return [f'{where}: an op is an object, got {json.dumps(op)}']
     kind = op.get('op')
-    if kind in extra_ops:
-        return []                                   # an op a later step adds (notfloor): its own checker
     if not isinstance(kind, str) or kind not in OP_KEYS:
         return [f'{where}.op: one of {", ".join(TRIM_OPS)}, got {json.dumps(kind)}']
     errs = [f'{where}: unknown key {k!r} for {kind} ({", ".join(sorted(OP_KEYS[kind] - {"op"}))})'
@@ -257,6 +256,14 @@ def check_op(where, op, extra_ops=()):
             errs += _h_err(where, op['h'])
         if kind == 'scenery' and not any(k in op for k in ('ids', 'names', 'box')):
             errs.append(f'{where}: scenery needs ids, names or a box (a vehicle deck)')
+        if kind == 'notfloor':
+            if not any(k in op for k in ('ids', 'names', 'source', 'box')):
+                errs.append(f'{where}: notfloor needs a box, a source, ids or names')
+            src = op.get('source')
+            if 'source' in op and not (isinstance(src, str) and SOURCE.match(src)):
+                errs.append(f'{where}.source: main, sub or sa<id>, got {json.dumps(src)}')
+            elif src in ('main', 'sub') and not any(k in op for k in ('ids', 'names', 'box', 'h')):
+                errs.append(f'{where}: source {src} alone is every floor of the map: add a box, h, ids or names')
     if 'box' in op:
         errs += _box_err(where, op['box'])
     if 'ids' in op:
@@ -270,7 +277,7 @@ def check_op(where, op, extra_ops=()):
     return errs
 
 
-def check_trim(trim, extra_ops=()):
+def check_trim(trim):
     """Every schema error of a trim (remapster-trim/1), each naming where it is."""
     if not isinstance(trim, dict):
         return ['the trim is a JSON object']
@@ -305,7 +312,7 @@ def check_trim(trim, extra_ops=()):
             for j, sel in enumerate(lay.get(key, []) if isinstance(lay.get(key, []), list) else []):
                 errs += check_selector(f'{w}.{key}[{j}]', sel)
         for j, op in enumerate(lay.get('ops', []) if isinstance(lay.get('ops', []), list) else []):
-            errs += check_op(f'{w}.ops[{j}]', op, extra_ops)
+            errs += check_op(f'{w}.ops[{j}]', op)
     return errs
 
 
@@ -747,6 +754,7 @@ def room_report(bundle, sc, sp, per, trim, ceilings=False):
     out = []
     for rm in room_geometry(bundle, trim, sc):
         m = room_spans(sp, rm)
+        off = sp.get('notfloor', np.zeros(len(sp['u']), bool)) & (sp['source'] == rm['room'])
         allsp = (sp['source'] == rm['room']) & (sp['reached'] | sp['vehicle'])
         veh = float((allsp & sp['vehicle']).sum() / max(allsp.sum(), 1))
         n = int(m.sum())
@@ -756,6 +764,7 @@ def room_report(bundle, sc, sp, per, trim, ceilings=False):
         r['storeys'] = storeys(sp['h'][m])
         r['reached_u2'] = round(n * sp['cell_u2'], 1)
         r['vehicle_share'] = round(veh, 3)
+        r['notfloor_share'] = round(float(off.sum() / max((m | off).sum(), 1)), 3)
         r['scenery'] = bool(rm['scenery'] or veh >= 0.5)
         vis_any = np.zeros(len(sp['u']), bool)
         bare = np.zeros(len(sp['u']), bool)
@@ -811,6 +820,12 @@ def ceiling(sc, sp, m, samples=48):
             'open_share': round(1 - len(over) / len(pick), 3)}
 
 
+def room_tag(r):
+    """What a room's row says after its name."""
+    return ' FLAG' if r['flag'] else ' scenery' if r['scenery'] else \
+        ' not floor' if r.get('notfloor_share', 0) >= 0.5 else ''
+
+
 def rooms_text(rooms, layer=None, flag_only=False):
     lines = [f'rooms, lowest visible share first ({FLAG:.0%} or less is FLAG; report only). Shares are of the room\'s '
              'reached floor; "layers" gives each layer\'s targeted / visible share.',
@@ -825,7 +840,7 @@ def rooms_text(rooms, layer=None, flag_only=False):
                           ([f'lower, under {", ".join(map(str, st["under"]))}'] if st['under'] else [])) or '-'
         th = r.get('top_hider')
         of = r.get('over_floor')
-        tag = ' FLAG' if r['flag'] else (' scenery' if r['scenery'] else '')
+        tag = room_tag(r)
         lines.append(
             f'{r["room"]}{tag} | {r["box"]} | {r["h"][0]} to {r["h"][1]} | '
             f'{" / ".join(f"{x["h"][0]}-{x["h"][1]} ({x["share"]:.0%})" for x in r["storeys"]) or "-"} | {stack} | {r["visible_share"]:.3f} | '
@@ -846,14 +861,6 @@ def small_pieces(bundle, limit=SMALL_YALM2):
         if p['kind'] == 'walkable' and p['level'] > 0 and f['geometry'].area / (s * s) < limit:
             out.append(f)
     return out
-
-
-def floor_rows(bundle, feats):
-    """[{id, level, piece, h, box, area_yalm2}] of walkable pieces, for `--json`."""
-    s = bundle.frame()['s']
-    return [{'id': f['id'], 'level': f['properties']['level'], 'piece': f['properties'].get('piece'),
-             'h': f['properties']['h'], 'box': [round(x, 1) for x in f['geometry'].bounds],
-             'area_yalm2': round(f['geometry'].area / (s * s), 1)} for f in feats]
 
 
 def floors_text(bundle, level=None, box=None, feats=None):
@@ -1039,7 +1046,7 @@ def probe(bundle, layer_name, u, v, r=1.0, client=None, trim_path=None, ctx=None
     groups = {}
     for i in np.flatnonzero(near):
         top_h = at(h, sp['u'][i], sp['v'][i])
-        st = ('vehicle' if sp['vehicle'][i] else 'unreached' if not sp['reached'][i] else
+        st = ('vehicle' if sp['vehicle'][i] else 'not floor' if sp['notfloor'][i] else 'unreached' if not sp['reached'][i] else
               'untargeted' if not tm[i] else 'bare' if np.isnan(at(h_all, sp['u'][i], sp['v'][i])) else
               'empty' if np.isnan(top_h) else 'hidden' if top_h > sp['h'][i] + X.TOL else 'visible')
         key = (str(sp['source'][i]), int(sp['level'][i]), round(float(sp['h'][i]), 1), st)

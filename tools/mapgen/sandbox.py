@@ -1431,6 +1431,15 @@ def take_out(bundle, repo='.', role='cartographer'):
     return copied
 
 
+def took_line(bundle, role, copied):
+    """What agent-out prints once it took a role's outputs: for the surveyor also the check's summary, as its status
+    file's history has it (the cover shares, and the floor marked as not floor)."""
+    from . import notes as N
+    said = f'copied {", ".join(copied) or "nothing"} to zones/'
+    hist = N.status(bundle, role).get('history') if role == 'surveyor' else None
+    return f'{said}; {hist[-1]["what"]}' if hist else said
+
+
 def _parses(bundle, folder, R, repo='.'):
     """Refuse outputs that do not parse, or that the next agent-in could not read, with the parser's words."""
     from lxml import etree
@@ -1521,15 +1530,18 @@ def role_check(bundle, folder, R, repo='.'):
         if not bad:                               # not the trim's form: advance hands on the crash
             raise
         raise SystemExit(f'{folder}: out/{R.outputs[0]} is not a trim, nothing copied:\n  ' + '\n  '.join(bad)) from None
+    from .notfloor import taken
     shares = ', '.join(f"{x['layer']} {x['visible_share']:.3f}" for x in report['layers'])
+    out = taken(report)                           # a room marked as not floor no longer counts as poorly shown: say so
+    out = f'; {out}' if out else ''
     if report['passed']:
-        return [], (f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f})")
+        return [], (f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f}){out}")
     errors = [f"cover: layer {x['layer']} shows {x['visible_share']:.3f} of its floor (goal {report['goal']})"
               for x in report['layers'] if x['visible_share'] < report['goal']]
     if report['overall']['visible_share'] < report['goal']:
         errors.append(f"cover: all layers show {report['overall']['visible_share']:.3f} of the floor (goal "
                       f"{report['goal']})")
-    return errors, f'extract cover fails ({shares})'
+    return errors, f'extract cover fails ({shares}){out}'
 
 
 def _copy_out(bundle, folder, R, handed, what, accepted=None, repo='.'):

@@ -58,6 +58,9 @@ fit      a circle through points (--points, or the points of the elements --ids 
          root mean square, px and yalm), and an SVG arc from the first point to the last through the others (arc) or
          a <circle> (circle).
 
+What the surveyor marked as not floor (a cart, a crate, a canopy top: `notfloor` in a layer's sidecar) is still in the
+picture, but outline, room and drops leave it out as if the layer showed nothing there, and say so; at names it.
+
 Every command reports and refuses nothing but wrong arguments. Coordinates are px of the 2048 px map, as in
 drawing.svg (u east, v south). Reads only files in this folder: the height maps (heightmap.<L>.webp and their
 sidecars), water.webp, frame.json, brief.md and features.geojson, and the SVGs; writes (--into) only a file in an out/
@@ -136,6 +139,37 @@ def heights(layer, u0, v0, u1, v1):
     f = h['min'] + arr[..., 0].astype(float) / 255 * (h['max'] - h['min'])
     f[arr[..., 3] == 0] = np.nan
     return f, k, (math.floor(u0 * k) / k, math.floor(v0 * k) / k)
+
+
+def not_floor(layer, f, k, origin):
+    """What the layer's sidecar marks as not floor in this window: [(why, the pixels)]. A pixel counts when it lies in
+    the outline, from half the climb under the marked floor to an agent's height over it (a cart's load)."""
+    import shapely
+    out = []
+    for p in sidecar(f'heightmap.{layer}').get('notfloor', []):
+        g = shapely.Polygon(p['px'][0], p['px'][1:])
+        x0, y0, x1, y1 = g.bounds
+        c0, c1 = (int(np.clip((x - origin[0]) * k + d, 0, f.shape[1])) for x, d in ((x0, 0), (x1, 1)))
+        r0, r1 = (int(np.clip((y - origin[1]) * k + d, 0, f.shape[0])) for y, d in ((y0, 0), (y1, 1)))
+        if c0 >= c1 or r0 >= r1:
+            continue
+        u, v = np.meshgrid(origin[0] + (np.arange(c0, c1) + 0.5) / k, origin[1] + (np.arange(r0, r1) + 0.5) / k)
+        h = f[r0:r1, c0:c1]
+        m = np.zeros(f.shape, bool)
+        m[r0:r1, c0:c1] = shapely.contains_xy(g, u, v) & (h >= p['h'][0] - param('climb', 1.0) / 2) & \
+            (h <= p['h'][1] + param('agent_height', 2.0))
+        if m.any():
+            out.append((p['why'], m))
+    return out
+
+
+def floor_heights(layer, u0, v0, u1, v1):
+    """heights() without what is not floor, and the reasons of what was left out."""
+    f, k, origin = heights(layer, u0, v0, u1, v1)
+    off = not_floor(layer, f, k, origin)
+    for _, m in off:
+        f[m] = np.nan
+    return f, k, origin, list(dict.fromkeys(why for why, _ in off))
 
 
 def floors(f, climb):
@@ -319,7 +353,7 @@ def outline(a):
     s = px_per_yalm()
     climb = climb_of(a)
     u0, v0, u1, v1 = a.box
-    f, k, origin = heights(a.layer, u0, v0, u1, v1)
+    f, k, origin, off = floor_heights(a.layer, u0, v0, u1, v1)
     lab = floors(f, climb)
     want = None
     if a.at:
@@ -339,7 +373,7 @@ def outline(a):
         rep, _ = floor_report(m, f, k, origin, s, eps, a.min_area, a.box)
         out.append({'n': n + 1, **rep})
     data = {'layer': a.layer, 'box': list(a.box), 'climb': climb, 'tol': a.tol, 'px_per_yalm': s, 'floors': out,
-            'left_out': small}
+            'left_out': small, 'not_floor': off}
     if a.into:
         cls = a.cls or 'rm-f-floor_built'
         data['into'] = write_into(a, [('path', {'data-layer': a.data_layer, 'class': cls, 'fill-rule': 'evenodd',
@@ -357,6 +391,7 @@ def outline(a):
             lines.append(f'  {fl["small_holes"]} holes under {a.min_area} yalm² left out (posts, planters)')
         lines.append(f'  d="{fl["d"]}"')
     lines.append(f'\n{len(out)} floors shown' + (f', {small} under {a.min_area} yalm² left out' if small else ''))
+    lines += [f'left out, not floor: {why}' for why in off]
     if a.into:
         lines.append(into_text(data['into']))
     emit(a, data, lines)
@@ -591,7 +626,7 @@ def room(a):
         doors = [d for d in doors if d['door'] in listed]
 
     def room_mask(L):
-        f, k, origin = heights(L, u0, v0, u1, v1)
+        f, k, origin, _ = floor_heights(L, u0, v0, u1, v1)
         m = np.isfinite(f) & (f >= lo) & (f <= hi)
         lab, n = ndimage.label(m)
         keep = np.zeros_like(m)
@@ -680,7 +715,7 @@ def room(a):
     for L in layers:
         if L == layer:
             continue
-        g2, k2, o2 = heights(L, u0, v0, u1, v1)
+        g2, k2, o2, _ = floor_heights(L, u0, v0, u1, v1)
         if g2.shape != f.shape:
             continue
         over = m & np.isfinite(g2) & (g2 > hr[1] + lift)
@@ -789,6 +824,14 @@ def at(a):
     lines = ['       u       v  ' + '  '.join(f'{L:>7}' for L in layers)]
     lines += [f'  {r["u"]:6.1f}  {r["v"]:6.1f}  ' + '  '.join(f'{"none" if r[L] is None else format(r[L], ".2f"):>7}'
                                                            for L in layers) for r in rows]
+    for r in rows:
+        for L in layers:
+            f, k, origin = heights(L, r['u'] - 2, r['v'] - 2, r['u'] + 2, r['v'] + 2)
+            i, j = int((r['v'] - origin[1]) * k), int((r['u'] - origin[0]) * k)
+            why = [w for w, m in not_floor(L, f, k, origin) if i < m.shape[0] and j < m.shape[1] and m[i, j]]
+            if why:
+                r.setdefault('not_floor', {})[L] = why[0]
+                lines.append(f'  ({r["u"]:g}, {r["v"]:g}) in {L} is not floor: {why[0]}')
     emit(a, {'layers': layers, 'points': rows}, lines)
 
 
@@ -842,7 +885,7 @@ def drops(a):
     s = px_per_yalm()
     climb = climb_of(a)
     u0, v0, u1, v1 = a.box
-    f, k, origin = heights(a.layer, u0, v0, u1, v1)
+    f, k, origin, _ = floor_heights(a.layer, u0, v0, u1, v1)
     lab = floors(f, climb)
     r = max(1, round(WIDE / 2 * s * k))
     wide = np.zeros(f.shape, bool)

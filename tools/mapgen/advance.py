@@ -316,7 +316,7 @@ def finish_agent(bundle, role, started, launcher, out, repo='.', heavy=contextli
         sev = ', '.join(f'{v} {k}' for k, v in r['review']['counts'].items() if v)
         return f'{what} ({f"open: {sev}" if sev else "nothing open"})' + (
             f': open findings to {", ".join(took)}' if took else '')
-    out.append(f'agent-out: copied {", ".join(took) or "nothing"} to zones/')
+    out.append(f'agent-out: {S.took_line(bundle, role, took)}')
     return role
 
 

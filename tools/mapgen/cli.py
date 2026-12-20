@@ -497,7 +497,7 @@ def main(argv=None):
                         print_next(Bundle(m))
                         return 1
                     raise
-                print(f'{m}: copied {", ".join(copied) or "nothing"} to zones/')
+                print(f'{m}: {sandbox.took_line(Bundle(m), a.role, copied)}')
         return 0
     client = Client(a.client)
     if a.stage == 'regress':

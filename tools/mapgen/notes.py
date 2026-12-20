@@ -22,8 +22,12 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
 
 `applies_to` names what a note is about: any of `sub_area` (an id), `box` ([u0, v0, u1, v1] map units), `feature`
 (a feature id of features.geojson) and `name`. `units` says what a box is in: `map` (`add_note` writes it, and a note
-without `units` is the same) or `px`; the surveyor's sandbox has `box_mu`, the box in map units, beside it. Note kinds that tools act on:
-- `exclude`: no floor, room or door is expected there (the brief, the criteria);
+without `units` is the same) or `px`; the surveyor's sandbox has `box_mu`, the box in map units, beside it. Note
+kinds that tools act on:
+- `exclude`: no floor, room or door is expected there (the brief, the criteria). On a `sub_area` (the whole
+  room; a `box` beside it only says where it is) or a `box` (`h`, [lo, hi] yalm, limits it to those heights), in the surveyor's or the
+  cartographer's notes, it counts as a `notfloor` op of the trim (notfloor.py): the next `extract build` takes the
+  floor out of walkable.geojson and the level height maps;
 - `floor`: floor there is not walkable, for the reason in `reason`; the brief lists it with that reason;
 - `review`: a spot (`name`, `box`) the review sheets crop.
 Other kinds (`draw`, `confirm`, `note`, ...) are read by the agent and by people.

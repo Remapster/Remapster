@@ -28,6 +28,12 @@ highest target floor per pixel, filled from the nearest floor and smoothed over 
   stretch it; the tag is recorded for the later steps and in the height map's sidecar. With a `box` (and `h`) it
   marks a vehicle's deck instead (an airship, a boat): floor there is not floor to draw, so coverage, the floor
   nobody walks and the criteria leave it out (SPEC 23).
+- `notfloor` marks floor that is not floor: carts, crates, roof ornaments, canopy tops the bake walked onto. It takes
+  a `box`, a `source` (main, sub, sa<id>), `ids` or `names` (the floor lying on those meshes), all given keys must
+  hold, with `h` and `why`, and it holds for the whole map, whichever layer it is in. The spans leave `reached` as a
+  vehicle's do, and the `walkable` stage leaves them out too, so they leave the level height maps, compose's tone and
+  the brief; `build` reruns `walkable` and `heights` when these ops changed. The owner's `exclude` notes on a sub-area
+  or a box count as such ops (tools/mapgen/notfloor.py). It changes no pixel: add a `drop` to take the object away.
 A mesh id is "<source>:<placement>": source 0 is the zone DAT, otherwise the sub-area; the placement indexes the DAT's
 object list. Box is (u0, v0, u1, v1) in map units, h in yalm, up positive.
 
@@ -57,6 +63,7 @@ from scipy import ndimage
 
 from . import bake as B, imgio, reach as R
 from . import made as MADE
+from . import notfloor as NF
 from .bundle import Bundle
 from .frame import grids, project
 from .heights import fill_nearest
@@ -130,10 +137,11 @@ def scene(bundle, client=None):
     return sc
 
 
-def floor_spans(bundle, trim=None):
+def floor_spans(bundle, trim=None, sc=None):
     """Every floor and water span of the main and sub-area bakes: dict of u, v (map units), h, source name, level,
-    reached (dry floor only), water, vehicle and the bake cell i, j. Floor on a vehicle (the `trim`'s scenery boxes) is
-    not reached: it is not the place's floor."""
+    reached (dry floor only), water, vehicle, notfloor and the bake cell i, j. Floor on a vehicle (the `trim`'s scenery
+    boxes) is not reached: it is not the place's floor. Nor is what a `notfloor` op or an `exclude` note marks
+    (notfloor.mark; only with a trim, {'layers': []} for the notes alone). `sc` saves loading the scene for ops by mesh."""
     frame = bundle.frame()
     rz = R.load(bundle)
     names = ['main'] + [f'sa{k}' for k in sorted(int(k) for k in frame['client'].get('sub_area_dats', {}))]
@@ -159,7 +167,9 @@ def floor_spans(bundle, trim=None):
         out['vehicle'] |= in_box(out['u'], out['v'], op['box']) & (
             (out['h'] >= op['h'][0]) & (out['h'] <= op['h'][1]) if 'h' in op else True)
     out['reached'] &= ~out['vehicle']
-    return out
+    if trim is None:
+        return {**out, 'notfloor': np.zeros(len(out['u']), bool), 'notfloor_by': []}
+    return NF.mark(bundle, trim, out, sc)
 
 
 def vehicles(trim):
@@ -435,10 +445,11 @@ def survey(bundle, sp, per, trim):
     cc = np.clip((sp['u'] * k).astype(int), 0, 2047)
     pick = np.zeros(len(sp['u']), bool)
     layers_of = np.zeros(len(sp['u']), np.int64)
+    off = sp['vehicle'] | sp.get('notfloor', False)
     names = [lay['name'] for lay in trim['layers']]
     for bit, lay in enumerate(trim['layers']):
         surf = floor_surface(sp, targets(lay, sp), frame, 2048)
-        m = per[lay['name']][2] & ~sp['reached'] & ~sp['vehicle'] & (np.abs(sp['h'] - surf[rr, cc]) <= near)
+        m = per[lay['name']][2] & ~sp['reached'] & ~off & (np.abs(sp['h'] - surf[rr, cc]) <= near)
         pick |= m
         layers_of[m] |= 1 << bit
     walk = bundle.read_features('geometry', 'walkable.geojson')
@@ -749,7 +760,7 @@ def meshes(bundle, layer_name=None, box=None, at=None, client=None, trim_path=No
 
 def rooms_summary(rooms):
     """Lines of cover's room table (R5): rooms by visible share, lowest first, those under 95% flagged."""
-    from .extract_tools import FLAG
+    from .extract_tools import FLAG, room_tag
     if not rooms:
         return []
     bad = [r for r in rooms if r['flag']]
@@ -757,7 +768,7 @@ def rooms_summary(rooms):
              f'{FLAG:.0%} (FLAG, report only: say why in a finding). Per layer: share of the room shown there. '
              '`extract rooms` has more.']
     for r in rooms:
-        tag = ' FLAG' if r['flag'] else (' scenery' if r['scenery'] else '')
+        tag = room_tag(r)
         st = r['stacked']
         stack = (f', upper over {",".join(map(str, st["over"]))}' if st['over'] else '') + \
             (f', lower under {",".join(map(str, st["under"]))}' if st['under'] else '')
@@ -800,7 +811,7 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None):
     frame = bundle.frame()
     sc = sc or scene(bundle, client)
     trim = trim or read_trim(bundle)
-    sp = sp or floor_spans(bundle, trim)
+    sp = sp or floor_spans(bundle, trim, sc)
     own = ctx is None
     ctx = ctx or context()
     summs, per = [], {}
@@ -821,7 +832,9 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None):
     if bundle.exists('geometry', 'walkable.geojson'):
         from .extract_tools import room_report
         report['rooms'] = room_report(bundle, sc, sp, per, trim)
-    return summary_text(summs, tot, report.get('rooms')) + \
+    report['notfloor'] = NF.rows(sp)
+    report['notfloor_u2'] = round(sp.get('notfloor_reached', 0) * sp['cell_u2'], 1)
+    return summary_text(summs, tot, report.get('rooms')) + NF.text(report['notfloor']) + \
         f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}', report, per
 
 
@@ -837,8 +850,10 @@ def build(bundle, client=None):
     trim = read_trim(bundle)
     if not trim['layers']:
         raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no layers')
+    redone = NF.refresh(bundle, trim)          # the data's floor without what is not floor, before anything reads it
     sc = scene(bundle, client)
-    sp = floor_spans(bundle, trim)
+    sp = floor_spans(bundle, trim, sc)
+    notfloor = NF.sidecar(bundle, sp)
     gr = grids(frame['s'])
     folder = bundle.extract
     os.makedirs(folder, exist_ok=True)
@@ -873,6 +888,7 @@ def build(bundle, client=None):
             imgio.write_height(folder, f'heightmap.{name}', h, {
                 'frame': '../frame.json', 'grid': gd, 'px_per_yalm': round(frame['s'] * gd / 512, 4), 'level': None,
                 'layer': name, 'coverage': cov, 'source': src, 'scenery': scenery(named[name]),
+                **({'notfloor': notfloor} if notfloor else {}),
                 'range': {'floor': list(floor), 'pad_below': PAD_BELOW, 'pad_above': PAD_ABOVE,
                           'yalm_per_step': round((rng[1] - rng[0]) / 255, 4),
                           'clamped_below_share': round(float((h[ok] < rng[0]).sum() / n), 4),
@@ -895,7 +911,7 @@ def build(bundle, client=None):
         fh.write(text + '\n')
     MADE.record(bundle, 'extract')
     bundle.log('extract', t0, layers=len(trim['layers']), visible=report['overall']['visible_share'],
-               passed=report['passed'])
+               passed=report['passed'], **({'walkable': 'redone'} if redone else {}))
     return text, report
 
 
@@ -1053,7 +1069,7 @@ def parse(argv):
     p.add_argument('--no-history', action='store_true', help='cover: do not keep this run in the history')
     p.add_argument('--preview', action='store_true', help='walls: trace into views/ (not the cache) with a PNG')
     p.add_argument('--small', action='store_true', help='rooms: also list walkable pieces above level 0 under '
-                   '9 yalm² (carts, crates, canopy tops: not-floor candidates)')
+                   '20 yalm² (carts, crates, canopy tops: notfloor candidates), with an op to paste')
     p.add_argument('--flagged', action='store_true', help='rooms: only the rooms under 95%%')
     p.add_argument('--level', type=int, help='floors: only this level')
     p.add_argument('--min-area', type=float, default=2.0, help='hidden: smallest cluster, map units²')
@@ -1137,17 +1153,18 @@ def main(argv=None):
     elif a.action == 'rooms':
         trim = read_trim(b, work)
         sc = scene(b)
-        sp = floor_spans(b, trim)
+        sp = floor_spans(b, trim, sc)
         _, _, per = cover_all(b, sc=sc, sp=sp, trim=trim)
         rooms = XT.room_report(b, sc, sp, per, trim, ceilings=True)
+        small = NF.candidates(b, sp, XT.small_pieces(b), sc) if a.small else None
         if a.json:
-            small = {'rooms': rooms, 'small': XT.floor_rows(b, XT.small_pieces(b))} if a.small else None
-            print(json.dumps(small or rooms, indent=1))
+            print(json.dumps({'rooms': rooms, 'small': small} if a.small else rooms, indent=1))
         else:
             print(XT.rooms_text(rooms, a.layer, a.flagged))
         if a.small and not a.json:
-            print('\nwalkable pieces above level 0 under 9 yalm² (not-floor candidates: carts, crates, canopy tops)')
-            print(XT.floors_text(b, feats=XT.small_pieces(b)))
+            print(f'\nwalkable pieces above level 0 under {XT.SMALL_YALM2:g} yalm² (notfloor candidates: carts, crates, '
+                  'canopy tops)')
+            print(NF.candidates_text(small))
     elif a.action == 'floors':
         print(XT.floors_text(b, a.level, a.box))
     elif a.action == 'hidden':

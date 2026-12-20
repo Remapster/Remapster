@@ -194,6 +194,19 @@ def answers_section(bundle):
     return out
 
 
+def not_floor(summary):
+    """What the surveyor's `notfloor` ops and the owner's `exclude` notes took out of the floor (notfloor.py; the
+    `walkable` stage lists it in the geometry summary): [] when there is none."""
+    rows = [f'| {px_text(e["why"])} | {pc["h"][0]} to {pc["h"][1]} | {_bbox(pc["bbox"])} |'
+            for e in summary.get('notfloor', []) for pc in e.get('pieces', [])]
+    if not rows:
+        return []
+    return ['', '## Not floor', '', 'Things the pictures show that are not floor: carts, crates, roof ornaments, canopy '
+            'tops, rooms left out. They are in none of the tables above. Draw no floor, outline or ledge for them, and '
+            'use no traced line that runs round them; the floor beside them runs on under them.', '',
+            '| what | height (yalm) | box (px) |', '|---|---|---|'] + rows
+
+
 def zone_title(frame, repo):
     from tools.gatherers.cli import zone_name
     return zone_name(repo, frame['zone']) or f'Zone {frame["zone"]}'
@@ -337,6 +350,8 @@ def text(bundle, repo='.'):
                   '| piece | level | room | yalm² | box (px) | reason |', '|---|---|---|---|---|---|']
         lines += [f'| {x["id"]} | {x["level"]} | {x["sub_area"] or ""} | {x["area"]} | {_bbox(x["geom"].bounds)} | '
                   f'{px_text(x["reason"])} |' for x in sorted(free, key=lambda x: -x['area'])]
+
+    lines += not_floor(summary)
 
     warn = []
     for u in summary.get('unreached', []):
