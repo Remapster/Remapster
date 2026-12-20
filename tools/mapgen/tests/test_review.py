@@ -708,7 +708,8 @@ class Sandbox(unittest.TestCase):
         line, cut = sandbox.cut_cells(self.b, self.folder, workers=1)
         self.assertIn('B-2', cut)
         self.assertNotIn('A-12', cut)
-        drawn = [c for c in cut if c in cells]
+        drawn = cut
+        self.assertLessEqual(set(cut), set(cells))
         self.assertIn(f'{3 * len(drawn)} pictures from the cache', line)
         for c in drawn:
             self.assertTrue(os.path.exists(self.path('views', 'cells', c, 'before.webp')), c)
@@ -751,7 +752,13 @@ class Sandbox(unittest.TestCase):
         self.assertIn('M-13', index()['drawn'])
         compose(MAP, TS.PX_DRAWING)                                                       # the spot is gone
         line, cut = sandbox.cut_cells(self.b, self.folder, workers=1)
-        self.assertIn('M-13', cut)
+        self.assertNotIn('M-13', cut)                                      # nothing is drawn there now
+        self.assertIn('M-13', sandbox.changed_cells(self.path('previous', 'map.svg'), self.path('map.svg')))
+        self.assertLessEqual(set(cut), set(index()['drawn']))
+        self.assertEqual(session.last_run(self.b, 'reviewer')['cells_changed'], cut)      # START.md's list
+        r = subprocess.run([sys.executable, self.path('skill', 'cells.py'), 'status', '--json'], capture_output=True,
+                           text=True)
+        self.assertEqual(json.loads(r.stdout)['changed'], cut, r.stderr)                   # and the reviewer's
         self.assertNotIn('A-1', cut)
         self.assertNotIn('M-13', there())
         self.assertEqual(sorted(index()['drawn']), there())

@@ -29,8 +29,9 @@ Picking and logging (the reviewer's; they report, never refuse):
                                                                             views/findings/<id>/ (logged)
 
 The log is views/cells/coverage.log, one line a cell opened: time, review (loop.review from round.json), cell, how.
-The cut writes views/cells/index.json (the drawn cells). Changed cells are those `svgq diff --cells` names between
-previous/ (what the last review saw) and the placed drawing.svg, decor.svg and labels.json. Findings are read from
+The cut writes views/cells/index.json (the drawn cells). Changed cells are those agent-in found:
+the drawn cells whose picture of the map differs from the last review's, and their drawn neighbours
+(views/cells/changed.json, the same list as in START.md). Findings are read from
 out/findings.json, else findings.json: a list, or {"findings": [...]}, each open one (no status, or "open") with a
 `box` in px or a `cell` (H-6 or H-6/b3), and optionally `evidence`, the picture types to crop.
 """
@@ -226,7 +227,6 @@ def workers_for(n, asked=None):
 
 LOG = 'coverage.log'
 INDEX = 'index.json'
-COMPARED = ('drawing.svg', 'decor.svg', 'labels.json')
 CELL_RE = re.compile(r'^([A-O])-(\d{1,2})(?:/([a-d])([1-4]))?$')
 
 
@@ -326,53 +326,21 @@ def opened(key=None):
     return seen
 
 
-def svgq():
-    """The sandbox's svgq.py, with svgreach.py beside it (diff --cells)."""
-    import svgq as S              # noqa: the sandbox's own copy, beside ximap.py
-    return S, S.extension('svgreach')
-
-
 class Unknown(Exception):
-    """The changed cells cannot be worked out here (no svgq.py or svgreach.py beside ximap.py)."""
+    """mg has not said which cells changed for this review (views/cells/changed.json)."""
 
 
 def changed():
-    """The cells `svgq diff --cells` names between previous/ and the placed files, kept in views/cells/changed.json
-    while those files stay the same. Unknown when the sandbox has no svgq.py or svgreach.py."""
-    pairs = [(os.path.join(BOX, 'previous', n), os.path.join(BOX, n)) for n in COMPARED]
-    pairs = [(o, n) for o, n in pairs if os.path.exists(o) and os.path.exists(n)]
-    if not pairs:
-        return []
-    key = hashlib.sha256('|'.join(file_sha(p) for pair in pairs for p in pair).encode()).hexdigest()[:32]
-    memo = os.path.join(cells_root(), 'changed.json')
+    """The drawn cells that changed since the last review, with their neighbours: the list agent-in also gives in
+    START.md (sandbox.cut_cells writes it). Every drawn cell when it says "all"."""
     try:
-        with open(memo, encoding='utf-8') as fh:
+        with open(os.path.join(cells_root(), 'changed.json'), encoding='utf-8') as fh:
             got = json.load(fh)
-        if got.get('key') == key:
-            return got['cells']
-    except (OSError, ValueError):
+        if got['review'] == review_key():
+            return drawn() if got['cells'] == 'all' else got['cells']
+    except (OSError, ValueError, KeyError, TypeError):
         pass
-    try:
-        S, R = svgq()
-    except ImportError as e:
-        raise Unknown(f'no svgq.py beside ximap.py ({e})')
-    except Exception as e:                        # svgq.Wrong: svgreach.py is not beside svgq.py
-        if type(e).__name__ != 'Wrong':
-            raise
-        raise Unknown(str(e))
-    maps = []
-    for o, n in pairs:
-        if n.endswith('.json'):
-            lo, ln = S.read_labels(o), S.read_labels(n)
-            maps.append(R.label_cells(lo, ln, S.label_diff(lo, ln)))
-        else:
-            do, dn = S.Doc(o), S.Doc(n)
-            maps.append(R.by_cells(do, dn, S.diff(do, dn)))
-    cells = [c for c in R.merge_cells(*maps) if c != '-']
-    os.makedirs(cells_root(), exist_ok=True)
-    with open(memo, 'w', encoding='utf-8') as fh:
-        json.dump({'key': key, 'cells': cells}, fh)
-    return cells
+    raise Unknown('no list of them for this review; START.md may name them')
 
 
 def read_findings():
@@ -547,7 +515,12 @@ def main(argv=None):
         return picker(argv)
     if argv and argv[0] == 'cut':
         argv = argv[1:]
-    p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0], epilog='''commands (cells.py COMMAND --help):
+  next [--changed | --findings]   the next cell not opened in this review: logs it and lists its pictures
+  open CELL [CELL ...]            log cells you looked at another way; shows nothing
+  status                          what is drawn, changed or under a finding, and not opened yet
+  findings [--id F012]            crop each open finding's box into views/findings/<id>/
+Without a command it cuts the pictures of the cells again.''', formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--cells', nargs='*', help='only these cells (H-9)')
     p.add_argument('--workers', type=int, help=f'processes cutting cells at once (default: the CPUs, at most '
                    f'{MAX_WORKERS})')
