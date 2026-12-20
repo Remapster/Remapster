@@ -31,7 +31,7 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
 | `zones/<zone>/map<N>/<role>.status.json`, with the real input blobs of each run (notes and upstream files) | let `stale` decide what to run |
 | `python -m tools.mapgen stale <map>` | list the roles to run on a map: every role with an input blob that differs from HEAD, and every role after it. Skill edits never count. A role with no status file counts as stale. |
 | `python -m tools.mapgen notes <map>` | check the format and leak rule of starter notes and of the status files; list the outputs that wait for the merge |
-| `.claude/skills/remapster-surveyor`, `-cartographer`, `-decorator` (SKILL.md and detail files) | give each role its instructions. `agent-in` pins a copy in the sandbox, and the role agent reads that copy. |
+| `.claude/skills/remapster-surveyor`, `-cartographer`, `-decorator`, `-reviewer` | give each role its instructions. `agent-in` pins a copy in the sandbox, and the role agent reads that copy. |
 | `.claude/agents/remapster-<role>.md` (SPEC 22.5) | define each role agent: tools `Bash, Read, Write, Edit`, Opus at medium effort, and a short body that points at the pinned skill |
 | `run <map>`, `wait <map>` (SPEC 29) | run the map: the data stages, the roles, the review loop, the commits, the review sheets and the PR's text. `wait` goes on until the run ends or stops |
 | `next <map>`, `accept`, `reruns`, `review`, `decide` (SPEC 27, 29) | say why a run stopped; let it go on; open a new review loop after a change request; log a decision |
@@ -297,7 +297,7 @@ Pickup never takes a `needs-human` issue (5.1.1).
 4. **Codex only.** Codex reads `.agents/skills`, not `.claude/skills` (tested with Codex 0.177.4). Make the link once from the repo root (create the `.agents` folder first), then keep it out of git with a line `.agents/skills` in `.git/info/exclude`:
    - Linux and macOS: `mkdir .agents` then `ln -s ../.claude/skills .agents/skills`
    - Windows: `md .agents` then `mklink /D .agents\skills ..\.claude\skills` in `cmd`, with Developer Mode on.
-5. **FFXI and Recast.** Every role needs the data stages, so every runner needs an FFXI install and the Recast fetch, set up as the surveyor skill's local settings say.
+5. **FFXI and Recast.** Every role needs the data stages, so every runner needs an FFXI install and the Recast fetch, set up as `docs/mapgen/INSTALL.md` says.
 6. **Signing.** Your issue comments and PRs carry your own name. You need no Remy line.
 7. **Check.** Ask the agent "pick 1 map for the pipeline" on a zone Akaden names, and watch it reach a PR.
 
