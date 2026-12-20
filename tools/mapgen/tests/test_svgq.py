@@ -759,6 +759,109 @@ class RetraceTests(Folder):
                       self.run_q('traced', 'remap'))
         self.assertEqual(self.ds()['wall-t00001'].get('data-h'), '5.60')
 
+    def test_a_gone_line_traced_again_near_its_height_is_reported(self):
+        """Review of #65: it stays gone, and the report and copy said nothing of why."""
+        d = 'M100,100 L100,300'
+        wall = lambda h, more='': f'<path id="wall-t00002" data-trace="L0" data-h="{h}" {more}d="{d}"/>'
+        other = '<path id="wall-t00001" data-trace="L0" data-h="1.00" d="M500,100 L500,300"/>'
+        piece = '<path id="wall-t00003" data-h="1.00" data-joined-gone="wall-t00002@5.00" d="M700,100 L700,300"/>'
+        self.put('previous/walls.svg', svg_of([other]))
+        self.put('out/drawing.svg', svg_of([wall('5.00', 'data-trace-gone="1" ')]))
+        self.put('walls.svg', svg_of([other, wall('5.30')]))
+        self.assertEqual(self.json_q('traced', 'remap', '--dry-run')['again'],
+                         [{'id': 'wall-t00002', 'was': 5.0, 'now': 5.3}])
+        self.assertIn('wall-t00002 is traced again at 5.3 (was 5), still marked gone', self.run_q('traced', 'remap'))
+        self.assertEqual(self.ds()['wall-t00002'].get('data-trace-gone'), '1')
+        text = self.run_q('traced', 'copy', 'wall-t00002', '--area', 'port')
+        self.assertIn('wall-t00002, still the id of wall-t00002 (marked data-trace-gone, not on this line). Delete (svgq '
+                      'rm wall-t00002) or rename (svgq set wall-t00002 id=NEW) first', text)
+        self.assertNotIn('unused', text)
+        self.assertEqual(self.json_q('traced', 'copy', '--all', '--area', 'port', '--dry-run')['id_held'], ['wall-t00002'])
+        self.run_q('rm', 'wall-t00002')
+        self.assertEqual(self.json_q('traced', 'copy', 'wall-t00002', '--area', 'port')['added'], ['wall-t00002'])
+        for h, told in (('7.50', False), ('5.10', False), ('3.00', True)):     # another level, back, near
+            with self.subTest(h=h):
+                self.put('out/drawing.svg', svg_of([wall('5.00', 'data-trace-gone="1" '), piece]))
+                self.put('walls.svg', svg_of([wall(h)]))
+                text = self.run_q('traced', 'remap', '--dry-run')
+                self.assertEqual('still marked gone' in text, told)
+        self.put('out/drawing.svg', svg_of([piece]))
+        self.put('walls.svg', svg_of([other, wall('5.30')]))
+        self.assertIn('wall-t00002 is traced again at 5.3 (was 5), still in data-joined-gone of wall-t00003',
+                      self.run_q('traced', 'remap'))
+
+    def test_copy_leaves_out_what_a_live_piece_joined(self):
+        """Review of #65: --all drew the joined walls again on top of the joined piece."""
+        wall = lambda i, d, more='': f'<path id="{i}" data-trace="L0" data-h="1.00" {more}d="{d}"/>'
+        one, two, three = 'M100,100 L100,200', 'M100,200 L100,300', 'M500,100 L500,300'
+        self.put('walls.svg', svg_of([wall('wall-t00001', one), wall('wall-t00002', two), wall('wall-t00003', three)]))
+        joint = wall('wall-9', 'M100,100 L100,300', 'data-joined="wall-t00001 wall-t00002.1" ')
+        self.put('out/drawing.svg', svg_of([joint]))
+        self.assertIn('part of a joined piece already, left out: wall-t00001 (joined into wall-9), wall-t00002 (joined '
+                      'into wall-9)', self.run_q('traced', 'copy', '--all', '--area', 'port', '--dry-run'))
+        out = self.json_q('traced', 'copy', '--all', '--area', 'port')
+        self.assertEqual((out['added'], out['left_out']), (['wall-t00003'], ['wall-t00001', 'wall-t00002']))
+        self.assertEqual(out['joined'], {'wall-t00001': 'wall-9', 'wall-t00002': 'wall-9'})
+        self.assertEqual(self.json_q('traced', 'copy', 'wall-t00001', '--area', 'port')['added'], [])
+        self.put('out/drawing.svg', svg_of([joint.replace('data-h', 'data-trace-gone="1" data-h')]))
+        self.assertEqual(len(self.json_q('traced', 'copy', '--all', '--area', 'port')['added']), 3)   # not a live piece
+
+    def blocked(self, *pieces):
+        """walls.svg with wall-t00002 (traced near where it was) and wall-t00001; out/drawing.svg with the pieces."""
+        wall = '<path id="wall-t0000{}" data-trace="L0" data-h="5.30" d="M{},100 L{},300"/>'
+        self.put('walls.svg', svg_of([wall.format(1, 500, 500), wall.format(2, 100, 100)]))
+        self.put('out/drawing.svg', svg_of(pieces))
+
+    def agree(self, blocked):
+        """traced list --unused names what copy --all adds, and the lines copy leaves out with what is in the way."""
+        rows = self.json_q('traced', 'list', '--unused')['lines']
+        way = {r['id']: r['old_pieces'] + r['joined_gone_in'] for r in rows if r['old_pieces'] or r['joined_gone_in']}
+        out = self.json_q('traced', 'copy', '--all', '--area', 'port', '--dry-run')
+        self.assertEqual([r['id'] for r in rows if r['id'] not in way], out['would_add'])
+        self.assertEqual(list(way), out['id_held'] + list(out['joined_gone']))
+        self.assertEqual(way, blocked)
+
+    def test_copy_over_the_cut_pieces_or_ledge_of_a_gone_line(self):
+        """Review of #67: only the exact id was looked for, so the line was drawn on top of wall-t00002.1 and .2."""
+        piece = lambda i, d: f'<path id="{i}" data-trace-gone="1" data-h="5.00" d="{d}"/>'
+        for old in (['wall-t00002.1', 'wall-t00002.2'], ['ledge-t00002']):
+            with self.subTest(old=old):
+                self.blocked(*(piece(i, f'M100,{100 + 100 * n} L100,{180 + 100 * n}') for n, i in enumerate(old)))
+                self.agree({'wall-t00002': old})
+                for args in (['wall-t00002'], ['--all']):
+                    text = self.run_q('traced', 'copy', *args, '--area', 'port', '--dry-run')
+                    self.assertIn(f'left out: wall-t00002, still the id of {", ".join(old)} (marked data-trace-gone', text)
+                    self.assertIn(f'svgq rm {" ".join(old)}', text)
+                    self.assertIn(f'svgq set {old[-1]} id=NEW', text)
+                self.assertIn(f'(in the way: {", ".join(old)})', self.run_q('traced', 'list', '--unused'))
+                self.run_q('rm', *old)
+                self.agree({})
+                self.assertEqual(self.json_q('traced', 'copy', 'wall-t00002', '--area', 'port')['added'], ['wall-t00002'])
+
+    def test_copy_over_a_piece_with_the_line_in_joined_gone(self):
+        """Review of #67: wall-9 is still drawn there."""
+        self.blocked('<path id="wall-9" data-joined-gone="wall-t00002.1@5.00 wall-t0000a@1.00" d="M100,100 L100,400"/>')
+        self.agree({'wall-t00002': ['wall-9']})
+        self.assertIn('wall-9', self.ds())
+        for args in (['wall-t00002'], ['--all']):
+            text = self.run_q('traced', 'copy', *args, '--area', 'port', '--dry-run')
+            self.assertIn('left out: wall-t00002, in data-joined-gone of wall-9, which is still drawn there. First delete '
+                          'wall-9 (svgq rm wall-9)', text)
+            self.assertIn('svgq set wall-9 "data-joined-gone=wall-t0000a@1.00"', text)
+        self.run_q('set', 'wall-9', 'data-joined-gone=wall-t0000a@1.00')
+        self.agree({})
+        self.assertEqual(self.json_q('traced', 'copy', 'wall-t00002', '--area', 'port')['added'], ['wall-t00002'])
+
+    def test_list_and_copy_agree_on_a_gone_joined_piece(self):
+        """Review of #67: list counted its lines as joined, copy --all added them."""
+        joint = '<path id="wall-t00007" {}data-joined="wall-t00002" d="M100,100 L100,400"/>'
+        self.blocked(joint.format('data-trace-gone="1" '))
+        self.agree({})
+        self.assertEqual({self.status_of('wall-t00001'), self.status_of('wall-t00002')}, {'unused'})
+        self.blocked(joint.format('data-trace-gone="1" '), joint.format('').replace('t00007', '9'))
+        self.assertEqual(self.status_of('wall-t00002'), 'joined into wall-9')                  # the live one counts
+        self.agree({})
+
     def test_joined_lines_follow_their_height_too(self):
         one, two = 'M100,100 L100,200', 'M100,200 L100,300'
         wall = lambda i, lay, h, d: f'<path id="{i}" data-trace="{lay}" data-h="{h}" d="{d}"/>'
