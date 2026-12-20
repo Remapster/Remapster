@@ -265,6 +265,6 @@ def candidates_text(cs):
     todo = [c for c in cs if not c['marked']]
     if todo:
         lines += ['', 'Look at each before you mark it (a stair landing or a balcony is floor). An op to paste for '
-                  '`mg trim <map> add-op <layer>`, with the why filled in:']
+                  '`mg extract trim <map> add-op <layer>`, with the why filled in:']
         lines += [f'{c["id"]} {json.dumps(c["op"])}' for c in todo]
     return '\n'.join(lines)
