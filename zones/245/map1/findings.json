@@ -99,6 +99,18 @@
     "reviewer:every-cell": "followed: all 37 drawn cells taken one at a time, each with its own map.webp and sheet.webp looked at before the next. What each showed is in notes.md. No longer road is asked for."
    },
    "summary": "The map itself is unchanged since the last review, so the three new notes on the south are not followed yet: the Rolanberry road still runs far past the gate, its label lies on it, and the stall lines still stick out of the stables. The rest of the map is right; reading each cell's own pictures added three small blemishes."
+  },
+  {
+   "loop": 3,
+   "round": 2,
+   "at": "2026-12-20T19:22Z",
+   "reviewed": {
+    "decor.svg": "7cfd31da331474abdf2599e55c7d8c2ef80af65f",
+    "drawing.svg": "7674196e2dd92435437f44e5d0637c0082d2f287",
+    "labels.json": "700196054e08d7e64e054e31c3c5dc173d9532fc",
+    "map.svg": "716aaedb246a3a2a11aa339953219cf57a4eda51"
+   },
+   "summary": "The road now ends just past the South Gate with its arrow and label clear of it, and the four smaller blemishes on the map's lines are gone. All 30 drawn cells were read again and nothing new was found. Only the ragged floor tones beside the walkway are left, low, for compose."
   }
  ],
  "findings": [
@@ -1144,6 +1156,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed here: the pale patches on the street beside the walkway and the ragged edge of the dark tone still show in H-8 and G-10. It is for compose."
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the pale patches beside the walkway and the ragged or slanted edges of the tones still show in H-8, I-7, G-9, G-10 and G-11. It is for compose."
     }
    ]
   },
@@ -1162,7 +1181,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 2,
    "title": "Two stall lines in the Chocobo Stables stick out through the room's wall",
@@ -1192,6 +1211,13 @@
       "stalls.454",
       "building.stables"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At 8 times size in G-11 and G-12 every stall line now ends on the room's outline; none sticks out."
     }
    ]
   },
@@ -1210,7 +1236,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "The Rolanberry road runs on far past the South Gate",
@@ -1232,6 +1258,13 @@
      "changed": [
       "floor-14"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-14 is cut square to the road from (688,1525) to (766,1570), and nothing of the road is drawn beyond. Not the same point as F014: that one asked for the road at its full length, which the note rolanberry-road has replaced, so F014 stays as it is."
     }
    ]
   },
@@ -1250,7 +1283,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "The Rolanberry Fields label and its arrow do not fit the road's end",
@@ -1269,6 +1302,13 @@
      "by": "decorator",
      "reply": "fixed",
      "text": "The cartographer's cut of the road settles this, so the arrow and the label stay where they were. The arrow starts at (712,1554), about 13 px past the road's end and in the road's direction, and its tip is at (670,1627). The label, x 434 to 644 and y 1624 to 1712, is clear of both. The arrow lies about 9 px west of the road's middle, because it starts from the exit's measured point."
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts at about (712,1554), just past the road's end, and follows the road's direction. The label stands clear of the road and the arrow."
     }
    ]
   },
@@ -1288,7 +1328,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "A ring line stops just short of the tower's outer ring",
@@ -1310,6 +1350,13 @@
      "changed": [
       "ring.upper"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ring.upper now ends at (1060,644), on ring.tower-outer; no gap shows."
     }
    ]
   },
@@ -1328,7 +1375,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "The Port Jeuno arrow cuts through both tower ring lines",
@@ -1350,6 +1397,13 @@
      "changed": [
       "exit.zone_line:z6t4"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The Port Jeuno arrow starts at (1390,775), outside both rings and clear of the stairway, and its tip stops about 10 px short of the label. Not the same point as F021, which was about bent leaders and stays fixed."
     }
    ]
   },
@@ -1369,7 +1423,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "The auction forecourt covers half of the walkway's edge line",
@@ -1392,6 +1446,13 @@
       "auction.forecourt",
       "building.auction-house"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The forecourt is pulled off ledge-tb4b1d, which shows at full width in H-7 and I-7, and is clear of the tower in H-8. Not the same point as F019 (the Chamber's gold and hedge) or F021 (bent leaders); both stay fixed."
     }
    ]
   }
