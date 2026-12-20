@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "246",
- "next_id": 19,
+ "next_id": 20,
  "rounds": [
   {
    "loop": 1,
@@ -66,6 +66,22 @@
     "map.svg": "4edd0002636d794400c263fe9f717fb4d51a4707"
    },
    "summary": "The map is clear and complete. All three findings of the last review are put right, and the changes brought no new fault."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-20T19:04Z",
+   "reviewed": {
+    "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
+    "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459",
+    "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
+    "map.svg": "4edd0002636d794400c263fe9f717fb4d51a4707"
+   },
+   "notes": {
+    "surveyor:terminal-rooms": "followed",
+    "cartographer:terminal-rooms": "not followed yet: the rooms are still thin outlines without floor, see the new finding"
+   },
+   "summary": "The map is as it was at the last review: clear, with every exit and dock in reach. It does not follow the new note terminal-rooms yet: the eight terminal rooms between the halls and the docks are still empty thin outlines, so the way from the street to the airships breaks off in blank paper."
   }
  ],
  "findings": [
@@ -901,6 +917,43 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The shared edges at y 902, y 1146, x 1032 and x 1163 are now one line, the room outline. The doors are still open, and the thick and dashed walls meet the outlines."
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "agent": "cartographer",
+   "cell": "H-7/b2",
+   "box": [
+    945,
+    839,
+    1045,
+    902
+   ],
+   "ids": [
+    "floor-8",
+    "floor-9",
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "floor-13",
+    "floor-14",
+    "floor-15"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "The eight terminal rooms are drawn as hidden rooms, not as walkable map",
+   "text": "Note terminal-rooms asks for the arrivals and departures rooms as real walkable map. They are still rm-s-detail outlines in interiors with no floor, so the filled hall and the filled dock passage are parted by blank paper, though players walk through here to the docks. Sub-areas 470 and 495 (x 945 to 1045) and 473 and 498 (x 1150 to 1250) lie at y 839 to 902; 496 and 471 (x 945 to 1045) and 497 and 472 (x 1150 to 1250) at y 1146 to 1209. Height L0 shows their floor at -8.0, level with the halls. Right: give each room a filled floor (rm-f-floor_built, floor-L0) that meets the floor of the hall and of the dock passage at the doors, and solid walls (rm-s-wall_built, in walls) in place of the thin outline. Draw each shared wall once, so that F018 does not come back: one wall between the two rooms of a pair (x 995, x 1200) and one between rooms and hall (y 902, y 1146). Keep the 7 px door openings where they are now, on the hall side and on the dock side (_6u1 to _6u9 and _6ua to _6ug). The handoff shared-edges then no longer holds for y 902 and y 1146. The two shops under the street stay as they are. Also in: G-7, I-7, J-7, G-9, H-9, I-9, J-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

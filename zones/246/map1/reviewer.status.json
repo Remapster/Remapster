@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 2,
@@ -128,7 +128,41 @@
     "surveyor:terminal-rooms",
     "cartographer:terminal-rooms"
    ],
-   "rounds": []
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
+      "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459",
+      "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
+      "map.svg": "4edd0002636d794400c263fe9f717fb4d51a4707"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F019",
+       "agent": "cartographer",
+       "cell": "H-7/b2",
+       "severity": "med",
+       "category": "wrong",
+       "title": "The eight terminal rooms are drawn as hidden rooms, not as walkable map"
+      }
+     ],
+     "notes": {
+      "cartographer:airship-decks": "7447dc4a9e7b",
+      "cartographer:terminal-rooms": "8f6389053ce1",
+      "surveyor:airship-decks": "7447dc4a9e7b",
+      "surveyor:terminal-rooms": "9ada59381711"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
   }
  ],
  "history": [
@@ -156,6 +190,11 @@
    "by": "Akaden",
    "at": "2026-12-20",
    "what": "loop 3 started: people added notes"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 3 review 1: open for the roles: 1 med, sent back from the cartographer"
   }
  ]
 }
