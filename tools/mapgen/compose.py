@@ -15,8 +15,8 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
 - the token wobble on natural `rm-m-wall` lines in fields, and on every such line of an area-layout drawing;
 - the grid, and the labels with leaders and line breaks: the exit ornaments of metadata/ornaments/<map>.json plus the
   agent's labels, which are written into its `generated` section with the rule `mapgen.agent`. An exit label in
-  labels.json (the exit's id, type `exit`; agent-in seeds the missing ones, `exit_labels`) replaces the generated one;
-  the passage stubs stay.
+  labels.json (the exit's id, type `exit`; agent-in seeds the missing ones, `exit_labels`) replaces the generated one
+  on the map only: the ornament file keeps the generated one. The passage stubs stay.
 
 compose.json reports, besides the counts, the layer contract ids map.svg lacks (`contract_missing`): a report row,
 never a failure.
@@ -181,7 +181,10 @@ def read_labels(path):
 
 def ornaments(bundle, labels, repo='.', write=False):
     """The ornament document with the agent's labels in `generated` (replacing earlier mapgen.agent entries).
-    With `write`, saved as the features stage saves it (bundle copy, and the committed file for maps with one)."""
+    An exit label of labels.json (the generated exit's id) replaces the generated one in the document returned, which
+    is what is drawn; the passage stubs stay. With `write`, saved as the features stage saves it (bundle copy, and the
+    committed file for maps with one). The file keeps the generated exit and not the label that replaces it: exits.json
+    and the seeding (`exit_labels`) read the exits from it, and its ids must be unique."""
     from . import features
     committed = os.path.join(repo, features.ORNAMENTS_DIR, f'{bundle.map}.json')
     if os.path.exists(committed):
@@ -194,15 +197,14 @@ def ornaments(bundle, labels, repo='.', write=False):
         if not labels:
             return None
         write = False                    # no ornament file to keep them in: drawn only
-    supplied = {lab['id'] for lab in labels}
-    # the decorator places the exit labels (labels.json, type `exit`, the generated id kept): its entry replaces the
-    # generated one; the passage stubs stay
-    gen = [o for o in doc['generated'] if o.get('source', {}).get('rule') != 'mapgen.agent'
-           and not (o.get('type') == 'exit' and o['id'] in supplied)]
-    gen += [agent_ornament(lab) for lab in labels]
+    kept = [o for o in doc['generated'] if o.get('source', {}).get('rule') != 'mapgen.agent']
+    agent = [agent_ornament(lab) for lab in labels]
+    exits = {o['id'] for o in kept if o.get('type') == 'exit'}
     if write:
-        return features.save_ornaments(bundle, bundle.frame(), gen, doc.get('generator', {}).get('client'), repo)
-    return {**doc, 'generated': gen}
+        stored = kept + [o for o in agent if o['id'] not in exits]
+        doc = features.save_ornaments(bundle, bundle.frame(), stored, doc.get('generator', {}).get('client'), repo)
+    placed = {o['id'] for o in agent} & exits
+    return {**doc, 'generated': [o for o in kept if o['id'] not in placed] + agent}
 
 
 EXIT_KEYS = ('id', 'type', 'anchor', 'label', 'link', 'arrow', 'style', 'comment')

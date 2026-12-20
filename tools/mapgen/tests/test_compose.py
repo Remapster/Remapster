@@ -554,8 +554,42 @@ class ComposeTests(unittest.TestCase):
         with open(os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')) as fh:
             gen = {o['id']: o for o in json.load(fh)['generated']}
         self.assertEqual(sorted(gen), ['exit.passage_stub:z1', 'exit.zone_line:z2', 'exit:z1'])
-        self.assertEqual(gen['exit:z1']['source']['rule'], 'mapgen.agent')
+        self.assertEqual(gen['exit:z1'], doc['generated'][0])                        # the file keeps the original
         self.assertIsNotNone(by_id(root, 'exit.zone_line:z2'))
+
+    def test_a_lost_exit_label_is_drawn_and_seeded_again(self):
+        """A final compose keeps the generated exits in the ornament file and its bundle copy, so an exit the decorator
+        later drops from labels.json is drawn as generated and seeded again, with no run of the features stage."""
+        from tools.mapgen import sandbox
+        self.repo.settings()
+        doc = self.ornament_doc()
+        doc['overrides'] = {}
+        self.repo.ornaments(doc)
+        b = self.terraces()
+        path = os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')
+
+        def x_of(labels):
+            root = parse(compose.build(self.terraces(labels=labels), self.repo.root))
+            texts = root.findall('.//{http://www.w3.org/2000/svg}text[@id="exit:z1"]')
+            self.assertEqual(len(texts), 1)
+            with open(path) as fh:
+                stored = json.load(fh)
+            self.assertEqual(b.read_json('ornaments.json')['generated'], stored['generated'])
+            ids = [o['id'] for o in stored['generated']]
+            self.assertEqual(len(ids), len(set(ids)))                                # validate.py: ids are unique
+            self.assertEqual([o['id'] for o in sandbox.exits_doc(b, self.repo.root)['exits']], ['exit:z1'])
+            return float(texts[0].find('{http://www.w3.org/2000/svg}tspan').get('x'))
+
+        seeded, added = compose.exit_labels({'labels': []}, sandbox.exits_doc(b, self.repo.root))
+        self.assertEqual(added, ['exit:z1'])
+        seeded['labels'][0]['label']['offset'] = [30, -20]
+        for _ in range(2):                                                           # a second compose changes nothing
+            self.assertEqual(x_of(seeded['labels']), 50)
+        self.assertEqual(x_of([]), 20)                                               # dropped: the generated one draws
+        again, added = compose.exit_labels({'labels': []}, sandbox.exits_doc(b, self.repo.root))
+        self.assertEqual(added, ['exit:z1'])
+        self.assertNotIn('offset', again['labels'][0]['label'])
+        self.assertEqual(x_of(again['labels']), 20)
 
     def test_no_labels(self):
         """The walkable drawing step: no label at all, exits included, and the ornament file untouched."""
