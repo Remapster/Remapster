@@ -38,6 +38,7 @@ import subprocess
 from . import notes as N
 
 REVIEWS = 8                                 # reviews per loop (the owner, 2026-12-19; 3 before)
+FULL_REVIEWS = (1, REVIEWS)                 # those that look at every drawn cell (looked.py)
 SEVERITIES = ('critical', 'high', 'med', 'low')
 CATEGORIES = ('missing', 'wrong', 'correctness', 'readability', 'design')
 AGENTS = ('surveyor', 'cartographer', 'decorator')
@@ -510,9 +511,11 @@ def accept(bundle, name, by, why, repo='.'):
     """`mapgen accept <map> <stage> --by WHO --why WHY`: the coordinator lets the stage's open failure through: the
     role's failed attempt goes to zones/ from its sandbox. Recorded with who, when, why and the errors, for the report
     and the PR. Returns the accept."""
-    stage = stage_of(name)
     if not (by and why and why.strip()):
         raise SystemExit('accept: say who accepts (--by) and why (--why)')
+    if name == ROLE:
+        return _accept_cells(bundle, by, why.strip())
+    stage = stage_of(name)
     f = open_failure(bundle, stage)
     if f is None:
         raise SystemExit(f'{bundle.map}: {stage} has no open failure to accept; `mapgen next {bundle.map}` says what '
@@ -524,6 +527,38 @@ def accept(bundle, name, by, why, repo='.'):
     from . import sandbox
     sandbox.accept(bundle, stage, f, acc, repo)
     return acc
+
+
+def _accept_cells(bundle, by, why):
+    """The coordinator takes a review whose reviewer did not look at enough cells (looked.py): the next step goes on with
+    its agent-out. Returns the accept."""
+    from . import looked
+    from . import session as SN
+    held_back = looked.why_stopped(bundle)
+    if not held_back:
+        raise SystemExit(f'{bundle.map}: no review waits for an accept; `mapgen next {bundle.map}` says what comes next')
+    e = SN.last_run(bundle, ROLE)
+    acc = {'stage': ROLE, 'failure': f'review-{e["loop"]}-{e["review"]}-cells', 'loop': e['loop'], 'by': by, 'at': N.today(),
+           'why': why, 'errors': [looked.said(e['looked'])]}
+    doc = record(bundle)
+    if not any(a['failure'] == acc['failure'] for a in doc.get('accepted', [])):      # stopped between the two writes
+        doc['accepted'] = doc.get('accepted', []) + [acc]
+        _history(doc, by, f'review {e["review"]} of loop {e["loop"]} accepted with cells not looked at: {why}')
+        _write(bundle, doc)
+    SN.update_run(bundle, ROLE, cells_accepted=acc['failure'])
+    return acc
+
+
+def once_more(bundle, by):
+    """`mapgen review --again`: the coordinator sends a review that stopped for its cells back once more."""
+    from . import looked
+    from . import session as SN
+    if not looked.why_stopped(bundle):
+        raise SystemExit(f'{bundle.map}: no review stopped for its cells; `mapgen next {bundle.map}` says what comes next')
+    doc = record(bundle)
+    _history(doc, by, 'the review is sent back once more for its cells')
+    _write(bundle, doc)
+    SN.update_run(bundle, ROLE, once_more=looked.sent(bundle) + 1)
 
 
 def set_cap(bundle, n, by):
@@ -543,7 +578,7 @@ def set_cap(bundle, n, by):
 def accepted(bundle):
     """Every accept recorded on the map, in stage order: what the coordinator let through, for the report and the
     PR."""
-    return [a for st in STAGES if st != 'compose' for a in _doc(bundle, st).get('accepted', [])]
+    return [a for st in AGENTS + (ROLE,) for a in N.status(bundle, st).get('accepted', [])]
 
 
 def accepted_md(bundle):

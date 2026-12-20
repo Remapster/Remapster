@@ -16,22 +16,22 @@ gives the run folder's cells-cache/), the height, texture and original pictures 
 contents of the files they are drawn from, ximap.py and this file: only the map and roles change between reviews, so
 the next review copies those three instead of drawing them again.
 
-Picking and logging (the reviewer's; they report, never refuse):
+`cells.py blocks CELL ...` (agent-in runs it after) cuts the larger pictures, few enough to show every cell this review
+needs: views/blocks/<H-8_I-9>/, 2 by 2 cells each, with map at zoom 5 (1280 px) and, at zoom 3, height, texture and
+original, and the sheet of those. views/blocks/index.json lists them.
 
-    <sandbox>/mgpy <sandbox>/skill/cells.py next [--changed | --findings]   the next cell not opened in this review:
-                                                                            logs it as opened, prints its pictures
-    <sandbox>/mgpy <sandbox>/skill/cells.py open CELL [CELL ...]            log cells you opened yourself
-    <sandbox>/mgpy <sandbox>/skill/cells.py status [--json]                 drawn, opened, changed, findings, and
-                                                                            which of them are not opened yet
+For the reviewer:
+
+    <sandbox>/mgpy <sandbox>/skill/cells.py pictures [--left]   the pictures that show the cells this review needs;
+                                                                --left: only those with a cell that has no words in
+                                                                out/review-delta.json yet
     <sandbox>/mgpy <sandbox>/skill/cells.py findings [--id F012] [--zoom Z] [--maps TYPES]
-                                                                            each open finding's box with its ids
-                                                                            (ximap --finding), cropped into
-                                                                            views/findings/<id>/ (logged)
+                                                                each open finding's box with its ids (ximap --finding),
+                                                                cropped into views/findings/<id>/
 
-The log is views/cells/coverage.log, one line a cell opened: time, review (loop.review from round.json), cell, how.
-The cut writes views/cells/index.json (the drawn cells). Changed cells are those agent-in found:
-the drawn cells whose picture of the map differs from the last review's, and their drawn neighbours
-(views/cells/changed.json, the same list as in START.md). Findings are read from
+mg counts the pictures that are read, from the session itself: nothing here logs a cell.
+
+The cut writes views/cells/index.json (the drawn cells). Findings are read from
 out/findings.json, else findings.json: a list, or {"findings": [...]}, each open one (no status, or "open") with a
 `box` in px or a `cell` (H-6 or H-6/b3), and optionally `evidence`, the picture types to crop.
 """
@@ -54,6 +54,7 @@ import numpy as np                  # noqa: E402
 from PIL import Image, ImageDraw    # noqa: E402
 
 ZOOM = 4
+BLOCK_ZOOM, SHEET_ZOOM = 5, 3        # of the larger pictures: the map, the data beside it
 TYPES = 'map,roles,height:all,texture:all,original'
 KEPT = {'height': 'heightmap.', 'texture': 'texturemap.', 'original': 'gamemap.'}   # cached type: its files' prefix
 MAX_WORKERS = 6                     # each process may hold decoded 8192 px pictures (ximap.WORKERS threads each)
@@ -102,9 +103,9 @@ def file_sha(path, memo={}):
     return memo[path]
 
 
-def key_of(label, kind, cell):
+def key_of(label, kind, cell, zoom=ZOOM):
     """The cache key of a cached type's picture of a cell: its inputs' contents, the code, the cell and the zoom."""
-    h = hashlib.sha256(f'{label}|{cell}|{ZOOM}|{TYPES}'.encode())
+    h = hashlib.sha256(f'{label}|{cell}|{zoom}|{TYPES}'.encode())
     names = sorted(n for n in os.listdir(BOX) if n.startswith(KEPT[kind]) or n == 'frame.json')
     for n in names + ['ximap.py', os.path.join('skill', 'cells.py')]:
         h.update(n.encode() + file_sha(os.path.join(BOX, n)).encode())
@@ -122,7 +123,7 @@ def sidecar_of(path):
     return os.path.splitext(path)[0] + '.json'
 
 
-def sheet(folder, order, box=None):
+def sheet(folder, order):
     """All the cell's pictures side by side, smaller, each with its name over it; its sidecar places each panel."""
     imgs = [(label, Image.open(os.path.join(folder, f'{label.replace(":", ".")}.webp'))) for label in order
             if os.path.exists(os.path.join(folder, f'{label.replace(":", ".")}.webp'))]
@@ -177,9 +178,19 @@ def cut(job):
         shutil.rmtree(folder)
     os.makedirs(folder)
     order = labels(place)
+    x, y = X.ORIGIN + (c - 1) * X.CELL, X.ORIGIN + (r - 1) * X.CELL
+    missing, keys, copied = draw(folder, cell, (x, y, x + 3 * X.CELL, y + 3 * X.CELL), order, cache, ids)
+    sheet(folder, [label for label, _ in order])
+    return cell, missing, keys, copied
+
+
+def draw(folder, at, box, order, cache, ids, zoom_of=lambda label: ZOOM):
+    """Cut the pictures `order` names of a box into a folder: the cached types from the cache where their key is there, the
+    others with ximap. Returns ([missing lines], [cache keys used], cached pictures copied)."""
+    place = _place
     keys, todo, copied = {}, [], 0
     for label, kind in order:
-        k = key_of(label, kind, cell) if cache and kind in KEPT else None
+        k = key_of(label, kind, at, zoom_of(label)) if cache and kind in KEPT else None
         dst = os.path.join(folder, f'{label.replace(":", ".")}.webp')
         if k and os.path.exists(os.path.join(cache, f'{k}.webp')) and os.path.exists(os.path.join(cache, f'{k}.json')):
             shutil.copyfile(os.path.join(cache, f'{k}.webp'), dst)
@@ -189,17 +200,13 @@ def cut(job):
             todo.append(label)
         if k:
             keys[label] = k
-    missing = []
-    x, y = X.ORIGIN + (c - 1) * X.CELL, X.ORIGIN + (r - 1) * X.CELL
-    box = (x, y, x + 3 * X.CELL, y + 3 * X.CELL)
-    marked = [label for label in todo if label.split(':')[0] in MARKED] if ids else []
-    plain = [label for label in todo if label not in marked]
-    for group, with_ids in ((marked, ids), (plain, ())):
-        if not group:
-            continue
+    missing, groups = [], {}
+    for label in todo:
+        with_ids = ids if ids and label.split(':')[0] in MARKED else ()
+        groups.setdefault((zoom_of(label), tuple(with_ids)), []).append(label)
+    for (zoom, with_ids), group in groups.items():
         tmp = os.path.join(folder, 'png')
-        _, written, miss, _ = X.crop(place, box, ZOOM, ','.join(group), grid=True, out=tmp, sheet_too=False,
-                                     ids=with_ids)
+        _, written, miss, _ = X.crop(place, box, zoom, ','.join(group), grid=True, out=tmp, sheet_too=False, ids=with_ids)
         for path, _, label in written:            # stable names, and WebP: a tenth of the PNG's bytes
             with Image.open(path) as img:
                 img.load()
@@ -215,17 +222,15 @@ def cut(job):
                         os.replace(tmp_c, os.path.join(cache, f'{keys[label]}{ext}'))
         shutil.rmtree(tmp, ignore_errors=True)
         missing += [f'{label}: {why}' for label, why in miss]
-    sheet(folder, [label for label, _ in order], box)
-    return cell, missing, list(keys.values()), copied
+    return missing, list(keys.values()), copied
 
 
 def workers_for(n, asked=None):
     return max(1, min(n, asked or min(os.cpu_count() or 1, MAX_WORKERS)))
 
 
-# ---- picking and logging -------------------------------------------------------------------------------------------------
+# ---- the larger pictures, and what the reviewer asks for -------------------------------------------------------------
 
-LOG = 'coverage.log'
 INDEX = 'index.json'
 CELL_RE = re.compile(r'^([A-O])-(\d{1,2})(?:/([a-d])([1-4]))?$')
 
@@ -281,68 +286,6 @@ def box_cells(b):
     return out
 
 
-def drawn():
-    """The drawn cells: index.json of the last cut, else the cell folders there."""
-    root = cells_root()
-    try:
-        with open(os.path.join(root, INDEX), encoding='utf-8') as fh:
-            return sorted(json.load(fh)['drawn'], key=order)
-    except (OSError, ValueError, KeyError):
-        pass
-    if not os.path.isdir(root):
-        return []
-    return sorted((n for n in os.listdir(root) if CELL_RE.match(n) and os.path.isdir(os.path.join(root, n))), key=order)
-
-
-def read_log():
-    """[(time, review, cell, how)] of coverage.log."""
-    p = os.path.join(cells_root(), LOG)
-    if not os.path.exists(p):
-        return []
-    out = []
-    with open(p, encoding='utf-8') as fh:
-        for line in fh:
-            parts = line.rstrip('\n').split('\t')
-            if len(parts) >= 4:
-                out.append(tuple(parts[:4]))
-    return out
-
-
-def log(cells, how):
-    root = cells_root()
-    os.makedirs(root, exist_ok=True)
-    key, now = review_key(), time.strftime('%Y-%m-%dT%H:%M:%S')
-    with open(os.path.join(root, LOG), 'a', encoding='utf-8') as fh:
-        for c in cells:
-            fh.write(f'{now}\t{key}\t{c}\t{how}\n')
-
-
-def opened(key=None):
-    key = key or review_key()
-    seen = []
-    for _, k, c, _ in read_log():
-        if k == key and c not in seen:
-            seen.append(c)
-    return seen
-
-
-class Unknown(Exception):
-    """mg has not said which cells changed for this review (views/cells/changed.json)."""
-
-
-def changed():
-    """The drawn cells that changed since the last review, with their neighbours: the list agent-in also gives in
-    START.md (sandbox.cut_cells writes it). Every drawn cell when it says "all"."""
-    try:
-        with open(os.path.join(cells_root(), 'changed.json'), encoding='utf-8') as fh:
-            got = json.load(fh)
-        if got['review'] == review_key():
-            return drawn() if got['cells'] == 'all' else got['cells']
-    except (OSError, ValueError, KeyError, TypeError):
-        pass
-    raise Unknown('no list of them for this review; START.md may name them')
-
-
 def read_findings():
     """[{id, box, cells, evidence, text}] of the open findings in out/findings.json, else findings.json."""
     for p in (os.path.join(BOX, 'out', 'findings.json'), os.path.join(BOX, 'findings.json')):
@@ -371,91 +314,119 @@ def read_findings():
     return out
 
 
-def pictures(cell):
-    folder = os.path.join(cells_root(), cell)
-    if not os.path.isdir(folder):
-        return folder, []
-    return folder, sorted(os.path.join(folder, n) for n in os.listdir(folder) if n.endswith('.webp'))
+def windows(cells):
+    """The 2 by 2 windows, as (column, row) of their first cell, that show all these (column, row) cells: few of them."""
+    want = set(cells)
+    shows = lambda c, r: {(c + i, r + j) for i in (0, 1) for j in (0, 1)}
+
+    def strips(first, turn):
+        """Pairs of rows (columns when turned), each swept from its first cell that is not shown yet."""
+        left = {(r, c) if turn else (c, r) for c, r in want}
+        out = []
+        for lo in range(first, X.CELLS, 2):
+            cols = sorted({c for c, r in left if r in (lo, lo + 1)})
+            at = -2
+            for c in cols:
+                if c > at + 1:
+                    at = min(c, X.CELLS - 2)
+                    w = (at, min(max(lo, 0), X.CELLS - 2))
+                    out.append(w[::-1] if turn else w)
+        return out
+
+    def greedy():
+        left, out = set(want), []
+        while left:
+            w = max(((c, r) for r in range(X.CELLS - 1) for c in range(X.CELLS - 1)),
+                    key=lambda w: (len(shows(*w) & left), len(shows(*w) & want), -w[1], -w[0]))
+            out.append(w)
+            left -= shows(*w)
+        return out
+    best = min([greedy()] + [strips(first, turn) for turn in (False, True) for first in (-1, 0)], key=len)
+    return sorted(best, key=lambda w: (w[1], w[0]))
 
 
-def cmd_next(a):
-    if a.changed:
-        try:
-            pool, how = changed(), 'changed'
-        except Unknown as e:
-            print(f'changed: unknown ({e}); open the cells by `next` or `next --findings` instead')
-            return 0
-    elif a.findings:
-        pool, how = [], 'finding'
-        for f in read_findings():
-            pool += [c for c in f['cells'] if c not in pool]
-    else:
-        pool, how = drawn(), 'drawn'
-    seen = set(opened())
-    left = [c for c in pool if c not in seen]
-    if not left:
-        print(f'no {how} cell left to open in review {review_key()} ({len(pool)} {how}, all opened)')
-        return 0
-    cell = left[0]
-    log([cell], how)
-    folder, pics = pictures(cell)
-    print(f'{cell} ({how}; {len(pool) - len(left) + 1} of {len(pool)} opened in review {review_key()}, '
-          f'{len(left) - 1} left)')
-    if pics:
-        for p in pics:
-            print(f'  {os.path.relpath(p, BOX)}')
-    else:
-        print(f'  no pictures: nothing is drawn there now, or it was not cut (skill/cells.py --cells {cell})')
-    return 0
+def block(job):
+    """Cut one larger picture folder. Returns (name, [missing lines], cached pictures copied)."""
+    c, r, root, cache, ids = job
+    cell = f'{name(c, r)}_{name(c + 1, r + 1)}'
+    x, y = X.ORIGIN + c * X.CELL, X.ORIGIN + r * X.CELL
+    folder = os.path.join(root, cell)
+    os.makedirs(folder, exist_ok=True)
+    order_ = [(label, kind) for label, kind in labels(_place) if kind != 'roles']
+    missing, _, copied = draw(folder, cell, (x, y, x + 2 * X.CELL, y + 2 * X.CELL), order_, cache, ids,
+                              lambda label: BLOCK_ZOOM if label == 'map' else SHEET_ZOOM)
+    sheet(folder, [label for label, _ in order_ if label != 'map'])
+    return cell, missing, copied
 
 
-def cmd_open(a):
+def cmd_blocks(a):
     cells = []
-    for c in a.cells:
-        got = parse_cell(c)
+    for text in a.cells:
+        got = parse_cell(text)
         if got is None:
-            print(f'cells open: {c} is not a cell (A-1 to O-15)', file=sys.stderr)
+            print(f'cells blocks: {text} is not a cell (A-1 to O-15)', file=sys.stderr)
             return 2
-        cells.append(name(got[0], got[1]))
-    log(cells, 'by hand')
-    print(f'logged as opened in review {review_key()}: {" ".join(cells)}')
+        cells.append(got[:2])
+    root, t0 = os.path.join(BOX, 'views', 'blocks'), time.time()
+    for n in os.listdir(root) if os.path.isdir(root) else []:            # the last review's: cells.py's own files only
+        folder = os.path.join(root, n)
+        if re.match(r'[A-O]-\d+_[A-O]-\d+$', n) and os.path.isdir(folder):
+            for f in os.listdir(folder):
+                if re.match(r'(map|sheet|original|height\..+|texture\..+)\.(webp|json)$', f):
+                    os.remove(os.path.join(folder, f))
+            if not os.listdir(folder):
+                os.rmdir(folder)
+    os.makedirs(root, exist_ok=True)
+    if a.cache:
+        os.makedirs(a.cache, exist_ok=True)
+    places = windows(cells)
+    n = workers_for(len(places), a.workers)
+    jobs = [(c, r, root, a.cache, X.id_sets('all')) for c, r in places]
+    if n == 1:
+        _init()
+        results = [block(j) for j in jobs]
+    else:
+        with ProcessPoolExecutor(n, initializer=_init) as pool:
+            results = list(pool.map(block, jobs))
+    for cell, missing, _ in results:
+        for line in missing:
+            print(f'{cell}: not available: {line}', file=sys.stderr)
+    doc = {'review': review_key(), 'needed': sorted({name(c, r) for c, r in cells}, key=order), 'blocks': [
+        {'name': cell, 'cells': [name(c + i, r + j) for j in (0, 1) for i in (0, 1)]}
+        for (cell, _, _), (c, r) in zip(results, places)]}
+    with open(os.path.join(root, INDEX), 'w', encoding='utf-8') as fh:
+        json.dump(doc, fh, indent=1)
+    print(f'{len(doc["needed"])} cells in {len(places)} larger pictures ({time.time() - t0:.0f} s)')
     return 0
 
 
-def coverage():
-    """{review, drawn, opened, changed, findings, and the drawn, changed and finding cells not opened}."""
-    d, seen = drawn(), opened()
+def worded():
+    """The cells with a few words in out/review-delta.json (`coverage`)."""
     try:
-        ch, why = changed(), None
-    except Unknown as e:
-        ch, why = None, str(e)
-    fc = []
-    for f in read_findings():
-        fc += [c for c in f['cells'] if c not in fc]
-    s = set(seen)
-    out = {'review': review_key(), 'drawn': d, 'opened': seen, 'changed': ch, 'findings': fc,
-           'drawn_not_opened': [c for c in d if c not in s],
-           'changed_not_opened': None if ch is None else [c for c in ch if c not in s],
-           'findings_not_opened': [c for c in fc if c not in s]}
-    if why:
-        out['changed_unknown'] = why                # changed and changed_not_opened are null
-    return out
+        with open(os.path.join(BOX, 'out', 'review-delta.json'), encoding='utf-8') as fh:
+            got = json.load(fh)['coverage']
+        return {c.split('/')[0].upper() for c, words in got.items() if words}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return set()
 
 
-def cmd_status(a):
-    cov = coverage()
-    if a.json:
-        print(json.dumps(cov, indent=1))
+def cmd_pictures(a):
+    try:
+        with open(os.path.join(BOX, 'views', 'blocks', INDEX), encoding='utf-8') as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        doc = {}
+    if doc.get('review') != review_key():
+        print('no larger pictures were cut for this review: START.md names the cells, views/cells/<cell>/map.webp has each')
         return 0
-    n_changed = 'unknown' if cov['changed'] is None else len(cov['changed'])
-    print(f'review {cov["review"]}: {len(cov["opened"])} cells opened, {len(cov["drawn"])} drawn, '
-          f'{n_changed} changed since the last review, {len(cov["findings"])} under open findings')
-    for k, what in (('drawn_not_opened', 'drawn, not opened'), ('changed_not_opened', 'changed, not opened'),
-                    ('findings_not_opened', 'under a finding, not opened')):
-        if cov[k] is None:
-            print(f'  {what}: unknown ({cov["changed_unknown"]})')
-        else:
-            print(f'  {what}: {" ".join(cov[k]) or "none"}')
+    left = [c for c in doc['needed'] if c not in worded()] if a.left else doc['needed']
+    n = 0
+    for b in doc['blocks']:
+        here = [c for c in b['cells'] if c in left]
+        if here:
+            n += 1
+            print(f'{" ".join(here)}: views/blocks/{b["name"]}/map.webp, beside it sheet.webp')
+    print(f'{len(left)} of {len(doc["needed"])} cells' + (' have no words yet' if a.left else '') + f', {n} places')
     return 0
 
 
@@ -476,7 +447,6 @@ def cmd_findings(a):
             shutil.rmtree(out)
         _, written, miss, _ = X.crop(place, bx, zoom, a.maps or f['evidence'] or TYPES, grid=True, out=out,
                                      finding=finding)
-        log(f['cells'], f'finding {f["id"]}')
         print(f'{f["id"]} box {" ".join(str(round(v)) for v in f["box"])} ({" ".join(f["cells"])}), zoom {zoom}: '
               f'{(f["text"] or "")[:80]}')
         for path, _, label in written:
@@ -487,26 +457,24 @@ def cmd_findings(a):
 
 
 def picker(argv):
-    p = argparse.ArgumentParser(prog='cells.py', description='pick and log the cells of a review')
+    p = argparse.ArgumentParser(prog='cells.py', description='the pictures of a review')
     sub = p.add_subparsers(dest='cmd', required=True)
-    s = sub.add_parser('next', help='the next cell not opened in this review; logs it')
-    g = s.add_mutually_exclusive_group()
-    g.add_argument('--changed', action='store_true', help='among the cells changed since the last review')
-    g.add_argument('--findings', action='store_true', help='among the cells under open findings')
-    s = sub.add_parser('open', help='log cells opened by hand')
+    s = sub.add_parser('pictures', help='the pictures that show the cells this review needs')
+    s.add_argument('--left', action='store_true', help='only those with a cell that has no words in out/review-delta.json')
+    s = sub.add_parser('blocks', help='cut the larger pictures for these cells (mg does it before the review)')
     s.add_argument('cells', nargs='+')
-    s = sub.add_parser('status', help='drawn, opened, changed, and what is not opened yet')
-    s.add_argument('--json', action='store_true')
+    s.add_argument('--workers', type=int)
+    s.add_argument('--cache')
     s = sub.add_parser('findings', help='crop each open finding\'s box into views/findings/<id>/')
     s.add_argument('--id', action='append', help='only this finding (repeatable)')
     s.add_argument('--zoom', type=int, help='zoom (default: ximap --finding\'s, at most 8)')
     s.add_argument('--maps', help=f'picture types (default the finding\'s evidence, else {TYPES})')
     a = p.parse_args(argv)
     X.safe_output()
-    return {'next': cmd_next, 'open': cmd_open, 'status': cmd_status, 'findings': cmd_findings}[a.cmd](a)
+    return {'pictures': cmd_pictures, 'blocks': cmd_blocks, 'findings': cmd_findings}[a.cmd](a)
 
 
-PICKING = ('next', 'open', 'status', 'findings')
+PICKING = ('pictures', 'blocks', 'findings')
 
 
 def main(argv=None):
@@ -516,9 +484,8 @@ def main(argv=None):
     if argv and argv[0] == 'cut':
         argv = argv[1:]
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0], epilog='''commands (cells.py COMMAND --help):
-  next [--changed | --findings]   the next cell not opened in this review: logs it and lists its pictures
-  open CELL [CELL ...]            log cells you looked at another way; shows nothing
-  status                          what is drawn, changed or under a finding, and not opened yet
+  pictures [--left]               the pictures that show the cells this review needs
+  blocks CELL [CELL ...]          cut the larger pictures that show these cells
   findings [--id F012]            crop each open finding's box into views/findings/<id>/
 Without a command it cuts the pictures of the cells again.''', formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--cells', nargs='*', help='only these cells (H-9)')
@@ -562,7 +529,7 @@ Without a command it cuts the pictures of the cells again.''', formatter_class=a
         for f in os.listdir(a.cache):
             if f.endswith(('.webp', '.json')) and os.path.splitext(f)[0] not in used:
                 os.remove(os.path.join(a.cache, f))
-    if not a.cells:                               # what `next` and `status` count as drawn
+    if not a.cells:                               # what mg counts as drawn
         with open(os.path.join(root, INDEX), 'w', encoding='utf-8') as fh:
             json.dump({'drawn': [name(c, r) for c, r in cells], 'review': review_key(),
                        'at': time.strftime('%Y-%m-%dT%H:%M:%S')}, fh)

@@ -35,6 +35,8 @@
     svgq inside ID X Y [X Y ...]                                          whether points lie inside an element
     svgq decor-vs-drawing [--old FILE]                                    the decor and labels the drawing's changes
                                                                           now touch, or that left the floor
+    svgq decor-check                                                      fills that lie on a drawn wall, and lines
+                                                                          that stick out of their room
     svgq label  (set ID KEY.PATH=VALUE ... | add JSON | rm ID ...)        edit out/labels.json
     svgq rm     ID [ID ...]                                               edits, in out/ files only: remove elements,
     svgq set    ID KEY=VALUE [...]                                        set attributes (points=..., d=..., class=...;
@@ -88,7 +90,8 @@ or zone line, a door feature or a seam between two floor pieces (a walkway joins
 shorter than --stub px; a sliver is a floor piece under --area px² or a part of one narrower than --width px.
 
 `labels`: the text box of each label as compose draws it (the font sizes of the style guide's label classes, half an em
-a glyph), the horizontal grid lines through its text (every 128 px from 64: no grid line may run through it), the
+a glyph), the grid lines that run through its text (every 128 px from 64: the horizontal ones, for a turned label the
+vertical ones; none may), kinks in its leader, the
 walls it crosses and the other lines, label boxes and leaders it touches.
 
 `labelspot` tries boxes every --step px within --radius of the target (default the label's anchor) and keeps those
@@ -96,7 +99,7 @@ that lie between two grid lines, inside the area, and clear (by --clear px) of e
 (walls, ledges, room outlines, decorations, landmarks), every building, and every other label's box and
 leader. With --label it prints the `offset` that puts the label there.
 
-The label commands (leaders, room, inside, decor-vs-drawing, label, labels --full, labelspot --rank/--all) live in
+The label commands (leaders, room, inside, decor-vs-drawing, decor-check, label, labels --full, labelspot --rank/--all) live in
 svglabels.py beside this file; `svgq <command> --help` says more about each. `reach`, `doors` and `diff --cells` are in
 svgreach.py beside this file; its docstring says how they work. They report and never refuse.
 
@@ -162,6 +165,8 @@ TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door
               'water_name': 'water', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
               'floor_link': 'exit'}
 GLYPH_EM = 0.5
+LEVEL_EM = 0.35                 # how far round the text's middle a leader may meet it, in font sizes
+KINK_PX = 5.0                   # a leader's step or slant under this reads as a mistake, not as a bend
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
            'map.subtitle': 'Map #{n}'}
 _NUM = r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?'
@@ -1317,7 +1322,9 @@ def leader_line(lab, lay):
     side = ld.get('attach', 'auto')
     if side == 'auto':
         side = 'left' if lx < x0 else 'right' if lx > x1 else 'top' if ly < y0 else 'bottom'
-    mid = min(max(ly, y0 + lay['size'] * 0.5), y1 - lay['size'] * 0.5) if y1 - y0 > lay['size'] else (y0 + y1) / 2
+    # level from the last bend where that is near the middle of the text: a step of 1 or 2 px reads as a kink
+    slack = max(y1 - y0 - lay['size'], lay['size'] * LEVEL_EM) / 2
+    mid = min(max(ly, (y0 + y1) / 2 - slack), (y0 + y1) / 2 + slack)
     end = {'left': (x0 - gap, mid), 'right': (x1 + gap, mid), 'top': (min(max(lx, x0), x1), y0 - gap),
            'bottom': (min(max(lx, x0), x1), y1 + gap)}[side]
     if ld.get('shape', 'straight') in ('elbow', 'curve'):
@@ -1329,15 +1336,38 @@ def leader_line(lab, lay):
     return LineString(pts) if len(pts) >= 2 else None
 
 
-def grid_lines(y0, y1):
-    """The horizontal grid lines strictly inside y0..y1, as (y, name)."""
+def turned(lay):
+    """Does a label's text run up or down the map rather than across?"""
+    return 45 < (lay['rotate'] or 0) % 180 < 135
+
+
+def grid_lines(y0, y1, upright=False):
+    """The horizontal grid lines strictly inside y0..y1, as (y, name); `upright`: the vertical ones inside these x."""
     out = []
     for k in range(CELLS + 1):
         y = ORIGIN + k * CELL
         if y0 + 0.01 < y < y1 - 0.01:
-            where = ('the top line of row 1' if k == 0 else f'the bottom line of row {CELLS}' if k == CELLS
-                     else f'the line between rows {k} and {k + 1}')
+            if upright:
+                where = ('the left line of column A' if k == 0 else f'the right line of column {chr(64 + CELLS)}'
+                         if k == CELLS else f'the line between columns {chr(64 + k)} and {chr(65 + k)}')
+            else:
+                where = ('the top line of row 1' if k == 0 else f'the bottom line of row {CELLS}' if k == CELLS
+                         else f'the line between rows {k} and {k + 1}')
             out.append((y, where))
+    return out
+
+
+def kinks(line):
+    """What makes a leader look kinked: a part that is nearly level or upright but not quite, or a step of a few px
+    between two parts. In plain words."""
+    out, pts = [], list(line.coords)
+    for i, (p, q) in enumerate(zip(pts, pts[1:])):
+        long_, off = sorted((abs(q[0] - p[0]), abs(q[1] - p[1])), reverse=True)
+        at = f'{fmt(round(p[0], 1))},{fmt(round(p[1], 1))} to {fmt(round(q[0], 1))},{fmt(round(q[1], 1))}'
+        if 0 < i < len(pts) - 2 and math.hypot(long_, off) < KINK_PX:
+            out.append(f'steps {math.hypot(long_, off):.1f} px at a bend ({at})')
+        elif 0.3 < off < KINK_PX and long_ > 6 * off:
+            out.append(f'is {off:.1f} px off {"level" if abs(q[0] - p[0]) == long_ else "upright"} ({at})')
     return out
 
 
@@ -1403,7 +1433,8 @@ def label_rows(labels, ds, others=()):
             continue
         r, lead = shapes[lid]
         b = r.bounds
-        grid = grid_lines(b[1], b[3])
+        up = turned(lay)
+        grid = grid_lines(b[0], b[2], True) if up else grid_lines(b[1], b[3])
         walls = sorted({n for what, n, g in obs if what == 'walls' and r.intersects(g)})
         lines = sorted({f'{what} {n}' for what, n, g in obs if what != 'walls' and r.intersects(g)})
         over = sorted(o for o, (g, ld) in shapes.items() if o != lid and (r.intersects(g) or (ld is not None
@@ -1411,8 +1442,8 @@ def label_rows(labels, ds, others=()):
         lead_walls = sorted({n for what, n, g in obs if what == 'walls' and lead is not None
                              and lead.intersects(g)}) if lead is not None else []
         rows.append({'id': lid, 'text': ' / '.join(lay['lines']), 'box': [round(v, 1) for v in b],
-                     'gridlines': [{'y': y, 'where': w} for y, w in grid], 'walls': walls, 'lines': lines,
-                     'labels': over, 'leader_walls': lead_walls,
+                     'gridlines': [{'x' if up else 'y': y, 'where': w} for y, w in grid], 'walls': walls, 'lines': lines,
+                     'labels': over, 'leader_walls': lead_walls, 'leader_kinks': kinks(lead) if lead is not None else [],
                      'ok': not grid and not walls})
     return rows
 
@@ -1440,10 +1471,12 @@ def cmd_labels(a):
             text.append(f'{r["id"]}: {r["problem"]}')
             continue
         bad = []
-        bad += [f'grid line y={g["y"]} ({g["where"]}) runs through it' for g in r['gridlines']]
+        bad += [f'grid line {"x" if "x" in g else "y"}={g.get("x", g.get("y"))} ({g["where"]}) runs through it'
+                for g in r['gridlines']]
         bad += [f'crosses the wall {w}' for w in r['walls']]
         note = [f'touches {x}' for x in r['lines']] + [f'overlaps label {x}' for x in r['labels']]
         note += [f'its leader crosses the wall {w}' for w in r['leader_walls']]
+        note += [f'its leader {k}' for k in r['leader_kinks']]
         text.append(f'{r["id"]}  "{r["text"]}"  box {fmt_box(r["box"])}  ' + ('OK' if r['ok'] else 'NOT OK'))
         text += [f'    {x}' for x in bad + note]
         if a.full:
@@ -1454,8 +1487,8 @@ def cmd_labels(a):
 
 # ---- labelspot -------------------------------------------------------------------------------------------------------------
 
-def spots(size, target, ds, area=None, radius=160.0, step=2.0, clear=2.0, keep=5, avoid=(), spread=None, soft=()):
-    """Boxes of `size` (w, h) near `target` that sit between two horizontal grid lines, inside `area` and clear of every
+def spots(size, target, ds, area=None, radius=160.0, step=2.0, clear=2.0, keep=5, avoid=(), spread=None, soft=(), upright=False):
+    """Boxes of `size` (w, h) near `target` that sit between two horizontal grid lines (`upright`: two vertical ones), inside `area` and clear of every
     line and box in `avoid` + the drawing's and decor's lines (but those of the `soft` layers), nearest (by the box's
     centre) first; one per neighbourhood of `spread` px. Touching counts as crossing, also with clear 0."""
     import numpy as np
@@ -1476,8 +1509,9 @@ def spots(size, target, ds, area=None, radius=160.0, step=2.0, clear=2.0, keep=5
     dist = np.hypot(cx - tx, cy - ty)
     ok = dist <= radius
     y0, y1 = cy - h / 2, cy + h / 2
-    row0 = np.floor((y0 - ORIGIN) / CELL)
-    row1 = np.floor((y1 - ORIGIN - 0.01) / CELL)
+    lo, hi = (cx - w / 2, cx + w / 2) if upright else (y0, y1)
+    row0 = np.floor((lo - ORIGIN) / CELL)
+    row1 = np.floor((hi - ORIGIN - 0.01) / CELL)
     ok &= row0 == row1
     idx = np.nonzero(ok)[0]
     idx = idx[np.argsort(dist[idx], kind='stable')]
@@ -1529,7 +1563,7 @@ def cmd_labelspot(a):
         lay = label_layout(lab)
         if lay is None:
             raise Wrong(f'{a.label}: no anchor, or a text only compose knows')
-        b = lay['box']
+        b = label_shape(lay).bounds
         size = (b[2] - b[0], b[3] - b[1])
     elif a.text:
         fake = {'type': a.type, 'anchor': {'map': [0, 0]}, 'label': {'text': a.text.replace('\\n', '\n'),
@@ -1561,11 +1595,12 @@ def cmd_labelspot(a):
             raise Wrong('where? give --at X Y, --area or --within (or --label, whose anchor is the target)')
         c = area.representative_point()
         target = (c.x, c.y)
-    found = spots(size, target, ds, area, a.radius, a.step, a.clear, a.n, avoid, soft=a.soft)
+    found = spots(size, target, ds, area, a.radius, a.step, a.clear, a.n, avoid, soft=a.soft,
+                  upright=lay is not None and turned(lay))
     for f in found:
         if lay is not None:
             dx, dy = (lab.get('label') or {}).get('offset', [0, 0])
-            f['offset'] = [round(dx + f['box'][0] - lay['box'][0], 1), round(dy + f['box'][1] - lay['box'][1], 1)]
+            f['offset'] = [round(dx + f['box'][0] - b[0], 1), round(dy + f['box'][1] - b[1], 1)]
     text = [f'a box of {size[0]:.0f} x {size[1]:.0f} px near {fmt(target[0])},{fmt(target[1])}'
             + (f' ({a.label})' if a.label else '')]
     for f in found:

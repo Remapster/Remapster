@@ -33,7 +33,7 @@ After a review with a medium or worse finding for a role, the earliest role with
 
 Both commands can be stopped and run again at any time. Never wrap them in the machine's heavy lock: they take it themselves.
 
-**Agents started by hand** (Windows, Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. When it has finished: `./mg advance <map> --done <role>`, which prints the next one.
+**Agents started by hand** (Windows, Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Note the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When an agent has finished: `./mg advance <map> --done <role>`, which prints the next one.
 
 ## When it stops
 
@@ -45,6 +45,7 @@ Both commands can be stopped and run again at any time. Never wrap them in the m
 | the data stages failed | read the error; often a missing install or too little memory (`./mg doctor`). Then `./mg run <map>` |
 | no owner to commit as, or git refuses the commit | fix git or `local.settings.json`, then `./mg run <map>` |
 | a stage used its 3 extra runs, or a review was sent too often | you decide: send the role back for more runs (`./mg reruns <map> --cap N --by YOU`; N is the new total per stage and review loop, not an addition: 3 at first, so 5 allows two more), or accept a surveyor's trim as it is, with your reason (`./mg accept <map> surveyor --by YOU --why W`). The pull request says which, and that it was you |
+| the reviewer did not look at enough of the map, or left no transcript | mg has sent it back once already. Send it back once more (`./mg review <map> --again --by YOU`), or take the review as it is, with your reason (`./mg accept <map> reviewer --by YOU --why W`) |
 | a crash in mg itself | stop the run. Fix the tool in its own pull request from `master`, then start the map over (below) on a branch that has the fix. Going on with the same run is the owner's choice |
 
 Then `./mg wait <map>` again.

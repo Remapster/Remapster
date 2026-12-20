@@ -660,6 +660,26 @@ class OddOutput(unittest.TestCase):
         F.merge_delta(doc, delta(changes=[{'id': 'F002', 'status': 'open', 'why': 'still there'}]), 2, 1)
         self.assertEqual(doc['findings'][1]['status'], 'open')
 
+    def test_findings_of_an_earlier_run_are_history(self):
+        """Fixes of 2026-12-20, 6: after `mg fresh` an old "fixed" is marked, until someone speaks on it again; a person's
+        ruling and the findings of this run are not. The record itself says nothing new."""
+        doc = F.new('900')
+        F.merge_delta(doc, delta([new() for _ in range(4)], coverage={'H-9': 'quay'}), 1, 1)
+        F.merge_delta(doc, delta(changes=[{'id': i, 'status': 'fixed', 'why': 'drawn'} for i in ('F001', 'F002')]), 1, 2)
+        F.person(doc, 'F003', 'Akaden', 'Not a fault.', status='withdrawn')
+        marked = lambda: [f['id'] for f in F.for_agents(doc)['findings'] if 'earlier_run' in f]
+        self.assertEqual(marked(), [])
+        F.withdraw_open(doc, 'owner', 'fresh run')
+        self.assertEqual(marked(), ['F001', 'F002', 'F004'])
+        F.merge_delta(doc, delta([new()], [{'id': 'F002', 'status': 'open', 'why': 'still there'}]), 2, 1)
+        self.assertEqual(marked(), ['F001', 'F004'])
+        F.merge_delta(doc, delta(changes=[{'id': 'F002', 'status': 'fixed', 'why': 'drawn'}]), 2, 2)
+        self.assertEqual(marked(), ['F001', 'F004'])
+        self.assertNotIn('earlier_run', json.dumps(doc))
+        self.assertEqual(doc['rounds'][0]['coverage'], {'H-9': 'quay'})               # kept, but not sent to the agents
+        self.assertNotIn('quay', json.dumps(F.for_agents(doc)))
+        self.assertEqual(F.problems(F.for_agents(doc)) if hasattr(F, 'problems') else [], [])
+
 
 if __name__ == '__main__':
     unittest.main()

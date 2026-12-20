@@ -20,7 +20,7 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 - `surveyor.notes.json`, if there are notes: what people want on this map. It overrides the rules here. `box_mu` is the place in map units.
 - `trim.json`, if there is one: the last trim. Work in its copy in `out/`.
 - `gamemap.webp`: the game's own map, 1 px per map unit. Its `.json` has the `shift` to line it up.
-- `findings.json`: the history of every finding.
+- `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 
 Positions are in map units: 512 by 512, x east, y south. Other roles and findings use px, which is map units times 4. Heights are in yalms, up is positive.
 Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.

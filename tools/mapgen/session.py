@@ -132,10 +132,51 @@ def start_run(bundle, role, cwd, **entry):
     doc = load(bundle)
     r = role_doc(doc, role)
     r['cwd'] = cwd
-    e = {'round': len(r['runs']) + 1, 'start': now(), **entry}
+    e = {'round': len(r['runs']) + 1, 'start': now(), 'start_s': int(time.time()), **entry}
     r['runs'].append(e)
     save(bundle, doc)
     return e
+
+
+def began(e, key='start'):
+    """When a run (or with `part_start` its present part) began, in seconds: the stamp alone is an hour off in the hour
+    that the clocks repeat in autumn."""
+    return e.get(key + '_s') or time.mktime(time.strptime(e[key], '%Y-%m-%dT%H:%M:%S'))
+
+
+def stem(role, e):
+    """The name of the run's files in sessions/: <role>-r<k>, and <role>-r<k>-2 once it was sent back to its session."""
+    return f'{role}-r{e.get("round", 1)}' + (f'-{e["part"]}' if e.get('part', 1) > 1 else '')
+
+
+ADDED = ('wall_s', 'duration_ms', 'duration_api_ms', 'num_turns', 'cost_usd', 'permission_denials')
+
+
+def figures(bundle, role, **now):
+    """The time and cost of the run's present part, kept in run.json with those of its earlier parts (`parts`); the
+    run's own are their sums. Written again after a stop it says the same."""
+    e = last_run(bundle, role) or {}
+    if e.get('part', 1) == 1:
+        return update_run(bundle, role, **now)
+    parts = e['parts'][:e['part'] - 1] + [now]
+    total = {k: round(sum(p.get(k) or 0 for p in parts), 6) for k in ADDED if any(p.get(k) is not None for p in parts)}
+    usage = {k: sum((p.get('usage') or {}).get(k, 0) for p in parts) for p in parts for k in p.get('usage') or {}}
+    now = {k: v for k, v in now.items() if k != 'start'}                        # the run's own start stays
+    return update_run(bundle, role, **{**now, **total, **({'usage': usage} if usage else {})}, parts=parts)
+
+
+def spent(runs):
+    """[(API ms, USD)] each run spent itself, in order. claude reports both for the whole session so far; runs of before
+    2026-12-20 have that total as their own figure, unless the session was new."""
+    out, last = [], (0, 0)
+    for e in runs:
+        api, usd = e.get('duration_api_ms'), e.get('cost_usd')
+        if 'session_total' not in e and usd is not None:
+            total = (api or 0, usd)
+            same = not e.get('new_session') and total[0] >= last[0] and total[1] >= last[1]
+            api, usd, last = (api or 0) - last[0] * same, usd - last[1] * same, total
+        out.append((api, usd))
+    return out
 
 
 def update_run(bundle, role, **fields):
@@ -307,6 +348,11 @@ def changed_notes(old, new):
     return [k for k, h in new.items() if old.get(k) != h]
 
 
+def part_due(e):
+    """Whether the run `e` was sent back to its session (advance.send_back) and that is not started yet."""
+    return e.get('part', 1) > 1 and not e.get('launched')
+
+
 def open_findings(bundle, role):
     """The findings open for the role in the map's findings.json, worst first, verbatim but for their history."""
     from . import findings as F
@@ -363,6 +409,13 @@ def _prior(e):
     return out
 
 
+def _needed(e):
+    """The line on the cells this review has to look at."""
+    need = e.get('cells_needed')
+    return [] if need is None else [f'Cells this review needs ({len(need)}): {_list(need)}. `./mgpy skill/cells.py '
+                                    'pictures` lists the pictures that show them.']
+
+
 def _session(e):
     return 'New session' if e.get('new_session') else 'Same session'
 
@@ -397,9 +450,10 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
             f'Review {n} of {MAX_REVIEWS} for map {bundle.map}{again}. {_session(e)}, same folder; START.md repeats this.',
             *_prior(e),
             *_told(bundle),
-            *_failed(e),
+            *([e['feedback']] if e.get('part', 1) > 1 else _failed(e)),
             f'Roles that reran: {_list(reran)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
             f'Cells changed: {cells_text}.',
+            *_needed(e),
             f'Open findings: {open_counts(bundle)}; replies since your last '
             f'review: {_list(e.get("replies", []))}. Notes changed: {_list(e.get("notes_changed", []))}.']
             + (['The inputs changed before this review was taken: your out/ is as you left it, bring it up to date.']
@@ -437,9 +491,12 @@ def start_md(bundle, role, folder, repo='.', cells=None, entry=None):
 def message(bundle, role, folder, repo='.', cells=None):
     """The round message to send the role, saved as sessions/<role>-r<k>.msg and named in run.json. Returns the
     text: the header (the sandbox and its wrappers) and the round's lines."""
-    text = f'{header(bundle, role, folder, repo)}\n{round_text(bundle, role, repo, cells)}'
     e = last_run(bundle, role) or {'round': 1}
-    rel = f'{SESSIONS}/{role}-r{e["round"]}.msg'
+    if e.get('part', 1) > 1 and not e.get('new_session'):         # the session has the rest of this round's message
+        text = f'{header(bundle, role, folder, repo)}\n{e["feedback"]}'
+    else:
+        text = f'{header(bundle, role, folder, repo)}\n{round_text(bundle, role, repo, cells)}'
+    rel = f'{SESSIONS}/{stem(role, e)}.msg'
     os.makedirs(os.path.join(bundle.root, SESSIONS), exist_ok=True)
     atomic_write(os.path.join(bundle.root, rel), text + '\n')
     update_run(bundle, role, message=rel)

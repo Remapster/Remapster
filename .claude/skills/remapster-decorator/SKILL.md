@@ -26,7 +26,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 - `rooms.geojson`: the floor of each room.
 - `style/tokens.css`: the classes you may use. `style/stencils.json`: the stencils.
 - `gallery/`: places in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how plain the shapes are. It is not a source for this map, and you leave out the stairs and doors you see in it.
-- `findings.json`: the history of every finding.
+- `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
 Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
@@ -47,6 +47,7 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from
 | find where a label fits | `./mgpy svgq.py labelspot --label shop.gems --rank` |
 | change a label | `./mgpy svgq.py label set shop.gems label.offset=[40,-12]` |
 | check the labels and the leaders | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders` |
+| find fills that lie on a wall and lines that stick out of their room | `./mgpy svgq.py decor-check` |
 | make the finished map, then look at it | `./mg compose 246 --preview --role decorator`, `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,original` |
 | look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
 
@@ -67,7 +68,7 @@ Put each thing in the group of its area and name its layer: `water`, `landmarks`
 ## The labels
 
 - The text comes from a file here, never from memory. `note` says which: `gamemap:`, `brief:`, `notes:`, `zone:` or `exits:`.
-- A label sits between two of the grid's horizontal lines (every 128 px from y = 64) and never crosses a wall. If it does not fit: wrap it, make it a size smaller by giving it the next smaller type (`skill/labels.md`), or move it out and give it a leader. `labelspot --rank` proposes these.
+- A label sits between two of the grid's horizontal lines (every 128 px from y = 64), one turned on its side between two vertical ones, and never crosses a wall. If it does not fit: wrap it, make it a size smaller by giving it the next smaller type (`skill/labels.md`), or move it out and give it a leader. `labelspot --rank` proposes these.
 - A label on or beside what it names needs no leader.
 - A shop's leader ends on that room's floor. It may cross one line, the room's outline or the street's edge. It never runs along a line, and two leaders never run side by side closer than 12 px.
 - The exit labels are in `labels.json` from the start. They are yours: move them to fit, inside the frame (64 to 1984), and keep their `id`, `link` and arrow.

@@ -306,7 +306,7 @@ class LabelTests(Folder):
                          {k: v[1] for k, v in Q.LABEL_SIZE.items()})
         self.assertEqual(Q.TYPE_CLASS, draw.TYPE_CLASS)
         self.assertEqual(Q.STYLE_CLASS, {k: v[0] for k, v in draw.STYLE_CLASS.items()})
-        self.assertEqual((Q.GLYPH_EM, Q.STRINGS), (draw.GLYPH_EM, draw.STRINGS))
+        self.assertEqual((Q.GLYPH_EM, Q.LEVEL_EM, Q.STRINGS), (draw.GLYPH_EM, draw.LEVEL_EM, draw.STRINGS))
         frame = {'zone': 1, 'remapster_map': 1}
         cases = []
         for t in ('place', 'building', 'region', 'door', 'water_name', 'exit'):
@@ -351,6 +351,50 @@ class LabelTests(Folder):
         self.assertIn('grid line y=320 (the line between rows 2 and 3) runs through it', text)
         self.assertIn('0 of 1 labels', text)
         self.run_q('labels', '--label', 'nope', code=2)
+
+    def test_gridlines_of_a_turned_label(self):
+        """Fixes of 2026-12-20, 7 (246's F016): a label turned on its side has the vertical line between two columns along
+        all its letters; a horizontal line only crosses it, as the vertical ones cross every other label."""
+        lab = lambda x, turn: {'id': 'dock', 'type': 'place', 'anchor': {'map': [x, 576]},
+                               'label': {'text': 'Kazham', 'rotate': turn}}
+        row = lambda *a: Q.label_rows([lab(*a)], [])[0]
+        for turn in (-90, 90, 270):
+            got = row(1213, turn)
+            self.assertFalse(got['ok'])
+            self.assertEqual(got['gridlines'], [{'x': 1216, 'where': 'the line between columns I and J'}])
+            self.assertTrue(row(1190, turn)['ok'], turn)                      # over y = 576, clear of x = 1216
+        self.assertFalse(row(1213, 0)['ok'])
+        self.assertEqual(row(1213, 180)['gridlines'], [{'y': 576, 'where': 'the line between rows 4 and 5'}])
+        # the same when a place is looked for
+        found = Q.spots((30, 100), (1216, 576), [], upright=True)
+        self.assertLess(found[0]['distance'], 20)
+        for s in found:
+            self.assertEqual(Q.grid_lines(s['box'][0], s['box'][2], True), [])
+
+    def test_leaders_are_level(self):
+        """245's F021: from a bend at the text's own height the leader runs level; a step or a slight slant is told."""
+        frame, tokens = {'zone': 1, 'remapster_map': 1}, json.load(open(os.path.join(REPO, 'docs', 'style', 'tokens.json')))
+        for dy in (0, 1.7, -3, 40):
+            lab = {'id': 'a', 'type': 'building', 'anchor': {'map': [400, 800]},
+                   'label': {'text': 'Inn', 'offset': [200, -100], 'align': 'left'},
+                   'leader': {'points': [[40, -100 + dy]], 'shape': 'straight'}}
+            line = Q.leader_line(lab, Q.label_layout(lab))
+            end, bend = line.coords[-1], line.coords[-2]
+            self.assertEqual(end[1] == bend[1], dy != 40, dy)
+            self.assertLess(abs(end[1] - 700), 10)
+            mu = json.loads(json.dumps(lab))
+            for o, k in ((mu['anchor'], 'map'), (mu['label'], 'offset')):
+                o[k] = [v / 4 for v in o[k]]
+            mu['leader']['points'] = [[v / 4 for v in mu['leader']['points'][0]]]
+            d = draw.leader_svg(mu, draw.label_layout(mu, frame, tokens, lambda z: ''))          # as compose draws it
+            self.assertIn(f'L{end[0] / 4:.2f},{end[1] / 4:.2f}"', d)
+        from shapely.geometry import LineString
+        self.assertEqual(Q.kinks(LineString([(0, 0), (50, 50), (150, 50)])), [])
+        self.assertEqual(Q.kinks(LineString([(0, 0), (50, 80), (50, 81.7), (150, 81.7)])),
+                         ['steps 1.7 px at a bend (50,80 to 50,81.7)'])
+        self.assertEqual(Q.kinks(LineString([(1280, 856), (1393, 858.7)])), ['is 2.7 px off level (1280,856 to 1393,858.7)'])
+        self.assertEqual(Q.kinks(LineString([(10, 0), (12, 100)])), ['is 2.0 px off upright (10,0 to 12,100)'])
+        self.assertEqual(Q.kinks(LineString([(0, 0), (100, 8)])), [])          # a slant, meant as one
 
     def test_labelspot(self):
         out = self.json_q('labelspot', '--label', 'place.across', '-n', 3)

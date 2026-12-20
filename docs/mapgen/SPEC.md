@@ -511,7 +511,7 @@ This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno p
 - **Regions** are grown back by the 0.25-yalm wall strip, clipped to the floor, and painted lightest first, so the tone edge falls on the wall's centre line under the stroke. Upper levels are painted after lower ones and cover them.
 - **A flat map** (5th and 95th percentile under 0.001 yalm apart) is all in the top band, so it is untinted.
 - **Clean shapes.** One path per level and tone step; a region's lighter isobands, which its flat tone covers, are left out, and a flight whose two ends have one tone joins that shape.
-  - Heights within 0.75 yalm of a drawn wall are left out. They and the holes in the height map take the nearest height left in the region, so a tone edge beside a wall falls on its line.
+  - Heights within 0.75 yalm of a drawn wall are left out. They and the holes in the height map take the nearest height left in the region, so a tone edge beside a wall falls on its line. They never take it, nor a tone, from across a drawn wall of any level, also where the region goes on round the wall's open end (2026-12-20).
   - Inside a region a patch under 40 yalm² takes the tone beside it (on 230 and 245 the scraps reach 31, the one real patch 1,095). Edges that follow no wall are simplified to 0.5 yalm.
 - **Low raises are never shaded** (the owner's rule: kerbs, counters, benches, crates). A patch of one band takes the band of a larger patch it touches when their median heights differ by under 1 yalm. A patch with such neighbours both above and below is part of a climb and keeps its band.
 - **Rooms** (`interiors`) get no tone from the lowest level; an upper floor over a room keeps its own.
@@ -1062,7 +1062,7 @@ Amended 2026-12-18: **content, not times.** Committing a file changed its time, 
 
 After the decorator the map is composed and the reviewer looks at it, cell by cell. Its findings go back to the roles until none of medium severity or worse is open (`review.py`, `findings.py`).
 
-**The reviewer** is the fourth role: skill `remapster-reviewer`, agent `.claude/agents/remapster-reviewer.md`. It changes no map file. Its sandbox, `review-in/`, is in px of the 2048 px map and holds `map.svg` without hand work, `roles.svg` (the same, tinted by maker), `drawing.svg`, `decor.svg`, `labels.json`, `walls.svg`, the four notes files, `findings.json`, the brief, each layer's texture and height map, the water, the game map, `features.geojson`, `rooms.geojson`, `exits.json`, `frame.json`, the style, the tools, its skill, the three roles' skills in `rules/`, and `round.json`: the loop and review number, the notes to check first, what the roles hand it (`handoffs`), the loop's earlier reviews and the blobs of the files reviewed. Never the old hand-drawn maps, `walkable.geojson`, `edges.geojson`, `floor.geojson` or `trim.json`. `agent-in` cuts one folder of pictures per drawn cell (`skill/cells.py`, up to 6 processes, pictures kept in the run's `cells-cache/` by the hash of their inputs); after the first review only the changed cells, before and after.
+**The reviewer** is the fourth role: skill `remapster-reviewer`, agent `.claude/agents/remapster-reviewer.md`. It changes no map file. Its sandbox, `review-in/`, is in px of the 2048 px map and holds `map.svg` without hand work, `roles.svg` (the same, tinted by maker), `drawing.svg`, `decor.svg`, `labels.json`, `walls.svg`, the four notes files, `findings.json`, the brief, each layer's texture and height map, the water, the game map, `features.geojson`, `rooms.geojson`, `exits.json`, `frame.json`, the style, the tools, its skill, the three roles' skills in `rules/`, and `round.json`: the loop and review number, the notes to check first, what the roles hand it (`handoffs`), the loop's earlier reviews and the blobs of the files reviewed. Never the old hand-drawn maps, `walkable.geojson`, `edges.geojson`, `floor.geojson` or `trim.json`. `agent-in` cuts one folder of pictures per drawn cell (`skill/cells.py`, up to 6 processes, pictures kept in the run's `cells-cache/` by the hash of their inputs); after the first review only the changed cells, before and after. Then it cuts larger pictures, 2 by 2 cells each at zoom 5, few enough to show every cell this review needs.
 
 **Its output** is one round, `out/review-delta.json`:
 
@@ -1075,10 +1075,17 @@ After the decorator the map is composed and the reviewer looks at it, cell by ce
 
 `agent` is `surveyor`, `cartographer`, `decorator`, `data` or `compose`; `severity` `critical`, `high`, `med` or `low`; `category` `missing`, `wrong`, `correctness`, `readability` or `design`. `notes` answers every note `round.json` asks about. An entry that cannot be taken is skipped and named in the reviewer's next message. A round that may have lost a medium or worse finding that way is sent again as the same review.
 
+**The cells it looks at** (2026-12-20, `looked.py`). A full review (the first and the 8th of a loop) needs every drawn cell; the others need the changed cells and their neighbours, and the places of the open findings, the new notes and the new handoffs. When the session ends, mg reads its transcript and counts the cells whose pictures of the map were opened with Read. Listing a cell does not count. A picture counts at zoom 4 or closer, for every cell it shows whole when those are 6 at most, a wider one for its middle cell only.
+- A needed cell missing: mg sends the same session back once, with the missing cells named.
+- After that, 90% of the needed cells is enough. Below it, or without a transcript, the run stops for the coordinator: `review --again` or `accept <map> reviewer`. The transcript of an agent started by hand is found by the id given with `run note <map> --role reviewer --agent-id ID`.
+- A review that is sent back is still the same review: one number, one of the 8, one entry in the findings' history. Its cells add up over its parts, its findings are merged once, after the count, and its time and cost are the sum, shown per part.
+- The reviewer writes a few words on each cell (`coverage` in its delta, kept in `findings.json`, not sent to the roles).
+
 **`findings.json`**, in the map's folder, holds every finding ever raised on the map with its history. The module's docstring has the format.
 - Ids are `F001`, `F002`, ... per map, never reused. A problem that comes back reopens its id.
 - `status` is `open`, `fixed`, `withdrawn` or `accepted`. Only the reviewer or a person sets it, and what a person settled stays.
 - A role answers the findings open for it in `out/replies.json`, `[{id, reply, text, changed}]`, with `reply` one of `fixed`, `partly`, `refused`, `question`. `agent-out` adds the answers to the history; they close nothing.
+- In what the agents get, a finding of before the last `mg fresh` that nobody has spoken on since, and no person ruled on, is marked `earlier_run`: history, no order for the new drawing.
 - Findings for `data` and `compose` are the owner's. They start no rerun and hold no loop open.
 
 **The loop.**
@@ -1095,6 +1102,7 @@ After the decorator the map is composed and the reviewer looks at it, cell by ce
 |---|---|
 | `next <map>` | the next step, why, and its command; on a finished map also the open findings of medium severity and worse |
 | `review <map> --by WHO [--why W]` | open a new loop on a finished map |
+| `review <map> --again --by WHO` | send a reviewer that looked at too little back once more, in the same review |
 | `findings list <map> [--agent R] [--open] [--status S] [--cell C]` | the findings |
 | `findings reply <map> F012 --by WHO --text T [--status S] [--severity V]` | a person's word on one, which settles it; to have a low one fixed, `--severity med` |
 | `findings render <map>` | `review.md` and the PR's section, in the run's `review/` |
@@ -1106,8 +1114,8 @@ Every sandbox has the tools its role needs, pinned. They also run in the reposit
 
 **`svgq`** reads the SVGs by element and edits files in an `out/` folder only.
 - Look: `list`, `show`, `at`, `floor`, `path`, `diff` (by id; `--cells` by grid cell; `--traced` against the traced walls).
-- Check: `lint` (loose ends, stubs, slivers), `reach` (floor cut off from the exits), `doors`, `inside`, `decor-vs-drawing`.
-- Labels: `labels`, `labelspot`, `leaders`, `room`, `label set|add|rm`.
+- Check: `lint` (loose ends, stubs, slivers), `reach` (floor cut off from the exits), `doors`, `inside`, `decor-vs-drawing`, `decor-check` (fills on a drawn wall, lines that stick out of their room).
+- Labels: `labels` (walls, the grid lines that run along the text, kinked leaders), `labelspot`, `leaders`, `room`, `label set|add|rm`.
 - Edit: `add`, `set`, `rm`, `nextid`, and for lines `cut`, `move`, `straighten`, `join`, `snap`, `split-hidden` (`svgedit.py`; not for the surveyor); `traced` copies lines from `walls.svg`.
 
 **`measure`** reads the height maps: `outline` and `room` trace floors, `line`, `profile`, `at` and `grid` give heights, `drops` finds ledges, `water` traces the water, `fit` fits an arc or circle. Where it makes a shape, `--into out/FILE --area A` writes it.
@@ -1152,6 +1160,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 | `wait <map>` | steps until the run ends or stops; run it in the background |
 | `advance <map> --done ROLE` | the step for agents started by hand |
 | `accept <map> surveyor --by WHO --why W` | let a trim through that fails its cover |
+| `accept <map> reviewer --by WHO --why W` | take a review that looked at too few cells, or left no transcript |
 | `reruns <map> --cap N --by WHO` | more extra runs: N in all per stage and loop |
 | `decide <map> --what W --why Y --by WHO` | log a decision for the owner; it goes in the PR and reaches no role |
 | `timings <map>` | the run's times and costs |

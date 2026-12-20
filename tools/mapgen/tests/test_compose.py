@@ -667,6 +667,63 @@ def committed(sha, folder, names):
     return out
 
 
+class SideTests(unittest.TestCase):
+    """The two steps of compose.tone that work inside a region stay on their side of a drawn wall."""
+    def setUp(self):
+        self.wall = np.zeros((20, 30), bool)
+        self.wall[:15, 10] = True                # open at its lower end: both sides are one region
+
+    def test_nearest_side(self):
+        known = np.zeros(self.wall.shape, bool)
+        known[:, :3] = known[:, 12:] = True
+        a = np.where(np.arange(30) < 10, 1.0, 9.0) * np.ones((20, 1))
+        a[~known] = np.nan
+        every = np.ones(self.wall.shape, bool)
+        self.assertEqual(compose.nearest(a, known)[5, 8], 9)                     # across the wall
+        got = compose.nearest_side(a, known, every, self.wall)
+        self.assertTrue((got[:8, :10] == 1).all())
+        self.assertTrue((got[:8, 11:] == 9).all())                               # further down, round the open end
+        self.assertTrue(np.isfinite(got).all())
+        shut = np.zeros(self.wall.shape, bool)
+        shut[:, 10] = True
+        only = known & (np.arange(30) > 10)                                      # nothing known on the left: as before
+        a[:, :10] = np.nan
+        self.assertTrue((compose.nearest_side(a, only, every, shut) == 9).all())
+
+    def test_a_strip_shut_in_by_walls(self):
+        """All of it is beside a wall, so none of its heights are clear: it keeps its own, not those across the wall."""
+        walls = np.zeros((20, 30), bool)
+        walls[:, [10, 14]] = True
+        a = np.zeros((20, 30))
+        a[:, 11:14] = 6
+        a[5, 12] = np.nan                                                        # a hole in it
+        known = np.ones(a.shape, bool)
+        known[:, 9:16] = False
+        got = compose.nearest_side(a, known, np.ones(a.shape, bool), walls)
+        self.assertTrue((got[:, 11:14] == 6).all())
+        self.assertTrue((got[:, :10] == 0).all())
+
+    def test_a_sliver_beside_a_wall_takes_the_wall_s_other_side(self):
+        """Between a region's edge and its wall line: a pixel or two whose heights bleed in from beyond the wall."""
+        walls = np.zeros((20, 30), bool)
+        walls[:, 10] = True
+        a = np.where(np.arange(30) < 10, 0.0, 6.0) * np.ones((20, 1))
+        within = np.arange(30) >= 8
+        known = (np.arange(30) >= 13) * np.ones((20, 1), bool)
+        got = compose.nearest_side(a, known, within * np.ones((20, 1), bool), walls)
+        self.assertTrue((got[:, 8:] == 6).all())
+
+    def test_small_patches_join_their_own_side(self):
+        h = np.where(np.arange(30) < 10, 0.0, 6.0) * np.ones((20, 1))
+        h[2:12, 8:10] = 6.2                                                      # the walkway's height, outside its ledge
+        bands = np.round(h / 2).astype(int)
+        mask = np.ones(h.shape, bool)
+        self.assertEqual(compose.level_low_raises(bands, h, mask, 40)[5, 8], 3)
+        got = compose.level_low_raises(bands, h, mask, 40, self.wall)
+        self.assertTrue((got[:15, :10] == 0).all())
+        self.assertTrue((got[:15, 11:] == 3).all())
+
+
 class CommittedMapTests(unittest.TestCase):
     """Plan E on the committed maps: 245's H-9 walkway (3671c7f, the drawing reviews 2 and 3 saw) and 230's exits
     (4df07fb)."""
@@ -704,6 +761,32 @@ class CommittedMapTests(unittest.TestCase):
         self.assertEqual(step_at(1039, 1105), hs.bands - 1)
         self.assertEqual(step_at(960, 1080), -(hs.bands - 2))           # the market beside it, as before
         self.assertGreaterEqual(info['level_regions'], 1)
+
+    def test_tones_end_at_drawn_walls(self):
+        """Fixes of 2026-12-20, 5 (245's F022): the raised walkway, the street and the sunken middle are one region, as
+        the ledges between them are open at their ends. Each tone ends at the ledge: the walkway's light one no longer
+        lies on the street, the middle's dark one reaches its corner."""
+        d = self.files('d7f68dc', 'zones/245/map1', ['drawing.svg', 'frame.json'] + [
+            f'heightmap.L{k}.{e}' for k in (0, 1) for e in ('json', 'webp')])
+        with open(os.path.join(d, 'frame.json')) as fh:
+            fr = json.load(fh)
+        drawing = compose.Drawing(os.path.join(d, 'drawing.svg'), REPO)
+        hs = compose.Heights(d, drawing.levels, TOKENS['shading']['height']['bands_town'])
+        hs.set_main(0, drawing.floors[0])
+        paths, _, _ = compose.tone(drawing, compose.walls_index(drawing, fr['s']), hs, fr, TOKENS)
+        from lxml import etree
+        from shapely.geometry import Point
+        shapes = [(int(e.get('id').split('.b')[1]), SR.area_of(SR.element_rings(e), True))
+                  for e in map(etree.fromstring, paths) if e.get('id').startswith('tone.L0.')]
+
+        def step(px, py):
+            return [b for b, g in shapes if g.contains(Point(px / 4, py / 4))][-1]
+        top, low = hs.bands - 1, -(hs.bands - 2)
+        street = step(1040, 1030)
+        self.assertNotIn(street, (top, low))
+        self.assertEqual([step(*p) for p in ((1049, 1020), (1054, 1012), (1062, 999))], [street] * 3)      # was the top step
+        self.assertEqual(step(1075, 1010), top)
+        self.assertEqual([step(*p) for p in ((1020, 1060), (1026, 1057))], [low] * 2)
 
     def test_230_exit_label_inside_the_frame(self):
         """230's Residential Area label ran to x = 2046 px, past the grid frame (1984): the generated exit labels are
