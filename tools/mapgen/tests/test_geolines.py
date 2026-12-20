@@ -1,9 +1,10 @@
 """geolines' clean-up rules (SPEC 30): no crossings on one level, nothing side by side, joined ends share one point,
-squaring moves a corner at most 1 px; and walls.svg as written. Made-up lines only, in px with heights in yalm."""
+squaring moves a corner at most 1 px, tidy leaves whole pixels without sub-pixel jogs; and walls.svg as written. Made-up lines only, in px with heights in yalm."""
 import unittest
 import xml.etree.ElementTree as ET
 
 import numpy as np
+import shapely
 
 from tools.mapgen.geolines import clean as C
 from tools.mapgen.geolines import walls as W
@@ -127,6 +128,100 @@ class Squaring(unittest.TestCase):
         self.assertLess(C.check(out, squared)['square_err_deg'], 1e-8)
 
 
+def tidy1(ln):
+    out, counts = C.tidy([ln])
+    return out, counts
+
+
+class Tidy(unittest.TestCase):
+    def assertWhole(self, lines):
+        for ln in lines:
+            np.testing.assert_array_equal(ln.pts[:, :2], np.round(ln.pts[:, :2]))
+
+    def test_a_jog_under_a_pixel_goes(self):
+        """A straight wall with a 0.7 px step in it is one straight segment."""
+        before = line((0, 10.2), (40, 10.2), (40.1, 10.9), (80, 10.9))
+        out, counts = tidy1(before)
+        self.assertEqual(len(out), 1)
+        self.assertWhole(out)
+        self.assertEqual(len(out[0].pts), 2)
+        self.assertLessEqual(counts['move_px'], C.TIDY_MOVE)
+
+    def test_a_nick_under_a_pixel_goes(self):
+        """The 246 dock-walkway case: a wall that steps 0.7 px out for 2.6 px and back, and a 0.5 px stub at its end."""
+        before = line((782.4, 986.116), (782.3993, 985.6011), (774.4, 985.6125), (763.5296, 998.4049),
+                      (763.4584, 1009.9146), (764.1646, 1009.919), (764.1487, 1012.4843), (763.456, 1012.48))
+        out, counts = tidy1(before)
+        self.assertWhole(out)
+        P = out[0].pts[:, :2]
+        # the stub, the nick and the step go; the level run stays level and the upright one upright
+        self.assertEqual(P.tolist(), [[782, 986], [774, 986], [764, 998], [764, 1012]])
+        self.assertLessEqual(counts['move_px'], C.TIDY_MOVE)
+
+    def test_an_upright_wall_on_a_half_pixel_stays_upright(self):
+        out, _ = tidy1(line((100.52, 0.3), (100.47, 60.2)))
+        self.assertWhole(out)
+        self.assertEqual(out[0].pts[0, 0], out[0].pts[1, 0])
+
+    def test_a_sharp_corner_stays_sharp(self):
+        """A right angle stays where it is; one clipped by a 0.6 px chamfer becomes the corner again."""
+        out, _ = tidy1(line((0, 50), (0, 0), (50, 0)))
+        self.assertEqual(out[0].pts[:, :2].tolist(), [[0, 50], [0, 0], [50, 0]])
+        out, counts = tidy1(line((10.2, 60.1), (10.2, 10.6), (10.6, 10.2), (60.3, 10.2)))
+        self.assertEqual(counts['corners'], 1)
+        self.assertEqual(out[0].pts[:, :2].tolist(), [[10, 60], [10, 10], [60, 10]])
+
+    def test_a_corner_deeper_than_the_tolerance_is_kept(self):
+        """A 3 px step is a real step, not a jog."""
+        out, _ = tidy1(line((0, 0), (40, 0), (40, 3), (80, 3)))
+        self.assertEqual(out[0].pts[:, :2].tolist(), [[0, 0], [40, 0], [40, 3], [80, 3]])
+
+    def test_a_curve_stays_curved(self):
+        """A quarter circle of radius 60 traced every 2 degrees keeps a chain of chords, none further than the
+        tolerance from the arc, and does not become one straight line."""
+        a = np.radians(np.arange(0, 91, 2))
+        before = line(*zip(200 + 60 * np.cos(a), 200 + 60 * np.sin(a)))
+        out, counts = tidy1(before)
+        self.assertWhole(out)
+        self.assertGreaterEqual(len(out[0].pts), 6)
+        r = np.hypot(*(out[0].pts[:, :2] - 200).T)
+        self.assertLess(np.abs(r - 60).max(), 1.0)
+        self.assertLessEqual(counts['move_px'], C.TIDY_MOVE)
+
+    def test_points_are_rounded_and_repeats_dropped(self):
+        out, _ = tidy1(line((0.4, 0.4), (0.6, 30.2), (0.9, 30.4), (20.2, 29.7)))
+        self.assertWhole(out)
+        P = out[0].pts[:, :2]
+        self.assertFalse(np.any(np.all(P[1:] == P[:-1], axis=1)))
+
+    def test_shared_points_stay_one_point(self):
+        """Two lines meeting at one point still meet after rounding, and a T keeps touching."""
+        a = line((0.3, 0.4), (50.6, 0.4))
+        b = line((50.6, 0.4), (50.6, 40.7))
+        c = line((25.3, 0.4), (25.3, 30.2))                  # its end on a's inside
+        out, counts = C.tidy([a, b, c])
+        self.assertEqual(counts['tees'], 1)
+        self.assertWhole(out)
+        np.testing.assert_array_equal(out[0].pts[-1], out[1].pts[0])
+        self.assertEqual(shapely.LineString(out[0].pts[:, :2]).distance(shapely.Point(out[2].pts[0, :2])), 0)
+        self.assertEqual(C.crossings(out), [])
+
+    def test_lines_that_collapse_go(self):
+        out, counts = C.tidy([line((10.2, 10.2), (10.4, 10.6)),                        # under a pixel
+                              line((0, 0), (0.3, 0.2), (0.1, 0.4), closed=True),         # no area once rounded
+                              line((0, 0), (30, 0), (30, 30), closed=True)])
+        self.assertEqual((len(out), counts['collapsed']), (1, 2))
+        self.assertTrue(out[0].closed)
+
+    def test_heights_and_svg_stay(self):
+        before = line((0.2, 0.2), (40.4, 0.3), h=3.25)
+        out, _ = tidy1(before)
+        self.assertEqual(out[0].height(), 3.25)
+        root = ET.fromstring(W.svg([('ground', out)]))
+        p = root.find(f'{SVG}g').find(f'{SVG}path')
+        self.assertEqual((p.get('d'), p.get('data-h'), p.get('id')), ('M0,0 L40,0', '3.25', 'wall-1'))
+
+
 class WallsSvg(unittest.TestCase):
     def test_one_group_per_layer_with_heights(self):
         text = W.svg([('ground', [line((0, 0), (10, 0), h=2.0), line((0, 0), (5, 0), (5, 5), closed=True)]),
@@ -138,7 +233,7 @@ class WallsSvg(unittest.TestCase):
         paths = [p for g in groups for p in g]
         self.assertEqual([p.get('id') for p in paths], ['wall-1', 'wall-2', 'wall-3'])
         self.assertEqual([p.get('data-h') for p in paths], ['2.00', '0.00', '8.50'])
-        self.assertEqual(paths[0].get('d'), 'M0.0000,0.0000 L10.0000,0.0000')
+        self.assertEqual(paths[0].get('d'), 'M0,0 L10,0')
         self.assertTrue(paths[1].get('d').endswith(' Z'))
         self.assertTrue(all(p.get('class') == 'rm-s-wall_built' and p.get('stroke') is None for p in paths))
 

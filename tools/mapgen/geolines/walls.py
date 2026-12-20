@@ -26,7 +26,7 @@ SPUR = 1.0            # yalm: a dangling stub this short at a junction is a corn
 MIN_LENGTH = 2.0      # yalm: shorter lines are posts, door jambs, furniture feet
 MIN_STUB = 3.0        # yalm: a line with one end on another line and one free: shorter is a jamb, a bench, a tick
 MIN_ALONE = 4.0       # yalm: a line touching no other: shorter is a crate side, a cart, a bench
-CLEAN_ROUNDS = 4      # most rounds of dedupe, uncross, join and square
+CLEAN_ROUNDS = 6      # most rounds of dedupe, uncross, join, square and tidy (rounding can bring a cut end back beside)
 MIN_LOOP = 8.0        # yalm round: smaller closed lines are wells, posts, crates, planters
 TOUCH = 1.0           # px: an end this close to another line touches it
 
@@ -123,6 +123,7 @@ def layer_lines(layer, frame):
     # its cuts leave new ends to join.
     for k in ('beside_cut', 'crossing_pieces_dropped', 'joins', 'corners_refused'):
         st[k] = 0
+    st['tidy'] = {'stubs': 0, 'corners': 0, 'tees': 0, 'collapsed': 0, 'move_px': 0.0}
     for st['clean_rounds'] in range(1, CLEAN_ROUNDS + 1):
         lines, n = C.duplicates(lines, is_floor, FACE_PROBE * ppy, MIN_STUB * ppy)
         st['beside_cut'] += n
@@ -134,7 +135,13 @@ def layer_lines(layer, frame):
         lines, squared, n = C.square(lines)
         st['corners_refused'] += n
         lines = sized(lines, ppy)
-        ck = C.check(lines, squared)
+        errs = C.square_errs(lines, squared)
+        st['squared'], st['square_err_deg'] = len(errs), max(errs, default=0.0)
+        # whole pixels last, so the checks below hold for the lines as written
+        lines, t = C.tidy(lines, straighten=st['clean_rounds'] == 1)
+        for k, v in t.items():
+            st['tidy'][k] = max(st['tidy'][k], v) if k == 'move_px' else st['tidy'][k] + v
+        ck = C.check(lines, [])
         if not (ck['crossings'] or ck['beside'] or ck['loose_ends']):
             break
     lap('clean')
@@ -145,6 +152,11 @@ def layer_lines(layer, frame):
     return lines, st
 
 
+def num(v):
+    """A coordinate as written: whole pixels bare (tidy rounds every point), anything else to 4 decimals."""
+    return str(int(v)) if float(v).is_integer() else f'{v:.4f}'.rstrip('0').rstrip('.')
+
+
 def svg(groups):
     """walls.svg as text: [(layer, [Line])] -> one group per layer, lines numbered across the file."""
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">']
@@ -152,9 +164,9 @@ def svg(groups):
     for name, lines in groups:
         out.append(f'<g id="walls-{name}" fill="none" stroke="#e020c0">')
         for ln in lines:
-            d = 'M' + ' L'.join(f'{x:.4f},{y:.4f}' for x, y in ln.pts[:, :2]) + (' Z' if ln.closed else '')
+            d = 'M' + ' L'.join(f'{num(x)},{num(y)}' for x, y in ln.pts[:, :2]) + (' Z' if ln.closed else '')
             out.append(f'<path id="wall-{k + 1}" class="rm-s-wall_built" data-layer="walls" '
-                       f'data-h="{np.median(ln.pts[:, 2]):.2f}" d="{d}"/>')
+                       f'data-h="{ln.height():.2f}" d="{d}"/>')
             k += 1
         out.append('</g>')
     out.append('</svg>')
