@@ -26,7 +26,8 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
 - rooms.geojson: each room's baked floor, the `interior` features of walkable.geojson and nothing else of it (no street
   floor), in px (SPEC 22.8), for `svgq room`, `leaders` and `labels --full`;
 - gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
-  texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn (SPEC 9.5);
+  texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn, its caption in
+  gallery.json too (SPEC 9.5);
 - the cartographer: its previous drawing.svg, or the prepared file to start from (layout.prepared: the canvas, the
   styles and an empty group per room; nothing drawn), and walls.svg, the wall lines traced from each layer's trimmed
   geometry (extract/walls.svg, SPEC 30), when the replay has one;
@@ -1232,8 +1233,9 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
         if src == f'{GALLERY}/gallery.json':       # the captions; where each spot lies is for the script that cut it
             with open(os.path.join(repo, src), encoding='utf-8') as fh:
                 doc = json.load(fh)
+            from . import gallery as G         # only the captions of the spots placed: none from the zone drawn
             place(rel, json_text({'spots': [{k: v for k, v in s.items() if k not in ('at', 'size')}
-                                            for s in doc['spots']]}))
+                                            for s in doc['spots'] if G.zone_of(s['map']) != bundle.frame()['zone']]}))
             continue
         shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
         placed[rel] = src if src.startswith(GALLERY) else None
@@ -1443,6 +1445,7 @@ def take_out(bundle, repo='.', role='cartographer'):
         return _take_review(bundle, folder, t0)
     _people_first(bundle, folder, R, repo)        # before a long check; again just before the copy (_copy_out)
     _parses(bundle, folder, R, repo)
+    _no_stairs_or_doors(folder, R)
     handed = _read_handed(bundle, folder)
     measured = {}                                 # the surveyor's cover, for the replay of the same trim
     errors, summary = role_check(bundle, folder, R, repo, measured)
@@ -1497,6 +1500,46 @@ def _parses(bundle, folder, R, repo='.'):
             bad.append(f'out/{name}: {e or type(e).__name__}')
     if bad:
         raise SystemExit(f'{folder}: an output does not parse, nothing copied:\n  ' + '\n  '.join(bad))
+
+
+def stairs_or_doors(path, kind):
+    """The names of what drawing.svg or decor.svg (`kind` drawing or decor) draws that the map does not (2026-12-19):
+    every shape on a `stairs` or `doors` layer (a data-layer in the area layout, a group in the layer layout), and a
+    stair tread, a door symbol or the stairs stencil anywhere else."""
+    from lxml import etree
+    root = LY.read(path, kind).root
+    out = []
+    for g in root:
+        if not isinstance(g.tag, str) or etree.QName(g).localname != 'g':
+            continue
+        for c in (c for c in g if isinstance(c.tag, str) and etree.QName(c).localname not in ('desc', 'title')):
+            if g.get('id') in LY.DECOR_DROPPED:
+                out.append(f'{c.get("id") or "<" + etree.QName(c).localname + ">"} ({g.get("id")})')
+                continue
+            for el in (x for x in c.iter() if isinstance(x.tag, str)):
+                href = el.get('href') or el.get(f'{{{LY.XLINK}}}href') or ''
+                cls = set((el.get('class') or '').split())
+                if href in ('#rm-door', '#rm-stairs') or cls & {'rm-m-step', 'rm-s-step'}:
+                    what = 'a door symbol' if href == '#rm-door' else 'a stair'
+                    out.append(f'{el.get("id") or c.get("id") or "<" + etree.QName(el).localname + ">"} ({what})')
+    return out
+
+
+def _no_stairs_or_doors(folder, R):
+    """Refuse a drawing.svg or decor.svg that draws stairs or door symbols, naming each shape, so the role takes them
+    out itself (compose would only skip them, and the reviewer might not say)."""
+    bad = []
+    for name, kind in (('drawing.svg', 'drawing'), ('decor.svg', 'decor')):
+        p = os.path.join(folder, 'out', name)
+        if name not in R.outputs or not os.path.exists(p):
+            continue
+        found = stairs_or_doors(p, kind)
+        if found:
+            more = f' and {len(found) - 20} more' if len(found) > 20 else ''
+            bad.append(f'out/{name}: {len(found)} shapes of stairs or door symbols, which the map does not draw; take '
+                       f'them out (the doors stay openings in the walls): {", ".join(found[:20])}{more}')
+    if bad:
+        raise SystemExit(f'{folder}: the map draws no stairs and no door symbols, nothing copied:\n  ' + '\n  '.join(bad))
 
 
 def is_stale(refusal):

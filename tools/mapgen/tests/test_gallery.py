@@ -40,3 +40,16 @@ class GalleryTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CaptionTests(unittest.TestCase):
+    def test_no_caption_draws_stairs_or_door_symbols(self):
+        """The map draws no stairs and no door symbols (2026-12-19): a caption says what is still wanted at a flight
+        (side walls, plain floor), never that it is drawn as treads."""
+        import os
+        import re
+        here = os.path.dirname(os.path.abspath(__file__))
+        doc = G.load(os.path.join(here, '..', '..', '..'))
+        for s in doc['spots']:
+            self.assertIsNone(re.search(r'treads?\b|door symbol|steps? drawn|stairs drawn', s['caption'], re.I),
+                              f'{s["id"]}: {s["caption"]}')
