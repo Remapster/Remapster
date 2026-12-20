@@ -185,11 +185,21 @@ def load_manifest(bundle, role, k):
         return parse_manifest(fh.read())
 
 
+def written(bundle, role):
+    """{rel: {shas}} of every file mg placed in the role's sandbox, over its runs."""
+    out = {}
+    for k in range(next_round(bundle, role)):
+        for rel, m in (load_manifest(bundle, role, k) or {}).items():
+            out.setdefault(rel, set()).add(m['sha'])
+    return out
+
+
 def refresh_state(bundle, role):
     """What mg itself wrote into the role's sandbox, so nothing of it is taken for the agent's work: `placed` ({rel:
     [shas]} since the last manifest, for a refused refresh), `applied` ({output: sha} of people's versions put in
     out/), `kept` ({output: where the agent's version went}), `saved` ({placed file the agent changed: its copy}),
-    `deleted` (outputs a person deleted in zones/) and `remap` (the remap's lines)."""
+    `deleted` (outputs a person deleted in zones/), `remap` (the remap's lines) and `undo` ({output: what out/ held
+    before a refresh whose run is not recorded yet}, its copy in sessions/<role>.undo/)."""
     p = os.path.join(bundle.root, SESSIONS, f'{role}.refresh.json')
     if not os.path.exists(p):
         return {}
@@ -330,7 +340,8 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
         lines.append('This is a first run (no send-back).')
     else:
         lines.append('Inputs changed since your last run: '
-                     + (', '.join(e['changed_inputs']) + ' (old copies in previous/)' if e.get('changed_inputs')
+                     + (', '.join(e['changed_inputs']) + (' (old copies in previous/)' if e.get('previous') or
+                                                          e.get('edits') else '') if e.get('changed_inputs')
                         else 'none') + '.')
     found = e.get('findings') or []
     lines.append('Open findings for you, verbatim: ' + ('none.' if not found else ''))

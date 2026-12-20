@@ -672,6 +672,178 @@ class RefreshTests(Sandbox):
             self.assertEqual(fh.read(), mine)
         self.assertEqual(os.listdir(self.path('previous', 'r1', 'out')), ['drawing.svg'])
 
+    # ---- the third review of #58: a refused refresh changes nothing, and nothing of the agent's is lost
+
+    def all_files(self):
+        got = {}
+        for d, _, files in os.walk(self.folder):
+            for n in files:
+                p = os.path.join(d, n)
+                got[os.path.relpath(p, self.folder)] = (sandbox.sha(p), os.stat(p).st_mode)
+        return got
+
+    def set_zones(self, text):
+        z = os.path.join(self.b.zone, 'drawing.svg')
+        if os.path.exists(z):
+            os.remove(z)
+        if text is not None:
+            with open(z, 'w') as fh:
+                fh.write(text)
+
+    def test_an_edit_taken_back_after_a_refused_refresh(self):
+        """The edit (or the deletion) never reached out/, so taking it back leaves the agent's unfinished work."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
+            was = fh.read()
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        before = self.all_files()
+        for edit in (was.replace('<g', '<!-- as in the art --><g', 1), None):
+            with self.subTest(edit=bool(edit)):
+                self.set_zones(edit)
+                if edit is None:
+                    with open(self.path('stray.txt'), 'w') as fh:
+                        fh.write('x')
+                with self.assertRaises(SystemExit) as e:
+                    sandbox.build(self.b, self.repo.root, pin=False)
+                self.assertIn('fails L11', str(e.exception))
+                if edit is None:
+                    os.remove(self.path('stray.txt'))
+                self.assertEqual(self.all_files(), before)
+                self.assertEqual([n for n in os.listdir(self.b.root) if n.startswith('.refresh')], [])
+                self.set_zones(was)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), mine)
+        self.assertIn('Inputs changed since your last run: none.', self.start())
+        sandbox.take_out(self.b, self.repo.root)
+        with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), mine)
+
+    def test_an_edit_taken_back_after_a_stopped_refresh(self):
+        """Killed after out/ was changed and before the run was recorded: the same."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        first = PX_DRAWING.replace('L880,480 L80,480', 'L860,480 L80,480')
+        for edit in (first, None):
+            with self.subTest(edit=bool(edit)):
+                self.set_zones(edit)
+                with mock.patch('tools.mapgen.session.start_run', side_effect=KeyboardInterrupt):
+                    with self.assertRaises(KeyboardInterrupt):
+                        sandbox.build(self.b, self.repo.root, pin=False)
+                self.assertNotEqual(self.out() if edit else None, mine)
+                self.set_zones(PX_DRAWING)
+                sandbox.build(self.b, self.repo.root, pin=False)
+                self.assertEqual(self.out(), mine)
+                self.assertNotIn('a person', self.start())
+        self.set_zones(first)                                                  # applied, then another, taken back
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.set_zones(PX_DRAWING)
+        with mock.patch('tools.mapgen.session.start_run', side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                sandbox.build(self.b, self.repo.root, pin=False)
+        self.set_zones(first)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), first)
+        self.set_zones(PX_DRAWING)                                             # stopped once the run is recorded
+        with mock.patch('tools.mapgen.session.save_manifest', side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                sandbox.build(self.b, self.repo.root, pin=False)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), PX_DRAWING)
+
+    def test_a_sandbox_without_its_manifest_is_not_wiped(self):
+        self.out(PX_DRAWING)
+        os.remove(self.path('MANIFEST.txt'))
+        before = self.all_files()
+        with self.assertRaises(SystemExit) as e:
+            sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('the sandbox has no MANIFEST.txt', str(e.exception))
+        self.assertIn('--force', str(e.exception))
+        self.assertEqual(self.all_files(), before)
+        had = os.path.join(self.b.root, 'sessions', 'cartographer-r1.manifest')
+        self.assertIn(had, str(e.exception))
+        shutil.copyfile(had, self.path('MANIFEST.txt'))                        # as the message says
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), PX_DRAWING)
+        os.remove(session.path(self.b))                                        # no runs, but work in out/
+        os.remove(self.path('MANIFEST.txt'))
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False)
+        sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        self.assertNotEqual(self.out(), PX_DRAWING)
+
+    def test_a_first_run_stopped_halfway_leaves_no_sandbox(self):
+        with mock.patch('tools.mapgen.sandbox._seed_out', side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+        self.assertFalse(os.path.exists(sandbox.folder_of(self.b, 'surveyor')))
+        sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+
+    def test_a_file_the_agent_put_where_one_is_placed_now(self):
+        """An unlisted trim.json at the root, and then a person adds one in zones/: the agent's is kept."""
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+        with open(os.path.join(folder, 'trim.json'), 'w') as fh:
+            fh.write('{"mine": 1}')
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            fh.write('{"format": "remapster-trim/1", "layers": []}')
+        sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+        with open(os.path.join(folder, 'previous', 'r1', 'yours', 'trim.json')) as fh:
+            self.assertEqual(fh.read(), '{"mine": 1}')
+        with open(os.path.join(folder, 'START.md')) as fh:
+            self.assertIn('trim.json in previous/r1/yours/trim.json', fh.read())
+
+    def test_work_in_the_old_copies_is_kept(self):
+        extracted(self.b, 100)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        session.update_run(self.b, 'cartographer', end='then')
+        extracted(self.b, 140)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        with open(self.path('previous', 'walls.svg')) as fh:
+            old = fh.read()
+        for k, rel in ((3, 'previous/walls.svg'), (4, 'previous/r2/walls.svg')):
+            with open(self.path(*rel.split('/')), 'a') as fh:
+                fh.write('<!-- mine -->')
+            sandbox.build(self.b, self.repo.root, pin=False)
+            with open(self.path('previous', f'r{k}', 'yours', *rel.split('/'))) as fh:
+                self.assertEqual(fh.read(), old + '<!-- mine -->')
+            self.assertIn(f'previous/r{k}/yours/{rel}', self.start())
+            with open(self.path(*rel.split('/'))) as fh:
+                self.assertEqual(fh.read(), old)                               # put back from the other copy
+        session.update_run(self.b, 'cartographer', end='then')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        session.update_run(self.b, 'cartographer', end='then')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('yours', self.start())
+
+    def test_an_edit_that_does_not_parse_is_named(self):
+        self.set_zones('<svg><g></svg>')
+        before = self.all_files()
+        with self.assertRaises(SystemExit) as e:
+            sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn(os.path.join(self.b.zone, 'drawing.svg') + ': cannot be read: ', str(e.exception))
+        self.assertEqual(self.all_files(), before)
+
+    def test_the_rest_of_the_outputs_when_a_person_deleted_the_first(self):
+        self.set_zones(PX_DRAWING)
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
+        sandbox.take_out(self.b, self.repo.root, role='decorator')
+        os.remove(os.path.join(self.b.zone, 'decor.svg'))
+        sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
+        self.assertFalse(os.path.exists(os.path.join(folder, 'out', 'decor.svg')))
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root, role='decorator'), ['labels.json'])
+
+    def test_the_first_message_of_a_run_from_before_run_json(self):
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x',
+                                            'text': 'The gate is open.'})
+        os.remove(session.path(self.b))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('Notes changed since your last run: cartographer:gate.', self.start())
+
     def test_an_output_that_does_not_parse_is_refused(self):
         self.out(PX_DRAWING.replace('</g>', ''))
         with self.assertRaises(SystemExit) as e:

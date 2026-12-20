@@ -679,6 +679,31 @@ class Sandbox(unittest.TestCase):
         self.assertIn('the cell pictures stand', sandbox.cut_cells(self.b, self.folder, workers=1)[0])
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
+    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    def test_a_map_that_looks_the_same(self):
+        """Third review of #58: a map that differs in its text only: the pictures stand for it, so the next review is
+        not told that every cell changed. And a file the reviewer keeps beside a cell's pictures is not lost."""
+        def review_of(text):
+            with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:
+                fh.write(text)
+            self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+            got = sandbox.cut_cells(self.b, self.folder, workers=1)
+            return got
+        sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.reviewed()
+        same = MAP.replace('</svg>', '<!-- composed again --></svg>')
+        self.assertEqual(review_of(same), ('no cell to cut again: the cell pictures stand', []))
+        self.reviewed()
+        self.assertEqual(review_of(same), ('no cell to cut again: the cell pictures stand', []))
+        self.reviewed()
+        for name in ('mine.md', 'mine.webp'):
+            with open(self.path('views', 'cells', 'B-2', name), 'w') as fh:
+                fh.write('mine')
+        k = session.last_run(self.b, 'reviewer')['round']
+        self.assertIn('B-2', review_of(MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,60"'))[1])
+        self.assertEqual(sorted(os.listdir(self.path('previous', f'r{k}', 'views', 'cells', 'B-2'))),
+                         ['mine.md', 'mine.webp'])
+
     def test_changed_cells(self):
         import numpy as np
         a = np.zeros((2048, 2048, 4), int)
