@@ -118,6 +118,7 @@ class TestMadeUp(unittest.TestCase):
     """Doors, islands, diff --cells and the grid's names on made-up drawings."""
 
     def setUp(self):
+        Q.extension('svgreach')                                      # bound to this test's svgq, whatever loaded last
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp)
         # map units (512 space) in the repository's features.geojson: px / 4

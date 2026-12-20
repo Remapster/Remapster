@@ -1622,8 +1622,11 @@ def extension(name):
         mod = importlib.import_module(name)
     except ImportError as e:
         raise Wrong(f'{name}.py is not beside {HERE} ({e})')
-    mod.Q = sys.modules[__name__]
+    mod.Q = _SELF
     return mod
+
+
+_SELF = sys.modules[__name__]               # this module, however it was loaded (__main__, svgq, a test's copy)
 
 
 def main(argv=None):
