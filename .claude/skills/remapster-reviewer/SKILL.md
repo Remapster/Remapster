@@ -44,7 +44,7 @@ Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder
 | crop the place of each open finding | `./mgpy skill/cells.py findings` |
 | see any region closer | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,height,texture,walls,original-overlay` |
 | find cut-off places, loose wall ends, closed doors | `./mgpy svgq.py reach`, `./mgpy svgq.py lint`, `./mgpy svgq.py doors` |
-| check labels and leaders | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders` |
+| check labels, leaders and the decor's edges | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders`, `./mgpy svgq.py decor-check` |
 | find drops with no line | `./mgpy measure.py drops 836 798 1000 932 --layer L0 --drawing` |
 | see what changed, by cell | `./mgpy svgq.py diff --cells` (needs an earlier review) |
 | look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
