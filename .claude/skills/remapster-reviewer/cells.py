@@ -332,9 +332,13 @@ def svgq():
     return S, S.extension('svgreach')
 
 
+class Unknown(Exception):
+    """The changed cells cannot be worked out here (no svgq.py or svgreach.py beside ximap.py)."""
+
+
 def changed():
     """The cells `svgq diff --cells` names between previous/ and the placed files, kept in views/cells/changed.json
-    while those files stay the same."""
+    while those files stay the same. Unknown when the sandbox has no svgq.py or svgreach.py."""
     pairs = [(os.path.join(BOX, 'previous', n), os.path.join(BOX, n)) for n in COMPARED]
     pairs = [(o, n) for o, n in pairs if os.path.exists(o) and os.path.exists(n)]
     if not pairs:
@@ -348,7 +352,14 @@ def changed():
             return got['cells']
     except (OSError, ValueError):
         pass
-    S, R = svgq()
+    try:
+        S, R = svgq()
+    except ImportError as e:
+        raise Unknown(f'no svgq.py beside ximap.py ({e})')
+    except Exception as e:                        # svgq.Wrong: svgreach.py is not beside svgq.py
+        if type(e).__name__ != 'Wrong':
+            raise
+        raise Unknown(str(e))
     maps = []
     for o, n in pairs:
         if n.endswith('.json'):
@@ -401,7 +412,11 @@ def pictures(cell):
 
 def cmd_next(a):
     if a.changed:
-        pool, how = changed(), 'changed'
+        try:
+            pool, how = changed(), 'changed'
+        except Unknown as e:
+            print(f'changed: unknown ({e}); open the cells by `next` or `next --findings` instead')
+            return 0
     elif a.findings:
         pool, how = [], 'finding'
         for f in read_findings():
@@ -441,14 +456,22 @@ def cmd_open(a):
 
 def coverage():
     """{review, drawn, opened, changed, findings, and the drawn, changed and finding cells not opened}."""
-    d, seen, ch = drawn(), opened(), changed()
+    d, seen = drawn(), opened()
+    try:
+        ch, why = changed(), None
+    except Unknown as e:
+        ch, why = None, str(e)
     fc = []
     for f in read_findings():
         fc += [c for c in f['cells'] if c not in fc]
     s = set(seen)
-    return {'review': review_key(), 'drawn': d, 'opened': seen, 'changed': ch, 'findings': fc,
-            'drawn_not_opened': [c for c in d if c not in s], 'changed_not_opened': [c for c in ch if c not in s],
-            'findings_not_opened': [c for c in fc if c not in s]}
+    out = {'review': review_key(), 'drawn': d, 'opened': seen, 'changed': ch, 'findings': fc,
+           'drawn_not_opened': [c for c in d if c not in s],
+           'changed_not_opened': None if ch is None else [c for c in ch if c not in s],
+           'findings_not_opened': [c for c in fc if c not in s]}
+    if why:
+        out['changed_unknown'] = why                # changed and changed_not_opened are null
+    return out
 
 
 def cmd_status(a):
@@ -456,11 +479,15 @@ def cmd_status(a):
     if a.json:
         print(json.dumps(cov, indent=1))
         return 0
+    n_changed = 'unknown' if cov['changed'] is None else len(cov['changed'])
     print(f'review {cov["review"]}: {len(cov["opened"])} cells opened, {len(cov["drawn"])} drawn, '
-          f'{len(cov["changed"])} changed since the last review, {len(cov["findings"])} under open findings')
+          f'{n_changed} changed since the last review, {len(cov["findings"])} under open findings')
     for k, what in (('drawn_not_opened', 'drawn, not opened'), ('changed_not_opened', 'changed, not opened'),
                     ('findings_not_opened', 'under a finding, not opened')):
-        print(f'  {what}: {" ".join(cov[k]) or "none"}')
+        if cov[k] is None:
+            print(f'  {what}: unknown ({cov["changed_unknown"]})')
+        else:
+            print(f'  {what}: {" ".join(cov[k]) or "none"}')
     return 0
 
 
@@ -529,6 +556,10 @@ def main(argv=None):
     p.add_argument('--ids', default='all', help='the ids drawn on map and roles: traced, drawing, decor, all (default) '
                    'or none')
     a = p.parse_args(argv)
+    try:
+        ids = () if a.ids == 'none' else X.id_sets(a.ids)
+    except X.Wrong as e:
+        p.error(f'{e} (or none)')
     X.safe_output()
     place = Place(BOX)
     cells = drawn_cells(place)
@@ -541,7 +572,6 @@ def main(argv=None):
         os.makedirs(a.cache, exist_ok=True)
     t0 = time.time()
     n = workers_for(len(cells), a.workers)
-    ids = () if a.ids == 'none' else X.id_sets(a.ids)
     jobs = [(c, r, root, a.cache, ids) for c, r in cells]
     if n == 1:
         _init()

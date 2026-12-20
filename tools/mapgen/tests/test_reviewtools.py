@@ -197,6 +197,14 @@ class TestMadeUp(unittest.TestCase):
         self.assertEqual(cells['L-12'][0]['what'], 'added')
         code, out = run_q('diff', '--cells', old, new)
         self.assertIn('  H-1:\n    geometry  wall-1  walls moved', out)
+        # what plain diff says of elements with no id and of groups, --cells says too
+        new2 = self.write('new2.svg', '<polyline id="wall-1" points="100,100 1000,100"/>'
+                                      '<polyline points="5,5 9,9"/></g><g id="yard"><polyline id="wall-9" points="1,1 2,2"/>')
+        _, plain = run_q('diff', old, new2)
+        _, cells = run_q('diff', '--cells', old, new2)
+        for line in ('  elements with no id: 0 removed, 1 added', "  groups added ['yard'], removed []"):
+            self.assertIn(line, plain)
+            self.assertIn(line, cells)
 
     def test_grid_names(self):
         self.assertEqual(R.cell_at(705, 737), 'F-6/a2')
@@ -269,6 +277,26 @@ class TestCells(unittest.TestCase):
         self.assertTrue(self.cells('next', '--findings').startswith('B-1 (finding; 1 of 2'))
         self.assertTrue(self.cells('next', '--findings').startswith('C-2 (finding; 2 of 2'))
         self.assertEqual(self.status()['findings_not_opened'], [])
+
+    def test_without_svgreach(self):
+        """A sandbox without svgreach.py: the changed cells are unknown, said as such, not a traceback."""
+        os.remove(os.path.join(self.box, 'svgreach.py'))
+        st = self.status()
+        self.assertIsNone(st['changed'])
+        self.assertIsNone(st['changed_not_opened'])
+        self.assertIn('svgreach.py', st['changed_unknown'])
+        out = self.cells('status')
+        self.assertIn('unknown changed since the last review', out)
+        self.assertIn('changed, not opened: unknown (', out)
+        self.assertTrue(self.cells('next', '--changed').startswith('changed: unknown ('))
+        self.assertTrue(self.cells('next').startswith('A-1 (drawn'))         # the rest works as before
+
+    def test_bad_ids(self):
+        r = subprocess.run([sys.executable, os.path.join(self.box, 'skill', 'cells.py'), '--ids', 'walls'],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn('--ids walls: give traced, drawing, decor or all (or none)', r.stderr)
+        self.assertNotIn('Traceback', r.stderr)
 
     def test_cut_writes_the_index(self):
         """`next` counts the cells of the last full cut (index.json) before the folders."""

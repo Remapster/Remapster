@@ -491,6 +491,8 @@ class Sandbox(unittest.TestCase):
         r = subprocess.run([sys.executable, self.path('skill', 'cells.py'), '--cells', 'A-1'], capture_output=True,
                            text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(os.path.exists(self.path('walls.svg')))
+        self.assertNotIn('not available', r.stderr)     # no walls.svg here: the ids say nothing per cell
         got = sorted(os.listdir(self.path('views', 'cells', 'A-1')))
         for name in ('map.webp', 'roles.webp', 'height.L0.webp', 'texture.L0.webp', 'original.webp', 'sheet.webp'):
             self.assertIn(name, got)

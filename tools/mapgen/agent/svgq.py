@@ -1105,7 +1105,8 @@ def cmd_diff(a):
             if R:
                 r['cells'] = R.by_cells(do, dn, r)
                 t = diff_text(r)
-                text += [t[0]] + R.cells_text(r['cells']) + t[-1:]
+                plain = [x for x in t[1:-1] if x.startswith(('  elements with no id', '  groups added'))]
+                text += [t[0]] + R.cells_text(r['cells']) + plain + t[-1:]
             else:
                 text += diff_text(r)
         data.append(r)
