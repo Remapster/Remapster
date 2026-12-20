@@ -32,12 +32,27 @@ Build Recast once; it is fetched into `build/third_party/` and checked against a
 ./mg compose 245 [--preview]
 ./mg texprobe 245
 ./mg extract view|meshes|cover|floor|water|walls|build|sheet 245 [...]
+./mg view 246 map1 --at 1300,1024 --yaw 90 --pitch 5 [--fov 90] [--size 1024x768] [--level L1 | --height 4] [--out PATH]
 ./mg drawcheck 245 --dir <folder with out/drawing.svg>
 ./mgpy -m tools.mapgen.tests.calibrate 245
 ./xi crop 245 1 H-8 I-9 --zoom 2 --maps texture,original-overlay   # SPEC 26
 ./mgpy tools/mapgen/agent/svgq.py list -f zones/230/map1/drawing.svg --box 800 900 900 1000   # SPEC 28
 ./mgpy -m unittest discover -s tools/mapgen/tests -t .
 ```
+
+## view: a perspective picture from a place on a map
+
+`./mg view <zone> <map> --at X,Y --yaw DEG [--pitch DEG] [--fov DEG] [--size WxH] [--level Ln | --height YALMS] [--out PATH]` renders the zone's FULL textured geometry (every placed zone and sub-area mesh, roofs and overhangs included, not the trimmed layers of `extract`; sky meshes left out) through a perspective camera, with `texture`'s render state (vertex colour x 2 x texture, alpha test, blended submeshes drawn last), the depth test and no cut. Use it to see what the maps flatten: a wall against a low edge, what is under an overhang, a ledge against a ramp, which way stairs run, stacked levels.
+
+- `<zone> <map>`: `246 map1` (or `246 1`); the map's `frame.json` turns its pixels into world coordinates.
+- `--at X,Y`: pixels of the map's 2048 x 2048 drawing (x right, y down; map units x 4), as in `drawing.svg`.
+- `--yaw`: degrees clockwise from the map's top: 0 looks up the map (north on the drawing), 90 right, 180 down, 270 left.
+- `--pitch`: degrees, 0 level, negative looks down (-90 straight down, the map's top at the picture's top, as the texture map), positive up. Default 0.
+- `--fov`: the horizontal field of view in degrees (default 90); the vertical one follows from `--size` (default 1024x768).
+- The camera stands 1.5 yalms over the lowest walkable floor at the pixel: the lowest of the level height rasters (`<cache>/heights/L<k>.npy`, else the committed `heightmap.L<k>.webp`) and the bake's reached floor spans there (`nav/`), which also hold a room under a walkway of the same level. `--level Ln` stands on level n's floor as its height map shows it (the level's top floor there); `--height` sets the camera's own height in yalms (world up, the height maps' units) and is needed where no walkable floor lies under the pixel (the error names the nearest floor). The command prints every floor at the pixel.
+- Output: `<work root>/runs/<zone>/map<N>/views/view_<X>_<Y>_yaw<..>_pitch<..>_<low|Ln|h..>.png` and a `.json` sidecar with the camera, the floors at the pixel and the timings; `--out` may name another PNG outside the repository (inside it only under the work root). The renders are Square Enix data: never commit them or attach them to GitHub.
+- Speed: the first view of a map decodes the zone and sub-area DATs into `<cache>/scene.pkl` (the untrimmed scene `extract` caches too, keyed by the zone and sub-area DATs), about 1 s on 245 and 246; after that a view takes about half a second plus Python's start.
+- Limits: there is no sky, fog or lighting beyond the vertex colours: where no mesh is (the open dock pits of 246, past the zone's edge) the picture shows a flat sky colour; blended surfaces (water, decals) are drawn in texture order, not back to front; faces are not culled, so a camera inside a wall sees through it. A pixel at a room's edge can put the camera in its wall: move it a few pixels in.
 
 The tests never write into the configured work root: `tools/mapgen/tests/__init__.py` points this checkout's work root at a temporary folder for the run, so the tests that need a built 245 in the work root (the texture probe and texture map) skip.
 
