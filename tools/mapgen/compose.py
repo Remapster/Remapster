@@ -605,15 +605,19 @@ def nearest(a, known):
     return a[tuple(ndimage.distance_transform_edt(~known, return_distances=False, return_indices=True))]
 
 
+SIDE_PX = 2                                  # px from its middle to its edge: a side of a wall, not a sliver beside it
+
+
 def nearest_side(a, known, within, apart):
     """As `nearest`, but a pixel of `within` takes the value of the nearest known one it reaches without crossing
-    `apart`, the pixels of drawn walls. A side with no known pixel starts from its own finite values in `a`; with none
-    of those either it is `nearest` again."""
+    `apart`, the pixels of drawn walls. A side with no known pixel starts from its own finite values in `a` when it is
+    more than a sliver (SIDE_PX across): a sliver between a region's edge and a wall line holds the heights of the
+    wall's other side. Anything left is `nearest` again."""
     have = known & ~apart
     if not have.any():
         return nearest(a, known)
     free = within & ~apart
-    out = np.where(have, a, 0)
+    out, tried = np.where(have, a, 0), np.zeros(have.shape, bool)
     while True:
         todo = free & ~have
         got = np.zeros(have.shape, bool)
@@ -626,9 +630,13 @@ def nearest_side(a, known, within, apart):
             out[new] = np.roll(out, sh, ax)[new]
             got |= new
         if not got.any():
-            got = free & ~have & np.isfinite(a)
+            pocket, n = ndimage.label(free & ~have)
+            wide = np.flatnonzero(ndimage.maximum(ndimage.distance_transform_edt(pocket > 0), pocket,
+                                                  np.arange(1, n + 1)) >= SIDE_PX) + 1
+            got = np.isin(pocket, wide) & np.isfinite(a) & ~tried
             if not got.any():
                 break
+            tried |= got
             out[got] = a[got]
         have |= got
     return np.where(have, out, nearest(out, have))

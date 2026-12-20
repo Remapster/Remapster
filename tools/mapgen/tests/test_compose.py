@@ -703,6 +703,16 @@ class SideTests(unittest.TestCase):
         self.assertTrue((got[:, 11:14] == 6).all())
         self.assertTrue((got[:, :10] == 0).all())
 
+    def test_a_sliver_beside_a_wall_takes_the_wall_s_other_side(self):
+        """Between a region's edge and its wall line: a pixel or two whose heights bleed in from beyond the wall."""
+        walls = np.zeros((20, 30), bool)
+        walls[:, 10] = True
+        a = np.where(np.arange(30) < 10, 0.0, 6.0) * np.ones((20, 1))
+        within = np.arange(30) >= 8
+        known = (np.arange(30) >= 13) * np.ones((20, 1), bool)
+        got = compose.nearest_side(a, known, within * np.ones((20, 1), bool), walls)
+        self.assertTrue((got[:, 8:] == 6).all())
+
     def test_small_patches_join_their_own_side(self):
         h = np.where(np.arange(30) < 10, 0.0, 6.0) * np.ones((20, 1))
         h[2:12, 8:10] = 6.2                                                      # the walkway's height, outside its ledge
