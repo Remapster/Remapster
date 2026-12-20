@@ -47,6 +47,7 @@ from . import draw as D
 from . import imgio
 from . import layout as LY
 from . import made as MADE
+from . import svgread as SR
 from .bundle import file_hash, polygons
 from .params import load_settings
 
@@ -200,10 +201,9 @@ class Drawing:
     """drawing.svg in map units (layout.read): the root, the floor per level and, per layer group, its child elements."""
 
     def __init__(self, path, repo='.'):
-        from . import drawcheck as DC
-        d = DC.read_drawing(path, repo)
+        d = SR.read_drawing(path, repo)
         if d.errors:
-            raise SystemExit(f'{path}: not a valid drawing (run drawcheck):\n  '
+            raise SystemExit(f'{path}: not a valid drawing:\n  '
                              + '\n  '.join(m for _, m, _ in d.errors[:20]))
         self.floors = {k: shapely.make_valid(g) for k, g in d.floors.items()}
         self.levels = sorted(self.floors) or [0]
@@ -214,12 +214,11 @@ class Drawing:
 
     def lines(self, group):
         """(element, [LineString]) of a group's shapes."""
-        from . import drawcheck as DC
         out = []
         for el in self.groups.get(group, []):
             for sub in el.iter():
-                if isinstance(sub.tag, str) and etree.QName(sub).localname in DC.SHAPES:
-                    out.append((sub, DC.lines_of(DC.element_rings(sub))))
+                if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES:
+                    out.append((sub, SR.lines_of(SR.element_rings(sub))))
         return out
 
     def stencils(self):
@@ -733,7 +732,7 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level):
 
 
 def read_decor(path, repo='.'):
-    """decor.svg's groups as {group: [elements]}, {} when there is none. decorcheck has checked it."""
+    """decor.svg's groups as {group: [elements]}, {} when there is none."""
     if not os.path.exists(path):
         return {}
     root = LY.read(path, 'decor').root
@@ -768,9 +767,8 @@ def place_decor(root, decor):
 def water_fade(decor, floor, frame, tokens, size):
     """SPEC 23: the mask that fades the decorator's water out from its open edges (those not against the drawn floor)
     over `fills.water.fade_px` (px of the 2048 map), as a PNG data URI; None when no edge is open."""
-    from . import drawcheck as DC
-    shapes = [DC.area_of([r for r in DC.element_rings(sub) if r[1]], True) for el in decor.get('water', [])
-              for sub in el.iter() if isinstance(sub.tag, str) and etree.QName(sub).localname in DC.SHAPES]
+    shapes = [SR.area_of([r for r in SR.element_rings(sub) if r[1]], True) for el in decor.get('water', [])
+              for sub in el.iter() if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES]
     water = shapely.union_all(shapes) if shapes else Polygon()
     if water.is_empty:
         return None

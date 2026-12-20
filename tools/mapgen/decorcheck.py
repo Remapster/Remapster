@@ -34,26 +34,23 @@ Errors:
 import json
 import math
 import os
-import re
 import time
 
 import numpy as np
 import shapely
 from lxml import etree
-from shapely.geometry import Point, box
+from shapely.geometry import Point
 from shapely.ops import substring
 
 from . import drawcheck as DC
+from . import svgread as SR
 from . import imgio
 from . import layout as LY
+from .svgread import FLOORPLAN, SOFT, STEP, Decor, element_geom, plain_lines  # noqa: F401
 from . import notes as N
 from .sandbox import TRACES, git_blob
 
-GROUPS = ['water', 'landmarks', 'decorations', 'stairs', 'doors']
-OPTIONAL = {'water', 'doors'}
-SOFT = {'rm-f-mountain_wash', 'rm-f-edge_glow'}                   # shading washes
-FLOORPLAN = {'rm-f-floor_built', 'rm-f-floor_field', 'rm-m-wall', 'rm-m-wall_built'}
-STEP = 'rm-m-step'                     # treads: only in `stairs`
+GROUPS, OPTIONAL = SR.DECOR_GROUPS, SR.DECOR_OPTIONAL
 TREAD_ANGLE = 15.0                     # degrees: a tread's normal this close to the height gradient under it
 TREAD_NEAR = 1.5                       # yalm: at most this far either side of a tread is its strip
 FLAT_SLOPE = 0.1                       # yalm per yalm: under this a tread is on flat floor
@@ -65,104 +62,9 @@ FLOOR_SLACK = 0.25                     # yalm round a floor region where a leade
 WATER_NEAR = 1.0                       # yalm: water may stray this far past the water layer, or onto the drawn floor
 
 
-class Decor:
-    """decor.svg: its elements per group as (group, element, geometry), its flights as (id, [treads]), and
-    the structure errors."""
-
-    def __init__(self):
-        self.items, self.flights, self.ids, self.errors = [], [], {}, []
-        self.doors = []                # (element id or 'door', Point) of each door stencil
-        self.px = False                # drawn in the area layout: the report is in px
-
-
-def element_geom(el, sizes):
-    """A decor element's shape in map units: closed rings as area, open ones as lines, a <use> as its box."""
-    tag = etree.QName(el).localname
-    if tag == 'use':
-        name = (el.get('href') or el.get(DC.XLINK) or '')[4:]
-        w, h = sizes.get(name, (0.0, 0.0))
-        x, y = float(el.get('x', 0)), float(el.get('y', 0))
-        w, h = float(el.get('width', w)), float(el.get('height', h))
-        return box(x, y, x + w, y + h)
-    rings = DC.element_rings(el)
-    area = DC.area_of([r for r in rings if r[1]], True)
-    lines = DC.lines_of([r for r in rings if not r[1]])
-    return shapely.union_all([area, *lines])
-
-
 def read_decor(path, repo='.'):
-    d = Decor()
-    err = d.errors.append
-    if not os.path.exists(path):
-        err(('structure', 'no decor.svg', None))
-        return d
-    try:
-        doc = LY.read(path, 'decor')
-    except (etree.XMLSyntaxError, OSError) as e:
-        err(('structure', f'decor.svg does not parse: {e}', None))
-        return d
-    root, d.px = doc.root, doc.px
-    say = (lambda name: name.replace('rm-m-', 'rm-s-')) if d.px else (lambda name: name)      # classes as the file has them
-    vb = [float(t) for t in re.findall(DC._NUM, root.get('viewBox', ''))]
-    if etree.QName(root).localname != 'svg' or vb != [0, 0, 512, 512]:
-        err(('structure', 'decor.svg must be an <svg> with viewBox "0 0 2048 2048"', None))
-    d.ids = DC.validate_elements(doc.source, err, repo)
-    if d.px:                                              # the elements' own ids: both files may have the same areas
-        d.ids = {el.get('id'): el for g in root for el in g.iter() if el is not g and el.get('id')}
-    d.errors += doc.errors
-    with open(os.path.join(repo, DC.TOKENS), encoding='utf-8') as fh:
-        sizes = {k: (v['size_px'][0] / 4, v['size_px'][1] / 4) for k, v in json.load(fh)['stencils'].items()
-                 if k != 'note'}
-    names = [g.get('id') for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']
-    if names != [g for g in GROUPS if g in names or g not in OPTIONAL]:
-        err(('structure', f'top-level groups {names}; want exactly {GROUPS} (`water` and `doors` may be left out)', None))
-    plain_lines(doc.source, err, say('rm-m-trail'))
-    door = DC.stencil_anchors(repo).get('door', (0.0, 0.0))
-    for g in root:
-        if not isinstance(g.tag, str) or etree.QName(g).localname != 'g' or g.get('id') not in GROUPS:
-            continue
-        if g.get('id') == 'stairs':
-            read_flights(g, d, say(STEP))
-            continue
-        for el in g.iter():
-            if not isinstance(el.tag, str):
-                continue
-            tag = etree.QName(el).localname
-            bad = (FLOORPLAN | {STEP}) & set(DC._cls(el))
-            if bad:
-                err(('structure', f'{el.get("id") or tag}: class {say(sorted(bad)[0])} draws the floorplan, which is the '
-                     "cartographer's", None))
-            if tag not in DC.SHAPES and tag != 'use':
-                continue
-            is_door = tag == 'use' and (el.get('href') or el.get(DC.XLINK)) == '#rm-door'
-            if is_door != (g.get('id') == 'doors'):
-                err(('structure', f'{el.get("id") or tag} in `{g.get("id")}`: ' + ('door symbols go in `doors`' if is_door
-                     else '`doors` holds only the `door` stencil'), None))
-                continue
-            if is_door:
-                d.doors.append((el.get('id') or 'a door', DC.use_point(el, door)))
-                continue
-            try:
-                geom = element_geom(el, sizes)
-            except ValueError as e:
-                err(('structure', f'{g.get("id")}: {e}', None))
-                continue
-            d.items.append((g.get('id'), el, geom))
-    return d
-
-
-def plain_lines(root, err, trail='rm-m-trail'):
-    """Line styles, dashes included, come only from the token classes: no dash or opacity written by hand, and no
-    pattern fill or shading class."""
-    for el in root.iter():
-        if not isinstance(el.tag, str):
-            continue
-        soft = sorted(SOFT & set(DC._cls(el)))
-        soft += [k for k, v in el.attrib.items() if k == 'stroke-dasharray' or k.endswith('opacity')
-                 or (k in ('fill', 'stroke') and 'url(' in v)]
-        if soft:
-            err(('plain lines', f'{el.get("id") or etree.QName(el).localname}: {soft[0]}; take line styles from the '
-                 f'style guide\'s classes (a dashed line is `{trail}`), with no hatching or shading', None))
+    """svgread.read_decor with the `stairs` group read as flights."""
+    return SR.read_decor(path, repo, stairs=read_flights)
 
 
 def read_flights(group, d, step=STEP):

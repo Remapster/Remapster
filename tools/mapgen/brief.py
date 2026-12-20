@@ -156,8 +156,7 @@ def notes_section(notes, open_ids=frozenset()):
     if not notes:
         return []
     out = ['', '## Notes for this map', '', 'From `cartographer.notes.json`: instructions for this map from the owner. '
-           'They override the general rules where they differ. `exclude` means: do not draw it, drawcheck does not '
-           'expect it.', '']
+           'They override the general rules where they differ. `exclude` means: do not draw it.', '']
     for n in (px_entry(n, person=True) for n in notes):
         at = ', '.join(f'{k} {v}' for k, v in n.get('applies_to', {}).items())
         out.append(f'- **{n["id"]}** ({n["kind"]}{"; " + at if at else ""}; {n["at"]}): {n["text"]}'
@@ -276,9 +275,9 @@ def text(bundle, repo='.'):
                   f'{"yes" if cross.get(pc["piece"]) else ""} |' for pc in sorted(big, key=lambda pc: -pc['area_u2'])]
 
     exits = sorted((f for f in ff if f['properties']['kind'] == 'zone_line'), key=lambda f: f['id'])
-    lines += ['', '## Exits', '', 'Zone lines. Leave the wall open across each exit that leads out (drawcheck '
-              'checks it). Their labels already exist in `exits.json`: do not repeat them. A residential exit leads '
-              'to the Mog House, not a road: draw nothing in `context` past it.', '',
+    lines += ['', '## Exits', '', 'Zone lines. Leave the wall open across each exit that leads out. Their labels '
+              'already exist in `exits.json`: do not repeat them. A residential exit leads to the Mog House, not a '
+              'road: draw nothing in `context` past it.', '',
               '| id | leads to | direction (map °, 0 east, clockwise) | at (px) |', '|---|---|---|---|']
     for f in exits:
         pr = f['properties']
@@ -304,7 +303,7 @@ def text(bundle, repo='.'):
         lines += pictures(bundle, trim)
 
     from . import notes as N
-    from .drawcheck import unwalked
+    from .svgread import unwalked
     ex_sa, ex_boxes, ex_feats = N.excluded(bundle)
     door_feats = [f for f in ff if f['properties']['kind'] == 'door']
     exit_feats = [f for f in ff if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
@@ -320,8 +319,7 @@ def text(bundle, repo='.'):
         lines += ['', '## Rooms', '', 'The floor of each sub-area (shop, inn, house, stable), measured by its own '
                   'bake. Draw each room\'s own floor as one closed outline in `interiors`, in the shape the texture '
                   'map shows, not the trigger box in `features.geojson`, and nothing else in it. A room\'s floor includes the part nobody '
-                  'reaches (behind its counter, under its furniture): see "Floor nobody walks". drawcheck wants 85% '
-                  'of each room\'s floor inside such an outline. Rooms the notes exclude are not listed. Rooms that share a box sit one above the other: draw them as ONE outline, the union of their floors, '
+                  'reaches (behind its counter, under its furniture): see "Floor nobody walks". Rooms the notes exclude are not listed. Rooms that share a box sit one above the other: draw them as ONE outline, the union of their floors, '
                   'unless their shapes differ a lot (then one outline each). '
                   '`doors` lists the doors within 1 yalm of the room: follow them to see how rooms and back passages '
                   'join.', '',
@@ -345,8 +343,7 @@ def text(bundle, repo='.'):
         lines += ['', '## Floor nobody walks', '', 'Floor the pictures show that no path reaches: a fountain\'s basin, '
                   'the strip behind a counter, a planter, a raised plinth. It is still floor: draw it as floor (in '
                   'its room\'s outline when it is in a room). Water is the decorator\'s: draw no water. Someone '
-                  'else draws later why nobody walks there (a tree, a basin). drawcheck counts it '
-                  'as floor.', '',
+                  'else draws later why nobody walks there (a tree, a basin).', '',
                   '| piece | level | room | yalm² | box (px) | reason |', '|---|---|---|---|---|---|']
         lines += [f'| {x["id"]} | {x["level"]} | {x["sub_area"] or ""} | {x["area"]} | {_bbox(x["geom"].bounds)} | '
                   f'{px_text(x["reason"])} |' for x in sorted(free, key=lambda x: -x['area'])]

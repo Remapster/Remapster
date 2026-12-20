@@ -13,6 +13,7 @@ from shapely.geometry import Polygon
 
 from . import compose as C
 from . import drawcheck as DC
+from . import svgread as SR
 from . import structure as ST
 from .bundle import union
 
@@ -304,7 +305,7 @@ def simplicity_of_edges(edges, Y, axis):
     """L12's numbers for attempt 1: the generated edge lines (cuts left out), with each LineString's own vertices."""
     lines = [e['geometry'] for e in edges if not e['properties'].get('cut')]
     lines = [g for ln in lines for g in (ln.geoms if ln.geom_type == 'MultiLineString' else [ln])]
-    return DC.simplicity(lines, Y, axis, sum(len(ln.coords) for ln in lines))
+    return SR.simplicity(lines, Y, axis, sum(len(ln.coords) for ln in lines))
 
 
 def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo='.', sandbox=None, folder=None):
@@ -318,7 +319,7 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
     frame = bundle.frame()
     Y, size = frame['s'], frame['grid']
     data = DC.Data(bundle)
-    drawing = DC.read_drawing(path, repo)
+    drawing = SR.read_drawing(path, repo)
     dc = DC.check(drawing, data, repo, finished=True)
     names = lambda key: sorted({c for c, _, _ in dc[key]})
     out = {'drawcheck': {'errors': [m for _, m, _ in dc['errors']], 'warnings': [m for _, m, _ in dc['warnings']],

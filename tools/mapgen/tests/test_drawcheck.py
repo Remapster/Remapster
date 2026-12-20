@@ -9,48 +9,12 @@ import tempfile
 import unittest
 
 import numpy as np
-from shapely.geometry import LineString, Point, box
+from shapely.geometry import box
 
 from tools.mapgen import bundle, drawcheck as DC
-from tools.mapgen.tests import scripted, soup
+from tools.mapgen.tests import scripted
 
-STREET = (10, 10, 110, 50)
-CROSS = (50, 5, 54, 55)
-
-
-def poly_d(x0, y0, x1, y1):
-    return f'M{x0},{y0} L{x1},{y0} L{x1},{y1} L{x0},{y1} Z'
-
-
-GRID = 1024
-
-
-def heights(b, level, *parts, name=None):
-    """A level height map (or, with name, a layer's) holding each (box, yalm or f(u, v)) on NaN, later ones on top."""
-    v, u = (np.mgrid[0:GRID, 0:GRID] + 0.5) * 512 / GRID
-    h = np.full((GRID, GRID), np.nan, np.float32)
-    for (x0, y0, x1, y1), z in parts:
-        m = (u >= x0) & (u <= x1) & (v >= y0) & (v <= y1)
-        h[m] = z(u, v)[m] if callable(z) else z
-    from tools.mapgen import imgio
-    imgio.write_height(b.extract if name else b.zone, f'heightmap.{name or f"L{level}"}', h, {'level': level})
-
-
-def make_map(root):
-    b = bundle.Bundle('900', repo=root)
-    fr = soup.frame()
-    fr['record'] = {'scale': 5, 'off_x': 0, 'off_y': -512, 'file_id': 0}
-    b.write_json(fr, 'frame.json')
-    b.write_features([bundle.feature('walkable.0.a', 'walkable', box(*STREET), level=0, piece=0),
-                      bundle.feature('walkable.1.a', 'walkable', box(*CROSS), level=1, piece=0)],
-                     'geometry', 'walkable.geojson')
-    b.write_features([bundle.feature('zone_line.z1', 'zone_line', box(108, 25, 112, 35), dest_zone=2, rid='z1', dir=[1, 0]),
-                      bundle.feature('door.d1', 'door', box(29, 49.8, 31, 50.2), rid='d1'),
-                      bundle.feature('marker.hand.homepoint_1.0', 'marker', Point(20, 20), marker='homepoint_1')],
-                     'geometry', 'features.geojson')
-    heights(b, 0, (STREET, 0.0))
-    heights(b, 1, (CROSS, 5.0))
-    return b
+from tools.mapgen.tests.fixtures import CROSS_BOX as CROSS, STREET_BOX as STREET, heights, make_map, poly_d
 
 
 def svg(floor0=None, floor1=None, walls='', hidden='', doors='', extra_top='', order=None, interiors=''):
@@ -665,76 +629,6 @@ class EmptyRoomTests(Base):
             self.data = DC.Data(self.b)
             self.assertEqual(self.errors(self.good(walls=line, interiors=self.ROOM)), [] if ok else ['walls on the edge'])
             self.assertEqual(self.errors(self.good(interiors=self.ROOM)), [])      # and never needs one
-
-
-class UsePointTests(unittest.TestCase):
-    """A <use> places its stencil at x, y plus the anchor (PROMPT: x, y is the point minus anchor_px / 4)."""
-
-    def el(self, **attrs):
-        from lxml import etree
-        return etree.Element('use', {k: str(v) for k, v in attrs.items()})
-
-    def test_anchor_added(self):
-        p = DC.use_point(self.el(x=296.05, y=208.83), (3.0, 1.25))
-        self.assertAlmostEqual(p.x, 299.05)
-        self.assertAlmostEqual(p.y, 210.08)
-
-    def test_rotate_about_the_anchor_keeps_the_point(self):
-        p = DC.use_point(self.el(x=296.05, y=208.83, transform='rotate(120 299.05 210.08)'), (3.0, 1.25))
-        self.assertAlmostEqual(p.x, 299.05)
-        self.assertAlmostEqual(p.y, 210.08)
-
-    def test_rotate_elsewhere_and_translate(self):
-        p = DC.use_point(self.el(x=10, y=0, transform='rotate(90 0 0)'))
-        self.assertAlmostEqual(p.x, 0.0)
-        self.assertAlmostEqual(p.y, 10.0)
-        p = DC.use_point(self.el(x=1, y=2, transform='translate(5, 6)'))
-        self.assertEqual((p.x, p.y), (6.0, 8.0))
-
-    def test_door_anchor_from_tokens(self):
-        repo = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-        self.assertEqual(DC.stencil_anchors(repo)['door'], (3.0, 1.25))
-
-
-class MeasureTests(unittest.TestCase):
-    def test_path_parser(self):
-        rings = DC.path_rings('m10,10 h5 v5 H10 z M0 0 L3 4')
-        self.assertEqual(rings[0], ([(10, 10), (15, 10), (15, 15), (10, 15)], True))
-        self.assertEqual(rings[1], ([(0, 0), (3, 4)], False))
-        curve = DC.path_rings('M0,0 C0,10 10,10 10,0')[0][0]
-        self.assertEqual(len(curve), 9)
-        self.assertAlmostEqual(curve[-1][0], 10)
-        self.assertAlmostEqual(max(y for _, y in curve), 7.5)
-
-    def test_evenodd_hole(self):
-        a = DC.area_of(DC.path_rings(poly_d(0, 0, 10, 10) + ' ' + poly_d(2, 2, 4, 4)))
-        self.assertAlmostEqual(a.area, 96)
-
-    def test_simplicity(self):
-        sq = [LineString([(0, 0), (10, 0), (10, 10), (0, 10), (0, 0)])]
-        m = DC.simplicity(sq, 1.0, axis=0.0)
-        self.assertEqual(m['vertices_per_100_yalm'], 12.5)
-        self.assertEqual(m['short_share'], 0.0)
-        self.assertEqual(m['axis_share'], 1.0)
-        self.assertEqual(DC.simplicity(sq, 0.8)['length_yalm'], 50.0)       # s = 0.8 map units per yalm
-
-    def test_main_axes(self):
-        from shapely import affinity
-        r = affinity.rotate(box(100, 100, 300, 140), 30, origin=(200, 120))
-        self.assertAlmostEqual(DC.main_axes(r), 30, delta=0.5)
-        self.assertAlmostEqual(DC.main_axes(affinity.rotate(r, 90, origin=(200, 120))), 30, delta=0.5)
-
-    def test_reference_outline_fills_small_holes_and_narrow_nooks(self):
-        tmp = tempfile.TemporaryDirectory()
-        try:
-            b = make_map(tmp.name)
-            g = box(*STREET).difference(box(30, 30, 32, 32)).difference(box(60, 10, 61, 20))
-            b.write_features([bundle.feature('walkable.0.a', 'walkable', g, level=0)], 'geometry', 'walkable.geojson')
-            d = DC.Data(b)
-            self.assertAlmostEqual(d.ref[0].area, box(*STREET).area, delta=0.5)   # 4 yalm² hole, 1-yalm nook
-            self.assertAlmostEqual(d.core[0].area, g.buffer(-0.5).area)
-        finally:
-            tmp.cleanup()
 
 
 class SnapTests(unittest.TestCase):
