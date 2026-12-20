@@ -130,6 +130,33 @@ class CutTests(EditFolder):
         self.json_q('cut', 'wall-2', '--box', 380, 190, 420, 210)         # trimmed: one piece keeps the id
         self.assertEqual(self.coords('wall-2'), [[(300, 200), (380, 200)]])
 
+    def test_a_ring_cut_at_a_point_is_open(self):
+        self.add(f'<path id="wall-50" {W} d="M1300,300 L1400,300 L1400,400 L1300,400 Z"/>')
+        out = self.json_q('cut', 'wall-50', '--points', '2:2')
+        self.assertTrue(out['changed'])
+        self.assertIn('open, 5 points', self.run_q('path', 'wall-50'))
+        self.run_q('straighten', 'wall-50', '--axis')                     # and a later edit leaves it open
+        self.assertNotIn('Z', self.doc().by_id['wall-50'].get('d'))
+        self.run_q('cut', 'wall-50', '--points', '2:2')
+        self.assertEqual(self.coords('wall-50.1'), [[(1400, 400), (1300, 400), (1300, 300)]])
+
+    def test_subpaths_not_cut_stay_together(self):
+        self.add(f'<path id="wall-51" {W} d="M1300,300 L1400,300 M1300,310 L1400,310 M1300,320 L1400,320"/>')
+        out = self.json_q('cut', 'wall-51', '--box', 1340, 305, 1350, 315)
+        self.assertEqual(out['pieces'], {'wall-51': ['wall-51.1', 'wall-51.2', 'wall-51.3']})
+        self.assertEqual(self.coords('wall-51.3'), [[(1300, 300), (1400, 300)], [(1300, 320), (1400, 320)]])
+        self.json_q('cut', 'wall-51.3', '--box', 1390, 295, 1410, 305)    # only trimmed: one element, same id
+        self.assertEqual(self.coords('wall-51.3')[0], [(1300, 300), (1390, 300)])
+
+    def test_new_points_on_whole_px(self):
+        self.add(f'<path id="wall-52" {W} d="M1300,300 L1400,300"/>', f'<path id="wall-53" {W} d="M1300,400 L1400,500"/>',
+                 f'<path id="wall-54" {W} d="M1300,600.4 L1400,600.4"/>', f'<path id="wall-55" {W} d="M1300,700 L1400,737"/>')
+        for ident in ('wall-52', 'wall-53', 'wall-54', 'wall-55'):
+            self.run_q('cut', ident, '--box', 1340.3, 0, 1360.4, 1000)
+        self.assertEqual([self.coords(f'wall-{n}.1')[0][1] for n in (52, 53, 54)], [(1340, 300), (1340, 440), (1340, 600.4)])
+        line = LineString([(1300, 700), (1400, 737)])
+        self.assertLess(line.distance(shapely.Point(self.coords('wall-55.1')[0][1])), 0.1)      # tenths: not bent
+
     def test_a_taken_piece_id_is_not_used_again(self):
         self.add(f'<path id="wall-2.1" {W} d="M0,0 L9,9"/>')
         self.assertEqual(self.json_q('cut', 'wall-2', '--points', '0:1', '--keep')['changed'], False)
@@ -281,6 +308,22 @@ class JoinTests(EditFolder):
         self.assertTrue(status()[0].startswith('cut into 2'))
 
 
+    def test_a_line_closed_by_a_straight_piece(self):
+        """The points stay, only the closing piece is new: written, and shown by diff."""
+        for xml in (f'<path id="wall-32" {W} d="M1300,300 L1400,300 L1400,400"/>',
+                    f'<polyline id="wall-33" {W} points="1300,600 1400,600 1400,700"/>',
+                    '<path id="floor-34" data-layer="interiors" class="rm-s-detail" d="M1300,800 L1400,800 L1400,900"/>'):
+            self.add(xml)
+            ident = xml.split('"')[1]
+            out = self.json_q('join', ident, ident, '--gap', 200)
+            self.assertTrue(out['changed'], ident)
+            self.assertEqual(out['diff']['changed'][0]['changes'][0]['closed'], [0, 1])
+            self.assertEqual([c for _, c in self.doc().item(ident).rings], [True])
+        shutil.copyfile(self.out, self.path('closed.svg'))
+        self.run_q('set', 'wall-32', 'd=M1300,300 L1400,300 L1400,400')
+        self.assertIn('closed subpaths 0 -> 1', self.run_q('diff', self.out, 'closed.svg'))
+
+
 class SnapTests(EditFolder):
     def setUp(self):
         super().setUp()
@@ -307,6 +350,14 @@ class SnapTests(EditFolder):
         self.assertEqual(self.coords('wall-42'), [[(1300, 1200), (1400, 1200)]])
         self.assertEqual(self.coords('wall-44'), [[(1500, 1600.5), (1602, 1600.5)]])
         self.assertFalse([r for r in self.json_q('snap')['ends'] if r['meet']])       # nothing left to snap
+
+    def test_snaps_to_whole_px(self):
+        self.add(f'<path id="wall-46" {W} d="M900,900 L903.4,950.2"/>', f'<path id="wall-47" {W} d="M907,952 L960,952"/>',
+                 f'<path id="wall-48" {W} d="M900,1300 L950,1300"/>', f'<path id="wall-49" {W} d="M953.43,1250 L953.43,1350"/>')
+        rows = {r['from']: r for r in self.json_q('snap', '--apply')['ends']}
+        meet = next(r['meet'] for r in rows.values() if 'wall-46' in (r['from'], r['to']))
+        self.assertEqual(meet, [int(v) for v in meet])
+        self.assertEqual(rows['wall-48']['meet'], [953.4, 1300])            # a whole px would leave a gap
 
     def test_box_and_gap(self):
         self.assertEqual([r['from'] for r in self.json_q('snap', '--box', 1390, 990, 1410, 1010)['ends']], ['wall-40'])
@@ -336,6 +387,14 @@ class SplitHiddenTests(EditFolder):
         self.assertIn('not on the layer walls', self.refused('split-hidden', 'floor-7'))
 
 
+    def test_subpaths_not_cut_stay_together(self):
+        self.add(f'<path id="wall-56" {W} data-trace="L0" d="M150,430 L350,430 M0,0 L50,0 M0,9 L50,9 M220,440 L280,440"/>')
+        self.run_q('split-hidden', 'wall-56')
+        got = {it.id: (it.layer, len(it.rings)) for it in self.doc().items if (it.id or '').startswith('wall-56')}
+        self.assertEqual(got, {'wall-56.1': ('walls', 1), 'wall-56.2': ('walls-hidden', 1), 'wall-56.3': ('walls', 1),
+                               'wall-56.4': ('walls', 2), 'wall-56.5': ('walls-hidden', 1)})
+
+
 class IdTests(EditFolder):
     def test_nextid(self):
         self.assertEqual(self.run_q('nextid', 'wall'), 'wall-10\n')
@@ -352,6 +411,16 @@ class IdTests(EditFolder):
                           '<path id="auto" class="rm-f-floor_built" d="M0,0 L9,9 L0,9 Z"/><path id="wall-60" d="M0,0 L1,1"/>'
                           '<path id="auto" data-layer="interiors" class="rm-s-detail" d="M0,0 L9,9"/>')
         self.assertEqual(out['added'], ['wall-61', 'ledge-62', 'floor-8', 'wall-60', 'floor-9'])
+
+
+class NumberTests(EditFolder):
+    def test_nan_and_inf_are_refused(self):
+        for args in (('cut', 'wall-2', '--box', 'nan', 0, 1, 1), ('cut', 'wall-2', '--door', '_6t6', '--band', 'inf'),
+                     ('move', 'wall-2', '--dx', 'nan'), ('move', 'wall-2', '--point', 0, 'inf', 1), ('snap', '--gap', 'inf'),
+                     ('move', 'wall-2', '--point', 'nan', 1, 1), ('straighten', 'wall-4', '--tol', 'nan'),
+                     ('join', 'wall-5', 'wall-6', '--gap', 'nan'), ('split-hidden', '--box', 0, 0, 1, '-inf')):
+            self.assertIn('is not a number of px', self.refused(*args), args)
+        self.assertIn('0 px or more', self.refused('snap', '--gap', -1))
 
 
 class CommittedDrawingTests(unittest.TestCase):

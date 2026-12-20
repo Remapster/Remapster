@@ -1040,7 +1040,7 @@ def cmd_lint(a):
 # ---- diff ------------------------------------------------------------------------------------------------------------------
 
 def signature(it):
-    return (it.tag, it.layer, tuple(tuple(round(c, 2) for p in pts for c in p) for pts, _ in it.rings))
+    return (it.tag, it.layer, tuple((closed, *(round(c, 2) for p in pts for c in p)) for pts, closed in it.rings))
 
 
 def diff(old, new):
@@ -1064,7 +1064,8 @@ def diff(old, new):
             ga, gb = a.geom, b.geom
             far = round(ga.hausdorff_distance(gb), 1) if not ga.is_empty and not gb.is_empty else None
             what.append({'what': 'geometry', 'before': a.bounds(), 'after': b.bounds(), 'moved_px': far,
-                         'points': [a.vertices, b.vertices]})
+                         'points': [a.vertices, b.vertices],
+                         'closed': [sum(c for _, c in x.rings) for x in (a, b)]})
         for k in ('layer', 'area_id'):
             if getattr(a, k) != getattr(b, k):
                 what.append({'what': k.replace('_id', ''), 'before': getattr(a, k), 'after': getattr(b, k)})
@@ -1109,7 +1110,9 @@ def diff_text(r):
         for c in x['changes']:
             if c['what'] == 'geometry':
                 parts.append(f'moved {c["moved_px"]} px, bounds {fmt_box(c["before"]) if c["before"] else "-"} -> '
-                             f'{fmt_box(c["after"]) if c["after"] else "-"}, {c["points"][0]} -> {c["points"][1]} pts')
+                             f'{fmt_box(c["after"]) if c["after"] else "-"}, {c["points"][0]} -> {c["points"][1]} pts'
+                             + (f', closed subpaths {c["closed"][0]} -> {c["closed"][1]}'
+                                if c['closed'][0] != c['closed'][1] else ''))
             else:
                 parts.append(f'{c["what"]} {c["before"]!r} -> {c["after"]!r}')
         t.append(f'  changed  {x["id"]}  {x["layer"]}  {x["area"] or "-"}: ' + '; '.join(parts))

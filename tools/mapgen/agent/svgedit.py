@@ -32,7 +32,9 @@ prints the same and writes nothing (with -f it reads any file).
 
 Ids. Moving and straightening keep the id. A cut that leaves several pieces names them ID.1, ID.2, ...; with one piece left
 the id stays. A join keeps the first id and names the other in data-joined. The pieces keep every attribute (data-trace,
-data-h, class). New points are on tenths of a px; the points an edit does not touch stay as they are.
+data-h, class). A line of several subpaths keeps those a cut does not split together, as one piece. New points are on
+whole px, or on tenths where a whole px would bend a line or leave a gap; the points an edit does not touch stay as they
+are.
 
 This module is a part of svgq (svgq.py loads it from beside itself and hands itself over as Q); run it as `svgq cut` etc.
 """
@@ -50,8 +52,10 @@ Q = None                                         # svgq, set by svgq when it loa
 
 TOL = 0.75                                       # px: straighten, the tracer's (geolines.clean.JOG)
 AXIS, AXIS_DEG = 1.0, 5.0                        # px, degrees: straighten --axis, the tracer's
-TOUCH = 0.15                                     # px: ends this near meet (cut points are on tenths of a px)
+TOUCH = 0.15                                     # px: ends this near meet (new points may be on tenths of a px)
 MEET = 0.5                                       # px: a joint looser than this is named in the notes
+STRAIGHT = 0.05                                  # px: a line this near upright or level is so, and stays so
+BEND = 0.1                                       # px: a cut point this near the line does not bend it
 CRUMB = 0.5                                      # px: a shorter leftover of a cut is dropped
 EDGE = 1.0                                       # px: a wall no deeper under a floor than this runs along its edge
 SHORT = 2.0                                      # px: split-hidden makes no shorter piece
@@ -67,6 +71,37 @@ def num(v):
 
 def tenth(p):
     return (round(p[0], 1), round(p[1], 1))
+
+
+def whole(x, *fits):
+    """The new point for x: the nearest whole px that fits, else whole one way and on tenths the other, else on tenths.
+    `fits` say whether a point keeps the lines it is on as they run."""
+    across, down = ({float(math.floor(t)), float(math.ceil(t))} for t in x)
+    u, v = tenth(x)
+    near = lambda cs: sorted((c for c in cs if math.dist(c, x) <= 0.75), key=lambda c: math.dist(c, x))
+    tries = near((i, j) for i in across for j in down) + near([(i, v) for i in across] + [(u, j) for j in down])
+    return next((c for c in tries if all(fit(c) for fit in fits)), (u, v))
+
+
+def straight_way(p, q):
+    """0 for an upright line (one x), 1 for a level one (one y), None for a slanted one."""
+    return next((ax for ax in (0, 1) if abs(p[ax] - q[ax]) <= STRAIGHT < abs(p[1 - ax] - q[1 - ax])), None)
+
+
+def end_fits(a, p):
+    """Whether the end p of the segment a-p may go to a point: an upright or level one stays so, a slanted one hardly
+    turns."""
+    ax, d = straight_way(a, p), math.dist(a, p) or 1.0
+    if ax is not None:
+        return lambda c: abs(c[ax] - p[ax]) <= STRAIGHT
+    return lambda c: abs((p[0] - a[0]) * (c[1] - a[1]) - (p[1] - a[1]) * (c[0] - a[0])) / d <= MEET
+
+
+def cut_fits(p, seg, q):
+    """Whether a point is on the segment, so the two parts of it run as the whole did."""
+    ln = LineString([p, *flat(p, seg, q, 128)])
+    tol = STRAIGHT if seg[0] == 'L' and straight_way(p, q) is not None else BEND
+    return lambda c: ln.distance(Point(c)) <= tol
 
 
 def at_text(p):
@@ -156,15 +191,19 @@ class Sub:
         for i in range(int(math.floor(s0)), int(math.ceil(s1))):
             p, seg, q = self.ends_of(i)
             a, b = max(s0 - i, 0.0), min(s1 - i, 1.0)
+            fits = cut_fits(p, seg, q) if a > 0 or b < 1 else None
+            start, end = p, q
             if b < 1:
                 seg, q, _ = halves(p, seg, q, b)
-                q = tenth(q)
+                end = whole(q, fits)
             if a > 0:
-                _, p, seg = halves(p, seg, q, a / b)
-                p = tenth(p)
-            pts += [p] if not pts else []
+                _, start, seg = halves(p, seg, q, a / b)
+                start = whole(start, fits)
+            pts += [start] if not pts else []
+            if fits and start == end:          # a part that rounds to a point
+                continue
             segs.append(seg)
-            pts.append(q)
+            pts.append(end)
         return Sub(pts, segs)
 
     def within(self, region):
@@ -258,12 +297,10 @@ def subpaths(el, transformed=False):
             raise Q.Wrong(f'{name_of(el)}: {e}')
     else:
         raise Q.Wrong(f'{name_of(el)} is a <{tag}>: it has no points to edit (`move --dx --dy` works on it)')
-    for s in subs:                             # a ring drawn back onto its first point: that point once
-        if len(s.pts) > 2 and math.dist(s.pts[0], s.pts[-1]) < 1e-6:
+    for s in subs:                             # a closed ring that also draws its first point last: that point once
+        if s.closed and len(s.pts) > 2 and math.dist(s.pts[0], s.pts[-1]) < 1e-6:
             s.pts.pop()
-            if s.closed:
-                s.segs.pop()
-            s.closed = True
+            s.segs.pop()
     if not subs:
         raise Q.Wrong(f'{name_of(el)} draws nothing: no points')
     return subs
@@ -594,14 +631,22 @@ def cmd_cut(a):
             if not any(yes for pieces in hit for _, yes in pieces):
                 missed.append(it)
                 continue
-        left = [s for pieces in hit for s, yes in pieces if a.keep or not yes]
-        if not left:
+        own, rest, crumbs = [], [], 0          # pieces of the subpaths cut in several; the other subpaths, together
+        for pieces in hit:
+            kept = [s for s, yes in pieces if a.keep or not yes]
+            if len(pieces) > 1:
+                crumbs += sum(s.length < CRUMB for s in kept)
+                kept = [s for s in kept if s.length >= CRUMB]
+            apart = len(kept) > 1 or (a.keep and any(yes for _, yes in pieces))
+            (own if apart and (it.layer != 'interiors' or a.keep) else rest).extend(kept)
+        if not own and not rest:
             raise Q.Wrong(f'{it.id} lies wholly in {what}: remove it with `svgq rm {it.id}`; nothing changed')
-        crumbs = [s for s in left if s.length < CRUMB]
-        if crumbs and len(crumbs) < len(left):
-            e.notes.append(f'{it.id}: left out {len(crumbs)} leftover{"s" if len(crumbs) > 1 else ""} under {CRUMB:g} px')
-            left = [s for s in left if s not in crumbs]
-        made[it.id] = e.replace(it.el, [(left, {})] if it.layer == 'interiors' and not a.keep else [([s], {}) for s in left])
+        if crumbs:
+            e.notes.append(f'{it.id}: left out {crumbs} leftover{"s" if crumbs > 1 else ""} under {CRUMB:g} px')
+        made[it.id] = e.replace(it.el, [([s], {}) for s in own] + ([(rest, {})] if rest else []))
+        if own and rest:
+            e.notes.append(f'{made[it.id][-1]} holds the rest of {it.id}: {len(rest)} subpath{"s" if len(rest) > 1 else ""} '
+                           'not cut in pieces')
     if not made:
         far = min(it.geom.distance(region) for it in missed)
         raise Q.Wrong(f'{", ".join(it.id for it in missed)} does not run through {what}: it is {far:.1f} px away'
@@ -707,6 +752,8 @@ def axis(s, off, fixed):
             while group[i] != i:
                 i = group[i]
             return i
+        if not s.closed and math.dist(s.pts[0], s.pts[-1]) <= TOUCH:
+            group[n - 1] = 0                   # a ring drawn open: its two ends stay together
         for i, g in enumerate(s.segs):
             p, _, q = s.ends_of(i)
             across, along = abs(p[ax] - q[ax]), abs(p[1 - ax] - q[1 - ax])
@@ -760,7 +807,7 @@ def crossing(a, p, q, b, gap):
     s = ((b[0] - a[0]) * uy - (b[1] - a[1]) * ux) / det
     x = (a[0] + ux * t, a[1] + uy * t)
     ok = t * lu > CRUMB and s * lv > CRUMB and math.dist(x, p) <= gap and math.dist(x, q) <= gap
-    return tenth(x) if ok else None
+    return whole(x, end_fits(a, p), end_fits(b, q)) if ok else None
 
 
 def corner(s, t, gap):
@@ -872,6 +919,9 @@ class End:
     def to(self, x):
         """Take the end to x: the last segment goes on (or stops) there when x is on its line, else one more leads to x."""
         s, b = self.sub, self.before
+        if math.dist(x, self.p) <= (1.0 if b is None else 1e-9):      # a curve's end takes a rounding step
+            s.pts[-1 if self.last else 0] = x
+            return
         if b is not None:
             d = math.dist(b, self.p) or 1.0
             off = abs((self.p[0] - b[0]) * (x[1] - b[1]) - (self.p[1] - b[1]) * (x[0] - b[0])) / d
@@ -920,7 +970,7 @@ def snap_rows(subs, gap, near, doors, apply):
         if name or (ax * bx + ay * by > 0.9 and not x):
             add(a, b.name, b.p, f'door {name}' if name else 'beside', None)
             continue
-        x0 = x or tenth(b.p)
+        x0 = x or whole(b.p, *([end_fits(b.before, b.p)] if b.before else []))
         add(a, b.name, b.p, 'corner' if x else 'straight', x0)
         if apply:
             a.to(x0)
@@ -929,10 +979,11 @@ def snap_rows(subs, gap, near, doors, apply):
         if i in done or not near(a.p) or not free(a):
             continue
         p = Point(a.p)
-        far, name, ln = min(((s.line().distance(p), n, s.line()) for n, s in subs if s is not a.sub),
+        far, name, to = min(((s.line().distance(p), n, s) for n, s in subs if s is not a.sub),
                             key=lambda t: t[0], default=(math.inf, None, None))
         if far > gap:
             continue
+        ln = to.line()
         q = ln.interpolate(ln.project(p)).coords[0]
         hx, hy = a.heading()
         back = min(gap, math.dist(a.before, a.p) - CRUMB) if a.before else 0.0
@@ -944,9 +995,10 @@ def snap_rows(subs, gap, near, doors, apply):
         if shut or (x is None and far and abs(hx * (q[0] - a.p[0]) + hy * (q[1] - a.p[1])) < 0.26 * far):
             add(a, name, q, f'door {shut}' if shut else 'beside', None)
             continue
+        fits = [end_fits(a.before, a.p)] if x else []
         x = x or q
-        v = min(ln.coords, key=lambda c: math.dist(c, x))
-        x = v if math.dist(v, x) <= MEET else tenth(x)
+        v = min(to.pts, key=lambda c: math.dist(c, x))
+        x = v if math.dist(v, x) <= MEET else whole(x, lambda c: ln.distance(Point(c)) <= BEND, *fits)
         add(a, name, q, 'onto', x)
         if apply:
             a.to(x)
@@ -1048,10 +1100,14 @@ def cmd_split_hidden(a):
             if a.ids:
                 e.notes.append(f'{it.id} does not run under an upper floor' + (f' above L{own}' if own is not None else ''))
             continue
-        pieces = []
+        parts, rest = [], {False: [], True: []}  # pieces of the subpaths cut; the other subpaths, seen and hidden
         for s in subpaths(it.el):
             spans = hidden_spans(s, over)
-            pieces += s.split(spans) if spans and spans != [[0, len(s.segs)]] else [(s, bool(spans))]
+            if spans and spans != [[0, len(s.segs)]]:
+                parts += s.split(spans)
+            else:
+                rest[bool(spans)].append(s)
+        pieces = parts + [(s, yes) for yes in rest for s in rest[yes]]
         under = sum(s.length for s, yes in pieces if yes)
         if not under:
             if a.ids:
@@ -1062,8 +1118,8 @@ def cmd_split_hidden(a):
             e.notes.append(f'{it.id}: {under:.0f} px under an upper floor; drawn by hand, so its level is not known: '
                            f'name it to split it')
             continue
-        groups = [([s for s, _ in pieces], {'data-layer': 'walls-hidden'})] if all(yes for _, yes in pieces) else \
-            [([s], {'data-layer': 'walls-hidden'} if yes else {}) for s, yes in pieces]
+        hide = {False: {}, True: {'data-layer': 'walls-hidden'}}
+        groups = [([s], hide[yes]) for s, yes in parts] + [(rest[yes], hide[yes]) for yes in rest if rest[yes]]
         made[it.id] = e.replace(it.el, groups)
     e.finish(made, pieces=made, by_hand=unknown)
 
@@ -1181,5 +1237,16 @@ def add_parser(sub, common):
 
 
 def run(a):
+    for name, v in vars(a).items():            # argparse takes nan and inf for numbers
+        stack = [v]
+        while stack:
+            v = stack.pop()
+            if isinstance(v, (list, tuple)):
+                stack += v
+            elif isinstance(v, float) and not math.isfinite(v):
+                raise Q.Wrong(f'--{name.replace("_", "-")}: {v} is not a number of px; nothing changed')
+    for name in ('gap', 'tol', 'band'):
+        if (getattr(a, name, None) or 0) < 0:
+            raise Q.Wrong(f'--{name}: give 0 px or more; nothing changed')
     {'path': cmd_path, 'cut': cmd_cut, 'move': cmd_move, 'straighten': cmd_straighten, 'join': cmd_join, 'snap': cmd_snap,
      'split-hidden': cmd_split_hidden, 'nextid': cmd_nextid}[a.cmd](a)
