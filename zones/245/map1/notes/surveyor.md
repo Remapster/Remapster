@@ -1,4 +1,4 @@
-# 245 Lower Jeuno, survey notes (round 1)
+# 245 Lower Jeuno, survey notes (round 2)
 
 ## Layers
 - **L0**: street, sunken middle, walkway at +6, upper shops 458 and 459, all other rooms. One picture nearly does it: 99.6% of its target shows.
@@ -21,3 +21,8 @@
 - Whether door _6td opens.
 - The arcs: their wide bands are the tops of walls up to 120 yalms high. The game map draws thin lines there.
 - 462 as the Meadhouse is from its place on the game map; no label in the data confirms it.
+
+## Round 2
+- **F017**: the flight to Upper Jeuno was cut off at half its length by my trim. Seven `keep` steps now show it to its end at +13.
+- **F018**: the roof over the flight to Port Jeuno is gone; six `cut` steps follow the slope.
+- A single cut cannot do either: each roof is 6 yalms over the treads, and the flights climb 12 yalms. Nothing else in the trim changed, and the cover figures are the same.

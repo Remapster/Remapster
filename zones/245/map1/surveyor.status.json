@@ -18,6 +18,22 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-20",
+   "what": "extract cover passed (L0 0.996, L1 0.995; all floor 0.996); marked not floor, in none of these shares: 289.6 m.u.² of reached floor: L0.ops[6] 29.6 (basin and figure of the fountain); L0.ops[7] 7.2 (crates by the north stairs of the walkway); L0.ops[8] 7.6 (crates by the south stairs of the walkway); L0.ops[10] 29.4 (top of the cornice under the vault of sa458, over 5 yalms above its floor; nobody can get up there); L0.ops[11] 29.4 (top of the cornice under the vault of sa459, over 5 yalms above its floor; nobody can get up there); L0.ops[12] 29 (top of the cornice under the vault of sa460, over 5 yalms above its floor; nobody can get up there); L0.ops[13] 29.8 (top of the cornice under the vault of sa461, over 5 yalms above its floor; nobody can get up there); L0.ops[14] 29.6 (top of the cornice under the vault of sa463, over 5 yalms above its floor; nobody can get up there); L0.ops[15] 14.8 (upper side of the flat ceiling plates roof_01 to roof_03 of shop 465); note merchants-house 83.2 (its door only plays a cutscene and never opens: players never stand in it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "surveyor.notes.json": "ed86cedc96d7431724fb1cb033eb6d976ae8cc77",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -170,13 +186,13 @@
   },
   {
    "id": "north-stairs",
-   "text": "L0 shows the flights whole, from the landing to where the model ends: Upper Jeuno at (275,150), Port Jeuno at (368,187), Residential Area at (346,98). Players change zone before those ends.",
+   "text": "L0 shows the flights whole, without their tunnel roofs, to where the model ends: Upper Jeuno climbs from +1 at the hall to +13 at (258,122), px (1032,488); Port Jeuno falls to -10.8 at (369,186), px (1476,744); Residential Area ends at (346,98), px (1384,392). This corrects round 1, which gave (275,150) as the end of the Upper Jeuno flight: that was only where the picture was cut. Players change zone before those ends.",
    "applies_to": {
     "box": [
-     270,
+     250,
      90,
-     370,
-     190
+     375,
+     192
     ]
    },
    "for": [
@@ -200,6 +216,20 @@
    },
    "outputs": {
     "trim.json": "754e7caeddb8663224e3f85d5ba0e07f259c5554"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "surveyor.notes.json": "ed86cedc96d7431724fb1cb033eb6d976ae8cc77",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   },
+   "outputs": {
+    "trim.json": "de8ffe518af8e0b1f8c9f412c24239d1928d6569"
    }
   }
  ]
