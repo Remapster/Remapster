@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "e71ca175be770ff7c38aa506600a330bc7bc63ed",
+    "edges.geojson": "767593b1b57de291b23652ea3069ac65b22f0d2e",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "trim.json": "de8ffe518af8e0b1f8c9f412c24239d1928d6569",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -155,6 +173,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-20"
+  },
+  {
+   "id": "upper-jeuno-way",
+   "text": "The way to Upper Jeuno now runs on to (1032,488), where the model ends. The exit's arrow as first placed starts on top of it, at about (1080,584), and leaves it at an angle; it may need moving.",
+   "applies_to": {
+    "box": [
+     1004,
+     480,
+     1164,
+     652
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
   }
  ],
  "pending": [
@@ -172,6 +209,22 @@
    },
    "outputs": {
     "drawing.svg": "5802839f9d44c31fbfd600e5ea0cccb952b80431"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "e71ca175be770ff7c38aa506600a330bc7bc63ed",
+    "edges.geojson": "767593b1b57de291b23652ea3069ac65b22f0d2e",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "trim.json": "de8ffe518af8e0b1f8c9f412c24239d1928d6569",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   },
+   "outputs": {
+    "drawing.svg": "fbd8b3e5dc7d9fe39d574195bc0749acf3926ab7"
    }
   }
  ]

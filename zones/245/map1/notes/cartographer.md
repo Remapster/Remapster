@@ -1,4 +1,9 @@
-# Lower Jeuno, round 1
+# Lower Jeuno
+
+## Round 2
+- The new pictures show the Upper Jeuno stairs whole. The way past that exit now runs on to (1032,488), where the model ends.
+- The way to Port Jeuno follows the uncovered stairs; its edges moved by 1 to 2 px.
+- Nothing else in the inputs changed, and nothing else in the drawing.
 
 ## Notes
 - tenshodo-hall: drawn. Inn, back door _6tc, passage and stairs, door _6tf, hall.
