@@ -23,7 +23,7 @@ import tempfile
 import shapely
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box, shape
 
-Q = None                                     # svgq, set by svgq._labels_mod
+Q = None                                     # svgq, set by svgq.helper when it loads this module
 
 ALONG_PX, ALONG_LEN = 4.0, 16.0              # a leader within 4 px of a line for over 16 px runs along it
 BESIDE_PX = 12.0                             # a leader within 12 px of another for over 16 px runs beside it

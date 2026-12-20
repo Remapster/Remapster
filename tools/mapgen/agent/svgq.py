@@ -11,6 +11,9 @@
                                                                           by id
     svgq diff   --cells [OLD NEW]                                         the same, grouped by grid cell: each change in
                                                                           the cells it changed in (svgreach.py)
+    svgq diff   --traced [WALLS DRAWING]                                  per line of walls.svg: as traced, moved, cut,
+                                                                          joined or dropped; totals by length
+                                                                          (svgtraced.py)
     svgq reach  [--from exits | --from X Y] [--walkable FILE]             the drawn floor flooded from each exit: exits
                                                                           cut off, walled-off islands, walls that cut a
                                                                           data floor piece (svgreach.py)
@@ -42,6 +45,10 @@
     svgq traced copy (ID ... | --box X0 Y0 X1 Y1 | --all) --area AREA     add traced lines to the drawing, ids kept
                                                                           (svgtraced.py beside this file; its notes
                                                                           tell the rest)
+    svgq traced remap [OLD NEW]                                           after a retrace: the drawing's traced ids as
+                                                                          the new walls.svg names them
+    svgq traced adopt [--walls FILE]                                      once for an older map: hand-numbered walls on
+                                                                          a traced line get its id
 
 Every position is px of the 2048 px map, x east, y south, whatever the file's own viewBox (a map.svg in map units is
 read in px too). --json prints JSON instead of text.
@@ -474,7 +481,8 @@ class Doc:
         if self.kind == 'decor':
             return 'decorations'
         filled = any(c.startswith('rm-f-') for c in (el.get('class') or '').split())
-        return 'floor-L0' if filled or re.match(r'floor-\d+$', el.get('id') or '') else 'walls'
+        piece = re.match(r'floor-(t[0-9a-f]+(x\d+)?|\d+)(\.\d+)*$', el.get('id') or '')      # as layout.PIECE
+        return 'floor-L0' if filled or piece else 'walls'
 
     def item(self, ident):
         for it in self.items:
@@ -1070,6 +1078,8 @@ def diff_text(r):
 
 
 def cmd_diff(a):
+    if a.traced:
+        return extension('svgtraced').cmd_diff(a)
     pairs = []
     if a.files:
         if len(a.files) != 2:
@@ -1563,7 +1573,10 @@ def parser():
     s.add_argument('--min-area', type=float, help='px²: a smaller floor piece is a sliver (default 4 yalm²)')
     s = sub.add_parser('diff', parents=[common], help='what changed between two SVGs (or labels files)')
     s.add_argument('files', nargs='*', metavar='OLD NEW', help='default: each placed file against its copy in out/')
-    s.add_argument('--cells', action='store_true', help='group the changes by grid cell, each in the cells it changed in')
+    g = s.add_mutually_exclusive_group()
+    g.add_argument('--cells', action='store_true', help='group the changes by grid cell, each in the cells it changed in')
+    g.add_argument('--traced', action='store_true', help='what became of each line of walls.svg in the drawing '
+                   '(files: WALLS DRAWING)')
     s = sub.add_parser('reach', parents=[common], help='the drawn floor flooded from each exit (svgreach.py)')
     s.add_argument('--from', dest='start', nargs='+', metavar='exits|X Y', help='flood from the exits (default) or a point')
     s.add_argument('--gap', type=float, help='px: a narrower opening counts as shut (default 1 yalm)')
@@ -1652,7 +1665,10 @@ def add_helpers(sub, common):
         if mod is not None:
             mod.add_parser(sub, common)
         else:
-            sub.add_parser(cmd, help=f'(not here: {name}.py is not beside svgq.py)')
+            # nothing looks like an option here, so whatever follows the command reaches run_helper's message
+            s = sub.add_parser(cmd, help=f'(not here: {name}.py is not beside svgq.py)', add_help=False,
+                               prefix_chars='\0')
+            s.add_argument('args', nargs=argparse.REMAINDER)
 
 
 def run_helper(a):

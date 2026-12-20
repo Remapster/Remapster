@@ -557,7 +557,8 @@ class Ids(Base):
 
     def setUp(self):
         super().setUp()
-        shutil.copy(os.path.join(HERE, '..', 'agent', 'svgq.py'), self.dir)     # agent-in places it beside ximap.py
+        for name in ('svgq.py', 'svgtraced.py'):                               # agent-in places them beside ximap.py
+            shutil.copy(os.path.join(HERE, '..', 'agent', name), self.dir)
 
     def test_statuses_by_traced_id(self):
         self.put('walls.svg', T_WALLS)
@@ -593,6 +594,13 @@ class Ids(Base):
         self.assertTrue(exact(a, X.ID_COLOURS['hand']).any())
         self.assertTrue(exact(a, X.ID_COLOURS['unused']).any())
         self.assertFalse(exact(a, X.ID_COLOURS['kept']).any())
+
+    def test_without_svgtraced_the_ids_are_drawn_and_a_note_says_so(self):
+        os.remove(os.path.join(self.dir, 'svgtraced.py'))
+        X.svgq.cache_clear()
+        self.addCleanup(X.svgq.cache_clear)
+        self.run_x('crop', '900', '1', '960,960', '1056,1056', '--maps', 'texture:L0', '--ids')
+        self.assertIn('note: --ids: svgtraced.py is not beside svgq.py', self.err)
 
     def test_missing_walls_is_a_note(self):
         os.remove(os.path.join(self.dir, 'walls.svg'))
@@ -641,6 +649,19 @@ class Ids(Base):
         X.mark_status(t, d)
         self.assertEqual([i.status for i in d], ['kept', 'moved', 'gone', 'hand'])
         self.assertEqual([i.status for i in t], ['kept', 'moved'])
+
+    def test_mark_status_tells_what_svgq_tells(self):
+        """A whole copy that stops short has moved; a joined line is drawn; a piece a retrace lost is gone."""
+        t = [X.Item('traced', i, 'L0', [[(0, y), (100, y)]], 'unused')
+             for i, y in (('wall-t0a', 0), ('wall-t0b', 50), ('wall-t0c', 90), ('wall-t0d', 130))]
+        d = [X.Item('drawing', 'wall-t0a', 'walls', [[(0, 0), (60, 0)]]),
+             X.Item('drawing', 'wall-t0b.1', 'walls', [[(0, 50), (100, 50)], [(0, 90), (100, 90)]], joined='wall-t0c'),
+             X.Item('drawing', 'wall-t0d', 'walls', [[(0, 130), (100, 130)]], gone=True)]
+        X.mark_status(t, d)
+        self.assertEqual([i.status for i in d], ['moved', 'kept', 'gone'])
+        self.assertEqual([i.status for i in t], ['moved', 'kept', 'kept', 'unused'])
+        X.mark_status([], d)                                                 # no walls.svg to compare with
+        self.assertEqual([i.status for i in d], ['gone'] * 3)
 
 
 class Coordinates(Base):

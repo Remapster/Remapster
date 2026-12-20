@@ -26,7 +26,8 @@ floorplan's pieces), `decor` (the decor's), `traced` (walls.svg's lines, on a pi
 off it orange, a hand-drawn line red, the decor blue. A line counts as traced by its id (`wall-t3f9a`, `.1` after a
 cut, `ledge-t3f9a` turned into a ledge); before the tracer gave such ids every drawn line is red and every traced one
 magenta. --finding F012 crops the box of that finding in the map's findings.json (with a margin), outlines the box and
-draws its ids. --bold draws the floorplan in thick dark lines over its faded texture map and thickens every overlay.
+draws its ids. The colours say what `svgq diff --traced` says (svgtraced.py beside svgq.py). --bold draws the floorplan
+in thick dark lines over its faded texture map and thickens every overlay.
 
 Each picture gets a sidecar <picture>.json with its box, zoom and the image pixel of the box's corner, so
 `ximap px <picture> IX IY` turns an image pixel into map px (and its cell), on a sheet too. `ximap cell J-9/d4` prints
@@ -660,8 +661,6 @@ ID_MEANS = {'unused': 'traced, not drawn', 'kept': 'drawn on its traced line', '
             'hand': 'drawn by hand', 'floor': 'floor piece', 'gone': 'traced id not in walls.svg', 'decor': 'decor'}
 ID_NAMES = {'unused': 'magenta', 'kept': 'green', 'moved': 'orange', 'hand': 'red', 'floor': 'brown', 'gone': 'teal',
             'decor': 'blue'}
-TRACED_ID = re.compile(r'(?:wall|ledge)-(t[0-9a-f]+(?:x\d+)?)(?:\.\d+)*$')     # its traced line's key (plan D.1-D.3)
-ON_LINE = 0.75                    # px: a drawn point this near its traced line lies on it
 
 
 def id_sets(text):
@@ -731,6 +730,8 @@ class Item:
     layer: str
     lines: list
     status: str = 'hand'
+    joined: str = ''              # a drawn piece's data-joined: the traced lines it took in
+    gone: bool = False            # ... and its data-trace-gone: a retrace changed its traced line
 
 
 def items_of(svg_or_root, kind):
@@ -747,45 +748,34 @@ def items_of(svg_or_root, kind):
         return out
     svg, u = svg_or_root, SIZE / svg_or_root.units
     return [Item(kind, el.get('id'), layer, element_lines(el, (u, 0, 0, u, 0, 0)),
-                 'decor' if kind == 'decor' else 'floor' if layer == 'floor' else 'hand')
+                 'decor' if kind == 'decor' else 'floor' if layer == 'floor' else 'hand',
+                 el.get('data-joined') or '', bool(el.get('data-trace-gone')))
             for layer, el in svg.pieces if el.get('id')]
 
 
-def near_line(pts, lines, tol=ON_LINE):
-    """Whether every point lies within tol px of one of the polylines."""
-    segs = [(a, b) for line in lines for a, b in zip(line, line[1:])]
-    if not segs:
-        return False
-    a = np.array([s[0] for s in segs], float)
-    d = np.array([s[1] for s in segs], float) - a
-    n = np.maximum((d ** 2).sum(1), 1e-12)
-    for p in np.asarray(pts, float):
-        t = np.clip(((p - a) * d).sum(1) / n, 0, 1)
-        if np.sqrt((((a + d * t[:, None]) - p) ** 2).sum(1)).min() > tol:
-            return False
-    return True
-
-
 def mark_status(traced, drawn):
-    """Sets each Item's status: a drawn wall or ledge with a traced id is kept (every point on its traced line), moved,
-    or gone (walls.svg has no such line); a traced line is unused, or kept or moved after the best of its drawn ones.
-    Plan D: until the tracer gives ids of the form wall-t<hash>, no drawn line counts as traced."""
-    by_key = {}
-    for t in traced:
-        m = TRACED_ID.match(t.id)
-        if m:
-            by_key[m.group(1)] = t
-    for d in drawn:
-        m = TRACED_ID.match(d.id)
-        if not m:
-            continue
-        t = by_key.get(m.group(1))
-        if t is None:
-            d.status = 'gone'
-            continue
-        d.status = 'kept' if all(near_line(line, t.lines) for line in d.lines) else 'moved'
-        if t.status != 'kept':
-            t.status = d.status
+    """Sets each Item's status, as `svgq traced list` and `svgq diff --traced` tell it (svgtraced.made_of): a drawn
+    piece with a traced id is kept (on its traced line), moved, or gone (walls.svg has no such line); a traced line is
+    unused, or kept or moved after the best of its drawn pieces, or after the piece it was joined into."""
+    mod = svgq().helper('svgtraced')
+    if mod is None:
+        raise Missing('svgtraced.py is not beside svgq.py, so the colours do not tell which lines are traced', None)
+    import shapely
+    line = lambda it: shapely.MultiLineString([pts for pts in it.lines if len(pts) > 1])
+    lines = [(t, mod.key_of(t.id)) for t in traced if mod.key_of(t.id)]
+    geoms = {id(it): line(it) for it in [t for t, _ in lines] + drawn}
+    rows, offs = mod.made_of([(k, geoms[id(t)]) for t, k in lines],
+                             [(d.id, geoms[id(d)], d.joined, d.gone) for d in drawn])
+    told = lambda px: 'gone' if px == float('inf') else 'kept' if px <= mod.TOL else 'moved'
+    for d, px in zip(drawn, offs):
+        if px is not None and d.status != 'floor':
+            d.status = told(px)
+    for t, k in lines:
+        r = rows[k]
+        if r['by']:
+            t.status = told(min(offs[n] for n in r['by']))
+        elif r['joined'] is not None:
+            t.status = told(r['moved'])
 
 
 def clip(a, b, box):
@@ -974,12 +964,10 @@ class View:
                 if kind in sets:
                     self.notes.append(f'--ids {kind}: from {self.place.show(path)}')
             if 'drawing' in got:
-                if 'traced' in got:
-                    mark_status(got['traced'], got['drawing'])
-                else:
-                    for d in got['drawing']:
-                        if TRACED_ID.match(d.id):
-                            d.status = 'gone'
+                try:
+                    mark_status(got.get('traced', []), got['drawing'])
+                except Missing as e:
+                    self.notes.append(f'--ids: {e}')
             self.traced_layers = {it.layer for it in got.get('traced', [])}
             out = []
             for kind in sets:

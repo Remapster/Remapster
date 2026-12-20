@@ -949,8 +949,15 @@ def _seg_dist(q, a, b):
     return np.hypot(*(q - a - t[:, None] * d).T)
 
 
+def _simple(P, closed):
+    """Whether the line touches itself nowhere (but where a closed one closes)."""
+    return shapely.LineString(Line(P, closed).ring()[:, :2]).is_simple
+
+
 def _staircases(P, closed, shared, counts):
-    """Step 7a's staircases: runs of 2 or more segments under STEP px become the segment between their ends."""
+    """Step 7a's staircases: runs of 2 or more segments under STEP px become the segment between their ends, unless
+    that segment would cross the line."""
+    simple = len(P) > 1 and _simple(P, closed)
     n = len(P)
     m = n if closed else n - 1
     if m < 2:
@@ -971,7 +978,8 @@ def _staircases(P, closed, shared, counts):
         inner = [(s + t) % n for t in range(1, k)]
         if k >= 2 and not shared[inner].any():
             a, b = P[s, :2], P[(s + k) % n, :2]
-            if _seg_dist(P[inner, :2], a, b).max() <= STEP_DEEP:
+            if _seg_dist(P[inner, :2], a, b).max() <= STEP_DEEP and not (
+                    simple and not _simple(P[[t for t in range(n) if t not in drop and t not in inner]], closed)):
                 drop.update(inner)
                 counts['jogs'] += 1
         i += k
@@ -982,7 +990,8 @@ def _staircases(P, closed, shared, counts):
 
 
 def _jogs(P, closed, shared, counts):
-    """Step 7a's tiny jogs (see the module notes): staircases, then steps between parallel runs."""
+    """Step 7a's tiny jogs (see the module notes): staircases, then steps between parallel runs. A line that does not
+    cross itself never does after them: such a move is left out."""
     was = shapely.LineString(Line(P, closed).ring()[:, :2])     # no jog may take the line further than STEP from this
     P, shared = _staircases(P, closed, shared, counts)
     k = 0
@@ -1014,6 +1023,8 @@ def _jogs(P, closed, shared, counts):
             R[list(move), :2] = foot
             keep = [t for t in range(n) if t not in (i, j)]
             if shapely.hausdorff_distance(was, shapely.LineString(Line(R[keep], closed).ring()[:, :2])) > STEP:
+                continue
+            if was.is_simple and not _simple(R[keep], closed):
                 continue
             P, shared = R[keep], shared[keep]
             counts['jogs'] += 1
