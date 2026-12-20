@@ -9,6 +9,13 @@
     svgq lint   [--hidden]                                                loose wall ends, stubs, slivers, small gaps
     svgq diff   [OLD NEW]                                                 what changed between two SVGs (or labels files),
                                                                           by id
+    svgq diff   --cells [OLD NEW]                                         the same, grouped by grid cell: each change in
+                                                                          the cells it changed in (svgreach.py)
+    svgq reach  [--from exits | --from X Y] [--walkable FILE]             the drawn floor flooded from each exit: exits
+                                                                          cut off, walled-off islands, walls that cut a
+                                                                          data floor piece (svgreach.py)
+    svgq doors  [--box X0 Y0 X1 Y1]                                       each door: the lines at it, its drawn opening
+                                                                          against its width (svgreach.py)
     svgq labels [--label ID] [--full]                                     each label's text box and what crosses it;
                                                                           --full adds anchor, leader, room, class,
                                                                           clearance, frame and exits
@@ -67,12 +74,14 @@ that lie between two grid lines, inside the area, and clear (by --clear px) of e
 leader. With --label it prints the `offset` that puts the label there.
 
 The label commands (leaders, room, inside, decor-vs-drawing, label, labels --full, labelspot --rank/--all) live in
-svglabels.py beside this file; `svgq <command> --help` says more about each. They report and never refuse.
+svglabels.py beside this file; `svgq <command> --help` says more about each. `reach`, `doors` and `diff --cells` are in
+svgreach.py beside this file; its docstring says how they work. They report and never refuse.
 
 An exit label's zone name is read from the repository's metadata/zones (found from $REMAPSTER_REPO, this file's folder
 or the current one); without the repository, exit labels with a zone name are skipped as before.
 
-Needs numpy, shapely and lxml. Exit codes: 0 done; 2 wrong arguments or a wrong id, nothing written.
+Needs numpy, shapely and lxml (reach also pillow and scipy). Exit codes: 0 done; 2 wrong arguments or a wrong id, nothing
+written.
 """
 import argparse
 import json
@@ -1052,18 +1061,33 @@ def cmd_diff(a):
         if not pairs:
             raise Wrong(f'no placed file with a copy in out/ (or in previous/) beside {HERE}: give OLD NEW')
     data, text = [], []
+    R = extension('svgreach') if a.cells else None
     for o, n in pairs:
         if o.endswith('.json'):
-            r = label_diff(read_labels(o), read_labels(n))
+            lo, ln = read_labels(o), read_labels(n)
+            r = label_diff(lo, ln)
             r.update(old=show_path(o), new=show_path(n))
             text.append(f'{r["old"]} -> {r["new"]}')
-            text += [f'  added    {i}' for i in r['added']] + [f'  removed  {i}' for i in r['removed']]
-            text += [f'  changed  {c["id"]}: {", ".join(c["keys"])}' for c in r['changed']]
+            if R:
+                r['cells'] = R.label_cells(lo, ln, r)
+                text += R.cells_text(r['cells'])
+            else:
+                text += [f'  added    {i}' for i in r['added']] + [f'  removed  {i}' for i in r['removed']]
+                text += [f'  changed  {c["id"]}: {", ".join(c["keys"])}' for c in r['changed']]
             text.append(f'  {len(r["added"])} added, {len(r["removed"])} removed, {len(r["changed"])} changed')
         else:
-            r = diff(Doc(o, show_path(o)), Doc(n, show_path(n)))
-            text += diff_text(r)
+            do, dn = Doc(o, show_path(o)), Doc(n, show_path(n))
+            r = diff(do, dn)
+            if R:
+                r['cells'] = R.by_cells(do, dn, r)
+                t = diff_text(r)
+                text += [t[0]] + R.cells_text(r['cells']) + t[-1:]
+            else:
+                text += diff_text(r)
         data.append(r)
+    if R and len(data) > 1:
+        cells = R.merge_cells(*(r['cells'] for r in data))
+        text.append(f'cells changed: {" ".join(c for c in cells if c != "-") or "none"}')
     emit(a, data, text)
 
 
@@ -1514,6 +1538,22 @@ def parser():
     s.add_argument('--min-area', type=float, help='px²: a smaller floor piece is a sliver (default 4 yalm²)')
     s = sub.add_parser('diff', parents=[common], help='what changed between two SVGs (or labels files)')
     s.add_argument('files', nargs='*', metavar='OLD NEW', help='default: each placed file against its copy in out/')
+    s.add_argument('--cells', action='store_true', help='group the changes by grid cell, each in the cells it changed in')
+    s = sub.add_parser('reach', parents=[common], help='the drawn floor flooded from each exit (svgreach.py)')
+    s.add_argument('--from', dest='start', nargs='+', metavar='exits|X Y', help='flood from the exits (default) or a point')
+    s.add_argument('--gap', type=float, help='px: a narrower opening counts as shut (default 1 yalm)')
+    s.add_argument('--near', type=float, help='px from a zone line the flood starts (default 1 yalm)')
+    s.add_argument('--island', type=float, default=9.0, help='yalm²: smaller walled-off floor is not listed (9)')
+    s.add_argument('--scale', type=float, default=2.0, help='raster cells a px (2)')
+    s.add_argument('--features', help='the features.geojson (default beside the drawing, else beside svgq)')
+    s.add_argument('--walkable', help='a walkable.geojson: the walls that cut a data floor piece (default beside the '
+                   'drawing, in the repository; a sandbox has none)')
+    s.add_argument('--no-walkable', action='store_true', help='do not look for data floor cuts')
+    s = sub.add_parser('doors', parents=[common], help='each door: the lines at it and its opening (svgreach.py)')
+    s.add_argument('--box', type=float, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'), help='only doors in this box')
+    s.add_argument('--band', type=float, help='px either side of the doorway to look (default 1 yalm)')
+    s.add_argument('--side', type=float, help='px beyond each end of the doorway to look (default 1 yalm)')
+    s.add_argument('--features', help='the features.geojson (default beside the drawing, else beside svgq)')
     for name in ('labels', 'labelspot'):
         s = sub.add_parser(name, parents=[common], help={'labels': 'each label\'s text box and what crosses it',
                                                          'labelspot': 'where a label fits'}[name])
@@ -1569,7 +1609,31 @@ def _labels_mod(required=True):
 
 
 COMMANDS = {'list': cmd_list, 'show': cmd_show, 'at': cmd_at, 'floor': cmd_floor, 'rm': cmd_rm, 'set': cmd_set,
-            'add': cmd_add, 'lint': cmd_lint, 'diff': cmd_diff, 'labels': cmd_labels, 'labelspot': cmd_labelspot}
+            'add': cmd_add, 'lint': cmd_lint, 'diff': cmd_diff, 'labels': cmd_labels, 'labelspot': cmd_labelspot,
+            'reach': lambda a: extension('svgreach').cmd_reach(a), 'doors': lambda a: extension('svgreach').cmd_doors(a)}
+
+
+def extension(name):
+    """A module of svgq's commands beside this file (svgreach.py, ...), given this module as its `Q`."""
+    import importlib
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    try:
+        mod = importlib.import_module(name)
+    except ImportError as e:
+        raise Wrong(f'{name}.py is not beside {HERE} ({e})')
+    mod.Q = _self()
+    return mod
+
+
+def _self():
+    """This module, however it was loaded (__main__, svgq, ximap's or a test's copy, unregistered or since replaced in
+    sys.modules): its own globals when sys.modules does not hold it."""
+    m = sys.modules.get(__name__)
+    if m is not None and vars(m) is globals():
+        return m
+    import types
+    return types.SimpleNamespace(**globals())
 
 
 def main(argv=None):

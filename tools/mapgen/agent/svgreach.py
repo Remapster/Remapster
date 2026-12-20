@@ -1,0 +1,576 @@
+"""svgq's reports on the drawing as a whole (SPEC 28): reach, doors, and diff --cells.
+
+    svgq reach [--from exits | --from X Y] [--gap PX] [--walkable FILE]
+        floods the drawn floor from each exit's zone line: which exits the drawn floor joins, the walled-off islands
+        of drawn floor (over --island yalm², 9 by default) with their box and cells, and, with a walkable.geojson
+        (beside the drawing in the repository; never in a sandbox), the walls that cut one data floor piece in two.
+    svgq doors [--box X0 Y0 X1 Y1]
+        each door of features.geojson: the lines that cross its box, the drawn opening against the door's width, and
+        open / narrow / shut / wall through / no line.
+    svgq diff --cells [OLD NEW]
+        svgq diff, grouped by the map's grid cells: each changed id in each cell it changed in, with its bounds
+        before and after and how far it moved.
+
+They report and never refuse: no pass or fail, nothing is written.
+
+reach. The drawn floor is every floor piece (floor-L<k>, context, a closed interiors piece) and, for a room outline in
+interiors that is open (at its doors), the hull of the outline. All levels lie in one plane: a floor drawn over another
+joins it, and so do pieces less than --gap px apart (a doorway drawn between two pieces). Walls block (walls, a room outline's lines, buildings); hidden walls (walls-hidden) do not. An opening
+narrower than --gap px (default 1 yalm) counts as shut. An exit is a zone line that is not an arrival; the flood starts
+on the drawn floor within --near px of it (default 1 yalm). The exits that share the region most exits reach (or
+--from X Y's region) are reachable; the others are cut off, and say which other exits they share a region with.
+
+doors. A door's box is the door's plane: its long side is the doorway. svgq looks along that side (--side px beyond
+each end, default 1 yalm) within --band px of it (default 1 yalm): the walls, hidden walls, room outlines and buildings
+there, each `along` the doorway or `across` it, and the widest stretch of the doorway no line along it covers (the
+opening). open: the opening is at least 3/4 of the door's width; narrow: less; shut: no opening; wall through: a line
+crosses the middle of the doorway; no line: nothing drawn at the door.
+
+Cells are the map's grid: A-1 to O-15, 128 px from 64 px; a point's sub-cell (a-d west to east, 1-4 north to south,
+32 px) follows a slash, as in F-6/a2.
+"""
+import json
+import math
+import os
+
+import numpy as np
+import shapely
+import shapely.affinity
+from shapely.geometry import Point, Polygon, box, shape
+
+Q = None                    # svgq, set by svgq when it loads this module
+
+
+# ---- the grid ---------------------------------------------------------------------------------------------------------------
+
+def cell_index(x, y):
+    """(column, row) 0-14 of the cell a px point lies in, or None outside the grid."""
+    c, r = math.floor((x - Q.ORIGIN) / Q.CELL), math.floor((y - Q.ORIGIN) / Q.CELL)
+    return (c, r) if 0 <= c < Q.CELLS and 0 <= r < Q.CELLS else None
+
+
+def cell_name(c, r):
+    return f'{chr(65 + c)}-{r + 1}'
+
+
+def cell_box(c, r):
+    x, y = Q.ORIGIN + c * Q.CELL, Q.ORIGIN + r * Q.CELL
+    return (x, y, x + Q.CELL, y + Q.CELL)
+
+
+def cell_at(x, y):
+    """'F-6/a2', the cell and sub-cell of a px point, or '-' outside the grid."""
+    ci = cell_index(x, y)
+    if ci is None:
+        return '-'
+    x0, y0, _, _ = cell_box(*ci)
+    sub = Q.CELL // 4
+    return f'{cell_name(*ci)}/{"abcd"[min(3, int((x - x0) // sub))]}{min(3, int((y - y0) // sub)) + 1}'
+
+
+def cells_of(geom):
+    """The names of the cells a shapely geometry touches, in reading order."""
+    if geom is None or geom.is_empty:
+        return []
+    x0, y0, x1, y1 = geom.bounds
+    a, b = cell_index(max(x0, Q.ORIGIN), max(y0, Q.ORIGIN)), cell_index(min(x1, Q.ORIGIN + Q.CELLS * Q.CELL - 1e-6),
+                                                                      min(y1, Q.ORIGIN + Q.CELLS * Q.CELL - 1e-6))
+    if a is None or b is None:
+        return []
+    out = []
+    for r in range(a[1], b[1] + 1):
+        for c in range(a[0], b[0] + 1):
+            if geom.intersects(box(*cell_box(c, r))):
+                out.append(cell_name(c, r))
+    return out
+
+
+# ---- data beside the drawing --------------------------------------------------------------------------------------------------
+
+def beside(path, name):
+    """<name> beside the drawing, in its parent folder, or beside svgq; None when none is there."""
+    for d in (os.path.dirname(os.path.abspath(path)), os.path.dirname(os.path.dirname(os.path.abspath(path))), Q.HERE):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def read_geojson(path):
+    """[(feature, geometry in px)]: a file in map units (the repository's) is scaled to px; a sandbox's is in px."""
+    with open(path, encoding='utf-8') as fh:
+        fc = json.load(fh)
+    px = fc.get('units') == 'px' or os.path.exists(os.path.join(os.path.dirname(path), 'MANIFEST.txt'))
+    out = []
+    for f in fc.get('features', []):
+        if not f.get('geometry'):
+            continue
+        g = shape(f['geometry'])
+        if not px:
+            g = shapely.affinity.scale(g, Q.SIZE / 512, Q.SIZE / 512, origin=(0, 0))
+        out.append((f, g))
+    return out
+
+
+def features(path, file=None):
+    p = file or beside(path, 'features.geojson')
+    if p is None:
+        raise Q.Wrong('no features.geojson beside the drawing or svgq: give it with --features')
+    return read_geojson(p)
+
+
+def fid(f):
+    props = f.get('properties') or {}
+    return props.get('rid') or (f.get('id') or '').split('.', 1)[-1] or '?'
+
+
+def exits(feats):
+    """[(id, zone line geometry, properties)]: the zone lines a player leaves by (not the arrivals)."""
+    return [(fid(f), g, f.get('properties') or {}) for f, g in feats
+            if (f.get('properties') or {}).get('kind') == 'zone_line'
+            and (f.get('properties') or {}).get('role') != 'arrival']
+
+
+# ---- the drawing as floor and walls ----------------------------------------------------------------------------------------------
+
+BLOCKING = ('walls', 'interiors', 'buildings')
+
+
+def floor_and_walls(d, seam=0.0):
+    """(drawn floor, [(item, line)] of the lines that block): the floor pieces, plus each open room outline's hull."""
+    pieces = []
+    for it in d.items:
+        if Q.FLOOR_LAYER.match(it.layer) or it.layer in ('context', 'interiors'):
+            if not it.area.is_empty:
+                pieces.append(it.area)
+            elif it.layer == 'interiors' and it.lines:
+                hull = shapely.convex_hull(shapely.union_all(it.lines))
+                if hull.geom_type == 'Polygon':
+                    pieces.append(hull)
+    floor = shapely.union_all(pieces) if pieces else Polygon()
+    if seam and not floor.is_empty:           # pieces drawn edge to edge with a hair between them (a doorway) meet
+        floor = floor.buffer(seam, join_style='mitre').buffer(-seam, join_style='mitre')
+    walls = [(it, ln) for it in d.items if it.layer in BLOCKING for ln in it.lines]
+    walls += [(it, it.area.boundary) for it in d.items if it.layer == 'buildings' and not it.area.is_empty]
+    return floor, walls
+
+
+class Raster:
+    """A px area drawn at `k` raster cells a px: fill polygons, burn lines, label regions."""
+
+    def __init__(self, bounds, k):
+        from PIL import Image, ImageDraw
+        self.Image, self.ImageDraw = Image, ImageDraw
+        x0, y0, x1, y1 = bounds
+        self.x0, self.y0, self.k = math.floor(x0) - 2, math.floor(y0) - 2, k
+        self.w = max(1, int(math.ceil((x1 - self.x0 + 2) * k)))
+        self.h = max(1, int(math.ceil((y1 - self.y0 + 2) * k)))
+
+    def xy(self, coords):
+        return [((x - self.x0) * self.k, (y - self.y0) * self.k) for x, y in coords]
+
+    def polygons(self, geom):
+        img = self.Image.new('1', (self.w, self.h), 0)
+        dr = self.ImageDraw.Draw(img)
+        for p in getattr(geom, 'geoms', [geom]):
+            if p.geom_type != 'Polygon' or p.is_empty:
+                continue
+            dr.polygon(self.xy(p.exterior.coords), fill=1)
+            for hole in p.interiors:
+                dr.polygon(self.xy(hole.coords), fill=0)
+        return np.array(img, dtype=bool)
+
+    def lines(self, lines, width):
+        img = self.Image.new('1', (self.w, self.h), 0)
+        dr = self.ImageDraw.Draw(img)
+        wpx = max(1, int(round(width * self.k)))
+        for ln in lines:
+            for part in getattr(ln, 'geoms', [ln]):
+                pts = self.xy(part.coords)
+                if len(pts) >= 2:
+                    dr.line(pts, fill=1, width=wpx, joint='curve')
+                r = wpx / 2
+                for x, y in (pts[0], pts[-1]):      # round ends, so an end does not leave a sliver open
+                    dr.ellipse((x - r, y - r, x + r, y + r), fill=1)
+        return np.array(img, dtype=bool)
+
+    def px_box(self, sl):
+        """The px box of a pair of slices of the raster."""
+        ys, xs = sl
+        return (round(self.x0 + xs.start / self.k, 1), round(self.y0 + ys.start / self.k, 1),
+                round(self.x0 + xs.stop / self.k, 1), round(self.y0 + ys.stop / self.k, 1))
+
+    def mask_of(self, geom):
+        return self.polygons(geom.buffer(0)) if geom.geom_type in ('Polygon', 'MultiPolygon') else self.lines([geom], 1)
+
+
+def label(mask):
+    from scipy import ndimage
+    return ndimage.label(mask, structure=np.ones((3, 3), bool))
+
+
+def regions_geom(lab, n, ras):
+    """{region: (area px², box, representative point)} of a labelled raster."""
+    from scipy import ndimage
+    out = {}
+    if n == 0:
+        return out
+    areas = ndimage.sum(np.ones_like(lab, dtype=float), lab, index=np.arange(1, n + 1)) / ras.k ** 2
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        if sl is None:
+            continue
+        ys, xs = np.nonzero(lab[sl] == i)
+        j = len(ys) // 2
+        pt = (ras.x0 + (xs[j] + sl[1].start + 0.5) / ras.k, ras.y0 + (ys[j] + sl[0].start + 0.5) / ras.k)
+        out[i] = (float(areas[i - 1]), ras.px_box(sl), pt)
+    return out
+
+
+def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable=None):
+    """The reach report of a drawing (a dict): exits, islands, and with `walkable` ([(feature, px geometry)]) splits."""
+    Y = Q.px_per_yalm(d.path)
+    gap = Y if gap is None else gap
+    near = Y if near is None else near
+    floor, walls = floor_and_walls(d, seam=gap / 2)
+    ex = exits(feats)
+    min_area = island * Y * Y
+    out = {'file': d.label, 'gap_px': round(gap, 2), 'near_px': round(near, 2), 'island_px2': round(min_area, 1),
+           'exits': [], 'islands': [], 'splits': None}
+    if floor.is_empty:
+        out['exits'] = [{'id': i, 'reachable': False, 'why': 'nothing drawn as floor'} for i, _, _ in ex]
+        return out
+    ras = Raster(box(0, 0, Q.SIZE, Q.SIZE).bounds, k)
+    wall_mask = ras.lines([ln for _, ln in walls], gap)
+    free = ras.polygons(floor) & ~wall_mask
+    lab, n = label(free)
+    regs = regions_geom(lab, n, ras)
+    seeds = {}
+    for i, g, props in ex:
+        m = ras.mask_of(g.buffer(near))
+        hit = sorted({int(v) for v in np.unique(lab[m]) if v})
+        seeds[i] = hit
+    if start is not None:
+        x, y = start
+        ix, iy = int((x - ras.x0) * ras.k), int((y - ras.y0) * ras.k)
+        if not (0 <= ix < ras.w and 0 <= iy < ras.h) or not lab[iy, ix]:
+            raise Q.Wrong(f'reach --from {Q.fmt(x)} {Q.fmt(y)}: no drawn floor there, or a wall on it')
+        main = int(lab[iy, ix])
+        out['from'] = {'at': [x, y], 'cell': cell_at(x, y)}
+    else:
+        count = {}
+        for hit in seeds.values():
+            for r in hit:
+                count[r] = count.get(r, 0) + 1
+        main = max(count, key=lambda r: (count[r], regs[r][0])) if count else None
+        out['from'] = 'exits'
+    for i, g, props in ex:
+        c = g.centroid
+        row = {'id': i, 'dest_zone': props.get('dest_zone'), 'role': props.get('role'),
+               'at': [round(c.x, 1), round(c.y, 1)], 'cell': cell_at(c.x, c.y), 'regions': seeds[i]}
+        if not seeds[i]:
+            row.update(reachable=False, why=f'no drawn floor within {near:.0f} px of the zone line')
+        elif main in seeds[i]:
+            row.update(reachable=True)
+        else:
+            shared = sorted(j for j, h in seeds.items() if j != i and set(h) & set(seeds[i]))
+            area = max(regs[r][0] for r in seeds[i])
+            row.update(reachable=False, why=f'its floor ({area:.0f} px²) is walled off from the '
+                       + ('point' if start is not None else 'other exits')
+                       + (f'; it shares it with {", ".join(shared)}' if shared else ''), shares=shared)
+        out['exits'].append(row)
+    reached = {r for h in seeds.values() for r in h} | ({main} if main else set())
+    for r, (area, bx, pt) in sorted(regs.items(), key=lambda t: -t[1][0]):
+        if r in reached or area < min_area:
+            continue
+        out['islands'].append({'area_px2': round(area, 1), 'area_yalm2': round(area / (Y * Y), 1), 'box': list(bx),
+                               'at': [round(pt[0], 1), round(pt[1], 1)], 'cell': cell_at(*pt),
+                               'cells': cells_of(box(*bx)),
+                               'walls': sorted({it.name for it, ln in walls if ln.intersects(box(*bx).buffer(gap))})[:12]})
+    if walkable is not None:
+        out['splits'] = splits(walkable, walls, gap, min_area, k)
+    return out
+
+
+def splits(walkable, walls, gap, min_area, k):
+    """The walls that cut one walkable data floor piece into parts over min_area each: [{wall, piece, cells, ...}]."""
+    out = []
+    from shapely import STRtree
+    tree = STRtree([ln for _, ln in walls])
+    for f, g in walkable:
+        for poly in getattr(g, 'geoms', [g]):
+            if poly.geom_type != 'Polygon' or poly.area < 2 * min_area:
+                continue
+            idx = [j for j in tree.query(poly) if walls[j][1].intersects(poly)]
+            if not idx:
+                continue
+            ras = Raster(poly.bounds, k)
+            inside = ras.polygons(poly)
+            masks = {j: ras.lines([walls[j][1]], gap) & inside for j in idx}
+            every = np.zeros_like(inside)
+            for m in masks.values():
+                every |= m
+
+            def big(mask):
+                lab, n = label(mask)
+                if n == 0:
+                    return 0, lab
+                sizes = np.bincount(lab.ravel())[1:] / ras.k ** 2
+                return int((sizes >= min_area).sum()), lab
+            parts, _ = big(inside & ~every)
+            if parts < 2:
+                continue
+            by_item = {}
+            for j in idx:
+                by_item.setdefault(walls[j][0].name, []).append(j)
+            for name, js in sorted(by_item.items()):
+                rest = np.zeros_like(inside)
+                for j, m in masks.items():
+                    if j not in js:
+                        rest |= m
+                fewer, _ = big(inside & ~rest)
+                if fewer < parts:
+                    cut = shapely.union_all([walls[j][1] for j in js]).intersection(poly)
+                    c = cut.representative_point() if not cut.is_empty else poly.representative_point()
+                    out.append({'wall': name, 'piece': fid(f) if f.get('id') or f.get('properties') else '?',
+                                'parts': parts, 'joined_without': fewer, 'at': [round(c.x, 1), round(c.y, 1)],
+                                'cell': cell_at(c.x, c.y), 'cells': cells_of(cut)})
+    return out
+
+
+def reach_text(r):
+    t = [f'{r["file"]}: reach from {"the exits" if r["from"] == "exits" else "%s,%s (%s)" % (Q.fmt(r["from"]["at"][0]), Q.fmt(r["from"]["at"][1]), r["from"]["cell"])}'
+         f' (openings under {r["gap_px"]:.1f} px count as shut)']
+    for e in r['exits']:
+        dest = f' to zone {e["dest_zone"]}' if e.get('dest_zone') is not None else ''
+        where = f'  at {Q.fmt(e["at"][0])},{Q.fmt(e["at"][1])} {e["cell"]}' if 'at' in e else ''
+        t.append(f'  exit {e["id"]}{dest}: ' + ('reachable' if e['reachable'] else f'NOT reachable: {e["why"]}') + where)
+    for i in r['islands']:
+        t.append(f'  island {i["area_yalm2"]} yalm² at {i["cell"]}, box {Q.fmt_box(i["box"])}, cells '
+                 f'{" ".join(i["cells"])}; walls round it: {", ".join(i["walls"]) or "-"}')
+    if r['splits'] is not None:
+        for s in r['splits']:
+            t.append(f'  {s["wall"]} cuts data floor {s["piece"]} at {s["cell"]} ({Q.fmt(s["at"][0])},{Q.fmt(s["at"][1])}):'
+                     f' {s["parts"]} parts, {s["joined_without"]} without it')
+    n_cut = sum(1 for e in r['exits'] if not e['reachable'])
+    t.append(f'  {len(r["exits"])} exits, {n_cut} not reachable; {len(r["islands"])} islands'
+             + (f'; {len(r["splits"])} walls cut a data floor piece' if r['splits'] is not None
+                else '; no walkable.geojson: data floor cuts not looked for'))
+    return t
+
+
+def cmd_reach(a):
+    d = Q.drawing(a)
+    start = None
+    if a.start:
+        if a.start == ['exits']:
+            start = None
+        elif len(a.start) == 2:
+            try:
+                start = (float(a.start[0]), float(a.start[1]))
+            except ValueError:
+                raise Q.Wrong('reach --from: exits, or X Y')
+        else:
+            raise Q.Wrong('reach --from: exits, or X Y')
+    walk = None
+    p = a.walkable or (beside(d.path, 'walkable.geojson') if not a.no_walkable else None)
+    if p:
+        walk = read_geojson(Q.find(p) if a.walkable else p)
+    r = reach(d, features(d.path, a.features and Q.find(a.features)), start=start, gap=a.gap, near=a.near,
+              island=a.island, k=a.scale, walkable=walk)
+    Q.emit(a, r, reach_text(r))
+
+
+# ---- doors ---------------------------------------------------------------------------------------------------------------------
+
+def door_axis(g):
+    """(centre, unit vector along the doorway, door width, depth) of a door box."""
+    rect = g.minimum_rotated_rectangle
+    pts = list(rect.exterior.coords)[:4] if rect.geom_type == 'Polygon' else list(g.coords)
+    (x0, y0), (x1, y1), (x2, y2) = pts[0], pts[1], pts[2]
+    a, b = math.hypot(x1 - x0, y1 - y0), math.hypot(x2 - x1, y2 - y1)
+    if a >= b:
+        u, w, depth = ((x1 - x0) / (a or 1), (y1 - y0) / (a or 1)), a, b
+    else:
+        u, w, depth = ((x2 - x1) / (b or 1), (y2 - y1) / (b or 1)), b, a
+    c = g.centroid
+    return (c.x, c.y), u, w, depth
+
+
+def door_report(d, feats, band=None, side=None, box_=None):
+    Y = Q.px_per_yalm(d.path)
+    band = Y if band is None else band
+    side = Y if side is None else side
+    lines = [(it, ln) for it in d.items if it.layer in BLOCKING + ('walls-hidden',) for ln in it.lines]
+    lines += [(it, it.area.boundary) for it in d.items if it.layer == 'buildings' and not it.area.is_empty]
+    from shapely import STRtree
+    tree = STRtree([ln for _, ln in lines]) if lines else None
+    seen, out = {}, []
+    q = box(*box_) if box_ else None
+    for f, g in feats:
+        if (f.get('properties') or {}).get('kind') != 'door':
+            continue
+        name = fid(f)
+        seen[name] = seen.get(name, 0) + 1
+        if seen[name] > 1:
+            name = f'{name}#{seen[name]}'
+        (cx, cy), (ux, uy), w, depth = door_axis(g)
+        if q is not None and not q.contains(Point(cx, cy)):
+            continue
+        nx, ny = -uy, ux
+        half = w / 2 + side
+        strip = Polygon([(cx - ux * half - nx * band, cy - uy * half - ny * band),
+                         (cx + ux * half - nx * band, cy + uy * half - ny * band),
+                         (cx + ux * half + nx * band, cy + uy * half + ny * band),
+                         (cx - ux * half + nx * band, cy - uy * half + ny * band)])
+        elements, covered, through = [], [], []
+        for j in (tree.query(strip) if tree is not None else []):
+            it, ln = lines[j]
+            part = ln.intersection(strip)
+            if part.is_empty:
+                continue
+            for seg in getattr(part, 'geoms', [part]):
+                if seg.geom_type != 'LineString' or seg.length == 0:
+                    continue
+                cs = list(seg.coords)
+                s = [(x - cx) * ux + (y - cy) * uy for x, y in cs]
+                t = [(x - cx) * nx + (y - cy) * ny for x, y in cs]
+                along, across = max(s) - min(s), max(t) - min(t)
+                how = 'along' if along >= across else 'across'
+                if how == 'along':
+                    covered.append((min(s), max(s)))
+                elif min(t) < -band * 0.9 + 1e-6 and max(t) > band * 0.9 - 1e-6 and abs(sum(s) / len(s)) < w / 2 - 0.25 * w / 2:
+                    through.append(it.name)
+                elements.append({'id': it.name, 'layer': it.layer, 'how': how,
+                                 'span': [round(min(s), 1), round(max(s), 1)]})
+        # the widest stretch of the doorway (with --side beyond each end) no line along it covers
+        covered.sort()
+        free, at = [], -half
+        for s0, s1 in covered:
+            if s0 > at:
+                free.append((at, s0))
+            at = max(at, s1)
+        if at < half:
+            free.append((at, half))
+        inner = [(max(a0, -w / 2 - side), min(a1, w / 2 + side)) for a0, a1 in free if a1 > -w / 2 and a0 < w / 2]
+        opening = max((a1 - a0 for a0, a1 in inner), default=0.0)
+        if not elements:
+            status = 'no line'
+        elif through:
+            status = 'wall through'
+        elif opening <= 0.05 * w:
+            status = 'shut'
+        elif opening >= 0.75 * w:
+            status = 'open'
+        else:
+            status = 'narrow'
+        merged = {}
+        for e in elements:
+            m = merged.setdefault((e['id'], e['how']), dict(e))
+            m['span'] = [min(m['span'][0], e['span'][0]), max(m['span'][1], e['span'][1])]
+        out.append({'id': name, 'at': [round(cx, 1), round(cy, 1)], 'cell': cell_at(cx, cy),
+                    'box': [round(v, 1) for v in g.bounds], 'width_px': round(w, 1), 'opening_px': round(opening, 1),
+                    'status': status, 'through': sorted(set(through)), 'elements': list(merged.values())})
+    out.sort(key=lambda r: (r['at'][1], r['at'][0]))
+    return out
+
+
+def cmd_doors(a):
+    d = Q.drawing(a)
+    rows = door_report(d, features(d.path, a.features and Q.find(a.features)), band=a.band, side=a.side, box_=a.box)
+    text = []
+    for r in rows:
+        els = ', '.join(f'{e["id"]} ({e["layer"]}, {e["how"]})' for e in r['elements']) or '-'
+        extra = f' by {", ".join(r["through"])}' if r['through'] else ''
+        text.append(f'door {r["id"]} at {Q.fmt(r["at"][0])},{Q.fmt(r["at"][1])} {r["cell"]}: {r["status"]}{extra}, '
+                    f'opening {r["opening_px"]} of {r["width_px"]} px; {els}')
+    counts = {}
+    for r in rows:
+        counts[r['status']] = counts.get(r['status'], 0) + 1
+    text.append(f'{d.label}: {len(rows)} doors' + (': ' + ', '.join(f'{v} {k}' for k, v in sorted(counts.items()))
+                                                     if counts else ''))
+    Q.emit(a, rows, text)
+
+
+# ---- diff --cells -----------------------------------------------------------------------------------------------------------------
+
+def changed_geom(a, b):
+    """Where an element changed: what lies in only one of its before and after shapes (lines widened by 1 px)."""
+    ga = a.geom.buffer(1) if a is not None and not a.geom.is_empty else Polygon()
+    gb = b.geom.buffer(1) if b is not None and not b.geom.is_empty else Polygon()
+    diff = ga.symmetric_difference(gb)
+    return diff if not diff.is_empty else (gb if not gb.is_empty else ga)
+
+
+def by_cells(old, new, r):
+    """{cell: [{id, what, layer, before, after, moved_px}]} of a diff `r` of two Docs, each change in each cell it
+    touches."""
+    out = {}
+
+    def put(geom, row):
+        for c in cells_of(geom) or ['-']:
+            out.setdefault(c, []).append(row)
+    for x in r['added']:
+        it = new.item(x['id'])
+        put(changed_geom(None, it), {'id': x['id'], 'what': 'added', 'layer': x['layer'], 'before': None,
+                                     'after': x['bounds'], 'moved_px': None})
+    for x in r['removed']:
+        it = old.item(x['id'])
+        put(changed_geom(it, None), {'id': x['id'], 'what': 'removed', 'layer': x['layer'], 'before': x['bounds'],
+                                     'after': None, 'moved_px': None})
+    for x in r['changed']:
+        a, b = old.item(x['id']), new.item(x['id'])
+        geo = next((c for c in x['changes'] if c['what'] == 'geometry'), None)
+        what = ', '.join(c['what'] for c in x['changes'])
+        put(changed_geom(a, b) if geo else b.geom, {'id': x['id'], 'what': what, 'layer': x['layer'],
+                                                    'before': a.bounds(), 'after': b.bounds(),
+                                                    'moved_px': geo['moved_px'] if geo else None})
+    return dict(sorted(out.items(), key=lambda t: (t[0] == '-', int(t[0][2:]) if t[0] != '-' else 0, t[0])))
+
+
+def label_cells(old, new, r):
+    """{cell: [{id, what, ...}]} of a labels diff: each label by its anchor and its text box, before and after."""
+    out = {}
+
+    def where(lab):
+        if lab is None:
+            return []
+        geoms = []
+        anchor = (lab.get('anchor') or {}).get('map')
+        if anchor:
+            geoms.append(Point(anchor))
+        try:
+            lay = Q.label_layout(lab)
+            if lay is not None:
+                geoms.append(Q.label_shape(lay))
+        except Exception:                  # a label svgq cannot lay out still counts by its anchor
+            pass
+        return geoms
+    oi = {lab.get('id'): lab for lab in old}
+    ni = {lab.get('id'): lab for lab in new}
+    rows = [(i, 'added') for i in r['added']] + [(i, 'removed') for i in r['removed']] + \
+        [(c['id'], 'changed ' + ', '.join(c['keys'])) for c in r['changed']]
+    for i, what in rows:
+        g = shapely.union_all(where(oi.get(i)) + where(ni.get(i)))
+        for c in cells_of(g) or ['-']:
+            out.setdefault(c, []).append({'id': i, 'what': what, 'layer': 'labels'})
+    return out
+
+
+def cells_text(cells):
+    t = []
+    for c, rows in cells.items():
+        t.append(f'  {c}:')
+        for x in rows:
+            moved = f' moved {x["moved_px"]} px' if x.get('moved_px') is not None else ''
+            b = lambda v: Q.fmt_box(v) if v else '-'
+            bounds = f', bounds {b(x.get("before"))} -> {b(x.get("after"))}' if 'before' in x else ''
+            t.append(f'    {x["what"]:<9} {x["id"]}  {x["layer"]}{moved}{bounds}')
+    return t
+
+
+def merge_cells(*maps):
+    out = {}
+    for m in maps:
+        for c, rows in m.items():
+            out.setdefault(c, []).extend(rows)
+    return dict(sorted(out.items(), key=lambda t: (t[0] == '-', int(t[0][2:]) if t[0] != '-' else 0, t[0])))
