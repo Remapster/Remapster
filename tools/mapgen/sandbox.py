@@ -507,6 +507,7 @@ def _as_placed(R, name, data, css, repo):
 def _fill(bundle, repo, R, folder, css, home):
     """Every file agent-in places for the role, written into `folder` (the sandbox on a first run, a staging folder
     on a refresh); `home` is the sandbox itself, which the wrappers name. Returns {rel: pinned source or None}."""
+    from .notes import for_surveyor
     os.makedirs(os.path.join(folder, 'skill'))
     placed = {}                                   # relative path -> pinned source (repo path) or None
 
@@ -544,10 +545,10 @@ def _fill(bundle, repo, R, folder, css, home):
         elif not (name == R.notes or name in R.inputs + R.outputs):
             continue
         src, dst = os.path.join(bundle.zone, name), os.path.join(folder, name)   # copies: people edit notes meanwhile
-        if R.in_px:
+        if R.in_px or name == R.notes:
             try:
                 with open(src, encoding='utf-8') as fh:
-                    text = _px_text(name, fh.read(), LY.px_css(css), repo)
+                    text = _px_text(name, fh.read(), LY.px_css(css), repo) if R.in_px else for_surveyor(fh.read())
             except Exception as e:                # a person's edit, say: a role's output is parsed at agent-out
                 raise SystemExit(f'{src}: cannot be read: {e or type(e).__name__}; correct it, then run agent-in '
                                  'again') from None

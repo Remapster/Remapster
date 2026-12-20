@@ -1141,10 +1141,11 @@ def main(argv=None):
         _, _, per = cover_all(b, sc=sc, sp=sp, trim=trim)
         rooms = XT.room_report(b, sc, sp, per, trim, ceilings=True)
         if a.json:
-            print(json.dumps(rooms, indent=1))
+            small = {'rooms': rooms, 'small': XT.floor_rows(b, XT.small_pieces(b))} if a.small else None
+            print(json.dumps(small or rooms, indent=1))
         else:
             print(XT.rooms_text(rooms, a.layer, a.flagged))
-        if a.small:
+        if a.small and not a.json:
             print('\nwalkable pieces above level 0 under 9 yalm² (not-floor candidates: carts, crates, canopy tops)')
             print(XT.floors_text(b, feats=XT.small_pieces(b)))
     elif a.action == 'floors':

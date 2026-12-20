@@ -364,15 +364,24 @@ def at_work(bundle, role):
     return f'the {role}, round {e["round"]}: {(time.time() - since) / 60:.0f} min since agent-in{quiet}'
 
 
+def working(bundle):
+    """The role whose session, started by mg, is at work now, or None."""
+    flight = A.in_flight(bundle)
+    e = SN.last_run(bundle, flight[0]) or {} if flight else {}
+    if e.get('launched') not in (None, A.ByHand.name) and not SN.is_done(bundle, flight[0]) and e.get('pid') \
+            and _process(e['pid']) == e.get('pid_start'):
+        return flight[0]
+    return None
+
+
 def wait(bundle, step, poll=POLL, say=print):
     """`mapgen wait`: `step()` (a `run`, returning its exit code) each time the role session in flight has ended, until
     the run ends or stops. Returns the last exit code."""
     while True:
         flight = A.in_flight(bundle)
         if flight:
-            role, e, told = flight[0], SN.last_run(bundle, flight[0]) or {}, time.time()
-            while e.get('launched') not in (None, A.ByHand.name) and not SN.is_done(bundle, role) and e.get('pid') \
-                    and _process(e['pid']) == e.get('pid_start'):
+            role, told = flight[0], time.time()
+            while working(bundle) == role:
                 time.sleep(poll)
                 if time.time() - told > QUIET:
                     told = time.time()

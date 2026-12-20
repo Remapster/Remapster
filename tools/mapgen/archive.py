@@ -2,10 +2,14 @@
 
 A run, <work root>/runs/<zone>/map<N>/, becomes one file, <work root>/archive/<YYYY-MM-DD>-<zone>-map<N>.tar.xz (the
 archive date; `-2`, `-3`, ... when that name is taken), and is deleted once the archive reads back whole. `archive`
-does one run (`mapgen archive <map>`); `sweep`, at the start of `mapgen all` and `regress`, archives every run whose
+does one run (`mapgen archive <map>`); `sweep` (`mapgen archive --sweep`) archives every run that has ended and whose
 map pull request has merged: the decorator's outputs in the run's decor-in/out/ are the files on origin/master in the
 map's zones/ folder (git blobs; no network, so a stale origin/master only delays it). A run that never reached the
 decorator, or whose outputs were edited by hand after agent-out, stays until archived by hand.
+
+One archiving at a time (archive/.lock), and never a run that is at work: the run's own lock is held meanwhile, a run
+with a role session at work is refused, and the sweep leaves every run whose run.json does not say `ended` (a new review
+loop on a finished map sets it back, SPEC 27).
 
 `prune` then deletes the oldest archives while the work root is too full: with `workDirCapacity` (GB) in
 local.settings.json, the work root's own size against it; without, the disk holding the work root. At or above
@@ -64,13 +68,48 @@ def _drain(tf):
         pass
 
 
+@contextlib.contextmanager
+def _locked(repo):
+    """One archiving at a time in the work root; the others wait."""
+    from .run import _flock
+    with _flock(os.path.join(archive_dir(repo), '.lock')):
+        yield
+
+
 def archive(bundle, today=None):
-    """Archive the map's run folder and delete it. Returns the archive's path. SystemExit when there is no run or the
-    archive does not read back whole (the run is then left as it was)."""
+    """Archive the map's run folder and delete it. Returns the archive's path. SystemExit when there is no run, when it
+    is at work, or when the archive does not read back whole (the run is then left as it was)."""
+    with _locked(bundle.repo):
+        return _archive(bundle, today)
+
+
+def live(bundle):
+    """Why the sweep leaves the run, or None: its run.json does not say it ended (a run from before run.json has
+    none)."""
+    from . import session as SN
+    state = SN.load(bundle).get('state') if os.path.exists(SN.path(bundle)) else 'ended'
+    return None if state == 'ended' else f'its state is {state!r}, not ended'
+
+
+def _archive(bundle, today=None, ended=False):
+    """`archive`, with the archive lock held. `ended`: only a run that has ended."""
+    from . import advance, run
+    if not os.path.isdir(bundle.root):
+        raise SystemExit(f'{bundle.root}: no run to archive')
+    try:
+        with run._flock(os.path.join(bundle.root, 'run.lock'), wait=False):
+            role = run.working(bundle)
+            why = f'the {role} is at work' if role else live(bundle) if ended else None
+            if why:
+                raise SystemExit(f'{bundle.root}: not archived: {why}')
+            return _pack(bundle, today)
+    except advance.Stop as e:
+        raise SystemExit(f'{bundle.root}: not archived: {e}') from None
+
+
+def _pack(bundle, today):
     from .sandbox import _unlock
     src = bundle.root
-    if not os.path.isdir(src):
-        raise SystemExit(f'{src}: no run to archive')
     zone, n = map_parts(bundle.map)
     folder = archive_dir(bundle.repo)
     os.makedirs(folder, exist_ok=True)
@@ -80,8 +119,12 @@ def archive(bundle, today=None):
         path, k = os.path.join(folder, f'{base}-{k}.tar.xz'), k + 1
     top = f'{zone}/{n}'
     tmp = f'{path}.tmp'
-    with tarfile.open(tmp, 'w:xz') as tf:
-        tf.add(src, arcname=top)
+    try:
+        with tarfile.open(tmp, 'w:xz') as tf:
+            tf.add(src, arcname=top)
+    except BaseException:
+        os.remove(tmp)
+        raise
     want = {top} | {f'{top}/{e}' for e in _entries(src)}
     try:
         with tarfile.open(tmp, 'r:xz') as tf:             # read every byte back: xz checks its own CRC
@@ -200,9 +243,19 @@ def merged(bundle, ref=MAIN):
 
 
 def sweep(repo='.', ref=MAIN):
-    """Archive every run whose map pull request has merged, then prune. Returns the archives written."""
-    done = [archive(b) for b in runs(repo) if merged(b, ref)]
-    prune(repo)
+    """Archive every run that has ended and whose map pull request has merged, then prune. Returns the archives written.
+    A run that cannot be archived is named and left; the others go on."""
+    done = []
+    with _locked(repo):
+        for b in runs(repo):
+            try:
+                if merged(b, ref):
+                    done.append(_archive(b, ended=True))
+            except SystemExit as e:
+                log.warning(str(e))
+            except FileNotFoundError as e:        # somebody else removed the run, or a file of it, meanwhile
+                log.warning(f'{b.root}: not archived: {e}')
+        prune(repo)
     return done
 
 

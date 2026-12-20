@@ -776,6 +776,22 @@ def carry_over(new_root, old_root, known):
     return copied
 
 
+def hand_work(path, repo='.'):
+    """The ids of what people drew in a composed map (what `carry_over` would save): filled `.art` groups, layers and
+    defs of their own."""
+    root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
+    known, out = {lid for lid, _ in layer_ids(repo)}, []
+    for el in root:
+        if is_layer(el) and el.get('id') not in known:
+            out.append(el.get('id') or 'a layer with no id')
+        elif is_layer(el):
+            art = el.find(f'svg:g[@id="{el.get("id")}.art"]', NS)
+            out += [art.get('id')] if art is not None and len(art) else []
+    defs = root.find('svg:defs', NS)
+    return out + [d.get('id') for d in (defs if defs is not None else ()) if isinstance(d.tag, str) and d.get('id')
+                  and not d.get('id').startswith('rm-')]
+
+
 def apply_hidden(root, hidden):
     """The hide hook: generated elements (inside a `.gen` group) whose id is listed get display="none" and
     rm:hidden="1". Returns the listed ids that point at nothing generated."""

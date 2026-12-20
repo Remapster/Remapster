@@ -121,6 +121,22 @@ def start(bundle, by, why):
     return loop
 
 
+def begin(bundle, by, why):
+    """`mapgen review`: a new loop on a finished map. Its run, if it is still there, goes on: not ended, so the sweep
+    (archive.py) leaves it. Returns the loop."""
+    from . import advance, run
+    from . import session as SN
+    if not os.path.exists(SN.path(bundle)):
+        return start(bundle, by, why)
+    try:
+        with run._flock(os.path.join(bundle.root, 'run.lock'), wait=False):      # not while the sweep packs it
+            loop = start(bundle, by, why)
+            SN.set_state(bundle, 'review', end=None)
+            return loop
+    except advance.Stop as e:
+        raise SystemExit(str(e)) from None
+
+
 def _unseen(bundle, loops):
     """The notes new or changed since the last loop that ended (one from before 2026-12-20 kept no hashes: the new)."""
     from . import session as SN

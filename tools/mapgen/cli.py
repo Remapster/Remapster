@@ -22,7 +22,9 @@ data stages, the role sessions mg launches itself, agent-out, commits, compose) 
 stops for the owner; `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the owner. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
 geometry (`view -h`). `workdir` prints the work root
-(`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run. Writes under the work root,
+(`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
+run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps people's notes and the findings,
+and `doctor` says what this machine lacks for a run. Writes under the work root,
 zones/ and docs/mapgen/sheets/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
 """
@@ -242,7 +244,7 @@ def main(argv=None):
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view',
+                                                'archive', 'doctor', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view',
                                                 'trim'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
@@ -252,7 +254,7 @@ def main(argv=None):
     p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator', 'reviewer'],
                    help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21); '
                    'notes add: whose notes (reviewer: for the reviewer to check, SPEC 27)')
-    p.add_argument('--by', help='notes approve, notes pending, notes add, review, accept, reruns, decide, findings reply: who records it')
+    p.add_argument('--by', help='notes approve, notes pending, notes add, review, fresh, accept, reruns, decide, findings reply: who records it')
     p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why; '
                    'decide: the decision')
     p.add_argument('--pr', help='notes approve: the pull request whose merge is the approval')
@@ -291,6 +293,9 @@ def main(argv=None):
                    'kept for the run (default: claude-p where the claude command is, else agent-tool, by hand)')
     p.add_argument('--fake', metavar='DIR', help='run, wait: the fake launcher\'s canned outputs, DIR/<role>-r<k>/')
     p.add_argument('--agent-id', help='run note: the id of an agent started by hand')
+    p.add_argument('--sweep', action='store_true', help='archive: every run that has ended and whose map pull request has '
+                   'merged (origin/master as last fetched), then the oldest archives while the work root is too full')
+    p.add_argument('--smoke', action='store_true', help='doctor: also ask claude for one short answer')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
@@ -299,10 +304,24 @@ def main(argv=None):
         return 0
     if a.stage == 'archive':
         from . import archive
-        if not a.maps:
-            p.error('archive <map> ...')
+        if bool(a.maps) == a.sweep:
+            p.error('archive <map> ... | archive --sweep')
+        if a.sweep:
+            print('\n'.join(archive.sweep()) or 'nothing to archive')
         for m in a.maps:
             print(archive.archive(Bundle(m)))
+        return 0
+    if a.stage == 'doctor':
+        from . import ops
+        rows = ops.doctor(smoke=a.smoke)
+        for name, state, text in rows:
+            print(f'{state:<8} {name}: {text}')
+        return 1 if any(state == ops.MISSING for _, state, _ in rows) else 0
+    if a.stage == 'fresh':
+        from . import ops
+        if len(a.maps) != 1 or not a.by:
+            p.error('fresh <map> --by WHO: drop the map\'s run and outputs, keep people\'s notes and the findings')
+        print('\n'.join(ops.fresh(Bundle(a.maps[0]), a.by)))
         return 0
     if a.stage == 'build-recast':
         print(bake.build_recast(force=True))
@@ -374,10 +393,7 @@ def main(argv=None):
         if len(a.maps) != 1 or not a.by:
             p.error('review <map> --by WHO [--why WHY]: start a new review loop on a finished map')
         b = Bundle(a.maps[0])
-        loop = review.start(b, a.by, a.why or 'people added notes')
-        from . import session
-        if os.path.exists(session.path(b)):       # the run goes on: not ended, so not archived
-            session.set_state(b, 'review', end=None)
+        loop = review.begin(b, a.by, a.why or 'people added notes')
         print(f'{b.map}: review loop {loop["loop"]} started; notes to check first: '
               f'{", ".join(loop["new_notes"]) or "none (no note is new since the last loop)"}')
         print_next(b)
@@ -483,9 +499,6 @@ def main(argv=None):
                     raise
                 print(f'{m}: copied {", ".join(copied) or "nothing"} to zones/')
         return 0
-    if a.stage in ('all', 'regress'):               # a pipeline run starts: archive the runs whose map PR merged
-        from . import archive
-        archive.sweep()
     client = Client(a.client)
     if a.stage == 'regress':
         return 0 if regress(a.maps or REGRESS, client) else 1

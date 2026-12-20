@@ -1,15 +1,18 @@
 """Archiving runs and pruning archives in the work root (archive.py)."""
 import collections
+import contextlib
+import io
 import json
 import os
 import shutil
 import subprocess
 import tarfile
 import tempfile
+import threading
 import unittest
 import unittest.mock
 
-from tools.mapgen import archive as A
+from tools.mapgen import archive as A, cli, run as U, session as SN
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.sandbox import _unlock
 
@@ -136,6 +139,71 @@ class SweepTests(Base):
         self.assertTrue(A.merged(b))
         self.assertEqual(len(A.sweep(self.repo)), 1)
         self.assertFalse(os.path.exists(b.root))
+
+    def test_a_live_run_stays(self):
+        """Merged, but not ended (a new review loop, say), or at work."""
+        b = self.run_folder()
+        self.put(os.path.join(b.root, 'decor-in', 'out', 'labels.json'), '{}\n')
+        for state in ('review', 'build'):
+            SN.set_state(b, state)
+            with self.assertLogs('mapgen', 'WARNING') as logs:
+                self.assertEqual(A.sweep(self.repo), [])
+            self.assertIn(f"its state is '{state}', not ended", '\n'.join(logs.output))
+        SN.set_state(b, 'ended')
+        with U._flock(os.path.join(b.root, 'run.lock')), self.assertLogs('mapgen', 'WARNING'):
+            self.assertEqual(A.sweep(self.repo), [])
+            with self.assertRaises(SystemExit):
+                A.archive(b)
+        with unittest.mock.patch.object(U, 'working', return_value='decorator'), \
+                self.assertRaisesRegex(SystemExit, 'the decorator is at work'):
+            A.archive(b)
+        self.assertTrue(os.path.exists(b.root))
+        self.assertEqual(len(A.sweep(self.repo)), 1)
+
+    def test_one_at_a_time(self):
+        """Two sweeps at once: the second waits for archive/.lock, then finds nothing left."""
+        b, got = self.run_folder(), []
+        self.put(os.path.join(b.root, 'decor-in', 'out', 'labels.json'), '{}\n')
+        both = [threading.Thread(target=lambda: got.append(len(A.sweep(self.repo)))) for _ in range(2)]
+        with U._flock(os.path.join(self.work, 'archive', '.lock')):
+            for t in both:
+                t.start()
+            both[0].join(0.3)
+            self.assertTrue(both[0].is_alive() and both[1].is_alive() and os.path.exists(b.root))
+        for t in both:
+            t.join()
+        self.assertEqual(sorted(got), [0, 1])
+        self.assertEqual([n for n in os.listdir(os.path.join(self.work, 'archive')) if n.endswith('.tmp')], [])
+
+    def test_a_run_that_vanishes_is_passed_over(self):
+        for key in ('245', '230'):
+            self.run_folder(key)
+        real = A._pack
+
+        def pack(b, today):
+            if b.map.startswith('230'):
+                raise FileNotFoundError('gone')
+            return real(b, today)
+        with unittest.mock.patch.object(A, 'merged', return_value=True), \
+                unittest.mock.patch.object(A, '_pack', side_effect=pack), self.assertLogs('mapgen', 'WARNING') as logs:
+            self.assertEqual(len(A.sweep(self.repo)), 1)
+        self.assertIn('not archived: gone', '\n'.join(logs.output))
+
+    def test_only_when_asked(self):
+        """`mapgen all` and `regress` archive nothing; `archive` takes maps or --sweep."""
+        with unittest.mock.patch.object(A, 'sweep', return_value=[]) as sweep, \
+                unittest.mock.patch.object(cli, 'run_all'), unittest.mock.patch.object(cli, 'regress', return_value=True), \
+                unittest.mock.patch.object(cli, 'write_readme'), unittest.mock.patch.object(cli, 'Client'), \
+                contextlib.redirect_stdout(io.StringIO()) as said, contextlib.redirect_stderr(io.StringIO()):
+            cli.main(['all', '245'])
+            cli.main(['regress'])
+            sweep.assert_not_called()
+            cli.main(['archive', '--sweep'])
+            sweep.assert_called_once()
+            self.assertIn('nothing to archive', said.getvalue())
+            for bad in (['archive'], ['archive', '245', '--sweep']):
+                with self.assertRaises(SystemExit):
+                    cli.main(bad)
 
     def test_unmerged_runs_stay(self):
         b = self.run_folder()

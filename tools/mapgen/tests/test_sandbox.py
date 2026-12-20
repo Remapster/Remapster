@@ -1342,11 +1342,14 @@ class SurveyorTests(Sandbox):
             json.dump({'format': 'remapster-trim/1', 'layers': []}, fh)
         with open(os.path.join(self.b.zone, 'surveyor.notes.json'), 'w') as fh:
             json.dump({'format': 'remapster-notes/1', 'role': 'surveyor', 'notes': [
-                {'id': 'n', 'by': 'Spalose', 'at': '2026-12-15', 'kind': 'note', 'text': 'keep the fountain'}]}, fh)
+                {'id': 'n', 'by': 'Spalose', 'at': '2026-12-15', 'kind': 'note', 'text': 'keep the fountain',
+                 'units': 'map', 'applies_to': {'box': [1, 2, 3, 4]}}]}, fh)
         folder = sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
         man = sandbox.read_manifest(folder)
         self.assertEqual(sandbox.role_of(folder).name, 'surveyor')
         self.assertTrue(os.access(os.path.join(self.b.zone, 'surveyor.notes.json'), os.W_OK))   # people edit notes
+        with open(os.path.join(folder, 'surveyor.notes.json')) as fh:
+            self.assertEqual(json.load(fh)['notes'][0]['applies_to'], {'box': [1, 2, 3, 4], 'box_mu': [1, 2, 3, 4]})
         for rel in ('skill/SKILL.md', 'skill/trimming.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
                     'gamemap.webp', 'gamemap.json'):
             self.assertIn(rel, man, rel)

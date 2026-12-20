@@ -419,7 +419,11 @@ def edit(trim, action, args):
         if sub == 'add':
             lay = {'name': args[1], 'why': '', 'target': [], 'exclude': [], 'ops': []}
             if len(args) > 2:
-                lay.update(value(args[2]))
+                more = value(args[2])
+                if not isinstance(more, dict):
+                    raise SystemExit(f'layer add NAME JSON: want an object such as {{"target": [...], "ops": [...]}}, not '
+                                     f'{args[2]}')
+                lay.update(more)
             if any(x['name'] == lay['name'] for x in t['layers']):
                 raise SystemExit(f'there is a layer {lay["name"]!r} already')
             t['layers'].append(lay)
@@ -841,6 +845,14 @@ def small_pieces(bundle, limit=SMALL_YALM2):
         if p['kind'] == 'walkable' and p['level'] > 0 and f['geometry'].area / (s * s) < limit:
             out.append(f)
     return out
+
+
+def floor_rows(bundle, feats):
+    """[{id, level, piece, h, box, area_yalm2}] of walkable pieces, for `--json`."""
+    s = bundle.frame()['s']
+    return [{'id': f['id'], 'level': f['properties']['level'], 'piece': f['properties'].get('piece'),
+             'h': f['properties']['h'], 'box': [round(x, 1) for x in f['geometry'].bounds],
+             'area_yalm2': round(f['geometry'].area / (s * s), 1)} for f in feats]
 
 
 def floors_text(bundle, level=None, box=None, feats=None):

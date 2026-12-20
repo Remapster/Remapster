@@ -114,7 +114,8 @@ class TrimSchemaTests(unittest.TestCase):
         self.assertEqual(XT.check_trim(t), [])
         for action, args in (('rm-op', ['L1', '5']), ('set', ['L9.why', 'x']), ('unset', ['L0.ops[0].nothing']),
                              ('layer', ['add', 'L0']), ('set', ['L0.ops.above', '3']),
-                             ('set', ['L0.why.x', '3'])):
+                             ('set', ['L0.why.x', '3']), ('layer', ['add', 'under', '[{"op": "drop"}]']),
+                             ('layer', ['add', 'under', 'why'])):
             with self.assertRaises(SystemExit):
                 XT.edit(t, action, args)
         self.assertIn('+     "above": 3.5', XT.diff_text(TRIM, XT.edit(TRIM, 'set', ['L0.ops[0].above', '3.5'])))
@@ -331,6 +332,17 @@ class RoomTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             b = rooms_bundle(d)
             self.assertEqual([f['id'] for f in XT.small_pieces(b)], ['walkable.1.b'])
+            with mock.patch.multiple(X, read_trim=mock.DEFAULT, scene=mock.DEFAULT, floor_spans=mock.DEFAULT,
+                                     cover_all=mock.Mock(return_value=(None, None, {}))), _cwd(d), \
+                    mock.patch.object(XT, 'room_report', return_value=[{'room': 'sa1'}]):
+                for argv, want in ((['--small'], {'rooms': [{'room': 'sa1'}], 'small': ['walkable.1.b']}),
+                                   ([], [{'room': 'sa1'}])):
+                    with redirect_stdout(io.StringIO()) as out:
+                        X.main(['rooms', b.map, '--json', *argv])
+                    got = json.loads(out.getvalue())                     # JSON and nothing after it
+                    if argv:
+                        got['small'] = [x['id'] for x in got['small']]
+                    self.assertEqual(got, want)
             text = XT.floors_text(b, level=0)
             self.assertIn('walkable.0.a | 0 | 0 |', text)
             self.assertNotIn('walkable.1.b', text)
