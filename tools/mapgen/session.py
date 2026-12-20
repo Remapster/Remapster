@@ -242,6 +242,38 @@ def set_state(bundle, state, **kw):
         save(bundle, doc)
 
 
+def put(bundle, **fields):
+    """Set fields of run.json; None removes one."""
+    doc = load(bundle)
+    new = {**{k: v for k, v in doc.items() if k not in fields}, **{k: v for k, v in fields.items() if v is not None}}
+    if new != doc:
+        save(bundle, new)
+
+
+def crashed(bundle, error):
+    """Keep the traceback of an error nobody foresaw, for the owner (sessions/crash.txt; None: things work again).
+    Returns the error in one line, with where it was raised."""
+    import traceback
+    p = os.path.join(bundle.root, SESSIONS, 'crash.txt')
+    if error is None:
+        if os.path.exists(p):
+            os.remove(p)
+        return ''
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    atomic_write(p, ''.join(traceback.format_exception(error)))
+    at = traceback.extract_tb(error.__traceback__)[-1]
+    return f'{type(error).__name__}: {error} ({os.path.basename(at.filename)}, line {at.lineno}, {at.name})'
+
+
+def crash(bundle):
+    """The traceback `crashed` kept, or ''."""
+    p = os.path.join(bundle.root, SESSIONS, 'crash.txt')
+    if not os.path.exists(p):
+        return ''
+    with open(p, encoding='utf-8') as fh:
+        return fh.read()
+
+
 def done_path(bundle, role):
     return os.path.join(bundle.root, SESSIONS, f'{role}.done')
 
@@ -317,11 +349,16 @@ def open_counts(bundle):
 
 def _told(bundle):
     """What the merge of the reviewer's last review has to say to it: first what it did not take, to send again."""
+    from . import findings as F
+    from . import review as R
     from .sandbox import REVIEWER
     e = next((x for x in reversed(runs(bundle, REVIEWER)) if 'report' in x), {})
     skipped = [f'{x["entry"]}: {x["why"]}' for x in e.get('skipped', [])]
     rest = [x for x in e.get('report', []) if not any(x.startswith(y) for y in skipped)]
-    return (['NOT TAKEN from your last review, send it again if it still holds:'] + [f'- {x}' for x in skipped]
+    held = R.held(R.active(R.record(bundle)))
+    took = F.taken(F.load(bundle)) if held else []
+    return ([f'This review was taken but for what follows; send only that. Already in findings.json: '
+             f'{", ".join(took)}.'] if took else []) + (['NOT TAKEN from your last review, send it again if it still holds:'] + [f'- {x}' for x in skipped]
             if skipped else []) + (['About your last review:'] + [f'- {x}' for x in rest] if rest else [])
 
 

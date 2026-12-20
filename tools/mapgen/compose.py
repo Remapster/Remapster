@@ -179,6 +179,41 @@ def read_labels(path):
     return LY.read_labels(path)[0]
 
 
+def label_problems(doc):
+    """What keeps compose from reading a labels.json (parsed): [] when every label is an object with an id of its own."""
+    labels = doc.get('labels', []) if isinstance(doc, dict) else doc
+    if not isinstance(labels, list):
+        return ['labels is not a list']
+    out, seen = [], set()
+    for i, lab in enumerate(labels, 1):
+        fid = lab.get('id') if isinstance(lab, dict) else None
+        if not isinstance(fid, str) or not fid:
+            out.append(f'label {i} has no id: {json.dumps(lab, ensure_ascii=False)[:80]}')
+        elif fid in seen:
+            out.append(f'label {i}: the id {fid} is there twice')
+        seen.add(fid)
+    return out
+
+
+def unreadable(bundle, repo='.'):
+    """After compose crashed: ['<file>: <what is wrong>'] for the first of its inputs that cannot be read on its own."""
+    z = lambda n: os.path.join(bundle.zone, n)
+    def labels():
+        with open(z('labels.json'), encoding='utf-8') as fh:
+            bad = label_problems(json.load(fh))
+        if bad:
+            raise ValueError('; '.join(bad))
+        read_labels(z('labels.json'))
+    for name, read in (('drawing.svg', lambda: Drawing(z('drawing.svg'), repo)),
+                       ('decor.svg', lambda: read_decor(z('decor.svg'), repo, [])), ('labels.json', labels)):
+        if os.path.exists(z(name)):
+            try:
+                read()
+            except (Exception, SystemExit) as e:
+                return [f'{name}: {type(e).__name__}: {e}']
+    return []
+
+
 def ornaments(bundle, labels, repo='.', write=False):
     """The ornament document with the agent's labels in `generated` (replacing earlier mapgen.agent entries).
     An exit label of labels.json (the generated exit's id) replaces the generated one in the document returned, which

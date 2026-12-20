@@ -169,6 +169,11 @@ def final_compose(bundle):
     except SystemExit as e:
         f = review.fail(bundle, 'compose', [str(e)], 'compose failed')
         return False, f'{bundle.map}: compose failed, recorded as {f["id"]}: {e}'
+    except Exception as e:                        # a file it cannot take, or a bug: the cap ends it with the owner
+        from . import session
+        said = session.crashed(bundle, e)
+        f = review.fail(bundle, 'compose', compose.unreadable(bundle) + [f'compose crashed: {said}'], 'compose crashed')
+        return False, f'{bundle.map}: compose crashed, recorded as {f["id"]}: {said}'
     if r:
         review.passed(bundle, 'compose')
         review.step_done(bundle, 'compose')

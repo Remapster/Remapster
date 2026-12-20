@@ -15,7 +15,7 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import advance as A
-from tools.mapgen import cli, findings as F, notes as N, review as R, run as U, sandbox, session as SN
+from tools.mapgen import cli, extract, findings as F, notes as N, review as R, run as U, sandbox, session as SN
 from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import test_review as TR
 from tools.mapgen.tests import test_sandbox as TS
@@ -47,6 +47,8 @@ class Base(unittest.TestCase):
             json.dump({'ownerName': 'The Owner', 'ownerEmail': 'owner@example.org'}, fh)
         self.canned = tempfile.TemporaryDirectory()
         self.composed, self.cover = [], [PASSES]
+        self.read_trim = extract.read_trim
+        self.final_compose, self.take_out = cli.final_compose, sandbox.take_out
         for p in (mock.patch('tools.mapgen.sandbox.cut_cells', return_value=('1 cell', ['H-9'])),
                   mock.patch('tools.mapgen.extract.build'),
                   mock.patch('tools.mapgen.extract.read_trim', return_value={}),
@@ -282,6 +284,231 @@ class Loops(Base):
         self.assertIn('another `mapgen run` is at work', self.said[-1])
         self.assertIsNone(A.in_flight(self.b))
 
+    # ---- the second review of #66: stops at any point, and output nobody foresaw
+
+    def stopped(self, what, after=False, **kw):
+        """Run steps with mg killed at its next call of `what`, before it did anything or (`after`) when it had."""
+        real = self.real(what)
+        hit = []
+
+        def die(*a, **k):
+            if hit:
+                return real(*a, **k)
+            hit.append(1)
+            if after:
+                real(*a, **k)
+            raise KeyboardInterrupt
+        with mock.patch(f'tools.mapgen.{what}', side_effect=die):
+            with self.assertRaises(KeyboardInterrupt):
+                self.go(**kw)
+
+    def real(self, what):
+        mod, _, name = what.rpartition('.')
+        return getattr(__import__(f'tools.mapgen.{mod}', fromlist=[name]), name)
+
+    def test_a_list_in_the_delta_file_closes_nothing(self):
+        """`[]` read as the whole list of old marked F001 fixed and ended the run; one without cells crashed."""
+        self.review(1, [MED])
+        self.can('reviewer', 2, **{'review-delta.json': '[]'})
+        self.can('reviewer', 3, **{'review-delta.json': json.dumps([{'agent': 'cartographer', 'text': 'x'}])})
+        self.review(4, changes=FIXED)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD + ['cartographer2', 'decorator2', 'reviewer2', 'reviewer3', 'reviewer4'])
+        for k in (3, 4):
+            self.assertIn('review-delta.json: want an object, {"format": "remapster-review-delta/1", "new": [...]',
+                          self.message('reviewer', k))
+        self.assertEqual([(x['round'], len(x.get('skipped', []))) for x in F.load(self.b)['rounds']], [(1, 0), (2, 0)])
+
+    def test_stopped_while_it_cuts_the_cells(self):
+        """The cells are cut before the reviewer starts, and the words it was sent back with stay."""
+        self.can('reviewer', 1, **{'review-delta.json': '[]'})             # refused: round 2 has a reason
+        self.review(2)
+        with mock.patch('tools.mapgen.sandbox.cut_cells', side_effect=[('1 cell', 'all'), KeyboardInterrupt]):
+            with self.assertRaises(KeyboardInterrupt):
+                self.go()
+        self.assertEqual(A.in_flight(self.b)[0], 'reviewer')
+
+        def cells(bundle, folder, repo='.'):
+            SN.update_run(bundle, 'reviewer', cells_changed=['H-9'])
+            return '2 cells', ['H-9']
+        with mock.patch('tools.mapgen.sandbox.cut_cells', side_effect=cells) as cut:
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        cut.assert_called_once()
+        self.assertIn('Cells changed: H-9 (before/after crops cut).', self.message('reviewer', 2))
+        self.assertIn('Failed stage, verbatim: agent-out refused your last attempt: ', self.message('reviewer', 2))
+        self.assertEqual(self.ran(), ['reviewer2'])
+        self.assertNotIn('starting', SN.load(self.b))
+
+    def test_stopped_in_agent_in(self):
+        """Stopped once the new run is in run.json but not in the log: the next agent-in has the same reason, and the
+        attempts before it still count."""
+        self.can('reviewer', 1, **{'review-delta.json': '[]'})
+        self.can('reviewer', 3, **{'review-delta.json': '[]'})             # r2 is the stopped one
+        self.review(4)
+        seen = []
+        real = sandbox._write_manifest
+
+        def die(folder, text):
+            if len(SN.runs(self.b, 'reviewer')) == 2 and not seen:
+                seen.append(folder)
+                raise KeyboardInterrupt
+            return real(folder, text)
+        with mock.patch('tools.mapgen.sandbox._write_manifest', side_effect=die):
+            with self.assertRaises(KeyboardInterrupt):
+                self.go()
+        self.assertEqual(len(SN.runs(self.b, 'reviewer')), 2)
+        self.assertIsNone(A.in_flight(self.b))
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertIn('agent-out refused your last attempt: ', self.message('reviewer', 3))
+        self.assertIn('agent-out refused the reviewer\'s attempt 2 times running', text)
+
+    def test_stopped_after_the_review_was_recorded(self):
+        for what in ('sandbox._review_taken', 'sandbox._ran', 'session.step'):
+            with self.subTest(what):
+                self.tearDown()
+                self.setUp()
+                self.review(1, [MED])
+                self.review(2, changes=FIXED)
+                if what == 'sandbox._review_taken':
+                    self.stopped(what)
+                else:                                                      # its end in run.json, not in the log
+                    with mock.patch.object(sandbox, '_review_taken', side_effect=self.after_ran):
+                        with self.assertRaises(KeyboardInterrupt):
+                            self.go()
+                self.assertEqual(A.in_flight(self.b)[0], 'reviewer')
+                code, text = self.go()
+                self.assertEqual(code, 0, text)
+                self.assertEqual([x['round'] for x in F.load(self.b)['rounds']], [1, 2])
+                self.assertEqual(self.ran(), ['cartographer2', 'decorator2', 'reviewer2'])
+                self.assertEqual(SN.load(self.b)['end']['how'], 'review 2: no open med+')
+
+    def after_ran(self, bundle, asked, rnd, text, told, t0):
+        SN.update_run(bundle, 'reviewer', report=[], skipped=[])
+        sandbox._ran(bundle, 'reviewer', t0, ok=True)
+        raise KeyboardInterrupt
+
+    def test_a_torn_manifest(self):
+        """What a stopped write leaves beside a placed file is mg's, not the agent's."""
+        self.review(1)
+        self.stopped('sandbox.set_start')
+        folder = sandbox.folder_of(self.b, 'surveyor')
+        for rel in ('MANIFEST.txt.tmp4711', 'START.md.tmp4711'):
+            with open(os.path.join(folder, rel), 'w') as fh:
+                fh.write('half')
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD)                                # no attempt refused
+        self.assertEqual([n for n in os.listdir(folder) if '.tmp' in n], [])
+
+    def test_output_nobody_foresaw(self):
+        """A trim without layers, a label without an id: the role gets the error, and then goes on."""
+        self.can('surveyor', 1, **{'trim.json': '{"format": "remapster-trim/1"}'})
+        self.can('surveyor', 2, **{'trim.json': TRIM})
+        self.can('decorator', 1, **{'labels.json': '{"units": "px", "labels": [{"type": "area"}]}'})
+        self.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': LABELS})
+        self.review(1)
+
+        def cover(bundle, trim):
+            return None, (trim['layers'], PASSES)[1], None
+        with mock.patch('tools.mapgen.extract.read_trim', side_effect=self.read_trim), \
+                mock.patch('tools.mapgen.extract.cover_all', side_effect=cover):
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['surveyor1', 'surveyor2', 'cartographer1', 'decorator1', 'decorator2', 'reviewer1'])
+        self.assertIn('is not a trim, nothing copied:\n  layers: a list', self.message('surveyor', 2))
+        self.assertIn('out/labels.json: label 1 has no id: {"type": "area"}', self.message('decorator', 2))
+
+    def test_a_crash_ends_with_the_owner_and_its_traceback(self):
+        with mock.patch('tools.mapgen.sandbox.role_check', side_effect=KeyError('spam')):
+            code, text = self.go()
+        self.assertEqual(code, 1)
+        self.assertEqual(self.ran(), ['surveyor1', 'surveyor2', 'surveyor3', 'surveyor4'])
+        self.assertIn("agent-out could not read your output, it crashed with KeyError: 'spam'", self.message('surveyor', 2))
+        self.assertIn('the owner decides', text)
+        self.assertIn('Traceback (most recent call last):', text)
+        self.review(1)
+        R.set_cap(self.b, 9, 'owner')
+        code, text = self.go()                                             # the bug is mended
+        self.assertEqual(code, 0, text)
+        self.assertEqual(SN.crash(self.b), '')
+
+    def test_a_crash_in_compose_goes_to_the_role_whose_file_it_is(self):
+        from tools.mapgen import compose
+        self.review(1)
+
+        def final(bundle):
+            with mock.patch('tools.mapgen.compose.build', side_effect=KeyError('id')), \
+                    mock.patch('tools.mapgen.compose.unreadable', return_value=['labels.json: ValueError: label 1 has no id']):
+                return self.final_compose(bundle)
+        with mock.patch('tools.mapgen.cli.final_compose', side_effect=[None]) as p:
+            p.side_effect = lambda b: final(b) if p.call_count == 1 else self.compose(b)
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['surveyor1', 'cartographer1', 'decorator1', 'decorator2', 'reviewer1'])
+        self.assertIn("compose failed: labels.json: ValueError: label 1 has no id; compose crashed: KeyError: 'id'",
+                      self.message('decorator', 2))
+        for name, text in (('drawing.svg', TS.PX_DRAWING), ('labels.json', '{"units": "px", "labels": [{}]}')):
+            with open(os.path.join(self.b.zone, name), 'w') as fh:
+                fh.write(text)
+        self.assertEqual(compose.unreadable(self.b, self.root), ['labels.json: ValueError: label 1 has no id: {}'])
+
+    def test_a_note_written_while_the_reviewer_works(self):
+        """It is never passed over: another review, or after the last one, named at the end and first in the next loop."""
+        self.review(1)
+        self.review(2, notes={'decorator:late': 'followed'})
+        self.late = ['late']
+        with mock.patch('tools.mapgen.sandbox.take_out', side_effect=self.note_first):
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD + ['reviewer2'])
+        self.assertIn('Notes changed: decorator:late.', self.message('reviewer', 2))
+        self.assertEqual(SN.load(self.b)['end']['how'], 'review 2: no open med+')
+
+    def test_a_note_after_the_last_review(self):
+        self.review(1)
+        self.late = ['late']
+        with mock.patch('tools.mapgen.sandbox.take_out', side_effect=self.note_first), mock.patch.object(R, 'REVIEWS', 1):
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:
+            self.assertIn('not reviewed, written after that review began: the notes decorator:late', fh.read())
+        self.assertEqual(R.start(self.b, 'owner', 'again')['new_notes'], ['decorator:late'])
+
+    def note_first(self, bundle, repo='.', role='cartographer'):
+        if role == 'reviewer' and self.late:
+            N.add_note(bundle, 'decorator', {'id': self.late.pop(), 'by': 'owner', 'kind': 'note', 'text': 'x', 'why': 'y'})
+        return self.take_out(bundle, repo, role=role)
+
+    def test_a_resend_is_told_what_was_taken(self):
+        self.review(1, [LOW, {**MED, 'cell': 'Z-99'}])
+        self.review(2, [LOW, MED])                                         # the low again, and the one that was lost
+        self.review(3, changes=[{'id': 'F002', 'status': 'fixed', 'why': 'x'}])
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        doc = F.load(self.b)
+        self.assertEqual([(f['id'], f['severity']) for f in doc['findings']], [('F001', 'low'), ('F002', 'med')])
+        self.assertIn(f'send only that. Already in findings.json: F001 ({doc["findings"][0]["title"]}).',
+                      self.message('reviewer', 2))
+
+    def test_two_maps_commit_in_one_checkout(self):
+        """Another git's index.lock is waited for; one that stays stops the run with git's words."""
+        lock = os.path.join(self.root, '.git', 'index.lock')
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            fh.write(TRIM)
+        open(lock, 'w').close()
+        with mock.patch.object(A.time, 'sleep', side_effect=lambda s: os.remove(lock)):
+            self.assertTrue(A.commit(self.b, 'x', self.root))
+        open(lock, 'w').close()
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            fh.write(TRIM + ' ')
+        with mock.patch.object(A.time, 'sleep'), self.assertRaises(A.Stop) as e:
+            A.commit(self.b, 'x', self.root)
+        self.assertIn('index.lock', str(e.exception))
+        os.remove(lock)
+
     def test_by_hand(self):
         """The fallback: `mapgen run` with the agent-tool launcher prints the message and waits to be told."""
         self.said = []
@@ -447,6 +674,48 @@ class Claude(Base):
         self.assertNotEqual(SN.load(self.b)['roles']['surveyor']['session'], sid)
         self.assertIn('New session, same folder', self.message('surveyor', 2))
         self.assertIn(sid, SN.load(self.b)['warnings'][-1]['what'])
+
+    def test_a_session_lost_before_a_relaunch(self):
+        """Within one round too, a new session is told that it is new."""
+        fail = self.flag('fail')
+        self.step(launcher=self.how)
+        self.finished()
+        self.assertEqual(self.step(launcher=self.how), 1)
+        os.remove(fail)
+        sid = SN.load(self.b)['roles']['surveyor']['session']
+        os.remove(U.transcript(sid))
+        self.assertEqual(self.step(launcher=self.how), 0, self.said)
+        self.finished()
+        self.assertEqual(len(SN.runs(self.b, 'surveyor')), 1)
+        self.assertIn('New session, same folder', self.message('surveyor', 1))
+        self.assertNotIn('Same session', self.message('surveyor', 1))
+        with open(os.path.join(sandbox.folder_of(self.b, 'surveyor'), 'START.md')) as fh:
+            self.assertIn('New session, same folder', fh.read())
+
+    def test_stopped_once_the_session_was_started(self):
+        """mg was killed before it wrote the launch down: the session is taken up, not started twice."""
+        slow = self.flag('slow')
+        real = SN.update_run
+
+        def die(bundle, role, **kw):
+            if kw.get('launched'):
+                raise KeyboardInterrupt
+            return real(bundle, role, **kw)
+        with mock.patch('tools.mapgen.session.update_run', side_effect=die), self.assertRaises(KeyboardInterrupt):
+            self.step(launcher=self.how)
+        pid = os.path.join(self.b.root, SN.SESSIONS, 'surveyor-r1.pid')
+        for _ in range(500):
+            if os.path.exists(pid) and U.transcript(SN.load(self.b)['roles']['surveyor']['session']):
+                break
+            time.sleep(0.02)
+        self.assertFalse(SN.last_run(self.b, 'surveyor').get('launched'))
+        self.assertEqual(self.step(launcher=self.how), 0)
+        self.assertIn('the surveyor is working', self.said[-1])
+        e = SN.last_run(self.b, 'surveyor')
+        self.assertEqual((e['launched'], e['pid_start']), ('claude-p', U._process(e['pid'])))
+        self.assertEqual(len(self.calls()), 1)
+        os.remove(slow)
+        os.killpg(e['pid'], 9)
 
     def test_a_long_message_points_to_start_md(self):
         self.step(launcher=self.how)

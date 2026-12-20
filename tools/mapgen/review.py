@@ -122,11 +122,21 @@ def start(bundle, by, why):
     return loop
 
 
+def late_notes(bundle, rnd):
+    """The people's notes added or changed since the round's reviewer was given them (round.json's hashes)."""
+    from . import session as SN
+    return SN.changed_notes(rnd['notes'], SN.note_hashes(bundle, N.NOTE_ROLES)) if 'notes' in rnd else []
+
+
 def _end(bundle, doc, loop, how):
     """Close the loop. It records the notes seen and each role's inputs as they are: the review vouches for them, so a
-    person's note the last review found the map already follows sends no role back (`role_done`)."""
+    person's note the last review found the map already follows sends no role back (`role_done`). Notes that came too
+    late for the loop's last review are named, and are the first to check in the next loop."""
     from .sandbox import ROLES as R
-    loop['end'] = {'at': N.today(), 'how': how, 'seen': note_ids(bundle),
+    late = late_notes(bundle, loop['rounds'][-1]) if loop['rounds'] else []
+    if late:
+        how += f'; not reviewed, written after that review began: the notes {", ".join(late)}'
+    loop['end'] = {'at': N.today(), 'how': how, 'seen': [n for n in note_ids(bundle) if n not in late],
                    'inputs': {r: N.blobs(bundle, R[r].reads) for r in AGENTS}}
     doc['state'] = 'completed'
     _history(doc, ROLE, f'loop {loop["loop"]} completed: {how}')
@@ -172,7 +182,7 @@ def round_doc(bundle, check=True):
                                                       and n in hashes]))
     return {'map': bundle.map, 'loop': loop['loop'], 'review': k, 'of': REVIEWS, 'why': loop['why'],
             'new_notes': new, 'notes': hashes,
-            'again': bool(held(loop)),
+            'again': bool(held(loop)), 'sends': (held(loop) or {}).get('sends', 1 if held(loop) else 0),
             'earlier': [{'review': r['round'], 'sent_back': r['sent_back'], 'findings': r['findings']}
                         for r in loop['rounds']],
             'severities': list(SEVERITIES), 'categories': list(CATEGORIES), 'agents': list(AGENTS),
@@ -286,13 +296,28 @@ def take(bundle, delta, reviewed, by=ROLE, notes=None, told=None):
     c = F.counts_text(F._counts([f for f in still if f['agent'] in AGENTS]))
     _history(doc, by, f'loop {loop["loop"]} review {k}: open for the roles: {c}' +
              (f', sent back from the {roles[0]}' if roles else ', to be sent again' if rnd.get('held') else ''))
-    if not roles and not rnd.get('held'):
+    late = late_notes(bundle, rnd) if not roles and not rnd.get('held') and k < REVIEWS else []
+    if late:                                      # a person's note is never passed over: another review
+        rnd['late_notes'] = late
+        doc['state'] = 'review'
+        _history(doc, by, f'another review: {", ".join(late)} written while the reviewer worked')
+    elif not roles and not rnd.get('held'):
         _end(bundle, doc, loop, f'review {k}: no open med+')
     else:
         doc['state'] = 'fixing' if roles else 'review'
     F.save(bundle, found)                         # first: the loop's record alone would claim a review nobody can read
     _write(bundle, doc)
     return rnd
+
+
+def taken(bundle, asked):
+    """The round recorded for the review round.json (`asked`) asks for, when it was taken already: agent-out was stopped
+    after it wrote the record. None otherwise."""
+    for loop in record(bundle).get('loops', []):
+        if loop['loop'] == asked['loop'] and 'sends' in asked:
+            return next((r for r in loop['rounds'] if r['round'] == asked['review']
+                         and r.get('sends', 1) == asked['sends'] + 1), None)
+    return None
 
 
 def redo(rnd):
@@ -601,6 +626,8 @@ def next_step(bundle):
                          f'({", ".join(sorted({f["agent"] for f in rnd["findings"]}, key=_agent))}); fixes left: '
                          f'{", ".join(s for s in redo(rnd) if s not in done_of(rnd))}')
         why = f'review loop {loop["loop"]}, review {due(loop)} of {REVIEWS}'
+        if rnd and rnd.get('late_notes'):
+            why += f': notes written while the reviewer worked ({", ".join(rnd["late_notes"])})'
         if held(loop):
             n = rnd.get('sends', 1)
             why += ': a finding may have been lost on the way in, so the reviewer sends it again'
@@ -674,6 +701,8 @@ def summary(bundle):
     r = rounds[-1]
     if held(last):
         return f'{head}, open: the reviewer sends review {r["round"]} again'
+    if r.get('late_notes'):
+        return f'{head}, open: the next review is due, for notes written during review {r["round"]}'
     to = ', '.join(f'{a} {sum(f["agent"] == a for f in r["findings"])}' for a in AGENTS
                    if any(f['agent'] == a for f in r['findings']))
     left = [s for s in redo(r) if s not in done_of(r)]

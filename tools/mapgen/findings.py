@@ -525,6 +525,11 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
             continue
         if unknown:
             report.append(f'{where}: {unknown}; the rest taken')
+        twin = next((g for g in doc['findings'] if resend and (g['loop'], g['raised']) == (loop, rnd) and all(
+            g.get(k) == n.get(k) for k in ('agent', 'cell', 'category', 'text'))), None)
+        if twin:
+            report.append(f'{where}: taken the first time, as {twin["id"]}')
+            continue
         box = n.get('box') or (cell_box(n['cell']) if n.get('cell') else None)
         f = {'id': take_id(doc), 'agent': n['agent']}
         if n.get('cell'):
@@ -654,6 +659,13 @@ def withdraw_open(doc, by, why, at=None):
             f['history'].append({'by': by, 'at': at or now(), 'status': 'withdrawn', 'text': why, 'fresh': True})
             out.append(f['id'])
     return out
+
+
+def taken(doc):
+    """['F003 (<title>)'] of the findings the latest round raised or spoke on: what a resend need not repeat."""
+    at = [(r['loop'], r['round']) for r in doc['rounds'][-1:]]
+    return [f'{f["id"]} ({f["title"]})' for f in doc['findings']
+            if any(h.get('by') == REVIEWER and (h.get('loop'), h.get('round')) in at for h in f['history'])]
 
 
 # ---- reading --------------------------------------------------------------------------------------------------------

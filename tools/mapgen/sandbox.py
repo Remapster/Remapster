@@ -396,6 +396,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     seeded = _seed_out(target, R, placed) if fresh else []
     manifest, problems = seal(target, seeded)
     if not fresh:
+        clear_torn(folder)
         problems += _strays(folder, set(placed), bundle.frame().get('zone'), skip={*read_manifest(folder), *LEGACY})
     if problems:                                  # nothing touched, no run: the next agent-in finds the same changes
         _remove(target)
@@ -1246,6 +1247,18 @@ def top_of(rel):
     return rel.split('/')[0] if '/' in rel else ''
 
 
+def clear_torn(folder):
+    """Remove what an mg that was stopped while it wrote a placed file left beside it (imgio.atomic_write's
+    <name>.tmp<pid>), outside the agent's folders."""
+    for d, dirs, files in os.walk(folder):
+        if d == folder:
+            dirs[:] = [n for n in dirs if n not in WRITABLE]
+        for name in files:
+            if re.search(r'.\.tmp\d+$', name):
+                os.chmod(d, 0o755)
+                os.remove(os.path.join(d, name))
+
+
 def verify(folder, repo='.', pin=True, man=None, role=None):
     """L11 (SPEC 9.1, 13): problems with the sandbox, [] when clean. Checks every manifest file is unchanged; copied
     documents match their pinned blob and, with `pin`, the committed version; no file outside the manifest and the
@@ -1334,6 +1347,7 @@ def take_out(bundle, repo='.', role='cartographer'):
         gone = SN.refresh_state(bundle, role).get('deleted', [])          # by a person, in zones/: the rest is taken
         if R.outputs[0] not in gone or not any(os.path.exists(os.path.join(folder, 'out', n)) for n in R.outputs):
             raise SystemExit(f'{mains[0]}: nothing to take out')
+    clear_torn(folder)
     problems = verify(folder, repo, pin=False)
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11, nothing copied:\n  ' + '\n  '.join(problems))
@@ -1347,13 +1361,13 @@ def take_out(bundle, repo='.', role='cartographer'):
         from . import review
         f = review.fail(bundle, role, errors, f'agent-out refused the attempt: {summary}',
                         outputs=_outputs_sha(folder, R))
-        bundle.log('agent-out', t0, role=role, failed=f['id'], errors=len(errors))
         _ran(bundle, role, t0, ok=False, failed=f['id'])
+        bundle.log('agent-out', t0, role=role, failed=f['id'], errors=len(errors))
         raise SystemExit(f'{bundle.map}: {summary}; nothing copied. Recorded as {f["id"]} in {role}.status.json: the '
                          f'coordinator reruns or accepts it, `mapgen next {bundle.map}` gives both commands')
     copied = _copy_out(bundle, folder, R, findings, lambda took: f'{summary}; agent-out took {took} into zones/', repo=repo)
+    _ran(bundle, role, t0, ok=True)               # first: the log says the run is over
     bundle.log('agent-out', t0, role=role, copied=','.join(copied), findings=len(findings))
-    _ran(bundle, role, t0, ok=True)
     return copied
 
 
@@ -1375,6 +1389,9 @@ def _parses(bundle, folder, R, repo='.'):
             else:
                 json.loads(data.decode('utf-8'))
             _as_placed(R, name, data, css, repo)
+            if name == 'labels.json':
+                from .compose import label_problems
+                bad += [f'out/{name}: {p}' for p in label_problems(json.loads(data.decode('utf-8')))]
         except (Exception, SystemExit) as e:      # whatever it stumbles on, the agent gets to read it
             bad.append(f'out/{name}: {e or type(e).__name__}')
     if bad:
@@ -1434,7 +1451,15 @@ def role_check(bundle, folder, R, repo='.'):
     if R.name != 'surveyor':
         return [], 'sandbox clean'
     from . import extract
-    _, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, os.path.join(folder, 'out', R.outputs[0])))
+    trim = extract.read_trim(bundle, os.path.join(folder, 'out', R.outputs[0]))
+    try:
+        _, report, _ = extract.cover_all(bundle, trim=trim)
+    except Exception:
+        from .extract_tools import check_trim
+        bad = check_trim(trim)
+        if not bad:                               # not the trim's form: advance hands on the crash
+            raise
+        raise SystemExit(f'{folder}: out/{R.outputs[0]} is not a trim, nothing copied:\n  ' + '\n  '.join(bad)) from None
     shares = ', '.join(f"{x['layer']} {x['visible_share']:.3f}" for x in report['layers'])
     if report['passed']:
         return [], (f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f})")
@@ -1521,8 +1546,16 @@ def _take_review(bundle, folder, t0):
         raise SystemExit(f'{got if whole else sent}: not JSON: {e}') from None
     if whole:
         delta = review.check_findings(delta, got)
+    elif not isinstance(delta, dict):             # a list would read as the whole list of old: it closes the rest
+        raise SystemExit(f'{sent}: want an object, {{"format": "{F.DELTA_FORMAT}", "new": [...], "changes": [...], '
+                         '"notes": {...}, "summary": "..."}, not a list: nothing taken')
     asked = json.loads(_read(os.path.join(folder, review.ROUND)))
     text = _read(rep) if os.path.exists(rep) else ''
+    from . import session as SN
+    rnd = None if (SN.last_run(bundle, REVIEWER) or {}).get('end') else review.taken(bundle, asked)
+    if rnd:                                       # stopped after the review was recorded: only the rest is left
+        last = F.load(bundle)['rounds'][-1]
+        return _review_taken(bundle, asked, rnd, text, {'report': [], 'skipped': last.get('skipped', [])}, t0)
     now = review.round_doc(bundle, check=False)
     if (now['loop'], now['review']) != (asked['loop'], asked['review']):
         raise SystemExit(f'{folder}: this sandbox is for loop {asked["loop"]}, review {asked["review"]}, but the loop is '
@@ -1540,15 +1573,22 @@ def _take_review(bundle, folder, t0):
                          f'{"" if whole else " (in notes)"}; not named: {", ".join(unsaid)}')
     told = {}
     rnd = review.take(bundle, delta, asked['reviewed'], notes=asked.get('notes'), told=told)
+    return _review_taken(bundle, asked, rnd, text, told, t0)
+
+
+def _review_taken(bundle, asked, rnd, text, told, t0):
+    """What agent-out does once a review is recorded; run again when it was stopped on the way."""
+    from . import findings as F
+    from . import review
     os.makedirs(bundle.review, exist_ok=True)
     stem = os.path.join(bundle.review, f'loop-{asked["loop"]}-review-{asked["review"]}')
     atomic_write(stem + '.md', text or F.render(F.load(bundle)))
     atomic_write(stem + '.json', json_text(rnd['findings']))
     back = [a for a in review.AGENTS if rnd['sent_back'] and any(f['agent'] == a for f in rnd['findings'])]
-    bundle.log('agent-out', t0, role=REVIEWER, findings=len(rnd['findings']), sent_back=rnd['sent_back'])
     from . import session as SN
     SN.update_run(bundle, REVIEWER, report=told['report'], skipped=told['skipped'])
     _ran(bundle, REVIEWER, t0, ok=True, findings=len(rnd['findings']), sent_back=rnd['sent_back'])
+    bundle.log('agent-out', t0, role=REVIEWER, findings=len(rnd['findings']), sent_back=rnd['sent_back'])
     return back
 
 

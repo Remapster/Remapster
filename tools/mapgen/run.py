@@ -141,12 +141,30 @@ def read_result(bundle, role):
 
 class Session:
     """What the launchers that run a session themselves share: its result, and when it failed."""
+    def adopt(self, bundle, role):
+        """Take up a session that mg started but was stopped before it wrote that down: its shell left its pid. Returns
+        whether there is one."""
+        e = SN.last_run(bundle, role) or {}
+        if e.get('launched'):
+            return True
+        try:
+            with open(os.path.join(bundle.root, SN.SESSIONS, f'{role}-r{e.get("round")}.pid'), encoding='utf-8') as fh:
+                pid, _, start = fh.read().strip().partition(' ')
+            alive = _process(int(pid)) in (start or 'unknown', 'unknown')
+        except (OSError, ValueError):
+            return False
+        if not alive and not SN.is_done(bundle, role):
+            return False
+        SN.update_run(bundle, role, launched=self.name, pid=int(pid), pid_start=start or 'unknown')
+        SN.put(bundle, starting=None)
+        return True
+
     def running(self, bundle, role):
         """Whether the role's session is at work. Stop once when it ended without its done file, so that the next
         `mapgen run` starts it again; False when it was never started, or failed before."""
         e = SN.last_run(bundle, role) or {}
         if not e.get('launched'):
-            return False
+            return self.adopt(bundle, role)
         if e['launched'] == A.ByHand.name:
             return A.ByHand().running(bundle, role)
         if e.get('pid') and _process(e['pid']) == e.get('pid_start'):
@@ -164,6 +182,7 @@ class Session:
 
     def result(self, bundle, role):
         code, got, path = read_result(bundle, role)
+        self.adopt(bundle, role)
         e = SN.last_run(bundle, role) or {}
         if e.get('launched') in (None, A.ByHand.name):          # started by hand, or said to be done by the coordinator
             return {}
@@ -230,8 +249,12 @@ class ClaudeP(Session):
         done = os.path.abspath(SN.done_path(bundle, role))
         os.makedirs(os.path.dirname(done), exist_ok=True)
         SN.clear_done(bundle, role)
+        pid = base + '.pid'
+        if os.path.exists(pid):
+            os.remove(pid)
         cmd = shlex.join(self.command(bundle, role, text, r['session'], new, repo))
-        sh = (f'{cmd} < /dev/null > {shlex.quote(base + ".json")} 2> {shlex.quote(base + ".err")}; '
+        sh = (f'echo $$ $(cut -d" " -f22 /proc/$$/stat 2>/dev/null) > {shlex.quote(pid)}; '
+              f'{cmd} < /dev/null > {shlex.quote(base + ".json")} 2> {shlex.quote(base + ".err")}; '
               f'echo $? > {shlex.quote(done + ".tmp")}; mv {shlex.quote(done + ".tmp")} {shlex.quote(done)}')
         p = subprocess.Popen(['sh', '-c', sh], cwd=os.path.abspath(S.folder_of(bundle, role)), start_new_session=True,
                              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -327,16 +350,32 @@ def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy
         return e.code, out + [f'stop: {e}']
 
 
+QUIET = 600                                 # seconds between `wait`'s lines on a session at work
+
+
+def at_work(bundle, role):
+    """One line on the session in flight: since when, and how long its transcript has not grown (no time limit: the
+    owner decides)."""
+    doc = SN.load(bundle)
+    e, log = SN.last_run(bundle, role), transcript(SN.role_doc(doc, role)['session'])
+    since = time.mktime(time.strptime(e['start'], '%Y-%m-%dT%H:%M:%S'))
+    quiet = f', quiet for {(time.time() - os.path.getmtime(log)) / 60:.0f} min' if log else ''
+    return f'the {role}, round {e["round"]}: {(time.time() - since) / 60:.0f} min since agent-in{quiet}'
+
+
 def wait(bundle, step, poll=POLL, say=print):
     """`mapgen wait`: `step()` (a `run`, returning its exit code) each time the role session in flight has ended, until
     the run ends or stops. Returns the last exit code."""
     while True:
         flight = A.in_flight(bundle)
         if flight:
-            role, e = flight[0], SN.last_run(bundle, flight[0]) or {}
+            role, e, told = flight[0], SN.last_run(bundle, flight[0]) or {}, time.time()
             while e.get('launched') not in (None, A.ByHand.name) and not SN.is_done(bundle, role) and e.get('pid') \
                     and _process(e['pid']) == e.get('pid_start'):
                 time.sleep(poll)
+                if time.time() - told > QUIET:
+                    told = time.time()
+                    say(at_work(bundle, role), flush=True)
         code = step()
         if code or not A.in_flight(bundle):
             return code
