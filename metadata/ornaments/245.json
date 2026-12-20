@@ -14,7 +14,7 @@
     "version": "4",
     "rules": "docs/ornaments/ornament-rules.yaml",
     "client": "2026-11-27",
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "orphans": []
   },
   "generated": [
@@ -245,360 +245,399 @@
       "angle": 300.0
     },
     {
-      "anchor": {
-        "map": [
-          271.25,
-          200.75
-        ]
-      },
-      "id": "agent:place.holy_owens_square",
-      "label": {
-        "align": "right",
-        "offset": [
-          -40,
-          -35.25
-        ],
-        "text": "Holy Owen's Square"
-      },
-      "leader": {
-        "points": [
-          [
-            -17.5,
-            -35.25
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      },
+      "id": "agent:place.holy-owens-square",
       "type": "place",
-      "source": {
-        "kind": "generated",
-        "rule": "mapgen.agent",
-        "key": "place.holy_owens_square",
-        "confidence": "medium"
-      }
-    },
-    {
       "anchor": {
         "map": [
-          269.75,
-          215.5
+          274.25,
+          201
         ]
       },
-      "id": "agent:bldg.chamber",
       "label": {
-        "align": "right",
+        "text": "Holy Owen's Square",
         "offset": [
-          -56,
-          -20.5
+          -43,
+          -37
         ],
-        "text": "Chamber of Commerce and Industry",
-        "wrap": 82.5
+        "align": "right"
       },
       "leader": {
         "points": [
           [
-            -23.5,
-            -13.5
+            -36.575,
+            -36.575
           ]
         ],
-        "shape": "straight",
-        "start": "dot"
+        "shape": "elbow",
+        "start": "dot",
+        "attach": "right"
       },
-      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
-        "key": "bldg.chamber",
+        "key": "place.holy-owens-square",
         "confidence": "medium"
       }
     },
     {
+      "id": "agent:building.chamber",
+      "type": "building",
       "anchor": {
         "map": [
-          271,
-          232
+          253,
+          216.5
         ]
       },
-      "id": "agent:bldg.auction",
       "label": {
-        "align": "right",
+        "text": "Chamber of\nCommerce and Industry",
         "offset": [
-          -57.25,
-          -1.5
+          -33,
+          -24.5
         ],
-        "text": "Lower Auction House"
+        "align": "right"
+      },
+      "leader": {
+        "points": [
+          [
+            -24.25,
+            -24.5
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot",
+        "attach": "right"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "building.chamber",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:building.auction-house",
+      "type": "building",
+      "anchor": {
+        "map": [
+          273.75,
+          232.5
+        ]
+      },
+      "label": {
+        "text": "Lower Auction House",
+        "offset": [
+          -53.75,
+          -0.5
+        ],
+        "align": "right"
       },
       "leader": {
         "points": [],
         "shape": "straight",
-        "start": "dot"
+        "start": "dot",
+        "attach": "right"
       },
-      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
-        "key": "bldg.auction",
+        "key": "building.auction-house",
         "confidence": "medium"
       }
     },
     {
-      "anchor": {
-        "map": [
-          240,
-          282.5
-        ]
-      },
-      "id": "agent:place.market_bridge",
-      "label": {
-        "align": "right",
-        "offset": [
-          -20,
-          3.5
-        ],
-        "text": "Market Bridge"
-      },
+      "id": "agent:place.market-bridge",
       "type": "place",
+      "anchor": {
+        "map": [
+          230,
+          288
+        ]
+      },
+      "label": {
+        "text": "Market Bridge",
+        "offset": [
+          -13,
+          0
+        ],
+        "align": "right"
+      },
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
-        "key": "place.market_bridge",
+        "key": "place.market-bridge",
         "confidence": "medium"
       }
     },
     {
+      "id": "agent:shop.neptunes-spire",
+      "type": "building",
       "anchor": {
         "map": [
-          299.25,
-          201
+          313.5,
+          218
         ]
       },
-      "id": "agent:bldg.inn",
       "label": {
-        "align": "left",
+        "text": "Neptune's\nSpire Inn",
         "offset": [
-          54.5,
-          29
+          36.5,
+          0.5
         ],
-        "text": "Neptune's Spire Inn"
+        "align": "left"
       },
       "leader": {
         "points": [
           [
-            23.25,
-            -1.5
-          ],
-          [
-            37,
-            29
+            6.5,
+            -3.325
           ]
         ],
         "shape": "straight",
-        "start": "dot"
+        "start": "dot",
+        "attach": "left"
       },
-      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
-        "key": "bldg.inn",
+        "key": "shop.neptunes-spire",
         "confidence": "medium"
       }
     },
     {
+      "id": "agent:place.tenshodo",
+      "type": "door",
       "anchor": {
         "map": [
-          265,
-          257
+          320,
+          246.25
         ]
       },
-      "id": "agent:bldg.meadhouse",
       "label": {
-        "align": "left",
+        "text": "Tenshodo HQ",
         "offset": [
-          57.5,
-          31
+          10.5,
+          0.25
         ],
-        "text": "Merry Minstrel Meadhouse"
+        "align": "left"
       },
-      "leader": {
-        "points": [
-          [
-            20,
-            2
-          ],
-          [
-            49,
-            31
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      },
-      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
-        "key": "bldg.meadhouse",
+        "key": "place.tenshodo",
         "confidence": "medium"
       }
     },
     {
+      "id": "agent:place.aldos-room",
+      "type": "door",
       "anchor": {
         "map": [
-          260.75,
-          276.5
+          304,
+          254.5
         ]
       },
-      "id": "agent:bldg.garments",
       "label": {
-        "align": "left",
+        "text": "Aldo's Room",
         "offset": [
-          61.75,
-          34
+          14,
+          9
         ],
-        "text": "Othon's Garments"
+        "align": "left"
       },
       "leader": {
         "points": [
           [
-            19.5,
-            11.25
-          ],
-          [
-            42.25,
-            34
+            9.35,
+            9.35
           ]
         ],
         "shape": "straight",
-        "start": "dot"
+        "start": "dot",
+        "attach": "left"
       },
-      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
-        "key": "bldg.garments",
+        "key": "place.aldos-room",
         "confidence": "medium"
       }
     },
     {
+      "id": "agent:shop.merry-minstrel",
+      "type": "building",
       "anchor": {
         "map": [
-          260.75,
-          276.5
+          276,
+          258.5
         ]
       },
-      "id": "agent:bldg.magic",
       "label": {
-        "align": "left",
+        "text": "Merry Minstrel\nMeadhouse",
         "offset": [
-          61.75,
-          52
+          46.5,
+          29.5
         ],
-        "text": "Waag-Deeg's Magic Shop"
+        "align": "left"
       },
       "leader": {
         "points": [
           [
-            19.5,
-            11.25
-          ],
-          [
-            42.25,
-            34
-          ],
-          [
-            42.25,
-            52
+            29.5,
+            29.5
           ]
         ],
-        "shape": "straight",
-        "start": "dot"
+        "shape": "elbow",
+        "start": "dot",
+        "attach": "left"
       },
-      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
-        "key": "bldg.magic",
+        "key": "shop.merry-minstrel",
         "confidence": "medium"
       }
     },
     {
+      "id": "agent:shop.othons",
+      "type": "building",
       "anchor": {
         "map": [
-          257.25,
-          307.25
+          274,
+          283
         ]
       },
-      "id": "agent:bldg.gems",
       "label": {
-        "align": "left",
+        "text": "Othon's Garments",
         "offset": [
-          65.25,
-          37.75
+          48.5,
+          28.5
         ],
-        "text": "Gems by Kshama"
+        "align": "left"
       },
       "leader": {
         "points": [
           [
-            19.25,
-            5.25
-          ],
-          [
-            51.75,
-            37.75
+            28.925,
+            28.925
           ]
         ],
-        "shape": "straight",
-        "start": "dot"
+        "shape": "elbow",
+        "start": "dot",
+        "attach": "left"
       },
-      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
-        "key": "bldg.gems",
+        "key": "shop.othons",
         "confidence": "medium"
       }
     },
     {
+      "id": "agent:shop.waag-deeg",
+      "type": "building",
       "anchor": {
         "map": [
-          214.75,
-          353.5
+          264,
+          281.75
         ]
       },
-      "id": "agent:bldg.stables",
       "label": {
-        "align": "left",
+        "text": "Waag-Deeg's Magic Shop",
         "offset": [
-          47.75,
-          51
+          58.5,
+          45.75
         ],
-        "text": "Chocobo Stables"
+        "align": "left"
       },
       "leader": {
         "points": [
           [
-            2.25,
-            2.75
+            4.5,
+            11
           ],
           [
-            7.75,
-            21.25
-          ],
-          [
-            35.25,
-            51
+            39.75,
+            46.25
           ]
         ],
         "shape": "straight",
-        "start": "dot"
+        "start": "dot",
+        "attach": "left"
       },
-      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
-        "key": "bldg.stables",
+        "key": "shop.waag-deeg",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:shop.gems",
+      "type": "building",
+      "anchor": {
+        "map": [
+          261.75,
+          305.75
+        ]
+      },
+      "label": {
+        "text": "Gems by Kshama",
+        "offset": [
+          60.75,
+          50.25
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            50.675,
+            50.675
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot",
+        "attach": "left"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "shop.gems",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:building.stables",
+      "type": "building",
+      "anchor": {
+        "map": [
+          220.25,
+          375.25
+        ]
+      },
+      "label": {
+        "text": "Chocobo Stables",
+        "offset": [
+          42.25,
+          34.75
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            35.175,
+            35.175
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot",
+        "attach": "left"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "building.stables",
         "confidence": "medium"
       }
     }

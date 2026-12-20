@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "245",
- "next_id": 17,
+ "next_id": 29,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,79 @@
     "map.svg": "a673e4e0fc7e1fadd3bba88de1f19332b8ea1ad5"
    },
    "summary": "3 findings listed"
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-20T19:01Z",
+   "reviewed": {
+    "decor.svg": "89f7a60a0bd512a38f4e64580ed44428f74c6e9a",
+    "drawing.svg": "5802839f9d44c31fbfd600e5ea0cccb952b80431",
+    "labels.json": "5dab7260abb29705b7138db0e84bea1c5eb68e99",
+    "map.svg": "732e9d78e773051734b31e637b73e2bdefbc0af0"
+   },
+   "notes": {
+    "surveyor:review-shops": "followed",
+    "surveyor:review-stables": "followed",
+    "surveyor:review-tenshodo": "followed",
+    "surveyor:review-fountain": "followed",
+    "surveyor:review-arcs": "followed",
+    "surveyor:review-stairs": "not followed: the Upper Jeuno stairway is cut off at about half its length (new finding, surveyor, H-4/d4)",
+    "surveyor:review-kshama": "followed",
+    "surveyor:inn-room-6td": "followed: answered as not confirmed; the room is drawn, open at its door",
+    "surveyor:keep-context": "not followed: the Upper Jeuno stairway is cut off at about half its length (new finding, surveyor, H-4/d4)",
+    "surveyor:five-problems": "not followed: the Upper Jeuno stairway is cut off at about half its length (new finding, surveyor, H-4/d4)",
+    "cartographer:tenshodo-hall": "followed",
+    "cartographer:aldos-room": "followed",
+    "cartographer:kshama-counter-strip": "followed",
+    "cartographer:merchants-house": "followed",
+    "decorator:kshama-counter": "followed",
+    "decorator:fountain-basin": "followed",
+    "decorator:lower-auction-house": "followed"
+   },
+   "summary": "The map is close to the game's own map and reads well: every shop, landmark and name is there, the rooms open at their doors, and no wall crosses a way people walk. One thing must be put right: the stairway to Upper Jeuno is cut off at about half its length, in the pictures and so on the map. The rest are blemishes."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-20T19:08Z",
+   "reviewed": {
+    "decor.svg": "05c30a9ef149b6d8415f7b540bb3c3ba516c7c5c",
+    "drawing.svg": "fbd8b3e5dc7d9fe39d574195bc0749acf3926ab7",
+    "labels.json": "8e061f8fa7131520b3f69aaaa2cc50d87946c0e4",
+    "map.svg": "555fff94fa1ea2a1ba1df749d9c83a233ac3b9ad"
+   },
+   "summary": "The stairway to Upper Jeuno now runs its whole length, so the notes keep-context and five-problems and the place in review-stairs, marked not followed in review 1, are now followed. Every finding for a role is fixed. What is left is a tiny overshoot in the Chocobo Stables and the ragged height tones, which are for compose."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-20T19:17Z",
+   "reviewed": {
+    "decor.svg": "05c30a9ef149b6d8415f7b540bb3c3ba516c7c5c",
+    "drawing.svg": "fbd8b3e5dc7d9fe39d574195bc0749acf3926ab7",
+    "labels.json": "8e061f8fa7131520b3f69aaaa2cc50d87946c0e4",
+    "map.svg": "555fff94fa1ea2a1ba1df749d9c83a233ac3b9ad"
+   },
+   "notes": {
+    "cartographer:rolanberry-road": "not followed: the cartographer has not run since the note. The road still goes on to (456-535,1926-1972). New finding for the cartographer.",
+    "decorator:rolanberry-label": "not followed: the decorator has not run since the note. The label still lies across the road and the arrow starts on it. New finding for the decorator.",
+    "decorator:stable-stalls": "not followed: the decorator has not run since the note. Both stall lines still end outside the wall. F023 stays open for it.",
+    "reviewer:every-cell": "followed: all 37 drawn cells taken one at a time, each with its own map.webp and sheet.webp looked at before the next. What each showed is in notes.md. No longer road is asked for."
+   },
+   "summary": "The map itself is unchanged since the last review, so the three new notes on the south are not followed yet: the Rolanberry road still runs far past the gate, its label lies on it, and the stall lines still stick out of the stables. The rest of the map is right; reading each cell's own pictures added three small blemishes."
+  },
+  {
+   "loop": 3,
+   "round": 2,
+   "at": "2026-12-20T19:22Z",
+   "reviewed": {
+    "decor.svg": "7cfd31da331474abdf2599e55c7d8c2ef80af65f",
+    "drawing.svg": "7674196e2dd92435437f44e5d0637c0082d2f287",
+    "labels.json": "700196054e08d7e64e054e31c3c5dc173d9532fc",
+    "map.svg": "716aaedb246a3a2a11aa339953219cf57a4eda51"
+   },
+   "summary": "The road now ends just past the South Gate with its arrow and label clear of it, and the four smaller blemishes on the map's lines are gone. All 30 drawn cells were read again and nothing new was found. Only the ragged floor tones beside the walkway are left, low, for compose."
   }
  ],
  "findings": [
@@ -72,6 +145,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -106,6 +185,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -146,6 +231,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -180,6 +271,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -195,7 +292,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 1,
    "title": "Leaders run over room outlines and door symbols.",
@@ -273,6 +370,13 @@
      "round": 3,
      "by": "decorator",
      "text": "Fixed both leaders. Holy Owen's Square: the dot moved from (1088,790) on the planter's inner edge to (1085,803), on open paving between the planter and the monument's plinth (about 7 px from each, off the x=1088 grid line). The leader now runs north-north-west midway between tree rings owen.shrub3 and owen.shrub4 (about 6 px from each), then level into the label, which has not moved. Neptune's Spire Inn: the dot can not go inside room 455 as suggested. The inn's floor is drawn only as room outline (floor-12/floor-13), not as drawn floor, and decorcheck refused a dot at (1245,828): 12.7 yalm off any floor. So the dot is on the street at (1197,804), at the inn's north-west front, about 12 px from wall-984 and wall-905. The leader crosses wall-905 once and runs over open paper north of the inn, between the two ring arcs. It then goes down east of the inn and level into the label. It no longer crosses wall-912, the inn's room outline, the corridor outline or any door symbol. Owner: if the leader should end inside the inn, room 455 needs drawn floor that decorcheck counts."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -288,7 +392,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 1,
    "title": "About 40 wall stubs of 2 to 16 px stand on the street floor.",
@@ -344,6 +448,13 @@
      "round": 3,
      "by": "cartographer",
      "text": "Cut wall-1049, wall-1053 and wall-1295 at G-11/a3. Merged about 50 other joiner stubs into the walls they meet (points unchanged), so lint now lists 3 stubs: wall-970, wall-1300 (joiners across layers) and wall-928 (end of a traced line before it runs on hidden under bar P12)."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -378,6 +489,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -418,6 +535,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -452,6 +575,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -486,6 +615,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -520,6 +655,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -535,7 +676,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 2,
    "title": "The stacked rooms are drawn as union outlines: floor-21 for rooms 458/461 and…",
@@ -566,6 +707,13 @@
      "round": 3,
      "by": "cartographer",
      "text": "Not fixed, by instruction: drawing the parts of rooms 461 and 460 under the walkway (floor-1305, floor-1306, floor-24, floor-25) in walls-hidden made drawcheck fail: 'rooms: sub-area 460: 0.65 of its floor is inside a closed shape in interiors (want 0.85)', the same for 461 (0.65), and 'empty rooms: a 2.7 yalm line in walls-hidden is inside the room of sub-area 460 at (997.6, 1184.3)'. The passing version (solid interiors outlines) is kept; coordinator to decide."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -600,6 +748,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -634,6 +788,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -668,6 +828,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -702,6 +868,591 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "agent": "surveyor",
+   "cell": "H-4/d4",
+   "box": [
+    1020,
+    480,
+    1120,
+    608
+   ],
+   "ids": [
+    "floor-11"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "The stairway to Upper Jeuno is cut off at (1100,600); it goes on to about (1025,486)",
+   "text": "The handoff north-stairs says the model ends at (1100,600). It does not. mg view from (1105,602) at height 9, yaw 315, shows the same stairs and tunnel climbing on to the north-west; the views from (1075,565), (1055,535) and (1035,500) stand in that tunnel too. The brief agrees: floor past exit z6t2 runs over (1025,486) to (1155,646) and rises to 13.0 yalm. texture L0 and height L0 are blank past (1098,594), so the context floor floor-11 stops there, at about half of the stairway. Notes keep-context and five-problems (item 5) ask for the full stairway. Right: L0 shows the flight for its whole length, up to 13 yalm, without its tunnel roof. The cartographer then carries floor-11 on as the same curved band to about (1025,486), with no walls, and the decorator keeps the Upper Jeuno arrow and the ring lines clear of it. Also in: I-5.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "surveyor",
+     "reply": "fixed",
+     "text": "Right, the handoff was wrong: the flight was cut away by the trim, the model goes on. Seven keep steps along the slope now save the treads of mesh 0:19 and leave its roof out. L0 reads 6.6 at (276,150), 10.2 at (266,135) and 12.8 at (258,124) map units; the flight ends at about px (1032,488). Handoff north-stairs is corrected.",
+     "changed": [
+      "L0.ops",
+      "north-stairs"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "L0 now shows the flight climbing evenly to about +13 at (1032,488), and floor-11 follows it as one curved band to that end. The ring lines stop short of it and the arrow stands clear."
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "agent": "surveyor",
+   "cell": "J-6/d2",
+   "box": [
+    1300,
+    708,
+    1476,
+    760
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "A ceiling still covers the lower part of the Port Jeuno stairway in the pictures",
+   "text": "height L0 falls evenly from 0 to about -3 yalm at x 1300, then jumps up to about +3 at x 1304 and falls again from there. mg view from (1290,718) at height 0, yaw 110, shows the stairs running down without a step up. So L0 shows the tunnel roof from x 1304 to 1476, not the treads. The outline on the map is right, so only the heights and the texture are wrong. Right: the roof is removed there and the flight falls on towards -10.8 yalm, as the brief gives it. Also in: K-6, L-6.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "surveyor",
+     "reply": "fixed",
+     "text": "Right. Six cut steps along the slope remove the tunnel roof of mesh 0:20. L0 now shows the treads falling evenly: -1.8 at (324,178), -3.2 at (330,181), -7.2 at (350,186), -10.4 at (366,187) map units.",
+     "changed": [
+      "L0.ops",
+      "north-stairs"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "height L0 falls evenly from the hall to below -6 at the far end, with no jump at x 1304, and the texture shows treads all the way to (1476,753)."
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "agent": "decorator",
+   "cell": "H-7/b1",
+   "box": [
+    983,
+    810,
+    1088,
+    920
+   ],
+   "ids": [
+    "chamber.block",
+    "hedge.square"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "The Chamber's gold fill and the hedge cover the Chamber's walls",
+   "text": "chamber.block is filled right up to the middle of wall-tf2ca2 and lies on top of it, so the Chamber's outline shows at half the width of the street's walls. The south arm of hedge.square, (1055,825) to (1086,838), lies on the north-east wall and hides it. Right: pull the gold in by about 2 px on each side, and keep the hedge about 3 px off the wall, so the outline shows at full width all round. Also in: H-6.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The gold now stops about 2 px inside the Chamber's wall line. The hedge is redrawn 4.5 px off the walls on all three arms, so the outline shows at full width.",
+     "changed": [
+      "chamber.block",
+      "hedge.square"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The Chamber's outline shows at full width all round and the hedge stands clear of it. This is not the point of F008, which was about a gold fill on only half of the block; that stays fixed."
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "agent": "decorator",
+   "cell": "J-8/b4",
+   "box": [
+    1193,
+    994,
+    1400,
+    1074
+   ],
+   "ids": [
+    "place.aldos-room"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "The label Aldo's Room stands nearer to the passage than to the room",
+   "text": "The label has no leader and starts at x 1246, below the end of the passage floor-29 at (1272,1032). Aldo's Room itself is the small room at (1193-1239, 994-1037), up and to the left. A player can take the name for the passage. Right: put the label directly below or left of room 457, or give it a short leader that ends in the room.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label has a short leader that ends on the floor of room 457 and crosses only that room's outline. The text moved 26 px east to make room for it.",
+     "changed": [
+      "place.aldos-room"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A short leader now ends inside room 457 and crosses only that room's outline."
+    }
+   ]
+  },
+  {
+   "id": "F021",
+   "agent": "decorator",
+   "cell": "G-5/d3",
+   "box": [
+    925,
+    650,
+    1400,
+    872
+   ],
+   "ids": [
+    "place.holy-owens-square",
+    "shop.neptunes-spire"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "Some leaders have a small kink or a slant where they should run level",
+   "text": "The level part of a leader should be level. Holy Owen's Square steps 1.7 px at its bend (949,656 to 949,657.7), and the Neptune's Spire Inn leader slants from (1280,856) to (1393,858.7). Both show on the whole map. The leaders of Othon's Garments, Gems by Kshama and Chocobo Stables have the same 1.7 px step. Right: set the bend to the height where the leader meets the text. Also in: J-7, K-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each bend is now at the height where its leader meets the text, for the five leaders named. Waag-Deeg's Magic Shop and the Lower Auction House were levelled the same way. Checked on the leader paths in the preview map.svg.",
+     "changed": [
+      "place.holy-owens-square",
+      "shop.neptunes-spire",
+      "shop.othons",
+      "shop.gems",
+      "building.stables"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All the leaders named run level into their text, with one clean bend. This is not the point of F003 (a flight not drawn) or F008 (the Chamber's fill); both stay as they are."
+    }
+   ]
+  },
+  {
+   "id": "F022",
+   "agent": "compose",
+   "cell": "H-8/d2",
+   "box": [
+    1044,
+    994,
+    1078,
+    1042
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The light tone of the raised walkway spills over its edge onto the street",
+   "text": "West of ledge-ta5cc5 a ragged pale patch, up to about 12 px wide, lies on the street at (1047-1070, 998-1040), as if the street there were at +6. In the same way the dark tone of the sunken middle stops short of its east corner at (1032,1062), and the tone in the north stair well ends in a slanted edge. Right: end the tones at the drawn ledges. Also in: G-9, G-10, H-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the pale patch still lies on the street west of ledge-ta5cc5, and the dark tone still stops short of the corner at (1032,1062). It is for compose."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the pale patches on the street beside the walkway and the ragged edge of the dark tone still show in H-8 and G-10. It is for compose."
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the pale patches beside the walkway and the ragged or slanted edges of the tones still show in H-8, I-7, G-9, G-10 and G-11. It is for compose."
+    }
+   ]
+  },
+  {
+   "id": "F023",
+   "agent": "decorator",
+   "cell": "G-12/b1",
+   "box": [
+    868,
+    1462,
+    908,
+    1500
+   ],
+   "ids": [
+    "stalls.454"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 2,
+   "title": "Two stall lines in the Chocobo Stables stick out through the room's wall",
+   "text": "The stall lines of stalls.454 end at (892,1497) and (904,1477), 1 to 2 px outside the east side of the room's outline floor-15, so two small stubs show beyond the wall. Right: end both on the outline, at about (891,1496) and (903,1476).",
+   "history": [
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the stall lines still end at (892,1497) and (904,1477), outside the wall. The note stable-stalls now asks for the same: end both on the room's outline."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both stall lines now end on the room's outline, at (902.7,1476.3) and (891,1496.4). The dot of the stables' leader moved a few px so that it no longer touches a stall line.",
+     "changed": [
+      "stalls.454",
+      "building.stables"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At 8 times size in G-11 and G-12 every stall line now ends on the room's outline; none sticks out."
+    }
+   ]
+  },
+  {
+   "id": "F024",
+   "agent": "cartographer",
+   "cell": "F-12/a4",
+   "box": [
+    452,
+    1570,
+    820,
+    1976
+   ],
+   "ids": [
+    "floor-14"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "The Rolanberry road runs on far past the South Gate",
+   "text": "floor-14 goes on from the gate to a straight cut between (456,1926) and (535,1972). The note rolanberry-road ends it just past the gate, at about y 1570, as the game's own map does. Right: cut floor-14 off at about y 1570 and draw nothing of the road beyond. This replaces what F014 asked for. Also in: E-12, D-13, E-13, F-13, D-14, E-14, D-15, E-15.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-14 now ends just past the south gate, in a cut square to the road from (688,1525) to (766,1570). Nothing of the road is drawn beyond, as the note rolanberry-road asks.",
+     "changed": [
+      "floor-14"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-14 is cut square to the road from (688,1525) to (766,1570), and nothing of the road is drawn beyond. Not the same point as F014: that one asked for the road at its full length, which the note rolanberry-road has replaced, so F014 stays as it is."
+    }
+   ]
+  },
+  {
+   "id": "F025",
+   "agent": "decorator",
+   "cell": "E-13/b2",
+   "box": [
+    434,
+    1550,
+    716,
+    1714
+   ],
+   "ids": [
+    "exit.zone_line:z6t0"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "The Rolanberry Fields label and its arrow do not fit the road's end",
+   "text": "The road's west edge runs through the letters of both words, and the arrow runs from about (712,1555) to (666,1633), all on the road. The note rolanberry-label wants the arrow to lead on from the road's end at about y 1570 and the label clear of the road. Right: once the road is cut, start the arrow just past its end, in the road's direction, and keep the text clear of both. Also in: D-13, E-12, F-12.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The cartographer's cut of the road settles this, so the arrow and the label stay where they were. The arrow starts at (712,1554), about 13 px past the road's end and in the road's direction, and its tip is at (670,1627). The label, x 434 to 644 and y 1624 to 1712, is clear of both. The arrow lies about 9 px west of the road's middle, because it starts from the exit's measured point."
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts at about (712,1554), just past the road's end, and follows the road's direction. The label stands clear of the road and the arrow."
+    }
+   ]
+  },
+  {
+   "id": "F026",
+   "agent": "decorator",
+   "cell": "H-5/d3",
+   "box": [
+    1050,
+    634,
+    1066,
+    648
+   ],
+   "ids": [
+    "ring.upper",
+    "ring.tower-outer"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "A ring line stops just short of the tower's outer ring",
+   "text": "ring.upper ends at (1057,641), about 3 px short of ring.tower-outer at x 1060, so a small gap shows. The game's map joins the two. Right: carry ring.upper on to the ring.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "ring.upper now runs on to ring.tower-outer and ends on it, at (1060,644).",
+     "changed": [
+      "ring.upper"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ring.upper now ends at (1060,644), on ring.tower-outer; no gap shows."
+    }
+   ]
+  },
+  {
+   "id": "F027",
+   "agent": "decorator",
+   "cell": "J-6/d2",
+   "box": [
+    1320,
+    728,
+    1440,
+    760
+   ],
+   "ids": [
+    "exit.zone_line:z6t4"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "The Port Jeuno arrow cuts through both tower ring lines",
+   "text": "The arrow starts on the edge of the stairway floor-13 at (1328,742) and crosses both ring lines. The game's map starts it outside the rings. Right: start it outside them, clear of the rings and the stairway, as the Upper Jeuno arrow stands clear now. Also in: K-6.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow starts at (1390,775), outside both ring lines and below the stairway. It is 64 px long, like the Upper Jeuno arrow. The label moved 39 px east and 6 px down to stay clear of its tip.",
+     "changed": [
+      "exit.zone_line:z6t4"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The Port Jeuno arrow starts at (1390,775), outside both rings and clear of the stairway, and its tip stops about 10 px short of the label. Not the same point as F021, which was about bent leaders and stays fixed."
+    }
+   ]
+  },
+  {
+   "id": "F028",
+   "agent": "decorator",
+   "cell": "I-7/b3",
+   "box": [
+    1068,
+    868,
+    1158,
+    972
+   ],
+   "ids": [
+    "auction.forecourt",
+    "ledge-tb4b1d"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "The auction forecourt covers half of the walkway's edge line",
+   "text": "The east side of auction.forecourt lies exactly on ledge-tb4b1d and hides half of its width, so this 6 yalm drop looks thinner than the walkway's other edges. Right: pull the forecourt's east side about 2 to 3 px west, so that the ledge shows at full width. Also in: H-7, H-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The forecourt's east side is now 3 px west of the ledge, and its south end 3 px off the gate tower's wall, so both lines show at full width. The Lower Auction House leader still ends inside it.",
+     "changed": [
+      "auction.forecourt",
+      "building.auction-house"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The forecourt is pulled off ledge-tb4b1d, which shows at full width in H-7 and I-7, and is clear of the tower in H-8. Not the same point as F019 (the Chamber's gold and hedge) or F021 (bent leaders); both stay fixed."
     }
    ]
   }
