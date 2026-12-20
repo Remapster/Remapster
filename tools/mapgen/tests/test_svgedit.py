@@ -338,6 +338,53 @@ class JoinTests(EditFolder):
         ids = {it.id for it in self.doc().items}
         self.assertTrue({f'{a2}.1', f'{a2}.2', c, d} <= ids, ids)
 
+    def test_join_keeps_what_a_retrace_changed(self):
+        """Review of #65: a joined piece marked gone became a plain data-joined, and the next remap followed the new wall
+        under its id; the second piece's data-joined-gone was dropped."""
+        self.add(f'<path id="wall-t00001" {W} data-trace="L0" data-h="1.00" data-joined-gone="wall-t0000a@1.00" '
+                 'd="M1300,300 L1400,300"/>',
+                 f'<path id="wall-t00002.1" {W} data-trace="L0" data-h="1.00" data-trace-gone="1" '
+                 'data-joined="wall-t0000b" data-joined-gone="wall-t0000c@2.00 wall-t0000a@1.00" d="M1400,300 L1500,300"/>',
+                 f'<path id="wall-t00003" {W} data-trace-gone="1" d="M1500,300 L1600,300"/>')
+        attrs = lambda i: tuple(self.doc().by_id[i].get(k) for k in ('data-joined', 'data-joined-gone', 'data-trace-gone'))
+        self.run_q('join', 'wall-t00001', 'wall-t00002.1')
+        self.assertEqual(attrs('wall-t00001'),
+                         ('wall-t0000b', 'wall-t0000a@1.00 wall-t00002.1@1.00 wall-t0000c@2.00', None))
+        self.run_q('join', 'wall-t00001', 'wall-t00003')                    # no data-h: no height
+        self.assertTrue(attrs('wall-t00001')[1].endswith(' wall-t00003'))
+        # a new wall at another height under the gone id is nobody's, and a remap leaves it so
+        wall = lambda i, h, d: f'<path id="{i}" data-trace="L0" data-h="{h}" d="{d}"/>'
+        head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048"><g id="walls-L0">'
+        one, two = wall('wall-t00001', '1.00', 'M1300,300 L1400,300'), 'M1400,300 L1500,300'
+        os.makedirs(self.path('previous'), exist_ok=True)
+        for name, h in (('previous/walls.svg', '9.00'), ('walls.svg', '9.40')):
+            with open(self.path(name), 'w') as fh:
+                fh.write(f'{head}{one}{wall("wall-t00002", h, two)}</g></svg>')
+        before = attrs('wall-t00001')
+        status = lambda: {r['id']: r['status'] for r in self.json_q('traced', 'list')['lines']}['wall-t00002']
+        self.assertEqual(status(), 'unused')
+        self.run_q('traced', 'remap')
+        self.assertEqual((attrs('wall-t00001'), status()), (before, 'unused'))
+
+    def test_the_other_edits_keep_what_a_retrace_changed(self):
+        self.add(f'<path id="wall-t00001" {W} data-trace="L0" data-h="1.00" data-joined="wall-t0000b" '
+                 'data-joined-gone="wall-t0000a@1.00" data-trace-gone="1" d="M150,430 L350,430"/>')
+        want = ('wall-t0000b', 'wall-t0000a@1.00', '1')
+
+        def kept(n):
+            els = [el for i, el in self.doc().by_id.items() if i.startswith('wall-t00001')]
+            self.assertEqual(len(els), n)
+            for el in els:
+                self.assertEqual(tuple(el.get(k) for k in ('data-joined', 'data-joined-gone', 'data-trace-gone')), want)
+        self.run_q('move', 'wall-t00001', '--dy', 5)
+        kept(1)
+        self.run_q('straighten', 'wall-t00001')
+        kept(1)
+        self.run_q('split-hidden', 'wall-t00001')                           # under floor-2 from x 200 to 300
+        kept(3)
+        self.run_q('cut', 'wall-t00001.1', '--box', 165, 430, 175, 440)
+        kept(4)
+
     def test_a_line_closed_by_a_straight_piece(self):
         """The points stay, only the closing piece is new: written, and shown by diff."""
         for xml in (f'<path id="wall-32" {W} d="M1300,300 L1400,300 L1400,400"/>',

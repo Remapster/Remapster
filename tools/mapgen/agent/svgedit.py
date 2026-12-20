@@ -31,7 +31,8 @@ The edits write only the role's own file in out/ (or -f out/FILE) and print what
 prints the same and writes nothing (with -f it reads any file).
 
 Ids. Moving and straightening keep the id. A cut that leaves several pieces names them ID.1, ID.2, ...; with one piece left
-the id stays. A join keeps the first id and names the other in data-joined. The pieces keep every attribute (data-trace,
+the id stays. A join keeps the first id and names the other in data-joined, or, when a retrace
+changed its line (data-trace-gone), in data-joined-gone with its height. The pieces keep every attribute (data-trace,
 data-h, class). A line of several subpaths keeps those a cut does not split together, as one piece. New points are on
 whole px, or on tenths where a whole px would bend a line or leave a gap; the points an edit does not touch stay as they
 are.
@@ -882,8 +883,15 @@ def cmd_join(a):
             s1 += [u for k, u in enumerate(s2) if k != j]
     write(one.el, s1)
     if two is not one:
-        ids = [t for x in (one.el.get('data-joined'), two.id, two.el.get('data-joined')) for t in re.split(r'[\s,]+', x or '')]
-        one.el.set('data-joined', ' '.join(dict.fromkeys(t for t in ids if t)))
+        # a second piece whose traced line a retrace changed joins as such (svgtraced: ID@its height), or the new wall
+        # under its id would count as joined
+        lost = two.id if two.el.get('data-trace-gone') else None
+        h = two.el.get('data-h')
+        for k, own in (('data-joined', None if lost else two.id),
+                       ('data-joined-gone', lost and lost + (f'@{h}' if h else ''))):
+            ids = [t for x in (one.el.get(k), own, two.el.get(k)) for t in re.split(r'[\s,]+', x or '') if t]
+            if ids:
+                one.el.set(k, ' '.join(dict.fromkeys(ids)))
         for k, what in (('layer', 'layer'), ('area_id', 'area')):
             if getattr(one, k) != getattr(two, k):
                 e.notes.append(f'{two.id} was on the {what} {getattr(two, k)}; the joined line is on {getattr(one, k)}')

@@ -666,7 +666,8 @@ class RetraceTests(Folder):
         self.put('walls.svg', svg_of([wall('wall-taaaaa', two)]))
         self.put('out/drawing.svg', svg_of([wall('wall-taaaaa', one), wall('wall-taaaaax2', two)]))
         r = self.json_q('traced', 'remap')
-        self.assertEqual(r['gone'], {'wall-taaaaa': [], 'wall-taaaaax2': ['its new id wall-taaaaa is taken']})
+        self.assertEqual(r['gone'], {'wall-taaaaa': ['wall-taaaaa (500 px away, 1 -> 1 yalm)'],
+                                     'wall-taaaaax2': ['its new id wall-taaaaa is taken']})
         self.assertEqual(self.json_q('traced', 'list')['gone'], ['wall-taaaaa', 'wall-taaaaax2'])
 
     def test_a_line_that_changes_layer(self):
@@ -699,12 +700,90 @@ class RetraceTests(Folder):
         text = self.run_q('traced', 'remap')                                           # twice: nothing more
         self.assertIn('already remapped', text)
         self.assertEqual(set(self.ds()), {'wall-t00001', 'wall-t00002'})
-        # nothing at its own height: the same layer's line takes it, and the report says the height changed
+        # nothing at its own height: it is gone, never the wall under it, and the report names that one
         self.put('previous/walls.svg', svg_of(old[1:]))
         self.put('out/drawing.svg', svg_of(old[1:]))
         self.put('walls.svg', svg_of([wall('wall-t00001', 'L1', '-1.00')]))
-        self.assertEqual(self.json_q('traced', 'remap', '--dry-run')['heights'], {'wall-t00001': [5.0, -1.0]})
-        self.assertIn('wall-t00001 (5 -> -1 yalm)', self.run_q('traced', 'remap'))
+        r = self.json_q('traced', 'remap', '--dry-run')
+        self.assertEqual((r['kept'], r['gone'], r['heights']), (0, {'wall-t00001': ['wall-t00001 (5 -> -1 yalm)']}, {}))
+        self.assertIn('wall-t00001, now there: wall-t00001 (5 -> -1 yalm)', self.run_q('traced', 'remap'))
+        self.assertEqual(self.json_q('traced', 'list')['gone'], ['wall-t00001'])
+        # the new wall under its id leaves and the old one is back: only then does the mark go
+        shutil.copyfile(self.path('walls.svg'), self.path('previous', 'walls.svg'))
+        self.put('walls.svg', svg_of([wall('wall-t00001', 'L1', '-2.00')]))
+        self.assertEqual(self.json_q('traced', 'remap')['back'], [])
+        self.assertEqual(self.ds()['wall-t00001'].get('data-trace-gone'), '1')
+        shutil.copyfile(self.path('walls.svg'), self.path('previous', 'walls.svg'))
+        self.put('walls.svg', svg_of([wall('wall-t00001', 'L1', '5.10')]))
+        self.assertEqual(self.json_q('traced', 'remap')['back'], ['wall-t00001'])
+        el = self.ds()['wall-t00001']
+        self.assertEqual((el.get('data-trace-gone'), el.get('data-h')), (None, '5.10'))
+
+    def test_a_level_inserted_close_by_takes_no_wall(self):
+        """Review of #63: at 0.5 to 1.5 yalm the layer's name won over the height, and every wall went to the new level."""
+        d = 'M100,100 L100,300'
+        wall = lambda i, lay, h: f'<path id="{i}" data-trace="{lay}" data-h="{h:.2f}" d="{d}"/>'
+        for dh in (0.5, 1.0, 1.5):
+            with self.subTest(dh=dh):
+                self.put('previous/walls.svg', svg_of([wall('wall-t00001', 'L1', 5)]))
+                self.put('out/drawing.svg', svg_of([wall('wall-t00001', 'L1', 5)]))
+                self.put('walls.svg', svg_of([wall('wall-t00001', 'L1', 5 - dh), wall('wall-t00002', 'L2', 5)]))
+                r = self.json_q('traced', 'remap')
+                self.assertEqual((r['renamed'], r['heights']), ({'wall-t00001': 'wall-t00002'}, {}))
+
+    def test_a_level_inserted_under_246_takes_none_of_its_walls(self):
+        """Every wall traced again, with a copy of the whole map a level lower under the same layer names."""
+        from tools.mapgen.geolines import clean
+        lines = {ln.id: ln for ln in self.T.read_walls(self.path('previous', 'walls.svg'))[1]}
+        for dh in (0.5, 1.0, 1.5, 2.5, 6.0):
+            with self.subTest(dh=dh):
+                low = [(n, [clean.Line(ln.pts, ln.closed, ln.h - dh) for ln in ls]) for n, ls in self.groups]
+                self.put('walls.svg', self.trace(low + [(f'{n}-up', ls) for n, ls in self.groups]))
+                new = {ln.id: ln for ln in self.T.read_walls(self.path('walls.svg'))[1]}
+                self.draw()
+                r = self.json_q('traced', 'remap')
+                self.assertEqual((r['kept'], len(r['renamed']), r['gone'], r['heights']), (0, len(lines), {}, {}))
+                self.assertEqual({new[b].height for a, b in r['renamed'].items() if new[b].height != lines[a].height},
+                                 set())
+
+    def test_a_height_change_is_reported_and_data_h_follows(self):
+        wall = lambda h, d='M100,100 L100,300': f'<path id="wall-t00001" data-trace="L0" data-h="{h}" d="{d}"/>'
+        self.put('previous/walls.svg', svg_of([wall('5.00')]))
+        self.put('out/drawing.svg', svg_of([wall('5.00')]))
+        self.put('walls.svg', svg_of([wall('5.10')]))
+        r = self.json_q('traced', 'remap')
+        self.assertEqual((r['kept'], r['heights'], self.ds()['wall-t00001'].get('data-h')), (1, {}, '5.10'))
+        shutil.copyfile(self.path('walls.svg'), self.path('previous', 'walls.svg'))
+        self.put('walls.svg', svg_of([wall('5.60')]))
+        self.assertIn('over 0.1 yalm higher or lower than before (before -> now): wall-t00001 (5.1 -> 5.6 yalm)',
+                      self.run_q('traced', 'remap'))
+        self.assertEqual(self.ds()['wall-t00001'].get('data-h'), '5.60')
+
+    def test_joined_lines_follow_their_height_too(self):
+        one, two = 'M100,100 L100,200', 'M100,200 L100,300'
+        wall = lambda i, lay, h, d: f'<path id="{i}" data-trace="{lay}" data-h="{h}" d="{d}"/>'
+        a = [wall('wall-t00001', 'L0', '1.00', one), wall('wall-t00002', 'L0', '1.00', two)]
+        self.put('previous/walls.svg', svg_of(a))
+        self.put('out/drawing.svg', svg_of([wall('wall-t00001', 'L0', '1.00', 'M100,100 L100,300').replace(
+            'data-h', 'data-joined="wall-t00002.1 wall-7" data-h')]))
+        joined = lambda: tuple(self.ds()['wall-t00001'].get(k) for k in ('data-joined', 'data-joined-gone'))
+        b = [a[0], wall('wall-t00002', 'L0', '9.00', two)]                              # another wall under its id
+        self.put('walls.svg', svg_of(b))
+        r = self.json_q('traced', 'remap')
+        self.assertEqual(r['joined_gone'], {'wall-t00001': ['wall-t00002.1']})
+        self.assertEqual(joined(), ('wall-7', 'wall-t00002.1@1.00'))
+        self.assertEqual(self.status_of('wall-t00002'), 'unused')
+        self.put('previous/walls.svg', svg_of(b))
+        self.put('walls.svg', svg_of(a))
+        self.run_q('traced', 'remap')
+        self.assertEqual(joined(), ('wall-7 wall-t00002.1', None))
+        self.put('previous/walls.svg', svg_of(a))
+        self.put('walls.svg', svg_of([a[0], wall('wall-t00002', 'L0', '0.00', two), wall('wall-t00003', 'L1', '1.00', two)]))
+        self.run_q('traced', 'remap')                                                   # renamed by its height
+        self.assertEqual(joined(), ('wall-7 wall-t00003.1', None))
+
+    def status_of(self, ident):
+        return {r['id']: r['status'] for r in self.json_q('traced', 'list')['lines']}[ident]
 
     def test_a_line_whose_middle_moves_keeps_its_id(self):
         wall = lambda d: f'<path id="wall-t00001" data-trace="L0" data-h="1.00" d="{d}"/>'
@@ -713,6 +792,10 @@ class RetraceTests(Folder):
         self.put('walls.svg', svg_of([wall('M100,100 L150,90 L200,100')]))
         r = self.json_q('traced', 'remap')
         self.assertEqual((r['kept'], r['gone']), (1, {}))
+        self.put('out/drawing.svg', svg_of([wall('M100,100 L150,110 L200,100')]))      # but not at another height
+        self.put('walls.svg', svg_of([wall('M100,100 L150,90 L200,100').replace('1.00', '4.00')]))
+        r = self.json_q('traced', 'remap')
+        self.assertEqual((r['kept'], r['gone']), (0, {'wall-t00001': ['wall-t00001 (1 -> 4 yalm)']}))
 
     def test_the_hook_never_fails_a_refresh(self):
         hook = lambda: self.T.remap_hook(self.path('previous', 'walls.svg'), self.path('walls.svg'),
@@ -733,6 +816,16 @@ class RetraceTests(Folder):
                                   '0 renamed, 0 on lines the retrace changed'])
         self.put('previous/walls.svg', svg_of(['<path id="wall-1" d="M0,0 L9,0"/>']))
         self.assertIn('not remapped', hook()[0])                                       # a trace from before traced ids
+
+    def test_adopt_takes_no_line_at_another_height(self):
+        line = lambda i, h, d: f'<path id="{i}" data-trace="L0" data-h="{h}" d="{d}"/>'
+        d, part = 'M100,100 L100,300', 'M100,120 L100,200'
+        self.put('walls.svg', svg_of([line('wall-t00001', '1.00', d), line('wall-t00002', '4.00', d)]))
+        self.put('out/drawing.svg', svg_of([line('wall-1', '6.50', d), line('wall-2', '-1.50', part),
+                                            line('wall-3', '4.20', d), line('wall-4', '1.00', part)]))
+        out = self.json_q('traced', 'adopt')
+        self.assertEqual((out['renamed'], out['left']), ({'wall-3': 'wall-t00002', 'wall-4': 'wall-t00001.1'},
+                                                         ['wall-1', 'wall-2']))
 
     def test_adopt(self):
         walls = ['<path id="wall-t00001" data-trace="L0" d="M100,100 L100,300"/>',
