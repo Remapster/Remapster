@@ -3,222 +3,162 @@
  "role": "decorator",
  "notes": [
   {
-   "id": "review-1-1-04",
+   "id": "review-1-1-03",
    "by": "reviewer",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
    "severity": "med",
    "category": "readability",
-   "text": "I-8/d2: The Victory Square label sits on the top treads of flight.victory-west (x 1061-1116, y 1019-1021) and flight.victory-east (x 1188-1242). The tail of the 'q' comes within about 3 px of the east tread. Move the label up about 15 px.",
+   "text": "L-6/c2: Several short flights are drawn as two long parallel lines across the full width of the way, and they read as a pair of walls closing the street, not as steps: flight.lion-ne (L-6/c2 to d3, two lines 56 and 63 px long), flight.ring-e (G-7/a3-b3, two lines 37 px across the ring street), flight.ring-s (E-8/c3, two lines 39 px), flight.ring-sw (D-7/c3, 37 px), flight.ring-se (F-7/d4 to G-8/a1), flight.ring-mid (E-7/d3) and flight.octagon-s (L-8/b3 and c3, 2 + 2 lines across the street, between the cartographer's kerb brackets). The texture map shows several tread lines at each of these places. Draw at least 3 to 4 treads, spaced more closely than they are long so that they read as steps, or leave the small flights out, as the rules allow in towns. Also in: D-7, E-7, E-8, F-7, G-7, L-8.",
    "why": "review loop 1, round 1: med readability",
    "applies_to": {
-    "cell": "I-8/d2",
+    "cell": "L-6/c2",
     "box": [
-     1184,
-     992,
-     1216,
-     1024
+     1536,
+     736,
+     1568,
+     768
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-04",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "G-7/d2: The label 'Watchdog Alley' (box 922-1058, 867-939) is laid over the outline of house 343 (floor-403, the thin room outline at about 884-944, 862-893): the 'W' crosses the outline's east side and bottom edge at G-7/d2. Move the label east or south, for example to start at about x 950, so that no letter touches the outline and about half a letter's height stays clear. Also in: H-7.",
+   "why": "review loop 1, round 1: med readability",
+   "applies_to": {
+    "cell": "G-7/d2",
+    "box": [
+     928,
+     864,
+     960,
+     896
     ]
    }
   },
   {
    "id": "review-1-1-05",
    "by": "reviewer",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
    "severity": "med",
    "category": "readability",
-   "text": "J-5/c3: The leader from Rosel's Armour (via (1250,551) to (1385,970)) runs straight through the 'n' of compose's 'Northern San d'Oria' label at about (1282,651). Bend the leader or move the label start so the line passes clear of that text.",
+   "text": "K-7/d1: The leaders of 'Helbort's Blades' and 'Rosel's Armour Shop' (and nearby that of 'Lion Springs Tavern') come down from the labels at the top almost vertically. From K-7/c1 to K-8/d1 (x about 1420-1445, y 840-966) they run within a few px of, and nearly parallel to, the veranda's west wall (x about 1434) and the porch walls. Rosel's leader also crosses the weapon shop's outline (room 331). Over that stretch they read as extra wall lines beside the sunken street. Route the leaders as the style sheet asks (level, with one bend into the building) so that no stretch runs along a wall, for example by bending into each door from the west across open paper south of the shop outline. Also in: K-5, K-6, K-8.",
    "why": "review loop 1, round 1: med readability",
    "applies_to": {
-    "cell": "J-5/c3",
+    "cell": "K-7/d1",
     "box": [
-     1280,
-     640,
-     1312,
-     672
-    ]
-   }
-  },
-  {
-   "id": "review-1-1-06",
-   "by": "reviewer",
-   "at": "2026-12-17",
-   "kind": "fix",
-   "units": "px",
-   "severity": "med",
-   "category": "readability",
-   "text": "H-7/a2: The 'W' of Watchdog Alley starts at about x 950, only 6-8 px from the east side of the room 343 outline (x 942, y 861-893). Move the label about 10 px east.",
-   "why": "review loop 1, round 1: med readability",
-   "applies_to": {
-    "cell": "H-7/a2",
-    "box": [
-     960,
-     864,
-     992,
-     896
-    ]
-   }
-  },
-  {
-   "id": "review-1-1-12",
-   "by": "reviewer",
-   "at": "2026-12-17",
-   "kind": "fix",
-   "units": "px",
-   "severity": "low",
-   "category": "readability",
-   "text": "E-7/b2: lawn.watchdog (594-690, 858-934) lies over the level-1 gallery (floor-13 and floor-14, 590-680 x 858-884), and the gallery dashes show through the green. Keep the lawn clear of the gallery, or lay it under the drawing.",
-   "why": "review loop 1, round 1: low readability",
-   "applies_to": {
-    "cell": "E-7/b2",
-    "box": [
-     608,
-     864,
-     640,
-     896
-    ]
-   }
-  },
-  {
-   "id": "review-1-1-13",
-   "by": "reviewer",
-   "at": "2026-12-17",
-   "kind": "fix",
-   "units": "px",
-   "severity": "low",
-   "category": "design",
-   "text": "J-10/a3: The auction.house polygon is offset from the cartographer's wall-90: its bottom edge is at y 1300 against the wall at 1293, and the diagonals are offset too. This makes a doubled dark wedge that looks like a drop shadow. Trace the polygon onto the wall. Also in: H-10, I-10.",
-   "why": "review loop 1, round 1: low design",
-   "applies_to": {
-    "cell": "J-10/a3",
-    "box": [
-     1216,
-     1280,
-     1248,
-     1312
-    ]
-   }
-  },
-  {
-   "id": "review-1-1-14",
-   "by": "reviewer",
-   "at": "2026-12-17",
-   "kind": "fix",
-   "units": "px",
-   "severity": "low",
-   "category": "readability",
-   "text": "E-10/c2: The Westgate label (650,1250) and the Eastgate label (1654,1250) sit outside the gates, on the faint approaches. The gate squares they name are at about (747,1205) and (1553,1203). Move each label onto its gate square. Also in: L-10, M-10.",
-   "why": "review loop 1, round 1: low readability",
-   "applies_to": {
-    "cell": "E-10/c2",
-    "box": [
-     640,
-     1248,
-     672,
-     1280
+     1440,
+     832,
+     1472,
+     864
     ]
    }
   },
   {
    "id": "review-1-2-03",
    "by": "reviewer",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
    "severity": "med",
    "category": "readability",
-   "text": "G-10/b1: The Westgate label (about 832-925 x 1228-1250) is crossed by terrace-edge.westgate.1, whose diagonal (820,1167)-(892,1239) and drop to (892,1284) run through the 'tg'. Eastgate is crossed the same way by terrace-edge.eastgate.1 through the 's' at about (1410-1430, 1225-1260). Stop or reroute the terrace lines short of the labels, or move the labels clear of them. Also in: K-10.",
+   "text": "J-7: Repeats review-1-1-05 in a new form. The Helbort and Rosel leaders now run as two parallel lines 15 px apart, about 400 px north through the paper (x 1325 and 1340, J-6 to J-8). They use the same colour and weight as room outlines, so the pair reads as a walled lane. The Helbort leader then runs level at y 906 inside room 331 (floor-392), 6 px above and parallel to its south edge (y 912), for 70 px (x 1368-1438). The Rosel leader cuts through the middle of room 332 at y 966. The Chocobo Stables leader likewise runs about 110 px straight down through the stable room (x 1126, I-11/b2 to I-12/b3), splitting the room. Bring the labels closer, or use short leaders that do not run along or through outlines, and make leaders visibly lighter than outlines. Also in: J-6, K-7, K-8, I-11.",
    "why": "review loop 1, round 2: med readability",
    "applies_to": {
-    "cell": "G-10/b1",
+    "cell": "J-7",
     "box": [
-     864,
      1216,
-     896,
-     1248
+     832,
+     1344,
+     960
     ]
    }
   },
   {
    "id": "review-1-2-04",
    "by": "reviewer",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
    "severity": "med",
    "category": "readability",
-   "text": "L-8/b3: Owner check 1: flight.cavalry-a and flight.cavalry-b are each two long parallel lines (x about 1501/1509 and 1540/1548, y 1024-1062) that touch both street walls, so they read as walls across Cavalry Way. The texture shows treads spread over x about 1496-1560 with the street falling westward. Draw several short treads across the rise so it reads as steps.",
+   "text": "F-7: The three flight.ring-n treads (y 832, 840 and 848, x 713-744) lie on the L1 bridge (floor-363, y 833-845), not on the stairs. One runs down the middle of the bridge and two sit on its edges, so the bridge reads as a flight of stairs. The real flight is on the L0 street under and south of the bridge, about y 848-870. Move the treads south of the bridge.",
    "why": "review loop 1, round 2: med readability",
    "applies_to": {
-    "cell": "L-8/b3",
+    "cell": "F-7",
     "box": [
-     1504,
-     1024,
-     1536,
-     1056
+     704,
+     832,
+     832,
+     960
     ]
    }
   },
   {
-   "id": "review-1-2-06",
+   "id": "review-1-2-07",
    "by": "reviewer",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
    "severity": "low",
-   "category": "readability",
-   "text": "I-8/a2: Repeats review-1-1-04. Better, but the 'y' descender of \"Victory\" (x 1092-1098, y about 1010) is still about 6 px above the top tread of flight.victory-west (top about 1016); the letters are about 20 px tall, so it wants about 10 px. Move the label up about 5 px. Also in: H-8.",
-   "why": "review loop 1, round 2: low readability",
+   "category": "wrong",
+   "text": "B-6: Repeats review-1-1-08. door._6e0 and door._6ez are now upright (206-216 x 746-770 and 778-802) but still float inside the manor room outline (floor-395, 173-270 x 750-800), with no wall to sit in, and stick out 2-4 px past the outline. The cartographer reports them as interior doors. Drop them, or draw them as interior doors on the room's partition.",
+   "why": "review loop 1, round 2: low wrong",
    "applies_to": {
-    "cell": "I-8/a2",
+    "cell": "B-6",
     "box": [
-     1088,
-     992,
-     1120,
-     1024
-    ]
-   }
-  },
-  {
-   "id": "review-1-3-02",
-   "by": "reviewer",
-   "at": "2026-12-17",
-   "kind": "fix",
-   "units": "px",
-   "severity": "med",
-   "category": "missing",
-   "text": "E-6/d4: Several flights in the west quarter have no treads, though the texture maps show clear lines across a rise (more than 4 treads each): E-6/d4 (x 660-672, y 800-832); D-7/d1-d2 (x 551-563, y 832-872, the stair up to the porch gallery); D-7/c3 (x 515-546, y 896-912, across Pikeman's Way); E-7/d1 (x 672-704, y 832-845); E-7/d3 (x 693-704, y 884-906); F-7/a1-b1 (x 715-740, y 835-860); E-8/c1-d1 (x 655-685, y 958-1000); E-8/c3 (x 653-670, y 1012-1046); and the two parallel flights at D-8/c2-c3 (x 500-545, y 995-1035) by the Tanners' Guild. Our map shows bare floor there, so the rises read as level. Draw a flight with treads across each, in the direction of the texture lines. Also in: D-7, D-8, E-7, E-8, F-7.",
-   "why": "review loop 1, round 3: med missing",
-   "applies_to": {
-    "cell": "E-6/d4",
-    "box": [
-     672,
-     800,
+     192,
      704,
+     320,
      832
     ]
    }
   },
   {
-   "id": "review-1-3-04",
+   "id": "review-1-2-11",
    "by": "reviewer",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
-   "severity": "med",
-   "category": "readability",
-   "text": "G-7/a3: flight.watchdog-north is drawn as two long parallel lines (x ~845-883, y ~909 and ~916) that run from wall to wall across Watchdog Alley with a pale band between them, so it reads as a pair of walls closing the alley rather than a stair. This is the same fault fixed at Cavalry Way in review-1-2-04. The level-0 texture shows about 5 treads at y 905-925. Draw several short treads, spaced across the rise and kept clear of both walls.",
-   "why": "review loop 1, round 3: med readability",
+   "severity": "low",
+   "category": "design",
+   "text": "I-10: The gold auction-hall landmark is outlined 3-5 px inside the cartographer's ramp and courtyard walls on its south, west and east sides. The two thick parallel lines read as one doubled wall. Inset the landmark further, or drop its stroke where it runs along a wall. Also in: H-10, J-10.",
+   "why": "review loop 1, round 2: low design",
    "applies_to": {
-    "cell": "G-7/a3",
+    "cell": "I-10",
     "box": [
-     832,
-     896,
-     864,
-     928
+     1088,
+     1216,
+     1216,
+     1344
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-13",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "E-8: Two side-by-side stair flights at E-8/c1-d2 (x 653-680, y 956-1000) rise about 3 yalm from the street, per the texture and L0. They are drawn only as two narrow walled dead ends with no treads. Add treads, or confirm with the cartographer that they are not walkable.",
+   "why": "review loop 1, round 2: low missing",
+   "applies_to": {
+    "cell": "E-8",
+    "box": [
+     576,
+     960,
+     704,
+     1088
     ]
    }
   },
@@ -287,55 +227,35 @@
    }
   },
   {
-   "id": "review-2-1-01",
+   "id": "review-1-3-01",
    "by": "reviewer",
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
    "severity": "high",
    "category": "correctness",
-   "text": "E-7/c2: Raimbroy's Grocery is still not put on room 333 (owner note raimbroy-on-room-333). The label has no room and its leader dot sits at (645,895) on the lawn at E-7/c2, leading up to the label at about (470,563) in D-4. Room 333 (brief: 682-721, 933-1007) is the outline at E-7/d4 to E-8/d2. Give the label room 333, move the leader dot inside that outline (about (702,970)) and re-route the leader so it does not cross the lawn and gallery to a different place. Also in: C-4, D-4, D-5, D-6, E-6, E-8.",
-   "why": "review loop 2, round 1: high correctness",
+   "text": "K-7: Rosel's Armour Shop label (box 1235-1354 x 850-957 px) sits level with room 331 (Helbort's weapon shop, 1369-1442 x 873-912), not with room 332 (Rosel's, 1367-1441 x 948-985), and its 's' is about 2 px from room 331's outline corner at (1356,872). Helbort's Blades floats about 50 px higher with no leader, so a reader pairs each name with the wrong shop. Move Rosel's label level with room 332 (y about 948-985), or give both labels short level leaders, and keep half a letter's height of clearance. Also in: J-7, K-8.",
+   "why": "review loop 1, round 3: high correctness",
    "applies_to": {
-    "cell": "E-7/c2",
+    "cell": "K-7",
     "box": [
-     640,
-     864,
-     672,
-     896
+     1344,
+     832,
+     1472,
+     960
     ]
    }
   },
   {
-   "id": "review-2-1-04",
+   "id": "review-1-3-02",
    "by": "reviewer",
-   "at": "2026-12-18",
-   "kind": "fix",
-   "units": "px",
-   "severity": "med",
-   "category": "design",
-   "text": "D-8/c2: Tanners' stairs are still two tread sets, flight.tanners-a and flight.tanners-b at D-8/b2-c3 (owner note tanners-one-flight). Draw one flight symbol. door.tanners-upper is drawn rotated at about (539-563, 1016-1036), lying across the gallery-edge corner at (542,1018); make it small and put it on the guild wall, not across the gallery edge.",
-   "why": "review loop 2, round 1: med design",
-   "applies_to": {
-    "cell": "D-8/c2",
-    "box": [
-     512,
-     992,
-     544,
-     1024
-    ]
-   }
-  },
-  {
-   "id": "review-2-1-05",
-   "by": "reviewer",
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
    "severity": "med",
    "category": "wrong",
-   "text": "I-10: The filled gold auction.house block (decor.svg, landmarks layer, 1034-1270 x 1204-1293) is still drawn (owner note no-auction-block). Remove the auction.house landmark; the label and its leader stay. Also in: H-10, J-10, I-9.",
-   "why": "review loop 2, round 1: med wrong",
+   "text": "I-10: Owner note no-auction-block not followed: auction-house.hall (1050-1254 x 1229-1281 px) is still a filled gold rm-f-building block on landmarks. Remove it; the hall stays as the floorplan's outline with its label and leader. Repeats review-1-2-11. Also in: H-10, J-10.",
+   "why": "review loop 1, round 3: med wrong",
    "applies_to": {
     "cell": "I-10",
     "box": [
@@ -347,82 +267,122 @@
    }
   },
   {
-   "id": "review-2-1-06",
+   "id": "review-1-3-03",
    "by": "reviewer",
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
    "severity": "med",
-   "category": "readability",
-   "text": "G-13/c3: South Auction House label still sits east of its leader bend (owner note auction-label-side): the leader runs from (1120,1195) to the bend at (912,1668) and then back east to a left-aligned label starting at x 985, so it doubles back under the text. Keep the leader, put the label to the left of the bend, right-aligned, ending near (900,1668). Also in: H-13.",
-   "why": "review loop 2, round 1: med readability",
+   "category": "correctness",
+   "text": "H-11: Owner note auction-label-side not followed: the South Auction House label was moved to box 828-1049 x 1344-1416 px, left-aligned, and its leader runs from the dot at (1084,1308) to a bend on wall-54 at (1050,1358), then hooks back in a small '<' about 20 px short of the text. The note asks to keep the earlier leader and put the label left of its bend at about (912,1668) px, right-aligned, so the leader does not double back and does not cross wall-54. Also in: I-10, G-11.",
+   "why": "review loop 1, round 3: med correctness",
    "applies_to": {
-    "cell": "G-13/c3",
+    "cell": "H-11",
     "box": [
-     896,
-     1664,
-     928,
-     1696
+     960,
+     1344,
+     1088,
+     1472
     ]
    }
   },
   {
-   "id": "review-2-1-08",
+   "id": "review-1-3-04",
    "by": "reviewer",
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
-   "severity": "low",
-   "category": "readability",
-   "text": "G-10/b2: The 'g' of the Westgate label (descender to about y 1253 at x 879-891) is only about 8 px above the top of terrace-edge.westgate.2 at (892,1261). Nudge the label up a few px or start the line lower so they are clearly apart.",
-   "why": "review loop 2, round 1: low readability",
+   "severity": "med",
+   "category": "missing",
+   "text": "D-8: Owner note tanners-one-flight not followed: the tanners-guild group has no flight at all. Texture L0 shows treads in the Tanners' stair box (wall-150, about 502-537 x 991-1036 px), the climb from the landing to the gallery. Draw one flight there, treads across the climb. Also in: E-8.",
+   "why": "review loop 1, round 3: med missing",
    "applies_to": {
-    "cell": "G-10/b2",
+    "cell": "D-8",
     "box": [
-     864,
-     1248,
-     896,
-     1280
+     448,
+     960,
+     576,
+     1088
     ]
    }
   },
   {
-   "id": "review-2-2-01",
+   "id": "review-1-3-05",
    "by": "reviewer",
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
    "severity": "med",
    "category": "readability",
-   "text": "F-7/a1: The new leader of Raimbroy's Grocery (shop.raimbroys-grocery) runs straight down x 715 from the label row at y 551 to its dot at (715,960) in room 333, and on its way it lies 2 px beside the cartographer's walls at x 717: wall-103/wall-281 (y 819-833, F-6/a4) and wall-106/wall-282 (y 844-871, F-7/a1-a2), the side of the upper passage and stair east of the Watchdog lawn. For about 50 px the thin leader and the wall merge into one doubled wall line, so it is unclear what is wall and what is leader, and the leader seems to end there rather than in the shop. The anchor in room 333 is right (owner note raimbroy-on-room-333) and the leader no longer crosses the lawn (review-2-1-01); only its route needs changing: move the vertical run at least about 8 px clear of every wall it runs along (for example x 725-730 through F-6/a3-F-7/a4, or bend it), so it only crosses walls, never follows them. Also in: F-6.",
-   "why": "review loop 2, round 2: med readability",
+   "text": "D-8: Owner note tanners-one-flight, doors part, not followed: door symbols _6e6/_6e7 (538-563 x 1014-1042 px, rotated 41 deg) are two large 24 px symbols laid across wall-412 (the gallery slab's solid end edge) and the dashed wall-409, so they read as a flight or a blot rather than doors. Make them small and put them on the guild's own wall. Also in: E-8.",
+   "why": "review loop 1, round 3: med readability",
    "applies_to": {
-    "cell": "F-7/a1",
+    "cell": "D-8",
     "box": [
-     704,
+     448,
+     960,
+     576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "E-7: Raimbroy's Grocery leader runs from the text at (557,554) as a straight diagonal of about 470 px to the anchor at (684,1006). It crosses wall-260, wall-77, wall-85 and wall-95, runs through the E-7 lawn courtyard and the L1 walkway, and ends lying across the flight.switch-up treads at E-8/d1-d2, so it reads as one more line through the town. Bring the label nearer room 333, or route the leader level with one bend over open ground. Follows on from review-1-2-03. Also in: B-4, C-4, D-5, E-6, E-8.",
+   "why": "review loop 1, round 3: med readability",
+   "applies_to": {
+    "cell": "E-7",
+    "box": [
+     576,
      832,
-     736,
-     864
+     704,
+     960
     ]
    }
   },
   {
-   "id": "review-2-2-03",
+   "id": "review-1-3-07",
    "by": "reviewer",
-   "at": "2026-12-18",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "D-8: Three labels are squeezed against lines, each 2-3 px clear where about half a letter's height (about 6 px) is needed: 'Tanners' Guild' (the 'd' ends at about x 521, 2 px from the guild outline vertex at about (522.5,1075)); 'Taumila's Sundries' (the 's' ends at about x 730, 3 px from the Westgate square wall at (733,1178)); 'Victory Square' (the descenders of 'y' and 'q' are about 3-5 px above the auction-court outline at y about 1179-1181). Nudge each label clear. Also in: E-9, F-9, H-9, I-9.",
+   "why": "review loop 1, round 3: med readability",
+   "applies_to": {
+    "cell": "D-8",
+    "box": [
+     448,
+     960,
+     576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-09",
+   "by": "reviewer",
+   "at": "2026-12-19",
    "kind": "fix",
    "units": "px",
    "severity": "low",
-   "category": "readability",
-   "text": "D-8/c2: flight.tanners: the top tread of the south-east run, (533,1007)-(538,1012), lies on the first stretch of the cartographer's gallery edge wall-357 (532,1008)-(542,1018), in the same direction. The two lines merge into one short, thick dash at the head of the flight, which looks like a blob rather than a tread. Drop that tread or move the three tread rows about 4 px south-west, so all treads stay clear of the gallery edge. The flight is otherwise one symbol, as owner note tanners-one-flight asks.",
-   "why": "review loop 2, round 2: low readability",
+   "category": "correctness",
+   "text": "E-8: Owner note raimbroy-on-room-333 partly followed: the label now names room 333, but its anchor (684,1006) is about 2 px outside room 333's outline (floor-394 ends at y 1004), in the door gap on street floor-347. Move the anchor inside the room outline.",
+   "why": "review loop 1, round 3: low correctness",
    "applies_to": {
-    "cell": "D-8/c2",
+    "cell": "E-8",
     "box": [
-     512,
-     992,
-     544,
-     1024
+     576,
+     960,
+     704,
+     1088
     ]
    }
   }

@@ -1,190 +1,131 @@
 {
  "format": "remapster-status/1",
  "role": "cartographer",
+ "state": "pending",
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-17",
-   "what": "agent-out refused the attempt: the last drawcheck round had 73 errors; agent-out takes only what a round passed",
-   "failed": {
-    "id": "cartographer-failure-1",
-    "stage": "cartographer",
-    "loop": 1,
-    "errors": [
-     "the last drawcheck round had 73 errors; agent-out takes only what a round passed"
-    ],
-    "outputs": "1372c9361fcf3544"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-17",
-   "what": "accepted by runner with 1 errors (cartographer-failure-1): Procedural refusal only: drawcheck run by agent-out on this exact out/drawing.svg passed with 0 errors (5 crossing warnings). The 73 errors were in counted round 3 on an earlier version the agent then reverted; its 3 counted rounds were used up before the fixed drawing was checked. A rerun would only repeat a check that already passes; the review loop covers quality.; took drawing.svg into zones/",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 26 warnings in 3 rounds and 10 previews (agent-out's own run; the last drawcheck round had 1 errors); agent-out took drawing.svg into zones/",
    "inputs": {
     "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
     "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
     "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
-   },
-   "accepted": {
-    "stage": "cartographer",
-    "failure": "cartographer-failure-1",
-    "loop": 1,
-    "by": "runner",
-    "at": "2026-12-17",
-    "why": "Procedural refusal only: drawcheck run by agent-out on this exact out/drawing.svg passed with 0 errors (5 crossing warnings). The 73 errors were in counted round 3 on an earlier version the agent then reverted; its 3 counted rounds were used up before the fixed drawing was checked. A rerun would only repeat a check that already passes; the review loop covers quality.",
-    "errors": [
-     "the last drawcheck round had 73 errors; agent-out takes only what a round passed"
-    ]
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "what": "pending: pipeline run"
   },
   {
    "by": "cartographer",
-   "at": "2026-12-17",
-   "what": "drawcheck passed with 15 warnings in 2 rounds and 5 previews; agent-out took drawing.svg into zones/",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 26 warnings in 2 rounds and 1 previews; agent-out took drawing.svg into zones/",
    "inputs": {
-    "cartographer.notes.json": "41a8cb4327ed14eefb9b99e5915b8839b37d740e",
+    "cartographer.notes.json": "67bc0ff7be36810f3db9ffc3538fa1d9de8e5ba2",
     "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
     "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
     "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "what": "pending: pipeline run"
   },
   {
    "by": "cartographer",
-   "at": "2026-12-17",
-   "what": "drawcheck passed with 27 warnings in 2 rounds and 4 previews; agent-out took drawing.svg into zones/",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 28 warnings in 2 rounds and 1 previews; agent-out took drawing.svg into zones/",
    "inputs": {
-    "cartographer.notes.json": "2ff2b67ed4bc793928bf0643c2892474d86e8ca8",
+    "cartographer.notes.json": "66cddd60124e1b8137015424594e8ecbee4482bd",
     "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
     "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
     "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "what": "pending: pipeline run"
   },
   {
    "by": "cartographer",
-   "at": "2026-12-17",
-   "what": "drawcheck passed with 27 warnings in 1 rounds and 1 previews; agent-out took drawing.svg into zones/",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 29 warnings in 1 rounds and 3 previews; agent-out took drawing.svg into zones/",
    "inputs": {
-    "cartographer.notes.json": "48e009216c4fcc8b0402dcac768dbd47dea3d159",
+    "cartographer.notes.json": "1fddaf2d950b2cc93a18609c7e90cabee239c4da",
     "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
     "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
     "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "what": "pending: pipeline run"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "what": "drawcheck passed with 29 warnings in 2 rounds and 1 previews; agent-out took drawing.svg into zones/",
-   "inputs": {
-    "cartographer.notes.json": "a1a731fb7443904aed913416c4b5ae694ea44bb2",
-    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
-    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
-    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-18",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "what": "drawcheck passed with 29 warnings in 1 rounds and 0 previews; agent-out took drawing.svg into zones/",
-   "inputs": {
-    "cartographer.notes.json": "c680209b6b37dc6f8b50317dbd537926b7ba3500",
-    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
-    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
-    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-18",
-   "what": "pending: pipeline run"
-  }
- ],
- "state": "pending",
- "accepted": [
-  {
-   "stage": "cartographer",
-   "failure": "cartographer-failure-1",
-   "loop": 1,
-   "by": "runner",
-   "at": "2026-12-17",
-   "why": "Procedural refusal only: drawcheck run by agent-out on this exact out/drawing.svg passed with 0 errors (5 crossing warnings). The 73 errors were in counted round 3 on an earlier version the agent then reverted; its 3 counted rounds were used up before the fixed drawing was checked. A rerun would only repeat a check that already passes; the review loop covers quality.",
-   "errors": [
-    "the last drawcheck round had 73 errors; agent-out takes only what a round passed"
-   ]
   }
  ],
  "findings": [
   {
    "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-2-2-02",
-   "text": "Tanners' gallery: the edge line wall-357 now runs on from (572,1012) to (577,1005) and joins wall-371, so floor-18's east side has an edge line where the gallery (about 8.9 yalm) stands over the street in E-8/a2 (about 3 yalm). Nothing else changed.",
+   "at": "2026-12-19",
+   "id": "review-1-3-08",
+   "text": "D-8 Tanners' Guild gallery: replaced the three ragged L1 pieces (floor-369, floor-367, floor-366), the stubs and dashes at D-8/c1 (wall-274, wall-71) and E-8/a3 (wall-261, wall-336) and the split street edge (wall-219, wall-262, wall-144) with one L1 polygon, floor-413 (the crossing over the passage to the Tanners' door), and one edge line, wall-414, along the gallery's whole street side. The rest of the band is level 0 at 8.7 yalm in the data and stays in floor-347: one L1 shape over the whole band fails spill/roofs.",
    "applies_to": {
     "box": [
-     530,
-     995,
-     582,
-     1022
+     500,
+     950,
+     610,
+     1060
     ]
    },
    "units": "px"
   },
   {
    "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "no-residential-approach",
-   "text": "Done: nothing is drawn past the Residential Area exit. Lion Square's floor and walls end at the zone line.",
+   "at": "2026-12-19",
+   "id": "review-1-3-10",
+   "text": "I-11: cut the 13 px stub (1163,1391)-(1163,1404) off the start of wall-58; it now starts at its corner (1162.9,1403.9).",
    "applies_to": {
     "box": [
-     1644,
-     396,
-     1816,
-     580
+     1150,
+     1385,
+     1195,
+     1425
     ]
    },
    "units": "px"
   },
   {
    "by": "cartographer",
-   "at": "2026-12-18",
+   "at": "2026-12-19",
+   "id": "review-1-3-11",
+   "text": "L-6: removed wall-203, the inner diamond inside the fountain; the fountain is the decorator's.",
+   "applies_to": {
+    "box": [
+     1520,
+     790,
+     1552,
+     822
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
    "id": "tanners-one-room",
-   "text": "Done: one room outline (floor-317) for the stacked rooms 326/327. The gallery is one shape (floor-18) with its edge lines wall-357 and wall-371, now joined (review-2-2-02). The small upper pieces and their stubs and dashes at D-8/c1 and E-8/a3 are gone. The street wall wall-50 follows the 8.9 yalm edge round the guild corner at D-8/c1.",
+   "text": "Tanners' Guild: one union outline for rooms 326 and 327 (floor-386), open at _6e6/_6e7; the gallery is one shape (floor-413) with one edge line (wall-414); the small L1 tips P50 (D-8/c1) and P54 (E-8/a3) are dropped as floor, their faces are in wall-414.",
    "applies_to": {
     "box": [
      504,
@@ -197,29 +138,89 @@
   },
   {
    "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-2-1-02",
-   "text": "floor-36, the context floor past the Residential Area exit, stays removed. Lion Square ends at the zone line at (1680,561), which stays open.",
+   "at": "2026-12-19",
+   "id": "no-residential-approach",
+   "text": "Nothing is drawn past the residential exit zmr0; floor-36 stays removed.",
    "applies_to": {
     "box": [
-     1600,
-     380,
-     1830,
-     600
+     1644,
+     396,
+     1816,
+     580
     ]
    },
    "units": "px"
   },
   {
    "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-2-1-03",
-   "text": "Tanners' Guild: floor-317 is one outline, the union of 326 and 327. floor-16, floor-19 and their walls and dashes stay removed. wall-371 runs on as the street edge to 640,1062.",
+   "at": "2026-12-19",
+   "id": "tanners-gallery-level",
+   "text": "The Tanners' Guild gallery is one band in the game, but the data counts only its crossing over the passage as level 1 (floor-413); the rest is level-0 floor at 8.7 yalm, so the band takes two tints. The owner may want the data to treat it as level 1.",
    "applies_to": {
     "box": [
-     497,
-     950,
-     610,
+     505,
+     955,
+     606,
+     1055
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "east-walkway-level",
+   "text": "The east walkway in the sunken street (floor-407) is drawn on floor-L0, because the data counts it as unreached level-0 floor; the west walkway (floor-353) is on floor-L1. The owner may want the data to treat it as level 1.",
+   "applies_to": {
+    "box": [
+     1472,
+     896,
+     1500,
+     1016
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "gate-terraces-not-floor",
+   "text": "The two raised terraces beside the gate to Northern San d'Oria (2.05 yalm) are not drawn as floor: unreached and read as roofs by drawcheck. The square's edge runs in front of them.",
+   "applies_to": {
+    "box": [
+     1070,
+     920,
+     1235,
+     962
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "tavern-one-outline",
+   "text": "The tavern by Lion Square (sub-area 329) and the floor behind its doors are one outline in interiors. Its doors _6ek and _6en may sit inside that outline, not in an opening.",
+   "applies_to": {
+    "box": [
+     1395,
+     650,
+     1495,
+     765
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "tanners-guild-union",
+   "text": "Tanners' Guild: the ground room 326 and the smaller upper room 327 are drawn as one outline (the union). The doorway (_6e6/_6e7) is the opening on its NE side, onto the passage under the gallery.",
+   "applies_to": {
+    "box": [
+     520,
+     1015,
+     595,
      1112
     ]
    },
@@ -227,255 +228,45 @@
   },
   {
    "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-2-1-07",
-   "text": "Lower gallery stubs stay removed. The south face is wall-232, wall-182 and wall-184, with gaps at doors _6ea and _6ec. wall-181 joins wall-58. The dash wall-278 stays removed.",
+   "at": "2026-12-19",
+   "id": "landing-level2",
+   "text": "The landing on the walkway in front of Rosel's Armour Shop (brief P79) is level 1 in the brief, but drawcheck counts its top as level 2. It is drawn on floor-L1 and floor-L2.",
    "applies_to": {
     "box": [
-     660,
-     975,
-     800,
-     1070
+     1436,
+     960,
+     1455,
+     982
     ]
    },
    "units": "px"
   },
   {
    "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-3-01",
-   "text": "D-7/d1: no wall across the top of the flight to the porch gallery. The strip's side walls are wall-355 and wall-380.",
+   "at": "2026-12-19",
+   "id": "auction-hall-not-drawn",
+   "text": "The game map shades the auction house hall between the two curved ramps south of Victory Square. The pictures show no floor there, so it is left empty. The decorator may want to mark the building.",
    "applies_to": {
     "box": [
-     544,
-     820,
-     568,
-     868
+     1010,
+     1215,
+     1290,
+     1300
     ]
    },
    "units": "px"
   },
   {
    "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-3-03",
-   "text": "D-8: the Tanners' entrance stays clean. The flights' outline is wall-52 (NW/SW sides). The gallery edge over the landing is wall-357, now joined to wall-371.",
-   "applies_to": {
-    "box": [
-     497,
-     975,
-     580,
-     1036
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-2-01",
-   "text": "Interiors outlines stay closed (drawcheck refuses open outlines). Every door has a plain gap in the wall where a wall runs past it. Manor doors _6e0/_6ez are inner doors inside room 335. The decorator must draw a door symbol at each of the 35 doors.",
-   "applies_to": {
-    "box": [
-     170,
-     700,
-     1730,
-     1475
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-2-02",
-   "text": "The listed stubs and fragments stay removed. The two L2 stair sides stay as single dashed lines (wall-378, wall-379). The measured gate-tower notch at H-9/a4 is kept.",
-   "applies_to": {
-    "box": [
-     495,
-     780,
-     1460,
-     1305
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-2-05",
-   "text": "The Westgate and Eastgate gate sides are still clean wall ends.",
-   "applies_to": {
-    "box": [
-     730,
-     1090,
-     1575,
-     1330
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-1-01",
-   "text": "The gallery street edges are solid walls; the street edges under them stay dashed where drawn. drawcheck's 'crossings' warnings follow from this choice.",
+   "at": "2026-12-19",
+   "id": "verandas-for-decorator",
+   "text": "The wooden verandas and porch stairs are on floor-L1/L2 in the group 'verandas'. Their street-side edges are solid lines, and the street edges under them are dashed (walls-hidden). The porch stairs are plain floor: treads are the decorator's.",
    "applies_to": {
     "box": [
      440,
      720,
-     1728,
-     1210
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-1-02",
-   "text": "See review-1-2-01: the door openings are wall gaps, and the room outlines stay closed.",
-   "applies_to": {
-    "box": [
-     1080,
-     860,
-     1730,
-     1480
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-1-03",
-   "text": "All 20 listed floating stubs stay removed as posts and kerbs.",
-   "applies_to": {
-    "box": [
-     700,
-     780,
-     1600,
-     1420
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-1-07",
-   "text": "The Lion Square kerbs and benches stay removed.",
-   "applies_to": {
-    "box": [
-     1610,
-     595,
-     1715,
-     675
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-1-08",
-   "text": "Manor gate: the walls are joined round the gate pier, with one clean opening at y 766-784.",
-   "applies_to": {
-    "box": [
-     240,
-     730,
-     290,
-     810
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-1-09",
-   "text": "The Lion Springs Tavern is one clean outline (floor-320). Its face on Lion Square has a wall with a gap at door _6ek.",
-   "applies_to": {
-    "box": [
-     1399,
-     654,
-     1490,
-     760
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-1-10",
-   "text": "The raised strip east of the lane is level-0 floor nobody walks, with the solid outline wall-341.",
-   "applies_to": {
-    "box": [
-     1474,
-     902,
-     1498,
-     1011
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "review-1-1-11",
-   "text": "The auction stage front edge is drawn (ledge-337/347, and dashed ledge-346 under the small L1 piece).",
-   "applies_to": {
-    "box": [
-     1100,
-     1175,
-     1205,
-     1200
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "level2-stairs-guessed",
-   "text": "The level-2 pieces (P40, P45-P49, P52, P57) do not show in either height map. They are drawn as rectangles from the brief's boxes.",
-   "applies_to": {
-    "box": [
-     500,
-     780,
-     1660,
-     1060
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "shop-names-from-markers",
-   "text": "Rooms 331 and 332 are named Helbort's Blades and Rosel's Armour Shop from the weapon and armour shop markers only. Check the names against the game map.",
-   "applies_to": {
-    "box": [
-     1355,
-     870,
-     1445,
-     990
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-18",
-   "id": "decorator-stairs-d7-d8",
-   "text": "For the decorator: the flight at x 548-563, y 850-872 rises from Pikeman's Way to the porch gallery. The two flights at x 502-545, y 993-1036 climb from the landing under the Tanners' gallery to the gallery and the guild. All three need stair symbols.",
-   "applies_to": {
-    "box": [
-     497,
-     820,
-     575,
-     1036
+     1700,
+     1080
     ]
    },
    "units": "px"
@@ -484,97 +275,65 @@
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "what": "pipeline run",
    "inputs": {
     "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
     "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
     "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
    },
    "outputs": {
-    "drawing.svg": "31f2c5a54bac08a15b579b21c10e1a9f2b939cff"
+    "drawing.svg": "8bb1c247af36879666f8f82a85e2691a5fb49796"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "what": "pipeline run",
    "inputs": {
-    "cartographer.notes.json": "41a8cb4327ed14eefb9b99e5915b8839b37d740e",
+    "cartographer.notes.json": "67bc0ff7be36810f3db9ffc3538fa1d9de8e5ba2",
     "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
     "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
     "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
    },
    "outputs": {
-    "drawing.svg": "2583e2067103e563c26bbe25b9f49292bd4bcc3e"
+    "drawing.svg": "c01a368c5b7d0badbedec809975fb37e1b2e3bd9"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "what": "pipeline run",
    "inputs": {
-    "cartographer.notes.json": "2ff2b67ed4bc793928bf0643c2892474d86e8ca8",
+    "cartographer.notes.json": "66cddd60124e1b8137015424594e8ecbee4482bd",
     "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
     "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
     "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
    },
    "outputs": {
-    "drawing.svg": "096174d699553c9e9ce032fc9f559ca2d9449167"
+    "drawing.svg": "03ae4cac70997b997ff07a410a1aca52608a0f2b"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-17",
+   "at": "2026-12-19",
    "what": "pipeline run",
    "inputs": {
-    "cartographer.notes.json": "48e009216c4fcc8b0402dcac768dbd47dea3d159",
+    "cartographer.notes.json": "1fddaf2d950b2cc93a18609c7e90cabee239c4da",
     "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
     "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
     "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
    },
    "outputs": {
-    "drawing.svg": "9319ce24a30b04e09024de0bd5337cc09f2d816b"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-18",
-   "what": "pipeline run",
-   "inputs": {
-    "cartographer.notes.json": "a1a731fb7443904aed913416c4b5ae694ea44bb2",
-    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
-    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
-    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
-   },
-   "outputs": {
-    "drawing.svg": "aa90decd6efc771bd8785c34ed7f7c2a8f10e817"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-18",
-   "what": "pipeline run",
-   "inputs": {
-    "cartographer.notes.json": "c680209b6b37dc6f8b50317dbd537926b7ba3500",
-    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
-    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-    "trim.json": "ac6bdb6023ab26231400b3c5e69cbe49d833ad60",
-    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
-   },
-   "outputs": {
-    "drawing.svg": "3ab74179e1915cbd775cb0aca69bfbdbb6bb24e7"
+    "drawing.svg": "14ec26be16a9f1b3c61327f04de3c0650367f028"
    }
   }
  ]
