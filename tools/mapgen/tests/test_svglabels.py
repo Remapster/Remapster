@@ -478,6 +478,31 @@ class DecorVsDrawingTests(Labels):
         shutil.rmtree(self.path('previous'))
         self.run_q('decor-vs-drawing', code=2)
 
+    def test_decor_check(self):
+        """Fixes of 2026-12-20, 7: a fill up to the middle of a wall (245's F019), a line that sticks out of its room
+        (F023). Not: a fill beside the wall, a stencil, water, a line in the room or one that only passes through it."""
+        item = lambda i, kind, d, cls: f'<path id="{i}" data-layer="{kind}" class="{cls}" d="{d}"/>'
+        fill, thin = 'rm-s-detail rm-f-building', 'rm-s-detail'
+        decor = DECOR.replace('</g>', ''.join((
+            item('gold', 'landmarks', 'M500,200 L560,200 L560,300 L500,300 Z', fill),
+            item('gold-in', 'landmarks', 'M503,350 L560,350 L560,400 L503,400 Z', fill),
+            item('pond', 'water', 'M480,200 L500,200 L500,300 L480,300 Z', 'rm-f-water'),
+            item('stall', 'decorations', 'M700,650 L801.5,650', thin),
+            item('stall-in', 'decorations', 'M700,700 L800,700', thin),
+            item('path', 'decorations', 'M400,750 L880,750', thin))) + '</g>')
+        with open(self.path('decor.svg'), 'w') as fh:
+            fh.write(decor)
+        got = self.json_q('decor-check')
+        self.assertEqual([(r['kind'], r['id'], r['on']) for r in got],
+                         [('fill', 'gold', 'wall-1'), ('line', 'stall', 'floor-10')])
+        self.assertGreaterEqual(got[0]['px'], 100)
+        self.assertEqual(got[1]['px'], 1.5)
+        text = self.run_q('decor-check')
+        self.assertIn('gold: its fill lies on the wall wall-1 for', text)
+        self.assertIn('stall: sticks 1.5 px out of the room outline floor-10', text)
+        os.remove(self.path('decor.svg'))
+        self.run_q('decor-check', code=2)
+
 
 class StandaloneTests(unittest.TestCase):
     def test_svgq_without_svglabels(self):

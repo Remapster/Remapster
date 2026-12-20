@@ -104,6 +104,7 @@ TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door
               'water_name': 'water', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
               'floor_link': 'exit'}
 GLYPH_EM = 0.5            # average glyph width, in font sizes
+LEVEL_EM = 0.35           # how far round the text's middle a leader may meet it, in font sizes
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
            'map.subtitle': 'Map #{n}'}
 
@@ -201,7 +202,9 @@ def leader_svg(o, lay):
     side = ld.get('attach', 'auto')
     if side == 'auto':
         side = ('left' if lx < x0 else 'right' if lx > x1 else 'top' if ly < y0 else 'bottom')
-    mid_y = min(max(ly, y0 + lay['size'] * 0.5), y1 - lay['size'] * 0.5) if y1 - y0 > lay['size'] else (y0 + y1) / 2
+    # level from the last bend where that is near the middle of the text: a step of 1 or 2 px reads as a kink
+    slack = max(y1 - y0 - lay['size'], lay['size'] * LEVEL_EM) / 2
+    mid_y = min(max(ly, (y0 + y1) / 2 - slack), (y0 + y1) / 2 + slack)
     end = {'left': (x0 - gap, mid_y), 'right': (x1 + gap, mid_y),
            'top': (min(max(lx, x0), x1), y0 - gap), 'bottom': (min(max(lx, x0), x1), y1 + gap)}[side]
     shape = ld.get('shape', 'straight')

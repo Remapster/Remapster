@@ -27,6 +27,9 @@ Q = None                                     # svgq, set by svgq.helper when it 
 
 ALONG_PX, ALONG_LEN = 4.0, 16.0              # a leader within 4 px of a line for over 16 px runs along it
 BESIDE_PX = 12.0                             # a leader within 12 px of another for over 16 px runs beside it
+WALL_HALF = 1.5                              # half a drawn wall's stroke (docs/style/tokens.css, rm-s-wall_built)
+ON_WALL_LEN = 8.0                            # px of a wall a fill may touch before decor-check names it
+STICKS_OUT = 0.3                             # a decor line with no more of its length than this outside a room is the room's
 STROKE_PX = 2.0                              # a point this near a line sits on its stroke
 FRAME = (64, 1984)                           # the grid frame in px: a label box must lie inside it
 LINE_LAYERS = ('walls', 'walls-hidden', 'interiors', 'buildings', 'decorations', 'landmarks', 'doors', 'stairs')
@@ -405,7 +408,7 @@ def leader_report(lab, scene):
     r = {'id': lid, 'text': ' / '.join(lay['lines']), 'leader': {'points': coords, 'shape': lab['leader'].get(
         'shape', 'straight'), 'length': round(line.length, 1), 'bends': max(len(coords) - 2, 0)},
          'end': end, 'crossings': cross, 'lines_crossed': lines_crossed,
-         'own_outline_crossed': sorted(own & set(lines_crossed)), 'along': runs, 'beside': beside}
+         'own_outline_crossed': sorted(own & set(lines_crossed)), 'along': runs, 'beside': beside, 'kinks': Q.kinks(line)}
     r['notes'] = leader_notes(r)
     return r
 
@@ -445,6 +448,7 @@ def leader_notes(r):
         out.append(f'runs along {x["id"]} ({x["layer"]}) for {x["px"]:g} px')
     for x in r['beside']:
         out.append(f'runs beside the leader of {x["id"]} for {x["px"]:g} px (within {BESIDE_PX:g})')
+    out += r['kinks']
     return out
 
 
@@ -590,7 +594,7 @@ def rank(lab, anchor, target, scene, area, radius, step, clear, soft, avoid, kee
     lay0 = Q.label_layout(_with(lab, {'anchor.map': list(anchor), 'label.offset': [0, 0]}))
     if lay0 is None:
         return []
-    b0 = lay0['box']
+    b0, up = Q.label_shape(lay0).bounds, Q.turned(lay0)
     w, h = b0[2] - b0[0], b0[3] - b0[1]
     hard = [(lay_, n, g) for lay_, n, g in scene.obs if lay_ not in soft] + [('label', n, g) for n, g in avoid]
     softs = [(lay_, n, g) for lay_, n, g in scene.obs if lay_ in soft]
@@ -619,7 +623,7 @@ def rank(lab, anchor, target, scene, area, radius, step, clear, soft, avoid, kee
     if stree is not None:
         pairs = stree.query(boxes, predicate='intersects')
         ns = np.bincount(pairs[0], minlength=len(idx))
-    top, bot = y0[idx], y0[idx] + h
+    top, bot = (x0[idx], x0[idx] + w) if up else (y0[idx], y0[idx] + h)
     grid = np.zeros(len(idx), int)
     for k in range(Q.CELLS + 1):
         gy = Q.ORIGIN + k * Q.CELL
@@ -1243,6 +1247,50 @@ def cmd_decor_vs_drawing(a):
     Q.emit(a, data, text)
 
 
+# ---- decor-check ---------------------------------------------------------------------------------------------------------
+
+def decor_check(drawing, dec):
+    """[{kind, id, on, px, at}] of the decor that reads badly at a line of the drawing: a `fill` that lies on a wall's
+    stroke for over ON_WALL_LEN px, so the wall shows thinner than the others or not at all; and a `line` that is in a
+    room but for an end that sticks out of its outline. Advice: a tower may stand on its wall."""
+    walls = [(it.name, shapely.union_all(it.lines)) for it in drawing.items if it.layer == 'walls' and it.lines]
+    rooms = [(it.name, ring_polygon(it)) for it in drawing.items if it.layer == 'interiors']
+    rooms = [(n, g) for n, g in rooms if not g.is_empty]
+    out = []
+    for it in dec.items:
+        if it.layer == 'water':                   # compose puts it under the walls
+            continue
+        if it.filled and it.tag != 'use' and not it.area.is_empty:
+            reach = it.area.buffer(WALL_HALF - 0.5)
+            for n, g in walls:
+                on = g.intersection(reach)
+                if on.length > ON_WALL_LEN:
+                    out.append({'kind': 'fill', 'id': it.name, 'on': n, 'px': round(on.length, 1), 'at': pts(on)[:2]})
+        elif it.lines:
+            g = shapely.union_all(it.lines)
+            for n, room in rooms:
+                past = g.difference(room.buffer(0.5))
+                if past.is_empty or past.length > STICKS_OUT * g.length:
+                    continue
+                far = max(Point(c).distance(room) for x in getattr(past, 'geoms', [past]) for c in x.coords)
+                out.append({'kind': 'line', 'id': it.name, 'on': n, 'px': round(far, 1), 'at': pts(past)[:4]})
+    return out
+
+
+def cmd_decor_check(a):
+    files = [Q.Doc(Q.find(f), Q.show_path(Q.find(f))) for f in a.file or []] or Q.docs(a)
+    drawing = next((d for d in files if d.kind == 'drawing'), None)
+    dec = next((d for d in files if d.kind == 'decor'), None)
+    if drawing is None or dec is None:
+        raise Q.Wrong('decor-check needs a drawing.svg and a decor.svg: give both with -f')
+    rows = decor_check(drawing, dec)
+    text = [(f'{r["id"]}: its fill lies on the wall {r["on"]} for {r["px"]:g} px' if r['kind'] == 'fill' else
+             f'{r["id"]}: sticks {r["px"]:g} px out of the room outline {r["on"]}')
+            + '  at ' + ' '.join(f'{Q.fmt(x)},{Q.fmt(y)}' for x, y in r['at']) for r in rows]
+    text.append(f'{len(rows)} to look at' if rows else 'nothing lies on a wall or sticks out of its room')
+    Q.emit(a, rows, text)
+
+
 # ---- the command line ---------------------------------------------------------------------------------------------------
 
 def add_parsers(sub, common):
@@ -1261,6 +1309,7 @@ def add_parsers(sub, common):
                    'previous/drawing.svg); -f gives the new one (default the placed drawing.svg)')
     s.add_argument('--decor', help='the decor.svg (default out/decor.svg, else decor.svg)')
     s.add_argument('-l', '--labels', help='the labels.json (default out/labels.json, else labels.json)')
+    sub.add_parser('decor-check', parents=[common], help='decor fills on a drawn wall, lines that stick out of their room')
     s = sub.add_parser('label', parents=[common], help='edit labels.json (out/ only): set, add, rm')
     s.add_argument('action', choices=('set', 'add', 'rm'))
     s.add_argument('args', nargs='+', help='set ID KEY.PATH=VALUE ... (VALUE is JSON or text; KEY= removes it) | '
@@ -1269,4 +1318,4 @@ def add_parsers(sub, common):
 
 
 COMMANDS = {'leaders': cmd_leaders, 'room': cmd_room, 'inside': cmd_inside, 'decor-vs-drawing': cmd_decor_vs_drawing,
-            'label': cmd_label}
+            'decor-check': cmd_decor_check, 'label': cmd_label}

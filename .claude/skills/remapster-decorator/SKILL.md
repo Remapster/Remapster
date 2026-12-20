@@ -47,6 +47,7 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from
 | find where a label fits | `./mgpy svgq.py labelspot --label shop.gems --rank` |
 | change a label | `./mgpy svgq.py label set shop.gems label.offset=[40,-12]` |
 | check the labels and the leaders | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders` |
+| find fills that lie on a wall and lines that stick out of their room | `./mgpy svgq.py decor-check` |
 | make the finished map, then look at it | `./mg compose 246 --preview --role decorator`, `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,original` |
 | look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
 
@@ -67,7 +68,7 @@ Put each thing in the group of its area and name its layer: `water`, `landmarks`
 ## The labels
 
 - The text comes from a file here, never from memory. `note` says which: `gamemap:`, `brief:`, `notes:`, `zone:` or `exits:`.
-- A label sits between two of the grid's horizontal lines (every 128 px from y = 64) and never crosses a wall. If it does not fit: wrap it, make it a size smaller by giving it the next smaller type (`skill/labels.md`), or move it out and give it a leader. `labelspot --rank` proposes these.
+- A label sits between two of the grid's horizontal lines (every 128 px from y = 64), one turned on its side between two vertical ones, and never crosses a wall. If it does not fit: wrap it, make it a size smaller by giving it the next smaller type (`skill/labels.md`), or move it out and give it a leader. `labelspot --rank` proposes these.
 - A label on or beside what it names needs no leader.
 - A shop's leader ends on that room's floor. It may cross one line, the room's outline or the street's edge. It never runs along a line, and two leaders never run side by side closer than 12 px.
 - The exit labels are in `labels.json` from the start. They are yours: move them to fit, inside the frame (64 to 1984), and keep their `id`, `link` and arrow.
