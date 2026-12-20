@@ -10,13 +10,12 @@ import sys
 import tempfile
 import unittest
 
-from tools.mapgen.tests.test_ximap import load
+from tools.mapgen.tests.test_svgq import Q      # the one svgq copy the tests share (svglabels binds to sys.modules')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 AGENT = os.path.join(HERE, '..', 'agent')
 CELLS = os.path.join(REPO, '.claude', 'skills', 'remapster-reviewer', 'cells.py')
-Q = load(os.path.join(AGENT, 'svgq.py'), 'svgq')
 R = Q.extension('svgreach')
 
 SHUT = '7c85e49'          # review 2 of loop 1 on 246: the drawing it reviewed has wall-37 across the Qufim passage
