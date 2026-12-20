@@ -1523,7 +1523,7 @@ def cmd_labelspot(a):
             if el is None:
                 continue
             its = [it for it in d.items if it.el is el or el in it.el.iterancestors()]
-            area = shapely.union_all([it.area for it in its if not it.area.is_empty])
+            area = shapely.union_all([outline_polygon(it) if it.layer == 'interiors' else it.area for it in its])
             break
         if area is None or area.is_empty:
             raise Wrong(f'--within {a.within}: no element or area group with floor of that id')

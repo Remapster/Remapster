@@ -172,7 +172,10 @@ def room_key(lab):
 
 
 def ring_polygon(it):
-    """The inside of an element: its area, else its rings closed (an outline drawn open at its doors)."""
+    """The inside of an element: of a room's outline, drawn open at its doors, with its pieces joined end to end
+    (svgq.outline_polygon); of any other its area, else each of its lines closed on itself."""
+    if it.layer == 'interiors':
+        return Q.outline_polygon(it)
     if not it.area.is_empty:
         return it.area
     polys = [shapely.make_valid(Polygon(pts)) for pts, _ in it.rings if len(pts) >= 3]
@@ -227,7 +230,7 @@ def suggest_anchor(room, data, drawn=None):
 
 def floor_all(d):
     """A drawing's floor: its floor pieces, context, and rooms (an outline drawn open at its doors taken closed)."""
-    parts = [Q.outline_polygon(it) if it.layer == 'interiors' else it.area for it in d.items
+    parts = [ring_polygon(it) if it.layer == 'interiors' else it.area for it in d.items
              if Q.FLOOR_LAYER.match(it.layer) or it.layer in ('interiors', 'context')]
     return shapely.union_all([g for g in parts if not g.is_empty])
 

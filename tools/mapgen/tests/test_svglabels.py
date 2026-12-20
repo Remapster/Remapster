@@ -432,6 +432,22 @@ class InsideAndAtTests(Labels):
         self.run_q('inside', 'floor-10', 700, code=2)
         self.run_q('inside', 'nope', 1, 2, code=2)
 
+    def test_room_open_at_two_doors(self):
+        """The strip between two doors (x 690 to 710) is inside the room: for inside, room, labelspot and leaders."""
+        old = ('<polyline id="floor-10" data-layer="interiors" class="rm-s-detail" '
+               'points="640,600 800,600 800,800 600,800 600,600 620,600"/>')
+        self.assertIn(old, DRAWING)
+        with open(self.path('drawing.svg'), 'w') as fh:
+            fh.write(DRAWING.replace(old, '<path id="floor-10" data-layer="interiors" class="rm-s-detail" d="M690,600 '
+                                     'L600,600 L600,800 L690,800 M710,800 L800,800 L800,600 L710,600"/>'))
+        r = self.json_q('inside', 'floor-10', 700, 700, 650, 700, 750, 700, 700, 590)
+        self.assertEqual([p['inside'] for p in r['points']], [True, True, True, False])
+        self.assertEqual(r['points'][0]['edge_px'], 100)                   # no edge along the strip
+        self.assertEqual(self.json_q('room', '455')[0]['outlines'], [{'id': 'floor-10', 'share': 1.0}])
+        args = ('labelspot', '--size', 120, 30, '--at', 700, 660, '--within', 'floor-10')
+        self.assertIn('[640', json.dumps(self.json_q(*args)))              # wider than either half of the room
+        self.assertIn('[640', json.dumps(self.json_q(*args, '--rank')))
+
     def test_at_reports_decor_fills(self):
         """The statue is an unfilled closed outline in the decor: a point in it is inside, however far its lines."""
         rows = [r for r in self.json_q('at', 230, 230) if r['file'] == 'decor.svg']
