@@ -40,6 +40,25 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "0cbb6d85acbd58409cfc7ee8555261fbff9a9148",
+    "drawing.svg": "7674196e2dd92435437f44e5d0637c0082d2f287",
+    "edges.geojson": "767593b1b57de291b23652ea3069ac65b22f0d2e",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "trim.json": "de8ffe518af8e0b1f8c9f412c24239d1928d6569",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -150,6 +169,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-20"
+  },
+  {
+   "id": "port-jeuno-arrow",
+   "text": "The Port Jeuno arrow has gap 162 and length 64, so that it starts outside the tower's rings. Its anchor, angle and link are unchanged.",
+   "applies_to": {
+    "box": [
+     1380,
+     765,
+     1460,
+     815
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
   }
  ],
  "pending": [
@@ -187,6 +224,24 @@
    "outputs": {
     "decor.svg": "05c30a9ef149b6d8415f7b540bb3c3ba516c7c5c",
     "labels.json": "8e061f8fa7131520b3f69aaaa2cc50d87946c0e4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "0cbb6d85acbd58409cfc7ee8555261fbff9a9148",
+    "drawing.svg": "7674196e2dd92435437f44e5d0637c0082d2f287",
+    "edges.geojson": "767593b1b57de291b23652ea3069ac65b22f0d2e",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "trim.json": "de8ffe518af8e0b1f8c9f412c24239d1928d6569",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   },
+   "outputs": {
+    "decor.svg": "7cfd31da331474abdf2599e55c7d8c2ef80af65f",
+    "labels.json": "700196054e08d7e64e054e31c3c5dc173d9532fc"
    }
   }
  ]

@@ -1,4 +1,4 @@
-# Lower Jeuno, decor, round 2
+# Lower Jeuno, decor, round 3
 
 ## The notes
 
@@ -29,3 +29,10 @@
 - F019, F020 and F021 are fixed; see `replies.json`.
 - The way to Upper Jeuno is longer now. The tower's ring is cut again where it meets the way, and the exit's arrow starts clear of it.
 - Unsure: the Upper Jeuno arrow keeps its measured direction, so it stands beside the way, which curves further north.
+
+## Round 3
+
+- `rolanberry-label`: the road now ends at about y 1570. The arrow starts about 13 px past its end, in its direction, and the label is clear of both. Neither had to move.
+- `stable-stalls`: both stall lines end on the room's outline.
+- F023, F025, F026, F027 and F028 are answered in `replies.json`.
+- Unsure: the Rolanberry arrow lies about 9 px west of the road's middle, because it starts from the exit's measured point.

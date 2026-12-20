@@ -1181,6 +1181,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed here: the stall lines still end at (892,1497) and (904,1477), outside the wall. The note stable-stalls now asks for the same: end both on the room's outline."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both stall lines now end on the room's outline, at (902.7,1476.3) and (891,1496.4). The dot of the stables' leader moved a few px so that it no longer touches a stall line.",
+     "changed": [
+      "stalls.454",
+      "building.stables"
+     ]
     }
    ]
   },
@@ -1251,6 +1262,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The cartographer's cut of the road settles this, so the arrow and the label stay where they were. The arrow starts at (712,1554), about 13 px past the road's end and in the road's direction, and its tip is at (670,1627). The label, x 434 to 644 and y 1624 to 1712, is clear of both. The arrow lies about 9 px west of the road's middle, because it starts from the exit's measured point."
     }
    ]
   },
@@ -1282,6 +1300,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "ring.upper now runs on to ring.tower-outer and ends on it, at (1060,644).",
+     "changed": [
+      "ring.upper"
+     ]
     }
    ]
   },
@@ -1312,6 +1340,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow starts at (1390,775), outside both ring lines and below the stairway. It is 64 px long, like the Upper Jeuno arrow. The label moved 39 px east and 6 px down to stay clear of its tip.",
+     "changed": [
+      "exit.zone_line:z6t4"
+     ]
     }
    ]
   },
@@ -1343,6 +1381,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The forecourt's east side is now 3 px west of the ledge, and its south end 3 px off the gate tower's wall, so both lines show at full width. The Lower Auction House leader still ends inside it.",
+     "changed": [
+      "auction.forecourt",
+      "building.auction-house"
+     ]
     }
    ]
   }
