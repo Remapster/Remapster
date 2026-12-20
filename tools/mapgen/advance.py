@@ -3,20 +3,22 @@
 The coordinator runs it once to start, and once each time an agent it started has finished. In order:
 
 1. The agent in flight, if any (the role whose last agent-in in the run log has no agent-out, accept or agent-time
-   line after it): its wall time, from agent-in to now, goes into the run log (`agent <s> role=R`), and agent-out
-   takes its outputs. A refused attempt (the surveyor's cover) is recorded as usual (review.fail).
+   line after it), once it has finished: its done file (`<run>/sessions/<role>.done`, the launcher's) is there, or
+   the coordinator says so with `--done <role>`. Its wall time, from agent-in to now, goes into the run log
+   (`agent <s> role=R`), and agent-out takes its outputs. A refused attempt (the surveyor's cover) is recorded as usual (review.fail).
 2. The roles' outputs not yet recorded as pending or approved are recorded as pending the owner's check (the owner
    approves at the PR), and the map's files (zones/<zone>/map<N>/ and its ornament file) are committed with the owner
    as author and committer: `ownerName` and `ownerEmail` in local.settings.json, else the repository's git config
    user.name and user.email, never a name written here. `commitTrailer` in local.settings.json, if set, ends each
    message.
-3. Then what `mapgen next` names: compose runs here and is committed; a role or the review gets its sandbox
-   (agent-in --force; the reviewer's with its cell pictures), and the prompt to start its agent with is printed.
+3. Then what `mapgen next` names: compose runs here and is committed; a role or the review gets its sandbox (made
+   on its first run, refreshed after: never discarded; the reviewer's with its changed cells cut), and the round
+   message to start or resume its agent with is printed (session.py; START.md in the sandbox says the same).
    `check` is not in the loop: it is a report for the owner, run once after the loop ends (`mapgen check`).
 
 It stops, and shows `mapgen next`'s decide step, on a failed stage: the coordinator has the final say (SPEC 22.7),
-`mapgen advance <map> --rerun` reruns the failed role from its attempt (agent-in --from-failed) and prints its prompt,
-and `mapgen accept` takes it as it is. It stops too when a review loop ends.
+`mapgen advance <map> --rerun` refreshes the failed role's sandbox (out/ still holds its attempt) and prints the message
+with the errors verbatim, and `mapgen accept` takes it as it is. Every step's time goes into run.json. It stops too when a review loop ends.
 """
 import os
 import re
@@ -143,39 +145,43 @@ def mark_pending(bundle, by='runner'):
 
 # ---- the steps ------------------------------------------------------------------------------------------------------
 
-def prompt(bundle, role, feedback='', repo='.'):
-    """The prompt to start a role's agent with."""
-    from .brief import zone_title
-    folder = S.folder_of(bundle, role)
-    text = (f"Map key: {bundle.map} ({zone_title(bundle.frame(), repo)}). Your sandbox: {folder}{os.sep}. Run every "
-            'command through the wrappers in it (mg, xi, mgpy; .cmd on Windows), from any folder.')
-    if role == S.REVIEWER:
-        return text + ' The cell pictures are cut already, in views/cells/.'
-    if os.path.isdir(os.path.join(folder, S.PREVIOUS)):
-        return text + f' This is a send-back after agent-out refused your last attempt. Feedback: {feedback}'
-    if feedback:
-        return text + f' This is a send-back. Feedback: {feedback} Start from the files out/ holds (writable copies of ' \
-                      'your previous outputs) and fix what the feedback names; do not start over.'
-    return text + ' This is a first run (no send-back).'
+def prompt(bundle, role, repo='.'):
+    """The message to start or resume a role's agent with: session.message, the same words as its START.md."""
+    from . import session as SN
+    return SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo)
 
 
-def start_agent(bundle, role, feedback, out, repo='.', from_failed=False, pin=True):
-    """agent-in for the role, and the prompt to start its agent with."""
-    folder = S.build(bundle, repo, force=not from_failed, role=role, from_failed=from_failed, by='runner', pin=pin)
+def start_agent(bundle, role, feedback, out, repo='.', pin=True):
+    """agent-in for the role (its sandbox made, or refreshed: never discarded), the reviewer's cells, and the message
+    to start or resume its agent with. A failed stage's errors go into the message verbatim."""
+    from . import session as SN
+    SN.clear_done(bundle, role)
+    folder = S.build(bundle, repo, role=role, by='runner', pin=pin)
     out.append(f'agent-in: {folder}')
+    e = SN.last_run(bundle, role) or {}
+    out += [f'warning: {w}' for w in e.get('pin_warnings', [])]
+    cells = None
     if role == S.REVIEWER:
-        out.append(S.cut_cells(bundle, folder))
-    out.append(f'next: start a remapster-{role} agent with this prompt, then run `mapgen advance {bundle.map}` when '
-               'it has finished:')
-    out.append(prompt(bundle, role, feedback, repo))
+        line, cells = S.cut_cells(bundle, folder, repo=repo)
+        out.append(line)
+    if feedback:
+        SN.update_run(bundle, role, feedback=feedback, why='failed stage')
+    if feedback or cells is not None:
+        S.set_start(bundle, role, folder, repo, cells)
+    out.append(f'next: start (or resume) the remapster-{role} agent with this message, then run '
+               f'`mapgen advance {bundle.map} --done {role}` when it has finished:')
+    out.append(prompt(bundle, role, repo))
 
 
-def finish_agent(bundle, role, started, out, repo='.'):
-    """The agent's time into the run log, then agent-out. Stop when agent-out cannot take anything."""
-    folder = S.folder_of(bundle, role)
-    if role != S.REVIEWER and not S.holds_work(folder):
-        raise Stop(f'{folder}{os.sep}out holds only what agent-in put there: the {role} has not finished. Run '
-                   f'`mapgen advance {bundle.map}` again when it has')
+def finish_agent(bundle, role, started, out, repo='.', done=None):
+    """The agent's time into the run log, then agent-out. The agent has finished when its done file is there (the
+    launcher's) or the coordinator says so (`done`, `--done <role>`): Stop otherwise, and when agent-out cannot take
+    anything."""
+    from . import session as SN
+    if done != role and not SN.is_done(bundle, role):
+        raise Stop(f'the {role} is in flight: run `mapgen advance {bundle.map} --done {role}` once its agent has '
+                   'finished')
+    SN.clear_done(bundle, role)
     ended = time.time()
 
     def log_time():                               # from agent-in to the agent's end, logged once agent-out is through
@@ -191,6 +197,7 @@ def finish_agent(bundle, role, started, out, repo='.'):
         return f'{role} refused by agent-out'
     log_time()
     if role == S.REVIEWER:
+        _review_round(bundle)
         out.append(f'agent-out: {R.summary(bundle)}' + (f'; fix notes added to {", ".join(took)}' if took else ''))
         loop = R.active(R.record(bundle)) or R.record(bundle)['loops'][-1]
         r = loop['rounds'][-1] if loop.get('rounds') else {}
@@ -203,6 +210,22 @@ def finish_agent(bundle, role, started, out, repo='.'):
     return role
 
 
+def _review_round(bundle):
+    """run.json's line for the review just taken: its time, its findings by severity and where they went."""
+    from . import session as SN
+    doc = R.record(bundle)
+    loop = R.active(doc) or doc['loops'][-1]
+    r = loop['rounds'][-1]
+    counts = {s: sum(f['severity'] == s for f in r['findings']) for s in R.SEVERITIES}
+    e = SN.last_run(bundle, S.REVIEWER) or {}
+    run = SN.load(bundle)
+    run.setdefault('rounds', []).append({
+        'n': r['round'], 'loop': loop['loop'], 'review': {'start': e.get('start'), 'end': e.get('end'), 'counts': counts},
+        'route': {'first': R.redo(r)[0], 'rerun': [x for x in R.redo(r) if x in R.AGENTS]} if r.get('sent_back') else None})
+    run['round'] = r['round']
+    SN.save(bundle, run)
+
+
 def run_compose(bundle, out):
     from .cli import final_compose
     ok, line = final_compose(bundle)
@@ -210,15 +233,17 @@ def run_compose(bundle, out):
     return 'compose' + ('' if ok else ' failed')
 
 
-def advance(bundle, repo='.', rerun=False, by='runner', pin=True):
-    """Advance the map's run (the module's docstring). Returns (exit code, [lines to print])."""
+def advance(bundle, repo='.', rerun=False, by='runner', pin=True, done=None):
+    """Advance the map's run (the module's docstring). `done` names the role whose agent has finished. Returns
+    (exit code, [lines to print])."""
+    from . import session as SN
     out = []
     try:
         flight = in_flight(bundle)
         if flight and rerun:
             raise Stop(f'the {flight[0]} is still in flight: run `mapgen advance {bundle.map}` when it has finished')
         if flight:
-            did = finish_agent(bundle, flight[0], flight[1], out, repo)
+            did = finish_agent(bundle, flight[0], flight[1], out, repo, done)
             settle(bundle, did, out, repo, by)
         else:
             settle(bundle, 'files', out, repo, by)
@@ -226,7 +251,7 @@ def advance(bundle, repo='.', rerun=False, by='runner', pin=True):
             n = R.next_step(bundle)
             if n['step'] != 'decide' or n['stage'] not in R.AGENTS or not R.reruns_left(bundle, n['stage']):
                 raise Stop(f'--rerun: no failed role to rerun; next: {n["step"]} ({n["why"]})')
-            start_agent(bundle, n['stage'], n['feedback'].get(n['stage'], ''), out, repo, from_failed=True, pin=pin)
+            start_agent(bundle, n['stage'], n['feedback'].get(n['stage'], ''), out, repo, pin=pin)
             return 0, out
         for _ in range(8):                        # compose, then an agent or a stop
             n = R.next_step(bundle)
@@ -235,17 +260,23 @@ def advance(bundle, repo='.', rerun=False, by='runner', pin=True):
                 out += [f'  errors: {e}' for e in n['errors'][:10]]
                 out += [f'  {c}' for c in n['commands']]
                 if n['stage'] in R.AGENTS and R.reruns_left(bundle, n['stage']):
-                    out.append(f'  (to rerun: `mapgen advance {bundle.map} --rerun` runs agent-in --from-failed and '
-                               'prints the prompt; after an accept, `mapgen advance` goes on)')
+                    out.append(f'  (to rerun: `mapgen advance {bundle.map} --rerun` refreshes its sandbox and prints '
+                               'the message with the errors; after an accept, `mapgen advance` goes on)')
                 return 1, out
             if n['step'] == 'done':
+                SN.set_state(bundle, 'ended', end={'at': SN.now(), 'how': n['why']})
                 out.append(f'stop: {n["why"]}')
                 out += [f'  {c}' for c in n['commands']]
                 return 0, out
             if n['step'] == 'compose':
-                settle(bundle, run_compose(bundle, out), out, repo, by)
+                t0 = time.time()
+                did = run_compose(bundle, out)
+                SN.step(bundle, 'compose', t0, ok=did == 'compose')
+                settle(bundle, did, out, repo, by)
             else:
                 role = S.REVIEWER if n['step'] == 'review' else n['step']
+                SN.set_state(bundle, 'review' if role == S.REVIEWER else 'fix' if R.active(R.record(bundle))
+                             else 'build')
                 start_agent(bundle, role, (n.get('feedback') or {}).get(role, ''), out, repo, pin=pin)
                 return 0, out
         raise Stop('advance went round 8 steps without reaching an agent or a stop; run `mapgen next`')

@@ -891,6 +891,8 @@ The scripted cases built for 245 do not all hold on the other maps (`tests/scrip
 
 ### 22.3 Resume from the failed attempt
 
+**Changed 2026-12-19** (tooling plan, P3): sandboxes persist for the whole run. `agent-in` makes a role's sandbox on its first run and refreshes it after: only changed inputs are rewritten, old copies go to `previous/r<k>/` and `previous/<name>`, and out/, scratch/, views/ and notes stay (an output a person changed in zones/ replaces out/'s copy). `--from-failed` is the same as a plain `agent-in`; `--force` starts over. START.md and the round message come from one generator (`session.py`), run.json records the run, and `mapgen advance` waits for the done signal (`--done <role>` or `<run>/sessions/<role>.done`).
+
 `agent-in <map> --role R --from-failed` builds a fresh sandbox from the old one's work, for a send-back after `agent-out` refused the attempt (since 2026-12-17 the coordinator's rerun, 22.7). The old sandbox's outputs (`drawing.svg`; `decor.svg` and `labels.json`; `trim.json`) take the place of the previous outputs from `zones/`, and `previous/` holds its `out/notes.md`, `out/findings.json` and last check report (`<check>.md` and the details). All are read-only, listed in the manifest and grepped by `verify`. The logs start empty, so the attempt gets fresh rounds and previews. It refuses when `out/` has no main output. The skills say what `previous/` means: copy the drawing to `out/`, fix what the report and the feedback name, carry over the notes and findings that hold, and do not redraw from nothing.
 
 ### 22.4 Tracing is allowed
@@ -1106,6 +1108,8 @@ Added 2026-12-18, approved by the owner from an audit of the Southern San d'Oria
 The cartographer's, decorator's and reviewer's skills name these tools where the agents wrote scripts before.
 
 ## 29. Fixes after the Southern San d'Oria run
+
+**Changed 2026-12-19** (tooling plan, P3): sandboxes persist for the whole run. `agent-in` makes a role's sandbox on its first run and refreshes it after: only changed inputs are rewritten, old copies go to `previous/r<k>/` and `previous/<name>`, and out/, scratch/, views/ and notes stay (an output a person changed in zones/ replaces out/'s copy). `--from-failed` is the same as a plain `agent-in`; `--force` starts over. START.md and the round message come from one generator (`session.py`), run.json records the run, and `mapgen advance` waits for the done signal (`--done <role>` or `<run>/sessions/<role>.done`).
 
 Added 2026-12-18, from the audit of the first full run with the reviewer (230, map 1). Each point is one change.
 

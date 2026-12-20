@@ -3,7 +3,7 @@
 `python -m tools.mapgen compose <map>` reads zones/<zone>/map<N>/drawing.svg (the cartographer's), decor.svg and
 labels.json (the decorator's, SPEC 19) and writes map.svg and map.png beside them. decor.svg's `landmarks` and
 `decorations` go to buildings.gen.landmarks and decorations.gen.decor, above the drawing's. The map draws no door
-symbols and no stairs (2026-12-19): a `stairs` or `doors` group in decor.svg, or a `doors` group in an older
+symbols and no stairs (2026-12-19): a `stairs` or `doors` group in decor.svg (or a door symbol or tread inside a group it draws), or a `doors` group in an older
 drawing.svg, is skipped and named in compose.json (`decor_skipped`); steps.gen.stairs and buildings.gen.doors stay
 in the layer contract, empty. It writes the layer contract (every layer of the tokens with its `.gen` groups and,
 for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table below), then adds:
@@ -770,15 +770,38 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level):
 
 def read_decor(path, repo='.', skipped=None):
     """decor.svg's groups as {group: [elements]}, {} when there is none. The groups compose does not draw (`stairs`,
-    `doors`, any other) are left out and, given a list, named in `skipped`."""
+    `doors`, any other) are left out and, given a list, named in `skipped`; so are door symbols and stair treads placed
+    in a group it draws (the map draws neither, 2026-12-19), each named `<group>: <id>`."""
     if not os.path.exists(path):
         return {}
     root = LY.read(path, 'decor').root
     groups = [g for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']
-    if skipped is not None:
-        skipped += [g.get('id') or 'a group with no id' for g in groups if g.get('id') not in DECOR_MAP
-                    and any(isinstance(c.tag, str) for c in g)]
-    return {g.get('id'): [c for c in g if isinstance(c.tag, str)] for g in groups if g.get('id') in DECOR_MAP}
+    if skipped is None:
+        skipped = []
+    skipped += [g.get('id') or 'a group with no id' for g in groups if g.get('id') not in DECOR_MAP
+                and any(isinstance(c.tag, str) for c in g)]
+    out = {}
+    for g in groups:
+        if g.get('id') not in DECOR_MAP:
+            continue
+        keep = []
+        for c in (c for c in g if isinstance(c.tag, str)):
+            for el in [x for x in c.iter() if isinstance(x.tag, str)]:
+                if _not_drawn(el):
+                    skipped.append(f'{g.get("id")}: {el.get("id") or etree.QName(el).localname}')
+                    if el is not c:
+                        el.getparent().remove(el)
+            if not _not_drawn(c):
+                keep.append(c)
+        out[g.get('id')] = keep
+    return out
+
+
+def _not_drawn(el):
+    """A door symbol or a stair tread: the map draws neither (2026-12-19)."""
+    if etree.QName(el).localname == 'use' and (el.get('href') or el.get('{%s}href' % NS['xlink'])) == '#rm-door':
+        return True
+    return bool({'rm-m-step', 'rm-s-step'} & set((el.get('class') or '').split()))
 
 
 def stencils_of(decor):

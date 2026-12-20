@@ -12,7 +12,8 @@ import numpy as np
 from PIL import Image
 from shapely.geometry import Point, box
 
-from tools.mapgen import brief, imgio, notes, review, sandbox
+from tools.mapgen import brief, imgio, notes, review, sandbox, session
+from tools.mapgen import notes as N
 from tools.mapgen import layout as LY
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.imgio import atomic_write
@@ -255,16 +256,28 @@ class AgentInTests(Sandbox):
         self.assertEqual([o['id'] for o in ex['exits']], ['exit.zone_line:z1'])
         self.assertEqual(ex['exits'][0]['label']['text'], 'Out')               # no overrides
 
-    def test_previous_work_and_out(self):
+    def test_exit_zone_names_resolved(self):
+        """exits.json gives each zone name as its text, as compose names it, so svgq reads exits like any label."""
+        repo = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, repo)
+        os.makedirs(os.path.join(repo, 'metadata', 'zones'))
+        with open(os.path.join(repo, 'metadata', 'zones', '100.json'), 'w') as fh:
+            fh.write('{ // West Ronfaure\n}\n')
+        doc = {'exits': [{'id': 'exit.zone_line:a', 'label': {'text': {'key': 'zone.name', 'args': {'zone': 100}}}},
+                         {'id': 'exit.zone_line:b', 'label': {'text': {'key': 'zone.name', 'args': {'zone': 7}}}},
+                         {'id': 'exit.residential:c', 'label': {'text': {'key': 'exit.residential'}}}]}
+        out = sandbox._px_exits(doc, {}, repo)
+        self.assertEqual([o['label']['text'] for o in out['exits']],
+                         ['West Ronfaure', 'Zone 7', {'key': 'exit.residential'}])
+
+    def test_first_run_and_force(self):
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
             fh.write(DRAWING)
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(DRAWING)
-        with self.assertRaises(SystemExit):
-            sandbox.build(self.b, self.repo.root, pin=False)                  # work in out/
-        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
+            fh.write('<svg/>')
+        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)     # --force: start over
         self.assertTrue(os.path.exists(os.path.join(folder, 'drawing.svg')))
-        # out/ starts with a writable copy of the drawing to start from, which is no work of the agent's (SPEC 29)
+        # out/ starts with a writable copy of the drawing to start from (SPEC 29)
         self.assertEqual(os.listdir(os.path.join(folder, 'out')), ['drawing.svg'])
         seed = os.path.join(folder, 'out', 'drawing.svg')
         self.assertTrue(os.access(seed, os.W_OK))
@@ -272,14 +285,8 @@ class AgentInTests(Sandbox):
         with open(seed) as fh, open(os.path.join(folder, 'drawing.svg')) as fp:
             self.assertEqual(fh.read(), fp.read())
         self.assertIn('out/drawing.svg', sandbox.seeded_files(folder))
-        self.assertFalse(sandbox.holds_work(folder))
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
-        folder = sandbox.build(self.b, self.repo.root, pin=False)               # no --force needed
-        with open(seed, 'a') as fh:
-            fh.write('<!-- edited -->')
-        self.assertTrue(sandbox.holds_work(folder))
-        with self.assertRaises(SystemExit):
-            sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertFalse(hasattr(sandbox, 'holds_work'))                          # the done signal says it (B.2)
 
     def test_wrappers_work_from_any_folder(self):
         """SPEC 29: mg, mgpy and xi in the sandbox, read and run, in the manifest; each runs from another folder."""
@@ -398,31 +405,129 @@ class AgentOutTests(Sandbox):
             json.dump([{'id': 'x', 'text': 'a wall I was unsure of', 'by': 'Spalose'}], fh)   # `by` is not grepped
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
 
-    def test_resume_from_the_failed_attempt(self):
-        """SPEC 22: agent-in --from-failed starts the send-back from the work in out/, with its notes and findings in
-        previous/."""
-        failed = HALF
+    def test_a_rerun_keeps_the_attempt(self):
+        """A rerun after a failed stage refreshes the sandbox: out/ keeps the attempt, its notes and findings, and
+        --from-failed (kept for old commands) does the same."""
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(failed)
+            fh.write(HALF)
         with open(self.path('out', 'notes.md'), 'w') as fh:
             fh.write('# notes\nthe east room is a guess\n')
-        with open(self.path('out', 'findings.json'), 'w') as fh:
-            json.dump([{'id': 'east', 'text': 'a guess'}], fh)
-        with self.assertRaises(SystemExit):                                      # out/ holds work
-            sandbox.build(self.b, self.repo.root, pin=False)
-        folder = sandbox.build(self.b, self.repo.root, pin=False, from_failed=True)
-        with open(os.path.join(folder, 'drawing.svg')) as fh:
-            self.assertEqual(fh.read(), failed)
-        for rel in ('previous/notes.md', 'previous/findings.json'):
-            self.assertIn(rel, sandbox.read_manifest(folder))
-        self.assertEqual(os.listdir(os.path.join(folder, 'out')), ['drawing.svg'])      # the writable copy
-        with open(os.path.join(folder, 'out', 'drawing.svg')) as fh:
-            self.assertEqual(fh.read(), failed)
+        for kw in ({}, {'from_failed': True}):
+            folder = sandbox.build(self.b, self.repo.root, pin=False, **kw)
+            with open(os.path.join(folder, 'out', 'drawing.svg')) as fh:
+                self.assertEqual(fh.read(), HALF)
+            self.assertEqual(sorted(os.listdir(os.path.join(folder, 'out'))), ['drawing.svg', 'notes.md'])
+            self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+
+
+def extracted(b, y=100):
+    """The surveyor's replay in the cache's extract/: one layer, and walls.svg with one line at y px."""
+    from tools.mapgen.geolines import clean, walls
+    ex = b.extract
+    os.makedirs(ex, exist_ok=True)
+    h = TC.street(lambda x, yy: np.where(x < 120, 0.0, 6.0))
+    imgio.write_height(ex, 'heightmap.ground', h, {'layer': 'ground', 'range': {'floor': [0.0, 6.0]}})
+    imgio.write_image(ex, 'texturemap.ground', np.zeros((TC.SIZE, TC.SIZE, 3), np.uint8), {'layer': 'ground'})
+    atomic_write(os.path.join(ex, 'walls.svg'), walls.svg([('ground', [clean.Line([(100, y, 0.0), (900, y, 0.0)])])]))
+
+
+class RefreshTests(Sandbox):
+    """Tooling plan B.2: after a role's first run agent-in refreshes its sandbox, never removes it."""
+
+    def start(self):
+        with open(self.path('START.md')) as fh:
+            return fh.read()
+
+    def test_refresh_keeps_the_agents_work(self):
+        for rel, text in (('out/drawing.svg', PX_DRAWING), ('out/notes.md', 'mine'), ('scratch/x.py', 'print(1)'),
+                          ('views/v.txt', 'a view')):
+            with open(self.path(*rel.split('/')), 'w') as fh:
+                fh.write(text)
+        self.assertIn('Round 1 of map', self.start())
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x',
+                                            'text': 'The gate is open.'})
+        folder = sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(folder, self.folder)
+        for rel, text in (('out/drawing.svg', PX_DRAWING), ('out/notes.md', 'mine'), ('scratch/x.py', 'print(1)'),
+                          ('views/v.txt', 'a view')):
+            with open(self.path(*rel.split('/'))) as fh:
+                self.assertEqual(fh.read(), text, rel)
+        self.assertIn('gate', open(self.path('cartographer.notes.json')).read())
+        self.assertTrue(os.path.exists(self.path('previous', 'r1', 'brief.md')))          # the brief names the note
+        self.assertTrue(os.access(self.path('previous', 'r1', 'brief.md'), os.W_OK))
+        start = self.start()
+        self.assertIn('Round 2 of map', start)
+        self.assertIn('cartographer.notes.json', start)
+        self.assertIn('Notes changed since your last run: cartographer:gate.', start)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
-        os.remove(os.path.join(folder, 'out', 'drawing.svg'))
-        with self.assertRaises(SystemExit) as e:                                 # nothing to resume from
-            sandbox.build(self.b, self.repo.root, pin=False, from_failed=True)
-        self.assertIn('no drawing.svg to start from', str(e.exception))
+        sandbox.build(self.b, self.repo.root, pin=False)                       # nothing changed
+        self.assertIn('Inputs changed since your last run: none.', self.start())
+        self.assertFalse(os.path.exists(self.path('previous', 'brief.md')))   # an older change is not "the last"
+        self.assertTrue(os.path.exists(self.path('previous', 'r1', 'brief.md')))
+        runs = session.runs(self.b, 'cartographer')
+        self.assertEqual([r['round'] for r in runs], [1, 2, 3])
+
+    def test_peoples_edits_win(self):
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)                       # nobody touched zones/
+        with open(self.path('out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), PX_DRAWING)
+        self.assertNotIn('a person changed', self.start())
+        edited = PX_DRAWING.replace('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        z = os.path.join(self.b.zone, 'drawing.svg')
+        os.chmod(z, 0o644)
+        with open(z, 'w') as fh:
+            fh.write(edited)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        with open(self.path('out', 'drawing.svg')) as fh:
+            self.assertNotIn('L80,320', fh.read())
+        with open(self.path('previous', 'r2', 'out', 'drawing.svg')) as fh:
+            self.assertIn('L80,320', fh.read())
+        self.assertIn('drawing.svg (a person changed it in zones/', self.start())
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_old_check_files_are_cleared(self):
+        for name in ('drawcheck.json', 'drawcheck.log', 'preview.log'):
+            with open(self.path(name), 'w') as fh:
+                fh.write('{}')
+        self.assertTrue(any('not placed by agent-in' in p for p in sandbox.verify(self.folder, self.repo.root,
+                                                                                pin=False)))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertFalse(os.path.exists(self.path('drawcheck.json')))
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_the_agents_floor_export_passes(self):
+        """A.2: the agent's own `svgq floor --json` export in its folders is no leak of the reference floor."""
+        with open(self.path('scratch', 'floor.geojson'), 'w') as fh:
+            fh.write('{}')
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        with open(self.path('scratch', 'walkable.geojson'), 'w') as fh:
+            fh.write('{}')
+        self.assertTrue(sandbox.verify(self.folder, self.repo.root, pin=False))
+
+    def test_a_retrace_calls_the_remap_hook(self):
+        extracted(self.b, 100)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('walls.svg', sandbox.read_manifest(self.folder))
+        extracted(self.b, 140)                                                 # the surveyor reran
+        with mock.patch('tools.mapgen.sandbox.remap_traced', return_value=['3 ids kept, 1 new']) as hook:
+            sandbox.build(self.b, self.repo.root, pin=False)
+        old, new = hook.call_args[0][2:]
+        self.assertEqual((os.path.relpath(old, self.folder), os.path.relpath(new, self.folder)),
+                         (os.path.join('previous', 'walls.svg'), 'walls.svg'))
+        self.assertIn('Traced ids: 3 ids kept, 1 new', self.start())
+        self.assertEqual(sandbox.remap_traced(self.b, self.folder, old, new), [])     # the stub T1b fills
+
+    def test_pins_warn_not_refuse(self):
+        doc = session.load(self.b)
+        doc['pins']['skills']['cartographer'] = 'old'
+        session.save(self.b, doc)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('skill changed since the run pinned it', session.last_run(self.b, 'cartographer')
+                      ['pin_warnings'][0])
+        self.assertEqual(len(session.load(self.b)['warnings']), 1)
 
 
 COVER_FAILS = {'passed': False, 'goal': 0.98, 'layers': [{'layer': 'ground', 'visible_share': 0.9}],

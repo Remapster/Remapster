@@ -13,7 +13,7 @@ the roles whose approval no longer stands, `notes approve <map> --role R --by WH
 an approval, `notes pending <map> --role R --by WHO --what WHY` a role's outputs as pending (SPEC 21) and `notes add
 <map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. `next <map>` says what step comes
 next on the map, review loop included, and `review <map> --by WHO` starts a new review loop on a finished map (SPEC
-27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `advance <map> [--rerun]` ends the
+27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `advance <map> [--rerun] [--done ROLE]` ends the
 agent in flight (its time into log.txt, agent-out, the pending note, a commit as the owner) and starts the next one,
 printing its prompt; it stops at a failed stage or a review loop's end (SPEC 29). `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
 geometry (`view -h`). `workdir` prints the work root
@@ -215,11 +215,14 @@ def main(argv=None):
     p.add_argument('--no-labels', action='store_true', help='compose: draw no labels, exits included, and leave the '
                    'ornament file alone (the walkable drawing step)')
     p.add_argument('--against', nargs='*', default=[], help='drawsheet: earlier map.png files to set beside it')
-    p.add_argument('--force', action='store_true', help='agent-in: discard the work in the sandbox\'s out/')
-    p.add_argument('--from-failed', action='store_true', help='agent-in: start the new sandbox from the work in its '
-                   'out/ that agent-out refused (SPEC 22)')
-    p.add_argument('--rerun', action='store_true', help='advance: rerun the failed role from its attempt (agent-in '
-                   '--from-failed) and print its prompt')
+    p.add_argument('--force', action='store_true', help='agent-in: start the sandbox over, discarding out/, scratch/, '
+                   'views/ and previous/ (a plain agent-in refreshes it and keeps them)')
+    p.add_argument('--from-failed', action='store_true', help='agent-in: the same as a plain agent-in, which keeps the '
+                   'failed attempt in out/ (kept for old commands)')
+    p.add_argument('--rerun', action='store_true', help='advance: refresh the failed role\'s sandbox and print its '
+                   'message with the errors')
+    p.add_argument('--done', metavar='ROLE', help='advance: the role whose agent has finished (the launcher writes '
+                   '<run>/sessions/<role>.done instead)')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
@@ -313,8 +316,8 @@ def main(argv=None):
     if a.stage == 'advance':
         from . import advance
         if len(a.maps) != 1:
-            p.error('advance <map> [--rerun]: drive the run to the next agent (SPEC 29)')
-        code, lines = advance.advance(Bundle(a.maps[0]), rerun=a.rerun, by=a.by or 'runner')
+            p.error('advance <map> [--rerun] [--done ROLE]: drive the run to the next agent (SPEC 29)')
+        code, lines = advance.advance(Bundle(a.maps[0]), rerun=a.rerun, by=a.by or 'runner', done=a.done)
         print('\n'.join(lines))
         return code
     if a.stage == 'accept':

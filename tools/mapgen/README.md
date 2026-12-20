@@ -4,6 +4,8 @@ Generates Remapster SVG maps from the game's own data. The design is `docs/mapge
 
 **Removed 2026-12-19** (tooling plan, P2): `drawcheck`, `decorcheck` and their calibration, the decorator's stairs and door symbols, compose's stair ramps and `measure treads`. The only role check left is the surveyor's `extract cover`. `all` runs the data stages up to `brief`; `check` is a report, run on its own; a review loop has up to 8 reviews. Struck text below is kept for the record.
 
+**Changed 2026-12-19** (tooling plan, P3): sandboxes persist for the whole run. `agent-in` makes a role's sandbox on its first run and refreshes it after: only changed inputs are rewritten, old copies go to `previous/r<k>/` and `previous/<name>`, and out/, scratch/, views/ and notes stay (an output a person changed in zones/ replaces out/'s copy). `--from-failed` is the same as a plain `agent-in`; `--force` starts over. START.md and the round message come from one generator (`session.py`), run.json records the run, and `mapgen advance` waits for the done signal (`--done <role>` or `<run>/sessions/<role>.done`).
+
 Run from the repo root on Windows, Linux or macOS (needs numpy, shapely, scipy, pillow, pyyaml, jsonschema, lxml, `rsvg-convert`, a C++ compiler for Recast (`$CXX`, else `g++` or `clang++`; on Windows MinGW or LLVM), and moderngl with a headless OpenGL context for the texture render: EGL on Linux, the platform's own elsewhere; its tests skip without it). Only Linux is tested so far. [`docs/mapgen/INSTALL.md`](../../docs/mapgen/INSTALL.md) says how to install all of it on each system.
 
 The FFXI install is a machine setting, never committed: set `FFXI_DIR`, or write `local.settings.json` at the repository root (git ignores it), or pass `--client`:

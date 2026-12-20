@@ -126,6 +126,21 @@ class Loop(unittest.TestCase):
         self.fixes('decorator', 'compose')
         self.assertEqual(R.next_step(self.b)['step'], 'review')
 
+    def test_an_older_round_with_check_done_too(self):
+        """A round saved before 2026-12-19 with `check` in both redo and done: next_step goes on, no StopIteration."""
+        R.start(self.b, 'runner', 'x')
+        R.take(self.b, [finding('decorator')], {})
+        doc = R.record(self.b)
+        doc['loops'][0]['rounds'][0].update(redo=['decorator', 'compose', 'check'],
+                                            done=['decorator', 'compose', 'check'])
+        N._write_status(self.b, 'reviewer', doc)
+        self.assertEqual(R.next_step(self.b)['step'], 'review')
+        doc['loops'][0]['rounds'][0]['done'] = ['decorator', 'check']
+        N._write_status(self.b, 'reviewer', doc)
+        self.assertEqual(R.next_step(self.b)['step'], 'compose')
+        self.fixes('compose')
+        self.assertEqual(R.next_step(self.b)['step'], 'review')
+
     def test_eight_reviews_then_completed_not_rejected(self):
         R.start(self.b, 'runner', 'x')
         for k in range(1, R.REVIEWS + 1):
@@ -254,7 +269,7 @@ class Failures(unittest.TestCase):
         self.assertEqual((nxt['step'], nxt['stage'], nxt['errors']), ('decide', 'cartographer',
                                                                       ['coverage: a gap at (100, 200)']))
         self.assertIn('extra runs left: 3 of 3', nxt['why'])
-        self.assertEqual(nxt['commands'][0], 'rerun: mapgen agent-in 900 --role cartographer --from-failed')
+        self.assertEqual(nxt['commands'][0], 'rerun: mapgen agent-in 900 --role cartographer')
         self.assertEqual(nxt['commands'][-1], "or accept the failed attempt as it is: mapgen accept 900 cartographer "
                                               "--by WHO --why '...'")
         N.mark_pending(self.b, 'surveyor', 'runner', 'x')                   # no run of its own: still open
@@ -400,20 +415,50 @@ class Sandbox(unittest.TestCase):
         self.assertEqual(R.record(self.b)['loops'][0]['why'], 'after the decorator')
 
     def test_previous_review_kept_for_diff(self):
-        """SPEC 28: refilled, the sandbox keeps what the last review saw in previous/, and `svgq diff` compares it."""
-        self.assertFalse(os.path.exists(self.path('previous')))
+        """SPEC 28, tooling plan B.2: refreshed, the sandbox keeps what the last review saw in previous/ (and
+        previous/r1/), and `svgq diff` compares it."""
+        self.assertEqual(os.listdir(self.path('previous')), [])
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
             fh.write(TS.PX_DRAWING.replace('L880,480 L80,480 L80,320', 'L880,480 L80,480'))
-        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer', force=True)
-        with open(self.path('previous', 'drawing.svg')) as fh:
-            self.assertIn('L80,320', fh.read())
-        self.assertIn('previous/drawing.svg', sandbox.read_manifest(self.folder))
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        for rel in (('previous', 'drawing.svg'), ('previous', 'r1', 'drawing.svg')):
+            with open(self.path(*rel)) as fh:
+                self.assertIn('L80,320', fh.read())
+        self.assertFalse(os.path.exists(self.path('previous', 'map.svg')))     # the map did not change
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
         r = subprocess.run([sys.executable, self.path('svgq.py'), 'diff', '--json'], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         diffs = json.loads(r.stdout)
         self.assertEqual((diffs[0]['old'], diffs[0]['new']), ('previous/drawing.svg', 'drawing.svg'))
         self.assertEqual([c['id'] for c in diffs[0]['changed']], ['wall-1'])
+        with open(self.path('START.md')) as fh:
+            self.assertIn('Inputs changed: drawing.svg', fh.read())
+
+    def test_walls_and_round_json_refreshed(self):
+        """The reviewer gets walls.svg; a note a person adds mid-loop is in the next round.json."""
+        with open(os.path.join(self.path('round.json'))) as fh:
+            self.assertEqual(json.load(fh)['new_notes'], ['cartographer:street'])
+        self.write_out([finding('cartographer', 'high', 'B-2')], '## Notes\n- street: followed\n')
+        sandbox.take_out(self.b, self.repo.root, role='reviewer')
+        for step in ('cartographer', 'decorator', 'compose'):
+            R.step_done(self.b, step)
+        N.add_note(self.b, 'decorator', {'id': 'westgate', 'by': 'Akaden', 'kind': 'note', 'why': 'mid-loop',
+                                         'text': 'The Westgate label crosses the terrace line.'})
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        with open(self.path('round.json')) as fh:
+            rd = json.load(fh)
+        self.assertEqual((rd['review'], rd['new_notes']), (2, ['decorator:westgate']))   # not its own fix note
+        self.assertTrue(os.path.exists(self.path('previous', 'r1', 'out', 'findings.json')))
+        self.assertFalse(os.path.exists(self.path('out', 'findings.json')))             # each review writes its own
+        self.assertIn('Notes changed: decorator:westgate', open(self.path('START.md')).read())
+        TS.extracted(self.b, 100)                                         # the surveyor's replay, with walls.svg
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        self.assertIn('walls.svg', sandbox.read_manifest(self.folder))
+        TS.extracted(self.b, 140)                                         # a surveyor rerun retraced it
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        self.assertTrue(os.path.exists(self.path('previous', 'walls.svg')))
+        self.assertIn('walls.svg', open(self.path('START.md')).read())
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
     def test_hand_work_never_reaches_it(self):
         with open(self.path('map.svg')) as fh:
@@ -500,10 +545,12 @@ class Sandbox(unittest.TestCase):
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
     def test_agent_in_cuts_the_cells_and_reuses_what_did_not_change(self):
-        """SPEC 29: agent-in cuts the cells in parallel before the reviewer starts; the next review copies the
-        height, texture and original pictures from the run folder's cells-cache/ when their inputs are the same."""
-        line = sandbox.cut_cells(self.b, self.folder, workers=2)
+        """SPEC 29, tooling plan B.2: mg cuts every drawn cell for the first review; after a refresh only the cells
+        whose map changed and their neighbours, each with before.webp of the map the last review saw, the height,
+        texture and original pictures copied from the run folder's cells-cache/."""
+        line, cut = sandbox.cut_cells(self.b, self.folder, workers=2)
         self.assertRegex(line, r'^\d+ cells in .* 2 workers, 0 pictures from the cache\)')
+        self.assertEqual(cut, 'all')
         cells = sorted(n for n in os.listdir(self.path('views', 'cells'))
                        if os.path.isdir(self.path('views', 'cells', n)))      # beside them index.json (cells.py next)
         self.assertTrue(cells)
@@ -516,12 +563,31 @@ class Sandbox(unittest.TestCase):
         for name in ('map', 'roles', 'height.L0', 'sheet'):           # with its sidecar (`xi px` on a cell picture)
             with open(self.path('views', 'cells', cells[0], f'{name}.json')) as fh:
                 self.assertEqual(json.load(fh)['format'], 'ximap-picture/1')
-        line = sandbox.cut_cells(self.b, self.folder, workers=1)
-        self.assertIn(f'{3 * len(cells)} pictures from the cache', line)
+        self.assertEqual(sandbox.cut_cells(self.b, self.folder, workers=1)[1], [])    # nothing changed
+        with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:
+            fh.write(MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,60"'))
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        self.assertTrue(os.path.exists(self.path('previous', 'map.svg')))
+        line, cut = sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.assertIn('B-2', cut)
+        self.assertNotIn('A-12', cut)
+        drawn = [c for c in cut if c in cells]
+        self.assertIn(f'{3 * len(drawn)} pictures from the cache', line)
+        for c in drawn:
+            self.assertTrue(os.path.exists(self.path('views', 'cells', c, 'before.webp')), c)
         self.assertEqual(sorted(os.listdir(cache)), kept)
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
         with open(os.path.join(self.b.root, 'log.txt')) as fh:
             self.assertIn(' cells ', fh.read())
+
+    def test_changed_cells(self):
+        import numpy as np
+        a = np.zeros((2048, 2048, 4), int)
+        b = a.copy()
+        b[64 + 128 * 3 + 5, 64 + 128 * 7 + 5] = [255, 0, 0, 255]           # one pixel in H-4
+        self.assertEqual(sandbox.cells_differing(a, b), ['G-3', 'H-3', 'I-3', 'G-4', 'H-4', 'I-4', 'G-5', 'H-5',
+                                                         'I-5'])
+        self.assertEqual(sandbox.cells_differing(a, a), [])
 
 
 if __name__ == '__main__':

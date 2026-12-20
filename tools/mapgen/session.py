@@ -1,0 +1,296 @@
+"""A map's run as the roles live it (tooling plan B.2, B.5, B.6): run.json, the pins, and the one generator of START.md
+and the round message.
+
+`<run>/run.json` (format remapster-run/1) is mg's record of the run; nobody else edits it, and it is never committed:
+its session ids and timings go into the PR body. agent-in adds a run to the role (its round, why it runs, the inputs
+that changed since its last run, the old copies' folder in previous/), agent-out ends it (its time, whether it was
+taken, the outputs it changed, and the blobs it took into zones/, which the next refresh compares with zones/ to see a
+person's edit), and `steps` keeps how long each mg step took.
+
+**Pins.** run.json pins each role's skill (one hash over its files' git blobs) and its agent definition
+(.claude/agents/remapster-<role>.md) when the run starts. A later change is logged in run.json `warnings` and printed by
+`mapgen advance`, never refused: a resumed session keeps the system prompt it started with anyway.
+
+**One generator.** `round_text` writes the round message (B.5) from run.json, the notes and the findings, and
+START.md, the sandbox's copy, is the same text under a short header: they cannot drift apart. The message says only
+what changed and what is open, verbatim; standing instructions live in the agent definitions.
+
+**Done.** A role's agent has finished when its done file (`<run>/sessions/<role>.done`, written by the launcher) is
+there, or when the coordinator says so (`mapgen advance <map> --done <role>`)."""
+import hashlib
+import json
+import os
+import subprocess
+import time
+
+from .imgio import atomic_write, json_text
+
+RUN = 'run.json'
+FORMAT = 'remapster-run/1'
+SESSIONS = 'sessions'
+START = 'START.md'
+MAX_REVIEWS = 8
+AGENT_DEFS = '.claude/agents'
+
+
+def path(bundle):
+    return os.path.join(bundle.root, RUN)
+
+
+def now():
+    return time.strftime('%Y-%m-%dT%H:%M:%S')
+
+
+def load(bundle):
+    """run.json, or a new record (not yet written)."""
+    p = path(bundle)
+    if os.path.exists(p):
+        with open(p, encoding='utf-8') as fh:
+            return json.load(fh)
+    return {'format': FORMAT, 'map': bundle.map, 'base': None, 'launcher': 'agent-tool', 'pins': {},
+            'coordinator': {}, 'state': 'build', 'round': 0, 'max_reviews': MAX_REVIEWS, 'roles': {}, 'rounds': [],
+            'steps': [], 'decisions': [], 'warnings': []}
+
+
+def save(bundle, doc):
+    os.makedirs(bundle.root, exist_ok=True)
+    atomic_write(path(bundle), json_text(doc))
+
+
+def _head(repo):
+    try:
+        return subprocess.run(['git', '-C', repo, 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True,
+                              stdin=subprocess.DEVNULL).stdout.strip() or None
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+
+
+def pins(repo='.'):
+    """{'skills': {role: hash}, 'agents': {role: blob}} of the skills and agent definitions as they are now."""
+    from .sandbox import ORDER, SKILLS, git_blob
+    out = {'skills': {}, 'agents': {}}
+    for role in ORDER:
+        d = os.path.join(repo, SKILLS, f'remapster-{role}')
+        if os.path.isdir(d):
+            lines = [f'{n} {git_blob(os.path.join(d, n))}' for n in sorted(os.listdir(d))
+                     if os.path.isfile(os.path.join(d, n))]
+            out['skills'][role] = hashlib.sha1('\n'.join(lines).encode()).hexdigest()
+        a = os.path.join(repo, AGENT_DEFS, f'remapster-{role}.md')
+        if os.path.exists(a):
+            out['agents'][role] = git_blob(a)
+    return out
+
+
+def ensure(bundle, repo='.'):
+    """run.json, started (base commit and pins) when it is new. Returns it, written."""
+    doc = load(bundle)
+    if not doc.get('pins'):
+        doc['base'] = _head(repo)
+        doc['pins'] = pins(repo)
+        save(bundle, doc)
+    return doc
+
+
+def pin_changes(bundle, role, repo='.'):
+    """Warnings for a role whose skill or agent definition changed since the run pinned them, each logged once in
+    run.json `warnings` (with when). A change is never refused (B.2)."""
+    doc = ensure(bundle, repo)
+    cur = pins(repo)
+    out = []
+    for kind, what in (('skills', 'skill'), ('agents', 'agent definition')):
+        was, isnow = doc['pins'].get(kind, {}).get(role), cur[kind].get(role)
+        if was and isnow and was != isnow:
+            w = f'the {role}\'s {what} changed since the run pinned it ({was[:10]} -> {isnow[:10]})'
+            out.append(w)
+            if not any(x.get('what') == w for x in doc.get('warnings', [])):
+                doc.setdefault('warnings', []).append({'at': now(), 'what': w})
+    if out:
+        save(bundle, doc)
+    return out
+
+
+def role_doc(doc, role):
+    return doc.setdefault('roles', {}).setdefault(role, {'session': None, 'agent_id': None, 'cwd': None,
+                                                         'transcript': None, 'runs': []})
+
+
+def runs(bundle, role):
+    return load(bundle).get('roles', {}).get(role, {}).get('runs', [])
+
+
+def next_round(bundle, role):
+    """The round number the role's next run gets: 1 for its first."""
+    return len(runs(bundle, role)) + 1
+
+
+def start_run(bundle, role, cwd, **entry):
+    """A new run of the role (agent-in): {round, why, changed_inputs, ...}. Returns the entry."""
+    doc = load(bundle)
+    r = role_doc(doc, role)
+    r['cwd'] = cwd
+    e = {'round': len(r['runs']) + 1, 'start': now(), **entry}
+    r['runs'].append(e)
+    save(bundle, doc)
+    return e
+
+
+def update_run(bundle, role, **fields):
+    """Set fields on the role's last run."""
+    doc = load(bundle)
+    r = role_doc(doc, role)
+    if not r['runs']:
+        return None
+    r['runs'][-1].update(fields)
+    save(bundle, doc)
+    return r['runs'][-1]
+
+
+def last_run(bundle, role):
+    rs = runs(bundle, role)
+    return rs[-1] if rs else None
+
+
+def took(bundle, role):
+    """{name: blob} of what the role's last agent-out took into zones/, {} when none is recorded."""
+    for e in reversed(runs(bundle, role)):
+        if e.get('took'):
+            return e['took']
+    return {}
+
+
+def step(bundle, name, t0, role=None, **kw):
+    doc = load(bundle)
+    doc.setdefault('steps', []).append({'step': name, **({'role': role} if role else {}), 'start':
+                                        time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(t0)),
+                                        's': round(time.time() - t0, 1), **kw})
+    save(bundle, doc)
+
+
+def set_state(bundle, state, **kw):
+    doc = load(bundle)
+    if doc.get('state') != state or kw:
+        doc['state'] = state
+        doc.update(kw)
+        save(bundle, doc)
+
+
+def done_path(bundle, role):
+    return os.path.join(bundle.root, SESSIONS, f'{role}.done')
+
+
+def is_done(bundle, role):
+    return os.path.exists(done_path(bundle, role))
+
+
+def clear_done(bundle, role):
+    p = done_path(bundle, role)
+    if os.path.exists(p):
+        os.remove(p)
+
+
+# ---- notes and findings, as a round reports them ----------------------------------------------------------------------
+
+def note_hash(note):
+    n = {k: v for k, v in note.items() if k != 'role'}
+    return hashlib.sha1(json.dumps(n, sort_keys=True).encode()).hexdigest()[:12]
+
+
+def note_hashes(bundle, roles):
+    """{'<role>:<id>': hash} of people's notes for these roles: the reviewer's `fix` notes are findings, not notes."""
+    from . import notes as N
+    return {f'{r}:{n["id"]}': note_hash(n) for r in roles for n in N.notes(bundle, r)
+            if n.get('by') != 'reviewer'}
+
+
+def changed_notes(old, new):
+    """Ids of notes new or changed between two note_hashes maps."""
+    return [k for k, h in new.items() if old.get(k) != h]
+
+
+def open_findings(bundle, role):
+    """The findings open for the role, verbatim: zones/findings.json (remapster-findings/1) when there is one, else
+    the `fix` notes the open review loop's last review sent the role."""
+    from . import notes as N
+    from . import review as R
+    p = os.path.join(bundle.zone, 'findings.json')
+    if os.path.exists(p):
+        with open(p, encoding='utf-8') as fh:
+            doc = json.load(fh)
+        if isinstance(doc, dict) and doc.get('format', '').startswith('remapster-findings/'):
+            return [f for f in doc.get('findings', []) if f.get('agent') == role and f.get('status') == 'open']
+    loop = R.active(R.record(bundle))
+    if not loop or not loop.get('rounds') or not loop['rounds'][-1].get('sent_back'):
+        return []
+    prefix = f'review-{loop["loop"]}-{loop["rounds"][-1]["round"]}-'
+    return [{k: v for k, v in n.items() if k != 'role'} for n in N.notes(bundle, role)
+            if n.get('kind') == 'fix' and str(n.get('id', '')).startswith(prefix)]
+
+
+# ---- the generator ------------------------------------------------------------------------------------------------------
+
+def _list(xs):
+    return ', '.join(xs) if xs else 'none'
+
+
+def header(bundle, role, folder, repo='.'):
+    from .brief import zone_title
+    return (f"Map key: {bundle.map} ({zone_title(bundle.frame(), repo)}). Your sandbox: {folder}{os.sep}. Run every "
+            'command through the wrappers in it (mg, xi, mgpy; .cmd on Windows), from any folder.')
+
+
+def round_text(bundle, role, repo='.', cells=None):
+    """The round message for the role's last run (run.json), B.5: what changed and what is open, verbatim."""
+    from .sandbox import REVIEWER
+    e = last_run(bundle, role) or {'round': 1}
+    k = e['round']
+    if role == REVIEWER:
+        from . import review as R
+        loop = R.active(R.record(bundle))
+        n = len(loop['rounds']) + 1 if loop else k
+        counts = {}
+        rnd = loop['rounds'][-1] if loop and loop.get('rounds') else None
+        for f in (rnd or {}).get('findings', []):
+            counts[f['severity']] = counts.get(f['severity'], 0) + 1
+        reran = e.get('roles_reran', [])
+        cells = e.get('cells_changed') if cells is None else cells
+        cells_text = ('all drawn cells (first review)' if cells == 'all' else _list(cells or []) +
+                      (' (before/after crops cut)' if cells else ''))
+        return '\n'.join([
+            f'Review {n} of {MAX_REVIEWS} for map {bundle.map}. Same session, same folder; START.md repeats this.',
+            f'Roles that reran: {_list(reran)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
+            f'Cells changed: {cells_text}.',
+            f'Open findings: {", ".join(f"{v} {s}" for s, v in counts.items()) or "none"}; replies since your last '
+            f'review: {_list(e.get("replies", []))}. Notes changed: {_list(e.get("notes_changed", []))}.'])
+    lines = [f'Round {k} of map {bundle.map}. Same session, same folder; START.md repeats this.']
+    if k == 1 and not e.get('changed_inputs'):
+        lines.append('This is a first run (no send-back).')
+    else:
+        lines.append('Inputs changed since your last run: '
+                     + (', '.join(e['changed_inputs']) + ' (old copies in previous/)' if e.get('changed_inputs')
+                        else 'none') + '.')
+    found = e.get('findings') or []
+    lines.append('Open findings for you, verbatim: ' + ('none.' if not found else ''))
+    lines += [json.dumps(f, ensure_ascii=False) for f in found]
+    if e.get('feedback'):
+        lines.append(f'Failed stage, verbatim: {e["feedback"]}')
+    lines.append(f'Notes changed since your last run: {_list(e.get("notes_changed", []))}.')
+    for w in e.get('remap', []):
+        lines.append(f'Traced ids: {w}')
+    return '\n'.join(lines)
+
+
+def start_md(bundle, role, folder, repo='.', cells=None):
+    """START.md: the header and the round message, the same words."""
+    return (f'# START\n\n{header(bundle, role, folder, repo)}\n\n{round_text(bundle, role, repo, cells)}\n')
+
+
+def message(bundle, role, folder, repo='.', cells=None):
+    """The round message to send the role, saved as sessions/<role>-r<k>.msg and named in run.json. Returns the
+    text: the header (the sandbox and its wrappers) and the round's lines."""
+    text = f'{header(bundle, role, folder, repo)}\n{round_text(bundle, role, repo, cells)}'
+    e = last_run(bundle, role) or {'round': 1}
+    rel = f'{SESSIONS}/{role}-r{e["round"]}.msg'
+    os.makedirs(os.path.join(bundle.root, SESSIONS), exist_ok=True)
+    atomic_write(os.path.join(bundle.root, rel), text + '\n')
+    update_run(bundle, role, message=rel)
+    return text
