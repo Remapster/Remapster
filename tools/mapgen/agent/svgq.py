@@ -37,6 +37,11 @@
     svgq set    ID KEY=VALUE [...]                                        set attributes (points=..., d=..., class=...;
                                                                           KEY= removes one),
     svgq add    AREA 'XML' [--after ID]                                   add an element to an area group
+    svgq traced list [--box ...] [--layer L] [--unused|--used|--moved]    the lines traced from the geometry (walls.svg)
+                                                                          and what the drawing made of each
+    svgq traced copy (ID ... | --box X0 Y0 X1 Y1 | --all) --area AREA     add traced lines to the drawing, ids kept
+                                                                          (svgtraced.py beside this file; its notes
+                                                                          tell the rest)
 
 Every position is px of the 2048 px map, x east, y south, whatever the file's own viewBox (a map.svg in map units is
 read in px too). --json prints JSON instead of text.
@@ -1586,6 +1591,7 @@ def parser():
     mod = _labels_mod(required=False)
     if mod is not None:
         mod.add_parsers(sub, common)
+    add_helpers(sub, common)
     return p
 
 
@@ -1606,6 +1612,44 @@ def _labels_mod(required=True):
         mod.Q = me
         sys.modules['svglabels'] = mod
     return mod
+
+
+# Commands kept in their own files beside this one: {command: module}. Each module has add_parser(sub, common) and
+# run(a), and uses this module as its Q.
+HELPERS = {'traced': 'svgtraced'}
+
+
+def helper(name):
+    """The helper module `name` from beside this file, with this module as its Q; None when the file is not there."""
+    import importlib.util
+    mod = sys.modules.get(name)
+    if mod is not None and getattr(mod, 'Q', None) is sys.modules[__name__]:
+        return mod
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name + '.py')
+    if not os.path.exists(path):
+        return None
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.Q = sys.modules[__name__]
+    sys.modules[name] = mod
+    return mod
+
+
+def add_helpers(sub, common):
+    for cmd, name in HELPERS.items():
+        mod = helper(name)
+        if mod is not None:
+            mod.add_parser(sub, common)
+        else:
+            sub.add_parser(cmd, help=f'(not here: {name}.py is not beside svgq.py)')
+
+
+def run_helper(a):
+    mod = helper(HELPERS[a.cmd])
+    if mod is None:
+        raise Wrong(f'{HELPERS[a.cmd]}.py is not beside {HERE}: this sandbox has no `svgq {a.cmd}`')
+    mod.run(a)
 
 
 COMMANDS = {'list': cmd_list, 'show': cmd_show, 'at': cmd_at, 'floor': cmd_floor, 'rm': cmd_rm, 'set': cmd_set,
@@ -1644,7 +1688,7 @@ def main(argv=None):
             pass
     a = parser().parse_args(argv)
     try:
-        (COMMANDS.get(a.cmd) or _labels_mod().COMMANDS[a.cmd])(a)
+        (COMMANDS.get(a.cmd) or (run_helper if a.cmd in HELPERS else _labels_mod().COMMANDS[a.cmd]))(a)
     except Wrong as e:
         print(f'svgq {a.cmd}: {e}', file=sys.stderr)
         return 2

@@ -23,7 +23,11 @@ Steps, in this order (the only rules that touch a line):
       between two that turn (a clipped corner) becomes the corner where those two meet, when that is within JOG px;
       then Douglas-Peucker at JOG px merges near-straight runs and drops jogs and nicks. A point dropped is at most JOG
       px from the line kept; real corners (further off than JOG) stay where they are, and a curve stays a chain of
-      chords no further than JOG px from it.
+      chords no further than JOG px from it. Then the tiny jogs (Akaden, 2026-12-19: "drop tiny jogs"): two or more
+      segments in a row, each shorter than STEP px (a stepped corner or staircase), become the straight segment between
+      their ends when no point of them is further than STEP_DEEP px from it; and a step shorter than STEP px between
+      two runs that go on parallel (within STEP_DEG) is taken out by putting the shorter run on the longer one's line,
+      when no point moves more than STEP px. Shared points stay.
    b. round: every point to a whole pixel. Points that are one point (shared by lines) stay one; a near-upright or
       near-level segment (at most AXIS px and AXIS_DEG off) keeps its ends on one column or row, so a straight wall
       does not tip over by rounding. Before that, a free end within TEE px of another line on its level is put on it
@@ -56,9 +60,13 @@ STUB = 1.5            # px: an end hook or clipped corner this short is mesh sea
                       # one of 1 to 1.5 px into a 1 px tick (Akaden: drop stubs "under about 1 px")
 JOG = 0.75            # px: Douglas-Peucker tolerance; jogs and nicks in the traced meshes are 0.4 to 0.7 px deep, and
                       # a curve keeps chords within 0.75 px of it (a 60 px radius keeps a point every 19 px or closer)
+STEP = 2.5            # px: a step this short between parallel runs, or a staircase of such steps, is a tiny jog
+                      # (246's walls stepped 1 to 2 px, 0.3 to 0.6 yalm, along straight walls and round corners)
+STEP_DEEP = 1.5       # px: a staircase becomes one segment when it stays this close to it
+STEP_DEG = 15.0       # degrees: runs either side of a step go on parallel within this
 AXIS = 1.0            # px: a segment at most this far and at most AXIS_DEG off upright or level ...
 AXIS_DEG = 5.0        # degrees: ... is drawn exactly upright or level once rounded
-TIDY_MOVE = max(STUB, JOG) + float(np.hypot(AXIS / 2 + 0.5, 0.5))   # px: the most 7a and 7b move a line (2.6)
+TIDY_MOVE = max(STUB, JOG, STEP) + float(np.hypot(AXIS / 2 + 0.5, 0.5))   # px: the most 7a and 7b move a line (3.6)
 
 
 class Line:
@@ -929,7 +937,89 @@ def _straighten(P, closed, shared, counts):
     else:
         keep = _dp_pinned(P, JOG, np.flatnonzero(shared))
         P, shared = P[keep], shared[keep]
+    P, shared = _jogs(P, closed, shared, counts)
     return _corners(P, closed, shared, counts)[0]
+
+
+def _seg_dist(q, a, b):
+    """Distances of points q (N,2) from the segment a-b."""
+    d = b - a
+    L2 = float(np.dot(d, d))
+    t = np.clip(((q - a) @ d) / L2, 0, 1) if L2 > 1e-12 else np.zeros(len(q))
+    return np.hypot(*(q - a - t[:, None] * d).T)
+
+
+def _staircases(P, closed, shared, counts):
+    """Step 7a's staircases: runs of 2 or more segments under STEP px become the segment between their ends."""
+    n = len(P)
+    m = n if closed else n - 1
+    if m < 2:
+        return P, shared
+    short = np.array([np.hypot(*(P[(i + 1) % n, :2] - P[i, :2])) < STEP for i in range(m)])
+    if short.all():
+        return P, shared
+    start = int(np.flatnonzero(~short)[0]) if closed else 0       # a closed line: read from a long segment on
+    drop, i = set(), 0
+    while i < m:
+        s = (start + i) % m
+        if not short[s]:
+            i += 1
+            continue
+        k = 0
+        while i + k < m and short[(start + i + k) % m]:
+            k += 1
+        inner = [(s + t) % n for t in range(1, k)]
+        if k >= 2 and not shared[inner].any():
+            a, b = P[s, :2], P[(s + k) % n, :2]
+            if _seg_dist(P[inner, :2], a, b).max() <= STEP_DEEP:
+                drop.update(inner)
+                counts['jogs'] += 1
+        i += k
+    if not drop:
+        return P, shared
+    keep = [k for k in range(n) if k not in drop]
+    return P[keep], shared[keep]
+
+
+def _jogs(P, closed, shared, counts):
+    """Step 7a's tiny jogs (see the module notes): staircases, then steps between parallel runs."""
+    P, shared = _staircases(P, closed, shared, counts)
+    was = shapely.LineString(Line(P, closed).ring()[:, :2])     # no step may take the line further than STEP from this
+    k = 0
+    while k < len(P):
+        n = len(P)
+        if n < (5 if closed else 4):
+            break
+        h, i, j, l = (k - 1) % n, k, (k + 1) % n, (k + 2) % n
+        k += 1
+        if not closed and (h != i - 1 or l != j + 1 or l >= n):
+            continue
+        if np.hypot(*(P[j, :2] - P[i, :2])) >= STEP or shared[i] or shared[j]:
+            continue
+        u, w = P[i, :2] - P[h, :2], P[l, :2] - P[j, :2]
+        lu, lw = np.hypot(*u), np.hypot(*w)
+        if lu < 1e-9 or lw < 1e-9 or np.dot(u, w) / (lu * lw) < np.cos(np.radians(STEP_DEG)):
+            continue
+        # move the shorter run (its two points) onto the longer run's line, if no point moves more than STEP
+        for move, onto in (((j, l), (h, i)), ((h, i), (j, l))) if lw <= lu else (((h, i), (j, l)), ((j, l), (h, i))):
+            if shared[list(move)].any():
+                continue
+            a, b = P[onto[0], :2], P[onto[1], :2]
+            d = (b - a) / np.hypot(*(b - a))
+            Q = P[list(move), :2]
+            foot = a + ((Q - a) @ d)[:, None] * d
+            if np.hypot(*(Q - foot).T).max() > STEP:
+                continue
+            R = P.copy()
+            R[list(move), :2] = foot
+            keep = [t for t in range(n) if t not in (i, j)]
+            if shapely.hausdorff_distance(was, shapely.LineString(Line(R[keep], closed).ring()[:, :2])) > STEP:
+                continue
+            P, shared = R[keep], shared[keep]
+            counts['jogs'] += 1
+            k = max(0, k - 3)
+            break
+    return P, shared
 
 
 def _round(lines):
@@ -1004,9 +1094,9 @@ def _final(P, closed):
 def tidy(lines, straighten=True):
     """Step 7: straighten, round to whole pixels, drop what collapses (see the module notes). Heights in walls.svg stay
     the traced ones. Without `straighten` (the rounds after the first) only new points are rounded: straightening
-    lines already straightened and rounded would move them again. Returns (lines, counts: stubs, corners, tees, collapsed, and move_px, the most any line moved
+    lines already straightened and rounded would move them again. Returns (lines, counts: stubs, corners, jogs, tees, collapsed, and move_px, the most any line moved
     (Hausdorff distance between it before and after))."""
-    counts = {'stubs': 0, 'corners': 0, 'tees': 0, 'collapsed': 0, 'move_px': 0.0}
+    counts = {'stubs': 0, 'corners': 0, 'jogs': 0, 'tees': 0, 'collapsed': 0, 'move_px': 0.0}
     lines = [Line(ln.pts, ln.closed, ln.height()) for ln in lines]
     counts['tees'] = _tees(lines)
     before = [shapely.LineString(ln.ring()[:, :2]) for ln in lines]
