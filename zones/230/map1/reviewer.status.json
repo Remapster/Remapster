@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "fixing",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -345,10 +345,80 @@
      "done": [
       "cartographer",
       "decorator",
-      "compose"
+      "compose",
+      "check"
      ]
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-19",
+    "how": "3 reviews, and the fixes for the last one made",
+    "seen": [
+     "cartographer:review-1-1-01",
+     "cartographer:review-1-1-02",
+     "cartographer:review-1-1-06",
+     "cartographer:review-1-1-07",
+     "cartographer:review-1-1-08",
+     "cartographer:review-1-1-09",
+     "cartographer:review-1-2-01",
+     "cartographer:review-1-2-02",
+     "cartographer:review-1-2-05",
+     "cartographer:review-1-2-06",
+     "cartographer:review-1-2-08",
+     "cartographer:review-1-2-09",
+     "cartographer:review-1-2-10",
+     "cartographer:review-1-2-12",
+     "cartographer:no-residential-approach",
+     "cartographer:tanners-one-room",
+     "cartographer:review-1-3-08",
+     "cartographer:review-1-3-10",
+     "cartographer:review-1-3-11",
+     "decorator:review-1-1-03",
+     "decorator:review-1-1-04",
+     "decorator:review-1-1-05",
+     "decorator:review-1-2-03",
+     "decorator:review-1-2-04",
+     "decorator:review-1-2-07",
+     "decorator:review-1-2-11",
+     "decorator:review-1-2-13",
+     "decorator:auction-label-side",
+     "decorator:no-auction-block",
+     "decorator:tanners-one-flight",
+     "decorator:raimbroy-on-room-333",
+     "decorator:review-1-3-01",
+     "decorator:review-1-3-02",
+     "decorator:review-1-3-03",
+     "decorator:review-1-3-04",
+     "decorator:review-1-3-05",
+     "decorator:review-1-3-06",
+     "decorator:review-1-3-07",
+     "decorator:review-1-3-09"
+    ],
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+      "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "1fddaf2d950b2cc93a18609c7e90cabee239c4da",
+      "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+      "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+      "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+     },
+     "decorator": {
+      "decorator.notes.json": "80675533c85d9688fac956d4021599ec3188b771",
+      "drawing.svg": "14ec26be16a9f1b3c61327f04de3c0650367f028",
+      "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+      "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+      "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -371,6 +441,11 @@
    "by": "reviewer",
    "at": "2026-12-19",
    "what": "loop 1 review 3: 11 findings, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "what": "loop 1 completed: 3 reviews, and the fixes for the last one made"
   }
  ]
 }
