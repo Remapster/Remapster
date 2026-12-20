@@ -7,7 +7,11 @@ The height maps are named fixtures (FIXTURES), built in px from shapes, never fr
 - `stacked_245`: rooms 458 (upper, 6.1 yalm) and 461 (lower, -5.9 yalm) of Lower Jeuno, their floors and doors read
   from the committed zones/245/map1 (walkable.geojson and features.geojson, map units times 4): layer L0 shows 458 over
   the street, and walls round 461; layer `lower` shows 461 alone. brief.md holds their Rooms rows;
-- `canal`: water (water.webp) in a band across the street, a bridge drawn as floor over it."""
+- `doorways`: room 7 (0 yalm, u 400..600, v 400..560), its floor running on west through the entrance _in (its
+  sub-area box outside, before the door) into the street, an inner door _mid in a wall at u 500, and _up, a door of
+  the room over it; brief.md's box takes in some of the street;
+- `canal`: water (water.webp) in a band across the street, a bridge drawn as floor over it, and a
+  room drawn open at its door over its east end."""
 import json
 import math
 import os
@@ -121,6 +125,24 @@ def fixture_stacked_245(d):
             '_doors': doors}
 
 
+def fixture_doorways(d):
+    street, hall, back = (300, 300, 390, 660), (400, 400, 498, 560), (502, 400, 600, 560)
+    write_layer(d, 'L0', [(street, 0.0), (hall, 0.0), (back, 0.0), ((388, 476, 402, 484), 0.0),
+                          ((496, 476, 504, 484), 0.0)], grid=SIZE)
+
+    def feat(kind, g, **kw):
+        return {'type': 'Feature', 'properties': {'kind': kind, **kw}, 'geometry': shapely.geometry.mapping(box(*g))}
+    size = [2.5, 3.0, 0.2]
+    feats = [feat('door', (394.7, 476, 395.3, 484), rid='_in', world=[0, 0, 1.5], size=size),
+             feat('door', (499.7, 476, 500.3, 484), rid='_mid', world=[0, 0, 1.5], size=size),
+             feat('door', (549.7, 476, 550.3, 484), rid='_up', world=[0, 0, 9.5], size=size),
+             feat('sub_area', (370, 466, 390, 494), rid='m1', param=7, world=[0, 0, 2.0], size=[6, 4, 6])]
+    brief = '\n'.join(['## Rooms', '', '| sub-area | floor (yalm²) | height (yalm) | box (px) | layer | doors |',
+                       '|---|---|---|---|---|---|', '| 7 | 3000 | [0, 1] | (360, 400) to (600, 560) | L0 | _in, _mid, _up |'])
+    return {'features.geojson': json.dumps({'type': 'FeatureCollection', 'units': 'px', 'features': feats}),
+            'brief.md': brief}
+
+
 def fixture_canal(d):
     write_layer(d, 'L0', [((80, 80, 880, 480), 0.0), ((80, 240, 880, 320), -3.0)])
     water = np.zeros((SIZE, SIZE, 4), np.uint8)
@@ -131,12 +153,14 @@ def fixture_canal(d):
 <rect id="floor-1" class="rm-f-floor_built" x="80" y="80" width="800" height="160"/>
 <rect id="floor-2" class="rm-f-floor_built" x="80" y="320" width="800" height="160"/>
 <rect id="floor-3" class="rm-f-floor_built" x="400" y="230" width="40" height="100"/>
+<path id="floor-4" data-layer="interiors" class="rm-s-detail" d="M800,270 L800,230 L900,230 L900,330 L800,330 L800,290"/>
 <path id="wall-9" class="rm-s-wall_built" d="M300,100 L370,100 L400,130"/>
 </g>''')
     return {'drawing.svg': drawing, 'decor.svg': decor}
 
 
-FIXTURES = {'street': fixture_street, 'stacked_245': fixture_stacked_245, 'canal': fixture_canal}
+FIXTURES = {'street': fixture_street, 'stacked_245': fixture_stacked_245, 'doorways': fixture_doorways,
+            'canal': fixture_canal}
 
 
 class Folder(unittest.TestCase):
@@ -340,6 +364,33 @@ class RoomTests(Folder):
         self.assertEqual(none['area_yalm2'], 0)
 
 
+class DoorwayTests(Folder):
+    FIXTURE = 'doorways'
+
+    def test_floor_is_cut_at_the_doors(self):
+        """The floor runs on through both doorways: the street stays out, the back room in, each door open."""
+        data = self.json('room', 7, '--open-doors')
+        self.assertEqual(data['open_at'], ['_in', '_mid'])
+        self.assertGreaterEqual(data['outline_box'][0], 394)               # nothing of the street
+        self.assertEqual(data['outline_box'][2], 600)
+        self.assertAlmostEqual(data['area_yalm2'], 2 * 98 * 160 / PPY ** 2, delta=10)
+        doors = {r['door']: r for r in data['doors']}
+        self.assertEqual([doors[d]['entrance'] for d in ('_in', '_mid', '_up')], [True, False, False])
+        self.assertTrue(doors['_up']['other_storey'])                      # a door of the room over it
+        self.assertFalse(doors['_up']['meets_outline'])
+        lines = d_lines(data['d'])
+        for u in (395, 500):
+            self.assertFalse(any(ln.intersects(LineString([(u, 477), (u, 483)]).buffer(1)) for ln in lines), u)
+        self.assertIn('_up is on another storey', self.measure('room', 7))
+
+    def test_closed(self):
+        """Without --open-doors the outline is one closed ring, through the inner door."""
+        data = self.json('room', 7)
+        self.assertEqual(len(data['rings']), 1)
+        self.assertGreaterEqual(data['outline_box'][0], 394)
+        self.assertNotIn('runs_on_at', data)
+
+
 class WaterTests(Folder):
     FIXTURE = 'canal'
 
@@ -350,7 +401,8 @@ class WaterTests(Folder):
         self.assertIsNone(data['minus_floor'])
         cut = self.json('water', 0, 0, 1024, 1024, '--minus-floor')
         self.assertEqual(cut['minus_floor'], 'out/drawing.svg')
-        self.assertEqual(len(cut['polygons']), 2)                          # the bridge splits it
+        self.assertEqual([p['box'] for p in cut['polygons']],              # the bridge splits it; the room, drawn open
+                         [[440, 240, 800, 320], [80, 240, 400, 320]])      # at its door, counts whole
         self.assertTrue(all(re.fullmatch(r'[MLZ\d, ]+', p['d']) for p in cut['polygons']))   # whole px
         out = self.measure('water', 0, 0, 1024, 1024, '--minus-floor', '--into', 'out/decor.svg', '--area', 'canal')
         self.assertIn('wrote water-1 into canal in out/decor.svg', out)
