@@ -20,7 +20,10 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
 
 `applies_to` names what a note is about: any of `sub_area` (an id), `box` ([u0, v0, u1, v1] map units), `feature`
 (a feature id of features.geojson) and `name`. Note kinds that tools act on:
-- `exclude`: no floor, room or door is expected there (the brief, the criteria);
+- `exclude`: no floor, room or door is expected there (the brief, the criteria). On a `sub_area` or a `box` (both:
+  that sub-area inside the box; `h`, [lo, hi] yalm, limits it to those heights), in the surveyor's or the
+  cartographer's notes, it counts as a `notfloor` op of the trim (notfloor.py): the next `extract build` takes the
+  floor out of walkable.geojson and the level height maps;
 - `floor`: floor there is not walkable, for the reason in `reason`; the brief lists it with that reason;
 - `review`: a spot (`name`, `box`) the review sheets crop;
 - `fix`: a problem the reviewer found (`severity`, `category`, `applies_to` its `cell` and `box` in px, `units`: px).

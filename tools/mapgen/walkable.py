@@ -7,6 +7,8 @@
    majority piece.
 2. Per piece: the POC union (weld, closing, simplify, specks), intersected with the piece's cells grown by one cell,
    minus the wall-between-floors cells. Sub-area bakes give one `interior` per sub-area the same way.
+   Floor the trim's `notfloor` ops or the owner's `exclude` notes mark (notfloor.py) counts as not reached
+   throughout, and summary.json's `notfloor` lists it.
 3. Water triangles are kept if their water spans touch reached floor in 3D (within climb), or are reached (`wade`).
 4. Hidden edges: level-0 outline and inner edges under level-1+ pieces.
 5. Edges: piece outlines with a `side` from what lies beyond, and inner edges from the span grid (unlinked
@@ -28,6 +30,7 @@ from shapely.ops import linemerge
 from . import bake as B
 from . import collision
 from . import features as F
+from . import notfloor as NF
 from . import reach as R
 from .bundle import feature, polygons, stable_id
 from .frame import project
@@ -588,16 +591,20 @@ def build(bundle):
     fh = R.floor_h(main)
     seen = set()
     feats, edges = [], []
-    summary = {'pieces': [], 'interiors': [], 'unreached': [], 'water': []}
+    off, listed = NF.by_bake(bundle)                  # what the trim and the notes say is not floor (notfloor.py)
+    off_main = off.get('main', np.zeros(len(fh), bool))
+    summary = {'pieces': [], 'interiors': [], 'unreached': [], 'water': [], 'notfloor': listed}
 
     # 1-2. pieces
     zsel = np.flatnonzero((source == 0) & ~water)
     zt3 = tri3d_of(tris, idx[zsel])
-    reached_dry = rc['main_reached'] & (main['area'] == B.AREA_FLOOR)
+    reached_dry = rc['main_reached'] & (main['area'] == B.AREA_FLOOR) & ~off_main
     piece_of, _, pairs = assign(main, zt3, rc['main_piece'], reached_dry, climb)
     reach_off = params['reach'] == 'off'
     if reach_off:
         piece_of = nearest_piece(tri2d[zsel], piece_of)
+        if off_main.any():
+            piece_of[assign(main, zt3, np.zeros(len(fh), np.int64), off_main, climb)[0] >= 0] = -1
         pairs = np.stack([np.arange(len(piece_of)), piece_of], axis=1)[piece_of >= 0]
     summary['triangles'] = {'floor': int(len(zsel)), 'kept': int((piece_of >= 0).sum()),
                             'dropped': int((piece_of < 0).sum()), 'off_frame': off_frame}
@@ -606,7 +613,7 @@ def build(bundle):
                         level=level_of_piece(rc, reached_dry)[piece_of[kept]])
     edge_recs, (wi, wj) = inner_edges(main, reached_dry, rc['main_level'], params)
     walls = wall_polygon(cf, wi, wj, params['min_wall'])
-    pieces = rc['main_piece']
+    pieces = np.where(off_main, -1, rc['main_piece'])
     piece_levels = level_of_piece(rc, reached_dry)
     by_level = {}
     for p, sel, cells, poly in piece_polygons(pairs, piece_of, pieces, tri2d[zsel], reach_off, params):
@@ -653,6 +660,10 @@ def build(bundle):
         sel = source == sa
         t3 = tri3d_of(tris, idx[sel])
         rd = rc[f'sa{sa}_reached'] & (s['area'] != 0)
+        if f'sa{sa}' in off and (rd & off[f'sa{sa}']).any():
+            rd &= ~off[f'sa{sa}']
+            if not rd.any():
+                continue                             # the whole room is not floor
         lab, _, _ = assign(s, t3, np.zeros(len(s['y']), np.int64), rd, climb)
         keep = lab >= 0
         poly = union_polygon(tri2d[sel][keep], params)

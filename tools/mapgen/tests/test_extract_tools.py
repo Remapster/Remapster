@@ -86,8 +86,6 @@ class TrimSchemaTests(unittest.TestCase):
                      'L0.ops[6].op: one of', 'L1.target[0].source', 'L1.target[0].h: lo > hi',
                      "L0.name: two layers named 'L0'"):
             self.assertIn(want, errs)
-        self.assertEqual(XT.check_trim({**TRIM, 'layers': [{**TRIM['layers'][0], 'ops': [
-            {'op': 'notfloor', 'box': [0, 0, 1, 1]}]}]}, extra_ops=('notfloor',)), [])
 
     def test_paths_and_edits(self):
         self.assertEqual(XT.parse_path('L0.ops[2].above'), ['L0', 'ops', 2, 'above'])

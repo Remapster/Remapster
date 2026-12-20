@@ -718,6 +718,15 @@ Added 2026-12-15 after the owner's review of attempt 4. Missing shops, the broke
 - `drop`: remove meshes by id, or triangles by box and height;
 - `keep`: spare meshes or triangles from every drop and cut, for context the game map shows (the fountain, the tower's arcs, the full stairways).
 - `scenery`: tag meshes as scenery, context that is not part of the place (245's Upper Jeuno rampart band at +122). Scenery renders like anything else, and the tag is kept for the drawing and ornament steps.
+- `notfloor` (added 2026-12-20, tooling plan T8): floor the bake walked onto that is not floor: a cart, a crate, a roof ornament, a canopy top. It takes a `box`, a `source`, `ids` or `names` (the floor lying on those meshes; all given keys must hold), with `h` and `why`, and holds for the whole map, whichever layer it is in. See "Not floor" below.
+
+**Not floor (added 2026-12-20, tooling plan T8, `tools/mapgen/notfloor.py`).** On 235 the bake reached two carts and three roof diamonds (P21 to P25). They stood in the data as level 1, and no role could take them out. A `notfloor` op does:
+- its spans leave `reached`, as a vehicle's do, so cover, the targets, the height ranges, the cuts' floor surface and the floor nobody walks all leave them out. `extract cover` lists each op with the floor it took out, and says when an op marks none;
+- the `walkable` stage leaves them out of its pieces and rooms, and `geometry/summary.json` lists them under `notfloor`. The level height maps, compose's tone and the brief follow from that. `extract build` (so the surveyor's agent-out) reruns `walkable` and `heights` first when the ops changed; taking an op out brings the floor back;
+- it changes no pixel of the layer maps (a `drop` takes the object out of the picture). Each layer height map's sidecar lists the outlines in px (`notfloor`), and `measure outline`, `room` and `drops` leave them out;
+- an owner's `exclude` note on a `sub_area` or a `box` (both: that sub-area inside the box; optionally `h`), in the surveyor's or the cartographer's notes, counts as such an op. A note on a `feature` (a door) does not;
+- `extract rooms --small` lists candidates: the walkable pieces above level 0 under 20 yalm², the mesh under each, whether an op covers it already, and an op to paste. Landings and balconies are on the list too, so each needs a look.
+It takes floor away; it does not move floor to another level.
 
 Stacked spaces (a shop under a shop, a secret room under a back room) get their own layer, or a box cut, as the agent judges. The format is in `tools/mapgen/extract.py`.
 
