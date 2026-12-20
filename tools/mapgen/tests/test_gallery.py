@@ -38,10 +38,6 @@ class GalleryTests(unittest.TestCase):
             self.assertGreater(Image.open(p).size[1], 150 + 40)   # 100 px image + several caption lines
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class CaptionTests(unittest.TestCase):
     def test_no_caption_draws_stairs_or_door_symbols(self):
         """The map draws no stairs and no door symbols (2026-12-19): a caption says what is still wanted at a flight
@@ -53,3 +49,8 @@ class CaptionTests(unittest.TestCase):
         for s in doc['spots']:
             self.assertIsNone(re.search(r'treads?\b|door symbol|steps? drawn|stairs drawn', s['caption'], re.I),
                               f'{s["id"]}: {s["caption"]}')
+
+
+if __name__ == '__main__':
+    unittest.main()
+

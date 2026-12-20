@@ -431,6 +431,10 @@ class Reading(unittest.TestCase):
         self.assertIn('1 findings, 1 open, 0 fixed, 0 withdrawn, 0 accepted.', pr)
         self.assertIn('Before the last `mg fresh`, earlier runs: 3 findings, 2 fixed, 1 withdrawn; not counted above.',
                       pr)
+        F.merge_delta(doc, delta(changes=[{'id': 'F003', 'status': 'open', 'why': 'still there'}]), 2, 2)
+        pr = F.render_pr(doc)                                                     # reopened in this run: this run's
+        self.assertIn('2 findings, 2 open, 0 fixed, 0 withdrawn, 0 accepted.', pr)
+        self.assertIn('earlier runs: 2 findings, 2 fixed; not counted above.', pr)
         self.assertNotIn('Before the last', F.render_pr(self.doc))               # no fresh: no such line
 
 

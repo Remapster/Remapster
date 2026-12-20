@@ -1149,7 +1149,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 **Commits.** One after each `agent-out`, each `compose` and each review, with the map's folder in `zones/` and its ornament file, by `ownerName` and `ownerEmail` of `local.settings.json` (else git's user), ending with `commitTrailer` if set. Merging the PR approves the roles' outputs (section 21).
 
-**The end.** `sheets` runs, the sheets are committed, and `<run>/pr/body.md` has the PR's text: how the run ended, the findings, failures let through, decisions, times and session ids. The findings are counted for this run only, those raised since the last `mg fresh`; the earlier runs' get one short line of their own (2026-12-20).
+**The end.** `sheets` runs, the sheets are committed, and `<run>/pr/body.md` has the PR's text: how the run ended, the findings, failures let through, decisions, times and session ids. The findings are counted for this run only, those raised since the last `mg fresh` and older ones the reviewer or a person ruled on again since; the earlier runs' get one short line of their own (2026-12-20).
 
 **Files of a run** (`<run>/`): `run.json` (mg's record), `run.lock`, `sessions/<role>-r<k>.msg`, `.json` and `.err`, `agents.json` and `role-settings.json`, the sandboxes, `timings.tsv`, `pr/`.
 

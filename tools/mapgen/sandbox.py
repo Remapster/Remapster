@@ -1535,9 +1535,9 @@ def _no_stairs_or_doors(folder, R):
             continue
         found = stairs_or_doors(p, kind)
         if found:
-            more = f' and {len(found) - 20} more' if len(found) > 20 else ''
+            more = f' and {len(found) - 80} more' if len(found) > 80 else ''
             bad.append(f'out/{name}: {len(found)} shapes of stairs or door symbols, which the map does not draw; take '
-                       f'them out (the doors stay openings in the walls): {", ".join(found[:20])}{more}')
+                       f'them out (the doors stay openings in the walls): {", ".join(found[:80])}{more}')
     if bad:
         raise SystemExit(f'{folder}: the map draws no stairs and no door symbols, nothing copied:\n  ' + '\n  '.join(bad))
 
