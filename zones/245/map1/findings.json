@@ -72,6 +72,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -106,6 +112,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -146,6 +158,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -180,6 +198,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -195,7 +219,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 1,
    "title": "Leaders run over room outlines and door symbols.",
@@ -273,6 +297,13 @@
      "round": 3,
      "by": "decorator",
      "text": "Fixed both leaders. Holy Owen's Square: the dot moved from (1088,790) on the planter's inner edge to (1085,803), on open paving between the planter and the monument's plinth (about 7 px from each, off the x=1088 grid line). The leader now runs north-north-west midway between tree rings owen.shrub3 and owen.shrub4 (about 6 px from each), then level into the label, which has not moved. Neptune's Spire Inn: the dot can not go inside room 455 as suggested. The inn's floor is drawn only as room outline (floor-12/floor-13), not as drawn floor, and decorcheck refused a dot at (1245,828): 12.7 yalm off any floor. So the dot is on the street at (1197,804), at the inn's north-west front, about 12 px from wall-984 and wall-905. The leader crosses wall-905 once and runs over open paper north of the inn, between the two ring arcs. It then goes down east of the inn and level into the label. It no longer crosses wall-912, the inn's room outline, the corridor outline or any door symbol. Owner: if the leader should end inside the inn, room 455 needs drawn floor that decorcheck counts."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -288,7 +319,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 1,
    "title": "About 40 wall stubs of 2 to 16 px stand on the street floor.",
@@ -344,6 +375,13 @@
      "round": 3,
      "by": "cartographer",
      "text": "Cut wall-1049, wall-1053 and wall-1295 at G-11/a3. Merged about 50 other joiner stubs into the walls they meet (points unchanged), so lint now lists 3 stubs: wall-970, wall-1300 (joiners across layers) and wall-928 (end of a traced line before it runs on hidden under bar P12)."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -378,6 +416,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -418,6 +462,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -452,6 +502,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -486,6 +542,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -520,6 +582,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -535,7 +603,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 2,
    "title": "The stacked rooms are drawn as union outlines: floor-21 for rooms 458/461 and…",
@@ -566,6 +634,13 @@
      "round": 3,
      "by": "cartographer",
      "text": "Not fixed, by instruction: drawing the parts of rooms 461 and 460 under the walkway (floor-1305, floor-1306, floor-24, floor-25) in walls-hidden made drawcheck fail: 'rooms: sub-area 460: 0.65 of its floor is inside a closed shape in interiors (want 0.85)', the same for 461 (0.65), and 'empty rooms: a 2.7 yalm line in walls-hidden is inside the room of sub-area 460 at (997.6, 1184.3)'. The passing version (solid interiors outlines) is kept; coordinator to decide."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -600,6 +675,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -634,6 +715,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -668,6 +755,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -702,6 +795,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   }
