@@ -51,11 +51,11 @@
         "align": "center",
         "offset": [
           0,
-          0
+          -4
         ],
         "text": "Victory Square"
       },
-      "note": "gamemap: printed at (1000-1290, 1015), over what are stairs here; moved down into the open square between the plinths",
+      "note": "gamemap: printed at (1000-1290, 1015), over what are stairs here; moved down into the open square between the plinths; raised 4 px, clear of the auction court outline (review-1-3-07)",
       "type": "place"
     },
     {
@@ -156,30 +156,31 @@
     {
       "anchor": {
         "map": [
-          684,
-          1006
+          689,
+          1003.5
         ]
       },
       "id": "shop.raimbroy",
       "label": {
         "align": "right",
         "offset": [
-          -214,
-          -452
+          -139,
+          140.8
         ],
-        "text": "Raimbroy's Grocery"
+        "text": "Raimbroy's Grocery",
+        "wrap": 200
       },
       "leader": {
         "points": [
           [
-            -127,
-            -452
+            -61,
+            125.5
           ]
         ],
         "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed at (105-470, 555), straight leader to the shop's door (restaurant marker 724,985); anchor at the west end of the door gap so the leader leaves the shop at once; no closer place fits in the ring",
+      "note": "gamemap: printed at (105-470, 555) with a long leader; notes: raimbroy-on-room-333 (the shop is room 333). Nothing near the room fits the name; the anchor is just inside the room's door gap (its only edge on drawn floor), and the leader crosses the street south-west over open paper and runs level into the text (review-1-3-06, -09)",
       "room": 333,
       "type": "building"
     },
@@ -194,12 +195,12 @@
       "label": {
         "align": "right",
         "offset": [
-          -33,
+          -38,
           34.5
         ],
         "text": "Tanners' Guild"
       },
-      "note": "gamemap: printed at (150-370, 1150) with a long leader; moved right beside the guild (room 326) on its west, no leader, so no leader runs through the guild (review-1-2-03)",
+      "note": "gamemap: printed at (150-370, 1150) with a long leader; moved right beside the guild (room 326) on its west, no leader, so no leader runs through the guild (review-1-2-03); nudged 5 px west, clear of the guild outline (review-1-3-07)",
       "room": 326,
       "type": "building"
     },
@@ -214,13 +215,13 @@
       "label": {
         "align": "right",
         "offset": [
-          39.5,
-          110.6
+          35.5,
+          118.6
         ],
         "text": "Taumila's Sundries",
         "wrap": 170
       },
-      "note": "gamemap: printed at (175-515, 1232) with a long leader; moved right under the shop (room 330), two lines, no leader, so no leader runs through the shop (review-1-2-03)",
+      "note": "gamemap: printed at (175-515, 1232) with a long leader; moved right under the shop (room 330), two lines, no leader, so no leader runs through the shop (review-1-2-03); nudged 4 px west, clear of the Westgate square wall (review-1-3-07), and 8 px down, clear of the Raimbroy leader",
       "room": 330,
       "type": "building"
     },
@@ -248,44 +249,63 @@
     {
       "anchor": {
         "map": [
-          1440,
-          906
+          1433,
+          889
         ]
       },
       "id": "shop.helbort",
       "label": {
         "align": "right",
         "offset": [
-          -30,
-          -114
+          -31,
+          -97
         ],
         "text": "Helbort's Blades",
         "wrap": 170
       },
-      "note": "gamemap: printed at (905-1210, 492) with a long leader; moved right above the weapon shop (room 331), no leader; anchor at its door _6eo (review-1-2-03)",
+      "note": "gamemap: printed at (905-1210, 492) with a long leader; set right above the weapon shop (room 331), with a short leader from the text down to a dot on the shop's east wall (rooms are open outlines, so the anchor sits where the shop meets the walkway floor), so the name pairs with its own shop (review-1-3-01)",
       "room": 331,
-      "type": "building"
+      "type": "building",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
     },
     {
       "anchor": {
         "map": [
-          1440,
-          966
+          1436,
+          974.5
         ]
       },
       "id": "shop.rosel",
       "label": {
         "align": "right",
         "offset": [
-          -86,
-          -66
+          -92,
+          -82.2
         ],
         "text": "Rosel's Armour Shop",
         "wrap": 110
       },
-      "note": "gamemap: printed at (700-1100, 553) with a long leader, its armour icon at about (1265, 875); moved into the open paper west of the shops where the game map puts that icon, no leader; anchor at its door _6eq (review-1-2-03)",
+      "note": "gamemap: printed at (700-1100, 553) with a long leader, its armour icon at about (1265, 875); set in the open paper west of the shops below Helbort's, clear of the weapon shop; its leader starts at the armour shop's door (room 332, on the street floor just below the door), runs under the shop and level west, then bends up into the text (review-1-3-01)",
       "room": 332,
-      "type": "building"
+      "type": "building",
+      "leader": {
+        "points": [
+          [
+            -11,
+            28.5
+          ],
+          [
+            -85.2,
+            28.5
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      }
     },
     {
       "anchor": {
@@ -310,32 +330,36 @@
     {
       "anchor": {
         "map": [
-          1084,
-          1308
+          1046,
+          1292
         ]
       },
       "id": "hall.auction",
       "label": {
-        "align": "left",
+        "align": "right",
         "offset": [
-          -256,
-          69
+          -140.8,
+          372.6
         ],
         "text": "South Auction House",
         "wrap": 260
       },
-      "note": "gamemap: printed on two lines at (985-1300, 1635-1695) with a long leader; moved just south-west of the hall (which has no floor), a short slanting leader to the floor right below the hall",
-      "type": "building",
       "leader": {
         "points": [
           [
-            -34,
-            50
+            -134,
+            134
+          ],
+          [
+            -134,
+            376
           ]
         ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "gamemap: printed on two lines at (985-1300, 1635-1695) with a leader from the hall's south-west corner down to it; the leader follows the game map's (diagonal, then straight down to the bend at (912, 1668)) and the label sits left of the bend, right-aligned (notes: auction-label-side; review-1-3-03)",
+      "type": "building"
     },
     {
       "anchor": {

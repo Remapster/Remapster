@@ -58,122 +58,36 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 3 rounds and 4 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "80675533c85d9688fac956d4021599ec3188b771",
+    "drawing.svg": "14ec26be16a9f1b3c61327f04de3c0650367f028",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "findings": [
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "review-1-2-03",
-   "text": "Leaders: removed every long routed leader. Helbort's Blades, Rosel's Armour Shop, Lion Springs Tavern and Chocobo Stables now sit right by their buildings with no leader (anchors at their doors); South Auction House sits just south-west of the hall with a 60 px slanting leader that crosses the stable square wall once. Tanners' Guild and Taumila's Sundries were also moved right beside their buildings with no leader, and Raimbroy's leader now leaves its shop at the door gap's west end. No leader runs along inside a room or beside another leader or a wall. Rosel's label stands in the paper west of both shops, where the game map puts the armour icon; the owner may prefer another place.",
-   "applies_to": {
-    "box": [
-     160,
-     540,
-     1510,
-     1520
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-2-04",
-   "text": "flight.ring-n removed: the rise lies under the L1 bridge (floor-363); south of it only one tread fits, so the small flight is left out as the town rule allows and compose shades the slope.",
-   "applies_to": {
-    "box": [
-     704,
-     826,
-     750,
-     860
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-2-07",
-   "text": "Manor doors _6e0 and _6ez drawn as interior doors on the room's partition: added partition.manor (x 211, y 751-799, the thin wall the height map shows) and moved both doors 3 px so they sit inside the outline.",
-   "applies_to": {
-    "box": [
-     195,
-     745,
-     230,
-     805
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-2-11",
-   "text": "Auction hall landmark inset to 1050-1254 x 1229-1281, 12-17 px inside the ramp and courtyard walls on every side, so it no longer doubles them.",
-   "applies_to": {
-    "box": [
-     1030,
-     1210,
-     1275,
-     1300
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-2-13",
-   "text": "Added treads to the two E-8 side-by-side flights: flight.switch-down (3 treads, 2.2 to 5.4 yalm) and flight.switch-up (3 treads, 5.4 to 8.6 yalm), a switchback from the street to the veranda.",
-   "applies_to": {
-    "box": [
-     653,
-     952,
-     680,
-     1000
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "lawns-victory-square",
-   "text": "Victory Square's two lawn beds drawn as grass fills (no kerb line), as the cartographer suggested for review-1-2-12.",
-   "applies_to": {
-    "box": [
-     1018,
-     1036,
-     1286,
-     1115
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "tanners-door-turned",
-   "text": "Tanners' Guild doors _6e6/_6e7 turned along the new opening between wall-412 and wall-409 (rotate 41).",
-   "applies_to": {
-    "box": [
-     535,
-     1010,
-     565,
-     1042
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
    "id": "stairs flight.pikeman",
-   "text": "flight: 3 straight treads across Pikeman's Way, 2.2 to 3.8 yalm.",
+   "text": "Kept unchanged from the earlier round: stone flight across Pikeman's Way below the manor: straight treads (3 treads).",
    "applies_to": {
     "box": [
-     384,
+     386,
      753,
      406,
      794
@@ -185,12 +99,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ring-se",
-   "text": "flight: 3 diagonal treads, 2.1 to 4.0 yalm.",
+   "text": "Kept unchanged from the earlier round: short diagonal stone flight on the south-east of the ring: straight treads (3 treads).",
    "applies_to": {
     "box": [
-     818,
+     819,
      946,
-     860,
+     859,
      987
     ]
    },
@@ -200,12 +114,12 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.ring-nw",
-   "text": "flight: 4 short treads, 9.3 to 12.1 yalm.",
+   "text": "Kept unchanged from the earlier round: stone flight on the north of the ring: straight treads (4 treads).",
    "applies_to": {
     "box": [
-     677,
-     832,
-     707,
+     678,
+     831,
+     706,
      846
     ]
    },
@@ -214,29 +128,14 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "stairs flight.ring-n",
-   "text": "left out: under the L1 bridge, 1 tread would fit south of it (review-1-2-04).",
-   "applies_to": {
-    "box": [
-     713,
-     830,
-     744,
-     856
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
    "id": "stairs flight.switch-down",
-   "text": "flight: 3 short treads, 2.2 to 5.4 yalm (review-1-2-13).",
+   "text": "Kept unchanged from the earlier round: flight kept from the earlier round (3 treads).",
    "applies_to": {
     "box": [
-     655,
+     653,
      962,
-     666,
-     988
+     668,
+     983
     ]
    },
    "units": "px"
@@ -245,13 +144,13 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.switch-up",
-   "text": "flight: 3 short treads, 5.4 to 8.6 yalm (review-1-2-13).",
+   "text": "Kept unchanged from the earlier round: flight kept from the earlier round (3 treads).",
    "applies_to": {
     "box": [
-     667,
-     962,
-     679,
-     988
+     665,
+     966,
+     680,
+     986
     ]
    },
    "units": "px"
@@ -260,11 +159,11 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.westgate-n",
-   "text": "flight: 4 broad diagonal treads, -2.0 to 2.1 yalm.",
+   "text": "Kept unchanged from the earlier round: broad diagonal stone flight from Pikeman's Way down toward Victory Square: straight treads (4 treads).",
    "applies_to": {
     "box": [
-     820,
-     1011,
+     821,
+     1012,
      892,
      1075
     ]
@@ -275,7 +174,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.victory-w",
-   "text": "flight: L-shaped, 3 treads turning round the west lawn.",
+   "text": "Kept unchanged from the earlier round: L-shaped stone flight round the west grass bed of Victory Square: straight treads turning the corner (14 treads).",
    "applies_to": {
     "box": [
      1023,
@@ -290,7 +189,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.victory-e",
-   "text": "flight: L-shaped, 3 treads turning round the east lawn.",
+   "text": "Kept unchanged from the earlier round: L-shaped stone flight round the east grass bed of Victory Square: straight treads turning the corner (14 treads).",
    "applies_to": {
     "box": [
      1181,
@@ -305,7 +204,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.victory-sw",
-   "text": "flight: 4 short treads beside the auction hall, -2.0 to 2.8 yalm.",
+   "text": "Kept unchanged from the earlier round: short stone flight down from Victory Square beside the auction counter: straight treads (4 treads).",
    "applies_to": {
     "box": [
      1068,
@@ -320,7 +219,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.victory-se",
-   "text": "flight: 3 short treads beside the auction hall, -2.0 to 1.7 yalm.",
+   "text": "Kept unchanged from the earlier round: short stone flight down from Victory Square beside the auction counter: straight treads (3 treads).",
    "applies_to": {
     "box": [
      1211,
@@ -335,7 +234,7 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.lion-sw",
-   "text": "flight: 4 broad diagonal treads, -4.1 to 0.0 yalm.",
+   "text": "Kept unchanged from the earlier round: broad diagonal stone flight down from Lion Square to the sunken street by the shops: straight treads (4 treads).",
    "applies_to": {
     "box": [
      1453,
@@ -350,10 +249,10 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.cavalry",
-   "text": "flight: 3 broad diagonal treads, -4.1 to -2.0 yalm.",
+   "text": "Kept unchanged from the earlier round: broad diagonal stone flight between Victory Square street and the sunken street: straight treads (3 treads).",
    "applies_to": {
     "box": [
-     1414,
+     1415,
      1015,
      1472,
      1077
@@ -365,11 +264,11 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.porch-pikeman",
-   "text": "porch stair: 4 short plank treads, 2.2 to 8.9 yalm.",
+   "text": "Kept unchanged from the earlier round: wooden porch stair up to the veranda along Pikeman's Way: plank treads (4 treads).",
    "applies_to": {
     "box": [
      550,
-     836,
+     838,
      565,
      866
     ]
@@ -380,13 +279,148 @@
    "by": "decorator",
    "at": "2026-12-19",
    "id": "stairs flight.porch-lion",
-   "text": "porch stair: 2 short plank treads, 0.7 to 3.6 yalm.",
+   "text": "Kept unchanged from the earlier round: wooden porch stair up to the veranda east of Lion Square: plank treads (2 treads).",
    "applies_to": {
     "box": [
      1600,
-     846,
+     848,
      1613,
-     862
+     860
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.tanners",
+   "text": "New this round (owner note tanners-one-flight, review-1-3-04): the Tanners' Guild stair box (wall-150) is a switchback, 1.0 to 5.1 yalm on its south-east half and 5.1 to 8.7 yalm (the gallery, floor-413) on its north-west half; texture L0 shows treads across both. Drawn as one flight: 3 straight treads 8.5 px apart on the upper run. Treads across the whole box fail the check (the two runs climb opposite ways, so the plane under a full-width tread is flat), so the lower run has no treads of its own.",
+   "applies_to": {
+    "box": [
+     512,
+     998,
+     534,
+     1020
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-01",
+   "text": "Rosel's and Helbort's now each have a leader to their own shop. Helbort's Blades sits right above the weapon shop (room 331, box 1249-1402 x 760-831) with a short leader to a dot on the shop's east wall (1433, 889). Rosel's Armour Shop sits in the open paper west of the shops (box 1225-1344 x 843-950, 12 px clear of room 331), and its leader starts at the armour shop's door (1436, 974.5), runs under room 332 and level west, then bends once up into the text. No spot level with room 332 fits the name: the 960 grid line runs through the room, Victory Square's wall closes the paper to the west, and the paper below is only about 100 px wide.",
+   "applies_to": {
+    "box": [
+     1216,
+     752,
+     1472,
+     1008
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-02",
+   "text": "Removed auction-house.hall, the filled gold block on landmarks (owner note no-auction-block). The hall is now only the floorplan's outline, with its label and leader.",
+   "applies_to": {
+    "box": [
+     1032,
+     1204,
+     1272,
+     1296
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-03",
+   "text": "South Auction House: the leader follows the game map's own. It runs from the floor at the hall's south-west corner (1046, 1292) diagonally to (912, 1426), then straight down to the bend at (912, 1668). The label sits left of that bend, right-aligned (box 684-905 x 1632-1704), so the leader does not double back and does not cross wall-54 (owner note auction-label-side). The earlier leader was not in my sandbox, so I rebuilt it from the game map and the note's bend point.",
+   "applies_to": {
+    "box": [
+     660,
+     1280,
+     1060,
+     1712
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-04",
+   "text": "Added flight.tanners: one flight of 3 treads in the Tanners' stair box (wall-150), on the run up to the gallery floor-413 (owner note tanners-one-flight). See the stairs finding.",
+   "applies_to": {
+    "box": [
+     502,
+     990,
+     538,
+     1036
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-05",
+   "text": "Door symbols _6e6 and _6e7 are now half size (12 x 5 px instead of 24 x 10) and lie along the guild's own wall, in the opening of floor-386 at about (551, 1025), rotated 45 degrees. They no longer lie across wall-412 or the dashed wall-409. The two symbols overlap into one small door. Owner to judge: decorcheck accepts the smaller size, but the style sheet gives only the stencil's full size.",
+   "applies_to": {
+    "box": [
+     536,
+     1012,
+     566,
+     1040
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-06",
+   "text": "Raimbroy's Grocery: the long 470 px diagonal is gone. Nothing within about 250 px of room 333 fits the name, and the room's only edge on drawn floor is its door at the bottom. So the label sits south-west, in the open paper below the Tanners' Guild (box 380-550 x 1112-1183). Its leader leaves the door, crosses the street south-west over open ground (clear of house 330 and of every flight) and runs level into the text: one bend. Taumila's label moved 8 px down to stay clear of it.",
+   "applies_to": {
+    "box": [
+     376,
+     996,
+     700,
+     1188
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-07",
+   "text": "Nudged three labels clear of nearby lines. Tanners' Guild moved 5 px west (box ends at x 516, 7 px from the guild vertex). Taumila's Sundries moved 4 px west (ends at x 726.5, 7.5 px from the Westgate wall corner at (734, 1181)), and 8 px down to clear the Raimbroy leader. Victory Square moved 4 px up (box 1138-1173), so its descenders clear the auction court outline at y 1179 by about 6 px; its capitals are about 5 px under the plinths.",
+   "applies_to": {
+    "box": [
+     272,
+     1040,
+     1280,
+     1216
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-09",
+   "text": "Raimbroy's anchor is now (689, 1003.5): inside room 333's outline (floor-394), in its door gap, 0.5 px above the gap line. That is the only place that is both inside the room and on drawn floor: the room outlines are open paths, so decorcheck counts no floor inside them.",
+   "applies_to": {
+    "box": [
+     680,
+     996,
+     700,
+     1010
     ]
    },
    "units": "px"
@@ -444,6 +478,24 @@
    "outputs": {
     "decor.svg": "3ac8412ee6d19a5af7e29644624b887fb326d876",
     "labels.json": "20a11cd5528a88c84a68192b1e24286c606ec766"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "80675533c85d9688fac956d4021599ec3188b771",
+    "drawing.svg": "14ec26be16a9f1b3c61327f04de3c0650367f028",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "decor.svg": "ae6bc8457453b03d819b991199f6468246ad49c5",
+    "labels.json": "17534c9697e5576cb99f952bc63aefbfd87b420e"
    }
   }
  ]
