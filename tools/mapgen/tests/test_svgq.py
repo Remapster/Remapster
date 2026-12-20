@@ -372,6 +372,102 @@ class LabelTests(Folder):
         self.run_q('labelspot', '--label', 'nope', code=2)
 
 
+# ---- traced lines (svgtraced.py) -----------------------------------------------------------------------------------------
+
+def traced_walls():
+    """walls.svg as the tracer writes it: three lines on L0, one on L1."""
+    from tools.mapgen.geolines import clean, walls
+
+    def ln(*pts, h=0.0):
+        return clean.Line([(x, y, h) for x, y in pts])
+    return walls.svg([('L0', [ln((100, 100), (100, 300)), ln((500, 100), (500, 300), h=1.5),
+                              ln((700, 700), (800, 700), (800, 800))]),
+                      ('L1', [ln((300, 120), (380, 120), h=6.0)])])
+
+
+class TracedTests(Folder):
+    def setUp(self):
+        super().setUp()
+        shutil.copyfile(self.path('drawing.svg'), self.path('out', 'drawing.svg'))
+        with open(self.path('walls.svg'), 'w') as fh:
+            fh.write(traced_walls())
+        rows = self.json_q('traced', 'list')['lines']
+        self.ids = {tuple(r['bounds'][:2]): r['id'] for r in rows}
+        self.a, self.b, self.c, self.d = (self.ids[k] for k in ((100, 100), (500, 100), (700, 700), (300, 120)))
+
+    def status(self):
+        return {r['id']: r['status'] for r in self.json_q('traced', 'list')['lines']}
+
+    def test_list_before_anything_is_copied(self):
+        out = self.json_q('traced', 'list')
+        self.assertEqual(set(self.status().values()), {'unused'})
+        self.assertEqual(out['totals'], {'unused': {'lines': 4, 'px': 680.0}})
+        r = next(r for r in out['lines'] if r['id'] == self.b)
+        self.assertEqual((r['layer'], r['h'], r['length']), ('L0', 1.5, 200.0))
+        self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--layer', 'L1')['lines']], [self.d])
+        self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--box', 650, 650, 720, 720)['lines']],
+                         [self.c])
+
+    def test_copy_keeps_the_ids_and_skips_what_is_there(self):
+        self.assertIn('would add 1', self.run_q('traced', 'copy', '--box', 90, 90, 110, 310, '--area', 'market',
+                                                '--layer', 'L0', '--dry-run'))
+        self.assertEqual(self.status()[self.a], 'unused')
+        added = self.json_q('traced', 'copy', '--box', 90, 90, 110, 310, '--area', 'market', '--layer', 'L0')
+        self.assertEqual(added['added'], [self.a])
+        out = self.json_q('traced', 'copy', self.a, self.b, self.d, '--area', 'market', '--layer', 'L0')
+        self.assertEqual((out['added'], out['left_out'], out['other_layer']), ([self.b], [self.a], [self.d]))
+        self.assertIn(f'on another layer than --layer, left out: {self.d} (L1)',
+                      self.run_q('traced', 'copy', self.d, '--area', 'market', '--layer', 'L0', '--dry-run'))
+        self.json_q('traced', 'copy', '--all', '--layer', 'L1', '--hidden', '--area', 'room-5')
+        d = Q.Doc(self.path('out', 'drawing.svg'))
+        el = d.by_id[self.d]
+        self.assertEqual((el.get('data-layer'), el.get('data-trace'), el.get('data-h'), el.getparent().get('id')),
+                         ('walls-hidden', 'L1', '6.00', 'room-5'))
+        self.assertEqual(d.by_id[self.a].get('d'), 'M100,100 L100,300')
+        st = self.status()
+        self.assertEqual((st[self.a], st[self.b], st[self.c], st[self.d]),
+                         ('as traced', 'as traced', 'unused', 'as traced'))
+        self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--unused')['lines']], [self.c])
+        from tools.mapgen import layout
+        errs = [e for e in layout.read(self.path('out', 'drawing.svg')).errors if 'kind and a number' in e[1]]
+        self.assertEqual([e[1].rsplit(': ', 1)[1] for e in errs], ['wall-word'])     # the fixture's own, not a t-id
+
+    def test_moved_cut_ledge_joined_and_gone(self):
+        self.run_q('traced', 'copy', '--all', '--area', 'market', '--layer', 'L0')
+        self.run_q('set', self.a, 'd=M102,100 L102,300')                              # moved 2 px
+        self.run_q('set', self.b, 'id=' + self.b.replace('wall-', 'ledge-'))         # a ledge now, not moved
+        self.run_q('set', self.c, 'id=' + self.c + '.1', 'd=M700,700 L800,700')      # cut in two
+        self.run_q('add', 'market', f'<path id="{self.c}.2" class="rm-s-wall_built" d="M803,703 L803,800"/>')
+        self.run_q('add', 'market', f'<path id="wall-400" class="rm-s-wall_built" data-joined="{self.d}" '
+                   'd="M300,120 L380,120 L380,200"/>')
+        self.run_q('add', 'market', '<path id="wall-t00000.1" class="rm-s-wall_built" d="M0,0 L9,0"/>')
+        st = self.status()
+        self.assertEqual(st[self.a], 'moved 2 px')
+        self.assertEqual(st[self.b], 'as traced')
+        self.assertEqual(st[self.c], 'cut into 2, moved 3 px')
+        self.assertEqual(st[self.d], 'joined into wall-400')
+        out = self.json_q('traced', 'list', '--moved')
+        self.assertEqual([r['id'] for r in out['lines']], [self.a, self.c])
+        self.assertEqual(out['gone'], ['wall-t00000.1'])
+        self.assertIn('no longer has', self.run_q('traced', 'list'))
+        self.assertEqual(len(self.json_q('traced', 'list', '--used')['lines']), 4)
+
+    def test_wrong_input(self):
+        self.run_q('traced', 'copy', '--area', 'market', code=2)                        # nothing picked
+        self.run_q('traced', 'copy', 'wall-tfffff', '--area', 'market', code=2)
+        self.run_q('traced', 'copy', '--all', '--area', 'nowhere', code=2)
+        self.run_q('traced', 'copy', '--all', '--area', 'market', '-f', 'drawing.svg', code=2)   # never a placed file
+        with open(self.path('walls.svg'), 'w') as fh:
+            fh.write(traced_walls().replace('wall-t', 'wall-'))
+        self.assertIn('retrace', (self.run_q('traced', 'list', code=2), self.err)[1])
+
+    def test_as_a_script_beside_its_helper(self):
+        """svgq.py run from the repository, as the sandboxes run it, loads svgtraced.py from beside itself."""
+        out = run(os.path.join(HERE, '..', 'agent', 'svgq.py'), 'traced', 'list', '--walls', self.path('walls.svg'),
+                  '-f', self.path('out', 'drawing.svg'))
+        self.assertIn('unused 4', out)
+
+
 # ---- in the sandboxes agent-in fills -------------------------------------------------------------------------------------
 
 def run(path, *args, code=0):

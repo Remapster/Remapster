@@ -37,6 +37,11 @@
     svgq set    ID KEY=VALUE [...]                                        set attributes (points=..., d=..., class=...;
                                                                           KEY= removes one),
     svgq add    AREA 'XML' [--after ID]                                   add an element to an area group
+    svgq traced list [--box ...] [--layer L] [--unused|--used|--moved]    the lines traced from the geometry (walls.svg)
+                                                                          and what the drawing made of each
+    svgq traced copy (ID ... | --box X0 Y0 X1 Y1 | --all) --area AREA     add traced lines to the drawing, ids kept
+                                                                          (svgtraced.py beside this file; its notes
+                                                                          tell the rest)
 
 Every position is px of the 2048 px map, x east, y south, whatever the file's own viewBox (a map.svg in map units is
 read in px too). --json prints JSON instead of text.
@@ -99,6 +104,25 @@ from lxml import etree                            # noqa: E402
 from shapely.geometry import LineString, Point, Polygon, box, mapping  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+class _This:
+    """This module's names, live (a test's HERE = ... shows): the Q its helper modules get. Not sys.modules[__name__]:
+    a later load of another copy under the same name would take over this copy's helpers, and ximap loads svgq without
+    a name in sys.modules at all."""
+
+    def __getattr__(self, name):
+        try:
+            return globals()[name]
+        except KeyError:
+            raise AttributeError(name) from None
+
+    def __setattr__(self, name, value):
+        globals()[name] = value
+
+
+ME = _This()
+_HELPER_MODS = {}                 # {file name: the helper module loaded for this copy of svgq}
 SIZE = 2048
 NS = 'http://www.w3.org/2000/svg'
 XLINK = '{http://www.w3.org/1999/xlink}href'
@@ -1586,26 +1610,55 @@ def parser():
     mod = _labels_mod(required=False)
     if mod is not None:
         mod.add_parsers(sub, common)
+    add_helpers(sub, common)
     return p
 
 
 def _labels_mod(required=True):
     """svglabels.py beside this file, given this module as its Q (None when it is not there and not `required`)."""
-    me = sys.modules[__name__]
-    mod = sys.modules.get('svglabels')
-    if mod is None or getattr(mod, 'Q', None) is not me:
-        import importlib.util
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'svglabels.py')
-        if not os.path.exists(path):
-            if required:
-                raise Wrong('svglabels.py is not beside svgq.py here, so this label command is missing')
-            return None
-        spec = importlib.util.spec_from_file_location('svglabels', path)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        mod.Q = me
-        sys.modules['svglabels'] = mod
+    mod = helper('svglabels')
+    if mod is None and required:
+        raise Wrong('svglabels.py is not beside svgq.py here, so this label command is missing')
     return mod
+
+
+# Commands kept in their own files beside this one: {command: module}. Each module has add_parser(sub, common) and
+# run(a), and uses this module as its Q.
+HELPERS = {'traced': 'svgtraced'}
+
+
+def helper(name):
+    """The helper module `name` from beside this file, with this module as its Q; None when the file is not there.
+    Loaded once for each copy of svgq (tests load more than one)."""
+    if name in _HELPER_MODS:
+        return _HELPER_MODS[name]
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name + '.py')
+    if not os.path.exists(path):
+        return None
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.Q = ME
+    sys.modules[name] = mod
+    _HELPER_MODS[name] = mod
+    return mod
+
+
+def add_helpers(sub, common):
+    for cmd, name in HELPERS.items():
+        mod = helper(name)
+        if mod is not None:
+            mod.add_parser(sub, common)
+        else:
+            sub.add_parser(cmd, help=f'(not here: {name}.py is not beside svgq.py)')
+
+
+def run_helper(a):
+    mod = helper(HELPERS[a.cmd])
+    if mod is None:
+        raise Wrong(f'{HELPERS[a.cmd]}.py is not beside {HERE}: this sandbox has no `svgq {a.cmd}`')
+    mod.run(a)
 
 
 COMMANDS = {'list': cmd_list, 'show': cmd_show, 'at': cmd_at, 'floor': cmd_floor, 'rm': cmd_rm, 'set': cmd_set,
@@ -1614,26 +1667,11 @@ COMMANDS = {'list': cmd_list, 'show': cmd_show, 'at': cmd_at, 'floor': cmd_floor
 
 
 def extension(name):
-    """A module of svgq's commands beside this file (svgreach.py, ...), given this module as its `Q`."""
-    import importlib
-    if HERE not in sys.path:
-        sys.path.insert(0, HERE)
-    try:
-        mod = importlib.import_module(name)
-    except ImportError as e:
-        raise Wrong(f'{name}.py is not beside {HERE} ({e})')
-    mod.Q = _self()
+    """A module of svgq's commands beside this file (svgreach.py, ...), given this module as its `Q` (helper)."""
+    mod = helper(name)
+    if mod is None:
+        raise Wrong(f'{name}.py is not beside {HERE}')
     return mod
-
-
-def _self():
-    """This module, however it was loaded (__main__, svgq, ximap's or a test's copy, unregistered or since replaced in
-    sys.modules): its own globals when sys.modules does not hold it."""
-    m = sys.modules.get(__name__)
-    if m is not None and vars(m) is globals():
-        return m
-    import types
-    return types.SimpleNamespace(**globals())
 
 
 def main(argv=None):
@@ -1644,7 +1682,7 @@ def main(argv=None):
             pass
     a = parser().parse_args(argv)
     try:
-        (COMMANDS.get(a.cmd) or _labels_mod().COMMANDS[a.cmd])(a)
+        (COMMANDS.get(a.cmd) or (run_helper if a.cmd in HELPERS else _labels_mod().COMMANDS[a.cmd]))(a)
     except Wrong as e:
         print(f'svgq {a.cmd}: {e}', file=sys.stderr)
         return 2

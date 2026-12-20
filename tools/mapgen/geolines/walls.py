@@ -1,10 +1,24 @@
 """One map's wall lines from its textured geometry: walls.svg beside the surveyor's layer maps (extract build, SPEC 30).
 
 walls.svg is on the 2048 px frame, one group `walls-<layer>` per trim layer, each line a <path> with its median height
-in yalm as data-h. The lines are where the geometry puts them: the cartographer keeps, cuts or adds them, and never
-nudges one.
+in yalm as data-h and its layer as data-trace. The lines are where the geometry puts them (straightened and rounded to
+whole pixels by geolines.clean); the cartographer copies, moves, cuts or adds them.
+
+Ids are made from each line's content, not its place in the file: `wall-t<h>`, where <h> is 5 hex digits of a hash of
+the layer, the line's two ends (in either order; a closed line: its bounds) and its length to the pixel. The same trim
+traces to the same ids, and a retrace that changes some lines leaves the others' ids as they were. Lines whose hashes
+collide get `x2`, `x3`, ... after the first (ordered by their points, not by trace order). The drawing keeps a traced
+line's id (layout.PIECE), so `wall-t3f9a` in drawing.svg is that line of walls.svg. The root carries
+data-trace-sha, the first 12 hex digits of the sha256 of the file after its first line: which trace a copy is.
+
+The layers are traced in parallel, one process each (forked, where the platform forks); the file is the same as a
+serial trace's, byte for byte.
 """
+import concurrent.futures
+import hashlib
 import logging
+import multiprocessing
+import os
 import time
 
 import numpy as np
@@ -123,7 +137,7 @@ def layer_lines(layer, frame):
     # its cuts leave new ends to join.
     for k in ('beside_cut', 'crossing_pieces_dropped', 'joins', 'corners_refused'):
         st[k] = 0
-    st['tidy'] = {'stubs': 0, 'corners': 0, 'tees': 0, 'collapsed': 0, 'move_px': 0.0}
+    st['tidy'] = {'stubs': 0, 'corners': 0, 'jogs': 0, 'tees': 0, 'collapsed': 0, 'move_px': 0.0}
     for st['clean_rounds'] in range(1, CLEAN_ROUNDS + 1):
         lines, n = C.duplicates(lines, is_floor, FACE_PROBE * ppy, MIN_STUB * ppy)
         st['beside_cut'] += n
@@ -157,28 +171,89 @@ def num(v):
     return str(int(v)) if float(v).is_integer() else f'{v:.4f}'.rstrip('0').rstrip('.')
 
 
+TRACED_ID = 'wall-t'
+HASH_HEX = 5
+
+
+def _points(ln):
+    return [(num(x), num(y)) for x, y in ln.pts[:, :2]]
+
+
+def trace_key(layer, ln):
+    """The text a traced line's id is hashed from: layer, ends (sorted; a closed line its bounds), length to 1 px."""
+    pts = ln.pts[:, :2]
+    if ln.closed:
+        ends = 'c:' + ','.join(num(v) for v in (*pts.min(0), *pts.max(0)))
+    else:
+        a, b = sorted([(num(x), num(y)) for x, y in (pts[0], pts[-1])], key=lambda p: (float(p[0]), float(p[1])))
+        ends = f'o:{a[0]},{a[1]};{b[0]},{b[1]}'
+    return f'{layer}|{ends}|{round(ln.length())}'
+
+
+def trace_ids(groups):
+    """[[id]] for [(layer, [Line])]: `wall-t<h>`, then `x2`, `x3`, ... on lines whose hash another line has too."""
+    tags = [[hashlib.sha1(trace_key(name, ln).encode()).hexdigest()[:HASH_HEX] for ln in lines]
+            for name, lines in groups]
+    by = {}
+    for g, (name, lines) in enumerate(groups):
+        for k, ln in enumerate(lines):
+            pts = _points(ln)
+            order = (name, min(pts, key=lambda p: (float(p[0]), float(p[1]))), pts if pts <= pts[::-1] else pts[::-1],
+                     ln.closed)
+            by.setdefault(tags[g][k], []).append((str(order), g, k))
+    out = [[None] * len(lines) for _, lines in groups]
+    for h, same in by.items():
+        for n, (_, g, k) in enumerate(sorted(same)):
+            out[g][k] = f'{TRACED_ID}{h}' + (f'x{n + 1}' if n else '')
+    return out
+
+
 def svg(groups):
-    """walls.svg as text: [(layer, [Line])] -> one group per layer, lines numbered across the file."""
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">']
-    k = 0
-    for name, lines in groups:
+    """walls.svg as text: [(layer, [Line])] -> one group per layer, each line's id from its content (trace_ids)."""
+    ids = trace_ids(groups)
+    out = []
+    for (name, lines), names in zip(groups, ids):
         out.append(f'<g id="walls-{name}" fill="none" stroke="#e020c0">')
-        for ln in lines:
+        for ln, ident in zip(lines, names):
             d = 'M' + ' L'.join(f'{num(x)},{num(y)}' for x, y in ln.pts[:, :2]) + (' Z' if ln.closed else '')
-            out.append(f'<path id="wall-{k + 1}" class="rm-s-wall_built" data-layer="walls" '
-                       f'data-h="{ln.height():.2f}" d="{d}"/>')
-            k += 1
+            out.append(f'<path id="{ident}" class="rm-s-wall_built" data-layer="walls" data-trace="{name}" '
+                       f'data-h="{round(ln.height(), 2) + 0.0:.2f}" d="{d}"/>')
         out.append('</g>')
     out.append('</svg>')
-    return '\n'.join(out) + '\n'
+    body = '\n'.join(out) + '\n'
+    sha = hashlib.sha256(body.encode()).hexdigest()[:12]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" '
+            f'data-trace-sha="{sha}">\n' + body)
 
 
-def write(path, sc, sp, trim, frame):
+_LAYERS = None          # the layers a forked worker traces (set in the parent before the fork; never pickled)
+
+
+def _trace_one(k, frame):
+    return layer_lines(_LAYERS[k], frame)
+
+
+def trace(layers, frame, workers=None):
+    """[(lines, stats)] per layer, in order: one process a layer where the platform forks, else one after another."""
+    global _LAYERS
+    n = min(len(layers), workers or os.cpu_count() or 1)
+    if n < 2 or 'fork' not in multiprocessing.get_all_start_methods():
+        return [layer_lines(lay, frame) for lay in layers]
+    _LAYERS = layers
+    try:
+        with concurrent.futures.ProcessPoolExecutor(n, mp_context=multiprocessing.get_context('fork')) as ex:
+            return list(ex.map(_trace_one, range(len(layers)), [frame] * len(layers)))
+    finally:
+        _LAYERS = None
+
+
+def write(path, sc, sp, trim, frame, workers=None):
     """Trace every layer of the trim and write walls.svg at `path`. Returns {layer: stats} (counts per step, seconds,
-    and the hard checks: crossings, beside, loose_ends all 0 when the clean-up converged)."""
+    and the hard checks: crossings, beside, loose_ends all 0 when the clean-up converged). `workers`: most processes
+    (default one a layer, up to the CPUs; 1 traces in this process)."""
+    layers = D.load_layers(sc, sp, trim, frame)
     groups, stats = [], {}
-    for lay in D.load_layers(sc, sp, trim, frame):
-        lines, st = layer_lines(lay, frame)
+    for lay, (lines, st) in zip(layers, trace(layers, frame, workers)):
         log.info('walls %s: %d lines, %.0f px, check %s', lay.name, st['lines'], st['length_px'], st['check'])
         groups.append((lay.name, lines))
         stats[lay.name] = st

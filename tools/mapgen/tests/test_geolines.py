@@ -1,5 +1,10 @@
 """geolines' clean-up rules (SPEC 30): no crossings on one level, nothing side by side, joined ends share one point,
-squaring moves a corner at most 1 px, tidy leaves whole pixels without sub-pixel jogs; and walls.svg as written. Made-up lines only, in px with heights in yalm."""
+squaring moves a corner at most 1 px, tidy leaves whole pixels without sub-pixel jogs or tiny steps; walls.svg as
+written, its ids from each line's content; layers traced in parallel as serially. Made-up lines only, in px with heights
+in yalm."""
+import hashlib
+import random
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -219,7 +224,152 @@ class Tidy(unittest.TestCase):
         self.assertEqual(out[0].height(), 3.25)
         root = ET.fromstring(W.svg([('ground', out)]))
         p = root.find(f'{SVG}g').find(f'{SVG}path')
-        self.assertEqual((p.get('d'), p.get('data-h'), p.get('id')), ('M0,0 L40,0', '3.25', 'wall-1'))
+        self.assertEqual((p.get('d'), p.get('data-h'), p.get('data-trace')), ('M0,0 L40,0', '3.25', 'ground'))
+        self.assertRegex(p.get('id'), r'^wall-t[0-9a-f]{5}$')
+
+
+class TinyJogs(unittest.TestCase):
+    """Akaden, 2026-12-19: drop tiny jogs. Steps of 1 to 2 px along straight walls (246's port walls) and stepped
+    corners."""
+
+    def test_a_step_between_parallel_runs_goes(self):
+        """A 2 px step: the shorter run goes onto the longer run's line."""
+        out, counts = tidy1(line((0, 10), (60, 10), (60, 12), (90, 12)))
+        self.assertEqual(out[0].pts[:, :2].tolist(), [[0, 10], [90, 10]])
+        self.assertGreaterEqual(counts['jogs'], 1)
+        self.assertLessEqual(counts['move_px'], C.TIDY_MOVE)
+
+    def test_a_wall_wiggling_both_ways_ends_straight_and_near(self):
+        """The 246 case: an upright wall stepping 2 px out and back four times is one straight line, no further
+        than STEP from any point it had."""
+        before = line((1278, 1368), (1283, 1368), (1283, 1382), (1285, 1382), (1285, 1402), (1283, 1402),
+                      (1283, 1434), (1285, 1434), (1285, 1453), (1283, 1453), (1283, 1467), (1277, 1467))
+        out, counts = tidy1(before)
+        P = out[0].pts[:, :2]
+        self.assertEqual(len(P), 4)
+        self.assertEqual(P[1, 0], P[2, 0])
+        self.assertLessEqual(shapely.hausdorff_distance(shapely.LineString(before.pts[:, :2]),
+                                                        shapely.LineString(P)), C.STEP)
+
+    def test_a_stepped_corner_becomes_a_chamfer(self):
+        before = line((813, 998), (813, 1013), (836, 1013), (836, 1011), (838, 1011), (838, 1009), (839, 1009),
+                      (839, 990))
+        out, counts = tidy1(before)
+        self.assertEqual(out[0].pts[:, :2].tolist(), [[813, 998], [813, 1013], [836, 1013], [839, 1009], [839, 990]])
+        self.assertGreaterEqual(counts['jogs'], 1)
+
+    def test_a_real_step_and_a_shared_point_stay(self):
+        """A 3 px step is a wall's step; a step whose corner another line ends on is where they meet."""
+        out, _ = tidy1(line((0, 0), (40, 0), (40, 3), (80, 3)))
+        self.assertEqual(len(out[0].pts), 4)
+        a = line((0, 10), (60, 10), (60, 12), (90, 12))
+        b = line((60, 12), (60, 40))
+        out, _ = C.tidy([a, b])
+        self.assertEqual(out[0].pts[:, :2].tolist(), [[0, 10], [60, 10], [60, 12], [90, 12]])
+
+    def test_jogs_stay_within_step_of_the_line_before_its_staircases(self):
+        """Review of PR #49: bounded only against the line after its staircases, a line drifted 3.5 px (fuzzed)."""
+        pts = [(0.0, 0.0), (9.49917496266541, 0.0), (9.49917496266541, -1.5), (9.726539688808128, 0.0),
+               (9.726539688808128, 2.0), (22.01075973904271, 2.0), (23.92549501366356, 0.5),
+               (23.92549501366356, 2.0), (29.713731968213978, 2.0)]
+        P = np.array([(x, y, 0.0) for x, y in pts])
+        Q, _ = C._jogs(P, False, np.zeros(len(P), bool), {'jogs': 0})
+        self.assertLessEqual(shapely.hausdorff_distance(shapely.LineString(pts), shapely.LineString(Q[:, :2])),
+                             C.STEP + 1e-9)
+
+    def test_a_closed_line_loses_its_step(self):
+        out, _ = tidy1(line((0, 0), (40, 0), (40, 30), (20, 30), (20, 32), (0, 32), closed=True))
+        self.assertEqual(len(out[0].pts), 4)
+        self.assertTrue(out[0].closed)
+
+
+def ids_of(text):
+    return [p.get('id') for p in ET.fromstring(text).iter(f'{SVG}path')]
+
+
+def by_d(text):
+    return {p.get('d'): p.get('id') for p in ET.fromstring(text).iter(f'{SVG}path')}
+
+
+LAYERS = [('L0', [line((0, 0), (10, 0), h=2.0), line((0, 0), (5, 0), (5, 5), closed=True),
+                  line((100, 100), (200, 100), (200, 180)), line((300, 50), (300, 400))]),
+          ('L1', [line((1, 1), (2, 2), h=8.5), line((100, 100), (200, 100), (200, 180))])]
+
+
+class TracedIds(unittest.TestCase):
+    """Plan D.1: ids from each line's content, so a retrace keeps the ids of the lines it does not change."""
+
+    def test_the_same_trace_gives_the_same_ids(self):
+        a, b = W.svg(LAYERS), W.svg([(n, list(ls)) for n, ls in LAYERS])
+        self.assertEqual(a, b)
+        self.assertTrue(all(re.fullmatch(r'wall-t[0-9a-f]{5}(x\d+)?', i) for i in ids_of(a)))
+        self.assertEqual(len(set(ids_of(a))), len(ids_of(a)))
+
+    def test_order_and_direction_do_not_change_an_id(self):
+        shuffled = [(n, list(ls)) for n, ls in LAYERS]
+        random.Random(4).shuffle(shuffled[0][1])
+        k = next(i for i, ln in enumerate(shuffled[0][1]) if ln.pts[0, 0] == 300)
+        shuffled[0][1][k] = C.Line(shuffled[0][1][k].pts[::-1])          # traced the other way round
+        old, new = by_d(W.svg(LAYERS)), by_d(W.svg(shuffled))
+        self.assertEqual(old['M300,50 L300,400'], new['M300,400 L300,50'])
+        self.assertTrue(all(new[d] == i for d, i in old.items() if d in new))
+        self.assertEqual(len(old), len(new))
+
+    def test_a_changed_line_leaves_the_others_ids(self):
+        old = W.svg(LAYERS)
+        moved = [(n, list(ls)) for n, ls in LAYERS]
+        moved[0][1][3] = line((300, 50), (300, 420))
+        new = W.svg(moved)
+        a, b = ids_of(old), ids_of(new)
+        self.assertEqual([i for i, j in zip(a, b) if i != j], [a[3]])
+
+    def test_the_same_line_on_two_layers_has_two_ids(self):
+        ids = ids_of(W.svg(LAYERS))
+        self.assertNotEqual(ids[2], ids[5])
+
+    def test_lines_with_one_hash_are_told_apart(self):
+        twins = [('L0', [line((0, 0), (5, 3), (10, 0)), line((0, 0), (5, -3), (10, 0))])]
+        ids = ids_of(W.svg(twins))
+        first = min(ids, key=len)
+        self.assertEqual(sorted(ids), [first, first + 'x2'])
+        self.assertEqual(by_d(W.svg([('L0', twins[0][1][::-1])])), by_d(W.svg(twins)))   # by points, not by order
+
+    def test_the_root_names_the_trace(self):
+        text = W.svg(LAYERS)
+        root = ET.fromstring(text)
+        body = text.split('\n', 1)[1]
+        self.assertEqual(root.get('data-trace-sha'), hashlib.sha256(body.encode()).hexdigest()[:12])
+        self.assertEqual({p.get('data-trace') for p in root.iter(f'{SVG}path')}, {'L0', 'L1'})
+
+
+def fake_lines(lay, frame):
+    """A stand-in for layer_lines: lines made from the layer's name and the frame, in another process."""
+    k = int(lay.name[1:])
+    return [line((k, 0.25 * k), (100 + k, frame['s'] * k)), line((0, k), (k, k), (k, 2 * k))], {'lines': 2,
+                                                                                                'length_px': 0,
+                                                                                                'check': {}}
+
+
+class Lay:
+    def __init__(self, name):
+        self.name = name
+
+
+class Parallel(unittest.TestCase):
+    """Plan B.7: one process a layer; the file is byte for byte the serial one's."""
+
+    def test_parallel_is_serial(self):
+        real = W.layer_lines
+        W.layer_lines = fake_lines
+        try:
+            layers = [Lay(f'L{k}') for k in range(5)]
+            ser = W.trace(layers, {'s': 1.5}, workers=1)
+            par = W.trace(layers, {'s': 1.5}, workers=3)
+        finally:
+            W.layer_lines = real
+        groups = lambda res: [(lay.name, lines) for lay, (lines, _) in zip(layers, res)]
+        self.assertEqual(W.svg(groups(ser)), W.svg(groups(par)))
+        self.assertIsNone(W._LAYERS)
 
 
 class WallsSvg(unittest.TestCase):
@@ -231,7 +381,7 @@ class WallsSvg(unittest.TestCase):
         groups = root.findall(f'{SVG}g')
         self.assertEqual([g.get('id') for g in groups], ['walls-ground', 'walls-upper'])
         paths = [p for g in groups for p in g]
-        self.assertEqual([p.get('id') for p in paths], ['wall-1', 'wall-2', 'wall-3'])
+        self.assertTrue(all(p.get('id').startswith('wall-t') for p in paths))
         self.assertEqual([p.get('data-h') for p in paths], ['2.00', '0.00', '8.50'])
         self.assertEqual(paths[0].get('d'), 'M0,0 L10,0')
         self.assertTrue(paths[1].get('d').endswith(' Z'))

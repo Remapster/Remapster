@@ -557,5 +557,16 @@ class DecorComposeTests(FX.Decorator):
         self.assertFalse(os.path.exists(self.path('preview.log')))           # previews are not counted
 
 
+class TracedPieceIds(unittest.TestCase):
+    """Plan D.2: a drawing piece may keep a traced line's id from walls.svg, with the cut suffixes."""
+
+    def test_a_traced_id_is_a_drawing_piece(self):
+        for ok in ('wall-t3f9a', 'wall-t3f9ax2', 'ledge-t3f9a', 'wall-t3f9a.2', 'wall-t3f9a.2.1', 'wall-388',
+                   'wall-388.1', 'floor-149'):
+            self.assertTrue(LY.PIECE.match(ok), ok)
+        for bad in ('wall-t', 'wall-tz9', 'wall-t3f9a.', 'wall-3f9a', 'north-wall', 'wall-t3f9ax'):
+            self.assertFalse(LY.PIECE.match(bad), bad)
+
+
 if __name__ == '__main__':
     unittest.main()

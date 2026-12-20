@@ -40,7 +40,10 @@ DECOR_ALWAYS = ('landmarks', 'decorations')
 DECOR_DROPPED = ('stairs', 'doors')
 OLD_LAYERS = ('doors', 'buildings', 'decorations')       # the decorator's since SPEC 18, not the cartographer's
 FLOOR_LAYER = re.compile(r'floor-L\d+$')
-PIECE = re.compile(r'(floor|wall|ledge)-\d+$')
+# A piece's id: its kind and a number (hand-drawn: wall-388), or a traced line's id from walls.svg (wall-t3f9a,
+# wall-t3f9ax2 on a hash collision; geolines.walls), kept when the line is copied, moved or made a ledge (ledge-t3f9a);
+# a cut adds .1, .2, ... (wall-t3f9a.2, wall-388.1.2).
+PIECE = re.compile(r'(floor|wall|ledge)-(t[0-9a-f]+(x\d+)?|\d+)(\.\d+)*$')
 SLUG = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*$')
 UNSORTED = ('unsorted', 'Not sorted into areas yet')
 SHAPES = {'path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse'}
@@ -300,7 +303,8 @@ def _drawing_layer(el, wrong):
         return layer                                      # not the cartographer's: kept on its layer
     m = PIECE.match(el.get('id') or '')
     if not m:
-        wrong('name each piece by its kind and a number, such as floor-149, wall-388 or ledge-232', name)
+        wrong('name each piece by its kind and a number, such as floor-149, wall-388 or ledge-232, or keep a traced '
+              'line\'s id from walls.svg (wall-t3f9a; a cut piece wall-t3f9a.1)', name)
     if layer is not None and not (FLOOR_LAYER.match(layer) or layer in DRAWING_LAYERS):
         wrong('data-layer is floor-L0, floor-L1, ..., context or interiors for a floor, walls or walls-hidden for a '
               'wall or ledge', f'{name} ({layer})')
