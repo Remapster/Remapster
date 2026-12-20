@@ -414,8 +414,10 @@ class TracedTests(Folder):
         self.assertEqual(self.status()[self.a], 'unused')
         added = self.json_q('traced', 'copy', '--box', 90, 90, 110, 310, '--area', 'market', '--layer', 'L0')
         self.assertEqual(added['added'], [self.a])
-        out = self.json_q('traced', 'copy', self.a, self.b, '--area', 'market')
-        self.assertEqual((out['added'], out['left_out']), ([self.b], [self.a]))
+        out = self.json_q('traced', 'copy', self.a, self.b, self.d, '--area', 'market', '--layer', 'L0')
+        self.assertEqual((out['added'], out['left_out'], out['other_layer']), ([self.b], [self.a], [self.d]))
+        self.assertIn(f'on another layer than --layer, left out: {self.d} (L1)',
+                      self.run_q('traced', 'copy', self.d, '--area', 'market', '--layer', 'L0', '--dry-run'))
         self.json_q('traced', 'copy', '--all', '--layer', 'L1', '--hidden', '--area', 'room-5')
         d = Q.Doc(self.path('out', 'drawing.svg'))
         el = d.by_id[self.d]

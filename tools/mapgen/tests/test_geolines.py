@@ -267,6 +267,16 @@ class TinyJogs(unittest.TestCase):
         out, _ = C.tidy([a, b])
         self.assertEqual(out[0].pts[:, :2].tolist(), [[0, 10], [60, 10], [60, 12], [90, 12]])
 
+    def test_jogs_stay_within_step_of_the_line_before_its_staircases(self):
+        """Review of PR #49: bounded only against the line after its staircases, a line drifted 3.5 px (fuzzed)."""
+        pts = [(0.0, 0.0), (9.49917496266541, 0.0), (9.49917496266541, -1.5), (9.726539688808128, 0.0),
+               (9.726539688808128, 2.0), (22.01075973904271, 2.0), (23.92549501366356, 0.5),
+               (23.92549501366356, 2.0), (29.713731968213978, 2.0)]
+        P = np.array([(x, y, 0.0) for x, y in pts])
+        Q, _ = C._jogs(P, False, np.zeros(len(P), bool), {'jogs': 0})
+        self.assertLessEqual(shapely.hausdorff_distance(shapely.LineString(pts), shapely.LineString(Q[:, :2])),
+                             C.STEP + 1e-9)
+
     def test_a_closed_line_loses_its_step(self):
         out, _ = tidy1(line((0, 0), (40, 0), (40, 30), (20, 30), (20, 32), (0, 32), closed=True))
         self.assertEqual(len(out[0].pts), 4)

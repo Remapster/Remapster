@@ -193,9 +193,10 @@ def cmd_copy(a):
             raise Q.Wrong(f'no traced line {", ".join(missing)} in {wd.label}: nothing copied')
         picked = [by[i] for i in dict.fromkeys(a.ids)]
         want = layers_wanted(a)
-        picked = [ln for ln in picked if not want or ln.layer in want]
+        other = [ln for ln in picked if want and ln.layer not in want]
+        picked = [ln for ln in picked if ln not in other]
     else:
-        picked = select(lines, a)
+        picked, other = select(lines, a), []
     rows, _ = status(lines, d)
     have = [ln for ln in picked if rows[ln.key]['carried_by'] or ln.id in d.by_id]
     new = [ln for ln in picked if ln not in have]
@@ -220,8 +221,10 @@ def cmd_copy(a):
     if have:
         text.append(f'already in the drawing, left out: ' + ', '.join(
             f'{ln.id} ({rows[ln.key]["status"]})' for ln in have))
+    if other:
+        text.append('on another layer than --layer, left out: ' + ', '.join(f'{ln.id} ({ln.layer})' for ln in other))
     Q.emit(a, {'file': d.label, 'area': a.area, 'added' if not a.dry_run else 'would_add': [ln.id for ln in new],
-               'left_out': [ln.id for ln in have]}, text)
+               'left_out': [ln.id for ln in have], 'other_layer': [ln.id for ln in other]}, text)
 
 
 # ---- the command line ------------------------------------------------------------------------------------------------------

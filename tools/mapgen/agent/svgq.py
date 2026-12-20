@@ -104,6 +104,25 @@ from lxml import etree                            # noqa: E402
 from shapely.geometry import LineString, Point, Polygon, box, mapping  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+class _This:
+    """This module's names, live (a test's HERE = ... shows): the Q its helper modules get. Not sys.modules[__name__]:
+    a later load of another copy under the same name would take over this copy's helpers, and ximap loads svgq without
+    a name in sys.modules at all."""
+
+    def __getattr__(self, name):
+        try:
+            return globals()[name]
+        except KeyError:
+            raise AttributeError(name) from None
+
+    def __setattr__(self, name, value):
+        globals()[name] = value
+
+
+ME = _This()
+_HELPER_MODS = {}                 # {file name: the helper module loaded for this copy of svgq}
 SIZE = 2048
 NS = 'http://www.w3.org/2000/svg'
 XLINK = '{http://www.w3.org/1999/xlink}href'
@@ -1597,20 +1616,9 @@ def parser():
 
 def _labels_mod(required=True):
     """svglabels.py beside this file, given this module as its Q (None when it is not there and not `required`)."""
-    me = sys.modules[__name__]
-    mod = sys.modules.get('svglabels')
-    if mod is None or getattr(mod, 'Q', None) is not me:
-        import importlib.util
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'svglabels.py')
-        if not os.path.exists(path):
-            if required:
-                raise Wrong('svglabels.py is not beside svgq.py here, so this label command is missing')
-            return None
-        spec = importlib.util.spec_from_file_location('svglabels', path)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        mod.Q = me
-        sys.modules['svglabels'] = mod
+    mod = helper('svglabels')
+    if mod is None and required:
+        raise Wrong('svglabels.py is not beside svgq.py here, so this label command is missing')
     return mod
 
 
@@ -1620,19 +1628,20 @@ HELPERS = {'traced': 'svgtraced'}
 
 
 def helper(name):
-    """The helper module `name` from beside this file, with this module as its Q; None when the file is not there."""
+    """The helper module `name` from beside this file, with this module as its Q; None when the file is not there.
+    Loaded once for each copy of svgq (tests load more than one)."""
+    if name in _HELPER_MODS:
+        return _HELPER_MODS[name]
     import importlib.util
-    mod = sys.modules.get(name)
-    if mod is not None and getattr(mod, 'Q', None) is sys.modules[__name__]:
-        return mod
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name + '.py')
     if not os.path.exists(path):
         return None
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    mod.Q = sys.modules[__name__]
+    mod.Q = ME
     sys.modules[name] = mod
+    _HELPER_MODS[name] = mod
     return mod
 
 

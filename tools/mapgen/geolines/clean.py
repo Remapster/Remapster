@@ -983,8 +983,8 @@ def _staircases(P, closed, shared, counts):
 
 def _jogs(P, closed, shared, counts):
     """Step 7a's tiny jogs (see the module notes): staircases, then steps between parallel runs."""
+    was = shapely.LineString(Line(P, closed).ring()[:, :2])     # no jog may take the line further than STEP from this
     P, shared = _staircases(P, closed, shared, counts)
-    was = shapely.LineString(Line(P, closed).ring()[:, :2])     # no step may take the line further than STEP from this
     k = 0
     while k < len(P):
         n = len(P)
