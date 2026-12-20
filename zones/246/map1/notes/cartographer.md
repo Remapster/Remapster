@@ -9,7 +9,7 @@
 - The Jeuno towers' arcs and the roads south-west of the street are not floor of this zone: not drawn.
 - The stable's partition wall, counters and stalls are left out; its north edge is moved 4 px south.
 - The recesses at the `_ou5` markers in the Qufim gate room are blocked archways in a straight wall, so the wall has no openings there.
-- The quays are drawn as street with walls, since the game map draws them so. They stay apart from the agencies by the room doors.
+- The quays are drawn as street with walls, since the game map draws them so. Since round 3 the terminal rooms join them to the agency halls.
 
 ## Unsure of
 - Whether the narrow strip round each pit should count as floor. It is drawn, closed off by a line.
@@ -18,5 +18,8 @@
 
 ## Round 2
 - F017: the dock walls' arms, end lines and foot strips run out to y 524 and y 1523.
-- F018: shared room edges are drawn once, by the room outline; the wall pieces on top of them are gone. Door openings are unchanged.
+- F018: shared room edges are drawn once, by the room outline (since round 3 only at the two shops); the wall pieces on top of them are gone. Door openings are unchanged.
 - The brief's only change is my own handed-on notes; nothing to redraw for it.
+
+## Round 3
+- Note `terminal-rooms` and F019: the eight terminal rooms are filled floor with solid walls, open at their 16 doors, each shared wall drawn once. Counters inside them are left out; the floor runs on under them.

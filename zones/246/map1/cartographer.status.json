@@ -38,6 +38,24 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "37808a46f089f56f578de016bc2e3a58c9e68ab3",
+    "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "a4f333d7ff2f49a3660908afdccaec6fbab30948",
+    "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
+    "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -193,13 +211,32 @@
   },
   {
    "id": "shared-edges",
-   "text": "Where a hall or the passage under the bridge meets a room (y 902, y 1146, x 1032, x 1163), the thin room outline is the only line of the shared wall. The thick or dashed wall ends there on purpose.",
+   "text": "Where the passage under the bridge meets a shop (x 1032, x 1163), the thin room outline is the only line of the shared wall. The dashed wall ends there on purpose.",
+   "applies_to": {
+    "box": [
+     991,
+     998,
+     1178,
+     1057
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "terminal-rooms",
+   "text": "The eight terminal rooms between the agency halls and the docks (sub-areas 470, 473, 495, 498 north; 471, 472, 496, 497 south) are walkable floor with solid walls, as note terminal-rooms asks, and no longer outlines in interiors. Only the Chocobo Stables and the Duty-Free Shop are outlines. Each terminal room is one way through from hall to dock passage; there is no door between the two rooms of a pair.",
    "applies_to": {
     "box": [
      945,
-     902,
-     1251,
-     1146
+     839,
+     1250,
+     1209
     ]
    },
    "for": [
@@ -242,6 +279,22 @@
    },
    "outputs": {
     "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "37808a46f089f56f578de016bc2e3a58c9e68ab3",
+    "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "a4f333d7ff2f49a3660908afdccaec6fbab30948",
+    "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
+    "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+   },
+   "outputs": {
+    "drawing.svg": "4e7bb23b038ca2e5cc07f82fd62a41ee3a43abaf"
    }
   }
  ]
