@@ -128,6 +128,34 @@ class Merge(unittest.TestCase):
         self.assertEqual(doc['findings'][0]['status'], 'open')
         self.assertEqual(F.problems(doc), [])
 
+    def test_a_change_is_checked_as_it_would_leave_the_finding(self):
+        """A data finding has no cell; moving it to a role without one would break the file, so it is skipped."""
+        doc = F.new('900')
+        F.merge_delta(doc, delta([new(agent='data', cell=None)]), 1, 1)
+        rep = F.merge_delta(doc, delta(changes=[{'id': 'F001', 'agent': 'cartographer', 'why': 'it is the drawing'}]),
+                            1, 2)
+        self.assertEqual(len(rep), 1, rep)
+        self.assertIn('change 1 (F001)', rep[0])
+        self.assertEqual((doc['findings'][0]['agent'], len(doc['findings'][0]['history'])), ('data', 1))
+        self.assertEqual(F.problems(doc), [])
+        rep = F.merge_delta(doc, delta(changes=[{'id': 'F001', 'agent': 'cartographer', 'cell': 'H-9',
+                                                 'why': 'it is the drawing'}]), 1, 3)
+        self.assertEqual(rep, [])
+        f = doc['findings'][0]
+        self.assertEqual((f['agent'], f['cell'], f['box']), ('cartographer', 'H-9', [960, 1088, 1088, 1216]))
+        self.assertEqual(F.problems(doc), [])
+
+    def test_the_leak_check_is_only_for_new_text(self):
+        """A committed file stays readable if the art check grows stricter; only what is written now is checked."""
+        doc = F.new('900')
+        F.merge_delta(doc, delta([new()]), 1, 1)
+        doc['findings'][0]['text'] = "As on Spalose's map."                       # as if the check grew later
+        self.assertEqual(F.problems(doc), [])
+        rep = F.merge_delta(doc, delta(changes=[{'id': 'F001', 'why': 'still missing'}]), 1, 2)
+        self.assertEqual(rep, [])
+        rep = F.merge_delta(doc, delta(changes=[{'id': 'F001', 'title': "Spalose's wall", 'why': 'renamed'}]), 1, 3)
+        self.assertTrue(rep and 'skipped' in rep[0], rep)
+
     def test_a_round_merges_once(self):
         doc = F.new('900')
         F.merge_delta(doc, delta([new()]), 1, 1)

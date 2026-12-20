@@ -136,9 +136,10 @@ def _cell_problem(cell):
     return None
 
 
-def finding_problems(f, new_one=True):
+def finding_problems(f, new_one=True, leaks=True):
     """What is wrong with one finding's fields (agent, cell, box, ids, severity, category, title, text); [] when
-    fine. `new_one` is False for a change, which gives only the fields it sets."""
+    fine. `new_one` is False for a change, which gives only the fields it sets. `leaks` runs the art leak check, which
+    only text being written now gets: a committed file is not locked by a stricter check later."""
     out = []
     want = {'agent': AGENTS, 'severity': SEVERITIES, 'category': CATEGORIES}
     for k, allowed in want.items():
@@ -159,7 +160,7 @@ def finding_problems(f, new_one=True):
             out.append(f'{k} is empty')
     if new_one and 'text' not in f:
         out.append('no text')
-    for where, m in N.leaks({k: f[k] for k in EDITABLE if k in f}):
+    for where, m in (N.leaks({k: f[k] for k in EDITABLE if k in f}) if leaks else ()):
         out.append(f'{where[1:]}: "{m}": findings reach the roles and must not draw on the art')
     return out
 
@@ -187,7 +188,7 @@ def problems(doc):
         seen.add(fid)
         if isinstance(doc.get('next_id'), int) and n >= doc['next_id']:
             out.append(f'{fid} is not below next_id {doc["next_id"]}')
-        out += [f'{fid}: {p}' for p in finding_problems(f)]
+        out += [f'{fid}: {p}' for p in finding_problems(f, leaks=False)]
         if not isinstance(f.get('title'), str) or not f['title'].strip():
             out.append(f'{fid}: no title')
         if f.get('status') not in STATUSES:
@@ -255,11 +256,13 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
             [f'why: "{m}": findings reach the roles and must not draw on the art' for _, m in N.leaks(why)]
         if 'status' in c and c['status'] not in STATUSES:
             bad.append(f'status {c["status"]!r} is not one of {", ".join(STATUSES)}')
+        if not bad:
+            if 'cell' in sets and 'box' not in sets:
+                sets['box'] = cell_box(sets['cell'])
+            bad = finding_problems({**f, **sets}, leaks=False)       # the finding as the change would leave it
         if bad:
             report.append(f'change {i} ({f["id"]}): {"; ".join(bad)}; skipped')
             continue
-        if 'cell' in sets and 'box' not in sets:
-            sets['box'] = cell_box(sets['cell'])
         changed = {k: [f.get(k), v] for k, v in sets.items() if f.get(k) != v}
         if 'status' in c:
             f['status'] = c['status']
