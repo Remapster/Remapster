@@ -845,11 +845,21 @@ def render(doc):
 
 
 def render_pr(doc):
-    """The PR body's findings section: counts, the open lows left for the owner, the data and compose findings."""
+    """The PR body's findings section: counts, the open lows left for the owner, the data and compose findings. The
+    counts are this run's: the findings raised since the last `mg fresh`, and an older one the reviewer or a person
+    ruled on again since (reopened, say). Those of the runs before it get one line of their own, so their fixes are not
+    read as this run's."""
     out = ['### Findings', '']
-    total = len(doc['findings'])
-    out.append(f'{total} findings, ' + ', '.join(f'{sum(1 for f in doc["findings"] if f["status"] == s)} {s}'
-                                                for s in STATUSES) + '.')
+    now_, before = [], []
+    for f in doc['findings']:
+        since = since_fresh(f)
+        (now_ if since is None or any('status' in h for h in since) else before).append(f)
+    out.append(f'{len(now_)} findings, ' + ', '.join(f'{sum(1 for f in now_ if f["status"] == s)} {s}'
+                                                    for s in STATUSES) + '.')
+    if before:
+        c = {s: sum(1 for f in before if f['status'] == s) for s in STATUSES}
+        out.append(f'Before the last `mg fresh`, earlier runs: {len(before)} findings, {counts_text(c)}; not counted '
+                   'above.')
     med = open_medplus(doc)
     if med:
         out += ['', 'Open med+ (the loop ended on its review limit):', ''] + _table(sorted(med, key=_order))

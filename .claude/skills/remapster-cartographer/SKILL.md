@@ -86,7 +86,7 @@ Each piece sits in its area group and names its layer:
 - Stacked rooms each get their own outline, even where they cross.
 - Remove the empty group of a room the brief does not list.
 - **Exits**: leave the wall open, and draw the way beyond it in `context`. An exit to the residential area has no way beyond.
-- **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. The map has no stairs and no door symbols.
+- **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. The map has no stairs and no door symbols: agent-out refuses a `drawing.svg` with a shape on a `stairs` or `doors` layer, a tread or a door symbol.
 
 ## For the next roles
 
