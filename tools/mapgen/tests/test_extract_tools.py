@@ -7,7 +7,8 @@ import json
 import os
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
+from unittest import mock
 
 import numpy as np
 from shapely.geometry import Point, box
@@ -112,7 +113,8 @@ class TrimSchemaTests(unittest.TestCase):
         self.assertEqual(len(t['layers']), 2)
         self.assertEqual(XT.check_trim(t), [])
         for action, args in (('rm-op', ['L1', '5']), ('set', ['L9.why', 'x']), ('unset', ['L0.ops[0].nothing']),
-                             ('layer', ['add', 'L0'])):
+                             ('layer', ['add', 'L0']), ('set', ['L0.ops.above', '3']),
+                             ('set', ['L0.why.x', '3'])):
             with self.assertRaises(SystemExit):
                 XT.edit(t, action, args)
         self.assertIn('+     "above": 3.5', XT.diff_text(TRIM, XT.edit(TRIM, 'set', ['L0.ops[0].above', '3.5'])))
@@ -147,7 +149,23 @@ class TrimSchemaTests(unittest.TestCase):
             os.makedirs(os.path.join(b.root, 'survey-in', 'out'))
             p = XT.edit_target(b)
             self.assertEqual(p, os.path.join(b.root, 'survey-in', 'out', 'trim.json'))
-            self.assertEqual(XT.read_file(p), TRIM)                                 # seeded from zones'
+            self.assertFalse(os.path.exists(p))
+            self.assertEqual(XT.read_file(XT.edit_source(b, p)), TRIM)              # starts from zones'
+
+            def run(*a):
+                with redirect_stdout(io.StringIO()) as out, _cwd(d):
+                    return XT.trim_main([b.map, *a]), out.getvalue()
+            # a dry run, a refused edit and a wrong path leave the sandbox as it was
+            self.assertEqual(run('set', 'L0.ops[0].above', '2.5', '--dry-run')[0], 0)
+            self.assertEqual(run('add-op', 'L0', '{"op": "melt"}')[0], 1)
+            with self.assertRaises(SystemExit):
+                run('set', 'L0.ops.above', '2.5')
+            self.assertEqual(os.listdir(os.path.dirname(p)), [])
+            code, text = run('set', 'L0.ops[0].above', '2.5')
+            self.assertEqual(code, 0)
+            self.assertIn('starting from', text)
+            self.assertEqual(XT.read_file(p)['layers'][0]['ops'][0]['above'], 2.5)
+            self.assertEqual(XT.read_file(os.path.join(b.zone, 'trim.json')), TRIM)
 
 
 class _cwd:
@@ -205,6 +223,45 @@ class CoverHistoryTests(unittest.TestCase):
             self.assertEqual(XT.read_file(p), TRIM)
 
 
+class CommandTests(unittest.TestCase):
+    def test_diff_never_takes_the_map(self):
+        for argv, want in ((['cover', '230', '--diff'], ('230', 'prev')),
+                           (['cover', '--diff', '230'], ('230', 'prev')),
+                           (['cover', '--diff', '151_2'], ('151_2', 'prev')),
+                           (['cover', '230', '--diff', '3'], ('230', '3')),
+                           (['cover', '--diff', '3', '230'], ('230', '3')),
+                           (['cover', '--diff', 'prev', '230', '--json'], ('230', 'prev')),
+                           (['cover', '230'], ('230', None)),
+                           (['walls', '--diff', 'a.svg', 'b.svg'], (None, ['a.svg', 'b.svg']))):
+            a = X.parse(argv)
+            self.assertEqual((a.map, a.diff), want, argv)
+        for argv in (['cover', '--diff'], ['cover', '230', '--diff', 'x'], ['walls', '--diff', 'a.svg'], ['rooms']):
+            with self.assertRaises(SystemExit), redirect_stderr(io.StringIO()):
+                X.parse(argv)
+
+    def test_cover_json_holds_the_diff(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = rooms_bundle(d)
+            XT.write_file(os.path.join(b.zone, 'trim.json'), TRIM)
+            XT.save_history(XT.history_dir(b), XT.edit(TRIM, 'set', ['L0.ops[0].above', '9']),
+                            report(0.99, [('sa1', 0.97)]))
+            now = report(0.985, [('sa1', 0.90)])
+            with mock.patch.object(X, 'cover_all', return_value=('text', now, {})), _cwd(d):
+                with redirect_stdout(io.StringIO()) as out:
+                    X.main(['cover', '--json', '--diff', b.map])
+                got = json.loads(out.getvalue())
+                self.assertEqual(got['diff']['against'], 1)
+                self.assertEqual(got['diff']['layers'][0]['visible_share'], -0.005)
+                self.assertEqual(got['diff']['rooms'][0]['change'], -0.07)
+                self.assertEqual({k: v for k, v in got.items() if k != 'diff'}, json.loads(json.dumps(now)))
+                with redirect_stdout(io.StringIO()) as out:
+                    X.main(['cover', b.map, '--json'])
+                self.assertNotIn('diff', json.loads(out.getvalue()))
+                with redirect_stdout(io.StringIO()) as out, self.assertRaises(SystemExit):
+                    X.main(['cover', b.map, '--json', '--diff', '9'])
+                self.assertEqual(out.getvalue(), '')                       # no half answer
+
+
 class RoomTests(unittest.TestCase):
     def test_storeys_skip_the_stairs(self):
         h = np.r_[np.full(50, 1.0), np.linspace(1.5, 5.5, 8), np.full(40, 6.0), np.full(30, 6.4)]
@@ -224,6 +281,12 @@ class RoomTests(unittest.TestCase):
             self.assertEqual(rooms[2]['markers'], ['weaponshop'])                  # no height: both stacked rooms
             self.assertEqual(rooms[1]['doors'], ['_1'])
             self.assertEqual([sa for sa, r in rooms.items() if r['scenery']], [3])
+            # the same cabin marked by mesh name
+            sc = scene(quad(0, 0, 9, 9, 0.0), quad(0, 0, 9, 9, 0.0))
+            sc.placed[1].mesh, sc.ids[1] = 'sroom_wall', '3:0'
+            named = {'layers': [{'name': 'x', 'ops': [{'op': 'scenery', 'names': ['sroom_*'], 'why': 'the cabin'}]}]}
+            self.assertEqual(XT.scenery_subareas(named, sc), {3})
+            self.assertEqual([r['sub_area'] for r in XT.room_geometry(b, named, sc) if r['scenery']], [3])
             info = XT.brief_rooms(b, trim)
             self.assertEqual(info[2]['stacked'], 'upper, over 1')
             self.assertEqual(info[1]['stacked'], 'lower, under 2')
