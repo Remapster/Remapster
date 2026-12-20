@@ -20,6 +20,10 @@ def delta(new_=(), changes=(), **kw):
     return {'format': F.DELTA_FORMAT, 'new': list(new_), 'changes': list(changes), **kw}
 
 
+def merge(*args):
+    return F.merge_delta(*args).report
+
+
 class Schema(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -86,14 +90,14 @@ class Schema(unittest.TestCase):
 class Merge(unittest.TestCase):
     def test_new_findings_and_changes(self):
         doc = F.new('900')
-        rep = F.merge_delta(doc, delta([new(severity='low'), new(agent='decorator', cell='G-5/d3', severity='high',
+        rep = merge(doc, delta([new(severity='low'), new(agent='decorator', cell='G-5/d3', severity='high',
                                                                  box=[1100, 610, 1180, 650])]), 1, 1)
         self.assertEqual(rep, [])
         self.assertEqual([f['id'] for f in doc['findings']], ['F001', 'F002'])
         self.assertEqual(doc['findings'][1]['box'], [1100, 610, 1180, 650])          # its own box kept
         self.assertEqual(doc['next_id'], 3)
         self.assertEqual(doc['rounds'][0]['summary'], '2 new (1 high, 1 low); open med+: 1')
-        rep = F.merge_delta(doc, delta(changes=[
+        rep = merge(doc, delta(changes=[
             {'id': 'F002', 'status': 'fixed', 'why': 'the label moved'},
             {'id': 'F001', 'severity': 'med', 'text': 'The west wall is left out.', 'why': 'worse than I thought'},
         ], summary='one fixed'), 1, 2)
@@ -118,12 +122,12 @@ class Merge(unittest.TestCase):
     def test_bad_entries_are_skipped_and_reported(self):
         doc = F.new('900')
         F.merge_delta(doc, delta([new()]), 1, 1)
-        rep = F.merge_delta(doc, delta(
+        rep = merge(doc, delta(
             [new(cell='Z-1'), new(severity='medium'), new(agent='reviewer'), new(text=''),
              new(text="As on Spalose's map."), new(box=[0, 0, 3000, 10]), 'x', new()],
             [{'id': 'F099', 'why': 'x'}, {'id': 'F001', 'status': 'fixed'}, {'id': 'F001', 'status': 'closed',
                                                                              'why': 'x'}]), 1, 2)
-        self.assertEqual([f['id'] for f in doc['findings']], ['F001', 'F002'])       # only the good one
+        self.assertEqual([f['id'] for f in doc['findings']], ['F001', 'F002', 'F003'])   # the good one and the bad box
         self.assertEqual(len(rep), 11, rep)                                           # + F001 not revisited
         self.assertTrue(any('F099' in r for r in rep))
         self.assertTrue(any('no why' in r for r in rep))
@@ -134,13 +138,13 @@ class Merge(unittest.TestCase):
         """A data finding has no cell; moving it to a role without one would break the file, so it is skipped."""
         doc = F.new('900')
         F.merge_delta(doc, delta([new(agent='data', cell=None)]), 1, 1)
-        rep = F.merge_delta(doc, delta(changes=[{'id': 'F001', 'agent': 'cartographer', 'why': 'it is the drawing'}]),
+        rep = merge(doc, delta(changes=[{'id': 'F001', 'agent': 'cartographer', 'why': 'it is the drawing'}]),
                             1, 2)
         self.assertEqual(len(rep), 1, rep)
         self.assertIn('change 1 (F001)', rep[0])
         self.assertEqual((doc['findings'][0]['agent'], len(doc['findings'][0]['history'])), ('data', 1))
         self.assertEqual(F.problems(doc), [])
-        rep = F.merge_delta(doc, delta(changes=[{'id': 'F001', 'agent': 'cartographer', 'cell': 'H-9',
+        rep = merge(doc, delta(changes=[{'id': 'F001', 'agent': 'cartographer', 'cell': 'H-9',
                                                  'why': 'it is the drawing'}]), 1, 3)
         self.assertEqual(rep, [])
         f = doc['findings'][0]
@@ -153,9 +157,9 @@ class Merge(unittest.TestCase):
         F.merge_delta(doc, delta([new()]), 1, 1)
         doc['findings'][0]['text'] = "As on Spalose's map."                       # as if the check grew later
         self.assertEqual(F.problems(doc), [])
-        rep = F.merge_delta(doc, delta(changes=[{'id': 'F001', 'why': 'still missing'}]), 1, 2)
+        rep = merge(doc, delta(changes=[{'id': 'F001', 'why': 'still missing'}]), 1, 2)
         self.assertEqual(rep, [])
-        rep = F.merge_delta(doc, delta(changes=[{'id': 'F001', 'title': "Spalose's wall", 'why': 'renamed'}]), 1, 3)
+        rep = merge(doc, delta(changes=[{'id': 'F001', 'title': "Spalose's wall", 'why': 'renamed'}]), 1, 3)
         self.assertTrue(rep and 'skipped' in rep[0], rep)
 
     def test_a_round_merges_once(self):
@@ -170,14 +174,14 @@ class Merge(unittest.TestCase):
     def test_reports_open_findings_not_revisited(self):
         doc = F.new('900')
         F.merge_delta(doc, delta([new(), new(cell='A-1'), new(agent='data', cell=None)]), 1, 1)
-        rep = F.merge_delta(doc, delta(changes=[{'id': 'F001', 'why': 'still there'}]), 1, 2)
+        rep = merge(doc, delta(changes=[{'id': 'F001', 'why': 'still there'}]), 1, 2)
         self.assertEqual(rep, ['open findings you gave no word on this round: F002'])  # data ones not asked
 
     def test_new_finding_on_a_fixed_one_is_flagged(self):
         doc = F.new('900')
         F.merge_delta(doc, delta([new()]), 1, 1)
         F.merge_delta(doc, delta(changes=[{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}]), 1, 2)
-        rep = F.merge_delta(doc, delta([new(text='Again no wall.')]), 1, 3)
+        rep = merge(doc, delta([new(text='Again no wall.')]), 1, 3)
         self.assertTrue(any(r.startswith('F002 lies on F001') for r in rep), rep)
         self.assertEqual(len(doc['findings']), 2)                                     # taken all the same
 
@@ -309,7 +313,7 @@ NAN, DEEP = float('nan'), json.loads('[' * 300 + ']' * 300)
 # what a reviewer may write instead of a delta's fields, and a word of the report line it must get (None: no line)
 ODD_DELTAS = [
     ({'new': 5}, 'new: want a list'), ({'new': True}, 'new: want a list'), ({'new': new()}, 'new: want a list'),
-    ({'new': 'x'}, 'new: want a list'), ({'new': None, 'changes': None}, None), ({'format': None}, None),
+    ({'new': 'x'}, 'new: want a list'), ({'new': None, 'summary': 'x'}, None), ({'format': None}, None),
     ({'changes': 5}, 'changes: want a list'), ({'changes': True}, 'changes: want a list'),
     ({'changes': {'id': 'F001'}}, 'changes: want a list'), ({'new': [None, 3, []]}, 'new finding 3: not an object'),
     ({'new': [new(cell=['H-9', 'I-5'])]}, 'is no cell'), ({'new': [new(cell={'a': 1})]}, 'is no cell'),
@@ -332,6 +336,12 @@ ODD_DELTAS = [
     ({'notes': {LEAKY: 'x'}}, 'notes: a key'), ({'notes': ['x']}, 'notes: want an object'),
     ({'coverage': {'opened': ['H-9', LEAKY], 'by': LEAKY}}, 'coverage.opened[2]'), ({'coverage': 5}, 'coverage'),
     ({'coverage': {'drawn': NAN, 'deep': DEEP}}, 'coverage.drawn'), ({'reviewed': {'drawing.svg': LEAKY}}, 'reviewed'),
+    ({'findings': [new()]}, "unknown (known: "), ({'comment': 'x'}, "field 'comment'"), ({LEAKY: 'x'}, 'field'),
+    ({'new': [new(note='x', Text='y')]}, "unknown field 'note', 'Text'"),
+    ({'new': [new(severity=' Critical ', agent='Decorator')]}, None), ({'new': [new(box=[0, 0, 3000, 9])]}, 'box'),
+    ({'changes': [{'id': 'F001', 'why': 'x', 'stauts': 'fixed'}]}, "unknown field 'stauts'"),
+    ({'changes': [{'id': 'F001', 'why': 'x', 'box': [5, 5, 1, 1]}]}, 'taken without it'),
+    ({'changes': [{'id': 'F001', 'why': 'x', LEAKY: 'y'}]}, 'unknown field'),
     ({'reviewed': 'all', 'notes': None}, 'reviewed'), ({'notes': {BROKEN: BROKEN}}, 'broken'),
 ]
 # the same for a role's replies, with the `changed` the entry must have (no entry: False)
@@ -340,6 +350,7 @@ ODD_REPLIES = [
     ([5], 'not an object', False), ([{'id': ['F001'], 'reply': 'fixed'}], 'no finding', False),
     ([{'id': 'F001', 'reply': ['fixed']}], 'reply', False),
     ([{'id': 'F001', 'reply': 'fixed', 'text': 5}], 'is not text', None),
+    ([{'id': 'F001', 'reply': 'Fixed', 'note': 'moved it'}], "unknown field 'note'", None),
     ([{'id': 'F001', 'reply': 'fixed', 'text': None, 'changed': None}], None, None),
     ([{'id': 'F001', 'reply': 'fixed', 'text': BROKEN}], 'broken', None),
     ([{'id': 'F001', 'reply': 'fixed', 'text': LEAKY}], 'text: ', None),
@@ -375,7 +386,7 @@ class OddOutput(unittest.TestCase):
                 odd = dict(odd)
                 if isinstance(odd.get('new', []), list):
                     odd['new'] = (odd.get('new') or []) + [good]                  # the rest is still taken
-                report = F.merge_delta(doc, odd, 1, 2)
+                report = merge(doc, odd, 1, 2)
                 self.kept(doc, report, word)
                 self.assertEqual(len(doc['rounds']), 2)
                 self.assertTrue(doc['rounds'][1]['summary'])
@@ -394,6 +405,58 @@ class OddOutput(unittest.TestCase):
                 self.assertEqual(len(h), 1 if changed is False else 2)
                 if changed is not False:
                     self.assertEqual((h[1]['reply'], h[1].get('changed')), ('fixed', changed))
+
+    def test_a_delta_with_nothing_known_is_refused(self):
+        before = json.loads(json.dumps(self.doc))
+        for bad in ({}, {'findings': [new(severity='critical')]}, {'New': [new()]}, {'format': F.DELTA_FORMAT},
+                    {'new': None, 'changes': None}, {LEAKY: []}, [new()], None):
+            with self.subTest(bad=str(bad)[:60]), self.assertRaises(SystemExit) as e:
+                F.merge_delta(self.doc, bad, 1, 2)
+            self.assertIn('want', str(e.exception))
+            self.assertIsNone(TRACES.search(str(e.exception)))
+            self.assertEqual(self.doc, before)
+        self.assertEqual(merge(self.doc, {'new': []}, 1, 2), ['open findings you gave no word on this round: F001'])
+
+    def test_a_skipped_medplus_holds_the_loop(self):
+        """F001 is fixed and nothing is open: only what was skipped can keep the loop going."""
+        F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}]), 1, 2)
+        self.assertTrue(F.loop_done(self.doc))
+        ch = lambda **kw: {'changes': [{'id': 'F001', 'why': 'x', **kw}]}
+        for odd, held in (
+                ({'new': [new(severity='severe')]}, True), ({'new': [new(cell='Z-1')]}, True),
+                ({'new': [new(text=LEAKY)]}, True), ({'new': [new(agent='Cartografer')]}, True), ({'new': ['x']}, True),
+                ({'new': new()}, True), ({'new': 5}, True), ({'changes': {'id': 'F001'}}, True),
+                ({'summary': 'x', 'findings': [new()]}, True), ({'summary': 'x', 'New': [5]}, True),
+                (ch(stauts='open'), True), (ch(status='reopen'), True), (ch(status='open', why=None), True),
+                (ch(status='open', cell='Z-1'), True), ({'changes': [{'id': 'F099', 'why': 'x'}]}, True),
+                ({'new': [new(severity='low', cell='Z-1')]}, False), ({'new': [new(agent='data', text='')]}, False),
+                ({'new': new(severity='low')}, False), ({'new': {}}, False), ({'summary': 'x', 'round': 3}, False),
+                ({'summary': 'x', 'findings': [new(severity='low')]}, False),
+                (ch(status='fixed', note='x'), False), (ch(why=None), False),
+                ({'changes': [{'id': 'F099', 'why': 'x', 'status': 'fixed'}]}, False)):
+            with self.subTest(odd=str(odd)[:90]):
+                doc = json.loads(json.dumps(self.doc))
+                got = F.merge_delta(doc, odd, 1, 3)
+                self.kept(doc, got.report, None)
+                self.assertTrue(got.skipped)
+                self.assertEqual(doc['rounds'][-1]['skipped'], got.skipped)
+                self.assertEqual((got.medplus, F.loop_done(F.load(self.b))), (held, not held))
+                self.assertEqual(F.route(doc), [])                                # no role has anything to do
+                self.assertEqual('so the loop is not done' in F.render(doc), held)
+                self.assertEqual('possibly med+' in F.render_pr(doc), held)
+                F.merge_delta(doc, delta(), 1, 4)                                 # the reviewer went again
+                self.assertTrue(F.loop_done(doc))
+
+    def test_a_bad_box_or_case_keeps_the_finding(self):
+        F.merge_delta(self.doc, delta([new(box=[0, 0, 3000, 9], severity='Critical'),
+                                       new(agent='data', cell=None, box=[1])]), 1, 2)
+        f2, f3 = self.doc['findings'][1:]
+        self.assertEqual((f2['severity'], f2['box']), ('critical', F.cell_box('H-9/b3')))
+        self.assertNotIn('box', f3)
+        rep = merge(self.doc, delta(changes=[{'id': 'F002', 'status': 'Fixed', 'box': 'x', 'why': 'ok'}]), 1, 3)
+        self.assertIn('taken without it', rep[0])
+        self.assertEqual((f2['status'], self.doc['findings'][1]['status']), ('open', 'fixed'))
+        self.assertEqual(self.doc['findings'][1]['box'], F.cell_box('H-9/b3'))
 
     def test_null_fields_are_absent(self):
         F.merge_delta(self.doc, delta([new(ids=None, title=None)],
@@ -425,13 +488,34 @@ class OddOutput(unittest.TestCase):
         F.person(self.doc, 'F001', 'Akaden', 'Fine as it is.', status='accepted')
         F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'why': 'noted'}]), 1, 2)          # a comment is fine
         for k, status in enumerate(('open', 'withdrawn'), 3):
-            rep = F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': status, 'why': 'no'}]), 1, k)
-            self.assertIn('a person accepted it', rep[0])
+            rep = merge(self.doc, delta(changes=[{'id': 'F001', 'status': status, 'why': 'no'}]), 1, k)
+            self.assertIn('a person set it to accepted', rep[0])
             self.assertEqual(self.doc['findings'][0]['status'], 'accepted')
         F.person(self.doc, 'F001', 'Akaden', 'On second thought.', status='open')               # a person can
         F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': 'accepted', 'why': 'ok'}]), 1, 5)
         F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': 'open', 'why': 'no'}]), 1, 6)
         self.assertEqual(self.doc['findings'][0]['status'], 'open')               # its own accept it may take back
+
+    def test_a_persons_withdrawal_and_severity_stand(self):
+        F.person(self.doc, 'F001', 'Akaden', 'Minor.', severity='low')
+        got = F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'severity': 'high', 'status': 'fixed',
+                                                      'why': 'drawn'}]), 1, 2)
+        f = self.doc['findings'][0]
+        self.assertEqual((f['severity'], f['status'], got.medplus), ('low', 'fixed', False))    # the rest is taken
+        self.assertIn('a person set the severity to low', got.report[0])
+        F.person(self.doc, 'F001', 'Akaden', 'Not a fault.', status='withdrawn')
+        got = F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': 'open', 'why': 'it is'}]), 1, 3)
+        self.assertIn('a person set it to withdrawn', got.report[0])
+        self.assertEqual(self.doc['findings'][0]['status'], 'withdrawn')
+        self.assertTrue(F.loop_done(self.doc))                                    # settled, so it holds nothing
+        doc = F.new('900')
+        F.merge_delta(doc, delta([new(), new()]), 1, 1)
+        F.person(doc, 'F001', 'Akaden', 'Med is right.', severity='med')          # confirming it settles it too
+        F.merge_delta(doc, delta(changes=[{'id': 'F001', 'severity': 'low', 'why': 'x'}]), 1, 2)
+        self.assertEqual(doc['findings'][0]['severity'], 'med')
+        F.withdraw_open(doc, 'owner', 'fresh run')                                # no one's ruling on the finding
+        F.merge_delta(doc, delta(changes=[{'id': 'F002', 'status': 'open', 'why': 'still there'}]), 2, 1)
+        self.assertEqual(doc['findings'][1]['status'], 'open')
 
 
 if __name__ == '__main__':

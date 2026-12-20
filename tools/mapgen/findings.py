@@ -37,7 +37,13 @@ The reviewer never writes this file. It writes only its round, out/review-delta.
 `merge_delta` appends it: new ids from `next_id`, one history entry per change. Nothing is refused: an entry that
 cannot be taken (an unknown id, a bad cell, a leak) is skipped and listed in the report the reviewer gets next round.
 A change with only `why` is a comment ("still open, because ..."). `open_medplus` is what the loop-end rule reads.
-A finding a person accepted stays accepted: the reviewer may comment on it, not reopen it.
+What a person settled stays: the reviewer may comment on a finding a person accepted or withdrew, not change its
+status, and may not change a severity a person set.
+
+A round's entry lists what was `skipped`: [{"entry": "new finding 2", "why": "...", "medplus": true}]. `medplus` says
+the entry was, or may have been, an open med+ finding for a role; while the latest round has one, `loop_done` is False
+even with nothing open, and the reviewer has to send it again. Unknown field names are reported, and a delta with no
+known content at all is refused (SystemExit, nothing written), so the reviewer can be resumed to resend it.
 
 What agents write is untrusted: `merge_delta` and `add_replies` check every type, replace broken characters, blank
 what leaks in a round's or a reply's free fields (the round or reply is kept), and work on a copy that replaces the
@@ -50,6 +56,7 @@ import math
 import os
 import re
 import time
+from typing import NamedTuple
 
 from . import notes as N
 from .review import AGENTS as ROLES, CATEGORIES, SEVERITIES, cell_box
@@ -66,6 +73,10 @@ MEDPLUS = ('critical', 'high', 'med')       # an open one of these for a role ke
 SIZE = 2048                                 # px of the map
 ID_RE = re.compile(r'F(\d{3,})$')
 EDITABLE = ('agent', 'cell', 'box', 'ids', 'severity', 'category', 'title', 'text')   # what a change may set
+CONTENT = ('reviewed', 'coverage', 'notes', 'summary', 'new', 'changes')     # a delta's fields, besides `format`
+CHANGE = ('id', 'why', 'status') + EDITABLE                                  # a change's
+REPLY = ('id', 'reply', 'text', 'changed')                                   # a role reply's
+ENUMS = ('agent', 'severity', 'category', 'status', 'reply')                 # written in any case, kept in lower
 TITLE_MAX = 80
 DEPTH = 20                                  # nesting kept in what an agent writes
 LEAK = 'names a source no agent may know of'            # worded to pass the leak check itself
@@ -188,8 +199,25 @@ def _items(v, where, report):
 
 
 def _present(d):
-    """An entry's fields, text stripped; null is the same as absent."""
-    return {k: (v.strip() if isinstance(v, str) else v) for k, v in d.items() if v is not None}
+    """An entry's fields, text stripped, fixed words in lower case; null is the same as absent."""
+    out = {k: (v.strip() if isinstance(v, str) else v) for k, v in d.items() if v is not None}
+    out.update({k: out[k].lower() for k in ENUMS if isinstance(out.get(k), str)})
+    return out
+
+
+def _unknown(d, known):
+    """'' or what to say about the fields nobody reads."""
+    odd = [_show(k) for k in d if k not in known]
+    return f'unknown field {", ".join(odd)} (known: {", ".join(known)})' if odd else ''
+
+
+def _good_box(d, where, report):
+    """The entry without its box when that is bad: the place falls back to the cell's box."""
+    p = _box_problem(d['box']) if 'box' in d else None
+    if not p:
+        return d
+    report.append(f'{where}: {p}; taken without it')
+    return {k: v for k, v in d.items() if k != 'box'}
 
 
 def _show(v):
@@ -267,6 +295,9 @@ def problems(doc):
         return out + ['rounds and findings must be lists']
     if not all(isinstance(r, dict) for r in doc['rounds']):
         out.append('a round is not an object')
+    elif not all(isinstance(r.get('skipped', []), list) and all(isinstance(x, dict) for x in r.get('skipped', []))
+                 for r in doc['rounds']):
+        out.append("a round's skipped is not a list of objects")
     seen = set()
     for f in doc['findings']:
         fid = f.get('id') if isinstance(f, dict) else None
@@ -327,56 +358,133 @@ def _commit(target, doc):
     target.update(doc)
 
 
-def _person_accepted(f):
-    """Did a person set the finding's present `accepted`? (Only a person's entry has no round.)"""
+def _settled(f):
+    """Did a person set the finding's present `accepted` or `withdrawn`? Only a person's entry has no round; a
+    `mg fresh` withdrawal (`fresh`) settles nothing."""
+    now_ = f['status']
+    if now_ not in ('accepted', 'withdrawn'):
+        return False
     for h in reversed(f['history']):
-        if h.get('status', 'accepted') != 'accepted':
+        if h.get('status', now_) != now_:
             return False
-        if 'status' in h and 'round' not in h:
-            return f['status'] == 'accepted'
+        if 'status' in h and 'round' not in h and not h.get('fresh'):
+            return True
     return False
 
 
+def _severity_settled(f):
+    return any('severity' in h and 'round' not in h for h in f['history'])
+
+
+def _new_maybe_medplus(n):
+    """May this entry, which was not taken, have been a med+ finding for a role? Yes unless it clearly was not."""
+    if not isinstance(n, dict):
+        return True
+    n = _present(n)
+    if n.get('severity') in SEVERITIES and n['severity'] not in MEDPLUS:
+        return False
+    return n.get('agent') not in AGENTS or n['agent'] in ROLES
+
+
+def _change_maybe_medplus(f, c, unknown):
+    """May this change, not taken or taken without its `unknown` fields, have left a med+ finding open for a role?
+    f is None for an id the file does not have."""
+    if f is not None and _settled(f):
+        return False
+
+    def meant(k, allowed):                             # the value meant, None when there is no telling
+        if k in c:
+            return c[k] if c[k] in allowed else None
+        return None if f is None or unknown else f[k]
+
+    severity = f['severity'] if f is not None and _severity_settled(f) else meant('severity', SEVERITIES)
+    return (meant('status', STATUSES) in (None, 'open') and severity in (None, *MEDPLUS)
+            and meant('agent', AGENTS) in (None, *ROLES))
+
+
+class Merged(NamedTuple):
+    """What merge_delta did: `report`, the lines for the reviewer's next round (the skipped entries included), and
+    `skipped`, [{entry, why, medplus}], as the round's entry keeps it."""
+    report: list
+    skipped: list
+
+    @property
+    def medplus(self):
+        """Was a skipped entry, or may it have been, an open med+ finding for a role?"""
+        return any(x['medplus'] for x in self.skipped)
+
+
 def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
-    """Append one review's delta to the findings file (doc changes only once the whole delta is merged). Returns the
-    report: a list of lines about what was skipped or needs the reviewer's eye next round ([] when everything was
-    taken). SystemExit, with doc untouched, on a delta that is no delta, or on a round the file already has."""
+    """Append one review's delta to the findings file (doc changes only once the whole delta is merged). Returns a
+    Merged: the report and the skipped entries. SystemExit, with doc untouched, on a delta that is no delta or has
+    none of its known fields, or on a round the file already has."""
     if not isinstance(delta, dict) or delta.get('format') not in (None, DELTA_FORMAT):
-        raise SystemExit(f'{DELTA}: want a {DELTA_FORMAT} object')
+        raise SystemExit(f'{DELTA}: want a {DELTA_FORMAT} object with {", ".join(CONTENT)}')
+    if all(delta.get(k) is None for k in CONTENT):
+        raise SystemExit(_reported([f'{DELTA}: nothing in it that is known: it has {_show(list(delta))}, want '
+                                    f'{", ".join(CONTENT)} ("new": [] for a review that found nothing)'])[0])
     if any(r.get('loop') == loop and r.get('round') == rnd for r in doc['rounds']):
         raise SystemExit(f'{doc["map"]}: loop {loop} review {rnd} is in {FILE} already')
     target, doc = doc, copy.deepcopy(doc)
     at = at or now()
-    report = []
+    report, skipped = [], []
     stamp = {'loop': loop, 'round': rnd}
     delta = _clean(delta, 'delta', report)
 
-    for i, c in enumerate(_items(delta.get('changes'), 'changes', report), 1):
+    def skip(entry, why, medplus, tail='; skipped'):
+        report.append(f'{entry}: {why}{tail}')
+        skipped.append({'entry': entry, 'why': _reported([why])[0], 'medplus': bool(medplus)})
+
+    def entries_of(key):
+        v = delta.get(key)
+        if v is None or isinstance(v, list):
+            return v or []
+        skip(key, 'want a list', v and (key != 'new' or _new_maybe_medplus(v)), '; nothing taken from it')
+        return []
+
+    for k, v in delta.items():
+        if k not in CONTENT + ('format',):
+            held = any(_new_maybe_medplus(x) for x in v) if isinstance(v, list) else isinstance(v, dict) and v
+            skip(f'field {_reported([_show(k)])[0]}', f'unknown (known: {", ".join(CONTENT)})', held)
+
+    for i, c in enumerate(entries_of('changes'), 1):
         if not isinstance(c, dict):
-            report.append(f'change {i}: not an object; skipped')
+            skip(f'change {i}', 'not an object', True)
             continue
         c = _present(c)
+        unknown = _unknown(c, CHANGE)
         f = find(doc, c.get('id'))
         if f is None:
-            report.append(f'change {i}: no finding {_show(c.get("id"))}; skipped')
+            why = f'no finding {_show(c.get("id"))}' + (f'; {unknown}' if unknown else '')
+            skip(f'change {i}', why, _change_maybe_medplus(None, c, unknown))
             continue
+        where = f'change {i} ({f["id"]})'
+        maybe = _change_maybe_medplus(f, c, unknown)
+        c = _good_box(c, where, report)
+        if 'severity' in c and c['severity'] != f['severity'] and _severity_settled(f):
+            skip(where, f'a person set the severity to {f["severity"]}, which settles it', False,
+                 '; severity not changed')
+            del c['severity']
         why = c.get('why')
-        if not isinstance(why, str) or not why:
-            report.append(f'change {i} ({f["id"]}): no why; skipped')
-            continue
         sets = {k: c[k] for k in EDITABLE if k in c}
-        bad = finding_problems(sets, new_one=False) + ([f'why {LEAK}'] if N.leaks(why) else [])
+        bad = finding_problems(sets, new_one=False)
+        if not isinstance(why, str) or not why:
+            bad.append('no why')
+        elif N.leaks(why):
+            bad.append(f'why {LEAK}')
         if 'status' in c and c['status'] not in STATUSES:
             bad.append(f'status {_show(c["status"])} is not one of {", ".join(STATUSES)}')
-        elif c.get('status', 'accepted') != 'accepted' and _person_accepted(f):
-            bad.append('a person accepted it, which settles it')
+        elif c.get('status', f['status']) != f['status'] and _settled(f):
+            bad.append(f'a person set it to {f["status"]}, which settles it')
         if not bad:
             if 'cell' in sets and 'box' not in sets:
                 sets['box'] = cell_box(sets['cell'])
             bad = finding_problems({**f, **sets}, leaks=False)       # the finding as the change would leave it
         if bad:
-            report.append(f'change {i} ({f["id"]}): {"; ".join(bad)}; skipped')
+            skip(where, '; '.join(bad + ([unknown] if unknown else [])), maybe)
             continue
+        if unknown:
+            skip(where, unknown, maybe, '; the rest taken')
         changed = {k: [f.get(k), v] for k, v in sets.items() if f.get(k) != v}
         if 'status' in c:
             f['status'] = c['status']
@@ -387,15 +495,19 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
         f['history'].append(entry)
 
     raised = []
-    for i, n in enumerate(_items(delta.get('new'), 'new', report), 1):
+    for i, n in enumerate(entries_of('new'), 1):
+        where = f'new finding {i}'
         if not isinstance(n, dict):
-            report.append(f'new finding {i}: not an object; skipped')
+            skip(where, 'not an object', True)
             continue
-        n = _present(n)
+        n = _good_box(_present(n), where, report)
+        unknown = _unknown(n, EDITABLE)
         bad = finding_problems(n)
         if bad:
-            report.append(f'new finding {i}: {"; ".join(bad)}; skipped')
+            skip(where, '; '.join(bad + ([unknown] if unknown else [])), _new_maybe_medplus(n))
             continue
+        if unknown:
+            report.append(f'{where}: {unknown}; the rest taken')
         box = n.get('box') or (cell_box(n['cell']) if n.get('cell') else None)
         f = {'id': take_id(doc), 'agent': n['agent']}
         if n.get('cell'):
@@ -409,10 +521,10 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
                   'history': [{**stamp, 'by': by, 'status': 'open', 'text': 'raised'}]})
         if box:
             near = [g['id'] for g in doc['findings'] if g['agent'] == f['agent'] and g.get('box')
-                    and g['status'] in ('fixed', 'accepted') and _overlap(g['box'], box)]
+                    and (g['status'] in ('fixed', 'accepted') or _settled(g)) and _overlap(g['box'], box)]
             if near:
-                report.append(f'{f["id"]} lies on {", ".join(near)} (fixed or accepted): if it is the same point, '
-                              f'withdraw {f["id"]} and reopen that one, unless a person accepted it')
+                report.append(f'{f["id"]} lies on {", ".join(near)} (dealt with): if it is the same point, '
+                              f'withdraw {f["id"]} and reopen that one, unless a person settled it')
         doc['findings'].append(f)
         raised.append(f)
 
@@ -425,7 +537,10 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
         elif delta.get(k) is not None:
             report.append(f'{k}: want an object; left out')
     entry['summary'] = _free_text(delta.get('summary'), 'summary', report) or \
-        f'{len(raised)} new ({counts_text(_counts(raised))}); open med+: {len(open_medplus(doc))}'
+        f'{len(raised)} new ({counts_text(_counts(raised))}); open med+: {len(open_medplus(doc))}' + \
+        (f'; skipped: {len(skipped)}' if skipped else '')
+    if skipped:
+        entry['skipped'] = skipped
     doc['rounds'].append(entry)
     silent = [f['id'] for f in doc['findings'] if f['status'] == 'open' and f['agent'] in ROLES
               and not any(h.get('loop') == loop and h.get('round') == rnd and h.get('by') == by
@@ -433,7 +548,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
     if silent:
         report.append(f'open findings you gave no word on this round: {", ".join(silent)}')
     _commit(target, doc)
-    return _reported(report)
+    return Merged(_reported(report), skipped)
 
 
 def add_replies(doc, role, replies, loop, rnd):
@@ -453,6 +568,9 @@ def add_replies(doc, role, replies, loop, rnd):
             report.append(f'reply {i}: no finding {_show(r.get("id"))}; skipped')
             continue
         where = f'reply {i} ({f["id"]})'
+        unknown = _unknown(r, REPLY)
+        if unknown:
+            report.append(f'{where}: {unknown}')
         if r.get('reply') not in REPLIES:
             report.append(f'{where}: reply {_show(r.get("reply"))} is not one of {", ".join(REPLIES)}; skipped')
             continue
@@ -496,6 +614,8 @@ def person(doc, fid, by, text, status=None, severity=None, at=None):
     entry = {'by': by, 'at': at or now(), 'text': text}
     if status:
         f['status'] = entry['status'] = status
+    if severity:
+        entry['severity'] = severity                   # also when it stays: the person settled it
     if severity and severity != f['severity']:
         entry['set'] = {'severity': [f['severity'], severity]}
         f['severity'] = severity
@@ -504,13 +624,13 @@ def person(doc, fid, by, text, status=None, severity=None, at=None):
 
 
 def withdraw_open(doc, by, why, at=None):
-    """Withdraw every open finding (`mg fresh`). The findings and next_id stay, so notes that cite ids still resolve
-    and no id is reused. Returns the ids withdrawn."""
+    """Withdraw every open finding (`mg fresh`); a repeat can still reopen one. The findings and next_id stay, so
+    notes that cite ids still resolve and no id is reused. Returns the ids withdrawn."""
     out = []
     for f in doc['findings']:
         if f['status'] == 'open':
             f['status'] = 'withdrawn'
-            f['history'].append({'by': by, 'at': at or now(), 'status': 'withdrawn', 'text': why})
+            f['history'].append({'by': by, 'at': at or now(), 'status': 'withdrawn', 'text': why, 'fresh': True})
             out.append(f['id'])
     return out
 
@@ -523,8 +643,15 @@ def open_medplus(doc):
             if f['agent'] in ROLES and f['severity'] in MEDPLUS and f['status'] == 'open']
 
 
+def skipped_medplus(doc):
+    """What the latest round skipped that was, or may have been, an open med+ finding for a role."""
+    return [x for x in (doc['rounds'][-1].get('skipped') or [] if doc['rounds'] else []) if x.get('medplus')]
+
+
 def loop_done(doc):
-    return not open_medplus(doc)
+    """No open med+ finding for a role, and none that may have been lost on the way in. When only a skipped entry
+    holds the loop, `route` is empty: the reviewer goes again, with the report, before any role does."""
+    return not open_medplus(doc) and not skipped_medplus(doc)
 
 
 def open_for(doc, role):
@@ -534,8 +661,8 @@ def open_for(doc, role):
 
 def route(doc):
     """The roles to rerun after a review, the earliest with an open finding first and every later role after it;
-    [] when the loop is done."""
-    if loop_done(doc):
+    [] when no med+ finding is open (see loop_done: that alone does not end the loop)."""
+    if not open_medplus(doc):
         return []
     first = min(ROLES.index(f['agent']) for f in doc['findings'] if f['agent'] in ROLES and f['status'] == 'open')
     return list(ROLES[first:])
@@ -587,6 +714,10 @@ def _who(h):
     return f'{when}, {h["by"]} ({what})'
 
 
+def _skips(doc):
+    return [f'- {x.get("entry", "")}: {x.get("why", "")}' for x in skipped_medplus(doc)]
+
+
 def render(doc):
     """review.md: the latest round, what is open, and every finding with its history."""
     out = [f'# Review of map {doc["map"]}', '']
@@ -594,7 +725,9 @@ def render(doc):
         r = doc['rounds'][-1]
         out += [f'Latest: loop {r["loop"]} review {r["round"]}, {r["at"]}. {r.get("summary", "")}', '']
     med = open_medplus(doc)
-    out.append(f'Open med+ for the roles: {len(med)}' + (' (the loop is done)' if not med else '') + '.')
+    out.append(f'Open med+ for the roles: {len(med)}' + (' (the loop is done)' if loop_done(doc) else '') + '.')
+    if skipped_medplus(doc):
+        out += ['', 'Skipped in the latest round and possibly med+, so the loop is not done:', ''] + _skips(doc)
     out.append('')
     by_status = {s: [f for f in doc['findings'] if f['status'] == s] for s in STATUSES}
     for s in STATUSES:
@@ -630,6 +763,8 @@ def render_pr(doc):
     med = open_medplus(doc)
     if med:
         out += ['', 'Open med+ (the loop ended on its review limit):', ''] + _table(sorted(med, key=_order))
+    if skipped_medplus(doc):
+        out += ['', 'Skipped in the last review and possibly med+:', ''] + _skips(doc)
     lows = [f for f in doc['findings'] if f['agent'] in ROLES and f['status'] == 'open' and f['severity'] == 'low']
     if lows:
         out += ['', 'Open lows, for the owner:', ''] + _table(sorted(lows, key=_order))
