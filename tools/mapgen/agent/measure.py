@@ -1,8 +1,17 @@
-"""Measure and trace the height map of a layer (SPEC 22: tracing is allowed).
+"""Measure and trace the height maps of the layers, and the water (SPEC 22: tracing is allowed; tooling plan F.2).
 
-    python measure.py outline <u0> <v0> <u1> <v1> [--layer L] [--tol 0.5] [--climb C] [--at U V] [--min-area 4]
+    python measure.py outline <u0> <v0> <u1> <v1> [--layer L] [--tol 0.5] [--climb C] [--at U V] [--min-area 4] [--json]
+                      [--into out/drawing.svg --area A [--data-layer floor-L0] [--id auto] [--class rm-f-floor_built]]
+    python measure.py room    SUB-AREA [--layer L] [--open-doors] [--box U0 V0 U1 V1] [--h LO HI] [--pad 0.5] [--json]
+                      [--into out/drawing.svg --area A [--id auto]]
     python measure.py line    <u0> <v0> <u1> <v1> [--layer L] [--climb C]
     python measure.py profile <u0> <v0> <u1> <v1> [--layer L[,L...]|all] [--n N] [--json]
+    python measure.py at      U V [U V ...] [--layer L[,L...]|all] [--json]
+    python measure.py grid    <u0> <v0> <u1> <v1> [--step 8] [--layer L[,L...]|all] [--json]
+    python measure.py drops   <u0> <v0> <u1> <v1> [--layer L] [--min 1] [--drawing [FILE]] [--near 2] [--json]
+    python measure.py water   <u0> <v0> <u1> <v1> [--minus-floor] [--simplify 1] [--json]
+                      [--into out/decor.svg --area A [--id ID]]
+    python measure.py fit     arc|circle (--ids ID [ID ...] | --points "X,Y X,Y ...") [-f FILE] [--json]
 
 outline  the floors in the box as straight runs. A floor is a stretch of the height map whose neighbouring pixels differ
          by at most --climb yalm (default: the frame's climb), so its outline runs along walls, ledges and the edge of
@@ -11,20 +20,51 @@ outline  the floors in the box as straight runs. A floor is a stretch of the hei
          px, length in yalm, bearing in degrees (0 east, 90 south) and residual, the farthest the height map's
          edge strays from the run, in yalm. Runs along the box's border are marked: the floor goes on past the box.
          Last comes an SVG path of the outline, on whole px. The runs are a measurement: choose which to keep, join
-         and straighten, the way the game map draws the place.
+         and straighten, the way the game map draws the place. --json prints the same as {floors: [{n, h_min, h_max,
+         h_median, area_yalm2, box, rings: [{kind, runs: [{from, to, len_yalm, bearing, residual, box_edge}]}], d}]}.
+         --into writes each floor shown as a floor piece (a <path> with that d, on --data-layer, default floor-L0)
+         into the area group --area of an out/ SVG; --id auto (the default) takes the next free floor-<n>.
+room     one room's floor, from its layer's height map inside the room's box: the pixels at the room's height (its
+         range in brief.md's Rooms table, ± --htol yalm) in the box (brief.md's, grown by --pad yalm) that touch the
+         room's sub-area boxes in features.geojson. Prints the layers that show it, its area, its outline as runs, its
+         doors (those brief.md lists, else the door boxes within 1 yalm) and whether the outline meets each, the share
+         of it under an upper floor (another layer higher by over the agent's height), and the rooms stacked over or
+         under it. --open-doors cuts the outline across each door it meets (the gap as wide as the door box), so the
+         outline is open at its doors and nowhere else. --into writes it as one interiors piece (floor-<n>,
+         rm-s-detail, data-sub-area="SUB-AREA"). Rooms stacked one above the other each get their own outline, even
+         where the outlines cross: measure each on its own. --box and --h stand in for a room brief.md does not list.
 line     the heights along a line, as stretches of floor (neighbouring samples within --climb) with where each starts
          and ends, its height range, and the steps between them.
 profile  the height of each layer at N + 1 points evenly along a line (default 20 steps; `--layer all` or several
          layers, comma-separated): the place along the line, how far along it is in yalm, and each layer's height
          (- where the layer shows nothing).
+at       the height of each layer (default all) at each point, or none.
+grid     a table of heights every --step px over the box (columns u, rows v), one per layer (default the first);
+         - where the layer shows nothing. Over 48 columns or rows, the step grows to fit, and says so.
+drops    stretches where the floor drops by more than the climb (between two floors at least 1.5 yalm wide, so the
+         tops of walls do not count), each at least --min yalm long: where, how long, from and to what height. With
+         --drawing (default out/drawing.svg, else drawing.svg) only the parts with no drawn line (wall, ledge, room
+         outline; not a floor's fill) within --near yalm are listed.
+water    the water seen from above (water.webp) in the box as polygons on whole px, simplified at --simplify px, each
+         over 1 yalm²; --minus-floor takes away the drawing's floor (floors, rooms and context). --into writes them as
+         one <path> on the water layer (rm-f-water_city in a town, else rm-f-water) with --id (default water-<n>).
+fit      a circle through points (--points, or the points of the elements --ids in the drawing and decor, or -f
+         FILEs), in order: its centre, radius, the residual (how far the points stray from it, the largest and the
+         root mean square, px and yalm), and an SVG arc from the first point to the last through the others (arc) or
+         a <circle> (circle).
 
-Coordinates are px of the 2048 px map, as in drawing.svg (u east, v south). Reads only files in this folder: the
-height maps (heightmap.<L>.webp and their sidecars) and frame.json. Needs numpy, scipy and shapely.
+Every command reports and refuses nothing but wrong arguments. Coordinates are px of the 2048 px map, as in
+drawing.svg (u east, v south). Reads only files in this folder: the height maps (heightmap.<L>.webp and their
+sidecars), water.webp, frame.json, brief.md and features.geojson, and the SVGs; writes (--into) only a file in an out/
+folder, through svgq.py beside it. Needs numpy, scipy and shapely (and lxml for the SVGs).
 """
 import argparse
+import contextlib
+import io
 import json
 import math
 import os
+import re
 import sys
 
 sys.dont_write_bytecode = True                    # no __pycache__ in the sandbox
@@ -33,6 +73,12 @@ import numpy as np                                # noqa: E402
 import ximap                                      # noqa: E402  (beside this file)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+GRID_MAX = 48                                     # grid: the most columns or rows before the step grows
+WIDE = 1.5                                        # drops: a floor narrower than this many yalm is a wall top
+
+
+class Wrong(Exception):
+    """The command cannot be run as given; nothing was written."""
 
 
 def frame():
@@ -43,6 +89,32 @@ def frame():
 def sidecar(name):
     with open(os.path.join(HERE, f'{name}.json'), encoding='utf-8') as fh:
         return json.load(fh)
+
+
+def px_per_yalm():
+    return frame()['px_per_yalm']
+
+
+def param(name, default):
+    return (frame().get('params') or {}).get(name, default)
+
+
+def climb_of(a):
+    return a.climb if getattr(a, 'climb', None) is not None else param('climb', 1.0)
+
+
+def all_layers():
+    return ximap.Sandbox(HERE).layers('heightmap')
+
+
+def layer_list(text, default_all=True):
+    if text in ('all', None):
+        return all_layers() if default_all or text == 'all' else all_layers()[:1]
+    names = [x for x in text.split(',') if x]
+    for n in names:
+        if not os.path.exists(os.path.join(HERE, f'heightmap.{n}.json')):
+            raise Wrong(f'no layer {n} here (the layers: {", ".join(all_layers())})')
+    return names
 
 
 def heights(layer, u0, v0, u1, v1):
@@ -62,7 +134,6 @@ def floors(f, climb):
     """Labels of the floors: 4-connected pixels whose heights differ by at most `climb`; -1 where there is nothing."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
-    rows, cols = f.shape
     ids = np.arange(f.size).reshape(f.shape)
     a, b = [], []
     for p, q, ip, iq in ((f[:, :-1], f[:, 1:], ids[:, :-1], ids[:, 1:]), (f[:-1], f[1:], ids[:-1], ids[1:])):
@@ -127,10 +198,118 @@ def runs(ring, eps):
     return out
 
 
-def outline(a):
+def run_rows(rs, s, box=None, edge=0.0):
+    """Runs as dicts: from, to (px), len_yalm, bearing, residual (yalm) and, given the box, box_edge."""
+    out = []
+    for p0, p1, res in rs:
+        d = p1 - p0
+        row = {'from': [round(float(p0[0]), 1), round(float(p0[1]), 1)],
+               'to': [round(float(p1[0]), 1), round(float(p1[1]), 1)],
+               'len_yalm': round(math.hypot(*d) / s, 2),
+               'bearing': round(math.degrees(math.atan2(d[1], d[0])) % 360, 1), 'residual': round(res / s, 2)}
+        if box is not None:
+            u0, v0, u1, v1 = box
+            row['box_edge'] = bool(any(all(abs(x - b) < edge for x in (p0[i], p1[i]))
+                                       for i, b in ((0, u0), (0, u1), (1, v0), (1, v1))))
+        out.append(row)
+    return out
+
+
+def run_text(r):
+    return (f'    ({r["from"][0]:.1f}, {r["from"][1]:.1f}) -> ({r["to"][0]:.1f}, {r["to"][1]:.1f})  '
+            f'{r["len_yalm"]:5.1f}  {r["bearing"]:5.1f}  {r["residual"]:4.2f}' + ('  box edge' if r.get('box_edge') else ''))
+
+
+def ring_d(rs):
+    return 'M' + ' L'.join(f'{q[0]:.0f},{q[1]:.0f}' for q, _, _ in rs) + ' Z'
+
+
+def emit(a, data, lines):
+    if getattr(a, 'json', False):
+        print(json.dumps(data, indent=1, ensure_ascii=False))
+    else:
+        for line in lines:
+            print(line)
+
+
+# ---- writing into an SVG (svgq beside this file) -------------------------------------------------------------------------
+
+def svgq():
+    import svgq as Q                              # noqa: E402  (beside this file)
+    return Q
+
+
+def next_id(doc, kind):
+    """The next free <kind>-<n>: one past the highest number the file uses."""
+    nums = [int(m.group(1)) for i in doc.by_id for m in [re.fullmatch(rf'{re.escape(kind)}-(\d+)', i)] if m]
+    return f'{kind}-{max(nums, default=0) + 1}'
+
+
+def write_into(a, elements):
+    """Add [(tag, {attr: value}, kind)] to the area group a.area of a.into (an out/ file), ids 'auto' made free.
+    Returns the ids added."""
+    from xml.sax.saxutils import quoteattr
+    Q = svgq()
+    if not a.area:
+        raise Wrong('--into needs --area: the area group the piece goes in')
+    try:
+        path = Q.writable(Q.find(a.into))
+        doc = Q.Doc(path, Q.show_path(path))
+    except Q.Wrong as e:
+        raise Wrong(str(e))
+    if len(elements) > 1 and a.id not in (None, 'auto'):
+        raise Wrong(f'--id {a.id}: {len(elements)} pieces to write; give --id auto (or narrow with --at)')
+    taken, xml, ids = set(doc.by_id), [], []
+    for tag, attrs, kind in elements:
+        ident = a.id if a.id not in (None, 'auto') else None
+        if ident is None:
+            n = int(next_id(doc, kind).rsplit('-', 1)[1])
+            while f'{kind}-{n}' in taken:
+                n += 1
+            ident = f'{kind}-{n}'
+        taken.add(ident)
+        ids.append(ident)
+        xml.append(f'<{tag} id={quoteattr(ident)} ' + ' '.join(f'{k}={quoteattr(str(v))}' for k, v in attrs.items())
+                   + '/>')
+    ns = argparse.Namespace(file=[path], area=a.area, xml=''.join(xml), after=None, json=False)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            Q.cmd_add(ns)
+    except Q.Wrong as e:
+        raise Wrong(str(e))
+    return {'file': Q.show_path(path), 'area': a.area, 'added': ids}
+
+
+def into_text(w):
+    return f'wrote {", ".join(w["added"])} into {w["area"]} in {w["file"]}'
+
+
+# ---- outline -------------------------------------------------------------------------------------------------------------
+
+def floor_report(m, f, k, origin, s, eps, min_area, box=None):
+    """One floor (a mask) as a dict: heights, area, box, rings as runs, d; and its polygon."""
     from shapely.geometry import Polygon
-    s = frame()['px_per_yalm']
-    climb = a.climb if a.climb is not None else frame()['params']['climb']
+    poly = mask_polygon(m, k, origin)
+    hv = f[m]
+    b = poly.bounds
+    edge = 0.5 / k
+    rings, paths, posts = [], [], 0
+    for p in getattr(poly, 'geoms', [poly]):
+        holes = [r for r in p.interiors if Polygon(r).area >= min_area * s * s]
+        posts += len(p.interiors) - len(holes)
+        for kind, ring in [('outline', p.exterior)] + [('hole', r) for r in holes]:
+            rs = runs(ring, eps)
+            if rs:
+                rings.append({'kind': kind, 'runs': run_rows(rs, s, box, edge)})
+                paths.append(ring_d(rs))
+    return {'h_min': round(float(np.nanmin(hv)), 2), 'h_max': round(float(np.nanmax(hv)), 2),
+            'h_median': round(float(np.nanmedian(hv)), 2), 'area_yalm2': round(float(m.sum() / (k * k) / (s * s)), 1),
+            'box': [round(v) for v in b], 'rings': rings, 'small_holes': posts, 'd': ' '.join(paths)}, poly
+
+
+def outline(a):
+    s = px_per_yalm()
+    climb = climb_of(a)
     u0, v0, u1, v1 = a.box
     f, k, origin = heights(a.layer, u0, v0, u1, v1)
     lab = floors(f, climb)
@@ -138,53 +317,609 @@ def outline(a):
     if a.at:
         c, r = int((a.at[0] - origin[0]) * k), int((a.at[1] - origin[1]) * k)
         if not (0 <= r < f.shape[0] and 0 <= c < f.shape[1]) or lab[r, c] < 0:
-            raise SystemExit(f'--at {a.at[0]} {a.at[1]}: no floor there in layer {a.layer}')
+            raise Wrong(f'--at {a.at[0]:g} {a.at[1]:g}: no floor there in layer {a.layer}')
         want = lab[r, c]
     ids, counts = np.unique(lab[lab >= 0], return_counts=True)
     order = [i for _, i in sorted(zip(-counts, ids)) if want is None or i == want]
     eps = a.tol * s
-    edge = 0.5 / k
-    print(f'layer {a.layer}, box {u0:g} {v0:g} {u1:g} {v1:g}, climb {climb} yalm, runs simplified at {a.tol} yalm '
-          f'({s:g} px per yalm)')
-    shown = small = 0
+    out, small = [], 0
     for n, i in enumerate(order):
         m = lab == i
-        area = m.sum() / (k * k) / (s * s)
-        if want is None and area < a.min_area:
+        if want is None and m.sum() / (k * k) / (s * s) < a.min_area:
             small += 1
             continue
-        shown += 1
-        poly = mask_polygon(m, k, origin)
-        hv = f[m]
-        b = poly.bounds
-        print(f'\nfloor {n + 1}: {np.nanmin(hv):.1f} to {np.nanmax(hv):.1f} yalm (median {np.nanmedian(hv):.1f}), '
-              f'{area:.1f} yalm², box {b[0]:.0f} {b[1]:.0f} {b[2]:.0f} {b[3]:.0f}')
-        paths, posts = [], 0
-        for p in getattr(poly, 'geoms', [poly]):
-            holes = [r for r in p.interiors if Polygon(r).area >= a.min_area * s * s]
-            posts += len(p.interiors) - len(holes)
-            for kind, ring in [('outline', p.exterior)] + [('hole', r) for r in holes]:
-                rs = runs(ring, eps)
-                if not rs:
-                    continue
-                print(f'  {kind}: from -> to (px), length (yalm), bearing (°), residual (yalm)')
-                for p0, p1, res in rs:
-                    border = (all(abs(x - u0) < edge for x in (p0[0], p1[0])) or all(abs(x - u1) < edge for x in (p0[0], p1[0]))
-                              or all(abs(y - v0) < edge for y in (p0[1], p1[1])) or all(abs(y - v1) < edge for y in (p0[1], p1[1])))
-                    d = p1 - p0
-                    print(f'    ({p0[0]:.1f}, {p0[1]:.1f}) -> ({p1[0]:.1f}, {p1[1]:.1f})  {math.hypot(*d) / s:5.1f}  '
-                          f'{math.degrees(math.atan2(d[1], d[0])) % 360:5.1f}  {res / s:4.2f}'
-                          + ('  box edge' if border else ''))
-                paths.append('M' + ' L'.join(f'{q[0]:.0f},{q[1]:.0f}' for q, _, _ in rs) + ' Z')
-        if posts:
-            print(f'  {posts} holes under {a.min_area} yalm² left out (posts, planters)')
-        print(f'  d="{" ".join(paths)}"')
-    print(f'\n{shown} floors shown' + (f', {small} under {a.min_area} yalm² left out' if small else ''))
+        rep, _ = floor_report(m, f, k, origin, s, eps, a.min_area, a.box)
+        out.append({'n': n + 1, **rep})
+    data = {'layer': a.layer, 'box': list(a.box), 'climb': climb, 'tol': a.tol, 'px_per_yalm': s, 'floors': out,
+            'left_out': small}
+    if a.into:
+        cls = a.cls or 'rm-f-floor_built'
+        data['into'] = write_into(a, [('path', {'data-layer': a.data_layer, 'class': cls, 'fill-rule': 'evenodd',
+                                                'd': fl['d']}, 'floor') for fl in out if fl['d']])
+    lines = [f'layer {a.layer}, box {u0:g} {v0:g} {u1:g} {v1:g}, climb {climb} yalm, runs simplified at {a.tol} yalm '
+             f'({s:g} px per yalm)']
+    for fl in out:
+        b = fl['box']
+        lines += ['', f'floor {fl["n"]}: {fl["h_min"]:.1f} to {fl["h_max"]:.1f} yalm (median {fl["h_median"]:.1f}), '
+                  f'{fl["area_yalm2"]:.1f} yalm², box {b[0]} {b[1]} {b[2]} {b[3]}']
+        for ring in fl['rings']:
+            lines.append(f'  {ring["kind"]}: from -> to (px), length (yalm), bearing (°), residual (yalm)')
+            lines += [run_text(r) for r in ring['runs']]
+        if fl['small_holes']:
+            lines.append(f'  {fl["small_holes"]} holes under {a.min_area} yalm² left out (posts, planters)')
+        lines.append(f'  d="{fl["d"]}"')
+    lines.append(f'\n{len(out)} floors shown' + (f', {small} under {a.min_area} yalm² left out' if small else ''))
+    if a.into:
+        lines.append(into_text(data['into']))
+    emit(a, data, lines)
 
+
+# ---- rooms ---------------------------------------------------------------------------------------------------------------
+
+_BOX = re.compile(r'\(\s*(-?[\d.]+),\s*(-?[\d.]+)\)\s*to\s*\(\s*(-?[\d.]+),\s*(-?[\d.]+)\)')
+
+
+def brief_rooms():
+    """brief.md's Rooms table: {sub-area: {box, h, layers, doors, stacked}}; {} without one."""
+    p = os.path.join(HERE, 'brief.md')
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding='utf-8') as fh:
+        text = fh.read()
+    m = re.search(r'^## Rooms\s*$(.*?)(?=^## |\Z)', text, re.M | re.S)
+    if not m:
+        return {}
+    rows = [[c.strip() for c in line.strip().strip('|').split('|')] for line in m.group(1).splitlines()
+            if line.strip().startswith('|')]
+    if not rows:
+        return {}
+    head = rows[0]
+    col = {name: i for i, name in enumerate(head)}
+
+    def cell(row, *names):
+        for n in names:
+            if n in col and col[n] < len(row):
+                return row[col[n]]
+        return ''
+    out = {}
+    for row in rows[1:]:
+        if set(''.join(row)) <= set('-: '):
+            continue
+        try:
+            sa = int(cell(row, 'sub-area'))
+        except ValueError:
+            continue
+        r = {}
+        hs = re.findall(r'-?\d+(?:\.\d+)?', cell(row, 'height (yalm)'))
+        if len(hs) >= 2:
+            r['h'] = [float(hs[0]), float(hs[1])]
+        b = _BOX.search(cell(row, 'box (px)'))
+        if b:
+            r['box'] = [float(x) for x in b.groups()]
+        lay = cell(row, 'layers', 'layer')
+        r['layers'] = re.findall(r'`([^`]+)`', lay) or ([lay] if lay not in ('', '-') else [])
+        r['doors'] = [d.strip() for d in cell(row, 'doors').split(',') if d.strip() not in ('', '-')]
+        r['stacked'] = cell(row, 'stacked')
+        out[sa] = r
+    return out
+
+
+def features():
+    """features.geojson's features (px in a sandbox), [] without it."""
+    p = os.path.join(HERE, 'features.geojson')
+    if not os.path.exists(p):
+        return []
+    from shapely.geometry import shape
+    with open(p, encoding='utf-8') as fh:
+        fc = json.load(fh)
+    return [(f.get('properties') or {}, shape(f['geometry'])) for f in fc.get('features', []) if f.get('geometry')]
+
+
+def door_cutter(g, reach):
+    """A door box grown across the wall by `reach` px each side, never along it: the outline's gap is as wide as the
+    door."""
+    from shapely.geometry import Polygon
+    r = g.minimum_rotated_rectangle
+    pts = np.asarray(r.exterior.coords)[:4] if r.geom_type == 'Polygon' else None
+    if pts is None:
+        return g.buffer(reach)
+    c = pts.mean(axis=0)
+    e1, e2 = pts[1] - pts[0], pts[2] - pts[1]
+    along, across = (e1, e2) if np.hypot(*e1) >= np.hypot(*e2) else (e2, e1)
+    la, lc = np.hypot(*along), np.hypot(*across)
+    ua = along / la if la else np.array([1.0, 0.0])
+    uc = across / lc if lc else np.array([-ua[1], ua[0]])
+    ha, hc = la / 2, lc / 2 + reach
+    return Polygon([c + sa * ha * ua + sc * hc * uc for sa, sc in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+
+
+def room(a):
+    import shapely
+    from scipy import ndimage
+    from shapely.geometry import LineString, box as sbox
+    s = px_per_yalm()
+    sa = a.sub_area
+    rec = brief_rooms().get(sa, {})
+    feats = features()
+    triggers = [g for p, g in feats if p.get('kind') == 'sub_area' and str(p.get('param')) == str(sa)]
+    bx = list(a.box) if a.box else rec.get('box') or (list(shapely.union_all(triggers).bounds) if triggers else None)
+    if bx is None:
+        raise Wrong(f'room {sa}: not in brief.md\'s Rooms table nor features.geojson: give --box U0 V0 U1 V1 and --h LO HI')
+    hr = list(a.h) if a.h else rec.get('h')
+    pad = a.pad * s
+    u0, v0, u1, v1 = bx[0] - pad, bx[1] - pad, bx[2] + pad, bx[3] + pad
+    layers = all_layers()
+    cand = [a.layer] if a.layer else [x for x in rec.get('layers', []) if x in layers] + \
+        [x for x in layers if x not in rec.get('layers', [])]
+    if a.layer and a.layer not in layers:
+        raise Wrong(f'--layer {a.layer}: no such layer here (the layers: {", ".join(layers)})')
+    near = shapely.union_all(triggers).buffer(s) if triggers else None
+    notes = []
+    if hr is None:
+        f, _, _ = heights(cand[0], u0, v0, u1, v1)
+        v = f[np.isfinite(f)]
+        if not len(v):
+            raise Wrong(f'room {sa}: no height known and layer {cand[0]} shows nothing in the box: give --h LO HI')
+        mid = float(np.median(v))
+        hr = [mid, mid]
+        notes.append(f'no height for room {sa} in brief.md: took {mid:.1f} yalm, the median of layer {cand[0]} in the box')
+    lo, hi = hr[0] - a.htol, hr[1] + a.htol
+
+    def room_mask(L):
+        f, k, origin = heights(L, u0, v0, u1, v1)
+        m = np.isfinite(f) & (f >= lo) & (f <= hi)
+        lab, n = ndimage.label(m)
+        keep = np.zeros_like(m)
+        for i in range(1, n + 1):
+            part = lab == i
+            if part.sum() / (k * k) / (s * s) < a.min_area:
+                continue
+            if near is not None and not mask_polygon(part, k, origin).intersects(near):
+                continue
+            keep |= part
+        return keep, f, k, origin
+    shown = {}
+    for L in cand:
+        m, f, k, origin = room_mask(L)
+        shown[L] = (m, f, k, origin)
+    area = {L: float(v[0].sum() / (v[2] ** 2) / (s * s)) for L, v in shown.items()}
+    layer = a.layer or max(cand, key=lambda L: (area[L], -cand.index(L)))
+    m, f, k, origin = shown[layer]
+    data = {'sub_area': sa, 'layer': layer, 'h': hr, 'box': [round(x, 1) for x in (u0, v0, u1, v1)],
+            'layers_shown': {L: round(v, 1) for L, v in area.items()}, 'notes': notes}
+    lines = [f'room {sa}: height {hr[0]:g} to {hr[1]:g} yalm (± {a.htol:g}), box {u0:.0f} {v0:.0f} {u1:.0f} {v1:.0f} '
+             f'({a.pad:g} yalm round brief.md\'s), sub-area boxes: {len(triggers) or "none in features.geojson"}']
+    lines += [f'  {x}' for x in notes]
+    lines.append('  floor at that height per layer: ' + ', '.join(f'{L} {v:.1f} yalm²' for L, v in area.items())
+                 + f'; measured in {layer}')
+    if not m.any():
+        data.update(area_yalm2=0, d='', doors=[], under_upper=None, stacked=[])
+        lines.append(f'  layer {layer} shows no floor of room {sa} at its height: look in the other layers '
+                     '(--layer), or give --h and --box')
+        emit(a, data, lines)
+        return
+    rep, poly = floor_report(m, f, k, origin, s, a.tol * s, a.min_area)
+    data.update(area_yalm2=rep['area_yalm2'], h_min=rep['h_min'], h_max=rep['h_max'], outline_box=rep['box'])
+    lines.append(f'  floor {rep["h_min"]:.1f} to {rep["h_max"]:.1f} yalm, {rep["area_yalm2"]:.1f} yalm², '
+                 f'box {" ".join(map(str, rep["box"]))}')
+    # the simplified outlines (no holes: a room's outline is its edge)
+    eps = a.tol * s
+    rings = []
+    for p in getattr(poly, 'geoms', [poly]):
+        rs = runs(p.exterior, eps)
+        if rs:
+            rings.append(rs)
+    # doors
+    doors = [(p.get('rid') or p.get('id'), g) for p, g in feats if p.get('kind') == 'door']
+    listed = rec.get('doors')
+    mine = [(r, g) for r, g in doors if r in listed] if listed else [(r, g) for r, g in doors if g.distance(poly) <= s]
+    lines_geo = [LineString([q for q, _, _ in rs] + [rs[0][0]]) for rs in rings]
+    reach = a.door_reach * s
+    door_rows, cutters = [], []
+    for rid, g in mine:
+        cut = door_cutter(g, reach)
+        hit = sum(ln.intersection(cut).length for ln in lines_geo)
+        dist = min(ln.distance(g) for ln in lines_geo)
+        w = max(np.hypot(*np.diff(np.asarray(g.minimum_rotated_rectangle.exterior.coords)[:3], axis=0).T))
+        row = {'door': rid, 'width_px': round(float(w), 1), 'meets_outline': bool(hit > 0),
+               'distance_px': round(float(dist), 1)}
+        door_rows.append(row)
+        if hit > 0:
+            cutters.append(cut)
+    data['doors'] = door_rows
+    lines.append('  doors' + (' (brief.md)' if listed else ' (within 1 yalm)') + ': ' + (', '.join(
+        f'{r["door"]} {r["width_px"]:g} px wide, ' + ('on the outline' if r['meets_outline']
+                                                      else f'{r["distance_px"]:g} px off the outline')
+        for r in door_rows) or 'none'))
+    # under an upper floor
+    lift = param('agent_height', 2.0)
+    under = {}
+    for L in layers:
+        if L == layer:
+            continue
+        g2, k2, o2 = heights(L, u0, v0, u1, v1)
+        if g2.shape != f.shape:
+            continue
+        over = m & np.isfinite(g2) & (g2 > hr[1] + lift)
+        if over.any():
+            under[L] = round(float(over.sum() / m.sum()), 3)
+    data['under_upper'] = under
+    lines.append('  under an upper floor: ' + (', '.join(f'{100 * v:.0f}% (layer {L} shows floor over it)'
+                                                         for L, v in under.items()) or 'none'))
+    # stacked rooms
+    stacked = []
+    if rec.get('box'):
+        me = sbox(*rec['box'])
+        for o, r in brief_rooms().items():
+            if o == sa or not r.get('box') or not r.get('h'):
+                continue
+            common = me.intersection(sbox(*r['box'])).area
+            if common > 0.1 * min(me.area, sbox(*r['box']).area) and (r['h'][0] > hr[1] or r['h'][1] < hr[0]):
+                stacked.append({'sub_area': o, 'h': r['h'], 'is': 'above' if r['h'][0] > hr[1] else 'below'})
+    data['stacked'] = stacked
+    if stacked:
+        lines.append('  stacked: ' + ', '.join(f'room {x["sub_area"]} {x["is"]} ({x["h"][0]:g} to {x["h"][1]:g} yalm)'
+                                               for x in stacked) + '; it gets its own outline (measure room '
+                     f'{stacked[0]["sub_area"]}), even where the two cross')
+    # the outline, cut at the doors
+    if a.open_doors and cutters:
+        cutter = shapely.union_all(cutters)
+        parts = []
+        for ln in lines_geo:
+            rest = ln.difference(cutter)
+            rest = shapely.line_merge(rest) if rest.geom_type == 'MultiLineString' else rest
+            for piece in getattr(rest, 'geoms', [rest]):
+                if piece.geom_type == 'LineString' and piece.length > 0:
+                    parts.append(list(piece.coords))
+        parts = _join_wrapped(parts)
+        d = ' '.join('M' + ' L'.join(f'{x:.0f},{y:.0f}' for x, y in _dedupe(pts)) for pts in parts)
+        data['open_at'] = [r['door'] for r in door_rows if r['meets_outline']]
+    else:
+        d = ' '.join(ring_d(rs) for rs in rings)
+    data['rings'] = [{'kind': 'outline', 'runs': run_rows(rs, s)} for rs in rings]
+    data['d'] = d
+    for n, ring in enumerate(data['rings']):
+        lines.append(f'  outline{f" {n + 1}" if len(rings) > 1 else ""}: from -> to (px), length (yalm), bearing (°), '
+                     'residual (yalm)')
+        lines += [run_text(r) for r in ring['runs']]
+    if a.open_doors:
+        lines.append('  open at ' + (', '.join(data.get('open_at', [])) or 'no door: no door meets the outline'))
+    lines.append(f'  d="{d}"')
+    if a.into:
+        data['into'] = write_into(a, [('path', {'data-layer': 'interiors', 'class': a.cls or 'rm-s-detail',
+                                                'data-sub-area': str(sa), 'd': d}, 'floor')])
+        lines.append('  ' + into_text(data['into']))
+    emit(a, data, lines)
+
+
+def _dedupe(pts):
+    out = []
+    for x, y in pts:
+        q = (round(x), round(y))
+        if not out or out[-1] != q:
+            out.append(q)
+    return out
+
+
+def _join_wrapped(parts):
+    """A cut ring's pieces: the piece that ends where the ring started and the piece that starts there are one."""
+    out = list(parts)
+    joined = True
+    while joined and len(out) > 1:
+        joined = False
+        for i, p in enumerate(out):
+            for j, q in enumerate(out):
+                if i != j and math.dist(p[-1], q[0]) < 1e-6:
+                    out[i] = p + q[1:]
+                    del out[j]
+                    joined = True
+                    break
+            if joined:
+                break
+    return out
+
+
+# ---- heights at points and over a grid -----------------------------------------------------------------------------------
+
+def lookup(layer, us, vs):
+    """Heights of a layer at points (NaN where it shows nothing)."""
+    f, k, origin = heights(layer, min(us) - 2, min(vs) - 2, max(us) + 2, max(vs) + 2)
+    c = np.floor((np.asarray(us) - origin[0]) * k).astype(int)
+    r = np.floor((np.asarray(vs) - origin[1]) * k).astype(int)
+    ok = (r >= 0) & (r < f.shape[0]) & (c >= 0) & (c < f.shape[1])
+    out = np.full(len(c), np.nan)
+    out[ok] = f[r[ok], c[ok]]
+    return out
+
+
+def _h(v):
+    return None if not np.isfinite(v) else round(float(v), 2)
+
+
+def at(a):
+    if len(a.points) % 2:
+        raise Wrong('at: give the points as U V pairs')
+    us, vs = a.points[0::2], a.points[1::2]
+    layers = layer_list(a.layer)
+    cols = {L: lookup(L, us, vs) for L in layers}
+    rows = [{'u': u, 'v': v, **{L: _h(cols[L][i]) for L in layers}} for i, (u, v) in enumerate(zip(us, vs))]
+    lines = ['       u       v  ' + '  '.join(f'{L:>7}' for L in layers)]
+    lines += [f'  {r["u"]:6.1f}  {r["v"]:6.1f}  ' + '  '.join(f'{"none" if r[L] is None else format(r[L], ".2f"):>7}'
+                                                           for L in layers) for r in rows]
+    emit(a, {'layers': layers, 'points': rows}, lines)
+
+
+def grid(a):
+    u0, v0, u1, v1 = a.box
+    step = a.step
+    grown = None
+    n = max((u1 - u0) / step, (v1 - v0) / step) + 1
+    if n > GRID_MAX:
+        step = math.ceil(max(u1 - u0, v1 - v0) / (GRID_MAX - 1))
+        grown = step
+    us = np.arange(u0, u1 + 1e-9, step)
+    vs = np.arange(v0, v1 + 1e-9, step)
+    layers = layer_list(a.layer, default_all=False)
+    uu, vv = np.meshgrid(us, vs)
+    data = {'box': list(a.box), 'step': step, 'u': [round(float(x), 1) for x in us],
+            'v': [round(float(x), 1) for x in vs], 'layers': {}}
+    lines = []
+    if grown:
+        lines.append(f'step {a.step:g} px gives over {GRID_MAX} columns or rows: took {step:g} px')
+    for L in layers:
+        h = lookup(L, uu.ravel(), vv.ravel()).reshape(uu.shape)
+        data['layers'][L] = [[_h(x) for x in row] for row in h]
+        lines += [f'layer {L}, heights in yalm every {step:g} px (- where the layer shows nothing)',
+                  '   v \\ u ' + ''.join(f'{x:>6.0f}' for x in us)]
+        lines += [f'  {v:6.0f} ' + ''.join(f'{"-" if not np.isfinite(x) else format(x, ".1f"):>6}' for x in row)
+                  for v, row in zip(vs, h)]
+    emit(a, data, lines)
+
+
+# ---- drops ---------------------------------------------------------------------------------------------------------------
+
+def drawn_lines(path=None):
+    """The drawing's stroked lines (walls, ledges, room outlines; not a floor's fill) as one geometry, and its name."""
+    import shapely
+    Q = svgq()
+    try:
+        p = Q.find(path) if path else Q.placed('drawing.svg')
+        if p is None:
+            raise Q.Wrong(f'no out/drawing.svg or drawing.svg beside {HERE}: give --drawing FILE')
+        doc = Q.Doc(p, Q.show_path(p))
+    except Q.Wrong as e:
+        raise Wrong(str(e))
+    lines = [ln for it in doc.items if not it.filled for ln in it.lines]
+    return shapely.union_all(lines) if lines else None, doc.label
+
+
+def drops(a):
+    import shapely
+    from scipy import ndimage
+    s = px_per_yalm()
+    climb = climb_of(a)
+    u0, v0, u1, v1 = a.box
+    f, k, origin = heights(a.layer, u0, v0, u1, v1)
+    lab = floors(f, climb)
+    r = max(1, round(WIDE / 2 * s * k))
+    wide = np.zeros(f.shape, bool)
+    for i in np.unique(lab[lab >= 0]):
+        part = lab == i
+        if ndimage.binary_erosion(part, iterations=r).any():
+            wide |= part
+    edge = np.zeros(f.shape, bool)
+    lo = np.full(f.shape, np.nan)
+    for axis in (0, 1):
+        p = f[:-1, :] if axis == 0 else f[:, :-1]
+        q = f[1:, :] if axis == 0 else f[:, 1:]
+        wp = wide[:-1, :] if axis == 0 else wide[:, :-1]
+        wq = wide[1:, :] if axis == 0 else wide[:, 1:]
+        with np.errstate(invalid='ignore'):
+            dh = p - q
+        both = wp & wq & np.isfinite(dh)
+        up = both & (dh > climb)                    # p is the higher: the edge is on p
+        dn = both & (-dh > climb)
+        sl_p = (slice(None, -1), slice(None)) if axis == 0 else (slice(None), slice(None, -1))
+        sl_q = (slice(1, None), slice(None)) if axis == 0 else (slice(None), slice(1, None))
+        edge[sl_p] |= up
+        lo[sl_p] = np.where(up, np.fmin(lo[sl_p], q), lo[sl_p])
+        edge[sl_q] |= dn
+        lo[sl_q] = np.where(dn, np.fmin(lo[sl_q], p), lo[sl_q])
+    rr, cc = np.nonzero(edge)
+    pu = origin[0] + (cc + 0.5) / k
+    pv = origin[1] + (rr + 0.5) / k
+    drawn_name, covered = None, np.zeros(len(rr), bool)
+    if a.drawing is not None:
+        geo, drawn_name = drawn_lines(a.drawing or None)
+        if geo is not None and len(rr):
+            covered = shapely.distance(shapely.points(pu, pv), geo) <= a.near * s
+    keep = np.zeros(f.shape, bool)
+    keep[rr[~covered], cc[~covered]] = True
+    lab2, n = ndimage.label(keep, structure=np.ones((3, 3)))
+    out, total = [], 0.0
+    for i in range(1, n + 1):
+        ii = lab2[rr, cc] == i
+        if not ii.any():
+            continue
+        pts = np.column_stack([pu[ii], pv[ii]])
+        c = pts.mean(axis=0)
+        if len(pts) > 1:
+            _, _, vt = np.linalg.svd(pts - c, full_matrices=False)
+            t = (pts - c) @ vt[0]
+            ends = pts[int(np.argmin(t))], pts[int(np.argmax(t))]
+            length = (t.max() - t.min() + 1 / k) / s
+        else:
+            ends, length = (pts[0], pts[0]), 1 / k / s
+        if length < a.min:
+            continue
+        hi_h = f[rr[ii], cc[ii]]
+        lo_h = lo[rr[ii], cc[ii]]
+        total += length
+        out.append({'from': [round(float(ends[0][0])), round(float(ends[0][1]))],
+                    'to': [round(float(ends[1][0])), round(float(ends[1][1]))], 'len_yalm': round(float(length), 1),
+                    'top': round(float(np.median(hi_h)), 1), 'bottom': round(float(np.nanmedian(lo_h)), 1),
+                    'drop': round(float(np.median(hi_h - lo_h)), 1),
+                    'box': [round(float(pts[:, 0].min())), round(float(pts[:, 1].min())),
+                            round(float(pts[:, 0].max())), round(float(pts[:, 1].max()))]})
+    out.sort(key=lambda x: -x['len_yalm'])
+    data = {'layer': a.layer, 'box': list(a.box), 'climb': climb, 'drawing': drawn_name, 'near_yalm': a.near,
+            'drops': out}
+    what = (f'with no drawn line within {a.near:g} yalm in {drawn_name}' if drawn_name
+            else 'not compared with a drawing (--drawing)')
+    lines = [f'layer {a.layer}, box {u0:g} {v0:g} {u1:g} {v1:g}: {len(out)} drops over {climb:g} yalm, '
+             f'{a.min:g} yalm or longer, {what}']
+    lines += [f'  ({x["from"][0]}, {x["from"][1]}) -> ({x["to"][0]}, {x["to"][1]})  {x["len_yalm"]:5.1f} yalm  '
+              f'{x["top"]:.1f} down to {x["bottom"]:.1f} yalm ({x["drop"]:.1f})' for x in out]
+    if out:
+        lines.append(f'  {total:.1f} yalm in all')
+    emit(a, data, lines)
+
+
+# ---- water ---------------------------------------------------------------------------------------------------------------
+
+def poly_d(g):
+    """A polygon (or several) as path data on whole px, holes as subpaths (fill-rule evenodd)."""
+    parts = []
+    for p in getattr(g, 'geoms', [g]):
+        if p.geom_type != 'Polygon' or p.is_empty:
+            continue
+        for ring in [p.exterior, *p.interiors]:
+            pts = _dedupe(list(ring.coords)[:-1])
+            if len(pts) >= 3:
+                parts.append('M' + ' L'.join(f'{x},{y}' for x, y in pts) + ' Z')
+    return ' '.join(parts)
+
+
+def water(a):
+    import shapely
+    s = px_per_yalm()
+    if not os.path.exists(os.path.join(HERE, 'water.json')):
+        raise Wrong('no water.webp here: no water shows on this map (or this role does not get it)')
+    side = sidecar('water')
+    k = side['size'][0] / ximap.SIZE
+    u0, v0, u1, v1 = a.box
+    x, y = math.floor(u0 * k), math.floor(v0 * k)
+    arr = ximap.read_window(HERE, 'water', x, y, max(1, round((u1 - u0) * k)), max(1, round((v1 - v0) * k)), side)
+    m = arr[..., 3] > 0
+    g = mask_polygon(m, k, (x / k, y / k)) if m.any() else shapely.Polygon()
+    minus = None
+    if a.minus_floor and not g.is_empty:
+        Q = svgq()
+        p = Q.placed('drawing.svg')
+        if p is None:
+            raise Wrong(f'--minus-floor: no out/drawing.svg or drawing.svg beside {HERE}')
+        floor = Q.Doc(p, Q.show_path(p)).floor('all')
+        g = g.difference(floor)
+        minus = Q.show_path(p)
+    if not g.is_empty:
+        g = shapely.set_precision(g.simplify(a.simplify), 1.0)
+    polys = sorted([p for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and p.area >= s * s],
+                   key=lambda p: -p.area)
+    out = [{'area_yalm2': round(p.area / (s * s), 1), 'box': [round(v) for v in p.bounds], 'holes': len(p.interiors),
+            'd': poly_d(p)} for p in polys]
+    d = ' '.join(x['d'] for x in out)
+    data = {'box': list(a.box), 'minus_floor': minus, 'polygons': out, 'd': d}
+    lines = [f'water in box {u0:g} {v0:g} {u1:g} {v1:g}' + (f', minus the floor of {minus}' if minus else '')
+             + f': {len(out)} polygons over 1 yalm², simplified at {a.simplify:g} px, on whole px']
+    for x in out:
+        b = x['box']
+        lines += [f'  {x["area_yalm2"]:.1f} yalm², box {b[0]} {b[1]} {b[2]} {b[3]}'
+                  + (f', {x["holes"]} holes' if x['holes'] else ''), f'    d="{x["d"]}"']
+    if a.into:
+        if not out:
+            raise Wrong('--into: no water in the box to write')
+        cls = a.cls or ('rm-f-water_city' if param('theme_kind', 'town') in ('town', 'dungeon') else 'rm-f-water')
+        data['into'] = write_into(a, [('path', {'data-layer': 'water', 'class': cls, 'fill-rule': 'evenodd', 'd': d},
+                                       'water')])
+        lines.append(into_text(data['into']))
+    emit(a, data, lines)
+
+
+# ---- fitting a circle ----------------------------------------------------------------------------------------------------
+
+def circle_fit(pts):
+    """(cx, cy, r) of the circle nearest the points: an algebraic fit, then a few geometric (Gauss-Newton) steps."""
+    x, y = pts[:, 0], pts[:, 1]
+    A = np.column_stack([x, y, np.ones(len(x))])
+    D, E, F = np.linalg.lstsq(A, -(x * x + y * y), rcond=None)[0]
+    cx, cy = -D / 2, -E / 2
+    r = math.sqrt(max(cx * cx + cy * cy - F, 0))
+    for _ in range(20):
+        dx, dy = x - cx, y - cy
+        di = np.hypot(dx, dy)
+        di[di == 0] = 1e-9
+        J = np.column_stack([-dx / di, -dy / di, -np.ones(len(x))])
+        res = di - r
+        step = np.linalg.lstsq(J, -res, rcond=None)[0]
+        cx, cy, r = cx + step[0], cy + step[1], r + step[2]
+        if np.abs(step).max() < 1e-6:
+            break
+    return float(cx), float(cy), abs(float(r))
+
+
+def fit_points(a):
+    if a.points:
+        nums = [float(v) for v in re.findall(r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?', ' '.join(a.points))]
+        if len(nums) % 2:
+            raise Wrong('--points: give X,Y pairs')
+        return np.array(nums, float).reshape(-1, 2), 'the points given'
+    Q = svgq()
+    try:
+        ds = Q.docs(argparse.Namespace(file=a.file))
+    except Q.Wrong as e:
+        raise Wrong(str(e))
+    pts = []
+    for ident in a.ids:
+        it = next((x for d in ds for x in d.items if x.id == ident), None)
+        if it is None:
+            raise Wrong(f'no element {ident} in {", ".join(d.label for d in ds)}')
+        for ring, closed in it.rings:
+            ring = list(ring)
+            if closed and len(ring) > 1 and math.dist(ring[0], ring[-1]) < 1e-6:
+                ring = ring[:-1]
+            pts += [tuple(p) for p in ring]
+    return np.array(pts, float), ', '.join(a.ids)
+
+
+def fit(a):
+    s = px_per_yalm()
+    pts, what = fit_points(a)
+    if len(pts) < 3:
+        raise Wrong(f'fit: {len(pts)} points; a circle needs at least 3')
+    cx, cy, r = circle_fit(pts)
+    cx, cy = round(cx, 1) + 0.0, round(cy, 1) + 0.0              # no -0.0
+    dist = np.hypot(pts[:, 0] - cx, pts[:, 1] - cy) - r
+    data = {'kind': a.kind, 'points': len(pts), 'centre': [round(cx, 1), round(cy, 1)], 'r': round(r, 1),
+            'r_yalm': round(r / s, 2), 'residual_max_px': round(float(np.abs(dist).max()), 2),
+            'residual_rms_px': round(float(np.sqrt((dist ** 2).mean())), 2)}
+    lines = [f'{len(pts)} points ({what}): centre ({cx:.1f}, {cy:.1f}), radius {r:.1f} px ({r / s:.2f} yalm); '
+             f'the points stray from it by up to {data["residual_max_px"]:.2f} px ({data["residual_max_px"] / s:.2f} '
+             f'yalm), {data["residual_rms_px"]:.2f} px rms']
+    if a.kind == 'circle':
+        data['svg'] = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"/>'
+        data['d'] = (f'M{cx - r:.1f},{cy:.1f} A{r:.1f},{r:.1f} 0 1 1 {cx + r:.1f},{cy:.1f} '
+                     f'A{r:.1f},{r:.1f} 0 1 1 {cx - r:.1f},{cy:.1f} Z')
+        lines += [f'  {data["svg"]}', f'  d="{data["d"]}"']
+    else:
+        ang = np.unwrap(np.arctan2(pts[:, 1] - cy, pts[:, 0] - cx))
+        span = float(ang[-1] - ang[0])
+        p0 = tuple(round(v, 1) + 0.0 for v in (cx + r * math.cos(ang[0]), cy + r * math.sin(ang[0])))
+        p1 = tuple(round(v, 1) + 0.0 for v in (cx + r * math.cos(ang[-1]), cy + r * math.sin(ang[-1])))
+        large, sweep = int(abs(span) > math.pi), int(span > 0)
+        data.update(start=[round(p0[0], 1), round(p0[1], 1)], end=[round(p1[0], 1), round(p1[1], 1)],
+                    span_deg=round(math.degrees(span), 1),
+                    d=f'M{p0[0]:.1f},{p0[1]:.1f} A{r:.1f},{r:.1f} 0 {large} {sweep} {p1[0]:.1f},{p1[1]:.1f}')
+        lines += [f'  arc from ({p0[0]:.1f}, {p0[1]:.1f}) to ({p1[0]:.1f}, {p1[1]:.1f}), '
+                  f'{abs(math.degrees(span)):.1f}° {"clockwise" if span > 0 else "anticlockwise"} on the map',
+                  f'  d="{data["d"]}"']
+    emit(a, data, lines)
+
+
+# ---- line and profile ----------------------------------------------------------------------------------------------------
 
 def line(a):
-    s = frame()['px_per_yalm']
-    climb = a.climb if a.climb is not None else frame()['params']['climb']
+    s = px_per_yalm()
+    climb = climb_of(a)
     u0, v0, u1, v1 = a.box
     name = f'heightmap.{a.layer}'
     side = sidecar(name)
@@ -216,32 +951,16 @@ def line(a):
         i = j + 1
 
 
-def px_per_yalm():
-    return frame()['px_per_yalm']
-
-
-def lookup(layer, us, vs):
-    """Heights of a layer at points (NaN where it shows nothing)."""
-    f, k, origin = heights(layer, min(us) - 2, min(vs) - 2, max(us) + 2, max(vs) + 2)
-    c = np.floor((np.asarray(us) - origin[0]) * k).astype(int)
-    r = np.floor((np.asarray(vs) - origin[1]) * k).astype(int)
-    ok = (r >= 0) & (r < f.shape[0]) & (c >= 0) & (c < f.shape[1])
-    out = np.full(len(c), np.nan)
-    out[ok] = f[r[ok], c[ok]]
-    return out
-
-
 def profile(a):
     s = px_per_yalm()
-    layers = (ximap.Sandbox(HERE).layers('heightmap') if a.layer in ('all', None)
-              else [x for x in a.layer.split(',') if x])
+    layers = layer_list(a.layer)
     u0, v0, u1, v1 = a.box
     t = np.linspace(0, 1, a.n + 1)
     us, vs = u0 + t * (u1 - u0), v0 + t * (v1 - v0)
     along = t * math.hypot(u1 - u0, v1 - v0) / s
     cols = {L: lookup(L, us, vs) for L in layers}
     rows = [{'u': round(float(u), 1), 'v': round(float(v), 1), 'yalm': round(float(d), 2),
-             **{L: (None if not np.isfinite(cols[L][i]) else round(float(cols[L][i]), 2)) for L in layers}}
+             **{L: _h(cols[L][i]) for L in layers}}
             for i, (u, v, d) in enumerate(zip(us, vs, along))]
     if a.json:
         print(json.dumps({'line': [u0, v0, u1, v1], 'layers': layers, 'samples': rows}, indent=1))
@@ -253,27 +972,89 @@ def profile(a):
               + '  '.join(f'{"-" if r[L] is None else format(r[L], ".2f"):>7}' for L in layers))
 
 
+# ---- the command line ----------------------------------------------------------------------------------------------------
+
+def parser():
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument('--json', action='store_true', help='print JSON')
+    boxed = argparse.ArgumentParser(add_help=False)
+    boxed.add_argument('box', type=float, nargs=4, metavar='N', help='u0 v0 u1 v1 in px of the 2048 px map')
+    layer = argparse.ArgumentParser(add_help=False)
+    layer.add_argument('--layer', help='the layer (default the one that shows the most floor, as in ximap)')
+    climb = argparse.ArgumentParser(add_help=False)
+    climb.add_argument('--climb', type=float, help='the largest step within one floor in yalm (default the frame\'s)')
+    into = argparse.ArgumentParser(add_help=False)
+    into.add_argument('--into', metavar='FILE', help='write the result into this SVG (in out/ only)')
+    into.add_argument('--area', help='--into: the area group it goes in')
+    into.add_argument('--id', help='--into: its id (default auto: the next free one)')
+    into.add_argument('--class', dest='cls', help='--into: its class (default by kind)')
+    p = argparse.ArgumentParser(prog='measure', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest='what', required=True)
+    s = sub.add_parser('outline', parents=[boxed, layer, climb, common, into], help='the floors in a box as straight runs')
+    s.add_argument('--tol', type=float, default=0.5, help='simplify the runs at this many yalm (0.5)')
+    s.add_argument('--at', type=float, nargs=2, metavar=('U', 'V'), help='only the floor under this point')
+    s.add_argument('--min-area', type=float, default=4.0, help='leave out floors and holes under this many yalm² (4)')
+    s.add_argument('--data-layer', default='floor-L0', help='--into: the drawing layer of the floor piece (floor-L0)')
+    s = sub.add_parser('room', parents=[layer, common, into], help='one room\'s floor outline, open at its doors')
+    s.add_argument('sub_area', type=int, metavar='SUB-AREA')
+    s.add_argument('--open-doors', action='store_true', help='cut the outline across each door it meets')
+    s.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='the room\'s box (default '
+                   'brief.md\'s, else its sub-area boxes\')')
+    s.add_argument('--h', type=float, nargs=2, metavar=('LO', 'HI'), help='its floor height (default brief.md\'s)')
+    s.add_argument('--htol', type=float, default=0.5, help='yalm round the height that still counts (0.5)')
+    s.add_argument('--pad', type=float, default=0.5, help='yalm round the box to look in (0.5)')
+    s.add_argument('--tol', type=float, default=0.5, help='simplify the outline at this many yalm (0.5)')
+    s.add_argument('--min-area', type=float, default=1.0, help='leave out bits under this many yalm² (1)')
+    s.add_argument('--door-reach', type=float, default=1.5, help='yalm across the wall each side a door cuts (1.5)')
+    s = sub.add_parser('line', parents=[boxed, layer, climb], help='heights along a line as stretches and steps')
+    s = sub.add_parser('profile', parents=[boxed, common], help='each layer\'s height at points along a line')
+    s.add_argument('--layer', help='several, comma-separated, or all (default all)')
+    s.add_argument('--n', type=int, default=20, help='steps along the line (20)')
+    s = sub.add_parser('at', parents=[common], help='each layer\'s height at points')
+    s.add_argument('points', type=float, nargs='+', metavar='U V')
+    s.add_argument('--layer', help='several, comma-separated, or all (default all)')
+    s = sub.add_parser('grid', parents=[boxed, common], help='a table of heights over a box')
+    s.add_argument('--step', type=float, default=8.0, help='px between samples (8)')
+    s.add_argument('--layer', help='several, comma-separated, or all (default the first)')
+    s = sub.add_parser('drops', parents=[boxed, layer, climb, common], help='where the floor drops, with no drawn line')
+    s.add_argument('--min', type=float, default=1.0, help='list drops this many yalm long or longer (1)')
+    s.add_argument('--drawing', nargs='?', const='', help='only where no drawn line is near (default the drawing)')
+    s.add_argument('--near', type=float, default=2.0, help='yalm: a drawn line this near covers a drop (2)')
+    s = sub.add_parser('water', parents=[boxed, common, into], help='the water as polygons on whole px')
+    s.add_argument('--minus-floor', action='store_true', help='take away the drawing\'s floor')
+    s.add_argument('--simplify', type=float, default=1.0, help='px (1)')
+    s = sub.add_parser('fit', parents=[common], help='a circle or an arc through points')
+    s.add_argument('kind', choices=['arc', 'circle'])
+    g = s.add_mutually_exclusive_group(required=True)
+    g.add_argument('--ids', nargs='+', help='the elements whose points to fit, in order')
+    g.add_argument('--points', nargs='+', help='"X,Y X,Y ..."')
+    s.add_argument('-f', '--file', action='append', help='--ids: the SVGs (default the drawing and the decor)')
+    return p
+
+
+COMMANDS = {'outline': outline, 'room': room, 'line': line, 'profile': profile, 'at': at, 'grid': grid, 'drops': drops,
+            'water': water, 'fit': fit}
+
+
 def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('what', choices=['outline', 'line', 'profile'])
-    p.add_argument('box', type=float, nargs=4, metavar='N', help='u0 v0 u1 v1 in px of the 2048 px map')
-    p.add_argument('--layer', help='the layer (default the one that shows the most floor, as in ximap); profile: '
-                   'several, comma-separated, or all')
-    p.add_argument('--tol', type=float, default=0.5, help='outline: simplify the runs at this many yalm')
-    p.add_argument('--climb', type=float, help='the largest step within one floor in yalm (default the frame\'s)')
-    p.add_argument('--at', type=float, nargs=2, metavar=('U', 'V'), help='outline: only the floor under this point')
-    p.add_argument('--min-area', type=float, default=4.0, help='outline: leave out floors under this many yalm²')
-    p.add_argument('--n', type=int, default=20, help='profile: steps along the line (20)')
-    p.add_argument('--json', action='store_true', help='profile: print JSON')
     ximap.safe_output()                           # ° and ² on a Windows console that lacks them
-    a = p.parse_args(argv)
-    if a.what == 'profile':
-        return profile(a)
-    a.layer = a.layer or ximap.Sandbox(HERE).layers('heightmap')[0]
-    if a.what == 'outline' and (a.box[2] <= a.box[0] or a.box[3] <= a.box[1]):
-        raise SystemExit(f'{a.what}: the box is u0 v0 u1 v1 with u1 > u0 and v1 > v0')
-    {'outline': outline, 'line': line}[a.what](a)
+    a = parser().parse_args(argv)
+    try:
+        if a.what in ('outline', 'line', 'drops'):
+            a.layer = a.layer or all_layers()[0]
+            if a.box[2] <= a.box[0] or a.box[3] <= a.box[1]:
+                if a.what != 'line':
+                    raise Wrong(f'{a.what}: the box is u0 v0 u1 v1 with u1 > u0 and v1 > v0')
+        if a.what in ('grid', 'water') and (a.box[2] <= a.box[0] or a.box[3] <= a.box[1]):
+            raise Wrong(f'{a.what}: the box is u0 v0 u1 v1 with u1 > u0 and v1 > v0')
+        if getattr(a, 'into', None) is None and getattr(a, 'area', None):
+            raise Wrong('--area goes with --into')
+        COMMANDS[a.what](a)
+    except (Wrong, ximap.Wrong, ximap.Missing) as e:
+        print(f'measure {a.what}: {e}', file=sys.stderr)
+        return 2
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
