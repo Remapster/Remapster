@@ -490,15 +490,15 @@ class Sandbox(unittest.TestCase):
     def test_files(self):
         self.assertTrue(self.folder.endswith('review-in'))
         man = sandbox.read_manifest(self.folder)
-        for rel in ('skill/SKILL.md', 'skill/reviewing.md', 'skill/cells.py', 'ximap.py', 'svgq.py', 'svgreach.py', 'svgedit.py',
+        for rel in ('skill/SKILL.md', 'skill/cells.py', 'ximap.py', 'svgq.py', 'svgreach.py', 'svgedit.py',
                     'measure.py', 'style/style-sheet.md',
-                    'rules/cartographer/drawing.md', 'rules/decorator/decorating.md', 'rules/decorator/labels.md',
-                    'rules/surveyor/trimming.md', 'map.svg', 'roles.svg', 'drawing.svg', 'decor.svg', 'labels.json',
+                    'rules/cartographer/SKILL.md', 'rules/decorator/SKILL.md', 'rules/decorator/labels.md',
+                    'rules/surveyor/SKILL.md', 'map.svg', 'roles.svg', 'drawing.svg', 'decor.svg', 'labels.json',
                     'cartographer.notes.json', 'round.json', 'brief.md', 'frame.json', 'features.geojson',
                     'exits.json', 'heightmap.L0.webp', 'texturemap.L0.webp', 'gamemap.webp', 'style/tokens.css',
                     'style/stencils/door.svg'):
             self.assertIn(rel, man, rel)
-        self.assertTrue(man['rules/cartographer/drawing.md']['blob'])
+        self.assertTrue(man['rules/cartographer/SKILL.md']['blob'])
         for name in ('gallery/gallery.json', 'walkable.geojson', 'edges.geojson', 'floor.geojson',
                      'trim.json', 'unwalked.json'):
             self.assertNotIn(name, man)

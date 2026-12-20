@@ -41,7 +41,7 @@ The owner's: findings for `data` and `compose`, findings still open at the end (
 
 - **A person's wish for a role**: `./mg notes add <map> --role R --by WHO --id ID --kind K --text T --why W [--box U0 V0 U1 V1] [--finding F012]`. Only what a person asked for, in their words. The box is in map units (px / 4).
 - **A person's word on a finding**: `./mg findings reply <map> F012 --by WHO --text T [--status accepted]`. It settles the finding. To have a low finding fixed, add `--severity med`, or write a note: on its own, an open low finding sends nobody back.
-- **What you saw or decided yourself**: `./mg decide <map> --what W --why Y --by WHO`. It goes in the pull request's text and reaches no role. After the run has ended it writes `pr/body.md` again: update the pull request from it.
+- **What you saw or decided yourself**: `./mg decide <map> --what W --why Y --by WHO`. It goes in the pull request's text and reaches no role. Run it on the map's branch: it writes the text from the findings of the checkout it runs in. After the run has ended it writes `pr/body.md` again: update the pull request from it.
 - **Read the findings**: `./mg findings list <map> --open`.
 
 **A run that is going is never changed.** Notes and replies go in before it starts. Once it runs, add one only when the owner says to apply it to this run; otherwise it waits for the next one.

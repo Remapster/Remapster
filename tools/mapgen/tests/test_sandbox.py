@@ -172,11 +172,11 @@ class BriefTests(Sandbox):
 class AgentInTests(Sandbox):
     def test_files(self):
         man = sandbox.read_manifest(self.folder)
-        for rel in ('skill/SKILL.md', 'skill/drawing.md', 'ximap.py', 'brief.md', 'frame.json', 'exits.json', 'features.geojson', 'drawing.svg', 'style/stencils.json',
+        for rel in ('skill/SKILL.md', 'ximap.py', 'brief.md', 'frame.json', 'exits.json', 'features.geojson', 'drawing.svg', 'style/stencils.json',
                     'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
                     'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/door.svg'):
             self.assertIn(rel, man, rel)
-        self.assertTrue(man['skill/drawing.md']['blob'])
+        self.assertTrue(man['skill/SKILL.md']['blob'])
         self.assertIsNone(man['brief.md']['blob'])
         for name in sandbox.WITHHELD:                                          # the floor stays out of sandboxes
             self.assertNotIn(name, man)
@@ -1369,10 +1369,10 @@ class SurveyorTests(Sandbox):
         self.assertTrue(os.access(os.path.join(self.b.zone, 'surveyor.notes.json'), os.W_OK))   # people edit notes
         with open(os.path.join(folder, 'surveyor.notes.json')) as fh:
             self.assertEqual(json.load(fh)['notes'][0]['applies_to'], {'box': [1, 2, 3, 4], 'box_mu': [1, 2, 3, 4]})
-        for rel in ('skill/SKILL.md', 'skill/trimming.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
+        for rel in ('skill/SKILL.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
                     'gamemap.webp', 'gamemap.json'):
             self.assertIn(rel, man, rel)
-        for rel in ('brief.md', 'ximap.py', 'svgedit.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md',
+        for rel in ('brief.md', 'ximap.py', 'svgedit.py', 'features.geojson', 'texturemap.L0.webp', 'skill/labels.md',
                     'rooms.geojson'):                                  # the rooms' floors: SPEC 22.8, not for it
             self.assertNotIn(rel, man, rel)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])

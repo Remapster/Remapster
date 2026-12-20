@@ -70,8 +70,8 @@ Besides its main outputs a role leaves, in out/ (tooling plan C.3):
   replaces the one in its status file (notes.record_run), and the brief and round.json give it to those it is for;
 - notes.md, its own notes, which agent-out checks in as notes/<role>.md.
 A sandbox made anew starts with the last two from the map's last run, and with the scratch files of its last archive.
-Roles never write notes files: those are people's (SPEC 21). Until the skills are rewritten, a role's out/findings.json
-of before 2026-12-19 is read as both: an entry with the id of a finding is an answer, any other a handoff.
+Roles never write notes files: those are people's (SPEC 21). The skills do not use out/findings.json; one that
+is there is read as both: an entry with the id of a finding is an answer, any other a handoff.
 """
 import hashlib
 import json
@@ -155,7 +155,7 @@ class Role:
         if self.name == REVIEWER:                 # the viewer, the style, and the rules of the roles it reviews
             rules = [(f'rules/{r}/{n}', f'{SKILLS}/remapster-{r}/{n}') for r in RULES
                      for n in sorted(os.listdir(os.path.join(repo, SKILLS, f'remapster-{r}')))
-                     if n.endswith('.md') and n != 'SKILL.md']
+                     if n.endswith('.md')]
             return skill + COMMON_DOCS + rules     # measure.py too: heights by command, not by hand (plan F.2 #18)
         return skill + (COMMON_DOCS if self.draws else [*SVGQ, *SVGQ_PARTS])
 
