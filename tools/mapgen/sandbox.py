@@ -785,8 +785,10 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
                         set_aside(name, p)
                     deleted.append(name)
                     SN.save_refresh_state(bundle, R.name, st)
-                    if os.path.exists(p):
-                        os.remove(p)
+                elif name in undo and os.path.exists(p):          # stopped before it was removed
+                    set_aside(name, p)
+                if name in undo and os.path.exists(p):            # later it is the agent's, written again on purpose
+                    os.remove(p)
                 mine = f'; yours is {kept[name]}' if name in kept else ''
                 edits[name] = (f'{name} (a person deleted it in zones/ since your last run, so out/{name} is gone '
                                f'too{mine}; nothing puts it back unless you write it again)')

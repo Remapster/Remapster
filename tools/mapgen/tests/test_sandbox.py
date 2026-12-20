@@ -881,6 +881,39 @@ class RefreshTests(Sandbox):
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertEqual(self.out(), PX_DRAWING)
 
+    def test_stopped_before_a_deleted_output_is_removed(self):
+        """Killed between noting the deletion and removing out/'s file: the next refresh removes it."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        self.set_zones(None)
+        out, real = self.path('out', 'drawing.svg'), os.remove
+
+        def die(p, *a, **kw):
+            if p == out:
+                raise KeyboardInterrupt
+            return real(p, *a, **kw)
+        with mock.patch('tools.mapgen.sandbox.os.remove', side_effect=die), self.assertRaises(KeyboardInterrupt):
+            sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertTrue(os.path.exists(out))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertFalse(os.path.exists(out))
+        self.assertIn('yours is previous/r2/out/drawing.svg', self.start())
+        with open(self.path('previous', 'r2', 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), mine)
+        self.out(mine)                                                         # drawn again on purpose, then a refresh
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), mine)
+
+    def test_a_file_mg_was_writing_when_it_was_stopped(self):
+        for name in ('START.md.tmp4711', 'MANIFEST.txt.tmp4711'):
+            with open(self.path(name), 'w') as fh:
+                fh.write('half')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertFalse([n for n in os.listdir(self.folder) if '.tmp' in n])
+
     def test_a_sandbox_without_its_manifest_is_not_wiped(self):
         self.out(PX_DRAWING)
         os.remove(self.path('MANIFEST.txt'))
