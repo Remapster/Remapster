@@ -17,8 +17,8 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 ## You get
 
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
-- `surveyor.notes.json`: what people want on this map. It overrides the rules here. `box_mu` is the place in map units.
-- `trim.json`: the last trim. Work in its copy in `out/`.
+- `surveyor.notes.json`, if there are notes: what people want on this map. It overrides the rules here. `box_mu` is the place in map units.
+- `trim.json`, if there is one: the last trim. Work in its copy in `out/`.
 - `gamemap.webp`: the game's own map, 1 px per map unit. Its `.json` has the `shift` to line it up.
 - `findings.json`: the history of every finding.
 
@@ -27,13 +27,15 @@ Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder
 
 ## How to work
 
-1. Read the notes, then look at the game map and the whole place.
-2. Choose the layers. A layer is one picture. Floor that lies over other floor needs a layer of its own, or a trim that shows both.
+1. Read the notes, then look at the game map, the whole place and its floors.
+2. Choose the layers. Without a trim yet, write `out/trim.json` in the form below; the commands with `--layer L0` need it. A layer is one picture. Floor that lies over other floor needs a layer of its own, or a trim that shows both.
 3. Remove what hides the floor, then check the cover and look at the picture.
 4. Preview the wall lines. A roof left standing or a floor cut open shows there at once.
 
 | to | command |
 |---|---|
+| see the whole place, nothing removed | `./mg extract view 246 --layer none` |
+| list its floors by level | `./mg extract floors 246` |
 | see a layer beside the game map | `./mg extract view 246 --layer L0 --kind compare` |
 | see what still hides floor, in red | `./mg extract view 246 --layer L0 --kind cover --box 235 205 315 230` |
 | list what hides it, ready to paste | `./mg extract hidden 246 --layer L0 --as-selectors` |
@@ -56,7 +58,7 @@ Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder
            {"op": "keep", "ids": ["0:12"], "why": "the fountain"}]}]}
 ```
 
-`target` is the floor the layer must show, `exclude` what it need not. Select by `source`, `level`, `box` and `h` (a low and a high height).
+`target` is the floor the layer must show, `exclude` what it need not. Select by `source` (`main` the zone, `sub` every room, `sa468` one room), `level` (0 the lowest floor), `box` and `h` (a low and a high height).
 
 | op | use |
 |---|---|
@@ -79,14 +81,12 @@ Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder
 
 The cartographer draws from your pictures and starts from your wall lines. Tell it in `handoff.json` what they do not show: a sealed room, a room under 95% and why, what a strange object is.
 `[{"id": "sealed-room", "for": ["cartographer", "reviewer"], "text": "...", "applies_to": {"box": [250, 250, 270, 270]}}]`
-`applies_to` is a `box`, a `sub_area` or a `feature`. Without `for` it goes to every later role. The file is the whole list: keep what still holds.
+`applies_to` is a `box`, a `sub_area` or a `feature`. Without `for` it goes to every later role. The file is the whole list: keep what still holds. In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
 
 ## Later rounds
 
-You keep your session and folder. Read the new message, then fix each finding in `out/trim.json` with as small a change as does it: a changed trim moves the ground under every later role. Answer each in `out/replies.json`:
-`[{"id": "F012", "reply": "fixed", "text": "what you did", "changed": ["L0"]}]`
-`reply` is `fixed`, `partly`, `refused` (say why) or `question`. `./mg extract cover 246 --diff` compares the cover with your run before.
+You keep your session and folder. Read the new message, then fix each finding in `out/trim.json` with as small a change as does it: a changed trim moves the ground under every later role. Answer each in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides. `./mg extract cover 246 --diff` compares the cover with your run before.
 
 ## Done
 
-The cover passes, you looked at every layer, and each note and finding has its answer. Do not run `agent-out`. Reply in a few lines: the cover, and what you are unsure of.
+The cover passes, you looked at every layer, and each note and finding has its answer.

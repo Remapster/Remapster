@@ -9,7 +9,7 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 
 ## You make, in `out/`
 
-- `drawing.svg`: the floorplan.
+- `drawing.svg`: the floorplan. It is there from the start, with the canvas, the styles and a group per room, or as your last drawing. Edit it in place.
 - `handoff.json`: what later roles must know.
 - `notes.md`: for people. What you did with each note, what you moved or left out on purpose, what you are unsure of.
 - `replies.json`: an answer to each finding, when you have any.
@@ -26,14 +26,14 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 - `gallery/`: places in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how far to simplify. It is not a source for this map, and you leave out the stairs and doors you see in it.
 - `findings.json`: the history of every finding.
 
-The map is 2048 by 2048 px, x east, y south. Cells are 128 px, `A-1` to `O-15` from (64, 64); `H-8/b3` is a sub-cell of 32 px. `frame.json` has `px_per_yalm`.
+Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one. `frame.json` has `px_per_yalm`.
 Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 
 1. Read the notes and the brief. Go over the whole game map, a few cells at a time.
-2. Make the area groups: one `<g id="market-street" data-name="Market Street">` per place. The helpers write only into groups that exist.
-3. Bring in the traced lines, area by area. Cut the strays, straighten, close the gaps.
+2. Add a group to `out/drawing.svg` for each place that has none: `<g id="market-street" data-name="Market Street"></g>`. The helpers write only into groups that exist.
+3. Bring in the traced lines, area by area. Each layer is traced on its own: where two show the same wall, take it once. Cut the strays, straighten, close the gaps.
 4. Draw the floors, then the rooms, the exits and the hidden walls.
 5. Look at the preview beside the game map, and put right what reads badly.
 
@@ -50,10 +50,10 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from
 | move walls under a bridge to `walls-hidden` | `./mgpy svgq.py split-hidden --box 836 798 1000 932` |
 | find loose ends and gaps | `./mgpy svgq.py lint` |
 | check that places can be reached; the opening at each door | `./mgpy svgq.py reach`, `./mgpy svgq.py doors` |
-| see the finished map | `./mg compose 246 --preview` |
+| make the finished map, then look at it | `./mg compose 246 --preview`, `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,original` |
 | look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
 
-`svgq.py` also has `straighten`, `move`, `join`, `add`, `set`, `rm` and `show`. `./xi types 246 1` lists the pictures. Use `mg view` when the pictures do not say what a line is (a wall, a kerb or a roof) or how two levels join. The reports are there to help you look; nothing has to come out empty.
+`./xi types 246 1` lists the pictures. Use `mg view` when the pictures do not say what a line is (a wall, a kerb or a roof) or how two levels join. The reports are there to help you look; nothing has to come out empty.
 
 ## The drawing
 
@@ -80,9 +80,9 @@ Each piece sits in its area group and names its layer:
 - Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them.
 - Simplify as the game's map does: long straight runs, no small nooks or jogs.
 - Draw all the floor, also where nobody walks: under a fountain, behind a counter, under a planter.
-- A bridge is a plain piece on the upper level. The street runs on below it, its walls in `walls-hidden`.
+- A bridge is a plain piece on the upper level. Its own edges are solid lines in `walls`; the tracer may miss them. The street runs on below it, its walls in `walls-hidden`.
 - **Rooms**: one outline each, open at each door, as wide as the door, and nowhere else. Leave it empty.
-- The floor between a room and its door belongs to `interiors` too.
+- Floor the brief lists behind a door goes in `interiors`, unless the game's map draws it as street.
 - Stacked rooms each get their own outline, even where they cross.
 - Remove the empty group of a room the brief does not list.
 - **Exits**: leave the wall open, and draw the way beyond it in `context`. An exit to the residential area has no way beyond.
@@ -92,16 +92,14 @@ Each piece sits in its area group and names its layer:
 
 The decorator and the reviewer see your drawing, not your reasons. Put in `handoff.json` what would look like a mistake: a line moved on purpose, an island nobody reaches, a place that needs a landmark to make sense.
 `[{"id": "dock-edge", "for": ["decorator", "reviewer"], "text": "...", "applies_to": {"box": [880, 1010, 960, 1060]}}]`
-`applies_to` is a `box` in px, a `sub_area` or a `feature`. Without `for` it goes to every later role. If the surveyor's pictures hide something, write it `for` the `surveyor`; the reviewer reads it and decides. The file is the whole list: keep what still holds.
+`applies_to` is a `box` in px, a `sub_area` or a `feature`. Without `for` it goes to every later role. If the surveyor's pictures hide something, write it `for` the `surveyor`; the reviewer reads it and decides. The file is the whole list: keep what still holds. In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
 
 ## Later rounds
 
 You keep your session and folder. Read the new message and look at what changed: `previous/` has the old inputs. If the surveyor ran again, the message says which traced lines changed; check those places. You run even with no findings, so that the drawing fits its inputs. Change what the findings and inputs ask for and leave the rest.
 
-Answer each finding in `out/replies.json`:
-`[{"id": "F012", "reply": "fixed", "text": "what you did", "changed": ["wall-12"]}]`
-`reply` is `fixed`, `partly`, `refused` (say why) or `question`. `./mgpy svgq.py diff` lists what you changed.
+Answer each finding in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides. `./mgpy svgq.py diff` lists what you changed.
 
 ## Done
 
-You have looked at the preview of every part of the map, each note and finding has its answer, and the map would guide a player. Do not run `agent-out`. Reply in a few lines: what you are unsure of.
+You have looked at the preview of every part of the map, each note and finding has its answer, and the map would guide a player.

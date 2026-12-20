@@ -99,7 +99,7 @@ def pictures(bundle, trim):
     if notes:
         lines += ['', 'What the layers keep beyond the walkable floor. "Kept" is context left in the picture on '
                   'purpose. "Scenery" is the surroundings: landmarks and structures that are not floor of this map. '
-                  'Neither is walkable. Draw the walkable floor round them; the landmarks themselves are added in a '
+                  'Draw all the floor, under them too where it runs on; the landmarks themselves are added in a '
                   'later step.', ''] + notes
     return lines
 

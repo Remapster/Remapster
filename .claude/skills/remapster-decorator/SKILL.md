@@ -9,7 +9,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 
 ## You make, in `out/`
 
-- `decor.svg`: water, landmarks and decorations.
+- `decor.svg`: water, landmarks and decorations. It is there from the start, with the drawing's groups, or as your last decor. Edit it in place.
 - `labels.json`: every label, the exits too. The format is in `skill/labels.md`.
 - `handoff.json`: what other roles must know.
 - `notes.md`: for people. What you did with each note, what you are unsure of.
@@ -28,7 +28,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 - `gallery/`: places in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how plain the shapes are. It is not a source for this map, and you leave out the stairs and doors you see in it.
 - `findings.json`: the history of every finding.
 
-The map is 2048 by 2048 px, x east, y south. Cells are 128 px, `A-1` to `O-15` from (64, 64); `H-8/b3` is a sub-cell of 32 px.
+Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
 Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
@@ -47,10 +47,10 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from
 | find where a label fits | `./mgpy svgq.py labelspot --label shop.gems --rank` |
 | change a label | `./mgpy svgq.py label set shop.gems label.offset=[40,-12]` |
 | check the labels and the leaders | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders` |
-| see the finished map | `./mg compose 246 --preview --role decorator` |
+| make the finished map, then look at it | `./mg compose 246 --preview --role decorator`, `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,original` |
 | look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
 
-`svgq.py` also has `set`, `rm`, `show` and `at`. `./xi types 246 1` lists the pictures. Use `mg view` when you cannot tell from above what a landmark is or what shape it has. The reports are there to help you look; nothing has to come out empty.
+`./xi types 246 1` lists the pictures. Use `mg view` when you cannot tell from above what a landmark is or what shape it has. The reports are there to help you look; nothing has to come out empty.
 
 ## The decor
 
@@ -67,7 +67,7 @@ Put each thing in the group of its area and name its layer: `water`, `landmarks`
 ## The labels
 
 - The text comes from a file here, never from memory. `note` says which: `gamemap:`, `brief:`, `notes:`, `zone:` or `exits:`.
-- A label sits between two of the grid's horizontal lines (every 128 px from y = 64) and never crosses a wall. If it does not fit: wrap it, make it a size smaller, or move it out and give it a leader.
+- A label sits between two of the grid's horizontal lines (every 128 px from y = 64) and never crosses a wall. If it does not fit: wrap it, make it a size smaller by giving it the next smaller type (`skill/labels.md`), or move it out and give it a leader. `labelspot --rank` proposes these.
 - A label on or beside what it names needs no leader.
 - A shop's leader ends on that room's floor. It may cross one line, the room's outline or the street's edge. It never runs along a line, and two leaders never run side by side closer than 12 px.
 - The exit labels are in `labels.json` from the start. They are yours: move them to fit, inside the frame (64 to 1984), and keep their `id`, `link` and arrow.
@@ -76,16 +76,14 @@ Put each thing in the group of its area and name its layer: `water`, `landmarks`
 
 If the floorplan is wrong, do not draw over it. Write it in `handoff.json` `for` the `cartographer`; the reviewer reads it and decides. Put there too what the reviewer could take for a mistake.
 `[{"id": "wall-across-path", "for": ["cartographer"], "text": "...", "applies_to": {"box": [880, 1010, 960, 1060]}}]`
-`applies_to` is a `box` in px, a `sub_area` or a `feature`. The file is the whole list: keep what still holds.
+`applies_to` is a `box` in px, a `sub_area` or a `feature`. The file is the whole list: keep what still holds. In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
 
 ## Later rounds
 
 You keep your session and folder. Read the new message. The floorplan under your work has often changed, so you run even with no findings. When it changed, `previous/drawing.svg` is the old one: `./mgpy svgq.py diff previous/drawing.svg drawing.svg` lists the changes, `./mgpy svgq.py decor-vs-drawing` what of yours they touch.
 
-Change what the findings and the drawing ask for and leave the rest. Answer each finding in `out/replies.json`:
-`[{"id": "F012", "reply": "fixed", "text": "what you did", "changed": ["shop.gems"]}]`
-`reply` is `fixed`, `partly`, `refused` (say why) or `question`.
+Change what the findings and the drawing ask for and leave the rest. Answer each finding in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides.
 
 ## Done
 
-You have looked at the preview of every part of the map, every landmark and name of the game's map is there, and each note and finding has its answer. Do not run `agent-out`. Reply in a few lines: what you are unsure of.
+You have looked at the preview of every part of the map, every landmark and name of the game's map is there, and each note and finding has its answer.
