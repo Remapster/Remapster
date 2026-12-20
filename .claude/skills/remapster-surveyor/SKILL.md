@@ -23,7 +23,7 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 - `findings.json`: the history of every finding.
 
 Positions are in map units: 512 by 512, x east, y south. Other roles and findings use px, which is map units times 4. Heights are in yalms, up is positive.
-Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder; `--help` has the rest.
+Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 

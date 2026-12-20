@@ -23,10 +23,11 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 - `texturemap.<layer>.webp`, `heightmap.<layer>.webp`: the place from above and its heights.
 - `gamemap.webp`: the game's own map. `xi` shows it lined up, as `original`.
 - `rooms.geojson`: the floor of each room. `style/tokens.css`: the classes you may use.
+- `gallery/`: places in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how far to simplify. It is not a source for this map, and you leave out the stairs and doors you see in it.
 - `findings.json`: the history of every finding.
 
 The map is 2048 by 2048 px, x east, y south. Cells are 128 px, `A-1` to `O-15` from (64, 64); `H-8/b3` is a sub-cell of 32 px. `frame.json` has `px_per_yalm`.
-Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from this folder; `--help` has the rest.
+Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 

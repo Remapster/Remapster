@@ -25,7 +25,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `rules/<role>/`: what each role is told to do.
 
 The map is 2048 by 2048 px, x east, y south. Cells are 128 px, `A-1` to `O-15` from (64, 64); `H-8/b3` is a sub-cell of 32 px.
-Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder; `--help` has the rest.
+Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 
