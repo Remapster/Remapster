@@ -225,6 +225,166 @@
      252.0
     ]
    }
+  },
+  {
+   "id": "review-1-3-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "high",
+   "category": "correctness",
+   "text": "K-7: Rosel's Armour Shop label (box 1235-1354 x 850-957 px) sits level with room 331 (Helbort's weapon shop, 1369-1442 x 873-912), not with room 332 (Rosel's, 1367-1441 x 948-985), and its 's' is about 2 px from room 331's outline corner at (1356,872). Helbort's Blades floats about 50 px higher with no leader, so a reader pairs each name with the wrong shop. Move Rosel's label level with room 332 (y about 948-985), or give both labels short level leaders, and keep half a letter's height of clearance. Also in: J-7, K-8.",
+   "why": "review loop 1, round 3: high correctness",
+   "applies_to": {
+    "cell": "K-7",
+    "box": [
+     1344,
+     832,
+     1472,
+     960
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "wrong",
+   "text": "I-10: Owner note no-auction-block not followed: auction-house.hall (1050-1254 x 1229-1281 px) is still a filled gold rm-f-building block on landmarks. Remove it; the hall stays as the floorplan's outline with its label and leader. Repeats review-1-2-11. Also in: H-10, J-10.",
+   "why": "review loop 1, round 3: med wrong",
+   "applies_to": {
+    "cell": "I-10",
+    "box": [
+     1088,
+     1216,
+     1216,
+     1344
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-03",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "correctness",
+   "text": "H-11: Owner note auction-label-side not followed: the South Auction House label was moved to box 828-1049 x 1344-1416 px, left-aligned, and its leader runs from the dot at (1084,1308) to a bend on wall-54 at (1050,1358), then hooks back in a small '<' about 20 px short of the text. The note asks to keep the earlier leader and put the label left of its bend at about (912,1668) px, right-aligned, so the leader does not double back and does not cross wall-54. Also in: I-10, G-11.",
+   "why": "review loop 1, round 3: med correctness",
+   "applies_to": {
+    "cell": "H-11",
+    "box": [
+     960,
+     1344,
+     1088,
+     1472
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-04",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "D-8: Owner note tanners-one-flight not followed: the tanners-guild group has no flight at all. Texture L0 shows treads in the Tanners' stair box (wall-150, about 502-537 x 991-1036 px), the climb from the landing to the gallery. Draw one flight there, treads across the climb. Also in: E-8.",
+   "why": "review loop 1, round 3: med missing",
+   "applies_to": {
+    "cell": "D-8",
+    "box": [
+     448,
+     960,
+     576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "D-8: Owner note tanners-one-flight, doors part, not followed: door symbols _6e6/_6e7 (538-563 x 1014-1042 px, rotated 41 deg) are two large 24 px symbols laid across wall-412 (the gallery slab's solid end edge) and the dashed wall-409, so they read as a flight or a blot rather than doors. Make them small and put them on the guild's own wall. Also in: E-8.",
+   "why": "review loop 1, round 3: med readability",
+   "applies_to": {
+    "cell": "D-8",
+    "box": [
+     448,
+     960,
+     576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "E-7: Raimbroy's Grocery leader runs from the text at (557,554) as a straight diagonal of about 470 px to the anchor at (684,1006). It crosses wall-260, wall-77, wall-85 and wall-95, runs through the E-7 lawn courtyard and the L1 walkway, and ends lying across the flight.switch-up treads at E-8/d1-d2, so it reads as one more line through the town. Bring the label nearer room 333, or route the leader level with one bend over open ground. Follows on from review-1-2-03. Also in: B-4, C-4, D-5, E-6, E-8.",
+   "why": "review loop 1, round 3: med readability",
+   "applies_to": {
+    "cell": "E-7",
+    "box": [
+     576,
+     832,
+     704,
+     960
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-07",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "D-8: Three labels are squeezed against lines, each 2-3 px clear where about half a letter's height (about 6 px) is needed: 'Tanners' Guild' (the 'd' ends at about x 521, 2 px from the guild outline vertex at about (522.5,1075)); 'Taumila's Sundries' (the 's' ends at about x 730, 3 px from the Westgate square wall at (733,1178)); 'Victory Square' (the descenders of 'y' and 'q' are about 3-5 px above the auction-court outline at y about 1179-1181). Nudge each label clear. Also in: E-9, F-9, H-9, I-9.",
+   "why": "review loop 1, round 3: med readability",
+   "applies_to": {
+    "cell": "D-8",
+    "box": [
+     448,
+     960,
+     576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-09",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "E-8: Owner note raimbroy-on-room-333 partly followed: the label now names room 333, but its anchor (684,1006) is about 2 px outside room 333's outline (floor-394 ends at y 1004), in the door gap on street floor-347. Move the anchor inside the room outline.",
+   "why": "review loop 1, round 3: low correctness",
+   "applies_to": {
+    "cell": "E-8",
+    "box": [
+     576,
+     960,
+     704,
+     1088
+    ]
+   }
   }
  ]
 }

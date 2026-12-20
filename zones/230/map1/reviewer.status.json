@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -235,6 +235,114 @@
       "compose",
       "check"
      ]
+    },
+    {
+     "round": 3,
+     "at": "2026-12-19",
+     "reviewed": {
+      "decor.svg": "3ac8412ee6d19a5af7e29644624b887fb326d876",
+      "drawing.svg": "03ae4cac70997b997ff07a410a1aca52608a0f2b",
+      "labels.json": "20a11cd5528a88c84a68192b1e24286c606ec766",
+      "map.svg": "eb616eaff1bcee61db47d85eaabfd6ded090417f"
+     },
+     "findings": [
+      {
+       "id": "review-1-3-01",
+       "agent": "decorator",
+       "cell": "K-7",
+       "severity": "high",
+       "category": "correctness",
+       "description": "Rosel's Armour Shop label (box 1235-1354 x 850-957 px) sits level with room 331 (Helbort's weapon shop, 1369-1442 x 873-912), not with room 332 (Rosel's, 1367-1441 x 948-985), and its 's' is about 2 px from room 331's outline corner at (1356,872). Helbort's Blades floats about 50 px higher with no leader, so a reader pairs each name with the wrong shop. Move Rosel's label level with room 332 (y about 948-985), or give both labels short level leaders, and keep half a letter's height of clearance. Also in: J-7, K-8."
+      },
+      {
+       "id": "review-1-3-02",
+       "agent": "decorator",
+       "cell": "I-10",
+       "severity": "med",
+       "category": "wrong",
+       "description": "Owner note no-auction-block not followed: auction-house.hall (1050-1254 x 1229-1281 px) is still a filled gold rm-f-building block on landmarks. Remove it; the hall stays as the floorplan's outline with its label and leader. Repeats review-1-2-11. Also in: H-10, J-10."
+      },
+      {
+       "id": "review-1-3-03",
+       "agent": "decorator",
+       "cell": "H-11",
+       "severity": "med",
+       "category": "correctness",
+       "description": "Owner note auction-label-side not followed: the South Auction House label was moved to box 828-1049 x 1344-1416 px, left-aligned, and its leader runs from the dot at (1084,1308) to a bend on wall-54 at (1050,1358), then hooks back in a small '<' about 20 px short of the text. The note asks to keep the earlier leader and put the label left of its bend at about (912,1668) px, right-aligned, so the leader does not double back and does not cross wall-54. Also in: I-10, G-11."
+      },
+      {
+       "id": "review-1-3-04",
+       "agent": "decorator",
+       "cell": "D-8",
+       "severity": "med",
+       "category": "missing",
+       "description": "Owner note tanners-one-flight not followed: the tanners-guild group has no flight at all. Texture L0 shows treads in the Tanners' stair box (wall-150, about 502-537 x 991-1036 px), the climb from the landing to the gallery. Draw one flight there, treads across the climb. Also in: E-8."
+      },
+      {
+       "id": "review-1-3-05",
+       "agent": "decorator",
+       "cell": "D-8",
+       "severity": "med",
+       "category": "readability",
+       "description": "Owner note tanners-one-flight, doors part, not followed: door symbols _6e6/_6e7 (538-563 x 1014-1042 px, rotated 41 deg) are two large 24 px symbols laid across wall-412 (the gallery slab's solid end edge) and the dashed wall-409, so they read as a flight or a blot rather than doors. Make them small and put them on the guild's own wall. Also in: E-8."
+      },
+      {
+       "id": "review-1-3-06",
+       "agent": "decorator",
+       "cell": "E-7",
+       "severity": "med",
+       "category": "readability",
+       "description": "Raimbroy's Grocery leader runs from the text at (557,554) as a straight diagonal of about 470 px to the anchor at (684,1006). It crosses wall-260, wall-77, wall-85 and wall-95, runs through the E-7 lawn courtyard and the L1 walkway, and ends lying across the flight.switch-up treads at E-8/d1-d2, so it reads as one more line through the town. Bring the label nearer room 333, or route the leader level with one bend over open ground. Follows on from review-1-2-03. Also in: B-4, C-4, D-5, E-6, E-8."
+      },
+      {
+       "id": "review-1-3-07",
+       "agent": "decorator",
+       "cell": "D-8",
+       "severity": "med",
+       "category": "readability",
+       "description": "Three labels are squeezed against lines, each 2-3 px clear where about half a letter's height (about 6 px) is needed: 'Tanners' Guild' (the 'd' ends at about x 521, 2 px from the guild outline vertex at about (522.5,1075)); 'Taumila's Sundries' (the 's' ends at about x 730, 3 px from the Westgate square wall at (733,1178)); 'Victory Square' (the descenders of 'y' and 'q' are about 3-5 px above the auction-court outline at y about 1179-1181). Nudge each label clear. Also in: E-9, F-9, H-9, I-9."
+      },
+      {
+       "id": "review-1-3-08",
+       "agent": "cartographer",
+       "cell": "D-8",
+       "severity": "med",
+       "category": "readability",
+       "description": "Owner note tanners-one-room partly followed: the room is now one union outline (floor-386), but the gallery, one continuous L1 band about 9 yalm long from D-8/c1 to E-8/a3 in height L1 and texture L1, is still three pieces: floor-369 (511-532 x 958-974) with stubs wall-274 and hidden wall-71 at D-8/c1; floor-367 (534-578 x 984-1027, 332 points of ragged blotches); floor-366 (587-602 x 1038-1051) with hook walls wall-261 and wall-336 at E-8/a3. Draw the gallery as one simple shape with one edge line and no small pieces, stubs or dashes. Repeats review-1-2-05 and, in part, review-1-1-02. Also in: E-8."
+      },
+      {
+       "id": "review-1-3-09",
+       "agent": "decorator",
+       "cell": "E-8",
+       "severity": "low",
+       "category": "correctness",
+       "description": "Owner note raimbroy-on-room-333 partly followed: the label now names room 333, but its anchor (684,1006) is about 2 px outside room 333's outline (floor-394 ends at y 1004), in the door gap on street floor-347. Move the anchor inside the room outline."
+      },
+      {
+       "id": "review-1-3-10",
+       "agent": "cartographer",
+       "cell": "I-11",
+       "severity": "low",
+       "category": "correctness",
+       "description": "wall-58 still starts with a free 13 px stub (1163,1391)-(1163,1404) on the stable square's floor; lint flags the loose end. Remove the stub. Repeats review-1-1-09."
+      },
+      {
+       "id": "review-1-3-11",
+       "agent": "cartographer",
+       "cell": "L-6",
+       "severity": "low",
+       "category": "wrong",
+       "description": "wall-203 is three sides of an inner diamond (1528-1544 x 798-814 px, data-h 0.90) inside the decorator's fountain at L-6/c4. It has two loose ends and doubles the fountain rim. Landmarks are the decorator's, so remove wall-203."
+      }
+     ],
+     "sent_back": true,
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose",
+      "check"
+     ],
+     "done": []
     }
    ]
   }
@@ -254,6 +362,11 @@
    "by": "reviewer",
    "at": "2026-12-19",
    "what": "loop 1 review 2: 13 findings, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "what": "loop 1 review 3: 11 findings, sent back from the cartographer"
   }
  ]
 }

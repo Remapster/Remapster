@@ -313,6 +313,66 @@
      278.0
     ]
    }
+  },
+  {
+   "id": "review-1-3-08",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "D-8: Owner note tanners-one-room partly followed: the room is now one union outline (floor-386), but the gallery, one continuous L1 band about 9 yalm long from D-8/c1 to E-8/a3 in height L1 and texture L1, is still three pieces: floor-369 (511-532 x 958-974) with stubs wall-274 and hidden wall-71 at D-8/c1; floor-367 (534-578 x 984-1027, 332 points of ragged blotches); floor-366 (587-602 x 1038-1051) with hook walls wall-261 and wall-336 at E-8/a3. Draw the gallery as one simple shape with one edge line and no small pieces, stubs or dashes. Repeats review-1-2-05 and, in part, review-1-1-02. Also in: E-8.",
+   "why": "review loop 1, round 3: med readability",
+   "applies_to": {
+    "cell": "D-8",
+    "box": [
+     448,
+     960,
+     576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-10",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "correctness",
+   "text": "I-11: wall-58 still starts with a free 13 px stub (1163,1391)-(1163,1404) on the stable square's floor; lint flags the loose end. Remove the stub. Repeats review-1-1-09.",
+   "why": "review loop 1, round 3: low correctness",
+   "applies_to": {
+    "cell": "I-11",
+    "box": [
+     1088,
+     1344,
+     1216,
+     1472
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-11",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "wrong",
+   "text": "L-6: wall-203 is three sides of an inner diamond (1528-1544 x 798-814 px, data-h 0.90) inside the decorator's fountain at L-6/c4. It has two loose ends and doubles the fountain rim. Landmarks are the decorator's, so remove wall-203.",
+   "why": "review loop 1, round 3: low wrong",
+   "applies_to": {
+    "cell": "L-6",
+    "box": [
+     1472,
+     704,
+     1600,
+     832
+    ]
+   }
   }
  ]
 }
