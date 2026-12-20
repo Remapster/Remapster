@@ -1,0 +1,622 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 2 rounds and 2 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e713eaefdf767a27567a81a4971913505bfd3be7",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 2 rounds and 2 previews (agent-out's own run; the last decorcheck round had 4 errors); agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "fdb2bfa509f63ae2c056c320128cd1222175574b",
+    "drawing.svg": "b0ecb17ce7233e25dea1857e536addbba46bf7a4",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 1 rounds and 1 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "ebf5e481f5a398fa96918a6b44fe862f9fd798b8",
+    "drawing.svg": "1f142617e21ce3e15127f6671e60124ed4f6efcd",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "what": "decorcheck passed with 0 warnings in 1 rounds and 2 previews; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "8e7a8ea485bb04a26740ea5327442b14b54c561f",
+    "drawing.svg": "93f5735beb8d904be59c875a5f109f9adcaa8bf8",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "findings": [
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.port-road",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     928,
+     528,
+     966,
+     544
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.plaza-ne",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     1050,
+     538,
+     1066,
+     566
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.plaza-mid",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     962,
+     605,
+     996,
+     613
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.plaza-e",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     1072,
+     623,
+     1080,
+     656
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.spiral",
+   "text": "Flight kept from earlier runs: texture: a quarter-round flight of wedge treads fanning round a round pier.",
+   "applies_to": {
+    "box": [
+     868,
+     710,
+     905,
+     743
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.walk-nw",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     931,
+     717,
+     974,
+     745
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.res-n",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     1136,
+     717,
+     1168,
+     755
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.bridge-n",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     1035,
+     756,
+     1077,
+     764
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.auction-n",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     673,
+     974,
+     698,
+     1008
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.auction-m",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     691,
+     1032,
+     699,
+     1068
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.auction-s",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     682,
+     1087,
+     697,
+     1125
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.firewater-ne",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     956,
+     926,
+     988,
+     948
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.firewater-s",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     777,
+     1150,
+     823,
+     1158
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.sunken",
+   "text": "New (review-1-3-01): narrow sunken stair G-8/c2-c4, 12.0 down to 6.7 yalm southward; texture shows about 15 straight east-west treads; drawn as 4 treads every 8 px.",
+   "applies_to": {
+    "box": [
+     915,
+     1030,
+     927,
+     1054
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.kulatz-1",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     716,
+     1260,
+     750,
+     1296
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.kulatz-2",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     661,
+     1316,
+     696,
+     1351
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.galkan-n",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     1043,
+     1220,
+     1070,
+     1276
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.galkan-s",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     1028,
+     1352,
+     1071,
+     1368
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.terrace",
+   "text": "Flight kept from earlier runs: texture: a curved walkway of radial treads, climbing west along the arc; drawn on its middle, where it climbs.",
+   "applies_to": {
+    "box": [
+     883,
+     1203,
+     937,
+     1232
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.bridge-s",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     1035,
+     900,
+     1077,
+     908
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.res-s",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     1136,
+     909,
+     1168,
+     947
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.gold-ne",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     1488,
+     1085,
+     1532,
+     1127
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.gold-s",
+   "text": "Flight kept from earlier runs: texture: straight treads across the rise.",
+   "applies_to": {
+    "box": [
+     1197,
+     1237,
+     1241,
+     1278
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.canal-n",
+   "text": "New (review-1-3-01): I-8/a4-b4, 6.1 down to 4.3 yalm westward at the open end of kerb wall-309; texture shows straight north-south treads; 3 treads every 8 px.",
+   "applies_to": {
+    "box": [
+     1112,
+     1064,
+     1128,
+     1087
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.canal-s",
+   "text": "New (review-1-3-01): I-9/a2-b2, 6.5 down to 4.3 yalm westward at the open end of kerb wall-301; texture shows straight north-south treads; 3 treads every 8 px.",
+   "applies_to": {
+    "box": [
+     1110,
+     1118,
+     1126,
+     1141
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "stairs flight.gold-e",
+   "text": "New (review-1-3-01): K-10/c3-d3, 2.1 up to 4.1 yalm eastward below wall-310; texture shows straight north-south treads; 3 treads every 8 px.",
+   "applies_to": {
+    "box": [
+     1317,
+     1282,
+     1333,
+     1303
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-01",
+   "text": "Done: drew flight.sunken (G-8), flight.canal-n (I-8), flight.canal-s (I-9) and flight.gold-e (K-10) with measure treads, treads across the climb as the texture shows.",
+   "applies_to": {
+    "box": [
+     896,
+     1024,
+     1340,
+     1306
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-02",
+   "text": "Not done, owner to decide: no two-line or region-class (30 px) Firewater Circle box fits anywhere in the square clear of walls (labelspot, clear 0-8). The band north of the fountain is 223 px wide between ledge-13 and wall-53, and the region label needs 240. Only the door class (28 px, box 697-921 x 960-989, anchor about 809, 972.6) fits, which is smaller than the coordinator allowed. The label stays at 668-940 x 924-960, across planter.n1 and planter.n2.",
+   "applies_to": {
+    "box": [
+     668,
+     924,
+     940,
+     994
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-05",
+   "text": "Done: added canal.water (the canal arms and west basin, 851-1325 x 1075-1204) and basin.water (the G-8 pit and the strip north of the Goldsmiths joining river.water), traced from water.webp minus the drawn floor. Left out: the four troughs east of the canal (called planter boxes in review-1-3-06) and the open water north-east of river.water ring 2 (1235-1520 x 900-1060), which water.webp shows as water too: owner to decide.",
+   "applies_to": {
+    "box": [
+     851,
+     947,
+     1325,
+     1204
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "review-1-3-06",
+   "text": "Done: Gold Street set one size smaller (region class, 30 px) and centred between shop 284 front (y 1124.6) and the planters (y 1164.8), box 1323.5-1488.5 x 1130-1161.5. About 4 px of box clearance on each side; the letters themselves have about 7-11 px. It cannot move east: the street narrows to 25 px past x 1554, and the music-shop leader runs along y 1150 from x 1505.",
+   "applies_to": {
+    "box": [
+     1300,
+     1120,
+     1500,
+     1170
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-19",
+   "id": "west-gate-cut-legs",
+   "text": "Checked the cartographer cuts wall-151, 152, 154, 155 at the West Gate shops: nothing of mine depended on them. The kulatz-1/2 treads and doors _6j9, _6jb, _6jd nearby pass decorcheck.",
+   "applies_to": {
+    "box": [
+     660,
+     1260,
+     780,
+     1380
+    ]
+   },
+   "units": "px"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "e713eaefdf767a27567a81a4971913505bfd3be7",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   },
+   "outputs": {
+    "decor.svg": "efbfbdd47ff4204a80e3f5b35424713d8aca23b5",
+    "labels.json": "ac2244851a583776f6028a61a69ff20318846cfa"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "fdb2bfa509f63ae2c056c320128cd1222175574b",
+    "drawing.svg": "b0ecb17ce7233e25dea1857e536addbba46bf7a4",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   },
+   "outputs": {
+    "decor.svg": "7beea18594fda39d935e9f557028290204722791",
+    "labels.json": "371cad58868cf5d16d5e9e88f2f29fbfc8d0585f"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "ebf5e481f5a398fa96918a6b44fe862f9fd798b8",
+    "drawing.svg": "1f142617e21ce3e15127f6671e60124ed4f6efcd",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   },
+   "outputs": {
+    "decor.svg": "270a68b9c0fcfd2fed26f1cab7ac6cd573fa832b",
+    "labels.json": "72e83e326119c2ca2550344603ee2df28990d4f0"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "8e7a8ea485bb04a26740ea5327442b14b54c561f",
+    "drawing.svg": "93f5735beb8d904be59c875a5f109f9adcaa8bf8",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   },
+   "outputs": {
+    "decor.svg": "978d599915ca4988b18d708d28ad74b18558aace",
+    "labels.json": "38be805b9d34a23a453b3502f699b3a2f71a39d6"
+   }
+  }
+ ]
+}

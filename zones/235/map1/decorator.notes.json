@@ -1,0 +1,302 @@
+{
+ "format": "remapster-notes/1",
+ "role": "decorator",
+ "notes": [
+  {
+   "id": "auction-counter",
+   "by": "Akaden (owner)",
+   "at": "2026-12-16",
+   "kind": "draw",
+   "text": "Draw the auction house counter between the walked floor and the hall behind it. The staff stand behind it; players bid across it.",
+   "why": "the hall is floor nobody walks, and the counter is why",
+   "applies_to": {
+    "box": [
+     151.0,
+     246.0,
+     162.0,
+     279.0
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "high",
+   "category": "missing",
+   "text": "K-6/c4: The big octagonal tower (chimney cap) at about (1413, 831), radius about 50 px, spanning K-6/b3 to K-7/d2, is not drawn. The texture map shows the octagon and the height map shows it as a raised white ring. Draw it as a landmark. resblock.outline also stops at x about 1407 and cuts through the tower; the block should enclose it. Also in: K-7.",
+   "why": "review loop 1, round 1: high missing",
+   "applies_to": {
+    "cell": "K-6/c4",
+    "box": [
+     1408,
+     800,
+     1440,
+     832
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "F-8/d3: The fountain is drawn only as the pool of radius 35 px around (812, 1049). The raised basin and planter ring out to about radius 55-60 px is floor nobody walks (580 yalm in the brief) and shows as open plaza on our map. The height map shows the raised ring. Draw the basin ring as part of the fountain landmark. Also in: F-9, G-8.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "F-8/d3",
+    "box": [
+     800,
+     1024,
+     832,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-07",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "G-4/c3: The pair of octagonal gate towers on either side of the Port Bastok road, at about G-4/c3-c4 and H-4/a3-a4, is not drawn. Both show in the L1 height map and in the texture map as solid octagons. Draw them as two landmarks. Also in: H-4.",
+   "why": "review loop 1, round 1: med missing",
+   "applies_to": {
+    "cell": "G-4/c3",
+    "box": [
+     896,
+     512,
+     928,
+     544
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-15",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "H-9/a2: The two carts at (980-1002, 1125-1143) and (1086-1104, 1168-1189) are not drawn as landmarks; once the cartographer removes their floor patches, draw them as small boxes. Also in: H-9/d3.",
+   "why": "review loop 1, round 1: low missing",
+   "applies_to": {
+    "cell": "H-9/a2",
+    "box": [
+     960,
+     1120,
+     992,
+     1152
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-16",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "I-9/d1: The jewelry shop label's leader ends at (1196, 1093) on the street just outside shop 280 (outline 1181-1237 x 1037-1090), so it does not point at the shop. Move the anchor inside the shop outline.",
+   "why": "review loop 1, round 1: low readability",
+   "applies_to": {
+    "cell": "I-9/d1",
+    "box": [
+     1184,
+     1088,
+     1216,
+     1120
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-17",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "E-7/d3: Two round raised features at about (695, 918) and (770, 918) on the north edge of Firewater Circle are not drawn. The brief lists unreached half-discs there and the L1 height map shows arcs. Draw them as small round landmarks. Unsure whether they are planters or pillars. Also in: F-7.",
+   "why": "review loop 1, round 1: low missing",
+   "applies_to": {
+    "cell": "E-7/d3",
+    "box": [
+     672,
+     896,
+     704,
+     928
+    ]
+   }
+  },
+  {
+   "id": "review-1-1-18",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "N-8/c3: buoy.1 (1806-1836, 935-965) and pier.1 to pier.3 (1876-1925, 1345-1548) are drawn as gold landmarks far outside the town, on scenery nobody reaches, and the coverage is uneven: the second hexagonal pillar at about (1790, 1155) is not drawn. Remove these landmarks, or draw all of that scenery the same way. Also in: O-11, N-10.",
+   "why": "review loop 1, round 1: low design",
+   "applies_to": {
+    "cell": "N-8/c3",
+    "box": [
+     1792,
+     1024,
+     1824,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "F-7/a4: The label 'Firewater Circle' (box 668 to 940 by 924 to 960) is written across the outlines of planter.n1 and planter.n2. The letters 'Fi' and 'ewa' cross the two half-disc arcs at E-7/d4 to F-7/c4 (svgq labels: touches planter.n1, planter.n2). Move the label onto open plaza clear of the planters, the fountain rings and the raised strip at y 912 to 921, with half a letter's height of clear floor round it. svgq labelspot can find a spot. Also in: E-7, G-7.",
+   "why": "review loop 1, round 2: med readability",
+   "applies_to": {
+    "cell": "F-7/a4",
+    "box": [
+     704,
+     928,
+     736,
+     960
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-11",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "design",
+   "text": "F-10/a2: Flights kulatz-1 and kulatz-2 each start with a 7 px tread, (716 to 721, 1260 to 1265) and (661 to 666, 1316 to 1320), set apart from the rest of the flight. At the map's size they read as loose bars beside the stairs and add to the tangle at the West Gate shops. Make the treads of each flight span the stair's width, or leave out the stub. Also in: E-10.",
+   "why": "review loop 1, round 2: low design",
+   "applies_to": {
+    "cell": "F-10/a2",
+    "box": [
+     704,
+     1248,
+     736,
+     1280
+    ]
+   }
+  },
+  {
+   "id": "review-1-2-12",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "K-8/c3: The label 'Gold Street' (box 1282 to 1470 by 1033 to 1068) sits on the dark drop north of the street, not on the street. The game map writes it on the lower street between the planter boxes, about K-9/b3 to L-9/c4. Move it onto the street, clear of the planter outlines, or beside the street it names. Also in: J-8.",
+   "why": "review loop 1, round 2: low readability",
+   "applies_to": {
+    "cell": "K-8/c3",
+    "box": [
+     1408,
+     1024,
+     1440,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-01",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "missing",
+   "text": "G-8/c3: Four flights of stairs have no treads; our map shows plain floor between the walls there. The texture map shows clear tread lines across each rise, and the height map shows the rise. (1) G-8/c2 to c4: the sunken stair between Firewater Circle and the Goldsmiths' street, x 915 to 926, y 1024 to 1062. It drops from 12 to 6 yalm with about 15 treads, entered from the plaza through the landing at y 1011 to 1022. It is the only link there, and without treads it reads as a closed slot between wall-308 and wall-54. (2) I-8/a4 to b4: x 1108 to 1132, y 1062 to 1088, from 6 down to 4 yalm, at the open end of the kerb wall-309. (3) I-9/a2 to b2: x 1108 to 1132, y 1120 to 1142, from 6 down to 4 yalm, at the open end of the kerb wall-301. (4) K-10/c3 to d3: x 1312 to 1336, y 1281 to 1306, from 1.9 up to 4.1 yalm, below the east end of wall-310. Draw each as a flight with treads across the direction of travel shown in the texture map: east-west treads in (1), north-south treads in (2), (3) and (4). Also in: I-8, I-9, K-10.",
+   "why": "review loop 1, round 3: med missing",
+   "applies_to": {
+    "cell": "G-8/c3",
+    "box": [
+     896,
+     1024,
+     928,
+     1056
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-02",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "med",
+   "category": "readability",
+   "text": "F-7/a4: This repeats review-1-2-05, which was not done: only the label's note changed. The label 'Firewater Circle' is still in the same place (box 668 to 940 by 924 to 960). Its letters 'Fi' and 'ewa' still cross the arcs of planter.n1 and planter.n2 at E-7/d4 to F-7/c4 (svgq labels: touches planter.n1, planter.n2), and its top is pressed against the raised strip line at y 912 to 921. Move the label off the planters with half a letter's height of clear floor round it. For example, lower it into the open plaza between the planters' south edge (y about 943) and the fountain's outer ring (top at y about 990), clear of the Auction House stairs at x 673 to 698. If it does not fit, set it smaller or on two lines. svgq labelspot finds no spot of the full size within 160 px, so a smaller or wrapped box is probably needed. Also in: E-7, G-7.",
+   "why": "review loop 1, round 3: med readability",
+   "applies_to": {
+    "cell": "F-7/a4",
+    "box": [
+     704,
+     928,
+     736,
+     960
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-05",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "missing",
+   "text": "I-9/c2: The canal along Gold Street is not drawn as water. It runs x 940 to 1058 and 1082 to 1325, y 1088 to about 1190, from H-9/a1 to K-9/a4. The water map shows water in it, and the game map draws it as a darker band. On our map it is a bare paper strip between two walls that looks like a lower lane. river.water covers the pit north of Gold Street (ring 1, 1108 to 1502 by 963 to 1072) but not the canal, nor the sunken pit east of the G-8 stair (x 926 to 980, y 1000 to 1060). Add the canal (and, for consistency, that pit) to the water, following the floor's edges. Also in: H-8, H-9, J-9, K-9, G-8.",
+   "why": "review loop 1, round 3: low missing",
+   "applies_to": {
+    "cell": "I-9/c2",
+    "box": [
+     1152,
+     1120,
+     1184,
+     1152
+    ]
+   }
+  },
+  {
+   "id": "review-1-3-06",
+   "by": "reviewer",
+   "at": "2026-12-19",
+   "kind": "fix",
+   "units": "px",
+   "severity": "low",
+   "category": "readability",
+   "text": "K-9/b2: The label 'Gold Street' is now on the street, as review-1-2-12 asked (box 1300 to 1487 by 1129 to 1164). But it is squeezed: the tops of 'l' and 'd' come within about 7 px of shop 284's front wall and door (y about 1124), and the letters' feet within about 8 px of the planter boxes (top at y 1165). That is less than half a letter's height on either side. Set it a little smaller, or shift it to where the street is widest, so it has clear floor above and below.",
+   "why": "review loop 1, round 3: low readability",
+   "applies_to": {
+    "cell": "K-9/b2",
+    "box": [
+     1376,
+     1120,
+     1408,
+     1152
+    ]
+   }
+  }
+ ]
+}
