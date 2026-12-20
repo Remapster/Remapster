@@ -10,12 +10,13 @@ Every sandbox holds:
 - the role's notes (<role>.notes.json, SPEC 18), copied from zones/, so people can edit them while the sandbox stands;
 - frame.json without the check settings (`params.art_style`, `params.client_style`); for the drawing roles in px;
 - the game map (gamemap.webp and its sidecar, from the map's cache folder);
-- svgq.py from tools/mapgen/agent/ (the SVGs by element, SPEC 28), pinned like the skill.
+- svgq.py and svgreach.py (its reach, doors and diff --cells) from tools/mapgen/agent/ (the SVGs by element, SPEC 28),
+  pinned like the skill.
 
 The surveyor's also holds its previous trim.json, if any. The cartographer and the decorator build their SVGs on one
 canvas of 2048 x 2048 px, so every position in their sandboxes is in px (SPEC 25): the copies of the data here are
 converted from map units, and so is a drawing from before that. Their sandboxes also hold:
-- ximap.py (the viewer, SPEC 26), measure.py and svgq.py from tools/mapgen/agent/, style/ (style-sheet.md and assets/stencils/), pinned like the skill,
+- ximap.py (the viewer, SPEC 26), measure.py, svgq.py and svgreach.py from tools/mapgen/agent/, style/ (style-sheet.md and assets/stencils/), pinned like the skill,
   tokens.css with the px classes only, and stencils.json, each stencil's size and anchor;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
   labels; each anchor in px) and brief.md, which agent-in regenerates in the run folder and hardlinks;
@@ -74,9 +75,10 @@ START = 'START.md'                          # the round message, placed (session
 LEGACY = tuple(f'{c}{x}' for c in ('drawcheck', 'decorcheck') for x in ('.json', '.md', '-details.md', '.log')) + \
     ('preview.log',)
 STENCILS = 'assets/stencils'
-SVGQ = ('svgq.py', 'tools/mapgen/agent/svgq.py')         # every role's: the SVGs by element (SPEC 28)
+SVGQ = [('svgq.py', 'tools/mapgen/agent/svgq.py'),      # every role's: the SVGs by element (SPEC 28), and the
+        ('svgreach.py', 'tools/mapgen/agent/svgreach.py')]  # module of its reach, doors and diff --cells
 SVGLABELS = ('svglabels.py', 'tools/mapgen/agent/svglabels.py')   # svgq's label commands, loaded from beside it
-COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), SVGQ,
+COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), *SVGQ,
                SVGLABELS,
                ('style/style-sheet.md', 'docs/style/style-sheet.md')]
 TOKENS, TOKENS_CSS = 'docs/style/tokens.json', 'docs/style/tokens.css'
@@ -130,8 +132,8 @@ class Role:
             rules = [(f'rules/{r}/{n}', f'{SKILLS}/remapster-{r}/{n}') for r in RULES
                      for n in sorted(os.listdir(os.path.join(repo, SKILLS, f'remapster-{r}')))
                      if n.endswith('.md') and n != 'SKILL.md']
-            return skill + [d for d in COMMON_DOCS if d[0] != 'measure.py'] + rules
-        return skill + (COMMON_DOCS if self.draws else [SVGQ, SVGLABELS])
+            return skill + COMMON_DOCS + rules     # measure.py too: heights by command, not by hand (plan F.2 #18)
+        return skill + (COMMON_DOCS if self.draws else [*SVGQ, SVGLABELS])
 
     @property
     def in_px(self):

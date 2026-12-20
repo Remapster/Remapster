@@ -385,7 +385,8 @@ class Sandbox(unittest.TestCase):
     def test_files(self):
         self.assertTrue(self.folder.endswith('review-in'))
         man = sandbox.read_manifest(self.folder)
-        for rel in ('skill/SKILL.md', 'skill/reviewing.md', 'skill/cells.py', 'ximap.py', 'svgq.py', 'style/style-sheet.md',
+        for rel in ('skill/SKILL.md', 'skill/reviewing.md', 'skill/cells.py', 'ximap.py', 'svgq.py', 'svgreach.py',
+                    'measure.py', 'style/style-sheet.md',
                     'rules/cartographer/drawing.md', 'rules/decorator/decorating.md', 'rules/decorator/labels.md',
                     'rules/surveyor/trimming.md', 'map.svg', 'roles.svg', 'drawing.svg', 'decor.svg', 'labels.json',
                     'cartographer.notes.json', 'round.json', 'brief.md', 'frame.json', 'features.geojson',
@@ -393,7 +394,7 @@ class Sandbox(unittest.TestCase):
                     'style/stencils/door.svg'):
             self.assertIn(rel, man, rel)
         self.assertTrue(man['rules/cartographer/drawing.md']['blob'])
-        for name in ('measure.py', 'gallery/gallery.json', 'walkable.geojson', 'edges.geojson', 'floor.geojson',
+        for name in ('gallery/gallery.json', 'walkable.geojson', 'edges.geojson', 'floor.geojson',
                      'trim.json', 'unwalked.json'):
             self.assertNotIn(name, man)
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])

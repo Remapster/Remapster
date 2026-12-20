@@ -181,6 +181,9 @@ def main(argv=None):
     if argv[:1] == ['extract']:
         from . import extract
         return extract.main(argv[1:])
+    if argv[:1] == ['trim']:
+        from .extract_tools import trim_main
+        return trim_main(argv[1:])
     if argv[:1] == ['view']:
         from . import view
         return view.main(argv[1:])
@@ -188,8 +191,9 @@ def main(argv=None):
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance', 'view'],
-                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`')
+                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance', 'view', 'trim'],
+                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; trim: see `trim -h` (the '
+                   'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', help='FFXI install folder (read-only; default $FFXI_DIR or local.settings.json)')
