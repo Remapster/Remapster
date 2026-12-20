@@ -306,7 +306,7 @@ def _px_text(name, text, css, repo):
 
 
 def _room_areas(bundle):
-    """(id, name) of an area group per room the cartographer draws: the sub-areas its notes do not exclude."""
+    """(id, name) of an area group per room the cartographer draws: the sub-areas no `exclude` note leaves out."""
     from .notes import excluded
     out = excluded(bundle)[0]
     if not bundle.exists('geometry', 'walkable.geojson'):

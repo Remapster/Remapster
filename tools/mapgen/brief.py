@@ -208,14 +208,30 @@ def done_section(bundle, notes, open_ids=frozenset()):
 def not_floor(summary):
     """What the surveyor's `notfloor` ops and the owner's `exclude` notes took out of the floor (notfloor.py; the
     `walkable` stage lists it in the geometry summary): [] when there is none."""
-    rows = [f'| {px_text(e["why"])} | {pc["h"][0]} to {pc["h"][1]} | {_bbox(pc["bbox"])} |'
-            for e in summary.get('notfloor', []) for pc in e.get('pieces', [])]
+    rows, things, rooms = [], False, False
+    for e in summary.get('notfloor', []):
+        pcs, sa = e.get('pieces', []), str(e.get('source', ''))
+        if not pcs:
+            continue
+        room = sa.startswith('sa') and not any(k in e for k in ('box', 'h', 'ids', 'names'))
+        things, rooms = things or not room, rooms or room
+        if room or e['by'].startswith('note '):           # one row, whatever scraps the floor falls into
+            hs, bs = [pc['h'] for pc in pcs], [pc['bbox'] for pc in pcs]
+            pcs = [{'h': [min(h[0] for h in hs), max(h[1] for h in hs)],
+                    'bbox': [*(min(b[i] for b in bs) for i in (0, 1)), *(max(b[i] for b in bs) for i in (2, 3))]}]
+        by = e['by'] + (f' (sub-area {sa[2:]})' if sa.startswith('sa') else '')
+        rows += [f'| {by} | {px_text(e["why"])} | {pc["h"][0]} to {pc["h"][1]} | {_bbox(pc["bbox"])} |' for pc in pcs]
     if not rows:
         return []
-    return ['', '## Not floor', '', 'Things the pictures show that are not floor: carts, crates, roof ornaments, canopy '
-            'tops, rooms left out. They are in none of the tables above. Draw no floor, outline or ledge for them, and '
-            'use no traced line that runs round them; the floor beside them runs on under them.', '',
-            '| what | height (yalm) | box (px) |', '|---|---|---|'] + rows
+    words = ['What the pictures show that is not floor for this map. It is in none of the tables above. Draw no floor, '
+             'outline or ledge for it, and use no traced line that runs round it.']
+    if things:
+        words.append('Things (carts, crates, roof ornaments, canopy tops): the floor beside them runs on under them.')
+    if rooms:
+        words.append('Rooms left out (the rows that name a whole sub-area): draw nothing of the room itself; its note '
+                     'says what stays, such as its door.')
+    return ['', '## Not floor', '', ' '.join(words), '',
+            '| marked by | why | height (yalm) | box (px) |', '|---|---|---|---|'] + rows
 
 
 def zone_title(frame, repo):

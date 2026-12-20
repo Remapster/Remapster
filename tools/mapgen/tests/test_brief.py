@@ -82,7 +82,18 @@ class NotFloorTests(unittest.TestCase):
         text = '\n'.join(B.not_floor({'notfloor': [{'by': 'L0.ops[1]', 'why': 'a cart', 'pieces': [
             {'h': [8.65, 9.55], 'bbox': [245.0, 281.0, 250.5, 285.5], 'area_u2': 12.0}]}]}))
         self.assertIn('## Not floor', text)
-        self.assertIn('| a cart | 8.65 to 9.55 | (980, 1124) to (1002, 1142) |', text)
+        self.assertIn('| L0.ops[1] | a cart | 8.65 to 9.55 | (980, 1124) to (1002, 1142) |', text)
+        self.assertIn('runs on under them', text)
+        self.assertNotIn('Rooms left out', text)
+
+    def test_a_room_left_out_is_one_row(self):
+        text = B.not_floor({'notfloor': [{'by': 'note house', 'why': 'a cutscene', 'source': 'sa466', 'pieces': [
+            {'h': [6.1, 10.1], 'bbox': [222.0, 338.0, 235.5, 351.0], 'area_u2': 80.0},
+            {'h': [6.0, 6.2], 'bbox': [236.0, 340.0, 237.0, 341.5], 'area_u2': 1.5}]}]})
+        self.assertEqual([x for x in text if x.startswith('| note')],
+                         ['| note house (sub-area 466) | a cutscene | 6.0 to 10.1 | (888, 1352) to (948, 1404) |'])
+        self.assertIn('Rooms left out', '\n'.join(text))
+        self.assertNotIn('runs on under them', '\n'.join(text))
 
 
 if __name__ == '__main__':

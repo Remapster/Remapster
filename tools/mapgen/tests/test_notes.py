@@ -41,6 +41,26 @@ class NotesTests(unittest.TestCase):
                                                                  'cartographer'])
         self.assertEqual(N.problems(self.b), [])
 
+    def test_exclude_notes_of_both_roles(self):
+        """The checks and the floor read the same notes: the surveyor's and the cartographer's, not the decorator's."""
+        from tools.mapgen import notfloor as NF
+        for i, role in enumerate(N.ROLES):
+            self.write(f'{role}.notes.json', {'format': N.NOTES_FORMAT, 'role': role, 'notes': [
+                self.note(f'room{i}', 'exclude', {'sub_area': i}), self.note(f'spot{i}', 'exclude', {'box': [i, 0, 9, 9]}),
+                self.note(f'cart{i}', 'exclude', {'box': [i, 1, 2, 3], 'h': [4, 5]})]})
+        self.assertEqual(N.excluded(self.b), ({0, 1}, [[0, 0, 9, 9], [1, 0, 9, 9]], set()))   # a cart: not the street
+        self.assertEqual([o['by'] for o in NF.ops(self.b, None)],                              # under it as well
+                         [f'note {x}{i}' for i in (0, 1) for x in ('room', 'spot', 'cart')])
+        self.assertEqual(N.problems(self.b), [])
+
+    def test_h_on_a_sub_area_is_reported(self):
+        self.write('surveyor.notes.json', {'format': N.NOTES_FORMAT, 'role': 'surveyor', 'notes': [
+            self.note('loft', 'exclude', {'sub_area': 7, 'h': [4, 5]}),
+            self.note('cart', 'exclude', {'box': [1, 2, 3, 4], 'h': [4, 5]})]})
+        (p,) = N.problems(self.b)
+        self.assertIn('note loft: h is ignored on a sub_area', p)
+        self.assertIn('use a box, or a notfloor op with source and h', p)
+
     def test_add_note(self):
         """`notes add`: who, when and why recorded; refuses a duplicate id, an action note with no place, a leak."""
         def note(nid, **kw):
