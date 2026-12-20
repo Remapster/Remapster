@@ -143,12 +143,19 @@ class StageTests(unittest.TestCase):
         (entry,) = b.read_json('geometry', 'summary.json')['notfloor']
         self.assertEqual((entry['by'], entry['why']), ('L0.ops[0]', 'a beam'))
         self.assertAlmostEqual(entry['pieces'][0]['h'][1], 6.0, delta=0.1)
+        # a checkout whose zones/ are older than the shared cache, and a run cut short before heights, are redone
+        fr = b.frame()
+        for was in (None, 'heights to do'):
+            b.write_json({**fr, 'notfloor': was}, 'frame.json')
+            self.assertTrue(NF.refresh(b, trim))
+            self.assertEqual(b.frame(), fr)
         # another reason is the same op; no op brings the bridge back
         write_trim(b, {**BRIDGE, 'why': 'the beam over the street'})
         self.assertFalse(NF.out_of_date(b, X.read_trim(b)))
         write_trim(b)
         self.assertTrue(NF.refresh(b, X.read_trim(b)))
         self.assertEqual(self.levels(), [0, 1])
+        self.assertNotIn('notfloor', b.frame())
         self.assertTrue(os.path.exists(os.path.join(b.zone, 'heightmap.L1.webp')))
 
     def test_tone(self):

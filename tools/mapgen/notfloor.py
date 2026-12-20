@@ -17,6 +17,7 @@ its pieces and rooms, and with it the level height maps, compose's tone and the 
 `walkable` and `heights` when the ops are not those walkable.geojson was made with (`out_of_date`). The layer height
 maps still show the object, so their sidecars list its outline in px (`notfloor`), which measure.py leaves out.
 """
+import hashlib
 import json
 
 import numpy as np
@@ -206,25 +207,31 @@ def by_bake(bundle):
     return off, entry
 
 
-def _sels(entries):
-    return sorted(json.dumps({k: e[k] for k in KEYS if k in e}, sort_keys=True) for e in entries)
+def digest(todo):
+    """The ops' keys as a short hash, None for no ops: which floor is out, whatever the order and the reasons."""
+    if not todo:
+        return None
+    sels = sorted(json.dumps({k: op[k] for k in KEYS if k in op}, sort_keys=True) for op in todo)
+    return hashlib.sha256(json.dumps(sels).encode()).hexdigest()[:12]
 
 
 def out_of_date(bundle, trim):
-    """Whether walkable.geojson was made with other notfloor ops than the trim and notes have now (geometry/
-    summary.json records them)."""
-    had = bundle.read_json('geometry', 'summary.json').get('notfloor', []) \
-        if bundle.exists('geometry', 'summary.json') else []
-    return _sels(had) != _sels(ops(bundle, trim))
+    """Whether walkable.geojson was made with other ops than the trim and notes have now. The `walkable` stage leaves
+    their digest in frame.json (`notfloor`), committed beside it: the work root's cache is shared by checkouts."""
+    return bundle.frame().get('notfloor') != digest(ops(bundle, trim))
 
 
 def refresh(bundle, trim):
-    """Reruns `walkable` and `heights` when the ops changed. Returns whether it did."""
+    """Reruns `walkable` and `heights` when the ops changed. Returns whether it did. While `heights` still has to run
+    the digest says so, so a run cut short is done again."""
     if not out_of_date(bundle, trim):
         return False
     from . import heights, walkable
     walkable.build(bundle)
+    done = bundle.frame()
+    bundle.write_json({**done, 'notfloor': 'heights to do'}, 'frame.json')
     heights.build(bundle)
+    bundle.write_json(done, 'frame.json')
     return True
 
 
@@ -265,6 +272,7 @@ def candidates_text(cs):
     todo = [c for c in cs if not c['marked']]
     if todo:
         lines += ['', 'Look at each before you mark it (a stair landing or a balcony is floor). An op to paste for '
-                  '`mg extract trim <map> add-op <layer>`, with the why filled in:']
+                  '`mg extract trim <map> add-op <layer>`, with the why filled in. A piece is only the part of a thing that '
+                  'lies over other floor; the rest may count as level 0, so widen the box, or name the mesh, to take it all:']
         lines += [f'{c["id"]} {json.dumps(c["op"])}' for c in todo]
     return '\n'.join(lines)

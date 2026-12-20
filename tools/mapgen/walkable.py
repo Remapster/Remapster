@@ -748,6 +748,9 @@ def build(bundle):
         ps = [p for p in summary['pieces'] if p['level'] == lev]
         frame['levels'].append({'level': lev, 'h': [min(p['h'][0] for p in ps), max(p['h'][1] for p in ps)],
                                 'area_u2': round(sum(g.area for g in by_level[lev]), 1), 'pieces': len(ps)})
+    frame.pop('notfloor', None)
+    if listed:
+        frame['notfloor'] = NF.digest(listed)         # which ops this walkable.geojson was made with (NF.out_of_date)
     bundle.write_json(frame, 'frame.json')
     summary['levels'] = frame['levels']
     summary['inner_edges_u'] = {t: round(sum(ln.length for _, _, tt, ln in inner_lines if tt == t), 1)
