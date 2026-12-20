@@ -847,6 +847,7 @@ class RetraceTests(Folder):
             text = self.run_q('traced', 'copy', *args, '--area', 'port', '--dry-run')
             self.assertIn('left out: wall-t00002, in data-joined-gone of wall-9, which is still drawn there. First delete '
                           'wall-9 (svgq rm wall-9)', text)
+            self.assertRegex(text, r'a wall on another level \(wall-9: no height, wall-t00002: 5\.30 yalm\), take the id')
             self.assertIn('svgq set wall-9 "data-joined-gone=wall-t0000a@1.00"', text)
         self.run_q('set', 'wall-9', 'data-joined-gone=wall-t0000a@1.00')
         self.agree({})

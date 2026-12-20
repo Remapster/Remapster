@@ -160,6 +160,26 @@ class Loops(Base):
         self.assertEqual(self.step(), 0)                                   # nothing more to do, and nothing done twice
         self.assertEqual(sum(x.startswith('check') for x in self.said), 1)
 
+    def test_answers_and_handoffs_reach_those_they_are_for(self):
+        """Tooling plan C.3, G16: a role's replies land in findings.json and the reviewer's message names them; what
+        the decorator says of the drawing reaches the reviewer, who alone makes it a finding."""
+        self.can('decorator', 1, **{'handoff.json': json.dumps(
+            [{'id': 'gate', 'for': ['cartographer'], 'text': 'a wall crosses the gate'}]), 'notes.md': 'mine'})
+        self.review(1, [MED])
+        self.can('cartographer', 2, **{'replies.json': json.dumps([{'id': 'F001', 'reply': 'fixed', 'text': 'cut it'}])})
+        self.review(2, changes=FIXED)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertIn('replies since your last review: none.', self.message('reviewer', 1))
+        self.assertIn('replies since your last review: F001.', self.message('reviewer', 2))
+        with open(os.path.join(self.b.root, 'review-in', 'round.json')) as fh:
+            self.assertEqual([(x['from'], x['id'], x['text']) for x in json.load(fh)['handoffs']],
+                             [('decorator', 'gate', 'a wall crosses the gate')])
+        self.assertNotIn('a wall crosses the gate', self.message('cartographer', 2))
+        self.assertEqual([(h['by'], h.get('reply'), h.get('status')) for h in F.load(self.b)['findings'][0]['history']],
+                         [('reviewer', None, 'open'), ('cartographer', 'fixed', None), ('reviewer', None, 'fixed')])
+        self.assertEqual(self.git('show', f'HEAD:{os.path.relpath(self.b.zone, self.root)}/notes/decorator.md'), 'mine')
+
     def test_a_role_with_no_findings_reruns_with_none(self):
         self.review(1, [TR.finding('surveyor', 'high', 'B-2')])
         self.review(2, changes=FIXED)

@@ -25,7 +25,7 @@ from . import imgio
 from .drawsheet import height_panel
 from .extract import captioned, row, stack
 from .layout import units_box
-from .notes import ROLES, review_spots, status
+from .notes import ROLES, handoff, review_spots
 
 SHEETS_DIR = 'docs/mapgen/sheets'
 FULL_PX = 1024                   # the whole 512-unit map: 2 px per map unit
@@ -84,7 +84,7 @@ def spots(bundle):
     def inside(a, r, t=2):
         return a[0] >= r[0] - t and a[1] >= r[1] - t and a[2] <= r[2] + t and a[3] <= r[3] + t
     for role in ROLES:
-        for f in status(bundle, role).get('findings', []):
+        for f in handoff(bundle, role):
             box = units_box(f)
             if box and not any(inside(box, r) for r in shown):
                 out.append({'name': f'{role}-{f["id"]}', 'why': f['text'], 'box': box})

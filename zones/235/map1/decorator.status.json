@@ -64,7 +64,7 @@
    "at": "2026-12-19",
    "what": "decorcheck passed with 0 warnings in 1 rounds and 2 previews; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "decorator.notes.json": "8e7a8ea485bb04a26740ea5327442b14b54c561f",
+    "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
     "drawing.svg": "93f5735beb8d904be59c875a5f109f9adcaa8bf8",
     "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
     "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
@@ -77,6 +77,11 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-20",
+   "what": "the reviews of before 2026-12-19 moved to findings.json; the recorded blobs of the notes files follow"
   }
  ],
  "findings": [
@@ -473,66 +478,6 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "review-1-3-01",
-   "text": "Done: drew flight.sunken (G-8), flight.canal-n (I-8), flight.canal-s (I-9) and flight.gold-e (K-10) with measure treads, treads across the climb as the texture shows.",
-   "applies_to": {
-    "box": [
-     896,
-     1024,
-     1340,
-     1306
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-02",
-   "text": "Not done, owner to decide: no two-line or region-class (30 px) Firewater Circle box fits anywhere in the square clear of walls (labelspot, clear 0-8). The band north of the fountain is 223 px wide between ledge-13 and wall-53, and the region label needs 240. Only the door class (28 px, box 697-921 x 960-989, anchor about 809, 972.6) fits, which is smaller than the coordinator allowed. The label stays at 668-940 x 924-960, across planter.n1 and planter.n2.",
-   "applies_to": {
-    "box": [
-     668,
-     924,
-     940,
-     994
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-05",
-   "text": "Done: added canal.water (the canal arms and west basin, 851-1325 x 1075-1204) and basin.water (the G-8 pit and the strip north of the Goldsmiths joining river.water), traced from water.webp minus the drawn floor. Left out: the four troughs east of the canal (called planter boxes in review-1-3-06) and the open water north-east of river.water ring 2 (1235-1520 x 900-1060), which water.webp shows as water too: owner to decide.",
-   "applies_to": {
-    "box": [
-     851,
-     947,
-     1325,
-     1204
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-06",
-   "text": "Done: Gold Street set one size smaller (region class, 30 px) and centred between shop 284 front (y 1124.6) and the planters (y 1164.8), box 1323.5-1488.5 x 1130-1161.5. About 4 px of box clearance on each side; the letters themselves have about 7-11 px. It cannot move east: the street narrows to 25 px past x 1554, and the music-shop leader runs along y 1150 from x 1505.",
-   "applies_to": {
-    "box": [
-     1300,
-     1120,
-     1500,
-     1170
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
    "id": "west-gate-cut-legs",
    "text": "Checked the cartographer cuts wall-151, 152, 154, 155 at the West Gate shops: nothing of mine depended on them. The kulatz-1/2 treads and doors _6j9, _6jb, _6jd nearby pass decorcheck.",
    "applies_to": {
@@ -605,7 +550,7 @@
    "at": "2026-12-19",
    "what": "pipeline run",
    "inputs": {
-    "decorator.notes.json": "8e7a8ea485bb04a26740ea5327442b14b54c561f",
+    "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
     "drawing.svg": "93f5735beb8d904be59c875a5f109f9adcaa8bf8",
     "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
     "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",

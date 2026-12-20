@@ -64,7 +64,7 @@
    "at": "2026-12-19",
    "what": "decorcheck passed with 0 warnings in 3 rounds and 4 previews; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "decorator.notes.json": "80675533c85d9688fac956d4021599ec3188b771",
+    "decorator.notes.json": "54a1f6bf0603cf155e51b208556bb9b9678c5ecf",
     "drawing.svg": "14ec26be16a9f1b3c61327f04de3c0650367f028",
     "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
@@ -77,6 +77,11 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-20",
+   "what": "the reviews of before 2026-12-19 moved to findings.json; the recorded blobs of the notes files follow"
   }
  ],
  "findings": [
@@ -304,126 +309,6 @@
     ]
    },
    "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-01",
-   "text": "Rosel's and Helbort's now each have a leader to their own shop. Helbort's Blades sits right above the weapon shop (room 331, box 1249-1402 x 760-831) with a short leader to a dot on the shop's east wall (1433, 889). Rosel's Armour Shop sits in the open paper west of the shops (box 1225-1344 x 843-950, 12 px clear of room 331), and its leader starts at the armour shop's door (1436, 974.5), runs under room 332 and level west, then bends once up into the text. No spot level with room 332 fits the name: the 960 grid line runs through the room, Victory Square's wall closes the paper to the west, and the paper below is only about 100 px wide.",
-   "applies_to": {
-    "box": [
-     1216,
-     752,
-     1472,
-     1008
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-02",
-   "text": "Removed auction-house.hall, the filled gold block on landmarks (owner note no-auction-block). The hall is now only the floorplan's outline, with its label and leader.",
-   "applies_to": {
-    "box": [
-     1032,
-     1204,
-     1272,
-     1296
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-03",
-   "text": "South Auction House: the leader follows the game map's own. It runs from the floor at the hall's south-west corner (1046, 1292) diagonally to (912, 1426), then straight down to the bend at (912, 1668). The label sits left of that bend, right-aligned (box 684-905 x 1632-1704), so the leader does not double back and does not cross wall-54 (owner note auction-label-side). The earlier leader was not in my sandbox, so I rebuilt it from the game map and the note's bend point.",
-   "applies_to": {
-    "box": [
-     660,
-     1280,
-     1060,
-     1712
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-04",
-   "text": "Added flight.tanners: one flight of 3 treads in the Tanners' stair box (wall-150), on the run up to the gallery floor-413 (owner note tanners-one-flight). See the stairs finding.",
-   "applies_to": {
-    "box": [
-     502,
-     990,
-     538,
-     1036
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-05",
-   "text": "Door symbols _6e6 and _6e7 are now half size (12 x 5 px instead of 24 x 10) and lie along the guild's own wall, in the opening of floor-386 at about (551, 1025), rotated 45 degrees. They no longer lie across wall-412 or the dashed wall-409. The two symbols overlap into one small door. Owner to judge: decorcheck accepts the smaller size, but the style sheet gives only the stencil's full size.",
-   "applies_to": {
-    "box": [
-     536,
-     1012,
-     566,
-     1040
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-06",
-   "text": "Raimbroy's Grocery: the long 470 px diagonal is gone. Nothing within about 250 px of room 333 fits the name, and the room's only edge on drawn floor is its door at the bottom. So the label sits south-west, in the open paper below the Tanners' Guild (box 380-550 x 1112-1183). Its leader leaves the door, crosses the street south-west over open ground (clear of house 330 and of every flight) and runs level into the text: one bend. Taumila's label moved 8 px down to stay clear of it.",
-   "applies_to": {
-    "box": [
-     376,
-     996,
-     700,
-     1188
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-07",
-   "text": "Nudged three labels clear of nearby lines. Tanners' Guild moved 5 px west (box ends at x 516, 7 px from the guild vertex). Taumila's Sundries moved 4 px west (ends at x 726.5, 7.5 px from the Westgate wall corner at (734, 1181)), and 8 px down to clear the Raimbroy leader. Victory Square moved 4 px up (box 1138-1173), so its descenders clear the auction court outline at y 1179 by about 6 px; its capitals are about 5 px under the plinths.",
-   "applies_to": {
-    "box": [
-     272,
-     1040,
-     1280,
-     1216
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-09",
-   "text": "Raimbroy's anchor is now (689, 1003.5): inside room 333's outline (floor-394), in its door gap, 0.5 px above the gap line. That is the only place that is both inside the room and on drawn floor: the room outlines are open paths, so decorcheck counts no floor inside them.",
-   "applies_to": {
-    "box": [
-     680,
-     996,
-     700,
-     1010
-    ]
-   },
-   "units": "px"
   }
  ],
  "pending": [
@@ -485,7 +370,7 @@
    "at": "2026-12-19",
    "what": "pipeline run",
    "inputs": {
-    "decorator.notes.json": "80675533c85d9688fac956d4021599ec3188b771",
+    "decorator.notes.json": "54a1f6bf0603cf155e51b208556bb9b9678c5ecf",
     "drawing.svg": "14ec26be16a9f1b3c61327f04de3c0650367f028",
     "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",

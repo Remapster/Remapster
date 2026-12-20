@@ -46,8 +46,8 @@ written only once the refreshed sandbox passes `verify`: a refused refresh, run 
 is against the last run that ended (agent-out, or the review taken), so a second refresh before that, after a person's
 edit say, still reports everything since (session.base_run). A placed file the agent changed itself is saved in
 previous/r<k>/yours/ before it is put back, and START.md names it. START.md
-holds the round message (session.py). After a surveyor rerun the cartographer's refresh calls the traced-id remap hook
-(`remap_traced`, a stub until T1b).
+holds the round message (session.py). After a surveyor rerun the cartographer's refresh gives the drawing's traced
+ids the new trace's names (`remap_traced`).
 
 People's edits win. run.json keeps the git blob each output had in zones/ at the refresh, and the one agent-out took
 (session.baseline). An output that differs from it at the next refresh was changed by a person: it replaces out/'s copy,
@@ -62,9 +62,16 @@ edits in place. MANIFEST.txt names the role and lists each placed file with its 
 and the pins, looks for art files and greps every generated text file for the art's traces. Tracing is allowed
 (SPEC 22).
 
-Besides its main outputs, a role may leave out/findings.json, a list of findings that agent-out merges into its status
-file with the run's history entry. Roles hand facts forward as findings, never as notes: notes are for people only, and
-the brief gives the later roles the earlier ones' findings (SPEC 21).
+Besides its main outputs a role leaves, in out/ (tooling plan C.3):
+- replies.json, its answers to the findings open for it, [{id, reply, text, changed}]: agent-out appends each to the
+  finding's history in the map's findings.json (findings.add_replies). What was not taken or not answered is in its next
+  round message. The next refresh moves a file that was taken to previous/, so no answer is given twice;
+- handoff.json, what it hands on to the later roles, the reviewer and the owner, [{id, for, text, applies_to}]: it
+  replaces the one in its status file (notes.record_run), and the brief and round.json give it to those it is for;
+- notes.md, its own notes, which agent-out checks in as notes/<role>.md.
+A sandbox made anew starts with the last two from the map's last run, and with the scratch files of its last archive.
+Roles never write notes files: those are people's (SPEC 21). Until the skills are rewritten, a role's out/findings.json
+of before 2026-12-19 is read as both: an entry with the id of a finding is an answer, any other a handoff.
 """
 import hashlib
 import json
@@ -74,7 +81,7 @@ import shutil
 import stat
 import subprocess
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from . import layout as LY
 from .imgio import atomic_write, json_text
@@ -87,12 +94,13 @@ START = 'START.md'                          # the round message, placed (session
 LEGACY = tuple(f'{c}{x}' for c in ('drawcheck', 'decorcheck') for x in ('.json', '.md', '-details.md', '.log')) + \
     ('preview.log',)
 STENCILS = 'assets/stencils'
+SVGEDIT = ('svgedit.py', 'tools/mapgen/agent/svgedit.py')   # svgq's path editing: not the surveyor's, who draws no SVG
 SVGQ = [('svgq.py', 'tools/mapgen/agent/svgq.py'),      # every role's: the SVGs by element (SPEC 28), and the
         ('svgreach.py', 'tools/mapgen/agent/svgreach.py')]  # module of its reach, doors and diff --cells
 SVGQ_PARTS = [('svglabels.py', 'tools/mapgen/agent/svglabels.py'),   # svgq's commands in their own files, beside it
               ('svgtraced.py', 'tools/mapgen/agent/svgtraced.py')]
 COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), *SVGQ,
-               *SVGQ_PARTS,
+               *SVGQ_PARTS, SVGEDIT,
                ('style/style-sheet.md', 'docs/style/style-sheet.md')]
 TOKENS, TOKENS_CSS = 'docs/style/tokens.json', 'docs/style/tokens.css'
 WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
@@ -100,7 +108,10 @@ ROOMS = 'rooms.geojson'                     # the rooms' floors from walkable.ge
 GALLERY = 'docs/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
 CHECK_PARAMS = ('art_style', 'client_style')
-FINDINGS = 'findings.json'                  # an optional output of every role: findings for its status file (SPEC 21)
+FINDINGS = 'findings.json'                  # the map's findings, placed; in out/, a role's handoff of before 2026-12-19
+REPLIES = 'replies.json'                    # in out/: a role's answers to its findings (findings.add_replies)
+HANDOFF = 'handoff.json'                    # in out/: what a role hands on (notes.record_run)
+NOTES = 'notes.md'                          # in out/: a role's own notes, checked in as notes/<role>.md
 WRAPPERS = {'mg': 'mapgen from any folder, through the repository\'s mg',
             'mgpy': 'Python with every package the pipeline uses, from any folder',
             'xi': 'this sandbox\'s ximap, from any folder'}
@@ -365,7 +376,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     if R.name == REVIEWER:
         doc = review.round_doc(bundle)
         since = next((e['start'] for e in SN.runs(bundle, REVIEWER) if e['round'] == base and e.get('end')), '')
+        from . import findings as F
         entry.update(notes_changed=doc['new_notes'], review=doc['review'], loop=doc['loop'],
+                     replies=F.replies_since(F.load(bundle)),
                      out_kept=same and any(os.path.exists(os.path.join(folder, 'out', n)) for n in R.outputs)
                      and (_moved_on(target, placed, SN.load_manifest(bundle, role, open_run['round']))
                           or bool(open_run.get('out_kept') and not open_run.get('refused'))),     # not read yet
@@ -390,12 +403,14 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
     def refuse(problems):
         bundle.log('agent-in-refused', t0, role=role, problems=len(problems))
         raise SystemExit(f'{folder}: the sandbox fails L11:\n  ' + '\n  '.join(problems))
-    start_md(target)                              # a refresh: what it says beside the changes, which are file names
-    placed[START] = None
     if fresh:
         for d in WRITABLE:
             os.makedirs(os.path.join(target, d))
     seeded = _seed_out(target, R, placed) if fresh else []
+    entry.update(_seed_last_run(bundle, R, target, scratch=k == 1) if fresh else
+                 {x: open_run[x] for x in ('prior', 'unread') if x in (open_run or {})})
+    start_md(target)                              # a refresh: what it says beside the changes, which are file names
+    placed[START] = None
     manifest, problems = seal(target, seeded)
     if not fresh:
         clear_torn(folder)
@@ -428,7 +443,8 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
             remap = open_run.get('remap', []) + remap
         if R.notes in changed and R.name != REVIEWER and old is None:       # a run from before run.json
             entry['notes_changed'] = sorted(hashes)
-        inputs = [c for c in changed if c not in R.outputs and c not in (START, 'round.json')] + list(edits.values())
+        inputs = [c for c in changed if c not in R.outputs and c not in (START, FINDINGS, 'round.json')] + \
+            list(edits.values())
         before = f'{PREVIOUS}/r{base}'
         entry.update(changed_inputs=inputs, edits=edits, saved=saved, zones=zones, remap=remap,
                      previous=before if changed and os.path.isdir(os.path.join(folder, before)) else None)
@@ -541,10 +557,10 @@ def _fill(bundle, repo, R, folder, css, home):
         placed[name] = None
     if R.draws:
         _prepare(bundle, R, folder, css, placed)
+    if os.path.exists(os.path.join(bundle.zone, FINDINGS)):           # the map's findings with their history
+        link(os.path.join(bundle.zone, FINDINGS), FINDINGS)
     if R.name == REVIEWER:
         from . import review
-        if os.path.exists(os.path.join(bundle.zone, FINDINGS)):       # the map's findings, whose ids its delta names
-            link(os.path.join(bundle.zone, FINDINGS), FINDINGS)
         atomic_write(os.path.join(folder, review.ROUND), json_text(review.round_doc(bundle)))
         placed[review.ROUND] = None
     _wrappers(folder, R, repo, placed, home)
@@ -770,8 +786,10 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
                         set_aside(name, p)
                     deleted.append(name)
                     SN.save_refresh_state(bundle, R.name, st)
-                    if os.path.exists(p):
-                        os.remove(p)
+                elif name in undo and os.path.exists(p):          # stopped before it was removed
+                    set_aside(name, p)
+                if name in undo and os.path.exists(p):            # later it is the agent's, written again on purpose
+                    os.remove(p)
                 mine = f'; yours is {kept[name]}' if name in kept else ''
                 edits[name] = (f'{name} (a person deleted it in zones/ since your last run, so out/{name} is gone '
                                f'too{mine}; nothing puts it back unless you write it again)')
@@ -811,14 +829,20 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
         elif mine:
             edits[name] = (f'{name} (zones/ differs from your out/ and no record says who changed it last; out/{name} '
                            f'is now the zones/ version{mine})')
+    p = os.path.join(folder, 'out', REPLIES)
+    if os.path.exists(p) and sha(p) == (SN.last_run(bundle, R.name) or {}).get('replies_taken'):
+        _keep_out(folder, REPLIES, last)          # they are in findings.json: the next round's answers are new
+        os.remove(p)
     SN.save_refresh_state(bundle, R.name, st)
     return changed, edits, old_walls
 
 
 def remap_traced(bundle, folder, old_walls, new_walls):
     """The traced-id remap hook (tooling plan B.2, D.4): after a surveyor rerun retraced walls.svg, map the drawing's
-    traced ids from the old trace to the new one. A stub until T1b fills it: no lines."""
-    return []
+    traced ids in out/drawing.svg from the old trace to the new one (svgtraced.remap_hook). Returns the report's lines
+    for START.md: ids renamed, pieces whose line the retrace changed (data-trace-gone), new lines."""
+    from .agent import svgq
+    return svgq.extension('svgtraced').remap_hook(old_walls, new_walls, os.path.join(folder, 'out', 'drawing.svg'))
 
 
 def _lock(folder, placed):
@@ -1084,6 +1108,32 @@ def _seed_out(folder, R, placed, only_missing=False, leave=()):
                 _seed_exits(folder, dst)
             seeded.append(f'out/{name}')
     return seeded
+
+
+def _seed_last_run(bundle, R, folder, scratch=True):
+    """A sandbox made anew starts with what the map's last run left (tooling plan C.5): out/notes.md from
+    notes/<role>.md, out/handoff.json from the role's status file, and (`scratch`: the role's first run of this run) its
+    scratch/ from the map's last archive. Returns what run.json keeps of it: `prior`, the paths, relative;
+    `handoff_seeded`, the sha of the handoff; `unread`, an archive that is damaged."""
+    from . import archive
+    from . import notes as N
+    out, more, note = [], {}, checked_in(bundle, R.name)
+    if os.path.exists(note):
+        _copy_old(note, os.path.join(folder, 'out', NOTES))
+        out.append(f'out/{NOTES}')
+    handoff = N.status(bundle, R.name).get('handoff') if R.name != REVIEWER else None
+    if handoff:
+        atomic_write(os.path.join(folder, 'out', HANDOFF), json_text(
+            [{k: v for k, v in (LY.px_entry(e) if R.in_px else e).items() if k not in ('by', 'at')} for e in handoff]))
+        out.append(f'out/{HANDOFF}')
+        more['handoff_seeded'] = sha(os.path.join(folder, 'out', HANDOFF))
+    if scratch:
+        if archive.seed_scratch(bundle, R.folder, os.path.join(folder, 'scratch')):
+            out.append('scratch/')
+        unread = archive.seed_unread(bundle)
+        if unread:
+            more['unread'] = unread
+    return {'prior': out, **more}
 
 
 def _seed_exits(folder, dst):
@@ -1363,7 +1413,7 @@ def take_out(bundle, repo='.', role='cartographer'):
         return _take_review(bundle, folder, t0)
     _people_first(bundle, folder, R, repo)        # before a long check; again just before the copy (_copy_out)
     _parses(bundle, folder, R, repo)
-    findings = _read_findings(folder)
+    handed = _read_handed(bundle, folder)
     errors, summary = role_check(bundle, folder, R, repo)
     if errors:
         from . import review
@@ -1373,9 +1423,10 @@ def take_out(bundle, repo='.', role='cartographer'):
         bundle.log('agent-out', t0, role=role, failed=f['id'], errors=len(errors))
         raise SystemExit(f'{bundle.map}: {summary}; nothing copied. Recorded as {f["id"]} in {role}.status.json: the '
                          f'coordinator reruns or accepts it, `mapgen next {bundle.map}` gives both commands')
-    copied = _copy_out(bundle, folder, R, findings, lambda took: f'{summary}; agent-out took {took} into zones/', repo=repo)
+    copied = _copy_out(bundle, folder, R, handed, lambda took: f'{summary}; agent-out took {took} into zones/', repo=repo)
     _ran(bundle, role, t0, ok=True)               # first: the log says the run is over
-    bundle.log('agent-out', t0, role=role, copied=','.join(copied), findings=len(findings))
+    bundle.log('agent-out', t0, role=role, copied=','.join(copied), handoff=len(handed.handoff or ()),
+               replies=len(handed.replies) if isinstance(handed.replies, list) else 0)
     return copied
 
 
@@ -1492,14 +1543,16 @@ def role_check(bundle, folder, R, repo='.'):
     return errors, f'extract cover fails ({shares}){out}'
 
 
-def _copy_out(bundle, folder, R, findings, what, accepted=None, repo='.'):
-    """The role's outputs from out/ to zones/ (read-only copies), the surveyor's trim replayed, the run recorded
-    (notes.record_run, with `accepted` when the coordinator let a failure through) and the open review loop told.
+def _copy_out(bundle, folder, R, handed, what, accepted=None, repo='.'):
+    """The role's outputs from out/ to zones/ (read-only copies), the surveyor's trim replayed, its answers added to
+    findings.json, its notes checked in, the run recorded with its handoff (notes.record_run, with `accepted` when the
+    coordinator let a failure through) and the open review loop told.
     `what` gives the history line from the names copied. Returns them."""
     from . import notes as N
     from . import review
-    if R.draws and LY.px_folder(folder):          # their boxes and words are in px (layout.units_box)
-        findings = [{**f, 'units': 'px'} for f in findings]
+    handoff = handed.handoff
+    if handoff and R.draws and LY.px_folder(folder):          # their boxes and words are in px (layout.units_box)
+        handoff = [{**f, 'units': 'px'} for f in handoff]
     _people_first(bundle, folder, R, repo)
     copied, was = [], _zones_blobs(bundle, R)
     for name in R.outputs:
@@ -1520,7 +1573,10 @@ def _copy_out(bundle, folder, R, findings, what, accepted=None, repo='.'):
     if R.name == 'surveyor':
         from . import extract
         extract.build(bundle)
-    N.record_run(bundle, R.name, what(', '.join(copied)), findings, accepted=accepted)
+    _take_replies(bundle, folder, R, handed)
+    check_in_notes(bundle, folder, R)
+    N.record_run(bundle, R.name, what(', '.join(copied)), handoff, accepted=accepted)
+    SN.update_run(bundle, R.name, **handed.taken)      # last: what a stop before this left unsaved is still new
     review.step_done(bundle, R.name)              # a fix of the open review loop, if there is one (SPEC 27)
     return copied
 
@@ -1540,7 +1596,7 @@ def accept(bundle, role, failure, accepted, repo='.'):
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11, a leak is never accepted:\n  ' + '\n  '.join(problems))
     _parses(bundle, folder, R, repo)
-    copied = _copy_out(bundle, folder, R, _read_findings(folder),
+    copied = _copy_out(bundle, folder, R, _read_handed(bundle, folder),
                        lambda took: f'accepted by {accepted["by"]} with {len(failure["errors"])} errors '
                                     f'({failure["id"]}): {accepted["why"]}; took {took} into zones/', accepted, repo=repo)
     bundle.log('accept', t0, role=role, failure=failure['id'], copied=','.join(copied))
@@ -1610,32 +1666,120 @@ def _review_taken(bundle, asked, rnd, text, told, t0):
     back = [a for a in review.AGENTS if rnd['sent_back'] and any(f['agent'] == a for f in rnd['findings'])]
     from . import session as SN
     SN.update_run(bundle, REVIEWER, report=told['report'], skipped=told['skipped'])
+    check_in_notes(bundle, folder_of(bundle, REVIEWER), ROLES[REVIEWER])
     _ran(bundle, REVIEWER, t0, ok=True, findings=len(rnd['findings']), sent_back=rnd['sent_back'])
     bundle.log('agent-out', t0, role=REVIEWER, findings=len(rnd['findings']), sent_back=rnd['sent_back'])
     return back
 
 
-def _read_findings(folder):
-    """The findings in out/findings.json ([] when there is none), checked: a list, each with an id, a text and, if it
-    has one, an `applies_to` object (the brief and the sheets read its keys), and no trace of the art outside the `by`
-    fields. SystemExit on a problem."""
-    from .notes import leaks
-    p = os.path.join(folder, 'out', FINDINGS)
-    if not os.path.exists(p):
-        return []
-    with open(p, encoding='utf-8') as fh:
-        try:
-            findings = json.load(fh)
-        except ValueError as e:
-            raise SystemExit(f'{p}: does not parse, nothing copied: {e}') from None
-    if not isinstance(findings, list) or any(not (isinstance(f, dict) and f.get('id') and f.get('text'))
-                                              for f in findings):
-        raise SystemExit(f'{p}: want a list of findings, each with an id and a text')
-    for f in findings:
+@dataclass(frozen=True)
+class Handed:
+    """What a role left beside its outputs: `replies` as it wrote them (None: no file; agent-out reports, it refuses
+    none), `comments` (some are from an out/findings.json of before 2026-12-19, whose entries have no `reply`),
+    `handoff` checked (None: it says nothing new about one, so the last recorded stands), and the shas of the three
+    files as run.json keeps them."""
+    replies: object = None
+    comments: bool = False
+    handoff: object = None
+    taken: dict = field(default_factory=dict)
+
+
+def _json_of(p):
+    try:
+        return json.loads(_read(p))
+    except ValueError as e:                       # not UTF-8 counts too
+        raise SystemExit(f'{p}: does not parse, nothing copied: {e}') from None
+
+
+def _read_handed(bundle, folder):
+    """out/replies.json and out/handoff.json, and the out/findings.json that was both before 2026-12-19 (an entry with
+    the id of one of the map's findings answers it). SystemExit when one does not parse, or the handoff is not right.
+
+    The handoff is the whole of a handoff.json the role wrote, else the handoff entries of a findings.json it wrote; an
+    empty list in either takes every one back. Answers alone say nothing about the handoff, nor does a file left as mg
+    seeded it or as an earlier round's agent-out took it, and such a findings.json answers nothing again."""
+    from . import findings as F
+    from . import session as SN
+    rep, hand, old = (os.path.join(folder, 'out', n) for n in (REPLIES, HANDOFF, FINDINGS))
+    replies, handoff = (_json_of(p) if os.path.exists(p) else None for p in (rep, hand))
+    comments, known = False, F.load(bundle)       # a broken file stops here, before anything is copied
+    taken = {k: sha(p) if os.path.exists(p) else None
+             for k, p in (('replies_taken', rep), ('handoff_taken', hand), ('old_taken', old))}
+    runs = SN.runs(bundle, role_of(folder).name)
+
+    def unchanged(key, runs, seeded=None):        # since the newest of `runs` that took, or seeded, the file
+        last = next((e.get(key) or e.get(seeded) for e in reversed(runs) if e.get(key) or e.get(seeded)), None)
+        return last == taken[key]
+    if handoff is not None:
+        handoff = _check_handoff(handoff, hand)
+        if unchanged('handoff_taken', runs, 'handoff_seeded'):
+            handoff = None
+    if os.path.exists(old):
+        entries = _check_handoff(_json_of(old), old)
+        same = unchanged('old_taken', runs)
+        if not same or not unchanged('old_taken', runs[:-1]):      # this round's own: agent-out again reports the same
+            said = [f for f in entries if F.find(known, f['id'])]
+            if handoff is None and not same and (len(said) < len(entries) or not entries):
+                handoff = [f for f in entries if f not in said]
+            if said and (replies is None or isinstance(replies, list)):
+                done = {r.get('id') for r in replies or () if isinstance(r, dict) and isinstance(r.get('id'), str)}
+                replies = (replies or []) + [{'id': f['id'], 'text': f['text']} for f in said if f['id'] not in done]
+                comments = True
+    return Handed(replies, comments, handoff, taken)
+
+
+def _check_handoff(entries, p):
+    """The handoff entries, checked: a list, each with an id, a text, and if it has them a `for` (roles, the reviewer or
+    the owner; made a list) and an `applies_to` object (the brief and the sheets read its keys), and no trace of the art
+    outside the `by` fields. SystemExit on a problem."""
+    from . import notes as N
+    if not isinstance(entries, list) or any(not (isinstance(f, dict) and isinstance(f.get('id'), str) and f['id']
+                                                 and isinstance(f.get('text'), str) and f['text']) for f in entries):
+        raise SystemExit(f'{p}: want a list of entries, each with an id and a text')
+    readers, out = N.NOTE_ROLES + (N.OWNER,), []
+    for f in entries:
         if not isinstance(f.get('applies_to', {}), dict):
             raise SystemExit(f'{p}: {f["id"]}: applies_to must be an object such as {{"box": [u0, v0, u1, v1]}}, '
                              f'{{"sub_area": 456}} or {{"feature": "_6j0"}}')
-    bad = leaks(findings)
+        to = f.get('for')
+        to = [to] if isinstance(to, str) else to
+        if to is not None and not (isinstance(to, list) and all(x in readers for x in to)):
+            raise SystemExit(f'{p}: {f["id"]}: for must name one or more of {", ".join(readers)}')
+        out.append({**{k: v for k, v in f.items() if k != 'for'}, **({'for': to} if to else {})})
+    bad = N.leaks(out)
     if bad:
-        raise SystemExit(f'{p}: {bad[0][0]}: "{bad[0][1]}": findings reach later agents and must not draw on the art')
-    return findings
+        raise SystemExit(f'{p}: {bad[0][0]}: "{bad[0][1]}": it reaches later agents and must not draw on the art')
+    return out
+
+
+def _take_replies(bundle, folder, R, handed):
+    """The role's answers into findings.json, as answers to its latest review; what was not taken or not answered goes
+    into run.json, for the role's next round message."""
+    from . import findings as F
+    from . import session as SN
+    doc = F.load(bundle)
+    if not doc['findings'] and handed.replies is None:
+        return
+    before = F.text(doc)
+    report = F.add_replies(doc, R.name, handed.replies, *F.latest(doc), comments=handed.comments)
+    if F.text(doc) != before:
+        F.save(bundle, doc)
+    SN.update_run(bundle, R.name, report=report)
+
+
+def checked_in(bundle, role):
+    """Where the role's own notes are kept with the map: notes/<role>.md."""
+    return os.path.join(bundle.zone, 'notes', f'{role}.md')
+
+
+def check_in_notes(bundle, folder, R):
+    """agent-out: out/notes.md to notes/<role>.md, committed with the map, for the role's next run. What may not enter
+    a sandbox is blanked: these notes are no reason to refuse the work."""
+    p = os.path.join(folder, 'out', NOTES)
+    if not os.path.isfile(p):
+        return
+    with open(p, encoding='utf-8', errors='replace') as fh:
+        text = TRACES.sub('[...]', fh.read())
+    dst = checked_in(bundle, R.name)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    atomic_write(dst, text)
