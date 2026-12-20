@@ -377,6 +377,24 @@ class AgentFiles(TS.Sandbox):
             with open(self.path(name), encoding='utf-8') as fh:
                 self.assertNotRegex(fh.read(), r'map.units', name)
 
+    def test_the_rooms_floors_are_given(self):
+        """SPEC 22.8: rooms.geojson holds the interior features of walkable.geojson and nothing else of it, in px, in
+        the cartographer's, the decorator's and the reviewer's sandbox; walkable.geojson itself stays out."""
+        self.b.write_features(self.b.read_features('geometry', 'walkable.geojson') + [
+            feature('interior.0.r', 'interior', box(150, 30, 170, 50), level=0, sub_area=466, h=[6, 7])],
+            'geometry', 'walkable.geojson')
+        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        with open(os.path.join(folder, 'rooms.geojson'), encoding='utf-8') as fh:
+            doc = json.load(fh)
+        self.assertTrue(doc['units'].startswith('px'))
+        self.assertEqual([f['properties']['kind'] for f in doc['features']], ['interior'])
+        self.assertEqual((doc['features'][0]['properties']['sub_area'], doc['features'][0]['properties']['h']), (466, [6, 7]))
+        xy = np.array(doc['features'][0]['geometry']['coordinates'][0])
+        self.assertEqual((xy.min(0).tolist(), xy.max(0).tolist()), ([600, 120], [680, 200]))
+        self.assertIn('rooms.geojson', sandbox.read_manifest(folder))
+        self.assertNotIn('walkable.geojson', os.listdir(folder))
+        self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+
     def test_an_old_drawing_comes_converted(self):
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
             fh.write(TS.DRAWING)
@@ -413,7 +431,7 @@ class DecoratorFiles(FX.Decorator):
     def test_inputs(self):
         names = set(os.listdir(self.folder))
         self.assertLessEqual({'skill', 'decorator.notes.json', 'drawing.svg', 'brief.md',
-                              'exits.json', 'gamemap.webp'}, names)
+                              'exits.json', 'gamemap.webp', 'rooms.geojson'}, names)
         self.assertFalse({'cartographer.notes.json', 'walkable.geojson', 'unwalked.json'} & names)
         self.assertIn('decorating.md', os.listdir(self.path('skill')))
         self.assertFalse(os.access(self.path('drawing.svg'), os.W_OK))
@@ -438,6 +456,24 @@ class DecoratorFiles(FX.Decorator):
         self.assertEqual(LY.units_box(st['findings'][0]), [100, 40, 120, 100])      # kept in px, and says so
         self.assertIn('sandbox clean', st['history'][-1]['what'])
         self.assertFalse([n for n in os.listdir(self.folder) if n.startswith(('decorcheck', 'preview.log'))])
+
+    def test_exit_labels_are_seeded_on_any_run(self):
+        """Tooling plan E: out/labels.json holds every exit label of exits.json, as a label of type `exit` with the
+        exit's id, on the first run and on a run whose labels.json has none; the decorator's own placement is kept."""
+        with open(self.path('out', 'labels.json')) as fh:
+            doc = json.load(fh)
+        self.assertEqual([(l['id'], l['type']) for l in doc['labels']], [('exit.zone_line:z1', 'exit')])
+        self.write(labels=(FX.SHOP,), px=True)
+        moved = {**doc['labels'][0], 'label': {**doc['labels'][0]['label'], 'offset': [8, 8]}}
+        sandbox.take_out(self.b, self.repo.root, role='decorator')
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
+        with open(os.path.join(folder, 'out', 'labels.json')) as fh:
+            self.assertEqual([l['id'] for l in json.load(fh)['labels']], [FX.SHOP['id'], 'exit.zone_line:z1'])
+        FX.write_json(os.path.join(folder, 'out', 'labels.json'), {'units': 'px', 'labels': [moved]})
+        sandbox.take_out(self.b, self.repo.root, role='decorator')
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
+        with open(os.path.join(folder, 'out', 'labels.json')) as fh:
+            self.assertEqual(json.load(fh)['labels'], [moved])
 
     def test_prepared_decor_has_the_drawings_areas(self):
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:

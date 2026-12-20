@@ -3,7 +3,7 @@
 `python -m tools.mapgen compose <map>` reads zones/<zone>/map<N>/drawing.svg (the cartographer's), decor.svg and
 labels.json (the decorator's, SPEC 19) and writes map.svg and map.png beside them. decor.svg's `landmarks` and
 `decorations` go to buildings.gen.landmarks and decorations.gen.decor, above the drawing's. The map draws no door
-symbols and no stairs (2026-12-19): a `stairs` or `doors` group in decor.svg, or a `doors` group in an older
+symbols and no stairs (2026-12-19): a `stairs` or `doors` group in decor.svg (or a door symbol or tread inside a group it draws), or a `doors` group in an older
 drawing.svg, is skipped and named in compose.json (`decor_skipped`); steps.gen.stairs and buildings.gen.doors stay
 in the layer contract, empty. It writes the layer contract (every layer of the tokens with its `.gen` groups and,
 for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table below), then adds:
@@ -177,6 +177,56 @@ def zone_namer(repo='.'):
 def read_labels(path):
     """The labels of labels.json in map units, whichever space the file is in."""
     return LY.read_labels(path)[0]
+
+
+def label_problems(doc, bundle=None, repo='.'):
+    """What keeps compose from reading a labels.json (parsed): [] when every label is an object with an id of its own,
+    and (with `bundle`) compose can draw it: each is drawn here as compose does, so whatever key it needs is missed."""
+    labels = doc.get('labels', []) if isinstance(doc, dict) else doc
+    if not isinstance(labels, list):
+        return ['labels is not a list']
+    out, seen = [], set()
+    for i, lab in enumerate(labels, 1):
+        fid = lab.get('id') if isinstance(lab, dict) else None
+        if not isinstance(fid, str) or not fid:
+            out.append(f'label {i} has no id: {json.dumps(lab, ensure_ascii=False)[:80]}')
+        elif fid in seen:
+            out.append(f'label {i}: the id {fid} is there twice')
+        elif bundle is not None:
+            try:
+                _draw_label(lab, isinstance(doc, dict) and doc.get('units') == 'px', bundle.frame(), repo)
+            except KeyError as e:
+                out.append(f'label {i} ({fid}) has no {e.args[0] if e.args else e}')
+            except Exception as e:
+                out.append(f'label {i} ({fid}) cannot be drawn: {type(e).__name__}: {e}')
+        seen.add(fid)
+    return out
+
+
+def _draw_label(lab, px, frame, repo):
+    """One label of labels.json as `build` draws it."""
+    o = agent_ornament(LY.labels_scaled([lab], 1 / LY.PX)[0] if px else lab)
+    for item in label_items({'generated': [o], 'manual': []}):
+        D.label_svg(item, frame, load_tokens(repo), zone_namer(repo))
+
+
+def unreadable(bundle, repo='.'):
+    """After compose crashed: ['<file>: <what is wrong>'] for the first of its inputs that cannot be read on its own."""
+    z = lambda n: os.path.join(bundle.zone, n)
+    def labels():
+        with open(z('labels.json'), encoding='utf-8') as fh:
+            bad = label_problems(json.load(fh), bundle, repo)
+        if bad:
+            raise ValueError('; '.join(bad))
+        read_labels(z('labels.json'))
+    for name, read in (('drawing.svg', lambda: Drawing(z('drawing.svg'), repo)),
+                       ('decor.svg', lambda: read_decor(z('decor.svg'), repo, [])), ('labels.json', labels)):
+        if os.path.exists(z(name)):
+            try:
+                read()
+            except (Exception, SystemExit) as e:
+                return [f'{name}: {type(e).__name__}: {e}']
+    return []
 
 
 def ornaments(bundle, labels, repo='.', write=False):
@@ -770,15 +820,38 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level):
 
 def read_decor(path, repo='.', skipped=None):
     """decor.svg's groups as {group: [elements]}, {} when there is none. The groups compose does not draw (`stairs`,
-    `doors`, any other) are left out and, given a list, named in `skipped`."""
+    `doors`, any other) are left out and, given a list, named in `skipped`; so are door symbols and stair treads placed
+    in a group it draws (the map draws neither, 2026-12-19), each named `<group>: <id>`."""
     if not os.path.exists(path):
         return {}
     root = LY.read(path, 'decor').root
     groups = [g for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']
-    if skipped is not None:
-        skipped += [g.get('id') or 'a group with no id' for g in groups if g.get('id') not in DECOR_MAP
-                    and any(isinstance(c.tag, str) for c in g)]
-    return {g.get('id'): [c for c in g if isinstance(c.tag, str)] for g in groups if g.get('id') in DECOR_MAP}
+    if skipped is None:
+        skipped = []
+    skipped += [g.get('id') or 'a group with no id' for g in groups if g.get('id') not in DECOR_MAP
+                and any(isinstance(c.tag, str) for c in g)]
+    out = {}
+    for g in groups:
+        if g.get('id') not in DECOR_MAP:
+            continue
+        keep = []
+        for c in (c for c in g if isinstance(c.tag, str)):
+            for el in [x for x in c.iter() if isinstance(x.tag, str)]:
+                if _not_drawn(el):
+                    skipped.append(f'{g.get("id")}: {el.get("id") or etree.QName(el).localname}')
+                    if el is not c:
+                        el.getparent().remove(el)
+            if not _not_drawn(c):
+                keep.append(c)
+        out[g.get('id')] = keep
+    return out
+
+
+def _not_drawn(el):
+    """A door symbol or a stair tread: the map draws neither (2026-12-19)."""
+    if etree.QName(el).localname == 'use' and (el.get('href') or el.get('{%s}href' % NS['xlink'])) == '#rm-door':
+        return True
+    return bool({'rm-m-step', 'rm-s-step'} & set((el.get('class') or '').split()))
 
 
 def stencils_of(decor):

@@ -12,7 +12,8 @@ import numpy as np
 from PIL import Image
 from shapely.geometry import Point, box
 
-from tools.mapgen import brief, imgio, notes, review, sandbox
+from tools.mapgen import brief, imgio, notes, review, sandbox, session
+from tools.mapgen import notes as N
 from tools.mapgen import layout as LY
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.imgio import atomic_write
@@ -173,11 +174,12 @@ class AgentInTests(Sandbox):
         self.assertFalse(os.access(self.path('style'), os.W_OK))
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
-    def test_hardlinks_and_writers(self):
-        """Linked files share the inode and become read-only, and a writer still replaces the original."""
+    def test_copies_and_writers(self):
+        """Placed files are read-only copies: the original keeps its mode, and a writer replaces it alone."""
         orig = os.path.join(self.b.zone, 'heightmap.L0.json')
-        self.assertEqual(os.stat(orig).st_ino, os.stat(self.path('heightmap.L0.json')).st_ino)
-        self.assertFalse(os.access(orig, os.W_OK))
+        self.assertNotEqual(os.stat(orig).st_ino, os.stat(self.path('heightmap.L0.json')).st_ino)    # a copy
+        self.assertTrue(os.access(orig, os.W_OK))
+        self.assertFalse(os.access(self.path('heightmap.L0.json'), os.W_OK))
         atomic_write(orig, '{}')
         with open(self.path('heightmap.L0.json')) as fh:
             self.assertNotEqual(fh.read(), '{}')                             # the sandbox keeps its copy
@@ -255,16 +257,28 @@ class AgentInTests(Sandbox):
         self.assertEqual([o['id'] for o in ex['exits']], ['exit.zone_line:z1'])
         self.assertEqual(ex['exits'][0]['label']['text'], 'Out')               # no overrides
 
-    def test_previous_work_and_out(self):
+    def test_exit_zone_names_resolved(self):
+        """exits.json gives each zone name as its text, as compose names it, so svgq reads exits like any label."""
+        repo = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, repo)
+        os.makedirs(os.path.join(repo, 'metadata', 'zones'))
+        with open(os.path.join(repo, 'metadata', 'zones', '100.json'), 'w') as fh:
+            fh.write('{ // West Ronfaure\n}\n')
+        doc = {'exits': [{'id': 'exit.zone_line:a', 'label': {'text': {'key': 'zone.name', 'args': {'zone': 100}}}},
+                         {'id': 'exit.zone_line:b', 'label': {'text': {'key': 'zone.name', 'args': {'zone': 7}}}},
+                         {'id': 'exit.residential:c', 'label': {'text': {'key': 'exit.residential'}}}]}
+        out = sandbox._px_exits(doc, {}, repo)
+        self.assertEqual([o['label']['text'] for o in out['exits']],
+                         ['West Ronfaure', 'Zone 7', {'key': 'exit.residential'}])
+
+    def test_first_run_and_force(self):
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
             fh.write(DRAWING)
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(DRAWING)
-        with self.assertRaises(SystemExit):
-            sandbox.build(self.b, self.repo.root, pin=False)                  # work in out/
-        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)
+            fh.write('<svg/>')
+        folder = sandbox.build(self.b, self.repo.root, pin=False, force=True)     # --force: start over
         self.assertTrue(os.path.exists(os.path.join(folder, 'drawing.svg')))
-        # out/ starts with a writable copy of the drawing to start from, which is no work of the agent's (SPEC 29)
+        # out/ starts with a writable copy of the drawing to start from (SPEC 29)
         self.assertEqual(os.listdir(os.path.join(folder, 'out')), ['drawing.svg'])
         seed = os.path.join(folder, 'out', 'drawing.svg')
         self.assertTrue(os.access(seed, os.W_OK))
@@ -272,14 +286,8 @@ class AgentInTests(Sandbox):
         with open(seed) as fh, open(os.path.join(folder, 'drawing.svg')) as fp:
             self.assertEqual(fh.read(), fp.read())
         self.assertIn('out/drawing.svg', sandbox.seeded_files(folder))
-        self.assertFalse(sandbox.holds_work(folder))
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
-        folder = sandbox.build(self.b, self.repo.root, pin=False)               # no --force needed
-        with open(seed, 'a') as fh:
-            fh.write('<!-- edited -->')
-        self.assertTrue(sandbox.holds_work(folder))
-        with self.assertRaises(SystemExit):
-            sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertFalse(hasattr(sandbox, 'holds_work'))                          # the done signal says it (B.2)
 
     def test_wrappers_work_from_any_folder(self):
         """SPEC 29: mg, mgpy and xi in the sandbox, read and run, in the manifest; each runs from another folder."""
@@ -398,31 +406,540 @@ class AgentOutTests(Sandbox):
             json.dump([{'id': 'x', 'text': 'a wall I was unsure of', 'by': 'Spalose'}], fh)   # `by` is not grepped
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
 
-    def test_resume_from_the_failed_attempt(self):
-        """SPEC 22: agent-in --from-failed starts the send-back from the work in out/, with its notes and findings in
-        previous/."""
-        failed = HALF
+    def test_a_rerun_keeps_the_attempt(self):
+        """A rerun after a failed stage refreshes the sandbox: out/ keeps the attempt, its notes and findings, and
+        --from-failed (kept for old commands) does the same."""
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(failed)
+            fh.write(HALF)
         with open(self.path('out', 'notes.md'), 'w') as fh:
             fh.write('# notes\nthe east room is a guess\n')
-        with open(self.path('out', 'findings.json'), 'w') as fh:
-            json.dump([{'id': 'east', 'text': 'a guess'}], fh)
-        with self.assertRaises(SystemExit):                                      # out/ holds work
-            sandbox.build(self.b, self.repo.root, pin=False)
-        folder = sandbox.build(self.b, self.repo.root, pin=False, from_failed=True)
-        with open(os.path.join(folder, 'drawing.svg')) as fh:
-            self.assertEqual(fh.read(), failed)
-        for rel in ('previous/notes.md', 'previous/findings.json'):
-            self.assertIn(rel, sandbox.read_manifest(folder))
-        self.assertEqual(os.listdir(os.path.join(folder, 'out')), ['drawing.svg'])      # the writable copy
-        with open(os.path.join(folder, 'out', 'drawing.svg')) as fh:
-            self.assertEqual(fh.read(), failed)
+        for kw in ({}, {'from_failed': True}):
+            folder = sandbox.build(self.b, self.repo.root, pin=False, **kw)
+            with open(os.path.join(folder, 'out', 'drawing.svg')) as fh:
+                self.assertEqual(fh.read(), HALF)
+            self.assertEqual(sorted(os.listdir(os.path.join(folder, 'out'))), ['drawing.svg', 'notes.md'])
+            self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
+
+
+def extracted(b, y=100):
+    """The surveyor's replay in the cache's extract/: one layer, and walls.svg with one line at y px."""
+    from tools.mapgen.geolines import clean, walls
+    ex = b.extract
+    os.makedirs(ex, exist_ok=True)
+    h = TC.street(lambda x, yy: np.where(x < 120, 0.0, 6.0))
+    imgio.write_height(ex, 'heightmap.ground', h, {'layer': 'ground', 'range': {'floor': [0.0, 6.0]}})
+    imgio.write_image(ex, 'texturemap.ground', np.zeros((TC.SIZE, TC.SIZE, 3), np.uint8), {'layer': 'ground'})
+    atomic_write(os.path.join(ex, 'walls.svg'), walls.svg([('ground', [clean.Line([(100, y, 0.0), (900, y, 0.0)])])]))
+
+
+class RefreshTests(Sandbox):
+    """Tooling plan B.2: after a role's first run agent-in refreshes its sandbox, never removes it."""
+
+    def start(self):
+        with open(self.path('START.md')) as fh:
+            return fh.read()
+
+    def test_refresh_keeps_the_agents_work(self):
+        for rel, text in (('out/drawing.svg', PX_DRAWING), ('out/notes.md', 'mine'), ('scratch/x.py', 'print(1)'),
+                          ('views/v.txt', 'a view')):
+            with open(self.path(*rel.split('/')), 'w') as fh:
+                fh.write(text)
+        self.assertIn('Round 1 of map', self.start())
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x',
+                                            'text': 'The gate is open.'})
+        folder = sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(folder, self.folder)
+        for rel, text in (('out/drawing.svg', PX_DRAWING), ('out/notes.md', 'mine'), ('scratch/x.py', 'print(1)'),
+                          ('views/v.txt', 'a view')):
+            with open(self.path(*rel.split('/'))) as fh:
+                self.assertEqual(fh.read(), text, rel)
+        self.assertIn('gate', open(self.path('cartographer.notes.json')).read())
+        self.assertTrue(os.path.exists(self.path('previous', 'r1', 'brief.md')))          # the brief names the note
+        self.assertTrue(os.access(self.path('previous', 'r1', 'brief.md'), os.W_OK))
+        start = self.start()
+        self.assertIn('Round 2 of map', start)
+        self.assertIn('cartographer.notes.json', start)
+        self.assertIn('Notes changed since your last run: cartographer:gate.', start)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
-        os.remove(os.path.join(folder, 'out', 'drawing.svg'))
-        with self.assertRaises(SystemExit) as e:                                 # nothing to resume from
-            sandbox.build(self.b, self.repo.root, pin=False, from_failed=True)
-        self.assertIn('no drawing.svg to start from', str(e.exception))
+        sandbox.build(self.b, self.repo.root, pin=False)       # again before the agent started: it still has to hear
+        self.assertRegex(self.start(), r'Inputs changed since your last run: [^\n]*brief\.md')
+        self.assertIn('Notes changed since your last run: cartographer:gate.', self.start())
+        self.assertTrue(os.path.exists(self.path('previous', 'brief.md')))
+        session.update_run(self.b, 'cartographer', end='then')
+        sandbox.build(self.b, self.repo.root, pin=False)                       # its run ended, and nothing changed
+        self.assertIn('Inputs changed since your last run: none.', self.start())
+        self.assertFalse(os.path.exists(self.path('previous', 'brief.md')))   # an older change is not "the last"
+        self.assertTrue(os.path.exists(self.path('previous', 'r1', 'brief.md')))
+        runs = session.runs(self.b, 'cartographer')
+        self.assertEqual([r['round'] for r in runs], [1, 2, 3, 4])
+
+    def test_peoples_edits_win(self):
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)                       # nobody touched zones/
+        with open(self.path('out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), PX_DRAWING)
+        self.assertNotIn('a person changed', self.start())
+        edited = PX_DRAWING.replace('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        z = os.path.join(self.b.zone, 'drawing.svg')
+        os.chmod(z, 0o644)
+        with open(z, 'w') as fh:
+            fh.write(edited)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        with open(self.path('out', 'drawing.svg')) as fh:
+            self.assertNotIn('L80,320', fh.read())
+        with open(self.path('previous', 'r2', 'out', 'drawing.svg')) as fh:
+            self.assertIn('L80,320', fh.read())
+        self.assertIn('drawing.svg (a person changed it in zones/', self.start())
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def edit(self, old, new):
+        """A person changes the drawing in zones/."""
+        z = os.path.join(self.b.zone, 'drawing.svg')
+        text = PX_DRAWING
+        if os.path.exists(z):
+            with open(z) as fh:
+                text = fh.read()
+            os.remove(z)
+        self.assertIn(old, text)
+        with open(z, 'w') as fh:
+            fh.write(text.replace(old, new))
+
+    def out(self, text=None, name='drawing.svg'):
+        if text is not None:
+            with open(self.path('out', name), 'w') as fh:
+                fh.write(text)
+        with open(self.path('out', name)) as fh:
+            return fh.read()
+
+    def test_the_wrappers_run_from_the_sandbox_after_a_refresh(self):
+        """Review of #58, 1: a refresh fills a staging folder, but xi and mg name the sandbox itself."""
+        for name, run in (('mgpy', f'exec {sys.executable} "$@"'), ('mg', 'echo "$REMAPSTER_SANDBOX" "$@"')):
+            with open(os.path.join(self.repo.root, name), 'w') as fh:      # the repository's, without uv
+                fh.write(f'#!/bin/sh\n{run}\n')
+            os.chmod(os.path.join(self.repo.root, name), 0o755)
+        for _ in range(2):
+            sandbox.build(self.b, self.repo.root, pin=False)
+            for name in ('mg', 'mgpy', 'xi'):
+                with open(self.path(name)) as fh:
+                    self.assertNotIn('.refresh-', fh.read())
+            r = subprocess.run([self.path('xi'), 'types'], capture_output=True, text=True, cwd=tempfile.gettempdir())
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('height', r.stdout)
+            r = subprocess.run([self.path('mg'), 'view'], capture_output=True, text=True, cwd=tempfile.gettempdir())
+            self.assertEqual(r.stdout.split(), [os.path.abspath(self.folder), 'view'])
+
+    def test_a_persons_edit_is_applied_once(self):
+        """Review of #58, 3: the second refresh leaves the work the agent did on top of the edit."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        self.edit('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        later = self.out().replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.assertNotEqual(later, self.out())
+        self.out(later)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), later)
+        self.assertNotIn('a person changed', self.start())
+        self.edit('L880,480 L80,480', 'L860,480 L80,480')                      # a new edit is applied
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('L860,480', self.out())
+        with open(self.path('previous', 'r3', 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), later)
+        sandbox.take_out(self.b, self.repo.root)                               # nobody changed it since
+
+    def test_a_refused_refresh_keeps_the_change_list(self):
+        """Review of #58, 4: the run is recorded once verify passes, so the retry reports the same changes."""
+        extracted(self.b, 100)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        session.update_run(self.b, 'cartographer', end='then')
+        with open(self.path('walls.svg')) as fh:
+            seen = fh.read()
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        extracted(self.b, 140)
+        self.edit('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        with open(self.path('stray.txt'), 'w') as fh:
+            fh.write('x')
+        for y in (140, 160):                                                   # refused twice, the inputs moving on
+            extracted(self.b, y)
+            with self.assertRaises(SystemExit) as e:
+                sandbox.build(self.b, self.repo.root, pin=False)
+            self.assertIn('stray.txt', str(e.exception))
+            self.assertEqual(len(session.runs(self.b, 'cartographer')), 2)
+        os.remove(self.path('stray.txt'))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('Round 3 of map', self.start())
+        self.assertRegex(self.start(), r'Inputs changed since your last run: [^\n]*walls\.svg')
+        self.assertIn('drawing.svg (a person changed it', self.start())
+        for rel in (('previous', 'walls.svg'), ('previous', 'r2', 'walls.svg')):
+            with open(self.path(*rel)) as fh:
+                self.assertEqual(fh.read(), seen)                              # what the last run saw
+        with open(self.path('previous', 'r2', 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), mine)
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_a_sandbox_without_a_record_takes_zones(self):
+        """Review of #58, 5: a sandbox from before run.json: zones/ wins over its old out/, which is kept."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        os.remove(session.path(self.b))
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.edit('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        self.out(mine)
+        with self.assertRaises(SystemExit) as e:                               # agent-out cannot tell whose is newer
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('nothing copied', str(e.exception))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('L80,320', self.out())
+        with open(self.path('previous', 'r0', 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), mine)
+        self.assertIn('zones/ differs from your out/', self.start())
+        self.assertIn('previous/r0/out/drawing.svg', self.start())
+        with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
+            self.assertNotIn('L80,320', fh.read())
+        sandbox.take_out(self.b, self.repo.root)
+
+    def test_an_edit_while_the_agent_works_stops_agent_out(self):
+        """People's edits win: agent-out copies nothing over one, names both files, and a refresh brings it in."""
+        sandbox.build(self.b, self.repo.root, pin=False)
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        self.edit('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        z = os.path.join(self.b.zone, 'drawing.svg')
+        with open(z) as fh:
+            theirs = fh.read()
+        kept = self.path('previous', 'r2', 'out', 'drawing.svg')
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root)
+        for want in (z, kept, 'mapgen agent-in 900 --role cartographer'):
+            self.assertIn(want, str(e.exception))
+        with open(z) as fh:
+            self.assertEqual(fh.read(), theirs)
+        with open(kept) as fh:
+            self.assertEqual(fh.read(), mine)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('L80,320', self.out())
+        self.assertIn('drawing.svg (a person changed it', self.start())
+        self.assertIn('yours is previous/r2/out/drawing.svg', self.start())
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+
+    def test_work_in_a_placed_file_is_saved(self):
+        """Second review of #58, 1: the agent changed the placed drawing.svg; the refresh keeps it and says where."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        os.chmod(self.path('drawing.svg'), 0o644)
+        with open(self.path('drawing.svg'), 'w') as fh:
+            fh.write(mine)
+        with self.assertRaises(SystemExit):
+            sandbox.take_out(self.b, self.repo.root)
+        with open(self.path('stray.txt'), 'w') as fh:                          # a refused refresh in between
+            fh.write('x')
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False)
+        os.remove(self.path('stray.txt'))
+        for _ in range(2):                                                     # and one refresh more than needed
+            sandbox.build(self.b, self.repo.root, pin=False)
+            with open(self.path('previous', 'r2', 'yours', 'drawing.svg')) as fh:
+                self.assertEqual(fh.read(), mine)
+            self.assertIn('drawing.svg in previous/r2/yours/drawing.svg', self.start())
+            self.assertIn('previous/r2/yours/drawing.svg', session.message(self.b, 'cartographer', self.folder))
+        yours = [n for d, _, f in os.walk(self.path('previous')) if 'yours' in d for n in f]
+        self.assertEqual(yours, ['drawing.svg'])                               # mg's own files are not taken for it
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('yours', self.start())
+
+    def test_a_second_edit_after_a_refused_refresh_names_the_agents_version(self):
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        self.edit('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        with open(self.path('stray.txt'), 'w') as fh:
+            fh.write('x')
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False)
+        os.remove(self.path('stray.txt'))
+        self.edit('L880,480 L80,480', 'L860,480 L80,480')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('L860,480', self.out())
+        self.assertIn('yours is previous/r1/out/drawing.svg)', self.start())
+        with open(self.path('previous', 'r1', 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), mine)
+        self.assertEqual(os.listdir(self.path('previous', 'r1', 'out')), ['drawing.svg'])
+
+    # ---- the third review of #58: a refused refresh changes nothing, and nothing of the agent's is lost
+
+    def all_files(self):
+        got = {}
+        for d, _, files in os.walk(self.folder):
+            for n in files:
+                p = os.path.join(d, n)
+                got[os.path.relpath(p, self.folder)] = (sandbox.sha(p), os.stat(p).st_mode)
+        return got
+
+    def set_zones(self, text):
+        z = os.path.join(self.b.zone, 'drawing.svg')
+        if os.path.exists(z):
+            os.remove(z)
+        if text is not None:
+            with open(z, 'w') as fh:
+                fh.write(text)
+
+    def test_an_edit_taken_back_after_a_refused_refresh(self):
+        """The edit (or the deletion) never reached out/, so taking it back leaves the agent's unfinished work."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
+            was = fh.read()
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        before = self.all_files()
+        for edit in (was.replace('<g', '<!-- as in the art --><g', 1), None):
+            with self.subTest(edit=bool(edit)):
+                self.set_zones(edit)
+                if edit is None:
+                    with open(self.path('stray.txt'), 'w') as fh:
+                        fh.write('x')
+                with self.assertRaises(SystemExit) as e:
+                    sandbox.build(self.b, self.repo.root, pin=False)
+                self.assertIn('fails L11', str(e.exception))
+                if edit is None:
+                    os.remove(self.path('stray.txt'))
+                self.assertEqual(self.all_files(), before)
+                self.assertEqual([n for n in os.listdir(self.b.root) if n.startswith('.refresh')], [])
+                self.set_zones(was)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), mine)
+        self.assertIn('Inputs changed since your last run: none.', self.start())
+        sandbox.take_out(self.b, self.repo.root)
+        with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), mine)
+
+    def test_an_edit_taken_back_after_a_stopped_refresh(self):
+        """Killed after out/ was changed and before the run was recorded: the same."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        first = PX_DRAWING.replace('L880,480 L80,480', 'L860,480 L80,480')
+        for edit in (first, None):
+            with self.subTest(edit=bool(edit)):
+                self.set_zones(edit)
+                with mock.patch('tools.mapgen.session.start_run', side_effect=KeyboardInterrupt):
+                    with self.assertRaises(KeyboardInterrupt):
+                        sandbox.build(self.b, self.repo.root, pin=False)
+                self.assertNotEqual(self.out() if edit else None, mine)
+                self.set_zones(PX_DRAWING)
+                sandbox.build(self.b, self.repo.root, pin=False)
+                self.assertEqual(self.out(), mine)
+                self.assertNotIn('a person', self.start())
+        self.set_zones(first)                                                  # applied, then another, taken back
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.set_zones(PX_DRAWING)
+        with mock.patch('tools.mapgen.session.start_run', side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                sandbox.build(self.b, self.repo.root, pin=False)
+        self.set_zones(first)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), first)
+        self.set_zones(PX_DRAWING)                                             # stopped once the run is recorded
+        with mock.patch('tools.mapgen.session.save_manifest', side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                sandbox.build(self.b, self.repo.root, pin=False)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), PX_DRAWING)
+
+    def test_a_sandbox_without_its_manifest_is_not_wiped(self):
+        self.out(PX_DRAWING)
+        os.remove(self.path('MANIFEST.txt'))
+        before = self.all_files()
+        with self.assertRaises(SystemExit) as e:
+            sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('the sandbox has no MANIFEST.txt', str(e.exception))
+        self.assertIn('--force', str(e.exception))
+        self.assertEqual(self.all_files(), before)
+        had = os.path.join(self.b.root, 'sessions', 'cartographer-r1.manifest')
+        self.assertIn(had, str(e.exception))
+        shutil.copyfile(had, self.path('MANIFEST.txt'))                        # as the message says
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), PX_DRAWING)
+        os.remove(session.path(self.b))                                        # no runs, but work in out/
+        os.remove(self.path('MANIFEST.txt'))
+        with self.assertRaises(SystemExit):
+            sandbox.build(self.b, self.repo.root, pin=False)
+        sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        self.assertNotEqual(self.out(), PX_DRAWING)
+
+    def test_a_first_run_stopped_halfway_leaves_no_sandbox(self):
+        with mock.patch('tools.mapgen.sandbox._seed_out', side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+        self.assertFalse(os.path.exists(sandbox.folder_of(self.b, 'surveyor')))
+        sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+
+    def test_a_file_the_agent_put_where_one_is_placed_now(self):
+        """An unlisted trim.json at the root, and then a person adds one in zones/: the agent's is kept."""
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+        with open(os.path.join(folder, 'trim.json'), 'w') as fh:
+            fh.write('{"mine": 1}')
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            fh.write('{"format": "remapster-trim/1", "layers": []}')
+        sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+        with open(os.path.join(folder, 'previous', 'r1', 'yours', 'trim.json')) as fh:
+            self.assertEqual(fh.read(), '{"mine": 1}')
+        with open(os.path.join(folder, 'START.md')) as fh:
+            self.assertIn('trim.json in previous/r1/yours/trim.json', fh.read())
+
+    def test_work_in_the_old_copies_is_kept(self):
+        extracted(self.b, 100)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        session.update_run(self.b, 'cartographer', end='then')
+        extracted(self.b, 140)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        with open(self.path('previous', 'walls.svg')) as fh:
+            old = fh.read()
+        for k, rel in ((3, 'previous/walls.svg'), (4, 'previous/r2/walls.svg')):
+            with open(self.path(*rel.split('/')), 'a') as fh:
+                fh.write('<!-- mine -->')
+            sandbox.build(self.b, self.repo.root, pin=False)
+            with open(self.path('previous', f'r{k}', 'yours', *rel.split('/'))) as fh:
+                self.assertEqual(fh.read(), old + '<!-- mine -->')
+            self.assertIn(f'previous/r{k}/yours/{rel}', self.start())
+            with open(self.path(*rel.split('/'))) as fh:
+                self.assertEqual(fh.read(), old)                               # put back from the other copy
+        session.update_run(self.b, 'cartographer', end='then')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        session.update_run(self.b, 'cartographer', end='then')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('yours', self.start())
+
+    def test_an_edit_that_does_not_parse_is_named(self):
+        self.set_zones('<svg><g></svg>')
+        before = self.all_files()
+        with self.assertRaises(SystemExit) as e:
+            sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn(os.path.join(self.b.zone, 'drawing.svg') + ': cannot be read: ', str(e.exception))
+        self.assertEqual(self.all_files(), before)
+
+    def test_the_rest_of_the_outputs_when_a_person_deleted_the_first(self):
+        self.set_zones(PX_DRAWING)
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
+        sandbox.take_out(self.b, self.repo.root, role='decorator')
+        os.remove(os.path.join(self.b.zone, 'decor.svg'))
+        sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
+        self.assertFalse(os.path.exists(os.path.join(folder, 'out', 'decor.svg')))
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root, role='decorator'), ['labels.json'])
+
+    def test_the_first_message_of_a_run_from_before_run_json(self):
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x',
+                                            'text': 'The gate is open.'})
+        os.remove(session.path(self.b))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('Notes changed since your last run: cartographer:gate.', self.start())
+
+    def test_an_output_that_does_not_parse_is_refused(self):
+        self.out(PX_DRAWING.replace('</g>', ''))
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('does not parse, nothing copied', str(e.exception))
+        self.assertRegex(str(e.exception), r'out/drawing\.svg: .*(mismatch|tag)')
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+
+    def test_an_output_a_person_deleted_stays_deleted(self):
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        z = os.path.join(self.b.zone, 'drawing.svg')
+        os.remove(z)
+        with self.assertRaises(SystemExit) as e:                               # while the agent works
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('deleted there', str(e.exception))
+        for _ in range(2):
+            sandbox.build(self.b, self.repo.root, pin=False)
+            self.assertFalse(os.path.exists(self.path('out', 'drawing.svg')))
+            self.assertIn('a person deleted it in zones/', self.start())
+            self.assertIn('yours is previous/r2/out/drawing.svg', self.start())
+        with self.assertRaises(SystemExit):
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertFalse(os.path.exists(z))
+        self.out(PX_DRAWING)                                                   # drawn again on purpose
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('deleted', self.start())
+
+    def test_a_refresh_leaves_the_agents_modes_and_links(self):
+        tool = self.path('scratch', 'run.sh')
+        with open(tool, 'w') as fh:
+            fh.write('#!/bin/sh\n')
+        os.chmod(tool, 0o755)
+        os.symlink('/usr', self.path('scratch', 'usr'))                        # a folder that is not ours
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertTrue(os.access(tool, os.X_OK))
+        self.assertTrue(os.path.islink(self.path('scratch', 'usr')))
+
+    def test_no_file_is_shared(self):
+        """No hardlinks: to an original, to another role's sandbox, or between previous/ and previous/r<k>/."""
+        extracted(self.b, 100)
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
+        session.update_run(self.b, 'cartographer', end='then')
+        extracted(self.b, 140)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertTrue(os.path.exists(self.path('previous', 'r2', 'walls.svg')))
+        for d, _, files in os.walk(self.b.root):
+            for name in files:
+                self.assertEqual(os.stat(os.path.join(d, name)).st_nlink, 1, os.path.join(d, name))
+
+    def test_old_check_files_are_cleared(self):
+        for name in ('drawcheck.json', 'drawcheck.log', 'preview.log'):
+            with open(self.path(name), 'w') as fh:
+                fh.write('{}')
+        self.assertTrue(any('not placed by agent-in' in p for p in sandbox.verify(self.folder, self.repo.root,
+                                                                                pin=False)))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertFalse(os.path.exists(self.path('drawcheck.json')))
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_the_agents_floor_export_passes(self):
+        """A.2: the agent's own `svgq floor --json` export in its folders is no leak of the reference floor."""
+        with open(self.path('scratch', 'floor.geojson'), 'w') as fh:
+            fh.write('{}')
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        with open(self.path('scratch', 'walkable.geojson'), 'w') as fh:
+            fh.write('{}')
+        self.assertTrue(sandbox.verify(self.folder, self.repo.root, pin=False))
+
+    def test_a_retrace_calls_the_remap_hook(self):
+        extracted(self.b, 100)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('walls.svg', sandbox.read_manifest(self.folder))
+        session.update_run(self.b, 'cartographer', end='then')
+        extracted(self.b, 140)                                                 # the surveyor reran
+        with mock.patch('tools.mapgen.sandbox.remap_traced', return_value=['3 ids kept, 1 new']) as hook:
+            sandbox.build(self.b, self.repo.root, pin=False)
+        old, new = hook.call_args[0][2:]
+        self.assertEqual((os.path.relpath(old, self.folder), os.path.relpath(new, self.folder)),
+                         (os.path.join('previous', 'walls.svg'), 'walls.svg'))
+        self.assertIn('Traced ids: 3 ids kept, 1 new', self.start())
+        self.assertEqual(sandbox.remap_traced(self.b, self.folder, old, new), [])     # the stub T1b fills
+
+    def test_pins_warn_not_refuse(self):
+        doc = session.load(self.b)
+        doc['pins']['skills']['cartographer'] = 'old'
+        session.save(self.b, doc)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('skill changed since the run pinned it', session.last_run(self.b, 'cartographer')
+                      ['pin_warnings'][0])
+        self.assertEqual(len(session.load(self.b)['warnings']), 1)
 
 
 COVER_FAILS = {'passed': False, 'goal': 0.98, 'layers': [{'layer': 'ground', 'visible_share': 0.9}],
@@ -447,15 +964,30 @@ class CoverTests(Sandbox):
             p.start()
             self.addCleanup(p.stop)
 
+    def test_an_edit_while_cover_runs_is_not_overwritten(self):
+        z = os.path.join(self.b.zone, 'trim.json')
+        theirs = '{"format": "remapster-trim/1", "layers": [], "by": "a person"}'
+
+        def slow(*a, **kw):                                                    # a person saves while cover runs
+            os.remove(z)
+            with open(z, 'w') as fh:
+                fh.write(theirs)
+            return None, {**COVER_FAILS, 'passed': True}, None
+        with mock.patch('tools.mapgen.extract.cover_all', side_effect=slow):
+            with self.assertRaises(SystemExit) as e:
+                sandbox.take_out(self.b, self.repo.root, role='surveyor')
+        self.assertIn('their edit wins', str(e.exception))
+        with open(z) as fh:
+            self.assertEqual(fh.read(), theirs)
+
     def test_the_coordinator_accepts_a_failed_trim(self):
         with self.assertRaises(SystemExit) as e:
             sandbox.take_out(self.b, self.repo.root, role='surveyor')
         self.assertIn('Recorded as surveyor-failure-1', str(e.exception))
         nxt = review.next_step(self.b)
-        self.assertEqual((nxt['step'], nxt['stage']), ('decide', 'surveyor'))
+        self.assertEqual((nxt['step'], nxt['cause']), ('surveyor', 'cover'))
         self.assertEqual(nxt['errors'], ['cover: layer ground shows 0.900 of its floor (goal 0.98)',
                                          'cover: all layers show 0.900 of the floor (goal 0.98)'])
-        self.assertIn('extract cover failed on your last trim', nxt['feedback']['surveyor'])
         with open(os.path.join(self.sfolder, 'out', 'trim.json'), 'a') as fh:      # not what agent-out saw
             fh.write('\n')
         with self.assertRaises(SystemExit) as e:
@@ -496,7 +1028,8 @@ class SurveyorTests(Sandbox):
         for rel in ('skill/SKILL.md', 'skill/trimming.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
                     'gamemap.webp', 'gamemap.json'):
             self.assertIn(rel, man, rel)
-        for rel in ('brief.md', 'ximap.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md'):
+        for rel in ('brief.md', 'ximap.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md',
+                    'rooms.geojson'):                                  # the rooms' floors: SPEC 22.8, not for it
             self.assertNotIn(rel, man, rel)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
         os.makedirs(os.path.join(folder, 'scratch'), exist_ok=True)

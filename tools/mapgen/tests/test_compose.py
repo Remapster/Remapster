@@ -256,6 +256,22 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(info['tone']['isoband_regions'], 0)
         self.assertEqual(info['tone']['regions'], 3)                     # two terraces and the walkway
 
+    def test_door_symbols_and_treads_inside_drawn_groups_are_skipped(self):
+        """A door symbol or a tread put in `decorations` or `landmarks` is skipped like a `doors` or `stairs` group,
+        and named in decor_skipped; the rest of the group is drawn."""
+        decor = (HEAD + '<g id="water"/><g id="landmarks"><g id="gate.arch"><path id="arch" class="rm-f-building" '
+                 'd="M30,30 L40,30 L40,40 Z"/><path id="arch.step" class="rm-m-step" d="M30,45 L40,45"/></g></g>'
+                 '<g id="decorations"><use id="door.x" href="#rm-door" x="50" y="50" width="6" height="2.5"/>'
+                 '<use id="tree.x" href="#rm-tree" x="80" y="80" width="6" height="6"/></g></svg>')
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=decor)
+        root = parse(compose.build(b, self.repo.root))
+        info = b.read_json('compose', 'compose.json')
+        self.assertEqual(sorted(info['decor_skipped']), ['decorations: door.x', 'landmarks: arch.step'])
+        for gone in ('door.x', 'arch.step'):
+            self.assertIsNone(by_id(root, gone), gone)
+        for kept in ('tree.x', 'arch'):
+            self.assertIsNotNone(by_id(root, kept), kept)
+
     def test_terraces_joined_by_stairs(self):
         """The map draws no stairs (2026-12-19): a decorator's flight between two terraces with no wall between them
         is skipped and adds no ramp. The terraces share one tone region, and each keeps its own tone."""

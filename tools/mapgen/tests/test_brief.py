@@ -30,15 +30,43 @@ class BehindDoorsTests(unittest.TestCase):
 
 
 class RoomsTests(unittest.TestCase):
-    TRIM = {'layers': [{'name': 'ground', 'target': [{'source': 'main'}, {'source': 'sub'}],
-                        'exclude': [{'source': 'sa458'}]},
-                       {'name': 'upper', 'target': [{'source': 'main'}, {'source': 'sa458'}]}]}
-
-    def test_sub_layer(self):
-        self.assertEqual(B.sub_layer(self.TRIM, 457), 'ground')
-        self.assertEqual(B.sub_layer(self.TRIM, 458), 'upper')
-        self.assertIsNone(B.sub_layer(None, 457))
-        self.assertIsNone(B.sub_layer({'layers': [{'name': 'x', 'target': [{'source': 'main'}]}]}, 457))
+    def test_rooms_table_layers_stacking_markers_and_scenery(self):
+        """The Rooms table takes each room's layers from the surveyor's cover (cover.json), says which stacked room
+        is upper, lists the markers on its floor, and leaves out the sub-areas the trim makes scenery."""
+        import json
+        import os
+        from shapely.geometry import Point
+        from tools.mapgen.tests import test_compose as TC, test_sandbox as TS
+        with TC.TempRepo() as repo:
+            b = TS.make_map(repo, ornaments=False)
+            feats = b.read_features('geometry', 'walkable.geojson')
+            b.write_features(feats + [feature('interior.0.1', 'interior', box(30, 30, 60, 60), level=0, sub_area=1,
+                                              h=[0.0, 0.5]),
+                                      feature('interior.0.2', 'interior', box(32, 32, 58, 60), level=0, sub_area=2,
+                                              h=[6.0, 6.5]),
+                                      feature('interior.0.3', 'interior', box(150, 30, 170, 50), level=0, sub_area=3,
+                                              h=[0.0, 0.0])], 'geometry', 'walkable.geojson')
+            ff = b.read_features('geometry', 'features.geojson')
+            b.write_features(ff + [feature('marker.hand.shop.0', 'marker', Point(45, 45), marker='weaponshop')],
+                             'geometry', 'features.geojson')
+            with open(os.path.join(b.zone, 'trim.json'), 'w') as fh:
+                json.dump({'format': 'remapster-trim/1', 'layers': [
+                    {'name': 'ground', 'why': 'the street', 'target': [{}], 'ops': [
+                        {'op': 'scenery', 'ids': ['3:0'], 'why': 'an airship cabin'}]},
+                    {'name': 'upper', 'why': 'upstairs', 'target': [{'source': 'sa2'}]}]}, fh)
+            b.write_json({'rooms': [{'sub_area': 1, 'layers': {'ground': {'targeted': 1.0, 'visible': 0.97}}},
+                                    {'sub_area': 2, 'layers': {'upper': {'targeted': 1.0, 'visible': 0.9},
+                                                               'ground': {'targeted': 0.1, 'visible': 0.02}}}]},
+                         'extract', 'cover.json')
+            text = B.text(b, repo.root)
+        rooms = text[text.index('## Rooms'):]
+        self.assertIn('| layers | stacked | markers | doors |', rooms)
+        self.assertRegex(rooms, r'\| 1 \|[^\n]*\| `ground` 97% \| lower, under 2 \| weaponshop \|')
+        self.assertRegex(rooms, r'\| 2 \|[^\n]*\| `upper` 90% \| upper, over 1 \| weaponshop \|')
+        self.assertNotRegex(rooms, r'\| 3 \|')
+        self.assertIn('Sub-area 3 is scenery in the trim', rooms)
+        self.assertIn('one outline each, even where the outlines cross', rooms)
+        self.assertNotIn('ONE outline', rooms)
 
     def test_near_ids(self):
         doors = [feature('door.1', 'door', box(4, 40, 6, 45), rid='_1'), feature('door.2', 'door', box(80, 40, 82, 45),
