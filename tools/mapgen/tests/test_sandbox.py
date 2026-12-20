@@ -980,6 +980,25 @@ class CoverTests(Sandbox):
         with open(z) as fh:
             self.assertEqual(fh.read(), theirs)
 
+    def test_floor_marked_as_not_floor_is_said(self):
+        """A poorly shown room marked as not floor leaves the shares: agent-out says how much, passed or refused."""
+        marked = {'notfloor_u2': 61.5, 'notfloor': [{'by': 'L0.ops[0]', 'why': 'a cart', 'reached_u2': 60.0},
+                                                    {'by': 'note house', 'why': 'a cutscene', 'reached_u2': 1.5}]}
+        said = ('marked not floor, in none of these shares: 61.5 m.u.² of reached floor: L0.ops[0] 60 (a cart); '
+                'note house 1.5 (a cutscene)')
+        for passed in (False, True):
+            rep = {**COVER_FAILS, **marked, 'passed': passed}
+            with mock.patch('tools.mapgen.extract.cover_all', return_value=(None, rep, None)):
+                if not passed:
+                    with self.assertRaises(SystemExit) as e:
+                        sandbox.take_out(self.b, self.repo.root, role='surveyor')
+                    self.assertIn(said, str(e.exception))
+                    continue
+                copied = sandbox.take_out(self.b, self.repo.root, role='surveyor')
+        line = sandbox.took_line(self.b, 'surveyor', copied)
+        self.assertIn('copied trim.json to zones/; extract cover passed', line)
+        self.assertIn(said, line)
+
     def test_the_coordinator_accepts_a_failed_trim(self):
         with self.assertRaises(SystemExit) as e:
             sandbox.take_out(self.b, self.repo.root, role='surveyor')

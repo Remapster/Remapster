@@ -5,9 +5,9 @@ surface wins inside a level. heights/L<k>.png previews it, heights/hillshade.png
 altitude 45°, slope in yalms) with the gaps filled from the nearest floor. These stay in the map's cache folder (bundle.work_root).
 
 The data of record is zones/<zone>/map<N>/heightmap.L<k>.webp (SPEC v2 sections 5 and 6): 8-bit, on the height grid
-G_d, one per level that has floor in walkable.geojson; files of other levels are removed. They are compose's tone
-source, committed for every map, so a clean checkout shades the same as one with the cache (SPEC 23). A map with an
-extraction (trim.json, SPEC 16) also has its layer height maps, rebuilt from trim.json in the map's cache folder
+G_d, one per level that has floor in walkable.geojson (so without what is marked as not floor, notfloor.py); files of
+other levels are removed. They are compose's tone source, committed for every map, so a clean checkout shades the same
+as one with the cache (SPEC 23). A map with an extraction (trim.json, SPEC 16) also has its layer height maps, rebuilt from trim.json in the map's cache folder
 (Bundle.extract); the agents get those instead.
 """
 import glob
@@ -113,6 +113,9 @@ def build(bundle):
         Image.fromarray(preview(r, lo, hi)).save(bundle.path('heights', f'L{lev}.png'))
         out[f'L{lev}_px'] = int(np.isfinite(r).sum())
         rasters[lev] = r if g_d == grid else (lambda sel=sel: level_raster(tri2d[sel], h[sel], g_d))
+    for p in glob.glob(os.path.join(glob.escape(os.path.dirname(bundle.path('heights', 'L0.npy'))), 'L*.*')):
+        if os.path.basename(p).split('.')[0] not in {f'L{k}' for k in levels}:
+            os.remove(p)                        # a level that has no floor any more (notfloor.py)
     published = publish(bundle, frame, rasters)
     out['published'] = ','.join(f'L{k}' for k in published) or None
     l0 = np.load(bundle.path('heights', f'L{levels[0]}.npy'))

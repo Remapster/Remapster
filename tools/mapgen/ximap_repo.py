@@ -299,7 +299,10 @@ def warnings(place, paths):
             if held is None:
                 held = os.path.exists(trim) and built_at(place, side, 'extract') < made_at(place, trim)
             if held:
-                out.append((path, f'the replay is older than {place.show(trim)}; run `mapgen extract build {key}`'))
+                old = [place.show(trim)] if held is True or any(x.endswith(' trim.json') for x in held) else []
+                if held is not True and any(x.endswith(MADE.EXCLUDES) for x in held):
+                    old.append("the owner's exclude notes")
+                out.append((path, f'the replay is older than {" and ".join(old)}; run `mapgen extract build {key}`'))
     return out
 
 
