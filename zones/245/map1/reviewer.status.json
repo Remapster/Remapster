@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 2,
@@ -248,7 +248,106 @@
     "decorator:stable-stalls",
     "reviewer:every-cell"
    ],
-   "rounds": []
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "05c30a9ef149b6d8415f7b540bb3c3ba516c7c5c",
+      "drawing.svg": "fbd8b3e5dc7d9fe39d574195bc0749acf3926ab7",
+      "labels.json": "8e061f8fa7131520b3f69aaaa2cc50d87946c0e4",
+      "map.svg": "555fff94fa1ea2a1ba1df749d9c83a233ac3b9ad"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F022",
+       "agent": "compose",
+       "cell": "H-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The light tone of the raised walkway spills over its edge onto the street"
+      },
+      {
+       "id": "F023",
+       "agent": "decorator",
+       "cell": "G-12/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Two stall lines in the Chocobo Stables stick out through the room's wall"
+      },
+      {
+       "id": "F024",
+       "agent": "cartographer",
+       "cell": "F-12/a4",
+       "severity": "med",
+       "category": "wrong",
+       "title": "The Rolanberry road runs on far past the South Gate"
+      },
+      {
+       "id": "F025",
+       "agent": "decorator",
+       "cell": "E-13/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The Rolanberry Fields label and its arrow do not fit the road's end"
+      },
+      {
+       "id": "F026",
+       "agent": "decorator",
+       "cell": "H-5/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A ring line stops just short of the tower's outer ring"
+      },
+      {
+       "id": "F027",
+       "agent": "decorator",
+       "cell": "J-6/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The Port Jeuno arrow cuts through both tower ring lines"
+      },
+      {
+       "id": "F028",
+       "agent": "decorator",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The auction forecourt covers half of the walkway's edge line"
+      }
+     ],
+     "notes": {
+      "cartographer:aldos-room": "7c86063cad2c",
+      "cartographer:kshama-counter-strip": "9d93815d505c",
+      "cartographer:merchants-house": "4737507282a8",
+      "cartographer:rolanberry-road": "f2ed5550c3cf",
+      "cartographer:tenshodo-hall": "99efef18e836",
+      "decorator:fountain-basin": "c98db1a6ecf4",
+      "decorator:kshama-counter": "ccc920ff66d7",
+      "decorator:lower-auction-house": "7af0b9be7feb",
+      "decorator:rolanberry-label": "7aec4cb7b8f0",
+      "decorator:stable-stalls": "795559fbf3c2",
+      "reviewer:every-cell": "de72704e5deb",
+      "surveyor:five-problems": "4b7867737824",
+      "surveyor:inn-room-6td": "dc325aa6d7d6",
+      "surveyor:keep-context": "ff168ae38915",
+      "surveyor:review-arcs": "b0699feeb225",
+      "surveyor:review-fountain": "3dc43791b249",
+      "surveyor:review-kshama": "3a23477d5f8b",
+      "surveyor:review-shops": "ecf8d1b16296",
+      "surveyor:review-stables": "7a9d1f561cef",
+      "surveyor:review-stairs": "be75ac2f4703",
+      "surveyor:review-tenshodo": "2d410798cf94"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
   }
  ],
  "history": [
@@ -276,6 +375,11 @@
    "by": "Akaden",
    "at": "2026-12-20",
    "what": "loop 3 started: people added notes"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 3 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
   }
  ]
 }

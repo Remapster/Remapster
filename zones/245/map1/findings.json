@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "245",
- "next_id": 24,
+ "next_id": 29,
  "rounds": [
   {
    "loop": 1,
@@ -81,6 +81,24 @@
     "map.svg": "555fff94fa1ea2a1ba1df749d9c83a233ac3b9ad"
    },
    "summary": "The stairway to Upper Jeuno now runs its whole length, so the notes keep-context and five-problems and the place in review-stairs, marked not followed in review 1, are now followed. Every finding for a role is fixed. What is left is a tiny overshoot in the Chocobo Stables and the ragged height tones, which are for compose."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-20T19:17Z",
+   "reviewed": {
+    "decor.svg": "05c30a9ef149b6d8415f7b540bb3c3ba516c7c5c",
+    "drawing.svg": "fbd8b3e5dc7d9fe39d574195bc0749acf3926ab7",
+    "labels.json": "8e061f8fa7131520b3f69aaaa2cc50d87946c0e4",
+    "map.svg": "555fff94fa1ea2a1ba1df749d9c83a233ac3b9ad"
+   },
+   "notes": {
+    "cartographer:rolanberry-road": "not followed: the cartographer has not run since the note. The road still goes on to (456-535,1926-1972). New finding for the cartographer.",
+    "decorator:rolanberry-label": "not followed: the decorator has not run since the note. The label still lies across the road and the arrow starts on it. New finding for the decorator.",
+    "decorator:stable-stalls": "not followed: the decorator has not run since the note. Both stall lines still end outside the wall. F023 stays open for it.",
+    "reviewer:every-cell": "followed: all 37 drawn cells taken one at a time, each with its own map.webp and sheet.webp looked at before the next. What each showed is in notes.md. No longer road is asked for."
+   },
+   "summary": "The map itself is unchanged since the last review, so the three new notes on the south are not followed yet: the Rolanberry road still runs far past the gate, its label lies on it, and the stall lines still stick out of the stables. The rest of the map is right; reading each cell's own pictures added three small blemishes."
   }
  ],
  "findings": [
@@ -1119,6 +1137,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed here: the pale patch still lies on the street west of ledge-ta5cc5, and the dark tone still stops short of the corner at (1032,1062). It is for compose."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the pale patches on the street beside the walkway and the ragged edge of the dark tone still show in H-8 and G-10. It is for compose."
     }
    ]
   },
@@ -1146,6 +1171,165 @@
     {
      "loop": 2,
      "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the stall lines still end at (892,1497) and (904,1477), outside the wall. The note stable-stalls now asks for the same: end both on the room's outline."
+    }
+   ]
+  },
+  {
+   "id": "F024",
+   "agent": "cartographer",
+   "cell": "F-12/a4",
+   "box": [
+    452,
+    1570,
+    820,
+    1976
+   ],
+   "ids": [
+    "floor-14"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "The Rolanberry road runs on far past the South Gate",
+   "text": "floor-14 goes on from the gate to a straight cut between (456,1926) and (535,1972). The note rolanberry-road ends it just past the gate, at about y 1570, as the game's own map does. Right: cut floor-14 off at about y 1570 and draw nothing of the road beyond. This replaces what F014 asked for. Also in: E-12, D-13, E-13, F-13, D-14, E-14, D-15, E-15.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F025",
+   "agent": "decorator",
+   "cell": "E-13/b2",
+   "box": [
+    434,
+    1550,
+    716,
+    1714
+   ],
+   "ids": [
+    "exit.zone_line:z6t0"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "The Rolanberry Fields label and its arrow do not fit the road's end",
+   "text": "The road's west edge runs through the letters of both words, and the arrow runs from about (712,1555) to (666,1633), all on the road. The note rolanberry-label wants the arrow to lead on from the road's end at about y 1570 and the label clear of the road. Right: once the road is cut, start the arrow just past its end, in the road's direction, and keep the text clear of both. Also in: D-13, E-12, F-12.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F026",
+   "agent": "decorator",
+   "cell": "H-5/d3",
+   "box": [
+    1050,
+    634,
+    1066,
+    648
+   ],
+   "ids": [
+    "ring.upper",
+    "ring.tower-outer"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "A ring line stops just short of the tower's outer ring",
+   "text": "ring.upper ends at (1057,641), about 3 px short of ring.tower-outer at x 1060, so a small gap shows. The game's map joins the two. Right: carry ring.upper on to the ring.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F027",
+   "agent": "decorator",
+   "cell": "J-6/d2",
+   "box": [
+    1320,
+    728,
+    1440,
+    760
+   ],
+   "ids": [
+    "exit.zone_line:z6t4"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "The Port Jeuno arrow cuts through both tower ring lines",
+   "text": "The arrow starts on the edge of the stairway floor-13 at (1328,742) and crosses both ring lines. The game's map starts it outside the rings. Right: start it outside them, clear of the rings and the stairway, as the Upper Jeuno arrow stands clear now. Also in: K-6.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F028",
+   "agent": "decorator",
+   "cell": "I-7/b3",
+   "box": [
+    1068,
+    868,
+    1158,
+    972
+   ],
+   "ids": [
+    "auction.forecourt",
+    "ledge-tb4b1d"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "The auction forecourt covers half of the walkway's edge line",
+   "text": "The east side of auction.forecourt lies exactly on ledge-tb4b1d and hides half of its width, so this 6 yalm drop looks thinner than the walkway's other edges. Right: pull the forecourt's east side about 2 to 3 px west, so that the ledge shows at full width. Also in: H-7, H-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
