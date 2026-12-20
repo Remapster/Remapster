@@ -7,6 +7,7 @@ import random
 import re
 import unittest
 import xml.etree.ElementTree as ET
+from types import SimpleNamespace
 
 import numpy as np
 import shapely
@@ -444,6 +445,17 @@ class SurfaceBlocks(unittest.TestCase):
         none = np.zeros((0, 3))
         self.assertEqual([len(x) for x in D.pairs((none, none), B)], [0, 0])
         self.assertEqual([len(x) for x in D.pairs(A, (none, none))], [0, 0])
+
+    def test_a_layer_without_floor_wall_pairs_has_no_meetings(self):
+        floor = np.array([[[0, 0, 0], [9, 0, 0], [0, 9, 0]], [[9, 0, 0], [9, 9, 0], [0, 9, 0]]], float)
+        wall = np.array([[[50, 50, 0], [59, 50, 0], [50, 50, 9]]], float)
+        frame = {'record': {'off_x': -100, 'off_y': -100}, 's': 1.0}
+        none = np.zeros((0, 3, 3))
+        for tri, edges in ((floor, 1), (wall, 0), (np.concatenate([floor, wall]), 1), (none, 0)):
+            no = np.zeros(len(tri), bool)
+            layer = SimpleNamespace(name='ground', tri=tri, alpha=no, scenery=no, cut=None)
+            self.assertEqual(len(D.meetings(tri, *D.classify(tri)).p0), 0)
+            self.assertEqual(len(W.layer_lines(layer, frame)[0]), edges)         # the floor's own rim, over nothing
 
     def test_no_points_and_no_triangles(self):
         none = np.zeros((0, 2))

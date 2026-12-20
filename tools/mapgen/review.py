@@ -632,8 +632,8 @@ def mapgen(*args):
 def next_step(bundle):
     """What comes next on this map: {step, why, commands}, with step a role, `compose`, `review`, `done`, or `owner` when
     a stage has used its extra runs and only the owner goes on. `done` has `left`: lines on the med+ findings still open.
-    After a failure also `cause` (cover, compose: the failed
-    stage itself, upstream: a later role after it, resend), and for the failed stage's role `errors`."""
+    After a failure also `cause` (cover, compose: the failed stage itself, upstream: a later role after it, resend), and
+    for the failed stage's role `errors`."""
     doc = record(bundle)
     loop = active(doc)
     for stage in AGENTS:
