@@ -759,6 +759,53 @@ class RetraceTests(Folder):
                       self.run_q('traced', 'remap'))
         self.assertEqual(self.ds()['wall-t00001'].get('data-h'), '5.60')
 
+    def test_a_gone_line_traced_again_near_its_height_is_reported(self):
+        """Review of #65: it stays gone, and the report and copy said nothing of why."""
+        d = 'M100,100 L100,300'
+        wall = lambda h, more='': f'<path id="wall-t00002" data-trace="L0" data-h="{h}" {more}d="{d}"/>'
+        other = '<path id="wall-t00001" data-trace="L0" data-h="1.00" d="M500,100 L500,300"/>'
+        piece = '<path id="wall-t00003" data-h="1.00" data-joined-gone="wall-t00002@5.00" d="M700,100 L700,300"/>'
+        self.put('previous/walls.svg', svg_of([other]))
+        self.put('out/drawing.svg', svg_of([wall('5.00', 'data-trace-gone="1" ')]))
+        self.put('walls.svg', svg_of([other, wall('5.30')]))
+        self.assertEqual(self.json_q('traced', 'remap', '--dry-run')['again'],
+                         [{'id': 'wall-t00002', 'was': 5.0, 'now': 5.3}])
+        self.assertIn('wall-t00002 is traced again at 5.3 (was 5), still marked gone', self.run_q('traced', 'remap'))
+        self.assertEqual(self.ds()['wall-t00002'].get('data-trace-gone'), '1')
+        text = self.run_q('traced', 'copy', 'wall-t00002', '--area', 'port')
+        self.assertIn('an old piece (marked data-trace-gone, not on this line) still has the id. Delete it (svgq rm '
+                      'wall-t00002) or rename it', text)
+        self.assertNotIn('unused', text)
+        self.assertEqual(self.json_q('traced', 'copy', '--all', '--area', 'port', '--dry-run')['id_held'], ['wall-t00002'])
+        self.run_q('rm', 'wall-t00002')
+        self.assertEqual(self.json_q('traced', 'copy', 'wall-t00002', '--area', 'port')['added'], ['wall-t00002'])
+        for h, told in (('7.50', False), ('5.10', False), ('3.00', True)):     # another level, back, near
+            with self.subTest(h=h):
+                self.put('out/drawing.svg', svg_of([wall('5.00', 'data-trace-gone="1" '), piece]))
+                self.put('walls.svg', svg_of([wall(h)]))
+                text = self.run_q('traced', 'remap', '--dry-run')
+                self.assertEqual('still marked gone' in text, told)
+        self.put('out/drawing.svg', svg_of([piece]))
+        self.put('walls.svg', svg_of([other, wall('5.30')]))
+        self.assertIn('wall-t00002 is traced again at 5.3 (was 5), still in data-joined-gone of wall-t00003',
+                      self.run_q('traced', 'remap'))
+
+    def test_copy_leaves_out_what_a_live_piece_joined(self):
+        """Review of #65: --all drew the joined walls again on top of the joined piece."""
+        wall = lambda i, d, more='': f'<path id="{i}" data-trace="L0" data-h="1.00" {more}d="{d}"/>'
+        one, two, three = 'M100,100 L100,200', 'M100,200 L100,300', 'M500,100 L500,300'
+        self.put('walls.svg', svg_of([wall('wall-t00001', one), wall('wall-t00002', two), wall('wall-t00003', three)]))
+        joint = wall('wall-9', 'M100,100 L100,300', 'data-joined="wall-t00001 wall-t00002.1" ')
+        self.put('out/drawing.svg', svg_of([joint]))
+        self.assertIn('part of a joined piece already, left out: wall-t00001 (joined into wall-9), wall-t00002 (joined '
+                      'into wall-9)', self.run_q('traced', 'copy', '--all', '--area', 'port', '--dry-run'))
+        out = self.json_q('traced', 'copy', '--all', '--area', 'port')
+        self.assertEqual((out['added'], out['left_out']), (['wall-t00003'], ['wall-t00001', 'wall-t00002']))
+        self.assertEqual(out['joined'], {'wall-t00001': 'wall-9', 'wall-t00002': 'wall-9'})
+        self.assertEqual(self.json_q('traced', 'copy', 'wall-t00001', '--area', 'port')['added'], [])
+        self.put('out/drawing.svg', svg_of([joint.replace('data-h', 'data-trace-gone="1" data-h')]))
+        self.assertEqual(len(self.json_q('traced', 'copy', '--all', '--area', 'port')['added']), 3)   # not a live piece
+
     def test_joined_lines_follow_their_height_too(self):
         one, two = 'M100,100 L100,200', 'M100,200 L100,300'
         wall = lambda i, lay, h, d: f'<path id="{i}" data-trace="{lay}" data-h="{h}" d="{d}"/>'
