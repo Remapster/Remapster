@@ -161,6 +161,36 @@ class Advance(unittest.TestCase):
         self.assertIn('stop: compose failed with 1 errors', text)
         self.assertIn('rerun the cartographer: mapgen agent-in 900 --role cartographer', text)
         self.assertFalse([c for c in R.next_step(self.b)['commands'] if 'mapgen accept' in c])
+        self.assertNotIn('--force', text)                                # no printed command starts a sandbox over
+        self.assertIn('mapgen advance 900 --rerun', text)
+        with open(os.path.join(self.folder, 'scratch', 'mine.py'), 'w') as fh:
+            fh.write('x')
+        code, text = self.advance(rerun=True)                            # the same refresh a failed cover gets
+        self.assertEqual(code, 0, text)
+        self.assertIn('Failed stage, verbatim: compose failed: drawing.svg: not a valid drawing', text)
+        self.assertEqual(A.in_flight(self.b)[0], 'cartographer')
+        self.assertTrue(os.path.exists(os.path.join(self.folder, 'scratch', 'mine.py')))
+        with open(os.path.join(self.folder, 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), TS.PX_DRAWING)
+
+    def test_no_next_command_starts_a_sandbox_over(self):
+        for step in R.AGENTS + ('review', 'compose'):
+            self.assertNotIn('--force', ' '.join(R._step(self.b, step, '', None)['commands']), step)
+
+    def test_an_edit_while_the_agent_works(self):
+        """advance stops, the agent stays in flight, and after agent-in it goes on."""
+        self.put(TS.PX_DRAWING)
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+            fh.write(TS.PX_DRAWING.replace('L880,480 L80,480 L80,320', 'L880,480 L80,480'))
+        code, text = self.advance(done='cartographer')
+        self.assertEqual(code, 1, text)
+        self.assertIn('their edit wins, nothing copied', text)
+        self.assertEqual(A.in_flight(self.b)[0], 'cartographer')
+        sandbox.build(self.b, self.root, pin=False)
+        code, text = self.advance(done='cartographer')
+        self.assertEqual(code, 0, text)
+        with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
+            self.assertNotIn('L80,320', fh.read())
 
     def test_the_owner_comes_from_settings_or_git_never_from_here(self):
         self.settings()

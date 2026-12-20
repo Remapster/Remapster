@@ -3,9 +3,9 @@ and the round message.
 
 `<run>/run.json` (format remapster-run/1) is mg's record of the run; nobody else edits it, and it is never committed:
 its session ids and timings go into the PR body. agent-in adds a run to the role (its round, why it runs, the inputs
-that changed since its last run, the old copies' folder in previous/), agent-out ends it (its time, whether it was
-taken, the outputs it changed, and the blobs it took into zones/, which the next refresh compares with zones/ to see a
-person's edit), and `steps` keeps how long each mg step took.
+that changed since its last run, the old copies' folder in previous/, the blobs of its outputs in zones/), agent-out
+ends it (its time, whether it was taken, the outputs it changed, and the blobs it took into zones/; `baseline`: what a
+person's edit is seen against), and `steps` keeps how long each mg step took.
 
 **Pins.** run.json pins each role's skill (one hash over its files' git blobs) and its agent definition
 (.claude/agents/remapster-<role>.md) when the run starts. A later change is logged in run.json `warnings` and printed by
@@ -150,12 +150,20 @@ def last_run(bundle, role):
     return rs[-1] if rs else None
 
 
-def took(bundle, role):
-    """{name: blob} of what the role's last agent-out took into zones/, {} when none is recorded."""
+def took(bundle, role, blobs, **fields):
+    """agent-out took these into zones/ ({name: blob}); `fields` go into the run too."""
+    if update_run(bundle, role, took=blobs, **fields) is None:        # a sandbox from before run.json
+        start_run(bundle, role, None, why='before run.json', took=blobs, **fields)
+
+
+def baseline(bundle, role, name):
+    """(whether it is recorded, blob): the role's output as zones/ had it when mg last read or wrote it, its refresh or
+    its agent-out (None: not there). Anything else in zones/ now is a person's edit."""
     for e in reversed(runs(bundle, role)):
-        if e.get('took'):
-            return e['took']
-    return {}
+        for k in ('took', 'zones'):               # agent-out comes after the refresh of the same run
+            if name in (e.get(k) or {}):
+                return True, e[k][name]
+    return False, None
 
 
 def step(bundle, name, t0, role=None, **kw):
@@ -238,10 +246,11 @@ def header(bundle, role, folder, repo='.'):
             'command through the wrappers in it (mg, xi, mgpy; .cmd on Windows), from any folder.')
 
 
-def round_text(bundle, role, repo='.', cells=None):
-    """The round message for the role's last run (run.json), B.5: what changed and what is open, verbatim."""
+def round_text(bundle, role, repo='.', cells=None, entry=None):
+    """The round message for the role's last run (run.json; `entry`: the one agent-in is about to record), B.5: what
+    changed and what is open, verbatim."""
     from .sandbox import REVIEWER
-    e = last_run(bundle, role) or {'round': 1}
+    e = entry or last_run(bundle, role) or {'round': 1}
     k = e['round']
     if role == REVIEWER:
         from . import review as R
@@ -253,8 +262,8 @@ def round_text(bundle, role, repo='.', cells=None):
             counts[f['severity']] = counts.get(f['severity'], 0) + 1
         reran = e.get('roles_reran', [])
         cells = e.get('cells_changed') if cells is None else cells
-        cells_text = ('all drawn cells (first review)' if cells == 'all' else _list(cells or []) +
-                      (' (before/after crops cut)' if cells else ''))
+        cells_text = ('all drawn cells (first review)' if cells == 'all' else 'not known yet' if cells is None else
+                      _list(cells) + (' (before/after crops cut)' if cells else ''))
         return '\n'.join([
             f'Review {n} of {MAX_REVIEWS} for map {bundle.map}. Same session, same folder; START.md repeats this.',
             f'Roles that reran: {_list(reran)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
@@ -279,9 +288,9 @@ def round_text(bundle, role, repo='.', cells=None):
     return '\n'.join(lines)
 
 
-def start_md(bundle, role, folder, repo='.', cells=None):
+def start_md(bundle, role, folder, repo='.', cells=None, entry=None):
     """START.md: the header and the round message, the same words."""
-    return (f'# START\n\n{header(bundle, role, folder, repo)}\n\n{round_text(bundle, role, repo, cells)}\n')
+    return (f'# START\n\n{header(bundle, role, folder, repo)}\n\n{round_text(bundle, role, repo, cells, entry)}\n')
 
 
 def message(bundle, role, folder, repo='.', cells=None):

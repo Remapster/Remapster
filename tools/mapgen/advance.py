@@ -18,7 +18,8 @@ The coordinator runs it once to start, and once each time an agent it started ha
 
 It stops, and shows `mapgen next`'s decide step, on a failed stage: the coordinator has the final say (SPEC 22.7),
 `mapgen advance <map> --rerun` refreshes the failed role's sandbox (out/ still holds its attempt) and prints the message
-with the errors verbatim, and `mapgen accept` takes it as it is. Every step's time goes into run.json. It stops too when a review loop ends.
+with the errors verbatim (after a failed compose, the first role its errors name), and `mapgen accept` takes a role's
+attempt as it is. Every step's time goes into run.json. It stops too when a review loop ends.
 """
 import os
 import re
@@ -249,9 +250,10 @@ def advance(bundle, repo='.', rerun=False, by='runner', pin=True, done=None):
             settle(bundle, 'files', out, repo, by)
         if rerun:
             n = R.next_step(bundle)
-            if n['step'] != 'decide' or n['stage'] not in R.AGENTS or not R.reruns_left(bundle, n['stage']):
+            if n['step'] != 'decide' or not n['feedback']:
                 raise Stop(f'--rerun: no failed role to rerun; next: {n["step"]} ({n["why"]})')
-            start_agent(bundle, n['stage'], n['feedback'].get(n['stage'], ''), out, repo, pin=pin)
+            role = next(r for r in R.AGENTS if r in n['feedback'])     # a failed compose: the first role it names
+            start_agent(bundle, role, n['feedback'][role], out, repo, pin=pin)
             return 0, out
         for _ in range(8):                        # compose, then an agent or a stop
             n = R.next_step(bundle)
@@ -259,9 +261,10 @@ def advance(bundle, repo='.', rerun=False, by='runner', pin=True, done=None):
                 out.append(f'stop: {n["why"]}')
                 out += [f'  errors: {e}' for e in n['errors'][:10]]
                 out += [f'  {c}' for c in n['commands']]
-                if n['stage'] in R.AGENTS and R.reruns_left(bundle, n['stage']):
-                    out.append(f'  (to rerun: `mapgen advance {bundle.map} --rerun` refreshes its sandbox and prints '
-                               'the message with the errors; after an accept, `mapgen advance` goes on)')
+                if n['feedback']:
+                    out.append(f'  (to rerun: `mapgen advance {bundle.map} --rerun` refreshes the role\'s sandbox and '
+                               'prints the message with the errors'
+                               + ('; after an accept, `mapgen advance` goes on)' if n['stage'] in R.AGENTS else ')'))
                 return 1, out
             if n['step'] == 'done':
                 SN.set_state(bundle, 'ended', end={'at': SN.now(), 'how': n['why']})

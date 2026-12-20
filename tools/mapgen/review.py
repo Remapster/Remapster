@@ -493,7 +493,7 @@ def mapgen(*args):
 
 def role_commands(bundle, role, feedback):
     from .sandbox import folder_of
-    return [mapgen('agent-in', bundle.map, '--role', role, '--force'),
+    return [mapgen('agent-in', bundle.map, '--role', role),
             f'start a remapster-{role} agent with the map key {bundle.map}, the sandbox {folder_of(bundle, role)}'
             + (f' and the feedback: {feedback}' if feedback else ''),
             mapgen('agent-out', bundle.map, '--role', role),
@@ -555,7 +555,7 @@ def _step(bundle, step, why, rnd):
         cmds = [mapgen('compose', bundle.map)]
     else:
         from .sandbox import folder_of
-        cmds = [mapgen('agent-in', bundle.map, '--role', ROLE, '--force'),
+        cmds = [mapgen('agent-in', bundle.map, '--role', ROLE),
                 f'start a remapster-reviewer agent with the map key {bundle.map} and the sandbox '
                 f'{folder_of(bundle, ROLE)}',
                 mapgen('agent-out', bundle.map, '--role', ROLE)]
@@ -580,9 +580,7 @@ def _decide(bundle, stage, f):
             fb = ('agent-out refused your last attempt: ' + '; '.join(f['errors']) if stage != 'surveyor'
                   else 'extract cover failed on your last trim: ' + '; '.join(f['errors']))
             feedback[stage] = fb
-            rerun = role_commands(bundle, stage, fb)
-            rerun[0] = mapgen('agent-in', bundle.map, '--role', stage)
-            cmds += [f'rerun: {c}' for c in rerun]
+            cmds += [f'rerun: {c}' for c in role_commands(bundle, stage, fb)]
         cmds.append(f'or accept the failed attempt as it is: {accept_cmd}')
     else:
         roles = _blamed(f['errors'])

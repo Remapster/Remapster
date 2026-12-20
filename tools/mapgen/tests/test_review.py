@@ -534,11 +534,11 @@ class Sandbox(unittest.TestCase):
         r = subprocess.run([sys.executable, self.path('ximap.py'), 'crop', '900', '1', 'A-1', 'B-2', '--maps',
                             'map,roles'], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(os.path.exists(self.path('walls.svg')))           # this map's replay has none yet
         r = subprocess.run([sys.executable, self.path('skill', 'cells.py'), '--cells', 'A-1'], capture_output=True,
                            text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertFalse(os.path.exists(self.path('walls.svg')))
-        self.assertNotIn('not available', r.stderr)     # no walls.svg here: the ids say nothing per cell
+        self.assertNotIn('not available', r.stderr)     # without walls.svg the ids say nothing per cell
         got = sorted(os.listdir(self.path('views', 'cells', 'A-1')))
         for name in ('map.webp', 'roles.webp', 'height.L0.webp', 'texture.L0.webp', 'original.webp', 'sheet.webp'):
             self.assertIn(name, got)
@@ -580,6 +580,50 @@ class Sandbox(unittest.TestCase):
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
         with open(os.path.join(self.b.root, 'log.txt')) as fh:
             self.assertIn(' cells ', fh.read())
+
+    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    def test_a_later_cut_keeps_up(self):
+        """A partial cut lists the drawn cells in index.json and clears a cell that became empty; after a surveyor
+        rerun every cell is cut again, with the changed cells those of the map."""
+        def index():
+            with open(self.path('views', 'cells', 'index.json')) as fh:
+                return json.load(fh)
+
+        def there():
+            return sorted(n for n in os.listdir(self.path('views', 'cells'))
+                          if os.path.isdir(self.path('views', 'cells', n)))
+
+        def compose(text, drawing):
+            for name, t in (('map.svg', text), ('drawing.svg', drawing)):
+                with open(os.path.join(self.b.zone, name), 'w') as fh:
+                    fh.write(t)
+            self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        spot = '<path id="spot" style="stroke:#000;stroke-width:2;fill:none" d="M420,420 L424,424"/></svg>'
+        wall = ('<g id="hut" data-name="Hut"><path id="wall-9" class="rm-s-wall_built" d="M1680,1680 L1696,1696"/>'
+                '</g></svg>')
+        compose(MAP.replace('</svg>', spot), TS.PX_DRAWING.replace('</svg>', wall))
+        sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.assertIn('M-13', there())
+        self.assertIn('M-13', index()['drawn'])
+        compose(MAP, TS.PX_DRAWING)                                                       # the spot is gone
+        line, cut = sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.assertIn('M-13', cut)
+        self.assertNotIn('A-1', cut)
+        self.assertNotIn('M-13', there())
+        self.assertEqual(sorted(index()['drawn']), there())
+        self.assertIn('A-1', there())
+
+        TS.extracted(self.b, 100)                                         # the surveyor reran: new layers, a trace
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        self.assertTrue(os.path.exists(self.path('walls.svg')))
+        line, cut = sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.assertEqual(cut, [])                                          # the map is the same
+        self.assertIn('every cell again', line)
+        for c in there():
+            self.assertTrue(os.path.exists(self.path('views', 'cells', c, 'height.ground.webp')), c)
+        self.assertEqual(sorted(index()['drawn']), there())
+        self.assertIn('the cell pictures stand', sandbox.cut_cells(self.b, self.folder, workers=1)[0])
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
     def test_changed_cells(self):
         import numpy as np

@@ -174,11 +174,12 @@ class AgentInTests(Sandbox):
         self.assertFalse(os.access(self.path('style'), os.W_OK))
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
-    def test_hardlinks_and_writers(self):
-        """Linked files share the inode and become read-only, and a writer still replaces the original."""
+    def test_copies_and_writers(self):
+        """Placed files are read-only copies: the original keeps its mode, and a writer replaces it alone."""
         orig = os.path.join(self.b.zone, 'heightmap.L0.json')
-        self.assertEqual(os.stat(orig).st_ino, os.stat(self.path('heightmap.L0.json')).st_ino)
-        self.assertFalse(os.access(orig, os.W_OK))
+        self.assertNotEqual(os.stat(orig).st_ino, os.stat(self.path('heightmap.L0.json')).st_ino)    # a copy
+        self.assertTrue(os.access(orig, os.W_OK))
+        self.assertFalse(os.access(self.path('heightmap.L0.json'), os.W_OK))
         atomic_write(orig, '{}')
         with open(self.path('heightmap.L0.json')) as fh:
             self.assertNotEqual(fh.read(), '{}')                             # the sandbox keeps its copy
@@ -487,6 +488,160 @@ class RefreshTests(Sandbox):
             self.assertIn('L80,320', fh.read())
         self.assertIn('drawing.svg (a person changed it in zones/', self.start())
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def edit(self, old, new):
+        """A person changes the drawing in zones/."""
+        z = os.path.join(self.b.zone, 'drawing.svg')
+        text = PX_DRAWING
+        if os.path.exists(z):
+            with open(z) as fh:
+                text = fh.read()
+            os.remove(z)
+        self.assertIn(old, text)
+        with open(z, 'w') as fh:
+            fh.write(text.replace(old, new))
+
+    def out(self, text=None, name='drawing.svg'):
+        if text is not None:
+            with open(self.path('out', name), 'w') as fh:
+                fh.write(text)
+        with open(self.path('out', name)) as fh:
+            return fh.read()
+
+    def test_the_wrappers_run_from_the_sandbox_after_a_refresh(self):
+        """Review of #58, 1: a refresh fills a staging folder, but xi and mg name the sandbox itself."""
+        for name, run in (('mgpy', f'exec {sys.executable} "$@"'), ('mg', 'echo "$REMAPSTER_SANDBOX" "$@"')):
+            with open(os.path.join(self.repo.root, name), 'w') as fh:      # the repository's, without uv
+                fh.write(f'#!/bin/sh\n{run}\n')
+            os.chmod(os.path.join(self.repo.root, name), 0o755)
+        for _ in range(2):
+            sandbox.build(self.b, self.repo.root, pin=False)
+            for name in ('mg', 'mgpy', 'xi'):
+                with open(self.path(name)) as fh:
+                    self.assertNotIn('.refresh-', fh.read())
+            r = subprocess.run([self.path('xi'), 'types'], capture_output=True, text=True, cwd=tempfile.gettempdir())
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('height', r.stdout)
+            r = subprocess.run([self.path('mg'), 'view'], capture_output=True, text=True, cwd=tempfile.gettempdir())
+            self.assertEqual(r.stdout.split(), [os.path.abspath(self.folder), 'view'])
+
+    def test_a_persons_edit_is_applied_once(self):
+        """Review of #58, 3: the second refresh leaves the work the agent did on top of the edit."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        self.edit('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        later = self.out().replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.assertNotEqual(later, self.out())
+        self.out(later)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(self.out(), later)
+        self.assertNotIn('a person changed', self.start())
+        self.edit('L880,480 L80,480', 'L860,480 L80,480')                      # a new edit is applied
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('L860,480', self.out())
+        with open(self.path('previous', 'r3', 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), later)
+        sandbox.take_out(self.b, self.repo.root)                               # nobody changed it since
+
+    def test_a_refused_refresh_keeps_the_change_list(self):
+        """Review of #58, 4: the run is recorded once verify passes, so the retry reports the same changes."""
+        extracted(self.b, 100)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        with open(self.path('walls.svg')) as fh:
+            seen = fh.read()
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        extracted(self.b, 140)
+        self.edit('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        with open(self.path('stray.txt'), 'w') as fh:
+            fh.write('x')
+        for y in (140, 160):                                                   # refused twice, the inputs moving on
+            extracted(self.b, y)
+            with self.assertRaises(SystemExit) as e:
+                sandbox.build(self.b, self.repo.root, pin=False)
+            self.assertIn('stray.txt', str(e.exception))
+            self.assertEqual(len(session.runs(self.b, 'cartographer')), 2)
+        os.remove(self.path('stray.txt'))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('Round 3 of map', self.start())
+        self.assertRegex(self.start(), r'Inputs changed since your last run: [^\n]*walls\.svg')
+        self.assertIn('drawing.svg (a person changed it', self.start())
+        for rel in (('previous', 'walls.svg'), ('previous', 'r2', 'walls.svg')):
+            with open(self.path(*rel)) as fh:
+                self.assertEqual(fh.read(), seen)                              # what the last run saw
+        with open(self.path('previous', 'r2', 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), mine)
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_a_sandbox_without_a_record_takes_zones(self):
+        """Review of #58, 5: a sandbox from before run.json: zones/ wins over its old out/, which is kept."""
+        self.out(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        os.remove(session.path(self.b))
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.edit('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        self.out(mine)
+        with self.assertRaises(SystemExit) as e:                               # agent-out cannot tell whose is newer
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('nothing copied', str(e.exception))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('L80,320', self.out())
+        with open(self.path('previous', 'r0', 'out', 'drawing.svg')) as fh:
+            self.assertEqual(fh.read(), mine)
+        self.assertIn('zones/ differs from your out/', self.start())
+        self.assertIn('previous/r0/out/drawing.svg', self.start())
+        with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
+            self.assertNotIn('L80,320', fh.read())
+        sandbox.take_out(self.b, self.repo.root)
+
+    def test_an_edit_while_the_agent_works_stops_agent_out(self):
+        """People's edits win: agent-out copies nothing over one, names both files, and a refresh brings it in."""
+        sandbox.build(self.b, self.repo.root, pin=False)
+        mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
+        self.out(mine)
+        self.edit('L880,480 L80,480 L80,320', 'L880,480 L80,480')
+        z = os.path.join(self.b.zone, 'drawing.svg')
+        with open(z) as fh:
+            theirs = fh.read()
+        kept = self.path('previous', 'r2', 'out', 'drawing.svg')
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root)
+        for want in (z, kept, 'mapgen agent-in 900 --role cartographer'):
+            self.assertIn(want, str(e.exception))
+        with open(z) as fh:
+            self.assertEqual(fh.read(), theirs)
+        with open(kept) as fh:
+            self.assertEqual(fh.read(), mine)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('L80,320', self.out())
+        self.assertIn('drawing.svg (a person changed it', self.start())
+        self.assertIn('yours is previous/r2/out/drawing.svg', self.start())
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+
+    def test_a_refresh_leaves_the_agents_modes_and_links(self):
+        tool = self.path('scratch', 'run.sh')
+        with open(tool, 'w') as fh:
+            fh.write('#!/bin/sh\n')
+        os.chmod(tool, 0o755)
+        os.symlink('/usr', self.path('scratch', 'usr'))                        # a folder that is not ours
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertTrue(os.access(tool, os.X_OK))
+        self.assertTrue(os.path.islink(self.path('scratch', 'usr')))
+
+    def test_no_file_is_shared(self):
+        """No hardlinks: to an original, to another role's sandbox, or between previous/ and previous/r<k>/."""
+        extracted(self.b, 100)
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
+        extracted(self.b, 140)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertTrue(os.path.exists(self.path('previous', 'r2', 'walls.svg')))
+        for d, _, files in os.walk(self.b.root):
+            for name in files:
+                self.assertEqual(os.stat(os.path.join(d, name)).st_nlink, 1, os.path.join(d, name))
 
     def test_old_check_files_are_cleared(self):
         for name in ('drawcheck.json', 'drawcheck.log', 'preview.log'):
