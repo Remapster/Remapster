@@ -3,8 +3,10 @@ G10 (hand work survives a regeneration)."""
 import base64
 import io
 import json
+import math
 import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 
@@ -232,6 +234,14 @@ class ComposeTests(unittest.TestCase):
     def test_level_with_floor_needs_its_layers(self):
         self.assertEqual(self.missing_with_level_1(box(60, 40, 80, 100)), ['terrain.gen.walkable-L1', 'walls.gen.L1'])
 
+    def test_contract_ids_are_a_report_row(self):
+        """Plan A.2: the contract ids map.svg lacks are reported in compose.json, and compose still succeeds."""
+        self.missing_with_level_1(box(60, 40, 80, 100))
+        info = Bundle(KEY, repo=self.repo.root).read_json('compose', 'compose.json')
+        self.assertEqual(info['contract_missing'], ['terrain.gen.walkable-L1', 'walls.gen.L1'])
+        self.missing_with_level_1(box(60, 40, 61.4, 40.6))
+        self.assertEqual(Bundle(KEY, repo=self.repo.root).read_json('compose', 'compose.json')['contract_missing'], [])
+
     def test_terraces_split_by_a_wall(self):
         """The higher terrace is lighter and the tone edge lies on the drawn wall."""
         b = self.terraces()
@@ -248,7 +258,7 @@ class ComposeTests(unittest.TestCase):
 
     def test_terraces_joined_by_stairs(self):
         """The map draws no stairs (2026-12-19): a decorator's flight between two terraces with no wall between them
-        is skipped, adds no ramp, and the terraces fall in one tone region."""
+        is skipped and adds no ramp. The terraces share one tone region, and each keeps its own tone."""
         h = street(lambda x, y: np.clip((x - 110) * 0.6, 0, 6))
         b = self.repo.bundle(STAIR_JOIN, {0: h}, decor=JOIN_FLIGHT)
         root = parse(compose.build(b, self.repo.root))
@@ -258,6 +268,43 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(info['tone']['regions'], 1)
         self.assertIsNone(root.find('.//{http://www.w3.org/2000/svg}linearGradient'))
         self.assertEqual(len(by_id(root, 'steps.gen.stairs')), 0)
+        png = os.path.join(b.zone, 'map.png')
+        self.assertGreater(lum(png, 180, 70), lum(png, 60, 70) + 10)
+
+    def test_wall_less_stairway_keeps_the_levels_apart(self):
+        """Tone (c), plan E: a lower terrace with most of the street and an upper one 6 yalm above, joined by a stair
+        with no wall: the region's median is the lower terrace, and the upper one is still lighter, its own level,
+        with the stair between in steps. A long slope with no level at its top keeps one flat tone, as before."""
+        _, b = self.shades(lambda x, y: np.clip((x - 150) * 0.6, 0, 6))
+        png = os.path.join(b.zone, 'map.png')
+        low, stair, high = lum(png, 60, 70), lum(png, 155.5, 70), lum(png, 200, 70)
+        self.assertGreater(high, low + 10)
+        self.assertTrue(low < stair < high, (low, stair, high))
+        self.assertEqual(b.read_json('compose', 'compose.json')['tone']['level_regions'], 1)
+        _, b = self.shades(lambda x, y: (x - 20) / 200 * 3)                 # 3 yalm up over 200: no level
+        self.assertEqual(b.read_json('compose', 'compose.json')['tone']['level_regions'], 0)
+        png = os.path.join(b.zone, 'map.png')
+        self.assertAlmostEqual(lum(png, 210, 70), lum(png, 120, 70), delta=2)
+
+    def test_deck_parted_by_a_drop_no_wall_follows(self):
+        """Tone (b), plan E: a deck 6 yalm over the street, too small to move the region's percentiles, with no wall
+        along its edge: the drop parts it from the street and it gets its own, lighter tone. A crate stays unshaded."""
+        def fn(x, y):
+            h = np.where((x > 150) & (x < 200) & (y > 40) & (y < 80), 6.0, 0.0)     # 10% of the street
+            return np.where((x > 40) & (x < 44) & (y > 40) & (y < 44), 2.0, h)
+        _, b = self.shades(fn)
+        png = os.path.join(b.zone, 'map.png')
+        self.assertGreater(lum(png, 175, 60), lum(png, 100, 65) + 10)
+        self.assertAlmostEqual(lum(png, 42, 42), lum(png, 100, 65), delta=2)
+        self.assertEqual(b.read_json('compose', 'compose.json')['tone']['isoband_regions'], 1)
+
+    def test_cliffs(self):
+        h = np.array([[0.0, 0.0, 3.0], [0.0, 0.5, 3.0], [0.0, 0.0, 0.0]])
+        inside = np.ones(h.shape, bool)
+        self.assertEqual(compose.cliffs(h, inside, 1.0).tolist(),
+                         [[False, False, True], [False, False, True], [False, False, False]])
+        inside[0, 2] = False
+        self.assertEqual(compose.cliffs(h, inside, 1.0)[:, 2].tolist(), [False, True, False])
 
     def test_field(self):
         """A 6-yalm natural drop in a field: isobands and the hillshade, the natural wall wobbled."""
@@ -477,6 +524,73 @@ class ComposeTests(unittest.TestCase):
         with open(os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')) as fh:
             self.assertEqual(len(json.load(fh)['generated']), 2)
 
+    def test_exit_labels_from_labels_json(self):
+        """Plan E: the decorator places the exit labels. An exit entry of labels.json (the generated id) replaces the
+        generated ornament, which is drawn once, where the decorator put it; generated exits it does not give stay, and
+        so do the passage stubs."""
+        self.repo.settings()
+        doc = self.ornament_doc()
+        doc['generated'] += [
+            {'id': 'exit.zone_line:z2', 'type': 'exit', 'anchor': {'map': [200, 60]}, 'label': {'text': 'East'},
+             'source': {'kind': 'generated', 'rule': 'exit.zone_line'}},
+            {'id': 'exit.passage_stub:z1', 'type': 'passage_stub', 'anchor': {'map': [20, 60]}, 'angle': 180,
+             'source': {'kind': 'generated', 'rule': 'exit.passage_stub'}}]
+        doc['overrides'] = {}
+        self.repo.ornaments(doc)
+        exits = {'exits': [o for o in doc['generated'] if o['type'] == 'exit']}
+        seeded, added = compose.exit_labels({'units': 'px', 'labels': []}, exits)
+        self.assertEqual(added, ['exit:z1', 'exit.zone_line:z2'])
+        self.assertEqual(compose.exit_labels(seeded, exits)[1], [])                  # seeded once
+        moved = seeded['labels'][0]
+        self.assertEqual(moved['type'], 'exit')
+        self.assertNotIn('source', moved)
+        self.assertIn('note', moved)
+        moved['label']['offset'] = [30, -20]                                         # the decorator moves one
+        b = self.terraces(labels=[moved])
+        root = parse(compose.build(b, self.repo.root))
+        texts = root.findall('.//{http://www.w3.org/2000/svg}text[@id="exit:z1"]')
+        self.assertEqual(len(texts), 1)
+        self.assertEqual(texts[0].find('{http://www.w3.org/2000/svg}tspan').get('x'), '50.00')
+        with open(os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')) as fh:
+            gen = {o['id']: o for o in json.load(fh)['generated']}
+        self.assertEqual(sorted(gen), ['exit.passage_stub:z1', 'exit.zone_line:z2', 'exit:z1'])
+        self.assertEqual(gen['exit:z1'], doc['generated'][0])                        # the file keeps the original
+        self.assertIsNotNone(by_id(root, 'exit.zone_line:z2'))
+
+    def test_a_lost_exit_label_is_drawn_and_seeded_again(self):
+        """A final compose keeps the generated exits in the ornament file and its bundle copy, so an exit the decorator
+        later drops from labels.json is drawn as generated and seeded again, with no run of the features stage."""
+        from tools.mapgen import sandbox
+        self.repo.settings()
+        doc = self.ornament_doc()
+        doc['overrides'] = {}
+        self.repo.ornaments(doc)
+        b = self.terraces()
+        path = os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')
+
+        def x_of(labels):
+            root = parse(compose.build(self.terraces(labels=labels), self.repo.root))
+            texts = root.findall('.//{http://www.w3.org/2000/svg}text[@id="exit:z1"]')
+            self.assertEqual(len(texts), 1)
+            with open(path) as fh:
+                stored = json.load(fh)
+            self.assertEqual(b.read_json('ornaments.json')['generated'], stored['generated'])
+            ids = [o['id'] for o in stored['generated']]
+            self.assertEqual(len(ids), len(set(ids)))                                # validate.py: ids are unique
+            self.assertEqual([o['id'] for o in sandbox.exits_doc(b, self.repo.root)['exits']], ['exit:z1'])
+            return float(texts[0].find('{http://www.w3.org/2000/svg}tspan').get('x'))
+
+        seeded, added = compose.exit_labels({'labels': []}, sandbox.exits_doc(b, self.repo.root))
+        self.assertEqual(added, ['exit:z1'])
+        seeded['labels'][0]['label']['offset'] = [30, -20]
+        for _ in range(2):                                                           # a second compose changes nothing
+            self.assertEqual(x_of(seeded['labels']), 50)
+        self.assertEqual(x_of([]), 20)                                               # dropped: the generated one draws
+        again, added = compose.exit_labels({'labels': []}, sandbox.exits_doc(b, self.repo.root))
+        self.assertEqual(added, ['exit:z1'])
+        self.assertNotIn('offset', again['labels'][0]['label'])
+        self.assertEqual(x_of(again['labels']), 20)
+
     def test_no_labels(self):
         """The walkable drawing step: no label at all, exits included, and the ornament file untouched."""
         self.repo.settings()
@@ -520,6 +634,80 @@ class ComposeTests(unittest.TestCase):
         b = Bundle(KEY, repo=self.repo.root)
         b.write_json(soup.frame(), 'frame.json')
         self.assertIsNone(compose.build(b, self.repo.root))
+
+
+def committed(sha, folder, names):
+    """Copies of zones/ files as commit `sha` holds them, into a temp dir, or None when this clone lacks them."""
+    out = tempfile.mkdtemp()
+    try:
+        for name in names:
+            data = subprocess.run(['git', 'show', f'{sha}:{folder}/{name}'], cwd=REPO, check=True,
+                                  capture_output=True).stdout
+            with open(os.path.join(out, name), 'wb') as fh:
+                fh.write(data)
+    except (OSError, subprocess.CalledProcessError):
+        shutil.rmtree(out)
+        return None
+    return out
+
+
+class CommittedMapTests(unittest.TestCase):
+    """Plan E on the committed maps: 245's H-9 walkway (3671c7f, the drawing reviews 2 and 3 saw) and 230's exits
+    (4df07fb)."""
+
+    def files(self, sha, folder, names):
+        d = committed(sha, folder, names)
+        if d is None:
+            self.skipTest(f'{folder} of commit {sha} is not in this clone')
+        self.addCleanup(shutil.rmtree, d)
+        return d
+
+    def test_245_h9_walkway_gets_its_own_tone(self):
+        """The +6 walkway at H-9 (px 1031-1047 x 1099-1111) shares a tone region with the sunken market (-6) and the
+        street, with no wall between: it was toned as the region's median, the street. Now it is a level of its own,
+        the lightest step, and the market keeps its darkest one."""
+        d = self.files('3671c7f', 'zones/245/map1', ['drawing.svg', 'frame.json'] + [
+            f'heightmap.L{k}.{e}' for k in (0, 1) for e in ('json', 'webp')])
+        with open(os.path.join(d, 'frame.json')) as fh:
+            fr = json.load(fh)
+        drawing = compose.Drawing(os.path.join(d, 'drawing.svg'), REPO)
+        sh = TOKENS['shading']['height']
+        hs = compose.Heights(d, drawing.levels, sh['bands_town'])
+        hs.set_main(0, drawing.floors[0])
+        paths, _, info = compose.tone(drawing, compose.walls_index(drawing, fr['s']), hs, fr, TOKENS)
+        from lxml import etree
+        from shapely.geometry import Point
+
+        def step_at(px, py):
+            """The tone step drawn at a point of level 0: the last (darkest) path over it."""
+            found = [int(e.get('id').split('.b')[1]) for e in map(etree.fromstring, paths)
+                     if e.get('id').startswith('tone.L0.')
+                     and SR.area_of(SR.element_rings(e), True).contains(Point(px / 4, py / 4))]
+            return found[-1] if found else None
+        self.assertAlmostEqual(hs.at(0, 1039 / 4, 1105 / 4), 6.0, delta=0.2)
+        self.assertEqual(step_at(1039, 1105), hs.bands - 1)
+        self.assertEqual(step_at(960, 1080), -(hs.bands - 2))           # the market beside it, as before
+        self.assertGreaterEqual(info['level_regions'], 1)
+
+    def test_230_exit_label_inside_the_frame(self):
+        """230's Residential Area label ran to x = 2046 px, past the grid frame (1984): the generated exit labels are
+        moved inside it, the arrow left at the zone line."""
+        from tools.mapgen import features as F
+        from tools.mapgen.bundle import read_geojson
+        from tools.mapgen.tests.soup import FakeClient
+        d = self.files('4df07fb', 'zones/230/map1', ['features.geojson', 'frame.json'])
+        with open(os.path.join(d, 'frame.json')) as fh:
+            fr = json.load(fh)
+        out = F.exit_ornaments(fr, read_geojson(os.path.join(d, 'features.geojson')), FakeClient([]), REPO)
+        name = compose.zone_namer(REPO)
+        labels = [o for o in out if o.get('label')]
+        self.assertEqual(len(labels), 4)
+        for o in labels:
+            x0, y0, x1, y1 = D.label_layout(o, fr, TOKENS, name)['box']
+            self.assertTrue(16 <= x0 and x1 <= 496 and 16 <= y0 and y1 <= 496, (o['id'], x0, y0, x1, y1))
+        res = next(o for o in labels if o['id'] == 'exit.residential:zmr0')
+        self.assertLess(res['label']['offset'][0], round(F.LABEL_DIST * math.cos(math.radians(315)), 1))
+        self.assertEqual(res['arrow']['angle'], 315.0)
 
 
 class LabelTests(unittest.TestCase):

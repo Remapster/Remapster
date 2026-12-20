@@ -35,6 +35,7 @@ CLUSTER_U = 40.0          # map units: zone lines to one destination closer than
 LABEL_DIST = 48.0         # map units from the anchor to the label centre
 ARROW_GAP, ARROW_LEN = 23.0, 21.0
 LABEL_WRAP = 80.0
+GRID_FRAME = (16.0, 496.0)  # map units: the grid's frame (64 to 1984 px), draw.grid_lines; a label's text stays inside
 MARKER_PAIR_PX = 250      # 2048 px: a generated marker this close to a hand-placed one of its family is the same one
 ORNAMENTS_DIR = 'metadata/ornaments'
 
@@ -326,6 +327,24 @@ def label_block(angle, text, sub=None):
     return label
 
 
+def label_in_frame(o, frame, tokens, zone_name):
+    """The ornament with its label's offset moved, the least it can be, so its text block (draw.label_layout) lies
+    inside the grid frame (GRID_FRAME): the fixed offset along the exit's angle puts some past it (230's Residential
+    Area ran to x = 2046 px). The arrow stays at the anchor. Labels the decorator places (labels.json) replace these."""
+    from . import draw as D
+    lay = D.label_layout(o, frame, tokens, zone_name)
+    if lay is None:
+        return o
+    lo, hi = GRID_FRAME
+    x0, y0, x1, y1 = lay['box']
+    shift = [lo - a if a < lo else (hi - b if b > hi else 0.0) for a, b in ((x0, x1), (y0, y1))]
+    if any(shift):
+        lb = o['label']
+        dx, dy = lb.get('offset', [0.0, 0.0])
+        lb['offset'] = [round(dx + shift[0], 1), round(dy + shift[1], 1)]
+    return o
+
+
 def world_anchor(props):
     x, n, h = props['world']
     return {'world': {'x': round(x, 2), 'y': round(n, 2), 'z': round(-h, 2)}}   # Windower axes: z is client height
@@ -385,7 +404,9 @@ def exit_ornaments(frame, feats, client, repo='.'):
         out.append({'id': f'exit.passage_stub:{p["rid"]}', 'type': 'passage_stub',
                     'source': {'kind': 'generated', 'rule': 'exit.passage_stub', 'key': f'rid:{p["rid"]}'},
                     'anchor': world_anchor(p), 'angle': p['angle']})
-    return out
+    from .compose import load_tokens, zone_namer
+    tokens, name = load_tokens(repo), zone_namer(repo)
+    return [label_in_frame(o, frame, tokens, name) if o.get('label') else o for o in out]
 
 
 def write_ornaments(bundle, frame, feats, client, repo='.', write_repo=True):
