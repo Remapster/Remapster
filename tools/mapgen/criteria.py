@@ -1,5 +1,8 @@
-"""SPEC 13: the criteria for an agent's drawing (L1 to L12; L13 is the owner's review). `measure` reads the data, the
-drawing in zones/.../, map.png and the art, and returns rows for check's report; nothing here writes outside the work root.
+"""SPEC 13: the criteria for an agent's drawing, as report rows for the owner (L1, L5, L7, L9, L11, L12; L13 is the
+owner's review). `measure` reads the data, the drawing in zones/.../, map.png and the art, and returns rows for check's
+report; nothing here writes outside the work root, and nothing reads the rows back into the pipeline. The rows that
+came from drawcheck and decorcheck (L2, L3, L4, L6, L8, the decorator's) left with them (2026-12-19); L5 and L12 are
+measured here from svgread's readers.
 
 L1 judges the drawn walls against the art's wall mask at the art's best chamfer shift when the four quadrants of the
 drawing agree on it (within QUAD_AGREE px of the whole drawing's shift), else at zero shift."""
@@ -12,7 +15,6 @@ from scipy import ndimage
 from shapely.geometry import Polygon
 
 from . import compose as C
-from . import drawcheck as DC
 from . import svgread as SR
 from . import structure as ST
 from .bundle import union
@@ -23,7 +25,8 @@ QUAD_MIN = 0.10       # share of the drawn wall pixels a quadrant needs to count
 QUAD_LIMIT = 16       # px: check.SHIFT_RANGE, the search limit
 NEAR, CAP = 4, 24     # px: L1's "within" and "beyond"
 L1_PASS = {'within': 0.60, 'p90': 8.0, 'beyond': 0.05}
-ROOF_MAX = 4.0        # yalm²: L5
+ROOF_MAX = 4.0        # yalm²: L5, the largest piece of drawn floor off the floor
+SPILL_GROW = 1.0      # yalm: L5, the floor grown by this before what is drawn off it is measured
 HIDDEN_NEAR = 1.0     # yalm: a street edge under a crossbar counts as drawn hidden this close to walls-hidden
 SAMPLE_UNDER = 0.25   # yalm between L7's samples along the street edge under a crossing
 ON_EDGE = 0.25        # yalm: a `walls` line this close runs along the street edge
@@ -34,6 +37,7 @@ SAMPLE_OUT = 2.0         # L9: yalm from the wall where each side's tone is read
 SAMPLE_STEP = 1.0     # yalm between L9's sample points along a wall, and its steps out from the wall
 WALL_OK = 0.8         # share of a wall's L9 points that must be in order
 SIMPLE = {'vpm': 40, 'short': 0.10, 'axis': 0.60}   # L12
+SHORT_SEG, AXIS_DEG, LONG_SEG = 1.0, 2.0, 8.0        # yalm, degrees, yalm: L12's measures (svgread.simplicity)
 
 
 def grid_ref(x, y, cell=32.0, origin=16.0):
@@ -296,16 +300,34 @@ def height_order(floors, walls, heights, L, Y, climb, mask=None):
     return rows
 
 
-def interiors_drawn(drawing_path, repo='.'):
-    d = C.Drawing(drawing_path, repo)
-    return sum(len(lns) for _, lns in d.lines('interiors'))
-
-
 def simplicity_of_edges(edges, Y, axis):
     """L12's numbers for attempt 1: the generated edge lines (cuts left out), with each LineString's own vertices."""
     lines = [e['geometry'] for e in edges if not e['properties'].get('cut')]
     lines = [g for ln in lines for g in (ln.geoms if ln.geom_type == 'MultiLineString' else [ln])]
     return SR.simplicity(lines, Y, axis, sum(len(ln.coords) for ln in lines))
+
+
+def spill(drawing, data):
+    """L5 per level: {'L<k>': largest piece of drawn floor off the floor (yalm²)}. The floor counts with its reference
+    outline, the way past exits and water, and what the notes exclude, grown by SPILL_GROW yalm."""
+    Y = data.Y
+    out = {}
+    for k in data.levels:
+        f = drawing.floors.get(k)
+        if f is None or f.is_empty:
+            continue
+        off = shapely.make_valid(f).difference(shapely.union_all([data.ref[k], data.floor[k], data.context,
+                                                                  data.excluded]).buffer(SPILL_GROW * Y))
+        parts = list(off.geoms) if hasattr(off, 'geoms') else [off]
+        out[f'L{k}'] = round(max((g.area for g in parts if not g.is_empty), default=0.0) / (Y * Y), 2)
+    return out
+
+
+def simplicity_of_drawing(drawing, Y, axis):
+    """L12's numbers for the drawing: its walls, hidden walls included (in the area layout as drawn, curves as
+    chords), with their vertices."""
+    lines = drawing.plain or (drawing.walls + drawing.hidden)
+    return SR.simplicity(lines, Y, axis, drawing.wall_vertices or None, SHORT_SEG, AXIS_DEG, LONG_SEG)
 
 
 def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo='.', sandbox=None, folder=None):
@@ -318,48 +340,16 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
         return None
     frame = bundle.frame()
     Y, size = frame['s'], frame['grid']
-    data = DC.Data(bundle)
+    data = SR.Data(bundle)
     drawing = SR.read_drawing(path, repo)
-    dc = DC.check(drawing, data, repo, finished=True)
-    names = lambda key: sorted({c for c, _, _ in dc[key]})
-    out = {'drawcheck': {'errors': [m for _, m, _ in dc['errors']], 'warnings': [m for _, m, _ in dc['warnings']],
-                         'error_checks': names('errors'), 'warning_checks': names('warnings'),
-                         'measures': dc['measures']}}
-    geometry = set(DC.GEOMETRY)
-    out['L2'] = {'failed': sorted(set(out['drawcheck']['error_checks']) & geometry),
-                 'ok': not (set(out['drawcheck']['error_checks']) & geometry)}
-    out['L3'] = {'errors': [m for c, m, _ in dc['errors'] if c == 'exits'],
-                 'exits': [f'{f["id"]} → {f["properties"]["dest_zone"]}' for f in data.exits]}
-    out['L3']['ok'] = not out['L3']['errors']
-    out['L4'] = {'errors': [m for c, m, _ in dc['errors'] if c == 'markers'],
-                 'markers': [f['properties'].get('marker', f['id']) for f in data.markers]}
-    out['L4']['ok'] = not out['L4']['errors']
-    spill = {k: v['largest_spill_yalm2'] for k, v in dc['measures'].items() if k.startswith('L')
-             and isinstance(v, dict) and 'largest_spill_yalm2' in v}
-    out['L5'] = {'largest_spill_yalm2': spill, 'ok': all(v <= ROOF_MAX for v in spill.values())}
-    its = result.get('interiors', [])
-    rooms = dc['measures'].get('rooms', {})
-    out['L6'] = {'reached': sum(i['reached_spans'] > 0 for i in its), 'sub_areas': len(its),
-                 'drawn_shapes': interiors_drawn(path, repo), 'room_floor_drawn': rooms,
-                 'interiors_spill_share': dc['measures'].get('interiors_spill_share'),
-                 'room_errors': [m for c, m, _ in dc['errors'] if c == 'rooms']}
-    out['L6']['ok'] = (out['L6']['reached'] == len(its) and out['L6']['drawn_shapes'] > 0
-                       and not out['L6']['room_errors'])
+    out = {}
+    sp = spill(drawing, data)
+    out['L5'] = {'largest_spill_yalm2': sp, 'ok': all(v <= ROOF_MAX for v in sp.values())}
     feats = bundle.read_features('geometry', 'walkable.geojson')
     edges = bundle.read_features('geometry', 'edges.geojson')
     floors = {k: shapely.make_valid(g) for k, g in drawing.floors.items()}
     rows = crossings(feats, edges, result.get('overlaps', []), floors, drawing.hidden, drawing.walls, Y)
     out['L7'] = {'rows': rows, 'ok': all(r['ok'] for r in rows)}
-    from . import decorcheck
-    dk = decorcheck.zone_check(bundle, repo) if folder == bundle.zone else None
-    if dk is None:
-        out['L8'] = {'ok': None, 'note': "no decor.svg: stairs are the decorator's (SPEC 20)"}
-    else:
-        out['L8'] = {'flights': dk['measures']['stairs'], 'errors': [m for c, m, _ in dk['errors'] if c == 'stairs']}
-        out['L8']['ok'] = not out['L8']['errors']
-    decor_svg = os.path.join(folder, 'decor.svg')
-    treads = ([t for _, ts in decorcheck.read_decor(decor_svg, repo).flights for t in ts]
-              if os.path.exists(decor_svg) else [])
     png = os.path.join(folder, 'map.png')
     if os.path.exists(png):
         tokens = C.load_tokens(repo)
@@ -370,7 +360,7 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
         cd = C.Drawing(path, repo)
         walls = [(ln, C.wall_level(lns, floors, Y)) for _, lns in cd.lines('walls') for ln in lns]
         L = lum(png)
-        drawn = [ln for ln, _ in walls] + list(drawing.hidden) + treads
+        drawn = [ln for ln, _ in walls] + list(drawing.hidden)
         rows = height_order(floors, walls, heights, L, Y, frame['params']['climb'],
                             mask=line_mask(drawn, L.shape, Y))
         tot = lambda key, j: sum(r[key][j] for r in rows)
@@ -387,22 +377,15 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
         a['miss_regions'] = miss_regions(a['per_wall'])
         a['ok'] = l1_pass(a['judged'])
         out['L1'] = a
-    sim = dc['measures'].get('simplicity', {})
+    sim = simplicity_of_drawing(drawing, Y, data.axes)
     att1 = simplicity_of_edges(edges, Y, data.axes)
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
     out['L12'] = {'drawing': sim, 'attempt_1': att1, 'town': town}
     out['L12']['ok'] = (sim.get('vertices_per_100_yalm', 1e9) <= SIMPLE['vpm'] and sim.get('short_share', 1) <= SIMPLE['short']
                         and (not town or (sim.get('axis_share') or 0) >= SIMPLE['axis'])
-                        and bool(out.get('L1', {}).get('ok', True)) and out['L2']['ok'])
+                        and bool(out.get('L1', {}).get('ok', True)))
     box = sandbox or os.path.join(bundle.root, 'agent-in')
     if os.path.isdir(box):
         problems = SB.verify(box, repo, pin=False)
         out['L11'] = {'problems': problems, 'ok': not problems}
-    if dk is not None:                            # the decorator's layers and labels (SPEC 19)
-        dbox = SB.folder_of(bundle, 'decorator')
-        problems = SB.verify(dbox, repo, pin=False) if os.path.isdir(dbox) else []
-        out['decor'] = {'errors': [m for _, m, _ in dk['errors']], 'warnings': [m for _, m, _ in dk['warnings']],
-                        'sandbox': problems, 'elements': dk['measures']['decor_elements'],
-                        'labels': len(dk['measures']['labels'])}
-        out['decor']['ok'] = not dk['errors'] and not problems
     return out

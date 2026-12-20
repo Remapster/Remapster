@@ -4,14 +4,15 @@ The coordinator runs it once to start, and once each time an agent it started ha
 
 1. The agent in flight, if any (the role whose last agent-in in the run log has no agent-out, accept or agent-time
    line after it): its wall time, from agent-in to now, goes into the run log (`agent <s> role=R`), and agent-out
-   takes its outputs. A refused attempt is recorded as usual (review.fail).
+   takes its outputs. A refused attempt (the surveyor's cover) is recorded as usual (review.fail).
 2. The roles' outputs not yet recorded as pending or approved are recorded as pending the owner's check (the owner
    approves at the PR), and the map's files (zones/<zone>/map<N>/ and its ornament file) are committed with the owner
    as author and committer: `ownerName` and `ownerEmail` in local.settings.json, else the repository's git config
    user.name and user.email, never a name written here. `commitTrailer` in local.settings.json, if set, ends each
    message.
-3. Then what `mapgen next` names: compose and check run here, each committed; a role or the review gets its sandbox
+3. Then what `mapgen next` names: compose runs here and is committed; a role or the review gets its sandbox
    (agent-in --force; the reviewer's with its cell pictures), and the prompt to start its agent with is printed.
+   `check` is not in the loop: it is a report for the owner, run once after the loop ends (`mapgen check`).
 
 It stops, and shows `mapgen next`'s decide step, on a failed stage: the coordinator has the final say (SPEC 22.7),
 `mapgen advance <map> --rerun` reruns the failed role from its attempt (agent-in --from-failed) and prints its prompt,
@@ -209,14 +210,7 @@ def run_compose(bundle, out):
     return 'compose' + ('' if ok else ' failed')
 
 
-def run_check(bundle, out, client):
-    from .cli import final_check
-    passed, line = final_check(bundle, client)
-    out.append(line)
-    return 'check' + (' passed' if passed else ' failed')
-
-
-def advance(bundle, repo='.', rerun=False, client=None, by='runner', pin=True):
+def advance(bundle, repo='.', rerun=False, by='runner', pin=True):
     """Advance the map's run (the module's docstring). Returns (exit code, [lines to print])."""
     out = []
     try:
@@ -234,7 +228,7 @@ def advance(bundle, repo='.', rerun=False, client=None, by='runner', pin=True):
                 raise Stop(f'--rerun: no failed role to rerun; next: {n["step"]} ({n["why"]})')
             start_agent(bundle, n['stage'], n['feedback'].get(n['stage'], ''), out, repo, from_failed=True, pin=pin)
             return 0, out
-        for _ in range(8):                        # compose and check, then an agent or a stop
+        for _ in range(8):                        # compose, then an agent or a stop
             n = R.next_step(bundle)
             if n['step'] == 'decide':
                 out.append(f'stop: {n["why"]}')
@@ -250,11 +244,6 @@ def advance(bundle, repo='.', rerun=False, client=None, by='runner', pin=True):
                 return 0, out
             if n['step'] == 'compose':
                 settle(bundle, run_compose(bundle, out), out, repo, by)
-            elif n['step'] == 'check':
-                if client is None:
-                    from tools.gatherers.dat import Client
-                    client = Client(None)
-                settle(bundle, run_check(bundle, out, client), out, repo, by)
             else:
                 role = S.REVIEWER if n['step'] == 'review' else n['step']
                 start_agent(bundle, role, (n.get('feedback') or {}).get(role, ''), out, repo, pin=pin)

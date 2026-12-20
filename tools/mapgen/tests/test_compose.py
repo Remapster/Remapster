@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 from shapely.geometry import box
 
-from tools.mapgen import compose, draw as D, imgio
+from tools.mapgen import compose, draw as D, imgio, svgread as SR
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.tests import soup
 
@@ -29,7 +29,7 @@ RING = '<path id="wall.out" class="rm-m-wall_built" d="M20,20 L220,20 L220,120 L
 
 # A town street in two terraces split by a built wall at x = 120, a level-1 walkway over the west terrace with the
 # street edge under it hidden; a door, a tree and a building as drawings had before SPEC 18 gave them to the decorator;
-# the decorator's water, flight of steps and door.
+# the decorator's water, and the flight of steps and door the map no longer draws (2026-12-19).
 TERRACES = HEAD + f'''
 <g id="floor-L0">{FLOOR}</g>
 <g id="floor-L1"><path id="floor.walkway" class="rm-f-floor_built" d="M60,40 L80,40 L80,100 L60,100 Z"/></g>
@@ -202,13 +202,17 @@ class ComposeTests(unittest.TestCase):
         for el, group in (('floor.street', 'terrain.gen.walkable-L0'), ('floor.walkway', 'terrain.gen.walkable-L1'),
                           ('pond', 'water.gen.fill'), ('pond.edge', 'water.gen.edge'), ('house', 'buildings.gen.blocks'),
                           ('wall.out', 'walls.gen.L0'), ('wall.mid', 'walls.gen.L0'), ('wall.walkway', 'walls.gen.L1'),
-                          ('hidden.1', 'walls.gen.hidden'), ('door.1', 'buildings.gen.doors'),
-                          ('door.2', 'buildings.gen.doors'),
-                          ('flight.gate', 'steps.gen.stairs'), ('context.0', 'terrain.gen.context'),
+                          ('hidden.1', 'walls.gen.hidden'), ('context.0', 'terrain.gen.context'),
                           ('decorations.0', 'decorations.gen.stencils'), ('grid.lines', 'grid.gen')):
             self.assertEqual(parent_id(root, el), group, el)
         self.assertEqual(by_id(root, 'walls.gen.hidden').get('stroke-dasharray'), '1 1.5')
-        self.assertIsNotNone(root.find('.//{http://www.w3.org/2000/svg}symbol[@id="rm-door"]'))
+        for el in ('door.1', 'door.2', 'flight.gate', 'tread.1'):                 # no door symbols, no stairs
+            self.assertIsNone(by_id(root, el), el)
+        for group in ('buildings.gen.doors', 'steps.gen.stairs'):                # their groups stay, empty
+            self.assertEqual(len(by_id(root, group)), 0, group)
+        info = b.read_json('compose', 'compose.json')
+        self.assertEqual(info['decor_skipped'], ['drawing.svg doors', 'stairs', 'doors'])
+        self.assertNotIn('ramps', info['tone'])
         layers = [el.get('id') for el in root if compose.is_layer(el)]
         self.assertEqual(layers.index('shading'), layers.index('terrain') + 1)        # tone over the floor fill
 
@@ -243,20 +247,17 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(info['tone']['regions'], 3)                     # two terraces and the walkway
 
     def test_terraces_joined_by_stairs(self):
-        """Two flat tones and a ramp on the stairs, no isoband edge. The east terrace is
-        the larger, so it is the main floor (plain) and the west one is darkest (SPEC 23)."""
+        """The map draws no stairs (2026-12-19): a decorator's flight between two terraces with no wall between them
+        is skipped, adds no ramp, and the terraces fall in one tone region."""
         h = street(lambda x, y: np.clip((x - 110) * 0.6, 0, 6))
         b = self.repo.bundle(STAIR_JOIN, {0: h}, decor=JOIN_FLIGHT)
         root = parse(compose.build(b, self.repo.root))
-        info = b.read_json('compose', 'compose.json')['tone']
-        self.assertEqual((info['regions'], info['ramps'], info['isoband_regions']), (2, 1, 0))
-        flat = [p for p in by_id(root, 'tone') if not p.get('fill').startswith('url')]
-        self.assertEqual(sorted(p.get('fill') for p in flat),
-                         sorted([compose.tone_colour(TOKENS, -4, 5), compose.tone_colour(TOKENS, 0, 5)]))
-        grad = root.find('.//{http://www.w3.org/2000/svg}linearGradient')
-        stops = [s.get('stop-color') for s in grad]
-        self.assertEqual(stops, [compose.tone_colour(TOKENS, -4, 5), compose.tone_colour(TOKENS, 0, 5)])
-        self.assertLess(float(grad.get('x1')), float(grad.get('x2')))          # dark at the foot, up is east
+        info = b.read_json('compose', 'compose.json')
+        self.assertEqual(info['decor_skipped'], ['stairs'])
+        self.assertNotIn('ramps', info['tone'])
+        self.assertEqual(info['tone']['regions'], 1)
+        self.assertIsNone(root.find('.//{http://www.w3.org/2000/svg}linearGradient'))
+        self.assertEqual(len(by_id(root, 'steps.gen.stairs')), 0)
 
     def test_field(self):
         """A 6-yalm natural drop in a field: isobands and the hillshade, the natural wall wobbled."""
@@ -322,8 +323,7 @@ class ComposeTests(unittest.TestCase):
         root, _ = self.shades(lambda x, y: np.where(x < 99.3, -6.0, 0.0), wall)
         dark = next(p for p in by_id(root, 'tone') if p.get('fill') != '#ffffff')
         self.assertEqual(by_id(root, 'tone.L0.b-4'), dark)
-        from tools.mapgen import drawcheck
-        edge = drawcheck.area_of(drawcheck.element_rings(dark), True)
+        edge = SR.area_of(SR.element_rings(dark), True)
         self.assertAlmostEqual(edge.intersection(box(0, 69, 512, 71)).bounds[2], 100, delta=0.5)
 
     def test_low_raise_behind_a_wall_is_not_shaded(self):

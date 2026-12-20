@@ -70,7 +70,7 @@ class Loop(unittest.TestCase):
         self.assertEqual(loop['new_notes'], ['cartographer:square'])
         rnd = R.take(self.b, [finding('decorator', 'med', 'C-4'), finding('decorator', 'low', 'D-5')], {})
         self.assertTrue(rnd['sent_back'])
-        self.assertEqual(rnd['redo'], ['decorator', 'compose', 'check'])
+        self.assertEqual(rnd['redo'], ['decorator', 'compose'])
         fix = N.notes(self.b, 'decorator')
         self.assertEqual([n['id'] for n in fix], ['review-1-1-01', 'review-1-1-02'])  # the low one goes back too
         n = fix[0]
@@ -101,36 +101,46 @@ class Loop(unittest.TestCase):
     def test_the_earliest_role_and_every_later_one_redo(self):
         R.start(self.b, 'runner', 'x')
         rnd = R.take(self.b, [finding('decorator'), finding('surveyor', 'low', 'A-1')], {})
-        self.assertEqual(rnd['redo'], ['surveyor', 'cartographer', 'decorator', 'compose', 'check'])
+        self.assertEqual(rnd['redo'], ['surveyor', 'cartographer', 'decorator', 'compose'])
         self.assertEqual(R.next_step(self.b)['step'], 'surveyor')
 
     def test_a_step_undoes_the_later_ones(self):
         R.start(self.b, 'runner', 'x')
         R.take(self.b, [finding('cartographer')], {})
-        self.fixes('cartographer', 'decorator', 'compose')
-        self.assertEqual(R.next_step(self.b)['step'], 'check')
+        self.fixes('cartographer', 'decorator')
+        self.assertEqual(R.next_step(self.b)['step'], 'compose')
         self.fixes('decorator')                                            # the decorator ran again: compose again
         self.assertEqual(R.next_step(self.b)['step'], 'compose')
         self.assertFalse(R.step_done(self.b, 'surveyor'))                  # not part of these fixes
-        self.fixes('compose', 'check')
+        self.fixes('compose')                                              # no check step: check is a report
         nxt = R.next_step(self.b)
-        self.assertEqual((nxt['step'], nxt['why']), ('review', 'review loop 1, review 2 of 3'))
+        self.assertEqual((nxt['step'], nxt['why']), ('review', 'review loop 1, review 2 of 8'))
 
-    def test_three_reviews_then_completed_not_rejected(self):
+    def test_an_older_round_with_a_check_step(self):
+        """A round recorded before check left the loop still ends when its other fixes are made."""
         R.start(self.b, 'runner', 'x')
-        for k in (1, 2, 3):
+        R.take(self.b, [finding('decorator')], {})
+        doc = R.record(self.b)
+        doc['loops'][0]['rounds'][0]['redo'] = ['decorator', 'compose', 'check']
+        N._write_status(self.b, 'reviewer', doc)
+        self.fixes('decorator', 'compose')
+        self.assertEqual(R.next_step(self.b)['step'], 'review')
+
+    def test_eight_reviews_then_completed_not_rejected(self):
+        R.start(self.b, 'runner', 'x')
+        for k in range(1, R.REVIEWS + 1):
             self.assertEqual(R.next_step(self.b)['step'], 'review')
             rnd = R.take(self.b, [finding('cartographer', 'high')], {})
             self.assertEqual(rnd['round'], k)
-            self.fixes('cartographer', 'decorator', 'compose')
+            self.fixes('cartographer', 'decorator')
             self.assertIsNotNone(R.active(R.record(self.b)))
-            self.fixes('check')
+            self.fixes('compose')
         doc = R.record(self.b)
         self.assertEqual(doc['state'], 'completed')
-        self.assertEqual(doc['loops'][0]['end']['how'], '3 reviews, and the fixes for the last one made')
-        self.assertEqual(len(N.notes(self.b, 'cartographer')), 4)        # the person's note and three fixes
+        self.assertEqual(doc['loops'][0]['end']['how'], '8 reviews, and the fixes for the last one made')
+        self.assertEqual(len(N.notes(self.b, 'cartographer')), 9)        # the person's note and eight fixes
         with self.assertRaises(SystemExit):
-            R.take(self.b, [], {})                                         # no open loop: no 4th review
+            R.take(self.b, [], {})                                         # no open loop: no 9th review
         self.assertIn('completed', R.summary(self.b))
 
     def test_restart_at_review(self):
@@ -139,7 +149,7 @@ class Loop(unittest.TestCase):
         R.take(self.b, [finding('cartographer', 'high')], {})
         with self.assertRaises(SystemExit):
             R.start(self.b, 'Akaden', 'open')                             # a loop is open
-        self.fixes('cartographer', 'decorator', 'compose', 'check')
+        self.fixes('cartographer', 'decorator', 'compose')
         R.take(self.b, [], {})
         N.add_note(self.b, 'decorator', {'id': 'westgate', 'by': 'Akaden', 'kind': 'note', 'why': 'review before the PR',
                                          'text': 'The Westgate label crosses the terrace line.'})
@@ -157,13 +167,13 @@ class Loop(unittest.TestCase):
     def test_record_problems(self):
         R.start(self.b, 'runner', 'x')
         doc = R.record(self.b)
-        doc['loops'][0]['rounds'] = [{}] * 4
+        doc['loops'][0]['rounds'] = [{}] * 9
         N._write_status(self.b, 'reviewer', doc)
-        self.assertTrue(any('4 reviews' in p for p in N.problems(self.b)))
+        self.assertTrue(any('9 reviews' in p for p in N.problems(self.b)))
 
 
 class BeforeTheLoop(unittest.TestCase):
-    """`mapgen next` before any review: the roles, compose, check, then the first review."""
+    """`mapgen next` before any review: the roles, compose, then the first review; check is a report, not a step."""
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.b = Bundle('900', repo=self.tmp.name)
@@ -203,10 +213,6 @@ class BeforeTheLoop(unittest.TestCase):
         self.assertEqual(R.next_step(self.b)['step'], 'compose')
         with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:
             fh.write('<svg/>')
-        self.assertEqual(R.next_step(self.b)['step'], 'check')
-        os.makedirs(os.path.join(self.b.root, 'check'))
-        with open(os.path.join(self.b.root, 'check', 'report.md'), 'w') as fh:
-            fh.write('x')
         nxt = R.next_step(self.b)
         self.assertEqual(nxt['step'], 'review')
         self.assertIn('agent-in 900 --role reviewer', nxt['commands'][0])
@@ -279,42 +285,6 @@ class Failures(unittest.TestCase):
         self.assertEqual(R.reruns_left(self.b, 'decorator'), 4)
         self.assertEqual(R.problems(self.b), [])
 
-    def test_a_failed_check_waits_for_the_coordinator(self):
-        self.composed_and_checked()
-        result = {'gate': {'zone_lines': True, 'markers': True, 'svg': True},
-                  'gate_enforced': ['zone_lines', 'markers', 'svg'], 'passed': True,
-                  'criteria': {'drawcheck': {'errors': []},
-                               'decor': {'errors': ['street: a grid line runs through its text (y = 48)'],
-                                         'sandbox': []}}}
-        self.assertEqual(R.check_done(self.b, result), ['decorcheck: street: a grid line runs through its text '
-                                                        '(y = 48)'])
-        nxt = R.next_step(self.b)
-        self.assertEqual((nxt['step'], nxt['stage']), ('decide', 'check'))
-        self.assertEqual(nxt['commands'][0], 'rerun the decorator: mapgen agent-in 900 --role decorator --force')
-        self.assertIn('the final check of the map failed: decorcheck: street', nxt['commands'][1])
-        self.assertEqual(nxt['commands'][-1], 'or accept the check as it is and go on to the review: mapgen accept 900 '
-                                              "check --by WHO --why '...'")
-        acc = R.accept(self.b, 'check', 'coordinator', 'the label moves in the next decorator run')
-        self.assertEqual(R.record(self.b)['accepted'], [acc])
-        self.assertEqual(R.next_step(self.b)['step'], 'review')
-        self.assertTrue(R.accepted_md(self.b)[0].startswith('- check, loop 1: accepted by coordinator on ' + N.today()))
-        R.check_done(self.b, {**result, 'criteria': {}})                    # a later pass leaves nothing open
-        self.assertIsNone(R.open_failure(self.b, 'check'))
-
-    def test_a_failed_check_in_a_loop(self):
-        self.composed_and_checked()
-        R.start(self.b, 'runner', 'x')
-        R.take(self.b, [finding('decorator')], {})
-        self.assertTrue(R.step_done(self.b, 'decorator'))
-        self.assertTrue(R.step_done(self.b, 'compose'))
-        bad = {'gate': {'svg': False}, 'gate_enforced': ['svg'], 'criteria': {}}
-        R.check_done(self.b, bad)
-        nxt = R.next_step(self.b)
-        self.assertEqual((nxt['step'], nxt['stage'], nxt['errors']), ('decide', 'check', ['gate: svg failed']))
-        self.assertTrue(nxt['commands'][0].startswith('rerun the cartographer: '))
-        R.accept(self.b, 'check', 'coordinator', 'ok')
-        self.assertEqual(R.next_step(self.b)['why'], 'review loop 1, review 2 of 3')
-
     def test_a_failed_compose(self):
         self.composed_and_checked()
         R.fail(self.b, 'compose', ['drawing.svg: not a valid drawing'], 'compose failed')
@@ -326,6 +296,24 @@ class Failures(unittest.TestCase):
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:          # the cartographer ran again
             fh.write('{"new": 1}\n')
         self.assertIsNone(R.open_failure(self.b, 'compose'))
+
+
+    def test_a_failed_cover_goes_to_the_surveyor(self):
+        """The cover check is the one role check left (2026-12-19); its failure is the surveyor's to rerun."""
+        R.fail(self.b, 'surveyor', ['cover: 2 floor islands show no texture'], 'extract cover failed')
+        nxt = R.next_step(self.b)
+        self.assertEqual((nxt['step'], nxt['stage']), ('decide', 'surveyor'))
+        self.assertTrue(nxt['feedback']['surveyor'].startswith('extract cover failed on your last trim: cover: 2'))
+
+    def test_a_failed_compose_goes_to_the_role_whose_file_it_could_not_read(self):
+        self.composed_and_checked()
+        R.fail(self.b, 'compose', ['decor.svg: not a valid decor file', 'drawing.svg: not a valid drawing'],
+               'compose failed')
+        nxt = R.next_step(self.b)
+        self.assertEqual(sorted(nxt['feedback']), ['cartographer', 'decorator'])
+        self.assertTrue(nxt['feedback']['decorator'].startswith('compose failed: decor.svg'))
+        self.assertEqual(R.CHECKS, {'cover': 'surveyor'})
+        self.assertEqual(R.AFTER, ('compose',))
 
 
 MAP = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g id="terrain"><g id="terrain.gen">'
@@ -407,7 +395,7 @@ class Sandbox(unittest.TestCase):
                           json.load(fh)['notes'][0]['text'])               # as written, map units glossed in px
         with open(self.path('round.json')) as fh:
             rd = json.load(fh)
-        self.assertEqual((rd['loop'], rd['review'], rd['of'], rd['new_notes']), (1, 1, 3, ['cartographer:street']))
+        self.assertEqual((rd['loop'], rd['review'], rd['of'], rd['new_notes']), (1, 1, 8, ['cartographer:street']))
         self.assertEqual(rd['sends_back'], ['critical', 'high', 'med'])
         self.assertEqual(R.record(self.b)['loops'][0]['why'], 'after the decorator')
 
@@ -476,21 +464,21 @@ class Sandbox(unittest.TestCase):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 self.assertEqual(cli.main(['next', TC.KEY]), 0)
-            self.assertIn('next: review (review loop 1, review 1 of 3)', out.getvalue())
+            self.assertIn('next: review (review loop 1, review 1 of 8)', out.getvalue())
             self.write_out([], 'street: followed')
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 cli.main(['agent-out', TC.KEY, '--role', 'reviewer'])
                 cli.main(['stale', TC.KEY])
             self.assertIn('next: done', out.getvalue())
-            self.assertIn('reviewer: loop 1, 1 of 3 reviews, completed: no findings', out.getvalue())
+            self.assertIn('reviewer: loop 1, 1 of 8 reviews, completed: no findings', out.getvalue())
             N.add_note(self.b, 'reviewer', {'id': 'stairs', 'by': 'Spalose', 'kind': 'note', 'why': 'before the PR',
                                             'text': 'Look at the stairs.'})
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 cli.main(['review', TC.KEY, '--by', 'Spalose'])
             self.assertIn('review loop 2 started; notes to check first: reviewer:stairs', out.getvalue())
-            self.assertIn('next: review (review loop 2, review 1 of 3)', out.getvalue())
+            self.assertIn('next: review (review loop 2, review 1 of 8)', out.getvalue())
         finally:
             os.chdir(cwd)
 

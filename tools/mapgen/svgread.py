@@ -501,20 +501,20 @@ def simplicity(lines, Y, axis=None, vertices=None, short=1.0, axis_deg=2.0, long
 
 # ---- reading decor.svg -------------------------------------------------------------------------------------------
 
-DECOR_GROUPS = ['water', 'landmarks', 'decorations', 'stairs', 'doors']
-DECOR_OPTIONAL = {'water', 'doors'}
+DECOR_GROUPS = ['water', 'landmarks', 'decorations']
+DECOR_OPTIONAL = {'water'}
+DECOR_DROPPED = ('stairs', 'doors')    # the map draws no stairs and no door symbols (2026-12-19): skipped, noted
 SOFT = {'rm-f-mountain_wash', 'rm-f-edge_glow'}                   # shading washes
 FLOORPLAN = {'rm-f-floor_built', 'rm-f-floor_field', 'rm-m-wall', 'rm-m-wall_built'}
-STEP = 'rm-m-step'                     # treads: only in `stairs`
+STEP = 'rm-m-step'                     # treads: no longer drawn
 
 
 class Decor:
-    """decor.svg: its elements per group as (group, element, geometry), its flights as (id, [treads]), and
-    the structure errors."""
+    """decor.svg: its elements per group as (group, element, geometry), and what does not follow the rules
+    (`errors`: (rule, message, place); a reader's notes, which decide nothing)."""
 
     def __init__(self):
-        self.items, self.flights, self.ids, self.errors = [], [], {}, []
-        self.doors = []                # (element id or 'door', Point) of each door stencil
+        self.items, self.ids, self.errors = [], {}, []
         self.px = False                # drawn in the area layout: the report is in px
 
 
@@ -533,9 +533,8 @@ def element_geom(el, sizes):
     return shapely.union_all([area, *lines])
 
 
-def read_decor(path, repo='.', stairs=None):
-    """decor.svg as a Decor. `stairs(group, decor, step_class)` reads the `stairs` group; without it the group is
-    skipped."""
+def read_decor(path, repo='.'):
+    """decor.svg as a Decor. A `stairs` or `doors` group, a tread or a door symbol is skipped and noted."""
     d = Decor()
     err = d.errors.append
     if not os.path.exists(path):
@@ -559,35 +558,31 @@ def read_decor(path, repo='.', stairs=None):
         sizes = {k: (v['size_px'][0] / 4, v['size_px'][1] / 4) for k, v in json.load(fh)['stencils'].items()
                  if k != 'note'}
     names = [g.get('id') for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']
+    for gid in DECOR_DROPPED:
+        if any(isinstance(c.tag, str) for g in root if g.get('id') == gid for c in g):
+            err(('structure', f'a `{gid}` group: the map draws no {"stairs" if gid == "stairs" else "door symbols"}; '
+                 'compose skips it', None))
+    names = [n for n in names if n not in DECOR_DROPPED]
     if names != [g for g in DECOR_GROUPS if g in names or g not in DECOR_OPTIONAL]:
-        err(('structure', f'top-level groups {names}; want exactly {DECOR_GROUPS} (`water` and `doors` may be left '
-             'out)', None))
+        err(('structure', f'top-level groups {names}; want exactly {DECOR_GROUPS} (`water` may be left out)', None))
     plain_lines(doc.source, err, say('rm-m-trail'))
-    door = stencil_anchors(repo).get('door', (0.0, 0.0))
     for g in root:
         if not isinstance(g.tag, str) or etree.QName(g).localname != 'g' or g.get('id') not in DECOR_GROUPS:
-            continue
-        if g.get('id') == 'stairs':
-            if stairs:
-                stairs(g, d, say(STEP))
             continue
         for el in g.iter():
             if not isinstance(el.tag, str):
                 continue
             tag = etree.QName(el).localname
-            bad = (FLOORPLAN | {STEP}) & set(_cls(el))
+            bad = FLOORPLAN & set(_cls(el))
             if bad:
                 err(('structure', f'{el.get("id") or tag}: class {say(sorted(bad)[0])} draws the floorplan, which is the '
                      "cartographer's", None))
+            if STEP in _cls(el):
+                err(('structure', f'{el.get("id") or tag}: class {say(STEP)} is a tread; the map draws no stairs', None))
             if tag not in SHAPES and tag != 'use':
                 continue
-            is_door = tag == 'use' and (el.get('href') or el.get(XLINK)) == '#rm-door'
-            if is_door != (g.get('id') == 'doors'):
-                err(('structure', f'{el.get("id") or tag} in `{g.get("id")}`: ' + ('door symbols go in `doors`' if is_door
-                     else '`doors` holds only the `door` stencil'), None))
-                continue
-            if is_door:
-                d.doors.append((el.get('id') or 'a door', use_point(el, door)))
+            if tag == 'use' and (el.get('href') or el.get(XLINK)) == '#rm-door':
+                err(('structure', f'{el.get("id") or tag} in `{g.get("id")}`: the map draws no door symbols', None))
                 continue
             try:
                 geom = element_geom(el, sizes)

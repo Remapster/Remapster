@@ -1,5 +1,5 @@
 """python -m tools.mapgen.tests.demo_compose <out.png>: compose --preview of a synthetic town from a hand-made
-drawing.svg and decor.svg (terraces split by a wall and joined by the decorator's stairs, a walkway with the street edge hidden under it, a sloping
+drawing.svg and decor.svg (terraces split by a wall and joined by stairs the map no longer draws (compose skips the flight), a walkway with the street edge hidden under it, a sloping
 square with a sunken yard below it, a door, a building, a tree, a label with a line break and one with a leader), for looking at the shading."""
 import os
 import shutil

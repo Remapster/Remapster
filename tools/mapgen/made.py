@@ -1,7 +1,7 @@
 """What a stage made, and from what (SPEC 26, 27): the git blobs of a stage's inputs in the map's zones/ folder, and of
 the files it made, recorded in <work root>/cache/<zone>/map<N>/made/<stage>.json when the stage runs.
 
-`mapgen next`, `review.checked` and `ximap`'s out-of-date flag compare these blobs with the files as they are, not
+`mapgen next` and `ximap`'s out-of-date flag compare these blobs with the files as they are, not
 file or commit times: committing a file changes no blob, so a commit alone never makes something out of date. When
 there is no record (a stage run before records were kept, another checkout), or the record is of other files than
 those there now, `holds` says so (None) and the caller falls back to times."""

@@ -6,13 +6,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 from PIL import Image
 from shapely.geometry import Point, box
 
 from tools.mapgen import brief, imgio, notes, review, sandbox
-from tools.mapgen import drawcheck as DC
 from tools.mapgen import layout as LY
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.imgio import atomic_write
@@ -163,7 +163,7 @@ class AgentInTests(Sandbox):
             self.assertIn(rel, man, rel)
         self.assertTrue(man['skill/drawing.md']['blob'])
         self.assertIsNone(man['brief.md']['blob'])
-        for name in sandbox.WITHHELD:                                          # drawcheck's reference only
+        for name in sandbox.WITHHELD:                                          # the floor stays out of sandboxes
             self.assertNotIn(name, man)
             self.assertFalse(os.path.exists(self.path(name)))
         self.assertFalse(any('art' in rel.split('/')[-1].split('.')[0] for rel in man))
@@ -319,10 +319,6 @@ class AgentInTests(Sandbox):
             fh.write('hello')
         self.assertTrue(any('not placed' in p for p in v()))
         os.remove(self.path('notes.txt'))
-        with open(self.path('drawcheck.md'), 'w') as fh:
-            fh.write('compare with Spalose\n')
-        self.assertTrue(any('drawcheck.md:1' in p for p in v()))
-        os.remove(self.path('drawcheck.md'))
         os.chmod(self.path('brief.md'), 0o644)
         with open(self.path('brief.md'), 'a') as fh:
             fh.write('the art shows a bridge\n')
@@ -355,80 +351,41 @@ class AgentInTests(Sandbox):
 
 
 class AgentOutTests(Sandbox):
-    def test_copies_after_drawcheck(self):
+    def test_copies_with_no_check(self):
+        """No software check decides on a drawing (2026-12-19): agent-out takes it once the sandbox is clean."""
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(PX_DRAWING)
         with open(self.path('out', 'labels.json'), 'w') as fh:
             json.dump({'units': 'px', 'labels': [{'id': 'sq', 'type': 'place', 'anchor': {'map': [640, 240]},
                                    'label': {'text': 'Square'}, 'note': 'brief'}]}, fh)
-        DC.run(self.b, self.folder, self.repo.root, crops=False)
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), PX_DRAWING)
+        self.assertIn('sandbox clean', notes.status(self.b, 'cartographer')['history'][-1]['what'])
 
-    def test_its_own_check_of_out_decides(self):
-        """SPEC 29: agent-out passes a clean drawing even when the last counted round was of another version (one
-        the agent reverted) or had errors; it records the failure only when its own check of out/ has errors."""
+    def test_a_drawing_is_taken_as_it_is(self):
+        """The half street, which drawcheck refused for its coverage, goes to zones/ as drawn: the reviewer judges
+        it."""
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(HALF)
-        DC.run(self.b, self.folder, self.repo.root, crops=False)       # a counted round with errors
-        with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(PX_DRAWING)                                        # reverted to a clean drawing, not rechecked
-        self.assertEqual(sandbox.round_problem(self.folder, sandbox.ROLES['cartographer']),
-                         'the last drawcheck round had 1 errors')
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
-        self.assertIsNone(review.open_failure(self.b, 'cartographer'))
-        hist = notes.status(self.b, 'cartographer')['history'][-1]['what']
-        self.assertIn("agent-out's own run; the last drawcheck round had 1 errors", hist)
-        with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(HALF)
-        with self.assertRaises(SystemExit) as e:
-            sandbox.take_out(self.b, self.repo.root)
-        self.assertIn('drawcheck has 1 errors', str(e.exception))
-        f = review.open_failure(self.b, 'cartographer')                  # the coordinator decides (SPEC 22.7)
-        self.assertEqual(len(f['errors']), 1)
-        self.assertTrue(f['errors'][0].startswith('coverage: '), f['errors'])
-
-    def test_the_coordinator_accepts_a_failed_attempt(self):
-        """SPEC 22.7: agent-out records the failure and copies nothing; `accept` takes the attempt as it was, with
-        who, when, why and the errors in the role's status file."""
-        with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(HALF)
-        DC.run(self.b, self.folder, self.repo.root, crops=False)
-        with self.assertRaises(SystemExit):
-            sandbox.take_out(self.b, self.repo.root)
-        nxt = review.next_step(self.b)
-        self.assertEqual((nxt['step'], nxt['stage']), ('decide', 'cartographer'))
-        self.assertTrue(any(e.startswith('coverage: ') for e in nxt['errors']), nxt['errors'])
-        with open(self.path('out', 'drawing.svg'), 'a') as fh:                     # not what agent-out saw
-            fh.write('\n')
-        with self.assertRaises(SystemExit) as e:
-            review.accept(self.b, 'drawcheck', 'coordinator', 'the gap is a closed gate')
-        self.assertIn('out/ changed', str(e.exception))
-        with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(HALF)
-        with self.assertRaises(SystemExit):
-            review.accept(self.b, 'drawcheck', 'coordinator', ' ')                 # a reason is required
-        acc = review.accept(self.b, 'drawcheck', 'coordinator', 'the gap is a closed gate')
-        self.assertEqual((acc['stage'], acc['failure'], acc['by']), ('cartographer', 'cartographer-failure-1',
-                                                                    'coordinator'))
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), HALF)
-        doc = notes.status(self.b, 'cartographer')
-        self.assertEqual(doc['accepted'], [acc])
-        self.assertEqual(doc['history'][-1]['accepted'], acc)
-        self.assertIn('inputs', doc['history'][-1])
         self.assertIsNone(review.open_failure(self.b, 'cartographer'))
-        self.assertNotEqual(review.next_step(self.b)['step'], 'decide')
-        self.assertIn('the gap is a closed gate', '\n'.join(review.accepted_md(self.b)))
-        self.assertEqual(notes.problems(self.b), [])
-        with self.assertRaises(SystemExit):
-            review.accept(self.b, 'cartographer', 'coordinator', 'again')         # nothing open any more
+
+    def test_a_leak_is_never_taken(self):
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)
+        with open(self.path('stray.md'), 'w') as fh:
+            fh.write('x\n')
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertIn('fails L11', str(e.exception))
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
 
     def test_findings_are_checked(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(PX_DRAWING)
-        DC.run(self.b, self.folder, self.repo.root, crops=False)
         for bad, want in (({'id': 'x'}, 'want a list'), ([{'id': 'x', 'text': 'as the art shows'}], '"art"'),
                           ([{'id': 'x', 'text': 'a wall', 'applies_to': [0, 0, 10, 10]}], 'must be an object')):
             with open(self.path('out', 'findings.json'), 'w') as fh:
@@ -441,16 +398,9 @@ class AgentOutTests(Sandbox):
             json.dump([{'id': 'x', 'text': 'a wall I was unsure of', 'by': 'Spalose'}], fh)   # `by` is not grepped
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
 
-    def test_errors_stop_it(self):
-        with open(self.path('out', 'drawing.svg'), 'w') as fh:
-            fh.write(HALF)
-        with self.assertRaises(SystemExit):
-            sandbox.take_out(self.b, self.repo.root)
-        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
-
     def test_resume_from_the_failed_attempt(self):
-        """SPEC 22: agent-in --from-failed starts the send-back from the refused drawing, its notes, findings and
-        last report, with fresh rounds."""
+        """SPEC 22: agent-in --from-failed starts the send-back from the work in out/, with its notes and findings in
+        previous/."""
         failed = HALF
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(failed)
@@ -458,28 +408,76 @@ class AgentOutTests(Sandbox):
             fh.write('# notes\nthe east room is a guess\n')
         with open(self.path('out', 'findings.json'), 'w') as fh:
             json.dump([{'id': 'east', 'text': 'a guess'}], fh)
-        DC.run(self.b, self.folder, self.repo.root, crops=False)
-        with self.assertRaises(SystemExit):
-            sandbox.take_out(self.b, self.repo.root)
         with self.assertRaises(SystemExit):                                      # out/ holds work
             sandbox.build(self.b, self.repo.root, pin=False)
         folder = sandbox.build(self.b, self.repo.root, pin=False, from_failed=True)
         with open(os.path.join(folder, 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), failed)
-        for rel in ('previous/notes.md', 'previous/findings.json', 'previous/drawcheck.md',
-                    'previous/drawcheck-details.md'):
+        for rel in ('previous/notes.md', 'previous/findings.json'):
             self.assertIn(rel, sandbox.read_manifest(folder))
-        with open(os.path.join(folder, 'previous', 'drawcheck.md')) as fh:
-            self.assertIn('# drawcheck: FAIL', fh.read())
         self.assertEqual(os.listdir(os.path.join(folder, 'out')), ['drawing.svg'])      # the writable copy
         with open(os.path.join(folder, 'out', 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), failed)
-        self.assertEqual(sandbox.rounds_used(folder), 0)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
         os.remove(os.path.join(folder, 'out', 'drawing.svg'))
         with self.assertRaises(SystemExit) as e:                                 # nothing to resume from
             sandbox.build(self.b, self.repo.root, pin=False, from_failed=True)
         self.assertIn('no drawing.svg to start from', str(e.exception))
+
+
+COVER_FAILS = {'passed': False, 'goal': 0.98, 'layers': [{'layer': 'ground', 'visible_share': 0.9}],
+               'overall': {'visible_share': 0.9}}
+
+
+class CoverTests(Sandbox):
+    """The surveyor's cover check is the one role check left (2026-12-19): a failure copies nothing and the
+    coordinator reruns or accepts it (SPEC 22.7). extract.cover_all and the replay are stood in for here."""
+
+    def setUp(self):
+        super().setUp()
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            json.dump({'format': 'remapster-trim/1', 'layers': []}, fh)
+        self.sfolder = sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
+        self.trim = {'format': 'remapster-trim/1', 'layers': [{'name': 'ground'}]}
+        with open(os.path.join(self.sfolder, 'out', 'trim.json'), 'w') as fh:
+            json.dump(self.trim, fh)
+        for p in (mock.patch('tools.mapgen.extract.cover_all', return_value=(None, COVER_FAILS, None)),
+                  mock.patch('tools.mapgen.extract.read_trim', return_value=self.trim),
+                  mock.patch('tools.mapgen.extract.build')):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_the_coordinator_accepts_a_failed_trim(self):
+        with self.assertRaises(SystemExit) as e:
+            sandbox.take_out(self.b, self.repo.root, role='surveyor')
+        self.assertIn('Recorded as surveyor-failure-1', str(e.exception))
+        nxt = review.next_step(self.b)
+        self.assertEqual((nxt['step'], nxt['stage']), ('decide', 'surveyor'))
+        self.assertEqual(nxt['errors'], ['cover: layer ground shows 0.900 of its floor (goal 0.98)',
+                                         'cover: all layers show 0.900 of the floor (goal 0.98)'])
+        self.assertIn('extract cover failed on your last trim', nxt['feedback']['surveyor'])
+        with open(os.path.join(self.sfolder, 'out', 'trim.json'), 'a') as fh:      # not what agent-out saw
+            fh.write('\n')
+        with self.assertRaises(SystemExit) as e:
+            review.accept(self.b, 'cover', 'coordinator', 'the plaza is closed off')
+        self.assertIn('out/ changed', str(e.exception))
+        with open(os.path.join(self.sfolder, 'out', 'trim.json'), 'w') as fh:
+            json.dump(self.trim, fh)
+        with self.assertRaises(SystemExit):
+            review.accept(self.b, 'cover', 'coordinator', ' ')                     # a reason is required
+        acc = review.accept(self.b, 'cover', 'coordinator', 'the plaza is closed off')
+        self.assertEqual((acc['stage'], acc['failure'], acc['by']), ('surveyor', 'surveyor-failure-1', 'coordinator'))
+        with open(os.path.join(self.b.zone, 'trim.json')) as fh:
+            self.assertEqual(json.load(fh), self.trim)
+        doc = notes.status(self.b, 'surveyor')
+        self.assertEqual(doc['accepted'], [acc])
+        self.assertIsNone(review.open_failure(self.b, 'surveyor'))
+        self.assertIn('the plaza is closed off', '\n'.join(review.accepted_md(self.b)))
+        with self.assertRaises(SystemExit):
+            review.accept(self.b, 'surveyor', 'coordinator', 'again')             # nothing open any more
+        for name in ('drawcheck', 'decorcheck', 'check'):
+            with self.assertRaises(SystemExit):
+                review.stage_of(name)                                              # no stage any more
 
 
 class SurveyorTests(Sandbox):
@@ -550,15 +548,8 @@ class GalleryTests(Sandbox):
 
 
 class ProcessTests(Sandbox):
-    """verify enforces the process: the drawcheck round limit and no check run around its log (attempt-4 lessons)."""
-
-    def test_rounds_over_the_limit(self):
-        with open(self.path(sandbox.ROLES['cartographer'].log), 'w') as fh:
-            fh.write('a\n' * sandbox.ROUNDS)
-        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
-        with open(self.path(sandbox.ROLES['cartographer'].log), 'a') as fh:
-            fh.write('b\n')
-        self.assertTrue(any('drawcheck runs' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
+    """verify checks the sandbox, never the agent's process (2026-12-19): no rounds, no preview cap, and scratch
+    scripts may run anything."""
 
     def test_bytecode_cache_is_not_a_stray_file(self):
         os.chmod(self.folder, 0o755)
@@ -567,21 +558,17 @@ class ProcessTests(Sandbox):
             fh.write(b'\0')
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
-    def test_removed_log(self):
-        with open(self.path('drawcheck.json'), 'w') as fh:
-            fh.write('{}')
-        self.assertTrue(any('run log' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
-
-    def test_tracing_is_allowed(self):
-        """SPEC 22: the owner allows tracing; only running the pipeline's code around the check's log is refused."""
+    def test_scratch_scripts_are_the_agents(self):
+        """SPEC 22: the owner allows tracing, and with no checks left to run around, the pipeline's code too."""
         for ok in ('from skimage.measure import find_contours\n', 'import cv2\n', 'cs = plt.contour(h)\n',
-                   'poly = approximate_polygon(c, 1.0)\n'):
+                   'poly = approximate_polygon(c, 1.0)\n', 'from tools.mapgen import compose\n'):
             with open(self.path('scratch', 'outline.py'), 'w') as fh:
                 fh.write(ok)
             self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [], ok)
-        with open(self.path('scratch', 'outline.py'), 'w') as fh:
-            fh.write('from tools.mapgen import drawcheck\n')
-        self.assertTrue(any('runs the pipeline code' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
+        with open(self.path('preview.log'), 'w') as fh:
+            fh.write('a run log of old\n')
+        self.assertTrue(any('preview.log: not placed' in p for p in sandbox.verify(self.folder, self.repo.root,
+                                                                                    pin=False)))
 
 
 class MeasureTests(Sandbox):

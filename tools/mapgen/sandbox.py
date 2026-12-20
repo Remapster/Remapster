@@ -1,5 +1,5 @@
 """The agents' sandboxes (SPEC.md 9.1, 9.2, 19, 21): `agent-in` fills a role's folder with exactly the files the agent
-may see, `agent-out` takes its outputs into zones/ once its check passes, and `verify` is criterion L11 (the agent never
+may see, `agent-out` takes its outputs into zones/ (the surveyor's once its cover check passes), and `verify` is criterion L11 (the agent never
 saw the art). Each role (ROLES, SPEC 18) has its folder in the map's run folder,
 <work root>/runs/<zone>/map<N>/ (bundle.work_root): the surveyor survey-in/, the
 cartographer agent-in/, the decorator decor-in/.
@@ -29,8 +29,8 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   geometry (extract/walls.svg, SPEC 30), when the replay has one;
 - the reviewer: in previous/, the drawing.svg, decor.svg and labels.json its last sandbox held (what the last review
   saw), when there was one, for `svgq diff`;
-- after `agent-in --from-failed` (a send-back after agent-out refused the attempt, SPEC 22): the failed attempt's outputs
-  in place of the previous ones, and previous/ with its notes.md, findings.json and last check report;
+- after `agent-in --from-failed` (a send-back after agent-out refused the surveyor's trim, SPEC 22): the failed
+  attempt's outputs in place of the previous ones, and previous/ with its notes.md and findings.json;
 - the decorator: the approved drawing.svg (its input, never its output), the water seen from
   above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, or prepared ones
   (the canvas with the drawing's areas, no labels).
@@ -41,12 +41,9 @@ package the pipeline uses, for scratch scripts) and, beside a ximap.py, `xi` (xi
 Every placed file is read-only (the wrappers read and run). The images are hardlinks (copies on Windows, or across file systems), so their
 originals are read-only too; every writer replaces files by rename, so that is safe. out/, scratch/, views/ and preview/ are the agent's;
 out/ starts with a writable copy of each output the role starts from (`# seeded:` in MANIFEST.txt), which the agent
-edits in place. The role's check (drawcheck or
-decorcheck) writes <check>.json and <check>.md beside them and appends one line per run to <check>.log;
-`compose --preview` appends one line per run to preview.log. MANIFEST.txt names the role and lists each placed file
-with its hash; `verify` rechecks the hashes and the pins, looks for art files, greps every generated text file for the
-art's traces, and enforces the drawing roles' process (SPEC 9.3, 19): at most ROUNDS check runs, at most PREVIEWS
-previews per round, and no scratch script that calls the checks around their logs. Tracing is allowed (SPEC 22).
+edits in place. MANIFEST.txt names the role and lists each placed file with its hash; `verify` rechecks the hashes
+and the pins, looks for art files and greps every generated text file for the art's traces. Tracing is allowed
+(SPEC 22).
 
 Besides its main outputs, a role may leave out/findings.json, a list of findings that agent-out merges into its status
 file with the run's history entry. Roles hand facts forward as findings, never as notes: notes are for people only, and
@@ -76,11 +73,8 @@ WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the chec
 GALLERY = 'docs/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
 CHECK_PARAMS = ('art_style', 'client_style')
-ROUNDS = 3                                  # check runs a drawing role may make (its skill, SPEC 9.3)
-PREVIEWS = 3                                # `compose --preview` runs per round (SPEC 19)
-PREVIEW_LOG = 'preview.log'
 FINDINGS = 'findings.json'                  # an optional output of every role: findings for its status file (SPEC 21)
-PREVIOUS = 'previous'                       # agent-in --from-failed: the failed attempt's notes, findings, check report
+PREVIOUS = 'previous'                       # agent-in --from-failed: the failed attempt's notes and findings
 WRAPPERS = {'mg': 'mapgen from any folder, through the repository\'s mg',
             'mgpy': 'Python with every package the pipeline uses, from any folder',
             'xi': 'this sandbox\'s ximap, from any folder'}
@@ -95,8 +89,9 @@ SURVEYED = ('trim.json',)
 
 @dataclass(frozen=True)
 class Role:
-    """A pipeline agent (SPEC 18, 21): its sandbox folder in the map's run folder, its check (whose runs are its
-    rounds, for the roles that draw), the outputs agent-out copies from out/ to zones/, `made` (the zones/ files an
+    """A pipeline agent (SPEC 18, 21): its sandbox folder in the map's run folder, its check at agent-out (the
+    surveyor's cover; None for the others, whose outputs agent-out takes once `verify` passes), the outputs agent-out
+    copies from out/ to zones/, `made` (the zones/ files an
     approval of the role records: its outputs and what agent-out builds from them), `reads` (the zones/ files whose
     blobs its approval records as inputs), and `inputs` (files it needs from zones/, hardlinked)."""
     name: str
@@ -115,15 +110,6 @@ class Role:
     @property
     def notes(self):
         return f'{self.name}.notes.json'
-
-    @property
-    def log(self):
-        return f'{self.check}.log'
-
-    @property
-    def check_out(self):
-        return ((f'{self.check}.json', f'{self.check}.md', f'{self.check}-details.md', self.log, PREVIEW_LOG)
-                if self.draws else ())
 
     def docs(self, repo='.'):
         """[(rel in the sandbox, repo path)]: the pinned documents."""
@@ -145,9 +131,9 @@ class Role:
 
 ROLES = {'surveyor': Role('surveyor', 'survey-in', 'cover', ('trim.json',), SURVEYED,
                           ('surveyor.notes.json', 'frame.json', 'walkable.geojson', 'features.geojson'), draws=False),
-         'cartographer': Role('cartographer', 'agent-in', 'drawcheck', ('drawing.svg',), ('drawing.svg',),
+         'cartographer': Role('cartographer', 'agent-in', None, ('drawing.svg',), ('drawing.svg',),
                               ('cartographer.notes.json',) + DATA + SURVEYED),
-         'decorator': Role('decorator', 'decor-in', 'decorcheck', ('decor.svg', 'labels.json'),
+         'decorator': Role('decorator', 'decor-in', None, ('decor.svg', 'labels.json'),
                            ('decor.svg', 'labels.json'), ('decorator.notes.json', 'drawing.svg') + DATA + SURVEYED,
                            inputs=('drawing.svg',))}
 REVIEWER = 'reviewer'
@@ -156,11 +142,9 @@ RULES = ('surveyor', 'cartographer', 'decorator')
 REVIEW_NOTES = tuple(f'{r}.notes.json' for r in RULES + (REVIEWER,))
 REVIEW_FILES = ('map.svg', 'drawing.svg', 'decor.svg', 'labels.json')
 REVIEWED = ('drawing.svg', 'decor.svg', 'labels.json')    # kept in previous/ when the reviewer's sandbox is refilled
-ROLES[REVIEWER] = Role(REVIEWER, 'review-in', 'review', ('findings.json', 'review.md'), (),
+ROLES[REVIEWER] = Role(REVIEWER, 'review-in', None, ('findings.json', 'review.md'), (),
                        REVIEW_NOTES + REVIEW_FILES + DATA + SURVEYED, inputs=REVIEW_FILES, draws=False)
 ORDER = tuple(ROLES)
-# Calls that run a check without its log: importing the pipeline's code instead of running its CLI (SPEC 19).
-BYPASS = re.compile(r'\b(?:from|import)\s+tools\b|preview_check|tools\.mapgen\.(?:drawcheck|decorcheck|compose)\b')
 TRACES = re.compile(r'mapgen\.agent|img/maps|art\.png|spalose|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
 TEXT = ('.md', '.json', '.geojson', '.txt', '.svg')
 
@@ -295,8 +279,7 @@ def _room_areas(bundle):
 def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_failed=False, by=None):
     """Fill the role's sandbox. Refuses to replace one whose out/ holds work, unless `force` or `from_failed`. With
     `from_failed` (a rerun after agent-out refused the attempt, SPEC 22) the new sandbox starts from the old one's
-    out/: its outputs replace the previous outputs from zones/, and previous/ holds its notes, findings and last check
-    report. The rounds start afresh. The reviewer's sandbox opens a review loop when the map has never been reviewed
+    out/: its outputs replace the previous outputs from zones/, and previous/ holds its notes and findings. The reviewer's sandbox opens a review loop when the map has never been reviewed
     (`by` opens it), and is refused unless a review is what comes next (review.next_step). Returns the folder."""
     t0 = time.time()
     R = ROLES[role]
@@ -522,14 +505,12 @@ def _prepare(bundle, R, folder, css, placed):
 
 def failed_attempt(folder, R):
     """{path in the new sandbox: text} of the attempt in `folder`: its outputs (to the root, where the previous
-    outputs go), and its out/notes.md, out/findings.json and last check report (to previous/). SystemExit when out/
-    has no main output."""
+    outputs go), and its out/notes.md and out/findings.json (to previous/). SystemExit when out/ has no main output."""
     out = os.path.join(folder, 'out')
     if not os.path.exists(os.path.join(out, R.outputs[0])):
         raise SystemExit(f'{out}: no {R.outputs[0]} to start from')
     files = {name: os.path.join(out, name) for name in R.outputs}
     files.update({f'{PREVIOUS}/{n}': os.path.join(out, n) for n in ('notes.md', FINDINGS)})
-    files.update({f'{PREVIOUS}/{n}': os.path.join(folder, n) for n in R.check_out if n.endswith('.md')})
     got = {}
     for rel, p in files.items():
         if os.path.exists(p):
@@ -659,9 +640,9 @@ def pinned_source(R, rel):
 
 def verify(folder, repo='.', pin=True):
     """L11 (SPEC 9.1, 13): problems with the sandbox, [] when clean. Checks every manifest file is unchanged; copied
-    documents match their pinned blob and, with `pin`, the committed version; no file outside the manifest, the
-    writable folders and the check's output; no art file anywhere; and no trace of the art in the generated text
-    files (manifest files that are not pinned documents, and the check's output)."""
+    documents match their pinned blob and, with `pin`, the committed version; no file outside the manifest and the
+    writable folders; no art file anywhere; and no trace of the art in the generated text files (manifest files that
+    are not pinned documents)."""
     problems = []
     R = role_of(folder)
     man = read_manifest(folder)
@@ -701,13 +682,8 @@ def verify(folder, repo='.', pin=True):
             top = rel.split('/')[0]
             if rel in man or rel == 'MANIFEST.txt' or top in WRITABLE:
                 continue
-            if rel in R.check_out:
-                grep.append(rel)
-                continue
             problems.append(f'{rel}: not placed by agent-in')
     for rel in sorted(grep):
-        if rel in (R.log, PREVIEW_LOG):
-            continue
         if rel.endswith('.notes.json'):           # signed by anyone: the leak check skips the `by` fields (SPEC 21)
             from .notes import leaks
             with open(os.path.join(folder, rel), encoding='utf-8') as fh:
@@ -718,140 +694,27 @@ def verify(folder, repo='.', pin=True):
                 m = TRACES.search(line)
                 if m:
                     problems.append(f'{rel}:{n}: "{m.group(0)}" ({line.strip()[:80]})')
-    return problems + process_problems(folder, R)
-
-
-def _log_lines(folder, name):
-    p = os.path.join(folder, name)
-    if not os.path.exists(p):
-        return []
-    with open(p, encoding='utf-8') as fh:
-        return [line for line in fh if line.strip()]
-
-
-def rounds_used(folder, role=None):
-    """Check runs logged in the sandbox (one line each in <check>.log)."""
-    return len(_log_lines(folder, (role or role_of(folder)).log))
-
-
-def previews_by_round(folder):
-    """{round: previews}: `compose --preview` runs logged in preview.log, by the round they lead up to (rounds used
-    + 1 at the time of the run)."""
-    out = {}
-    for line in _log_lines(folder, PREVIEW_LOG):
-        m = re.search(r'before round (\d+)', line)
-        k = int(m.group(1)) if m else 0
-        out[k] = out.get(k, 0) + 1
-    return out
-
-
-class RoundLimit(SystemExit):
-    """The agent has used its check rounds (ROUNDS)."""
-
-
-def count_round(folder, role):
-    """Log one run of the role's check as a round, or refuse it when all ROUNDS are used (SPEC 9.3)."""
-    R = ROLES[role]
-    used = rounds_used(folder, R)
-    if used >= ROUNDS:
-        raise RoundLimit(f'{R.check}: all {ROUNDS} rounds are used ({used} runs in {os.path.join(folder, R.log)}). '
-                         'Finish with what you have and write what is left in out/notes.md.')
-    with open(os.path.join(folder, R.log), 'a', encoding='utf-8') as fh:
-        fh.write(f'{time.strftime("%Y-%m-%dT%H:%M:%S")} round {used + 1} of {ROUNDS}\n')
-
-
-def close_round(folder, role, res):
-    """Write a counted round's result on its log line: its error count and the outputs it checked (SPEC 9.3, 29)."""
-    R = ROLES[role]
-    lines = _log_lines(folder, R.log)
-    lines[-1] = f'{lines[-1].rstrip()} errors={len(res["errors"])} outputs={_outputs_sha(folder, R)}\n'
-    with open(os.path.join(folder, R.log), 'w', encoding='utf-8') as fh:
-        fh.writelines(lines)
+    return problems
 
 
 def _outputs_sha(folder, R):
     return '+'.join(sha(p) if os.path.exists(p) else '-' for p in (os.path.join(folder, 'out', n) for n in R.outputs))
 
 
-def round_problem(folder, R):
-    """What sets the last counted round apart from the outputs agent-out takes, or None: it passed on them as they
-    are now. Since SPEC 29 only a note in agent-out's summary: its own check of out/ decides."""
-    lines = _log_lines(folder, R.log)
-    m = re.search(r'errors=(\d+) outputs=(\S+)', lines[-1]) if lines else None
-    if not m:
-        return f'no {R.check} round has finished in {os.path.join(folder, R.log)}'
-    if m.group(1) != '0':
-        return f'the last {R.check} round had {m.group(1)} errors'
-    if m.group(2) != _outputs_sha(folder, R):
-        return f'out/ changed after the last {R.check} round passed'
-    return None
-
-
-class PreviewLimit(SystemExit):
-    """The agent has used its previews for this round (PREVIEWS)."""
-
-
-def count_preview(folder):
-    """Log one `compose --preview` run, or refuse it when this round's PREVIEWS are used (SPEC 19)."""
-    R = role_of(folder)
-    k = rounds_used(folder, R) + 1
-    used = previews_by_round(folder).get(k, 0)
-    if used >= PREVIEWS:
-        raise PreviewLimit(f'compose --preview: all {PREVIEWS} previews before round {k} are used '
-                           f'({os.path.join(folder, PREVIEW_LOG)}). Run {R.check} (round {k} of {ROUNDS}) or finish.')
-    with open(os.path.join(folder, PREVIEW_LOG), 'a', encoding='utf-8') as fh:
-        fh.write(f'{time.strftime("%Y-%m-%dT%H:%M:%S")} preview {used + 1} of {PREVIEWS} before round {k}\n')
-
-
-def process_problems(folder, role=None):
-    """The agent's process (SPEC 9.3, 19): at most ROUNDS check runs and PREVIEWS previews per round, a check result
-    and a preview only with their logs, and no scratch file that runs a check around its log. Tracing a picture is
-    allowed (SPEC 22). The surveyor draws nothing and has no rounds: none of this applies to it."""
-    R = role or role_of(folder)
-    if not R.draws:
-        return []
-    out = []
-    n = rounds_used(folder, R)
-    if n > ROUNDS:
-        out.append(f'{R.log}: {n} {R.check} runs, the limit is {ROUNDS}')
-    if os.path.exists(os.path.join(folder, f'{R.check}.json')) and not n:
-        out.append(f'{R.check}.json without {R.log}: the run log was removed')
-    for k, m in sorted(previews_by_round(folder).items()):
-        if m > PREVIEWS:
-            out.append(f'{PREVIEW_LOG}: {m} previews before round {k}, the limit is {PREVIEWS}')
-    if os.path.exists(os.path.join(folder, 'preview', 'map.png')) and not _log_lines(folder, PREVIEW_LOG):
-        out.append(f'preview/map.png without {PREVIEW_LOG}: previews were not logged')
-    scratch = os.path.join(folder, 'scratch')
-    for d, dirs, files in os.walk(scratch):
-        for name in sorted(files):
-            p = os.path.join(d, name)
-            rel = os.path.relpath(p, folder)
-            with open(p, 'rb') as fh:
-                head = fh.read(1 << 20)
-            if b'\0' in head:
-                continue                          # binary scratch output (an image): nothing to read
-            for i, line in enumerate(head.decode('utf-8', 'replace').splitlines(), 1):
-                m = BYPASS.search(line)
-                if m:
-                    out.append(f'{rel}:{i}: "{m.group(0)}" runs the pipeline code directly; run its checks through '
-                               f'the CLI, which logs them ({line.strip()[:80]})')
-    return out
-
-
 def take_out(bundle, repo='.', role='cartographer'):
-    """agent-out: the role's check on its sandbox, then (no errors, sandbox clean) its outputs to zones/, with its
-    findings and the run recorded in its status file (SPEC 21). The surveyor's check is `extract cover` on
-    out/trim.json, and its trim is replayed (`extract build`) once copied. A check with errors copies nothing: the
-    failure is recorded in the role's status file (review.fail) and the coordinator decides, rerun or accept
-    (`mapgen next`, `mapgen accept`, SPEC 22.7). A sandbox that fails L11 is refused outright: a leak is never
-    accepted."""
+    """agent-out: once the sandbox is clean (`verify`, L11), the role's outputs to zones/, with its findings and the
+    run recorded in its status file (SPEC 21). The cartographer's and the decorator's are taken as they are: no
+    software check decides on a drawing. The surveyor's trim must pass `extract cover` first, and is replayed
+    (`extract build`) once copied; a cover failure copies nothing, is recorded in its status file (review.fail) and
+    the coordinator decides, rerun or accept (`mapgen next`, `mapgen accept`, SPEC 22.7). A sandbox that fails L11 is
+    refused outright: a leak is never accepted."""
     t0 = time.time()
     R = ROLES[role]
     folder = folder_of(bundle, role)
     main = os.path.join(folder, 'out', R.outputs[0])
     if not os.path.exists(main):
         raise SystemExit(f'{main}: nothing to take out')
-    problems = verify(folder, repo, pin=False)   # before the check's own run writes its json
+    problems = verify(folder, repo, pin=False)
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11, nothing copied:\n  ' + '\n  '.join(problems))
     if role == REVIEWER:
@@ -871,37 +734,21 @@ def take_out(bundle, repo='.', role='cartographer'):
 
 
 def role_check(bundle, folder, R, repo='.'):
-    """([error lines], summary) of the role's check on its sandbox outputs: extract cover for the surveyor, else
-    drawcheck or decorcheck run on out/ as it is, uncounted; that run decides. When the last counted round was of
-    other outputs or had errors (round_problem), the summary says so."""
-    if R.name == 'surveyor':
-        from . import extract
-        _, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, os.path.join(folder, 'out',
-                                                                                             R.outputs[0])))
-        shares = ', '.join(f"{x['layer']} {x['visible_share']:.3f}" for x in report['layers'])
-        if report['passed']:
-            return [], (f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f})")
-        errors = [f"cover: layer {x['layer']} shows {x['visible_share']:.3f} of its floor (goal {report['goal']})"
-                  for x in report['layers'] if x['visible_share'] < report['goal']]
-        if report['overall']['visible_share'] < report['goal']:
-            errors.append(f"cover: all layers show {report['overall']['visible_share']:.3f} of the floor (goal "
-                          f"{report['goal']})")
-        return errors, f'extract cover fails ({shares})'
-    if R.name == 'decorator':
-        from . import decorcheck as check
-    else:
-        from . import drawcheck as check
-    problem = round_problem(folder, R)
-    res = check.run(bundle, folder, repo, count=False)
-    errors = [f'{e["check"]}: {e["message"]}' + (f' at ({e["at"][0]:.0f}, {e["at"][1]:.0f})' if e.get('at') else '')
-              for e in res['errors']]
-    if errors:
-        return errors, f'{R.check} has {len(errors)} errors, see {os.path.join(folder, R.check + ".md")}'
-    # Its own run on out/ as it is decides (SPEC 29): a clean drawing passes even when the last counted round was
-    # of another version (one the agent then reverted) or found errors it fixed after. The cap still limits rounds.
-    return [], (f'{R.check} passed with {len(res["warnings"])} warnings in {rounds_used(folder, R)} rounds and '
-                f'{len(_log_lines(folder, PREVIEW_LOG))} previews' + (f' (agent-out\'s own run; {problem})'
-                                                                     if problem else ''))
+    """([error lines], summary) of the role's check on its sandbox outputs: extract cover on the surveyor's trim.
+    The other roles have no check: ([], a summary)."""
+    if R.name != 'surveyor':
+        return [], 'sandbox clean'
+    from . import extract
+    _, report, _ = extract.cover_all(bundle, trim=extract.read_trim(bundle, os.path.join(folder, 'out', R.outputs[0])))
+    shares = ', '.join(f"{x['layer']} {x['visible_share']:.3f}" for x in report['layers'])
+    if report['passed']:
+        return [], (f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f})")
+    errors = [f"cover: layer {x['layer']} shows {x['visible_share']:.3f} of its floor (goal {report['goal']})"
+              for x in report['layers'] if x['visible_share'] < report['goal']]
+    if report['overall']['visible_share'] < report['goal']:
+        errors.append(f"cover: all layers show {report['overall']['visible_share']:.3f} of the floor (goal "
+                      f"{report['goal']})")
+    return errors, f'extract cover fails ({shares})'
 
 
 def _copy_out(bundle, folder, R, findings, what, accepted=None):

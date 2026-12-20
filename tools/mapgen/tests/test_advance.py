@@ -3,7 +3,9 @@ the owner's commit, then agent-in for the next step and the prompt; it stops on 
 import json
 import os
 import subprocess
+import time
 import unittest
+from unittest import mock
 
 from tools.mapgen import advance as A
 from tools.mapgen import notes as N
@@ -78,21 +80,61 @@ class Advance(unittest.TestCase):
         self.assertIn('has not finished', text)
         self.assertEqual(A.in_flight(self.b)[0], 'cartographer')
 
-    def test_a_failed_stage_stops_for_the_coordinator(self):
+    def test_a_half_drawing_is_taken_as_it_is(self):
+        """No drawcheck (2026-12-19): agent-out takes the cartographer's drawing whatever it holds."""
         self.put(TS.HALF)
         code, text = self.advance()
+        self.assertEqual(code, 0, text)
+        self.assertIn('agent-out: copied drawing.svg', text)
+        self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
+
+    def test_a_failed_cover_stops_for_the_coordinator(self):
+        """The surveyor's cover check, the one role check left, stops the run; --rerun starts it again with the
+        errors as its feedback."""
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            json.dump({'format': 'remapster-trim/1', 'layers': []}, fh)
+        folder = sandbox.build(self.b, self.root, pin=False, role='surveyor')
+        trim = {'format': 'remapster-trim/1', 'layers': [{'name': 'ground'}]}
+        with open(os.path.join(folder, 'out', 'trim.json'), 'w') as fh:
+            json.dump(trim, fh)
+        for p in (mock.patch('tools.mapgen.extract.cover_all', return_value=(None, TS.COVER_FAILS, None)),
+                  mock.patch('tools.mapgen.extract.read_trim', return_value=trim),
+                  mock.patch('tools.mapgen.extract.build')):
+            p.start()
+            self.addCleanup(p.stop)
+        self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
+        code, text = self.advance()
         self.assertEqual(code, 1, text)
-        self.assertIn('agent-out: ', text)
-        self.assertIn("stop: agent-out refused the cartographer's drawing", text)
+        self.assertIn("stop: agent-out refused the surveyor's trim (cover)", text)
+        self.assertIn('errors: cover: layer ground shows 0.900 of its floor', text)
         self.assertIn(f'mapgen advance {self.b.map} --rerun', text)
         self.assertIsNone(A.in_flight(self.b))
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')     # the failure is committed
-        self.assertEqual(R.next_step(self.b)['step'], 'decide')
         code, text = self.advance(rerun=True)
         self.assertEqual(code, 0, text)
-        self.assertIn('send-back after agent-out refused your last attempt. Feedback: agent-out refused', text)
-        self.assertTrue(os.path.isdir(os.path.join(self.folder, 'previous')))
-        self.assertEqual(A.in_flight(self.b)[0], 'cartographer')
+        self.assertIn('extract cover failed on your last trim: cover: layer ground', text)
+        self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
+
+    def test_a_failed_compose_stops_for_the_coordinator(self):
+        """After the roles, advance composes; a failed compose stops the run and names the role whose file it could not
+        read. It is never accepted, only rerun."""
+        self.put(TS.PX_DRAWING)
+        self.assertEqual(self.advance()[0], 0)
+        sandbox._unlock(self.root)
+        for role in ('surveyor', 'decorator'):
+            N.record_run(self.b, role, 'agent-out')
+
+        def broken(bundle):
+            f = R.fail(bundle, 'compose', ['drawing.svg: not a valid drawing: no floor-L0'], 'compose failed')
+            return False, f'{bundle.map}: compose failed, recorded as {f["id"]}'
+        self.b.log('agent-out', time.time(), role='surveyor')            # the surveyor's agent is done
+        with mock.patch('tools.mapgen.cli.final_compose', side_effect=broken):
+            code, text = self.advance()
+        self.assertEqual(code, 1, text)
+        self.assertIn('compose failed, recorded as compose-failure-1', text)
+        self.assertIn('stop: compose failed with 1 errors', text)
+        self.assertIn('rerun the cartographer: mapgen agent-in 900 --role cartographer', text)
+        self.assertFalse([c for c in R.next_step(self.b)['commands'] if 'mapgen accept' in c])
 
     def test_the_owner_comes_from_settings_or_git_never_from_here(self):
         self.settings()

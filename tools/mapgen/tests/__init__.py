@@ -1,7 +1,6 @@
 """The mapgen test suite. It never writes into the configured work root: importing this package redirects the
 repository's own work root (bundle.work_root for this checkout) to a temporary folder, removed at exit. Tests that
-build a temporary repository keep that repository's own work root. `python -m tools.mapgen.tests.calibrate` is a tool,
-not a test, and undoes the redirect (calibrate.py)."""
+build a temporary repository keep that repository's own work root."""
 import atexit
 import os
 import shutil
