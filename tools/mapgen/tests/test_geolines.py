@@ -12,6 +12,7 @@ import numpy as np
 import shapely
 
 from tools.mapgen.geolines import clean as C
+from tools.mapgen.geolines import detect as D
 from tools.mapgen.geolines import walls as W
 
 SVG = '{http://www.w3.org/2000/svg}'
@@ -390,6 +391,66 @@ class Parallel(unittest.TestCase):
         groups = lambda res: [(lay.name, lines) for lay, (lines, _) in zip(layers, res)]
         self.assertEqual(W.svg(groups(ser)), W.svg(groups(par)))
         self.assertIsNone(W._LAYERS)
+
+
+class SurfaceBlocks(unittest.TestCase):
+    """Candidate pairs are tested in blocks (all at once, 235 and 230 took over 10 GB); the block size changes no
+    answer."""
+
+    def setUp(self):
+        r = np.random.default_rng(7)
+        at = np.c_[r.uniform(-30, 30, (400, 2)), r.uniform(-5, 5, 400)]
+        tri = at[:, None] + r.uniform(-6, 6, (400, 3, 3)) * [1, 1, 0.3]
+        tri[:20, 2] = tri[:20, 1]                                        # no area
+        tri[20:40, 1, :2] = tri[20:40, 0, :2]                            # upright
+        self.s = D.Surfaces(tri, np.ones(400, bool))
+        self.q = np.r_[r.uniform(-30, 30, (600, 2)), [[500.0, 500.0]], tri[40:80, 0, :2], [[-500.0, 0.0]]]
+        self.h = r.uniform(-5, 5, len(self.q))
+        self.ceiling = np.where(r.random(len(self.q)) < 0.3, np.inf, r.uniform(-4, 6, len(self.q)))
+
+    def ask(self, block):
+        old, D.PAIR_BLOCK = D.PAIR_BLOCK, block
+        try:
+            sizes = [(len(a), len(np.unique(a))) for a, _ in self.s._blocks(self.q)]
+            return self.s.top(self.q, self.ceiling), self.s.near(self.q, self.h, 1.5, 0.5), sizes
+        finally:
+            D.PAIR_BLOCK = old
+
+    def test_blocks_answer_as_one_go(self):
+        top, near, sizes = self.ask(10 ** 12)
+        self.assertEqual(len(sizes), 1)
+        self.assertTrue(np.isfinite(top).any() and np.isinf(top).any() and near.any() and not near.all())
+        for block in (1, 7, 100, 1000):
+            t, n, s = self.ask(block)
+            np.testing.assert_array_equal(t, top)
+            np.testing.assert_array_equal(n, near)
+            self.assertGreater(len(s), 1)
+            self.assertEqual(sum(k for k, _ in s), sizes[0][0])
+            self.assertTrue(all(k <= block or points == 1 for k, points in s))
+
+    def test_box_pairs_are_the_overlapping_ones_in_order(self):
+        r = np.random.default_rng(3)
+        A, B = [D.boxes(r.uniform(-20, 20, (n, 1, 3)) + r.uniform(-5, 5, (n, 3, 3)), 0.02) for n in (90, 120)]
+        hit = np.all((A[0][:, None] <= B[1][None]) & (B[0][None] <= A[1][:, None]), axis=2)
+        want = np.argwhere(hit)                                          # every pair tried, sorted by a, then b
+        self.assertGreater(len(want), 100)
+        old = D.PAIR_BLOCK
+        try:
+            for block in (1, 50, 1000, 10 ** 12):
+                D.PAIR_BLOCK = block
+                np.testing.assert_array_equal(np.stack(D.pairs(A, B), 1), want)
+        finally:
+            D.PAIR_BLOCK = old
+        none = np.zeros((0, 3))
+        self.assertEqual([len(x) for x in D.pairs((none, none), B)], [0, 0])
+        self.assertEqual([len(x) for x in D.pairs(A, (none, none))], [0, 0])
+
+    def test_no_points_and_no_triangles(self):
+        none = np.zeros((0, 2))
+        self.assertEqual((len(self.s.top(none, np.zeros(0))), len(self.s.near(none, np.zeros(0), 1, 1))), (0, 0))
+        empty = D.Surfaces(np.zeros((3, 3, 3)), np.zeros(3, bool))
+        self.assertTrue(np.isinf(empty.top(self.q, self.ceiling)).all())
+        self.assertFalse(empty.near(self.q, self.h, 1, 1).any())
 
 
 class WallsSvg(unittest.TestCase):
