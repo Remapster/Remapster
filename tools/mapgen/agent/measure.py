@@ -536,16 +536,19 @@ def cut_at_doors(m, k, origin, doors, s, reach, min_area):
     lab, n = ndimage.label(m)                     # inner doors do not part the room from itself
     inn = set().union(*(np.unique(lab[i & m]) for _, i, _ in sides))
     for i in range(1, n + 1):
+        part = lab == i
+        if part.sum() / (k * k) / (s * s) < min_area:
+            m[part] = False                       # a sliver the cut left in a doorway, on either side
+            continue
         if i in inn:
             continue
-        part = lab == i
         away = any((part & o).any() for o, _, _ in sides)
         if not away:                              # touches no door: outside when it lies before an entrance near it
             c = np.array([uu[part].mean(), vv[part].mean()])
             away = any(np.hypot(*(c - d['frame'][0])) <= TRIGGER_FAR * s
                        and float((c - d['frame'][0]) @ d['frame'][2]) * d['out'] > 0
                        for d in doors if d['storey'] and d['out'])
-        if away or part.sum() / (k * k) / (s * s) < min_area:
+        if away:
             m[part] = False
     return m, slit & m, leaks
 
@@ -599,26 +602,35 @@ def room(a):
             if near is not None and not mask_polygon(part, k, origin).intersects(near):
                 continue
             keep |= part
+        return keep, f, k, origin
+
+    def cut_mask(keep, k, origin):
         mine = doors
         if not listed and keep.any():
             poly = mask_polygon(keep, k, origin)
             mine = [d for d in doors if d['geom'].distance(poly) <= s]
         keep, slit, leaks = cut_at_doors(keep, k, origin, mine, s, reach, a.min_area)
-        if a.open_doors:
+        if a.open_doors and slit.any():
             keep &= ~slit
-        return keep, f, k, origin, mine, leaks
+            lab, n = ndimage.label(keep)          # and the slivers the inner doors' cuts leave
+            for i in range(1, n + 1):
+                if (lab == i).sum() / (k * k) / (s * s) < a.min_area:
+                    keep[lab == i] = False
+        return keep, mine, leaks
     shown = {}
     for L in cand:
         shown[L] = room_mask(L)
     area = {L: float(v[0].sum() / (v[2] ** 2) / (s * s)) for L, v in shown.items()}
+    # by the area before the doors are cut: after it, layers that show the room alike differ by what the cut left
     layer = a.layer or max(cand, key=lambda L: (area[L], -cand.index(L)))
-    m, f, k, origin, mine, leaks = shown[layer]
+    m, f, k, origin = shown[layer]
+    m, mine, leaks = cut_mask(m, k, origin)
     data = {'sub_area': sa, 'layer': layer, 'h': hr, 'box': [round(x, 1) for x in (u0, v0, u1, v1)],
             'layers_shown': {L: round(v, 1) for L, v in area.items()}, 'notes': notes}
     lines = [f'room {sa}: height {hr[0]:g} to {hr[1]:g} yalm (± {a.htol:g}), box {u0:.0f} {v0:.0f} {u1:.0f} {v1:.0f} '
              f'({a.pad:g} yalm round brief.md\'s), sub-area boxes: {len(triggers) or "none in features.geojson"}']
     lines += [f'  {x}' for x in notes]
-    lines.append('  floor at that height per layer: ' + ', '.join(f'{L} {v:.1f} yalm²' for L, v in area.items())
+    lines.append('  floor at that height per layer, before the doors are cut: ' + ', '.join(f'{L} {v:.1f} yalm²' for L, v in area.items())
                  + f'; measured in {layer}')
     if not m.any():
         data.update(area_yalm2=0, d='', doors=[], under_upper=None, stacked=[])
@@ -700,7 +712,7 @@ def room(a):
             rest = ln.difference(cutter)
             rest = shapely.line_merge(rest) if rest.geom_type == 'MultiLineString' else rest
             for piece in getattr(rest, 'geoms', [rest]):
-                if piece.geom_type == 'LineString' and piece.length > 1:
+                if piece.geom_type == 'LineString' and piece.length > s:   # not a crumb at a jamb
                     parts.append(list(piece.coords))
         parts = _join_wrapped(parts)
         d = ' '.join('M' + ' L'.join(f'{x:.0f},{y:.0f}' for x, y in _dedupe(pts)) for pts in parts)
@@ -926,13 +938,8 @@ def drawn_floor(doc):
     svglabels.floor_all does; that file is not in every sandbox)."""
     import shapely
     Q = svgq()
-    parts = []
-    for it in doc.items:
-        if not (Q.FLOOR_LAYER.match(it.layer) or it.layer in ('interiors', 'context')):
-            continue
-        parts.append(it.area)
-        if it.layer == 'interiors' and it.area.is_empty:
-            parts += [shapely.make_valid(shapely.Polygon(pts)) for pts, _ in it.rings if len(pts) >= 3]
+    parts = [Q.outline_polygon(it) if it.layer == 'interiors' else it.area for it in doc.items
+             if Q.FLOOR_LAYER.match(it.layer) or it.layer in ('interiors', 'context')]
     return shapely.union_all([g for g in parts if not g.is_empty])
 
 

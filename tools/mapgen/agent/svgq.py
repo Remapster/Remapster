@@ -359,6 +359,35 @@ def even_odd(rings):
     return shapely.make_valid(geom)
 
 
+def join_pieces(pieces):
+    """Open pieces of outlines as rings: each end joined to the nearest end still free (its own piece's other end
+    too), the nearest pairs first, so a gap at a door is bridged there and not by closing each piece on itself."""
+    ends = [(i, e, p[e]) for i, p in enumerate(pieces) for e in (0, -1)]
+    pairs = sorted((math.dist(a[2], b[2]), n, m) for n, a in enumerate(ends) for m, b in enumerate(ends[:n]))
+    mate = {}
+    for _, n, m in pairs:
+        if n not in mate and m not in mate:
+            mate[n], mate[m] = m, n
+    rings, seen = [], set()
+    for first in range(len(pieces)):
+        ring, i, e = [], first, 0
+        while i not in seen:
+            seen.add(i)
+            ring += list(pieces[i]) if e == 0 else list(pieces[i])[::-1]
+            n = mate[2 * i + (1 if e == 0 else 0)]        # from this piece's far end to its mate
+            i, e = n // 2, (0 if n % 2 == 0 else -1)
+        if ring:
+            rings.append(ring)
+    return rings
+
+
+def outline_polygon(it):
+    """The inside of an outline drawn open at its doors: its closed rings, and its open pieces joined end to end."""
+    rings = join_pieces([pts for pts, closed in it.rings if not closed and len(pts) >= 2])
+    return shapely.make_valid(shapely.union_all(
+        [it.area] + [shapely.make_valid(Polygon(r)) for r in rings if len(r) >= 3]))
+
+
 def line_of(pts, closed):
     pts = list(pts)
     if closed and pts[0] != pts[-1]:
@@ -1504,7 +1533,7 @@ def cmd_labelspot(a):
             if el is None:
                 continue
             its = [it for it in d.items if it.el is el or el in it.el.iterancestors()]
-            area = shapely.union_all([it.area for it in its if not it.area.is_empty])
+            area = shapely.union_all([outline_polygon(it) if it.layer == 'interiors' else it.area for it in its])
             break
         if area is None or area.is_empty:
             raise Wrong(f'--within {a.within}: no element or area group with floor of that id')

@@ -172,7 +172,10 @@ def room_key(lab):
 
 
 def ring_polygon(it):
-    """The inside of an element: its area, else its rings closed (an outline drawn open at its doors)."""
+    """The inside of an element: of a room's outline, drawn open at its doors, with its pieces joined end to end
+    (svgq.outline_polygon); of any other its area, else each of its lines closed on itself."""
+    if it.layer == 'interiors':
+        return Q.outline_polygon(it)
     if not it.area.is_empty:
         return it.area
     polys = [shapely.make_valid(Polygon(pts)) for pts, _ in it.rings if len(pts) >= 3]
