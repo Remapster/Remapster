@@ -44,7 +44,7 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from
 | outline the floor round a point | `./mgpy measure.py outline 1060 980 1160 1080 --layer L1 --at 1100 1024 --into out/drawing.svg --area docks --data-layer floor-L1` |
 | draw a room, open at its doors | `./mgpy measure.py room 468 --open-doors --into out/drawing.svg --area room-468` |
 | find drops with no line | `./mgpy measure.py drops 836 798 1000 932 --layer L0 --drawing` |
-| open a wall at a door | `./mgpy svgq.py cut wall-12 --door _6us` |
+| open a wall at a door | `./mgpy svgq.py cut wall-43 --door _6us` |
 | close wall ends that nearly meet | `./mgpy svgq.py snap --box 836 798 1000 932 --apply` |
 | move walls under a bridge to `walls-hidden` | `./mgpy svgq.py split-hidden --box 836 798 1000 932` |
 | find loose ends and gaps | `./mgpy svgq.py lint` |
@@ -68,7 +68,7 @@ Each piece sits in its area group and names its layer:
 
 - Only `path`, `polygon`, `polyline`, `line`, `rect`, `circle` and `ellipse`, with classes from `tokens.css`. No text, images, transforms or inline styles.
 - Whole px, few points. Lines that meet share the same end point.
-- Keep a traced line's id (`t...`) when you move, straighten or cut it. A traced line drawn as a ledge is `ledge-t...`. For a line of your own use `id="auto"`.
+- Keep a traced line's id (`wall-t...`) when you move, straighten or cut it. A traced line drawn as a ledge is `ledge-t...`. For a line of your own use `id="auto"`.
 
 ## Rules
 
@@ -80,7 +80,7 @@ Each piece sits in its area group and names its layer:
 - Simplify as the game's map does: long straight runs, no small nooks or jogs.
 - Draw all the floor, also where nobody walks: under a fountain, behind a counter, under a planter.
 - A bridge is a plain piece on the upper level. The street runs on below it, its walls in `walls-hidden`.
-- **Rooms**: one outline per room: open at each door, as wide as the door, and nowhere else. Leave it empty.
+- **Rooms**: one outline each, open at each door, as wide as the door, and nowhere else. Leave it empty.
 - The floor between a room and its door belongs to `interiors` too.
 - Stacked rooms each get their own outline, even where they cross.
 - Remove the empty group of a room the brief does not list.
