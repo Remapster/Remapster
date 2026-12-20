@@ -14,8 +14,10 @@ archive/ counts, whatever follows its date (`-2`, `-<worktree>`, a misc archive)
 then by name; one with no leading date goes first. It never touches runs/ or cache/, and only warns if still above
 PRUNE_AT. Each archive and deletion is logged and appended to archive/archive.log.
 """
+import contextlib
 import datetime
 import logging
+import lzma
 import os
 import re
 import shutil
@@ -23,6 +25,7 @@ import subprocess
 import tarfile
 
 from .bundle import Bundle, local_settings, map_parts, work_root
+from .imgio import atomic_write
 
 log = logging.getLogger('mapgen')
 
@@ -55,6 +58,12 @@ def _entries(folder):
     return out
 
 
+def _drain(tf):
+    """Read what is left of an open .tar.xz: tarfile stops at the tar's end, before the checksum xz ends with."""
+    while tf.fileobj.read(1 << 20):
+        pass
+
+
 def archive(bundle, today=None):
     """Archive the map's run folder and delete it. Returns the archive's path. SystemExit when there is no run or the
     archive does not read back whole (the run is then left as it was)."""
@@ -83,9 +92,10 @@ def archive(bundle, today=None):
                     with tf.extractfile(m) as fh:
                         while fh.read(1 << 20):
                             pass
+            _drain(tf)
         if got != want:
             raise tarfile.TarError(f'{len(want - got)} entries missing')
-    except (tarfile.TarError, OSError, EOFError) as e:
+    except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:
         os.remove(tmp)
         raise SystemExit(f'{path}: the archive does not read back ({e}); {src} kept')
     os.replace(tmp, path)
@@ -93,6 +103,71 @@ def archive(bundle, today=None):
     shutil.rmtree(src)
     _note(bundle.repo, f'archived {src} to {os.path.basename(path)} ({os.path.getsize(path) // 1024} KiB)')
     return path
+
+
+UNREAD = 'unread.txt'                       # in <run>/seed/: the archive that could not be read whole
+SEED_MAX = 5_000_000                        # bytes: a bigger scratch file is a picture or a dump, not a script
+
+
+def last_archive(bundle):
+    """The map's newest archived run, or None."""
+    zone, n = map_parts(bundle.map)
+    folder, best = archive_dir(bundle.repo), []
+    for name in os.listdir(folder) if os.path.isdir(folder) else []:
+        m = re.fullmatch(rf'(\d{{4}}-\d{{2}}-\d{{2}})-{zone}-{n}(?:-(\d+))?\.tar\.xz', name)
+        if m:
+            best.append((m.group(1), int(m.group(2) or 1), name))
+    return os.path.join(folder, max(best)[2]) if best else None
+
+
+def seed_scratch(bundle, sandbox, dst):
+    """Copy the scratch files a role's sandbox had in the map's last archived run into `dst` (tooling plan C.5). The
+    archive is read once per run, for every role: <run>/seed/<sandbox>/. Left out: what a sandbox may not hold
+    (sandbox.verify), links, and files over SEED_MAX. An archive that does not read back whole gives what can be read
+    (seed_unread names it). Returns how many files were copied."""
+    from .sandbox import WITHHELD
+    seeds = os.path.join(bundle.root, 'seed')
+    if not os.path.isdir(seeds):
+        src, tmp = last_archive(bundle), seeds + '.tmp'
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        top, p = '/'.join(map_parts(bundle.map)), None
+        try:
+            with tarfile.open(src, 'r:xz') if src else contextlib.nullcontext(()) as tf:
+                for m in tf:
+                    got = re.fullmatch(rf'{top}/([\w-]+)/scratch/(.+)', m.name)
+                    name = os.path.basename(m.name)
+                    if not got or not m.isfile() or m.size > SEED_MAX or '..' in m.name.split('/') \
+                            or name.startswith('art.') or name in WITHHELD or 'img/maps' in m.name \
+                            or '__pycache__' in m.name:
+                        continue
+                    p = os.path.join(tmp, got.group(1), *got.group(2).split('/'))
+                    os.makedirs(os.path.dirname(p), exist_ok=True)
+                    with tf.extractfile(m) as fh, open(p, 'wb') as to:
+                        shutil.copyfileobj(fh, to)
+                    p = None
+                if src:
+                    _drain(tf)
+        except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:      # a convenience: the run goes on
+            log.warning(f'{src}: not all scratch files of the last run could be read: {e}')
+            if p and os.path.exists(p):           # half a file
+                os.remove(p)
+            atomic_write(os.path.join(tmp, UNREAD), os.path.basename(src) + '\n')
+        os.replace(tmp, seeds)
+    mine = os.path.join(seeds, sandbox)
+    if not os.path.isdir(mine):
+        return 0
+    shutil.copytree(mine, dst, dirs_exist_ok=True)
+    return len(_entries(mine))
+
+
+def seed_unread(bundle):
+    """The name of the map's last archive when seed_scratch could not read it whole, or None."""
+    p = os.path.join(bundle.root, 'seed', UNREAD)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding='utf-8') as fh:
+        return fh.read().strip()
 
 
 def runs(repo='.'):

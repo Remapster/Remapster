@@ -480,7 +480,7 @@ class Sandbox(unittest.TestCase):
     def test_files(self):
         self.assertTrue(self.folder.endswith('review-in'))
         man = sandbox.read_manifest(self.folder)
-        for rel in ('skill/SKILL.md', 'skill/reviewing.md', 'skill/cells.py', 'ximap.py', 'svgq.py', 'svgreach.py',
+        for rel in ('skill/SKILL.md', 'skill/reviewing.md', 'skill/cells.py', 'ximap.py', 'svgq.py', 'svgreach.py', 'svgedit.py',
                     'measure.py', 'style/style-sheet.md',
                     'rules/cartographer/drawing.md', 'rules/decorator/decorating.md', 'rules/decorator/labels.md',
                     'rules/surveyor/trimming.md', 'map.svg', 'roles.svg', 'drawing.svg', 'decor.svg', 'labels.json',

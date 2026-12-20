@@ -1,12 +1,15 @@
 """The findings file (findings.py, tooling plan section C): schema round-trip, the reviewer's delta merge, ids never
 reused, role replies and the loop-end rule. Made-up maps only."""
+import contextlib
+import io
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
 
-from tools.mapgen import findings as F
+from tools.mapgen import cli, findings as F, notes as N, review as R
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.sandbox import TRACES
 
@@ -267,6 +270,117 @@ class LoopEnd(unittest.TestCase):
         self.assertEqual(len(rep), 4, rep)                       # not yours, unknown, bad reply, F002 unanswered
         self.assertTrue(rep[-1].endswith('F002'))
         self.assertEqual(F.add_replies(self.doc, 'cartographer', 'nope', 1, 1)[0][:8], 'replies:')
+
+
+class Commands(unittest.TestCase):
+    """`mapgen findings`, and the migration of the reviews of before 2026-12-19 on 246 as it was committed."""
+    OLD = 'b5aecf4'
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.b = Bundle('246', repo=self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+        p = mock.patch('tools.mapgen.cli.Bundle', side_effect=lambda m: Bundle(m, repo=self.tmp.name))
+        p.start()
+        self.addCleanup(p.stop)
+        p = mock.patch('tools.mapgen.cli.write_readme')
+        p.start()
+        self.addCleanup(p.stop)
+
+    def mg(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cli.main(['findings', *args]), 0)
+        return out.getvalue()
+
+    def test_list_reply_render(self):
+        doc = F.new('246')
+        F.merge_delta(doc, delta([new(), new(agent='decorator', cell='B-2')]), 1, 1)
+        F.save(self.b, doc)
+        self.assertEqual(json.loads(self.mg('list', '246', '--agent', 'decorator', '--open'))['id'], 'F002')
+        self.assertEqual(json.loads(self.mg('list', '246', '--cell', 'B-2'))['id'], 'F002')
+        said = self.mg('reply', '246', 'F002', '--by', 'Akaden', '--text', 'Fine as it is.', '--status', 'accepted')
+        self.assertIn("F002 (med, for the decorator, accepted): Akaden's word added", said)
+        f = F.load(self.b)['findings'][1]
+        self.assertEqual((f['status'], f['history'][-1]['by']), ('accepted', 'Akaden'))
+        self.assertEqual(F.replies_since(F.load(self.b)), ['F002'])
+        for p in self.mg('render', '246').split():
+            with open(p) as fh:
+                self.assertIn('F00', fh.read())
+        with contextlib.redirect_stderr(io.StringIO()):
+            for bad in (('list',), ('reply', '246'), ('list', '246', 'F001'), ('list', '246', '--cell', 'Z-9'), ()):
+                with self.assertRaises(SystemExit):
+                    cli.main(['findings', *bad])
+
+    def old_map(self):
+        root = os.path.join(os.path.dirname(__file__), '..', '..', '..')
+        git = lambda *a: subprocess.run(['git', '-C', root, *a], capture_output=True, text=True, encoding='utf-8')
+        names = git('ls-tree', '--name-only', self.OLD, 'zones/246/map1/').stdout.split()
+        if not names:
+            self.skipTest(f'{self.OLD} is not in this clone')
+        os.makedirs(self.b.zone)
+        for n in names:
+            if n.endswith(('.json', '.geojson')) and 'heightmap' not in n:
+                with open(os.path.join(self.b.zone, os.path.basename(n)), 'w', encoding='utf-8') as fh:
+                    fh.write(git('show', f'{self.OLD}:{n}').stdout)
+
+    def test_migrate(self):
+        """Every old id has a new one; repeats share one; the machine's notes are gone; nothing else moved, and what
+        comes next on the map is the same."""
+        self.old_map()
+        old = {f['id']: f for lp in R.record(self.b)['loops'] for x in lp['rounds'] for f in x['findings']}
+        fixes = [n['id'] for n in N.notes(self.b) if n['kind'] == 'fix']
+        left = {r: [f for f in N.handoff(self.b, r) if not f['id'].startswith('review-')] for r in N.ROLES}
+        state = lambda: ([R.role_done(self.b, r) for r in R.AGENTS], N.stale(self.b), R.notes_only(self.b),
+                         R.summary(self.b).split(',')[0])
+        before = state()
+        self.assertTrue(N.problems(self.b))                                # says to migrate
+        self.assertIn('18 old ids are now 15 findings', self.mg('migrate', '246'))
+        doc = F.load(self.b)
+        table = doc['migrated']
+        self.assertEqual(set(table), set(old))
+        self.assertLessEqual(set(fixes), set(table))
+        self.assertEqual(table['review-1-3-02'], table['review-1-1-07'])   # "This repeats review-1-2-05 and review-1-1-07"
+        for i, f in old.items():
+            self.assertEqual(F.find(doc, table[i])['agent'], f['agent'])
+        for f in R.record(self.b)['loops'][0]['rounds'][-1]['findings']:
+            self.assertEqual(F.find(doc, f['id'])['status'], 'open')       # nobody reviewed their fixes
+            self.assertEqual(F.find(doc, f['id'])['text'], next(
+                old[i]['description'] for i in reversed(list(table)) if table[i] == f['id']))
+        said = F.find(doc, table['review-1-3-03'])['history'][-1]
+        self.assertEqual((said['by'], said['round'], 'reply' in said), ('cartographer', 3, False))
+        self.assertEqual([n for n in N.notes(self.b) if n['kind'] == 'fix'], [])
+        self.assertEqual({r: N.handoff(self.b, r) for r in N.ROLES}, left)
+        self.assertEqual(state(), before)
+        self.assertEqual(N.problems(self.b), [])
+        self.assertIn('nothing to migrate', self.mg('migrate', '246'))
+
+    def test_migrate_reopens_every_finding_a_text_repeats(self):
+        from tools.mapgen import findings_migrate as M
+        doc = F.new('246')
+        new = {'agent': 'decorator', 'severity': 'med', 'category': 'missing', 'text': 'x'}
+        F.merge_delta(doc, {'new': [{**new, 'cell': c} for c in ('H-9', 'I-9', 'J-9')]}, 1, 1)
+        table = {'review-1-1-01': 'F001', 'review-1-1-02': 'F002', 'review-1-1-03': 'F003'}
+        listed = [{'agent': 'decorator', 'cell': 'H-9', 'severity': 'med', 'category': 'missing',
+                   'description': 'This repeats review-1-1-01 and review-1-1-02, still not done.'}]
+        delta, goes_on = M._delta(doc, table, listed)
+        self.assertEqual(goes_on, ['F001'])
+        F.merge_delta(doc, delta, 1, 2)
+        self.assertEqual([f['status'] for f in doc['findings']], ['open', 'open', 'fixed'])
+        self.assertIn('still not done', doc['findings'][1]['history'][-1]['text'])
+
+    def test_migrate_loses_no_note(self):
+        """A `fix` note of no recorded review has no new id: nothing is written."""
+        self.old_map()
+        p = N.notes_path(self.b, 'decorator')
+        with open(p, encoding='utf-8') as fh:
+            raw = fh.read().replace('"id": "review-1-1-07"', '"id": "review-9-1-07"')
+        with open(p, 'w', encoding='utf-8') as fh:
+            fh.write(raw)
+        with self.assertRaises(SystemExit) as e:
+            self.mg('migrate', '246')
+        self.assertIn('review-9-1-07: in no review', str(e.exception))
+        self.assertFalse(os.path.exists(F.path(self.b)))
 
 
 class Reading(unittest.TestCase):

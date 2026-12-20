@@ -35,6 +35,9 @@ Build Recast once; it is fetched into `build/third_party/` and checked against a
 ./mg timings 245
 ./mg decide 245 --what W --why Y --by WHO
 ./mg review 245 --by Akaden
+./mg findings list 245 [--agent decorator] [--open] [--cell H-9]
+./mg findings reply 245 F012 --by Akaden --text T [--status accepted] [--severity low]
+./mg findings render 245
 ./mg workdir
 ./mg archive 245
 ./mg notes approve 245 --role decorator --by Akaden --pr <PR URL>

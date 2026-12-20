@@ -341,9 +341,11 @@ def cmd_copy(a):
             el = d.by_id.get(i)
             tokens = [] if el is None else el.get(JOINED_GONE).split()
             left = [t for t in tokens if key_of(t.partition('@')[0]) != ln.key]
+            at = lambda h: f'{h} yalm' if h else 'no height'
             text.append(f'left out: {ln.id}, in {JOINED_GONE} of {i}, which is still drawn there. First delete {i} '
-                        f'(svgq rm {i}), or, when {i} is no longer drawn on this line (cut or reshape it), take the id '
-                        f'off it: svgq set {i} "{JOINED_GONE}={" ".join(left)}"')
+                        f'(svgq rm {i}), or, when {i} is no longer drawn on this line (cut or reshape it) or when it '
+                        f'is a wall on another level ({i}: {at(el.get("data-h") if el is not None else None)}, '
+                        f'{ln.id}: {at(ln.h)}), take the id off it: svgq set {i} "{JOINED_GONE}={" ".join(left)}"')
     if other:
         text.append('on another layer than --layer, left out: ' + ', '.join(f'{ln.id} ({ln.layer})' for ln in other))
     Q.emit(a, {'file': d.label, 'area': a.area, 'added' if not a.dry_run else 'would_add': [ln.id for ln in new],

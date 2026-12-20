@@ -73,39 +73,14 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-20",
+   "what": "the reviews of before 2026-12-19 moved to findings.json; the recorded blobs of the notes files follow"
   }
  ],
  "findings": [
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-3-01",
-   "text": "Not fixed, by instruction: drawing the parts of rooms 461 and 460 under the walkway (floor-1305, floor-1306, floor-24, floor-25) in walls-hidden made drawcheck fail: 'rooms: sub-area 460: 0.65 of its floor is inside a closed shape in interiors (want 0.85)', the same for 461 (0.65), and 'empty rooms: a 2.7 yalm line in walls-hidden is inside the room of sub-area 460 at (997.6, 1184.3)'. The passing version (solid interiors outlines) is kept; coordinator to decide.",
-   "applies_to": {
-    "box": [
-     960,
-     1075,
-     1060,
-     1215
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-3-03",
-   "text": "Cut wall-1049, wall-1053 and wall-1295 at G-11/a3. Merged about 50 other joiner stubs into the walls they meet (points unchanged), so lint now lists 3 stubs: wall-970, wall-1300 (joiners across layers) and wall-928 (end of a traced line before it runs on hidden under bar P12).",
-   "applies_to": {
-    "box": [
-     832,
-     1408,
-     864,
-     1440
-    ]
-   },
-   "units": "px"
-  },
   {
    "by": "cartographer",
    "at": "2026-12-19",

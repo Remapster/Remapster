@@ -13,7 +13,11 @@ the roles whose approval no longer stands, `notes approve <map> --role R --by WH
 an approval, `notes pending <map> --role R --by WHO --what WHY` a role's outputs as pending (SPEC 21) and `notes add
 <map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. `next <map>` says what step comes
 next on the map, review loop included, and `review <map> --by WHO` starts a new review loop on a finished map (SPEC
-27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `run <map>` takes the run one step on (the
+27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `findings list <map> [--agent R] [--open]
+[--status S] [--cell C]` prints the map's findings as the round messages quote them, `findings reply <map> F012 --by WHO
+--text T [--status S] [--severity V]` adds a person's word to one, which settles it, `findings render <map>` writes
+review.md and the pull request's section into the run's review/, and `findings migrate <map>` moves the reviews of before
+2026-12-19 into findings.json. `run <map>` takes the run one step on (the
 data stages, the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
 stops for the owner; `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the owner. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
@@ -180,6 +184,47 @@ def final_compose(bundle):
     return True, f'{bundle.map}: {r or "no drawing.svg, nothing composed"}'
 
 
+def findings_main(a, p):
+    """`mapgen findings list | reply | render | migrate` (tooling plan C.3)."""
+    from . import findings as F
+    how, rest = a.maps[0] if a.maps else '', a.maps[1:]
+    if not {'list': len(rest) == 1, 'reply': len(rest) == 2, 'render': rest, 'migrate': rest}.get(how):
+        p.error('findings list <map> [--agent R] [--open] [--status S] [--cell C] | reply <map> F012 --by WHO --text T '
+                '[--status S] [--severity V] | render <map> | migrate <map> ...')
+    if how == 'migrate':
+        from . import findings_migrate
+        for m in rest:
+            table = findings_migrate.migrate(Bundle(m), a.by or 'runner')
+            print(f'{m}: ' + (f'{len(table)} old ids are now {len(set(table.values()))} findings in findings.json: '
+                              + ', '.join(f'{k} {v}' for k, v in table.items()) if table else 'nothing to migrate'))
+        return 0
+    if how == 'render':
+        from .imgio import atomic_write
+        for m in rest:
+            b = Bundle(m)
+            doc = F.load(b)
+            os.makedirs(b.review, exist_ok=True)
+            for name, text in (('review.md', F.render(doc)), ('pr-findings.md', F.render_pr(doc))):
+                atomic_write(os.path.join(b.review, name), text)
+                print(os.path.join(b.review, name))
+        return 0
+    b = Bundle(rest[0])
+    doc = F.load(b)
+    if how == 'reply':
+        F.person(doc, rest[1], a.by, a.text, status=a.status, severity=a.severity)
+        F.save(b, doc)
+        f = F.find(doc, rest[1])
+        print(f'{b.map}: {f["id"]} ({f["severity"]}, for the {f["agent"]}, {f["status"]}): {a.by}\'s word added')
+        return 0
+    try:
+        found = F.select(doc, agent=a.agent, open_only=a.open, cell=a.cell, status=a.status)
+    except ValueError as e:
+        p.error(str(e))
+    if found:
+        print(F.entries(found))
+    return 0
+
+
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
@@ -197,7 +242,7 @@ def main(argv=None):
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'view',
+                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view',
                                                 'trim'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
@@ -207,13 +252,22 @@ def main(argv=None):
     p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator', 'reviewer'],
                    help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21); '
                    'notes add: whose notes (reviewer: for the reviewer to check, SPEC 27)')
-    p.add_argument('--by', help='notes approve, notes pending, notes add, review, accept, reruns, decide: who records it')
+    p.add_argument('--by', help='notes approve, notes pending, notes add, review, accept, reruns, decide, findings reply: who records it')
     p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why; '
                    'decide: the decision')
     p.add_argument('--pr', help='notes approve: the pull request whose merge is the approval')
     p.add_argument('--id', help='notes add: the note\'s id')
     p.add_argument('--kind', help='notes add: exclude, floor, review, draw, note, ... (notes.py)')
-    p.add_argument('--text', help='notes add: the instruction, in your own words; a place in it is kept as written, so say px '
+    p.add_argument('--finding', action='append', metavar='ID', help='notes add: the finding the note is about (F012); may '
+                   'be repeated')
+    p.add_argument('--agent', choices=['surveyor', 'cartographer', 'decorator', 'data', 'compose'], help='findings '
+                   'list: only those for this one')
+    p.add_argument('--open', action='store_true', help='findings list: only the open ones')
+    p.add_argument('--cell', help='findings list: only those in or over this cell (H-9) or sub-cell (H-9/b3)')
+    p.add_argument('--status', choices=['open', 'fixed', 'withdrawn', 'accepted'], help='findings list: only these; '
+                   'findings reply: set it')
+    p.add_argument('--severity', choices=['critical', 'high', 'med', 'low'], help='findings reply: set it')
+    p.add_argument('--text', help='findings reply: what you have to say; notes add: the instruction, in your own words; a place in it is kept as written, so say px '
                    '(2048 px map) or map units')
     p.add_argument('--why', help='notes add: the reason for it; review: why the map is reviewed again; accept: why the '
                    'failure is let through; decide: why')
@@ -258,14 +312,16 @@ def main(argv=None):
         for path in gallery.build():
             print(path)
         return 0
+    if a.stage == 'findings':
+        return findings_main(a, p)
     if a.stage == 'notes' and a.maps[:1] == ['add']:
         from . import notes
         if len(a.maps) != 2:
             p.error('notes add <map> --role R --by WHO --id ID --kind K --text T --why W [--box U0 V0 U1 V1 | '
-                    '--sub-area N | --feature F] [--reason R]')
+                    '--sub-area N | --feature F] [--reason R] [--finding F012]')
         applies = {k: v for k, v in (('box', a.box), ('sub_area', a.sub_area), ('feature', a.feature)) if v is not None}
         n = notes.add_note(Bundle(a.maps[1]), a.role, {'id': a.id, 'by': a.by, 'kind': a.kind, 'text': a.text,
-                                                        'why': a.why, 'applies_to': applies,
+                                                        'why': a.why, 'applies_to': applies, 'refs': a.finding,
                                                         **({'reason': a.reason} if a.reason else {})})
         print(f'{a.maps[1]}: {a.role} note {n["id"]} ({n["kind"]}) added by {n["by"]} on {n["at"]}')
         return 0

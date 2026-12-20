@@ -296,7 +296,7 @@ def note_hash(note):
 
 
 def note_hashes(bundle, roles):
-    """{'<role>:<id>': hash} of people's notes for these roles: the reviewer's `fix` notes are findings, not notes."""
+    """{'<role>:<id>': hash} of people's notes for these roles (a `fix` note of before 2026-12-19 is a finding)."""
     from . import notes as N
     return {f'{r}:{n["id"]}': note_hash(n) for r in roles for n in N.notes(bundle, r)
             if n.get('by') != 'reviewer'}
@@ -308,23 +308,9 @@ def changed_notes(old, new):
 
 
 def open_findings(bundle, role):
-    """The findings open for the role, verbatim but for their history: zones/findings.json (remapster-findings/1) when
-    there is one, else the `fix` notes the open review loop's last review sent the role."""
-    from . import notes as N
-    from . import review as R
-    p = os.path.join(bundle.zone, 'findings.json')
-    if os.path.exists(p):
-        with open(p, encoding='utf-8') as fh:
-            doc = json.load(fh)
-        if isinstance(doc, dict) and doc.get('format', '').startswith('remapster-findings/'):
-            return [{k: v for k, v in f.items() if k != 'history'} for f in doc.get('findings', [])
-                    if f.get('agent') == role and f.get('status') == 'open']
-    loop = R.active(R.record(bundle))
-    if not loop or not loop.get('rounds') or not loop['rounds'][-1].get('sent_back'):
-        return []
-    prefix = f'review-{loop["loop"]}-{loop["rounds"][-1]["round"]}-'
-    return [{k: v for k, v in n.items() if k != 'role'} for n in N.notes(bundle, role)
-            if n.get('kind') == 'fix' and str(n.get('id', '')).startswith(prefix)]
+    """The findings open for the role in the map's findings.json, worst first, verbatim but for their history."""
+    from . import findings as F
+    return [{k: v for k, v in f.items() if k != 'history'} for f in F.open_for(F.load(bundle), role)]
 
 
 # ---- the generator ------------------------------------------------------------------------------------------------------
@@ -362,6 +348,21 @@ def _told(bundle):
             if skipped else []) + (['About your last review:'] + [f'- {x}' for x in rest] if rest else [])
 
 
+def _answers(bundle, role):
+    """What agent-out has to say on the role's last answers: entries not taken, findings without one."""
+    e = next((x for x in reversed(runs(bundle, role)) if 'report' in x), {})
+    return ['About your last replies:'] + [f'- {x}' for x in e['report']] if e.get('report') else []
+
+
+def _prior(e):
+    """The lines on what a new sandbox starts with from the map's last run."""
+    out = [f'From the map\'s last run, for you to go on from: {", ".join(e["prior"])}.'] if e.get('prior') else []
+    if e.get('unread'):
+        out.append(f'The archive of the map\'s last run ({e["unread"]}) is damaged: files of its scratch/ '
+                   'may be missing or wrong.')
+    return out
+
+
 def _session(e):
     return 'New session' if e.get('new_session') else 'Same session'
 
@@ -394,6 +395,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
                       _list(cells) + (' (before/after crops cut)' if cells else ''))
         return '\n'.join([
             f'Review {n} of {MAX_REVIEWS} for map {bundle.map}{again}. {_session(e)}, same folder; START.md repeats this.',
+            *_prior(e),
             *_told(bundle),
             *_failed(e),
             f'Roles that reran: {_list(reran)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
@@ -410,10 +412,15 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
                      + (', '.join(e['changed_inputs']) + (' (old copies in previous/)' if e.get('previous') or
                                                           e.get('edits') else '') if e.get('changed_inputs')
                         else 'none') + '.')
+    lines += _prior(e)
     found = e.get('findings') or []
     lines.append('Open findings for you, verbatim: ' + ('none.' if not found else ''))
     first = ('id', 'agent', 'cell', 'box', 'ids', 'severity', 'category', 'status', 'loop', 'raised', 'title', 'text')
     lines += [json.dumps({x: f[x] for x in (*first, *f) if x in f}, ensure_ascii=False) for f in found]    # as the file
+    if found:
+        lines.append('Their history (earlier answers, people\'s words) is in findings.json. Answer each in '
+                     'out/replies.json: [{"id", "reply": "fixed|partly|refused|question", "text", "changed": [element ids]}].')
+    lines += _answers(bundle, role)
     lines += _failed(e)
     lines.append(f'Notes changed since your last run: {_list(e.get("notes_changed", []))}.')
     for w in e.get('remap', []):
