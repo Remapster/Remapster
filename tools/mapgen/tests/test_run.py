@@ -1,0 +1,848 @@
+"""Tooling plan B.3, B.4, B.6: `mapgen run` and `wait` with the fake launcher (canned outputs), whole loops on a made-up
+map; the claude -p launcher's command and its handling of sessions, with a stand-in for claude; the timings and the PR's
+text."""
+import contextlib
+import io
+import json
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+from tools.mapgen import advance as A
+from tools.mapgen import cli, compose, extract, findings as F, notes as N, review as R, run as U, sandbox, session as SN
+from tools.mapgen.tests import test_compose as TC
+from tools.mapgen.tests import test_review as TR
+from tools.mapgen.tests import test_sandbox as TS
+from tools.mapgen.tests.test_advance import ME
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+TRIM = '{"format": "remapster-trim/1", "layers": [{"name": "ground"}]}'
+PASSES = {'passed': True, 'goal': 0.98, 'layers': [{'layer': 'ground', 'visible_share': 1.0}],
+          'overall': {'visible_share': 1.0}}
+DECOR = TS.PX_DRAWING.replace(TS.PX_FLOOR, '<circle id="fountain" data-layer="landmarks" class="rm-s-landmark" '
+                              'cx="400" cy="300" r="20"/>')
+LABELS = json.dumps({'units': 'px', 'labels': []})
+LOW, MED = TR.finding(severity='low', cell='C-3'), TR.finding(severity='med')
+FIXED = [{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}]
+
+
+class Base(unittest.TestCase):
+    """A map with its data and no role's work, in a git repository; check, sheets, the cell pictures, the trim's replay
+    and the composing itself are stand-ins."""
+    def setUp(self):
+        self.repo = TC.TempRepo().__enter__()
+        self.repo.code()
+        self.root = self.repo.root
+        self.b = TS.make_map(self.repo)
+        self.git('init', '-q')
+        self.git('add', '-A', '--', 'zones', 'metadata')
+        self.git('commit', '-q', '-m', 'start', env={**os.environ, **ME})
+        with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
+            json.dump({'ownerName': 'The Owner', 'ownerEmail': 'owner@example.org'}, fh)
+        self.canned = tempfile.TemporaryDirectory()
+        self.composed, self.cover = [], [PASSES]
+        self.read_trim = extract.read_trim
+        self.final_compose, self.take_out = cli.final_compose, sandbox.take_out
+        for p in (mock.patch('tools.mapgen.sandbox.cut_cells', return_value=('1 cell', ['H-9'])),
+                  mock.patch('tools.mapgen.extract.build'),
+                  mock.patch('tools.mapgen.extract.read_trim', return_value={}),
+                  mock.patch('tools.mapgen.extract.cover_all', side_effect=lambda *a, **k: (None, self.cover.pop(0) if len(
+                      self.cover) > 1 else self.cover[0], None)),
+                  mock.patch('tools.mapgen.cli.final_compose', side_effect=self.compose),
+                  mock.patch('tools.mapgen.advance.report', return_value=mock.Mock(returncode=0, stdout='ok\n')),
+                  mock.patch('tools.mapgen.run.data_due', return_value=False)):
+            p.start()
+            self.addCleanup(p.stop)
+        self.can('surveyor', 1, **{'trim.json': TRIM})
+        self.can('cartographer', 1, **{'drawing.svg': TS.PX_DRAWING})
+        self.can('decorator', 1, **{'decor.svg': DECOR, 'labels.json': LABELS})
+
+    def tearDown(self):
+        sandbox._unlock(self.root)
+        self.canned.cleanup()
+        self.repo.__exit__()
+
+    def git(self, *args, env=None):
+        return subprocess.run(['git', '-C', self.root, *args], capture_output=True, text=True, check=True,
+                              env=env).stdout.strip()
+
+    def compose(self, bundle):
+        """compose: fails with the next of self.fail_with, else writes a map."""
+        errors = self.fail_with.pop(0) if getattr(self, 'fail_with', None) else None
+        self.composed.append(errors)
+        if errors:
+            f = R.fail(bundle, 'compose', [errors], 'compose failed')
+            return False, f'compose failed, recorded as {f["id"]}'
+        with open(os.path.join(bundle.zone, 'map.svg'), 'w') as fh:
+            fh.write(TR.MAP.replace('M20,20 L220,20"', f'M20,{20 + len(self.composed)} L220,20"'))
+        R.passed(bundle, 'compose')
+        R.step_done(bundle, 'compose')
+        return True, 'composed'
+
+    def can(self, role, k, **files):
+        d = os.path.join(self.canned.name, f'{role}-r{k}')
+        os.makedirs(d, exist_ok=True)
+        for name, text in files.items():
+            with open(os.path.join(d, name.replace('__', '.')), 'w') as fh:
+                fh.write(text)
+
+    def review(self, k, new=(), changes=(), **kw):
+        self.can('reviewer', k, **{'review-delta.json': json.dumps(TR.delta(new, changes, **kw))})
+
+    def step(self, **kw):
+        code, lines = U.run(self.b, self.root, pin=False, **kw)
+        self.said += lines
+        return code
+
+    def go(self, **kw):
+        """`mapgen run --launcher fake`, then wait."""
+        self.said = []
+        U.launcher_of(self.b, 'fake', self.canned.name, self.root)
+        code = U.wait(self.b, lambda: self.step(**kw), poll=0.01)
+        return code, '\n'.join(self.said)
+
+    def ran(self):
+        """The order the roles ran in, '<role><round>:<why>'."""
+        rows = [x for x in U.timing_rows(self.b) if x[1] in sandbox.ORDER]
+        doc = SN.load(self.b)
+        self.assertEqual(len(rows), sum(len(x['runs']) for x in doc['roles'].values()))
+        return [line.split(',')[0].split()[2] + line.split('round ')[1].split()[0]
+                for line in self.said if line.startswith('launched: the ')]
+
+    def message(self, role, k):
+        with open(os.path.join(self.b.root, 'sessions', f'{role}-r{k}.msg')) as fh:
+            return fh.read()
+
+    def why(self, role, k):
+        return SN.runs(self.b, role)[k - 1]['why']
+
+
+BUILD = ['surveyor1', 'cartographer1', 'decorator1', 'reviewer1']
+
+
+class Loops(Base):
+    def test_a_run_ends_with_no_open_medplus(self):
+        """Build, a review with a med finding, its fixes, a review that closes it."""
+        self.review(1, [MED, TR.finding('decorator', 'low', 'D-4'), TR.finding('data', 'high', 'A-1')])
+        self.review(2, [LOW], FIXED)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD + ['cartographer2', 'decorator2', 'reviewer2'])
+        self.assertEqual(SN.load(self.b)['end']['how'], 'review 2: no open med+')
+        self.assertEqual(SN.load(self.b)['state'], 'ended')
+        msg = self.message('cartographer', 2)
+        f = F.load(self.b)['findings']
+        self.assertIn('\n' + json.dumps({k: v for k, v in f[0].items() if k != 'history'}).replace('"fixed"', '"open"')
+                      + '\n', msg)                                         # verbatim
+        self.assertNotIn('F002', msg)
+        self.assertIn('"id": "F002"', self.message('decorator', 2))        # the low goes out too
+        self.assertEqual([self.why('cartographer', 2), self.why('decorator', 2), self.why('reviewer', 2)],
+                         ['findings', 'findings', 'review'])
+        self.assertIn('Open findings: 1 med, 1 low;', self.message('reviewer', 2))
+        log = self.git('log', '--format=%s').splitlines()
+        self.assertEqual(sum('review loop 1, review 1' in x for x in log), 1)        # one commit per review
+        self.assertEqual(sum(x.endswith(' cartographer') for x in log), 2)           # and per agent-out
+        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
+        rounds = SN.load(self.b)['rounds']
+        self.assertEqual([(x['n'], x['route'] and x['route']['first']) for x in rounds], [(1, 'cartographer'), (2, None)])
+        self.assertIn('compose_s', rounds[0])
+        with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:
+            body = fh.read()
+        for word in ('The run ended: review 2: no open med+.', 'Open lows, for the owner', 'Data and compose findings',
+                     'fake-cartographer, 2 runs', '| cartographer | 2 |'):
+            self.assertIn(word, body)
+        self.assertEqual(self.step(), 0)                                   # nothing more to do, and nothing done twice
+        self.assertEqual(sum(x.startswith('check') for x in self.said), 1)
+
+    def test_a_role_with_no_findings_reruns_with_none(self):
+        self.review(1, [TR.finding('surveyor', 'high', 'B-2')])
+        self.review(2, changes=FIXED)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD + ['surveyor2', 'cartographer2', 'decorator2', 'reviewer2'])
+        for role in ('cartographer', 'decorator'):
+            self.assertIn('Open findings for you, verbatim: none.', self.message(role, 2))
+            self.assertEqual(self.why(role, 2), 'upstream')
+
+    def test_it_ends_after_review_8_with_the_fixes(self):
+        self.review(1, [MED])
+        for k in range(2, 9):
+            self.review(k, changes=[{'id': 'F001', 'why': 'still there'}])
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran()[-3:], ['reviewer8', 'cartographer9', 'decorator9'])
+        self.assertEqual(SN.load(self.b)['end']['how'], '8 reviews; fixes after review 8 unreviewed')
+        self.assertEqual(len(self.composed), 9)
+
+    def test_a_failed_cover_resumes_the_surveyor(self):
+        self.cover[:] = [TS.COVER_FAILS, PASSES]
+        self.review(1)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['surveyor1', 'surveyor2', 'cartographer1', 'decorator1', 'reviewer1'])
+        self.assertEqual(self.why('surveyor', 2), 'cover')
+        self.assertIn('Failed stage, verbatim: extract cover failed on your last trim: cover: layer ground shows 0.900',
+                      self.message('surveyor', 2))
+
+    def test_a_failed_compose_resumes_the_role_whose_file_it_is(self):
+        self.fail_with = ['drawing.svg: not a valid drawing: no floor-L0', None, 'labels.json: no text']
+        self.review(1, [MED])
+        self.review(2, changes=FIXED)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD[:3] + ['cartographer2', 'decorator2', 'reviewer1', 'cartographer3',
+                                                  'decorator3', 'decorator4', 'reviewer2'])
+        self.assertEqual([self.why('cartographer', 2), self.why('decorator', 2), self.why('decorator', 4)],
+                         ['compose', 'upstream', 'compose'])
+        self.assertIn('Failed stage, verbatim: compose failed: drawing.svg: not a valid drawing: no floor-L0',
+                      self.message('cartographer', 2))
+        self.assertNotIn('compose failed', self.message('decorator', 2))
+        self.assertEqual(len(self.composed), 4)
+
+    def test_a_held_review_is_sent_again(self):
+        self.can('reviewer', 1, **{'review-delta.json': json.dumps({'summary': 'fine'})})                 # no `new`
+        self.can('reviewer', 2, **{'review-delta.json': json.dumps({'findings': [], 'nothing': 1})})      # nothing known
+        self.review(3)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD + ['reviewer2', 'reviewer3'])
+        self.assertEqual([self.why('reviewer', 2), self.why('reviewer', 3)], ['resend', 'refused'])
+        msg = self.message('reviewer', 2)
+        self.assertIn('Review 1 of 8 for map 900 again, the same review.', msg)
+        self.assertIn('NOT TAKEN from your last review, send it again if it still holds:\n- new: missing', msg)
+        self.assertIn('nothing in it that is known', self.message('reviewer', 3))
+        self.assertEqual(SN.load(self.b)['end']['how'], 'review 1: no open med+')
+        self.assertEqual(len(R.record(self.b)['loops'][0]['rounds']), 1)
+
+    def test_a_reviewer_that_leaves_nothing_stops_for_the_owner(self):
+        code, text = self.go()
+        self.assertEqual(code, 1, text)
+        self.assertEqual(self.ran()[-4:], [f'reviewer{k}' for k in range(1, 5)])
+        self.assertIn("agent-out refused the reviewer's attempt 4 times running: the owner decides", text)
+
+    def test_a_failed_session_stops_and_resumes(self):
+        self.can('cartographer', 1, exit='1', reply__txt='API Error: usage limit')
+        code, text = self.go()
+        self.assertEqual(code, 1, text)
+        self.assertIn("the cartographer's session failed: exit 1: API Error: usage limit. `mapgen run 900` resumes it",
+                      text)
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))    # nothing was taken
+        os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))
+        self.review(1)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), [x for x in BUILD if x != 'surveyor1'])           # the same round, not another
+        self.assertEqual(len(SN.runs(self.b, 'cartographer')[0]['failed_launches']), 1)
+
+    def test_a_new_loop_after_people_add_notes(self):
+        self.review(1)
+        self.assertEqual(self.go()[0], 0)
+        N.add_note(self.b, 'reviewer', {'id': 'stairs', 'by': 'Akaden', 'kind': 'note', 'why': 'before the PR',
+                                        'text': 'Look at the north stairs.'})
+        cwd = os.getcwd()
+        os.chdir(self.root)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                cli.main(['review', '900', '--by', 'Akaden'])
+        finally:
+            os.chdir(cwd)
+        self.assertEqual(SN.load(self.b)['state'], 'review')               # live again: never archived
+        self.review(2, notes={'reviewer:stairs': 'followed'})
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['reviewer2'])                        # the same session
+        self.assertEqual([x['loop'] for x in F.load(self.b)['rounds']], [1, 2])
+        self.assertEqual(SN.load(self.b)['state'], 'ended')
+
+    def test_a_new_run_on_a_reviewed_map(self):
+        """The run folder is new, the map's record is not: its reviewer has seen no cell, and a role's first run may
+        come with findings."""
+        self.review(1)
+        self.assertEqual(self.go()[0], 0)
+        sandbox._unlock(self.b.root)
+        shutil.rmtree(self.b.root)
+        self.assertTrue(sandbox.first_review(self.b))
+        R.start(self.b, 'Akaden', 'people added notes')
+        self.review(1, [MED])
+        self.review(2, changes=FIXED)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['reviewer1', 'cartographer1', 'decorator1', 'reviewer2'])
+        self.assertIn('This is a first run.\nOpen findings for you, verbatim: \n{"id": "F001"',
+                      self.message('cartographer', 1))
+
+    def test_one_run_at_a_time(self):
+        self.said = []
+        with U._flock(os.path.join(self.b.root, 'run.lock')):
+            self.assertEqual(self.step(launcher=U.Fake()), 1)
+        self.assertIn('another `mapgen run` is at work', self.said[-1])
+        self.assertIsNone(A.in_flight(self.b))
+
+    # ---- the second review of #66: stops at any point, and output nobody foresaw
+
+    def stopped(self, what, after=False, **kw):
+        """Run steps with mg killed at its next call of `what`, before it did anything or (`after`) when it had."""
+        real = self.real(what)
+        hit = []
+
+        def die(*a, **k):
+            if hit:
+                return real(*a, **k)
+            hit.append(1)
+            if after:
+                real(*a, **k)
+            raise KeyboardInterrupt
+        with mock.patch(f'tools.mapgen.{what}', side_effect=die):
+            with self.assertRaises(KeyboardInterrupt):
+                self.go(**kw)
+
+    def real(self, what):
+        mod, _, name = what.rpartition('.')
+        return getattr(__import__(f'tools.mapgen.{mod}', fromlist=[name]), name)
+
+    def test_a_list_in_the_delta_file_closes_nothing(self):
+        """`[]` read as the whole list of old marked F001 fixed and ended the run; one without cells crashed."""
+        self.review(1, [MED])
+        self.can('reviewer', 2, **{'review-delta.json': '[]'})
+        self.can('reviewer', 3, **{'review-delta.json': json.dumps([{'agent': 'cartographer', 'text': 'x'}])})
+        self.review(4, changes=FIXED)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD + ['cartographer2', 'decorator2', 'reviewer2', 'reviewer3', 'reviewer4'])
+        for k in (3, 4):
+            self.assertIn('review-delta.json: want an object, {"format": "remapster-review-delta/1", "new": [...]',
+                          self.message('reviewer', k))
+        self.assertEqual([(x['round'], len(x.get('skipped', []))) for x in F.load(self.b)['rounds']], [(1, 0), (2, 0)])
+
+    def test_stopped_while_it_cuts_the_cells(self):
+        """The cells are cut before the reviewer starts, and the words it was sent back with stay."""
+        self.can('reviewer', 1, **{'review-delta.json': '[]'})             # refused: round 2 has a reason
+        self.review(2)
+        with mock.patch('tools.mapgen.sandbox.cut_cells', side_effect=[('1 cell', 'all'), KeyboardInterrupt]):
+            with self.assertRaises(KeyboardInterrupt):
+                self.go()
+        self.assertEqual(A.in_flight(self.b)[0], 'reviewer')
+
+        def cells(bundle, folder, repo='.'):
+            SN.update_run(bundle, 'reviewer', cells_changed=['H-9'])
+            return '2 cells', ['H-9']
+        with mock.patch('tools.mapgen.sandbox.cut_cells', side_effect=cells) as cut:
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        cut.assert_called_once()
+        self.assertIn('Cells changed: H-9 (before/after crops cut).', self.message('reviewer', 2))
+        self.assertIn('Failed stage, verbatim: agent-out refused your last attempt: ', self.message('reviewer', 2))
+        self.assertEqual(self.ran(), ['reviewer2'])
+        self.assertNotIn('starting', SN.load(self.b))
+
+    def test_stopped_in_agent_in(self):
+        """Stopped once the new run is in run.json but not in the log: the next agent-in has the same reason, and the
+        attempts before it still count."""
+        self.can('reviewer', 1, **{'review-delta.json': '[]'})
+        self.can('reviewer', 3, **{'review-delta.json': '[]'})             # r2 is the stopped one
+        self.review(4)
+        seen = []
+        real = sandbox._write_manifest
+
+        def die(folder, text):
+            if len(SN.runs(self.b, 'reviewer')) == 2 and not seen:
+                seen.append(folder)
+                raise KeyboardInterrupt
+            return real(folder, text)
+        with mock.patch('tools.mapgen.sandbox._write_manifest', side_effect=die):
+            with self.assertRaises(KeyboardInterrupt):
+                self.go()
+        self.assertEqual(len(SN.runs(self.b, 'reviewer')), 2)
+        self.assertIsNone(A.in_flight(self.b))
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertIn('agent-out refused your last attempt: ', self.message('reviewer', 3))
+        self.assertIn('agent-out refused the reviewer\'s attempt 2 times running', text)
+
+    def test_stopped_after_the_review_was_recorded(self):
+        for what in ('sandbox._review_taken', 'sandbox._ran', 'session.step'):
+            with self.subTest(what):
+                self.tearDown()
+                self.setUp()
+                self.review(1, [MED])
+                self.review(2, changes=FIXED)
+                if what == 'sandbox._review_taken':
+                    self.stopped(what)
+                else:                                                      # its end in run.json, not in the log
+                    with mock.patch.object(sandbox, '_review_taken', side_effect=self.after_ran):
+                        with self.assertRaises(KeyboardInterrupt):
+                            self.go()
+                self.assertEqual(A.in_flight(self.b)[0], 'reviewer')
+                code, text = self.go()
+                self.assertEqual(code, 0, text)
+                self.assertEqual([x['round'] for x in F.load(self.b)['rounds']], [1, 2])
+                self.assertEqual(self.ran(), ['cartographer2', 'decorator2', 'reviewer2'])
+                self.assertEqual(SN.load(self.b)['end']['how'], 'review 2: no open med+')
+
+    def after_ran(self, bundle, asked, rnd, text, told, t0):
+        SN.update_run(bundle, 'reviewer', report=[], skipped=[])
+        sandbox._ran(bundle, 'reviewer', t0, ok=True)
+        raise KeyboardInterrupt
+
+    def test_a_torn_manifest(self):
+        """What a stopped write leaves beside a placed file is mg's, not the agent's."""
+        self.review(1)
+        self.stopped('sandbox.set_start')
+        folder = sandbox.folder_of(self.b, 'surveyor')
+        for rel in ('MANIFEST.txt.tmp4711', 'START.md.tmp4711'):
+            with open(os.path.join(folder, rel), 'w') as fh:
+                fh.write('half')
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD)                                # no attempt refused
+        self.assertEqual([n for n in os.listdir(folder) if '.tmp' in n], [])
+
+    def test_output_nobody_foresaw(self):
+        """A trim without layers, a label without an id: the role gets the error, and then goes on."""
+        self.can('surveyor', 1, **{'trim.json': '{"format": "remapster-trim/1"}'})
+        self.can('surveyor', 2, **{'trim.json': TRIM})
+        self.can('decorator', 1, **{'labels.json': '{"units": "px", "labels": [{"type": "area"}]}'})
+        self.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': LABELS})
+        self.review(1)
+
+        def cover(bundle, trim):
+            return None, (trim['layers'], PASSES)[1], None
+        with mock.patch('tools.mapgen.extract.read_trim', side_effect=self.read_trim), \
+                mock.patch('tools.mapgen.extract.cover_all', side_effect=cover):
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['surveyor1', 'surveyor2', 'cartographer1', 'decorator1', 'decorator2', 'reviewer1'])
+        self.assertIn('is not a trim, nothing copied:\n  layers: a list', self.message('surveyor', 2))
+        self.assertIn('out/labels.json: label 1 has no id: {"type": "area"}', self.message('decorator', 2))
+
+    def test_a_crash_ends_with_the_owner_and_its_traceback(self):
+        with mock.patch('tools.mapgen.sandbox.role_check', side_effect=KeyError('spam')):
+            code, text = self.go()
+        self.assertEqual(code, 1)
+        self.assertEqual(self.ran(), ['surveyor1', 'surveyor2', 'surveyor3', 'surveyor4'])
+        self.assertIn("agent-out could not read your output, it crashed with KeyError: 'spam'", self.message('surveyor', 2))
+        self.assertIn('the owner decides', text)
+        self.assertIn('Traceback (most recent call last):', text)
+        self.review(1)
+        R.set_cap(self.b, 9, 'owner')
+        code, text = self.go()                                             # the bug is mended
+        self.assertEqual(code, 0, text)
+        self.assertEqual(SN.crash(self.b), '')
+
+    def test_a_crash_in_compose_goes_to_the_role_whose_file_it_is(self):
+        self.review(1)
+
+        def final(bundle):
+            with mock.patch('tools.mapgen.compose.build', side_effect=KeyError('id')), \
+                    mock.patch('tools.mapgen.compose.unreadable', return_value=['labels.json: ValueError: label 1 has no id']):
+                return self.final_compose(bundle)
+        with mock.patch('tools.mapgen.cli.final_compose', side_effect=[None]) as p:
+            p.side_effect = lambda b: final(b) if p.call_count == 1 else self.compose(b)
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['surveyor1', 'cartographer1', 'decorator1', 'decorator2', 'reviewer1'])
+        self.assertIn("compose failed: labels.json: ValueError: label 1 has no id; compose crashed: KeyError: 'id'",
+                      self.message('decorator', 2))
+        for name, text in (('drawing.svg', TS.PX_DRAWING), ('labels.json', '{"units": "px", "labels": [{}]}')):
+            with open(os.path.join(self.b.zone, name), 'w') as fh:
+                fh.write(text)
+        self.assertEqual(compose.unreadable(self.b, self.root), ['labels.json: ValueError: label 1 has no id: {}'])
+
+    # ---- the third review of #66
+
+    def test_a_label_compose_cannot_draw_goes_back_to_the_decorator(self):
+        """Whatever key compose needs: agent-out says which, and the decorator reads it."""
+        full = {'id': 'east', 'type': 'place', 'anchor': {'map': [300, 300]}, 'label': {'text': 'East'}}
+
+        def bad(**kw):
+            lab = {k: v for k, v in {**full, **kw}.items() if v is not None}
+            return json.dumps({'units': 'px', 'labels': [lab]})
+        for lab, want in ((bad(type=None), 'label 1 (east) has no type'),
+                          (bad(anchor={'map': [300]}), 'label 1 (east) cannot be drawn: ValueError'),
+                          (bad(anchor={'map': ['300', '300']}), 'label 1 (east) cannot be drawn: TypeError'),
+                          (bad(anchor={'world': {'x': 1}}), 'label 1 (east) has no y'),
+                          (bad(label={'text': 'East', 'offset': 'x'}), 'label 1 (east) cannot be drawn: '),
+                          (bad(arrow={'angle': 'x'}), 'label 1 (east) cannot be drawn: TypeError')):
+            with self.subTest(want):
+                self.assertTrue(any(want in p for p in compose.label_problems(json.loads(lab), self.b, self.root)),
+                                compose.label_problems(json.loads(lab), self.b, self.root))
+        self.assertEqual(compose.label_problems(json.loads(bad()), self.b, self.root), [])
+        self.can('decorator', 1, **{'decor.svg': DECOR, 'labels.json': bad(type=None)})
+        self.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': bad()})
+        self.review(1)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['surveyor1', 'cartographer1', 'decorator1', 'decorator2', 'reviewer1'])
+        self.assertIn('out/labels.json: label 1 (east) has no type', self.message('decorator', 2))
+
+    def test_a_compose_error_that_names_no_file_reaches_every_role(self):
+        self.fail_with = ["compose crashed: KeyError: 'spam'"]
+        self.review(1)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['surveyor1', 'cartographer1', 'decorator1', 'cartographer2', 'decorator2',
+                                      'reviewer1'])
+        for role in ('cartographer', 'decorator'):
+            self.assertIn("compose failed: compose crashed: KeyError: 'spam'; no file could be named as the cause",
+                          self.message(role, 2))
+
+    def test_a_low_sent_again_as_med_holds_the_loop(self):
+        self.review(1, [LOW, {**MED, 'cell': 'Z-99'}])
+        self.review(2, [{**LOW, 'severity': 'med'}])
+        self.review(3, changes=FIXED)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD + ['reviewer2', 'cartographer2', 'decorator2', 'reviewer3'])
+        f, = F.load(self.b)['findings']
+        self.assertEqual((f['id'], f['severity'], f['status']), ('F001', 'med', 'fixed'))
+        self.assertEqual([h.get('set') for h in f['history']], [None, {'severity': ['low', 'med']}, None])
+
+    def test_a_torn_file_in_zones_is_not_committed(self):
+        dead = subprocess.Popen(['true'])
+        dead.wait()
+        names = [f'drawing.svg.tmp{dead.pid}', f'labels.json.tmp{os.getppid()}']       # the second one's mg is alive
+        for name in names:
+            with open(os.path.join(self.b.zone, name), 'w') as fh:
+                fh.write('half')
+        A._clear_torn(self.b)
+        self.assertEqual([n for n in names if os.path.exists(os.path.join(self.b.zone, n))], names[1:])
+
+    def test_stopped_before_a_held_review_was_logged(self):
+        """Its end is in run.json, its line not in the log: it is not merged twice, and no resend is used."""
+        self.review(1, [LOW, {**MED, 'cell': 'Z-99'}])
+        self.review(2, [MED])
+        self.review(3, changes=[{'id': 'F002', 'status': 'fixed', 'why': 'x'}])
+        real = sandbox._ran
+
+        def die(bundle, role, *a, **kw):
+            real(bundle, role, *a, **kw)
+            if role == 'reviewer' and len(SN.runs(bundle, role)) == 1:
+                raise KeyboardInterrupt
+        with mock.patch('tools.mapgen.sandbox._ran', side_effect=die), self.assertRaises(KeyboardInterrupt):
+            self.go()
+        self.assertEqual(A.in_flight(self.b)[0], 'reviewer')
+        self.assertEqual(R.held(R.active(R.record(self.b))).get('sends', 1), 1)
+        with mock.patch('tools.mapgen.findings.merge_delta', side_effect=AssertionError), \
+                mock.patch('tools.mapgen.advance.start_agent', side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.go()
+        self.assertEqual(R.held(R.active(R.record(self.b))).get('sends', 1), 1)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual([(f['id'], f['severity']) for f in F.load(self.b)['findings']], [('F001', 'low'), ('F002', 'med')])
+
+    def test_stopped_once_the_findings_are_saved(self):
+        """What the merge had to say still reaches the reviewer."""
+        self.review(1, [{**MED, 'spam': 1}])
+        self.review(2, changes=FIXED)
+        real = F.save
+
+        def die(*a):
+            real(*a)
+            raise KeyboardInterrupt
+        with mock.patch('tools.mapgen.findings.save', side_effect=die), self.assertRaises(KeyboardInterrupt):
+            self.go()
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(len(F.load(self.b)['findings']), 1)
+        self.assertRegex(self.message('reviewer', 2), r'About your last review:\n- new finding 1: .*spam')
+
+    def test_a_note_changed_after_the_loop(self):
+        N.add_note(self.b, 'decorator', {'id': 'n', 'by': 'owner', 'kind': 'note', 'text': 'x', 'why': 'y'})
+        self.review(1, notes={'decorator:n': 'followed'})
+        self.assertEqual(self.go()[0], 0)
+        p = os.path.join(self.b.zone, 'decorator.notes.json')
+        with open(p) as fh:
+            text = fh.read()
+        with open(p, 'w') as fh:
+            fh.write(text.replace('"x"', '"another"'))
+        self.review(2, notes={'decorator:n': 'followed'})
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertIn('Notes changed: decorator:n.', self.message('reviewer', 2))
+
+    def test_a_refused_review_is_not_told_that_the_inputs_changed(self):
+        self.can('reviewer', 1, **{'review-delta.json': '[]'})
+        self.review(2)
+        self.assertEqual(self.go()[0], 0)
+        self.assertIn('agent-out refused your last attempt', self.message('reviewer', 2))
+        self.assertNotIn('The inputs changed before', self.message('reviewer', 2))
+
+    def test_a_note_written_while_the_reviewer_works(self):
+        """It is never passed over: another review, or after the last one, named at the end and first in the next loop."""
+        self.review(1)
+        self.review(2, notes={'decorator:late': 'followed'})
+        self.late = ['late']
+        with mock.patch('tools.mapgen.sandbox.take_out', side_effect=self.note_first):
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD + ['reviewer2'])
+        self.assertIn('Notes changed: decorator:late.', self.message('reviewer', 2))
+        self.assertEqual(SN.load(self.b)['end']['how'], 'review 2: no open med+')
+
+    def test_a_note_after_the_last_review(self):
+        self.review(1)
+        self.late = ['late']
+        with mock.patch('tools.mapgen.sandbox.take_out', side_effect=self.note_first), mock.patch.object(R, 'REVIEWS', 1):
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:
+            self.assertIn('not reviewed, written after that review began: the notes decorator:late', fh.read())
+        self.assertEqual(R.start(self.b, 'owner', 'again')['new_notes'], ['decorator:late'])
+
+    def note_first(self, bundle, repo='.', role='cartographer'):
+        if role == 'reviewer' and self.late:
+            N.add_note(bundle, 'decorator', {'id': self.late.pop(), 'by': 'owner', 'kind': 'note', 'text': 'x', 'why': 'y'})
+        return self.take_out(bundle, repo, role=role)
+
+    def test_a_resend_is_told_what_was_taken(self):
+        self.review(1, [LOW, {**MED, 'cell': 'Z-99'}])
+        self.review(2, [LOW, MED])                                         # the low again, and the one that was lost
+        self.review(3, changes=[{'id': 'F002', 'status': 'fixed', 'why': 'x'}])
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        doc = F.load(self.b)
+        self.assertEqual([(f['id'], f['severity']) for f in doc['findings']], [('F001', 'low'), ('F002', 'med')])
+        self.assertIn(f'send only that. Already in findings.json: F001 ({doc["findings"][0]["title"]}).',
+                      self.message('reviewer', 2))
+
+    def test_two_maps_commit_in_one_checkout(self):
+        """Another git's index.lock is waited for; one that stays stops the run with git's words."""
+        lock = os.path.join(self.root, '.git', 'index.lock')
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            fh.write(TRIM)
+        open(lock, 'w').close()
+        with mock.patch.object(A.time, 'sleep', side_effect=lambda s: os.remove(lock)):
+            self.assertTrue(A.commit(self.b, 'x', self.root))
+        open(lock, 'w').close()
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            fh.write(TRIM + ' ')
+        with mock.patch.object(A.time, 'sleep'), self.assertRaises(A.Stop) as e:
+            A.commit(self.b, 'x', self.root)
+        self.assertIn('index.lock', str(e.exception))
+        os.remove(lock)
+
+    def test_by_hand(self):
+        """The fallback: `mapgen run` with the agent-tool launcher prints the message and waits to be told."""
+        self.said = []
+        U.launcher_of(self.b, 'agent-tool', repo=self.root)
+        self.assertEqual(U.wait(self.b, self.step, poll=0.01), 0)
+        self.assertIn('start (or resume) the remapster-surveyor agent', '\n'.join(self.said))
+        self.assertEqual(self.step(), 1)
+        self.assertIn('--done surveyor', self.said[-1])
+        with open(os.path.join(sandbox.folder_of(self.b, 'surveyor'), 'out', 'trim.json'), 'w') as fh:
+            fh.write(TRIM)
+        self.assertEqual(self.step(done='surveyor'), 0)
+        self.assertEqual(A.in_flight(self.b)[0], 'cartographer')
+        U.note_agent(self.b, 'cartographer', 'agent-7')
+        self.assertEqual(SN.load(self.b)['roles']['cartographer']['agent_id'], 'agent-7')
+
+    def test_decide_and_timings(self):
+        self.review(1)
+        self.go()
+        with self.assertRaises(SystemExit):
+            U.decide(self.b, 'x', '', 'coordinator')
+        U.decide(self.b, 'left the pier out', 'no floor there', 'coordinator')
+        with open(U.write_pr(self.b)) as fh:
+            self.assertIn('left the pier out (no floor there)', fh.read())
+        tsv, _ = U.write_timings(self.b)
+        with open(tsv) as fh:
+            lines = [x.rstrip('\n').split('\t') for x in fh]
+        self.assertEqual(lines[0], list(U.COLUMNS))
+        self.assertLessEqual({'surveyor', 'reviewer', 'mg compose', 'mg commit', 'mg agent-out (decorator)'},
+                             {x[1] for x in lines})
+
+
+class Data(Base):
+    def test_the_data_stages_come_first_once(self):
+        mock.patch.stopall()
+        with mock.patch('subprocess.run', return_value=mock.Mock(returncode=1, stdout='', stderr='no DATs\n')):
+            self.assertTrue(U.data_due(self.b))
+            code, lines = U.run(self.b, self.root, launcher=U.Fake(), pin=False)
+        self.assertEqual((code, 'no DATs' in lines[-1]), (1, True))
+        self.assertTrue(U.data_due(self.b))                                # they failed: still due
+        SN.step(self.b, 'data', time.time(), ok=True)
+        self.assertFalse(U.data_due(self.b))
+
+
+CLAUDE = r'''#!{python}
+import json, os, sys, time
+a = sys.argv[1:]
+opt = lambda n: a[a.index(n) + 1] if n in a else None
+sid = opt('--session-id') or opt('--resume')
+home = os.path.join(os.environ['CLAUDE_CONFIG_DIR'], 'projects', 'x')
+t = os.path.join(home, sid + '.jsonl')
+if '--resume' in a and not os.path.exists(t):
+    sys.exit('No conversation found')
+os.makedirs(home, exist_ok=True)
+with open(t, 'a') as fh:
+    fh.write(json.dumps(dict(args=a, cwd=os.getcwd(), stdin=sys.stdin.read())) + '\n')
+if os.path.exists(os.path.join(home, 'slow')):
+    time.sleep(60)
+print(json.dumps(dict(result='done', is_error=os.path.exists(os.path.join(home, 'fail')), session_id=sid, num_turns=3,
+                      duration_ms=5000, duration_api_ms=4000, total_cost_usd=0.25, usage=dict(input_tokens=7),
+                      permission_denials=[])))
+'''
+
+
+@unittest.skipUnless(os.name == 'posix', 'claude-p is launched through sh')
+class Claude(Base):
+    """The claude -p launcher against a stand-in for claude that keeps transcripts."""
+    def setUp(self):
+        super().setUp()
+        self.home = tempfile.TemporaryDirectory()
+        self.addCleanup(self.home.cleanup)
+        exe = os.path.join(self.home.name, 'bin', 'claude')
+        os.makedirs(os.path.dirname(exe))
+        with open(exe, 'w') as fh:
+            fh.write(CLAUDE.replace('{python}', sys.executable))
+        os.chmod(exe, 0o755)
+        p = mock.patch.dict(os.environ, {'PATH': os.path.dirname(exe) + os.pathsep + os.environ['PATH'],
+                                         'CLAUDE_CONFIG_DIR': self.home.name})
+        p.start()
+        self.addCleanup(p.stop)
+        self.said, self.how = [], U.ClaudeP()
+
+    def flag(self, name):
+        d = os.path.join(self.home.name, 'projects', 'x')
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, name), 'w').close()
+        return os.path.join(d, name)
+
+    def finished(self, role='surveyor'):
+        for _ in range(500):
+            if SN.is_done(self.b, role):
+                return
+            time.sleep(0.02)
+        self.fail('no done file')
+
+    def calls(self):
+        with open(U.transcript(SN.load(self.b)['roles']['surveyor']['session'])) as fh:
+            return [json.loads(x) for x in fh]
+
+    def test_one_session_for_the_run(self):
+        """A uuid mg made, the sandbox as cwd, no stdin, the agent definition's effort, and the same flags on a resume."""
+        self.assertEqual(self.step(launcher=self.how), 0, self.said)
+        sid = SN.load(self.b)['roles']['surveyor']['session']
+        self.assertIn(f'new session {sid}', self.said[-1])
+        self.finished()
+        self.assertEqual(self.step(launcher=self.how), 0, self.said)       # no trim.json: refused, so it is resumed
+        self.finished()
+        one, two = self.calls()
+        self.assertEqual(one['args'][:3], ['-p', '--session-id', sid])
+        self.assertEqual(two['args'][:3], ['-p', '--resume', sid])
+        self.assertEqual(one['args'][3:-1], two['args'][3:-1])
+        flags = dict(zip(one['args'][3:-1:2], one['args'][4:-1:2]))
+        self.assertEqual((flags['--agent'], flags['--effort'], flags['--output-format']),
+                         ('remapster-surveyor', 'medium', 'json'))
+        with open(flags['--agents']) as fh:
+            agent = json.load(fh)['remapster-surveyor']
+        self.assertEqual((agent['model'], agent['tools']), ('opus', ['Bash', 'Read', 'Write', 'Edit']))
+        self.assertTrue(agent['prompt'])
+        with open(flags['--settings']) as fh:
+            self.assertEqual(json.load(fh)['permissions'], {'defaultMode': 'dontAsk', 'allow': list(U.TOOLS)})
+        self.assertEqual({x['cwd'] for x in (one, two)}, {os.path.realpath(sandbox.folder_of(self.b, 'surveyor'))})
+        self.assertEqual((one['stdin'], one['args'][-1] + '\n'), ('', self.message('surveyor', 1)))
+        e = SN.runs(self.b, 'surveyor')[0]
+        self.assertEqual((e['num_turns'], e['duration_api_ms'], e['cost_usd'], e['usage']), (3, 4000, 0.25,
+                                                                                             {'input_tokens': 7}))
+
+    def test_a_working_session_is_left_alone(self):
+        slow = self.flag('slow')
+        self.step(launcher=self.how)
+        pid, sid = SN.last_run(self.b, 'surveyor')['pid'], SN.load(self.b)['roles']['surveyor']['session']
+        for _ in range(500):
+            if U.transcript(sid):
+                break
+            time.sleep(0.02)
+        self.assertEqual(self.step(launcher=self.how), 0)
+        self.assertIn('the surveyor is working', self.said[-1])
+        self.assertEqual(SN.last_run(self.b, 'surveyor')['pid'], pid)      # no second session
+        os.remove(slow)
+        os.killpg(pid, 9)                                                  # the machine went down
+        time.sleep(0.1)
+        self.assertEqual(self.step(launcher=self.how), 1)
+        self.assertIn('it ended without a result', self.said[-1])
+        self.assertEqual(self.step(launcher=self.how), 0)                  # the same session, the same message
+        self.finished()
+        self.assertEqual(self.calls()[-1]['args'][1], '--resume')
+        self.assertEqual(len(SN.runs(self.b, 'surveyor')), 1)
+
+    def test_an_error_is_no_result(self):
+        fail = self.flag('fail')
+        self.step(launcher=self.how)
+        self.finished()
+        self.assertEqual(self.step(launcher=self.how), 1)
+        self.assertIn("the surveyor's session failed", self.said[-1])
+        os.remove(fail)
+        self.assertEqual(self.step(launcher=self.how), 0)
+
+    def test_a_lost_session_starts_anew(self):
+        self.step(launcher=self.how)
+        self.finished()
+        sid = SN.load(self.b)['roles']['surveyor']['session']
+        os.remove(U.transcript(sid))
+        self.step(launcher=self.how)
+        self.finished()
+        self.assertNotEqual(SN.load(self.b)['roles']['surveyor']['session'], sid)
+        self.assertIn('New session, same folder', self.message('surveyor', 2))
+        self.assertIn(sid, SN.load(self.b)['warnings'][-1]['what'])
+
+    def test_a_session_lost_before_a_relaunch(self):
+        """Within one round too, a new session is told that it is new."""
+        fail = self.flag('fail')
+        self.step(launcher=self.how)
+        self.finished()
+        self.assertEqual(self.step(launcher=self.how), 1)
+        os.remove(fail)
+        sid = SN.load(self.b)['roles']['surveyor']['session']
+        os.remove(U.transcript(sid))
+        self.assertEqual(self.step(launcher=self.how), 0, self.said)
+        self.finished()
+        self.assertEqual(len(SN.runs(self.b, 'surveyor')), 1)
+        self.assertIn('New session, same folder', self.message('surveyor', 1))
+        self.assertNotIn('Same session', self.message('surveyor', 1))
+        with open(os.path.join(sandbox.folder_of(self.b, 'surveyor'), 'START.md')) as fh:
+            self.assertIn('New session, same folder', fh.read())
+
+    def test_stopped_once_the_session_was_started(self):
+        """mg was killed before it wrote the launch down: the session is taken up, not started twice."""
+        slow = self.flag('slow')
+        real = SN.update_run
+
+        def die(bundle, role, **kw):
+            if kw.get('launched'):
+                raise KeyboardInterrupt
+            return real(bundle, role, **kw)
+        with mock.patch('tools.mapgen.session.update_run', side_effect=die), self.assertRaises(KeyboardInterrupt):
+            self.step(launcher=self.how)
+        pid = os.path.join(self.b.root, SN.SESSIONS, 'surveyor-r1.pid')
+        for _ in range(500):
+            if os.path.exists(pid) and U.transcript(SN.load(self.b)['roles']['surveyor']['session']):
+                break
+            time.sleep(0.02)
+        self.assertFalse(SN.last_run(self.b, 'surveyor').get('launched'))
+        self.assertEqual(self.step(launcher=self.how), 0)
+        self.assertIn('the surveyor is working', self.said[-1])
+        e = SN.last_run(self.b, 'surveyor')
+        self.assertEqual((e['launched'], e['pid_start']), ('claude-p', U._process(e['pid'])))
+        self.assertEqual(len(self.calls()), 1)
+        os.remove(slow)
+        os.killpg(e['pid'], 9)
+
+    def test_a_long_message_points_to_start_md(self):
+        self.step(launcher=self.how)
+        self.finished()
+        cmd = self.how.command(self.b, 'surveyor', 'Map key: 900\n' + 'x' * U.MAX_ARG, 's', False, self.root)
+        self.assertIn('read all of START.md', cmd[-1])
+        self.assertLess(len(shlex.join(cmd)), 4000)
+
+
+if __name__ == '__main__':
+    unittest.main()

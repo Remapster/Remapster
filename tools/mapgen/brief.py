@@ -263,8 +263,9 @@ def text(bundle, repo='.'):
 
     exits = sorted((f for f in ff if f['properties']['kind'] == 'zone_line'), key=lambda f: f['id'])
     lines += ['', '## Exits', '', 'Zone lines. Leave the wall open across each exit that leads out. Their labels '
-              'already exist in `exits.json`: do not repeat them. A residential exit leads to the Mog House, not a '
-              'road: draw nothing in `context` past it.', '',
+              'are in `exits.json`; the decorator places them (they start in its `labels.json` as labels of type '
+              '`exit`, with the exit\'s id). A residential exit leads to the Mog House, not a road: draw nothing in '
+              '`context` past it.', '',
               '| id | leads to | direction (map °, 0 east, clockwise) | at (px) |', '|---|---|---|---|']
     for f in exits:
         pr = f['properties']

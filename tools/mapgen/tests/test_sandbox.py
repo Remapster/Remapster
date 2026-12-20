@@ -985,10 +985,9 @@ class CoverTests(Sandbox):
             sandbox.take_out(self.b, self.repo.root, role='surveyor')
         self.assertIn('Recorded as surveyor-failure-1', str(e.exception))
         nxt = review.next_step(self.b)
-        self.assertEqual((nxt['step'], nxt['stage']), ('decide', 'surveyor'))
+        self.assertEqual((nxt['step'], nxt['cause']), ('surveyor', 'cover'))
         self.assertEqual(nxt['errors'], ['cover: layer ground shows 0.900 of its floor (goal 0.98)',
                                          'cover: all layers show 0.900 of the floor (goal 0.98)'])
-        self.assertIn('extract cover failed on your last trim', nxt['feedback']['surveyor'])
         with open(os.path.join(self.sfolder, 'out', 'trim.json'), 'a') as fh:      # not what agent-out saw
             fh.write('\n')
         with self.assertRaises(SystemExit) as e:
@@ -1029,7 +1028,8 @@ class SurveyorTests(Sandbox):
         for rel in ('skill/SKILL.md', 'skill/trimming.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
                     'gamemap.webp', 'gamemap.json'):
             self.assertIn(rel, man, rel)
-        for rel in ('brief.md', 'ximap.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md'):
+        for rel in ('brief.md', 'ximap.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md',
+                    'rooms.geojson'):                                  # the rooms' floors: SPEC 22.8, not for it
             self.assertNotIn(rel, man, rel)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
         os.makedirs(os.path.join(folder, 'scratch'), exist_ok=True)

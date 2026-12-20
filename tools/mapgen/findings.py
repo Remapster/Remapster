@@ -43,7 +43,9 @@ status, and may not change a severity a person set.
 A round's entry lists what was `skipped`: [{"entry": "new finding 2", "why": "...", "medplus": true}]. `medplus` says
 the entry was, or may have been, an open med+ finding for a role; while the latest round has one, `loop_done` is False
 even with nothing open, and the reviewer has to send it again. Unknown field names are reported, and a delta with no
-known content at all is refused (SystemExit, nothing written), so the reviewer can be resumed to resend it.
+known content at all is refused (SystemExit, nothing written), so the reviewer can be resumed to resend it. A delta
+whose `new` is missing or no list holds the loop too: it does not say that nothing new was found. A resend is merged
+into the round it completes (`resend`), so it uses up no review.
 
 What agents write is untrusted: `merge_delta` and `add_replies` check every type, replace broken characters, blank
 what leaks in a round's or a reply's free fields (the round or reply is kept), and work on a copy that replaces the
@@ -414,16 +416,20 @@ class Merged(NamedTuple):
         return any(x['medplus'] for x in self.skipped)
 
 
-def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
+def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
     """Append one review's delta to the findings file (doc changes only once the whole delta is merged). Returns a
     Merged: the report and the skipped entries. SystemExit, with doc untouched, on a delta that is no delta or has
-    none of its known fields, or on a round the file already has."""
+    none of its known fields, or on a round the file already has. `resend`: the reviewer sends what the file's latest
+    round skipped again: the same round gets the rest, its `skipped` is what this delta leaves, and `sends` counts."""
     if not isinstance(delta, dict) or delta.get('format') not in (None, DELTA_FORMAT):
         raise SystemExit(f'{DELTA}: want a {DELTA_FORMAT} object with {", ".join(CONTENT)}')
     if all(delta.get(k) is None for k in CONTENT):
         raise SystemExit(_reported([f'{DELTA}: nothing in it that is known: it has {_show(list(delta))}, want '
                                     f'{", ".join(CONTENT)} ("new": [] for a review that found nothing)'])[0])
-    if any(r.get('loop') == loop and r.get('round') == rnd for r in doc['rounds']):
+    latest = doc['rounds'][-1] if doc['rounds'] else {}
+    if resend and (latest.get('loop'), latest.get('round')) != (loop, rnd):
+        raise SystemExit(f'{doc["map"]}: loop {loop} review {rnd} is not the latest in {FILE}: nothing to send again')
+    if not resend and any(r.get('loop') == loop and r.get('round') == rnd for r in doc['rounds']):
         raise SystemExit(f'{doc["map"]}: loop {loop} review {rnd} is in {FILE} already')
     target, doc = doc, copy.deepcopy(doc)
     at = at or now()
@@ -437,16 +443,20 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
 
     def entries_of(key):
         v = delta.get(key)
+        if v is None and key == 'new':            # no word on new findings is not a clean review
+            skip(key, 'missing: "new" must be a list ([] for a review that found nothing new)', True, '')
         if v is None or isinstance(v, list):
             return v or []
-        skip(key, 'want a list', v and (key != 'new' or _new_maybe_medplus(v)), '; nothing taken from it')
+        skip(key, 'want a list', v or key == 'new', '; nothing taken from it')
         return []
 
     for k, v in delta.items():
         if k not in CONTENT + ('format',):
-            held = any(_new_maybe_medplus(x) for x in v) if isinstance(v, list) else isinstance(v, dict) and v
+            held = any(_new_maybe_medplus(x) for x in v) if isinstance(v, list) else \
+                bool(v.strip() if isinstance(v, str) else isinstance(v, dict) and v)
             skip(f'field {_reported([_show(k)])[0]}', f'unknown (known: {", ".join(CONTENT)})', held)
 
+    touched = set()
     for i, c in enumerate(entries_of('changes'), 1):
         if not isinstance(c, dict):
             skip(f'change {i}', 'not an object', True)
@@ -459,6 +469,9 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
             skip(f'change {i}', why, _change_maybe_medplus(None, c, unknown))
             continue
         where = f'change {i} ({f["id"]})'
+        if f['id'] in touched:
+            report.append(f'{where}: a second change to {f["id"]} in one delta; both are read, in order')
+        touched.add(f['id'])
         maybe = _change_maybe_medplus(f, c, unknown)
         c = _good_box(c, where, report)
         if 'severity' in c and c['severity'] != f['severity'] and _severity_settled(f):
@@ -493,6 +506,10 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
         if changed:
             entry['set'] = changed
         f['history'].append(entry)
+        if 'status' not in c and f['status'] != 'open' and {'severity', 'text'} & set(changed):
+            report.append(f'{where}: its {" and ".join(k for k in ("severity", "text") if k in changed)} changed, but it '
+                          f'is {f["status"]} and stays so' + ('; a person settled it' if _settled(f) else
+                                                              ': send "status": "open" with it to reopen it'))
 
     raised = []
     for i, n in enumerate(entries_of('new'), 1):
@@ -508,6 +525,20 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
             continue
         if unknown:
             report.append(f'{where}: {unknown}; the rest taken')
+        twin = next((g for g in doc['findings'] if resend and (g['loop'], g['raised']) == (loop, rnd) and (
+            g['status'] == 'open' or _settled(g)) and all(
+            g.get(k) == n.get(k) for k in ('agent', 'cell', 'category', 'text'))), None)
+        if twin:
+            was = twin['severity']
+            report.append(f'{where}: taken the first time, as {twin["id"]}')
+            if n['severity'] != was and _severity_settled(twin):
+                report[-1] += f'; a person set its severity to {was}, which settles it'
+            elif n['severity'] != was:
+                twin['severity'] = n['severity']
+                twin['history'].append({**stamp, 'by': by, 'status': twin['status'], 'text': 'sent again with another '
+                                        'severity', 'set': {'severity': [was, n['severity']]}})
+                report[-1] += f'; its severity is {n["severity"]} now'
+            continue
         box = n.get('box') or (cell_box(n['cell']) if n.get('cell') else None)
         f = {'id': take_id(doc), 'agent': n['agent']}
         if n.get('cell'):
@@ -529,11 +560,13 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
         raised.append(f)
 
     entry = {**stamp, 'at': at}
+    if resend:
+        entry = {**{k: v for k, v in latest.items() if k != 'skipped'}, 'at': at, 'sends': latest.get('sends', 1) + 1}
     for k in ('reviewed', 'coverage', 'notes'):
         if isinstance(delta.get(k), dict):
             kept = _blank(delta[k], k, report)
             if kept:
-                entry[k] = kept
+                entry[k] = {**entry.get(k, {}), **kept}
         elif delta.get(k) is not None:
             report.append(f'{k}: want an object; left out')
     entry['summary'] = _free_text(delta.get('summary'), 'summary', report) or \
@@ -541,6 +574,8 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER):
         (f'; skipped: {len(skipped)}' if skipped else '')
     if skipped:
         entry['skipped'] = skipped
+    if resend:
+        doc['rounds'].pop()
     doc['rounds'].append(entry)
     silent = [f['id'] for f in doc['findings'] if f['status'] == 'open' and f['agent'] in ROLES
               and not any(h.get('loop') == loop and h.get('round') == rnd and h.get('by') == by
@@ -633,6 +668,13 @@ def withdraw_open(doc, by, why, at=None):
             f['history'].append({'by': by, 'at': at or now(), 'status': 'withdrawn', 'text': why, 'fresh': True})
             out.append(f['id'])
     return out
+
+
+def taken(doc):
+    """['F003 (<title>)'] of the findings the latest round raised or spoke on: what a resend need not repeat."""
+    at = [(r['loop'], r['round']) for r in doc['rounds'][-1:]]
+    return [f'{f["id"]} ({f["title"]})' for f in doc['findings']
+            if any(h.get('by') == REVIEWER and (h.get('loop'), h.get('round')) in at for h in f['history'])]
 
 
 # ---- reading --------------------------------------------------------------------------------------------------------
