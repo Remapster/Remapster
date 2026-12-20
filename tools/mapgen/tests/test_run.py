@@ -15,7 +15,7 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import advance as A
-from tools.mapgen import cli, extract, findings as F, notes as N, review as R, run as U, sandbox, session as SN
+from tools.mapgen import cli, compose, extract, findings as F, notes as N, review as R, run as U, sandbox, session as SN
 from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import test_review as TR
 from tools.mapgen.tests import test_sandbox as TS
@@ -436,7 +436,6 @@ class Loops(Base):
         self.assertEqual(SN.crash(self.b), '')
 
     def test_a_crash_in_compose_goes_to_the_role_whose_file_it_is(self):
-        from tools.mapgen import compose
         self.review(1)
 
         def final(bundle):
@@ -454,6 +453,126 @@ class Loops(Base):
             with open(os.path.join(self.b.zone, name), 'w') as fh:
                 fh.write(text)
         self.assertEqual(compose.unreadable(self.b, self.root), ['labels.json: ValueError: label 1 has no id: {}'])
+
+    # ---- the third review of #66
+
+    def test_a_label_compose_cannot_draw_goes_back_to_the_decorator(self):
+        """Whatever key compose needs: agent-out says which, and the decorator reads it."""
+        full = {'id': 'east', 'type': 'place', 'anchor': {'map': [300, 300]}, 'label': {'text': 'East'}}
+
+        def bad(**kw):
+            lab = {k: v for k, v in {**full, **kw}.items() if v is not None}
+            return json.dumps({'units': 'px', 'labels': [lab]})
+        for lab, want in ((bad(type=None), 'label 1 (east) has no type'),
+                          (bad(anchor={'map': [300]}), 'label 1 (east) cannot be drawn: ValueError'),
+                          (bad(anchor={'map': ['300', '300']}), 'label 1 (east) cannot be drawn: TypeError'),
+                          (bad(anchor={'world': {'x': 1}}), 'label 1 (east) has no y'),
+                          (bad(label={'text': 'East', 'offset': 'x'}), 'label 1 (east) cannot be drawn: '),
+                          (bad(arrow={'angle': 'x'}), 'label 1 (east) cannot be drawn: TypeError')):
+            with self.subTest(want):
+                self.assertTrue(any(want in p for p in compose.label_problems(json.loads(lab), self.b, self.root)),
+                                compose.label_problems(json.loads(lab), self.b, self.root))
+        self.assertEqual(compose.label_problems(json.loads(bad()), self.b, self.root), [])
+        self.can('decorator', 1, **{'decor.svg': DECOR, 'labels.json': bad(type=None)})
+        self.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': bad()})
+        self.review(1)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['surveyor1', 'cartographer1', 'decorator1', 'decorator2', 'reviewer1'])
+        self.assertIn('out/labels.json: label 1 (east) has no type', self.message('decorator', 2))
+
+    def test_a_compose_error_that_names_no_file_reaches_every_role(self):
+        self.fail_with = ["compose crashed: KeyError: 'spam'"]
+        self.review(1)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), ['surveyor1', 'cartographer1', 'decorator1', 'cartographer2', 'decorator2',
+                                      'reviewer1'])
+        for role in ('cartographer', 'decorator'):
+            self.assertIn("compose failed: compose crashed: KeyError: 'spam'; no file could be named as the cause",
+                          self.message(role, 2))
+
+    def test_a_low_sent_again_as_med_holds_the_loop(self):
+        self.review(1, [LOW, {**MED, 'cell': 'Z-99'}])
+        self.review(2, [{**LOW, 'severity': 'med'}])
+        self.review(3, changes=FIXED)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.ran(), BUILD + ['reviewer2', 'cartographer2', 'decorator2', 'reviewer3'])
+        f, = F.load(self.b)['findings']
+        self.assertEqual((f['id'], f['severity'], f['status']), ('F001', 'med', 'fixed'))
+        self.assertEqual([h.get('set') for h in f['history']], [None, {'severity': ['low', 'med']}, None])
+
+    def test_a_torn_file_in_zones_is_not_committed(self):
+        dead = subprocess.Popen(['true'])
+        dead.wait()
+        names = [f'drawing.svg.tmp{dead.pid}', f'labels.json.tmp{os.getppid()}']       # the second one's mg is alive
+        for name in names:
+            with open(os.path.join(self.b.zone, name), 'w') as fh:
+                fh.write('half')
+        A._clear_torn(self.b)
+        self.assertEqual([n for n in names if os.path.exists(os.path.join(self.b.zone, n))], names[1:])
+
+    def test_stopped_before_a_held_review_was_logged(self):
+        """Its end is in run.json, its line not in the log: it is not merged twice, and no resend is used."""
+        self.review(1, [LOW, {**MED, 'cell': 'Z-99'}])
+        self.review(2, [MED])
+        self.review(3, changes=[{'id': 'F002', 'status': 'fixed', 'why': 'x'}])
+        real = sandbox._ran
+
+        def die(bundle, role, *a, **kw):
+            real(bundle, role, *a, **kw)
+            if role == 'reviewer' and len(SN.runs(bundle, role)) == 1:
+                raise KeyboardInterrupt
+        with mock.patch('tools.mapgen.sandbox._ran', side_effect=die), self.assertRaises(KeyboardInterrupt):
+            self.go()
+        self.assertEqual(A.in_flight(self.b)[0], 'reviewer')
+        self.assertEqual(R.held(R.active(R.record(self.b))).get('sends', 1), 1)
+        with mock.patch('tools.mapgen.findings.merge_delta', side_effect=AssertionError), \
+                mock.patch('tools.mapgen.advance.start_agent', side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.go()
+        self.assertEqual(R.held(R.active(R.record(self.b))).get('sends', 1), 1)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual([(f['id'], f['severity']) for f in F.load(self.b)['findings']], [('F001', 'low'), ('F002', 'med')])
+
+    def test_stopped_once_the_findings_are_saved(self):
+        """What the merge had to say still reaches the reviewer."""
+        self.review(1, [{**MED, 'spam': 1}])
+        self.review(2, changes=FIXED)
+        real = F.save
+
+        def die(*a):
+            real(*a)
+            raise KeyboardInterrupt
+        with mock.patch('tools.mapgen.findings.save', side_effect=die), self.assertRaises(KeyboardInterrupt):
+            self.go()
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(len(F.load(self.b)['findings']), 1)
+        self.assertRegex(self.message('reviewer', 2), r'About your last review:\n- new finding 1: .*spam')
+
+    def test_a_note_changed_after_the_loop(self):
+        N.add_note(self.b, 'decorator', {'id': 'n', 'by': 'owner', 'kind': 'note', 'text': 'x', 'why': 'y'})
+        self.review(1, notes={'decorator:n': 'followed'})
+        self.assertEqual(self.go()[0], 0)
+        p = os.path.join(self.b.zone, 'decorator.notes.json')
+        with open(p) as fh:
+            text = fh.read()
+        with open(p, 'w') as fh:
+            fh.write(text.replace('"x"', '"another"'))
+        self.review(2, notes={'decorator:n': 'followed'})
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertIn('Notes changed: decorator:n.', self.message('reviewer', 2))
+
+    def test_a_refused_review_is_not_told_that_the_inputs_changed(self):
+        self.can('reviewer', 1, **{'review-delta.json': '[]'})
+        self.review(2)
+        self.assertEqual(self.go()[0], 0)
+        self.assertIn('agent-out refused your last attempt', self.message('reviewer', 2))
+        self.assertNotIn('The inputs changed before', self.message('reviewer', 2))
 
     def test_a_note_written_while_the_reviewer_works(self):
         """It is never passed over: another review, or after the last one, named at the end and first in the next loop."""

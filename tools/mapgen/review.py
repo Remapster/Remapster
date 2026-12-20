@@ -20,7 +20,7 @@ The loop's record is reviewer.status.json in the map's folder, written only here
                                           "severity": "high", "category": "missing", "title": "..."}],
                             "sent_back": true, "redo": ["cartographer", "decorator", "compose"],
                             "done": ["cartographer"]}],             # or "held": true and how many "sends"
-                "end": {"at": ..., "how": "...", "seen": ["cartographer:westgate", ...]}}],
+                "end": {"at": ..., "how": "...", "seen": ["cartographer:westgate", ...], "notes": {id: hash}}}],
      "history": [{"at": ..., "by": ..., "what": ...}]}
 
 `next_step` says what comes next, from the roles' records before any loop and from this file during one.
@@ -113,13 +113,21 @@ def start(bundle, by, why):
         raise SystemExit(f'{bundle.map}: review loop {active(doc)["loop"]} is still open; `mapgen next {bundle.map}` '
                          'says what comes next')
     loops = doc.get('loops', [])
-    seen = set(loops[-1]['end'].get('seen', [])) if loops else set()
     loop = {'loop': _next_loop(bundle, doc), 'by': by, 'at': N.today(), 'why': why,
-            'new_notes': [n for n in note_ids(bundle) if n not in seen], 'rounds': []}
+            'new_notes': _unseen(bundle, loops), 'rounds': []}
     doc.update({'format': N.STATUS_FORMAT, 'role': ROLE, 'state': 'review', 'loops': loops + [loop]})
     _history(doc, by, f'loop {loop["loop"]} started: {why}')
     _write(bundle, doc)
     return loop
+
+
+def _unseen(bundle, loops):
+    """The notes new or changed since the last loop that ended (one from before 2026-12-20 kept no hashes: the new)."""
+    from . import session as SN
+    end = next((x['end'] for x in reversed(loops) if 'end' in x), {})
+    seen = set(end.get('seen', []))
+    changed = SN.changed_notes(end['notes'], SN.note_hashes(bundle, N.NOTE_ROLES)) if 'notes' in end else []
+    return [n for n in note_ids(bundle) if n not in seen or n in changed]
 
 
 def late_notes(bundle, rnd):
@@ -136,7 +144,9 @@ def _end(bundle, doc, loop, how):
     late = late_notes(bundle, loop['rounds'][-1]) if loop['rounds'] else []
     if late:
         how += f'; not reviewed, written after that review began: the notes {", ".join(late)}'
+    from . import session as SN
     loop['end'] = {'at': N.today(), 'how': how, 'seen': [n for n in note_ids(bundle) if n not in late],
+                   'notes': {n: h for n, h in SN.note_hashes(bundle, N.NOTE_ROLES).items() if n not in late},
                    'inputs': {r: N.blobs(bundle, R[r].reads) for r in AGENTS}}
     doc['state'] = 'completed'
     _history(doc, ROLE, f'loop {loop["loop"]} completed: {how}')
@@ -174,12 +184,8 @@ def round_doc(bundle, check=True):
     elif last is not None:                        # a review recorded before round.json kept the notes
         new = []
     else:
-        doc = record(bundle)
-        ended = [x for x in doc.get('loops', []) if 'end' in x]
-        seen = set(ended[-1]['end'].get('seen', [])) if ended else set()
-        new = list(dict.fromkeys(loop['new_notes'] + [n for n in note_ids(bundle) if n not in seen
-                                                      and n.split(':', 1)[0] in N.NOTE_ROLES
-                                                      and n in hashes]))
+        new = list(dict.fromkeys(loop['new_notes'] + [n for n in _unseen(bundle, record(bundle).get('loops', []))
+                                                      if n in hashes]))
     return {'map': bundle.map, 'loop': loop['loop'], 'review': k, 'of': REVIEWS, 'why': loop['why'],
             'new_notes': new, 'notes': hashes,
             'again': bool(held(loop)), 'sends': (held(loop) or {}).get('sends', 1 if held(loop) else 0),
@@ -271,9 +277,11 @@ def take(bundle, delta, reviewed, by=ROLE, notes=None, told=None):
         delta = {**delta, 'reviewed': reviewed}   # mg's own record of the files, not the agent's
     last = found['rounds'][-1] if found['rounds'] else {}
     sent = again.get('sends', 1) if again else 0
+    from . import session as SN
+    # merged, but stopped before this record was written
     if (last.get('loop'), last.get('round')) == (loop['loop'], k) and last.get('sends', 1) > sent \
             and last.get('reviewed') == reviewed:
-        got = F.Merged([], last.get('skipped', []))     # merged, but stopped before this record was written
+        got = F.Merged((SN.last_run(bundle, ROLE) or {}).get('report', []), last.get('skipped', []))
     else:
         got = F.merge_delta(found, delta, loop['loop'], k, resend=bool(again))
     if told is not None:
@@ -305,6 +313,7 @@ def take(bundle, delta, reviewed, by=ROLE, notes=None, told=None):
         _end(bundle, doc, loop, f'review {k}: no open med+')
     else:
         doc['state'] = 'fixing' if roles else 'review'
+    SN.update_run(bundle, ROLE, report=got.report, skipped=got.skipped)     # before the files: a stop loses no word of it
     F.save(bundle, found)                         # first: the loop's record alone would claim a review nobody can read
     _write(bundle, doc)
     return rnd
@@ -437,12 +446,17 @@ def _compose_failure(doc):
 
 def whose(errors):
     """The role whose file a failed compose could not read: the earliest of those its errors name."""
+    return _blamed(errors) or 'cartographer'
+
+
+def _blamed(errors):
+    """The role whose file the errors name, or None."""
     text = ' '.join(errors)
     for role, names in (('surveyor', ('trim.json',)), ('cartographer', ('drawing.svg',)),
                         ('decorator', ('decor.svg', 'labels.json'))):
         if any(n in text for n in names):
             return role
-    return 'cartographer'
+    return None
 
 
 def again_of(f):
@@ -613,6 +627,11 @@ def next_step(bundle):
         left = [r for r in again_of(f) if r not in f.get('done', [])]
         if left:
             first = left[0] == again_of(f)[0]
+            if not _blamed(f['errors']):          # everyone who reruns may be the one: each gets the errors
+                got = _again(bundle, 'compose', left[0], f, f'compose failed ({f["id"]}) and its errors name no file: the '
+                             f'{left[0]} runs again', 'compose')
+                return got if got['step'] == 'owner' else {**got, 'errors': got['errors'] + [
+                    'no file could be named as the cause: look whether something in yours is']}
             return _again(bundle, 'compose', left[0], f, f'compose failed ({f["id"]}): '
                           + (f'the {left[0]}, whose file it could not read, runs again' if first else
                              f'the {left[0]} runs again after the {again_of(f)[0]}'), 'compose' if first else 'upstream')

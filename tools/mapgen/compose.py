@@ -179,8 +179,9 @@ def read_labels(path):
     return LY.read_labels(path)[0]
 
 
-def label_problems(doc):
-    """What keeps compose from reading a labels.json (parsed): [] when every label is an object with an id of its own."""
+def label_problems(doc, bundle=None, repo='.'):
+    """What keeps compose from reading a labels.json (parsed): [] when every label is an object with an id of its own,
+    and (with `bundle`) compose can draw it: each is drawn here as compose does, so whatever key it needs is missed."""
     labels = doc.get('labels', []) if isinstance(doc, dict) else doc
     if not isinstance(labels, list):
         return ['labels is not a list']
@@ -191,8 +192,22 @@ def label_problems(doc):
             out.append(f'label {i} has no id: {json.dumps(lab, ensure_ascii=False)[:80]}')
         elif fid in seen:
             out.append(f'label {i}: the id {fid} is there twice')
+        elif bundle is not None:
+            try:
+                _draw_label(lab, isinstance(doc, dict) and doc.get('units') == 'px', bundle.frame(), repo)
+            except KeyError as e:
+                out.append(f'label {i} ({fid}) has no {e.args[0] if e.args else e}')
+            except Exception as e:
+                out.append(f'label {i} ({fid}) cannot be drawn: {type(e).__name__}: {e}')
         seen.add(fid)
     return out
+
+
+def _draw_label(lab, px, frame, repo):
+    """One label of labels.json as `build` draws it."""
+    o = agent_ornament(LY.labels_scaled([lab], 1 / LY.PX)[0] if px else lab)
+    for item in label_items({'generated': [o], 'manual': []}):
+        D.label_svg(item, frame, load_tokens(repo), zone_namer(repo))
 
 
 def unreadable(bundle, repo='.'):
@@ -200,7 +215,7 @@ def unreadable(bundle, repo='.'):
     z = lambda n: os.path.join(bundle.zone, n)
     def labels():
         with open(z('labels.json'), encoding='utf-8') as fh:
-            bad = label_problems(json.load(fh))
+            bad = label_problems(json.load(fh), bundle, repo)
         if bad:
             raise ValueError('; '.join(bad))
         read_labels(z('labels.json'))

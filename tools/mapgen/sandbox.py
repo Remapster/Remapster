@@ -366,7 +366,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         doc = review.round_doc(bundle)
         since = next((e['start'] for e in SN.runs(bundle, REVIEWER) if e['round'] == base and e.get('end')), '')
         entry.update(notes_changed=doc['new_notes'], review=doc['review'], loop=doc['loop'],
-                     out_kept=same and any(os.path.exists(os.path.join(folder, 'out', n)) for n in R.outputs),
+                     out_kept=same and any(os.path.exists(os.path.join(folder, 'out', n)) for n in R.outputs)
+                     and (_moved_on(target, placed, SN.load_manifest(bundle, role, open_run['round']))
+                          or bool(open_run.get('out_kept') and not open_run.get('refused'))),     # not read yet
                      roles_reran=[r for r in RULES if any(e.get('start', '') > since for e in SN.runs(bundle, r))])
     else:
         old = next((e.get('notes') for e in SN.runs(bundle, role) if e['round'] == base), None)
@@ -445,6 +447,12 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
                changed=len(entry['changed_inputs']))
     SN.step(bundle, 'agent-in' if fresh else 'refresh', t0, role=role)
     return folder
+
+
+def _moved_on(staging, placed, had):
+    """Whether what would be placed differs from what the manifest `had` lists."""
+    return had is None or any(rel != 'round.json' and (had.get(rel) or {}).get('sha') != sha(os.path.join(staging, rel))
+                              for rel in placed)
 
 
 def _remove(folder):
@@ -1391,7 +1399,8 @@ def _parses(bundle, folder, R, repo='.'):
             _as_placed(R, name, data, css, repo)
             if name == 'labels.json':
                 from .compose import label_problems
-                bad += [f'out/{name}: {p}' for p in label_problems(json.loads(data.decode('utf-8')))]
+                bad += [f'out/{name}: {p}' for p in label_problems(json.loads(data.decode('utf-8')), bundle,
+                                                                        repo)]
         except (Exception, SystemExit) as e:      # whatever it stumbles on, the agent gets to read it
             bad.append(f'out/{name}: {e or type(e).__name__}')
     if bad:
@@ -1487,7 +1496,7 @@ def _copy_out(bundle, folder, R, findings, what, accepted=None, repo='.'):
             with open(p, 'rb') as fh:
                 data = fh.read()
             dst = os.path.join(bundle.zone, name)
-            tmp = dst + '.tmp'
+            tmp = f'{dst}.tmp{os.getpid()}'
             with open(tmp, 'wb') as fh:
                 fh.write(data)
             os.chmod(tmp, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
@@ -1552,10 +1561,12 @@ def _take_review(bundle, folder, t0):
     asked = json.loads(_read(os.path.join(folder, review.ROUND)))
     text = _read(rep) if os.path.exists(rep) else ''
     from . import session as SN
-    rnd = None if (SN.last_run(bundle, REVIEWER) or {}).get('end') else review.taken(bundle, asked)
+    from .advance import in_flight
+    rnd = review.taken(bundle, asked) if (in_flight(bundle) or [None])[0] == REVIEWER else None
     if rnd:                                       # stopped after the review was recorded: only the rest is left
         last = F.load(bundle)['rounds'][-1]
-        return _review_taken(bundle, asked, rnd, text, {'report': [], 'skipped': last.get('skipped', [])}, t0)
+        return _review_taken(bundle, asked, rnd, text, {'report': (SN.last_run(bundle, REVIEWER) or {}).get('report', []),
+                                                        'skipped': last.get('skipped', [])}, t0)
     now = review.round_doc(bundle, check=False)
     if (now['loop'], now['review']) != (asked['loop'], asked['review']):
         raise SystemExit(f'{folder}: this sandbox is for loop {asked["loop"]}, review {asked["review"]}, but the loop is '

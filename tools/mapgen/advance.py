@@ -141,7 +141,18 @@ def _git_write(repo, *args, env=None):
         time.sleep(GIT_WAIT)
 
 
+def _clear_torn(bundle):
+    """Remove what an mg that was stopped while it wrote a file of the map left beside it (<name>.tmp<pid>)."""
+    from .run import _process
+    for d, _, files in os.walk(bundle.zone):
+        for name in files:
+            m = re.search(r'.\.tmp(\d+)$', name)
+            if m and (int(m[1]) == os.getpid() or _process(int(m[1])) is None):
+                os.remove(os.path.join(d, name))
+
+
 def _commit(bundle, what, repo, paths):
+    _clear_torn(bundle)
     _git_write(repo, 'add', '-A', '--', *paths)
     if not _git(repo, 'diff', '--cached', '--name-only', '--', *paths).stdout.strip():
         return None

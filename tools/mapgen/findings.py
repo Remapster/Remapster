@@ -525,10 +525,19 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
             continue
         if unknown:
             report.append(f'{where}: {unknown}; the rest taken')
-        twin = next((g for g in doc['findings'] if resend and (g['loop'], g['raised']) == (loop, rnd) and all(
+        twin = next((g for g in doc['findings'] if resend and (g['loop'], g['raised']) == (loop, rnd) and (
+            g['status'] == 'open' or _settled(g)) and all(
             g.get(k) == n.get(k) for k in ('agent', 'cell', 'category', 'text'))), None)
         if twin:
+            was = twin['severity']
             report.append(f'{where}: taken the first time, as {twin["id"]}')
+            if n['severity'] != was and _severity_settled(twin):
+                report[-1] += f'; a person set its severity to {was}, which settles it'
+            elif n['severity'] != was:
+                twin['severity'] = n['severity']
+                twin['history'].append({**stamp, 'by': by, 'status': twin['status'], 'text': 'sent again with another '
+                                        'severity', 'set': {'severity': [was, n['severity']]}})
+                report[-1] += f'; its severity is {n["severity"]} now'
             continue
         box = n.get('box') or (cell_box(n['cell']) if n.get('cell') else None)
         f = {'id': take_id(doc), 'agent': n['agent']}
