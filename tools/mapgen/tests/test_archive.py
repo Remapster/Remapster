@@ -125,15 +125,19 @@ class ArchiveTests(Base):
             return check
 
         def changed(path, src, top):
-            self.put(os.path.join(b.root, 'log.txt'), 'stage 2\n')
+            self.put(os.path.join(src, 'log.txt'), 'stage 2\n')
             same(path, src, top)
 
         def added(path, src, top):
-            self.put(os.path.join(b.root, 'new.txt'))
+            self.put(os.path.join(src, 'new.txt'))
             same(path, src, top)
+
+        def late(path, src, top):
+            same(path, src, top)
+            self.put(os.path.join(src, 'log.txt'), 'stage 3\n')
         for check in (damaged(lambda d: d[:200_000] + b'\0' * 99 + d[200_099:]), damaged(lambda d: d[:-30]),
                       damaged(lambda d: d[:-8] + b'\0' * 8), damaged(lambda d: d + b'x'),
-                      damaged(lambda d: lzma.compress(lzma.decompress(d).rstrip(b'\0'))), damaged(lambda d: b''), changed, added):
+                      damaged(lambda d: lzma.compress(lzma.decompress(d).rstrip(b'\0'))), damaged(lambda d: b''), changed, added, late):
             with unittest.mock.patch.object(A, '_same', check), self.assertRaises(SystemExit) as e:
                 A.archive(b, today='2026-12-16')
             self.assertIn('does not read back as the run folder', str(e.exception))
@@ -198,6 +202,105 @@ class SweepTests(Base):
         self.assertTrue(os.path.exists(b.root))
         self.assertEqual(len(A.sweep(self.repo)), 1)
 
+    def test_an_agent_started_by_hand_keeps_its_run(self):
+        """`mapgen agent-in` on a run that has ended leaves its state at `ended`, and mg launched no session."""
+        b = self.run_folder()
+        self.put(os.path.join(b.root, 'decor-in', 'out', 'labels.json'), '{}\n')
+        SN.set_state(b, 'ended')
+        for role in ('cartographer', 'decorator'):
+            b.log('agent-in', 0, role=role)
+            with self.assertLogs('mapgen', 'WARNING') as logs:
+                self.assertEqual(A.sweep(self.repo), [])
+            self.assertIn(f'the {role} has its sandbox and has not finished', '\n'.join(logs.output))
+            with self.assertRaisesRegex(SystemExit, 'archive 245 --force'):
+                A.archive(b)
+        with unittest.mock.patch.object(U, 'working', return_value='decorator'), self.assertRaises(SystemExit):
+            A.archive(b, force=True)                                               # it is not dead
+        real, asked = A.live, []
+
+        def starts(bundle, *a):                                                    # between the question and the rename
+            asked.append(bundle.root)
+            if len(asked) == 2:
+                bundle.log('agent-in', 0, role='decorator')
+            return real(bundle, *a)
+        b.log('agent-out', 0, role='decorator')
+        with unittest.mock.patch.object(A, 'live', starts), self.assertRaisesRegex(SystemExit, 'has not finished'):
+            A.archive(b)
+        self.assertTrue(os.path.exists(os.path.join(b.root, 'log.txt')))
+        self.assertTrue(os.path.exists(A.archive(b, force=True)))
+        self.assertFalse(os.path.exists(b.root))
+
+    def test_a_broken_run_json_stops_only_its_own_run(self):
+        for key in ('230', '245'):
+            self.run_folder(key)
+        for bad in ('{"a', '[]'):
+            b = self.run_folder('230') if not os.path.exists(Bundle('230', self.repo).root) else Bundle('230', self.repo)
+            self.put(os.path.join(b.root, 'run.json'), bad)
+            with unittest.mock.patch.object(A, 'merged', return_value=True), self.assertLogs('mapgen', 'WARNING') as logs:
+                self.assertEqual(len(A.sweep(self.repo)), 1)
+            self.assertIn('cannot be read', '\n'.join(logs.output))
+            self.assertTrue(os.path.exists(b.root))
+            self.run_folder('245')
+        A.archive(b)                              # by hand it need not have ended
+
+    def test_a_stopped_archiving_is_settled(self):
+        """Killed at each point: the run is put back, or its deletion ends; never half a run, nor a second archive."""
+        class Killed(BaseException):
+            pass
+
+        def kill(*a, **kw):
+            raise Killed
+        where = os.path.join(self.work, 'archive')
+        real, synced = A._sync, []
+
+        def sync(path):                           # the second time: the archive has its name already
+            synced.append(path)
+            return real(path) if len(synced) % 2 else kill()
+        for mod, name, fake in ((A, '_state', kill), (A, '_same', kill), (A, '_sync', kill), (A, '_sync', sync),
+                                (A, '_delete', kill), (A.shutil, 'rmtree', kill)):
+            for command in ('sweep', 'next'):
+                with self.subTest(name, then=command):
+                    shutil.rmtree(where, ignore_errors=True)
+                    b = self.run_folder()
+                    self.put(os.path.join(b.root, 'decor-in', 'out', 'labels.json'), '{}\n')
+                    rename, remove = os.rename, os.remove
+
+                    def once(a, to):                  # a kill -9 runs no `finally`: nothing is put back or removed
+                        if to == b.root:
+                            raise Killed
+                        rename(a, to)
+                    with unittest.mock.patch.object(mod, name, fake), unittest.mock.patch.object(A.os, 'rename', once), \
+                            unittest.mock.patch.object(A.os, 'remove', lambda p: remove(p) if fake is kill else kill()), \
+                            self.assertRaises(Killed):
+                        A.sweep(self.repo)
+                    self.assertFalse(os.path.exists(b.root))
+                    deleting = name in ('_delete', 'rmtree') or fake is sync
+                    self.put(os.path.join(where, '2026-12-16-9-map1.tar.xz.tmp999999999'))
+                    with self.assertLogs('mapgen', 'WARNING'):
+                        if command == 'sweep':
+                            self.assertEqual(len(A.sweep(self.repo)), 0 if deleting else 1)
+                        else:
+                            A.put_back(b)
+                    self.assertEqual(os.path.exists(b.root), command == 'next' and not deleting)
+                    self.assertEqual(len([x for x in os.listdir(where) if x.endswith('.tar.xz')]),
+                                     1 if deleting or command == 'sweep' else 0)
+                    self.assertEqual([x for x in os.listdir(where) if '.tmp' in x] if command == 'sweep' else [], [])
+                    self.assertEqual([x for x in os.listdir(os.path.dirname(b.root)) if x[0] == '.'], [])
+                    if os.path.exists(b.root):
+                        _unlock(b.root)
+                        shutil.rmtree(b.root)
+
+    def test_a_command_waits_for_no_archiving(self):
+        b = self.run_folder()
+        os.rename(b.root, A._asides(b)[0])
+        with U._flock(os.path.join(self.work, 'archive', '.lock')), self.assertRaisesRegex(SystemExit, 'being archived'):
+            A.put_back(b)
+        self.put(os.path.join(b.root, 'log.txt'), 'late\n')                        # something wrote at its place
+        with self.assertLogs('mapgen', 'WARNING'):
+            A.put_back(b)
+        self.assertEqual((os.listdir(b.root), len(os.listdir(os.path.dirname(b.root)))), (['log.txt'], 1))
+        self.assertIsNotNone(A.last_archive(b))
+
     def test_one_at_a_time(self):
         """Two sweeps at once: the second waits for archive/.lock, then finds nothing left."""
         b, got = self.run_folder(), []
@@ -218,14 +321,14 @@ class SweepTests(Base):
             self.run_folder(key)
         real = A._pack
 
-        def pack(b, today):
+        def pack(b, *a):
             if b.map.startswith('230'):
                 raise FileNotFoundError('gone')
-            return real(b, today)
+            return real(b, *a)
         with unittest.mock.patch.object(A, 'merged', return_value=True), \
                 unittest.mock.patch.object(A, '_pack', side_effect=pack), self.assertLogs('mapgen', 'WARNING') as logs:
             self.assertEqual(len(A.sweep(self.repo)), 1)
-        self.assertIn('not archived: gone', '\n'.join(logs.output))
+        self.assertIn('not archived: FileNotFoundError: gone', '\n'.join(logs.output))
 
     def test_only_when_asked(self):
         """`mapgen all` and `regress` archive nothing; `archive` takes maps or --sweep."""

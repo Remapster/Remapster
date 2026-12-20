@@ -31,8 +31,8 @@ Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). N
 
 - runs/<zone>/map<N>/: one pipeline run per map: the agents' sandboxes (survey-in/, agent-in/, decor-in/), check/,
   compose/, log.txt, the run's notes and reports, and review/ (sheets and reports before the map's pull request picks
-  them). Once the map's pull request has merged, `mapgen all` archives the run into archive/ (`mapgen archive <map>`
-  does one by hand).
+  them). Once the map's pull request has merged, `mapgen archive --sweep` archives the run into archive/ (`mapgen
+  archive <map>` does one by hand).
 - archive/<date>-<zone>-map<N>.tar.xz: archived runs. When the work root reaches 90% of `workDirCapacity` (GB, in
   local.settings.json), or without it when its disk is 90% full, the oldest go until it is at 50%.
 - cache/<zone>/map<N>/: rebuilt from the game's DATs (texture and game map renders, the extraction, geometry,

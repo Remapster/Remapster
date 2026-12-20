@@ -7,9 +7,15 @@ archives every run that has ended and whose map pull request has merged: the dec
 map's zones/ folder (git blobs; no network, so a stale origin/master only delays it). A run that never reached the
 decorator, or whose outputs were edited by hand after agent-out, stays until archived by hand.
 
-One archiving at a time (archive/.lock), and never a run that is at work: the run's own lock is held meanwhile, a run
-with a role session at work is refused, and the sweep leaves every run whose run.json does not say `ended` (a new review
-loop on a finished map sets it back, SPEC 27).
+One archiving at a time (archive/.lock), and never a run that is at work: the run's own lock is held meanwhile, and a
+run with a role session at work, or with an agent that got its sandbox and has not finished, is refused. `--force` is for
+an agent that is dead; a session mg started that still runs is refused all the same. The sweep also leaves every run
+whose run.json does not say `ended` (a new review loop on a finished map sets it back, SPEC 27).
+
+The folder is first renamed to .map<N>.archiving beside it, so nothing is written into it by its path any more; once the
+archive is on the disk it becomes .map<N>.deleting and goes. Whatever stops in between, `recover` settles it, at the next
+archiving or the next command on the map: the first is put back (unless .map<N>.archive names its finished archive), the
+second goes.
 
 `prune` then deletes the oldest archives while the work root is too full: with `workDirCapacity` (GB) in
 local.settings.json, the work root's own size against it; without, the disk holding the work root. At or above
@@ -19,7 +25,9 @@ then by name; one with no leading date goes first. It never touches runs/ or cac
 PRUNE_AT. Each archive and deletion is logged and appended to archive/archive.log.
 """
 import contextlib
+import copy
 import datetime
+import errno
 import logging
 import lzma
 import os
@@ -103,38 +111,136 @@ def _locked(repo):
     """One archiving at a time in the work root; the others wait."""
     from .run import _flock
     with _flock(os.path.join(archive_dir(repo), '.lock')):
+        _clear_torn(repo)
         yield
 
 
-def archive(bundle, today=None):
-    """Archive the map's run folder and delete it. Returns the archive's path. SystemExit when there is no run, when it
-    is at work, or when the archive does not read back whole (the run is then left as it was)."""
+def archive(bundle, today=None, force=False):
+    """Archive the map's run folder and delete it. Returns the archive's path. SystemExit when there is no run, when an
+    agent may be at work in it (`force`: it is dead), or when the archive does not read back whole (the run is then left
+    as it was)."""
     with _locked(bundle.repo):
-        return _archive(bundle, today)
+        recover(bundle)
+        return _archive(bundle, today, force=force)
 
 
-def live(bundle):
-    """Why the sweep leaves the run, or None: its run.json does not say it ended (a run from before run.json has
-    none)."""
+def live(bundle, ended=True, force=False):
+    """Why the run may not be archived, or None: an agent may be at work in it, or (`ended`) its run.json does not say it
+    ended (a run from before run.json has none). `force`: only a session mg started that is still at work."""
+    from . import advance, run
     from . import session as SN
-    state = SN.load(bundle).get('state') if os.path.exists(SN.path(bundle)) else 'ended'
+    hint = f'; if none is at work: `mapgen archive {bundle.map} --force`'
+    try:
+        role = run.working(bundle)
+        if role:
+            return f'the {role} is at work'
+        flight = None if force else advance.in_flight(bundle)
+        if flight:
+            return f'the {flight[0]} has its sandbox and has not finished{hint}'
+        state = SN.load(bundle).get('state') if ended and os.path.exists(SN.path(bundle)) else 'ended'
+    except (ValueError, TypeError, AttributeError, LookupError, OSError) as e:
+        return None if force else f'its run.json or log.txt cannot be read ({e}){hint}'
     return None if state == 'ended' else f'its state is {state!r}, not ended'
 
 
-def _archive(bundle, today=None, ended=False):
+def _archive(bundle, today=None, ended=False, force=False):
     """`archive`, with the archive lock held. `ended`: only a run that has ended."""
     from . import advance, run
     if not os.path.isdir(bundle.root):
         raise SystemExit(f'{bundle.root}: no run to archive')
+
+    def check(b):
+        why = live(b, ended, force)
+        if why:
+            raise SystemExit(f'{bundle.root}: not archived: {why}')
     try:
         with run._flock(os.path.join(bundle.root, 'run.lock'), wait=False):
-            role = run.working(bundle)
-            why = f'the {role} is at work' if role else live(bundle) if ended else None
-            if why:
-                raise SystemExit(f'{bundle.root}: not archived: {why}')
-            return _pack(bundle, today)
+            check(bundle)
+            return _pack(bundle, today, check)
     except advance.Stop as e:
         raise SystemExit(f'{bundle.root}: not archived: {e}') from None
+
+
+def _asides(bundle):
+    """(where the run folder is while it is packed, where it is while it is deleted)."""
+    d, n = os.path.split(bundle.root)
+    return os.path.join(d, f'.{n}.archiving'), os.path.join(d, f'.{n}.deleting')
+
+
+def _mark(bundle):
+    """The file that names the archive a run folder set aside is about to be in."""
+    d, n = os.path.split(bundle.root)
+    return os.path.join(d, f'.{n}.archive')
+
+
+def recover(bundle):
+    """Settle what an archiving that was stopped left of the run, with the archive lock held: a folder set aside goes
+    back, or, when something was written at its place meanwhile, into its archive; one that was being deleted goes."""
+    (packing, going), mark = _asides(bundle), _mark(bundle)
+    if os.path.exists(mark):
+        with open(mark, encoding='utf-8') as fh:
+            name = fh.read()
+        if name and os.path.isdir(packing) and os.path.exists(os.path.join(archive_dir(bundle.repo), name)):
+            _sync(archive_dir(bundle.repo))
+            os.rename(packing, going)
+        os.remove(mark)
+    if os.path.isdir(going):
+        log.warning(f'{bundle.root}: deleting the rest of it: it is archived, only its deletion was stopped')
+        _delete(going)
+    if not os.path.isdir(packing):
+        return
+    if not os.path.isdir(bundle.root):
+        os.rename(packing, bundle.root)
+        log.warning(f'{bundle.root}: put back: its archiving was stopped')
+    else:
+        log.warning(f'{bundle.root}: the run that was being archived is now in {_finish(bundle, packing)}')
+
+
+def put_back(bundle):
+    """`recover`, before a command works on the map; SystemExit while its run is being archived."""
+    from . import advance, run
+    if not any(os.path.isdir(p) for p in _asides(bundle)):
+        return
+    try:
+        with run._flock(os.path.join(archive_dir(bundle.repo), '.lock'), wait=False):
+            recover(bundle)
+    except advance.Stop:
+        raise SystemExit(f'{bundle.map}: its run is being archived (or the sweep is at work): try again when that is '
+                         'done') from None
+
+
+def _clear_torn(repo):
+    """Remove what an archiving that was stopped left in archive/ (<name>.tar.xz.tmp<pid>), with the lock held."""
+    from .run import _process
+    folder = archive_dir(repo)
+    for n in os.listdir(folder) if os.path.isdir(folder) else []:
+        m = re.search(r'\.tar\.xz\.tmp(\d+)$', n)
+        if m and (int(m[1]) == os.getpid() or _process(int(m[1])) is None):
+            os.remove(os.path.join(folder, n))
+
+
+def _sync(path):
+    """The file, or the folder's list of names, is on the disk when this returns."""
+    folder = os.path.isdir(path)
+    if folder and os.name == 'nt':                # Windows opens no folder
+        return
+    fd = os.open(path, os.O_RDONLY if folder else os.O_RDWR)
+    try:
+        os.fsync(fd)
+    except OSError as e:
+        if not (folder and e.errno == errno.EINVAL):        # a file system that has no such thing
+            raise
+    finally:
+        os.close(fd)
+
+
+def _state(folder):
+    """{path: (size, time of its last change)} of everything in the folder: whether it is written to meanwhile."""
+    out = {}
+    for e in _entries(folder):
+        s = os.lstat(os.path.join(folder, e))
+        out[e] = (s.st_size, s.st_mtime_ns)
+    return out
 
 
 def _same(path, src, top):
@@ -169,9 +275,28 @@ def _same(path, src, top):
         raise tarfile.TarError(f'{len(missing)} entries missing, {min(missing)} first')
 
 
-def _pack(bundle, today):
-    from .sandbox import _unlock
-    src = bundle.root
+def _pack(bundle, today, check=lambda b: None):
+    """Set the run folder aside, archive it and delete it. `check` refuses a run at work, asked again once nothing can
+    start in it by its path."""
+    packing, _ = _asides(bundle)
+    try:
+        os.rename(bundle.root, packing)
+    except FileNotFoundError:
+        raise
+    except OSError as e:                             # Windows: a file of it is open
+        raise SystemExit(f'{bundle.root}: not archived: it cannot be set aside ({e})') from None
+    try:
+        aside = copy.copy(bundle)
+        aside.root = packing
+        check(aside)
+        return _finish(bundle, packing, today)
+    finally:
+        if os.path.isdir(packing) and not os.path.isdir(bundle.root):
+            os.rename(packing, bundle.root)
+
+
+def _finish(bundle, src, today=None):
+    """The folder `src`, the run set aside, into its archive, and gone. Returns the archive's path."""
     zone, n = map_parts(bundle.map)
     folder = archive_dir(bundle.repo)
     os.makedirs(folder, exist_ok=True)
@@ -180,22 +305,41 @@ def _pack(bundle, today):
     while os.path.exists(path):
         path, k = os.path.join(folder, f'{base}-{k}.tar.xz'), k + 1
     top = f'{zone}/{n}'
+    going, mark = _asides(bundle)[1], _mark(bundle)
     tmp = f'{path}.tmp{os.getpid()}'                 # nobody else's: two sweeps once wrote one file, and broke it
+    done = False
     try:
+        was = _state(src)
         with tarfile.open(tmp, 'w:xz') as tf:
             tf.add(src, arcname=top)
+        _sync(tmp)
         _same(tmp, src, top)
-    except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:
-        raise SystemExit(f'{path}: the archive does not read back as the run folder ({e}); {src} kept') from None
-    else:
+        if _state(src) != was:                       # by a process that was in the folder
+            raise tarfile.TarError('something was written there meanwhile')
+        atomic_write(mark, os.path.basename(path))    # if it has that name, it is whole: `recover` makes no second one
         os.replace(tmp, path)
+        _sync(folder)
+        done = True
+    except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:
+        raise SystemExit(f'{path}: the archive does not read back as the run folder ({e}); {bundle.root} kept') from None
     finally:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-    _unlock(src)                                    # sandboxes are read-only
-    shutil.rmtree(src)
-    _note(bundle.repo, f'archived {src} to {os.path.basename(path)} ({os.path.getsize(path) // 1024} KiB)')
+        for p in (tmp, *(() if done else (path, mark))):
+            if os.path.exists(p):
+                os.remove(p)
+    os.rename(src, going)
+    os.remove(mark)
+    _note(bundle.repo, f'archived {bundle.root} to {os.path.basename(path)} ({os.path.getsize(path) // 1024} KiB)')
+    _delete(going)
     return path
+
+
+def _delete(folder):
+    from .sandbox import _unlock
+    try:
+        _unlock(folder)                              # sandboxes are read-only
+        shutil.rmtree(folder)
+    except OSError as e:                             # it is archived: the next archiving tries again
+        log.warning(f'{folder}: archived, but not deleted: {e}')
 
 
 UNREAD = 'unread.txt'                       # in <run>/seed/: the archive that could not be read whole
@@ -261,15 +405,17 @@ def seed_unread(bundle):
         return fh.read().strip()
 
 
-def runs(repo='.'):
-    """Bundles of every run folder in the work root."""
+def runs(repo='.', asides=False):
+    """Bundles of every run folder in the work root (`asides`: also of those an archiving set aside)."""
     root = os.path.join(work_root(repo), 'runs')
     out = []
     for zone in sorted(os.listdir(root)) if os.path.isdir(root) else []:
-        for n in sorted(os.listdir(os.path.join(root, zone))):
-            m = re.fullmatch(r'map(\d+)', n)
-            if zone.isdigit() and m and os.path.isdir(os.path.join(root, zone, n)):
-                out.append(Bundle(f'{zone}_{m.group(1)}', repo))
+        if not zone.isdigit() or not os.path.isdir(os.path.join(root, zone)):
+            continue
+        names = [n for n in os.listdir(os.path.join(root, zone)) if os.path.isdir(os.path.join(root, zone, n))]
+        found = [re.fullmatch(r'\.map(\d+)\.(?:archiving|deleting)' if n[0] == '.' and asides else r'map(\d+)', n)
+                 for n in names]
+        out += [Bundle(f'{zone}_{n}', repo) for n in sorted({int(m[1]) for m in found if m})]
     return out
 
 
@@ -295,14 +441,15 @@ def sweep(repo='.', ref=MAIN):
     A run that cannot be archived is named and left; the others go on."""
     done = []
     with _locked(repo):
-        for b in runs(repo):
+        for b in runs(repo, asides=True):
             try:
-                if merged(b, ref):
+                recover(b)
+                if os.path.isdir(b.root) and merged(b, ref):
                     done.append(_archive(b, ended=True))
             except SystemExit as e:
                 log.warning(str(e))
-            except FileNotFoundError as e:        # somebody else removed the run, or a file of it, meanwhile
-                log.warning(f'{b.root}: not archived: {e}')
+            except Exception as e:                # somebody else removed the run, say: no reason to leave the others
+                log.warning(f'{b.root}: not archived: {type(e).__name__}: {e}')
         prune(repo)
     return done
 

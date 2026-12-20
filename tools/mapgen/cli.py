@@ -32,6 +32,7 @@ import argparse
 import json
 import logging
 import os
+import re
 import time
 
 from tools.gatherers.dat import Client
@@ -230,7 +231,8 @@ def findings_main(a, p):
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
-    write_readme()
+    if 'doctor' not in argv:                      # it changes nothing, and says what is wrong with the settings
+        write_readme()
     if argv[:1] == ['extract']:
         from . import extract
         return extract.main(argv[1:])
@@ -284,7 +286,8 @@ def main(argv=None):
                    'ornament file alone (the walkable drawing step)')
     p.add_argument('--against', nargs='*', default=[], help='drawsheet: earlier map.png files to set beside it')
     p.add_argument('--force', action='store_true', help='agent-in: start the sandbox over, discarding out/, scratch/, '
-                   'views/ and previous/ (a plain agent-in refreshes it and keeps them)')
+                   'views/ and previous/ (a plain agent-in refreshes it and keeps them); archive, fresh: the agent that '
+                   'has its sandbox and has not finished is dead')
     p.add_argument('--from-failed', action='store_true', help='agent-in: the same as a plain agent-in, which keeps the '
                    'failed attempt in out/ (kept for old commands)')
     p.add_argument('--done', metavar='ROLE', help='advance, run: the role whose agent, started by hand, has finished (the '
@@ -299,17 +302,22 @@ def main(argv=None):
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
+    if a.stage not in ('archive', 'doctor', 'fresh'):                # what an archiving that was stopped left of the run
+        from . import archive
+        for m in a.maps:
+            if re.fullmatch(r'\d+(_\d+)?', m):
+                archive.put_back(Bundle(m))
     if a.stage == 'workdir':
         print(os.path.abspath(work_root()))
         return 0
     if a.stage == 'archive':
         from . import archive
         if bool(a.maps) == a.sweep:
-            p.error('archive <map> ... | archive --sweep')
+            p.error('archive <map> ... [--force] | archive --sweep')
         if a.sweep:
             print('\n'.join(archive.sweep()) or 'nothing to archive')
         for m in a.maps:
-            print(archive.archive(Bundle(m)))
+            print(archive.archive(Bundle(m), force=a.force))
         return 0
     if a.stage == 'doctor':
         from . import ops
@@ -320,8 +328,8 @@ def main(argv=None):
     if a.stage == 'fresh':
         from . import ops
         if len(a.maps) != 1 or not a.by:
-            p.error('fresh <map> --by WHO: drop the map\'s run and outputs, keep people\'s notes and the findings')
-        print('\n'.join(ops.fresh(Bundle(a.maps[0]), a.by)))
+            p.error('fresh <map> --by WHO [--force]: drop the map\'s run and outputs, keep people\'s notes and the findings')
+        print('\n'.join(ops.fresh(Bundle(a.maps[0]), a.by, force=a.force)))
         return 0
     if a.stage == 'build-recast':
         print(bake.build_recast(force=True))
@@ -474,15 +482,19 @@ def main(argv=None):
             print(path)
         return 0
     if a.stage in ('agent-in', 'agent-out'):
-        from . import sandbox
+        from . import advance, run, sandbox
         for m in a.maps:
             if a.stage == 'agent-in':
-                folder = sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)
-                print(f'{m}: {folder}')
-                if a.role == 'reviewer':                  # the pictures are ready when the reviewer starts (SPEC 29)
-                    line, cells = sandbox.cut_cells(Bundle(m), folder)
-                    sandbox.set_start(Bundle(m), a.role, folder, cells=cells)
-                    print(f'{m}: {line}')
+                try:                              # not beside a `mapgen run`, nor while the run is archived
+                    with run._flock(os.path.join(Bundle(m).root, 'run.lock'), wait=False):
+                        folder = sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)
+                        print(f'{m}: {folder}')
+                        if a.role == 'reviewer':          # the pictures are ready when the reviewer starts (SPEC 29)
+                            line, cells = sandbox.cut_cells(Bundle(m), folder)
+                            sandbox.set_start(Bundle(m), a.role, folder, cells=cells)
+                            print(f'{m}: {line}')
+                except advance.Stop as e:
+                    raise SystemExit(str(e)) from None
             elif a.role == 'reviewer':
                 from . import review
                 wrote = sandbox.take_out(Bundle(m), role=a.role)

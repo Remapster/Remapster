@@ -6,14 +6,16 @@ missing. It changes nothing.
 `fresh` makes a map ready to be drawn from nothing: its run is archived, the roles' outputs, notes/<role>.md and status
 files go, and what people made stays: every <role>.notes.json, findings.json, whose open findings are withdrawn
 (`fresh run`), so a note that cites F012 still finds it and no id is used again, and a map.svg with hand work in it, which
-the next compose carries over. The next run starts without the last
-one's scratch files.
+the next compose carries over. The next run gets nothing of the old agents' work: no scratch files, handoffs or notes of
+theirs, and not what they answered to a finding (findings.for_agents). Stopped part way, it goes on when it is run again.
 """
+import fnmatch
 import glob
 import json
 import os
 import shutil
 import subprocess
+import tempfile
 
 from . import advance as A
 from . import notes as N
@@ -37,10 +39,13 @@ def _settings(repo):
         return MISSING, f'no {SETTINGS} here: ' + (f'cp {src} .' if there else 'docs/mapgen/INSTALL.md says what is in it')
     try:
         st = local_settings(repo)
-    except ValueError as e:
-        return MISSING, f'{SETTINGS} is not JSON: {e}'
+    except (ValueError, OSError) as e:
+        return MISSING, f'{SETTINGS} cannot be read as JSON: {e}'
     if not isinstance(st, dict):
         return MISSING, f'{SETTINGS} is not an object'
+    bad = [k for k in (WORK_KEY, 'ffxi_dir', 'ownerName', 'ownerEmail') if not isinstance(st.get(k) or '', str)]
+    if bad:
+        return MISSING, f'{SETTINGS}: {", ".join(bad)} must be text'
     root = os.path.abspath(work_root(repo))
     return (OK, f'work root {root}') if st.get(WORK_KEY) else (WARN, f'no "{WORK_KEY}": runs go to {root}')
 
@@ -131,44 +136,87 @@ def doctor(repo='.', smoke=False):
 # ---- fresh ----------------------------------------------------------------------------------------------------------
 
 def made(bundle, hand=()):
-    """The files in the map's folder that its runs made, not people: the roles' outputs, the composed map (unless people
-    drew in it: `hand`), notes/<role>.md and the status files."""
-    names = [n for r in N.ROLES for n in S.ROLES[r].made] + ([] if hand else ['map.svg'])
-    paths = [p for n in names for p in glob.glob(os.path.join(bundle.zone, n))]
-    paths += [S.checked_in(bundle, r) for r in N.NOTE_ROLES] + [N.status_path(bundle, r) for r in N.NOTE_ROLES]
-    return sorted({p for p in paths if os.path.isfile(p)})
+    """Patterns in the map's folder of the files its runs make, not people: the roles' outputs, the composed map (unless
+    people drew in it: `hand`), notes/<role>.md and the status files."""
+    files = [S.checked_in(bundle, r) for r in N.NOTE_ROLES] + [N.status_path(bundle, r) for r in N.NOTE_ROLES]
+    return [n for r in N.ROLES for n in S.ROLES[r].made] + ([] if hand else ['map.svg']) + \
+        [os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in files]
 
 
-def fresh(bundle, by, repo='.'):
+def _head(repo, path):
+    """The file as committed, or None."""
+    p = subprocess.run(['git', '-C', repo, 'show', f'HEAD:./{path}'], capture_output=True, stdin=subprocess.DEVNULL)
+    return None if p.returncode else p.stdout
+
+
+def _unexplained(bundle, repo, paths):
+    """The map's uncommitted changes, as git status gives them, that a `fresh` stopped part way did not make: it deletes
+    what `made` names and withdraws the open findings."""
+    from . import findings as F
+    from .compose import hand_work
+    said = A._git(repo, 'status', '--porcelain', '--no-renames', '--untracked-files=all', '-z', '--', *paths).stdout
+    zone = os.path.relpath(bundle.zone, repo).replace(os.sep, '/')
+    top = A._git(repo, 'rev-parse', '--show-prefix').stdout.strip()
+    out = []
+    for line in filter(None, said.split('\0')):
+        how, path = line[:2].strip(), line[3:].removeprefix(top)
+        name = path.removeprefix(f'{zone}/')
+        if how == 'D' and name == 'map.svg':         # hand work in it would have kept it
+            with tempfile.TemporaryDirectory() as d:
+                was = os.path.join(d, name)
+                with open(was, 'wb') as fh:
+                    fh.write(_head(repo, path) or b'<svg/>')
+                if not hand_work(was, repo):
+                    continue
+        elif how == 'D' and any(fnmatch.fnmatch(name, n) for n in made(bundle)):
+            continue
+        elif how == 'M' and name == F.FILE:
+            was, now_ = json.loads(_head(repo, path) or b'{"findings": []}'), F.load(bundle)
+            F.withdraw_open(was, '', '')
+            for f in was['findings'] + now_['findings']:
+                if f['history'][-1].get('fresh'):
+                    f['history'][-1].update(by='', at='', text='')
+            if was == now_:
+                continue
+        out.append(line)
+    return out
+
+
+def fresh(bundle, by, repo='.', force=False):
     """Drop the map's run and everything its runs made, and commit that. Returns [lines]. SystemExit, with nothing
-    changed, while a role is at work or the map has uncommitted changes."""
+    changed, while an agent may be at work (`force`: it is dead) or the map has uncommitted changes."""
     from . import archive
     from . import findings as F
     from .compose import hand_work
     if not os.path.isdir(bundle.zone):
         raise SystemExit(f'{bundle.zone}: no such map')
-    paths = A.stage_paths(bundle, repo)
-    dirty = A._git(repo, 'status', '--porcelain', '--', *paths).stdout.rstrip()
+    archive.put_back(bundle)
+    A._clear_torn(bundle)
+    dirty = _unexplained(bundle, repo, A.stage_paths(bundle, repo))
     if dirty:
-        raise SystemExit(f'{bundle.map}: commit or restore these first, a fresh run drops what the map has:\n{dirty}')
+        raise SystemExit('\n'.join([f'{bundle.map}: commit or restore these first, a fresh run drops what the map has:',
+                                    *dirty]))
     try:
         A.owner(repo)                             # who the commit is by: asked before anything goes
     except A.Stop as e:
         raise SystemExit(str(e)) from None
     doc, composed = F.load(bundle), os.path.join(bundle.zone, 'map.svg')
     hand = hand_work(composed, repo) if os.path.exists(composed) else []
-    worked = os.path.isdir(bundle.root) and os.listdir(bundle.root) != ['seed']
-    out = [f'archived: {archive.archive(bundle)}'] if worked else []
+    worked = os.path.isdir(bundle.root) and set(os.listdir(bundle.root)) - {'seed', 'run.lock'}
+    out = [f'archived: {archive.archive(bundle, force=force)}'] if worked else []
+    os.makedirs(os.path.join(bundle.root, 'seed'), exist_ok=True)      # empty: archive.seed_scratch has nothing to give
+    before = F.text(doc)
     gone = F.withdraw_open(doc, by, 'fresh run')
-    if gone:
+    if F.text(doc) != before:
         F.save(bundle, doc)
+    if gone:
         out.append(f'withdrawn: {", ".join(gone)}')
-    drop = made(bundle, hand)
+    drop = sorted({p for n in made(bundle, hand) for p in glob.glob(os.path.join(glob.escape(bundle.zone), n))
+                   if os.path.isfile(p)})
     for p in drop:
         os.remove(p)
     out.append('removed: ' + (', '.join(os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in drop) or 'nothing'))
     shutil.rmtree(bundle.extract, ignore_errors=True)             # the replay of the trim that went
-    os.makedirs(os.path.join(bundle.root, 'seed'), exist_ok=True)      # empty: archive.seed_scratch has nothing to give
     kept = sum(len(N.notes(bundle, r)) for r in N.NOTE_ROLES)
     out.append(f'kept: {kept} notes of people and {len(doc["findings"])} findings'
                + (f', and map.svg for the hand work in it ({", ".join(hand)})' if hand else ''))

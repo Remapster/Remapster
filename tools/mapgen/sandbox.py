@@ -559,7 +559,9 @@ def _fill(bundle, repo, R, folder, css, home):
     if R.draws:
         _prepare(bundle, R, folder, css, placed)
     if os.path.exists(os.path.join(bundle.zone, FINDINGS)):           # the map's findings with their history
-        link(os.path.join(bundle.zone, FINDINGS), FINDINGS)
+        from . import findings as F
+        atomic_write(os.path.join(folder, FINDINGS), F.text(F.for_agents(F.load(bundle))))
+        placed[FINDINGS] = None
     if R.name == REVIEWER:
         from . import review
         atomic_write(os.path.join(folder, review.ROUND), json_text(review.round_doc(bundle)))

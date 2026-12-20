@@ -1,14 +1,18 @@
 """`mapgen doctor` and `mapgen fresh` (ops.py, tooling plan B.7)."""
+import contextlib
+import io
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
 from unittest import mock
 
-from tools.mapgen import archive, findings as F, notes as N, ops, review as R, run as U, session as SN
+from tools.mapgen import advance, archive, cli, findings as F, notes as N, ops, review as R, run as U, sandbox, session as SN
 from tools.mapgen.tests.test_advance import ME
-from tools.mapgen.tests.test_run import FIXED, LOW, MED, Base
+from tools.mapgen.tests.test_run import DECOR, FIXED, LABELS, LOW, MED, TRIM, Base
+from tools.mapgen.tests.test_sandbox import PX_DRAWING
 
 
 class Doctor(unittest.TestCase):
@@ -55,6 +59,24 @@ class Doctor(unittest.TestCase):
         with open(os.path.join(self.repo, 'local.settings.json'), 'w') as fh:
             fh.write('{"workDir": ')
         self.assertEqual(self.rows()['settings'][0], 'missing')
+
+    def test_the_command_changes_nothing_and_survives_broken_settings(self):
+        path, here = os.path.join(self.repo, 'local.settings.json'), os.getcwd()
+        self.addCleanup(os.chdir, here)
+        os.chdir(self.repo)
+        for text in (None, '{"workDir": "work"}', '{"workDir": ', '[]', '{"workDir": 5}', '{"ffxi_dir": ["x"]}', b'\xff\xfe'):
+            with self.subTest(text):
+                if text is not None:
+                    with open(path, 'wb') as fh:
+                        fh.write(text if isinstance(text, bytes) else text.encode())
+                before = sorted(os.listdir(self.repo))
+                with contextlib.redirect_stdout(io.StringIO()) as out, \
+                        mock.patch.object(ops, '_said', return_value=(True, '1.0')):
+                    self.assertEqual(cli.main(['doctor']), 1)
+                self.assertEqual(sorted(os.listdir(self.repo)), before)
+                state = 'ok' if text == '{"workDir": "work"}' else 'missing'
+                self.assertRegex(out.getvalue(), rf'(?m)^{state} +settings: ')
+                self.assertIn('memory: ', out.getvalue())
 
     def test_a_worktree_names_the_file_to_copy(self):
         self.settings(workDir='work')
@@ -133,6 +155,92 @@ class Fresh(Base):
         self.assertEqual([f['id'] for f in F.load(self.b)['findings']], ['F001', 'F002', 'F003'])
         self.assertEqual(R.record(self.b)['loops'][0]['loop'], 2)          # a number findings.json has not used
 
+    def test_the_next_run_gets_nothing_of_the_old_agents(self):
+        """No scratch, handoffs, answers or notes of theirs, in any sandbox or message; people's words are there."""
+        for role in ('surveyor', 'cartographer', 'decorator'):
+            out = {'notes.md': f'OLDWORK {role} notes', 'handoff.json': json.dumps(
+                [{'id': 'h', 'for': [r for r in ('cartographer', 'decorator', 'reviewer') if r != role], 'text': 'OLDWORK handoff'}])}
+            for k in (1, 2):
+                if role == 'decorator' or k == 1:
+                    self.can(role, k, **out)
+        self.can('decorator', 2, **{'notes.md': 'OLDWORK', 'replies.json': json.dumps(
+            [{'id': f'F00{i}', 'reply': 'fixed', 'text': 'OLDWORK answer'} for i in (1, 2)])})
+        self.review(1, [MED, LOW, {**LOW, 'cell': 'G-5'}])
+        self.review(2, changes=FIXED)
+        self.assertEqual(self.go()[0], 0, self.said)
+        self.b.repo = self.root
+        doc = F.load(self.b)
+        self.assertIn('OLDWORK answer', F.text(doc))
+        F.person(doc, 'F003', 'Akaden', 'FINE as it is', status='accepted')
+        F.save(self.b, doc)
+        N.add_note(self.b, 'decorator', {'id': 'gate', 'by': 'owner', 'kind': 'note', 'text': 'KEEP it', 'why': 'mine'})
+        self.git('add', '-A', '--', 'zones')
+        self.git('commit', '-q', '-m', 'note', env={**os.environ, **ME})
+        for r in ('surveyor', 'cartographer', 'decorator', 'reviewer'):
+            p = os.path.join(sandbox.folder_of(self.b, r), 'scratch', 'old.py')
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, 'w') as fh:
+                fh.write('OLDWORK')
+        ops.fresh(self.b, 'owner', self.root)
+        shutil.rmtree(self.canned.name)                                            # what the next agents leave
+        os.makedirs(self.canned.name)
+        self.can('surveyor', 1, **{'trim.json': TRIM})
+        self.can('cartographer', 1, **{'drawing.svg': PX_DRAWING})
+        self.can('decorator', 1, **{'decor.svg': DECOR, 'labels.json': LABELS})
+        self.review(1, [], notes={'decorator:gate': 'followed'})
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        found, words = [], set()
+        for d, _, names in os.walk(self.b.root):
+            if os.path.relpath(d, self.b.root).split(os.sep)[0] in ('review', 'pr'):
+                continue                                                           # for people
+            for n in names:
+                with open(os.path.join(d, n), 'rb') as fh:
+                    data = fh.read()
+                found += [os.path.join(d, n)] if b'OLDWORK' in data else []
+                words |= {w for w in (b'KEEP it', b'FINE as it is') if w in data}
+        self.assertEqual(found, [])
+        self.assertEqual(len(words), 2)
+        with open(os.path.join(self.b.root, 'decor-in', 'brief.md')) as fh:
+            brief = fh.read()
+        self.assertIn('F003', brief)                                               # a person ruled on it
+        self.assertNotIn('F001', brief)                                            # fixed on a map that is gone
+        self.assertIn('OLDWORK answer', F.text(F.load(self.b)))                    # the history itself is kept
+
+    def test_stopped_part_way_it_goes_on(self):
+        class Killed(BaseException):
+            pass
+        for k in range(99):
+            n, done = [0], True
+
+            def step(f):
+                def g(*a, **kw):
+                    n[0] += 1
+                    if n[0] == k + 1:
+                        raise Killed
+                    return f(*a, **kw)
+                return g
+            self.tearDown()
+            self.doCleanups()
+            self.setUp()
+            self.drawn()
+            with mock.patch.object(os, 'remove', step(os.remove)), mock.patch.object(os, 'replace', step(os.replace)), \
+                    mock.patch.object(shutil, 'rmtree', step(shutil.rmtree)), \
+                    mock.patch.object(advance, '_git_write', step(advance._git_write)):
+                try:
+                    ops.fresh(self.b, 'owner', self.root)
+                except Killed:
+                    done = False
+            if done:
+                break
+            ops.fresh(self.b, 'owner', self.root)
+            self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '', k)
+            self.assertEqual(ops._unexplained(self.b, self.root, ['zones']), [])
+            self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
+            self.assertEqual(os.listdir(os.path.join(self.b.root, 'seed')), [])
+            self.assertEqual([[h.get('fresh') for h in f['history']].count(True) for f in F.load(self.b)['findings']], [1, 1])
+        self.assertGreater(k, 8)
+
     def test_hand_work_stays(self):
         """What people drew in map.svg is in no other file: compose carries it over from there."""
         path = os.path.join(self.b.zone, 'map.svg')
@@ -155,6 +263,18 @@ class Fresh(Base):
         with self.assertRaisesRegex(SystemExit, 'commit or restore'):
             ops.fresh(self.b, 'owner', self.root)
         self.assertTrue(os.path.exists(os.path.join(self.b.zone, 'decor.svg')) and os.path.exists(SN.path(self.b)))
+        self.git('checkout', '--', 'zones')
+        with open(F.path(self.b), 'r+') as fh:                              # somebody's edit, not a withdrawal
+            text = fh.read().replace('"title": "', '"title": "X ')
+            fh.seek(0)
+            fh.write(text)
+        with self.assertRaisesRegex(SystemExit, 'findings.json'):
+            ops.fresh(self.b, 'owner', self.root)
+        self.git('checkout', '--', 'zones')
+        self.b.log('agent-in', 0, role='decorator')                         # started by hand, never finished
+        with self.assertRaisesRegex(SystemExit, 'has not finished'):
+            ops.fresh(self.b, 'owner', self.root)
+        ops.fresh(self.b, 'owner', self.root, force=True)
 
 
 if __name__ == '__main__':
