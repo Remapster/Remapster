@@ -1,0 +1,133 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "runner",
+   "at": "2026-12-20",
+   "why": "after the decorator",
+   "new_notes": [
+    "surveyor:review-shops",
+    "surveyor:review-stables",
+    "surveyor:review-tenshodo",
+    "surveyor:review-fountain",
+    "surveyor:review-arcs",
+    "surveyor:review-stairs",
+    "surveyor:review-kshama",
+    "surveyor:inn-room-6td",
+    "surveyor:keep-context",
+    "surveyor:five-problems",
+    "cartographer:tenshodo-hall",
+    "cartographer:aldos-room",
+    "cartographer:kshama-counter-strip",
+    "cartographer:merchants-house",
+    "decorator:kshama-counter",
+    "decorator:fountain-basin",
+    "decorator:lower-auction-house"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "89f7a60a0bd512a38f4e64580ed44428f74c6e9a",
+      "drawing.svg": "5802839f9d44c31fbfd600e5ea0cccb952b80431",
+      "labels.json": "5dab7260abb29705b7138db0e84bea1c5eb68e99",
+      "map.svg": "732e9d78e773051734b31e637b73e2bdefbc0af0"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F017",
+       "agent": "surveyor",
+       "cell": "H-4/d4",
+       "severity": "med",
+       "category": "missing",
+       "title": "The stairway to Upper Jeuno is cut off at (1100,600); it goes on to about (1025,486)"
+      },
+      {
+       "id": "F018",
+       "agent": "surveyor",
+       "cell": "J-6/d2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A ceiling still covers the lower part of the Port Jeuno stairway in the pictures"
+      },
+      {
+       "id": "F019",
+       "agent": "decorator",
+       "cell": "H-7/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The Chamber's gold fill and the hedge cover the Chamber's walls"
+      },
+      {
+       "id": "F020",
+       "agent": "decorator",
+       "cell": "J-8/b4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The label Aldo's Room stands nearer to the passage than to the room"
+      },
+      {
+       "id": "F021",
+       "agent": "decorator",
+       "cell": "G-5/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "Some leaders have a small kink or a slant where they should run level"
+      },
+      {
+       "id": "F022",
+       "agent": "compose",
+       "cell": "H-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The light tone of the raised walkway spills over its edge onto the street"
+      }
+     ],
+     "notes": {
+      "cartographer:aldos-room": "7c86063cad2c",
+      "cartographer:kshama-counter-strip": "9d93815d505c",
+      "cartographer:merchants-house": "4737507282a8",
+      "cartographer:tenshodo-hall": "99efef18e836",
+      "decorator:fountain-basin": "c98db1a6ecf4",
+      "decorator:kshama-counter": "ccc920ff66d7",
+      "decorator:lower-auction-house": "7af0b9be7feb",
+      "surveyor:five-problems": "4b7867737824",
+      "surveyor:inn-room-6td": "dc325aa6d7d6",
+      "surveyor:keep-context": "ff168ae38915",
+      "surveyor:review-arcs": "b0699feeb225",
+      "surveyor:review-fountain": "3dc43791b249",
+      "surveyor:review-kshama": "3a23477d5f8b",
+      "surveyor:review-shops": "ecf8d1b16296",
+      "surveyor:review-stables": "7a9d1f561cef",
+      "surveyor:review-stairs": "be75ac2f4703",
+      "surveyor:review-tenshodo": "2d410798cf94"
+     },
+     "redo": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 review 1: open for the roles: 1 med, 4 low, sent back from the surveyor"
+  }
+ ]
+}

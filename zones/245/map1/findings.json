@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "245",
- "next_id": 17,
+ "next_id": 23,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,37 @@
     "map.svg": "a673e4e0fc7e1fadd3bba88de1f19332b8ea1ad5"
    },
    "summary": "3 findings listed"
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-20T19:01Z",
+   "reviewed": {
+    "decor.svg": "89f7a60a0bd512a38f4e64580ed44428f74c6e9a",
+    "drawing.svg": "5802839f9d44c31fbfd600e5ea0cccb952b80431",
+    "labels.json": "5dab7260abb29705b7138db0e84bea1c5eb68e99",
+    "map.svg": "732e9d78e773051734b31e637b73e2bdefbc0af0"
+   },
+   "notes": {
+    "surveyor:review-shops": "followed",
+    "surveyor:review-stables": "followed",
+    "surveyor:review-tenshodo": "followed",
+    "surveyor:review-fountain": "followed",
+    "surveyor:review-arcs": "followed",
+    "surveyor:review-stairs": "not followed: the Upper Jeuno stairway is cut off at about half its length (new finding, surveyor, H-4/d4)",
+    "surveyor:review-kshama": "followed",
+    "surveyor:inn-room-6td": "followed: answered as not confirmed; the room is drawn, open at its door",
+    "surveyor:keep-context": "not followed: the Upper Jeuno stairway is cut off at about half its length (new finding, surveyor, H-4/d4)",
+    "surveyor:five-problems": "not followed: the Upper Jeuno stairway is cut off at about half its length (new finding, surveyor, H-4/d4)",
+    "cartographer:tenshodo-hall": "followed",
+    "cartographer:aldos-room": "followed",
+    "cartographer:kshama-counter-strip": "followed",
+    "cartographer:merchants-house": "followed",
+    "decorator:kshama-counter": "followed",
+    "decorator:fountain-basin": "followed",
+    "decorator:lower-auction-house": "followed"
+   },
+   "summary": "The map is close to the game's own map and reads well: every shop, landmark and name is there, the rooms open at their doors, and no wall crosses a way people walk. One thing must be put right: the stairway to Upper Jeuno is cut off at about half its length, in the pictures and so on the map. The rest are blemishes."
   }
  ],
  "findings": [
@@ -801,6 +832,182 @@
      "at": "2026-12-20T18:35Z",
      "text": "fresh run",
      "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "agent": "surveyor",
+   "cell": "H-4/d4",
+   "box": [
+    1020,
+    480,
+    1120,
+    608
+   ],
+   "ids": [
+    "floor-11"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The stairway to Upper Jeuno is cut off at (1100,600); it goes on to about (1025,486)",
+   "text": "The handoff north-stairs says the model ends at (1100,600). It does not. mg view from (1105,602) at height 9, yaw 315, shows the same stairs and tunnel climbing on to the north-west; the views from (1075,565), (1055,535) and (1035,500) stand in that tunnel too. The brief agrees: floor past exit z6t2 runs over (1025,486) to (1155,646) and rises to 13.0 yalm. texture L0 and height L0 are blank past (1098,594), so the context floor floor-11 stops there, at about half of the stairway. Notes keep-context and five-problems (item 5) ask for the full stairway. Right: L0 shows the flight for its whole length, up to 13 yalm, without its tunnel roof. The cartographer then carries floor-11 on as the same curved band to about (1025,486), with no walls, and the decorator keeps the Upper Jeuno arrow and the ring lines clear of it. Also in: I-5.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "agent": "surveyor",
+   "cell": "J-6/d2",
+   "box": [
+    1300,
+    708,
+    1476,
+    760
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "A ceiling still covers the lower part of the Port Jeuno stairway in the pictures",
+   "text": "height L0 falls evenly from 0 to about -3 yalm at x 1300, then jumps up to about +3 at x 1304 and falls again from there. mg view from (1290,718) at height 0, yaw 110, shows the stairs running down without a step up. So L0 shows the tunnel roof from x 1304 to 1476, not the treads. The outline on the map is right, so only the heights and the texture are wrong. Right: the roof is removed there and the flight falls on towards -10.8 yalm, as the brief gives it. Also in: K-6, L-6.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "agent": "decorator",
+   "cell": "H-7/b1",
+   "box": [
+    983,
+    810,
+    1088,
+    920
+   ],
+   "ids": [
+    "chamber.block",
+    "hedge.square"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The Chamber's gold fill and the hedge cover the Chamber's walls",
+   "text": "chamber.block is filled right up to the middle of wall-tf2ca2 and lies on top of it, so the Chamber's outline shows at half the width of the street's walls. The south arm of hedge.square, (1055,825) to (1086,838), lies on the north-east wall and hides it. Right: pull the gold in by about 2 px on each side, and keep the hedge about 3 px off the wall, so the outline shows at full width all round. Also in: H-6.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "agent": "decorator",
+   "cell": "J-8/b4",
+   "box": [
+    1193,
+    994,
+    1400,
+    1074
+   ],
+   "ids": [
+    "place.aldos-room"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The label Aldo's Room stands nearer to the passage than to the room",
+   "text": "The label has no leader and starts at x 1246, below the end of the passage floor-29 at (1272,1032). Aldo's Room itself is the small room at (1193-1239, 994-1037), up and to the left. A player can take the name for the passage. Right: put the label directly below or left of room 457, or give it a short leader that ends in the room.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F021",
+   "agent": "decorator",
+   "cell": "G-5/d3",
+   "box": [
+    925,
+    650,
+    1400,
+    872
+   ],
+   "ids": [
+    "place.holy-owens-square",
+    "shop.neptunes-spire"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "Some leaders have a small kink or a slant where they should run level",
+   "text": "The level part of a leader should be level. Holy Owen's Square steps 1.7 px at its bend (949,656 to 949,657.7), and the Neptune's Spire Inn leader slants from (1280,856) to (1393,858.7). Both show on the whole map. The leaders of Othon's Garments, Gems by Kshama and Chocobo Stables have the same 1.7 px step. Right: set the bend to the height where the leader meets the text. Also in: J-7, K-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F022",
+   "agent": "compose",
+   "cell": "H-8/d2",
+   "box": [
+    1044,
+    994,
+    1078,
+    1042
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The light tone of the raised walkway spills over its edge onto the street",
+   "text": "West of ledge-ta5cc5 a ragged pale patch, up to about 12 px wide, lies on the street at (1047-1070, 998-1040), as if the street there were at +6. In the same way the dark tone of the sunken middle stops short of its east corner at (1032,1062), and the tone in the north stair well ends in a slanted edge. Right: end the tones at the drawn ledges. Also in: G-9, G-10, H-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
