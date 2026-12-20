@@ -1152,7 +1152,7 @@ class SurveyorTests(Sandbox):
         for rel in ('skill/SKILL.md', 'skill/trimming.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
                     'gamemap.webp', 'gamemap.json'):
             self.assertIn(rel, man, rel)
-        for rel in ('brief.md', 'ximap.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md',
+        for rel in ('brief.md', 'ximap.py', 'svgedit.py', 'features.geojson', 'texturemap.L0.webp', 'skill/drawing.md',
                     'rooms.geojson'):                                  # the rooms' floors: SPEC 22.8, not for it
             self.assertNotIn(rel, man, rel)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])

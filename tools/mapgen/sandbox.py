@@ -94,12 +94,13 @@ START = 'START.md'                          # the round message, placed (session
 LEGACY = tuple(f'{c}{x}' for c in ('drawcheck', 'decorcheck') for x in ('.json', '.md', '-details.md', '.log')) + \
     ('preview.log',)
 STENCILS = 'assets/stencils'
+SVGEDIT = ('svgedit.py', 'tools/mapgen/agent/svgedit.py')   # svgq's path editing: not the surveyor's, who draws no SVG
 SVGQ = [('svgq.py', 'tools/mapgen/agent/svgq.py'),      # every role's: the SVGs by element (SPEC 28), and the
         ('svgreach.py', 'tools/mapgen/agent/svgreach.py')]  # module of its reach, doors and diff --cells
 SVGQ_PARTS = [('svglabels.py', 'tools/mapgen/agent/svglabels.py'),   # svgq's commands in their own files, beside it
               ('svgtraced.py', 'tools/mapgen/agent/svgtraced.py')]
 COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), *SVGQ,
-               *SVGQ_PARTS,
+               *SVGQ_PARTS, SVGEDIT,
                ('style/style-sheet.md', 'docs/style/style-sheet.md')]
 TOKENS, TOKENS_CSS = 'docs/style/tokens.json', 'docs/style/tokens.css'
 WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
