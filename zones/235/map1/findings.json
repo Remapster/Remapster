@@ -1,0 +1,1200 @@
+{
+ "format": "remapster-findings/1",
+ "map": "235",
+ "next_id": 32,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-19",
+   "reviewed": {
+    "decor.svg": "efbfbdd47ff4204a80e3f5b35424713d8aca23b5",
+    "drawing.svg": "e713eaefdf767a27567a81a4971913505bfd3be7",
+    "labels.json": "ac2244851a583776f6028a61a69ff20318846cfa",
+    "map.svg": "d5a378ffc97fd7467b5c3c0f7be217feb988a686"
+   },
+   "summary": "18 findings listed"
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-19",
+   "reviewed": {
+    "decor.svg": "7beea18594fda39d935e9f557028290204722791",
+    "drawing.svg": "b0ecb17ce7233e25dea1857e536addbba46bf7a4",
+    "labels.json": "371cad58868cf5d16d5e9e88f2f29fbfc8d0585f",
+    "map.svg": "5827a23c717d56dbcbc8e94bfeba4bba7c14ef7f"
+   },
+   "summary": "12 findings listed"
+  },
+  {
+   "loop": 1,
+   "round": 3,
+   "at": "2026-12-19",
+   "reviewed": {
+    "decor.svg": "270a68b9c0fcfd2fed26f1cab7ac6cd573fa832b",
+    "drawing.svg": "1f142617e21ce3e15127f6671e60124ed4f6efcd",
+    "labels.json": "72e83e326119c2ca2550344603ee2df28990d4f0",
+    "map.svg": "2c3fc27cbee53b484d97d348468250fb78823cad"
+   },
+   "summary": "6 findings listed"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "I-8/d4",
+   "box": [
+    1184,
+    1056,
+    1216,
+    1088
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The shop doors are not open.",
+   "text": "The shop doors are not open. At door _6j0 wall-242 (x 1111) runs through the door box; at _6j1 wall-230 runs along the top of the box (y 641-642); at _6j2 wall-234 runs along the bottom of the box (x 1025-1056, y 1047); at _6j3 wall-166 crosses the box (x 1191-1207, y 1088); at _6j4 wall-260 crosses the bottom of the box (x 1370-1406, y 1124-1125). The room outlines are also closed polygons where the doors are: floor-274, floor-275, floor-276, floor-278, floor-280, floor-281, floor-284 and floor-285, and floor-282 with floor-283 forms a closed loop with almost no gap at _6j8 and _6j9. floor-277 and floor-279 have openings of only about 10-11 px, narrower than the 24 px door boxes. Zoomed in, the thick wall runs under each door symbol, so every shop reads as sealed. Cut the wall lines at each door box and open each room outline exactly as wide as its door box (drawing.md: an outline is open at each door and nowhere else). Also in: H-5, H-8, I-4, I-5, I-9, K-9, K-10, L-8, E-10, E-11, F-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "decorator",
+   "cell": "K-6/c4",
+   "box": [
+    1408,
+    800,
+    1440,
+    832
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The big octagonal tower (chimney cap) at about (1413, 831), radius about 50…",
+   "text": "The big octagonal tower (chimney cap) at about (1413, 831), radius about 50 px, spanning K-6/b3 to K-7/d2, is not drawn. The texture map shows the octagon and the height map shows it as a raised white ring. Draw it as a landmark. resblock.outline also stops at x about 1407 and cuts through the tower; the block should enclose it. Also in: K-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "cartographer",
+   "cell": "H-5/b4",
+   "box": [
+    992,
+    672,
+    1024,
+    704
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The rim of the raised oval plaza (Sororo's area) is broken.",
+   "text": "The rim of the raised oval plaza (Sororo's area) is broken. Our map has no line along its south side from about x 964 to 1036 at y 688, and gaps on the west side at about (947-951, 651-661) and (946-951, 676-681) and on the east side near (1051-1054, 651-673). The height map shows a continuous rim of about 5 yalm, and door _6j1 is the only way in. floor-1 also runs south to y 700 over ground the height map shows as lower (grey below about y 690). Add the traced rim lines so that the edge is closed except at the door, and keep the floor inside the rim. Also in: H-4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "cartographer",
+   "cell": "H-8/b2",
+   "box": [
+    992,
+    992,
+    1024,
+    1024
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The edge between the street (about 1 yalm) and the Goldsmiths' platform…",
+   "text": "The edge between the street (about 1 yalm) and the Goldsmiths' platform (about 5 yalm) is left out along y about 996 from x 1001 to 1079, the gap between the loose ends of wall-117 (1001, 996) and wall-118 (1078.8, 996). Only the thin room outline about 8 px inside shows there, so the drop reads as level ground. Add the traced edge line between wall-117 and wall-118, leaving the door _6j2 opening clear. Also in: H-8/d2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "cartographer",
+   "cell": "F-10/b3",
+   "box": [
+    736,
+    1280,
+    768,
+    1312
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The three two-storey West Gate shops (E-10/d3 to F-10/b3, E-11/c1 to d1,…",
+   "text": "This repeats review-1-2-04, which was partly done: the landing ticks wall-292, 220, 294, 221, 215, 296 and 216 are cut. The three West Gate shops (E-10/d3 to F-10/c3, E-11/c1 to d1) are still a dense block. There are pit outlines, the landing drop lines wall-150 and wall-153, pale L1 bars and squares, door symbols and treads, and the shops show only as thin room outlines. The cartographer says drawcheck's edge and L1 coverage need what is left, so this is left for the owner rather than sent back. If coverage allows, cut any remaining short parallel piece beside a longer traced drop line. Also in: E-10, E-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised again",
+     "set": {
+      "text": [
+       "The three two-storey West Gate shops (E-10/d3 to F-10/b3, E-11/c1 to d1, F-10/a1 to b1) do not read as buildings. Each shop is only a faint room outline inside a dense tangle of short thick wall pieces, L1 landing bars and tread groups. The texture and height maps show three compact buildings with stairs between them. Cut the short leftover pieces that do not follow a building's wall or a stair's edge, so that each shop's wall and each stair reads on its own. I am unsure which of the short pieces are real railings. Also in: E-10, E-11.",
+       "This repeats review-1-1-05, which was only partly done. The three two-storey West Gate shops (E-10/d3 to F-10/c3, E-11/c1 to d1) still do not read as buildings. Round each outdoor stair and landing there is a dense block of short thick wall pieces, pale L1 landing squares, door symbols and treads, while the shops themselves are only thin room outlines. A player cannot tell walls from stairs. Cut the pieces that only box in a landing or stair well and that no player would read as a wall, keep one line along each stair's open side, and keep the shop outlines. If drawcheck's ledge check needs a drop line, keep the longest traced line along each drop and cut the short parallel ones beside it. I am unsure which pieces the ledge check needs. Also in: E-10, E-11."
+      ]
+     }
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised again",
+     "set": {
+      "severity": [
+       "med",
+       "low"
+      ],
+      "text": [
+       "This repeats review-1-1-05, which was only partly done. The three two-storey West Gate shops (E-10/d3 to F-10/c3, E-11/c1 to d1) still do not read as buildings. Round each outdoor stair and landing there is a dense block of short thick wall pieces, pale L1 landing squares, door symbols and treads, while the shops themselves are only thin room outlines. A player cannot tell walls from stairs. Cut the pieces that only box in a landing or stair well and that no player would read as a wall, keep one line along each stair's open side, and keep the shop outlines. If drawcheck's ledge check needs a drop line, keep the longest traced line along each drop and cut the short parallel ones beside it. I am unsure which pieces the ledge check needs. Also in: E-10, E-11.",
+       "This repeats review-1-2-04, which was partly done: the landing ticks wall-292, 220, 294, 221, 215, 296 and 216 are cut. The three West Gate shops (E-10/d3 to F-10/c3, E-11/c1 to d1) are still a dense block. There are pit outlines, the landing drop lines wall-150 and wall-153, pale L1 bars and squares, door symbols and treads, and the shops show only as thin room outlines. The cartographer says drawcheck's edge and L1 coverage need what is left, so this is left for the owner rather than sent back. If coverage allows, cut any remaining short parallel piece beside a longer traced drop line. Also in: E-10, E-11."
+      ]
+     }
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "cartographer",
+     "text": "Partly: at the West Gate shops I cut the short legs of the stairwell-pit hooks that ran parallel beside the longer landing drop lines: wall-151 and wall-152 beside wall-150, and wall-154 and wall-155 beside wall-153, about 1.8 yalm each. The pit outlines, the drop lines wall-150 and wall-153, the L1 bars P18-P20 and the hidden street edges under them stay: drawcheck's edge coverage (p95 1.938 of a 2.0 limit) and its ledge check need them."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "decorator",
+   "cell": "F-8/d3",
+   "box": [
+    800,
+    1024,
+    832,
+    1056
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The fountain is drawn only as the pool of radius 35 px around (812, 1049).",
+   "text": "The fountain is drawn only as the pool of radius 35 px around (812, 1049). The raised basin and planter ring out to about radius 55-60 px is floor nobody walks (580 yalm in the brief) and shows as open plaza on our map. The height map shows the raised ring. Draw the basin ring as part of the fountain landmark. Also in: F-9, G-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "decorator",
+   "cell": "G-4/c3",
+   "box": [
+    896,
+    512,
+    928,
+    544
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The pair of octagonal gate towers on either side of the Port Bastok road, at…",
+   "text": "The pair of octagonal gate towers on either side of the Port Bastok road, at about G-4/c3-c4 and H-4/a3-a4, is not drawn. Both show in the L1 height map and in the texture map as solid octagons. Draw them as two landmarks. Also in: H-4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "agent": "cartographer",
+   "cell": "G-5/a2",
+   "box": [
+    832,
+    608,
+    864,
+    640
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Small faults on the plaza's west wall: a 9 px gap at (864, 627-636) between…",
+   "text": "Small faults on the plaza's west wall: a 9 px gap at (864, 627-636) between wall-58 and wall-59 that opens onto nothing; wall-161, a 7 px cross tick at (860-867, 576); and wall-224, a small closed triangle at (851-864, 697-704) in G-5/a4 to G-6/a1 that reads like a post. Close the gap with its traced line, and cut wall-161 and wall-224 unless the data shows a real post there. Also in: G-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "agent": "cartographer",
+   "cell": "M-9/a2",
+   "box": [
+    1600,
+    1120,
+    1632,
+    1152
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The east end of shop 282 is drawn as jagged zigzag walls (wall-182, wall-189,…",
+   "text": "The east end of shop 282 is drawn as jagged zigzag walls (wall-182, wall-189, wall-190, wall-191, wall-107, wall-108) with loose ends, and there is a 15 px gap at (1632, 1125-1140) between the building and wall-103. Cut the zigzag pieces that do not follow the building's traced edge and join the remaining lines. Similar small spiky joins at J-9/d3-d4, K-9/a3-d4, H-6/c2 and H-11/c2-c3. Also in: L-9, J-9, K-9, H-6, H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "agent": "cartographer",
+   "cell": "G-3/d4",
+   "box": [
+    928,
+    416,
+    960,
+    448
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The Port Bastok approach (floor-270) starts at y 440, but the texture and…",
+   "text": "The Port Bastok approach (floor-270) starts at y 440, but the texture and height maps show the road continuing north to at least y 192. Draw the approach for the road's whole length (drawing.md: draw the approach past each exit for its whole length).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "agent": "cartographer",
+   "cell": "D-11/c3",
+   "box": [
+    512,
+    1408,
+    544,
+    1440
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The West Gate approach (floor-273) is a rotated square (497-539, 1412-1455)…",
+   "text": "The West Gate approach (floor-273) is a rotated square (497-539, 1412-1455) that does not follow the road's sides (the road is about 25 px wide in the texture map) and ends about 25 px short; the road runs to at least (480, 1470). wall-162 is a stub at (544, 1420-1430) by the gate. Draw the approach along the road for its length and cut the stub.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "agent": "cartographer",
+   "cell": "E-8/b3",
+   "box": [
+    608,
+    1024,
+    640,
+    1056
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The Auction House platform's back edge is a row of small boxes drawn around…",
+   "text": "The Auction House platform's back edge is a row of small boxes drawn around each pillar (wall-171 to wall-203). The height map shows one continuous rounded back. Keep the traced line along the back edge and cut the small pillar boxes, or keep them only where a pillar stands out from the edge. Also in: E-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "agent": "cartographer",
+   "cell": "F-10/a4",
+   "box": [
+    704,
+    1312,
+    736,
+    1344
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The small pale diamond-shaped L1 pieces P23 (652-665, 1361-1375), P24…",
+   "text": "This repeats review-1-2-10 and review-1-1-14, still not done. The small L1 pieces P23 (652 to 665, 1361 to 1375), P24 (706 to 720, 1306 to 1320) and P25 (760 to 774, 1252 to 1266) are still pale L1 floor inside the West Gate shops, and the shop leaders end on them. The cart patches P21 (980 to 1002, 1125 to 1143) and P22 (1086 to 1104, 1168 to 1189) are also still L1 floor (svgq floor L1 contains them), under the decorator's cart.1 and cart.2. They show as a pale square offset behind each cart at H-9/b2 and I-9/a3. The cartographer says L1 coverage needs them: an owner decision (exclude notes) is needed before they can go. Also in: E-11, F-10/c2, H-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised again",
+     "set": {
+      "text": [
+       "The small pale diamond-shaped L1 pieces P23 (652-665, 1361-1375), P24 (706-720, 1306-1320) and P25 (760-774, 1252-1266) are drawn as floor inside the West Gate shop outlines; they are objects, not upper floors. Remove them from the L1 floor. Unsure: they may be roof lanterns. Also in: E-11, F-10/c2.",
+       "This repeats review-1-1-13. The small pale L1 diamonds P23 (652 to 665, 1361 to 1375), P24 (706 to 720, 1306 to 1320) and P25 (760 to 774, 1252 to 1266) are still drawn as floor inside the West Gate shops, and the shop leaders end on them. The cartographer says they are measured level-1 floor and drawcheck's L1 coverage needs them, so they can go only after the owner adds exclude notes for them. Unsure whether they are roof lanterns or real floor. Also in: E-11, F-10/c2."
+      ]
+     }
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised again",
+     "set": {
+      "text": [
+       "This repeats review-1-1-13. The small pale L1 diamonds P23 (652 to 665, 1361 to 1375), P24 (706 to 720, 1306 to 1320) and P25 (760 to 774, 1252 to 1266) are still drawn as floor inside the West Gate shops, and the shop leaders end on them. The cartographer says they are measured level-1 floor and drawcheck's L1 coverage needs them, so they can go only after the owner adds exclude notes for them. Unsure whether they are roof lanterns or real floor. Also in: E-11, F-10/c2.",
+       "This repeats review-1-2-10 and review-1-1-14, still not done. The small L1 pieces P23 (652 to 665, 1361 to 1375), P24 (706 to 720, 1306 to 1320) and P25 (760 to 774, 1252 to 1266) are still pale L1 floor inside the West Gate shops, and the shop leaders end on them. The cart patches P21 (980 to 1002, 1125 to 1143) and P22 (1086 to 1104, 1168 to 1189) are also still L1 floor (svgq floor L1 contains them), under the decorator's cart.1 and cart.2. They show as a pale square offset behind each cart at H-9/b2 and I-9/a3. The cartographer says L1 coverage needs them: an owner decision (exclude notes) is needed before they can go. Also in: E-11, F-10/c2, H-9, I-9."
+      ]
+     }
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "cartographer",
+     "text": "Not done, waiting on the owner: the small L1 pieces P23, P24 and P25 (floor-17/18/19 inside the West Gate shops) and the cart patches P21 and P22 are measured level-1 floor, and drawcheck's L1 coverage needs them. They can go only once the owner adds exclude notes for them."
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "agent": "cartographer",
+   "cell": "H-9/a2",
+   "box": [
+    960,
+    1120,
+    992,
+    1152
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The carts P21 (980-1002, 1125-1143) and P22 (1086-1104, 1168-1189) are drawn…",
+   "text": "The carts P21 (980-1002, 1125-1143) and P22 (1086-1104, 1168-1189) are drawn as pale floor-L1 patches with no edge. They are objects standing on the street. Remove them from the floor; the decorator draws them. Also in: H-9/d3.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "agent": "decorator",
+   "cell": "H-9/a2",
+   "box": [
+    960,
+    1120,
+    992,
+    1152
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The two carts at (980-1002, 1125-1143) and (1086-1104, 1168-1189) are not…",
+   "text": "The two carts at (980-1002, 1125-1143) and (1086-1104, 1168-1189) are not drawn as landmarks; once the cartographer removes their floor patches, draw them as small boxes. Also in: H-9/d3.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "agent": "decorator",
+   "cell": "I-9/d1",
+   "box": [
+    1184,
+    1088,
+    1216,
+    1120
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The jewelry shop label's leader ends at (1196, 1093) on the street just…",
+   "text": "The jewelry shop label's leader ends at (1196, 1093) on the street just outside shop 280 (outline 1181-1237 x 1037-1090), so it does not point at the shop. Move the anchor inside the shop outline.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "agent": "decorator",
+   "cell": "E-7/d3",
+   "box": [
+    672,
+    896,
+    704,
+    928
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Two round raised features at about (695, 918) and (770, 918) on the north…",
+   "text": "Two round raised features at about (695, 918) and (770, 918) on the north edge of Firewater Circle are not drawn. The brief lists unreached half-discs there and the L1 height map shows arcs. Draw them as small round landmarks. Unsure whether they are planters or pillars. Also in: F-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "agent": "decorator",
+   "cell": "N-8/c3",
+   "box": [
+    1792,
+    1024,
+    1824,
+    1056
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "buoy.1 (1806-1836, 935-965) and pier.1 to pier.3 (1876-1925, 1345-1548) are…",
+   "text": "buoy.1 (1806-1836, 935-965) and pier.1 to pier.3 (1876-1925, 1345-1548) are drawn as gold landmarks far outside the town, on scenery nobody reaches, and the coverage is uneven: the second hexagonal pillar at about (1790, 1155) is not drawn. Remove these landmarks, or draw all of that scenery the same way. Also in: O-11, N-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "agent": "cartographer",
+   "cell": "I-9/b4",
+   "box": [
+    1120,
+    1184,
+    1152,
+    1216
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "The edge where Gold Street (about 4.1 yalm) drops to the walkway down to…",
+   "text": "The edge where Gold Street (about 4.1 yalm) drops to the walkway down to Galkan Bridge (about -2.0 yalm) has no line from the end of the wall at (1118, 1203) to the shop wall wall-248 at (1163.6, 1200.9), along y about 1202 (I-9/a4 to I-9/c4). floor-8 runs street and walkway together, so only the height tone shows a 6-yalm drop. The texture map shows a kerb along this line and the steps map marks it as a sudden step; the way down is the stair at I-10/d2 to J-10/a3. Add the traced edge line from (1118, 1203) to wall-248, joined at both ends. A player on the street would otherwise walk straight off it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "agent": "cartographer",
+   "cell": "H-5/d1",
+   "box": [
+    1056,
+    576,
+    1088,
+    608
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "Several terrace kerbs that drop by 2 to 6 yalm have no edge line.",
+   "text": "Several terrace kerbs that drop by 2 to 6 yalm have no edge line. The height map shows each drop, the steps map marks it, and the texture map shows a stone kerb. Only the stairs are drawn there. (1) North plaza: the raised south part (about 1.9 yalm) and the north-east terrace (about 4.1 yalm) above the plaza (about -0.1). There is no line from (1046, 568) through (1070, 600) to (1070, 623) (H-4/d4 to H-5/d2), none along y about 603 from x 1066 to 1000 and from 960 west to about 930, and none down the west side at x about 928 to the stair at G-5/d3. (2) G-8/c2 to c4: the west side of the sunken stair at x 915, y 1011 to 1071 (plaza 12 yalm, stair 11 down to 6). (3) I-8/a2 to a4: the kerb at x about 1134, y 1000 to 1062 (6.1 above 4.1). (4) K-10/c3 to L-10/b3: the kerb from (1232, 1258) to (1290, 1283) and along y 1283 to x 1335 (4.1 above 1.9). (5) L-9 to M-9: the kerb round the shop 282 terrace from (1484, 1050) to the stair at (1490, 1088), from (1532, 1127) to (1550, 1137), and along y 1137 to x 1632 (6.1 above 4.1). Add the traced edge lines along each kerb, open only at the stairs (H-5/a2, H-5/d3, H-4/d4, G-5/d3, G-8/c4 north end, I-8/b4, K-10/d4, L-9/a1). Also in: G-5, H-4, G-8, I-8, K-10, L-10, L-9, M-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F021",
+   "agent": "cartographer",
+   "cell": "K-8/b4",
+   "box": [
+    1376,
+    1056,
+    1408,
+    1088
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "The north wall of Gold Street has a 44-px gap behind shop 284, between the…",
+   "text": "The north wall of Gold Street has a 44-px gap behind shop 284, between the loose ends of wall-119 at (1356.3, 1072.7) and wall-120 at (1399.9, 1072.8). North of the gap is the dark drop (height -0.1). Shop 284 and the street are at 4 to 5 yalm. The texture map shows the shop's back wall running unbroken along y 1072. Only the thin room outline about 8 px inside shows there, so the gap reads as an opening onto nothing. This is the same fault as review-1-1-04 at the Goldsmiths. Add the traced line between wall-119 and wall-120.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F022",
+   "agent": "decorator",
+   "cell": "F-7/a4",
+   "box": [
+    704,
+    928,
+    736,
+    960
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "The label 'Firewater Circle' (box 668 to 940 by 924 to 960) is written across…",
+   "text": "This repeats review-1-2-05, which was not done: only the label's note changed. The label 'Firewater Circle' is still in the same place (box 668 to 940 by 924 to 960). Its letters 'Fi' and 'ewa' still cross the arcs of planter.n1 and planter.n2 at E-7/d4 to F-7/c4 (svgq labels: touches planter.n1, planter.n2), and its top is pressed against the raised strip line at y 912 to 921. Move the label off the planters with half a letter's height of clear floor round it. For example, lower it into the open plaza between the planters' south edge (y about 943) and the fountain's outer ring (top at y about 990), clear of the Auction House stairs at x 673 to 698. If it does not fit, set it smaller or on two lines. svgq labelspot finds no spot of the full size within 160 px, so a smaller or wrapped box is probably needed. Also in: E-7, G-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised again",
+     "set": {
+      "text": [
+       "The label 'Firewater Circle' (box 668 to 940 by 924 to 960) is written across the outlines of planter.n1 and planter.n2. The letters 'Fi' and 'ewa' cross the two half-disc arcs at E-7/d4 to F-7/c4 (svgq labels: touches planter.n1, planter.n2). Move the label onto open plaza clear of the planters, the fountain rings and the raised strip at y 912 to 921, with half a letter's height of clear floor round it. svgq labelspot can find a spot. Also in: E-7, G-7.",
+       "This repeats review-1-2-05, which was not done: only the label's note changed. The label 'Firewater Circle' is still in the same place (box 668 to 940 by 924 to 960). Its letters 'Fi' and 'ewa' still cross the arcs of planter.n1 and planter.n2 at E-7/d4 to F-7/c4 (svgq labels: touches planter.n1, planter.n2), and its top is pressed against the raised strip line at y 912 to 921. Move the label off the planters with half a letter's height of clear floor round it. For example, lower it into the open plaza between the planters' south edge (y about 943) and the fountain's outer ring (top at y about 990), clear of the Auction House stairs at x 673 to 698. If it does not fit, set it smaller or on two lines. svgq labelspot finds no spot of the full size within 160 px, so a smaller or wrapped box is probably needed. Also in: E-7, G-7."
+      ]
+     }
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "decorator",
+     "text": "Not done, owner to decide: no two-line or region-class (30 px) Firewater Circle box fits anywhere in the square clear of walls (labelspot, clear 0-8). The band north of the fountain is 223 px wide between ledge-13 and wall-53, and the region label needs 240. Only the door class (28 px, box 697-921 x 960-989, anchor about 809, 972.6) fits, which is smaller than the coordinator allowed. The label stays at 668-940 x 924-960, across planter.n1 and planter.n2."
+    }
+   ]
+  },
+  {
+   "id": "F023",
+   "agent": "cartographer",
+   "cell": "H-8/c3",
+   "box": [
+    1024,
+    1024,
+    1056,
+    1056
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "The Goldsmiths' front (door _6j2, box 1042 to 1051 at y 1042) is cluttered.",
+   "text": "The Goldsmiths' front (door _6j2, box 1042 to 1051 at y 1042) is cluttered. wall-164 is a 7 px cross tick at (1004.8, 1043.5 to 1050.5) and wall-165 another at (1056, 1043.5 to 1050.5). wall-234 is a 5.7 px stub (1051 to 1056). Between wall-165 and wall-66 (which starts at 1064.6) is an 8.6 px gap at y about 1046 that opens onto nothing; the texture map shows a pillar and wall there, not a door. Cut the two ticks and close the gap with its traced line, leaving only the door's opening at 1042 to 1051.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F024",
+   "agent": "cartographer",
+   "cell": "I-4/b4",
+   "box": [
+    1120,
+    544,
+    1152,
+    576
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "Some loose and spiky ends are left.",
+   "text": "Some loose and spiky ends are left. (1) Shop 283's outer ring wall ends in sharp spikes at I-4/b4 (about 1117, 548) and I-4/c4 (about 1155, 563). (2) Inside the Sororo oval, wall-196 (947 to 951, 661 to 676) and wall-159 (near 1047.7, 673.9) are short hooks with loose ends that read as stray marks (lint: loose end at 951.5, 676.3). (3) Inside Harmodios's music shop, the inner C-shaped lines end loosely at (1420.8, 1278.5) (wall-270), at (1473.9, 1278.1) (wall-96) and near the door at (1421, 1236). (4) Shop 282's inner chord wall-297 stops about 5 px short of wall-108 at both ends, at (1633.9, 1103.3) and (1613.6, 1123.6). Join each piece to the wall it meets, or cut it where it follows no wall of the data. Also in: G-5, H-5, K-10, L-10, M-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F025",
+   "agent": "cartographer",
+   "cell": "E-8/b1",
+   "box": [
+    608,
+    960,
+    640,
+    992
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "Short pieces float on the Auction House platform's ends, joined to nothing:…",
+   "text": "Short pieces float on the Auction House platform's ends, joined to nothing: wall-178 (626 to 645, y 973), wall-138 (632 to 647, 985 to 989), wall-179 (620 to 645, 1120 to 1126), wall-139 (632 to 647, 1111 to 1114) and the 6 px stub wall-27 (614 to 621, y 1139). They read as clutter beside the stepped back edge wall-171. Cut them unless the data shows a wall there. Also in: E-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F026",
+   "agent": "cartographer",
+   "cell": "H-12/c2",
+   "box": [
+    1024,
+    1504,
+    1056,
+    1536
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "The Bastok Mines approach floor-271 is a plain strip from 1030 to 1069 by…",
+   "text": "The Bastok Mines approach floor-271 is a plain strip from 1030 to 1069 by 1466 to 1540. The texture map shows the bridge widening past the zone line into a T, about 1005 to 1093 by 1505 to 1547 (H-12/b2 to d3). Its sides are about 25 px outside our approach. Draw the approach in the shape the texture shows, T included.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F027",
+   "agent": "decorator",
+   "cell": "F-10/a2",
+   "box": [
+    704,
+    1248,
+    736,
+    1280
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "Flights kulatz-1 and kulatz-2 each start with a 7 px tread, (716 to 721, 1260…",
+   "text": "Flights kulatz-1 and kulatz-2 each start with a 7 px tread, (716 to 721, 1260 to 1265) and (661 to 666, 1316 to 1320), set apart from the rest of the flight. At the map's size they read as loose bars beside the stairs and add to the tangle at the West Gate shops. Make the treads of each flight span the stair's width, or leave out the stub. Also in: E-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F028",
+   "agent": "decorator",
+   "cell": "K-8/c3",
+   "box": [
+    1408,
+    1024,
+    1440,
+    1056
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "The label 'Gold Street' (box 1282 to 1470 by 1033 to 1068) sits on the dark…",
+   "text": "The label 'Gold Street' (box 1282 to 1470 by 1033 to 1068) sits on the dark drop north of the street, not on the street. The game map writes it on the lower street between the planter boxes, about K-9/b3 to L-9/c4. Move it onto the street, clear of the planter outlines, or beside the street it names. Also in: J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    }
+   ]
+  },
+  {
+   "id": "F029",
+   "agent": "decorator",
+   "cell": "G-8/c3",
+   "box": [
+    896,
+    1024,
+    928,
+    1056
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 3,
+   "title": "Four flights of stairs have no treads; our map shows plain floor between the…",
+   "text": "Four flights of stairs have no treads; our map shows plain floor between the walls there. The texture map shows clear tread lines across each rise, and the height map shows the rise. (1) G-8/c2 to c4: the sunken stair between Firewater Circle and the Goldsmiths' street, x 915 to 926, y 1024 to 1062. It drops from 12 to 6 yalm with about 15 treads, entered from the plaza through the landing at y 1011 to 1022. It is the only link there, and without treads it reads as a closed slot between wall-308 and wall-54. (2) I-8/a4 to b4: x 1108 to 1132, y 1062 to 1088, from 6 down to 4 yalm, at the open end of the kerb wall-309. (3) I-9/a2 to b2: x 1108 to 1132, y 1120 to 1142, from 6 down to 4 yalm, at the open end of the kerb wall-301. (4) K-10/c3 to d3: x 1312 to 1336, y 1281 to 1306, from 1.9 up to 4.1 yalm, below the east end of wall-310. Draw each as a flight with treads across the direction of travel shown in the texture map: east-west treads in (1), north-south treads in (2), (3) and (4). Also in: I-8, I-9, K-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "decorator",
+     "text": "Done: drew flight.sunken (G-8), flight.canal-n (I-8), flight.canal-s (I-9) and flight.gold-e (K-10) with measure treads, treads across the climb as the texture shows."
+    }
+   ]
+  },
+  {
+   "id": "F030",
+   "agent": "decorator",
+   "cell": "I-9/c2",
+   "box": [
+    1152,
+    1120,
+    1184,
+    1152
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 3,
+   "title": "The canal along Gold Street is not drawn as water.",
+   "text": "The canal along Gold Street is not drawn as water. It runs x 940 to 1058 and 1082 to 1325, y 1088 to about 1190, from H-9/a1 to K-9/a4. The water map shows water in it, and the game map draws it as a darker band. On our map it is a bare paper strip between two walls that looks like a lower lane. river.water covers the pit north of Gold Street (ring 1, 1108 to 1502 by 963 to 1072) but not the canal, nor the sunken pit east of the G-8 stair (x 926 to 980, y 1000 to 1060). Add the canal (and, for consistency, that pit) to the water, following the floor's edges. Also in: H-8, H-9, J-9, K-9, G-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "decorator",
+     "text": "Done: added canal.water (the canal arms and west basin, 851-1325 x 1075-1204) and basin.water (the G-8 pit and the strip north of the Goldsmiths joining river.water), traced from water.webp minus the drawn floor. Left out: the four troughs east of the canal (called planter boxes in review-1-3-06) and the open water north-east of river.water ring 2 (1235-1520 x 900-1060), which water.webp shows as water too: owner to decide."
+    }
+   ]
+  },
+  {
+   "id": "F031",
+   "agent": "decorator",
+   "cell": "K-9/b2",
+   "box": [
+    1376,
+    1120,
+    1408,
+    1152
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 3,
+   "title": "The label 'Gold Street' is now on the street, as review-1-2-12 asked (box…",
+   "text": "The label 'Gold Street' is now on the street, as review-1-2-12 asked (box 1300 to 1487 by 1129 to 1164). But it is squeezed: the tops of 'l' and 'd' come within about 7 px of shop 284's front wall and door (y about 1124), and the letters' feet within about 8 px of the planter boxes (top at y 1165). That is less than half a letter's height on either side. Set it a little smaller, or shift it to where the street is widest, so it has clear floor above and below.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "decorator",
+     "text": "Done: Gold Street set one size smaller (region class, 30 px) and centred between shop 284 front (y 1124.6) and the planters (y 1164.8), box 1323.5-1488.5 x 1130-1161.5. About 4 px of box clearance on each side; the letters themselves have about 7-11 px. It cannot move east: the street narrows to 25 px past x 1554, and the music-shop leader runs along y 1150 from x 1505."
+    }
+   ]
+  }
+ ],
+ "migrated": {
+  "review-1-1-01": "F001",
+  "review-1-1-02": "F002",
+  "review-1-1-03": "F003",
+  "review-1-1-04": "F004",
+  "review-1-1-05": "F005",
+  "review-1-1-06": "F006",
+  "review-1-1-07": "F007",
+  "review-1-1-08": "F008",
+  "review-1-1-09": "F009",
+  "review-1-1-10": "F010",
+  "review-1-1-11": "F011",
+  "review-1-1-12": "F012",
+  "review-1-1-13": "F013",
+  "review-1-1-14": "F014",
+  "review-1-1-15": "F015",
+  "review-1-1-16": "F016",
+  "review-1-1-17": "F017",
+  "review-1-1-18": "F018",
+  "review-1-2-01": "F019",
+  "review-1-2-02": "F020",
+  "review-1-2-03": "F021",
+  "review-1-2-04": "F005",
+  "review-1-2-05": "F022",
+  "review-1-2-06": "F023",
+  "review-1-2-07": "F024",
+  "review-1-2-08": "F025",
+  "review-1-2-09": "F026",
+  "review-1-2-10": "F013",
+  "review-1-2-11": "F027",
+  "review-1-2-12": "F028",
+  "review-1-3-01": "F029",
+  "review-1-3-02": "F022",
+  "review-1-3-03": "F005",
+  "review-1-3-04": "F013",
+  "review-1-3-05": "F030",
+  "review-1-3-06": "F031"
+ }
+}

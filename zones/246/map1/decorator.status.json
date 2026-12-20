@@ -64,7 +64,7 @@
    "at": "2026-12-19",
    "what": "decorcheck passed with 0 warnings in 3 rounds and 3 previews; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "decorator.notes.json": "1ddb27dcfcbaa7d47729d48d2f94db0884993488",
+    "decorator.notes.json": "f9d00eb9050f5ef8218ee84b4974185adb3920e9",
     "drawing.svg": "a325ae8aa5a367e4d4df7fe3a25a58edaf3b2c12",
     "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
     "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
@@ -77,6 +77,11 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-20",
+   "what": "the reviews of before 2026-12-19 moved to findings.json; the recorded blobs of the notes files follow"
   }
  ],
  "findings": [
@@ -248,36 +253,6 @@
   {
    "by": "decorator",
    "at": "2026-12-19",
-   "id": "review-1-3-01",
-   "text": "Chocobo Stables label moved 14 px east (text now starts at x 1268, 20 px clear of the agency block's east wall at 1248). The leader no longer runs along wall-11/174/107: it goes straight from the dot in the stables (1238,1040) south-east across the street's south wall at about x 1254, bends at (1262,1072) and drops on clear paper at x 1262 to end at (1262,1100), beside the label's 'C'. It touches no wall but the street wall it crosses.",
-   "applies_to": {
-    "box": [
-     1216,
-     1030,
-     1290,
-     1130
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
-   "id": "review-1-3-02",
-   "text": "Gangway doors, all four docks (also fixes review-1-2-05 and review-1-1-07). decorcheck needs a symbol within 1 yalm of each of the three triggers (_6us/_6uv/_6ut/_6uu and the two _ou4): one symbol for the whole opening failed (decorcheck round 1, the _ou4 doors had no symbol). So each gangway now has three door stencils shrunk to 0.4 (9.6 x 4 px) by a scale about the door point in the <use> transform, each turned along the opening and centred on its own trigger (about 10.7 px apart). They do not overlap (gaps of about 1 px), lie wholly within the opening between the wall ends (y 634.6 to 664.5 and the like) and inside the platform edge (x 943.5 to 947.5 at San d'Oria). The owner should judge whether three small doors read as one opening; decorcheck does not accept fewer.",
-   "applies_to": {
-    "box": [
-     928,
-     628,
-     1160,
-     672
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-19",
    "id": "nook-937-1088",
    "text": "Checked the closed nook at (937.6,1088) (cartographer's wall-373) and the Kazham gangway after wall-54 was cut: no door lies at the nook, and the Kazham door symbols sit in the now-open opening at x 1150, y 634.6 to 664.6, like the other three. The Duty-Free leader crosses wall-12's level run at y 1072 (as before), not the nook.",
    "applies_to": {
@@ -350,7 +325,7 @@
    "at": "2026-12-19",
    "what": "pipeline run",
    "inputs": {
-    "decorator.notes.json": "1ddb27dcfcbaa7d47729d48d2f94db0884993488",
+    "decorator.notes.json": "f9d00eb9050f5ef8218ee84b4974185adb3920e9",
     "drawing.svg": "a325ae8aa5a367e4d4df7fe3a25a58edaf3b2c12",
     "edges.geojson": "ed59530498c90c20287dbd44fdf0925d143df83b",
     "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
