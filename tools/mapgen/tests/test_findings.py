@@ -419,6 +419,24 @@ class Reading(unittest.TestCase):
         self.assertIn('Open lows, for the owner:', pr)
         self.assertIn('| F001 | low | cartographer | H-9/b3 |', pr)
 
+    def test_pr_counts_this_run_only(self):
+        """The PR's counts are the findings raised since the last mg fresh; the earlier runs' get a line apart."""
+        doc = F.new('900')
+        F.merge_delta(doc, delta([new(), new(), new()]), 1, 1)
+        F.merge_delta(doc, delta(changes=[{'id': 'F001', 'status': 'fixed', 'why': 'ok'},
+                                          {'id': 'F002', 'status': 'fixed', 'why': 'ok'}]), 1, 2)
+        F.withdraw_open(doc, 'owner', 'fresh run')                                # mg fresh: F003 withdrawn
+        F.merge_delta(doc, delta([new()]), 2, 1)                                  # this run's F004
+        pr = F.render_pr(doc)
+        self.assertIn('1 findings, 1 open, 0 fixed, 0 withdrawn, 0 accepted.', pr)
+        self.assertIn('Before the last `mg fresh`, earlier runs: 3 findings, 2 fixed, 1 withdrawn; not counted above.',
+                      pr)
+        F.merge_delta(doc, delta(changes=[{'id': 'F003', 'status': 'open', 'why': 'still there'}]), 2, 2)
+        pr = F.render_pr(doc)                                                     # reopened in this run: this run's
+        self.assertIn('2 findings, 2 open, 0 fixed, 0 withdrawn, 0 accepted.', pr)
+        self.assertIn('earlier runs: 2 findings, 2 fixed; not counted above.', pr)
+        self.assertNotIn('Before the last', F.render_pr(self.doc))               # no fresh: no such line
+
 
 BROKEN = 'half \ud83d a face'
 LEAKY = "As on Spalose's map."
