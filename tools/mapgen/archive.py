@@ -28,6 +28,7 @@ import contextlib
 import copy
 import datetime
 import errno
+import glob
 import logging
 import lzma
 import os
@@ -127,16 +128,18 @@ def archive(bundle, today=None, force=False):
 def live(bundle, ended=True, force=False):
     """Why the run may not be archived, or None: an agent may be at work in it, or (`ended`) its run.json does not say it
     ended (a run from before run.json has none). `force`: only a session mg started that is still at work."""
-    from . import advance, run
+    from . import advance, run, sandbox
     from . import session as SN
     hint = f'; if none is at work: `mapgen archive {bundle.map} --force`'
     try:
         role = run.working(bundle)
         if role:
             return f'the {role} is at work'
-        flight = None if force else advance.in_flight(bundle)
-        if flight:
-            return f'the {flight[0]} has its sandbox and has not finished{hint}'
+        flight = advance.in_flight(bundle)             # of the last agent only: two may have been started by hand
+        out = [r for r in sandbox.ORDER if flight and r == flight[0] or 'end' not in (SN.last_run(bundle, r) or {'end': 0})]
+        if out and not force:
+            return f'the {" and the ".join(out)} {"have their sandboxes and have" if out[1:] else "has its sandbox and has"} ' \
+                   f'not finished{hint}'
         state = SN.load(bundle).get('state') if ended and os.path.exists(SN.path(bundle)) else 'ended'
     except (ValueError, TypeError, AttributeError, LookupError, OSError) as e:
         return None if force else f'its run.json or log.txt cannot be read ({e}){hint}'
@@ -177,6 +180,8 @@ def recover(bundle):
     """Settle what an archiving that was stopped left of the run, with the archive lock held: a folder set aside goes
     back, or, when something was written at its place meanwhile, into its archive; one that was being deleted goes."""
     (packing, going), mark = _asides(bundle), _mark(bundle)
+    for p in glob.glob(glob.escape(mark) + '.tmp*'):     # stopped while it was written
+        os.remove(p)
     if os.path.exists(mark):
         with open(mark, encoding='utf-8') as fh:
             name = fh.read()
@@ -297,6 +302,10 @@ def _pack(bundle, today, check=lambda b: None):
 
 def _finish(bundle, src, today=None):
     """The folder `src`, the run set aside, into its archive, and gone. Returns the archive's path."""
+    going, mark = _asides(bundle)[1], _mark(bundle)
+    if os.path.isdir(going):                         # else each try would write one more archive, and end here
+        raise SystemExit(f'{bundle.root}: not archived: {going}, what is left of an earlier run that is archived, cannot be '
+                         'deleted: remove it by hand')
     zone, n = map_parts(bundle.map)
     folder = archive_dir(bundle.repo)
     os.makedirs(folder, exist_ok=True)
@@ -305,7 +314,6 @@ def _finish(bundle, src, today=None):
     while os.path.exists(path):
         path, k = os.path.join(folder, f'{base}-{k}.tar.xz'), k + 1
     top = f'{zone}/{n}'
-    going, mark = _asides(bundle)[1], _mark(bundle)
     tmp = f'{path}.tmp{os.getpid()}'                 # nobody else's: two sweeps once wrote one file, and broke it
     done = False
     try:
