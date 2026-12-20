@@ -227,7 +227,7 @@ def suggest_anchor(room, data, drawn=None):
 
 def floor_all(d):
     """A drawing's floor: its floor pieces, context, and rooms (an outline drawn open at its doors taken closed)."""
-    parts = [ring_polygon(it) if it.layer == 'interiors' else it.area for it in d.items
+    parts = [Q.outline_polygon(it) if it.layer == 'interiors' else it.area for it in d.items
              if Q.FLOOR_LAYER.match(it.layer) or it.layer in ('interiors', 'context')]
     return shapely.union_all([g for g in parts if not g.is_empty])
 

@@ -27,6 +27,7 @@ import shapely
 from shapely.geometry import LineString, box, shape
 
 from tools.mapgen import imgio
+from tools.mapgen.tests.test_svgq import Q
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 AGENT = os.path.join(REPO, 'tools', 'mapgen', 'agent')
@@ -391,6 +392,66 @@ class DoorwayTests(Folder):
         self.assertNotIn('runs_on_at', data)
 
 
+    def rewrite(self, features=(), **brief):
+        """Change the fixture: more features, and text replaced in brief.md."""
+        path = os.path.join(self.dir, 'features.geojson')
+        with open(path, encoding='utf-8') as fh:
+            doc = json.load(fh)
+        for kind, g, props in features:
+            doc['features'].append({'type': 'Feature', 'properties': {'kind': kind, **props},
+                                    'geometry': shapely.geometry.mapping(box(*g))})
+        with open(path, 'w', encoding='utf-8') as fh:
+            json.dump(doc, fh)
+        path = os.path.join(self.dir, 'brief.md')
+        with open(path, encoding='utf-8') as fh:
+            text = fh.read()
+        for old, new in brief.values():
+            self.assertIn(old, text)
+            text = text.replace(old, new)
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+
+    def test_layer_is_chosen_before_the_cut(self):
+        """Layer `upper` shows a little more of the room once the street is cut off L0, but less before: L0 stays."""
+        write_layer(self.dir, 'upper', [((400, 400, 600, 560), 0.0), ((391, 476, 402, 484), 0.0)], grid=SIZE)
+        data = self.json('room', 7)
+        self.assertEqual(data['layer'], 'L0')
+        self.assertGreater(data['layers_shown']['L0'], data['layers_shown']['upper'])
+        self.assertLess(data['area_yalm2'], data['layers_shown']['upper'])
+        self.assertEqual(self.json('room', 7, '--layer', 'upper')['layer'], 'upper')
+
+    def test_no_sliver_in_a_doorway(self):
+        """A bit of threshold left inside the cut, parted from the room, is no outline of its own."""
+        write_layer(self.dir, 'L0', [((300, 300, 390, 660), 0.0), ((388, 476, 397, 484), 0.0),
+                                     ((400, 400, 498, 560), 0.0), ((502, 400, 600, 560), 0.0)], grid=SIZE)
+        self.rewrite([('sub_area', (480, 460, 520, 500), {'rid': 'm3', 'param': 7, 'world': [0, 0, 20.0],
+                                                          'size': [4, 4, 6]})])   # in the room, for no door
+        for args in ((), ('--open-doors',)):
+            data = self.json('room', 7, *args)
+            self.assertEqual(len(data['rings']), 2, args)                  # the hall and the back room
+            self.assertEqual(data['outline_box'], [400, 400, 600, 560])
+
+    def test_floor_that_runs_on_round_the_door(self):
+        """No wall within reach of the door: the two sides cannot be parted, and the report says so."""
+        write_layer(self.dir, 'L0', [((300, 300, 600, 660), 0.0)], grid=SIZE)
+        data = self.json('room', 7)
+        self.assertEqual(data['runs_on_at'], ['_in'])
+        self.assertLess(data['outline_box'][0], 390)                       # the street came along
+        self.assertIn('the floor runs on round _in', self.measure('room', 7))
+
+    def test_one_entrance_behind_another(self):
+        """A balcony's door set back over the street door: the cut is at the outer one, and the floor between stays."""
+        size = [2.5, 3.0, 0.2]
+        self.rewrite([('door', (402.7, 476, 403.3, 484), {'rid': '_balcony', 'world': [0, 0, 6.5], 'size': size}),
+                      ('sub_area', (380, 466, 394, 494), {'rid': 'm2', 'param': 7, 'world': [0, 0, 7.0],
+                                                          'size': [4, 4, 6]})],
+                     height=('[0, 1]', '[0, 6]'), doors=('_in, _mid', '_in, _balcony, _mid'))
+        data = self.json('room', 7, '--open-doors')
+        self.assertEqual([r['door'] for r in data['doors'] if r['entrance']], ['_in', '_balcony'])
+        self.assertIn(data['outline_box'][0], (395, 396, 397))             # up to _in: not the street, not only _balcony
+        self.assertEqual(set(data['open_at']), {'_in', '_balcony', '_mid'})
+
+
 class WaterTests(Folder):
     FIXTURE = 'canal'
 
@@ -404,6 +465,14 @@ class WaterTests(Folder):
         self.assertEqual([p['box'] for p in cut['polygons']],              # the bridge splits it; the room, drawn open
                          [[440, 240, 800, 320], [80, 240, 400, 320]])      # at its door, counts whole
         self.assertTrue(all(re.fullmatch(r'[MLZ\d, ]+', p['d']) for p in cut['polygons']))   # whole px
+        # a room open at two doors: its two pieces are joined end to end, so the strip between the doors is floor too
+        room = ('M590,230 L500,230 L500,330 L590,330 M610,330 L700,330 L700,230 L610,230')
+        path = os.path.join(self.dir, 'out', 'drawing.svg')
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(svg(f'<g id="r"><path id="floor-1" data-layer="interiors" class="rm-s-detail" d="{room}"/></g>'))
+        two = self.json('water', 0, 0, 1024, 1024, '--minus-floor')
+        self.assertEqual([p['box'] for p in two['polygons']], [[80, 240, 500, 320], [700, 240, 880, 320]])
+        shutil.copy(os.path.join(self.dir, 'drawing.svg'), path)
         out = self.measure('water', 0, 0, 1024, 1024, '--minus-floor', '--into', 'out/decor.svg', '--area', 'canal')
         self.assertIn('wrote water-1 into canal in out/decor.svg', out)
         self.assertIn('<path id="water-1" data-layer="water" class="rm-f-water_city" fill-rule="evenodd" d="M',
@@ -412,6 +481,27 @@ class WaterTests(Folder):
         os.remove(os.path.join(self.dir, 'water.json'))
         self.measure('water', 0, 0, 1024, 1024, code=2)
         self.assertIn('no water.webp here', self.err)
+
+
+class OutlinePolygonTests(unittest.TestCase):
+    """svgq.outline_polygon, which measure's drawn_floor and svglabels' floor_all share."""
+
+    def floor(self, d):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, 'drawing.svg')
+            with open(path, 'w', encoding='utf-8') as fh:
+                fh.write(svg(f'<g id="r"><path id="floor-1" data-layer="interiors" class="rm-s-detail" d="{d}"/></g>'))
+            return Q._labels_mod().floor_all(Q.Doc(path))
+
+    def test_pieces_join_end_to_end(self):
+        whole = box(500, 230, 700, 330)
+        for d in ('M590,230 L500,230 L500,330 L590,330 M610,330 L700,330 L700,230 L610,230',      # two doors
+                  'M590,230 L500,230 L500,330 L590,330 M610,230 L700,230 L700,330 L610,330',      # one piece reversed
+                  'M610,230 L700,230 L700,330 L500,330 L500,230 L590,230',                        # one door
+                  'M500,230 L700,230 L700,330 L500,330 Z'):                                       # none
+            self.assertAlmostEqual(self.floor(d).symmetric_difference(whole).area, 0, msg=d)
+        two = self.floor('M0,0 L50,0 L50,50 L0,50 Z M590,230 L500,230 L500,330 L700,330 L700,230 L610,230')
+        self.assertAlmostEqual(two.area, whole.area + 2500)                # a closed ring beside an open one
 
 
 if __name__ == '__main__':
