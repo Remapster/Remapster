@@ -20,6 +20,8 @@ highest target floor per pixel, filled from the nearest floor and smoothed over 
 - `cut` drops every fragment above the floor surface + `above`, or above the fixed height `h`, inside `box` (or
   everywhere). Several cuts take the lowest.
 - `drop` removes triangles of the meshes `ids` (or of every mesh), limited to those whose centroid is in `box` and `h`.
+  `names` (mesh name globs, as `["north_*"]`) picks meshes by name as well as by id; `"overlap": true` takes the
+  triangles whose footprint overlaps `box` instead of those whose centroid is in it (big floor and roof triangles).
 - `keep` spares triangles (same keys) from every drop and cut.
 - `scenery` marks meshes (`ids`) as scenery: context that renders but is not part of the place, such as the Upper
   Jeuno rampart band at +122. It changes no pixel. The height range below never comes from geometry, so scenery cannot
@@ -106,7 +108,9 @@ def scene(bundle, client=None):
         with open(path, 'rb') as fh:
             cached = pickle.load(fh)
         if cached['key'] == key:
-            return cached['scene']
+            sc = cached['scene']
+            sc.frame = frame                    # not pickled: extract_tools needs it for corner positions
+            return sc
     if client is None:
         from tools.gatherers.dat import Client
         client = Client()
@@ -122,6 +126,7 @@ def scene(bundle, client=None):
     sc = Scene(placed, lookup, [mesh_id(p) for p in placed], cent)
     with open(path, 'wb') as fh:
         pickle.dump({'key': key, 'scene': sc}, fh, protocol=pickle.HIGHEST_PROTOCOL)
+    sc.frame = frame
     return sc
 
 
@@ -255,12 +260,19 @@ def cut_raster(layer, sp, frame, g=2048):
 
 
 def tri_match(op, sc, k):
-    """Triangles of placed k an op's ids, box and h select."""
-    if 'ids' in op and sc.ids[k] not in op['ids']:
-        return None
+    """Triangles of placed k an op's ids or names, box and h select."""
+    if 'ids' in op or 'names' in op:
+        from .extract_tools import names_match
+        if sc.ids[k] not in op.get('ids', ()) and not names_match(op, sc.placed[k].mesh):
+            return None
     c = sc.cent[k]
     m = np.ones(len(c), bool)
-    if 'box' in op:
+    if 'box' in op and op.get('overlap'):
+        from .extract_tools import tri_boxes
+        u0, v0, u1, v1 = tri_boxes(sc, k)
+        b = op['box']
+        m &= (u1 >= b[0]) & (u0 <= b[2]) & (v1 >= b[1]) & (v0 <= b[3])
+    elif 'box' in op:
         m &= in_box(c[:, 0], c[:, 1], op['box'])
     if 'h' in op:
         m &= (c[:, 2] >= op['h'][0]) & (c[:, 2] <= op['h'][1])
@@ -553,8 +565,9 @@ def write_water(bundle, tops):
 
 def write_walls(bundle, sc, sp, trim):
     """extract/walls.svg: the wall lines of each layer of the trim (geolines). Returns {layer: the tracer's stats}."""
+    from .extract_tools import resolve_names
     from .geolines import walls
-    return walls.write(os.path.join(bundle.extract, WALLS), sc, sp, trim, bundle.frame())
+    return walls.write(os.path.join(bundle.extract, WALLS), sc, sp, resolve_names(trim, sc), bundle.frame())
 
 
 def layer_tops(bundle, sc, sp, trim, ctx):
@@ -683,6 +696,9 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
     finally:
         ctx.release()
     tag = '-'.join(f'{x:g}' for x in v)
+    if box is not None and box[2] - box[0] != box[3] - box[1]:
+        text = (f'view: square u0 {v[0]:g} v0 {v[1]:g} side {v[2]:g} (from your box {" ".join(f"{x:g}" for x in box)}; '
+                '--kind compare and gamemap keep its aspect)\n' + text).rstrip()
     name = f'{layer_name or "none"}-{kind}-{tag}.png'
     path = os.path.join(views, name) if views else bundle.path(OUT_DIR, 'views', name)
     ruled(img, v).save(path)
@@ -731,7 +747,28 @@ def meshes(bundle, layer_name=None, box=None, at=None, client=None, trim_path=No
     return '\n'.join(lines)
 
 
-def summary_text(summs, tot=None):
+def rooms_summary(rooms):
+    """Lines of cover's room table (R5): rooms by visible share, lowest first, those under 95% flagged."""
+    from .extract_tools import FLAG
+    if not rooms:
+        return []
+    bad = [r for r in rooms if r['flag']]
+    lines = [f'\nrooms (each sub-area\'s reached floor): visible in some layer, lowest first; {len(bad)} under '
+             f'{FLAG:.0%} (FLAG, report only: say why in a finding). Per layer: share of the room shown there. '
+             '`extract rooms` has more.']
+    for r in rooms:
+        tag = ' FLAG' if r['flag'] else (' scenery' if r['scenery'] else '')
+        st = r['stacked']
+        stack = (f', upper over {",".join(map(str, st["over"]))}' if st['over'] else '') + \
+            (f', lower under {",".join(map(str, st["under"]))}' if st['under'] else '')
+        th = r.get('top_hider')
+        lines.append(f'  {r["room"]} {r["visible_share"]:.3f}{tag}: ' +
+                     (', '.join(f'{k} {v["visible"]:.3f}' for k, v in r['layers'].items()) or 'in no layer') + stack +
+                     (f'; hidden most by {th["id"]} {th["mesh"]} in {th["layer"]}' if th and r['flag'] else ''))
+    return lines
+
+
+def summary_text(summs, tot=None, rooms=None):
     lines = ['layer | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²',
              '---|---|---|---|---|---|---|---']
     for s in summs:
@@ -752,6 +789,7 @@ def summary_text(summs, tot=None):
             for h in s['hiders']:
                 lines.append(f'  {h["id"]} {h["mesh"]} {h["hidden_u2"]} {h["box"]} floor {h["floor_h"]} '
                              f'surface {h["surface_h"]}')
+    lines += rooms_summary(rooms)
     return '\n'.join(lines)
 
 
@@ -780,8 +818,11 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None):
     tot['unreached_floor_visible_share'] = round(float((seen & un).sum() / max(un.sum(), 1)), 4)
     report = {'layers': summs, 'overall': tot, 'tol_yalm': TOL, 'goal': GOAL,
               'passed': all(s['visible_share'] >= GOAL for s in summs) and tot['visible_share'] >= GOAL}
-    return summary_text(summs, tot) + f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}', \
-        report, per
+    if bundle.exists('geometry', 'walkable.geojson'):
+        from .extract_tools import room_report
+        report['rooms'] = room_report(bundle, sc, sp, per, trim)
+    return summary_text(summs, tot, report.get('rooms')) + \
+        f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}', report, per
 
 
 # ---- build ---------------------------------------------------------------------------------------------------------
@@ -803,6 +844,8 @@ def build(bundle, client=None):
     os.makedirs(folder, exist_ok=True)
     ctx = context()
     tops = {}
+    from .extract_tools import resolve_names
+    named = {lay['name']: lay for lay in resolve_names(trim, sc)['layers']}
     try:
         text, report, per = cover_all(bundle, sc=sc, sp=sp, ctx=ctx)
         by_name = {s['layer']: s for s in report['layers']}
@@ -829,7 +872,7 @@ def build(bundle, client=None):
             n = max(int(ok.sum()), 1)
             imgio.write_height(folder, f'heightmap.{name}', h, {
                 'frame': '../frame.json', 'grid': gd, 'px_per_yalm': round(frame['s'] * gd / 512, 4), 'level': None,
-                'layer': name, 'coverage': cov, 'source': src, 'scenery': scenery(lay),
+                'layer': name, 'coverage': cov, 'source': src, 'scenery': scenery(named[name]),
                 'range': {'floor': list(floor), 'pad_below': PAD_BELOW, 'pad_above': PAD_ABOVE,
                           'yalm_per_step': round((rng[1] - rng[0]) / 255, 4),
                           'clamped_below_share': round(float((h[ok] < rng[0]).sum() / n), 4),
@@ -956,33 +999,168 @@ def sheet(bundle, client=None, px=560):
 
 # ---- command line --------------------------------------------------------------------------------------------------
 
+def views_folder(bundle):
+    """The surveyor's views/ when it has a sandbox, else None (the run's extract/views/)."""
+    from .sandbox import folder_of
+    box = folder_of(bundle, 'surveyor')
+    return os.path.join(box, 'views') if os.path.isdir(box) else None
+
+
+def trim_arg(bundle, which):
+    """--trim: out (the surveyor's out/trim.json), zones, or a path; None: the working trim."""
+    from .sandbox import folder_of
+    if which is None:
+        return working_trim(bundle)
+    if which == 'out':
+        p = os.path.join(folder_of(bundle, 'surveyor'), 'out', TRIM)
+        if not os.path.exists(p):
+            raise SystemExit(f'no {p}')
+        return p
+    if which == 'zones':
+        return os.path.join(bundle.zone, TRIM)
+    return which
+
+
+ACTIONS = ['view', 'meshes', 'cover', 'floor', 'water', 'walls', 'build', 'sheet', 'probe', 'rooms', 'floors',
+           'hidden', 'bare', 'trim']
+
+
 def main(argv=None):
-    p = argparse.ArgumentParser(prog='python -m tools.mapgen extract', description=__doc__.split('\n\n')[0])
-    p.add_argument('action', choices=['view', 'meshes', 'cover', 'floor', 'water', 'walls', 'build', 'sheet'])
-    p.add_argument('map')
+    import sys
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ['trim']:
+        from .extract_tools import trim_main
+        return trim_main(argv[1:])
+    p = argparse.ArgumentParser(prog='python -m tools.mapgen extract', description=__doc__.split('\n\n')[0],
+                                epilog='The surveyor\'s helpers (probe, rooms, floors, hidden, bare, meshes --name, '
+                                'view --kind compare|gamemap, walls --preview|--diff, cover --diff, trim): '
+                                'tools/mapgen/extract_tools.py. `extract trim -h` for trim edits.')
+    p.add_argument('action', choices=ACTIONS)
+    p.add_argument('map', nargs='?', help='the map key (walls --diff needs none)')
     p.add_argument('--layer', help='a layer of trim.json, or none for the untrimmed scene (view, meshes)')
-    p.add_argument('--kind', default='tex', choices=['tex', 'depth', 'cover'], help='view: texture, height or coverage')
+    p.add_argument('--kind', default='tex', choices=['tex', 'depth', 'cover', 'compare', 'gamemap'],
+                   help='view: texture, height, coverage, the game map, or game map | untrimmed | trimmed')
     p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='map units (default: whole map)')
-    p.add_argument('--at', type=float, nargs=2, metavar=('U', 'V'), help='meshes: everything over this point')
+    p.add_argument('--at', type=float, nargs=2, metavar=('U', 'V'), help='meshes, probe: this point')
+    p.add_argument('--r', type=float, default=1.0, help='probe: floor spans within this many map units')
     p.add_argument('--px', type=int, default=VIEW_PX, help='view: picture size in pixels')
+    p.add_argument('--trim', help='the trim to read: out (the surveyor\'s out/trim.json), zones, or a path '
+                   '(default: out/trim.json when there is one, else zones\')')
+    p.add_argument('--json', action='store_true', help='cover, rooms: the report as JSON')
+    p.add_argument('--diff', nargs='*', metavar='N|prev|OLD NEW',
+                   help='cover: compare with cover run N or the previous one (default prev); '
+                   'walls: compare two walls.svg files OLD NEW')
+    p.add_argument('--history', action='store_true', help='cover: list the kept cover runs')
+    p.add_argument('--no-history', action='store_true', help='cover: do not keep this run in the history')
+    p.add_argument('--preview', action='store_true', help='walls: trace into views/ (not the cache) with a PNG')
+    p.add_argument('--small', action='store_true', help='rooms: also list walkable pieces above level 0 under '
+                   '9 yalm² (carts, crates, canopy tops: not-floor candidates)')
+    p.add_argument('--flagged', action='store_true', help='rooms: only the rooms under 95%%')
+    p.add_argument('--level', type=int, help='floors: only this level')
+    p.add_argument('--min-area', type=float, default=2.0, help='hidden: smallest cluster, map units²')
+    p.add_argument('--as-selectors', action='store_true', help='hidden: JSON selectors and drops to paste')
+    p.add_argument('--name', help='meshes: a regex on the mesh name')
+    p.add_argument('--ids', action='store_true', help='meshes --name: print only a JSON list of ids')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.WARNING, format='%(message)s')
+    from . import extract_tools as XT
+    if a.action == 'walls' and a.diff is not None:
+        if len(a.diff) != 2:
+            raise SystemExit('walls --diff OLD.svg NEW.svg')
+        print(XT.walls_diff(*a.diff)[0])
+        return 0
+    if not a.map:
+        p.error('the map key is required')
     b = Bundle(a.map)
-    work = working_trim(b) if a.action in ('view', 'meshes', 'cover') else None
-    if work:
+    work = trim_arg(b, a.trim) if a.action in ('view', 'meshes', 'cover', 'probe', 'rooms', 'hidden', 'bare') or \
+        (a.action == 'walls' and a.preview) else None
+    if work and not a.json:
         print(f'trim: {work}')
     if a.action == 'view':
-        from .sandbox import folder_of
-        box = folder_of(b, 'surveyor')                               # the surveyor's views go to its sandbox
-        views = os.path.join(box, 'views') if os.path.isdir(box) else None
-        path, text = view(b, a.layer, a.kind, a.box, a.px, trim_path=work, views=views)
+        views = views_folder(b)
+        if a.kind in ('compare', 'gamemap'):
+            path, text = XT.compare_view(b, a.layer, a.kind, a.box, min(a.px, 800), trim_path=work, views=views)
+        else:
+            path, text = view(b, a.layer, a.kind, a.box, a.px, trim_path=work, views=views)
         print(path)
         if text:
             print(text)
     elif a.action == 'meshes':
-        print(meshes(b, a.layer, a.box, a.at, trim_path=work))
+        if a.name:
+            rows = XT.mesh_ids(scene(b), a.name, a.box)
+            if a.ids:
+                print(json.dumps([r[0] for r in rows]))
+            else:
+                print('id | mesh | tris | mesh box u0 v0 u1 v1')
+                print('\n'.join(f'{r[0]} | {r[1]} | {r[2]} | {r[3]}' for r in rows) or 'no mesh matches')
+        else:
+            print(meshes(b, a.layer, a.box, a.at, trim_path=work))
+            box = a.box or ([a.at[0] - 0.5, a.at[1] - 0.5, a.at[0] + 0.5, a.at[1] + 0.5] if a.at else None)
+            if box:
+                miss = XT.overlap_only(scene(b), box)
+                if miss:
+                    print(f'also over the box by footprint, centred outside it (an op needs "overlap": true or a '
+                          f'bigger box for these): {", ".join(miss)}')
     elif a.action == 'cover':
-        print(cover_all(b, trim=read_trim(b, work))[0])
+        folder = XT.history_dir(b)
+        if a.history:
+            print(XT.history_text(folder))
+            return 0
+        trim = read_trim(b, work)
+        text, report, _ = cover_all(b, trim=trim)
+        n = None if a.no_history else XT.save_history(folder, trim, report, work)
+        print(json.dumps(report, indent=1) if a.json else text)
+        if n is not None and not a.json:
+            print(f'cover run {n} kept in {folder} (`--diff` compares, `mg trim <map> restore {n}` brings it back)')
+        if a.diff is not None:
+            which = a.diff[0] if a.diff else 'prev'
+            m, old, _ = XT.load_history(folder, which, n)
+            print(XT.cover_diff(report, old, m))
+    elif a.action == 'probe':
+        if not (a.layer and a.at):
+            raise SystemExit('probe needs --layer and --at U V')
+        print(XT.probe(b, a.layer, a.at[0], a.at[1], a.r, trim_path=work))
+    elif a.action == 'rooms':
+        trim = read_trim(b, work)
+        sc = scene(b)
+        sp = floor_spans(b, trim)
+        _, _, per = cover_all(b, sc=sc, sp=sp, trim=trim)
+        rooms = XT.room_report(b, sc, sp, per, trim, ceilings=True)
+        if a.json:
+            print(json.dumps(rooms, indent=1))
+        else:
+            print(XT.rooms_text(rooms, a.layer, a.flagged))
+        if a.small:
+            print('\nwalkable pieces above level 0 under 9 yalm² (not-floor candidates: carts, crates, canopy tops)')
+            print(XT.floors_text(b, feats=XT.small_pieces(b)))
+    elif a.action == 'floors':
+        print(XT.floors_text(b, a.level, a.box))
+    elif a.action == 'hidden':
+        from .texture import context
+        if not a.layer:
+            raise SystemExit('hidden needs --layer')
+        trim = read_trim(b, work)
+        sc, frame = scene(b), b.frame()
+        sp = floor_spans(b, trim)
+        ctx = context()
+        try:
+            _, st, hd, _, (_, h, _) = coverage(sc, layer_named(trim, a.layer), sp, frame, ctx)
+        finally:
+            ctx.release()
+        print(XT.hidden_text(a.layer, XT.hidden_blobs(sc, sp, st, hd, h, a.min_area), a.as_selectors))
+    elif a.action == 'bare':
+        from .texture import context
+        trim = read_trim(b, work)
+        sc, sp = scene(b), floor_spans(b, trim)
+        ctx = context()
+        try:
+            pieces = XT.bare_pieces(sc, sp, b.frame(), ctx)
+        finally:
+            ctx.release()
+        print('reached floor with no visual mesh over it, even untrimmed (no trim shows it; cover leaves it out):')
+        print('n | bake | box u0 v0 u1 v1 | floor h | m.u.² | beside | suggested op')
+        print('\n'.join(f'{x["n"]} | {x["source"]} | {x["box"]} | {x["h"][0]} to {x["h"][1]} | {x["area_u2"]} | '
+                        f'{", ".join(x["beside"]) or "-"} | {json.dumps(x["suggest"])}' for x in pieces) or 'none')
     elif a.action == 'floor':
         trim = read_trim(b)
         sp = floor_spans(b, trim)
@@ -1004,6 +1182,14 @@ def main(argv=None):
         print(f'{os.path.join(b.extract, WATER)}.webp: water {share:.2%} of the map' if share else
               f'{b.map}: no water shows from above')
     elif a.action == 'walls':
+        if a.preview:
+            text, svg_path, pngs = XT.walls_preview(b, read_trim(b, work), a.layer, a.box, views_folder(b))
+            print(text)
+            print('\n'.join([svg_path] + pngs))
+            return 0
+        if a.trim or a.layer or a.box:
+            raise SystemExit('walls with --trim, --layer or --box traces a preview: add --preview (the cache\'s '
+                             'walls.svg comes from zones\' trim only)')
         trim = read_trim(b)
         for name, st in write_walls(b, scene(b), floor_spans(b, trim), trim).items():
             print(f'{name}: {st["lines"]} lines, {st["length_px"]:.0f} px, {st["clean_rounds"]} clean-up rounds, '

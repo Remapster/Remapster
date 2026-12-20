@@ -1,0 +1,439 @@
+"""extract_tools.py: the surveyor's helpers (tooling plan F.4): trim edits and their schema check, the cover history
+and its diff, per-room cover, rooms stacked and scenery, surfaces over a point, names and overlap in ops, hidden and
+bare clusters, the walls diff, and on the work machine probe, rooms and the walls preview on 230's cache."""
+import glob
+import io
+import json
+import os
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+
+import numpy as np
+from shapely.geometry import Point, box
+
+from tools.mapgen import extract as X, extract_tools as XT, imgio
+from tools.mapgen.bundle import Bundle, feature
+from tools.mapgen.tests import soup
+from tools.mapgen.tests.test_extract import scene
+from tools.mapgen.tests.test_texture import FRAME, HAVE_GL, quad
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+
+def spans(points, reached=True, source='main', level=0):
+    p = np.asarray(points, float)
+    n = len(p)
+    return {'u': p[:, 0], 'v': p[:, 1], 'h': p[:, 2], 'source': np.full(n, source), 'level': np.full(n, level),
+            'reached': np.full(n, reached), 'vehicle': np.zeros(n, bool), 'water': np.zeros(n, bool),
+            'cell_u2': 0.04}
+
+
+def join(*parts):
+    out = {k: np.concatenate([p[k] for p in parts]) for k in parts[0] if k != 'cell_u2'}
+    out['cell_u2'] = parts[0]['cell_u2']
+    return out
+
+
+def grid(u0, v0, u1, v1, h, step=0.5, **kw):
+    return spans([[u, v, h] for u in np.arange(u0, u1, step) for v in np.arange(v0, v1, step)], **kw)
+
+
+TRIM = {'format': 'remapster-trim/1', 'layers': [
+    {'name': 'L0', 'why': 'ground', 'target': [{'level': 0}], 'exclude': [{'source': 'sa2'}],
+     'ops': [{'op': 'cut', 'above': 2.0, 'why': 'roofs'}]},
+    {'name': 'L1', 'why': 'upper', 'target': [{'source': 'sa2'}], 'ops': []}]}
+
+
+def rooms_bundle(root):
+    """A map with three rooms: sa1 (ground, a shop marker) under sa2 (upstairs), and sa3, an airship's cabin the
+    trim marks as scenery."""
+    b = Bundle('900', repo=root)
+    b.write_json(soup.frame(), 'frame.json')
+    b.write_features([feature('walkable.0.a', 'walkable', box(0, 0, 100, 100), level=0, piece=0, h=[0, 1]),
+                      feature('walkable.1.b', 'walkable', box(50, 50, 52, 52), level=1, piece=1, h=[4, 4]),
+                      feature('interior.0.1', 'interior', box(10, 10, 30, 30), level=0, sub_area=1, h=[0.0, 0.5]),
+                      feature('interior.0.2', 'interior', box(12, 12, 28, 30), level=0, sub_area=2, h=[6.0, 6.5]),
+                      feature('interior.0.3', 'interior', box(60, 60, 70, 70), level=0, sub_area=3, h=[1.0, 1.0])],
+                     'geometry', 'walkable.geojson')
+    b.write_features([feature('door._1', 'door', box(29, 15, 31, 17), rid='_1'),
+                      feature('marker.hand.shop.0', 'marker', Point(20, 20), marker='weaponshop'),
+                      feature('marker.hand.inn.1', 'marker', Point(80, 80), marker='inn')],
+                     'geometry', 'features.geojson')
+    return b
+
+
+class TrimSchemaTests(unittest.TestCase):
+    def test_committed_trims_check(self):
+        for p in glob.glob(os.path.join(REPO, 'zones', '*', 'map*', 'trim.json')):
+            with open(p, encoding='utf-8') as fh:
+                self.assertEqual(XT.check_trim(json.load(fh)), [], p)
+
+    def test_errors_name_where(self):
+        bad = json.loads(json.dumps(TRIM))
+        bad['layers'][0]['ops'] += [{'op': 'cut', 'above': 1, 'h': 3, 'why': 'x'},
+                                    {'op': 'drop', 'ids': ['0:1x'], 'box': [5, 0, 1, 1], 'why': 'x'},
+                                    {'op': 'keep', 'idz': ['0:1'], 'why': 'x'},
+                                    {'op': 'scenery', 'why': 'x'},
+                                    {'op': 'drop', 'names': ['n*']},
+                                    {'op': 'melt', 'why': 'x'}]
+        bad['layers'][1]['target'] = [{'source': 'sa', 'h': [3, 1]}]
+        bad['layers'].append({'name': 'L0', 'target': [{}]})
+        errs = '\n'.join(XT.check_trim(bad))
+        for want in ('L0.ops[1]: a cut has exactly one of above', 'L0.ops[2].ids', 'L0.ops[2].box: u0 > u1',
+                     "L0.ops[3]: unknown key 'idz'", 'L0.ops[4]: scenery needs', 'L0.ops[5].why',
+                     'L0.ops[6].op: one of', 'L1.target[0].source', 'L1.target[0].h: lo > hi',
+                     "L0.name: two layers named 'L0'"):
+            self.assertIn(want, errs)
+        self.assertEqual(XT.check_trim({**TRIM, 'layers': [{**TRIM['layers'][0], 'ops': [
+            {'op': 'notfloor', 'box': [0, 0, 1, 1]}]}]}, extra_ops=('notfloor',)), [])
+
+    def test_paths_and_edits(self):
+        self.assertEqual(XT.parse_path('L0.ops[2].above'), ['L0', 'ops', 2, 'above'])
+        with self.assertRaises(SystemExit):
+            XT.parse_path('L0..x[')
+        t = XT.edit(TRIM, 'set', ['L0.ops[0].above', '3.5'])
+        self.assertEqual(t['layers'][0]['ops'][0]['above'], 3.5)
+        self.assertEqual(TRIM['layers'][0]['ops'][0]['above'], 2.0)                        # a copy
+        t = XT.edit(t, 'add-op', ['L1', '{"op": "drop", "names": ["roof_*"], "why": "roofs"}'])
+        self.assertEqual(t['layers'][1]['ops'][0]['names'], ['roof_*'])
+        t = XT.edit(t, 'add-op', ['L1', '{"op": "keep", "ids": ["0:1"], "why": "tower"}', '0'])
+        self.assertEqual([o['op'] for o in t['layers'][1]['ops']], ['keep', 'drop'])
+        t = XT.edit(t, 'rm-op', ['L1', '0'])
+        self.assertEqual([o['op'] for o in t['layers'][1]['ops']], ['drop'])
+        t = XT.edit(t, 'add-sel', ['L0', 'exclude', '{"box": [0, 0, 5, 5]}'])
+        t = XT.edit(t, 'rm-sel', ['L0', 'exclude', '0'])
+        self.assertEqual(t['layers'][0]['exclude'], [{'box': [0, 0, 5, 5]}])
+        t = XT.edit(t, 'unset', ['L0.why'])
+        self.assertNotIn('why', t['layers'][0])
+        t = XT.edit(t, 'layer', ['add', 'under', '{"target": [{"h": [-9, -3]}]}'])
+        self.assertEqual(t['layers'][-1]['target'], [{'h': [-9, -3]}])
+        t = XT.edit(t, 'layer', ['rm', 'under'])
+        self.assertEqual(len(t['layers']), 2)
+        self.assertEqual(XT.check_trim(t), [])
+        for action, args in (('rm-op', ['L1', '5']), ('set', ['L9.why', 'x']), ('unset', ['L0.ops[0].nothing']),
+                             ('layer', ['add', 'L0'])):
+            with self.assertRaises(SystemExit):
+                XT.edit(t, action, args)
+        self.assertIn('+     "above": 3.5', XT.diff_text(TRIM, XT.edit(TRIM, 'set', ['L0.ops[0].above', '3.5'])))
+
+    def test_trim_command_writes_only_checked_trims(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = rooms_bundle(d)
+            p = os.path.join(d, 'trim.json')
+            XT.write_file(p, TRIM)
+
+            def run(*a):
+                return XT.trim_main([b.map, *a, '--file', p])
+            with redirect_stdout(io.StringIO()) as out, _cwd(d):
+                self.assertEqual(run('add-op', 'L0', '{"op": "drop", "ids": ["0:1"]}'), 1)     # no why
+            self.assertIn('not written', out.getvalue())
+            self.assertEqual(XT.read_file(p), TRIM)
+            with redirect_stdout(io.StringIO()), _cwd(d):
+                self.assertEqual(run('set', 'L0.ops[0].above', '2.5', '--dry-run'), 0)
+                self.assertEqual(XT.read_file(p), TRIM)
+                self.assertEqual(run('set', 'L0.ops[0].above', '2.5'), 0)
+            self.assertEqual(XT.read_file(p)['layers'][0]['ops'][0]['above'], 2.5)
+            with redirect_stdout(io.StringIO()) as out, _cwd(d):
+                self.assertEqual(run('validate'), 0)
+            self.assertIn('valid', out.getvalue())
+
+    def test_edit_target_is_the_sandbox_never_zones(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = rooms_bundle(d)
+            with self.assertRaises(SystemExit):
+                XT.edit_target(b)                                                   # no sandbox yet
+            XT.write_file(os.path.join(b.zone, 'trim.json'), TRIM)
+            os.makedirs(os.path.join(b.root, 'survey-in', 'out'))
+            p = XT.edit_target(b)
+            self.assertEqual(p, os.path.join(b.root, 'survey-in', 'out', 'trim.json'))
+            self.assertEqual(XT.read_file(p), TRIM)                                 # seeded from zones'
+
+
+class _cwd:
+    def __init__(self, d):
+        self.d = d
+
+    def __enter__(self):
+        self.old = os.getcwd()
+        os.chdir(self.d)
+
+    def __exit__(self, *a):
+        os.chdir(self.old)
+
+
+def report(vis, rooms=()):
+    return {'layers': [{'layer': 'L0', 'visible_share': vis, 'hidden_share': 1 - vis, 'empty_share': 0.0,
+                        'target_u2': 10.0}],
+            'overall': {'visible_share': vis, 'untargeted_share': 0.0}, 'passed': vis >= 0.98,
+            'rooms': [{'room': r, 'visible_share': v, 'layers': {'L0': {'targeted': 1.0, 'visible': v}}}
+                      for r, v in rooms]}
+
+
+class CoverHistoryTests(unittest.TestCase):
+    def test_kept_once_compared_and_restored(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, 'h')
+            self.assertEqual(XT.save_history(f, TRIM, report(0.99, [('sa1', 0.97)])), 1)
+            self.assertEqual(XT.save_history(f, TRIM, report(0.99, [('sa1', 0.97)])), 1)     # same: not again
+            t2 = XT.edit(TRIM, 'set', ['L0.ops[0].above', '3'])
+            self.assertEqual(XT.save_history(f, t2, report(0.985, [('sa1', 0.90)])), 2)
+            n, old, trim = XT.load_history(f, 'prev', 2)
+            self.assertEqual((n, trim), (1, TRIM))
+            text = XT.cover_diff(report(0.985, [('sa1', 0.90)]), old, n)
+            self.assertIn('L0 | -0.0050', text)
+            self.assertIn('sa1: 0.970 -> 0.900 (-0.070) FLAG', text)
+            self.assertIn('\n2 | ', XT.history_text(f))
+            with self.assertRaises(SystemExit):
+                XT.load_history(f, '7')
+            with self.assertRaises(SystemExit):
+                XT.load_history(f, 'prev', 1)
+
+    def test_restore_through_the_command(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = rooms_bundle(d)
+            folder = XT.history_dir(b)
+            self.assertTrue(folder.startswith(os.path.join(b.root, 'extract')))      # no sandbox: the run's
+            os.makedirs(os.path.join(b.root, 'survey-in', 'scratch'))
+            folder = XT.history_dir(b)
+            self.assertEqual(folder, os.path.join(b.root, 'survey-in', 'scratch', 'cover-history'))
+            XT.save_history(folder, TRIM, report(0.99))
+            p = os.path.join(d, 'trim.json')
+            XT.write_file(p, XT.edit(TRIM, 'set', ['L0.ops[0].above', '9']))
+            with redirect_stdout(io.StringIO()), _cwd(d):
+                self.assertEqual(XT.trim_main([b.map, 'restore', '1', '--file', p]), 0)
+            self.assertEqual(XT.read_file(p), TRIM)
+
+
+class RoomTests(unittest.TestCase):
+    def test_storeys_skip_the_stairs(self):
+        h = np.r_[np.full(50, 1.0), np.linspace(1.5, 5.5, 8), np.full(40, 6.0), np.full(30, 6.4)]
+        got = XT.storeys(h)
+        self.assertEqual([s['h'] for s in got], [[1.0, 1.0], [6.0, 6.4]])
+        self.assertEqual(XT.storeys([]), [])
+
+    def test_stacked_markers_doors_and_scenery(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = rooms_bundle(d)
+            trim = {**TRIM, 'layers': TRIM['layers'] + [{'name': 'x', 'target': [{}], 'ops': [
+                {'op': 'scenery', 'ids': ['3:0', '3:1', '0:7'], 'why': 'the cabin'}]}]}
+            rooms = {r['sub_area']: r for r in XT.room_geometry(b, trim)}
+            self.assertEqual(rooms[2]['stacked'], {'over': [1], 'under': []})
+            self.assertEqual(rooms[1]['stacked'], {'over': [], 'under': [2]})
+            self.assertEqual(rooms[1]['markers'], ['weaponshop'])
+            self.assertEqual(rooms[2]['markers'], ['weaponshop'])                  # no height: both stacked rooms
+            self.assertEqual(rooms[1]['doors'], ['_1'])
+            self.assertEqual([sa for sa, r in rooms.items() if r['scenery']], [3])
+            info = XT.brief_rooms(b, trim)
+            self.assertEqual(info[2]['stacked'], 'upper, over 1')
+            self.assertEqual(info[1]['stacked'], 'lower, under 2')
+            self.assertEqual(info[1]['layers'], '')                                # no cover.json yet
+            self.assertTrue(info[3]['scenery'])
+
+    def test_per_room_cover_from_the_layers(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = rooms_bundle(d)
+            sp = join(grid(10, 10, 30, 30, 0.0, source='sa1'), grid(12, 12, 28, 30, 6.0, source='sa2'),
+                      grid(60, 60, 70, 70, 1.0, source='sa3'))
+            sp['vehicle'][sp['source'] == 'sa3'] = True
+            sp['reached'][sp['source'] == 'sa3'] = False
+            n = len(sp['u'])
+            sc = scene(quad(0, 0, 512, 512, 0.0), quad(0, 0, 10, 10, 9.0))
+            # L0 shows sa1 but for a corner its roof (placed 1) hides; L1 shows all of sa2
+            st0 = np.where(sp['source'] == 'sa1', 'visible', '').astype('<U7')
+            corner = (sp['source'] == 'sa1') & (sp['u'] < 16) & (sp['v'] < 20)
+            st0[corner] = 'hidden'
+            hid0 = np.where(corner, 1, -1)
+            st1 = np.where(sp['source'] == 'sa2', 'visible', '').astype('<U7')
+            per = {'L0': (st0, hid0, None, None), 'L1': (st1, np.full(n, -1), None, None)}
+            rooms = {r['room']: r for r in XT.room_report(b, sc, sp, per, TRIM)}
+            r1 = rooms['sa1']
+            self.assertAlmostEqual(r1['visible_share'], 1 - corner.sum() / (sp['source'] == 'sa1').sum(), places=3)
+            self.assertTrue(r1['flag'])
+            self.assertEqual(r1['top_hider']['id'], '0:1')
+            self.assertEqual(list(r1['layers']), ['L0'])
+            self.assertEqual(rooms['sa2']['layers'], {'L1': {'targeted': 1.0, 'visible': 1.0}})
+            self.assertFalse(rooms['sa2']['flag'])
+            self.assertTrue(rooms['sa3']['scenery'])
+            self.assertFalse(rooms['sa3']['flag'])
+            self.assertEqual(rooms['sa1']['storeys'][0]['h'], [0.0, 0.0])
+            self.assertIn('FLAG', X.summary_text([], None, list(rooms.values())))
+            # the brief reads the layers from the run's cover.json
+            b.write_json({'rooms': list(rooms.values())}, 'extract', 'cover.json')
+            info = XT.brief_rooms(b, TRIM)
+            self.assertEqual(info[2]['layers'], '`L1` 100%')
+            self.assertTrue(info[1]['layers'].startswith('`L0` '))
+
+    def test_floors_and_small_pieces(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = rooms_bundle(d)
+            self.assertEqual([f['id'] for f in XT.small_pieces(b)], ['walkable.1.b'])
+            text = XT.floors_text(b, level=0)
+            self.assertIn('walkable.0.a | 0 | 0 |', text)
+            self.assertNotIn('walkable.1.b', text)
+            self.assertNotIn('walkable.0.a', XT.floors_text(b, box=[200, 200, 300, 300]))
+
+
+class SurfaceTests(unittest.TestCase):
+    def setUp(self):
+        self.sc = scene(quad(0, 0, 512, 512, 0.0), quad(100, 300, 200, 400, 6.0), quad(140, 340, 160, 360, 3.0))
+        self.sc.placed[1].mesh = 'roof_big'
+        self.sc.frame = FRAME
+
+    def test_every_surface_over_a_point(self):
+        (rows, h), (rows2, h2) = XT.heights_at(self.sc, [[150, 162], [300, 300]])
+        s = XT.soup(self.sc)
+        self.assertEqual([int(s.k[r]) for r in rows], [1, 2, 0])
+        np.testing.assert_allclose(h, [6.0, 3.0, 0.0])
+        self.assertEqual([int(s.k[r]) for r in rows2], [0])
+
+    def test_names_and_overlap_in_ops(self):
+        sc = self.sc
+        self.assertEqual([r[0] for r in XT.mesh_ids(sc, '^roof')], ['0:1'])
+        placed, _ = X.trimmed(sc, {'ops': [{'op': 'drop', 'names': ['roof_*']}]})
+        self.assertEqual(len(placed), 2)
+        # the roof's two triangles are centred near (133, 145) and (167, 179): a small box between misses them by
+        # centroid, and takes them by footprint
+        small = [148, 158, 152, 162]
+        placed, _ = X.trimmed(sc, {'ops': [{'op': 'drop', 'ids': ['0:1'], 'box': small}]})
+        self.assertEqual(len(placed), 3)
+        placed, _ = X.trimmed(sc, {'ops': [{'op': 'drop', 'ids': ['0:1'], 'box': small, 'overlap': True}]})
+        self.assertEqual(len(placed), 2)
+        self.assertIn('0:1', XT.overlap_only(sc, small))
+        t = XT.resolve_names({'layers': [{'name': 'a', 'ops': [{'op': 'scenery', 'names': ['roof_*'], 'ids': ['0:2']}]}]},
+                             sc)
+        self.assertEqual(t['layers'][0]['ops'][0], {'op': 'scenery', 'ids': ['0:2', '0:1']})
+
+
+@unittest.skipUnless(HAVE_GL, 'needs moderngl and a headless EGL context')
+class ClusterTests(unittest.TestCase):
+    def test_hidden_blob_with_its_hider_and_selector(self):
+        sc = scene(quad(0, 0, 512, 512, 0.0), quad(100, 300, 120, 320, 6.0))
+        sp = join(grid(90, 180, 130, 220, 0.0), grid(300, 300, 310, 310, 0.0))
+        lay = {'name': 'L0', 'target': [{}], 'ops': []}
+        _, st, hd, _, (_, h, _) = X.coverage(sc, lay, sp, FRAME, g=1024)
+        blobs = XT.hidden_blobs(sc, sp, st, hd, h, min_area=1.0, g=1024)
+        self.assertEqual(len(blobs), 1)
+        b = blobs[0]
+        self.assertEqual(b['hiders'][0][0], '0:1')
+        self.assertTrue(99 <= b['box'][0] <= 101 and 119 <= b['box'][2] <= 121, b['box'])
+        sel = XT.blob_selector(b)
+        self.assertEqual(XT.check_selector('x', sel), [])
+        self.assertIn('"op": "drop"', XT.hidden_text('L0', blobs, as_selectors=True))
+
+    def test_bare_deck(self):
+        sc = scene(quad(0, 0, 256, 512, 0.0))
+        sp = join(grid(100, 100, 110, 110, 0.0), grid(400, 100, 420, 110, -5.0))
+        got = XT.bare_pieces(sc, sp, FRAME, g=1024)
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]['suggest']['op'], 'scenery')
+        self.assertEqual(XT.check_op('x', got[0]['suggest']), [])
+        self.assertTrue(399 <= got[0]['box'][0] <= 401)
+
+
+class WallsDiffTests(unittest.TestCase):
+    def svg(self, d, name, paths):
+        p = os.path.join(d, name)
+        body = ''.join(f'<path id="{i}" d="{dd}"/>' for i, dd in paths)
+        with open(p, 'w') as fh:
+            fh.write(f'<svg xmlns="http://www.w3.org/2000/svg"><g id="walls-L0">{body}</g></svg>')
+        return p
+
+    def test_same_moved_removed_added(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = self.svg(d, 'a.svg', [('wall-1', 'M0,0 L100,0'), ('wall-2', 'M0,50 L100,50'),
+                                         ('wall-3', 'M500,500 L600,500'), ('wall-4', 'M0,0 L0,10 L10,10 Z')])
+            new = self.svg(d, 'b.svg', [('wall-9', 'M0,0 L100,0'), ('wall-8', 'M0,53 L100,53'),
+                                         ('wall-7', 'M900,900 L950,900'), ('wall-6', 'M0,0 L0,10 L10,10 Z')])
+            text, res = XT.walls_diff(old, new)
+            got = res['L0']
+            self.assertEqual(sorted(got['same']), [('wall-1', 'wall-9'), ('wall-4', 'wall-6')])
+            self.assertEqual(got['moved'], [('wall-2', 'wall-8', 3.0)])
+            self.assertEqual(got['removed'], ['wall-3'])
+            self.assertEqual(got['added'], ['wall-7'])
+            self.assertIn('2 same, 1 moved or reshaped, 1 removed, 1 added', text)
+
+
+class GameMapTests(unittest.TestCase):
+    def test_gamemap_keeps_the_box_aspect_and_shift(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = rooms_bundle(d)
+            game = np.full((512, 512, 4), 255, np.uint8)
+            game[53:56, 101:104] = (255, 0, 0, 255)               # the data's (100, 50), 2 right and 4 down
+            imgio.write_image(b.cache, 'gamemap', game, {'shift': {'px_2048': [8, 16], 'map_units': [2.0, 4.0]}})
+            img, note = XT.gamemap_box(b, [80, 45, 120, 55], 400)
+            self.assertEqual(img.size, (400, 100))
+            px = np.asarray(img)
+            ys, xs = np.nonzero(px[..., 1] < 128)
+            self.assertTrue(abs(xs.mean() - 205) <= 8 and abs(ys.mean() - 55) <= 8, (xs.mean(), ys.mean()))
+            self.assertIn('moved by (-2, -4)', note)
+            path, _ = XT.compare_view(b, None, 'gamemap', [80, 45, 120, 55], 400, views=d)
+            self.assertTrue(os.path.exists(path))
+
+
+def cache_230():
+    """A bundle of the 230 map whose cache is the work machine's real one (read only; the run folder stays the test
+    work root), or None. None too when its scene.pkl would be rebuilt (written) on load."""
+    import pickle
+    from tools.mapgen import tests
+    try:
+        b = Bundle('230', repo=REPO)
+        cache = os.path.join(tests.real_work_root(REPO), 'cache', '230', 'map1')
+        frame = b.frame()
+    except Exception:                                     # noqa: BLE001 - no zones/230 or settings: not this machine
+        return None
+    if not all(os.path.exists(os.path.join(cache, *p)) for p in (('scene.pkl',), ('nav', 'main.spans.npz'))):
+        return None
+    key = (frame['client'].get('zone_dat'), sorted(frame['client'].get('sub_area_dats', {})))
+    with open(os.path.join(cache, 'scene.pkl'), 'rb') as fh:
+        if pickle.load(fh)['key'] != key:
+            return None
+    b.cache, b.extract = cache, os.path.join(cache, 'extract')
+    return b
+
+
+@unittest.skipUnless(HAVE_GL, 'needs a GL context')
+class On230Tests(unittest.TestCase):
+    """Read-only on the cache: probe and rooms read zones' trim; the preview traces into a temp folder."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = cache_230()
+        if cls.b is None:
+            raise unittest.SkipTest('needs 230\'s cache: run on the work machine')
+        cls.trim = os.path.join(cls.b.zone, 'trim.json')
+
+    def test_probe_names_the_cut_and_the_top(self):
+        text = XT.probe(self.b, 'L0', 359, 224, 0.5, trim_path=self.trim)
+        self.assertIn('cut here: ', text)
+        self.assertIn('set by ops[0] (above 2.2 over the smoothed surface)', text)
+        self.assertIn('sa331 | 0 | -3.0 | hidden', text)
+        self.assertIn('| TOP', text)
+
+    def test_rooms_flag_sa331(self):
+        trim = X.read_trim(self.b, self.trim)
+        sc = X.scene(self.b)
+        sp = X.floor_spans(self.b, trim)
+        _, report, per = X.cover_all(self.b, sc=sc, sp=sp, trim=trim)
+        rooms = {r['room']: r for r in report['rooms']}
+        self.assertTrue(rooms['sa331']['flag'])
+        self.assertAlmostEqual(rooms['sa331']['visible_share'], 0.935, delta=0.01)
+        self.assertEqual(rooms['sa327']['stacked']['over'], [326])
+        self.assertIn('restaurant', rooms['sa329']['markers'])
+        self.assertEqual(sorted(r['room'] for r in report['rooms']), sorted(rooms))
+        full = XT.room_report(self.b, sc, sp, per, trim, ceilings=True)
+        self.assertTrue(all(r.get('over_floor') for r in full if r['reached_u2']))
+
+    def test_walls_preview_stays_out_of_the_cache(self):
+        before = os.path.getmtime(os.path.join(self.b.extract, 'walls.svg'))
+        with tempfile.TemporaryDirectory() as d:
+            text, svg, pngs = XT.walls_preview(self.b, X.read_trim(self.b, self.trim), 'L0', [340, 210, 365, 250], d)
+            self.assertTrue(svg.startswith(d) and all(p.startswith(d) for p in pngs))
+            self.assertIn("'crossings': 0", text)
+            _, res = XT.walls_diff(svg, svg)
+            self.assertEqual(res['L0']['removed'], [])
+        self.assertEqual(before, os.path.getmtime(os.path.join(self.b.extract, 'walls.svg')))
+
+
+if __name__ == '__main__':
+    unittest.main()
