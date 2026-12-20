@@ -29,7 +29,11 @@ room     one room's floor, from its layer's height map inside the room's box: th
          room's sub-area boxes in features.geojson. Prints the layers that show it, its area, its outline as runs, its
          doors (those brief.md lists, else the door boxes within 1 yalm) and whether the outline meets each, the share
          of it under an upper floor (another layer higher by over the agent's height), and the rooms stacked over or
-         under it. --open-doors cuts the outline across each door it meets (the gap as wide as the door box), so the
+         under it. The floor is cut at the room's doors before it is traced, so floor that runs on through a doorway
+         stays out: an entrance is a door with one of the room's sub-area boxes before it, and what lies on that side
+         goes (said when the floor runs on round it and cannot be parted); at any other door both sides stay. A door
+         whose foot is outside the room's heights belongs to a room over or under it: named, never opened.
+         --open-doors cuts the outline across each door it meets (the gap as wide as the door box), so the
          outline is open at its doors and nowhere else. --into writes it as one interiors piece (floor-<n>,
          rm-s-detail, data-sub-area="SUB-AREA"). Rooms stacked one above the other each get their own outline, even
          where the outlines cross: measure each on its own. --box and --h stand in for a room brief.md does not list.
@@ -46,7 +50,8 @@ drops    stretches where the floor drops by more than the climb (between two flo
          --drawing (default out/drawing.svg, else drawing.svg) only the parts with no drawn line (wall, ledge, room
          outline; not a floor's fill) within --near yalm are listed.
 water    the water seen from above (water.webp) in the box as polygons on whole px, simplified at --simplify px, each
-         over 1 yalm²; --minus-floor takes away the drawing's floor (floors, rooms and context). --into writes them as
+         over 1 yalm²; --minus-floor takes away the drawing's floor (floors, context, and rooms, an
+         outline open at its doors taken as closed). --into writes them as
          one <path> on the water layer (rm-f-water_city in a town, else rm-f-water) with --id (default water-<n>).
 fit      a circle through points (--points, or the points of the elements --ids in the drawing and decor, or -f
          FILEs), in order: its centre, radius, the residual (how far the points stray from it, the largest and the
@@ -74,6 +79,9 @@ import ximap                                      # noqa: E402  (beside this fil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GRID_MAX = 48                                     # grid: the most columns or rows before the step grows
+TRIGGER_FAR, TRIGGER_SIDE, TRIGGER_RISE = 8.0, 3.5, 3.0     # room: a sub-area box this near before a door (yalm out,
+                                                  # along, up) marks the door as an entrance and its side as outside
+CUT_WIDEN = 16                                    # room: yalm a cut may run along the wall past an entrance's box
 WIDE = 1.5                                        # drops: a floor narrower than this many yalm is a wall top
 
 
@@ -415,22 +423,131 @@ def features():
     return [(f.get('properties') or {}, shape(f['geometry'])) for f in fc.get('features', []) if f.get('geometry')]
 
 
-def door_cutter(g, reach):
-    """A door box grown across the wall by `reach` px each side, never along it: the outline's gap is as wide as the
-    door."""
-    from shapely.geometry import Polygon
+def door_frame(g):
+    """(centre, unit vector along the door, unit vector across the wall, half width, half depth) of a door box."""
     r = g.minimum_rotated_rectangle
-    pts = np.asarray(r.exterior.coords)[:4] if r.geom_type == 'Polygon' else None
-    if pts is None:
-        return g.buffer(reach)
-    c = pts.mean(axis=0)
+    if r.geom_type != 'Polygon':
+        c = np.asarray(g.centroid.coords[0])
+        return c, np.array([1.0, 0.0]), np.array([0.0, 1.0]), 0.0, 0.0
+    pts = np.asarray(r.exterior.coords)[:4]
     e1, e2 = pts[1] - pts[0], pts[2] - pts[1]
     along, across = (e1, e2) if np.hypot(*e1) >= np.hypot(*e2) else (e2, e1)
     la, lc = np.hypot(*along), np.hypot(*across)
-    ua = along / la if la else np.array([1.0, 0.0])
-    uc = across / lc if lc else np.array([-ua[1], ua[0]])
-    ha, hc = la / 2, lc / 2 + reach
-    return Polygon([c + sa * ha * ua + sc * hc * uc for sa, sc in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    ua = along / la
+    return pts.mean(axis=0), ua, np.array([-ua[1], ua[0]]), la / 2, lc / 2
+
+
+def door_strip(fr, half_along, lo, hi):
+    """The rectangle `half_along` px each way along a door and from lo to hi px across its wall."""
+    from shapely.geometry import Polygon
+    c, ua, uc = fr[:3]
+    return Polygon([c + x * ua + y * uc for x, y in ((-half_along, lo), (half_along, lo), (half_along, hi),
+                                                    (-half_along, hi))])
+
+
+def door_cutter(g, reach):
+    """A door box grown across the wall by `reach` px each side, never along it: the outline's gap is as wide as the
+    door."""
+    fr = door_frame(g)
+    return door_strip(fr, fr[3], -fr[4] - reach, fr[4] + reach)
+
+
+def room_doors(feats, rec, sa, hr, climb, s):
+    """The room's door candidates: [{door, geom, foot, storey, out}]. `storey`: its foot (yalm, None when unknown) is
+    within the room's heights, so it is not a door of a room stacked over or under. `out`: +1 or -1, the side across
+    its wall that lies outside: where the room's own sub-area box stands before the door (an entrance); 0 for a door
+    with none (inside the room, or unknown)."""
+    boxes = [(p, g) for p, g in feats if p.get('kind') == 'sub_area' and str(p.get('param')) == str(sa)]
+    out = []
+    for p, g in feats:
+        if p.get('kind') != 'door':
+            continue
+        fr, w, size = door_frame(g), p.get('world'), p.get('size')
+        foot = round(w[2] - size[1] / 2, 1) if w and size else None
+        side, best = 0, TRIGGER_FAR * s
+        for q, b in boxes:
+            if w and q.get('world') and abs(q['world'][2] - w[2]) > TRIGGER_RISE:
+                continue                          # the box of a door on another storey
+            d = np.asarray(b.centroid.coords[0]) - fr[0]
+            across, along = float(d @ fr[2]), float(d @ fr[1])
+            if abs(along) <= TRIGGER_SIDE * s and s / 2 < abs(across) < best:
+                side, best = (1 if across > 0 else -1), abs(across)
+        out.append({'door': p.get('rid') or p.get('id'), 'geom': g, 'frame': fr, 'foot': foot, 'out': side,
+                    'storey': foot is None or hr[0] - climb <= foot <= hr[1] + climb})
+    return out
+
+
+def outermost(doors, reach):
+    """The entrances to cut at: where one stands behind another (a balcony's door over the street door, set back), only
+    the outer one, so the floor between the two stays."""
+    ins = [d for d in doors if d['storey'] and d['out']]
+    keep = []
+    for d in ins:
+        c, _, uc = d['frame'][:3]
+        ahead = [e for e in ins if e is not d and door_cutter(e['geom'], reach).intersects(door_cutter(d['geom'], reach))
+                 and float((e['frame'][0] - c) @ uc) * d['out'] > 0.5]
+        if not ahead:
+            keep.append(d)
+    return keep
+
+
+def cut_at_doors(m, k, origin, doors, s, reach, min_area):
+    """Cut a room's mask at its doors, so that floor running on through a doorway is not taken for the room's. At an
+    entrance the line is widened along the wall until the two sides part (CUT_WIDEN yalm at most), and what lies on
+    the outer side is dropped; at an inner door both sides stay. Returns (the mask, the pixels cut at inner doors,
+    the doors whose two sides could not be parted)."""
+    import shapely
+    from scipy import ndimage
+    rows, cols = m.shape
+    uu = origin[0] + (np.arange(cols) + 0.5) / k
+    vv = origin[1] + (np.arange(rows) + 0.5) / k
+    uu, vv = np.meshgrid(uu, vv)
+
+    def inside(g):
+        return shapely.contains_xy(g, uu, vv)
+    m = m.copy()
+    thin = 0.8 / k                                # px each side: no 4-connected path steps over it
+    sides, leaks = [], []
+    for d in outermost(doors, reach):
+        fr, o = d['frame'], d['out']
+        half = max(fr[4], thin)
+        a, b = sorted((o * half, o * (half + s)))
+        outer = inside(door_strip(fr, fr[3], a, b))
+        inner = inside(door_strip(fr, fr[3], -b, -a))
+        for grow in range(1, CUT_WIDEN + 1):
+            cut = m & ~inside(door_strip(fr, fr[3] + grow * s, -half, half))
+            lab, _ = ndimage.label(cut)
+            both = np.intersect1d(lab[outer & cut], lab[inner & cut])
+            if not len(both):
+                break
+        else:
+            leaks.append(d['door'])
+            continue
+        m = cut
+        sides.append((outer, inner, d))
+    slit = np.zeros_like(m)
+    for d in doors:
+        if d['storey'] and not d['out']:
+            fr = d['frame']
+            half = max(fr[4], thin)
+            slit |= m & inside(door_strip(fr, fr[3] + s / 2, -half, half))
+    if not sides:
+        return m, slit, leaks
+    lab, n = ndimage.label(m)                     # inner doors do not part the room from itself
+    inn = set().union(*(np.unique(lab[i & m]) for _, i, _ in sides))
+    for i in range(1, n + 1):
+        if i in inn:
+            continue
+        part = lab == i
+        away = any((part & o).any() for o, _, _ in sides)
+        if not away:                              # touches no door: outside when it lies before an entrance near it
+            c = np.array([uu[part].mean(), vv[part].mean()])
+            away = any(np.hypot(*(c - d['frame'][0])) <= TRIGGER_FAR * s
+                       and float((c - d['frame'][0]) @ d['frame'][2]) * d['out'] > 0
+                       for d in doors if d['storey'] and d['out'])
+        if away or part.sum() / (k * k) / (s * s) < min_area:
+            m[part] = False
+    return m, slit & m, leaks
 
 
 def room(a):
@@ -454,6 +571,8 @@ def room(a):
     if a.layer and a.layer not in layers:
         raise Wrong(f'--layer {a.layer}: no such layer here (the layers: {", ".join(layers)})')
     near = shapely.union_all(triggers).buffer(s) if triggers else None
+    reach = a.door_reach * s
+    listed = rec.get('doors')
     notes = []
     if hr is None:
         f, _, _ = heights(cand[0], u0, v0, u1, v1)
@@ -464,6 +583,9 @@ def room(a):
         hr = [mid, mid]
         notes.append(f'no height for room {sa} in brief.md: took {mid:.1f} yalm, the median of layer {cand[0]} in the box')
     lo, hi = hr[0] - a.htol, hr[1] + a.htol
+    doors = room_doors(feats, rec, sa, hr, param('climb', 1.0), s)
+    if listed:
+        doors = [d for d in doors if d['door'] in listed]
 
     def room_mask(L):
         f, k, origin = heights(L, u0, v0, u1, v1)
@@ -477,14 +599,20 @@ def room(a):
             if near is not None and not mask_polygon(part, k, origin).intersects(near):
                 continue
             keep |= part
-        return keep, f, k, origin
+        mine = doors
+        if not listed and keep.any():
+            poly = mask_polygon(keep, k, origin)
+            mine = [d for d in doors if d['geom'].distance(poly) <= s]
+        keep, slit, leaks = cut_at_doors(keep, k, origin, mine, s, reach, a.min_area)
+        if a.open_doors:
+            keep &= ~slit
+        return keep, f, k, origin, mine, leaks
     shown = {}
     for L in cand:
-        m, f, k, origin = room_mask(L)
-        shown[L] = (m, f, k, origin)
+        shown[L] = room_mask(L)
     area = {L: float(v[0].sum() / (v[2] ** 2) / (s * s)) for L, v in shown.items()}
     layer = a.layer or max(cand, key=lambda L: (area[L], -cand.index(L)))
-    m, f, k, origin = shown[layer]
+    m, f, k, origin, mine, leaks = shown[layer]
     data = {'sub_area': sa, 'layer': layer, 'h': hr, 'box': [round(x, 1) for x in (u0, v0, u1, v1)],
             'layers_shown': {L: round(v, 1) for L, v in area.items()}, 'notes': notes}
     lines = [f'room {sa}: height {hr[0]:g} to {hr[1]:g} yalm (± {a.htol:g}), box {u0:.0f} {v0:.0f} {u1:.0f} {v1:.0f} '
@@ -510,27 +638,30 @@ def room(a):
         if rs:
             rings.append(rs)
     # doors
-    doors = [(p.get('rid') or p.get('id'), g) for p, g in feats if p.get('kind') == 'door']
-    listed = rec.get('doors')
-    mine = [(r, g) for r, g in doors if r in listed] if listed else [(r, g) for r, g in doors if g.distance(poly) <= s]
     lines_geo = [LineString([q for q, _, _ in rs] + [rs[0][0]]) for rs in rings]
-    reach = a.door_reach * s
     door_rows, cutters = [], []
-    for rid, g in mine:
+    for door in mine:
+        g = door['geom']
         cut = door_cutter(g, reach)
-        hit = sum(ln.intersection(cut).length for ln in lines_geo)
-        dist = min(ln.distance(g) for ln in lines_geo)
-        w = max(np.hypot(*np.diff(np.asarray(g.minimum_rotated_rectangle.exterior.coords)[:3], axis=0).T))
-        row = {'door': rid, 'width_px': round(float(w), 1), 'meets_outline': bool(hit > 0),
-               'distance_px': round(float(dist), 1)}
+        hit = door['storey'] and any(ln.intersects(cut) for ln in lines_geo)
+        row = {'door': door['door'], 'width_px': round(2 * float(door['frame'][3]), 1), 'meets_outline': bool(hit),
+               'distance_px': round(float(min(ln.distance(g) for ln in lines_geo)), 1), 'foot': door['foot'],
+               'other_storey': not door['storey'], 'entrance': bool(door['out'])}
         door_rows.append(row)
-        if hit > 0:
+        if hit:
             cutters.append(cut)
     data['doors'] = door_rows
-    lines.append('  doors' + (' (brief.md)' if listed else ' (within 1 yalm)') + ': ' + (', '.join(
-        f'{r["door"]} {r["width_px"]:g} px wide, ' + ('on the outline' if r['meets_outline']
-                                                      else f'{r["distance_px"]:g} px off the outline')
-        for r in door_rows) or 'none'))
+
+    def door_text(r):
+        if r['other_storey']:
+            return f'{r["door"]} is on another storey (its foot at {r["foot"]:g} yalm): not this room\'s'
+        return f'{r["door"]} {r["width_px"]:g} px wide, ' + ('on the outline' if r['meets_outline']
+                                                             else f'{r["distance_px"]:g} px off the outline')
+    lines.append('  doors' + (' (brief.md)' if listed else ' (within 1 yalm)') + ': '
+                 + (', '.join(door_text(r) for r in door_rows) or 'none'))
+    if leaks:
+        data['runs_on_at'] = leaks
+        lines.append(f'  the floor runs on round {", ".join(leaks)}: the outline takes in floor outside; cut it by hand')
     # under an upper floor
     lift = param('agent_height', 2.0)
     under = {}
@@ -569,7 +700,7 @@ def room(a):
             rest = ln.difference(cutter)
             rest = shapely.line_merge(rest) if rest.geom_type == 'MultiLineString' else rest
             for piece in getattr(rest, 'geoms', [rest]):
-                if piece.geom_type == 'LineString' and piece.length > 0:
+                if piece.geom_type == 'LineString' and piece.length > 1:
                     parts.append(list(piece.coords))
         parts = _join_wrapped(parts)
         d = ' '.join('M' + ' L'.join(f'{x:.0f},{y:.0f}' for x, y in _dedupe(pts)) for pts in parts)
@@ -790,6 +921,21 @@ def poly_d(g):
     return ' '.join(parts)
 
 
+def drawn_floor(doc):
+    """The drawing's floor: floors, context and rooms, an outline drawn open at its doors taken as closed (as
+    svglabels.floor_all does; that file is not in every sandbox)."""
+    import shapely
+    Q = svgq()
+    parts = []
+    for it in doc.items:
+        if not (Q.FLOOR_LAYER.match(it.layer) or it.layer in ('interiors', 'context')):
+            continue
+        parts.append(it.area)
+        if it.layer == 'interiors' and it.area.is_empty:
+            parts += [shapely.make_valid(shapely.Polygon(pts)) for pts, _ in it.rings if len(pts) >= 3]
+    return shapely.union_all([g for g in parts if not g.is_empty])
+
+
 def water(a):
     import shapely
     s = px_per_yalm()
@@ -808,7 +954,7 @@ def water(a):
         p = Q.placed('drawing.svg')
         if p is None:
             raise Wrong(f'--minus-floor: no out/drawing.svg or drawing.svg beside {HERE}')
-        floor = Q.Doc(p, Q.show_path(p)).floor('all')
+        floor = drawn_floor(Q.Doc(p, Q.show_path(p)))
         g = g.difference(floor)
         minus = Q.show_path(p)
     if not g.is_empty:
