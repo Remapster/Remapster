@@ -1,4 +1,4 @@
-# Lower Jeuno, decor, round 1
+# Lower Jeuno, decor, round 2
 
 ## The notes
 
@@ -23,3 +23,9 @@
 - Waag-Deeg's Magic Shop as the lower room (461) and Othon's Garments as the upper (458) comes from what the 3D view of the lower room shows.
 - The leader of Holy Owen's Square crosses the planting to reach the fountain, as it does on the game's map.
 - The game's map has a second line along the east side of the bridge, outside the street. The texture map shows nothing there, so it is not drawn.
+
+## Round 2
+
+- F019, F020 and F021 are fixed; see `replies.json`.
+- The way to Upper Jeuno is longer now. The tower's ring is cut again where it meets the way, and the exit's arrow starts clear of it.
+- Unsure: the Upper Jeuno arrow keeps its measured direction, so it stands beside the way, which curves further north.

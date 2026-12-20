@@ -942,6 +942,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The gold now stops about 2 px inside the Chamber's wall line. The hedge is redrawn 4.5 px off the walls on all three arms, so the outline shows at full width.",
+     "changed": [
+      "chamber.block",
+      "hedge.square"
+     ]
     }
    ]
   },
@@ -972,6 +983,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label has a short leader that ends on the floor of room 457 and crosses only that room's outline. The text moved 26 px east to make room for it.",
+     "changed": [
+      "place.aldos-room"
+     ]
     }
    ]
   },
@@ -1003,6 +1024,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each bend is now at the height where its leader meets the text, for the five leaders named. Waag-Deeg's Magic Shop and the Lower Auction House were levelled the same way. Checked on the leader paths in the preview map.svg.",
+     "changed": [
+      "place.holy-owens-square",
+      "shop.neptunes-spire",
+      "shop.othons",
+      "shop.gems",
+      "building.stables"
+     ]
     }
    ]
   },

@@ -21,6 +21,25 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "5b1a6288f7d4a9f45dc8493937ae25fed03a158b",
+    "drawing.svg": "fbd8b3e5dc7d9fe39d574195bc0749acf3926ab7",
+    "edges.geojson": "767593b1b57de291b23652ea3069ac65b22f0d2e",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "trim.json": "de8ffe518af8e0b1f8c9f412c24239d1928d6569",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -113,6 +132,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-20"
+  },
+  {
+   "id": "upper-jeuno-arrow",
+   "text": "The Upper Jeuno arrow starts further out and is shorter (gap 150, length 64), because the way now runs on to (1032,488) and the arrow started on top of it. Its anchor, angle and link are unchanged, so it stands beside the way, not at its end.",
+   "applies_to": {
+    "box": [
+     960,
+     484,
+     1164,
+     652
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
   }
  ],
  "pending": [
@@ -132,6 +169,24 @@
    "outputs": {
     "decor.svg": "89f7a60a0bd512a38f4e64580ed44428f74c6e9a",
     "labels.json": "5dab7260abb29705b7138db0e84bea1c5eb68e99"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "5b1a6288f7d4a9f45dc8493937ae25fed03a158b",
+    "drawing.svg": "fbd8b3e5dc7d9fe39d574195bc0749acf3926ab7",
+    "edges.geojson": "767593b1b57de291b23652ea3069ac65b22f0d2e",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "ae024c6d6766a1a523a58163b24464745a290b1b",
+    "trim.json": "de8ffe518af8e0b1f8c9f412c24239d1928d6569",
+    "walkable.geojson": "daa8b862171f63cb2acfb235c9cc4dfcc24413e3"
+   },
+   "outputs": {
+    "decor.svg": "05c30a9ef149b6d8415f7b540bb3c3ba516c7c5c",
+    "labels.json": "8e061f8fa7131520b3f69aaaa2cc50d87946c0e4"
    }
   }
  ]
