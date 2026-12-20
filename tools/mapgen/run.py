@@ -140,6 +140,17 @@ def read_result(bundle, role):
     return code, got if isinstance(got, dict) else {}, path
 
 
+def left_pid(bundle, role, e):
+    """(pid, when it started, whether it runs) of the session whose shell left its pid for the role's run `e`; (None,
+    None, False) without one."""
+    try:
+        with open(os.path.join(bundle.root, SN.SESSIONS, f'{role}-r{e.get("round")}.pid'), encoding='utf-8') as fh:
+            pid, _, start = fh.read().strip().partition(' ')
+        return int(pid), start or 'unknown', _process(int(pid)) in (start or 'unknown', 'unknown')
+    except (OSError, ValueError):
+        return None, None, False
+
+
 class Session:
     """What the launchers that run a session themselves share: its result, and when it failed."""
     def adopt(self, bundle, role):
@@ -148,15 +159,10 @@ class Session:
         e = SN.last_run(bundle, role) or {}
         if e.get('launched'):
             return True
-        try:
-            with open(os.path.join(bundle.root, SN.SESSIONS, f'{role}-r{e.get("round")}.pid'), encoding='utf-8') as fh:
-                pid, _, start = fh.read().strip().partition(' ')
-            alive = _process(int(pid)) in (start or 'unknown', 'unknown')
-        except (OSError, ValueError):
+        pid, start, alive = left_pid(bundle, role, e)
+        if pid is None or not alive and not SN.is_done(bundle, role):
             return False
-        if not alive and not SN.is_done(bundle, role):
-            return False
-        SN.update_run(bundle, role, launched=self.name, pid=int(pid), pid_start=start or 'unknown')
+        SN.update_run(bundle, role, launched=self.name, pid=pid, pid_start=start)
         SN.put(bundle, starting=None)
         return True
 
@@ -365,12 +371,16 @@ def at_work(bundle, role):
 
 
 def working(bundle):
-    """The role whose session, started by mg, is at work now, or None."""
+    """The role whose session, started by mg, is at work now, or None; the one in flight first. One that mg was stopped
+    before it wrote down counts too."""
     flight = A.in_flight(bundle)
-    e = SN.last_run(bundle, flight[0]) or {} if flight else {}
-    if e.get('launched') not in (None, A.ByHand.name) and not SN.is_done(bundle, flight[0]) and e.get('pid') \
-            and _process(e['pid']) == e.get('pid_start'):
-        return flight[0]
+    for role in sorted(S.ORDER, key=lambda r: not flight or r != flight[0]):
+        e = SN.last_run(bundle, role) or {}
+        if e.get('end') or SN.is_done(bundle, role) or e.get('launched') == A.ByHand.name:
+            continue
+        if _process(e['pid']) == e.get('pid_start') if e.get('launched') and e.get('pid') else \
+                not e.get('launched') and left_pid(bundle, role, e)[2]:
+            return role
     return None
 
 

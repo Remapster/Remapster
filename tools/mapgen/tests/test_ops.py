@@ -241,6 +241,24 @@ class Fresh(Base):
             self.assertEqual([[h.get('fresh') for h in f['history']].count(True) for f in F.load(self.b)['findings']], [1, 1])
         self.assertGreater(k, 8)
 
+    def test_agent_in_by_hand_takes_the_run_off_ended(self):
+        """So the sweep leaves it between two roles; `mapgen run` ends it again."""
+        self.drawn()
+        here = os.getcwd()
+        self.addCleanup(os.chdir, here)
+        os.chdir(self.root)
+        with contextlib.redirect_stdout(io.StringIO()):
+            cli.main(['agent-in', self.b.map, '--role', 'cartographer'])
+            self.assertEqual(SN.load(self.b)['state'], 'build')
+            cli.main(['agent-out', self.b.map, '--role', 'cartographer'])
+        with mock.patch.object(archive, 'merged', return_value=True), self.assertLogs('mapgen', 'WARNING') as logs:
+            self.assertEqual(archive.sweep(self.root), [])
+        self.assertIn("its state is 'build', not ended", '\n'.join(logs.output))
+        os.chdir(here)
+        self.review(3, notes={'decorator:gate': 'followed'})
+        self.assertEqual(self.go()[0], 0, self.said)
+        self.assertEqual(SN.load(self.b)['state'], 'ended')
+
     def test_hand_work_stays(self):
         """What people drew in map.svg is in no other file: compose carries it over from there."""
         path = os.path.join(self.b.zone, 'map.svg')

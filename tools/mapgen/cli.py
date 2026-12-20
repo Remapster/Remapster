@@ -482,13 +482,15 @@ def main(argv=None):
             print(path)
         return 0
     if a.stage in ('agent-in', 'agent-out'):
-        from . import advance, run, sandbox
+        from . import advance, run, sandbox, session
         for m in a.maps:
             if a.stage == 'agent-in':
                 try:                              # not beside a `mapgen run`, nor while the run is archived
                     with run._flock(os.path.join(Bundle(m).root, 'run.lock'), wait=False):
                         folder = sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)
                         print(f'{m}: {folder}')
+                        if session.load(Bundle(m)).get('state') == 'ended':         # the sweep takes ended runs
+                            session.set_state(Bundle(m), 'review' if a.role == 'reviewer' else 'build', end=None)
                         if a.role == 'reviewer':          # the pictures are ready when the reviewer starts (SPEC 29)
                             line, cells = sandbox.cut_cells(Bundle(m), folder)
                             sandbox.set_start(Bundle(m), a.role, folder, cells=cells)

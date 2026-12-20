@@ -230,6 +230,52 @@ class SweepTests(Base):
         self.assertTrue(os.path.exists(A.archive(b, force=True)))
         self.assertFalse(os.path.exists(b.root))
 
+    def test_two_agents_by_hand(self):
+        """The one that finishes first does not free the run of the other."""
+        b = self.run_folder()
+        for role in ('cartographer', 'decorator'):
+            SN.start_run(b, role, None)
+            b.log('agent-in', 0, role=role)
+        with self.assertRaisesRegex(SystemExit, 'the cartographer and the decorator have their sandboxes'):
+            A.archive(b)
+        SN.update_run(b, 'decorator', end=SN.now())
+        b.log('agent-out', 0, role='decorator')
+        with self.assertRaisesRegex(SystemExit, 'the cartographer has its sandbox and has not finished'):
+            A.archive(b)
+        SN.update_run(b, 'cartographer', end=SN.now())
+        A.archive(b)
+
+    def test_a_session_mg_did_not_write_down_is_at_work(self):
+        """`mapgen run` was stopped between its launch and run.json: only its shell's pid file is there."""
+        b = self.run_folder()
+        SN.start_run(b, 'decorator', None)
+        p = subprocess.Popen(['sleep', '60'])
+        self.addCleanup(p.wait)
+        self.addCleanup(p.kill)
+        self.put(os.path.join(b.root, 'sessions', 'decorator-r1.pid'), f'{p.pid} {U._process(p.pid)}\n')
+        with self.assertRaisesRegex(SystemExit, 'the decorator is at work'):
+            A.archive(b, force=True)
+        p.kill()
+        p.wait()
+        A.archive(b, force=True)
+
+    def test_a_folder_that_cannot_be_deleted_is_said_not_archived_again(self):
+        b = self.run_folder()
+        with unittest.mock.patch.object(A.shutil, 'rmtree', side_effect=PermissionError('busy')), \
+                unittest.mock.patch.object(A, 'merged', return_value=True), self.assertLogs('mapgen', 'WARNING') as logs:
+            A.archive(b)
+            self.run_folder()
+            for _ in range(2):
+                with self.assertRaisesRegex(SystemExit, r'\.map1\.deleting.*remove it by hand'):
+                    A.archive(b)
+                self.assertEqual(A.sweep(self.repo), [])
+            A.put_back(b)                         # no reason to stop the other commands
+        self.assertIn('archived, but not deleted: busy', '\n'.join(logs.output))
+        self.assertEqual(len([n for n in os.listdir(os.path.join(self.work, 'archive')) if '.tar.xz' in n]), 1)
+        self.assertTrue(os.path.exists(os.path.join(b.root, 'log.txt')))
+        A.archive(b)
+        self.assertEqual(os.listdir(os.path.dirname(b.root)), [])
+
     def test_a_broken_run_json_stops_only_its_own_run(self):
         for key in ('230', '245'):
             self.run_folder(key)
@@ -241,7 +287,9 @@ class SweepTests(Base):
             self.assertIn('cannot be read', '\n'.join(logs.output))
             self.assertTrue(os.path.exists(b.root))
             self.run_folder('245')
-        A.archive(b)                              # by hand it need not have ended
+        with self.assertRaisesRegex(SystemExit, 'cannot be read.*--force'):      # nor is it known who is at work
+            A.archive(b)
+        A.archive(b, force=True)
 
     def test_a_stopped_archiving_is_settled(self):
         """Killed at each point: the run is put back, or its deletion ends; never half a run, nor a second archive."""
@@ -276,6 +324,7 @@ class SweepTests(Base):
                     self.assertFalse(os.path.exists(b.root))
                     deleting = name in ('_delete', 'rmtree') or fake is sync
                     self.put(os.path.join(where, '2026-12-16-9-map1.tar.xz.tmp999999999'))
+                    self.put(A._mark(b) + '.tmp999999999')
                     with self.assertLogs('mapgen', 'WARNING'):
                         if command == 'sweep':
                             self.assertEqual(len(A.sweep(self.repo)), 0 if deleting else 1)
