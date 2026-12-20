@@ -355,8 +355,12 @@ def _answers(bundle, role):
 
 
 def _prior(e):
-    """The line on what a new sandbox starts with from the map's last run."""
-    return [f'From the map\'s last run, for you to go on from: {", ".join(e["prior"])}.'] if e.get('prior') else []
+    """The lines on what a new sandbox starts with from the map's last run."""
+    out = [f'From the map\'s last run, for you to go on from: {", ".join(e["prior"])}.'] if e.get('prior') else []
+    if e.get('unread'):
+        out.append(f'The archive of the map\'s last run ({e["unread"]}) is damaged: files of its scratch/ '
+                   'may be missing or wrong.')
+    return out
 
 
 def _session(e):

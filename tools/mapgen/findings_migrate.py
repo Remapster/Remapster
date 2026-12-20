@@ -6,8 +6,8 @@ under a new id on every repeat (review-<loop>-<review>-<n>); a role answered one
 status file's `findings`. `migrate` plays the reviews back through findings.py, oldest first:
 
 - a review's finding is raised, or continues an earlier one for the same role: the one its text says it repeats, else an
-  open one of the same cell and category. One the next review does not list is `fixed`. The last review's stay open:
-  nobody reviewed their fixes;
+  open one of the same cell and category. When its text says it repeats several, the others are open again too. One the
+  next review does not list is `fixed`. The last review's stay open: nobody reviewed their fixes;
 - a role's answer becomes a history entry of its finding. It carries no `reply`: none was given then;
 - `migrated` in findings.json maps every old id to its F<nnn>;
 - the `fix` notes leave the notes files (no person wrote them), the answers leave the status files, and
@@ -54,7 +54,7 @@ def _swap(v, blobs):
 def _delta(doc, table, findings):
     """(a review's old findings as a delta, the id each continues or None)."""
     left = {f['id']: f for f in doc['findings']}
-    goes_on = []
+    goes_on, also = [], {}
     for f in findings:
         said = [table.get(x) for m in REPEATS.finditer(f['description'])
                 for x in re.findall(r'review-\d+-\d+-\d+', m.group(0))]
@@ -63,8 +63,13 @@ def _delta(doc, table, findings):
         fid = next((x for x in said + alike if x in left and left[x]['agent'] == f['agent']), None)
         left.pop(fid, None)
         goes_on.append(fid)
+        also.update({x: f for x in said if x != fid and x in left and left[x]['agent'] == f['agent']})
+    also = {x: f for x, f in also.items() if x in left}             # not one another finding goes on from
+    for x in also:
+        left.pop(x)
     changes = [{'id': fid, 'status': 'open', 'why': 'raised again',
                 **{k: f[k] for k in SHORT[1:]}, 'text': f['description']} for fid, f in zip(goes_on, findings) if fid]
+    changes += [{'id': x, 'status': 'open', 'why': f'raised again: {f["description"]}'} for x, f in also.items()]
     changes += [{'id': g['id'], 'status': 'fixed', 'why': 'the next review does not list it'} for g in left.values()
                 if g['status'] == 'open']
     new = [{**{k: f[k] for k in SHORT}, 'text': f['description']} for fid, f in zip(goes_on, findings) if not fid]

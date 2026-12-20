@@ -534,6 +534,81 @@ class HandedTests(Sandbox):
         self.assertEqual(self.history('F002')[-1], ('cartographer', None, 'moved it'))
         self.assertEqual([x['id'] for x in self.N.status(self.b, 'cartographer')['handoff']], ['nook'])
 
+    def second_run(self):
+        sandbox._unlock(self.b.root)
+        shutil.rmtree(self.b.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+
+    def handed_on(self):
+        return [(x['id'], x['text']) for x in self.N.status(self.b, 'cartographer')['handoff']]
+
+    def test_the_old_findings_file_counts_on_a_second_run(self):
+        """The new sandbox holds the last run's handoff.json; the current skills still write out/findings.json."""
+        self.put('out/findings.json', [{'id': 'nook', 'text': 'a nook'}])
+        sandbox.take_out(self.b, self.repo.root)
+        self.second_run()
+        self.assertTrue(os.path.exists(self.path('out', 'handoff.json')))
+        self.put('out/findings.json', [{'id': 'F001', 'text': 'moved it'}])
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(self.history('F001')[-1], ('cartographer', None, 'moved it'))
+        self.assertEqual(self.handed_on(), [('nook', 'a nook')])                    # it named no other
+        self.put('out/findings.json', [{'id': 'F001', 'text': 'moved it'}, {'id': 'well', 'text': 'a well'}])
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(self.handed_on(), [('well', 'a well')])
+        self.put('out/handoff.json', [{'id': 'well', 'text': 'a dry well'}])        # both written: both count
+        self.put('out/findings.json', [{'id': 'well', 'text': 'a well'}, {'id': 'nook', 'text': 'a nook'},
+                                       {'id': 'F001', 'text': 'old'}, {'id': 'F002', 'text': 'left it'}])
+        self.put('out/replies.json', [{'id': 'F001', 'reply': 'fixed', 'text': 'new'}])
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(self.handed_on(), [('well', 'a dry well'), ('nook', 'a nook')])
+        self.assertEqual(self.history('F001')[-1], ('cartographer', 'fixed', 'new'))
+        self.assertEqual(self.history('F002')[-1], ('cartographer', None, 'left it'))
+
+    def next_review(self):
+        doc = self.F.load(self.b)
+        self.F.merge_delta(doc, {'changes': [{'id': 'F001', 'status': 'open', 'why': 'still there'}]}, 1,
+                           self.F.latest(doc)[1] + 1)
+        self.F.save(self.b, doc)
+
+    def test_an_old_findings_file_left_as_it_was_answers_nothing_again(self):
+        self.put('out/findings.json', [{'id': 'F001', 'text': 'moved it'}, {'id': 'nook', 'text': 'a nook'}])
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.take_out(self.b, self.repo.root)                                    # the same round, again
+        for _ in range(2):
+            self.next_review()
+            sandbox.build(self.b, self.repo.root, pin=False)
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual([h for h in self.history('F001') if h[0] == 'cartographer'],
+                         [('cartographer', None, 'moved it')])
+        self.assertEqual(self.handed_on(), [('nook', 'a nook')])
+
+    def test_the_same_answers_again_are_not_moved_aside_unread(self):
+        same = [{'id': 'F001', 'reply': 'fixed', 'text': 'drew it'}]
+        self.put('out/replies.json', same)
+        sandbox.take_out(self.b, self.repo.root)
+        self.next_review()
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertFalse(os.path.exists(self.path('out', 'replies.json')))
+        self.put('out/replies.json', same)                                          # and this attempt is refused
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertTrue(os.path.exists(self.path('out', 'replies.json')))
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(self.history('F001').count(('cartographer', 'fixed', 'drew it')), 2)
+
+    def test_start_says_that_the_last_runs_archive_is_damaged(self):
+        self.second_run()
+        os.makedirs(os.path.join(self.b.root, 'seed'), exist_ok=True)
+        with open(os.path.join(self.b.root, 'seed', 'unread.txt'), 'w') as fh:
+            fh.write('x.tar.xz\n')
+        sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        self.assertNotIn('damaged', self.start())                                   # only a run's first sandbox is seeded
+        sandbox._unlock(self.folder)
+        shutil.rmtree(self.folder)
+        os.remove(os.path.join(self.b.root, 'run.json'))
+        sandbox.build(self.b, self.repo.root, pin=False)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('(x.tar.xz) is damaged', self.start())
+
     def test_notes_are_checked_in_and_a_new_run_starts_with_them(self):
         self.put('out/notes.md', 'line one\nas the art shows\n')
         self.put('out/handoff.json', [{'id': 'nook', 'for': 'decorator', 'text': 'a nook at (400, 200)',

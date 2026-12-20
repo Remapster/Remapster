@@ -17,6 +17,7 @@ PRUNE_AT. Each archive and deletion is logged and appended to archive/archive.lo
 import contextlib
 import datetime
 import logging
+import lzma
 import os
 import re
 import shutil
@@ -24,6 +25,7 @@ import subprocess
 import tarfile
 
 from .bundle import Bundle, local_settings, map_parts, work_root
+from .imgio import atomic_write
 
 log = logging.getLogger('mapgen')
 
@@ -56,6 +58,12 @@ def _entries(folder):
     return out
 
 
+def _drain(tf):
+    """Read what is left of an open .tar.xz: tarfile stops at the tar's end, before the checksum xz ends with."""
+    while tf.fileobj.read(1 << 20):
+        pass
+
+
 def archive(bundle, today=None):
     """Archive the map's run folder and delete it. Returns the archive's path. SystemExit when there is no run or the
     archive does not read back whole (the run is then left as it was)."""
@@ -84,9 +92,10 @@ def archive(bundle, today=None):
                     with tf.extractfile(m) as fh:
                         while fh.read(1 << 20):
                             pass
+            _drain(tf)
         if got != want:
             raise tarfile.TarError(f'{len(want - got)} entries missing')
-    except (tarfile.TarError, OSError, EOFError) as e:
+    except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:
         os.remove(tmp)
         raise SystemExit(f'{path}: the archive does not read back ({e}); {src} kept')
     os.replace(tmp, path)
@@ -96,6 +105,7 @@ def archive(bundle, today=None):
     return path
 
 
+UNREAD = 'unread.txt'                       # in <run>/seed/: the archive that could not be read whole
 SEED_MAX = 5_000_000                        # bytes: a bigger scratch file is a picture or a dump, not a script
 
 
@@ -113,14 +123,15 @@ def last_archive(bundle):
 def seed_scratch(bundle, sandbox, dst):
     """Copy the scratch files a role's sandbox had in the map's last archived run into `dst` (tooling plan C.5). The
     archive is read once per run, for every role: <run>/seed/<sandbox>/. Left out: what a sandbox may not hold
-    (sandbox.verify), links, and files over SEED_MAX. Returns how many files were copied."""
+    (sandbox.verify), links, and files over SEED_MAX. An archive that does not read back whole gives what can be read
+    (seed_unread names it). Returns how many files were copied."""
     from .sandbox import WITHHELD
     seeds = os.path.join(bundle.root, 'seed')
     if not os.path.isdir(seeds):
         src, tmp = last_archive(bundle), seeds + '.tmp'
         shutil.rmtree(tmp, ignore_errors=True)
         os.makedirs(tmp)
-        top = '/'.join(map_parts(bundle.map))
+        top, p = '/'.join(map_parts(bundle.map)), None
         try:
             with tarfile.open(src, 'r:xz') if src else contextlib.nullcontext(()) as tf:
                 for m in tf:
@@ -134,14 +145,29 @@ def seed_scratch(bundle, sandbox, dst):
                     os.makedirs(os.path.dirname(p), exist_ok=True)
                     with tf.extractfile(m) as fh, open(p, 'wb') as to:
                         shutil.copyfileobj(fh, to)
-        except (tarfile.TarError, OSError, EOFError) as e:            # a convenience: no reason to stop the run
-            log.warning(f'{src}: scratch files not read: {e}')
+                    p = None
+                if src:
+                    _drain(tf)
+        except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:      # a convenience: the run goes on
+            log.warning(f'{src}: not all scratch files of the last run could be read: {e}')
+            if p and os.path.exists(p):           # half a file
+                os.remove(p)
+            atomic_write(os.path.join(tmp, UNREAD), os.path.basename(src) + '\n')
         os.replace(tmp, seeds)
     mine = os.path.join(seeds, sandbox)
     if not os.path.isdir(mine):
         return 0
     shutil.copytree(mine, dst, dirs_exist_ok=True)
     return len(_entries(mine))
+
+
+def seed_unread(bundle):
+    """The name of the map's last archive when seed_scratch could not read it whole, or None."""
+    p = os.path.join(bundle.root, 'seed', UNREAD)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding='utf-8') as fh:
+        return fh.read().strip()
 
 
 def runs(repo='.'):

@@ -64,6 +64,28 @@ class ArchiveTests(Base):
         shutil.rmtree(os.path.join(self.work, 'archive'))                          # read once for every role
         self.assertEqual(A.seed_scratch(b, 'agent-in', os.path.join(b.root, 'agent-in', 'scratch')), 1)
 
+    def test_a_damaged_archive_does_not_stop_the_next_run(self):
+        b = self.run_folder()
+        self.put(os.path.join(b.root, 'decor-in', 'scratch', 'a.py'), 'x')
+        with open(os.path.join(b.root, 'decor-in', 'scratch', 'b.bin'), 'wb') as fh:
+            fh.write(os.urandom(400_000))
+        p = A.archive(b, today='2026-12-16')
+        with open(p, 'rb') as fh:
+            data = fh.read()
+        dst = os.path.join(self.work, 'x')
+        half = len(data) // 2
+        for bad, left in ((data[:half] + b'\0' * 999 + data[half + 999:], ['a.py', 'b.bin']),   # only its checksum tells
+                          (data[:half], ['a.py']), (b'no archive', None)):                      # no half file
+            shutil.rmtree(dst, ignore_errors=True)
+            with open(p, 'wb') as fh:
+                fh.write(bad)
+            shutil.rmtree(b.root, ignore_errors=True)
+            with self.assertLogs('mapgen', 'WARNING') as got:
+                A.seed_scratch(b, 'decor-in', dst)
+            self.assertIn('not all scratch files', got.output[0])
+            self.assertEqual(A.seed_unread(b), '2026-12-16-245-map1.tar.xz')
+            self.assertEqual(sorted(os.listdir(dst)) if os.path.exists(dst) else None, left)
+
     def test_round_trip(self):
         b = self.run_folder()
         p = A.archive(b, today='2026-12-16')

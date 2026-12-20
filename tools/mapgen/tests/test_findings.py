@@ -355,6 +355,20 @@ class Commands(unittest.TestCase):
         self.assertEqual(N.problems(self.b), [])
         self.assertIn('nothing to migrate', self.mg('migrate', '246'))
 
+    def test_migrate_reopens_every_finding_a_text_repeats(self):
+        from tools.mapgen import findings_migrate as M
+        doc = F.new('246')
+        new = {'agent': 'decorator', 'severity': 'med', 'category': 'missing', 'text': 'x'}
+        F.merge_delta(doc, {'new': [{**new, 'cell': c} for c in ('H-9', 'I-9', 'J-9')]}, 1, 1)
+        table = {'review-1-1-01': 'F001', 'review-1-1-02': 'F002', 'review-1-1-03': 'F003'}
+        listed = [{'agent': 'decorator', 'cell': 'H-9', 'severity': 'med', 'category': 'missing',
+                   'description': 'This repeats review-1-1-01 and review-1-1-02, still not done.'}]
+        delta, goes_on = M._delta(doc, table, listed)
+        self.assertEqual(goes_on, ['F001'])
+        F.merge_delta(doc, delta, 1, 2)
+        self.assertEqual([f['status'] for f in doc['findings']], ['open', 'open', 'fixed'])
+        self.assertIn('still not done', doc['findings'][1]['history'][-1]['text'])
+
     def test_migrate_loses_no_note(self):
         """A `fix` note of no recorded review has no new id: nothing is written."""
         self.old_map()
