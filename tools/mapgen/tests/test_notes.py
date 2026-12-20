@@ -34,7 +34,7 @@ class NotesTests(unittest.TestCase):
             self.note('strip', 'floor', {'box': [5, 6, 7, 8]}, reason='behind a counter')]})
         self.write('surveyor.notes.json', {'format': N.NOTES_FORMAT, 'role': 'surveyor', 'notes': [
             self.note('review-a', 'review', {'name': 'a', 'box': [0, 0, 9, 9]}, text='spot a')]})
-        self.assertEqual(N.excluded(self.b), ({466}, [[1, 2, 3, 4]], {'door._6t2'}))
+        self.assertEqual(N.excluded(self.b), ({466}, [], {'door._6t2'}))
         self.assertEqual(N.floor_reasons(self.b), [({'box': [5, 6, 7, 8]}, 'behind a counter', 'strip')])
         self.assertEqual(N.review_spots(self.b), [{'name': 'a', 'why': 'spot a', 'box': [0, 0, 9, 9]}])
         self.assertEqual([n['role'] for n in N.notes(self.b)], ['surveyor', 'cartographer', 'cartographer',
@@ -52,6 +52,15 @@ class NotesTests(unittest.TestCase):
         self.assertEqual([o['by'] for o in NF.ops(self.b, None)],                              # under it as well
                          [f'note {x}{i}' for i in (0, 1) for x in ('room', 'spot', 'cart')])
         self.assertEqual(N.problems(self.b), [])
+
+    def test_245_merchants_house(self):
+        """245's note (sub-area 466, the box round it): the room goes, the street floor in the box stays."""
+        repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        with open(os.path.join(repo, 'zones', '245', 'map1', 'cartographer.notes.json'), encoding='utf-8') as fh:
+            (house,) = [n for n in json.load(fh)['notes'] if n['id'] == 'merchants-house']
+        self.assertEqual(house['applies_to'], {'sub_area': 466, 'box': [224, 337, 239, 352]})
+        self.write('cartographer.notes.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [house]})
+        self.assertEqual(N.excluded(self.b), ({466}, [], set()))
 
     def test_h_on_a_sub_area_is_reported(self):
         self.write('surveyor.notes.json', {'format': N.NOTES_FORMAT, 'role': 'surveyor', 'notes': [

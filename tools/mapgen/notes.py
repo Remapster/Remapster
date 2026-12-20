@@ -96,15 +96,17 @@ def excludes(bundle):
 
 
 def excluded(bundle):
-    """(sub-area ids, boxes, feature ids) that the `exclude` notes take out of the checks, at every height. So a box
-    with an `h` is not among them: only the floor at those heights goes, with the next `extract build`."""
+    """(sub-area ids, boxes, feature ids) that the `exclude` notes take out of the checks, as notfloor.ops reads
+    them: a note on a sub-area takes the room, and its box only says where that is, so the street floor in the box stays.
+    The checks cut a box at every height, so one with an `h` is not returned: only the floor at those heights goes,
+    with the next `extract build`."""
     from .layout import units_box
     sas, boxes, feats = set(), [], set()
     for n in excludes(bundle):
         a = n.get('applies_to') or {}
         if 'sub_area' in a:
             sas.add(int(a['sub_area']))
-        if 'box' in a and ('h' not in a or 'sub_area' in a):
+        elif 'box' in a and 'h' not in a:
             boxes.append(units_box(n))
         if 'feature' in a:
             feats.add(a['feature'])
