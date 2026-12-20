@@ -3,7 +3,6 @@ the owner's commit, then agent-in for the next step and the prompt; it stops on 
 import json
 import os
 import subprocess
-import time
 import unittest
 from unittest import mock
 
@@ -28,6 +27,9 @@ class Advance(unittest.TestCase):
         self.git('add', '-A', '--', 'zones', 'metadata')
         self.git('commit', '-q', '-m', 'start', env={**os.environ, **ME})
         self.settings(ownerName='The Owner', ownerEmail='owner@example.org', commitTrailer='Co-Authored-By: Test')
+        p = mock.patch('tools.mapgen.advance.report', return_value=mock.Mock(returncode=0, stdout='ok\n'))
+        p.start()                                                        # check and sheets
+        self.addCleanup(p.stop)
         self.folder = sandbox.build(self.b, self.root, pin=False)        # the cartographer in flight
 
     def tearDown(self):
@@ -109,9 +111,8 @@ class Advance(unittest.TestCase):
         self.assertIn('agent-out: copied drawing.svg', text)
         self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
 
-    def test_a_failed_cover_stops_for_the_coordinator(self):
-        """The surveyor's cover check, the one role check left, stops the run; --rerun starts it again with the
-        errors as its feedback."""
+    def test_a_failed_cover_resumes_the_surveyor(self):
+        """The surveyor's cover check, the one role check left: the surveyor goes on with its output verbatim."""
         with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
             json.dump({'format': 'remapster-trim/1', 'layers': []}, fh)
         folder = sandbox.build(self.b, self.root, pin=False, role='surveyor')
@@ -123,79 +124,61 @@ class Advance(unittest.TestCase):
                   mock.patch('tools.mapgen.extract.build')):
             p.start()
             self.addCleanup(p.stop)
-        self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
-        code, text = self.advance(done='surveyor')
+        for k in range(1, 5):
+            self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
+            code, text = self.advance(done='surveyor')
+            if k == 4:                                                     # its 3 extra runs are used
+                break
+            self.assertEqual(code, 0, text)
+            self.assertIn('Failed stage, verbatim: extract cover failed on your last trim: cover: layer ground', text)
+            self.assertIn(f'Round {k + 1} of map 900.', text)
+            self.assertEqual(session.last_run(self.b, 'surveyor')['why'], 'cover')
+            self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')     # the failure is committed
+            with open(os.path.join(folder, 'out', 'trim.json')) as fh:     # the same session's attempt, kept
+                self.assertEqual(json.load(fh), trim)
+            with open(os.path.join(folder, 'START.md')) as fh:
+                self.assertIn('Failed stage, verbatim: extract cover failed', fh.read())
         self.assertEqual(code, 1, text)
-        self.assertIn("stop: agent-out refused the surveyor's trim (cover)", text)
+        self.assertIn('has used its 3 extra runs: the owner decides', text)
         self.assertIn('errors: cover: layer ground shows 0.900 of its floor', text)
-        self.assertIn(f'mapgen advance {self.b.map} --rerun', text)
         self.assertIsNone(A.in_flight(self.b))
-        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')     # the failure is committed
-        code, text = self.advance(rerun=True)
-        self.assertEqual(code, 0, text)
-        self.assertIn('Failed stage, verbatim: extract cover failed on your last trim: cover: layer ground', text)
-        self.assertIn('Round 2 of map 900.', text)
-        self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
-        with open(os.path.join(folder, 'out', 'trim.json')) as fh:           # the same session's attempt, kept
-            self.assertEqual(json.load(fh), trim)
-        with open(os.path.join(folder, 'START.md')) as fh:
-            self.assertIn('Failed stage, verbatim: extract cover failed', fh.read())
 
-    def test_a_failed_compose_stops_for_the_coordinator(self):
-        """After the roles, advance composes; a failed compose stops the run and names the role whose file it could not
-        read. It is never accepted, only rerun."""
-        self.put(TS.PX_DRAWING)
-        self.assertEqual(self.advance(done='cartographer')[0], 0)
-        sandbox._unlock(self.root)
-        for role in ('surveyor', 'decorator'):
-            N.record_run(self.b, role, 'agent-out')
-
-        def broken(bundle):
-            f = R.fail(bundle, 'compose', ['drawing.svg: not a valid drawing: no floor-L0'], 'compose failed')
-            return False, f'{bundle.map}: compose failed, recorded as {f["id"]}'
-        self.b.log('agent-out', time.time(), role='surveyor')            # the surveyor's agent is done
-        with mock.patch('tools.mapgen.cli.final_compose', side_effect=broken):
-            code, text = self.advance()
+    def test_a_refused_attempt_goes_back_to_its_role(self):
+        """agent-out takes nothing from a broken output: the same session gets the refusal, verbatim."""
+        self.put('<svg')
+        for k in range(1, 5):
+            code, text = self.advance(done='cartographer')
+            if k == 4:
+                break
+            self.assertEqual(code, 0, text)
+            self.assertIn('Failed stage, verbatim: agent-out refused your last attempt: ', text)
+            self.assertIn('an output does not parse, nothing copied', text)
+            e = session.last_run(self.b, 'cartographer')
+            self.assertEqual((e['round'], e['why']), (k + 1, 'refused'))
         self.assertEqual(code, 1, text)
-        self.assertIn('compose failed, recorded as compose-failure-1', text)
-        self.assertIn('stop: compose failed with 1 errors', text)
-        self.assertIn('rerun the cartographer: mapgen agent-in 900 --role cartographer', text)
-        self.assertFalse([c for c in R.next_step(self.b)['commands'] if 'mapgen accept' in c])
-        self.assertNotIn('--force', text)                                # no printed command starts a sandbox over
-        self.assertIn('mapgen advance 900 --rerun', text)
-        with open(os.path.join(self.folder, 'scratch', 'mine.py'), 'w') as fh:
-            fh.write('x')
-        code, text = self.advance(rerun=True)                            # the same refresh a failed cover gets
-        self.assertEqual(code, 0, text)
-        self.assertIn('Failed stage, verbatim: compose failed: drawing.svg: not a valid drawing', text)
-        self.assertEqual(A.in_flight(self.b)[0], 'cartographer')
-        self.assertTrue(os.path.exists(os.path.join(self.folder, 'scratch', 'mine.py')))
-        with open(os.path.join(self.folder, 'out', 'drawing.svg')) as fh:
-            self.assertEqual(fh.read(), TS.PX_DRAWING)
-
-    def test_a_send_back_is_no_failed_stage(self):
-        out = []
+        self.assertIn("agent-out refused the cartographer's attempt 4 times running: the owner decides", text)
+        R.set_cap(self.b, 4, 'Akaden')
+        self.assertEqual(self.advance()[0], 0)
         self.put(TS.PX_DRAWING)
         self.assertEqual(self.advance(done='cartographer')[0], 0)
-        A.start_agent(self.b, 'cartographer', 'fix the reviewer\'s notes review-1-1-01', out, self.root, pin=False)
-        self.assertIn('Sent back: fix the reviewer\'s notes review-1-1-01', '\n'.join(out))
-        self.assertNotIn('Failed stage', '\n'.join(out))
-        self.assertEqual(session.last_run(self.b, 'cartographer')['why'], 'findings')
+        self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
 
     def test_no_next_command_starts_a_sandbox_over(self):
         for step in R.AGENTS + ('review', 'compose'):
-            self.assertNotIn('--force', ' '.join(R._step(self.b, step, '', None)['commands']), step)
+            self.assertNotIn('--force', ' '.join(R._step(self.b, step, '')['commands']), step)
 
     def test_an_edit_while_the_agent_works(self):
-        """advance stops, the agent stays in flight, and after agent-in it goes on."""
+        """The edit wins: the sandbox is refreshed with it and the agent goes on, with no word of a failure."""
         self.put(TS.PX_DRAWING)
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
             fh.write(TS.PX_DRAWING.replace('L880,480 L80,480 L80,320', 'L880,480 L80,480'))
         code, text = self.advance(done='cartographer')
-        self.assertEqual(code, 1, text)
+        self.assertEqual(code, 0, text)
         self.assertIn('their edit wins, nothing copied', text)
+        self.assertIn('a person changed it in zones/ since your last run', text)
+        self.assertNotIn('Failed stage', text)
+        self.assertEqual(session.last_run(self.b, 'cartographer')['why'], 'edited')
         self.assertEqual(A.in_flight(self.b)[0], 'cartographer')
-        sandbox.build(self.b, self.root, pin=False)
         code, text = self.advance(done='cartographer')
         self.assertEqual(code, 0, text)
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:

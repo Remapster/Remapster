@@ -37,8 +37,12 @@ def path(bundle):
     return os.path.join(bundle.root, RUN)
 
 
+def stamp(t):
+    return time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(t))
+
+
 def now():
-    return time.strftime('%Y-%m-%dT%H:%M:%S')
+    return stamp(time.time())
 
 
 def load(bundle):
@@ -225,7 +229,7 @@ def baseline(bundle, role, name):
 def step(bundle, name, t0, role=None, **kw):
     doc = load(bundle)
     doc.setdefault('steps', []).append({'step': name, **({'role': role} if role else {}), 'start':
-                                        time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(t0)),
+                                        stamp(t0),
                                         's': round(time.time() - t0, 1), **kw})
     save(bundle, doc)
 
@@ -272,7 +276,7 @@ def changed_notes(old, new):
 
 
 def open_findings(bundle, role):
-    """The findings open for the role, verbatim: zones/findings.json (remapster-findings/1) when there is one, else
+    """The findings open for the role, verbatim but for their history: zones/findings.json (remapster-findings/1) when there is one, else
     the `fix` notes the open review loop's last review sent the role."""
     from . import notes as N
     from . import review as R
@@ -281,7 +285,8 @@ def open_findings(bundle, role):
         with open(p, encoding='utf-8') as fh:
             doc = json.load(fh)
         if isinstance(doc, dict) and doc.get('format', '').startswith('remapster-findings/'):
-            return [f for f in doc.get('findings', []) if f.get('agent') == role and f.get('status') == 'open']
+            return [{k: v for k, v in f.items() if k != 'history'} for f in doc.get('findings', [])
+                    if f.get('agent') == role and f.get('status') == 'open']
     loop = R.active(R.record(bundle))
     if not loop or not loop.get('rounds') or not loop['rounds'][-1].get('sent_back'):
         return []
@@ -302,6 +307,32 @@ def header(bundle, role, folder, repo='.'):
             'command through the wrappers in it (mg, xi, mgpy; .cmd on Windows), from any folder.')
 
 
+def open_counts(bundle):
+    """The open findings for the roles by severity, as text."""
+    from . import findings as F
+    from . import review as R
+    return F.counts_text(F._counts([f for f in F.load(bundle)['findings'] if f['status'] == 'open'
+                                    and f['agent'] in R.AGENTS]))
+
+
+def _told(bundle):
+    """What the merge of the reviewer's last review has to say to it: first what it did not take, to send again."""
+    from .sandbox import REVIEWER
+    e = next((x for x in reversed(runs(bundle, REVIEWER)) if 'report' in x), {})
+    skipped = [f'{x["entry"]}: {x["why"]}' for x in e.get('skipped', [])]
+    rest = [x for x in e.get('report', []) if not any(x.startswith(y) for y in skipped)]
+    return (['NOT TAKEN from your last review, send it again if it still holds:'] + [f'- {x}' for x in skipped]
+            if skipped else []) + (['About your last review:'] + [f'- {x}' for x in rest] if rest else [])
+
+
+def _session(e):
+    return 'New session' if e.get('new_session') else 'Same session'
+
+
+def _failed(e):
+    return [f'{"Failed stage, verbatim" if e.get("failed") else "Sent back"}: {e["feedback"]}'] if e.get('feedback') else []
+
+
 def _saved(e):
     """The line on placed files the agent changed itself (they are inputs, and were put back)."""
     s = e.get('saved') or {}
@@ -318,24 +349,23 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
     if role == REVIEWER:
         from . import review as R
         loop = R.active(R.record(bundle))
-        n = len(loop['rounds']) + 1 if loop else k
-        counts = {}
-        rnd = loop['rounds'][-1] if loop and loop.get('rounds') else None
-        for f in (rnd or {}).get('findings', []):
-            counts[f['severity']] = counts.get(f['severity'], 0) + 1
+        n = R.due(loop) if loop else k
+        again = ' again, the same review' if loop and R.held(loop) else ''
         reran = e.get('roles_reran', [])
         cells = e.get('cells_changed') if cells is None else cells
         cells_text = ('all drawn cells' if cells == 'all' else 'not known yet' if cells is None else
                       _list(cells) + (' (before/after crops cut)' if cells else ''))
         return '\n'.join([
-            f'Review {n} of {MAX_REVIEWS} for map {bundle.map}. Same session, same folder; START.md repeats this.',
+            f'Review {n} of {MAX_REVIEWS} for map {bundle.map}{again}. {_session(e)}, same folder; START.md repeats this.',
+            *_told(bundle),
+            *_failed(e),
             f'Roles that reran: {_list(reran)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
             f'Cells changed: {cells_text}.',
-            f'Open findings: {", ".join(f"{v} {s}" for s, v in counts.items()) or "none"}; replies since your last '
+            f'Open findings: {open_counts(bundle)}; replies since your last '
             f'review: {_list(e.get("replies", []))}. Notes changed: {_list(e.get("notes_changed", []))}.']
             + (['The inputs changed before this review was taken: your out/ is as you left it, bring it up to date.']
                if e.get('out_kept') else []) + _saved(e))
-    lines = [f'Round {k} of map {bundle.map}. Same session, same folder; START.md repeats this.']
+    lines = [f'Round {k} of map {bundle.map}. {_session(e)}, same folder; START.md repeats this.']
     if k == 1 and not e.get('changed_inputs'):
         lines.append('This is a first run (no send-back).')
     else:
@@ -345,9 +375,9 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
                         else 'none') + '.')
     found = e.get('findings') or []
     lines.append('Open findings for you, verbatim: ' + ('none.' if not found else ''))
-    lines += [json.dumps(f, ensure_ascii=False) for f in found]
-    if e.get('feedback'):
-        lines.append(f'{"Failed stage, verbatim" if e.get("failed") else "Sent back"}: {e["feedback"]}')
+    first = ('id', 'agent', 'cell', 'box', 'ids', 'severity', 'category', 'status', 'loop', 'raised', 'title', 'text')
+    lines += [json.dumps({x: f[x] for x in (*first, *f) if x in f}, ensure_ascii=False) for f in found]    # as the file
+    lines += _failed(e)
     lines.append(f'Notes changed since your last run: {_list(e.get("notes_changed", []))}.')
     for w in e.get('remap', []):
         lines.append(f'Traced ids: {w}')

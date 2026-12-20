@@ -13,9 +13,10 @@ the roles whose approval no longer stands, `notes approve <map> --role R --by WH
 an approval, `notes pending <map> --role R --by WHO --what WHY` a role's outputs as pending (SPEC 21) and `notes add
 <map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. `next <map>` says what step comes
 next on the map, review loop included, and `review <map> --by WHO` starts a new review loop on a finished map (SPEC
-27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `advance <map> [--rerun] [--done ROLE]` ends the
-agent in flight (its time into log.txt, agent-out, the pending note, a commit as the owner) and starts the next one,
-printing its prompt; it stops at a failed stage or a review loop's end (SPEC 29). `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
+27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `run <map>` takes the run one step on (the
+data stages, the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
+stops for the owner; `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
+writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the owner. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
 geometry (`view -h`). `workdir` prints the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run. Writes under the work root,
 zones/ and docs/mapgen/sheets/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
@@ -136,9 +137,9 @@ def regress(maps, client):
 
 def print_next(bundle):
     """`mapgen next`: the step that comes next on the map, why, and its commands (SPEC 27)."""
-    from . import review
-    n = review.next_step(bundle)
-    print(f'{bundle.map}: next: {n["step"]}' + (f' on {n["stage"]}' if n.get('stage') else '') + f' ({n["why"]})')
+    from . import advance
+    n = advance.next_step(bundle)
+    print(f'{bundle.map}: next: {n["step"]} ({n["why"]})')
     if n.get('errors'):
         print('  errors:')
         print('\n'.join(f'    - {e}' for e in n['errors']))
@@ -160,8 +161,8 @@ def pending_lines(bundle):
 
 
 def final_compose(bundle):
-    """`mapgen compose <map>`: map.svg from the map's files, recorded for the review loop; a failure is recorded for
-    the coordinator (SPEC 22.7). Returns (ok, line)."""
+    """`mapgen compose <map>`: map.svg from the map's files, recorded for the review loop; a failure is recorded, and
+    the roles it sends round again (review.fail, SPEC 22.7). Returns (ok, line)."""
     from . import compose, review
     try:
         r = compose.build(bundle, preview=False, labels=True)
@@ -191,7 +192,8 @@ def main(argv=None):
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance', 'view', 'trim'],
+                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'view',
+                                                'trim'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
@@ -200,15 +202,16 @@ def main(argv=None):
     p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator', 'reviewer'],
                    help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21); '
                    'notes add: whose notes (reviewer: for the reviewer to check, SPEC 27)')
-    p.add_argument('--by', help='notes approve, notes pending, notes add, review, accept, reruns: who records it')
-    p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why')
+    p.add_argument('--by', help='notes approve, notes pending, notes add, review, accept, reruns, decide: who records it')
+    p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why; '
+                   'decide: the decision')
     p.add_argument('--pr', help='notes approve: the pull request whose merge is the approval')
     p.add_argument('--id', help='notes add: the note\'s id')
     p.add_argument('--kind', help='notes add: exclude, floor, review, draw, note, ... (notes.py)')
     p.add_argument('--text', help='notes add: the instruction, in your own words; a place in it is kept as written, so say px '
                    '(2048 px map) or map units')
     p.add_argument('--why', help='notes add: the reason for it; review: why the map is reviewed again; accept: why the '
-                   'failure is let through')
+                   'failure is let through; decide: why')
     p.add_argument('--cap', type=int, help='reruns: extra runs per failed stage per review loop (the owner\'s; default '
                    '3, SPEC 22.7)')
     p.add_argument('--reason', help='notes add, kind floor: why the floor is not walkable')
@@ -223,10 +226,12 @@ def main(argv=None):
                    'views/ and previous/ (a plain agent-in refreshes it and keeps them)')
     p.add_argument('--from-failed', action='store_true', help='agent-in: the same as a plain agent-in, which keeps the '
                    'failed attempt in out/ (kept for old commands)')
-    p.add_argument('--rerun', action='store_true', help='advance: refresh the failed role\'s sandbox and print its '
-                   'message with the errors')
-    p.add_argument('--done', metavar='ROLE', help='advance: the role whose agent has finished (the launcher writes '
-                   '<run>/sessions/<role>.done instead)')
+    p.add_argument('--done', metavar='ROLE', help='advance, run: the role whose agent, started by hand, has finished (the '
+                   'launcher writes <run>/sessions/<role>.done instead)')
+    p.add_argument('--launcher', choices=['claude-p', 'agent-tool', 'fake'], help='run, wait: how the roles are started; '
+                   'kept for the run (default: claude-p where the claude command is, else agent-tool, by hand)')
+    p.add_argument('--fake', metavar='DIR', help='run, wait: the fake launcher\'s canned outputs, DIR/<role>-r<k>/')
+    p.add_argument('--agent-id', help='run note: the id of an agent started by hand')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
@@ -309,6 +314,9 @@ def main(argv=None):
             p.error('review <map> --by WHO [--why WHY]: start a new review loop on a finished map')
         b = Bundle(a.maps[0])
         loop = review.start(b, a.by, a.why or 'people added notes')
+        from . import session
+        if os.path.exists(session.path(b)):       # the run goes on: not ended, so not archived
+            session.set_state(b, 'review', end=None)
         print(f'{b.map}: review loop {loop["loop"]} started; notes to check first: '
               f'{", ".join(loop["new_notes"]) or "none (no note is new since the last loop)"}')
         print_next(b)
@@ -318,12 +326,44 @@ def main(argv=None):
             print_next(Bundle(m))
         return 0
     if a.stage == 'advance':
-        from . import advance
+        from . import advance, run
         if len(a.maps) != 1:
-            p.error('advance <map> [--rerun] [--done ROLE]: drive the run to the next agent (SPEC 29)')
-        code, lines = advance.advance(Bundle(a.maps[0]), rerun=a.rerun, by=a.by or 'runner', done=a.done)
+            p.error('advance <map> [--done ROLE]: take the run to the next agent, started by hand (SPEC 29)')
+        code, lines = advance.advance(Bundle(a.maps[0]), by=a.by or 'runner', done=a.done, heavy=run.heavy_lock())
         print('\n'.join(lines))
         return code
+    if a.stage == 'run' and a.maps[:1] == ['note']:
+        from . import run
+        if len(a.maps) != 2 or not a.agent_id:
+            p.error('run note <map> --role R --agent-id ID')
+        run.note_agent(Bundle(a.maps[1]), a.role, a.agent_id)
+        return 0
+    if a.stage in ('run', 'wait'):
+        from . import run
+        if len(a.maps) != 1:
+            p.error(f'{a.stage} <map> [--launcher claude-p|agent-tool|fake] [--fake DIR] [--done ROLE]')
+        b = Bundle(a.maps[0])
+        how = run.launcher_of(b, a.launcher, a.fake) if a.launcher or a.fake else None
+        if a.stage == 'run':
+            code, lines = run.run(b, launcher=how, done=a.done, by=a.by or 'runner', heavy=run.heavy_lock())
+            print('\n'.join(lines), flush=True)
+            return code
+        import subprocess                         # each step in its own process: what it loaded goes with it
+        step = [sys.executable, '-m', 'tools.mapgen', 'run', b.map, *(['--by', a.by] if a.by else [])]
+        return run.wait(b, lambda: subprocess.run(step, stdin=subprocess.DEVNULL).returncode)
+    if a.stage == 'timings':
+        from . import run
+        for m in a.maps:
+            print('\n'.join(run.write_timings(Bundle(m))))
+            print(run.timings_md(Bundle(m)), end='')
+        return 0
+    if a.stage == 'decide':
+        from . import run
+        if len(a.maps) != 1:
+            p.error('decide <map> --what W --why Y --by WHO')
+        d = run.decide(Bundle(a.maps[0]), a.what, a.why, a.by)
+        print(f'{a.maps[0]}: decided by {d["by"]}: {d["what"]}')
+        return 0
     if a.stage == 'accept':
         from . import review
         if len(a.maps) != 2 or not a.by or not a.why:
@@ -369,13 +409,13 @@ def main(argv=None):
             elif a.role == 'reviewer':
                 from . import review
                 wrote = sandbox.take_out(Bundle(m), role=a.role)
-                print(f'{m}: {review.summary(Bundle(m))}' + (f'; fix notes added to {", ".join(wrote)}' if wrote else ''))
+                print(f'{m}: {review.summary(Bundle(m))}' + (f'; open findings to {", ".join(wrote)}' if wrote else ''))
                 print_next(Bundle(m))
             else:
                 try:
                     copied = sandbox.take_out(Bundle(m), role=a.role)
                 except SystemExit as e:
-                    if 'Recorded as' in str(e):                     # the coordinator's choices follow
+                    if 'Recorded as' in str(e):                     # what comes next follows
                         print(e, file=sys.stderr)
                         print_next(Bundle(m))
                         return 1
@@ -405,7 +445,7 @@ def main(argv=None):
             try:
                 r = compose.build(Bundle(m), preview=a.preview, labels=not a.no_labels, role=a.role)
             except SystemExit as e:
-                if final:                         # the coordinator decides (SPEC 22.7)
+                if final:                         # the role whose file it is runs again (SPEC 22.7)
                     from . import review
                     f = review.fail(Bundle(m), 'compose', [str(e)], 'compose failed')
                     print(f'{m}: compose failed, recorded as {f["id"]}')

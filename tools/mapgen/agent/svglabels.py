@@ -1056,6 +1056,12 @@ def room_text(x):
     return t
 
 
+def _no_floor(data):
+    """'' or the sub-areas no file gives a floor for: a point may lie in one of them."""
+    none = [str(k) for k, r in sorted(data.rooms.items()) if r['floor'] is None]
+    return f'; not known: the floor of sub-area {", ".join(none)} (it may be there)' if none else ''
+
+
 def cmd_room(a):
     ds = Q.docs(a)
     labels, lpath = [], None
@@ -1080,7 +1086,7 @@ def cmd_room(a):
         if not rs:
             near = min(known, key=lambda r: r['floor'].distance(p))
             raise Q.Wrong(f'no room\'s data floor at {Q.fmt(a.at[0])},{Q.fmt(a.at[1])}; the nearest is room '
-                          f'{near["sub_area"]}, {near["floor"].distance(p):.0f} px away')
+                          f'{near["sub_area"]}, {near["floor"].distance(p):.0f} px away' + _no_floor(scene.data))
     else:
         if a.id is None:
             raise Q.Wrong('give a sub-area (room 455, or room-455) or --at X Y')

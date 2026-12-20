@@ -1,0 +1,438 @@
+"""`mapgen run <map>` and `mapgen wait <map>` (tooling plan B.3, B.4, B.6): the pipeline's loop with role sessions mg
+launches itself, and the figures of a run. Our own code.
+
+`run` takes one step (advance.py): it ends the role session that has finished, commits, composes, and launches the next
+role, detached, then returns. The first time, on a new run folder, it runs the data stages (`mapgen all`'s) first. `wait`
+repeats that until the run ends or stops for the owner; run it in the background, the coordinator stays free. Both can be
+stopped and started again at any time: everything they know is in the run folder and the map's status files. One map has
+one `run` at a time (`<run>/run.lock`) and at most one role session.
+
+**The launcher** (B.3, step 0). `claude-p`, the default where the claude command is: each role has one session for the
+whole run, `claude -p --session-id <uuid>` the first time and `--resume <uuid>` after, always from its sandbox and with
+the same `--agents`, `--agent`, `--settings` and `--effort`: `<run>/agents.json`, made once from .claude/agents/, and
+`<run>/role-settings.json` (Bash, Read, Write and Edit without prompts, anything else refused). `--effort` is passed
+because a session ignores its agent definition's. The message is mg's own (session.py), nothing is added to it. The
+session's JSON result goes to `<run>/sessions/<role>-r<k>.json` and its exit code to `<role>.done`. `agent-tool`: the
+coordinator starts the agents (advance.ByHand). `fake`: canned outputs, for tests and rehearsals (`--fake DIR`, kept in
+run.json): DIR/<role>-r<k>/ holds what the role's k-th run leaves in out/ (and its reply in reply.txt, its exit code in
+exit); with no such folder the run changes nothing.
+
+A session that fails (an API error, a usage limit, a reboot) stops the run with what it said; `mapgen run` resumes it
+with the same message.
+
+**The heavy lock.** What loads a zone's geometry (the data stages, cover and the trim's replay, the cell pictures,
+compose, check) runs under one lock shared by the machine: `heavyLock` in local.settings.json, default
+/tmp/remapster-heavy.lock. Do not wrap `mapgen run` or `wait` in that lock yourself: they would wait for each other.
+"""
+import contextlib
+import glob
+import json
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+
+from . import advance as A
+from . import review as R
+from . import sandbox as S
+from . import session as SN
+from .bundle import local_settings
+from .imgio import atomic_write, json_text
+
+HEAVY_LOCK = '/tmp/remapster-heavy.lock'
+POLL = 5                                    # seconds between two looks at a working session
+AGENTS_JSON, ROLE_SETTINGS = 'agents.json', 'role-settings.json'
+EFFORT = 'medium'                           # for an agent definition that names none
+TOOLS = ('Bash', 'Read', 'Write', 'Edit')
+MAX_ARG = 100_000                           # bytes of a message given as an argument (Linux allows 128 KiB)
+
+
+# ---- locks ------------------------------------------------------------------------------------------------------------
+
+@contextlib.contextmanager
+def _flock(path, wait=True):
+    """An exclusive lock on a file, as `flock <path>` takes it. Stop when `wait` is off and it is held."""
+    try:
+        import fcntl
+    except ImportError:                           # Windows: no such lock
+        yield
+        return
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    with open(path, 'a') as fh:                   # closed, and so unlocked, whatever happens
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+        except BlockingIOError:
+            raise A.Stop(f'another `mapgen run` is at work on this map ({path})') from None
+        yield
+
+
+def heavy_lock(repo='.'):
+    path = os.path.expanduser(local_settings(repo).get('heavyLock') or HEAVY_LOCK)
+    return lambda: _flock(path)
+
+
+# ---- claude -p ----------------------------------------------------------------------------------------------------------
+
+def agent_definitions(repo='.'):
+    """{name: definition} for `claude --agents`, from .claude/agents/remapster-*.md."""
+    import yaml
+    out = {}
+    for role in S.ORDER:
+        p = os.path.join(repo, SN.AGENT_DEFS, f'remapster-{role}.md')
+        if not os.path.exists(p):
+            continue
+        with open(p, encoding='utf-8') as fh:
+            _, head, body = fh.read().split('---\n', 2)
+        meta = yaml.safe_load(head)
+        tools = meta.get('tools') or ', '.join(TOOLS)
+        out[meta['name']] = {'description': meta['description'], 'prompt': body.strip(), 'tools':
+                             [t.strip() for t in tools.split(',')] if isinstance(tools, str) else tools,
+                             **({'model': meta['model']} if meta.get('model') else {}),
+                             'effort': str(meta.get('effort') or EFFORT)}
+    return out
+
+
+def transcript(session):
+    """The session's transcript file, or None: Claude Code keeps it under the folder the session ran in."""
+    home = os.environ.get('CLAUDE_CONFIG_DIR') or os.path.join(os.path.expanduser('~'), '.claude')
+    found = glob.glob(os.path.join(glob.escape(home), 'projects', '*', f'{session}.jsonl')) if session else []
+    return found[0] if found else None
+
+
+def _process(pid):
+    """When the process started (Linux: /proc), to tell it from a later one with its number; None when it is gone."""
+    with contextlib.suppress(ChildProcessError, OSError):
+        if os.waitpid(pid, os.WNOHANG)[0] == pid:  # our own child, ended
+            return None
+    try:
+        with open(f'/proc/{pid}/stat', encoding='utf-8') as fh:
+            rest = fh.read().rsplit(')', 1)[1].split()
+        return None if rest[0] == 'Z' else rest[19]
+    except OSError:
+        pass
+    if os.path.isdir('/proc/self'):
+        return None
+    try:
+        os.kill(pid, 0)
+        return 'unknown'
+    except OSError:
+        return None
+
+
+def read_result(bundle, role):
+    """(exit code, the JSON result or {}, its path) of the role's last session run."""
+    k = (SN.last_run(bundle, role) or {'round': 1})['round']
+    path = os.path.join(bundle.root, SN.SESSIONS, f'{role}-r{k}.json')
+    try:
+        with open(SN.done_path(bundle, role), encoding='utf-8') as fh:
+            code = int(fh.read().strip() or 0)
+    except (OSError, ValueError):
+        code = None
+    try:
+        with open(path, encoding='utf-8') as fh:
+            got = json.load(fh)
+    except (OSError, ValueError):
+        got = {}
+    return code, got if isinstance(got, dict) else {}, path
+
+
+class Session:
+    """What the launchers that run a session themselves share: its result, and when it failed."""
+    def running(self, bundle, role):
+        """Whether the role's session is at work. Stop once when it ended without its done file, so that the next
+        `mapgen run` starts it again; False when it was never started, or failed before."""
+        e = SN.last_run(bundle, role) or {}
+        if not e.get('launched'):
+            return False
+        if e['launched'] == A.ByHand.name:
+            return A.ByHand().running(bundle, role)
+        if e.get('pid') and _process(e['pid']) == e.get('pid_start'):
+            return True
+        if SN.is_done(bundle, role):              # it ended between the two looks
+            return True
+        return self._failed(bundle, role, 'it ended without a result (stopped, or the machine went down)')
+
+    def _failed(self, bundle, role, why):
+        e = SN.last_run(bundle, role)
+        SN.clear_done(bundle, role)
+        SN.update_run(bundle, role, launched=None, failed_launches=e.get('failed_launches', []) + [
+            {'at': SN.now(), 'why': why}])
+        raise A.Stop(f'the {role}\'s session failed: {why}. `mapgen run {bundle.map}` resumes it')
+
+    def result(self, bundle, role):
+        code, got, path = read_result(bundle, role)
+        e = SN.last_run(bundle, role) or {}
+        if e.get('launched') in (None, A.ByHand.name):          # started by hand, or said to be done by the coordinator
+            return {}
+        if code or got.get('is_error') or not got:
+            log = path[:-5] + '.err'
+            err = ''
+            if os.path.exists(log):
+                with open(log, encoding='utf-8', errors='replace') as fh:
+                    err = fh.read()
+            said = str(got.get('result') or got.get('subtype') or err.strip() or 'no result')
+            self._failed(bundle, role, f'exit {code}: {said[-600:]}')
+        doc = SN.load(bundle)
+        r = SN.role_doc(doc, role)
+        r['session'] = got.get('session_id') or r['session']
+        r['transcript'] = transcript(r['session']) or r['transcript']
+        SN.save(bundle, doc)
+        return {'result': f'{SN.SESSIONS}/{os.path.basename(path)}', 'duration_ms': got.get('duration_ms'),
+                'duration_api_ms': got.get('duration_api_ms'), 'num_turns': got.get('num_turns'),
+                'cost_usd': got.get('total_cost_usd'), 'usage': {k: v for k, v in (got.get('usage') or {}).items()
+                                                                 if isinstance(v, int)},
+                'permission_denials': len(got.get('permission_denials') or [])}
+
+
+class ClaudeP(Session):
+    """`claude -p`, one session per role, detached."""
+    name = 'claude-p'
+
+    def is_new(self, bundle, role):
+        """Whether the next launch starts a new session: the role has none yet, or its transcript is gone."""
+        return not transcript(SN.role_doc(SN.load(bundle), role)['session'])
+
+    def files(self, bundle, repo='.'):
+        """agents.json and role-settings.json, written once per run: a resumed session gets the same ones."""
+        agents, settings = (os.path.join(bundle.root, n) for n in (AGENTS_JSON, ROLE_SETTINGS))
+        if not os.path.exists(agents):
+            atomic_write(agents, json_text(agent_definitions(repo)))
+        if not os.path.exists(settings):
+            atomic_write(settings, json_text({'permissions': {'defaultMode': 'dontAsk', 'allow': list(TOOLS)}}))
+        return os.path.abspath(agents), os.path.abspath(settings)
+
+    def command(self, bundle, role, text, session, new, repo='.'):
+        agents, settings = self.files(bundle, repo)
+        with open(agents, encoding='utf-8') as fh:
+            agent = json.load(fh)[f'remapster-{role}']
+        if len(text.encode()) > MAX_ARG:
+            text = (f'{text.splitlines()[0]}\nThis round\'s message is too long to send: read all of START.md in your '
+                    'sandbox, it is that message.')
+        return ['claude', '-p', '--session-id' if new else '--resume', session, '--agents', agents, '--agent',
+                f'remapster-{role}', '--settings', settings, '--effort', agent.get('effort') or EFFORT,
+                '--output-format', 'json', text]
+
+    def launch(self, bundle, role, text, out, repo='.'):
+        doc = SN.load(bundle)
+        r = SN.role_doc(doc, role)
+        new = self.is_new(bundle, role)
+        if new:
+            if r['session']:
+                doc.setdefault('warnings', []).append({'at': SN.now(), 'what': f'the {role}\'s session {r["session"]} is '
+                                                       'gone: a new one was started'})
+            r.update(session=str(uuid.uuid4()), transcript=None)
+        SN.save(bundle, doc)                      # the id, before there is a session
+        k = SN.last_run(bundle, role)['round']
+        base = os.path.abspath(os.path.join(bundle.root, SN.SESSIONS, f'{role}-r{k}'))
+        done = os.path.abspath(SN.done_path(bundle, role))
+        os.makedirs(os.path.dirname(done), exist_ok=True)
+        SN.clear_done(bundle, role)
+        cmd = shlex.join(self.command(bundle, role, text, r['session'], new, repo))
+        sh = (f'{cmd} < /dev/null > {shlex.quote(base + ".json")} 2> {shlex.quote(base + ".err")}; '
+              f'echo $? > {shlex.quote(done + ".tmp")}; mv {shlex.quote(done + ".tmp")} {shlex.quote(done)}')
+        p = subprocess.Popen(['sh', '-c', sh], cwd=os.path.abspath(S.folder_of(bundle, role)), start_new_session=True,
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        SN.update_run(bundle, role, launched=self.name, pid=p.pid, pid_start=_process(p.pid))
+        out.append(f'launched: the {role}, round {k}, {"new session" if new else "session"} {r["session"]}; '
+                   f'`mapgen wait {bundle.map}` goes on when it has finished')
+
+
+class Fake(Session):
+    """Canned outputs (the module's docstring): the whole loop with no agent."""
+    name = 'fake'
+
+    def is_new(self, bundle, role):
+        return False
+
+    def launch(self, bundle, role, text, out, repo='.'):
+        k = SN.last_run(bundle, role)['round']
+        src = os.path.join(SN.load(bundle).get('fake') or '', f'{role}-r{k}')
+        reply, code = 'nothing to change', 0
+        for name in sorted(os.listdir(src)) if os.path.isdir(src) else []:
+            with open(os.path.join(src, name), 'rb') as fh:
+                data = fh.read()
+            if name == 'reply.txt':
+                reply = data.decode()
+            elif name == 'exit':
+                code = int(data)
+            else:
+                with open(os.path.join(S.folder_of(bundle, role), 'out', name), 'wb') as fh:
+                    fh.write(data)
+        doc = SN.load(bundle)
+        r = SN.role_doc(doc, role)
+        r['session'] = r['session'] or f'fake-{role}'
+        SN.save(bundle, doc)
+        atomic_write(os.path.join(bundle.root, SN.SESSIONS, f'{role}-r{k}.json'), json_text(
+            {'result': reply, 'is_error': bool(code), 'session_id': r['session'], 'num_turns': 1, 'duration_ms': 0,
+             'duration_api_ms': 0, 'total_cost_usd': 0}))
+        SN.update_run(bundle, role, launched=self.name)
+        atomic_write(SN.done_path(bundle, role), f'{code}\n')
+        out.append(f'launched: the {role}, round {k} (fake)')
+
+
+LAUNCHERS = {x.name: x for x in (ClaudeP, A.ByHand, Fake)}
+
+
+def launcher_of(bundle, name=None, fake=None, repo='.'):
+    """The run's launcher, kept in run.json: the one asked for, the run's own, or claude -p where there is one."""
+    had = os.path.exists(SN.path(bundle))
+    doc = SN.ensure(bundle, repo)
+    name = name or ('fake' if fake else None) or (doc.get('launcher') if had and doc.get('launched_by_run') else None) or \
+        (ClaudeP.name if os.name == 'posix' and shutil.which('claude') else A.ByHand.name)
+    if name == Fake.name and not (fake or doc.get('fake')):
+        raise SystemExit('--launcher fake needs --fake DIR')
+    doc.update({'launcher': name, 'launched_by_run': True, **({'fake': os.path.abspath(fake)} if fake else {})})
+    SN.save(bundle, doc)
+    return LAUNCHERS[name]()
+
+
+# ---- the run ------------------------------------------------------------------------------------------------------------
+
+def data_due(bundle):
+    """Whether the data stages come first: a run folder no role has worked in, and no data stages run for it yet."""
+    doc = SN.load(bundle)
+    return not (any(x['step'] == 'data' and x.get('ok') for x in doc.get('steps', []))
+                or any(x.get('runs') for x in doc.get('roles', {}).values())
+                or any(os.path.isdir(S.folder_of(bundle, r)) for r in S.ORDER))
+
+
+def run_data(bundle, out, repo='.', heavy=contextlib.nullcontext):
+    """The data stages, frame to brief, in a process of their own (its memory goes with it)."""
+    SN.set_state(bundle, 'data')
+    with heavy():
+        t0 = time.time()
+        r = subprocess.run([sys.executable, '-c', 'import sys; from tools.gatherers.dat import Client; from tools.mapgen.cli '
+                            'import run_all; run_all(sys.argv[1], Client(None))', bundle.map], cwd=repo,
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    SN.step(bundle, 'data', t0, ok=r.returncode == 0)
+    if r.returncode:
+        raise A.Stop('the data stages failed:\n  ' + '\n  '.join(r.stderr.strip().splitlines()[-12:]))
+    out.append(f'data: frame to brief in {time.time() - t0:.0f} s')
+
+
+def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy=None):
+    """`mapgen run`: one step. Returns (exit code, [lines])."""
+    out, heavy = [], heavy or contextlib.nullcontext
+    try:
+        with _flock(os.path.join(bundle.root, 'run.lock'), wait=False):
+            SN.ensure(bundle, repo)
+            if data_due(bundle):
+                run_data(bundle, out, repo, heavy)
+            code, lines = A.advance(bundle, repo, launcher or launcher_of(bundle, repo=repo), by, pin, done, heavy)
+            return code, out + lines
+    except A.Stop as e:
+        return e.code, out + [f'stop: {e}']
+
+
+def wait(bundle, step, poll=POLL, say=print):
+    """`mapgen wait`: `step()` (a `run`, returning its exit code) each time the role session in flight has ended, until
+    the run ends or stops. Returns the last exit code."""
+    while True:
+        flight = A.in_flight(bundle)
+        if flight:
+            role, e = flight[0], SN.last_run(bundle, flight[0]) or {}
+            while e.get('launched') not in (None, A.ByHand.name) and not SN.is_done(bundle, role) and e.get('pid') \
+                    and _process(e['pid']) == e.get('pid_start'):
+                time.sleep(poll)
+        code = step()
+        if code or not A.in_flight(bundle):
+            return code
+        e = SN.last_run(bundle, A.in_flight(bundle)[0]) or {}
+        if e.get('launched') == A.ByHand.name:    # the coordinator's to start
+            return 0
+
+
+# ---- the coordinator's and the PR's --------------------------------------------------------------------------------------
+
+def decide(bundle, what, why, by):
+    """`mapgen decide`: the coordinator's log for the owner. It reaches no role."""
+    if not (what and what.strip() and why and why.strip() and by):
+        raise SystemExit('decide <map> --what ... --why ... --by WHO')
+    doc = SN.load(bundle)
+    d = {'at': SN.now(), 'by': by, 'what': what.strip(), 'why': why.strip()}
+    doc.setdefault('decisions', []).append(d)
+    SN.save(bundle, doc)
+    return d
+
+
+def note_agent(bundle, role, agent_id):
+    """`mapgen run note`: the id of an agent the coordinator started itself."""
+    doc = SN.load(bundle)
+    SN.role_doc(doc, role)['agent_id'] = agent_id
+    SN.save(bundle, doc)
+
+
+COLUMNS = ('start', 'what', 'round', 'why', 'wall_s', 'session_s', 'api_s', 'turns', 'cost_usd')
+
+
+def timing_rows(bundle):
+    """One row per role run and per mg step, in the order they started: COLUMNS."""
+    doc = SN.load(bundle)
+    sec = lambda ms: '' if ms is None else round(ms / 1000, 1)
+    rows = [(e.get('start', ''), role, e['round'], e.get('why', ''), e.get('wall_s', ''), sec(e.get('duration_ms')),
+             sec(e.get('duration_api_ms')), e.get('num_turns') or '',
+             '' if e.get('cost_usd') is None else round(e['cost_usd'], 2))
+            for role, x in doc.get('roles', {}).items() for e in x.get('runs', [])]
+    rows += [(x['start'], 'mg ' + x['step'] + (f' ({x["role"]})' if x.get('role') else ''), '', '', x['s'], '', '', '', '')
+             for x in doc.get('steps', [])]
+    return sorted(rows, key=lambda r: r[0])
+
+
+def timings_md(bundle):
+    """The run's time as markdown: per role and per mg step, and the reviews."""
+    doc, rows = SN.load(bundle), timing_rows(bundle)
+    num = lambda v: v if isinstance(v, (int, float)) else 0
+    groups = {}
+    for r in rows:
+        g = groups.setdefault(r[1], [0, 0, 0, 0, 0])
+        for i, v in enumerate((1, r[4], r[6], r[7], r[8])):
+            g[i] += num(v)
+    out = ['| What | Runs | Minutes | API minutes | Turns | Cost (USD) |', '|---|---|---|---|---|---|']
+    order = sorted(groups, key=lambda k: (k.startswith('mg '), S.ORDER.index(k) if k in S.ORDER else 0, k))
+    for k in order:
+        n, wall, api, turns, cost = groups[k]
+        out.append(f'| {k} | {n} | {wall / 60:.1f} | ' + (f'{api / 60:.1f} | {turns} | {cost:.2f} |' if k in S.ORDER
+                                                          else ' | | |'))
+    total = [sum(groups[k][i] for k in groups) for i in range(5)]
+    out.append(f'| all | | {total[1] / 60:.1f} | {total[2] / 60:.1f} | {total[3]} | {total[4]:.2f} |')
+    if doc.get('rounds'):
+        out += ['', '| Loop | Review | Open for the roles after it | Sent back from | Cells s | Compose s |',
+                '|---|---|---|---|---|---|']
+        for x in doc['rounds']:
+            c = ', '.join(f'{v} {s}' for s, v in x['review']['counts'].items() if v) or 'none'
+            out.append(f'| {x.get("loop", 1)} | {x["n"]}{" (sent again)" if x.get("sends", 1) > 1 else ""} | {c} | '
+                       f'{(x.get("route") or {}).get("first", "")} | {x.get("cells_s", "")} | {x.get("compose_s", "")} |')
+    return '\n'.join(out) + '\n'
+
+
+def write_timings(bundle):
+    """timings.tsv and pr/timings.md in the run folder. Returns their paths."""
+    tsv, md = os.path.join(bundle.root, 'timings.tsv'), os.path.join(bundle.root, 'pr', 'timings.md')
+    os.makedirs(os.path.dirname(md), exist_ok=True)
+    atomic_write(tsv, ''.join('\t'.join(str(v) for v in r) + '\n' for r in [COLUMNS, *timing_rows(bundle)]))
+    atomic_write(md, timings_md(bundle))
+    return tsv, md
+
+
+def write_pr(bundle):
+    """pr/body.md: what the map's pull request says of the run (B.4): how it ended, the findings, what the coordinator
+    let through or decided, the times and the session ids. Returns its path."""
+    from . import findings as F
+    doc = SN.load(bundle)
+    write_timings(bundle)
+    out = [f'The run ended: {(doc.get("end") or {}).get("how", "not yet")}.', '', F.render_pr(F.load(bundle)).rstrip()]
+    acc = R.accepted_md(bundle)
+    if acc:
+        out += ['', '### Failures let through', '', *acc]
+    if doc.get('decisions'):
+        out += ['', '### Decisions', ''] + [f'- {d["by"]}, {d["at"]}: {d["what"]} ({d["why"]})' for d in doc['decisions']]
+    out += ['', '### Time', '', timings_md(bundle).rstrip(), '', '### Sessions', '']
+    out += [f'- {role}: {x.get("session") or x.get("agent_id") or "not recorded"}, {len(x["runs"])} runs'
+            for role, x in sorted(doc.get('roles', {}).items(), key=lambda kv: S.ORDER.index(kv[0]))]
+    out += [f'- {w["at"]}: {w["what"]}' for w in doc.get('warnings', [])]
+    path = os.path.join(bundle.root, 'pr', 'body.md')
+    atomic_write(path, '\n'.join(out) + '\n')
+    return path

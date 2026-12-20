@@ -1,29 +1,31 @@
-"""`mapgen advance <map>` (SPEC 29): one command that drives a pipeline run from one agent to the next.
-
-The coordinator runs it once to start, and once each time an agent it started has finished. In order:
+"""One step of a map's run (SPEC 29, tooling plan B.4): from the end of one agent to the start of the next. `mapgen run`
+and `mapgen wait` (run.py) drive it with role sessions mg launches itself; `mapgen advance <map> [--done ROLE]` is the
+same step for a coordinator that starts the agents by hand (the fallback, the only way on Windows). In order:
 
 1. The agent in flight, if any (the role whose last agent-in in the run log has no agent-out, accept or agent-time
    line after it), once it has finished: its done file (`<run>/sessions/<role>.done`, the launcher's) is there, or
-   the coordinator says so with `--done <role>`. Its wall time, from agent-in to now, goes into the run log
-   (`agent <s> role=R`), and agent-out takes its outputs. A refused attempt (the surveyor's cover) is recorded as usual (review.fail).
+   the coordinator says so with `--done <role>`. Its wall time goes into the run log and run.json, and agent-out takes
+   its outputs (the reviewer's are merged into findings.json).
 2. The roles' outputs not yet recorded as pending or approved are recorded as pending the owner's check (the owner
    approves at the PR), and the map's files (zones/<zone>/map<N>/ and its ornament file) are committed with the owner
    as author and committer: `ownerName` and `ownerEmail` in local.settings.json, else the repository's git config
    user.name and user.email, never a name written here. `commitTrailer` in local.settings.json, if set, ends each
    message.
-3. Then what `mapgen next` names: compose runs here and is committed; a role or the review gets its sandbox (made
-   on its first run, refreshed after: never discarded; the reviewer's with its changed cells cut), and the round
-   message to start or resume its agent with is printed (session.py; START.md in the sandbox says the same).
-   `check` is not in the loop: it is a report for the owner, run once after the loop ends (`mapgen check`).
+3. Then what `review.next_step` names: compose runs here and is committed; a role or the review gets its sandbox (made
+   on its first run, refreshed after: never discarded; the reviewer's with its changed cells cut), and its agent is
+   started or resumed with the round message (session.py; START.md in the sandbox says the same).
 
-It stops, and shows `mapgen next`'s decide step, on a failed stage: the coordinator has the final say (SPEC 22.7),
-`mapgen advance <map> --rerun` refreshes the failed role's sandbox (out/ still holds its attempt) and prints the message
-with the errors verbatim (after a failed compose, the first role its errors name), and `mapgen accept` takes a role's
-attempt as it is. Every step's time goes into run.json. It stops too when a review loop ends.
+Nothing waits for a decision: an attempt agent-out refuses (a missing or broken output, a trim that fails its cover)
+goes back to the same session with the refusal verbatim, and a compose that fails goes to the role whose file it could
+not read, then through every later role again. After review.RERUNS extra runs it stops for the owner. When the review
+loop ends, `check` (a report), the review sheets and the PR's text are made (`wrap_up`). Every step's time goes into
+run.json.
 """
+import contextlib
 import os
 import re
 import subprocess
+import sys
 import time
 
 from . import notes as N
@@ -36,7 +38,7 @@ DONE_EVENTS = ('agent-out', 'accept', 'agent')
 
 
 class Stop(Exception):
-    """advance stops here; the message says why. code is the exit code."""
+    """The step stops here; the message says why. code is the exit code."""
     def __init__(self, msg, code=1):
         super().__init__(msg)
         self.code = code
@@ -109,9 +111,10 @@ def stage_paths(bundle, repo='.'):
     return [p.replace(os.sep, '/') for p in paths]
 
 
-def commit(bundle, what, repo='.'):
-    """Commit the map's files as the owner, when they changed. Returns the short hash, or None."""
-    paths = stage_paths(bundle, repo)
+def commit(bundle, what, repo='.', extra=()):
+    """Commit the map's files (and the `extra` paths) as the owner, when they changed. Returns the short hash, or
+    None."""
+    paths = stage_paths(bundle, repo) + list(extra)
     _git(repo, 'add', '-A', '--', *paths)
     if not _git(repo, 'diff', '--cached', '--name-only', '--', *paths).stdout.strip():
         return None
@@ -144,146 +147,212 @@ def mark_pending(bundle, by='runner'):
     return out
 
 
+# ---- launching by hand ----------------------------------------------------------------------------------------------
+
+class ByHand:
+    """The fallback launcher: the coordinator starts or resumes the role's agent itself with the message printed, and
+    says when it has finished (`mapgen advance <map> --done ROLE`). `mapgen run note` records the agent's id."""
+    name = 'agent-tool'
+
+    def is_new(self, bundle, role):
+        return False
+
+    def launch(self, bundle, role, text, out, repo='.'):
+        from . import session as SN
+        SN.update_run(bundle, role, launched=self.name)
+        out.append(f'next: start (or resume) the remapster-{role} agent with this message, then run '
+                   f'`mapgen advance {bundle.map} --done {role}` when it has finished:')
+        out.append(text)
+
+    def running(self, bundle, role):
+        raise Stop(f'the {role} is in flight: run `mapgen advance {bundle.map} --done {role}` once its agent has '
+                   'finished')
+
+    def result(self, bundle, role):
+        return {}
+
+
 # ---- the steps ------------------------------------------------------------------------------------------------------
 
-def prompt(bundle, role, repo='.'):
-    """The message to start or resume a role's agent with: session.message, the same words as its START.md."""
-    from . import session as SN
-    return SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo)
+def _verbatim(n):
+    """A failed stage's errors as the role's message quotes them; what may not enter a sandbox is blanked."""
+    if not n.get('errors'):
+        return ''
+    head = {'cover': 'extract cover failed on your last trim: ', 'compose': 'compose failed: '}.get(
+        n.get('cause'), 'agent-out refused your last attempt: ')
+    return S.TRACES.sub('[...]', head + '; '.join(n['errors']))
 
 
-def start_agent(bundle, role, feedback, out, repo='.', pin=True, failed=False):
-    """agent-in for the role (its sandbox made, or refreshed: never discarded), the reviewer's cells, and the message
-    to start or resume its agent with. A `failed` stage's errors go into the message verbatim; other `feedback` says
-    why a review sent the role back."""
+def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contextlib.nullcontext):
+    """agent-in for the role `n` (review.next_step's, or a refusal's) names: its sandbox made, or refreshed (never
+    discarded), the reviewer's cells, and its agent started or resumed with the round message."""
     from . import session as SN
     SN.clear_done(bundle, role)
+    new = launcher.is_new(bundle, role) and bool(SN.runs(bundle, role))
     folder = S.build(bundle, repo, role=role, by='runner', pin=pin)
     out.append(f'agent-in: {folder}')
     e = SN.last_run(bundle, role) or {}
     out += [f'warning: {w}' for w in e.get('pin_warnings', [])]
-    cells = None
+    cells, found = None, e.get('findings') or []
     if role == S.REVIEWER:
-        line, cells = S.cut_cells(bundle, folder, repo=repo)
+        with heavy():
+            line, cells = S.cut_cells(bundle, folder, repo=repo)
         out.append(line)
-    if feedback:
-        SN.update_run(bundle, role, feedback=feedback, failed=failed, why='failed stage' if failed else 'findings')
-    if feedback or cells is not None:
-        S.set_start(bundle, role, folder, repo, cells)
-    out.append(f'next: start (or resume) the remapster-{role} agent with this message, then run '
-               f'`mapgen advance {bundle.map} --done {role}` when it has finished:')
-    out.append(prompt(bundle, role, repo))
+    why = n.get('cause') or ('review' if role == S.REVIEWER else 'findings' if found else 'build'
+                             if len(SN.runs(bundle, role)) == 1 else 'upstream')
+    SN.update_run(bundle, role, why=why, feedback=_verbatim(n), failed=bool(n.get('errors')), new_session=new,
+                  finding_ids=[f['id'] for f in found if f.get('id')])
+    S.set_start(bundle, role, folder, repo, cells)
+    launch(bundle, role, launcher, out, repo)
 
 
-def finish_agent(bundle, role, started, out, repo='.', done=None):
-    """The agent's time into the run log, then agent-out. The agent has finished when its done file is there (the
-    launcher's) or the coordinator says so (`done`, `--done <role>`): Stop otherwise, and when agent-out cannot take
-    anything."""
+def launch(bundle, role, launcher, out, repo='.'):
     from . import session as SN
-    if done != role and not SN.is_done(bundle, role):
-        raise Stop(f'the {role} is in flight: run `mapgen advance {bundle.map} --done {role}` once its agent has '
-                   'finished')
-    SN.clear_done(bundle, role)
-    ended = time.time()
+    launcher.launch(bundle, role, SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo), out, repo)
+
+
+def finish_agent(bundle, role, started, launcher, out, repo='.', heavy=contextlib.nullcontext):
+    """The agent has finished: its time and the launcher's figures into run.json, then agent-out. Returns what the
+    commit is called. An attempt agent-out refuses is noted in run.json (`refused`), for `refusal`."""
+    from . import session as SN
+    p = SN.done_path(bundle, role)
+    ended = os.path.getmtime(p) if os.path.exists(p) else time.time()
+    got = launcher.result(bundle, role)           # Stop when the session itself failed: nothing is taken
+    SN.update_run(bundle, role, finished=SN.stamp(ended), wall_s=round(ended - started, 1), **got)
 
     def log_time():                               # from agent-in to the agent's end, logged once agent-out is through
+        SN.clear_done(bundle, role)
         bundle.log('agent', started + (time.time() - ended), role=role)
         out.append(f'{role}: agent time {ended - started:.0f} s (in the run log)')
     try:
-        took = S.take_out(bundle, repo, role=role)
+        with heavy() if role == 'surveyor' else contextlib.nullcontext():      # cover, and the trim's replay
+            took = S.take_out(bundle, repo, role=role)
     except SystemExit as e:
-        if 'Recorded as' not in str(e):           # nothing taken, nothing recorded: the agent stays in flight
-            raise Stop(str(e))
-        log_time()
         out.append(f'agent-out: {e}')
+        if 'Recorded as' not in str(e):           # no stage failed: nothing was taken
+            SN.update_run(bundle, role, refused=str(e))
+        log_time()
         return f'{role} refused by agent-out'
     log_time()
     if role == S.REVIEWER:
-        _review_round(bundle)
-        out.append(f'agent-out: {R.summary(bundle)}' + (f'; fix notes added to {", ".join(took)}' if took else ''))
-        loop = R.active(R.record(bundle)) or R.record(bundle)['loops'][-1]
-        r = loop['rounds'][-1] if loop.get('rounds') else {}
-        sev = ', '.join(f'{sum(f["severity"] == s for f in r.get("findings", []))} {s}' for s in R.SEVERITIES
-                        if any(f['severity'] == s for f in r.get('findings', [])))
-        return (f'review loop {loop["loop"]}, review {r.get("round", "?")} ({sev or "no findings"})'
-                + (': fix notes to ' + ', '.join(sorted({f['agent'] for f in r['findings']}, key=R.AGENTS.index))
-                   if r.get('sent_back') else ': loop completed' if 'end' in loop else ''))
+        r = _review_round(bundle)
+        out.append(f'agent-out: {R.summary(bundle)}')
+        what = f'review loop {r["loop"]}, review {r["n"]}' + (' again' if r.get('sends', 1) > 1 else '')
+        sev = ', '.join(f'{v} {k}' for k, v in r['review']['counts'].items() if v)
+        return f'{what} ({f"open: {sev}" if sev else "nothing open"})' + (
+            f': open findings to {", ".join(took)}' if took else '')
     out.append(f'agent-out: copied {", ".join(took) or "nothing"} to zones/')
     return role
 
 
+def refusal(bundle):
+    """The attempt agent-out refused, while nothing came after it: a step as review.next_step's, the same role again
+    with the refusal verbatim (or nothing, when only a person's edit stood in the way: the refresh settles that), the
+    owner's after its extra runs. None otherwise."""
+    from . import session as SN
+    doc = SN.load(bundle)
+    last = [(x['runs'][-1]['start'], role) for role, x in doc.get('roles', {}).items() if x.get('runs')]
+    for _, role in sorted(last, reverse=True):
+        e = SN.last_run(bundle, role)
+        if not e.get('refused') or e.get('end') or any(t > e['start'] and r != role for t, r in last):
+            continue
+        n = 0
+        for x in reversed(SN.runs(bundle, role)):
+            if not x.get('refused') or x.get('end'):
+                break
+            n += not S.is_stale(x['refused'])
+        step = {'step': 'review' if role == S.REVIEWER else role, 'commands': [R.mapgen('run', bundle.map)]}
+        if S.is_stale(e['refused']):
+            return {**step, 'cause': 'edited', 'why': f'a person changed the map while the {role} worked'}
+        why = f'agent-out refused the {role}\'s attempt {n} time{"s" * (n > 1)} running'
+        if n > R.cap(bundle):
+            return {**R._owner(bundle, why, []), 'errors': [e['refused']]}
+        return {**step, 'cause': 'refused', 'why': why, 'errors': [e['refused']]}
+    return None
+
+
+def next_step(bundle):
+    """What comes next: the refused attempt again, else review.next_step."""
+    return refusal(bundle) or R.next_step(bundle)
+
+
 def _review_round(bundle):
-    """run.json's line for the review just taken: its time, its findings by severity and where they went."""
+    """run.json's line for the review just taken: its time, what is open by severity and where it went. Returns it."""
     from . import session as SN
     doc = R.record(bundle)
     loop = R.active(doc) or doc['loops'][-1]
     r = loop['rounds'][-1]
-    counts = {s: sum(f['severity'] == s for f in r['findings']) for s in R.SEVERITIES}
+    counts = {s: sum(f['severity'] == s and f['agent'] in R.AGENTS for f in r['findings']) for s in R.SEVERITIES}
     e = SN.last_run(bundle, S.REVIEWER) or {}
     run = SN.load(bundle)
-    run.setdefault('rounds', []).append({
-        'n': r['round'], 'loop': loop['loop'], 'review': {'start': e.get('start'), 'end': e.get('end'), 'counts': counts},
-        'route': {'first': R.redo(r)[0], 'rerun': [x for x in R.redo(r) if x in R.AGENTS]} if r.get('sent_back') else None})
+    cells = [x['s'] for x in run.get('steps', []) if x['step'] == 'cells' and x['start'] >= e.get('start', '')]
+    line = {'n': r['round'], 'loop': loop['loop'], 'sends': r.get('sends', 1),
+            'review': {'start': e.get('start'), 'end': e.get('end'), 'counts': counts},
+            'route': {'first': R.redo(r)[0], 'rerun': [x for x in R.redo(r) if x in R.AGENTS]}
+            if r.get('sent_back') else None, 'cells_s': sum(cells)}
+    run.setdefault('rounds', []).append(line)
     run['round'] = r['round']
     SN.save(bundle, run)
+    return line
 
 
-def run_compose(bundle, out):
+def run_compose(bundle, out, heavy=contextlib.nullcontext):
+    from . import session as SN
     from .cli import final_compose
-    ok, line = final_compose(bundle)
+    t0 = time.time()
+    with heavy():
+        t1 = time.time()
+        ok, line = final_compose(bundle)
+    SN.step(bundle, 'compose', t0 if t1 - t0 < 1 else t1, ok=ok)           # not the wait for the lock
+    doc = SN.load(bundle)
+    if doc.get('rounds') and R.active(R.record(bundle)):
+        doc['rounds'][-1]['compose_s'] = round(time.time() - t1, 1)
+        SN.save(bundle, doc)
     out.append(line)
     return 'compose' + ('' if ok else ' failed')
 
 
-def advance(bundle, repo='.', rerun=False, by='runner', pin=True, done=None):
-    """Advance the map's run (the module's docstring). `done` names the role whose agent has finished. Returns
+def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, heavy=contextlib.nullcontext):
+    """One step of the map's run (the module's docstring), until an agent is started (or still works) or the run stops.
+    `done` names the role whose agent has finished; `heavy` is the lock around what loads a zone's geometry. Returns
     (exit code, [lines to print])."""
     from . import session as SN
-    out = []
+    launcher, out = launcher or ByHand(), []
     try:
         flight = in_flight(bundle)
-        if flight and rerun:
-            raise Stop(f'the {flight[0]} is still in flight: run `mapgen advance {bundle.map}` when it has finished')
         if flight:
-            did = finish_agent(bundle, flight[0], flight[1], out, repo, done)
-            settle(bundle, did, out, repo, by)
+            role = flight[0]
+            if done != role and not SN.is_done(bundle, role):
+                if launcher.running(bundle, role):
+                    out.append(f'the {role} is working; `mapgen wait {bundle.map}` goes on when it has finished')
+                else:                             # its sandbox is ready, but its session was never started, or failed
+                    launch(bundle, role, launcher, out, repo)
+                return 0, out
+            settle(bundle, finish_agent(bundle, role, flight[1], launcher, out, repo, heavy), out, repo, by)
         else:
             settle(bundle, 'files', out, repo, by)
-        if rerun:
-            n = R.next_step(bundle)
-            if n['step'] != 'decide' or not n['feedback']:
-                raise Stop(f'--rerun: no failed role to rerun; next: {n["step"]} ({n["why"]})')
-            role = next(r for r in R.AGENTS if r in n['feedback'])     # a failed compose: the first role it names
-            start_agent(bundle, role, n['feedback'][role], out, repo, pin=pin, failed=True)
-            return 0, out
-        for _ in range(8):                        # compose, then an agent or a stop
-            n = R.next_step(bundle)
-            if n['step'] == 'decide':
+        while True:                               # compose, then an agent or a stop
+            n = next_step(bundle)
+            if n['step'] == 'owner':
                 out.append(f'stop: {n["why"]}')
-                out += [f'  errors: {e}' for e in n['errors'][:10]]
-                out += [f'  {c}' for c in n['commands']]
-                if n['feedback']:
-                    out.append(f'  (to rerun: `mapgen advance {bundle.map} --rerun` refreshes the role\'s sandbox and '
-                               'prints the message with the errors'
-                               + ('; after an accept, `mapgen advance` goes on)' if n['stage'] in R.AGENTS else ')'))
+                out += [f'  errors: {e}' for e in n.get('errors', [])[:10]] + [f'  {c}' for c in n['commands']]
                 return 1, out
             if n['step'] == 'done':
-                SN.set_state(bundle, 'ended', end={'at': SN.now(), 'how': n['why']})
                 out.append(f'stop: {n["why"]}')
+                if SN.load(bundle).get('state') != 'ended':
+                    wrap_up(bundle, n, out, repo, heavy)
                 out += [f'  {c}' for c in n['commands']]
                 return 0, out
+            if n.get('cause'):
+                out.append(n['why'])
             if n['step'] == 'compose':
-                t0 = time.time()
-                did = run_compose(bundle, out)
-                SN.step(bundle, 'compose', t0, ok=did == 'compose')
-                settle(bundle, did, out, repo, by)
-            else:
-                role = S.REVIEWER if n['step'] == 'review' else n['step']
-                SN.set_state(bundle, 'review' if role == S.REVIEWER else 'fix' if R.active(R.record(bundle))
-                             else 'build')
-                start_agent(bundle, role, (n.get('feedback') or {}).get(role, ''), out, repo, pin=pin)
-                return 0, out
-        raise Stop('advance went round 8 steps without reaching an agent or a stop; run `mapgen next`')
+                settle(bundle, run_compose(bundle, out, heavy), out, repo, by)
+                continue
+            role = S.REVIEWER if n['step'] == 'review' else n['step']
+            loop = R.active(R.record(bundle))
+            SN.set_state(bundle, 'review' if role == S.REVIEWER else 'fix' if loop and loop['rounds'] else 'build')
+            start_agent(bundle, role, n, launcher, out, repo, pin, heavy)
+            return 0, out
     except Stop as e:
         out.append(f'stop: {e}')
         return e.code, out
@@ -291,9 +360,39 @@ def advance(bundle, repo='.', rerun=False, by='runner', pin=True, done=None):
 
 def settle(bundle, what, out, repo='.', by='runner'):
     """Pending entries for new outputs, then the owner's commit of the map's files."""
+    from . import session as SN
     roles = mark_pending(bundle, by)
     if roles:
         out.append(f'pending the owner\'s check: {", ".join(roles)}')
+    t0 = time.time()
     h = commit(bundle, what, repo)
     if h:
+        SN.step(bundle, 'commit', t0)
         out.append(f'committed {h} as the owner: {what}')
+
+
+def report(bundle, name, repo='.'):
+    """`mapgen check` or `sheets` on the map, in a process of its own."""
+    return subprocess.run([sys.executable, '-m', 'tools.mapgen', name, bundle.map], cwd=repo, capture_output=True,
+                          text=True, stdin=subprocess.DEVNULL)
+
+
+def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
+    """The end of a run (B.4): `check` and the review sheets, each a report whose failure stops nothing, the PR's text
+    in <run>/pr/, and run.json's end. Opening the pull request is the coordinator's."""
+    from . import session as SN
+    from . import sheets
+    from .run import write_pr
+    for name in ('check', 'sheets'):
+        with heavy():                             # a process of its own: its memory goes with it
+            t0 = time.time()
+            r = report(bundle, name, repo)
+        SN.step(bundle, name, t0, ok=r.returncode == 0)
+        said = (r.stdout if r.returncode == 0 else r.stderr).strip().splitlines()[-1:] or ['']
+        out.append(f'{name}{"" if r.returncode == 0 else " failed"}: {said[0]}')
+    folder = os.path.relpath(sheets.folder(bundle, repo), repo)
+    h = commit(bundle, 'review sheets', repo, [folder] if os.path.isdir(os.path.join(repo, folder)) else [])
+    if h:
+        out.append(f'committed {h} as the owner: review sheets')
+    SN.set_state(bundle, 'ended', end={'at': SN.now(), 'how': R.record(bundle)['loops'][-1]['end']['how']})
+    out.append(f'the PR\'s text: {write_pr(bundle)}')

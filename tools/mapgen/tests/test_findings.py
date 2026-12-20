@@ -128,7 +128,7 @@ class Merge(unittest.TestCase):
             [{'id': 'F099', 'why': 'x'}, {'id': 'F001', 'status': 'fixed'}, {'id': 'F001', 'status': 'closed',
                                                                              'why': 'x'}]), 1, 2)
         self.assertEqual([f['id'] for f in doc['findings']], ['F001', 'F002', 'F003'])   # the good one and the bad box
-        self.assertEqual(len(rep), 11, rep)                                           # + F001 not revisited
+        self.assertEqual(len(rep), 12, rep)                                           # + F001 not revisited
         self.assertTrue(any('F099' in r for r in rep))
         self.assertTrue(any('no why' in r for r in rep))
         self.assertEqual(doc['findings'][0]['status'], 'open')
@@ -313,7 +313,7 @@ NAN, DEEP = float('nan'), json.loads('[' * 300 + ']' * 300)
 # what a reviewer may write instead of a delta's fields, and a word of the report line it must get (None: no line)
 ODD_DELTAS = [
     ({'new': 5}, 'new: want a list'), ({'new': True}, 'new: want a list'), ({'new': new()}, 'new: want a list'),
-    ({'new': 'x'}, 'new: want a list'), ({'new': None, 'summary': 'x'}, None), ({'format': None}, None),
+    ({'new': 'x'}, 'new: want a list'), ({'new': None, 'summary': 'x'}, 'new: missing'), ({'format': None}, None),
     ({'changes': 5}, 'changes: want a list'), ({'changes': True}, 'changes: want a list'),
     ({'changes': {'id': 'F001'}}, 'changes: want a list'), ({'new': [None, 3, []]}, 'new finding 3: not an object'),
     ({'new': [new(cell=['H-9', 'I-5'])]}, 'is no cell'), ({'new': [new(cell={'a': 1})]}, 'is no cell'),
@@ -421,7 +421,7 @@ class OddOutput(unittest.TestCase):
         """F001 is fixed and nothing is open: only what was skipped can keep the loop going."""
         F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}]), 1, 2)
         self.assertTrue(F.loop_done(self.doc))
-        ch = lambda **kw: {'changes': [{'id': 'F001', 'why': 'x', **kw}]}
+        ch = lambda **kw: {'new': [], 'changes': [{'id': 'F001', 'why': 'x', **kw}]}
         for odd, held in (
                 ({'new': [new(severity='severe')]}, True), ({'new': [new(cell='Z-1')]}, True),
                 ({'new': [new(text=LEAKY)]}, True), ({'new': [new(agent='Cartografer')]}, True), ({'new': ['x']}, True),
@@ -430,10 +430,12 @@ class OddOutput(unittest.TestCase):
                 (ch(stauts='open'), True), (ch(status='reopen'), True), (ch(status='open', why=None), True),
                 (ch(status='open', cell='Z-1'), True), ({'changes': [{'id': 'F099', 'why': 'x'}]}, True),
                 ({'new': [new(severity='low', cell='Z-1')]}, False), ({'new': [new(agent='data', text='')]}, False),
-                ({'new': new(severity='low')}, False), ({'new': {}}, False), ({'summary': 'x', 'round': 3}, False),
-                ({'summary': 'x', 'findings': [new(severity='low')]}, False),
+                ({'new': new(severity='low')}, True), ({'new': {}}, True), ({'new': None, 'summary': 'x'}, True),
+                ({'summary': 'x'}, True), (ch(status='fixed', new=1), False),
+                ({'new': [], 'round': 3}, False), ({'new': [], 'comment': 'the gate is missing'}, True),
+                ({'new': [], 'comment': ' '}, False), ({'new': [], 'findings': [new(severity='low')]}, False),
                 (ch(status='fixed', note='x'), False), (ch(why=None), False),
-                ({'changes': [{'id': 'F099', 'why': 'x', 'status': 'fixed'}]}, False)):
+                ({'new': [], 'changes': [{'id': 'F099', 'why': 'x', 'status': 'fixed'}]}, False)):
             with self.subTest(odd=str(odd)[:90]):
                 doc = json.loads(json.dumps(self.doc))
                 got = F.merge_delta(doc, odd, 1, 3)
@@ -446,6 +448,33 @@ class OddOutput(unittest.TestCase):
                 self.assertEqual('possibly med+' in F.render_pr(doc), held)
                 F.merge_delta(doc, delta(), 1, 4)                                 # the reviewer went again
                 self.assertTrue(F.loop_done(doc))
+
+    def test_a_resend_completes_its_round(self):
+        fix = [{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}]
+        got = F.merge_delta(self.doc, {'changes': fix, 'coverage': {'drawn': 3}}, 1, 2)
+        self.assertIn('new: missing', got.report[0])
+        self.assertEqual((F.loop_done(self.doc), F.route(self.doc)), (False, []))
+        with self.assertRaises(SystemExit):
+            F.merge_delta(self.doc, delta(), 1, 2)                                # the round is there
+        with self.assertRaises(SystemExit):
+            F.merge_delta(self.doc, delta(), 1, 3, resend=True)                   # and that one is not
+        F.merge_delta(self.doc, delta([new(severity='low')]), 1, 2, resend=True)
+        self.assertEqual([(r['round'], r.get('sends')) for r in self.doc['rounds']], [(1, None), (2, 2)])
+        self.assertEqual(self.doc['rounds'][1]['coverage'], {'drawn': 3})
+        self.assertNotIn('skipped', self.doc['rounds'][1])
+        self.assertTrue(F.loop_done(self.doc))
+        self.assertEqual(self.doc['findings'][1]['raised'], 2)
+
+    def test_a_change_to_a_closed_finding_is_reported(self):
+        fixed = {'id': 'F001', 'status': 'fixed', 'why': 'drawn'}
+        rep = merge(self.doc, delta(changes=[fixed, {'id': 'F001', 'severity': 'critical', 'why': 'worse now'}]), 1, 2)
+        self.assertIn('a second change to F001 in one delta', rep[0])
+        self.assertIn('its severity changed, but it is fixed and stays so: send "status": "open" with it', rep[1])
+        rep = merge(self.doc, delta(changes=[{'id': 'F001', 'text': 'Other words.', 'why': 'x', 'stauts': 'open',
+                                              'status': 'open'}]), 1, 3)
+        self.assertEqual(len(rep), 1)
+        self.assertIn("unknown field 'stauts'", rep[0])                           # beside the valid one: both read
+        self.assertEqual(self.doc['findings'][0]['status'], 'open')
 
     def test_a_bad_box_or_case_keeps_the_finding(self):
         F.merge_delta(self.doc, delta([new(box=[0, 0, 3000, 9], severity='Critical'),

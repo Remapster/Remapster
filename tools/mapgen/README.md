@@ -6,6 +6,8 @@ Generates Remapster SVG maps from the game's own data. The design is `docs/mapge
 
 **Changed 2026-12-19** (tooling plan, P3): sandboxes persist for the whole run. `agent-in` makes a role's sandbox on its first run and refreshes it after: only changed inputs are rewritten, old copies go to `previous/r<k>/` and `previous/<name>`, and out/, scratch/, views/ and notes stay (an output a person changed in zones/ since the role's last refresh or `agent-out` replaces out/'s copy, once; one changed while the agent works stops `agent-out`, which then copies nothing and names both files). What would be placed is checked first: a refused `agent-in` changes nothing. A sandbox with work in it but no MANIFEST.txt is refused, not started over. Placed files are copies, not hardlinks. `--from-failed` is the same as a plain `agent-in`; `--force` starts over. START.md and the round message come from one generator (`session.py`), run.json records the run, and `mapgen advance` waits for the done signal (`--done <role>` or `<run>/sessions/<role>.done`).
 
+**Changed 2026-12-19** (tooling plan, P4): `mapgen run <map>` takes a run one step on and launches the role sessions itself (`claude -p`, one session per role for the whole run, resumed each round; `run.py`); `mapgen wait <map>`, in the background, goes on until the run ends or stops for the owner. `mapgen advance <map> [--done ROLE]` is the same step for agents started by hand. `mapgen timings <map>` writes the run's times and `mapgen decide <map>` logs a decision for the owner. SPEC 22.7, 27 and 29.
+
 Run from the repo root on Windows, Linux or macOS (needs numpy, shapely, scipy, pillow, pyyaml, jsonschema, lxml, `rsvg-convert`, a C++ compiler for Recast (`$CXX`, else `g++` or `clang++`; on Windows MinGW or LLVM), and moderngl with a headless OpenGL context for the texture render: EGL on Linux, the platform's own elsewhere; its tests skip without it). Only Linux is tested so far. [`docs/mapgen/INSTALL.md`](../../docs/mapgen/INSTALL.md) says how to install all of it on each system.
 
 The FFXI install is a machine setting, never committed: set `FFXI_DIR`, or write `local.settings.json` at the repository root (git ignores it), or pass `--client`:
@@ -28,6 +30,10 @@ Build Recast once; it is fetched into `build/third_party/` and checked against a
 ./mg agent-out 245 --role surveyor|cartographer|decorator|reviewer
 ./mg stale 245
 ./mg next 245
+./mg run 245 [--launcher claude-p|agent-tool|fake] [--fake DIR]
+./mg wait 245
+./mg timings 245
+./mg decide 245 --what W --why Y --by WHO
 ./mg review 245 --by Akaden
 ./mg workdir
 ./mg archive 245
