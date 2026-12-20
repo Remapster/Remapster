@@ -25,8 +25,8 @@
         sandbox with a new walls.svg, and START.md lists the result.
     svgq traced adopt [--walls FILE] [-f DRAWING] [--max PX] [--dry-run]
         once for a map drawn before traced ids: the hand-numbered walls and ledges (wall-57) that lie on a traced line
-        (within --max px, 2) get its id; a piece on part of a line gets .1, .2, ... along it. Needs a fresh walls.svg.
-        Writes out/drawing.svg, or the -f file: in out/, or a map's drawing.svg in the repository.
+        (within --max px, 2, and 2 yalm of the piece's data-h) get its id; a piece on part
+        of a line gets .1, .2, ... along it. Needs a fresh walls.svg. Writes out/drawing.svg, or the -f file: in out/, or a map's drawing.svg in the repository.
     svgq diff --traced [WALLS DRAWING]
         per traced id, what became of it: as traced, moved N px, cut into K, joined into ID, dropped; then the totals by
         length, the lines drawn by hand, and the pieces whose traced line a retrace changed.
@@ -59,7 +59,7 @@ TOL = 0.5                                        # px: a piece this close to its
 SAME = 2.0                                       # px: two lines this close everywhere are one line (remap, adopt)
 LEVEL_DH = 2.0                                   # yalm: lines on two layers further apart in height are not one line
 SHA = 'data-trace-sha'                           # on walls.svg: which trace it is; on the drawing: the last remapped to
-TOLD_DH = 0.5                                    # yalm: a line this much higher or lower after a retrace is reported
+TOLD_DH = 0.1                                    # yalm: a line over this much higher or lower after a retrace is reported
 GONE = 'data-trace-gone'                         # on a piece whose traced line a retrace changed
 JOINED_GONE = 'data-joined-gone'                 # data-joined's lines that a retrace changed, with their height: ID@5.0
 
@@ -373,7 +373,7 @@ def _here(h, ln):
     """Whether a traced line is at the height h a lost piece had: what its coming back goes by."""
     if ln is None or None in (h, ln.height):
         return ln is not None and h == ln.height
-    return abs(h - ln.height) <= TOLD_DH
+    return round(abs(h - ln.height), 2) <= TOLD_DH
 
 
 def match(old, new, most=SAME):
@@ -484,7 +484,7 @@ def remap(old, new, doc, most=SAME):
             if h is not None:
                 el.set('data-h', f'{h:.2f}')     # what a later retrace compares to tell that the line is back
             continue
-        if _dh(h, ln.height) > TOLD_DH:
+        if round(_dh(h, ln.height), 2) > TOLD_DH:
             heights[name] = [h, ln.height]
         kept += name == ident
         if name != ident:
@@ -519,7 +519,7 @@ def _remap_joined(els, same, was, now, heights):
                 stay.append(t)
             elif k in same:
                 stay.append(f'{m.group(1)}-{same[k].key}{t[m.end():]}')
-                if _dh(was[k].height, same[k].height) > TOLD_DH:
+                if round(_dh(was[k].height, same[k].height), 2) > TOLD_DH:
                     heights[stay[-1]] = [was[k].height, same[k].height]
             else:
                 lost.setdefault(el.get('id'), []).append(t)
@@ -557,7 +557,7 @@ def report(r):
         out.append(f'changed by the retrace, id kept and marked {GONE}="1": ' + '; '.join(
             f'{i}, now there: {", ".join(w) or "nothing"}' for i, w in r['gone'].items()))
     if r['heights']:
-        out.append(f'over {TOLD_DH:g} yalm higher or lower than before: ' + ', '.join(
+        out.append(f'over {TOLD_DH:g} yalm higher or lower than before (before -> now): ' + ', '.join(
             f'{i} ({a:g} -> {b:g} yalm)' for i, (a, b) in r['heights'].items()))
     if r['back']:
         out.append(f'traced again as before, {GONE} removed: ' + ', '.join(r['back']))
@@ -620,7 +620,8 @@ def cmd_remap(a):
 # ---- adopt -----------------------------------------------------------------------------------------------------------
 
 def adopt(lines, doc, most=SAME):
-    """Give the Doc's hand-numbered walls and ledges that lie on a traced line its id (in place, not saved).
+    """Give the Doc's hand-numbered walls and ledges that lie on a traced line its id (in place, not saved); never a
+    line over LEVEL_DH from the piece's data-h.
     Returns {old id: new id}."""
     had = {key_of(i) for i in doc.by_id}
     free = [ln for ln in lines if ln.key not in had]
@@ -629,18 +630,20 @@ def adopt(lines, doc, most=SAME):
     items = [it for it in doc.items if HAND.match(it.id or '') and it.lines]
     for n, it in enumerate(items):
         geom = _line(it)
-        h = float(it.el.get('data-h') or 'nan')
+        h = _height(it.el)
         for j in tree.query(geom, predicate='dwithin', distance=most):
             ln = free[j]
             d = off(geom, ln.geom)
             if d > most:
                 continue
-            dh = abs(h - ln.height) if ln.height is not None and h == h else 0.0
+            dh = _dh(h, ln.height)
+            if dh > LEVEL_DH:
+                continue
             back = off(ln.geom, geom)
             if back <= most:
-                whole.append((dh > LEVEL_DH, round(max(d, back), 2), dh, n, int(j)))
+                whole.append((round(max(d, back), 2), dh, n, int(j)))
             elif geom.length > 3 * most:         # a shorter piece may only stand across the line
-                part.append((dh > LEVEL_DH, round(d, 2), dh, n, int(j)))
+                part.append((round(d, 2), dh, n, int(j)))
     names, taken = {}, set()
     for *_, n, j in sorted(whole):
         if n not in names and j not in taken:

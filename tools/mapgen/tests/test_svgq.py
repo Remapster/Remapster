@@ -750,14 +750,14 @@ class RetraceTests(Folder):
         wall = lambda h, d='M100,100 L100,300': f'<path id="wall-t00001" data-trace="L0" data-h="{h}" d="{d}"/>'
         self.put('previous/walls.svg', svg_of([wall('5.00')]))
         self.put('out/drawing.svg', svg_of([wall('5.00')]))
-        self.put('walls.svg', svg_of([wall('5.40')]))
+        self.put('walls.svg', svg_of([wall('5.10')]))
         r = self.json_q('traced', 'remap')
-        self.assertEqual((r['kept'], r['heights'], self.ds()['wall-t00001'].get('data-h')), (1, {}, '5.40'))
+        self.assertEqual((r['kept'], r['heights'], self.ds()['wall-t00001'].get('data-h')), (1, {}, '5.10'))
         shutil.copyfile(self.path('walls.svg'), self.path('previous', 'walls.svg'))
-        self.put('walls.svg', svg_of([wall('6.40')]))
-        self.assertIn('over 0.5 yalm higher or lower than before: wall-t00001 (5.4 -> 6.4 yalm)',
+        self.put('walls.svg', svg_of([wall('5.60')]))
+        self.assertIn('over 0.1 yalm higher or lower than before (before -> now): wall-t00001 (5.1 -> 5.6 yalm)',
                       self.run_q('traced', 'remap'))
-        self.assertEqual(self.ds()['wall-t00001'].get('data-h'), '6.40')
+        self.assertEqual(self.ds()['wall-t00001'].get('data-h'), '5.60')
 
     def test_joined_lines_follow_their_height_too(self):
         one, two = 'M100,100 L100,200', 'M100,200 L100,300'
@@ -816,6 +816,16 @@ class RetraceTests(Folder):
                                   '0 renamed, 0 on lines the retrace changed'])
         self.put('previous/walls.svg', svg_of(['<path id="wall-1" d="M0,0 L9,0"/>']))
         self.assertIn('not remapped', hook()[0])                                       # a trace from before traced ids
+
+    def test_adopt_takes_no_line_at_another_height(self):
+        line = lambda i, h, d: f'<path id="{i}" data-trace="L0" data-h="{h}" d="{d}"/>'
+        d, part = 'M100,100 L100,300', 'M100,120 L100,200'
+        self.put('walls.svg', svg_of([line('wall-t00001', '1.00', d), line('wall-t00002', '4.00', d)]))
+        self.put('out/drawing.svg', svg_of([line('wall-1', '6.50', d), line('wall-2', '-1.50', part),
+                                            line('wall-3', '4.20', d), line('wall-4', '1.00', part)]))
+        out = self.json_q('traced', 'adopt')
+        self.assertEqual((out['renamed'], out['left']), ({'wall-3': 'wall-t00002', 'wall-4': 'wall-t00001.1'},
+                                                         ['wall-1', 'wall-2']))
 
     def test_adopt(self):
         walls = ['<path id="wall-t00001" data-trace="L0" d="M100,100 L100,300"/>',
