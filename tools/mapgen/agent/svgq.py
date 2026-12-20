@@ -1667,26 +1667,11 @@ COMMANDS = {'list': cmd_list, 'show': cmd_show, 'at': cmd_at, 'floor': cmd_floor
 
 
 def extension(name):
-    """A module of svgq's commands beside this file (svgreach.py, ...), given this module as its `Q`."""
-    import importlib
-    if HERE not in sys.path:
-        sys.path.insert(0, HERE)
-    try:
-        mod = importlib.import_module(name)
-    except ImportError as e:
-        raise Wrong(f'{name}.py is not beside {HERE} ({e})')
-    mod.Q = _self()
+    """A module of svgq's commands beside this file (svgreach.py, ...), given this module as its `Q` (helper)."""
+    mod = helper(name)
+    if mod is None:
+        raise Wrong(f'{name}.py is not beside {HERE}')
     return mod
-
-
-def _self():
-    """This module, however it was loaded (__main__, svgq, ximap's or a test's copy, unregistered or since replaced in
-    sys.modules): its own globals when sys.modules does not hold it."""
-    m = sys.modules.get(__name__)
-    if m is not None and vars(m) is globals():
-        return m
-    import types
-    return types.SimpleNamespace(**globals())
 
 
 def main(argv=None):
