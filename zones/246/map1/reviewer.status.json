@@ -1,0 +1,78 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "runner",
+   "at": "2026-12-20",
+   "why": "after the decorator",
+   "new_notes": [
+    "surveyor:airship-decks",
+    "cartographer:airship-decks"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
+      "drawing.svg": "c51a13e7987cddcc536b019cbaee139c9fa54176",
+      "labels.json": "59256d5c158720763ae17333c4ecaf89fede21a8",
+      "map.svg": "4314ccb9b1ec9b4fd3692a41c1a7adc253f1723e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F016",
+       "agent": "decorator",
+       "cell": "I-5/d3",
+       "severity": "med",
+       "category": "readability",
+       "title": "A grid line runs through the whole length of 'Kazham'"
+      },
+      {
+       "id": "F017",
+       "agent": "cartographer",
+       "cell": "G-4/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The arms of the dock walls stop about 6 px short"
+      },
+      {
+       "id": "F018",
+       "agent": "cartographer",
+       "cell": "H-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Shared room edges are drawn twice, one line on top of the other"
+      }
+     ],
+     "notes": {
+      "cartographer:airship-decks": "7447dc4a9e7b",
+      "surveyor:airship-decks": "7447dc4a9e7b"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 review 1: open for the roles: 1 med, 2 low, sent back from the cartographer"
+  }
+ ]
+}

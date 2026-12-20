@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "246",
- "next_id": 16,
+ "next_id": 19,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,22 @@
     "map.svg": "d1a44735c80223deedb04923bb6eec6042cb811d"
    },
    "summary": "3 findings listed"
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-20T18:53Z",
+   "reviewed": {
+    "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
+    "drawing.svg": "c51a13e7987cddcc536b019cbaee139c9fa54176",
+    "labels.json": "59256d5c158720763ae17333c4ecaf89fede21a8",
+    "map.svg": "4314ccb9b1ec9b4fd3692a41c1a7adc253f1723e"
+   },
+   "notes": {
+    "surveyor:airship-decks": "followed",
+    "cartographer:airship-decks": "followed"
+   },
+   "summary": "A clear, faithful map: all four exits, the ten rooms and the four docks can be reached and followed, the pits are open, and every name and landmark of the game's map is there. One label, Kazham, has a grid line running along it. The other findings are blemishes."
   }
  ],
  "findings": [
@@ -681,6 +697,101 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "agent": "decorator",
+   "cell": "I-5/d3",
+   "box": [
+    1200,
+    598,
+    1230,
+    682
+   ],
+   "ids": [
+    "dock.kazham"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "A grid line runs through the whole length of 'Kazham'",
+   "text": "The turned label Kazham is centred on x 1213, so its letters span about x 1200 to 1230 and the vertical grid line x 1216 (between columns I and J) runs lengthwise through all six letters, as if the word were struck out. svgq labels says OK because it only tests the horizontal grid lines. The other three dock names stand clear of the vertical lines. Right: move the label west to about x 1194, so that its letters end at least 4 px before x 1216. The game's map prints it there too, at x 1182 to 1216. Keep y 640.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "agent": "cartographer",
+   "cell": "G-4/c3",
+   "box": [
+    898,
+    524,
+    1298,
+    532
+   ],
+   "ids": [
+    "wall-t69b2e",
+    "wall-t7cbdc"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The arms of the dock walls stop about 6 px short",
+   "text": "All eight arms of the dock walls end at y 530 in the north and y 1517 or 1518 in the south. The brief gives the top of the dock wall as reaching y 524 and y 1523, the foot strip in texture L0 runs to the same ends, and the game's map ends the arms at about y 522 and y 1525. Right: take the end lines, the side lines and the strip floors out to y 524 and y 1523. Also in: H-4, I-4, J-4, G-12, H-12, I-12, J-12.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "agent": "cartographer",
+   "cell": "H-7/b3",
+   "box": [
+    945,
+    899,
+    1045,
+    905
+   ],
+   "ids": [
+    "wall-3",
+    "wall-t819e6",
+    "wall-4",
+    "wall-t79a16",
+    "wall-t6f5a8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "Shared room edges are drawn twice, one line on top of the other",
+   "text": "Where an agency hall meets its two rooms (y 902 in the north, y 1146 in the south), the thin brown room outline lies exactly on the thick hall wall, so the wall shows a pale stripe and looks washed out beside the other walls. The same happens under the street: the dashed passage wall lies on the outline of the Duty-Free Shop at x 1032 and of the Chocobo Stables at x 1163, which gives a muddled line of two colours. Right: one line for each shared edge, for example by leaving out the wall piece where the room outline already draws it, with the door openings kept as they are. Also in: H-8, I-7, I-8, J-7, H-9, I-9, J-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
