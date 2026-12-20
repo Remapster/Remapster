@@ -1663,12 +1663,14 @@ def _review_taken(bundle, asked, rnd, text, told, t0):
 class Handed:
     """What a role left beside its outputs: `replies` as it wrote them (None: no file; agent-out reports, it refuses
     none), `comments` (some are from an out/findings.json of before 2026-12-19, whose entries have no `reply`),
-    `handoff` checked (None: no file), and the shas of replies.json and of that findings.json."""
+    `handoff` checked (None: no file), the shas of replies.json and of that findings.json, and whether the handoff is the
+    role's `own` (not the one mg seeded)."""
     replies: object = None
     comments: bool = False
     handoff: object = None
     sha: str = None
     old: str = None
+    own: bool = False
 
 
 def _json_of(p):
@@ -1681,7 +1683,8 @@ def _json_of(p):
 def _read_handed(bundle, folder):
     """out/replies.json and out/handoff.json, and the out/findings.json that was both before 2026-12-19 (an entry with
     the id of one of the map's findings answers it). Its handoff entries replace a handoff.json mg seeded and nobody
-    changed, and join one the role wrote; an entry of the same id in the newer files wins. Left as an earlier round's
+    changed, and join one the role wrote; an entry of the same id in the newer files wins. The seeded one stands until
+    this run has a handoff of the role's own: entries in either file, or an empty list. Left as an earlier round's
     agent-out took it, it answers nothing again. SystemExit when one does not parse, or the handoff is not right."""
     from . import findings as F
     from . import session as SN
@@ -1690,23 +1693,26 @@ def _read_handed(bundle, folder):
     comments, known = False, F.load(bundle)       # a broken file stops here, before anything is copied
     if handoff is not None:
         handoff = _check_handoff(handoff, hand)
+    runs = SN.runs(bundle, role_of(folder).name)
+    seeded = handoff is not None and sha(hand) in [e.get('handoff_seeded') for e in runs]
+    if seeded and any(e.get('handed_on') for e in runs):
+        handoff, seeded = None, False
     if os.path.exists(old):
-        runs = SN.runs(bundle, role_of(folder).name)
         took = next((e['old_taken'] for e in reversed(runs[:-1]) if e.get('old_taken')), None)
         stale = took == sha(old)
-        seeded = handoff is not None and sha(hand) in [e.get('handoff_seeded') for e in runs]
         entries = _check_handoff(_json_of(old), old)
         said = [f for f in entries if F.find(known, f['id'])]
         rest = [f for f in entries if f not in said]
-        if handoff is None or seeded and rest:
-            handoff = rest
+        if handoff is None or seeded and (rest or not entries):
+            handoff, seeded = rest, False
         elif not seeded and not stale:
             handoff = handoff + [f for f in rest if f['id'] not in {h['id'] for h in handoff}]
         if said and not stale and (replies is None or isinstance(replies, list)):
             done = {r.get('id') for r in replies or () if isinstance(r, dict) and isinstance(r.get('id'), str)}
             replies = (replies or []) + [{'id': f['id'], 'text': f['text']} for f in said if f['id'] not in done]
             comments = True
-    return Handed(replies, comments, handoff, *(sha(p) if os.path.exists(p) else None for p in (rep, old)))
+    return Handed(replies, comments, handoff, *(sha(p) if os.path.exists(p) else None for p in (rep, old)),
+                  own=handoff is not None and not seeded)
 
 
 def _check_handoff(entries, p):
@@ -1739,13 +1745,14 @@ def _take_replies(bundle, folder, R, handed):
     from . import findings as F
     from . import session as SN
     doc = F.load(bundle)
+    SN.update_run(bundle, R.name, old_taken=handed.old, **({'handed_on': True} if handed.own else {}))
     if not doc['findings'] and handed.replies is None:
         return
     before = F.text(doc)
     report = F.add_replies(doc, R.name, handed.replies, *F.latest(doc), comments=handed.comments)
     if F.text(doc) != before:
         F.save(bundle, doc)
-    SN.update_run(bundle, R.name, report=report, replies_taken=handed.sha, old_taken=handed.old)
+    SN.update_run(bundle, R.name, report=report, replies_taken=handed.sha)
 
 
 def checked_in(bundle, role):

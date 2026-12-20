@@ -564,6 +564,29 @@ class HandedTests(Sandbox):
         self.assertEqual(self.history('F001')[-1], ('cartographer', 'fixed', 'new'))
         self.assertEqual(self.history('F002')[-1], ('cartographer', None, 'left it'))
 
+    def test_the_seeded_handoff_stands_only_until_the_run_has_its_own(self):
+        answer = {'id': 'F001', 'text': 'moved it'}
+        for mine, last in (([{'id': 'well', 'text': 'a well'}], [answer]), ([], [answer]), ([answer], [])):
+            self.put('out/findings.json', [{'id': 'nook', 'text': 'a nook'}])
+            sandbox.take_out(self.b, self.repo.root)
+            self.second_run()
+            for entries in (mine, last):
+                self.put('out/findings.json', entries)
+                sandbox.take_out(self.b, self.repo.root)
+                want = [('nook', 'a nook')] if mine == [answer] == entries else [
+                    (f['id'], f['text']) for f in entries if f['id'] != 'F001']
+                self.assertEqual(self.handed_on(), want)
+                sandbox.build(self.b, self.repo.root, pin=False)
+
+    def test_a_handoff_of_before_the_first_review_is_not_added_again(self):
+        os.remove(os.path.join(self.b.zone, 'findings.json'))
+        self.put('out/findings.json', [{'id': 'nook', 'text': 'a nook'}])
+        sandbox.take_out(self.b, self.repo.root)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.put('out/handoff.json', [{'id': 'well', 'text': 'a well'}])
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(self.handed_on(), [('well', 'a well')])
+
     def next_review(self):
         doc = self.F.load(self.b)
         self.F.merge_delta(doc, {'changes': [{'id': 'F001', 'status': 'open', 'why': 'still there'}]}, 1,
