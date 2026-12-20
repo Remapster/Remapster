@@ -833,6 +833,7 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None):
         from .extract_tools import room_report
         report['rooms'] = room_report(bundle, sc, sp, per, trim)
     report['notfloor'] = NF.rows(sp)
+    report['notfloor_u2'] = round(sp.get('notfloor_reached', 0) * sp['cell_u2'], 1)
     return summary_text(summs, tot, report.get('rooms')) + NF.text(report['notfloor']) + \
         f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}', report, per
 

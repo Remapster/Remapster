@@ -2,8 +2,8 @@
 
 Two things say so, and both end up as the same list of ops (`ops`):
 - a `notfloor` op in any layer of trim.json: `box`, `source`, `ids` or `names`, with `h` and `why`;
-- an `exclude` note of the owner's (surveyor.notes.json or cartographer.notes.json) that applies to a `sub_area` or a
-  `box` (both: that sub-area inside the box), with an optional `h`.
+- an `exclude` note of the owner's (surveyor.notes.json or cartographer.notes.json) that applies to a `sub_area` (the
+  whole room, as in notes.excluded: a `box` beside it only says where the room is) or to a `box`, with an optional `h`.
 
 An op holds for the whole map, whichever layer it is in, and all its keys must hold:
 - `box`, `h`, `source`: as a selector's (extract.py): a box in map units, a height range in yalm, main, sub or sa<id>;
@@ -43,11 +43,10 @@ def ops(bundle, trim):
             at = n.get('applies_to') or {}
             if n.get('kind') != 'exclude' or not ('sub_area' in at or ('box' in at and 'feature' not in at)):
                 continue                                # a note about a door or an exit names no floor
-            sel = {'source': f'sa{int(at["sub_area"])}'} if 'sub_area' in at else {}
-            if 'box' in at:
-                sel['box'] = units_box(n)
-            if 'h' in at:
-                sel['h'] = at['h']
+            if 'sub_area' in at:                        # the whole room; its box and h only say where it is
+                sel = {'source': f'sa{int(at["sub_area"])}'}
+            else:
+                sel = {'box': units_box(n), **({'h': at['h']} if 'h' in at else {})}
             out.append({'by': f'note {n["id"]}', 'why': n.get('why') or n.get('text', ''), **sel})
     return out
 
@@ -112,6 +111,7 @@ def mark(bundle, trim, sp, sc=None):
     from . import extract as X
     sp['notfloor'] = np.zeros(len(sp['u']), bool)
     sp['notfloor_by'] = []
+    sp['notfloor_reached'] = 0
     todo = ops(bundle, trim)
     if not todo:
         return sp
@@ -126,6 +126,7 @@ def mark(bundle, trim, sp, sc=None):
         m = match(op, sp, frame, load)
         sp['notfloor_by'].append((op, m, int((m & sp['reached']).sum())))
         sp['notfloor'] |= m
+    sp['notfloor_reached'] = int((sp['reached'] & sp['notfloor']).sum())       # each span once, where ops overlap
     sp['reached'] = sp['reached'] & ~sp['notfloor']
     return sp
 
@@ -134,6 +135,16 @@ def rows(sp):
     """What each op took out, for the cover report: [{by, why, its keys, reached_u2, spans}]."""
     return [{**op, 'spans': int(m.sum()), 'reached_u2': round(n * sp['cell_u2'], 1)}
             for op, m, n in sp.get('notfloor_by', [])]
+
+
+def taken(report):
+    """The cover report's ops in one line for agent-out: how much reached floor they took out, in all and each. ''
+    when there are none."""
+    rs = report.get('notfloor')
+    if not rs:
+        return ''
+    each = '; '.join(f'{r["by"]} {r["reached_u2"]:g}' + (f' ({r["why"]})' if r['why'] else '') for r in rs)
+    return f'marked not floor, in none of these shares: {report["notfloor_u2"]:g} m.u.² of reached floor: {each}'
 
 
 def text(rs):
@@ -273,6 +284,8 @@ def candidates_text(cs):
     if todo:
         lines += ['', 'Look at each before you mark it (a stair landing or a balcony is floor). An op to paste for '
                   '`mg extract trim <map> add-op <layer>`, with the why filled in. A piece is only the part of a thing that '
-                  'lies over other floor; the rest may count as level 0, so widen the box, or name the mesh, to take it all:']
+                  'lies over other floor; the rest may count as level 0, so widen the box to take it all. `names` or '
+                  '`ids` take the floor on the whole mesh, which may be a whole shop and not only its ornament: keep `h` '
+                  'with them.']
         lines += [f'{c["id"]} {json.dumps(c["op"])}' for c in todo]
     return '\n'.join(lines)

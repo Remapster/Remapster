@@ -75,5 +75,15 @@ class RoomsTests(unittest.TestCase):
         self.assertEqual(B.near_ids(box(0, 47, 10, 60), doors, 1.0), [])
 
 
+class NotFloorTests(unittest.TestCase):
+    def test_lists_the_pieces_in_px(self):
+        self.assertEqual(B.not_floor({}), [])
+        self.assertEqual(B.not_floor({'notfloor': [{'by': 'L0.ops[1]', 'why': 'x', 'pieces': []}]}), [])
+        text = '\n'.join(B.not_floor({'notfloor': [{'by': 'L0.ops[1]', 'why': 'a cart', 'pieces': [
+            {'h': [8.65, 9.55], 'bbox': [245.0, 281.0, 250.5, 285.5], 'area_u2': 12.0}]}]}))
+        self.assertIn('## Not floor', text)
+        self.assertIn('| a cart | 8.65 to 9.55 | (980, 1124) to (1002, 1142) |', text)
+
+
 if __name__ == '__main__':
     unittest.main()

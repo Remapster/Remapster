@@ -62,8 +62,8 @@ class OpTests(unittest.TestCase):
             self.assertEqual([o['by'] for o in got], ['L1.ops[1]', 'note cart', 'note house'])
             self.assertEqual({k: got[1][k] for k in ('box', 'h', 'why')},
                              {'box': [5, 5, 6, 6], 'h': [8, 10], 'why': 'a cart'})
-            self.assertEqual({k: got[2][k] for k in ('source', 'box', 'why')},     # the sub-area inside the box: the
-                             {'source': 'sa466', 'box': [1, 2, 3, 4], 'why': 'a cutscene'})   # room under it stays
+            self.assertEqual({k: got[2][k] for k in NF.KEYS if k in got[2]}, {'source': 'sa466'})   # the whole room:
+            self.assertEqual(got[2]['why'], 'a cutscene')                           # its box only says where it is
 
     def test_match(self):
         sp = join(grid(0, 0, 10, 10, 0.0), grid(2, 2, 4, 4, 1.5), grid(0, 0, 10, 10, 5.0, source='sa7'))
@@ -175,10 +175,11 @@ class StageTests(unittest.TestCase):
         self.assertEqual(tones(), ['tone.L0.b0'])
 
     def test_exclude_note_takes_the_room_out(self):
+        """The whole room, though the note's box covers only a part of it."""
         b = self.b
         self.assertEqual({f['properties']['sub_area'] for f in self.floors('interior')}, {7})
         write_notes(b, 'cartographer', {'id': 'house', 'kind': 'exclude', 'text': 'leave it out',
-                                        'applies_to': {'sub_area': 7}})
+                                        'applies_to': {'sub_area': 7, 'box': [24, 504, 30, 512]}})
         walkable.build(b)
         heights.build(b)
         self.assertEqual(self.floors('interior'), [])
@@ -221,6 +222,20 @@ class StageTests(unittest.TestCase):
         NF.refresh(b, X.read_trim(b))
         self.assertEqual(self.levels(), [0])
         self.assertIn('already not floor', NF.candidates_text(c))
+        self.assertIn('keep `h` with them', NF.candidates_text(open_))
+
+    def test_taken(self):
+        """agent-out's words: the floor each op took out, and in all, where two ops overlap once."""
+        b = self.b
+        self.assertEqual(NF.taken({'notfloor': []}), '')
+        write_trim(b, BRIDGE, {**BRIDGE, 'why': 'again'})
+        sp = X.floor_spans(b, X.read_trim(b))
+        a, c = NF.rows(sp)
+        self.assertEqual(a['reached_u2'], c['reached_u2'])
+        self.assertEqual(round(sp['notfloor_reached'] * sp['cell_u2'], 1), a['reached_u2'])
+        said = NF.taken({'notfloor': [a, c], 'notfloor_u2': a['reached_u2']})
+        self.assertIn(f'{a["reached_u2"]:g} m.u.² of reached floor: L0.ops[0]', said)
+        self.assertIn('(a beam); L0.ops[1]', said)
 
 
 class FloorTests(unittest.TestCase):

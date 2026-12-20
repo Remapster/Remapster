@@ -15,11 +15,25 @@ DIR = 'made'
 INPUTS = {'compose': ['drawing.svg', 'decor.svg', 'labels.json', 'heightmap.L*.webp', 'heightmap.L*.json'],
           'check': ['map.svg'],
           'refs': ['frame.json'],
-          'extract': ['trim.json']}
+          'extract': ['trim.json']}             # and the exclude notes (`_inputs`)
+EXCLUDES = 'exclude notes'
 
 
 def path(bundle, stage):
     return os.path.join(bundle.cache, DIR, f'{stage}.json')
+
+
+def _inputs(bundle, stage):
+    """{input: blob} as they are now. `extract` also reads the owner's exclude notes as notfloor ops: what they mark,
+    as a digest, so another note, or other words, never makes the replay out of date."""
+    from . import notes as N
+    out = N.blobs(bundle, INPUTS[stage])
+    if stage == 'extract':
+        from . import notfloor as NF
+        marks = NF.digest(NF.ops(bundle, None))
+        if marks:
+            out[EXCLUDES] = marks
+    return out
 
 
 def _blobs(paths):
@@ -35,10 +49,9 @@ def forget(bundle, stage):
 
 
 def record(bundle, stage, made=()):
-    """Record the blobs of the stage's inputs (INPUTS) and of `made` (paths) as the stage left them."""
-    from . import notes as N
+    """Record the blobs of the stage's inputs (`_inputs`) and of `made` (paths) as the stage left them."""
     os.makedirs(os.path.dirname(path(bundle, stage)), exist_ok=True)
-    atomic_write(path(bundle, stage), json_text({'inputs': N.blobs(bundle, INPUTS[stage]), 'made': _blobs(made)}))
+    atomic_write(path(bundle, stage), json_text({'inputs': _inputs(bundle, stage), 'made': _blobs(made)}))
 
 
 def holds(bundle, stage, made=()):
@@ -55,4 +68,4 @@ def holds(bundle, stage, made=()):
         return None
     if doc.get('made') != _blobs(made):
         return None
-    return N._diff(doc.get('inputs', {}), N.blobs(bundle, INPUTS[stage]))
+    return N._diff(doc.get('inputs', {}), _inputs(bundle, stage))

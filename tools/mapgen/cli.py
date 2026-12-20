@@ -425,7 +425,7 @@ def main(argv=None):
                         print_next(Bundle(m))
                         return 1
                     raise
-                print(f'{m}: copied {", ".join(copied) or "nothing"} to zones/')
+                print(f'{m}: {sandbox.took_line(Bundle(m), a.role, copied)}')
         return 0
     if a.stage in ('all', 'regress'):               # a pipeline run starts: archive the runs whose map PR merged
         from . import archive
