@@ -631,7 +631,8 @@ def mapgen(*args):
 
 def next_step(bundle):
     """What comes next on this map: {step, why, commands}, with step a role, `compose`, `review`, `done`, or `owner` when
-    a stage has used its extra runs and only the owner goes on. After a failure also `cause` (cover, compose: the failed
+    a stage has used its extra runs and only the owner goes on. `done` has `left`: lines on the med+ findings still open.
+    After a failure also `cause` (cover, compose: the failed
     stage itself, upstream: a later role after it, resend), and for the failed stage's role `errors`."""
     doc = record(bundle)
     loop = active(doc)
@@ -688,8 +689,19 @@ def next_step(bundle):
     last = loops[-1]
     return {'step': 'done', 'why': f'review loop {last["loop"]} completed ({last["end"]["how"]}); the map is ready for '
                                    'the owner',
+            'left': _left(bundle),
             'commands': [f'to review again after people add notes (mapgen notes add {bundle.map} --role R ...): '
                          + mapgen('review', bundle.map, '--by', 'WHO') + ', then ' + mapgen('run', bundle.map)]}
+
+
+def _left(bundle):
+    """Lines on the open critical, high and med findings of a map whose loop has ended: nobody reviewed the last fixes."""
+    from . import findings as F
+    left = F.open_medplus(F.load(bundle))
+    if not left:
+        return []
+    return [f'still open, the last fixes were not reviewed ({len(left)}):'] + [
+        f'  {f["id"]} {f["severity"]} {f["cell"]} ({f["agent"]}): {f["title"]}' for f in left]
 
 
 def _agent(a):

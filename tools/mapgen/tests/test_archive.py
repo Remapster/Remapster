@@ -3,6 +3,7 @@ import collections
 import contextlib
 import io
 import json
+import lzma
 import os
 import shutil
 import subprocess
@@ -131,7 +132,8 @@ class ArchiveTests(Base):
             self.put(os.path.join(b.root, 'new.txt'))
             same(path, src, top)
         for check in (damaged(lambda d: d[:200_000] + b'\0' * 99 + d[200_099:]), damaged(lambda d: d[:-30]),
-                      damaged(lambda d: d[:-8] + b'\0' * 8), damaged(lambda d: b''), changed, added):
+                      damaged(lambda d: d[:-8] + b'\0' * 8), damaged(lambda d: d + b'x'),
+                      damaged(lambda d: lzma.compress(lzma.decompress(d).rstrip(b'\0'))), damaged(lambda d: b''), changed, added):
             with unittest.mock.patch.object(A, '_same', check), self.assertRaises(SystemExit) as e:
                 A.archive(b, today='2026-12-16')
             self.assertIn('does not read back as the run folder', str(e.exception))

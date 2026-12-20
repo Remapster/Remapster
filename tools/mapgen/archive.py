@@ -62,10 +62,40 @@ def _entries(folder):
     return out
 
 
-def _drain(tf):
-    """Read what is left of an open .tar.xz: tarfile stops at the tar's end, before the checksum xz ends with."""
-    while tf.fileobj.read(1 << 20):
-        pass
+class _Xz:
+    """The tar inside an .xz, read once from front to back. tarfile alone stops at the tar's end, before the checksum xz
+    ends with, and neither it nor lzma minds what follows the stream, or a tar without its end."""
+    def __init__(self, fh):
+        self.fh, self.xz, self.tail = fh, lzma.LZMADecompressor(), b''
+
+    def read(self, n):
+        while not self.xz.eof:
+            data = self.fh.read(1 << 20) if self.xz.needs_input else b''
+            if not data and self.xz.needs_input:
+                raise EOFError('it is cut short')
+            out = self.xz.decompress(data, n)
+            if out:
+                self.tail = (self.tail + out)[-2 * tarfile.BLOCKSIZE:]
+                return out
+        return b''
+
+    def finish(self):
+        while self.read(1 << 20):
+            pass
+        if self.xz.unused_data or self.fh.read(1):
+            raise tarfile.ReadError('there is data after the end of the xz stream')
+        if self.tail != bytes(2 * tarfile.BLOCKSIZE):
+            raise tarfile.ReadError('the tar has no end')
+
+
+@contextlib.contextmanager
+def _reading(path):
+    """The .tar.xz at `path`, to go through once in order; on leaving, the rest of it is read and checked too."""
+    with open(path, 'rb') as fh:
+        xz = _Xz(fh)
+        with tarfile.open(fileobj=xz, mode='r|') as tf:
+            yield tf
+        xz.finish()
 
 
 @contextlib.contextmanager
@@ -119,7 +149,7 @@ def _same(path, src, top):
                 if not a:
                     return True
     got = set()
-    with tarfile.open(path, 'r:xz') as tf:
+    with _reading(path) as tf:
         for m in tf:
             p = os.path.join(src, os.path.relpath(m.name, top))
             got.add(m.name)
@@ -134,7 +164,6 @@ def _same(path, src, top):
                 ok = not m.isdir() or os.path.isdir(p)
             if not ok:
                 raise tarfile.TarError(f'{m.name} differs from the folder')
-        _drain(tf)
     missing = ({top} | {f'{top}/{e}' for e in _entries(src)}) - got
     if missing:
         raise tarfile.TarError(f'{len(missing)} entries missing, {min(missing)} first')
@@ -197,7 +226,7 @@ def seed_scratch(bundle, sandbox, dst):
         os.makedirs(tmp)
         top, p = '/'.join(map_parts(bundle.map)), None
         try:
-            with tarfile.open(src, 'r:xz') if src else contextlib.nullcontext(()) as tf:
+            with _reading(src) if src else contextlib.nullcontext(()) as tf:
                 for m in tf:
                     got = re.fullmatch(rf'{top}/([\w-]+)/scratch/(.+)', m.name)
                     name = os.path.basename(m.name)
@@ -210,8 +239,6 @@ def seed_scratch(bundle, sandbox, dst):
                     with tf.extractfile(m) as fh, open(p, 'wb') as to:
                         shutil.copyfileobj(fh, to)
                     p = None
-                if src:
-                    _drain(tf)
         except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:      # a convenience: the run goes on
             log.warning(f'{src}: not all scratch files of the last run could be read: {e}')
             if p and os.path.exists(p):           # half a file

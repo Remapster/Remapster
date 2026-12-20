@@ -426,7 +426,7 @@ def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, h
                 out.append(f'stop: {n["why"]}')
                 if SN.load(bundle).get('state') != 'ended':
                     wrap_up(bundle, n, out, repo, heavy)
-                out += [f'  {c}' for c in n['commands']]
+                out += [f'  {c}' for c in n['left'] + n['commands']]
                 return 0, out
             if n.get('cause'):
                 out.append(n['why'])

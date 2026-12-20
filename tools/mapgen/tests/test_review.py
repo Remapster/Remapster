@@ -267,7 +267,12 @@ class BeforeTheLoop(unittest.TestCase):
         self.assertEqual(nxt['commands'][0], 'mapgen run 900')
         R.start(self.b, 'Akaden', 'people added notes')
         R.take(self.b, [finding('decorator', 'low')], {})                  # the map follows it: only a low finding
-        self.assertEqual(R.next_step(self.b)['step'], 'done')
+        self.assertEqual((R.next_step(self.b)['step'], R.next_step(self.b)['left']), ('done', []))
+        doc = F.load(self.b)
+        doc['findings'][-1]['severity'] = 'med'                            # as after the last fixes of a third review
+        F.save(self.b, doc)
+        self.assertEqual(R.next_step(self.b)['left'][0], 'still open, the last fixes were not reviewed (1):')
+        self.assertIn(f'{doc["findings"][-1]["id"]} med', R.next_step(self.b)['left'][1])
 
     def test_order(self):
         self.assertEqual(R.next_step(self.b)['step'], 'surveyor')

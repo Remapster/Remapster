@@ -149,7 +149,7 @@ def print_next(bundle):
     if n.get('errors'):
         print('  errors:')
         print('\n'.join(f'    - {e}' for e in n['errors']))
-    for c in n['commands']:
+    for c in n.get('left', []) + n['commands']:
         print(f'  {c}')
     for line in pending_lines(bundle):
         print(f'  {line}')
