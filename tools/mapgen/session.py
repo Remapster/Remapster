@@ -132,10 +132,16 @@ def start_run(bundle, role, cwd, **entry):
     doc = load(bundle)
     r = role_doc(doc, role)
     r['cwd'] = cwd
-    e = {'round': len(r['runs']) + 1, 'start': now(), **entry}
+    e = {'round': len(r['runs']) + 1, 'start': now(), 'start_s': int(time.time()), **entry}
     r['runs'].append(e)
     save(bundle, doc)
     return e
+
+
+def began(e, key='start'):
+    """When a run (or with `part_start` its present part) began, in seconds: the stamp alone is an hour off in the hour
+    that the clocks repeat in autumn."""
+    return e.get(key + '_s') or time.mktime(time.strptime(e[key], '%Y-%m-%dT%H:%M:%S'))
 
 
 def stem(role, e):

@@ -687,7 +687,21 @@ class SideTests(unittest.TestCase):
         shut = np.zeros(self.wall.shape, bool)
         shut[:, 10] = True
         only = known & (np.arange(30) > 10)                                      # nothing known on the left: as before
+        a[:, :10] = np.nan
         self.assertTrue((compose.nearest_side(a, only, every, shut) == 9).all())
+
+    def test_a_strip_shut_in_by_walls(self):
+        """All of it is beside a wall, so none of its heights are clear: it keeps its own, not those across the wall."""
+        walls = np.zeros((20, 30), bool)
+        walls[:, [10, 14]] = True
+        a = np.zeros((20, 30))
+        a[:, 11:14] = 6
+        a[5, 12] = np.nan                                                        # a hole in it
+        known = np.ones(a.shape, bool)
+        known[:, 9:16] = False
+        got = compose.nearest_side(a, known, np.ones(a.shape, bool), walls)
+        self.assertTrue((got[:, 11:14] == 6).all())
+        self.assertTrue((got[:, :10] == 0).all())
 
     def test_small_patches_join_their_own_side(self):
         h = np.where(np.arange(30) < 10, 0.0, 6.0) * np.ones((20, 1))

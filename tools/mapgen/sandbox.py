@@ -1772,6 +1772,7 @@ def _check_handoff(entries, p):
     the owner; made a list) and an `applies_to` object (the brief and the sheets read its keys), and no trace of the art
     outside the `by` fields. SystemExit on a problem."""
     from . import notes as N
+    from .looked import is_box
     if not isinstance(entries, list) or any(not (isinstance(f, dict) and isinstance(f.get('id'), str) and f['id']
                                                  and isinstance(f.get('text'), str) and f['text']) for f in entries):
         raise SystemExit(f'{p}: want a list of entries, each with an id and a text')
@@ -1780,6 +1781,8 @@ def _check_handoff(entries, p):
         if not isinstance(f.get('applies_to', {}), dict):
             raise SystemExit(f'{p}: {f["id"]}: applies_to must be an object such as {{"box": [u0, v0, u1, v1]}}, '
                              f'{{"sub_area": 456}} or {{"feature": "_6j0"}}')
+        if 'box' in f.get('applies_to', {}) and not is_box(f['applies_to']['box']):
+            raise SystemExit(f'{p}: {f["id"]}: the box must be four numbers, [u0, v0, u1, v1] in px')
         to = f.get('for')
         to = [to] if isinstance(to, str) else to
         if to is not None and not (isinstance(to, list) and all(x in readers for x in to)):

@@ -558,7 +558,7 @@ def once_more(bundle, by):
     doc = record(bundle)
     _history(doc, by, 'the review is sent back once more for its cells')
     _write(bundle, doc)
-    SN.update_run(bundle, ROLE, once_more=(SN.last_run(bundle, ROLE).get('once_more', 0)) + 1)
+    SN.update_run(bundle, ROLE, once_more=looked.sent(bundle) + 1)
 
 
 def set_cap(bundle, n, by):

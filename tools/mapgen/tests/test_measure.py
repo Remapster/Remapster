@@ -5,7 +5,7 @@ The height maps are named fixtures (FIXTURES), built in px from shapes, never fr
 - `street`: a street at 0 yalm (u 80..480, v 80..480) and a raised one at 6 yalm east of it (u 480..880), with an
   existing drawing whose wall-1 runs along the step;
 - `stacked_245`: rooms 458 (upper, 6.1 yalm) and 461 (lower, -5.9 yalm) of Lower Jeuno, their floors and doors read
-  from the committed zones/245/map1 (walkable.geojson and features.geojson, map units times 4): layer L0 shows 458 over
+  from zones/245/map1 as committed in AT_245 (walkable.geojson and features.geojson, map units times 4): layer L0 shows 458 over
   the street, and walls round 461; layer `lower` shows 461 alone. brief.md holds their Rooms rows;
 - `doorways`: room 7 (0 yalm, u 400..600, v 400..560), its floor running on west through the entrance _in (its
   sub-area box outside, before the door) into the street, an inner door _mid in a wall at u 500, and _up, a door of
@@ -31,7 +31,7 @@ from tools.mapgen.tests.test_svgq import Q
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 AGENT = os.path.join(REPO, 'tools', 'mapgen', 'agent')
-ZONE_245 = os.path.join(REPO, 'zones', '245', 'map1')
+AT_245 = '90d23cb'
 PPY = 3.2                                    # px per yalm
 SIZE = 2048
 GRID = 1024                                  # the fixtures' height maps: 2 px per pixel, as a level map is
@@ -77,9 +77,11 @@ def fixture_street(d):
 
 
 def zone_features(name):
-    """A committed 245 GeoJSON's features in px (map units times 4)."""
-    with open(os.path.join(ZONE_245, name), encoding='utf-8') as fh:
-        fc = json.load(fh)
+    """A 245 GeoJSON's features in px (map units times 4), as commit AT_245 has it: the map changes with every run."""
+    r = subprocess.run(['git', 'show', f'{AT_245}:zones/245/map1/{name}'], cwd=REPO, capture_output=True)
+    if r.returncode:
+        raise unittest.SkipTest(f'zones/245 of commit {AT_245} is not in this clone')
+    fc = json.loads(r.stdout)
     return [(f['properties'], shapely.affinity.scale(shape(f['geometry']), 4, 4, origin=(0, 0)))
             for f in fc['features']]
 

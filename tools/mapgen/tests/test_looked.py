@@ -2,6 +2,7 @@
 it back for the rest (the owner's condition, 2026-12-20)."""
 import json
 import os
+import shutil
 import tempfile
 import time
 import unittest
@@ -129,6 +130,11 @@ class TestNeeded(unittest.TestCase):
             self.put('round.json', {'loop': 1, 'review': k})
             self.assertEqual(L.needed(self.tmp.name, self.drawn, []), every)
         self.assertIsNone(L.needed(self.tmp.name, None, 'all'))               # the cut failed: not "nothing to see"
+
+    def test_a_box_that_is_none(self):
+        for bad in ('H-8', [1, 2, 3], [1, 2, 3, None], [1, 2, 3, float('nan')], {'x': 1}):
+            self.put('round.json', {'loop': 1, 'review': 2, 'handoffs': [{'id': 'h', 'text': 'x', 'applies_to': {'box': bad}}]})
+            self.assertEqual(L.needed(self.tmp.name, self.drawn, ['B-2']), ['B-2', 'O-15'], bad)
 
 
 class TestSentBack(Base):
@@ -277,6 +283,62 @@ class TestSentBack(Base):
         self.assertEqual(code, 0, text)
         self.once()
 
+    def test_again_without_a_transcript_is_once(self):
+        """The coordinator's one --again is one part, not also the send-back mg had left."""
+        self.review(1)
+        for part in (1, 2, 3):
+            self.opens(1, 'no-transcript', part=part)
+        self.assertEqual(self.go()[0], 1)
+        R.once_more(self.b, 'Bev')
+        code, text = self.go()
+        self.assertEqual((code, SN.last_run(self.b, 'reviewer')['part']), (1, 2), text)
+
+    def test_an_accept_is_for_the_map_it_was_given_on(self):
+        self.stopped_below()
+        R.accept(self.b, 'reviewer', 'Bev', 'it is fine')
+        got = SN.last_run(self.b, 'reviewer')['looked']
+        self.assertEqual(L.verdict(self.b, got), 'on')
+        e = SN.last_run(self.b, 'reviewer')
+        SN.start_run(self.b, 'reviewer', '.', loop=e['loop'], review=e['review'], map='edited', cells_needed=TEN)
+        none = {'needed': TEN, 'opened': [], 'missing': TEN, 'problem': None}
+        self.assertEqual((L.sent(self.b), L.verdict(self.b, none)), (0, 'back'))
+        self.assertEqual(L.verdict(self.b, {**none, 'problem': 'no transcript'}), 'stop')
+
+    def test_a_review_from_before_the_count(self):
+        """run.json of an older mg: the cells it told the reviewer, not every drawn one."""
+        self.review(1)
+        self.go()
+        SN.start_run(self.b, 'reviewer', '.', loop=1, review=2, cells_changed=['A-5'])
+        folder = sandbox.folder_of(self.b, 'reviewer')
+        with open(os.path.join(folder, 'views', 'cells', 'index.json'), 'w') as fh:
+            json.dump({'drawn': TEN}, fh)
+        os.remove(os.path.join(folder, 'round.json'))                         # agent-in's, read-only
+        with open(os.path.join(folder, 'round.json'), 'w') as fh:
+            json.dump({'loop': 1, 'review': 2}, fh)
+        self.assertEqual(L.count(self.b, None)['needed'], ['A-5'])
+
+    def test_the_second_part_of_a_new_session(self):
+        """The first part had to start a new session: the second resumes that one, with the short message."""
+        self.review(1)
+        self.opens(1, *TEN[:5])
+        real = A.looked_enough
+
+        def new(*a, **kw):
+            if SN.last_run(self.b, 'reviewer').get('part', 1) == 1:
+                SN.update_run(self.b, 'reviewer', new_session=True)
+            return real(*a, **kw)
+        with mock.patch.object(A, 'looked_enough', new):
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertNotIn('New session', self.message('reviewer', '1-2'))
+        self.assertIn('SENT BACK', self.message('reviewer', '1-2'))
+
+    def test_the_hour_the_clocks_repeat(self):
+        e = {'start': '2026-10-25T02:30:00', 'start_s': 1792888200.0}
+        self.assertEqual(SN.began(e), 1792888200.0)
+        self.assertEqual(SN.began({'start': SN.stamp(1.8e9)}), 1.8e9)
+        self.assertAlmostEqual(SN.start_run(self.b, 'surveyor', '.')['start_s'], time.time(), delta=5)
+
     def test_the_cut_failed(self):
         self.review(1)
         with mock.patch('tools.mapgen.sandbox.cut_cells', return_value=('the cell pictures failed', 'all')):
@@ -381,9 +443,35 @@ class TestSentBack(Base):
         SN.clear_done(self.b, 'reviewer')
         self.assertEqual(self.step(launcher=A.ByHand(), done='reviewer'), 1)
         self.assertIn('no transcript', self.said[-1])
+        self.assertIn('run note 900 --role reviewer --agent-id ID', self.said[-1])
         R.accept(self.b, 'reviewer', 'Bev', 'I watched it')
         self.assertEqual(self.step(launcher=A.ByHand()), 0, self.said)
         self.once()
+
+    def test_by_hand_with_its_transcript(self):
+        """The noted id finds it, for both parts; the reviewer's message is printed again for the second."""
+        self.review(1)
+        self.opens(1, *TEN[:5])
+        self.said = []
+        U.launcher_of(self.b, 'fake', self.canned.name, self.root)
+        while (A.in_flight(self.b) or [''])[0] != 'reviewer':
+            self.assertEqual(self.step(launcher=U.Fake()), 0, self.said)
+        home = tempfile.TemporaryDirectory()
+        self.addCleanup(home.cleanup)
+        log = os.path.join(home.name, 'projects', 'p', 's', 'subagents', 'agent-a1.jsonl')
+        os.makedirs(os.path.dirname(log))
+        shutil.copy(U.Fake().transcript(self.b, 'reviewer'), log)
+        SN.update_run(self.b, 'reviewer', launched='agent-tool')
+        U.note_agent(self.b, 'reviewer', 'a1')
+        with mock.patch.dict(os.environ, {'CLAUDE_CONFIG_DIR': home.name}):
+            self.assertEqual(self.step(launcher=A.ByHand(), done='reviewer'), 0, self.said)
+            self.assertIn('SENT BACK', self.said[-1])
+            self.assertTrue(any('run note 900 --role reviewer' in x for x in self.said))
+            U.Fake().open(self.b, TEN[5:])
+            shutil.copy(U.Fake().transcript(self.b, 'reviewer'), log)
+            self.assertEqual(self.step(launcher=A.ByHand(), done='reviewer'), 0, self.said)
+        self.once()
+        self.assertEqual(SN.last_run(self.b, 'reviewer')['looked']['missing'], [])
 
 
 class TestFigures(Base):

@@ -33,7 +33,7 @@ After a review with a medium or worse finding for a role, the earliest role with
 
 Both commands can be stopped and run again at any time. Never wrap them in the machine's heavy lock: they take it themselves.
 
-**Agents started by hand** (Windows, Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. When it has finished: `./mg advance <map> --done <role>`, which prints the next one.
+**Agents started by hand** (Windows, Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Note the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When an agent has finished: `./mg advance <map> --done <role>`, which prints the next one.
 
 ## When it stops
 

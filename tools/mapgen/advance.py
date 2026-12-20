@@ -199,6 +199,9 @@ class ByHand:
         from . import session as SN
         SN.clear_done(bundle, role)
         SN.update_run(bundle, role, launched=self.name)
+        if role == S.REVIEWER:                    # its transcript is read for the cells it opened
+            out.append(f'the reviewer\'s agent: note its id once it has one, `mapgen run note {bundle.map} --role {role} '
+                       '--agent-id ID`, so that the cells it opens can be counted')
         out.append(f'next: start (or resume) the remapster-{role} agent with this message, then run '
                    f'`mapgen advance {bundle.map} --done {role}` when it has finished:')
         out.append(text)
@@ -264,7 +267,7 @@ def launch(bundle, role, launcher, out, repo='.'):
     from . import session as SN
     e = SN.last_run(bundle, role) or {}
     if SN.part_due(e) and not e.get('part_start'):
-        SN.update_run(bundle, role, part_start=SN.now())
+        SN.update_run(bundle, role, part_start=SN.now(), part_start_s=int(time.time()))
     launcher.launch(bundle, role, SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo), out, repo)
     SN.put(bundle, starting=None)
 
@@ -295,7 +298,7 @@ def finish_agent(bundle, role, started, launcher, out, repo='.', heavy=contextli
     ended = os.path.getmtime(p) if os.path.exists(p) else time.time()
     e = SN.last_run(bundle, role) or {}
     if e.get('part_start'):                       # sent back: its first part has its own time
-        started = time.mktime(time.strptime(e['part_start'], '%Y-%m-%dT%H:%M:%S'))
+        started = SN.began(e, 'part_start')
     got = launcher.result(bundle, role)           # Stop when the session itself failed: nothing is taken
     e = SN.figures(bundle, role, start=SN.stamp(started), finished=SN.stamp(ended), wall_s=round(ended - started, 1),
                    **got) if e.get('part', 1) > 1 else SN.figures(bundle, role, finished=SN.stamp(ended),
@@ -371,7 +374,7 @@ def send_back(bundle, got, launcher, out, repo='.'):
     role, e = S.REVIEWER, SN.last_run(bundle, S.REVIEWER)
     first = {k: e[k] for k in ('start', 'finished', 'result', 'usage', 'session_total', *SN.ADDED) if k in e}
     SN.update_run(bundle, role, parts=e.get('parts') or [first], part=e.get('part', 1) + 1, launched=None, pid=None,
-                  part_start=None, feedback=L.back_text(bundle, got), failed=False)
+                  part_start=None, new_session=False, feedback=L.back_text(bundle, got), failed=False)
     out.append(f'the reviewer goes back to its session, the same review: {len(got["missing"])} cells not looked at')
     go_back(bundle, launcher, out, repo)
 

@@ -1077,7 +1077,7 @@ After the decorator the map is composed and the reviewer looks at it, cell by ce
 
 **The cells it looks at** (2026-12-20, `looked.py`). A full review (the first and the 8th of a loop) needs every drawn cell; the others need the changed cells and their neighbours, and the places of the open findings, the new notes and the new handoffs. When the session ends, mg reads its transcript and counts the cells whose pictures of the map were opened with Read. Listing a cell does not count. A picture counts at zoom 4 or closer, for every cell it shows whole when those are 6 at most, a wider one for its middle cell only.
 - A needed cell missing: mg sends the same session back once, with the missing cells named.
-- After that, 90% of the needed cells is enough. Below it, or without a transcript, the run stops for the coordinator: `review --again` or `accept <map> reviewer`.
+- After that, 90% of the needed cells is enough. Below it, or without a transcript, the run stops for the coordinator: `review --again` or `accept <map> reviewer`. The transcript of an agent started by hand is found by the id given with `run note <map> --role reviewer --agent-id ID`.
 - A review that is sent back is still the same review: one number, one of the 8, one entry in the findings' history. Its cells add up over its parts, its findings are merged once, after the count, and its time and cost are the sum, shown per part.
 - The reviewer writes a few words on each cell (`coverage` in its delta, kept in `findings.json`, not sent to the roles).
 

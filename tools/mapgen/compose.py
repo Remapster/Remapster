@@ -607,13 +607,14 @@ def nearest(a, known):
 
 def nearest_side(a, known, within, apart):
     """As `nearest`, but a pixel of `within` takes the value of the nearest known one it reaches without crossing
-    `apart`, the pixels of drawn walls. Where none is reached it is `nearest` again."""
-    out, have = np.where(known, a, 0), known & ~apart
+    `apart`, the pixels of drawn walls. A side with no known pixel starts from its own finite values in `a`; with none
+    of those either it is `nearest` again."""
+    have = known & ~apart
     if not have.any():
         return nearest(a, known)
     free = within & ~apart
     out = np.where(have, a, 0)
-    for _ in range(sum(a.shape)):
+    while True:
         todo = free & ~have
         got = np.zeros(have.shape, bool)
         for sh, ax in ((1, 0), (-1, 0), (1, 1), (-1, 1)):
@@ -625,7 +626,10 @@ def nearest_side(a, known, within, apart):
             out[new] = np.roll(out, sh, ax)[new]
             got |= new
         if not got.any():
-            break
+            got = free & ~have & np.isfinite(a)
+            if not got.any():
+                break
+            out[got] = a[got]
         have |= got
     return np.where(have, out, nearest(out, have))
 

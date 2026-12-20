@@ -409,7 +409,8 @@ class AgentOutTests(Sandbox):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(PX_DRAWING)
         for bad, want in (({'id': 'x'}, 'want a list'), ([{'id': 'x', 'text': 'as the art shows'}], '"art"'),
-                          ([{'id': 'x', 'text': 'a wall', 'applies_to': [0, 0, 10, 10]}], 'must be an object')):
+                          ([{'id': 'x', 'text': 'a wall', 'applies_to': [0, 0, 10, 10]}], 'must be an object'),
+                          ([{'id': 'x', 'text': 'a wall', 'applies_to': {'box': 'H-8'}}], 'four numbers')):
             with open(self.path('out', 'findings.json'), 'w') as fh:
                 json.dump(bad, fh)
             with self.assertRaises(SystemExit) as e:

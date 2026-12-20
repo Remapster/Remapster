@@ -18,6 +18,7 @@ its parts, and over its further runs while the map is the same, and nothing is m
 import calendar
 import hashlib
 import json
+import math
 import os
 import re
 import time
@@ -70,12 +71,18 @@ def _bounds(geometry):
     return [min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)] if pts else None
 
 
+def is_box(v):
+    """Four finite numbers, as a person or a role writes a box."""
+    return isinstance(v, (list, tuple)) and len(v) == 4 and all(
+        isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in v)
+
+
 def place_of(folder, entry):
     """The px box of a note or handoff in the reviewer's sandbox: its box, its room's floor or its feature; None when it
     names no place."""
     a = entry.get('applies_to') or {}
     if a.get('box'):
-        return a['box']
+        return a['box'] if is_box(a['box']) else None
     for key, name, prop in (('sub_area', 'rooms.geojson', 'sub_area'), ('feature', 'features.geojson', 'rid')):
         if a.get(key) is None:
             continue
@@ -193,15 +200,16 @@ def opened(transcript, since, folder):
 # ---- the count ----------------------------------------------------------------------------------------------------------
 
 def of_review(bundle):
-    """The reviewer's runs for the review its last run is for, that one last."""
+    """The reviewer's runs for the review its last run is for, on the same map, that one last. After a person's edit of the
+    map the cells are looked at anew, and nobody has accepted that yet."""
     from . import session as SN
     runs = SN.runs(bundle, ROLE)
     if not runs:
         return []
-    key = (runs[-1].get('loop'), runs[-1].get('review'))
+    key_of = lambda e: (e.get('loop'), e.get('review'), e.get('map'))
     out = []
     for e in reversed(runs):
-        if (e.get('loop'), e.get('review')) != key:
+        if key_of(e) != key_of(runs[-1]):
             break
         out.insert(0, e)
     return out
@@ -217,11 +225,9 @@ def count(bundle, transcript):
     want = e.get('cells_needed')
     if want is None:                              # the cut failed: the reviewer may have made the pictures itself
         drawn = (_json(os.path.join(folder, 'views', 'cells', 'index.json')) or {}).get('drawn')
-        want = needed(folder, drawn, 'all')
-    since = time.mktime(time.strptime(e['start'], '%Y-%m-%dT%H:%M:%S'))
-    now = opened(transcript, since, folder) if want != [] else []
-    seen = set(now or []).union(*([x['looked']['opened'] for x in of_review(bundle) if x.get('looked')
-                                   and x.get('map') == e.get('map')] or [()]))
+        want = needed(folder, drawn, e.get('cells_changed', 'all'))
+    now = opened(transcript, SN.began(e), folder) if want != [] else []
+    seen = set(now or []).union(*([x['looked']['opened'] for x in of_review(bundle) if x.get('looked')] or [()]))
     problem = None
     if want is None:
         problem = 'nobody knows which cells are drawn (the cell pictures failed)'
@@ -244,10 +250,10 @@ def verdict(bundle, got):
     runs = of_review(bundle)
     if any(e.get('cells_accepted') for e in runs):
         return 'on'
-    if sent(bundle) < SENDS + sum(e.get('once_more', 0) for e in runs) and (got['missing'] or got['problem']):
-        # without a transcript only the coordinator sends it back
-        if not got['problem'] or any(e.get('once_more') for e in runs):
-            return 'back'
+    asked = max(e.get('once_more', 0) for e in runs)            # sends in all the coordinator has allowed
+    # without a transcript only the coordinator sends it back
+    if (got['missing'] or got['problem']) and sent(bundle) < (asked if got['problem'] else max(SENDS, asked)):
+        return 'back'
     if got['problem']:
         return 'stop'
     return 'on' if not got['missing'] or len(got['needed']) - len(got['missing']) >= ENOUGH * len(got['needed']) else 'stop'
@@ -273,8 +279,14 @@ def why_stopped(bundle):
 
 
 def commands(bundle):
+    from . import session as SN
     from .review import mapgen
-    return [f'send it back once more: {mapgen("review", bundle.map, "--again", "--by", "WHO")}, then '
+    e = SN.last_run(bundle, ROLE) or {}
+    by_hand = e.get('launched') == 'agent-tool' and (e.get('looked') or {}).get('problem')
+    note = [f'note the id of the agent you started, so that its transcript is found: '
+            f'{mapgen("run", "note", bundle.map, "--role", ROLE, "--agent-id", "ID")}, then '
+            + mapgen('advance', bundle.map, '--done', ROLE)] if by_hand else []
+    return note + [f'send it back once more: {mapgen("review", bundle.map, "--again", "--by", "WHO")}, then '
             + mapgen('wait', bundle.map),
             f'or take the review as it is: {mapgen("accept", bundle.map, ROLE, "--by", "WHO", "--why")} \'...\', then '
             + mapgen('wait', bundle.map)]

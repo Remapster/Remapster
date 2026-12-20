@@ -419,7 +419,7 @@ def at_work(bundle, role):
     owner decides)."""
     doc = SN.load(bundle)
     e, log = SN.last_run(bundle, role), transcript(SN.role_doc(doc, role)['session'])
-    since = time.mktime(time.strptime(e['start'], '%Y-%m-%dT%H:%M:%S'))
+    since = SN.began(e)
     quiet = f', quiet for {(time.time() - os.path.getmtime(log)) / 60:.0f} min' if log else ''
     return f'the {role}, round {e["round"]}: {(time.time() - since) / 60:.0f} min since agent-in{quiet}'
 
