@@ -65,14 +65,11 @@ The facts in [v1 section 1.2](SPEC-v1.md#12-lower-jeuno-facts-that-shape-the-des
                                                                          AGENT (blank SVG, freehand)
                                                                             │  drawing.svg, labels.json
                                                                             ▼
-                                                     drawcheck (against the data) ─► compose (shading, labels,
-                                                                                      grid, hand work) ─► map.svg
-                                                                                                │
-                                                     check (data, drawing, Spalose's art) ◄─────┘ ─► report ─► review
+                                                     compose (shading, labels, grid, hand work) ─► map.svg ─► review
+                                                                                                      │
+                                                     check (data, drawing, Spalose's art) ◄───────────┘ ─► report
 ```
 
-
-**Removed 2026-12-19** (tooling plan, P2): the drawing goes to `compose` with no `drawcheck`; `check` is a report the reviewer does not wait for.
 Everything left of the agent is deterministic. The agent's output is two committed files, `drawing.svg` and `labels.json`. `compose` turns them into `map.svg`, adding height shading, labels, the grid and any hand work carried over.
 
 ## 3. Conventions
@@ -758,8 +755,8 @@ Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's 
 
 **Notes and status files**, in the map's folder, one pair per role (`tools/mapgen/notes.py`):
 - `<role>.notes.json`: instructions and things to look at for that role on this map. Each note says who wrote it, when, why, its `kind` and, when it helps, what it `applies_to` (a sub-area id, a box, a feature id). Amended 2026-12-17 (the owner): notes are instructions the role follows with judgement, not a rigid system. A note may give exact px ranges, none, or a direction in words; `applies_to` is required only for the kinds the tools act on, and nothing checks that an element of the output is tagged with a note's id. Amended 2026-12-18 (the owner): a note's words are never converted, so a place a person gives in px is never multiplied again (on 230 the decorator's copy of "the bend at about (912,1668) px" read (3648,6672)). Only a place marked as map units (`map units`, `m.u.`, `u`, `v`) gets its px added beside it, in the drawing roles' sandboxes and the brief (`layout.px_gloss`); `applies_to.box` stays in map units in the file and is converted. Since section 21 only people write notes; a role hands facts forward as findings in its status file. Kinds the tools act on: `exclude` (~~drawcheck and ~~the brief expect nothing there; drawing it is not an error), `floor` (the reason a piece of floor is not walkable) and `review` (a spot the review sheets crop). The brief prints the cartographer's notes and `agent-in` places `cartographer.notes.json`.
-- `<role>.status.json`: the role's state, decisions, findings and history, and the owner's approvals: who, when, the commit, and the git blobs of the approved inputs, so a rerun can tell whether they changed (`notes.stale`). `check` reads the findings from here.
-- Notes are agent inputs, so the sandbox's leak check (`sandbox.TRACES`) covers them: no Spalose art and no description of his map of the zone. `python -m tools.mapgen notes <map>` checks the format, the leak and the approvals.
+- `<role>.status.json`: the role's state, decisions, handoff and history, and the git blobs of its runs' inputs, so a rerun can tell whether they changed (`notes.stale`).
+- Notes are agent inputs, so the sandbox's leak check (`sandbox.TRACES`) covers them: no Spalose art and no description of his map of the zone. `python -m tools.mapgen notes <map>` checks the format and the leak.
 
 `metadata/mapgen/<map>.json` keeps only `params` (and the hide hook's `hidden`); its findings and review spots move to these files. `brief.md` is generated and moves to `build/mapgen/<map>/` (the run folder since section 24). A map with an extraction keeps its level height maps (compose's tone source) in `build/mapgen/<map>/heights/`: only the layer maps are in `zones/`.
 
@@ -792,7 +789,7 @@ Dropped 2026-12-17 (the owner: superfluous): the *explained* check, that every p
 
 ~~**Process, both roles.** Each role has 3 rounds of its check (`drawcheck.log`, `decorcheck.log`). `compose --preview` (`--role decorator` for the decorator, which prints decorcheck's errors instead of drawcheck's geometry) runs at most 3 times per round: it logs each run to `preview.log` with the round it leads up to and refuses a fourth. `verify` fails on more than 3 previews before any round, on a `preview/map.png` with no `preview.log`, and on a scratch file that imports the pipeline's code (`tools.mapgen`, `preview_check`), which would run a check without its log. This is remy's default after cartographer pass 2 used the free check as a search (`probe_edges.py`); the owner may change `sandbox.PREVIEWS`.~~
 
-**Status.** `decorator.status.json` records the decorator's runs and the owner's approval, as for the other roles. The owner's approval of the cartographer's drawing records its blob, so `notes` reports it as stale if the drawing changes.
+**Status.** `decorator.status.json` records the decorator's runs, as for the other roles.
 
 ## 20. Stairs move to the decorator
 
@@ -813,7 +810,7 @@ Added 2026-12-15, the owner's decision after decorator pass 2 of 245: "shift one
 Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare for stress testing against other cities + exploring single-map outdoor maps and rules for those + exploring single-map dungeon maps and rules for those + exploring multi-map areas and rules for those. To prepare, build the pipeline for what currently works (Lower Jeuno, and potentially other city maps). We'll iterate afterward." Phase 2, the queue that runs the roles on many maps (the orchestrator skill `remapster-pipeline`, the issues, the Action), is specified in `SPEC-queue.md`, in phase 2's own pull request; this section is what it builds on.
 
 **The interface with phase 2.**
-- The pipeline's agents are an orchestrator (the phase 2 skill `remapster-pipeline`) and three role agents. Each role agent is a fresh subagent, loaded with its role skill and started in its sandbox. `agent-in` builds the sandbox; `agent-out` checks the outputs and copies them to `zones/`. These two are the only way to run a role.
+- The pipeline's agents are an orchestrator (the phase 2 skill `remapster-pipeline`) and four role agents. Each role is one session for the whole run, started by mg in its sandbox and resumed each round with mg's own message (section 29). `agent-in` builds the sandbox; `agent-out` checks the outputs and copies them to `zones/`. `run` calls both.
 - The skills live in `.claude/skills/`. Codex users link `.agents/skills` to it themselves; the repository has no link.
 - Before any role, on each machine and checkout, the data stages run (`all <map>`): they fill the map's folders in the work root (section 24), which `agent-in` and the checks read. `agent-in` regenerates the brief itself.
 
@@ -821,10 +818,10 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 |---|---|
 | `agent-in <map> --role R [--force]` | make or refresh a role's sandbox in the map's run folder (section 29) |
 | `agent-out <map> --role R` | check the sandbox and the outputs (the surveyor's trim by `extract cover`), copy them to `zones/`, take the role's answers and handoff, and record the run; a failure copies nothing (22.7) |
-| `stale <map>` | each role, stale or not, and why |
-| `notes <map>` | check the notes and status files: format, leaks, approved outputs changed since |
-| `notes pending <map> --role R --by WHO --what WHY` | record the role's current outputs as pending, so a later role may build on them |
-| `notes approve <map> --role R --by WHO (--what ANSWER \| --pr URL)` | record an approval |
+| `stale <map>` | each role, stale or not, and why; the outputs that wait for the owner's merge |
+| `notes <map>` | check the notes and status files: format, leaks; the outputs that wait for the owner's merge |
+| `notes pending <map> --role R --by WHO --what WHY` | record the role's current inputs and outputs by hand (`run` does it) |
+| `notes approve <map> --role R --by WHO (--what ANSWER \| --pr URL)` | the owner's approval by hand, before a merge |
 | `sheets <map>` | write the review sheets for the map's PR to `docs/mapgen/sheets/<zone>/map<N>/` |
 
 **Skills.** Each role is a folder `.claude/skills/remapster-<role>/`: `SKILL.md` (frontmatter `name` and `description`) opens with an overview an orchestrator can plan from (what the role reads and writes, when it reruns, its commands, what done means), and a detail file holds the role's instructions (`trimming.md`, `drawing.md`, `decorating.md`, the former `tools/mapgen/agent/*.md`, made map-independent). The scripts stay in `tools/mapgen/`; the skills call the CLI. `agent-in` copies the skill folder into the sandbox's `skill/`, pinned by its committed git blob like the style files, so `verify` (L11) still checks the agent's instructions and leaves them out of the leak grep. `view.py` stays in `tools/mapgen/agent/`. Commands in the skills are written as `mapgen <args>`, one alias for the full `uv run ... python -m tools.mapgen`, so they read the same in every shell. What was particular to 245 in the surveyor's instructions (the five problems, what to keep) moved to 245's `surveyor.notes.json`.
@@ -835,7 +832,7 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 
 **Findings, not notes.** Notes are for people: only people write them. A role writes `out/notes.md` (its report) and, optionally, `out/findings.json` (a list of `{id, text, applies_to}`), which `agent-out` merges into its status file, replacing the role's earlier findings (a renamed or dropped one does not linger), stamped with the role and the date. This narrows section 18's "any role may write notes for a later one". The brief prints the surveyor's and the cartographer's findings under "Findings of the earlier roles", leaving out any that fail the leak check.
 
-**Real inputs and `stale`.** An approval records the git blobs of the role's inputs and of what it made:
+**Real inputs and `stale`.** A run records the git blobs of the role's inputs and of what it made:
 
 | role | `inputs` (files in `zones/<zone>/map<N>/`) | `outputs` |
 |---|---|---|
@@ -843,9 +840,9 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 | cartographer | `cartographer.notes.json`, the data stages' outputs (`frame.json`, `walkable.geojson`, `edges.geojson`, `features.geojson`) and the surveyor's outputs | `drawing.svg` |
 | decorator | `decorator.notes.json`, `drawing.svg`, the data stages' and the surveyor's outputs | `decor.svg`, `labels.json` |
 
-The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no approval (no status file counts), or one of its recorded inputs differs from the file as checked out (HEAD in a clean checkout; an uncommitted edit counts too, so `stale` shows the effect of a notes edit before it is committed), or a new file matches (a new layer); every later role is stale after it. Skill and tool edits never make a role stale. The game map and texture maps are not in git and are not recorded.
+The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no run on record (a new map), or one of the inputs its last run recorded (or the end of the last review loop, which checked the notes added since) differs from the file as checked out (HEAD in a clean checkout; an uncommitted edit counts too, so `stale` shows the effect of a notes edit before it is committed), or a new file matches (a new layer); every later role is stale after it. Skill and tool edits never make a role stale. The game map and texture maps are not in git and are not recorded.
 
-**Approvals.** An approval holds `by`, `at`, `commit`, `inputs`, `outputs`, and either `what` (the owner's answer, approved by hand) or `pr` (the pull request whose merge is the approval). `notes approve` writes one from the files as committed, refuses while any of them has uncommitted changes, sets the state to `approved` and clears `pending`. `notes pending` records the role's outputs and inputs under `pending`: `notes` does not flag them~~, and `decorcheck` accepts a pending drawing, also when the cartographer was never approved~~; `next`, `stale` and the PR show what is pending (section 29). `outputs` holds what the approvals of sections 18 to 20 called `inputs`; 245's status files are migrated, with the inputs recorded from the files the owner approved at 4abd7db.
+**Approval.** Only the owner approves, and approving is merging the map's pull request. Nothing records it: outputs that are the files on `origin/master` are approved, outputs that differ are pending (git blobs, no network: a stale `origin/master` only delays it). `stale` and `notes` list the pending ones. `notes approve` is for the owner, to approve outputs no merge has brought there yet: it writes `by`, `at`, `commit`, `inputs`, `outputs` and `what` or `pr` from the files as committed. Older status files hold such approvals; their `inputs` still count for `stale`.
 
 **The leak check skips `by`.** In notes and status files, and in the findings a role leaves, the leak check (`sandbox.TRACES`) reads every key and value except the `by` fields, so a runner named Spalose can sign them. The brief prints no `by`.
 
@@ -915,24 +912,24 @@ They replace the height tables, scanlines and ASCII dumps the agents wrote for t
 
 ### 22.5 Role agents with a small context
 
-Each role has a Claude Code agent definition, `.claude/agents/remapster-<role>.md`: tools `Bash, Read, Write, Edit`, `model: opus`, `effort: medium` (the owner: stay on Opus at medium effort until results are consistent), and five lines that point at `skill/<detail>.md` in the sandbox, ask for the brief once, explain `previous/`, and forbid `agent-out`. The orchestrator starts a role with the Agent tool's `subagent_type: remapster-<role>`, giving the map key, the sandbox and any feedback.
+Each role has a Claude Code agent definition, `.claude/agents/remapster-<role>.md`: tools `Bash, Read, Write, Edit`, `model: opus`, `effort: medium` (the owner: stay on Opus at medium effort until results are consistent), and five lines that point at `skill/<detail>.md` in the sandbox, ask for the brief once, explain `previous/`, and forbid `agent-out`. mg starts the role's session with it and resumes that session each round, with a message mg writes itself (section 29): nobody adds feedback. Where the coordinator starts the agents, it uses the type `remapster-<role>` and mg's printed message, word for word.
 
-What such a subagent loads, measured with Claude Code 2.1.346 (a diagnostic subagent that called no tool):
+What such an agent loads, measured with Claude Code 2.1.346 (a diagnostic subagent that called no tool):
 - Tools: Bash, Read, Write and Edit only. No MCP tools and no Agent tool, so it cannot start helpers.
 - No skill listing. The skill text comes from the sandbox's pinned copy, which it reads itself.
 - It still loads the user's global CLAUDE.md files and auto-memory index, whatever they hold. Agent frontmatter cannot turn them off; an orchestrator that wants none can run where the user has none.
 - `effort` is honoured: `medium` gave `reasoning_effort` 10 and `low` gave 5.
 - The diagnostic used 7.3k tokens in all, against about 28k of system prompt and tools for the general subagents of the city runs.
 
-**Codex.** Codex 0.177.4 has no per-agent tool list. Its `spawn_agent` takes a task name, a message and optional `model` and `reasoning_effort`, and the child gets the parent's tools. The binary knows `.codex/agents/<name>.toml` roles (`name`, `description`, `developer_instructions`, `model`, `model_reasoning_effort`, `sandbox_mode`), but in this build no tool parameter selects one. The equivalent of a role subagent is a separate `codex exec` per role attempt, run from the repository root:
+**Codex.** Codex 0.177.4 has no per-agent tool list. Its `spawn_agent` takes a task name, a message and optional `model` and `reasoning_effort`, and the child gets the parent's tools. The binary knows `.codex/agents/<name>.toml` roles (`name`, `description`, `developer_instructions`, `model`, `model_reasoning_effort`, `sandbox_mode`), but in this build no tool parameter selects one. The equivalent of a role agent is one `codex exec` session per role for the whole run, started by hand from the repository root with the message mg prints, and resumed with `codex exec resume <session id> "<message>"` each later round:
 
 ```
 codex exec --cd <repo> -s workspace-write -c model_reasoning_effort="medium" \
   -c developer_instructions="<the body of .claude/agents/remapster-<role>.md>" \
-  -o <file for its last message> "<map key, sandbox, feedback>"
+  -o <file for its last message> "<the message `mg run --launcher agent-tool` printed>"
 ```
 
-`workspace-write` lets it write only inside the checkout, with no network. `codex debug prompt-input` with the same flags shows the instructions in place and the tools that remain: the shell (`exec`), the clock, and the agent tools; there were no MCP servers to drop on this machine, and `--disable apps|browser_use|computer_use` changed nothing here. The orchestrator reads the role's last message from the `-o` file. Codex reads skills from `.agents/skills` (section 21), but the role reads its pinned copy in the sandbox either way.
+`workspace-write` lets it write only inside the checkout, with no network. `codex debug prompt-input` with the same flags shows the instructions in place and the tools that remain: the shell (`exec`), the clock, and the agent tools; there were no MCP servers to drop on this machine, and `--disable apps|browser_use|computer_use` changed nothing here. The coordinator reads the role's last message from the `-o` file, then runs `advance <map> --done ROLE`. Codex reads skills from `.agents/skills` (section 21), but the role reads its pinned copy in the sandbox either way.
 
 ### 22.6 Reading less
 
@@ -943,9 +940,9 @@ Both drawing skills and the role agents say to read `brief.md` once, with the Re
 Two stages can fail: the surveyor (its trim fails `extract cover` at `agent-out`) and `compose` (a file it cannot read). An output `agent-out` cannot take, from any role, is handled the same way. A sandbox that fails L11 is always refused: a leak is never accepted.
 
 - The failure is recorded in the role's status file, `compose`'s in `reviewer.status.json`. Nothing is copied to `zones/`.
-- `run` sends it back by itself (section 29). A stage has at most 3 extra runs per review loop (`review.RERUNS`), then the run stops for the owner.
-- The owner raises the cap with `reruns <map> --cap N --by OWNER`.
-- `accept <map> surveyor --by WHO --why W` lets the failed trim through as it is, before the cap is reached too. It is recorded with the errors and listed by `check`, `stale` and the PR. A failed `compose` made no map, so there is nothing to accept.
+- `run` sends it back by itself (section 29). A stage has at most 3 extra runs per review loop (`review.RERUNS`), then the run stops for the coordinator, who has the final say (the owner, 2026-12-17). `--by` names the coordinator, and the PR says what they did.
+- `reruns <map> --cap N --by WHO` sends the role back for more runs.
+- `accept <map> surveyor --by WHO --why W` accepts the failed trim as it is, with a written reason, before the cap is reached too. It is recorded with the errors and listed by `check`, `stale` and the PR. A failed `compose` made no map, so there is nothing to accept.
 
 ### 22.8 The rooms' floors are given
 
@@ -997,7 +994,7 @@ Added 2026-12-16, the owner's decisions. The pipeline writes nothing short or mi
 
 Recast (`build/third_party/`) is a build tool, not pipeline output, and stays in the repository's `build/`. A cache is shared by every worktree on the machine, so a branch with a different `trim.json` must rerun `extract build <map>` before its checks.
 
-**Out of git.** The run reports (`docs/mapgen/reports/`) and the replay of `trim.json` (`zones/<zone>/map<N>/extract/`) leave git. The review sheets (`docs/mapgen/sheets/`, written by `sheets <map>` for the map's PR) stay. ~~`drawcheck`, `decorcheck`,~~ the brief, `agent-in`, the sheets and `extract sheet` read the replay from the cache. Approvals (section 21) recorded the replay's blobs as the surveyor's outputs and the later roles' inputs. They record `trim.json` alone now, which stands for its replay since tool edits never make a role stale; `stale` and `notes` ignore the extract entries older approvals hold, so 245's approvals stand.
+**Out of git.** The run reports (`docs/mapgen/reports/`) and the replay of `trim.json` (`zones/<zone>/map<N>/extract/`) leave git. The review sheets (`docs/mapgen/sheets/`, written by `sheets <map>` for the map's PR) stay. ~~`drawcheck`, `decorcheck`,~~ the brief, `agent-in`, the sheets and `extract sheet` read the replay from the cache. Approvals (section 21) recorded the replay's blobs as the surveyor's outputs and the later roles' inputs. The records have `trim.json` alone now, which stands for its replay since tool edits never make a role stale; `stale` and `notes` ignore the extract entries of older ones.
 
 **Archive.** When a map's PR has merged, its run is archived: one `tar.xz` (Python's `tarfile`, on every platform) in `archive/`, read back whole before `runs/<zone>/map<N>/` is deleted. `archive <map>` does one by hand, `archive --sweep` every run that has ended and whose map PR has merged; no other command archives. A run at work is never archived, nor one whose agent got its sandbox and has not finished, unless `--force` says that agent is dead (`fresh` too). Only one archiving runs at a time (`archive/.lock`). The folder is set aside as `.map<N>.archiving` meanwhile; after a stop the next archiving, or the next command on the map, puts it back or ends its deletion. A run is merged when the decorator's outputs in its `decor-in/out/` are the files on `origin/master` in the map's `zones/` folder (git blobs, no network; a stale `origin/master` only delays it). A run that never reached the decorator, or whose outputs were edited by hand after `agent-out`, waits for `archive <map>`.
 
@@ -1090,7 +1087,7 @@ After the decorator the map is composed and the reviewer looks at it, cell by ce
 3. With only low findings open, or none, the loop ends. The low ones go in the PR for the owner. A note written while the reviewer worked gets another review first.
 4. A loop has at most 8 reviews. After the fixes for the 8th it ends, those fixes unreviewed.
 
-**Reviewing again.** On a finished map a person adds notes (`notes add`) or speaks on a finding (`findings reply`). When notes changed, the next `run` opens a new loop by itself; `review <map> --by WHO` opens one in any case. The reviewer checks the new notes first.
+**Reviewing again.** On a finished map a person adds notes (`notes add`) or speaks on a finding (`findings reply`). A run that is going is not changed: notes go in before it, or wait for the next one, unless the owner says otherwise. When notes changed, the next `run` opens a new loop by itself; `review <map> --by WHO` opens one in any case. The reviewer checks the new notes first.
 
 **The loop's record** is `reviewer.status.json` in the map's folder, written only by `review.py`: per loop who opened it and why, the reviews with what was open after each and the steps redone, and how it ended.
 
@@ -1099,7 +1096,7 @@ After the decorator the map is composed and the reviewer looks at it, cell by ce
 | `next <map>` | the next step, why, and its command; on a finished map also the open findings of medium severity and worse |
 | `review <map> --by WHO [--why W]` | open a new loop on a finished map |
 | `findings list <map> [--agent R] [--open] [--status S] [--cell C]` | the findings |
-| `findings reply <map> F012 --by WHO --text T [--status S] [--severity V]` | a person's word on one, which settles it |
+| `findings reply <map> F012 --by WHO --text T [--status S] [--severity V]` | a person's word on one, which settles it; to have a low one fixed, `--severity med` |
 | `findings render <map>` | `review.md` and the PR's section, in the run's `review/` |
 | `notes add <map> --role R --by WHO --id ID --kind K --text T --why W [--box ...] [--finding F012]` | a person's note for a role (`--role reviewer`: only to check) |
 
@@ -1123,7 +1120,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 `mapgen run <map>` takes a map from its data to a pull request's text. Each role is one session for the whole run, started by mg and resumed each round. How to drive it: the skill [`remapster-coordinator`](../../.claude/skills/remapster-coordinator/SKILL.md).
 
-**One step** (`run`, `run.py` and `advance.py`): `agent-out` for the session that has finished, a commit, what comes next that needs no agent (the data stages on a new run, `compose`), then `agent-in` and the launch of the next role, detached. It returns at once. `wait` repeats it until the run ends or stops for the owner. Both can be stopped and started at any time; everything they know is in the run folder and the map's files. One map has one `run` at a time.
+**One step** (`run`, `run.py` and `advance.py`): `agent-out` for the session that has finished, a commit, what comes next that needs no agent (the data stages on a new run, `compose`), then `agent-in` and the launch of the next role, detached. It returns at once. `wait` repeats it until the run ends or stops. Both can be stopped and started at any time; everything they know is in the run folder and the map's files. One map has one `run` at a time.
 
 | launcher | how |
 |---|---|
@@ -1139,9 +1136,9 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 **What a role leaves** in `out/`: its outputs (`trim.json`; `drawing.svg`; `decor.svg` and `labels.json`), `replies.json` (section 27), `handoff.json`, `[{id, for, text, applies_to}]` for later roles, `reviewer` or `owner` (the whole list; unchanged, the last one stands, and `[]` clears it), and `notes.md`, kept as `notes/<role>.md`. Roles never write notes files.
 
-**When something fails**, the same session gets the error word for word: a trim that fails its cover, an output that is missing or cannot be read. A failed `compose` goes to the role whose file it could not read, then through every later role. After 3 extra runs of a stage in a loop the run stops for the owner (22.7).
+**When something fails**, the same session gets the error word for word: a trim that fails its cover, an output that is missing or cannot be read. A failed `compose` goes to the role whose file it could not read, then through every later role. After 3 extra runs of a stage in a loop the run stops and the coordinator decides (22.7).
 
-**Commits.** One after each `agent-out`, each `compose` and each review, with the map's folder in `zones/` and its ornament file, by `ownerName` and `ownerEmail` of `local.settings.json` (else git's user), ending with `commitTrailer` if set. The roles' outputs are recorded as pending the owner's check; merging the PR approves them.
+**Commits.** One after each `agent-out`, each `compose` and each review, with the map's folder in `zones/` and its ornament file, by `ownerName` and `ownerEmail` of `local.settings.json` (else git's user), ending with `commitTrailer` if set. Merging the PR approves the roles' outputs (section 21).
 
 **The end.** `check` (a report) and `sheets` run, the sheets are committed, and `<run>/pr/body.md` has the PR's text: how the run ended, the findings, failures let through, decisions, times and session ids.
 
@@ -1155,11 +1152,11 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 | `wait <map>` | steps until the run ends or stops; run it in the background |
 | `advance <map> --done ROLE` | the step for agents started by hand |
 | `accept <map> surveyor --by WHO --why W` | let a trim through that fails its cover |
-| `reruns <map> --cap N --by OWNER` | more extra runs |
+| `reruns <map> --cap N --by WHO` | more extra runs |
 | `decide <map> --what W --why Y --by WHO` | log a decision for the owner; it goes in the PR and reaches no role |
 | `timings <map>` | the run's times and costs |
 | `doctor [--smoke]` | what this machine lacks for a run |
-| `fresh <map> --by WHO` | start the map over: archive the run, remove what its runs made and commit that. People's notes, hand work in `map.svg` and `findings.json` stay, its open findings withdrawn |
+| `fresh <map> --by WHO` | start the map over: archive the run, remove what its runs made and commit that. People's notes, hand work in `map.svg` and `findings.json` stay, its open findings withdrawn. `--force`: its agent is dead |
 | `archive <map>`, `archive --sweep` | section 24 |
 
 **Wrappers.** `mg` (mapgen), `mgpy` (Python with the packages the tools need) and `xi` (ximap), at the repository root and in each sandbox, with `.cmd` twins for Windows. They run from any folder.

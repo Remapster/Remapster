@@ -11,10 +11,10 @@ Run `./mg` from the repository root (`mg.cmd` on Windows). A map key is the zone
 
 ## Run a map
 
-1. `git fetch`, then a branch of its own from `origin/master`: `pipeline/<map key>-<n>`. One map per branch.
+1. `git fetch`, then a branch of its own from `origin/master`: `pipeline/<map key>-<n>`. One map per branch. Notes people have for this run go in now (below).
 2. `./mg doctor`. Put right every `missing` line. `warning` lines do not stop a run.
 3. `./mg run <map>`. It runs the data stages and starts the surveyor.
-4. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops for the owner (exit 1). A full run takes hours; you are free meanwhile.
+4. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops and needs you (exit 1). A full run takes hours; you are free meanwhile.
 5. When it has ended, open the pull request (below).
 
 Both commands can be stopped and run again at any time. Never wrap them in the machine's heavy lock: they take it themselves.
@@ -30,36 +30,35 @@ Both commands can be stopped and run again at any time. Never wrap them in the m
 | a session failed (usage limit, API error, reboot) | fix the cause or wait, then `./mg run <map>`: the session goes on |
 | the data stages failed | read the error; often a missing install or too little memory (`./mg doctor`). Then `./mg run <map>` |
 | no owner to commit as, or git refuses the commit | fix git or `local.settings.json`, then `./mg run <map>` |
-| a stage used its 3 extra runs, or a review was sent too often | **ask the owner**: more runs (`./mg reruns <map> --cap N --by OWNER`), or let a surveyor's trim through (`./mg accept <map> surveyor --by WHO --why W`) |
-| a crash in mg itself | fix the tool in its own pull request from `master`, then go on |
+| a stage used its 3 extra runs, or a review was sent too often | you decide: send the role back for more runs (`./mg reruns <map> --cap N --by YOU`), or accept a surveyor's trim as it is, with your reason (`./mg accept <map> surveyor --by YOU --why W`). The pull request says which, and that it was you |
+| a crash in mg itself | stop the run. Fix the tool in its own pull request from `master`, then start the map over (below) on a branch that has the fix. Going on with the same run is the owner's choice |
 
 Then `./mg wait <map>` again.
 
-Also the owner's: findings for `data` and `compose`, findings still open at the end (`./mg next <map>` lists the medium ones and worse: nobody reviewed the last fixes), and anything that changes what the map should show. Give them in the pull request; they do not stop the run.
+The owner's: findings for `data` and `compose`, findings still open at the end (`./mg next <map>` lists the medium ones and worse: nobody reviewed the last fixes), and anything that changes what the map should show. Give them in the pull request; they do not stop the run.
 
 ## Say something about the map
 
 - **A person's wish for a role**: `./mg notes add <map> --role R --by WHO --id ID --kind K --text T --why W [--box U0 V0 U1 V1] [--finding F012]`. Only what a person asked for, in their words. The box is in map units (px / 4).
-- **A person's word on a finding**: `./mg findings reply <map> F012 --by WHO --text T [--status accepted]`. It settles the finding.
+- **A person's word on a finding**: `./mg findings reply <map> F012 --by WHO --text T [--status accepted]`. It settles the finding. To have a low finding fixed, add `--severity med`, or write a note: on its own, an open low finding sends nobody back.
 - **What you saw or decided yourself**: `./mg decide <map> --what W --why Y --by WHO`. It goes in the pull request and reaches no role.
 - **Read the findings**: `./mg findings list <map> --open`.
 
-Notes may be added while a run is going; the next role or review gets them.
+**A run that is going is never changed.** Notes and replies go in before it starts. Once it runs, add one only when the owner says to apply it to this run; otherwise it waits for the next one.
 
 ## Commits
 
-mg commits the map's files after every role, compose and review, and the review sheets at the end. It takes your changes in the map's folder with the next step. Commit by hand only:
-
-- notes or replies added after the run ended, when you do not run it again;
-- approvals (below).
+mg commits the map's files after every role, compose and review, and the review sheets at the end. It takes your changes in the map's folder with the next step. Commit by hand only notes or replies added after the run ended, when you do not run it again; the `git` line of `./mg doctor` says who such a commit is by.
 
 Never commit anything from the work root: renders are Square Enix data. Tool fixes never go on a map's branch.
 
 ## The pull request
 
 1. Push the branch. `gh pr create --title "Map generation: <zone name> (<map key>)" --body-file <run>/pr/body.md`, with your signature added to the body. `<run>` is `$(./mg workdir)/runs/<zone>/map<N>`.
-2. For each role that ran: `./mg notes approve <map> --role R --by WHO --pr <URL>`. Commit the status files and push. The owner's merge is the approval; until then the outputs count as pending. `./mg notes <map>` must be clean.
+2. `./mg notes <map>` must be clean. It lists the outputs that are not on `origin/master` as pending.
 3. Leave the run folder: changes asked for in the review go on in the same sessions.
+
+Only the owner approves, and merging the pull request is the approval. There is nothing to record. `notes approve` is the owner's command; do not run it.
 
 **Changes asked for on the pull request**: add them as notes (or finding replies), `./mg review <map> --by WHO`, then `run` and `wait`. Push, and replace the body with the new `pr/body.md`.
 
@@ -67,14 +66,20 @@ Never commit anything from the work root: renders are Square Enix data. Tool fix
 
 ## Start over
 
-`./mg fresh <map> --by WHO` archives the run and commits the removal of everything its runs made. People's notes, hand work in `map.svg` and the findings stay, the open ones withdrawn. Then run the map as above. Ask the owner first when the map is already on `master`.
+Ask the owner first when the map is already on `master`.
+
+1. Branch first, as in step 1 above. When the last run's pull request has not merged, branch from its branch instead and merge `origin/master` in: people's notes and the findings are there.
+2. `./mg fresh <map> --by WHO` archives the run and commits, on this branch, the removal of everything its runs made. People's notes, hand work in `map.svg` and the findings stay, the open ones withdrawn.
+3. Go on from step 2 of "Run a map".
+
+`fresh` and `archive` refuse while an agent may be at work. Add `--force` only when you know that agent is dead.
 
 ## Other commands
 
 | command | what it does |
 |---|---|
 | `./mg timings <map>` | time and cost per role and step |
-| `./mg stale <map>` | roles whose approval no longer stands, and why |
+| `./mg stale <map>` | roles whose inputs changed since they ran, and what waits for the owner's merge |
 | `./mg archive <map>` | archive one run by hand |
 | `./mg check <map>`, `./mg sheets <map>` | the report and the review sheets again |
 

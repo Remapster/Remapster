@@ -93,7 +93,7 @@ class Loop(unittest.TestCase):
 
     def test_a_held_review_is_sent_again(self):
         """p4-notes 1 and 5: a delta that may have lost a med+ finding is no clean review: the reviewer sends it again,
-        as the same review; after the extra runs the owner decides."""
+        as the same review; after the extra runs the coordinator decides."""
         R.start(self.b, 'runner', 'x')
         told = {}
         rnd = R.take(self.b, {'summary': 'all good'}, {}, told=told)
@@ -334,12 +334,13 @@ class Failures(unittest.TestCase):
         self.assertEqual((nxt['step'], nxt['errors']), ('owner', ['cover: error 4']))
         self.assertIn('has used its 3 extra runs', nxt['why'])
         self.assertIn('mapgen accept 900 surveyor', nxt['commands'][0])
-        self.assertIn('mapgen reruns 900 --cap N --by OWNER', nxt['commands'][-1])
+        self.assertIn('mapgen reruns 900 --cap N --by WHO', nxt['commands'][-1])
         with self.assertRaises(SystemExit) as e:
             R.may_rerun(self.b, 'surveyor')
         self.assertIn('accept it', str(e.exception))
         R.may_rerun(self.b, 'cartographer')                                 # another stage has its own count
         R.set_cap(self.b, 4, 'Akaden')
+        self.assertEqual(R.raised_md(self.b), [f'- extra runs per stage per loop set to 4, by Akaden on {N.today()}'])
         self.assertEqual(R.reruns_left(self.b, 'surveyor'), 1)
         R.may_rerun(self.b, 'surveyor')
         R.start(self.b, 'runner', 'x')

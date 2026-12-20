@@ -38,7 +38,7 @@ class Doctor(unittest.TestCase):
     def test_nothing_set_up(self):
         rows = self.rows(which=lambda c: None, gb=3.2)
         self.assertEqual({k: v[0] for k, v in rows.items()},
-                         {'settings': 'missing', 'FFXI': 'missing', 'owner': 'missing', 'claude': 'warning',
+                         {'settings': 'missing', 'FFXI': 'missing', 'owner': 'missing', 'git': 'warning', 'claude': 'warning',
                           'rsvg-convert': 'missing', 'Recast': 'missing', 'memory': 'warning'})
         self.assertIn('build-recast', rows['Recast'][1])
         self.assertIn('3.2 GB free', rows['memory'][1])
@@ -49,6 +49,11 @@ class Doctor(unittest.TestCase):
         os.makedirs(os.path.dirname(path))
         open(path, 'w').close()
         with mock.patch('tools.mapgen.bake.BAKE_BIN', os.path.join('build', 'third_party', 'bin', 'bake')):
+            self.assertIn('no name and email', self.rows()['git'][1])
+            for key, value in (('name', 'The Owner'), ('email', 'other@example.org')):
+                subprocess.run(['git', '-C', self.repo, 'config', f'user.{key}', value], check=True)
+            self.assertEqual(self.rows()['git'][0], 'warning')
+            subprocess.run(['git', '-C', self.repo, 'config', 'user.email', 'owner@example.org'], check=True)
             rows = self.rows()
             self.assertEqual({v[0] for v in rows.values()}, {'ok'}, rows)
             self.assertNotIn('example.org', str(rows))

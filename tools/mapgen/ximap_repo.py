@@ -272,7 +272,7 @@ def warnings(place, paths):
                     stale = {}
             for r in ([role] if role else list(stale)):
                 if stale.get(r):
-                    out.append((path, f'the {r}\'s approval does not cover zones/ now ({"; ".join(stale[r])}); see '
+                    out.append((path, f'the {r} is stale ({"; ".join(stale[r])}); see '
                                       f'`mapgen stale {key}`'))
                     break
         if name == 'map.svg':

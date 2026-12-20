@@ -33,16 +33,16 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg wait 246` | go on until the run ends or stops; in the background |
 | `./mg advance 246 --done ROLE` | the same step for agents started by hand |
 | `./mg next 246` | what comes next, and why |
-| `./mg accept 246 surveyor --by WHO --why W`, `./mg reruns 246 --cap N --by OWNER` | let a failed trim through; allow more extra runs |
+| `./mg accept 246 surveyor --by WHO --why W`, `./mg reruns 246 --cap N --by WHO` | the coordinator's: accept a failed trim; allow more extra runs |
 | `./mg review 246 --by WHO` | a new review loop on a finished map |
 | `./mg notes add 246 --role R --by WHO --id ID --kind K --text T --why W` | a person's note |
 | `./mg findings list\|reply\|render 246` | the map's findings |
 | `./mg decide 246 --what W --why Y --by WHO` | log a decision for the owner |
-| `./mg notes approve 246 --role R --by WHO --pr URL` | record an approval (SPEC 21) |
-| `./mg notes 246`, `./mg stale 246` | check the notes and status files; which approvals no longer stand |
+| `./mg notes 246`, `./mg stale 246` | check the notes and status files; the roles whose inputs changed since they ran. Both list what waits for the owner's merge |
+| `./mg notes approve 246 --role R --by WHO --what ANSWER` | the owner's approval by hand; a merged PR needs none (SPEC 21) |
 | `./mg timings 246` | times and costs |
 | `./mg sheets 246` | the PR's review sheets, in `docs/mapgen/sheets/` |
-| `./mg fresh 246 --by WHO` | start the map over, keeping people's notes and the findings |
+| `./mg fresh 246 --by WHO` | start the map over, keeping people's notes and the findings (`--force`, here and for `archive`: its agent is dead) |
 | `./mg archive 246`, `./mg archive --sweep` | archive a run; every ended run whose map PR has merged, then prune old archives |
 | `./mg doctor [--smoke]` | what this machine lacks; `--smoke` also asks claude for an answer |
 | `./mg agent-in\|agent-out 246 --role R` | one role's sandbox by hand (`run` does this) |

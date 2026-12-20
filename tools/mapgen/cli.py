@@ -9,8 +9,9 @@ probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartog
 `agent-out <map>` takes its outputs into zones/ (the surveyor's once its cover check passes). `drawsheet <map> <name> [--against map.png ...]` writes the owner's local review sheet
 for the composed map into the run's review/<name>/, and `sheets <map>` the committed one for the map's pull request
 into docs/mapgen/sheets/ (SPEC 21). `notes <map>` checks the map's notes and status files (SPEC 18), `stale <map>` lists
-the roles whose approval no longer stands, `notes approve <map> --role R --by WHO (--what ANSWER | --pr URL)` records
-an approval, `notes pending <map> --role R --by WHO --what WHY` a role's outputs as pending (SPEC 21) and `notes add
+the roles whose inputs changed since they ran, `notes approve <map> --role R --by WHO (--what ANSWER | --pr URL)` records
+the owner's approval by hand (merging the pull request needs none), `notes pending <map> --role R --by WHO --what WHY` a
+role's inputs and outputs (SPEC 21) and `notes add
 <map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. `next <map>` says what step comes
 next on the map, review loop included, and `review <map> --by WHO` starts a new review loop on a finished map (SPEC
 27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `findings list <map> [--agent R] [--open]
@@ -19,7 +20,7 @@ next on the map, review loop included, and `review <map> --by WHO` starts a new 
 review.md and the pull request's section into the run's review/, and `findings migrate <map>` moves the reviews of before
 2026-12-19 into findings.json. `run <map>` takes the run one step on (the
 data stages, the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
-stops for the owner; `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
+stops; `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the owner. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
 geometry (`view -h`). `workdir` prints the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
@@ -157,14 +158,10 @@ def print_next(bundle):
 
 
 def pending_lines(bundle):
-    """One line per role whose outputs wait for the owner's check (`notes pending`; the owner approves at the PR)."""
+    """One line per role whose outputs are not on origin/master: the owner approves them by merging the PR."""
     from . import notes
-    out = []
-    for role in notes.ROLES:
-        p = notes.status(bundle, role).get('pending', [])
-        if p:
-            out.append(f'{role}: pending the owner\'s check (at the PR): {p[-1].get("what", "")}, {p[-1].get("at", "")}')
-    return out
+    return [f'{role}: pending, the owner approves by merging the pull request: {", ".join(files)}'
+            for role, files in notes.pending(bundle).items()]
 
 
 def final_compose(bundle):
@@ -374,10 +371,8 @@ def main(argv=None):
         for m in a.maps:
             probs = notes.problems(Bundle(m))
             print(f'{m}: ' + ('notes and status files clean' if not probs else '\n  ' + '\n  '.join(probs)))
-            for role in notes.ROLES:
-                if notes.pending(Bundle(m), role):
-                    print(f'{m}: {role}: a change pending the owner\'s re-check: '
-                          f'{notes.status(Bundle(m), role)["pending"][-1].get("what", "")}')
+            for line in pending_lines(Bundle(m)):
+                print(f'{m}: {line}')
             from . import review
             if review.summary(Bundle(m)):
                 print(f'{m}: reviewer: {review.summary(Bundle(m))}')
@@ -387,7 +382,7 @@ def main(argv=None):
         from . import notes, review
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
-                print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'approved, up to date'))
+                print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'up to date'))
             for line in pending_lines(Bundle(m)):
                 print(f'{m}: {line}')
             print(f'{m}: reviewer: {review.summary(Bundle(m)) or "never reviewed"}')
@@ -462,7 +457,7 @@ def main(argv=None):
     if a.stage == 'reruns':
         from . import review
         if len(a.maps) != 1 or a.cap is None or not a.by:
-            p.error('reruns <map> --cap N --by OWNER: the extra runs per failed stage per review loop')
+            p.error('reruns <map> --cap N --by WHO: the extra runs per failed stage per review loop')
         b = Bundle(a.maps[0])
         review.set_cap(b, a.cap, a.by)
         print(f'{b.map}: {a.cap} extra runs per failed stage per review loop')

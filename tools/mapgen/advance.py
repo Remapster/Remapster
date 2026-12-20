@@ -6,8 +6,8 @@ same step for a coordinator that starts the agents by hand (the fallback, the on
    line after it), once it has finished: its done file (`<run>/sessions/<role>.done`, the launcher's) is there, or
    the coordinator says so with `--done <role>`. Its wall time goes into the run log and run.json, and agent-out takes
    its outputs (the reviewer's are merged into findings.json).
-2. The roles' outputs not yet recorded as pending or approved are recorded as pending the owner's check (the owner
-   approves at the PR), and the map's files (zones/<zone>/map<N>/ and its ornament file) are committed with the owner
+2. The roles' outputs not yet recorded are recorded with their inputs (pending: the owner approves by merging the
+   PR), and the map's files (zones/<zone>/map<N>/ and its ornament file) are committed with the owner
    as author and committer: `ownerName` and `ownerEmail` in local.settings.json, else the repository's git config
    user.name and user.email, never a name written here. `commitTrailer` in local.settings.json, if set, ends each
    message.
@@ -17,7 +17,7 @@ same step for a coordinator that starts the agents by hand (the fallback, the on
 
 Nothing waits for a decision: an attempt agent-out refuses (a missing or broken output, a trim that fails its cover)
 goes back to the same session with the refusal verbatim, and a compose that fails goes to the role whose file it could
-not read, then through every later role again. After review.RERUNS extra runs it stops for the owner. When the review
+not read, then through every later role again. After review.RERUNS extra runs it stops for the coordinator. When the review
 loop ends, `check` (a report), the review sheets and the PR's text are made (`wrap_up`). Every step's time goes into
 run.json.
 """
@@ -169,7 +169,7 @@ def _commit(bundle, what, repo, paths):
 
 
 def mark_pending(bundle, by='runner'):
-    """Record as pending the owner's check every role's outputs that no pending entry or approval holds. Returns the
+    """Record as pending every role's outputs that no pending entry or approval holds. Returns the
     roles."""
     out = []
     for role in R.AGENTS:
@@ -323,7 +323,7 @@ def finish_agent(bundle, role, started, launcher, out, repo='.', heavy=contextli
 def refusal(bundle):
     """The attempt agent-out refused, while nothing came after it: a step as review.next_step's, the same role again
     with the refusal verbatim (or nothing, when only a person's edit stood in the way: the refresh settles that), the
-    owner's after its extra runs. None otherwise."""
+    coordinator's after its extra runs. None otherwise."""
     from . import session as SN
     doc = SN.load(bundle)
     last = [(x['runs'][-1]['start'], role) for role, x in doc.get('roles', {}).items() if x.get('runs')]

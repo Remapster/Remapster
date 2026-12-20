@@ -126,13 +126,11 @@ class NotesTests(unittest.TestCase):
                                             'findings': [{'id': 'water', 'by': 'surveyor', 'at': '2026-12-15',
                                                           'text': 'the plane is not passable'}]})
         self.assertEqual(N.findings(self.b), {'water': 'the plane is not passable'})
-        self.assertEqual(N.changed(self.b, 'surveyor'), [])
+        self.assertEqual(N.pending(self.b), {})
         with open(trim, 'w') as fh:
             fh.write('{"layers": [1]}\n')
-        (rel, was, now), = N.changed(self.b, 'surveyor')
-        self.assertEqual((rel, was), ('trim.json', blob))
-        self.assertNotEqual(now, blob)
-        self.assertTrue(any('changed since its approval' in p for p in N.problems(self.b)))
+        self.assertEqual(N.pending(self.b), {'surveyor': ['trim.json']})       # no longer what was approved
+        self.assertEqual(N.problems(self.b), [])
 
     def test_a_handoff_replaces_the_findings_of_before(self):
         """The old key goes; an entry that says the same keeps its date."""
@@ -215,9 +213,41 @@ class ApprovalTests(unittest.TestCase):
         return {role: why for role, why in N.stale(self.b)}
 
     def test_new_map_runs_every_role(self):
-        self.assertEqual(self.stale(), {'surveyor': ['no approval'],
-                                        'cartographer': ['no approval', 'after the surveyor'],
-                                        'decorator': ['no approval', 'after the surveyor']})
+        self.assertEqual(self.stale(), {'surveyor': ['it has no run on record'],
+                                        'cartographer': ['it has no run on record', 'after the surveyor'],
+                                        'decorator': ['it has no run on record', 'after the surveyor']})
+
+    def test_merging_approves(self):
+        """What is on origin/master is approved, with nothing recorded; what differs waits for the owner. Either way a
+        role is up to date while its inputs are those of its run."""
+        for role in N.ROLES:
+            N.mark_pending(self.b, role, 'runner', 'pipeline run')
+        self.commit()
+        every = {'surveyor': ['trim.json'], 'cartographer': ['drawing.svg'], 'decorator': ['decor.svg', 'labels.json']}
+        self.assertEqual(N.pending(self.b), every)                     # no origin/master here
+        self.assertEqual(self.stale(), {r: [] for r in N.ROLES})
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+        self.assertEqual(N.pending(self.b), {})
+        self.put('labels.json', '{"labels": []}')
+        self.assertEqual(N.pending(self.b), {'decorator': ['labels.json']})
+        os.remove(os.path.join(self.b.zone, 'labels.json'))
+        self.assertEqual(N.pending(self.b), {'decorator': ['labels.json']})
+        self.git('checkout', '--', '.')
+        self.put('decorator.notes.json', '{"notes": [{}]}')             # a note on a merged map: that role runs
+        self.assertEqual(N.pending(self.b), {})
+        self.assertEqual(self.stale(), {'surveyor': [], 'cartographer': [], 'decorator': ['changed decorator.notes.json']})
+
+    def test_a_note_the_review_answered_makes_no_role_stale(self):
+        """The role did not run for it, the loop that checked it ended."""
+        for role in N.ROLES:
+            N.mark_pending(self.b, role, 'runner', 'pipeline run')
+        self.put('decorator.notes.json', '{"notes": [{}]}')
+        self.assertTrue(self.stale()['decorator'])
+        from tools.mapgen import review
+        ends = {r: N.blobs(self.b, sandbox.ROLES[r].reads) for r in N.ROLES}
+        review._write(self.b, {'format': N.STATUS_FORMAT, 'role': 'reviewer',
+                               'loops': [{'loop': 1, 'rounds': [], 'end': {'how': 'x', 'inputs': ends}}]})
+        self.assertEqual(self.stale(), {r: [] for r in N.ROLES})
 
     def test_inputs_and_the_chain(self):
         for role in N.ROLES:
@@ -250,7 +280,7 @@ class ApprovalTests(unittest.TestCase):
             doc['approvals'][-1]['outputs']['extract/heightmap.ground.webp'] = 'e' * 40
             N._write_status(self.b, role, doc)
         self.assertEqual(self.stale(), {r: [] for r in N.ROLES})
-        self.assertEqual([N.changed(self.b, r) for r in N.ROLES], [[], [], []])
+        self.assertEqual(N.pending(self.b), {})
 
     def test_approve_needs_committed_files_and_an_answer(self):
         with self.assertRaises(SystemExit):
@@ -261,12 +291,13 @@ class ApprovalTests(unittest.TestCase):
         self.assertIn('trim.json', str(e.exception))
 
     def test_pending_then_approve(self):
-        e = N.mark_pending(self.b, 'cartographer', 'runner', 'queue run, awaiting PR')
-        self.assertEqual(N.pending(self.b, 'cartographer'), e['outputs'])
+        N.mark_pending(self.b, 'cartographer', 'runner', 'queue run, awaiting PR')
+        self.assertIn('cartographer', N.pending(self.b))
         self.assertEqual(N.status(self.b, 'cartographer')['state'], 'pending')
         self.commit()
         N.approve(self.b, 'cartographer', 'owner', what='looks right')
-        self.assertEqual(N.pending(self.b, 'cartographer'), {})
+        self.assertNotIn('cartographer', N.pending(self.b))
+        self.assertNotIn('pending', N.status(self.b, 'cartographer'))
 
     def test_record_run(self):
         N.record_run(self.b, 'surveyor', 'cover passed', [{'id': 'w', 'text': 'west strip'}])
