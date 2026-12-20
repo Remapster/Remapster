@@ -520,6 +520,181 @@ if __name__ == '__main__':
     unittest.main()
 
 
+# Plan D ids: traced lines wall-t<hash> in walls.svg; the drawing keeps one (kept), cuts and moves one (moved), adds one
+# by hand. L0's wall-tc0ffe is drawn by nobody.
+T_WALLS = """<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<g id="walls-L0" fill="none" stroke="#e020c0">
+<path id="wall-t1a2b3" data-trace="L0" d="M1008,960 L1008,1056"/>
+<path id="wall-tc0ffe" data-trace="L0" d="M968,980 L1040,980"/>
+</g>
+<g id="walls-L1" fill="none" stroke="#e020c0">
+<path id="wall-t4c5d6" data-trace="L1" d="M960,1040 L1056,1040"/>
+</g>
+</svg>
+"""
+T_DRAWING = """<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<g id="square" data-name="Square">
+<rect id="floor-1" class="rm-f-floor_built" x="900" y="900" width="200" height="200"/>
+<line id="wall-t1a2b3" class="rm-s-wall_built" x1="1008" y1="960" x2="1008" y2="1056"/>
+<path id="wall-t4c5d6.1" class="rm-s-wall_built" d="M960,1046 L1000,1046"/>
+<line id="wall-7" class="rm-s-wall_built" x1="970" y1="1000" x2="970" y2="1050"/>
+</g>
+</svg>
+"""
+FINDINGS = {'format': 'remapster-findings/1', 'map': '900', 'next_id': 9, 'rounds': [], 'findings': [
+    {'id': 'F007', 'agent': 'cartographer', 'cell': 'H-8/b3', 'box': [1000, 1000, 1016, 1016], 'ids': ['wall-1'],
+     'severity': 'med', 'status': 'open', 'title': 'a wall through the square', 'history': []},
+    {'id': 'F008', 'agent': 'decorator', 'cell': 'H-8/b3', 'severity': 'low', 'status': 'open', 'history': []}]}
+
+
+def exact(a, colour):
+    return (a == np.array(colour)).all(-1)
+
+
+@unittest.skipUnless(RSVG, 'needs rsvg-convert')
+class Ids(Base):
+    """--ids: the ids at their lines, coloured by status (plan F.3 #22); --finding (#25); --bold (#26)."""
+
+    def setUp(self):
+        super().setUp()
+        shutil.copy(os.path.join(HERE, '..', 'agent', 'svgq.py'), self.dir)     # agent-in places it beside ximap.py
+
+    def test_statuses_by_traced_id(self):
+        self.put('walls.svg', T_WALLS)
+        self.put('drawing.svg', T_DRAWING)
+        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'texture:all',
+                         '--ids')
+        self.assertIn('-ids', out['texture:L0'])
+        self.assertIn('note: --ids traced: from walls.svg', self.err)
+        self.assertIn('ids: magenta traced, not drawn, green drawn on its traced line', self.err)
+        a = self.image(out['texture:L0'])
+        c = X.ID_COLOURS
+        self.assertTrue(exact(a[100:180, 94:99], c['kept']).any())           # wall-t1a2b3 at x 1008
+        self.assertTrue(exact(a[170:175, 2:60], c['moved']).any())           # wall-t4c5d6.1 at y 1046
+        self.assertTrue(exact(a[90:170, 18:23], c['hand']).any())            # wall-7 at x 970
+        self.assertTrue(exact(a[38:43, 30:60], c['unused']).any())           # wall-tc0ffe, nobody's, at y 980
+        self.assertFalse(exact(a[78:83], c['unused']).any())                 # wall-t4c5d6 is drawn: once, orange
+        b = self.image(out['texture:L1'])
+        self.assertFalse(exact(b, c['unused']).any())                        # L0's traced lines stay off L1's picture
+
+    def test_traced_alone_still_knows_what_is_drawn(self):
+        self.put('walls.svg', T_WALLS)
+        self.put('drawing.svg', T_DRAWING)
+        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'walls:L0', '--ids',
+                         'traced')
+        a = self.image(out['walls:L0'])
+        self.assertTrue(exact(a[100:180, 94:99], X.ID_COLOURS['kept']).any())
+        self.assertFalse(exact(a, X.ID_COLOURS['hand']).any())               # no drawing ids asked for
+
+    def test_old_ids_never_count_as_traced(self):
+        """Before the tracer's t-ids, traced wall-1 and drawn wall-1 are different lines: magenta and red."""
+        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'texture:L0', '--ids')
+        a = self.image(out['texture:L0'])
+        self.assertTrue(exact(a, X.ID_COLOURS['hand']).any())
+        self.assertTrue(exact(a, X.ID_COLOURS['unused']).any())
+        self.assertFalse(exact(a, X.ID_COLOURS['kept']).any())
+
+    def test_missing_walls_is_a_note(self):
+        os.remove(os.path.join(self.dir, 'walls.svg'))
+        self.run_x('crop', '900', '1', '960,960', '1056,1056', '--maps', 'texture:L0', '--ids')
+        self.assertIn('note: --ids traced: no walls.svg', self.err)
+        self.run_x('crop', '900', '1', '960,960', '1056,1056', '--maps', 'texture:L0', '--ids', 'walls', code=X.WRONG)
+
+    def test_finding(self):
+        self.put('findings.json', json.dumps(FINDINGS))
+        out = self.run_x('crop', '900', '1', '--finding', 'F7', '--maps', 'texture:L0')
+        path = out['texture:L0']
+        self.assertIn('F007-944-944-1072-1072-x8', path)                   # the box, 32 px round it, 128 a side, zoom 8
+        a = self.image(path)
+        self.assertTrue(exact(a[440:456, 470:560], X.PURPLE).any())          # the outline at y 1000
+        self.assertTrue(exact(a, X.ID_COLOURS['hand']).any())               # its wall-1
+        self.assertFalse(exact(a, X.ID_COLOURS['floor']).any())             # and nothing else
+        out = self.run_x('crop', '900', '1', '--finding', 'F008', '--zoom', '1', '--maps', 'texture:L0')
+        self.assertIn('F008-', out['texture:L0'])                            # no box: its sub-cell's
+        self.run_x('crop', '900', '1', '--finding', 'F099', '--maps', 'texture:L0', code=X.WRONG)
+        self.assertIn('its ids: F007, F008', self.err)
+        os.remove(os.path.join(self.dir, 'findings.json'))
+        self.run_x('crop', '900', '1', '--finding', 'F007', '--maps', 'texture:L0', code=X.WRONG)
+        self.assertIn('--finding F007: no findings.json', self.err)
+
+    def test_bold(self):
+        thin = self.image(self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps',
+                                     'floorplan')['floorplan'])
+        bold = self.image(self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps',
+                                     'floorplan', '--bold')['floorplan'])
+        self.assertLess(thin[20, 96].sum(), 200)                             # the style's wall, in ink
+        self.assertTrue((bold[10:30, 94:99].sum(-1) < 60).all())             # the same wall, near black, as wide
+        self.assertTrue(np.allclose(bold[2, 2], 189, atol=3), bold[2, 2])  # L0's grey texture, faded
+
+    def test_middle_of_the_part_inside(self):
+        self.assertEqual(X.middle([[(0, 10), (100, 10)]], (50, 0, 150, 20)), (75.0, 10.0))
+        self.assertIsNone(X.middle([[(0, 10), (40, 10)]], (50, 0, 150, 20)))
+        self.assertEqual(X.clip((0, 0), (10, 0), (2, -1, 5, 1)), ((2.0, 0.0), (5.0, 0.0)))
+
+    def test_mark_status(self):
+        t = [X.Item('traced', 'wall-t0a', 'L0', [[(0, 0), (100, 0)]], 'unused'),
+             X.Item('traced', 'wall-t0bx2', 'L0', [[(0, 50), (100, 50)]], 'unused')]
+        d = [X.Item('drawing', 'ledge-t0a.2', 'walls', [[(40, 0.3), (90, 0)]]),
+             X.Item('drawing', 'wall-t0bx2', 'walls', [[(0, 52), (100, 52)]]),
+             X.Item('drawing', 'wall-t0ff', 'walls', [[(0, 9), (1, 9)]]),
+             X.Item('drawing', 'wall-12', 'walls', [[(0, 0), (100, 0)]])]
+        X.mark_status(t, d)
+        self.assertEqual([i.status for i in d], ['kept', 'moved', 'gone', 'hand'])
+        self.assertEqual([i.status for i in t], ['kept', 'moved'])
+
+
+class Coordinates(Base):
+    """Image pixel to map px from each picture's sidecar, and cells to px (plan F.3 #23)."""
+
+    def test_sidecar_round_trip(self):
+        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--ruler', '--maps',
+                         'texture:L0,original')
+        self.assertIn('x = 960 + (ix - 38) / 2, y = 960 + (iy - 58) / 2', self.err)
+        for label in ('texture:L0', 'sheet'):
+            path = out[label]
+            with open(path[:-4] + '.json') as fh:
+                side = json.load(fh)
+            self.assertEqual((side['format'], side['box'], side['zoom']), (X.SIDECAR, [960, 960, 1056, 1056], 2))
+            img = self.image(path)
+            for p in side['panels']:
+                with self.subTest(label=label, panel=p['type']):
+                    ix = p['origin'][0] + (1008 - 960) * p['scale']
+                    iy = p['origin'][1] + (1008 - 960) * p['scale']
+                    self.assertEqual(X.px_of(path, ix, iy), (p['type'], 1008.0, 1008.0))
+                    self.assertGreater(img[int(iy), int(ix), 0], 180)       # MARK's red, in both types
+                    self.assertLess(img[int(iy), int(ix), 1], 60)
+            with self.assertRaises(X.Wrong):
+                X.px_of(path, 1, 1)                                         # the margin
+        with contextlib.redirect_stdout(io.StringIO()) as got:
+            self.assertEqual(self.x.main(['px', out['texture:L0'], '134', '154', '38,58']), X.OK)
+        self.assertEqual(got.getvalue().split('\n')[:2], ['134,154  1008.0,1008.0  H-8/b2  texture:L0',
+                                                           '38,58  960.0,960.0  H-8/a1  texture:L0'])
+
+    def test_no_sidecar(self):
+        self.put(os.path.join('views', 'x.png'), '')
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(self.x.main(['px', os.path.join(self.dir, 'views', 'x.png'), '1', '1']), X.WRONG)
+        self.assertIn('crop it again', err.getvalue())
+
+    def test_cells(self):
+        self.assertEqual(X.cell_box('J-9/d4'), (1312, 1184, 1344, 1216))
+        self.assertEqual(X.cell_box('J-9'), (1216, 1088, 1344, 1216))
+        self.assertEqual(X.cell_name(1312, 1184), 'J-9/d4')
+        self.assertEqual(X.cell_name(1343.9, 1215.9), 'J-9/d4')
+        self.assertIsNone(X.cell_name(10, 10))
+        with self.assertRaises(X.Wrong):
+            X.cell_box('1200,640')
+        self.assertEqual(X.cell_lines(['J-9', '1312', '1184']),
+                         ['J-9  1216,1088 to 1344,1216 px  centre 1280,1152', '1312,1184  J-9/d4'])
+
+    @unittest.skipUnless(RSVG, 'needs rsvg-convert')
+    def test_walls_in_the_reviewers_sandbox(self):
+        """#24: walls.svg works wherever agent-in places it, the reviewer's sandbox too."""
+        self.put('MANIFEST.txt', '# role: reviewer\n')
+        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--maps', 'walls:L0')
+        self.assertIn('walls:L0', out)
+
+
 class Windows(Base):
     """What differs on Windows, checked here: its paths (ntpath), a drive of their own, a console in cp1252, the words
     PowerShell may split, git's CRLF, a checkout with CRLF, and a Pillow without its sized font."""
@@ -569,7 +744,8 @@ class Windows(Base):
                 self.assertEqual(r.returncode, 0, r.stderr.decode(enc, 'replace'))
                 self.assertIn(b'\\u30b8', r.stdout)
                 self.assertNotIn(b'Traceback', r.stderr)
-                self.assertEqual(len(os.listdir(where)), 1)
+                self.assertEqual(sorted(os.listdir(where))[0].rsplit('.', 1)[1], 'json')      # the picture's sidecar
+                self.assertEqual(len([n for n in os.listdir(where) if n.endswith('.png')]), 1)
 
     def test_words_powershell_may_split(self):
         """1200,640 as 1200 640 and --maps a,b as a b still mean what was meant."""

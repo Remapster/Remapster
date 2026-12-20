@@ -1,9 +1,13 @@
 """The `view` command (view.py): camera conventions, drawing pixels to world, the camera height pick, and a render on
 synthetic walls. No DATs; the render test needs moderngl and a headless EGL context and is skipped without them."""
+import argparse
+import json
 import math
 import os
 import tempfile
+import types
 import unittest
+import unittest.mock
 
 import numpy as np
 
@@ -93,6 +97,39 @@ class PixelTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertTrue(view.inside(os.path.join(d, 'a', 'b.png'), d))
             self.assertFalse(view.inside(os.path.join(os.path.dirname(d), 'elsewhere.png'), d))
+
+
+class AtAndOutTests(unittest.TestCase):
+    """--at takes a cell, --out defaults into the sandbox (plan F.3 #27)."""
+
+    def test_at_a_cell(self):
+        self.assertEqual(view.parse_at('H-8'), (1024, 1024))
+        self.assertEqual(view.parse_at('h8/b3'), (1008, 1040))
+        self.assertEqual(view.parse_at('1200,640'), (1200, 640))
+        for bad in ('H-16', 'P-3', 'H-8/e1'):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                view.parse_at(bad)
+        self.assertEqual(view.cell_name(1008, 1040), 'H-8/b3')
+
+    def test_sandbox_out(self):
+        b = types.SimpleNamespace(map='246')
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'frame.json'), 'w') as fh:
+                json.dump({'map': '246'}, fh)
+            self.assertEqual(view.sandbox_out(b, 'v.png', folder=d), os.path.join(d, 'views', 'v.png'))
+            mine = os.path.join(d, 'scratch', 'a.png')
+            self.assertEqual(view.sandbox_out(b, 'v.png', mine, folder=d), mine)
+            with self.assertRaises(ValueError):
+                view.sandbox_out(b, 'v.png', os.path.join(d, 'out', 'a.png'), folder=d)
+            with self.assertRaises(ValueError):
+                view.sandbox_out(types.SimpleNamespace(map='245'), 'v.png', folder=d)
+            with unittest.mock.patch.dict(os.environ, {view.SANDBOX_ENV: d}):
+                self.assertEqual(view.sandbox_out(b, 'v.png'), os.path.join(d, 'views', 'v.png'))
+        with unittest.mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(view.SANDBOX_ENV, None)
+            self.assertIsNone(view.sandbox_out(b, 'v.png'))
+        with tempfile.TemporaryDirectory() as d, self.assertRaises(ValueError):
+            view.sandbox_out(b, 'v.png', folder=d)                       # no frame.json: no sandbox
 
 
 def rasters():

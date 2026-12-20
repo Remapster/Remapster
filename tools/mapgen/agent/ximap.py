@@ -1,6 +1,10 @@
 """Cropped pictures of one map, for every agent of the pipeline and for people (SPEC 26).
 
     ximap crop <zone> <map> <top-left> <bottom-right> [--zoom 1..16] [--gridlines] [--ruler] --maps KEY,KEY,...
+               [--ids [traced,drawing,decor|all]] [--bold]
+    ximap crop <zone> <map> --finding F012 --maps KEY,... [--zoom N] [...]
+    ximap px <picture.png> IX IY [IX IY ...]
+    ximap cell (J-9 | J-9/d4 | X,Y) [...]
     ximap types [<zone> <map>]
 
 A corner is a point in px of the 2048 px map ("1200,640"), a map cell ("H-8") or a sub-cell ("H-8/b3": columns a-d from
@@ -15,6 +19,18 @@ A key with layers takes one after a colon (texture:upper), `all` for each of the
 Each type becomes one PNG; all have the same box and size, so a pixel is the same place in each. Several types also
 give one sheet with a labelled, ruled panel for each. --gridlines draws the map's cells and their 4 x 4 sub-cells with
 their names, --ruler puts a ruler in px of the map round each single picture.
+
+--ids writes element ids on every picture, each at the middle of its line's part inside the box: `drawing` (the
+floorplan's pieces), `decor` (the decor's), `traced` (walls.svg's lines, on a picture of a layer only that layer's), or
+`all`. Colours: a traced line nobody drew yet magenta, a drawn line kept on its traced line green, a drawn line moved
+off it orange, a hand-drawn line red, the decor blue. A line counts as traced by its id (`wall-t3f9a`, `.1` after a
+cut, `ledge-t3f9a` turned into a ledge); before the tracer gave such ids every drawn line is red and every traced one
+magenta. --finding F012 crops the box of that finding in the map's findings.json (with a margin), outlines the box and
+draws its ids. --bold draws the floorplan in thick dark lines over its faded texture map and thickens every overlay.
+
+Each picture gets a sidecar <picture>.json with its box, zoom and the image pixel of the box's corner, so
+`ximap px <picture> IX IY` turns an image pixel into map px (and its cell), on a sheet too. `ximap cell J-9/d4` prints
+a cell's or sub-cell's px box; `ximap cell 1200,640` the cell and sub-cell of a point.
 
 Exit codes: 0 all drawn; 2 wrong arguments, nothing drawn; 3 some types not available, the others drawn; 4 none of them
 available. (1 is a crash: a bug to report.)
@@ -55,9 +71,11 @@ IN_REPO = (HERE == os.path.join(REPO, 'tools', 'mapgen', 'agent')
 
 OK, WRONG, SOME_MISSING, ALL_MISSING = 0, 2, 3, 4
 SIZE = 2048                       # px across the map: every position here is in these
+SIDECAR = 'ximap-picture/1'       # the format of the sidecar beside each picture
 CELL, ORIGIN, CELLS, SUB = 128, 64, 15, 4       # the map's grid in px: cell side, first line, cells a side, sub-cells
 ZOOMS = tuple(range(1, 17))         # any whole zoom from 1 to 16
 MAX_SIDE = 4096                   # px a side of a picture or sheet
+BOLD = 3.0                        # px of the map: the least width of --bold's floorplan lines (the style's walls: 3)
 STEP = 1.0                        # yalm between neighbouring pixels that `steps` marks
 ABOVE_BY = 1.0                    # yalm over the highest walkable floor before a height turns white
 WORKERS = 3                       # types drawn at once: each may hold a decoded 8192 px picture (270 MB)
@@ -105,20 +123,28 @@ def corner(text, last):
     return (x + side, y + side) if last else (x, y)
 
 
+def cell_box(text):
+    """(x0, y0, x1, y1) px of a cell ("J-9") or sub-cell ("J-9/d4")."""
+    if re.fullmatch(r'\s*-?\d+(?:\.\d+)?\s*,.*', text):
+        raise Wrong(f'{text!r} is a point, not a cell')
+    return corner(text, False) + corner(text, True)
+
+
+def cell_name(x, y):
+    """The cell and sub-cell ("J-9/d4") of a point in px, or None off the grid."""
+    i, j = math.floor((x - ORIGIN) / (CELL // SUB)), math.floor((y - ORIGIN) / (CELL // SUB))
+    if not (0 <= i < CELLS * SUB and 0 <= j < CELLS * SUB):
+        return None
+    return f'{chr(65 + i // SUB)}-{j // SUB + 1}/{chr(97 + i % SUB)}{j % SUB + 1}'
+
+
 NUMBER = r'\s*-?\d+(?:\.\d+)?\s*'
 
 
 def two_corners(words):
     """The two corners among the command's words. PowerShell hands an unquoted 1200,640 to a program as two words,
     1200 and 640, so two bare numbers in a row are one corner."""
-    out, i = [], 0
-    while i < len(words):
-        if i + 1 < len(words) and re.fullmatch(NUMBER, words[i]) and re.fullmatch(NUMBER, words[i + 1]):
-            out.append(f'{words[i].strip()},{words[i + 1].strip()}')
-            i += 2
-        else:
-            out.append(words[i])
-            i += 1
+    out = two_corners_free(words)
     if len(out) != 2:
         raise Wrong(f'give two corners, top-left and bottom-right, not {" ".join(words)!r}; in PowerShell put quotes '
                     "round a corner in px: '1200,640'")
@@ -206,7 +232,7 @@ REPLAY = "the surveyor's replay, `mapgen extract build {map}`"
 STEPS = {'texturemap': REPLAY, 'heightmap': REPLAY, 'water': REPLAY + ' (none where no water shows)',
          'walls.svg': REPLAY,
          'gamemap': '`mapgen refs {map}`', 'drawing.svg': 'the cartographer', 'decor.svg': 'the decorator',
-         'map.svg': '`mapgen compose {map}`', 'trim.json': 'the surveyor',
+         'map.svg': '`mapgen compose {map}`', 'trim.json': 'the surveyor', 'findings.json': 'the review loop',
          'reach.npz': '`mapgen bake {map}` and `mapgen reach {map}`'}
 
 
@@ -286,7 +312,7 @@ class Sandbox(Place):
                      'decor.svg': [here('out', 'decor.svg'), here('decor.svg')],
                      # a drawing role's last preview; the reviewer's sandbox holds the composed map and its roles.svg
                      'map.svg': [here('preview', 'map.svg'), here('map.svg')], 'roles.svg': [here('roles.svg')],
-                     'walls.svg': [here('walls.svg')]}
+                     'walls.svg': [here('walls.svg')], 'findings.json': [here('findings.json')]}
         self.css, self.stencils = here('style', 'tokens.css'), here('style', 'stencils', 'stencils.svg')
         self.out = here('views')
 
@@ -301,7 +327,9 @@ class Sandbox(Place):
         if name == 'water':
             return 'the surveyor; only the decorator gets it, and only where water shows'
         if name == 'walls.svg':
-            return 'the surveyor\'s replay; only the cartographer gets it'
+            return 'the surveyor\'s replay; agent-in places it for the roles that read it'
+        if name == 'findings.json':
+            return 'the review loop; agent-in places it once a review has findings'
         return super().step(name)
 
     def inside(self, path):
@@ -389,6 +417,7 @@ class Repository(Place):
         self.source = source
         self.svgs = {name: [at(b.zone, name)] for name in ('drawing.svg', 'decor.svg', 'map.svg', 'labels.json')}
         self.svgs['walls.svg'] = [at(b.extract, 'walls.svg')]
+        self.svgs['findings.json'] = [at(b.zone, 'findings.json')]
         if source == 'run':                       # the run's newest work, then what agent-in placed, then zones/
             for name, box in (('drawing.svg', 'agent-in'), ('decor.svg', 'decor-in'), ('labels.json', 'decor-in')):
                 self.svgs[name] = [at(b.root, box, 'out', name), at(b.root, box, name), at(b.zone, name)]
@@ -620,6 +649,183 @@ class Svg:
         return out
 
 
+# ---- ids on the pictures (--ids, --finding) ----------------------------------------------------------------------------
+
+ID_SETS = ('traced', 'drawing', 'decor')
+# What a line's colour says: traced and not drawn, drawn on its traced line, drawn off it, drawn by hand, a floor piece,
+# a traced id that walls.svg does not hold (or no walls.svg to compare with), the decor's.
+ID_COLOURS = {'unused': (224, 32, 192), 'kept': (0, 150, 60), 'moved': (240, 128, 0), 'hand': (224, 0, 0),
+              'floor': (150, 90, 20), 'gone': (0, 140, 160), 'decor': (0, 70, 210)}
+ID_MEANS = {'unused': 'traced, not drawn', 'kept': 'drawn on its traced line', 'moved': 'traced, moved',
+            'hand': 'drawn by hand', 'floor': 'floor piece', 'gone': 'traced id not in walls.svg', 'decor': 'decor'}
+ID_NAMES = {'unused': 'magenta', 'kept': 'green', 'moved': 'orange', 'hand': 'red', 'floor': 'brown', 'gone': 'teal',
+            'decor': 'blue'}
+TRACED_ID = re.compile(r'(?:wall|ledge)-(t[0-9a-f]+(?:x\d+)?)(?:\.\d+)*$')     # its traced line's key (plan D.1-D.3)
+ON_LINE = 0.75                    # px: a drawn point this near its traced line lies on it
+
+
+def id_sets(text):
+    """The sets --ids names: traced, drawing, decor; `all` or nothing for each of them."""
+    out = []
+    for w in [w.strip() for w in (text or '').split(',') if w.strip()] or ['all']:
+        if w not in ID_SETS + ('all',):
+            raise Wrong(f'--ids {w}: give traced, drawing, decor or all')
+        out += [s for s in (ID_SETS if w == 'all' else (w,)) if s not in out]
+    return tuple(out)
+
+
+@functools.lru_cache(maxsize=None)
+def svgq():
+    """svgq.py beside this file, for its path geometry (it needs shapely and lxml, which `xi` and `mgpy` have)."""
+    import importlib.util
+    path = os.path.join(HERE, 'svgq.py')
+    if not os.path.exists(path):
+        raise Missing(f'--ids needs svgq.py beside {os.path.basename(__file__)}', None)
+    spec = importlib.util.spec_from_file_location('ximap_svgq', path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def element_lines(el, m, out=None):
+    """[[(x, y)]] the outlines of an element and its children under the matrix m, closed rings closed again."""
+    q = svgq()
+    out = [] if out is None else out
+    if el.get('transform'):
+        m = q.compose(m, q.transform_matrix(el.get('transform')))
+    tag = el.tag.rsplit('}', 1)[-1] if isinstance(el.tag, str) else ''
+    f = lambda k: float(el.get(k) or 0)
+    try:
+        if tag == 'path':
+            rings = [(pts, closed) for pts, closed, _ in q.path_rings(el.get('d', ''))]
+        elif tag in ('polygon', 'polyline'):
+            v = [float(t) for t in re.findall(q._NUM, el.get('points', ''))]
+            rings = [(list(zip(v[0::2], v[1::2])), tag == 'polygon')]
+        elif tag == 'line':
+            rings = [([(f('x1'), f('y1')), (f('x2'), f('y2'))], False)]
+        elif tag in ('rect', 'use') and f('width') and f('height'):
+            x, y, w, h = f('x'), f('y'), f('width'), f('height')
+            rings = [([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], True)]
+        elif tag in ('circle', 'ellipse'):
+            rx, ry = (f('r'), f('r')) if tag == 'circle' else (f('rx'), f('ry'))
+            rings = [([(f('cx') + rx * math.cos(i * math.pi / 16), f('cy') + ry * math.sin(i * math.pi / 16))
+                       for i in range(32)], True)]
+        else:
+            rings = []
+    except ValueError:                            # a path svgq cannot read: no line for it
+        rings = []
+    for pts, closed in rings:
+        pts = q.apply(m, pts)
+        if len(pts) >= 2:
+            out.append(pts + pts[:1] if closed else pts)
+    for child in el:
+        element_lines(child, m, out)
+    return out
+
+
+@dataclass
+class Item:
+    """One element --ids names: its set, id, layer (a traced line's) and outlines in px; `status` keys ID_COLOURS."""
+    set: str
+    id: str
+    layer: str
+    lines: list
+    status: str = 'hand'
+
+
+def items_of(svg_or_root, kind):
+    """The Items of a drawing.svg or decor.svg (an Svg, by piece) or of walls.svg (its root, by layer group)."""
+    if kind == 'traced':
+        root = svg_or_root
+        u = SIZE / (viewbox(root) or SIZE)
+        out = []
+        for g in root.findall(f'{{{SVG}}}g'):
+            layer = g.get('id', '')[6:] if g.get('id', '').startswith('walls-') else None
+            for el in g:
+                if isinstance(el.tag, str) and el.get('id'):
+                    out.append(Item('traced', el.get('id'), layer, element_lines(el, (u, 0, 0, u, 0, 0)), 'unused'))
+        return out
+    svg, u = svg_or_root, SIZE / svg_or_root.units
+    return [Item(kind, el.get('id'), layer, element_lines(el, (u, 0, 0, u, 0, 0)),
+                 'decor' if kind == 'decor' else 'floor' if layer == 'floor' else 'hand')
+            for layer, el in svg.pieces if el.get('id')]
+
+
+def near_line(pts, lines, tol=ON_LINE):
+    """Whether every point lies within tol px of one of the polylines."""
+    segs = [(a, b) for line in lines for a, b in zip(line, line[1:])]
+    if not segs:
+        return False
+    a = np.array([s[0] for s in segs], float)
+    d = np.array([s[1] for s in segs], float) - a
+    n = np.maximum((d ** 2).sum(1), 1e-12)
+    for p in np.asarray(pts, float):
+        t = np.clip(((p - a) * d).sum(1) / n, 0, 1)
+        if np.sqrt((((a + d * t[:, None]) - p) ** 2).sum(1)).min() > tol:
+            return False
+    return True
+
+
+def mark_status(traced, drawn):
+    """Sets each Item's status: a drawn wall or ledge with a traced id is kept (every point on its traced line), moved,
+    or gone (walls.svg has no such line); a traced line is unused, or kept or moved after the best of its drawn ones.
+    Plan D: until the tracer gives ids of the form wall-t<hash>, no drawn line counts as traced."""
+    by_key = {}
+    for t in traced:
+        m = TRACED_ID.match(t.id)
+        if m:
+            by_key[m.group(1)] = t
+    for d in drawn:
+        m = TRACED_ID.match(d.id)
+        if not m:
+            continue
+        t = by_key.get(m.group(1))
+        if t is None:
+            d.status = 'gone'
+            continue
+        d.status = 'kept' if all(near_line(line, t.lines) for line in d.lines) else 'moved'
+        if t.status != 'kept':
+            t.status = d.status
+
+
+def clip(a, b, box):
+    """The part of segment a-b inside the box (Liang-Barsky), or None."""
+    x0, y0, x1, y1 = box
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    lo, hi = 0.0, 1.0
+    for p, q in ((-dx, a[0] - x0), (dx, x1 - a[0]), (-dy, a[1] - y0), (dy, y1 - a[1])):
+        if p == 0:
+            if q < 0:
+                return None
+            continue
+        t = q / p
+        if p < 0:
+            lo = max(lo, t)
+        else:
+            hi = min(hi, t)
+        if lo > hi:
+            return None
+    return (a[0] + lo * dx, a[1] + lo * dy), (a[0] + hi * dx, a[1] + hi * dy)
+
+
+def middle(lines, box):
+    """The point halfway along the part of the lines inside the box, or None when none of it is."""
+    segs = [s for line in lines for s in (clip(a, b, box) for a, b in zip(line, line[1:])) if s]
+    total = sum(math.dist(a, b) for a, b in segs)
+    if not segs:
+        return None
+    if total == 0:
+        return segs[0][0]
+    left = total / 2
+    for a, b in segs:
+        n = math.dist(a, b)
+        if n >= left:
+            t = left / n if n else 0
+            return a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])
+        left -= n
+    return segs[-1][1]
+
+
 BLUE_INK = ('<filter id="blue-ink" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0 0 0 0 0 0.27 '
             '0 0 0 0 0.82 -0.4 -0.4 -0.4 1.2 0"/></filter>')
 
@@ -634,6 +840,7 @@ class Picture:
     note: str = ''
     key: Image.Image = None
     empty: np.ndarray = None
+    layer: str = None             # the layer it shows, for --ids traced
 
 
 @dataclass
@@ -646,6 +853,9 @@ class View:
     notes: list = field(default_factory=list)
     sources: dict = field(default_factory=dict)   # type -> [the files it was drawn from]
     late: dict = field(default_factory=dict)      # file -> [why it is out of date]
+    ids: tuple = ()                               # the sets --ids names (ID_SETS)
+    finding: dict = None                          # --finding: the finding, whose box and ids are drawn
+    bold: bool = False                            # --bold: thick floorplan lines
     _here: threading.local = field(default_factory=threading.local)
     _made: dict = field(default_factory=dict)
     _lock: threading.Lock = field(default_factory=threading.Lock)
@@ -654,6 +864,8 @@ class View:
         x0, y0, x1, y1 = self.box
         self.size = ((x1 - x0) * self.zoom, (y1 - y0) * self.zoom)
         self.width = (2 if self.zoom < 4 else 3 if self.zoom < 8 else 4) / self.zoom      # an overlay's line, px of the map
+        if self.bold:
+            self.width *= 2
 
     def use(self, path):
         """Note a file the type being drawn on this thread reads."""
@@ -724,6 +936,12 @@ class View:
 
     def svg(self, name):
         """The first file of a vector map with something drawn in it (a prepared file is empty)."""
+        path, svg = self.svg_file(name)
+        self.used[name] = self.use(path)
+        return svg
+
+    def svg_file(self, name):
+        """(path, Svg) of svg() without noting it as a source of the type drawn."""
         def first():
             paths = self.place.svg_all(name)
             for i, path in enumerate(paths):
@@ -732,9 +950,91 @@ class View:
                 except Missing:
                     if i == len(paths) - 1 or not empty(path):
                         raise
-        path, svg = self.once(name, first)
-        self.used[name] = self.use(path)
-        return svg
+        return self.once(name, first)
+
+    def id_items(self):
+        """[Item] of the sets --ids names (all of them for --finding), statuses set; what is missing is noted."""
+        def make():
+            sets = self.ids or ID_SETS
+            got = {}
+            for kind, name in (('traced', 'walls.svg'), ('drawing', 'drawing.svg'), ('decor', 'decor.svg')):
+                if kind not in sets and not (kind in ('traced', 'drawing') and {'traced', 'drawing'} & set(sets)):
+                    continue                      # traced and drawn lines give each other their status
+                try:
+                    if kind == 'traced':
+                        path = self.place.svg(name)
+                        got[kind] = items_of(ET.parse(path).getroot(), kind)
+                    else:
+                        path, svg = self.svg_file(name)
+                        got[kind] = items_of(svg, kind)
+                except (Missing, ET.ParseError) as e:
+                    if kind in sets:
+                        self.notes.append(f'--ids {kind}: {e}')
+                    continue
+                if kind in sets:
+                    self.notes.append(f'--ids {kind}: from {self.place.show(path)}')
+            if 'drawing' in got:
+                if 'traced' in got:
+                    mark_status(got['traced'], got['drawing'])
+                else:
+                    for d in got['drawing']:
+                        if TRACED_ID.match(d.id):
+                            d.status = 'gone'
+            self.traced_layers = {it.layer for it in got.get('traced', [])}
+            out = []
+            for kind in sets:
+                for it in got.get(kind, []):
+                    if kind == 'traced' and 'drawing' in sets and it.status != 'unused':
+                        continue                  # drawn: its drawn line carries the id
+                    out.append(it)
+            return out
+        return self.once('ids', make)
+
+    def draw_ids(self, img, layer, scale):
+        """img (the box at `scale` image pixels per px) with the --ids lines and names, and --finding's box."""
+        x0, y0, x1, y1 = self.box
+        only = set(self.finding.get('ids') or []) if self.finding else None
+        items = self.id_items()
+        layers = getattr(self, 'traced_layers', set())
+        to = lambda p: ((p[0] - x0) * scale, (p[1] - y0) * scale)
+        img = img.convert('RGBA')
+        over = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(over)
+        w = 2 if scale < 4 else 3
+        names = []
+        for it in items:
+            if only is not None and it.id not in only:
+                continue
+            if it.set == 'traced' and layer in layers and it.layer != layer:
+                continue                          # a layer's picture: its own traced lines only
+            mid = middle(it.lines, self.box)
+            if mid is None:
+                continue
+            colour = ID_COLOURS[it.status]
+            for line in it.lines:
+                d.line([to(p) for p in line], fill=colour + (255,), width=1 if it.status == 'floor' else w)
+            names.append((to(mid), it.id, colour))
+        if self.finding:
+            fx0, fy0, fx1, fy1 = self.finding['_box']
+            d.rectangle(to((fx0, fy0)) + to((fx1, fy1)), outline=PURPLE + (255,), width=w)
+            d.text((to((fx0, fy0))[0] + 3, to((fx0, fy0))[1] + 3), self.finding['id'], fill=PURPLE + (255,),
+                   font=font(16), stroke_width=3, stroke_fill=(255, 255, 255, 230))
+        f = font(13)
+        taken = []
+        for (x, y), name, colour in sorted(names, key=lambda n: (n[0][1], n[0][0], n[1])):
+            tw, th = d.textlength(name, font=f), f.size + 2
+            spots = [(x + 4, y - th - 2), (x + 4, y + 2), (x - tw - 4, y - th - 2), (x - tw - 4, y + 2)]
+            spots += [(x + 4, y + k * (th + 1)) for k in range(2, 8)] + [(x + 4, y - k * (th + 1)) for k in range(2, 8)]
+            fits = lambda b: (0 <= b[0] and b[2] <= img.width and 0 <= b[1] and b[3] <= img.height
+                              and not any(b[0] < t[2] and t[0] < b[2] and b[1] < t[3] and t[1] < b[3] for t in taken))
+            boxes = [(sx, sy, sx + tw, sy + th) for sx, sy in spots]
+            b = next((b for b in boxes if fits(b)), boxes[0])
+            taken.append(b)
+            d.ellipse((x - 3, y - 3, x + 3, y + 3), fill=colour + (255,), outline=(255, 255, 255, 255))
+            if b is not boxes[0] and b is not boxes[1]:
+                d.line((x, y, b[0], (b[1] + b[3]) / 2), fill=colour + (200,), width=1)
+            d.text((b[0], b[1]), name, fill=colour + (255,), font=f, stroke_width=2, stroke_fill=(255, 255, 255, 230))
+        return Image.alpha_composite(img, over).convert('RGB')
 
     def document(self, svg, parts, size=None):
         """The elements `parts` of an Svg drawn over the box, RGBA, with the style guide's classes and stencils."""
@@ -814,7 +1114,17 @@ def draw_map(v, _):
 
 def draw_floorplan(v, _):
     svg = v.svg('drawing.svg')
-    return Picture(v.paint(v.document(svg, svg.styled()), paper(v)))
+    if not v.bold:
+        return Picture(v.paint(v.document(svg, svg.styled()), paper(v)))
+    try:                                          # --bold: dark lines over the faded texture of the most floor
+        img, note = Image.blend(v.texture(v.place.layers('texturemap')[0]), Image.new('RGB', v.size, WHITE), 0.6), \
+            'thick lines over the faded texture map'
+    except Missing:
+        img, note = Image.new('RGB', v.size, paper(v)), 'thick lines'
+    for top in (v.document(svg, svg.lines('#2860c0', max(v.width * 0.6, BOLD / 3), ('floor',))),
+                v.document(svg, svg.lines('#101010', max(v.width * 1.25, BOLD), LINES + ('context',)))):
+        img.paste(top, mask=top.getchannel('A'))
+    return Picture(img, note + '; blue: floor outlines')
 
 
 def draw_decor(v, _):
@@ -1112,12 +1422,17 @@ def gridlines(img, box, scale, k=1.0):
     return Image.alpha_composite(img.convert('RGBA'), over).convert('RGB')
 
 
+def margins(k=1.0, lines=0):
+    """(left, top) image pixels of the picture's corner in ruled()."""
+    m = round(38 * k)
+    return m, m + round(20 * k) * lines
+
+
 def ruled(img, box, scale, title=(), k=1.0):
     """The picture in a white margin with px of the map on all four sides, and lines of text above it."""
     f = font(round(12 * k))
     head = font(round(15 * k))
-    m = round(38 * k)
-    top = m + round(20 * k) * len(title)
+    m, top = margins(k, len(title))
     w, h = img.size
     out = Image.new('RGB', (w + 2 * m, h + top + m), WHITE)
     out.paste(img, (m, top))
@@ -1159,10 +1474,12 @@ def with_key(img, pic):
 
 
 def finish(pic, view, grid, scale=1.0, k=1.0, source=''):
-    """The picture as it is written: shrunk for a sheet, with gridlines, its legend and its source line."""
+    """The picture as it is written: shrunk for a sheet, with the ids, gridlines, its legend and its source line."""
     img = pic.img
     if scale < 1:
         img = img.resize(tuple(max(1, round(t * scale)) for t in img.size), Image.LANCZOS)
+    if view.ids or view.finding:
+        img = view.draw_ids(img, pic.layer, view.zoom * scale)
     if grid:
         img = gridlines(img, view.box, view.zoom * scale, k)
     img = with_key(img, pic)
@@ -1205,7 +1522,8 @@ def blank(size, label, why):
 
 
 def sheet(view, made, grid, head):
-    """One picture with a panel per type. made: [(label, Picture or Missing)]."""
+    """(One picture with a panel per type, [{type, origin, scale, size}] of its panels). made: [(label, Picture or
+    Missing)]."""
     w, h = view.size
     n = len(made)
     cols = min(range(1, n + 1), key=lambda c: (max(c * (w + 80), math.ceil(n / c) * (h + 120)), -c))
@@ -1214,7 +1532,8 @@ def sheet(view, made, grid, head):
     edge, gap = (round(38 * k) * 2, round(38 * k) * 2 + round(20 * k) * 2), round(30 * k)
     scale = min(1.0, (MAX_SIDE / cols - edge[0]) / w, ((MAX_SIDE - gap) / rows - edge[1]) / h)
     small = max(1, round(w * scale)), max(1, round(h * scale))
-    panels = []
+    panels, where = [], []
+    left, top = margins(k, 2)
     for label, p in made:
         missing = isinstance(p, Missing)
         img = blank(small, label, str(p)) if missing else finish(p, view, grid, scale, k if grid else 1.0,
@@ -1225,7 +1544,9 @@ def sheet(view, made, grid, head):
     ImageDraw.Draw(out).text((6, 5), head, fill=(0, 0, 0), font=font(round(18 * k)))
     for i, p in enumerate(panels):
         out.paste(p, (i % cols * pw, gap + i // cols * ph))
-    return out
+        where.append({'type': made[i][0], 'origin': [i % cols * pw + left, gap + i // cols * ph + top],
+                      'scale': view.zoom * scale, 'size': list(small)})
+    return out, where
 
 
 # ---- the commands ------------------------------------------------------------------------------------------------------
@@ -1241,20 +1562,22 @@ def render(view, items):
         except Missing as e:
             return label, e
         off_map(pic.img, view.box, view.zoom)
+        pic.layer = layer
         return label, pic
     with ThreadPoolExecutor(WORKERS) as pool:
         return list(pool.map(one, items))
 
 
-def crop(place, box, zoom, maps, grid=False, ruler=False, out=None, sheet_too=True):
-    """Draw and write the types (and, for several, their sheet unless not `sheet_too`). Returns (exit code,
-    [(path, size, label)], [(label, Missing)], View)."""
+def crop(place, box, zoom, maps, grid=False, ruler=False, out=None, sheet_too=True, ids=(), finding=None, bold=False):
+    """Draw and write the types (and, for several, their sheet unless not `sheet_too`), each with a sidecar. `ids`:
+    the sets --ids draws (ID_SETS); `finding`: a finding (find_finding) whose box and ids are drawn; `bold`: thick
+    floorplan lines. Returns (exit code, [(path, size, label)], [(label, Missing)], View)."""
     check_size(box, zoom)
     items = wanted(place, maps)
     if out:
         place.check_out(out)
     out = out or place.out
-    view = View(place, box, zoom)
+    view = View(place, box, zoom, ids=tuple(ids), finding=finding, bold=bold)
     if place.sandbox and any(t.key == 'map' for _, t, _ in items) and place.role() in ('cartographer', 'decorator'):
         try:
             place.svg('map.svg')
@@ -1268,18 +1591,24 @@ def crop(place, box, zoom, maps, grid=False, ruler=False, out=None, sheet_too=Tr
     if not ok:
         return ALL_MISSING, [], missing, view
     os.makedirs(out, exist_ok=True)
-    where = '-'.join(map(str, box)) + f'-x{zoom}' + ('-grid' if grid else '')
+    where = ((f'{finding["id"]}-' if finding else '') + '-'.join(map(str, box)) + f'-x{zoom}' + ('-grid' if grid else '')
+             + ('-ids' if ids else '') + ('-bold' if bold else ''))
+    view.origin = margins(1.0, 1) if ruler else (0, 0)
+    side = {'format': SIDECAR, 'map': place.key, 'box': list(box), 'zoom': zoom}
 
     def write(job):
         name, label, make = job
-        img = make()
+        img, panels = make()
         path = os.path.join(out, name)
         img.save(path, compress_level=1)
+        with open(os.path.splitext(path)[0] + '.json', 'w', encoding='utf-8') as fh:
+            json.dump({**side, 'type': label, 'panels': panels}, fh, indent=1)
         return path, img.size, label
 
     def single(label, p):
         img = finish(p, view, grid, source=source_line(view, label))
-        return ruled(img, box, zoom, (p.note,)) if ruler else img      # one line, noted or not: all one size
+        img = ruled(img, box, zoom, (p.note,)) if ruler else img      # one line, noted or not: all one size
+        return img, [{'type': label, 'origin': list(view.origin), 'scale': zoom, 'size': list(view.size)}]
     jobs = [(f'{label.replace(":", ".")}-{where}{"-ruler" if ruler else ""}.png', label, functools.partial(single, label, p))
             for label, p in ok]
     if len(made) > 1 and sheet_too:
@@ -1311,6 +1640,103 @@ def types(place):
     return out
 
 
+FINDING_MARGIN, FINDING_SIDE, FINDING_PICTURE = 32, 128, 1536    # px round a finding's box, least side; image px
+
+
+def find_finding(place, name):
+    """The finding `name` (F012, F12 or 12) of the map's findings.json, with `_box`: its box, else its cell's."""
+    try:
+        path = place.svg('findings.json')
+        with open(path, encoding='utf-8') as fh:
+            doc = json.load(fh)
+    except (Missing, ValueError) as e:
+        raise Wrong(f'--finding {name}: {e}') from None
+    found = doc.get('findings') if isinstance(doc, dict) else doc
+    m = re.fullmatch(r'\s*[Ff]?(\d+)\s*', name)
+    for f in found or []:
+        fid = str(f.get('id', ''))
+        if fid.upper() == name.strip().upper() or (m and re.fullmatch(r'F0*' + str(int(m.group(1))), fid.upper())):
+            f = dict(f, id=fid)
+            if f.get('box') and len(f['box']) == 4:
+                f['_box'] = tuple(float(v) for v in f['box'])
+            elif f.get('cell'):
+                f['_box'] = cell_box(str(f['cell']).split()[0])
+            else:
+                raise Wrong(f'{fid} in {place.show(path)} has neither a box nor a cell')
+            return f
+    ids = [str(f.get('id')) for f in found or []]
+    raise Wrong(f'no finding {name} in {place.show(path)}' + (f'; its ids: {", ".join(ids)}' if ids else ''))
+
+
+def finding_crop(finding, zoom=None):
+    """(box, zoom) that shows a finding: its box with a margin, at least FINDING_SIDE a side, the zoom that fits it in
+    FINDING_PICTURE image px (at most 8) unless given."""
+    x0, y0, x1, y1 = finding['_box']
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    w = max(x1 - x0 + 2 * FINDING_MARGIN, FINDING_SIDE)
+    h = max(y1 - y0 + 2 * FINDING_MARGIN, FINDING_SIDE)
+    box = (math.floor(cx - w / 2), math.floor(cy - h / 2), math.ceil(cx + w / 2), math.ceil(cy + h / 2))
+    if zoom is None:
+        side = max(box[2] - box[0], box[3] - box[1])
+        zoom = max([z for z in ZOOMS if z <= 8 and side * z <= FINDING_PICTURE] or [1])
+    return box, zoom
+
+
+def px_of(picture, ix, iy):
+    """(type, x, y): the map px of image pixel (ix, iy) of a picture ximap wrote, from its sidecar."""
+    side = os.path.splitext(picture)[0] + '.json'
+    if not os.path.exists(side):
+        raise Wrong(f'no {side}: ximap writes one beside each picture it crops (since --ids came in); crop it again')
+    with open(side, encoding='utf-8') as fh:
+        meta = json.load(fh)
+    if meta.get('format') != SIDECAR:
+        raise Wrong(f'{side} is not a picture\'s sidecar ({SIDECAR})')
+    x0, y0 = meta['box'][:2]
+    for p in meta['panels']:
+        (ox, oy), (w, h) = p['origin'], p['size']
+        if ox <= ix < ox + w and oy <= iy < oy + h:
+            return p['type'], x0 + (ix - ox) / p['scale'], y0 + (iy - oy) / p['scale']
+    raise Wrong(f'image pixel ({ix:g}, {iy:g}) lies on no picture of {os.path.basename(picture)} (in its margin)')
+
+
+def pairs(words, what):
+    """[(a, b)] of words such as `12,40` or `12 40`."""
+    out = []
+    for w in two_corners_free(words):
+        m = re.fullmatch(f'({NUMBER}),({NUMBER})', w.strip())
+        if not m:
+            raise Wrong(f'{w!r}: give {what} as X,Y or X Y')
+        out.append((float(m.group(1)), float(m.group(2))))
+    return out
+
+
+def two_corners_free(words):
+    """The words, two bare numbers in a row joined into one X,Y (as PowerShell splits them)."""
+    out, i = [], 0
+    while i < len(words):
+        if i + 1 < len(words) and re.fullmatch(NUMBER, words[i]) and re.fullmatch(NUMBER, words[i + 1]):
+            out.append(f'{words[i].strip()},{words[i + 1].strip()}')
+            i += 2
+        else:
+            out.append(words[i])
+            i += 1
+    return out
+
+
+def cell_lines(words):
+    """`ximap cell`'s lines: a cell's px box and centre, or a point's cell and sub-cell."""
+    out = []
+    for w in (w.strip() for w in two_corners_free(words)):
+        if ',' in w:
+            (x, y), = pairs([w], 'a point')
+            out.append(f'{x:g},{y:g}  {cell_name(x, y) or "off the grid"}')
+        else:
+            x0, y0, x1, y1 = cell_box(w)
+            out.append(f'{w}  {x0},{y0} to {x1},{y1} px  centre '
+                       f'{(x0 + x1) / 2:g},{(y0 + y1) / 2:g}')
+    return out
+
+
 def map_number(text):
     """The map of the zone: `1` or `map1`."""
     m = re.fullmatch(r'(?:map)?(\d+)', str(text).strip(), re.I)
@@ -1336,15 +1762,27 @@ def main(argv=None):
     c = sub.add_parser('crop', help='draw a box of the map')
     c.add_argument('zone', type=int)
     c.add_argument('map', type=map_number, help='the map of the zone, 1 (or map1) for most')
-    c.add_argument('corners', nargs='+', metavar='corner',
+    c.add_argument('corners', nargs='*', metavar='corner',
                    help='top-left, then bottom-right: 1200,640 or H-8 or H-8/b3; a cell as the second means its '
-                   'bottom-right corner')
-    c.add_argument('--zoom', type=int, choices=ZOOMS, default=1, metavar='1..16',
-                   help='image pixels per px of the map, any whole number from 1 to 16 (default 1)')
+                   'bottom-right corner (none with --finding: its box)')
+    c.add_argument('--zoom', type=int, choices=ZOOMS, default=None, metavar='1..16',
+                   help='image pixels per px of the map, any whole number from 1 to 16 (default 1; with --finding the '
+                   f'largest up to 8 that keeps the picture within {FINDING_PICTURE} px)')
     c.add_argument('--maps', required=True, nargs='+', help='comma-separated types: ' + ', '.join(TYPES))
     c.add_argument('--gridlines', action='store_true', help='the map\'s cells and 4 x 4 sub-cells, with their names')
     c.add_argument('--ruler', action='store_true', help='a ruler in px round each single picture (a sheet always has it)')
     c.add_argument('--out', help='the folder to write to (default: views/ in a sandbox, else in the map\'s run folder)')
+    c.add_argument('--ids', nargs='?', const='all', metavar='traced,drawing,decor|all',
+                   help='write the element ids on every picture, at the middle of each line (default all)')
+    c.add_argument('--finding', metavar='F012', help='crop the box of this finding of the map\'s findings.json, with '
+                   'its box outlined and its ids drawn')
+    c.add_argument('--bold', action='store_true', help='floorplan: thick dark lines over its faded texture map; '
+                   'thicker lines on every overlay')
+    x = sub.add_parser('px', help='the map px of image pixels of a picture ximap wrote (its sidecar)')
+    x.add_argument('picture', help='a PNG ximap wrote, single or sheet')
+    x.add_argument('pixels', nargs='+', metavar='IX IY', help='image pixels: IX IY or IX,IY, one or more')
+    e = sub.add_parser('cell', help='the px box of a cell or sub-cell (J-9, J-9/d4), or the cell of a point (X,Y)')
+    e.add_argument('where', nargs='+', metavar='CELL|X,Y')
     t = sub.add_parser('types', help='list the map types, and which are available')
     t.add_argument('zone', type=int, nargs='?')
     t.add_argument('map', type=map_number, nargs='?', default=1)
@@ -1356,12 +1794,28 @@ def main(argv=None):
     safe_output()
     a = p.parse_args(argv)
     try:
+        if a.what == 'cell':
+            print('\n'.join(cell_lines(a.where)))
+            return OK
+        if a.what == 'px':
+            if not IN_REPO:
+                Sandbox().inside(os.path.abspath(a.picture))
+            for ix, iy in pairs(a.pixels, 'image pixels'):
+                label, x, y = px_of(a.picture, ix, iy)
+                print(f'{ix:g},{iy:g}  {x:.1f},{y:.1f}  {cell_name(x, y) or "off the grid"}  {label}')
+            return OK
         place = place_of(a)
         if a.what == 'types':
             print('\n'.join(types(place)))
             return OK
-        box = parse_box(*two_corners(a.corners))
-        code, written, missing, view = crop(place, box, a.zoom, ','.join(a.maps), a.gridlines, a.ruler, a.out)
+        ids = id_sets(a.ids) if a.ids is not None else ()
+        finding = find_finding(place, a.finding) if a.finding else None
+        if a.corners or not finding:
+            box, zoom = parse_box(*two_corners(a.corners)), a.zoom or 1
+        else:
+            box, zoom = finding_crop(finding, a.zoom)
+        code, written, missing, view = crop(place, box, zoom, ','.join(a.maps), a.gridlines, a.ruler, a.out,
+                                            ids=ids, finding=finding, bold=a.bold)
     except Wrong as e:
         print(f'ximap: {e}', file=sys.stderr)
         return WRONG
@@ -1377,6 +1831,12 @@ def main(argv=None):
         print(f'note: {note}', file=sys.stderr)
     for label, why in missing:
         print(f'{label}: not available: {why}', file=sys.stderr)
+    if written:
+        ox, oy = getattr(view, 'origin', (0, 0))
+        print(f'map px of an image pixel: x = {box[0]} + (ix - {ox}) / {zoom}, y = {box[1]} + (iy - {oy}) / {zoom}'
+              + (' (on a sheet: ' if len(written) > 1 else ' (') + 'ximap px <picture> IX IY)', file=sys.stderr)
+    if ids or finding:
+        print('ids: ' + ', '.join(f'{n} {ID_MEANS[k]}' for k, n in ID_NAMES.items()), file=sys.stderr)
     return code
 
 
