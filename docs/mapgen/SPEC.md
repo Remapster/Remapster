@@ -1124,6 +1124,16 @@ Added 2026-12-19. The owner compared, on all eight cities (230, 231, 234, 235, 2
 
 **The cartographer** (its skill) keeps, cuts or adds lines, and never moves one it keeps: a line is where the geometry puts it. Its aims, in the owner's words: "making sure everything is readable, that walkable areas are well-represented, and the artistic choices of the original map (related to walkable area) is maintained". The straight-run and whole-px rules of 9.2 apply to the lines it adds.
 
+## 31. A perspective view from a place on a map: `view`
+
+Added 2026-12-19, asked by the owner: a picture of the textured geometry from a place on a map, at a horizontal and a vertical angle. `view <zone> <map> --at X,Y --yaw DEG [--pitch DEG] [--fov DEG] [--size WxH] [--level Ln | --height YALMS] [--out PATH]` (`tools/mapgen/view.py`; usage, conventions and limits in `tools/mapgen/README.md`).
+
+**What it draws.** The full scene: every placed zone and sub-area mesh, roofs and overhangs included, never a trim (the untrimmed scene of section 16, `<cache>/scene.pkl`). Render state as the texture map (section 7) with a perspective camera, the depth test and no cut.
+
+**Conventions.** X, Y are drawing pixels (2048 a side, y down). Yaw is clockwise from the map's top (north); pitch 0 is level and negative looks down; the field of view is horizontal. The camera stands 1.5 yalms over the lowest walkable floor at the pixel (the level rasters and the bake's reached floor spans), over level n's floor with `--level Ln`, or at `--height` yalms.
+
+**Where.** `<work root>/runs/<zone>/map<N>/views/`, with a JSON sidecar; never the repository (Q1).
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.

@@ -15,7 +15,8 @@ an approval, `notes pending <map> --role R --by WHO --what WHY` a role's outputs
 next on the map, review loop included, and `review <map> --by WHO` starts a new review loop on a finished map (SPEC
 27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `advance <map> [--rerun]` ends the
 agent in flight (its time into log.txt, agent-out, the pending note, a commit as the owner) and starts the next one,
-printing its prompt; it stops at a failed stage or a review loop's end (SPEC 29). `workdir` prints the work root
+printing its prompt; it stops at a failed stage or a review loop's end (SPEC 29). `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
+geometry (`view -h`). `workdir` prints the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run. Writes under the work root,
 zones/ and docs/mapgen/sheets/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
@@ -186,12 +187,15 @@ def main(argv=None):
     if argv[:1] == ['extract']:
         from . import extract
         return extract.main(argv[1:])
+    if argv[:1] == ['view']:
+        from . import view
+        return view.main(argv[1:])
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'drawcheck', 'decorcheck', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance'],
-                   help='extract: see `extract -h` (SPEC 16)')
+                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance', 'view'],
+                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`')
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', help='FFXI install folder (read-only; default $FFXI_DIR or local.settings.json)')
