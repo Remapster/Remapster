@@ -197,6 +197,7 @@ class ByHand:
 
     def launch(self, bundle, role, text, out, repo='.'):
         from . import session as SN
+        SN.clear_done(bundle, role)
         SN.update_run(bundle, role, launched=self.name)
         out.append(f'next: start (or resume) the remapster-{role} agent with this message, then run '
                    f'`mapgen advance {bundle.map} --done {role}` when it has finished:')
@@ -211,6 +212,11 @@ class ByHand:
 
     def result(self, bundle, role):
         return {}
+
+    def transcript(self, bundle, role):
+        from .run import agent_transcript
+        from . import session as SN
+        return agent_transcript(SN.role_doc(SN.load(bundle), role)['agent_id'])
 
 
 # ---- the steps ------------------------------------------------------------------------------------------------------
@@ -256,6 +262,9 @@ def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contex
 
 def launch(bundle, role, launcher, out, repo='.'):
     from . import session as SN
+    e = SN.last_run(bundle, role) or {}
+    if SN.part_due(e) and not e.get('part_start'):
+        SN.update_run(bundle, role, part_start=SN.now())
     launcher.launch(bundle, role, SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo), out, repo)
     SN.put(bundle, starting=None)
 
@@ -278,18 +287,27 @@ def relaunch(bundle, role, launcher, out, repo='.'):
 
 def finish_agent(bundle, role, started, launcher, out, repo='.', heavy=contextlib.nullcontext):
     """The agent has finished: its time and the launcher's figures into run.json, then agent-out. Returns what the
-    commit is called. An attempt agent-out refuses is noted in run.json (`refused`), for `refusal`."""
+    commit is called, or None when the reviewer went back to its session for cells it did not look at (looked.py): its
+    run goes on, nothing is taken yet. An attempt agent-out refuses is noted in run.json (`refused`), for `refusal`."""
     from . import session as SN
     SN.put(bundle, starting=None)
     p = SN.done_path(bundle, role)
     ended = os.path.getmtime(p) if os.path.exists(p) else time.time()
+    e = SN.last_run(bundle, role) or {}
+    if e.get('part_start'):                       # sent back: its first part has its own time
+        started = time.mktime(time.strptime(e['part_start'], '%Y-%m-%dT%H:%M:%S'))
     got = launcher.result(bundle, role)           # Stop when the session itself failed: nothing is taken
-    SN.update_run(bundle, role, finished=SN.stamp(ended), wall_s=round(ended - started, 1), **got)
+    e = SN.figures(bundle, role, start=SN.stamp(started), finished=SN.stamp(ended), wall_s=round(ended - started, 1),
+                   **got) if e.get('part', 1) > 1 else SN.figures(bundle, role, finished=SN.stamp(ended),
+                                                                  wall_s=round(ended - started, 1), **got)
+    wall = e['wall_s']
+    if role == S.REVIEWER and not e.get('end') and not looked_enough(bundle, launcher, out, repo):
+        return None
 
     def log_time():                               # from agent-in to the agent's end, logged once agent-out is through
         SN.clear_done(bundle, role)
-        bundle.log('agent', started + (time.time() - ended), role=role)
-        out.append(f'{role}: agent time {ended - started:.0f} s (in the run log)')
+        bundle.log('agent', time.time() - wall, role=role)
+        out.append(f'{role}: agent time {wall:.0f} s (in the run log)')
     try:
         with heavy() if role == 'surveyor' else contextlib.nullcontext():      # cover, and the trim's replay
             took = S.take_out(bundle, repo, role=role)
@@ -318,6 +336,51 @@ def finish_agent(bundle, role, started, launcher, out, repo='.', heavy=contextli
             f': open findings to {", ".join(took)}' if took else '')
     out.append(f'agent-out: {S.took_line(bundle, role, took)}')
     return role
+
+
+def looked_enough(bundle, launcher, out, repo='.'):
+    """Count the cells the reviewer opened, before anything of its review is taken. True to go on; False once its session
+    was resumed for the missing ones (send_back). Stop when the coordinator decides: its done file stays, so the next
+    step counts again, and goes on once the review is accepted or sent back once more."""
+    from . import looked as L
+    from . import session as SN
+    from .run import LAUNCHERS
+    e = SN.last_run(bundle, S.REVIEWER)
+    by = LAUNCHERS[e['launched']]() if e.get('launched') in LAUNCHERS else launcher       # who ran it, not who goes on
+    got = L.count(bundle, by.transcript(bundle, S.REVIEWER))
+    what = L.verdict(bundle, got)
+    out.append(f'cells: {L.said(got)}')
+    if what == 'on':
+        return True
+    if what == 'stop':
+        if not SN.is_done(bundle, S.REVIEWER):    # started by hand: finished all the same
+            from .imgio import atomic_write
+            os.makedirs(os.path.dirname(SN.done_path(bundle, S.REVIEWER)), exist_ok=True)
+            atomic_write(SN.done_path(bundle, S.REVIEWER), '0\n')
+        raise Stop(f'{L.why_stopped(bundle)}: the coordinator decides\n  ' + '\n  '.join(L.commands(bundle)))
+    send_back(bundle, got, launcher, out, repo)
+    return False
+
+
+def send_back(bundle, got, launcher, out, repo='.'):
+    """The reviewer's finished session goes on with the same review, as the next part of the same run: told once which
+    cells it has not looked at. run.json has the part before anything else happens: stopped after that, the next step
+    starts it (session.part_due)."""
+    from . import looked as L
+    from . import session as SN
+    role, e = S.REVIEWER, SN.last_run(bundle, S.REVIEWER)
+    first = {k: e[k] for k in ('start', 'finished', 'result', 'usage', 'session_total', *SN.ADDED) if k in e}
+    SN.update_run(bundle, role, parts=e.get('parts') or [first], part=e.get('part', 1) + 1, launched=None, pid=None,
+                  part_start=None, feedback=L.back_text(bundle, got), failed=False)
+    out.append(f'the reviewer goes back to its session, the same review: {len(got["missing"])} cells not looked at')
+    go_back(bundle, launcher, out, repo)
+
+
+def go_back(bundle, launcher, out, repo='.'):
+    from . import session as SN
+    SN.clear_done(bundle, S.REVIEWER)             # its last part's
+    S.set_start(bundle, S.REVIEWER, S.folder_of(bundle, S.REVIEWER), repo)
+    relaunch(bundle, S.REVIEWER, launcher, out, repo)
 
 
 def refusal(bundle):
@@ -351,12 +414,18 @@ def refusal(bundle):
 
 
 def next_step(bundle):
-    """What comes next: the refused attempt again, else review.next_step."""
+    """What comes next: the coordinator's word on a review that stopped for its cells, the refused attempt again, else
+    review.next_step."""
+    from . import looked as L
+    if (in_flight(bundle) or [None])[0] == S.REVIEWER and L.why_stopped(bundle):
+        return {'step': 'coordinator', 'why': L.why_stopped(bundle) + ': the coordinator decides',
+                'commands': L.commands(bundle)}
     return refusal(bundle) or R.next_step(bundle)
 
 
 def _review_round(bundle):
     """run.json's line for the review just taken: its time, what is open by severity and where it went. Returns it."""
+    from . import looked as L
     from . import session as SN
     doc = R.record(bundle)
     loop = R.active(doc) or doc['loops'][-1]
@@ -369,6 +438,10 @@ def _review_round(bundle):
             'review': {'start': e.get('start'), 'end': e.get('end'), 'counts': counts},
             'route': {'first': R.redo(r)[0], 'rerun': [x for x in R.redo(r) if x in R.AGENTS]}
             if r.get('sent_back') else None, 'cells_s': sum(cells)}
+    got = e.get('looked') or {}
+    if got.get('needed'):
+        line['cells'] = {'needed': len(got['needed']), 'opened': len(got['needed']) - len(got['missing']),
+                         'sent_back': L.sent(bundle)}
     run.setdefault('rounds', []).append(line)
     run['round'] = r['round']
     SN.save(bundle, run)
@@ -401,6 +474,9 @@ def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, h
         flight = in_flight(bundle)
         if flight:
             role = flight[0]
+            if SN.part_due(SN.last_run(bundle, role) or {}) and not launcher.adopt(bundle, role):
+                go_back(bundle, launcher, out, repo)              # sent back, but stopped before its session went on
+                return 0, out
             if done != role and not SN.is_done(bundle, role):
                 begun = SN.load(bundle).get('starting') or {}
                 if begun.get('role') == role and not launcher.adopt(bundle, role):      # stopped before the launch
@@ -410,7 +486,10 @@ def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, h
                 else:                             # its sandbox is ready, but its session was never started, or failed
                     relaunch(bundle, role, launcher, out, repo)
                 return 0, out
-            settle(bundle, finish_agent(bundle, role, flight[1], launcher, out, repo, heavy), out, repo, by)
+            what = finish_agent(bundle, role, flight[1], launcher, out, repo, heavy)
+            if what is None:
+                return 0, out
+            settle(bundle, what, out, repo, by)
         else:
             settle(bundle, 'files', out, repo, by)
         while True:                               # compose, then an agent or a stop

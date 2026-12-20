@@ -82,6 +82,7 @@ CHANGE = ('id', 'why', 'status') + EDITABLE                                  # a
 REPLY = ('id', 'reply', 'text', 'changed')                                   # a role reply's
 ENUMS = ('agent', 'severity', 'category', 'status', 'reply')                 # written in any case, kept in lower
 TITLE_MAX = 80
+EARLIER = 'history: about an older drawing of this map, no order for this one'     # for_agents' mark
 DEPTH = 20                                  # nesting kept in what an agent writes
 LEAK = 'names a source no agent may know of'            # worded to pass the leak check itself
 SURROGATE = re.compile('[\ud800-\udfff]')    # half a character: JSON can hold one, UTF-8 cannot
@@ -693,13 +694,18 @@ def since_fresh(f):
 
 def for_agents(doc):
     """The document as the agents get it: without what the roles answered before the last `mg fresh`. They draw anew;
-    what people and the reviewer said stays."""
+    what people and the reviewer said stays. A finding nobody but a role spoke on since, and no person ruled on, is
+    marked `earlier_run`: its "fixed" is about a drawing that is gone, and no order for this one. The reviewer's words on each cell stay here too."""
     doc = copy.deepcopy(doc)
-    for f in doc['findings']:
+    for r in doc['rounds']:
+        r.pop('coverage', None)
+    for i, f in enumerate(doc['findings']):
         new_ = since_fresh(f)
         if new_ is not None:
             old = f['history'][:len(f['history']) - len(new_)]
             f['history'] = [h for h in old if h['by'] not in ROLES] + new_
+            if f['status'] != 'open' and not _settled(f) and all(h['by'] in ROLES for h in new_):
+                f = doc['findings'][i] = {'id': f['id'], 'earlier_run': EARLIER, **f}
     return doc
 
 

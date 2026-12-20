@@ -14,7 +14,7 @@ from unittest import mock
 
 from shapely.geometry import box
 
-from tools.mapgen import cli, findings as F, notes as N, review as R, sandbox, session
+from tools.mapgen import cli, findings as F, looked, notes as N, review as R, sandbox, session
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import test_sandbox as TS
@@ -686,14 +686,25 @@ class Sandbox(unittest.TestCase):
         self.assertRegex(line, r'^\d+ cells in .* 2 workers, 0 pictures from the cache\)')
         self.assertEqual(cut, 'all')
         cells = sorted(n for n in os.listdir(self.path('views', 'cells'))
-                       if os.path.isdir(self.path('views', 'cells', n)))      # beside them index.json (cells.py next)
+                       if os.path.isdir(self.path('views', 'cells', n)))      # beside them index.json
         self.assertTrue(cells)
         with open(self.path('views', 'cells', 'index.json')) as fh:
             self.assertEqual(sorted(json.load(fh)['drawn']), cells)
         self.assertIn('sheet.webp', os.listdir(self.path('views', 'cells', cells[0])))
         cache = os.path.join(self.b.root, sandbox.CELLS_CACHE)
         kept = sorted(os.listdir(cache))
-        self.assertEqual(len(kept), 2 * 3 * len(cells))                # height.L0, texture.L0, original per cell, each
+        with open(self.path('views', 'blocks', 'index.json')) as fh:   # the larger pictures show every drawn cell
+            blocks = json.load(fh)
+        self.assertEqual(sorted(blocks['needed']), cells)
+        self.assertLessEqual(set(cells), {c for b in blocks['blocks'] for c in b['cells']})
+        self.assertLess(len(blocks['blocks']), len(cells) / 2)
+        self.assertEqual(sorted(session.last_run(self.b, 'reviewer')['cells_needed']), cells)
+        for b in blocks['blocks']:
+            with open(self.path('views', 'blocks', b['name'], 'map.json')) as fh:
+                self.assertEqual(looked.cells_in(json.load(fh)), b['cells'])        # one picture counts for all it shows
+            self.assertIn('sheet.webp', os.listdir(self.path('views', 'blocks', b['name'])))
+        # height.L0, texture.L0, original per cell and per larger picture, each
+        self.assertEqual(len(kept), 2 * 3 * (len(cells) + len(blocks['blocks'])))
         for name in ('map', 'roles', 'height.L0', 'sheet'):           # with its sidecar (`xi px` on a cell picture)
             with open(self.path('views', 'cells', cells[0], f'{name}.json')) as fh:
                 self.assertEqual(json.load(fh)['format'], 'ximap-picture/1')
@@ -756,9 +767,6 @@ class Sandbox(unittest.TestCase):
         self.assertIn('M-13', sandbox.changed_cells(self.path('previous', 'map.svg'), self.path('map.svg')))
         self.assertLessEqual(set(cut), set(index()['drawn']))
         self.assertEqual(session.last_run(self.b, 'reviewer')['cells_changed'], cut)      # START.md's list
-        r = subprocess.run([sys.executable, self.path('skill', 'cells.py'), 'status', '--json'], capture_output=True,
-                           text=True)
-        self.assertEqual(json.loads(r.stdout)['changed'], cut, r.stderr)                   # and the reviewer's
         self.assertNotIn('A-1', cut)
         self.assertNotIn('M-13', there())
         self.assertEqual(sorted(index()['drawn']), there())
@@ -790,9 +798,13 @@ class Sandbox(unittest.TestCase):
         sandbox.cut_cells(self.b, self.folder, workers=1)
         self.reviewed()
         same = MAP.replace('</svg>', '<!-- composed again --></svg>')
-        self.assertEqual(review_of(same), ('no cell to cut again: the cell pictures stand', []))
+        line, cut = review_of(same)
+        self.assertTrue(line.startswith('no cell to cut again: the cell pictures stand'), line)
+        self.assertEqual(cut, [])
         self.reviewed()
-        self.assertEqual(review_of(same), ('no cell to cut again: the cell pictures stand', []))
+        line, cut = review_of(same)
+        self.assertTrue(line.startswith('no cell to cut again: the cell pictures stand'), line)
+        self.assertEqual(cut, [])
         self.reviewed()
         for name in ('mine.md', 'mine.webp'):
             with open(self.path('views', 'cells', 'B-2', name), 'w') as fh:

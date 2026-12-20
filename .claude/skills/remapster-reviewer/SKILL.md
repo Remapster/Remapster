@@ -16,7 +16,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 
 - `START.md`: the message for this review: what changed and what is open. After a break in your context, read it and this file again.
 - `round.json`: the review's number, the notes to answer (`new_notes`) and what the roles tell you (`handoffs`).
-- `findings.json`: every finding with its history: the roles' replies and people's words.
+- `findings.json`: every finding with its history: the roles' replies and people's words. One marked `earlier_run` is about an older drawing of this map: look whether it is still so, and open it again if it is.
 - `<role>.notes.json`, where there are notes: what people want on this map.
 - `brief.md`: exits, doors, rooms, levels.
 - `map.svg`: the finished map. `drawing.svg`, `decor.svg` and `labels.json` are what it is made of.
@@ -31,17 +31,17 @@ Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder
 
 1. Read `round.json`, the notes, the brief and the open findings.
 2. Look at the whole map once, as a player who wants to find a shop.
-3. Go through the cells. In reviews 1 and 8, every drawn cell. In between, the changed cells (their neighbours are in the list), the place of every open finding, and of every new note and handoff.
-   - `cells.py next` logs a cell as opened and lists its pictures. Look at `map.webp` and `sheet.webp` every time, at the others when in doubt. Each shows the cell and its 8 neighbours; judge the middle one.
-   - `roles.webp` shows who drew what. `before.webp` is the map at the last review.
-   - `cells.py open` only logs. Use it for a cell you looked at another way.
-4. Write each fault down as you see it.
+3. Go through the cells. In reviews 1 and 8, every drawn cell. In between, the changed cells (their neighbours are in the list), the place of every open finding, and of every new note and handoff. `START.md` lists them.
+   - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` and `sheet.webp` (heights, texture, the game's map) of every one.
+   - `views/cells/<cell>/` has each cell with its 8 neighbours; judge the middle one. `roles.webp` there shows who drew what, `before.webp` the map at the last review.
+   - mg counts the pictures you Read, not what you list. A picture of the map counts for the cells it shows whole at zoom 4 or closer, up to six; a wider one only for its middle cell.
+4. Write each fault down as you see it, and a few words on every cell.
 
 | to | command |
 |---|---|
 | see the whole map | `./xi crop 246 1 A-1 O-15 --zoom 1 --maps map` |
-| take the next cell: any, changed, with an open finding | `./mgpy skill/cells.py next`, `... next --changed`, `... next --findings` |
-| log a cell; see what is left | `./mgpy skill/cells.py open H-8`, `./mgpy skill/cells.py status` |
+| list the pictures of this review's cells; those still without your words | `./mgpy skill/cells.py pictures`, `... pictures --left` |
+| crop the place of each open finding | `./mgpy skill/cells.py findings` |
 | see any region closer | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,height,texture,walls,original-overlay` |
 | find cut-off places, loose wall ends, closed doors | `./mgpy svgq.py reach`, `./mgpy svgq.py lint`, `./mgpy svgq.py doors` |
 | check labels and leaders | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders` |
@@ -73,6 +73,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 {"format": "remapster-review-delta/1",
  "summary": "two or three sentences on the map as it is",
  "notes": {"cartographer:westgate": "followed"},
+ "coverage": {"H-8": "wall-12 closes the stairs, the rest is clean"},
  "new": [{"agent": "cartographer", "cell": "H-8/b3", "box": [996, 1024, 1010, 1060], "ids": ["wall-12"],
           "severity": "med", "category": "wrong", "title": "wall-12 closes the stairs",
           "text": "what is wrong, how you can tell, and what right looks like"}],
@@ -85,6 +86,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 - `category`: `missing` not drawn, or only in part; `wrong` the wrong thing is drawn, or one that is not there; `correctness` the right thing, but its place, shape or level is off; `readability` right, but hard to make out; `design` right and readable, but not in the style of the game's map.
 - In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
 - One fault, one finding. If it shows in more cells, name them in the text: "Also in: H-9, I-9."
+- `coverage` has a few words on every cell this review needs.
 - `notes` answers every note in `new_notes`, by its key there.
 - `changes` gives every open finding a word, in each review. Look at the place; do not go by the role's reply. `status` is `open`, `fixed`, `withdrawn` (you were wrong) or `accepted` (it differs, and that is fine). `why` is always needed.
 - A fault that comes back opens its old id again. What a person has settled stays settled.
@@ -93,8 +95,8 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 
 ## Later rounds
 
-You keep your session and folder. Read the new message: it names the roles that ran and the cells that changed. `previous/` has the old files. If it lists entries as NOT TAKEN, send only those again, put right.
+You keep your session and folder. Read the new message: it names the roles that ran and the cells that changed. `previous/` has the old files. If it lists entries as NOT TAKEN, send only those again, put right. If it sends you back for cells you did not look at, that is still the same review: look at them, keep what is in `review-delta.json` and add to it.
 
 ## Done
 
-`./mgpy skill/cells.py status` shows nothing left that this review needs, and every open finding and new note has its word.
+`./mgpy skill/cells.py pictures --left` lists nothing more, and every open finding and new note has its word.

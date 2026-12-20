@@ -377,7 +377,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         doc = review.round_doc(bundle)
         since = next((e['start'] for e in SN.runs(bundle, REVIEWER) if e['round'] == base and e.get('end')), '')
         from . import findings as F
+        from . import looked
         entry.update(notes_changed=doc['new_notes'], review=doc['review'], loop=doc['loop'],
+                     map=doc['reviewed'].get('map.svg'), handoffs=[looked.handoff_key(h) for h in doc['handoffs']],
                      replies=F.replies_since(F.load(bundle)),
                      out_kept=same and any(os.path.exists(os.path.join(folder, 'out', n)) for n in R.outputs)
                      and (_moved_on(target, placed, SN.load_manifest(bundle, role, open_run['round']))
@@ -934,12 +936,48 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     their neighbours, or every cell again when the layers or the traced lines changed (a surveyor rerun). Each changed
     cell has before.webp, the same view of previous/map.svg (the map the last review saw); the others lose an older
     one. A cell with nothing drawn in it any more loses its folder, and index.json lists the drawn ones.
+    Then come the larger pictures (views/blocks/), 2 by 2 cells each, few enough to show every cell this review needs
+    (looked.needed, kept in run.json for the count at its end).
     Returns (its summary line, the cells changed since the last review: 'all' before the first one is taken, or a list
-    of drawn cells, which changed.json has too for cells.py); a failure is a line too, and the reviewer can cut them."""
-    import sys
+    of drawn cells); a failure is a line too, and the reviewer can cut them."""
+    from . import looked
     from . import session as SN
     t0 = time.time()
     folder = folder or folder_of(bundle, REVIEWER)
+    line, cells, ok = _cut_cells(bundle, folder, workers)
+    run = SN.last_run(bundle, REVIEWER) or {}
+    before = next((e for e in SN.runs(bundle, REVIEWER) if e['round'] == run.get('base')), {}).get('handoffs')
+    new = None if before is None else set(run.get('handoffs', [])) - set(before)
+    try:
+        drawn = json.loads(_read(os.path.join(folder, 'views', 'cells', 'index.json')))['drawn']
+    except (OSError, ValueError, KeyError):
+        drawn = None
+    need = looked.needed(folder, drawn, cells, new)
+    SN.update_run(bundle, REVIEWER, cells_needed=need)
+    if need:
+        good, said = _cells_py(bundle, folder, workers, 'blocks', *need)
+        line += f'; {said}' if good else f'; the larger pictures failed: {said}'
+        ok = ok and good
+    bundle.log('cells', t0, ok=ok)                # the reviewer starts after it
+    SN.step(bundle, 'cells', t0, role=REVIEWER)
+    return line, cells
+
+
+def _cells_py(bundle, folder, workers, *args):
+    """Run the sandbox's skill/cells.py. Returns (whether it went well, what it said last, with its complaints)."""
+    import sys
+    args = [sys.executable, os.path.join(folder, 'skill', 'cells.py'), *args, '--cache',
+            os.path.join(bundle.root, CELLS_CACHE)]
+    if workers:
+        args += ['--workers', str(workers)]
+    r = subprocess.run(args, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    lines = (r.stdout.strip().splitlines() or [''])[-1:] + (r.stderr.strip().splitlines()[-5:] if r.returncode else [])
+    return r.returncode == 0, ' | '.join(lines)
+
+
+def _cut_cells(bundle, folder, workers):
+    """cut_cells' first part, the pictures per cell. Returns (line, changed cells, whether it went well)."""
+    from . import session as SN
     root = os.path.join(folder, 'views', 'cells')
     prev, now_map = os.path.join(folder, PREVIOUS, 'map.svg'), os.path.join(folder, 'map.svg')
     index, made = os.path.join(root, 'index.json'), os.path.join(root, 'cut.json')
@@ -986,14 +1024,10 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
         else changed
 
     def tell():
-        """The changed cells among the drawn ones, for START.md and for cells.py (changed.json): one list."""
+        """The changed cells among the drawn ones, for START.md."""
         now = doc_of(index).get('drawn')
         told = cells if cells == 'all' or now is None else [c for c in cells if c in now]
         SN.update_run(bundle, REVIEWER, cells_changed=told)
-        asked = doc_of(os.path.join(folder, 'round.json'))
-        os.makedirs(root, exist_ok=True)
-        atomic_write(os.path.join(root, 'changed.json'), json_text(
-            {'review': f'{asked.get("loop", 1)}.{asked.get("review")}', 'cells': told}))
         return told
     for c in folders():
         crop = os.path.join(root, c, 'before.webp')
@@ -1004,20 +1038,12 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     if not todo:
         if was.get('map') != state['map'] or was.get('prev') != state['prev']:      # they show this map too
             atomic_write(made, json_text({**was, **state}))
-        return 'no cell to cut again: the cell pictures stand', tell()
+        return 'no cell to cut again: the cell pictures stand', tell(), True
     if os.path.exists(made):                      # until this cut is through
         os.remove(made)
-    args = [sys.executable, os.path.join(folder, 'skill', 'cells.py'), '--cache', os.path.join(bundle.root, CELLS_CACHE)]
-    if todo != 'all':
-        args += ['--cells', *todo]
-    if workers:
-        args += ['--workers', str(workers)]
-    r = subprocess.run(args, capture_output=True, text=True, stdin=subprocess.DEVNULL)
-    lines = (r.stdout.strip().splitlines() or [''])[-1:] + r.stderr.strip().splitlines()[-5:]
-    bundle.log('cells', t0, ok=r.returncode == 0)
-    SN.step(bundle, 'cells', t0, role=REVIEWER)
-    if r.returncode:
-        return 'the cell pictures failed (the reviewer can run skill/cells.py itself): ' + ' | '.join(lines), tell()
+    ok, line = _cells_py(bundle, folder, workers, *(['--cells', *todo] if todo != 'all' else []))
+    if not ok:
+        return f'the cell pictures failed (the reviewer can run skill/cells.py itself): {line}', tell(), False
     if todo != 'all':                             # cells.py writes it only when it cuts every cell
         asked = doc_of(os.path.join(folder, 'round.json'))
         atomic_write(index, json_text({'drawn': sorted(folders(), key=lambda c: (int(c[2:]), c[0])),
@@ -1028,7 +1054,7 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     state['files'] = sorted({n for c in folders() for n in os.listdir(os.path.join(root, c))})    # mg's names there
     atomic_write(made, json_text(state))
     again = ' (every cell again: the layers, the traced lines or the viewer changed)' if todo == 'all' and was else ''
-    return lines[0] + again, tell()
+    return line + again, tell(), True
 
 
 CELL_DIFF = 16                              # a cell changed when a pixel of the map differs by more than this (0-255)

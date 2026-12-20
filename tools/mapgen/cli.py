@@ -274,6 +274,8 @@ def main(argv=None):
                    '(2048 px map) or map units')
     p.add_argument('--why', help='notes add: the reason for it; review: why the map is reviewed again; accept: why the '
                    'failure is let through; decide: why')
+    p.add_argument('--again', action='store_true', help='review: the review that stopped because its reviewer did not look '
+                   'at enough cells goes back to it once more')
     p.add_argument('--cap', type=int, help='reruns: extra runs per failed stage per review loop (the owner\'s; default '
                    '3, SPEC 22.7)')
     p.add_argument('--reason', help='notes add, kind floor: why the floor is not walkable')
@@ -396,8 +398,13 @@ def main(argv=None):
     if a.stage == 'review':
         from . import review
         if len(a.maps) != 1 or not a.by:
-            p.error('review <map> --by WHO [--why WHY]: start a new review loop on a finished map')
+            p.error('review <map> --by WHO [--why WHY]: start a new review loop on a finished map; with --again: send a '
+                    'review that stopped for its cells back once more')
         b = Bundle(a.maps[0])
+        if a.again:
+            review.once_more(b, a.by)
+            print(f'{b.map}: the review goes back to the reviewer once more; go on with `mapgen wait {b.map}`')
+            return 0
         loop = review.begin(b, a.by, a.why or 'people added notes')
         print(f'{b.map}: review loop {loop["loop"]} started; notes to check first: '
               f'{", ".join(loop["new_notes"]) or "none (no note is new since the last loop)"}')

@@ -49,7 +49,8 @@ class Base(unittest.TestCase):
         self.composed, self.cover = [], [PASSES]
         self.read_trim = extract.read_trim
         self.final_compose, self.take_out = cli.final_compose, sandbox.take_out
-        for p in (mock.patch('tools.mapgen.sandbox.cut_cells', return_value=('1 cell', ['H-9'])),
+        self.need = ['H-9']
+        for p in (mock.patch('tools.mapgen.sandbox.cut_cells', side_effect=self.cut),
                   mock.patch('tools.mapgen.extract.build'),
                   mock.patch('tools.mapgen.extract.read_trim', return_value={}),
                   mock.patch('tools.mapgen.extract.cover_all', side_effect=lambda *a, **k: (None, self.cover.pop(0) if len(
@@ -85,6 +86,17 @@ class Base(unittest.TestCase):
         R.step_done(bundle, 'compose')
         return True, 'composed'
 
+    def cut(self, bundle, folder, **kw):
+        """cut_cells: a picture per needed cell, with its sidecar."""
+        for c in self.need:
+            d = os.path.join(folder, 'views', 'cells', c)
+            os.makedirs(d, exist_ok=True)
+            x0, y0, x1, y1 = R.cell_box(c)
+            with open(os.path.join(d, 'map.json'), 'w') as fh:
+                json.dump({'box': [x0 - 128, y0 - 128, x1 + 128, y1 + 128], 'panels': [{'type': 'map', 'scale': 4}]}, fh)
+        SN.update_run(bundle, 'reviewer', cells_needed=self.need)
+        return '1 cell', ['H-9']
+
     def can(self, role, k, **files):
         d = os.path.join(self.canned.name, f'{role}-r{k}')
         os.makedirs(d, exist_ok=True)
@@ -109,7 +121,7 @@ class Base(unittest.TestCase):
 
     def ran(self):
         """The order the roles ran in, '<role><round>:<why>'."""
-        rows = [x for x in U.timing_rows(self.b) if x[1] in sandbox.ORDER]
+        rows = [x for x in U.timing_rows(self.b) if x[1] in sandbox.ORDER and 'sent back' not in str(x[2])]
         doc = SN.load(self.b)
         self.assertEqual(len(rows), sum(len(x['runs']) for x in doc['roles'].values()))
         return [line.split(',')[0].split()[2] + line.split('round ')[1].split()[0]
@@ -344,12 +356,14 @@ class Loops(Base):
         """The cells are cut before the reviewer starts, and the words it was sent back with stay."""
         self.can('reviewer', 1, **{'review-delta.json': '[]'})             # refused: round 2 has a reason
         self.review(2)
-        with mock.patch('tools.mapgen.sandbox.cut_cells', side_effect=[('1 cell', 'all'), KeyboardInterrupt]):
+        cuts = iter((self.cut, mock.Mock(side_effect=KeyboardInterrupt)))
+        with mock.patch('tools.mapgen.sandbox.cut_cells', side_effect=lambda *a, **kw: next(cuts)(*a, **kw)):
             with self.assertRaises(KeyboardInterrupt):
                 self.go()
         self.assertEqual(A.in_flight(self.b)[0], 'reviewer')
 
         def cells(bundle, folder, repo='.'):
+            self.cut(bundle, folder)
             SN.update_run(bundle, 'reviewer', cells_changed=['H-9'])
             return '2 cells', ['H-9']
         with mock.patch('tools.mapgen.sandbox.cut_cells', side_effect=cells) as cut:

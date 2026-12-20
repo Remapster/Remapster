@@ -15,7 +15,8 @@ because a session ignores its agent definition's. The message is mg's own (sessi
 session's JSON result goes to `<run>/sessions/<role>-r<k>.json` and its exit code to `<role>.done`. `agent-tool`: the
 coordinator starts the agents (advance.ByHand). `fake`: canned outputs, for tests and rehearsals (`--fake DIR`, kept in
 run.json): DIR/<role>-r<k>/ holds what the role's k-th run leaves in out/ (and its reply in reply.txt, its exit code in
-exit); with no such folder the run changes nothing.
+exit, and the cells whose pictures a reviewer reads in opened.txt: by default all it needs, `no-transcript` for none to be
+found); DIR/reviewer-r<k>-2/ is for the reviewer sent back; with no such folder the run changes nothing.
 
 A session that fails (an API error, a usage limit, a reboot) stops the run with what it said; `mapgen run` resumes it
 with the same message.
@@ -103,6 +104,14 @@ def transcript(session):
     return found[0] if found else None
 
 
+def agent_transcript(agent_id):
+    """The transcript of an agent the coordinator started itself, by the id `mapgen run note` recorded, or None."""
+    home = os.environ.get('CLAUDE_CONFIG_DIR') or os.path.join(os.path.expanduser('~'), '.claude')
+    name = f'agent-{glob.escape((agent_id or "").removeprefix("agent-"))}.jsonl'
+    found = glob.glob(os.path.join(glob.escape(home), 'projects', '*', '*', 'subagents', name)) if agent_id else []
+    return found[0] if found else transcript(agent_id)
+
+
 def _process(pid):
     """When the process started (Linux: /proc), to tell it from a later one with its number; None when it is gone."""
     with contextlib.suppress(ChildProcessError, OSError):
@@ -125,8 +134,7 @@ def _process(pid):
 
 def read_result(bundle, role):
     """(exit code, the JSON result or {}, its path) of the role's last session run."""
-    k = (SN.last_run(bundle, role) or {'round': 1})['round']
-    path = os.path.join(bundle.root, SN.SESSIONS, f'{role}-r{k}.json')
+    path = os.path.join(bundle.root, SN.SESSIONS, f'{SN.stem(role, SN.last_run(bundle, role) or {})}.json')
     try:
         with open(SN.done_path(bundle, role), encoding='utf-8') as fh:
             code = int(fh.read().strip() or 0)
@@ -144,7 +152,7 @@ def left_pid(bundle, role, e):
     """(pid, when it started, whether it runs) of the session whose shell left its pid for the role's run `e`; (None,
     None, False) without one."""
     try:
-        with open(os.path.join(bundle.root, SN.SESSIONS, f'{role}-r{e.get("round")}.pid'), encoding='utf-8') as fh:
+        with open(os.path.join(bundle.root, SN.SESSIONS, f'{SN.stem(role, e)}.pid'), encoding='utf-8') as fh:
             pid, _, start = fh.read().strip().partition(' ')
         return int(pid), start or 'unknown', _process(int(pid)) in (start or 'unknown', 'unknown')
     except (OSError, ValueError):
@@ -206,16 +214,39 @@ class Session:
         r['session'] = got.get('session_id') or r['session']
         r['transcript'] = transcript(r['session']) or r['transcript']
         SN.save(bundle, doc)
+        api, usd, total = self.own(doc, role, r['session'], got)
         return {'result': f'{SN.SESSIONS}/{os.path.basename(path)}', 'duration_ms': got.get('duration_ms'),
-                'duration_api_ms': got.get('duration_api_ms'), 'num_turns': got.get('num_turns'),
-                'cost_usd': got.get('total_cost_usd'), 'usage': {k: v for k, v in (got.get('usage') or {}).items()
+                'duration_api_ms': api, 'num_turns': got.get('num_turns'), 'cost_usd': usd, 'session_total': total, 'usage': {k: v for k, v in (got.get('usage') or {}).items()
                                                                  if isinstance(v, int)},
                 'permission_denials': len(got.get('permission_denials') or [])}
+
+
+    @staticmethod
+    def own(doc, role, session, got):
+        """(API ms, USD, the session's total) of what this start of the session spent itself: claude reports both for the
+        whole session so far, so what its earlier starts are recorded with goes off."""
+        api, usd = got.get('duration_api_ms'), got.get('total_cost_usd')
+        runs, last = doc['roles'][role]['runs'], None
+        for e in runs:
+            last = None if e.get('new_session') else last
+            here = e.get('part', 1) - 1 if e is runs[-1] else None           # this start itself, read again after a stop
+            for x in (e.get('parts') or [e])[:here]:
+                if 'session_total' in x:
+                    last = x['session_total'] if x['session_total']['session'] == session else last
+                elif x.get('cost_usd') is not None:                           # of before 2026-12-20: the total itself
+                    last = {'api_ms': x.get('duration_api_ms'), 'usd': x['cost_usd']}
+        total = {'session': session, 'api_ms': api, 'usd': usd}
+        if last and usd is not None and usd >= last['usd'] and (api or 0) >= (last['api_ms'] or 0):
+            api, usd = (api or 0) - (last['api_ms'] or 0), round(usd - last['usd'], 6)
+        return api, usd, total
 
 
 class ClaudeP(Session):
     """`claude -p`, one session per role, detached."""
     name = 'claude-p'
+
+    def transcript(self, bundle, role):
+        return transcript(SN.role_doc(SN.load(bundle), role)['session'])
 
     def is_new(self, bundle, role):
         """Whether the next launch starts a new session: the role has none yet, or its transcript is gone."""
@@ -251,8 +282,8 @@ class ClaudeP(Session):
                                                        'gone: a new one was started'})
             r.update(session=str(uuid.uuid4()), transcript=None)
         SN.save(bundle, doc)                      # the id, before there is a session
-        k = SN.last_run(bundle, role)['round']
-        base = os.path.abspath(os.path.join(bundle.root, SN.SESSIONS, f'{role}-r{k}'))
+        e = SN.last_run(bundle, role)
+        k, base = e['round'], os.path.abspath(os.path.join(bundle.root, SN.SESSIONS, SN.stem(role, e)))
         done = os.path.abspath(SN.done_path(bundle, role))
         os.makedirs(os.path.dirname(done), exist_ok=True)
         SN.clear_done(bundle, role)
@@ -278,9 +309,9 @@ class Fake(Session):
         return False
 
     def launch(self, bundle, role, text, out, repo='.'):
-        k = SN.last_run(bundle, role)['round']
-        src = os.path.join(SN.load(bundle).get('fake') or '', f'{role}-r{k}')
-        reply, code = 'nothing to change', 0
+        name_ = SN.stem(role, SN.last_run(bundle, role))
+        src = os.path.join(SN.load(bundle).get('fake') or '', name_)
+        reply, code, cells = 'nothing to change', 0, None
         for name in sorted(os.listdir(src)) if os.path.isdir(src) else []:
             with open(os.path.join(src, name), 'rb') as fh:
                 data = fh.read()
@@ -288,6 +319,8 @@ class Fake(Session):
                 reply = data.decode()
             elif name == 'exit':
                 code = int(data)
+            elif name == 'opened.txt':
+                cells = data.decode().split()
             else:
                 with open(os.path.join(S.folder_of(bundle, role), 'out', name), 'wb') as fh:
                     fh.write(data)
@@ -295,12 +328,33 @@ class Fake(Session):
         r = SN.role_doc(doc, role)
         r['session'] = r['session'] or f'fake-{role}'
         SN.save(bundle, doc)
-        atomic_write(os.path.join(bundle.root, SN.SESSIONS, f'{role}-r{k}.json'), json_text(
+        if role == S.REVIEWER and cells != ['no-transcript']:
+            self.open(bundle, cells)
+        atomic_write(os.path.join(bundle.root, SN.SESSIONS, f'{name_}.json'), json_text(
             {'result': reply, 'is_error': bool(code), 'session_id': r['session'], 'num_turns': 1, 'duration_ms': 0,
              'duration_api_ms': 0, 'total_cost_usd': 0}))
         SN.update_run(bundle, role, launched=self.name)
         atomic_write(SN.done_path(bundle, role), f'{code}\n')
-        out.append(f'launched: the {role}, round {k} (fake)')
+        out.append(f'launched: the {role}, round {SN.last_run(bundle, role)["round"]} (fake)')
+
+    def open(self, bundle, cells):
+        """Write the transcript of a reviewer that read the pictures of `cells` (None: of every cell it needs)."""
+        from . import looked as L
+        folder, at = os.path.abspath(S.folder_of(bundle, S.REVIEWER)), time.strftime('%Y-%m-%dT%H:%M:%S.500Z', time.gmtime())
+        need = (SN.last_run(bundle, S.REVIEWER).get('cells_needed') or []) if cells is None else cells
+        pics = L.blocks_with(folder, need) if cells is None else []
+        pics = pics or [f'views/cells/{c}/map.webp' for c in need]
+        os.makedirs(os.path.dirname(self.transcript(bundle, S.REVIEWER)), exist_ok=True)
+        with open(self.transcript(bundle, S.REVIEWER), 'a', encoding='utf-8') as fh:
+            for i, p in enumerate(pics or ['START.md']):
+                for kind, c in (('assistant', {'type': 'tool_use', 'id': f'{at}-{i}', 'name': 'Read',
+                                               'input': {'file_path': os.path.join(folder, p)}}),
+                                ('user', {'type': 'tool_result', 'tool_use_id': f'{at}-{i}', 'content': [
+                                    {'type': 'image' if pics else 'text'}]})):
+                    fh.write(json.dumps({'type': kind, 'timestamp': at, 'cwd': folder, 'message': {'content': [c]}}) + '\n')
+
+    def transcript(self, bundle, role):
+        return os.path.join(bundle.root, SN.SESSIONS, f'fake-{role}.jsonl')
 
 
 LAUNCHERS = {x.name: x for x in (ClaudeP, A.ByHand, Fake)}
@@ -434,10 +488,14 @@ def timing_rows(bundle):
     """One row per role run and per mg step, in the order they started: COLUMNS."""
     doc = SN.load(bundle)
     sec = lambda ms: '' if ms is None else round(ms / 1000, 1)
-    rows = [(e.get('start', ''), role, e['round'], e.get('why', ''), e.get('wall_s', ''), sec(e.get('duration_ms')),
-             sec(e.get('duration_api_ms')), e.get('num_turns') or '',
-             '' if e.get('cost_usd') is None else round(e['cost_usd'], 2))
-            for role, x in doc.get('roles', {}).items() for e in x.get('runs', [])]
+    rows = []
+    for role, x in doc.get('roles', {}).items():
+        for e, (api, usd) in zip(x.get('runs', []), SN.spent(x.get('runs', []))):
+            for i, p in enumerate(e.get('parts') or [{**e, 'duration_api_ms': api, 'cost_usd': usd}]):
+                rows.append((p.get('start', ''), role, e['round'] if not i else f'{e["round"]}, sent back',
+                             e.get('why', '') if not i else 'cells', p.get('wall_s', ''), sec(p.get('duration_ms')),
+                             sec(p.get('duration_api_ms')), p.get('num_turns') or '',
+                             '' if p.get('cost_usd') is None else round(p['cost_usd'], 2)))
     rows += [(x['start'], 'mg ' + x['step'] + (f' ({x["role"]})' if x.get('role') else ''), '', '', x['s'], '', '', '', '')
              for x in doc.get('steps', [])]
     return sorted(rows, key=lambda r: r[0])
@@ -450,7 +508,7 @@ def timings_md(bundle):
     groups = {}
     for r in rows:
         g = groups.setdefault(r[1], [0, 0, 0, 0, 0])
-        for i, v in enumerate((1, r[4], r[6], r[7], r[8])):
+        for i, v in enumerate((0 if isinstance(r[2], str) and r[2] else 1, r[4], r[6], r[7], r[8])):      # a part is no run
             g[i] += num(v)
     out = ['| What | Runs | Minutes | API minutes | Turns | Cost (USD) |', '|---|---|---|---|---|---|']
     order = sorted(groups, key=lambda k: (k.startswith('mg '), S.ORDER.index(k) if k in S.ORDER else 0, k))
@@ -461,11 +519,14 @@ def timings_md(bundle):
     total = [sum(groups[k][i] for k in groups) for i in range(5)]
     out.append(f'| all | | {total[1] / 60:.1f} | {total[2] / 60:.1f} | {total[3]} | {total[4]:.2f} |')
     if doc.get('rounds'):
-        out += ['', '| Loop | Review | Open for the roles after it | Sent back from | Cells s | Compose s |',
-                '|---|---|---|---|---|---|']
+        out += ['', '| Loop | Review | Cells looked at | Open for the roles after it | Sent back from | Cells s | Compose s |',
+                '|---|---|---|---|---|---|---|']
         for x in doc['rounds']:
             c = ', '.join(f'{v} {s}' for s, v in x['review']['counts'].items() if v) or 'none'
-            out.append(f'| {x.get("loop", 1)} | {x["n"]}{" (sent again)" if x.get("sends", 1) > 1 else ""} | {c} | '
+            seen = x.get('cells')
+            seen = f'{seen["opened"]} of {seen["needed"]}' + (', sent back for the rest' if seen['sent_back'] else '') \
+                if seen else ''
+            out.append(f'| {x.get("loop", 1)} | {x["n"]}{" (sent again)" if x.get("sends", 1) > 1 else ""} | {seen} | {c} | '
                        f'{(x.get("route") or {}).get("first", "")} | {x.get("cells_s", "")} | {x.get("compose_s", "")} |')
     return '\n'.join(out) + '\n'
 

@@ -1,9 +1,10 @@
 """The review helpers (plan T6): agent/svgreach.py behind `svgq reach`, `svgq doors` and `svgq diff --cells`, and the
-reviewer's skill/cells.py picking and logging cells (next, open, status). reach runs on the committed Port Jeuno
+reviewer's skill/cells.py (the pictures a review needs). reach runs on the committed Port Jeuno
 drawing of review 2 (7c85e49), whose wall-37 shut the Qufim exit that review 1 missed, and on the fixed drawing
 (ce4eddd); the rest on made-up drawings."""
 import json
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -213,8 +214,8 @@ class TestMadeUp(unittest.TestCase):
 
 
 class TestCells(unittest.TestCase):
-    """skill/cells.py picks the next cell, logs it in views/cells/coverage.log by review, and says what is not
-    opened yet: drawn cells, cells changed since previous/, and cells under open findings."""
+    """skill/cells.py: which larger pictures show the cells a review needs, and which cells have no words yet. It logs
+    nothing: mg counts what was read (test_looked.py)."""
 
     def setUp(self):
         self.box = tempfile.mkdtemp()
@@ -223,80 +224,61 @@ class TestCells(unittest.TestCase):
         shutil.copy(CELLS, os.path.join(self.box, 'skill', 'cells.py'))
         for name in ('ximap.py', 'svgq.py', 'svgreach.py'):
             shutil.copy(os.path.join(AGENT, name), self.box)
-        for c in ('A-1', 'B-1', 'C-2'):
-            os.makedirs(os.path.join(self.box, 'views', 'cells', c))
-            open(os.path.join(self.box, 'views', 'cells', c, 'map.webp'), 'w').close()
-        self.round(1)
-        self.told(1, ['A-1', 'C-2'])
-        with open(os.path.join(self.box, 'findings.json'), 'w') as fh:
-            json.dump({'findings': [{'id': 'F001', 'box': [200, 70, 230, 90], 'status': 'open'},
-                                    {'id': 'F002', 'cell': 'C-2/b3'},
-                                    {'id': 'F003', 'cell': 'D-4', 'status': 'fixed'}]}, fh)
+        self.put('round.json', {'loop': 1, 'review': 1})
+        self.put('views/blocks/index.json', {'review': '1.1', 'needed': ['A-1', 'B-1', 'C-2'], 'blocks': [
+            {'name': 'A-1_B-2', 'cells': ['A-1', 'B-1', 'A-2', 'B-2']}, {'name': 'C-1_D-2', 'cells': ['C-1', 'D-1', 'C-2', 'D-2']}]})
 
-    def round(self, k):
-        with open(os.path.join(self.box, 'round.json'), 'w') as fh:
-            json.dump({'loop': 1, 'review': k}, fh)
+    def put(self, rel, doc):
+        os.makedirs(os.path.dirname(os.path.join(self.box, rel)), exist_ok=True)
+        with open(os.path.join(self.box, rel), 'w') as fh:
+            json.dump(doc, fh)
 
-    def told(self, k, cells):
-        """What agent-in leaves for the review: the changed cells."""
-        with open(os.path.join(self.box, 'views', 'cells', 'changed.json'), 'w') as fh:
-            json.dump({'review': f'1.{k}', 'cells': cells}, fh)
+    def run_(self, *args):
+        return subprocess.run([sys.executable, os.path.join(self.box, 'skill', 'cells.py'), *args], capture_output=True,
+                              text=True)
 
     def cells(self, *args):
-        r = subprocess.run([sys.executable, os.path.join(self.box, 'skill', 'cells.py'), *args], capture_output=True,
-                           text=True)
+        r = self.run_(*args)
         self.assertEqual(r.returncode, 0, r.stderr)
         return r.stdout
 
-    def status(self):
-        return json.loads(self.cells('status', '--json'))
+    def test_pictures(self):
+        out = self.cells('pictures').splitlines()
+        self.assertEqual(out, ['A-1 B-1: views/blocks/A-1_B-2/map.webp, beside it sheet.webp',
+                               'C-2: views/blocks/C-1_D-2/map.webp, beside it sheet.webp', '3 of 3 cells, 2 places'])
+        self.assertEqual(self.cells('pictures', '--left').splitlines()[-1], '3 of 3 cells have no words yet, 2 places')
+        self.put('out/review-delta.json', {'coverage': {'A-1': 'quay, matches', 'b-1': 'stairs', 'C-2': ''}})
+        self.assertEqual(self.cells('pictures', '--left').splitlines(),
+                         ['C-2: views/blocks/C-1_D-2/map.webp, beside it sheet.webp', '1 of 3 cells have no words yet, 1 places'])
+        for bad in ([], {'coverage': ['A-1']}, {'coverage': None}):
+            self.put('out/review-delta.json', bad)
+            self.assertIn('3 of 3 cells', self.cells('pictures', '--left'))
+        self.assertFalse(os.path.exists(os.path.join(self.box, 'views', 'cells')))         # nothing logged
 
-    def test_next_open_status(self):
-        out = self.cells('next')
-        self.assertTrue(out.startswith('A-1 (drawn; 1 of 3 opened in review 1.1, 2 left)'), out)
-        self.assertIn(os.path.join('views', 'cells', 'A-1', 'map.webp'), out)
-        self.assertTrue(self.cells('next').startswith('B-1 '))
-        self.assertIn('logged as opened in review 1.1: C-2', self.cells('open', 'c-2/a1'))
-        self.assertIn('no drawn cell left', self.cells('next'))
-        st = self.status()
-        self.assertEqual((st['review'], st['drawn'], st['opened']), ('1.1', ['A-1', 'B-1', 'C-2'], ['A-1', 'B-1', 'C-2']))
-        self.assertEqual(st['drawn_not_opened'], [])
-        self.assertEqual(st['changed'], ['A-1', 'C-2'])
-        self.assertEqual(st['changed_not_opened'], [])
-        self.assertEqual(st['findings'], ['B-1', 'C-2'])                    # F003 is fixed
-        with open(os.path.join(self.box, 'views', 'cells', 'coverage.log')) as fh:
-            lines = [ln.split('\t') for ln in fh.read().splitlines()]
-        self.assertEqual([(k, c, how) for _, k, c, how in lines],
-                         [('1.1', 'A-1', 'drawn'), ('1.1', 'B-1', 'drawn'), ('1.1', 'C-2', 'by hand')])
-        # the next review starts a new count; the log keeps the old one
-        self.round(2)
-        self.told(2, ['A-1', 'C-2'])
-        st = self.status()
-        self.assertEqual((st['review'], st['opened'], st['changed_not_opened']), ('1.2', [], ['A-1', 'C-2']))
-        out = self.cells('next', '--changed')
-        self.assertTrue(out.startswith('A-1 (changed; 1 of 2'), out)
-        self.assertIn('C-2 (changed; 2 of 2', self.cells('next', '--changed'))
-        self.assertTrue(self.cells('next', '--findings').startswith('B-1 (finding; 2 of 2'))
-        self.assertIn('no finding cell left', self.cells('next', '--findings'))          # C-2 is open already
-        self.assertEqual(self.status()['findings_not_opened'], [])
+    def test_pictures_of_another_review(self):
+        self.put('round.json', {'loop': 1, 'review': 2})
+        self.assertIn('no larger pictures were cut for this review', self.cells('pictures'))
 
-    def test_changed_all(self):
-        """The first review: every drawn cell, as START.md says."""
-        self.told(1, 'all')
-        self.assertEqual(self.status()['changed'], ['A-1', 'B-1', 'C-2'])
+    def test_windows(self):
+        """Few 2 by 2 windows, each in the grid, that show every cell."""
+        rnd = random.Random(5)
+        every = [(c, r) for c in range(15) for r in range(15)]
+        for want, most in ([(3, 3)], 1), ([(14, 14), (0, 0)], 2), ([(c, r) for c in range(1, 7) for r in range(1, 5)], 6), \
+                (every, 64), *((rnd.sample(every, n), n) for n in (5, 20, 60)):
+            code = f'import json, cells; print(json.dumps(cells.windows({want})))'
+            r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True,
+                               cwd=os.path.join(self.box, 'skill'))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            got = [tuple(w) for w in json.loads(r.stdout)]
+            self.assertLessEqual(len(got), most)
+            self.assertEqual(len(set(got)), len(got))
+            self.assertTrue(all(0 <= v <= 13 for w in got for v in w), got)
+            self.assertLessEqual(set(want), {(c + i, r + j) for c, r in got for i in (0, 1) for j in (0, 1)})
 
-    def test_changed_not_told(self):
-        """A list of another review is not this one's: the changed cells are unknown, said as such."""
-        self.told(2, ['A-1'])
-        st = self.status()
-        self.assertIsNone(st['changed'])
-        self.assertIsNone(st['changed_not_opened'])
-        self.assertIn('START.md', st['changed_unknown'])
-        out = self.cells('status')
-        self.assertIn('unknown changed since the last review', out)
-        self.assertIn('changed, not opened: unknown (', out)
-        self.assertTrue(self.cells('next', '--changed').startswith('changed: unknown ('))
-        self.assertTrue(self.cells('next').startswith('A-1 (drawn'))         # the rest works as before
+    def test_bad_cell(self):
+        r = self.run_('blocks', 'Z-99')
+        self.assertEqual(r.returncode, 2)
+        self.assertIn('Z-99 is not a cell', r.stderr)
 
     def test_bad_ids(self):
         r = subprocess.run([sys.executable, os.path.join(self.box, 'skill', 'cells.py'), '--ids', 'walls'],
@@ -307,14 +289,8 @@ class TestCells(unittest.TestCase):
 
     def test_help_names_the_commands(self):
         out = self.cells('--help')
-        for cmd in ('next [--changed | --findings]', 'open CELL', 'status', 'findings [--id F012]'):
+        for cmd in ('pictures [--left]', 'blocks CELL', 'findings [--id F012]'):
             self.assertIn(cmd, out)
-
-    def test_cut_writes_the_index(self):
-        """`next` counts the cells of the last full cut (index.json) before the folders."""
-        with open(os.path.join(self.box, 'views', 'cells', 'index.json'), 'w') as fh:
-            json.dump({'drawn': ['B-1', 'A-1']}, fh)
-        self.assertEqual(self.status()['drawn'], ['A-1', 'B-1'])
 
 
 if __name__ == '__main__':
