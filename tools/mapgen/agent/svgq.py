@@ -39,7 +39,18 @@
     svgq rm     ID [ID ...]                                               edits, in out/ files only: remove elements,
     svgq set    ID KEY=VALUE [...]                                        set attributes (points=..., d=..., class=...;
                                                                           KEY= removes one),
-    svgq add    AREA 'XML' [--after ID]                                   add an element to an area group
+    svgq add    AREA 'XML' [--after ID] [--dry-run]                       add an element to an area group; id="auto"
+                                                                          gives it the next free id
+    svgq path   ID [ID ...]                                               a line's points, numbered
+    svgq cut    ID (--box X0 Y0 X1 Y1 | --door FEATURE | --exit ID | --points I:J)   open a line there, or cut it
+    svgq move   ID (--point I X Y | --dx DX --dy DY)                      move its points, or all of it
+    svgq straighten ID [--tol PX] [--axis]                                drop the points it does not need
+    svgq join   ID1 ID2 [--gap PX]                                        one line of two
+    svgq snap   [--box X0 Y0 X1 Y1] [--gap PX] [--apply]                  wall ends that nearly meet another wall
+    svgq split-hidden [ID ... | --box X0 Y0 X1 Y1] [--under L1]           walls under an upper floor to walls-hidden
+    svgq nextid KIND                                                      the next free id: wall, ledge, floor
+                                                                          (path to nextid: svgedit.py beside this
+                                                                          file; its notes tell the rest)
     svgq traced list [--box ...] [--layer L] [--unused|--used|--moved]    the lines traced from the geometry (walls.svg)
                                                                           and what the drawing made of each
     svgq traced copy (ID ... | --box X0 Y0 X1 Y1 | --all) --area AREA     add traced lines to the drawing, ids kept
@@ -63,10 +74,10 @@ and out/decor.svg, else decor.svg (whichever exist); `floor` and `lint` read onl
 changed), or, where out/ has none, the copy in previous/ with the placed file (in the reviewer's sandbox: what changed
 since the last review).
 
-Edits (rm, set, add) write only a file in an out/ folder, never a placed input; without -f they edit the role's own
-output (the cartographer's out/drawing.svg, the decorator's out/decor.svg, whichever the sandbox has). Nothing is written
-when any id is wrong. The file is replaced whole (written beside it, then renamed), so a placed copy it was made from
-stays as it was.
+Edits (rm, set, add, and cut to split-hidden) write only a file in an out/ folder, never a placed input; without -f they
+edit the role's own output (the cartographer's out/drawing.svg, the decorator's out/decor.svg, whichever the sandbox
+has). Nothing is written when any id is wrong. The file is replaced whole (written beside it, then renamed), so a placed
+copy it was made from stays as it was.
 
 Layers: a piece's data-layer; in the drawing a piece with none is a wall (walls), or a floor (floor-L0) when it has a fill
 class or a floor-<n> id. A piece inside a group takes the group's layer.
@@ -858,6 +869,9 @@ def cmd_add(a):
     new = [c for c in el if isinstance(c.tag, str)]
     if not new:
         raise Wrong('no element given')
+    inner = [x for c in new for x in c.iter() if isinstance(x.tag, str)]
+    if any(re.fullmatch(r'([a-z]+-)?auto', x.get('id') or '') for x in inner):
+        extension('svgedit').auto_ids(d, path, inner)
     for c in new:
         for x in c.iter():
             if x.get('id') in d.by_id:
@@ -880,9 +894,11 @@ def cmd_add(a):
     for n, c in enumerate(new):
         c.tail = closing if n == len(new) - 1 else indent
         group.insert(pos + n, c)
-    save(d)
-    emit(a, {'file': d.label, 'added': [c.get('id') for c in new], 'area': a.area},
-         [f'{d.label}: added {", ".join(c.get("id") or "<" + local(c) + ">" for c in new)} to {a.area}'])
+    dry = getattr(a, 'dry_run', False)             # measure.py --into calls this with its own arguments
+    if not dry:
+        save(d)
+    emit(a, {'file': d.label, 'would_add' if dry else 'added': [c.get('id') for c in new], 'area': a.area},
+         [f'{d.label}: {"would add" if dry else "added"} {", ".join(c.get("id") or "<" + local(c) + ">" for c in new)} to {a.area}'])
 
 
 # ---- lint ------------------------------------------------------------------------------------------------------------------
@@ -1024,7 +1040,7 @@ def cmd_lint(a):
 # ---- diff ------------------------------------------------------------------------------------------------------------------
 
 def signature(it):
-    return (it.tag, it.layer, tuple(tuple(round(c, 2) for p in pts for c in p) for pts, _ in it.rings))
+    return (it.tag, it.layer, tuple((closed, *(round(c, 2) for p in pts for c in p)) for pts, closed in it.rings))
 
 
 def diff(old, new):
@@ -1048,7 +1064,8 @@ def diff(old, new):
             ga, gb = a.geom, b.geom
             far = round(ga.hausdorff_distance(gb), 1) if not ga.is_empty and not gb.is_empty else None
             what.append({'what': 'geometry', 'before': a.bounds(), 'after': b.bounds(), 'moved_px': far,
-                         'points': [a.vertices, b.vertices]})
+                         'points': [a.vertices, b.vertices],
+                         'closed': [sum(c for _, c in x.rings) for x in (a, b)]})
         for k in ('layer', 'area_id'):
             if getattr(a, k) != getattr(b, k):
                 what.append({'what': k.replace('_id', ''), 'before': getattr(a, k), 'after': getattr(b, k)})
@@ -1093,7 +1110,9 @@ def diff_text(r):
         for c in x['changes']:
             if c['what'] == 'geometry':
                 parts.append(f'moved {c["moved_px"]} px, bounds {fmt_box(c["before"]) if c["before"] else "-"} -> '
-                             f'{fmt_box(c["after"]) if c["after"] else "-"}, {c["points"][0]} -> {c["points"][1]} pts')
+                             f'{fmt_box(c["after"]) if c["after"] else "-"}, {c["points"][0]} -> {c["points"][1]} pts'
+                             + (f', closed subpaths {c["closed"][0]} -> {c["closed"][1]}'
+                                if c['closed'][0] != c['closed'][1] else ''))
             else:
                 parts.append(f'{c["what"]} {c["before"]!r} -> {c["after"]!r}')
         t.append(f'  changed  {x["id"]}  {x["layer"]}  {x["area"] or "-"}: ' + '; '.join(parts))
@@ -1590,8 +1609,9 @@ def parser():
     s = sub.add_parser('add', parents=[common], help='add elements to an area group (out/ files only)')
     s.add_argument('area', help='the area group (or flight group) it goes in')
     s.add_argument('xml', help="the element(s), e.g. '<polyline id=\"wall-400\" class=\"rm-s-wall_built\" "
-                   "points=\"10,10 20,10\"/>'")
+                   "points=\"10,10 20,10\"/>'; id=\"auto\" takes the next free id (\"ledge-auto\" for a ledge)")
     s.add_argument('--after', help='put it after this element (default: at the end of the group)')
+    s.add_argument('--dry-run', action='store_true', help='print what would be added, write nothing')
     s = sub.add_parser('lint', parents=[common], help='loose wall ends, stubs, slivers and small gaps in the drawing')
     s.add_argument('--hidden', action='store_true', help='walls-hidden too')
     s.add_argument('--join', type=float, default=3.0, help='px: an end this near another wall is joined: the strokes meet (3)')
@@ -1665,9 +1685,10 @@ def _labels_mod(required=True):
     return mod
 
 
-# Commands kept in their own files beside this one: {command: module}. Each module has add_parser(sub, common) and
-# run(a), and uses this module as its Q.
-HELPERS = {'traced': 'svgtraced'}
+# Commands kept in their own files beside this one: {command: module}. Each module has add_parser(sub, common) (for
+# all its commands) and run(a), and uses this module as its Q.
+HELPERS = {'traced': 'svgtraced',
+           **{cmd: 'svgedit' for cmd in ('path', 'cut', 'move', 'straighten', 'join', 'snap', 'split-hidden', 'nextid')}}
 
 
 def helper(name):
@@ -1689,11 +1710,12 @@ def helper(name):
 
 
 def add_helpers(sub, common):
-    for cmd, name in HELPERS.items():
+    for name in dict.fromkeys(HELPERS.values()):
         mod = helper(name)
         if mod is not None:
             mod.add_parser(sub, common)
-        else:
+            continue
+        for cmd in (c for c, n in HELPERS.items() if n == name):
             # nothing looks like an option here, so whatever follows the command reaches run_helper's message
             s = sub.add_parser(cmd, help=f'(not here: {name}.py is not beside svgq.py)', add_help=False,
                                prefix_chars='\0')
