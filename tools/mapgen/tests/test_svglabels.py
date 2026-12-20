@@ -9,8 +9,9 @@ import sys
 import tempfile
 import unittest
 
-from shapely.geometry import box
+from shapely.geometry import Point, box, shape
 
+from tools.mapgen import layout as LY
 from tools.mapgen.tests.test_svgq import Folder, Q, REPO
 
 CSS = '<defs><style id="rm-tokens">.rm-s-wall_built{stroke:#000}</style></defs>'
@@ -36,13 +37,14 @@ DECOR = f'''{SVG}
 </g>
 </svg>
 '''
+# The sub-area boxes are triggers at the door, not the rooms' floors.
 FEATURES = {'type': 'FeatureCollection', 'units': 'px of the 2048 px map (x east, y south)', 'features': [
     {'type': 'Feature', 'properties': {'kind': 'sub_area', 'param': 455, 'rid': 'm1', 'world': [0, 0, 2],
                                        'size': [10, 4, 10]},
-     'geometry': {'type': 'Polygon', 'coordinates': [[[600, 600], [800, 600], [800, 800], [600, 800], [600, 600]]]}},
+     'geometry': {'type': 'Polygon', 'coordinates': [[[615, 590], [645, 590], [645, 612], [615, 612], [615, 590]]]}},
     {'type': 'Feature', 'properties': {'kind': 'sub_area', 'param': 456, 'rid': 'm2', 'world': [0, 0, 8],
                                        'size': [10, 4, 10]},
-     'geometry': {'type': 'Polygon', 'coordinates': [[[600, 600], [800, 600], [800, 800], [600, 800], [600, 600]]]}},
+     'geometry': {'type': 'Polygon', 'coordinates': [[[615, 590], [645, 590], [645, 612], [615, 612], [615, 590]]]}},
     {'type': 'Feature', 'properties': {'kind': 'door', 'rid': '_d1'},
      'geometry': {'type': 'Polygon', 'coordinates': [[[620, 596], [640, 596], [640, 604], [620, 604], [620, 596]]]}},
     {'type': 'Feature', 'properties': {'kind': 'marker', 'marker': 'shopkeeper'},
@@ -53,6 +55,7 @@ WALKABLE = {'type': 'FeatureCollection', 'units': 'px', 'features': [
      'geometry': {'type': 'Polygon', 'coordinates': [[[610, 610], [790, 610], [790, 790], [610, 790], [610, 610]]]}},
     {'type': 'Feature', 'properties': {'kind': 'interior', 'sub_area': 456, 'h': [6, 9], 'level': 1},
      'geometry': {'type': 'Polygon', 'coordinates': [[[650, 650], [790, 650], [790, 790], [650, 790], [650, 650]]]}}]}
+ROOMS = {**WALKABLE, 'units': 'px of the 2048 px map (x east, y south)'}        # as a sandbox's rooms.geojson
 LABELS = {'units': 'px', 'labels': [
     # its leader runs left out of its room through the room's own outline: one line, its own
     {'id': 'shop.a', 'type': 'building', 'room': 455, 'anchor': {'map': [630, 700]},
@@ -306,13 +309,118 @@ class RoomTests(Labels):
         self.assertIn('nearest is room', self.err)
         self.assertIn('upper of the stack: room 456', self.run_q('room', '455'))
 
-    def test_without_walkable(self):
-        """In a sandbox there is no walkable.geojson: the data floor is the sub-area box."""
+    def test_rooms_geojson(self):
+        """Without walkable.geojson (a sandbox) the floors come from rooms.geojson; with both, from walkable.geojson."""
+        with open(self.path('rooms.geojson'), 'w') as fh:
+            json.dump({**ROOMS, 'features': ROOMS['features'][:1]}, fh)
+        self.assertEqual(len(self.json_q('room', '455')[0]['stacked']), 1)
+        want = self.json_q('room', '455')[0]
+        with open(self.path('rooms.geojson'), 'w') as fh:
+            json.dump(ROOMS, fh)
+        os.remove(self.path('walkable.geojson'))
+        got = self.json_q('room', '455')[0]
+        self.assertEqual(got.pop('source'), 'rooms.geojson (the baked floor)')
+        want.pop('source')
+        self.assertEqual(got, want)
+        self.assertTrue(self.json_q('leaders', '--label', 'shop.a')[0]['end']['on_room_floor'])
+
+    def test_only_the_box_known(self):
+        """With neither file the floor is unknown: no verdict on a leader's end, no anchor, outlines by name only."""
         os.remove(self.path('walkable.geojson'))
         r = self.json_q('room', '455')[0]
-        self.assertEqual(r['source'], 'features.geojson (the sub-area box)')
-        self.assertEqual(r['height'], [0, 4])
-        self.assertEqual(r['floor']['bounds'], [600, 600, 800, 800])
+        self.assertEqual(r['source'], 'unknown: no walkable.geojson or rooms.geojson here')
+        for k in ('floor', 'height', 'levels', 'drawn_layers', 'stacked', 'upper', 'markers', 'anchor'):
+            self.assertIsNone(r[k], k)
+        self.assertEqual(r['boxes'], [[615, 590, 645, 612]])
+        self.assertEqual(r['outlines'], [{'id': 'floor-10', 'share': None}])                 # its group is room-455
+        self.assertEqual((r['doors'], r['labels']), (['_d1'], ['shop.a']))
+        self.assertEqual(self.json_q('room', '456')[0]['outlines'], [])                      # no outline has its name
+        text = self.run_q('room', '455')
+        self.assertIn('data floor unknown', text)
+        self.assertIn('no anchor suggested', text)
+        self.assertEqual([x['sub_area'] for x in self.json_q('room', '--at', 630, 600)], [455, 456])     # the trigger
+        self.run_q('room', '--at', 700, 700, code=2)
+        self.assertIn('is not known', self.err)
+        a = self.json_q('leaders', '--label', 'shop.a')[0]
+        self.assertIsNone(a['end']['on_room_floor'])
+        self.assertIsNone(a['end']['room_floor_px'])
+        self.assertIsNone(a['end']['sub_areas'])
+        self.assertEqual(a['own_outline_crossed'], ['floor-10'])
+        self.assertTrue(any('is not known' in n for n in a['notes']), a['notes'])
+        self.assertFalse(any(' off room' in n or 'ends on room' in n for n in a['notes']), a['notes'])
+        self.assertIsNone({x['id']: x for x in self.json_q('labels', '--full')}['shop.a']['sub_areas'])
+
+    def test_one_room_without_a_floor(self):
+        """A sub-area the floors file has no floor for is unknown on its own; the others are judged."""
+        with open(self.path('walkable.geojson'), 'w') as fh:
+            json.dump({**WALKABLE, 'features': WALKABLE['features'][:1]}, fh)
+        r = self.json_q('room', '456')[0]
+        self.assertEqual((r['source'], r['anchor']), ('unknown: walkable.geojson has no floor for it', None))
+        self.assertEqual(self.json_q('room', '455')[0]['stacked'], [])
+        self.assertEqual([x['sub_area'] for x in self.json_q('room', '--at', 700, 700)], [455])
+
+    def test_room_not_in_the_data(self):
+        doc = json.loads(json.dumps(LABELS))
+        doc['labels'][0]['room'] = 999
+        with open(self.path('labels.json'), 'w') as fh:
+            json.dump(doc, fh)
+        self.assertIn('features.geojson has no such sub-area', self.run_q('leaders', '--label', 'shop.a'))
+
+
+class Rooms245Tests(Folder):
+    """The rooms of Lower Jeuno as committed (282a580), in px as a sandbox holds them: every sub-area box is a trigger
+    at the door (under 5% of the room), so read as the floor it called a leader ending mid-room off it."""
+
+    def setUp(self):
+        super().setUp()
+        docs = {}
+        for name in ('drawing.svg', 'features.geojson', 'walkable.geojson'):
+            got = subprocess.run(['git', 'show', f'282a580:zones/245/map1/{name}'], cwd=REPO, capture_output=True)
+            if got.returncode:
+                self.skipTest('commit 282a580 is not in this clone')
+            docs[name] = got.stdout.decode('utf-8')
+        with open(self.path('drawing.svg'), 'w', encoding='utf-8') as fh:
+            fh.write(docs['drawing.svg'])
+        with open(self.path('features.geojson'), 'w') as fh:
+            json.dump(LY.px_geojson(json.loads(docs['features.geojson'])), fh)
+        walk = json.loads(docs['walkable.geojson'])
+        walk['features'] = [f for f in walk['features'] if f['properties']['kind'] == 'interior']
+        self.rooms = LY.px_geojson(walk)
+
+    def label(self, room, at):
+        with open(self.path('labels.json'), 'w') as fh:
+            json.dump({'units': 'px', 'labels': [{
+                'id': 'x', 'type': 'building', 'room': room, 'anchor': {'map': at}, 'note': 'x',
+                'label': {'text': 'Shop', 'offset': [200, 0]}, 'leader': {'points': []}}]}, fh)
+
+    def test_with_rooms_geojson(self):
+        with open(self.path('rooms.geojson'), 'w') as fh:
+            json.dump(self.rooms, fh)
+        self.assertEqual(self.json_q('room', '458')[0]['outlines'][0], {'id': 'floor-21', 'share': 0.96})
+        self.assertEqual(self.json_q('room', '463')[0]['outlines'][0]['id'], 'floor-26')
+        self.assertEqual(len(self.rooms['features']), 13)
+        for f in self.rooms['features']:
+            sa, floor = f['properties']['sub_area'], shape(f['geometry'])
+            at = self.json_q('room', sa)[0]['anchor']
+            self.assertLessEqual(floor.distance(Point(at)), 0.1, sa)
+            self.label(sa, at)
+            self.assertTrue(self.json_q('leaders')[0]['end']['on_room_floor'], sa)
+
+    def test_without(self):
+        with open(self.path('features.geojson')) as fh:
+            feats = json.load(fh)['features']
+        for f in self.rooms['features']:
+            sa, floor = f['properties']['sub_area'], shape(f['geometry'])
+            trigger = [shape(x['geometry']) for x in feats if x['properties'].get('param') == sa
+                       and x['properties']['kind'] == 'sub_area']
+            self.assertTrue(trigger, sa)
+            self.assertLess(sum(floor.intersection(g).area for g in trigger), 0.05 * floor.area, sa)
+            r = self.json_q('room', sa)[0]
+            self.assertIsNone(r['anchor'], sa)
+            c = floor.representative_point()
+            self.label(sa, [c.x, c.y])
+            self.assertIsNone(self.json_q('leaders')[0]['end']['on_room_floor'], sa)
+        self.assertEqual(self.json_q('room', '458')[0]['outlines'][0], {'id': 'floor-21', 'share': None})
 
 
 class InsideAndAtTests(Labels):

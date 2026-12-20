@@ -8,9 +8,11 @@ never runs along a line (closer than ALONG_PX for longer than ALONG_LEN px) nor 
 BESIDE_PX). Landmarks always stay: a label wraps, drops one class, or moves out with a leader. No grid line runs
 through a label's text.
 
-The data: features.geojson (sub-areas, doors, markers) and, where it is there (in the repository, not in a
-sandbox), walkable.geojson (each room's floor as baked, its level and height), found beside the drawing, its folder's
-parent, or svgq.py. Without walkable.geojson a room's data floor is its sub-area box.
+The data, found beside the drawing, in its folder's parent or beside svgq.py: features.geojson (sub-area boxes, doors,
+markers) and each room's floor as baked, with its level and height, from walkable.geojson (the repository) or, when that
+is absent, rooms.geojson (its interior features only, in px, for a sandbox). A sub-area box is not the room's floor: it
+is the trigger at the door and covers 0-9% of the room. Where only the box is known the floor is unknown: the reports
+say so, judge no leader's end by it, match outlines by name only, and suggest no anchor.
 """
 import json
 import math
@@ -85,12 +87,19 @@ def geojson(name, paths):
     return out, p
 
 
+FLOORS = ('walkable.geojson', 'rooms.geojson')       # where the rooms' baked floors are, the first found
+
+
 class Data:
-    """The map's data in px: rooms {sub-area: {...}}, doors, markers, zone lines."""
+    """The map's data in px: rooms {sub-area: {...}}, doors, markers, zone lines. A room's `box` is its trigger at the
+    door; its `floor` (and `height`, `levels`) is None where no file gives the baked floor."""
 
     def __init__(self, paths):
         feats, self.features_path = geojson('features.geojson', paths)
-        walk, self.walkable_path = geojson('walkable.geojson', paths)
+        for name in FLOORS:
+            walk, self.floors_path = geojson(name, paths)
+            if self.floors_path:
+                break
         self.doors = [(p['id'], g) for p, g in feats if p.get('kind') == 'door']
         self.markers = [(p.get('marker') or p['id'], g) for p, g in feats if p.get('kind') == 'marker']
         self.zone_lines = [(p['id'], g) for p, g in feats if p.get('kind') == 'zone_line']
@@ -98,12 +107,9 @@ class Data:
         for p, g in feats:
             if p.get('kind') != 'sub_area':
                 continue
-            r = rooms.setdefault(p.get('param'), {'sub_area': p.get('param'), 'rids': [], 'boxes': [], 'h': []})
+            r = rooms.setdefault(p.get('param'), {'sub_area': p.get('param'), 'rids': [], 'boxes': []})
             r['rids'].append(p.get('rid'))
             r['boxes'].append(g)
-            w, size = p.get('world'), p.get('size')
-            if w and size and len(w) == 3 and len(size) == 3:
-                r['h'] += [w[2] - size[1] / 2, w[2] + size[1] / 2]
         floors = {}
         for p, g in walk:
             if p.get('kind') == 'interior' and p.get('sub_area') is not None:
@@ -116,20 +122,24 @@ class Data:
             r['box'] = shapely.union_all(r['boxes'])
             f = floors.get(sa)
             if f:
-                r['floor'], r['source'] = shapely.union_all(f['geoms']), 'walkable.geojson (the baked floor)'
+                r['floor'], r['source'] = shapely.union_all(f['geoms']), f'{name} (the baked floor)'
                 r['height'] = [round(min(f['h']), 2), round(max(f['h']), 2)] if f['h'] else None
                 r['levels'] = sorted(f['levels'])
+                shapely.prepare(r['floor'])
             else:
-                r['floor'], r['source'] = r['box'], 'features.geojson (the sub-area box)'
-                r['height'] = [round(min(r['h']), 2), round(max(r['h']), 2)] if r['h'] else None
-                r['levels'] = []
-            shapely.prepare(r['floor'])
+                r['floor'] = r['height'] = r['levels'] = None
+                r['source'] = (f'unknown: {name} has no floor for it' if self.floors_path else
+                               f'unknown: no {" or ".join(FLOORS)} here')
         self.rooms = rooms
 
     def rooms_at(self, p, tol=0.5):
         """The sub-areas whose data floor holds point p, upper first."""
-        hits = [r for r in self.rooms.values() if r['floor'].distance(p) <= tol]
+        hits = [r for r in self.rooms.values() if r['floor'] is not None and r['floor'].distance(p) <= tol]
         return sorted(hits, key=lambda r: -(r['height'] or [0, 0])[0])
+
+    def sub_areas_at(self, p):
+        """The ids of rooms_at(p); None (unknown) when no file gives the rooms' floors."""
+        return [r['sub_area'] for r in self.rooms_at(p)] if self.floors_path else None
 
     def room(self, sa):
         r = self.rooms.get(sa)
@@ -138,10 +148,11 @@ class Data:
         return r
 
     def stacked(self, r):
-        """[(other room, 'above' | 'below')] whose floors overlap this one's by over a tenth of the smaller."""
+        """[(other room, 'above' | 'below')] whose floors overlap this one's by over a tenth of the smaller (known
+        floors only)."""
         out = []
         for o in self.rooms.values():
-            if o is r:
+            if o is r or o['floor'] is None or r['floor'] is None:
                 continue
             common = o['floor'].intersection(r['floor']).area
             if common > 0.1 * min(o['floor'].area, r['floor'].area) > 0:
@@ -170,8 +181,9 @@ def ring_polygon(it):
 
 def outlines(ds, room):
     """The drawn outlines (interiors) of a room: by data-sub-area or a room-<n> group, else those whose inside covers
-    over a third of its data floor, as [(id, share of the data floor inside)]."""
-    sa = str(room['sub_area'])
+    over a third of its data floor, as [(id, share of the data floor inside)]. Where the floor is unknown only the
+    names count, and the share is None."""
+    sa, floor = str(room['sub_area']), room['floor']
     out = []
     for d in ds:
         if d.kind != 'drawing':
@@ -180,17 +192,20 @@ def outlines(ds, room):
             if it.layer != 'interiors':
                 continue
             named = it.el.get('data-sub-area') == sa or it.area_id == f'room-{sa}' or it.parent == f'room-{sa}'
-            inside = ring_polygon(it)
-            share = inside.intersection(room['floor']).area / room['floor'].area if room['floor'].area else 0
-            if named or share > 1 / 3:
-                out.append((it.name, round(share, 2)))
-    return sorted(out, key=lambda t: -t[1])
+            share = None
+            if floor is not None:
+                share = round(ring_polygon(it).intersection(floor).area / floor.area, 2) if floor.area else 0
+            if named or (share or 0) > 1 / 3:
+                out.append((it.name, share))
+    return sorted(out, key=lambda t: -(t[1] or 0))
 
 
 def suggest_anchor(room, data, drawn=None):
     """A point for the room's label: the pole of inaccessibility of its data floor, not under a room stacked above it,
-    on drawn floor where there is some."""
+    on drawn floor where there is some; None where its floor is unknown."""
     g = room['floor']
+    if g is None:
+        return None
     for o, rel in data.stacked(room):
         if rel == 'above':
             rest = g.difference(o['floor'])
@@ -340,24 +355,29 @@ def leader_report(lab, scene):
     x, y = lay['x'], lay['y']
     p = Point(x, y)
     coords = [[round(a, 1), round(b, 1)] for a, b in line.coords]
-    rooms = scene.data.rooms_at(p)
+    data = scene.data
+    rooms = data.rooms_at(p)
     want = room_key(lab)
-    room = scene.data.room(want) if want is not None else None
-    end = {'at': [round(x, 1), round(y, 1)], 'floor': scene.floor_pieces(p),
-           'sub_areas': [r['sub_area'] for r in rooms], 'room': want}
-    if room is None and want is None and scene.data.rooms:   # no `room`: the one whose box or floor it is in or near
-        near = [r for r in scene.data.rooms.values() if r['box'].covers(p)] or rooms
-        if not near:
-            r = min(scene.data.rooms.values(), key=lambda r: r['floor'].distance(p))
+    room = data.room(want) if want is not None else None
+    end = {'at': [round(x, 1), round(y, 1)], 'floor': scene.floor_pieces(p), 'sub_areas': data.sub_areas_at(p),
+           'room': want}
+    if want is None and data.rooms:       # no `room`: the one whose floor or door box it is in, or whose floor is near
+        near = rooms or [r for r in data.rooms.values() if r['box'].covers(p)]
+        known = [r for r in data.rooms.values() if r['floor'] is not None]
+        if not near and known:
+            r = min(known, key=lambda r: r['floor'].distance(p))
             near = [r] if r['floor'].distance(p) <= 16 else []
         if near:
             room = near[0]
             end['room'], end['room_inferred'] = room['sub_area'], True
     if room is not None:
-        end['room_floor_px'] = round(room['floor'].distance(p), 1)
-        end['on_room_floor'] = bool(room['floor'].distance(p) <= 0.5)
+        floor = room['floor']                             # None: unknown, so no verdict on the end
+        end['room_floor_px'] = round(floor.distance(p), 1) if floor is not None else None
+        end['on_room_floor'] = bool(floor.distance(p) <= 0.5) if floor is not None else None
+        end['room_floor_source'] = room['source']
         end['room_outline'] = [i for i, _ in outlines(scene.ds, room)]
-        end['room_markers'] = [m for m, g in scene.data.markers if room['floor'].buffer(4).covers(g)]
+        end['room_markers'] = ([m for m, g in data.markers if floor.buffer(4).covers(g)] if floor is not None
+                               else None)
     if scene.data.doors:
         did, dg = min(scene.data.doors, key=lambda t: t[1].distance(p))
         end['door'] = {'id': did, 'px': round(dg.distance(p), 1)}
@@ -390,9 +410,14 @@ def leader_report(lab, scene):
 def leader_notes(r):
     """What a leader report shows against the rules, in plain words (advice, nothing refused)."""
     e, out = r['end'], []
-    guess = ' (the room its anchor is in or near: no `room` given)' if e.get('room_inferred') else ''
+    where = 'its anchor is in or near' if e.get('on_room_floor') is not None else 'whose door box its anchor is in'
+    guess = f' (the room {where}: no `room` given)' if e.get('room_inferred') else ''
     if e.get('room') is not None:
-        if e.get('on_room_floor'):
+        if e.get('on_room_floor') is None:
+            out.append(f'room {e["room"]}{guess}: whether it ends on the data floor is not known ('
+                       + e.get('room_floor_source', 'unknown: features.geojson has no such sub-area')
+                       .removeprefix('unknown: ') + ')')
+        elif e['on_room_floor']:
             out.append(f'ends on room {e["room"]}\'s data floor{guess}')
         else:
             out.append(f'ends {e["room_floor_px"]:g} px off room {e["room"]}\'s data floor{guess}'
@@ -490,7 +515,7 @@ def full_rows(rows, labels, labels_all, exits, ds, a):
         r['leader'] = [[round(x, 1), round(y, 1)] for x, y in ld.coords] if ld is not None else None
         p = Point(lay['x'], lay['y'])
         r['room'] = room_key(lab)
-        r['sub_areas'] = [x['sub_area'] for x in scene.data.rooms_at(p)]
+        r['sub_areas'] = scene.data.sub_areas_at(p)
         near = [(g.distance(bx), f'{lay_} {name}') for lay_, name, g in scene.obs]
         near += [(g.distance(bx), f'label {oid}') for oid, (g, _, _, _) in scene.shapes.items() if oid != r['id']]
         d, what = min(near, default=(None, None), key=lambda t: t[0])
@@ -963,8 +988,7 @@ def cmd_label(a):
 
 def room_report(r, scene):
     data = scene.data
-    floor = r['floor']
-    b = floor.bounds
+    floor = r['floor']                                    # None: unknown; the box is only the trigger at the door
     stacked = [{'sub_area': o['sub_area'], 'is': rel, 'height': o['height']} for o, rel in data.stacked(r)]
     upper = None
     if stacked:
@@ -972,26 +996,41 @@ def room_report(r, scene):
         upper = max([r] + [data.room(s['sub_area']) for s in stacked], key=lambda x: (x['height'] or [0])[0])[
             'sub_area'] if len(set(tops)) > 1 else None
     yalm = Q.px_per_yalm(scene.ds[0].path) if scene.ds else 3.2
-    doors = sorted({i for i, g in data.doors if min(g.distance(floor), g.distance(r['box'])) <= yalm + 1e-6})
+    doors = sorted({i for i, g in data.doors if min(g.distance(x) for x in (floor, r['box']) if x is not None)
+                    <= yalm + 1e-6})
+    holds = lambda lab: floor is not None and (lab.get('anchor') or {}).get('map') and floor.covers(
+        Point(lab['anchor']['map']))
+    labels = [lab.get('id') for lab in scene.labels if room_key(lab) == r['sub_area'] or holds(lab)]
+    out = {'sub_area': r['sub_area'], 'rids': r['rids'], 'source': r['source'],
+           'boxes': [[round(v, 1) for v in g.bounds] for g in r['boxes']], 'floor': None, 'height': r['height'],
+           'levels': r['levels'], 'drawn_layers': None,
+           'outlines': [{'id': i, 'share': s} for i, s in outlines(scene.ds, r)],
+           'stacked': None, 'upper': None, 'markers': None, 'doors': doors, 'labels': labels, 'anchor': None}
+    if floor is None:
+        return out
     markers = [{'marker': m, 'at': [round(g.x, 1), round(g.y, 1)], 'inside': bool(floor.covers(g))}
                for m, g in data.markers if floor.buffer(16).covers(g)]
-    labels = [lab.get('id') for lab in scene.labels if room_key(lab) == r['sub_area']
-              or ((lab.get('anchor') or {}).get('map') and floor.covers(Point(lab['anchor']['map'])))]
     layers = sorted({it.layer for d in scene.ds if d.kind == 'drawing' for it in d.items
                      if Q.FLOOR_LAYER.match(it.layer) and not it.area.is_empty and it.area.intersects(floor)})
     poly = floor if floor.geom_type == 'Polygon' else max(getattr(floor, 'geoms', [floor]), key=lambda x: x.area)
-    return {'sub_area': r['sub_area'], 'rids': r['rids'], 'source': r['source'],
-            'floor': {'bounds': [round(v, 1) for v in b], 'area_px2': round(floor.area, 1),
+    out.update(floor={'bounds': [round(v, 1) for v in floor.bounds], 'area_px2': round(floor.area, 1),
                       'outline': [[round(x, 1), round(y, 1)] for x, y in poly.exterior.coords]
                       if poly.geom_type == 'Polygon' else []},
-            'height': r['height'], 'levels': r['levels'], 'drawn_layers': layers,
-            'outlines': [{'id': i, 'share': s} for i, s in outlines(scene.ds, r)],
-            'stacked': stacked, 'upper': upper, 'markers': markers, 'doors': doors, 'labels': labels,
-            'anchor': suggest_anchor(r, data, scene.drawn)}
+               drawn_layers=layers, stacked=stacked, upper=upper, markers=markers,
+               anchor=suggest_anchor(r, data, scene.drawn))
+    return out
 
 
 def room_text(x):
-    t = [f'room {x["sub_area"]} ({", ".join(r for r in x["rids"] if r)})  data floor from {x["source"]}',
+    head = f'room {x["sub_area"]} ({", ".join(r for r in x["rids"] if r)})  data floor '
+    if x['floor'] is None:
+        t = [head + x['source'], '  trigger at its door ' + ', '.join(Q.fmt_box(b) for b in x['boxes'])
+             + ' (not the room\'s floor)',
+             '  outline ' + (', '.join(o['id'] for o in x['outlines']) + ' (by name)' if x['outlines'] else
+                             'none drawn of that name (data-sub-area, or a room-<n> group)')]
+        t += [f'  {k} {", ".join(x[k])}' for k in ('doors', 'labels') if x[k]]
+        return t + ['  no anchor suggested, and stacked rooms and markers not looked for: they need the floor']
+    t = [head + f'from {x["source"]}',
          f'  floor bounds {Q.fmt_box(x["floor"]["bounds"])}, {x["floor"]["area_px2"]:g} px²'
          + (f', height {x["height"][0]:g} to {x["height"][1]:g} yalm' if x['height'] else '')
          + (f', level {", ".join(map(str, x["levels"]))}' if x['levels'] else '')
@@ -1026,11 +1065,19 @@ def cmd_room(a):
     if not scene.data.rooms:
         raise Q.Wrong('no sub-areas: no features.geojson beside the files (or it has no sub_area)')
     if a.at:
-        rs = scene.data.rooms_at(Point(*a.at), tol=2.0)
+        p = Point(*a.at)
+        rs = scene.data.rooms_at(p, tol=2.0)
+        known = [r for r in scene.data.rooms.values() if r['floor'] is not None]
+        if not rs and not known:                  # only the triggers at the doors: one that holds the point names a room
+            rs = [r for r in scene.data.rooms.values() if r['box'].distance(p) <= 2.0]
+            if not rs:
+                raise Q.Wrong(f'which room is at {Q.fmt(a.at[0])},{Q.fmt(a.at[1])} is not known: no '
+                              f'{" or ".join(FLOORS)} here gives the rooms\' floors. Give the sub-area: '
+                              + ', '.join(str(k) for k in sorted(scene.data.rooms)))
         if not rs:
-            near = min(scene.data.rooms.values(), key=lambda r: r['floor'].distance(Point(*a.at)))
+            near = min(known, key=lambda r: r['floor'].distance(p))
             raise Q.Wrong(f'no room\'s data floor at {Q.fmt(a.at[0])},{Q.fmt(a.at[1])}; the nearest is room '
-                          f'{near["sub_area"]}, {near["floor"].distance(Point(*a.at)):.0f} px away')
+                          f'{near["sub_area"]}, {near["floor"].distance(p):.0f} px away')
     else:
         if a.id is None:
             raise Q.Wrong('give a sub-area (room 455, or room-455) or --at X Y')
