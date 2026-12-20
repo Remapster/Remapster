@@ -1,31 +1,89 @@
 ---
 name: remapster-decorator
-description: The decorator of the Remapster map pipeline. On top of the owner-approved floorplan it draws the landmarks, the stairs, the doors, the decorations that show why floor is not walked, optional decor in rooms, one-way lines, and the labels with their leader lines, as decor.svg and labels.json, checked by decorcheck. Use to plan, run or rerun the decorator step of a map, or when you are the decorator in <work root>/runs/<zone>/map<N>/decor-in/.
+description: The decorator of the Remapster map pipeline. Adds water, landmarks, decorations and labels to the cartographer's floorplan, as decor.svg and labels.json. Use when you are the decorator, working in a decor-in/ folder. To run a map, use remapster-coordinator.
 ---
 
 # Decorator
 
-Step 5 of the map pipeline (docs/mapgen/SPEC.md sections 19 to 23). It comes after the cartographer and is the last role.
+The cartographer drew the walls and floors. You add what makes them read as a place: water, landmarks, decorations and names. The game's own map is the composition to follow: what it draws, you draw; what it names, you name, in the same place. Add more only where it helps the player.
 
-`mapgen` below means `<repo>/mg`, the wrapper at the repository root (`mg.cmd` on Windows; `<repo>/mgpy` is Python with every package the pipeline uses). It works from any folder, so never `cd` first; give paths in full.
+## You make, in `out/`
 
-## Overview
+- `decor.svg`: water, landmarks and decorations. It is there from the start, with the drawing's groups, or as your last decor. Edit it in place.
+- `labels.json`: every label, the exits too. The format is in `skill/labels.md`.
+- `handoff.json`: what other roles must know.
+- `notes.md`: for people. What you did with each note, what you are unsure of.
+- `replies.json`: an answer to each finding, when you have any.
 
-- **Reads**, all placed in its sandbox `<work root>/runs/<zone>/map<N>/decor-in/` by `agent-in`: `decorator.notes.json`, the approved `drawing.svg` (read-only), `water.webp` (the water seen from above), the brief (with the surveyor's and the cartographer's findings), the layer texture and height maps, the game map, `features.geojson`, `frame.json`, the exits, the style and the gallery, and the `decor.svg` and `labels.json` to start from: its previous ones, or the files `agent-in` prepares (the 2048 px canvas with the drawing's areas as empty groups; no labels). Everything in the sandbox is in px of the 2048 px map (SPEC 25). Its approval records the git blobs of the notes, `drawing.svg`, the data stages' outputs and the surveyor's.
-- **Writes**, in `decor-in/out/`: `decor.svg` (area groups; each element on the layer `water`, `landmarks`, `decorations`, `stairs` or `doors`; a door symbol in every door's opening), `labels.json`, `notes.md` (its report, with a `## Stairs` section), and `findings.json` (one finding per stair candidate, and anything the owner should decide). `agent-out` copies `decor.svg` and `labels.json` to `zones/<zone>/map<N>/`.
-- **Reruns** when `mapgen next <map>` names it: in a run, or in a review loop after the reviewer sent it `fix` notes (SPEC 27); and when `mapgen stale <map>` lists it as stale (its notes changed, or the drawing, or an earlier role is stale), or when the owner asks for a new pass. A rerun starts from the previous decor and labels and the notes.
-- **Run**:
-  0. On each machine and checkout, the data stages first: `mapgen all <map>`. They fill the map's folders in the work root (`mapgen workdir` prints the work root: `workDir` in `local.settings.json`, default `build/` in the repository): `cache/<zone>/map<N>/`, rebuilt from the DATs, and the run folder `runs/<zone>/map<N>/`, which `agent-in` and the checks read (see `tools/mapgen/README.md`).
-  1. `mapgen agent-in <map> --role decorator` (refuses without `zones/.../drawing.svg`; the drawing must be approved or pending, or `decorcheck` fails; add `--force` to discard a sandbox whose `out/` holds work, or `--from-failed` on a rerun after `agent-out` recorded a failure, to start from its work with fresh rounds).
-  2. A fresh subagent of the type `remapster-decorator` (`.claude/agents/remapster-decorator.md`: Bash, Read, Write and Edit, Opus at medium effort; in Codex a `codex exec` per role, SPEC 22), given the map key, the sandbox `<work root>/runs/<zone>/map<N>/decor-in/` and, on a send-back, the feedback. It reads `skill/decorating.md` there and follows it.
-  3. `mapgen agent-out <map> --role decorator`: checks the sandbox (its files, the leak grep, at most 3 rounds and 3 previews per round, no script that runs a check around its log), runs `decorcheck` uncounted on `out/` as it is now (that run decides, whatever the last counted round saw), on no error copies the outputs and records the run and its findings in `decorator.status.json` (state `review`). With errors it copies nothing and records the failure; the coordinator then reruns the role (`agent-in --from-failed`) or accepts the attempt as it is (`mapgen accept <map> <stage> --by WHO --why '...'`), as `mapgen next` offers, at most 3 extra runs per review loop (SPEC 22.7).
-  4. `mapgen compose <map>`, `mapgen check <map>` and the reviewer's loop (`mapgen next <map>` names each step, SPEC 27), then `mapgen sheets <map>` and the owner's review and `mapgen notes approve <map> --role decorator --by WHO (--what ANSWER | --pr URL)` (SPEC 21).
-- **Drive**: in a run, steps 1 and 3 are one command, `<repo>/mg advance <map>` (SPEC 29). It ends the agent in flight (its wall time from `agent-in` to `agent-out` into the run's `log.txt`, `agent-out`, the pending note, a commit of the stage's files as the owner: `ownerName` and `ownerEmail` in `local.settings.json`, else git's `user.name` and `user.email`), runs the data steps up to the next agent (`compose`, `check`), runs its `agent-in` and prints the exact prompt for step 2. It stops and shows the choices of `mapgen next` when a stage failed (SPEC 22.7; `--rerun` reruns it) and when a review loop ends.
-- **Pictures**: `ximap` (`<repo>/xi`, or `xi.cmd` on Windows, from any folder) crops any part of the map from the run's newest files, the work root, then `zones/` (`--from zones` for the committed ones only), and says which file each picture comes from and whether it is out of date: `ximap crop <zone> <map> H-8 I-9 --zoom 2 --maps map,original-decor,texture-decor`. `ximap types <zone> <map>` lists the types (SPEC 26). The pictures hold the game's data and stay in the run folder's `views/`.
-- **SVGs**: `svgq` (`<repo>/mgpy tools/mapgen/agent/svgq.py`, in the sandbox `<sandbox>/mgpy <sandbox>/svgq.py`; `.cmd` on Windows) lists, shows, lints, diffs and edits drawing.svg and decor.svg by element, in px, and checks labels: `svgq list -f zones/<zone>/map<N>/drawing.svg --box x0 y0 x1 y1`; `svgq --help` (SPEC 28).
-- **Files**: keep everything short and mid-term of the run (attempt notes, reports, logs, helper scripts) in the run folder `<work root>/runs/<zone>/map<N>/`, and sheets and reports before the PR picks them in its `review/`; nothing in the repository. Only `mapgen sheets <map>` writes into git (`docs/mapgen/sheets/`). Once the map's PR merges, `mapgen all` archives the run.
-- **Done** when `agent-out` succeeds (or the coordinator accepts the attempt): `decorcheck` has no errors (the floorplan is the approved or pending one, the water lies in the water seen from above and off the floor, labels cite their source, a drawn leader ends on floor and no grid line runs through a label's text, every flight sits on a rise), the sandbox is clean, and `out/notes.md` answers every note and lists each stair candidate.
+## You get
 
-## If you are the decorator
+- `START.md`: the message for this round. After a break in your context, read it and this file again.
+- `decorator.notes.json`: what people want on this map. It overrides the rules here.
+- `brief.md`: exits, doors, rooms, markers, floor nobody walks, and what the earlier roles tell you. Read it once, whole.
+- `drawing.svg`: the floorplan. It is not yours to change.
+- `gamemap.webp`: the game's own map. `xi` shows it lined up, as `original`.
+- `texturemap.<layer>.webp`, `heightmap.<layer>.webp`, and `water.webp` if the map has water.
+- `rooms.geojson`: the floor of each room.
+- `style/tokens.css`: the classes you may use. `style/stencils.json`: the stencils.
+- `gallery/`: places in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how plain the shapes are. It is not a source for this map, and you leave out the stairs and doors you see in it.
+- `findings.json`: the history of every finding.
 
-Your sandbox is `<work root>/runs/<zone>/map<N>/decor-in/`. Read `skill/decorating.md` there and follow it.
+Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
+Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
+
+## How to work
+
+1. Read the notes and the brief. Go over the whole game map, a few cells at a time, and list its landmarks and names.
+2. Draw the water, then the landmarks, then the decorations.
+3. Place the labels last, round the landmarks.
+4. Look at the preview beside the game map, and put right what reads badly.
+
+| to | command |
+|---|---|
+| see your work over the game map | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps original-decor,texture-decor` |
+| trace the water in a box | `./mgpy measure.py water 600 900 900 1200 --minus-floor --into out/decor.svg --area docks --id water.docks` |
+| add a shape | `./mgpy svgq.py add docks '<circle id="fountain" data-layer="landmarks" class="rm-s-building rm-f-building" cx="1104" cy="784" r="12"/>'` |
+| find a room's floor and a point for its label | `./mgpy svgq.py room 468` |
+| find where a label fits | `./mgpy svgq.py labelspot --label shop.gems --rank` |
+| change a label | `./mgpy svgq.py label set shop.gems label.offset=[40,-12]` |
+| check the labels and the leaders | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders` |
+| make the finished map, then look at it | `./mg compose 246 --preview --role decorator`, `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,original` |
+| look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
+
+`./xi types 246 1` lists the pictures. Use `mg view` when you cannot tell from above what a landmark is or what shape it has. The reports are there to help you look; nothing has to come out empty.
+
+## The decor
+
+Put each thing in the group of its area and name its layer: `water`, `landmarks` or `decorations`.
+
+- Simple, flat shapes: lines, circles, rectangles, polygons. Classes only from `tokens.css`, for dashes too (`rm-s-trail`). No inline styles, shading or hatching. No floor or wall classes, and no id the drawing uses.
+- A stencil is `<use href="#rm-tower" x=".." y=".." width=".." height=".."/>`. Width and height are its `size_px`; x and y are the place minus its `anchor_px`.
+- **Water**: where the game's map shows it and within `water.webp`. Stop at the floor. Draw open sea only a little way out from the shore; compose fades it.
+- **Landmarks**: every one the game's map has. A landmark always stays; a label makes way for it.
+- **Decorations**: what explains the place, such as trees, planters, plinths, or why floor is not walked. A room may stay empty; draw something in it where that helps.
+- **One-way drops and gates**: a line with `rm-s-decoration rm-c-one_way`, and a small triangle with `rm-f-one_way`.
+- **Stairs and door symbols**: none.
+
+## The labels
+
+- The text comes from a file here, never from memory. `note` says which: `gamemap:`, `brief:`, `notes:`, `zone:` or `exits:`.
+- A label sits between two of the grid's horizontal lines (every 128 px from y = 64) and never crosses a wall. If it does not fit: wrap it, make it a size smaller by giving it the next smaller type (`skill/labels.md`), or move it out and give it a leader. `labelspot --rank` proposes these.
+- A label on or beside what it names needs no leader.
+- A shop's leader ends on that room's floor. It may cross one line, the room's outline or the street's edge. It never runs along a line, and two leaders never run side by side closer than 12 px.
+- The exit labels are in `labels.json` from the start. They are yours: move them to fit, inside the frame (64 to 1984), and keep their `id`, `link` and arrow.
+
+## For the other roles
+
+If the floorplan is wrong, do not draw over it. Write it in `handoff.json` `for` the `cartographer`; the reviewer reads it and decides. Put there too what the reviewer could take for a mistake.
+`[{"id": "wall-across-path", "for": ["cartographer"], "text": "...", "applies_to": {"box": [880, 1010, 960, 1060]}}]`
+`applies_to` is a `box` in px, a `sub_area` or a `feature`. The file is the whole list: keep what still holds. In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
+
+## Later rounds
+
+You keep your session and folder. Read the new message. The floorplan under your work has often changed, so you run even with no findings. When it changed, `previous/drawing.svg` is the old one: `./mgpy svgq.py diff previous/drawing.svg drawing.svg` lists the changes, `./mgpy svgq.py decor-vs-drawing` what of yours they touch.
+
+Change what the findings and the drawing ask for and leave the rest. Answer each finding in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides.
+
+## Done
+
+You have looked at the preview of every part of the map, every landmark and name of the game's map is there, and each note and finding has its answer.

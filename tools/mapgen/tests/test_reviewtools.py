@@ -227,11 +227,7 @@ class TestCells(unittest.TestCase):
             os.makedirs(os.path.join(self.box, 'views', 'cells', c))
             open(os.path.join(self.box, 'views', 'cells', c, 'map.webp'), 'w').close()
         self.round(1)
-        os.makedirs(os.path.join(self.box, 'previous'))
-        with open(os.path.join(self.box, 'previous', 'drawing.svg'), 'w') as fh:
-            fh.write(svg('<polyline id="wall-1" points="100,100 150,100"/>'))
-        with open(os.path.join(self.box, 'drawing.svg'), 'w') as fh:
-            fh.write(svg('<polyline id="wall-1" points="100,100 150,110"/><polyline id="wall-2" points="330,330 340,330"/>'))
+        self.told(1, ['A-1', 'C-2'])
         with open(os.path.join(self.box, 'findings.json'), 'w') as fh:
             json.dump({'findings': [{'id': 'F001', 'box': [200, 70, 230, 90], 'status': 'open'},
                                     {'id': 'F002', 'cell': 'C-2/b3'},
@@ -240,6 +236,11 @@ class TestCells(unittest.TestCase):
     def round(self, k):
         with open(os.path.join(self.box, 'round.json'), 'w') as fh:
             json.dump({'loop': 1, 'review': k}, fh)
+
+    def told(self, k, cells):
+        """What agent-in leaves for the review: the changed cells."""
+        with open(os.path.join(self.box, 'views', 'cells', 'changed.json'), 'w') as fh:
+            json.dump({'review': f'1.{k}', 'cells': cells}, fh)
 
     def cells(self, *args):
         r = subprocess.run([sys.executable, os.path.join(self.box, 'skill', 'cells.py'), *args], capture_output=True,
@@ -260,8 +261,8 @@ class TestCells(unittest.TestCase):
         st = self.status()
         self.assertEqual((st['review'], st['drawn'], st['opened']), ('1.1', ['A-1', 'B-1', 'C-2'], ['A-1', 'B-1', 'C-2']))
         self.assertEqual(st['drawn_not_opened'], [])
-        self.assertEqual(st['changed'], ['A-1', 'C-3'])                     # wall-1's moved end; wall-2 added
-        self.assertEqual(st['changed_not_opened'], ['C-3'])
+        self.assertEqual(st['changed'], ['A-1', 'C-2'])
+        self.assertEqual(st['changed_not_opened'], [])
         self.assertEqual(st['findings'], ['B-1', 'C-2'])                    # F003 is fixed
         with open(os.path.join(self.box, 'views', 'cells', 'coverage.log')) as fh:
             lines = [ln.split('\t') for ln in fh.read().splitlines()]
@@ -269,22 +270,28 @@ class TestCells(unittest.TestCase):
                          [('1.1', 'A-1', 'drawn'), ('1.1', 'B-1', 'drawn'), ('1.1', 'C-2', 'by hand')])
         # the next review starts a new count; the log keeps the old one
         self.round(2)
+        self.told(2, ['A-1', 'C-2'])
         st = self.status()
-        self.assertEqual((st['review'], st['opened'], st['changed_not_opened']), ('1.2', [], ['A-1', 'C-3']))
+        self.assertEqual((st['review'], st['opened'], st['changed_not_opened']), ('1.2', [], ['A-1', 'C-2']))
         out = self.cells('next', '--changed')
         self.assertTrue(out.startswith('A-1 (changed; 1 of 2'), out)
-        self.assertIn('C-3 (changed; 2 of 2', self.cells('next', '--changed'))
-        self.assertTrue(self.cells('next', '--findings').startswith('B-1 (finding; 1 of 2'))
-        self.assertTrue(self.cells('next', '--findings').startswith('C-2 (finding; 2 of 2'))
+        self.assertIn('C-2 (changed; 2 of 2', self.cells('next', '--changed'))
+        self.assertTrue(self.cells('next', '--findings').startswith('B-1 (finding; 2 of 2'))
+        self.assertIn('no finding cell left', self.cells('next', '--findings'))          # C-2 is open already
         self.assertEqual(self.status()['findings_not_opened'], [])
 
-    def test_without_svgreach(self):
-        """A sandbox without svgreach.py: the changed cells are unknown, said as such, not a traceback."""
-        os.remove(os.path.join(self.box, 'svgreach.py'))
+    def test_changed_all(self):
+        """The first review: every drawn cell, as START.md says."""
+        self.told(1, 'all')
+        self.assertEqual(self.status()['changed'], ['A-1', 'B-1', 'C-2'])
+
+    def test_changed_not_told(self):
+        """A list of another review is not this one's: the changed cells are unknown, said as such."""
+        self.told(2, ['A-1'])
         st = self.status()
         self.assertIsNone(st['changed'])
         self.assertIsNone(st['changed_not_opened'])
-        self.assertIn('svgreach.py', st['changed_unknown'])
+        self.assertIn('START.md', st['changed_unknown'])
         out = self.cells('status')
         self.assertIn('unknown changed since the last review', out)
         self.assertIn('changed, not opened: unknown (', out)
@@ -297,6 +304,11 @@ class TestCells(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
         self.assertIn('--ids walls: give traced, drawing, decor or all (or none)', r.stderr)
         self.assertNotIn('Traceback', r.stderr)
+
+    def test_help_names_the_commands(self):
+        out = self.cells('--help')
+        for cmd in ('next [--changed | --findings]', 'open CELL', 'status', 'findings [--id F012]'):
+            self.assertIn(cmd, out)
 
     def test_cut_writes_the_index(self):
         """`next` counts the cells of the last full cut (index.json) before the folders."""

@@ -1,31 +1,92 @@
 ---
 name: remapster-surveyor
-description: The surveyor of the Remapster map pipeline. It decides, for one map, what 3D geometry to trim so every walkable floor shows from above, and writes trim.json, which the pipeline replays into the texture and height maps the cartographer draws from. Use to plan, run or rerun the surveyor step of a map, or when you are the surveyor in <work root>/runs/<zone>/map<N>/survey-in/.
+description: The surveyor of the Remapster map pipeline. Decides which 3D geometry to remove so that every walkable floor of a map shows from above, and writes it as trim.json. Use when you are the surveyor, working in a survey-in/ folder. To run a map, use remapster-coordinator.
 ---
 
 # Surveyor
 
-Step 1 of the map pipeline (docs/mapgen/SPEC.md sections 16, 18, 21). The cartographer and the decorator come after it.
+Seen from above, a zone hides much of its floor under roofs, bridges and upper rooms. You decide what to take away. The pictures, heights and wall lines that every later role works from are made from your trim.
 
-`mapgen` below means `<repo>/mg`, the wrapper at the repository root (`mg.cmd` on Windows; `<repo>/mgpy` is Python with every package the pipeline uses). It works from any folder, so never `cd` first; give paths in full.
+## You make, in `out/`
 
-## Overview
+- `trim.json`: the layers of the map and what is removed from each.
+- `handoff.json`: what later roles must know.
+- `notes.md`: for people. The layers and why, what you did with each note, what you are unsure of.
+- `replies.json`: an answer to each finding, when you have any.
 
-- **Reads**: `zones/<zone>/map<N>/surveyor.notes.json`, the zone's geometry through the `extract` tools (the FFXI install and the bake in the work root's cache), the game map, and its previous `trim.json` if there is one. Its approval records the git blobs of the notes and of `frame.json`, `walkable.geojson` and `features.geojson`.
-- **Writes**, in its sandbox `<work root>/runs/<zone>/map<N>/survey-in/out/`: `trim.json` (the layers and the trims), `notes.md` (its report for people), and optionally `findings.json` (findings for `surveyor.status.json`, which the later roles get in their brief). `agent-out` copies `trim.json` into the map's folder and replays it into the map's cache folder, `<work root>/cache/<zone>/map<N>/extract/` (not committed): `heightmap.<layer>`, `texturemap.<layer>`, `floor.geojson`, `water.webp` and `walls.svg` (each layer's wall lines, traced from the trimmed geometry: the cartographer's starting lines; `mapgen extract walls <map>` traces them again alone).
-- **Reruns** when `mapgen next <map>` names it: in a run, or in a review loop after the reviewer sent it `fix` notes (SPEC 27); and when `mapgen stale <map>` lists it as stale (its notes or the data stages' outputs changed), or when the owner asks for a new trim. A rerun that only replays the approved trim is the agent-in and agent-out steps with the previous `trim.json` copied to `out/`.
-- **Run**:
-  0. On each machine and checkout, the data stages first: `mapgen all <map>`. They fill the map's folders in the work root (`mapgen workdir` prints the work root: `workDir` in `local.settings.json`, default `build/` in the repository): `cache/<zone>/map<N>/`, rebuilt from the DATs, and the run folder `runs/<zone>/map<N>/`, which `agent-in`, the tools and the checks read. They need the FFXI install (`FFXI_DIR` or `local.settings.json`) and Recast (`mapgen build-recast`); see `tools/mapgen/README.md`.
-  1. `mapgen agent-in <map> --role surveyor` (add `--force` to discard a sandbox whose `out/` holds work, or `--from-failed` on a rerun after `agent-out` recorded a failure, to start from its trim, notes and findings).
-  2. A fresh subagent of the type `remapster-surveyor` (`.claude/agents/remapster-surveyor.md`: Bash, Read, Write and Edit, Opus at medium effort; in Codex a `codex exec` per role, SPEC 22), given the map key, the sandbox `<work root>/runs/<zone>/map<N>/survey-in/` and, on a send-back, the feedback. It reads `skill/trimming.md` there and follows it.
-  3. `mapgen agent-out <map> --role surveyor`: checks the sandbox, runs `extract cover` on `out/trim.json`, if it passes copies and replays it and records the run in `surveyor.status.json` (state `review`). With errors it copies nothing and records the failure; the coordinator then reruns the role (`agent-in --from-failed`) or accepts the attempt as it is (`mapgen accept <map> <stage> --by WHO --why '...'`), as `mapgen next` offers, at most 3 extra runs per review loop (SPEC 22.7).
-  4. `mapgen extract sheet <map>` and `ximap crop <zone> <map> 0,0 2048,2048 --maps walls:all` (the traced wall lines over each layer's texture map) for a local look (in the run's `review/extract/` and `views/`, never committed), then the owner's review and `mapgen notes approve <map> --role surveyor --by WHO (--what ANSWER | --pr URL)`, or `mapgen notes pending <map> --role surveyor --by WHO --what WHY` so a later role can build on it before then (SPEC 21).
-- **Drive**: in a run, steps 1 and 3 are one command, `<repo>/mg advance <map>` (SPEC 29). It ends the agent in flight (its wall time from `agent-in` to `agent-out` into the run's `log.txt`, `agent-out`, the pending note, a commit of the stage's files as the owner: `ownerName` and `ownerEmail` in `local.settings.json`, else git's `user.name` and `user.email`), runs the data steps up to the next agent (`compose`, `check`), runs its `agent-in` and prints the exact prompt for step 2. It stops and shows the choices of `mapgen next` when a stage failed (SPEC 22.7; `--rerun` reruns it) and when a review loop ends.
-- **Pictures**: `ximap` (`<repo>/xi`, or `xi.cmd` on Windows, from any folder) crops any part of the map from the run's newest files, the work root, then `zones/` (`--from zones` for the committed ones only), and says which file each picture comes from and whether it is out of date: `ximap crop <zone> <map> H-8 I-9 --zoom 2 --maps texture:all,height:all,texture:merged`. `ximap types <zone> <map>` lists the types (SPEC 26). The pictures hold the game's data and stay in the run folder's `views/`.
-- **SVGs**: `svgq` (`<repo>/mgpy tools/mapgen/agent/svgq.py`, also in every sandbox) lists, shows and edits the map's SVGs by element, in px: `svgq list -f zones/<zone>/map<N>/drawing.svg --box x0 y0 x1 y1`; `svgq --help` (SPEC 28).
-- **Files**: keep everything short and mid-term of the run (attempt notes, reports, logs, helper scripts) in the run folder `<work root>/runs/<zone>/map<N>/`, and sheets and reports before the PR picks them in its `review/`; nothing in the repository. Only `mapgen sheets <map>` writes into git (`docs/mapgen/sheets/`). Once the map's PR merges, `mapgen all` archives the run.
-- **Done** when `agent-out` succeeds (or the coordinator accepts the attempt): each layer shows at least 98% of its target floor and at least 98% of all reached floor shows in some layer, and `out/notes.md` explains every note and anything under 98%.
+## You get
 
-## If you are the surveyor
+- `START.md`: the message for this round. After a break in your context, read it and this file again.
+- `surveyor.notes.json`, if there are notes: what people want on this map. It overrides the rules here. `box_mu` is the place in map units.
+- `trim.json`, if there is one: the last trim. Work in its copy in `out/`.
+- `gamemap.webp`: the game's own map, 1 px per map unit. Its `.json` has the `shift` to line it up.
+- `findings.json`: the history of every finding.
 
-Your sandbox is `<work root>/runs/<zone>/map<N>/survey-in/`. Read `skill/trimming.md` there and follow it.
+Positions are in map units: 512 by 512, x east, y south. Other roles and findings use px, which is map units times 4. Heights are in yalms, up is positive.
+Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
+
+## How to work
+
+1. Read the notes, then look at the game map, the whole place and its floors.
+2. Choose the layers. Without a trim yet, write `out/trim.json` in the form below; the commands with `--layer L0` need it. A layer is one picture. Floor that lies over other floor needs a layer of its own, or a trim that shows both.
+3. Remove what hides the floor, then check the cover and look at the picture.
+4. Preview the wall lines. A roof left standing or a floor cut open shows there at once.
+
+| to | command |
+|---|---|
+| see the whole place, nothing removed | `./mg extract view 246 --layer none` |
+| list its floors by level | `./mg extract floors 246` |
+| see a layer beside the game map | `./mg extract view 246 --layer L0 --kind compare` |
+| see what still hides floor, in red | `./mg extract view 246 --layer L0 --kind cover --box 235 205 315 230` |
+| list what hides it, ready to paste | `./mg extract hidden 246 --layer L0 --as-selectors` |
+| ask what lies over a point | `./mg extract probe 246 --layer L0 --at 256 256` |
+| list the rooms, with carts, crates and canopy tops | `./mg extract rooms 246 --small` |
+| add an operation | `./mg trim 246 add-op L0 '{"op": "cut", "above": 3, "why": "roofs over the street"}'` |
+| check the cover | `./mg extract cover 246` |
+| preview the wall lines | `./mg extract walls 246 --preview --layer L0` |
+| look at the place in 3D | `./mg view 246 1 --at 1100,1024 --yaw 90 --pitch -20` |
+
+`mg view` takes px and shows the place untrimmed. Use it when the top view does not tell you what a thing is: a cart, a roof or a raised floor.
+
+## The trim
+
+```json
+{"format": "remapster-trim/1", "layers": [
+  {"name": "L0", "why": "the street and its shops",
+   "target": [{"source": "main", "level": 0}, {"source": "sub"}],
+   "ops": [{"op": "cut", "above": 3, "why": "roofs over the street"},
+           {"op": "keep", "ids": ["0:12"], "why": "the fountain"}]}]}
+```
+
+`target` is the floor the layer must show, `exclude` what it need not. Select by `source` (`main` the zone, `sub` every room, `sa468` one room), `level` (0 the lowest floor), `box` and `h` (a low and a high height).
+
+| op | use |
+|---|---|
+| `cut` | remove everything more than `above` yalms over the floor, or over the fixed height `h` |
+| `drop` | remove objects, by `ids`, `names`, or `box` with `h` |
+| `keep` | save objects from a cut or drop |
+| `scenery` | things that are not part of the place, and the decks of ships: give a tight `box` and `h` |
+| `notfloor` | things one could stand on that are no floor: carts, crates, canopy tops, roof ornaments. It holds on every layer and removes nothing; add a `drop` to remove the object |
+
+## Rules
+
+- **Every walkable floor shows in some layer.** `extract cover` must pass: 98% of each layer's target and of the whole floor. This is the only gate. If it fails you get its report and go on.
+- `scenery` and `notfloor` take floor out of the count. Use them only for what is truly no floor, not for real floor that is hard to show.
+- The cover only measures what is visible from above. Judge by eye whether rooms and ways still read as one place.
+- Keep what the game's map draws, such as fountains, towers and stairways that leave the zone, as long as it hides no walkable floor.
+- Use few operations, each on a real object, with a `why` a person can check.
+- Do not trim for stray wall lines. The cartographer cuts those.
+
+## For the next roles
+
+The cartographer draws from your pictures and starts from your wall lines. Tell it in `handoff.json` what they do not show: a sealed room, a room under 95% and why, what a strange object is.
+`[{"id": "sealed-room", "for": ["cartographer", "reviewer"], "text": "...", "applies_to": {"box": [250, 250, 270, 270]}}]`
+`applies_to` is a `box`, a `sub_area` or a `feature`. Without `for` it goes to every later role. The file is the whole list: keep what still holds. In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
+
+## Later rounds
+
+You keep your session and folder. Read the new message, then fix each finding in `out/trim.json` with as small a change as does it: a changed trim moves the ground under every later role. Answer each in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides. `./mg extract cover 246 --diff` compares the cover with your run before.
+
+## Done
+
+The cover passes, you looked at every layer, and each note and finding has its answer.

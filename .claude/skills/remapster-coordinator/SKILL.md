@@ -1,6 +1,6 @@
 ---
 name: remapster-coordinator
-description: How to take a map through the Remapster map pipeline, from its data to an open pull request, with `mg run` and `mg wait`. Use when asked to generate, run, rerun, review again or restart a map (a zone key such as 246 or 151_2), to answer a stopped run, or to open a map's pull request. Not for the agents that draw or review a map; they have their own skills.
+description: How to take a map through the Remapster map pipeline, from its data to an open pull request, with `mg run` and `mg wait`. Use when asked to generate, run, rerun, review again or restart a map (a zone key such as 246 or 151_2), to answer a stopped run, or to open a map's pull request. Not for the agents that draw or review a map.
 ---
 
 # Coordinator
@@ -8,6 +8,20 @@ description: How to take a map through the Remapster map pipeline, from its data
 You run the pipeline on one map. mg starts the role sessions, checks what they leave, commits it and goes on by itself. You start it, answer its stops and open the pull request. You do not draw, review, or message a role.
 
 Run `./mg` from the repository root (`mg.cmd` on Windows). A map key is the zone, with `_<n>` on a zone of several maps: `246`, `151_2`.
+
+## The roles
+
+Don't read the role skills: this is all you need of them. In running order:
+
+| role | what it does | makes | findings and wishes that are its |
+|---|---|---|---|
+| surveyor | removes the 3D geometry that hides walkable floor from above; the height and texture maps and the traced wall lines come from its trim | `trim.json` | hidden floor, a roof left standing, a ship's deck or a cart taken for floor |
+| cartographer | draws the floorplan from them | `drawing.svg` | walls, ledges, floors, bridges, rooms, openings at doors, the way past an exit |
+| decorator | adds what makes it read as a place | `decor.svg`, `labels.json` | water, landmarks, decorations, one-way lines, labels and their leaders, exit labels |
+| *compose* | a step of mg, not a role: shading, grid, the finished map | `map.svg` | none: the owner's |
+| reviewer | compares the finished map with the data and the game's own map, and changes nothing | `findings.json` | a place to check |
+
+After a review with a medium or worse finding for a role, the earliest role with an open finding runs again, then every role after it, compose and the reviewer. Nobody draws stairs or door symbols.
 
 ## Run a map
 
@@ -41,7 +55,7 @@ The owner's: findings for `data` and `compose`, findings still open at the end (
 
 - **A person's wish for a role**: `./mg notes add <map> --role R --by WHO --id ID --kind K --text T --why W [--box U0 V0 U1 V1] [--finding F012]`. Only what a person asked for, in their words. The box is in map units (px / 4).
 - **A person's word on a finding**: `./mg findings reply <map> F012 --by WHO --text T [--status accepted]`. It settles the finding. To have a low finding fixed, add `--severity med`, or write a note: on its own, an open low finding sends nobody back.
-- **What you saw or decided yourself**: `./mg decide <map> --what W --why Y --by WHO`. It goes in the pull request's text and reaches no role. After the run has ended it writes `pr/body.md` again: update the pull request from it.
+- **What you saw or decided yourself**: `./mg decide <map> --what W --why Y --by WHO`. It goes in the pull request's text and reaches no role. Run it on the map's branch: it writes the text from the findings of the checkout it runs in. After the run has ended it writes `pr/body.md` again: update the pull request from it.
 - **Read the findings**: `./mg findings list <map> --open`.
 
 **A run that is going is never changed.** Notes and replies go in before it starts. Once it runs, add one only when the owner says to apply it to this run; otherwise it waits for the next one.

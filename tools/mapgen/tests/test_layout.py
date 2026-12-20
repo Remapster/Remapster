@@ -434,7 +434,7 @@ class DecoratorFiles(FX.Decorator):
         self.assertLessEqual({'skill', 'decorator.notes.json', 'drawing.svg', 'brief.md',
                               'exits.json', 'gamemap.webp', 'rooms.geojson'}, names)
         self.assertFalse({'cartographer.notes.json', 'walkable.geojson', 'unwalked.json'} & names)
-        self.assertIn('decorating.md', os.listdir(self.path('skill')))
+        self.assertIn('labels.md', os.listdir(self.path('skill')))
         self.assertFalse(os.access(self.path('drawing.svg'), os.W_OK))
         self.assertEqual(sandbox.role_of(self.folder).name, 'decorator')
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])

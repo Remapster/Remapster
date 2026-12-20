@@ -99,7 +99,7 @@ def pictures(bundle, trim):
     if notes:
         lines += ['', 'What the layers keep beyond the walkable floor. "Kept" is context left in the picture on '
                   'purpose. "Scenery" is the surroundings: landmarks and structures that are not floor of this map. '
-                  'Neither is walkable. Draw the walkable floor round them; the landmarks themselves are added in a '
+                  'Draw all the floor, under them too where it runs on; the landmarks themselves are added in a '
                   'later step.', ''] + notes
     return lines
 
@@ -256,8 +256,8 @@ def text(bundle, repo='.'):
              f'- Kind: **{p["theme_kind"]}**. ' + ('Most walls are built' if p['theme_kind'] in ('town', 'dungeon') else
                                                  'Most edges are natural') + ': judge each wall\'s line by the floor '
              'beside it ("Lines follow the floor").',
-             f'- Scale: {s * PX:g} px per yalm ({1 / (s * PX):.2f} yalm per px). Tolerances in the cartographer\'s instructions '
-             'are in yalm; multiply by this to get px.',
+             f'- Scale: {s * PX:g} px per yalm ({1 / (s * PX):.2f} yalm per px). Multiply yalm '
+             'by this to get px.',
              f'- Climb: steps up to {p["climb"]} yalm are walked over; larger rises are edges.']
     sides = {}
     for k in sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'}):

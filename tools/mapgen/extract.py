@@ -765,7 +765,7 @@ def rooms_summary(rooms):
         return []
     bad = [r for r in rooms if r['flag']]
     lines = [f'\nrooms (each sub-area\'s reached floor): visible in some layer, lowest first; {len(bad)} under '
-             f'{FLAG:.0%} (FLAG, report only: say why in a finding). Per layer: share of the room shown there. '
+             f'{FLAG:.0%} (FLAG, report only: say why in handoff.json). Per layer: share of the room shown there. '
              '`extract rooms` has more.']
     for r in rooms:
         tag = room_tag(r)
