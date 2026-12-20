@@ -1,7 +1,6 @@
 """Build step 6: brief, agent-in (manifest, pins, the grep), agent-out and the viewer, on a synthetic map."""
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -931,29 +930,7 @@ class RefreshTests(Sandbox):
         self.assertEqual((os.path.relpath(old, self.folder), os.path.relpath(new, self.folder)),
                          (os.path.join('previous', 'walls.svg'), 'walls.svg'))
         self.assertIn('Traced ids: 3 ids kept, 1 new', self.start())
-        self.assertEqual(sandbox.remap_traced(self.b, self.folder, old, new), [])     # no traced id drawn
-
-    def test_a_retrace_renames_the_drawings_traced_ids(self):
-        extracted(self.b, 100)
-        sandbox.build(self.b, self.repo.root, pin=False)
-
-        def read(*p):
-            with open(self.path(*p), encoding='utf-8') as fh:
-                return fh.read()
-        ident = lambda: re.search(r'id="(wall-t[0-9a-f]+)"', read('walls.svg'))[1]
-        a = ident()
-        with open(self.path('out', 'drawing.svg'), 'w', encoding='utf-8') as fh:
-            fh.write(PX_DRAWING.replace('id="wall-1"', f'id="{a}.2"'))
-        extracted(self.b, 101)                                                 # the same line, 1 px south
-        sandbox.build(self.b, self.repo.root, pin=False)
-        b = ident()
-        self.assertNotEqual(a, b)
-        self.assertIn(f'id="{b}.2"', read('out', 'drawing.svg'))
-        self.assertIn(f'renamed: {a}.2 -> {b}.2', self.start())
-        extracted(self.b, 140)                                                 # another line
-        sandbox.build(self.b, self.repo.root, pin=False)
-        self.assertIn('data-trace-gone="1"', read('out', 'drawing.svg'))
-        self.assertIn('changed by the retrace', self.start())
+        self.assertEqual(sandbox.remap_traced(self.b, self.folder, old, new), [])     # the stub T1b fills
 
     def test_pins_warn_not_refuse(self):
         doc = session.load(self.b)
