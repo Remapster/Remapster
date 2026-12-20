@@ -13,7 +13,9 @@
     svgq traced copy (ID ... | --box X0 Y0 X1 Y1 | --all) --area AREA [--layer L] [--hidden] [--dry-run]
         adds traced lines to the drawing (out/drawing.svg, or -f out/FILE) in the area group AREA, each as it was traced,
         with its traced id, class rm-s-wall_built, data-layer walls (walls-hidden with --hidden), and its data-trace and
-        data-h. A line the drawing already carries is left out and listed. --box takes the lines that touch the box.
+        data-h. A line the drawing already carries, or that a piece took in (data-joined), is left out and listed, and so
+        is one whose id a piece marked data-trace-gone still has: delete or rename that piece first. --box takes the
+        lines that touch the box.
     svgq traced remap [OLD NEW] [-f DRAWING] [--max PX] [--dry-run]
         after a retrace: gives the drawing's traced ids the names the new walls.svg has for the same lines. OLD and NEW
         default to previous/walls.svg and walls.svg beside svgq.py. A line of OLD and a line of NEW are the same when
@@ -26,7 +28,8 @@
     svgq traced adopt [--walls FILE] [-f DRAWING] [--max PX] [--dry-run]
         once for a map drawn before traced ids: the hand-numbered walls and ledges (wall-57) that lie on a traced line
         (within --max px, 2, and 2 yalm of the piece's data-h) get its id; a piece on part
-        of a line gets .1, .2, ... along it. Needs a fresh walls.svg. Writes out/drawing.svg, or the -f file: in out/, or a map's drawing.svg in the repository.
+        of a line gets .1, .2, ... along it. Needs a fresh walls.svg. Writes out/drawing.svg, or the -f
+        file: in out/, or a map's drawing.svg in the repository.
     svgq diff --traced [WALLS DRAWING]
         per traced id, what became of it: as traced, moved N px, cut into K, joined into ID, dropped; then the totals by
         length, the lines drawn by hand, and the pieces whose traced line a retrace changed.
@@ -59,7 +62,7 @@ TOL = 0.5                                        # px: a piece this close to its
 SAME = 2.0                                       # px: two lines this close everywhere are one line (remap, adopt)
 LEVEL_DH = 2.0                                   # yalm: lines on two layers further apart in height are not one line
 SHA = 'data-trace-sha'                           # on walls.svg: which trace it is; on the drawing: the last remapped to
-TOLD_DH = 0.1                                    # yalm: a line over this much higher or lower after a retrace is reported
+TOLD_DH = 0.1                                    # yalm: a line over this much higher or lower after a retrace is told
 GONE = 'data-trace-gone'                         # on a piece whose traced line a retrace changed
 JOINED_GONE = 'data-joined-gone'                 # data-joined's lines that a retrace changed, with their height: ID@5.0
 
@@ -284,8 +287,15 @@ def cmd_copy(a):
     else:
         picked, other = select(lines, a), []
     rows, _ = status(lines, d)
-    have = [ln for ln in picked if rows[ln.key]['carried_by'] or ln.id in d.by_id]
-    new = [ln for ln in picked if ln not in have]
+    took = {}                                    # {traced key: the live piece that joined it}
+    for it in d.items:
+        if not it.el.get(GONE):
+            for m in TRACED_REF.finditer(it.el.get('data-joined') or ''):
+                took.setdefault(m.group(2), it.name)
+    have = [ln for ln in picked if rows[ln.key]['carried_by']]
+    joined = [ln for ln in picked if ln not in have and ln.key in took]
+    held = [ln for ln in picked if ln not in have + joined and ln.id in d.by_id]
+    new = [ln for ln in picked if ln not in have + joined + held]
     els = []
     for ln in new:
         el = etree.Element(f'{{{Q.NS}}}path')
@@ -307,10 +317,19 @@ def cmd_copy(a):
     if have:
         text.append('already in the drawing, left out: ' + ', '.join(
             f'{ln.id} ({rows[ln.key]["status"]})' for ln in have))
+    if joined:
+        text.append('part of a joined piece already, left out: ' + ', '.join(
+            f'{ln.id} (joined into {took[ln.key]})' for ln in joined))
+    for ln in held:
+        why = f'marked {GONE}, ' if d.by_id[ln.id].get(GONE) else ''
+        text.append(f'left out: {ln.id}, an old piece ({why}not on this line) still has the id. Delete it (svgq rm '
+                    f'{ln.id}) or rename it (svgq set {ln.id} id=NEW) first, then copy again')
     if other:
         text.append('on another layer than --layer, left out: ' + ', '.join(f'{ln.id} ({ln.layer})' for ln in other))
     Q.emit(a, {'file': d.label, 'area': a.area, 'added' if not a.dry_run else 'would_add': [ln.id for ln in new],
-               'left_out': [ln.id for ln in have], 'other_layer': [ln.id for ln in other]}, text)
+               'left_out': [ln.id for ln in have + joined + held],
+               'joined': {ln.id: took[ln.key] for ln in joined}, 'id_held': [ln.id for ln in held],
+               'other_layer': [ln.id for ln in other]}, text)
 
 
 # ---- diff --traced ---------------------------------------------------------------------------------------------------
@@ -376,6 +395,11 @@ def _here(h, ln):
     return round(abs(h - ln.height), 2) <= TOLD_DH
 
 
+def _near_miss(h, ln):
+    """Whether a lost piece's line is traced again near its height h, not at it: it stays lost, and remap tells."""
+    return ln is not None and not _here(h, ln) and ln.height is not None and _dh(h, ln.height) <= LEVEL_DH
+
+
 def match(old, new, most=SAME):
     """{key of an old line: the new Line that is the same one}: at most one each way, nowhere more than `most` px apart
     and never more than LEVEL_DH apart in height. The nearest in height first, to 0.1 yalm, whatever its layer's name:
@@ -436,7 +460,7 @@ def remap(old, new, doc, most=SAME):
     items = {it.el: it for it in doc.items}
     els = [el for el in doc.root.iter() if isinstance(el.tag, str) and el.get('id')]
     to, height = {}, {}                          # {element: its new Line, None: gone}, {element: the height before}
-    back = []
+    back, again = [], []                         # again: the gone lines traced again near their height, not at it
     for el in els:
         k = key_of(el.get('id'))
         if not k:
@@ -447,6 +471,8 @@ def remap(old, new, doc, most=SAME):
             if _here(h, now.get(k)) and not _here(h, was.get(k)):
                 to[el], height[el] = now[k], h
                 back.append(el)
+            elif _near_miss(h, now.get(k)):
+                again.append({'id': el.get('id'), 'was': h, 'now': now[k].height})
         elif k in was:
             to[el], height[el] = same.get(k), was[k].height
         else:                                    # an id of neither trace, or one the new trace made
@@ -495,13 +521,14 @@ def remap(old, new, doc, most=SAME):
                 el.set(attr, v)
         if el in back:
             del el.attrib[GONE]
-    lost = _remap_joined(els, same, was, now, heights)
+    lost = _remap_joined(els, same, was, now, heights, again)
     used = {ln.key for ln in same.values()}
     return {'kept': kept, 'renamed': renamed, 'gone': gone, 'back': [names[el] for el in back if to[el] is not None],
-            'joined_gone': lost, 'heights': heights, 'new': [ln.id for ln in new if ln.key not in used]}
+            'again': again, 'joined_gone': lost, 'heights': heights,
+            'new': [ln.id for ln in new if ln.key not in used]}
 
 
-def _remap_joined(els, same, was, now, heights):
+def _remap_joined(els, same, was, now, heights, again):
     """data-joined under the same rules: a line the retrace changed moves to JOINED_GONE with its height, so that a new
     line under its id is not taken for it, and comes back when it is traced at that height again. Returns {id of a
     joined piece: the lines in it that the retrace changed}."""
@@ -536,6 +563,8 @@ def _remap_joined(els, same, was, now, heights):
                 stay.append(ident)
             else:
                 out.append(t)
+                if _near_miss(h, now.get(k)):
+                    again.append({'id': ident, 'was': h, 'now': now[k].height, 'joined_by': el.get('id')})
         for attr, v, before in (('data-joined', stay, took), (JOINED_GONE, out, away)):
             if v and v != before:
                 el.set(attr, ' '.join(dict.fromkeys(v)))
@@ -561,6 +590,10 @@ def report(r):
             f'{i} ({a:g} -> {b:g} yalm)' for i, (a, b) in r['heights'].items()))
     if r['back']:
         out.append(f'traced again as before, {GONE} removed: ' + ', '.join(r['back']))
+    for a in r['again']:
+        old = f'was {a["was"]:g}' if a['was'] is not None else 'its old height is not known'
+        still = f'in {JOINED_GONE} of {a["joined_by"]}' if 'joined_by' in a else 'marked gone'
+        out.append(f'{a["id"]} is traced again at {a["now"]:g} ({old}), still {still}')
     if r['joined_gone']:
         out.append('joined pieces with a line the retrace changed: ' + ', '.join(
             f'{i} ({", ".join(w)})' for i, w in r['joined_gone'].items()))
