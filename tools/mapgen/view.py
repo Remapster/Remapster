@@ -1,6 +1,6 @@
 """`view`: a perspective picture of the zone's textured geometry from a place on a map.
 
-    python -m tools.mapgen view <zone> <map> --at X,Y --yaw DEG --pitch DEG [--fov DEG] [--size WxH]
+    python -m tools.mapgen view <zone> <map> --at (X,Y | H-8 | H-8/b3) --yaw DEG --pitch DEG [--fov DEG] [--size WxH]
                                 [--level Ln | --height YALMS] [--out PATH]
 
 It draws the FULL scene: every placed submesh of the zone DAT and of its sub-areas, roofs and overhangs included (the
@@ -11,7 +11,8 @@ perspective camera and the depth test, and no cut.
 
 Conventions:
 - X, Y are pixels of the map's 2048 x 2048 drawing (map units x 4), x right, y down, as in drawing.svg; the map's
-  frame (zones/<zone>/map<N>/frame.json) turns them into world x (east) and n (north).
+  frame (zones/<zone>/map<N>/frame.json) turns them into world x (east) and n (north). --at also takes a map cell
+  (H-8) or sub-cell (H-8/b3, columns a-d west to east, rows 1-4 north to south): the camera stands at its centre.
 - yaw is the horizontal angle in degrees: 0 looks at the top of the map (north on the drawing), 90 right (east),
   180 down, 270 left; clockwise positive.
 - pitch is the vertical angle in degrees: 0 level, negative looks down (-90 straight down, the map's top at the
@@ -21,8 +22,9 @@ Conventions:
   stage), or over level k's floor with --level Lk; --height sets the camera's own height (yalm, world up) outright
   and is needed where no walkable floor lies under the pixel.
 
-The picture goes to <work root>/runs/<zone>/map<N>/views/ (or --out, which must lie outside the repository), with a
-JSON sidecar holding the camera. Renders are Square Enix data: they never go into git or onto GitHub.
+The picture goes to <work root>/runs/<zone>/map<N>/views/, or, run through a sandbox's `mg` (REMAPSTER_SANDBOX set),
+to the sandbox's views/ (or --out, which must lie outside the repository, and in a sandbox in its views/ or scratch/),
+with a JSON sidecar holding the camera. Renders are Square Enix data: they never go into git or onto GitHub.
 """
 import argparse
 import collections
@@ -46,6 +48,8 @@ SUPERSAMPLE = 2              # drawn at 2x and reduced: smooth edges on foliage 
 SKY = (178, 196, 214)
 SAME_FLOOR = 1.0             # yalm: bake floors closer than this at one pixel are one floor
 FIND_PX = 64                 # how far (drawing px) to look for a floor to suggest when the pixel has none
+CELL, ORIGIN, CELLS, SUB = 128, 64, 15, 4      # the map's grid in drawing px (ximap's): cell side, first line, cells, sub
+SANDBOX_ENV = 'REMAPSTER_SANDBOX'              # set by a sandbox's mg wrapper: renders go to its views/
 
 VERT = '''
 #version 330
@@ -299,6 +303,14 @@ def render(placed, textures, mvp, size, ctx=None, supersample=SUPERSAMPLE, scale
 
 # ---- command --------------------------------------------------------------------------------------------------------
 
+def cell_name(x, y):
+    """The cell and sub-cell of a drawing px ("J-9/d4"), or None off the grid."""
+    i, j = math.floor((x - ORIGIN) / (CELL // SUB)), math.floor((y - ORIGIN) / (CELL // SUB))
+    if not (0 <= i < CELLS * SUB and 0 <= j < CELLS * SUB):
+        return None
+    return f'{chr(65 + i // SUB)}-{j // SUB + 1}/{chr(97 + i % SUB)}{j % SUB + 1}'
+
+
 def map_key(zone, number):
     """'246', 'map1' -> '246'; '151', 'map2' (or '2') -> '151_2'."""
     m = re.fullmatch(r'(?:map)?(\d+)', str(number))
@@ -315,6 +327,40 @@ def parse_pair(text, sep, what):
     except ValueError:
         raise argparse.ArgumentTypeError(f'{what}: expected two numbers, not {text!r}') from None
     return a, b
+
+
+def parse_at(text):
+    """(X, Y) drawing px of --at: a point (X,Y), or the centre of a cell (H-8) or sub-cell (H-8/b3)."""
+    m = re.fullmatch(r'\s*([A-Oa-o])-?(\d{1,2})(?:/([a-dA-D])([1-4]))?\s*', text)
+    if not m:
+        return parse_pair(text, r'[,\s]+', '--at')
+    if not 1 <= int(m.group(2)) <= CELLS:
+        raise argparse.ArgumentTypeError(f'--at: {text!r}: the cells run from A-1 to O-{CELLS}')
+    x, y, side = ORIGIN + (ord(m.group(1).upper()) - 65) * CELL, ORIGIN + (int(m.group(2)) - 1) * CELL, CELL
+    if m.group(3):
+        side = CELL // SUB
+        x, y = x + (ord(m.group(3).lower()) - 97) * side, y + (int(m.group(4)) - 1) * side
+    return x + side / 2, y + side / 2
+
+
+def sandbox_out(bundle, name, out=None, folder=None):
+    """Where a render goes when run through a sandbox's mg (`folder`, default $REMAPSTER_SANDBOX): its views/, or
+    `out`, which must lie in its views/ or scratch/. None outside a sandbox. ValueError for another map's sandbox."""
+    folder = folder if folder is not None else os.environ.get(SANDBOX_ENV)
+    if not folder:
+        return None
+    try:
+        with open(os.path.join(folder, 'frame.json'), encoding='utf-8') as fh:
+            key = str(json.load(fh)['map'])
+    except (OSError, ValueError, KeyError):
+        raise ValueError(f'{SANDBOX_ENV}={folder} is no sandbox (no frame.json naming its map)') from None
+    if key != bundle.map:
+        raise ValueError(f'this sandbox ({folder}) holds map {key}, not {bundle.map}')
+    if out is None:
+        return os.path.join(folder, 'views', name)
+    if not any(inside(out, os.path.join(folder, d)) for d in ('views', 'scratch')):
+        raise ValueError(f'--out {out}: in a sandbox pictures go in its views/ or scratch/')
+    return out
 
 
 def parse_level(text):
@@ -338,7 +384,8 @@ def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=N
     """Render one view; returns its sidecar (camera, timings, path)."""
     from .extract import scene
     t0 = time.time()
-    path = out or os.path.join(bundle.root, 'views', default_name(*at, yaw, pitch, level, height))
+    name = default_name(*at, yaw, pitch, level, height)
+    path = sandbox_out(bundle, name, out) or out or os.path.join(bundle.root, 'views', name)
     if inside(path, bundle.repo) and not inside(path, work_root(bundle.repo)):
         raise ValueError(f'{path} is in the repository: renders are Square Enix data and stay in the work root')
     frame = bundle.frame()
@@ -358,7 +405,7 @@ def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=N
     t_render = time.time() - t1
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     Image.fromarray(rgb).save(path)
-    side = {'map': bundle.map, 'at_px': [x, y], 'yaw': yaw, 'pitch': pitch, 'fov': fov, 'size': list(size),
+    side = {'map': bundle.map, 'at_px': [x, y], 'at_cell': cell_name(x, y), 'yaw': yaw, 'pitch': pitch, 'fov': fov, 'size': list(size),
             'eye_world_xnh': [round(v, 3) for v in eye], 'stands_on': stand,
             'floor_h': None if floor_h is None else round(floor_h, 3), 'floors_here': here, 'height_given': height is not None,
             'instances': len(sc.placed), 'scene_s': round(t_scene, 2), 'render_s': round(t_render, 2),
@@ -369,7 +416,8 @@ def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=N
 
 
 EPILOG = '''conventions:
-  X,Y      pixels of the map's 2048 x 2048 drawing (x right, y down), as in drawing.svg; map units x 4
+  X,Y      pixels of the map's 2048 x 2048 drawing (x right, y down), as in drawing.svg; map units x 4. --at also
+           takes a cell (H-8) or sub-cell (H-8/b3): its centre
   --yaw    horizontal angle, degrees clockwise from the map's top: 0 up (north on the drawing), 90 right,
            180 down, 270 left
   --pitch  vertical angle, degrees: 0 level, negative looks down (-90 straight down, map top at the top), positive up
@@ -377,7 +425,8 @@ EPILOG = '''conventions:
   height   the camera stands 1.5 yalms over the lowest walkable floor at X,Y; --level Ln over level n's floor;
            --height sets the camera's own height in yalms (world up, as the height maps), needed off the floor
 output     <work root>/runs/<zone>/map<N>/views/view_<X>_<Y>_yaw<..>_pitch<..>_<level>.png and a .json sidecar
-           with the camera. Renders are Square Enix data: never commit them or attach them to GitHub.
+           with the camera; through a sandbox's mg, the sandbox's views/. Renders are Square Enix data: never commit
+           them or attach them to GitHub.
 geometry   every zone and sub-area mesh, roofs and overhangs included (the untrimmed scene, cached as scene.pkl
            in the map's cache folder; the first view of a map decodes the DATs)'''
 
@@ -388,8 +437,9 @@ def main(argv=None):
                                             'map.', epilog=EPILOG)
     p.add_argument('zone', help='zone id, such as 246')
     p.add_argument('map', help='the zone\'s map: map1, map2, ... (or 1, 2, ...)')
-    p.add_argument('--at', required=True, metavar='X,Y', type=lambda s: parse_pair(s, r'[,\s]+', '--at'),
-                   help='the camera\'s place, in drawing pixels (0-2048)')
+    p.add_argument('--at', required=True, metavar='X,Y|CELL', type=parse_at,
+                   help='the camera\'s place, in drawing pixels (0-2048), or a cell (H-8) or sub-cell (H-8/b3): its '
+                   'centre')
     p.add_argument('--yaw', type=float, required=True, help='degrees clockwise from the map\'s top (north)')
     p.add_argument('--pitch', type=float, default=0.0, help='degrees, negative looks down (default 0, level)')
     p.add_argument('--fov', type=float, default=90.0, help='horizontal field of view in degrees (default 90)')
@@ -399,7 +449,8 @@ def main(argv=None):
     g = p.add_mutually_exclusive_group()
     g.add_argument('--level', type=parse_level, metavar='Ln', help='stand on level n\'s floor (L0, L1, ...)')
     g.add_argument('--height', type=float, metavar='YALMS', help='the camera\'s height in yalms, outright')
-    p.add_argument('--out', help='the PNG to write (outside the repository; default under the run\'s views/)')
+    p.add_argument('--out', help='the PNG to write (outside the repository; default under the run\'s views/, or the '
+                   'sandbox\'s views/ through its mg)')
     p.add_argument('--client', help='FFXI install folder, for the first view of a map (default as mapgen)')
     a = p.parse_args(argv)
     if not 1 <= a.fov <= 170:
@@ -423,7 +474,8 @@ def main(argv=None):
     except ValueError as e:
         raise SystemExit(f'view: {e}') from None
     lev = 'given' if side['floor_h'] is None else f'{side["stands_on"]} floor {side["floor_h"]:g} + {EYE:g}'
-    print(f'{bundle.map}: {side["png"]}  eye x={side["eye_world_xnh"][0]:g} n={side["eye_world_xnh"][1]:g} '
+    where = f'{side["at_px"][0]:g},{side["at_px"][1]:g}' + (f' ({side["at_cell"]})' if side['at_cell'] else '')
+    print(f'{bundle.map}: {side["png"]}  at {where}  eye x={side["eye_world_xnh"][0]:g} n={side["eye_world_xnh"][1]:g} '
           f'h={side["eye_world_xnh"][2]:g} ({lev}); scene {side["scene_s"]} s, render {side["render_s"]} s, '
           f'total {side["total_s"]} s')
     if side['floors_here']:
