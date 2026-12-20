@@ -278,6 +278,7 @@ class TextTests(unittest.TestCase):
         px = LY.px_entry(f)
         self.assertEqual((px['text'], px['applies_to']['box']), ('at (40, 80)', [4, 8, 12, 16]))
         self.assertEqual(LY.px_entry({**px, 'units': 'px'}), px)
+        self.assertEqual(LY.px_entry({**f, 'units': 'map'}), px)
         self.assertEqual((LY.units_box(f), LY.units_box({**px, 'units': 'px'})), ([1, 2, 3, 4], [1, 2, 3, 4]))
 
     # People's notes of 230 (zones/230/map1 on the branch of its run): one gives px in its words, two none.

@@ -9,7 +9,8 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
 
     notes:  {"format": "remapster-notes/1", "role": "cartographer",
              "notes": [{"id": "tenshodo-hall", "by": "owner", "at": "2026-12-15", "kind": "draw",
-                        "applies_to": {"sub_area": 456}, "text": "...", "why": "...", "refs": ["F012"]}]}
+                        "applies_to": {"box": [10, 20, 30, 40]}, "units": "map", "text": "...", "why": "...",
+                        "refs": ["F012"]}]}
     status: {"format": "remapster-status/1", "role": "surveyor", "state": "approved",
              "approvals": [{"by": "owner", "at": "2026-12-15", "what": "...", "pr": "<PR URL>", "commit": "<sha>",
                             "inputs": {"surveyor.notes.json": "<git blob>", "frame.json": "<git blob>", ...},
@@ -20,7 +21,9 @@ Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer
              "pending": [{"at": ..., "by": ..., "what": ..., "outputs": {"drawing.svg": "<git blob>"}}]}
 
 `applies_to` names what a note is about: any of `sub_area` (an id), `box` ([u0, v0, u1, v1] map units), `feature`
-(a feature id of features.geojson) and `name`. Note kinds that tools act on:
+(a feature id of features.geojson) and `name`. `units` says what a box is in: `map` (`add_note` writes it, and a note
+without `units` is the same) or `px`; the surveyor's sandbox has `box_mu`, the box in map units, beside it. Note
+kinds that tools act on:
 - `exclude`: no floor, room or door is expected there (the brief, the criteria). On a `sub_area` (the whole
   room; a `box` beside it only says where it is) or a `box` (`h`, [lo, hi] yalm, limits it to those heights), in the surveyor's or the
   cartographer's notes, it counts as a `notfloor` op of the trim (notfloor.py): the next `extract build` takes the
@@ -95,6 +98,7 @@ def status(bundle, role):
 
 def excluded(bundle):
     """(sub-area ids, boxes, feature ids) that the cartographer's `exclude` notes take out of the checks."""
+    from .layout import units_box
     sas, boxes, feats = set(), [], set()
     for n in notes(bundle, 'cartographer'):
         if n.get('kind') != 'exclude':
@@ -103,21 +107,38 @@ def excluded(bundle):
         if 'sub_area' in a:
             sas.add(int(a['sub_area']))
         if 'box' in a:
-            boxes.append(a['box'])
+            boxes.append(units_box(n))
         if 'feature' in a:
             feats.add(a['feature'])
     return sas, boxes, feats
 
 
+def in_map_units(note):
+    """What a note applies to, its box in map units."""
+    from .layout import units_box
+    a = note.get('applies_to', {})
+    return {**a, 'box': units_box(note)} if a.get('box') else a
+
+
+def for_surveyor(text):
+    """The surveyor's notes as its sandbox holds them: `box_mu`, the box in map units, beside every box."""
+    doc = json.loads(text)
+    for n in doc.get('notes', []):
+        box = in_map_units(n).get('box')
+        if box:
+            n['applies_to'] = {**n['applies_to'], 'box_mu': box}
+    return _text(doc)
+
+
 def floor_reasons(bundle):
     """[(applies_to, reason, note id)] from every role's `floor` notes."""
-    return [(n.get('applies_to', {}), n.get('reason') or n.get('text', ''), n['id'])
+    return [(in_map_units(n), n.get('reason') or n.get('text', ''), n['id'])
             for n in notes(bundle) if n.get('kind') == 'floor']
 
 
 def review_spots(bundle):
     """[{name, why, box}] from every role's `review` notes, in file order."""
-    return [{'name': n['applies_to'].get('name', n['id']), 'why': n.get('text', ''), 'box': n['applies_to']['box']}
+    return [{'name': n['applies_to'].get('name', n['id']), 'why': n.get('text', ''), 'box': in_map_units(n)['box']}
             for n in notes(bundle) if n.get('kind') == 'review' and 'box' in n.get('applies_to', {})]
 
 
@@ -298,6 +319,8 @@ def add_note(bundle, role, note):
     doc = _read(path) or {'format': NOTES_FORMAT, 'role': role, 'notes': []}
     if any(n.get('id') == note['id'] for n in doc['notes']):
         raise SystemExit(f'{path}: a note {note["id"]!r} is there already')
+    if (note.get('applies_to') or {}).get('box'):
+        note = {**note, 'units': note.get('units') or 'map'}
     note = {'id': note['id'], 'by': note['by'], 'at': today(),
             **{k: v for k, v in note.items() if k not in ('id', 'by') and v not in (None, {}, '', [])}}
     for where, m in leaks(note):

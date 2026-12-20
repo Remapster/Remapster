@@ -41,6 +41,20 @@ class NotesTests(unittest.TestCase):
                                                                  'cartographer'])
         self.assertEqual(N.problems(self.b), [])
 
+    def test_boxes_in_px(self):
+        """A note whose box says px counts in map units for the tools; the surveyor's copy has both."""
+        doc = {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
+            self.note('a', 'exclude', {'box': [4, 8, 12, 16]}, units='px'),
+            self.note('b', 'floor', {'box': [4, 8, 12, 16]}, units='px', reason='r'),
+            self.note('c', 'review', {'box': [1, 2, 3, 4]}, units='map'), self.note('d', 'note', {})]}
+        self.write('cartographer.notes.json', doc)
+        self.assertEqual(N.excluded(self.b)[1], [[1, 2, 3, 4]])
+        self.assertEqual(N.floor_reasons(self.b)[0][0], {'box': [1, 2, 3, 4]})
+        self.assertEqual(N.review_spots(self.b)[0]['box'], [1, 2, 3, 4])
+        mine = json.loads(N.for_surveyor(json.dumps(doc)))['notes']
+        self.assertEqual([n['applies_to'].get('box_mu') for n in mine], [[1, 2, 3, 4]] * 3 + [None])
+        self.assertEqual(mine[0]['applies_to']['box'], [4, 8, 12, 16])
+
     def test_add_note(self):
         """`notes add`: who, when and why recorded; refuses a duplicate id, an action note with no place, a leak."""
         def note(nid, **kw):
@@ -51,7 +65,8 @@ class NotesTests(unittest.TestCase):
             doc = json.load(fh)
         self.assertEqual(doc, {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
             {'id': 'roof', 'by': 'Akaden (owner)', 'at': N.today(), 'kind': 'exclude', 'text': 'leave the porch roof out',
-             'why': 'a roof, not floor', 'applies_to': {'box': [1, 2, 3, 4]}}]})
+             'why': 'a roof, not floor', 'applies_to': {'box': [1, 2, 3, 4]}, 'units': 'map'}]})
+        self.assertNotIn('units', N.add_note(self.b, 'decorator', note('room', applies_to={'sub_area': 5})))
         self.assertEqual(N.problems(self.b), [])
         for bad in (note('roof'), note('nowhere', applies_to={}), note('art', text='as the art draws it'),
                     note('why', why='')):

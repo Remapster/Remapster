@@ -22,7 +22,9 @@ data stages, the role sessions mg launches itself, agent-out, commits, compose) 
 stops for the owner; `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the owner. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
 geometry (`view -h`). `workdir` prints the work root
-(`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run. Writes under the work root,
+(`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
+run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps people's notes and the findings,
+and `doctor` says what this machine lacks for a run. Writes under the work root,
 zones/ and docs/mapgen/sheets/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
 """
@@ -30,6 +32,7 @@ import argparse
 import json
 import logging
 import os
+import re
 import time
 
 from tools.gatherers.dat import Client
@@ -147,7 +150,7 @@ def print_next(bundle):
     if n.get('errors'):
         print('  errors:')
         print('\n'.join(f'    - {e}' for e in n['errors']))
-    for c in n['commands']:
+    for c in n.get('left', []) + n['commands']:
         print(f'  {c}')
     for line in pending_lines(bundle):
         print(f'  {line}')
@@ -228,7 +231,8 @@ def findings_main(a, p):
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
-    write_readme()
+    if 'doctor' not in argv:                      # it changes nothing, and says what is wrong with the settings
+        write_readme()
     if argv[:1] == ['extract']:
         from . import extract
         return extract.main(argv[1:])
@@ -242,7 +246,7 @@ def main(argv=None):
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view',
+                                                'archive', 'doctor', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view',
                                                 'trim'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
@@ -252,7 +256,7 @@ def main(argv=None):
     p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator', 'reviewer'],
                    help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21); '
                    'notes add: whose notes (reviewer: for the reviewer to check, SPEC 27)')
-    p.add_argument('--by', help='notes approve, notes pending, notes add, review, accept, reruns, decide, findings reply: who records it')
+    p.add_argument('--by', help='notes approve, notes pending, notes add, review, fresh, accept, reruns, decide, findings reply: who records it')
     p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why; '
                    'decide: the decision')
     p.add_argument('--pr', help='notes approve: the pull request whose merge is the approval')
@@ -282,7 +286,8 @@ def main(argv=None):
                    'ornament file alone (the walkable drawing step)')
     p.add_argument('--against', nargs='*', default=[], help='drawsheet: earlier map.png files to set beside it')
     p.add_argument('--force', action='store_true', help='agent-in: start the sandbox over, discarding out/, scratch/, '
-                   'views/ and previous/ (a plain agent-in refreshes it and keeps them)')
+                   'views/ and previous/ (a plain agent-in refreshes it and keeps them); archive, fresh: the agent that '
+                   'has its sandbox and has not finished is dead')
     p.add_argument('--from-failed', action='store_true', help='agent-in: the same as a plain agent-in, which keeps the '
                    'failed attempt in out/ (kept for old commands)')
     p.add_argument('--done', metavar='ROLE', help='advance, run: the role whose agent, started by hand, has finished (the '
@@ -291,18 +296,40 @@ def main(argv=None):
                    'kept for the run (default: claude-p where the claude command is, else agent-tool, by hand)')
     p.add_argument('--fake', metavar='DIR', help='run, wait: the fake launcher\'s canned outputs, DIR/<role>-r<k>/')
     p.add_argument('--agent-id', help='run note: the id of an agent started by hand')
+    p.add_argument('--sweep', action='store_true', help='archive: every run that has ended and whose map pull request has '
+                   'merged (origin/master as last fetched), then the oldest archives while the work root is too full')
+    p.add_argument('--smoke', action='store_true', help='doctor: also ask claude for one short answer')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
+    if a.stage not in ('archive', 'doctor', 'fresh'):                # what an archiving that was stopped left of the run
+        from . import archive
+        for m in a.maps:
+            if re.fullmatch(r'\d+(_\d+)?', m):
+                archive.put_back(Bundle(m))
     if a.stage == 'workdir':
         print(os.path.abspath(work_root()))
         return 0
     if a.stage == 'archive':
         from . import archive
-        if not a.maps:
-            p.error('archive <map> ...')
+        if bool(a.maps) == a.sweep:
+            p.error('archive <map> ... [--force] | archive --sweep')
+        if a.sweep:
+            print('\n'.join(archive.sweep()) or 'nothing to archive')
         for m in a.maps:
-            print(archive.archive(Bundle(m)))
+            print(archive.archive(Bundle(m), force=a.force))
+        return 0
+    if a.stage == 'doctor':
+        from . import ops
+        rows = ops.doctor(smoke=a.smoke)
+        for name, state, text in rows:
+            print(f'{state:<8} {name}: {text}')
+        return 1 if any(state == ops.MISSING for _, state, _ in rows) else 0
+    if a.stage == 'fresh':
+        from . import ops
+        if len(a.maps) != 1 or not a.by:
+            p.error('fresh <map> --by WHO [--force]: drop the map\'s run and outputs, keep people\'s notes and the findings')
+        print('\n'.join(ops.fresh(Bundle(a.maps[0]), a.by, force=a.force)))
         return 0
     if a.stage == 'build-recast':
         print(bake.build_recast(force=True))
@@ -374,10 +401,7 @@ def main(argv=None):
         if len(a.maps) != 1 or not a.by:
             p.error('review <map> --by WHO [--why WHY]: start a new review loop on a finished map')
         b = Bundle(a.maps[0])
-        loop = review.start(b, a.by, a.why or 'people added notes')
-        from . import session
-        if os.path.exists(session.path(b)):       # the run goes on: not ended, so not archived
-            session.set_state(b, 'review', end=None)
+        loop = review.begin(b, a.by, a.why or 'people added notes')
         print(f'{b.map}: review loop {loop["loop"]} started; notes to check first: '
               f'{", ".join(loop["new_notes"]) or "none (no note is new since the last loop)"}')
         print_next(b)
@@ -458,15 +482,19 @@ def main(argv=None):
             print(path)
         return 0
     if a.stage in ('agent-in', 'agent-out'):
-        from . import sandbox
+        from . import advance, run, sandbox
         for m in a.maps:
             if a.stage == 'agent-in':
-                folder = sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)
-                print(f'{m}: {folder}')
-                if a.role == 'reviewer':                  # the pictures are ready when the reviewer starts (SPEC 29)
-                    line, cells = sandbox.cut_cells(Bundle(m), folder)
-                    sandbox.set_start(Bundle(m), a.role, folder, cells=cells)
-                    print(f'{m}: {line}')
+                try:                              # not beside a `mapgen run`, nor while the run is archived
+                    with run._flock(os.path.join(Bundle(m).root, 'run.lock'), wait=False):
+                        folder = sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)
+                        print(f'{m}: {folder}')
+                        if a.role == 'reviewer':          # the pictures are ready when the reviewer starts (SPEC 29)
+                            line, cells = sandbox.cut_cells(Bundle(m), folder)
+                            sandbox.set_start(Bundle(m), a.role, folder, cells=cells)
+                            print(f'{m}: {line}')
+                except advance.Stop as e:
+                    raise SystemExit(str(e)) from None
             elif a.role == 'reviewer':
                 from . import review
                 wrote = sandbox.take_out(Bundle(m), role=a.role)
@@ -483,9 +511,6 @@ def main(argv=None):
                     raise
                 print(f'{m}: {sandbox.took_line(Bundle(m), a.role, copied)}')
         return 0
-    if a.stage in ('all', 'regress'):               # a pipeline run starts: archive the runs whose map PR merged
-        from . import archive
-        archive.sweep()
     client = Client(a.client)
     if a.stage == 'regress':
         return 0 if regress(a.maps or REGRESS, client) else 1

@@ -121,6 +121,22 @@ def start(bundle, by, why):
     return loop
 
 
+def begin(bundle, by, why):
+    """`mapgen review`: a new loop on a finished map. Its run, if it is still there, goes on: not ended, so the sweep
+    (archive.py) leaves it. Returns the loop."""
+    from . import advance, run
+    from . import session as SN
+    if not os.path.exists(SN.path(bundle)):
+        return start(bundle, by, why)
+    try:
+        with run._flock(os.path.join(bundle.root, 'run.lock'), wait=False):      # not while the sweep packs it
+            loop = start(bundle, by, why)
+            SN.set_state(bundle, 'review', end=None)
+            return loop
+    except advance.Stop as e:
+        raise SystemExit(str(e)) from None
+
+
 def _unseen(bundle, loops):
     """The notes new or changed since the last loop that ended (one from before 2026-12-20 kept no hashes: the new)."""
     from . import session as SN
@@ -615,8 +631,9 @@ def mapgen(*args):
 
 def next_step(bundle):
     """What comes next on this map: {step, why, commands}, with step a role, `compose`, `review`, `done`, or `owner` when
-    a stage has used its extra runs and only the owner goes on. After a failure also `cause` (cover, compose: the failed
-    stage itself, upstream: a later role after it, resend), and for the failed stage's role `errors`."""
+    a stage has used its extra runs and only the owner goes on. `done` has `left`: lines on the med+ findings still open.
+    After a failure also `cause` (cover, compose: the failed stage itself, upstream: a later role after it, resend), and
+    for the failed stage's role `errors`."""
     doc = record(bundle)
     loop = active(doc)
     for stage in AGENTS:
@@ -672,8 +689,19 @@ def next_step(bundle):
     last = loops[-1]
     return {'step': 'done', 'why': f'review loop {last["loop"]} completed ({last["end"]["how"]}); the map is ready for '
                                    'the owner',
+            'left': _left(bundle),
             'commands': [f'to review again after people add notes (mapgen notes add {bundle.map} --role R ...): '
                          + mapgen('review', bundle.map, '--by', 'WHO') + ', then ' + mapgen('run', bundle.map)]}
+
+
+def _left(bundle):
+    """Lines on the open critical, high and med findings of a map whose loop has ended: nobody reviewed the last fixes."""
+    from . import findings as F
+    left = F.open_medplus(F.load(bundle))
+    if not left:
+        return []
+    return [f'still open, the last fixes were not reviewed ({len(left)}):'] + [
+        f'  {f["id"]} {f["severity"]} {f["cell"]} ({f["agent"]}): {f["title"]}' for f in left]
 
 
 def _agent(a):

@@ -87,6 +87,13 @@ class TrimSchemaTests(unittest.TestCase):
                      "L0.name: two layers named 'L0'"):
             self.assertIn(want, errs)
 
+    def test_names_and_ops_of_any_type(self):
+        """A name or an op that is a list is said to be wrong; it does not crash the check."""
+        for name in (['L0'], {}, None, 'L0\n'):
+            errs = XT.check_trim({**TRIM, 'layers': [{**TRIM['layers'][0], 'name': name}]})
+            self.assertIn('.name: letters, digits, - and _', errs[0])
+        self.assertIn('.op: one of', XT.check_op('L0.ops[0]', {'op': ['cut'], 'why': 'x'})[0])
+
     def test_paths_and_edits(self):
         self.assertEqual(XT.parse_path('L0.ops[2].above'), ['L0', 'ops', 2, 'above'])
         with self.assertRaises(SystemExit):
@@ -112,7 +119,8 @@ class TrimSchemaTests(unittest.TestCase):
         self.assertEqual(XT.check_trim(t), [])
         for action, args in (('rm-op', ['L1', '5']), ('set', ['L9.why', 'x']), ('unset', ['L0.ops[0].nothing']),
                              ('layer', ['add', 'L0']), ('set', ['L0.ops.above', '3']),
-                             ('set', ['L0.why.x', '3'])):
+                             ('set', ['L0.why.x', '3']), ('layer', ['add', 'under', '[{"op": "drop"}]']),
+                             ('layer', ['add', 'under', 'why'])):
             with self.assertRaises(SystemExit):
                 XT.edit(t, action, args)
         self.assertIn('+     "above": 3.5', XT.diff_text(TRIM, XT.edit(TRIM, 'set', ['L0.ops[0].above', '3.5'])))
@@ -329,6 +337,16 @@ class RoomTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             b = rooms_bundle(d)
             self.assertEqual([f['id'] for f in XT.small_pieces(b)], ['walkable.1.b'])
+            with mock.patch.multiple(X, read_trim=mock.DEFAULT, scene=mock.DEFAULT, floor_spans=mock.DEFAULT,
+                                     cover_all=mock.Mock(return_value=(None, None, {}))), _cwd(d), \
+                    mock.patch.object(XT, 'room_report', return_value=[{'room': 'sa1'}]), \
+                    mock.patch.object(X.NF, 'candidates', side_effect=lambda b, sp, feats, sc: [{'id': f['id']} for f in feats]):
+                for argv, want in ((['--small'], {'rooms': [{'room': 'sa1'}], 'small': [{'id': 'walkable.1.b'}]}),
+                                   ([], [{'room': 'sa1'}])):
+                    with redirect_stdout(io.StringIO()) as out:
+                        X.main(['rooms', b.map, '--json', *argv])
+                    got = json.loads(out.getvalue())                     # JSON and nothing after it
+                    self.assertEqual(got, want)
             text = XT.floors_text(b, level=0)
             self.assertIn('walkable.0.a | 0 | 0 |', text)
             self.assertNotIn('walkable.1.b', text)

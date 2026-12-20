@@ -18,6 +18,7 @@ map, with its history, across review loops, runs and `mg fresh`:
 - `agent`: surveyor, cartographer, decorator, data or compose. Data and compose findings go to the owner and the PR:
   they start no rerun and never hold the loop open.
 - `box`: px of the 2048 px map (the cell's box when the reviewer gives none). `ids`: element ids, optional.
+- A history entry with `fresh` is `mg fresh`'s: the map was started over there.
 - `status`: open, fixed, withdrawn or accepted. Only the reviewer (`merge_delta`) or a person (`person`) sets it.
   `accepted` is "looked at, it is OK". A repeat reopens the same id; it never gets a new one.
 - Role replies (`add_replies`) are history entries with `reply` (fixed, partly, refused, question). They never change
@@ -668,14 +669,38 @@ def person(doc, fid, by, text, status=None, severity=None, at=None):
 
 def withdraw_open(doc, by, why, at=None):
     """Withdraw every open finding (`mg fresh`); a repeat can still reopen one. The findings and next_id stay, so
-    notes that cite ids still resolve and no id is reused. Returns the ids withdrawn."""
+    notes that cite ids still resolve and no id is reused. Every other finding gets a `fresh` entry too, without a
+    status: what the roles said before it was about a map that is gone (`for_agents`). Returns the ids withdrawn."""
     out = []
     for f in doc['findings']:
+        entry = {'by': by, 'at': at or now(), 'text': why, 'fresh': True}
         if f['status'] == 'open':
-            f['status'] = 'withdrawn'
-            f['history'].append({'by': by, 'at': at or now(), 'status': 'withdrawn', 'text': why, 'fresh': True})
+            f['status'] = entry['status'] = 'withdrawn'
             out.append(f['id'])
+        elif f['history'][-1].get('fresh'):
+            continue
+        f['history'].append(entry)
     return out
+
+
+def since_fresh(f):
+    """The finding's history after the last `mg fresh`, or None when there was none since it was raised."""
+    for i in range(len(f['history']) - 1, -1, -1):
+        if f['history'][i].get('fresh'):
+            return f['history'][i + 1:]
+    return None
+
+
+def for_agents(doc):
+    """The document as the agents get it: without what the roles answered before the last `mg fresh`. They draw anew;
+    what people and the reviewer said stays."""
+    doc = copy.deepcopy(doc)
+    for f in doc['findings']:
+        new_ = since_fresh(f)
+        if new_ is not None:
+            old = f['history'][:len(f['history']) - len(new_)]
+            f['history'] = [h for h in old if h['by'] not in ROLES] + new_
+    return doc
 
 
 def taken(doc):
@@ -691,7 +716,7 @@ def replies_since(doc):
     when = doc['rounds'][-1].get('at', '') if doc['rounds'] else ''
     return [f['id'] for f in doc['findings'] if any(
         (h.get('loop'), h.get('round')) == at if h['by'] in ROLES else
-        'round' not in h and not h.get('fresh') and h.get('at', '') >= when for h in f['history'])]
+        'round' not in h and h.get('at', '') >= when for h in (f['history'] if since_fresh(f) is None else since_fresh(f)))]
 
 
 # ---- reading --------------------------------------------------------------------------------------------------------

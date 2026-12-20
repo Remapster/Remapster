@@ -239,7 +239,7 @@ def check_op(where, op):
     if not isinstance(op, dict):
         return [f'{where}: an op is an object, got {json.dumps(op)}']
     kind = op.get('op')
-    if kind not in OP_KEYS:
+    if not isinstance(kind, str) or kind not in OP_KEYS:
         return [f'{where}.op: one of {", ".join(TRIM_OPS)}, got {json.dumps(kind)}']
     errs = [f'{where}: unknown key {k!r} for {kind} ({", ".join(sorted(OP_KEYS[kind] - {"op"}))})'
             for k in op if k not in OP_KEYS[kind]]
@@ -293,11 +293,12 @@ def check_trim(trim):
             continue
         name = lay.get('name')
         w = name if isinstance(name, str) and name else f'layers[{i}]'
-        if not (isinstance(name, str) and re.match(r'^[A-Za-z0-9_-]+$', name)):
+        if not (isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9_-]+', name)):
             errs.append(f'{w}.name: letters, digits, - and _, got {json.dumps(name)}')
         elif name in seen:
             errs.append(f'{w}.name: two layers named {name!r}')
-        seen.add(name)
+        if isinstance(name, str):
+            seen.add(name)
         errs += [f'{w}: unknown key {k!r} (name, why, target, exclude, ops)' for k in lay
                  if k not in ('name', 'why', 'target', 'exclude', 'ops')]
         if 'why' in lay and not isinstance(lay['why'], str):
@@ -426,7 +427,11 @@ def edit(trim, action, args):
         if sub == 'add':
             lay = {'name': args[1], 'why': '', 'target': [], 'exclude': [], 'ops': []}
             if len(args) > 2:
-                lay.update(value(args[2]))
+                more = value(args[2])
+                if not isinstance(more, dict):
+                    raise SystemExit(f'layer add NAME JSON: want an object such as {{"target": [...], "ops": [...]}}, not '
+                                     f'{args[2]}')
+                lay.update(more)
             if any(x['name'] == lay['name'] for x in t['layers']):
                 raise SystemExit(f'there is a layer {lay["name"]!r} already')
             t['layers'].append(lay)

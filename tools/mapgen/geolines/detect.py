@@ -213,6 +213,8 @@ def meetings(tri, floor, wall, chunk=100_000):
     """The Meetings of every floor and wall triangle pair, `chunk` pairs at a time (_meet holds some 2.5 KB a pair)."""
     fi, wi = np.flatnonzero(floor), np.flatnonzero(wall)
     a, b = pairs(boxes(tri[fi], CONTACT), boxes(tri[wi], CONTACT))
+    if not len(a):                                # a layer without walls, or without floor
+        return Meetings(np.zeros((0, 3)), np.zeros((0, 3)), a, b, np.zeros(0), np.zeros(0))
     out = []
     for s in range(0, len(a), chunk):
         F, W = fi[a[s:s + chunk]], wi[b[s:s + chunk]]
