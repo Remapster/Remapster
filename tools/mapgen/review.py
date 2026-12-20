@@ -28,7 +28,7 @@ The loop's record is reviewer.status.json in the map's folder, written only here
 **Failures** (SPEC 22.7): two stages can fail. The surveyor's trim fails its cover check at agent-out: the surveyor runs
 again with cover's output. compose fails on a file it cannot read: the role whose file that is runs again with the error,
 then every later role, then compose. `fail` records the failure in the role's status file (compose: in this file). A
-stage has at most RERUNS extra runs after failures per review loop; then the run stops for the owner, who raises the cap
+stage has at most RERUNS extra runs after failures per review loop; then the run stops for the coordinator, who raises the cap
 (`mapgen reruns`) or lets the surveyor's trim through (`mapgen accept`, recorded with who, when, why and the errors).
 """
 import os
@@ -51,6 +51,7 @@ REPORT = 'review.md'
 ROUND = 'round.json'                        # what agent-in tells the reviewer about this review
 CELL_RE = re.compile(r'([A-O])-(\d{1,2})(?:/([a-d])([1-4]))?$')
 CELL, ORIGIN, CELLS, SUB = 128, 64, 15, 4   # the map's grid in px of the 2048 px map, as ximap draws it
+CAP_SET = 'extra runs per stage per loop set to'
 RERUNS = 3                                  # extra runs of a failed stage per review loop (the owner, 2026-12-17)
 STAGES = AGENTS + AFTER                     # the stages that can fail, for the coordinator to decide on
 CHECKS = {'cover': 'surveyor'}                            # a role by its check's name: the only role check left
@@ -495,14 +496,14 @@ def reruns_left(bundle, stage):
 
 
 def may_rerun(bundle, role):
-    """agent-in for a role: refuse when the role's open failure has used this loop's extra runs. Only an accept, or
-    the owner raising the cap, goes on from there."""
+    """agent-in for a role: refuse when the role's open failure has used this loop's extra runs. Only an accept,
+    or a higher cap, goes on from there."""
     for stage in (role,):
         if open_failure(bundle, stage) and not reruns_left(bundle, stage):
             raise SystemExit(f'{bundle.map}: {stage} failed {len(failures(bundle, stage))} times in review loop '
                              f'{loop_number(bundle)}, its {cap(bundle)} extra runs are used: accept it '
-                             f'(mapgen accept {bundle.map} {stage} --by WHO --why ...) or the owner raises the cap '
-                             f'(mapgen reruns {bundle.map} --cap N --by OWNER)')
+                             f'(mapgen accept {bundle.map} {stage} --by WHO --why ...) or raise the cap '
+                             f'(mapgen reruns {bundle.map} --cap N --by WHO)')
 
 
 def accept(bundle, name, by, why, repo='.'):
@@ -526,12 +527,13 @@ def accept(bundle, name, by, why, repo='.'):
 
 
 def set_cap(bundle, n, by):
-    """`mapgen reruns <map> --cap N --by OWNER`: the owner raises (or lowers) the extra runs per stage per loop."""
+    """`mapgen reruns <map> --cap N --by WHO`: the coordinator raises (or lowers) the extra runs per stage per loop. The
+    PR says so (`raised_md`)."""
     if n < 0:
         raise SystemExit('reruns: the cap is 0 or more')
     doc = record(bundle)
     doc.update({'format': N.STATUS_FORMAT, 'role': ROLE, 'reruns': n})
-    _history(doc, by, f'extra runs per stage per loop set to {n}')
+    _history(doc, by, f'{CAP_SET} {n}')
     _write(bundle, doc)
 
 
@@ -544,6 +546,12 @@ def accepted(bundle):
 def accepted_md(bundle):
     """The accepts as markdown lines (none: []), for the report and the PR."""
     return accepted_lines(accepted(bundle))
+
+
+def raised_md(bundle):
+    """The changes of the cap on extra runs as markdown lines (none: []), for the PR."""
+    return [f'- {h["what"]}, by {h["by"]} on {h["at"]}' for h in record(bundle).get('history', [])
+            if str(h.get('what', '')).startswith(CAP_SET)]
 
 
 def accepted_lines(accepts):
@@ -572,17 +580,22 @@ def _made_at(bundle, p):
     return os.path.getmtime(p)
 
 
-def role_done(bundle, role):
-    """Whether the role's last record (approval, pending entry or agent-out run), or the end of the last review loop,
-    holds its inputs as they are now."""
-    from .sandbox import ROLES as R
+def records(bundle, role):
+    """The role's last approval, pending entry and agent-out run, and the end of the last review loop: those that hold
+    its `inputs`."""
     doc = N.status(bundle, role)
-    now = N.blobs(bundle, R[role].reads)
     recs = doc.get('approvals', [])[-1:] + doc.get('pending', [])[-1:] + \
         [h for h in doc.get('history', []) if 'inputs' in h][-1:]
     ends = [lp['end'] for lp in record(bundle).get('loops', []) if 'end' in lp][-1:]
     recs += [{'inputs': e['inputs'][role]} for e in ends if role in e.get('inputs', {})]
-    return any('inputs' in r and not N._diff(N._current(r['inputs'], R[role].reads), now) for r in recs)
+    return [r for r in recs if 'inputs' in r]
+
+
+def role_done(bundle, role):
+    """Whether one of the role's last records holds its inputs as they are now."""
+    from .sandbox import ROLES as R
+    now = N.blobs(bundle, R[role].reads)
+    return any(not N._diff(N._current(r['inputs'], R[role].reads), now) for r in records(bundle, role))
 
 
 def notes_only(bundle):
@@ -631,7 +644,7 @@ def mapgen(*args):
 
 def next_step(bundle):
     """What comes next on this map: {step, why, commands}, with step a role, `compose`, `review`, `done`, or `owner` when
-    a stage has used its extra runs and only the owner goes on. `done` has `left`: lines on the med+ findings still open.
+    a stage has used its extra runs and the coordinator decides. `done` has `left`: lines on the med+ findings still open.
     After a failure also `cause` (cover, compose: the failed stage itself, upstream: a later role after it, resend), and
     for the failed stage's role `errors`."""
     doc = record(bundle)
@@ -714,13 +727,13 @@ def _step(bundle, step, why):
 
 
 def _owner(bundle, why, commands):
-    return {'step': 'owner', 'why': why + ': the owner decides', 'commands': commands + [
-        'the owner may allow more extra runs: ' + mapgen('reruns', bundle.map, '--cap', 'N', '--by', 'OWNER')
+    return {'step': 'owner', 'why': why + ': the coordinator decides', 'commands': commands + [
+        'allow more extra runs: ' + mapgen('reruns', bundle.map, '--cap', 'N', '--by', 'WHO')
         + ', then ' + mapgen('run', bundle.map)]}
 
 
 def _again(bundle, stage, role, f, why, cause):
-    """The role to run again for a failed stage, with the errors verbatim; the owner's once its extra runs are used."""
+    """The role to run again for a failed stage, with the errors verbatim; the coordinator's once its extra runs are used."""
     let = [f'or let the failed trim through: {mapgen("accept", bundle.map, stage, "--by", "WHO", "--why")} \'...\''] \
         if stage in AGENTS else []
     if not reruns_left(bundle, stage):

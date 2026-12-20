@@ -196,16 +196,18 @@ def answers_section(bundle):
     return out
 
 
-def not_floor(summary):
+def not_floor(summary, notes=()):
     """What the surveyor's `notfloor` ops and the owner's `exclude` notes took out of the floor (notfloor.py; the
-    `walkable` stage lists it in the geometry summary): [] when there is none."""
-    rows, things, rooms = [], False, False
+    `walkable` stage lists it in the geometry summary): [] when there is none. `notes`: the ids of the notes this brief
+    prints, so it points to no other."""
+    rows, things, rooms, told = [], False, False, []
     for e in summary.get('notfloor', []):
         pcs, sa = e.get('pieces', []), str(e.get('source', ''))
         if not pcs:
             continue
         room = sa.startswith('sa') and not any(k in e for k in ('box', 'h', 'ids', 'names'))
         things, rooms = things or not room, rooms or room
+        told += [i for i in notes if room and e['by'] == f'note {i}']
         if room or e['by'].startswith('note '):           # one row, whatever scraps the floor falls into
             hs, bs = [pc['h'] for pc in pcs], [pc['bbox'] for pc in pcs]
             pcs = [{'h': [min(h[0] for h in hs), max(h[1] for h in hs)],
@@ -219,8 +221,8 @@ def not_floor(summary):
     if things:
         words.append('Things (carts, crates, roof ornaments, canopy tops): the floor beside them runs on under them.')
     if rooms:
-        words.append('Rooms left out (the rows that name a whole sub-area): draw nothing of the room itself; its note '
-                     'says what stays, such as its door.')
+        words.append('Rooms left out (the rows that name a whole sub-area): draw nothing of the room itself.'
+                     + (f' What stays, such as a door, is in the notes: {", ".join(told)}.' if told else ''))
     return ['', '## Not floor', '', ' '.join(words), '',
             '| marked by | why | height (yalm) | box (px) |', '|---|---|---|---|'] + rows
 
@@ -369,7 +371,7 @@ def text(bundle, repo='.'):
         lines += [f'| {x["id"]} | {x["level"]} | {x["sub_area"] or ""} | {x["area"]} | {_bbox(x["geom"].bounds)} | '
                   f'{px_text(x["reason"])} |' for x in sorted(free, key=lambda x: -x['area'])]
 
-    lines += not_floor(summary)
+    lines += not_floor(summary, [n['id'] for n in N.notes(bundle, 'cartographer')])
 
     warn = []
     for u in summary.get('unreached', []):

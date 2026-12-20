@@ -3,7 +3,7 @@ launches itself, and the figures of a run. Our own code.
 
 `run` takes one step (advance.py): it ends the role session that has finished, commits, composes, and launches the next
 role, detached, then returns. The first time, on a new run folder, it runs the data stages (`mapgen all`'s) first. `wait`
-repeats that until the run ends or stops for the owner; run it in the background, the coordinator stays free. Both can be
+repeats that until the run ends or stops; run it in the background, the coordinator stays free. Both can be
 stopped and started again at any time: everything they know is in the run folder and the map's status files. One map has
 one `run` at a time (`<run>/run.lock`) and at most one role session.
 
@@ -486,6 +486,8 @@ def write_pr(bundle):
     acc = R.accepted_md(bundle)
     if acc:
         out += ['', '### Failures let through', '', *acc]
+    if R.raised_md(bundle):
+        out += ['', '### More extra runs', '', *R.raised_md(bundle)]
     told = [(r, e) for r in N.ROLES for e in N.handoff(bundle, r) if N.OWNER in e.get('for', [])]
     if told:
         out += ['', '### From the roles, for the owner', ''] + [f'- {r}, {e["id"]}: {e["text"]}' for r, e in told]

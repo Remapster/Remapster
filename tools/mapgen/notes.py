@@ -3,8 +3,7 @@
 Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer, decorator):
 - <role>.notes.json: instructions and things to look at for that role on this map, written by people only (SPEC 21);
   reviewer.notes.json holds people's notes for the reviewer. What the reviewer finds is in findings.json (findings.py);
-- <role>.status.json: the role's state, decisions, handoff, the owner's approvals and the revision history, for the
-  next agent;
+- <role>.status.json: the role's state, decisions, handoff, its runs and the revision history, for the next agent;
 - notes/<role>.md: the notes the role's agent keeps for itself and for people (its out/notes.md), from its last run.
 
     notes:  {"format": "remapster-notes/1", "role": "cartographer",
@@ -41,18 +40,19 @@ directions. Nothing converts it (layout.px_gloss adds the px of a place marked a
 Notes are inputs to agents, so they pass the same leak check as the agent's sandbox (sandbox.TRACES): no Spalose art
 and no description of his map of the zone.
 
-An approval (SPEC 21) records the git blobs of the role's real inputs (`inputs`: its notes and every zones/ file it
-reads, sandbox.Role.reads) and of what it made (`outputs`), the commit, and either the owner's answer (`what`) or the
-pull request whose merge approved it (`pr`). `approve` writes one. A role is stale when one of its recorded inputs
-changed, and every later role is stale after it (`stale`); skill or tool edits never make a role stale. Only the
-files the role reads or makes today count: older approvals also recorded the extraction's files (extract/*), which
-are no longer committed (trim.json stands for them), and those entries are ignored. An approved
-output that changed since is a problem (`changed`), unless the change is recorded under `pending` with its reason and
-the new blobs: made on purpose, the owner has yet to check it, and the decorator may build on it (`pending`).
+The owner approves by merging the map's pull request (SPEC 21): a role's outputs that are the files on origin/master are
+approved, others are pending (`pending`). Nothing records that. `approve` is for the owner, to approve outputs no merge
+has brought there yet.
+
+A run records the git blobs of the role's real inputs (`inputs`: its notes and every zones/ file it reads,
+sandbox.Role.reads) and of what it made (`outputs`), under `pending` (`mark_pending`). A role is stale when its inputs
+are not those of its last record, and every later role is stale after it (`stale`); skill or tool edits never make a role
+stale. Only the files the role reads or makes today count: older records also have the extraction's files (extract/*),
+which are no longer committed (trim.json stands for them), and those entries are ignored.
 `record_run` is agent-out's entry: the run in the history and the role's `handoff` (its out/handoff.json), which is how
 a role hands facts to the later ones (the brief prints them), to the reviewer (round.json) and to the owner. An entry's
 `for` says whom: roles, `reviewer` or `owner`; without it, everyone later. A status file written before 2026-12-19 has
-`findings` instead, until the role's next run. `mark_pending` records a role's outputs as pending before an approval.
+`findings` instead, until the role's next run.
 """
 import fnmatch
 import glob
@@ -63,6 +63,7 @@ import time
 
 ROLES = ('surveyor', 'cartographer', 'decorator')
 OWNER = 'owner'
+MAIN = 'origin/master'                      # where the map's pull request merges: what is there is approved
 NOTE_ROLES = ROLES + ('reviewer',)          # reviewer.notes.json: what people ask the reviewer to look at (SPEC 27)
 NOTES_FORMAT = 'remapster-notes/1'
 STATUS_FORMAT = 'remapster-status/1'
@@ -114,7 +115,7 @@ def excluded(bundle):
         a = n.get('applies_to') or {}
         if 'sub_area' in a:
             sas.add(int(a['sub_area']))
-        elif 'box' in a and 'h' not in a:
+        elif 'box' in a and 'h' not in a and 'feature' not in a:      # a door's or an exit's box says where it is
             boxes.append(units_box(n))
         if 'feature' in a:
             feats.add(a['feature'])
@@ -208,19 +209,17 @@ def _current(recorded, patterns):
 
 
 def stale(bundle):
-    """[(role, reasons)] in pipeline order; no reasons means the role's approval stands. A role is stale when it has
-    no approval or one of the inputs its last approval recorded differs from the checked-out file (HEAD in a clean
-    checkout), and every later role is stale after it."""
+    """[(role, reasons)] in pipeline order; no reasons means the role is up to date. A role is stale when it has no
+    record (review.records: an approval, a run, the end of a review loop) of its inputs as they are checked out (HEAD in
+    a clean checkout), and every later role is stale after it. Whether the owner approved it is another matter
+    (`pending`)."""
+    from .review import records
     from .sandbox import ROLES as R
     out, before = [], None
     for role in ROLES:
-        apps = status(bundle, role).get('approvals', [])
-        if not apps:
-            why = ['no approval']
-        elif 'inputs' not in apps[-1]:
-            why = ['its approval records no inputs']
-        else:
-            why = _diff(_current(apps[-1]['inputs'], R[role].reads), blobs(bundle, R[role].reads))
+        now = blobs(bundle, R[role].reads)
+        diffs = [_diff(_current(r['inputs'], R[role].reads), now) for r in records(bundle, role)]
+        why = ['it has no run on record'] if not diffs else [] if [] in diffs else list(diffs[-1])
         if before:
             why.append(f'after the {before}')
         if why:
@@ -229,25 +228,29 @@ def stale(bundle):
     return out
 
 
-def changed(bundle, role):
-    """The outputs of the role's last approval that changed since: [(path, approved blob, current blob or None)]."""
-    apps = status(bundle, role).get('approvals', [])
-    if not apps:
-        return []
-    from .sandbox import ROLES as R, git_blob
-    out = []
-    for rel, blob in sorted(_current(apps[-1].get('outputs', {}), R[role].made).items()):
-        p = os.path.join(bundle.zone, rel)
-        now = git_blob(p) if os.path.exists(p) else None
-        if now != blob:
-            out.append((rel, blob, now))
+def on_main(bundle, ref=MAIN):
+    """{path relative to the map's folder: git blob} of the map's files at `ref` (no network), {} without any."""
+    p = subprocess.run(['git', '-C', bundle.zone, 'ls-tree', '-r', '-z', ref], capture_output=True, text=True,
+                       encoding='utf-8')
+    rows = [x.split('\t', 1) for x in p.stdout.split('\0') if x] if not p.returncode else []
+    return {path: meta.split()[2] for meta, path in rows}
+
+
+def pending(bundle):
+    """{role: [outputs]} that wait for the owner, who approves by merging the map's pull request: those that are not the
+    files on origin/master, unless the role's last approval by hand (`approve`) holds them all."""
+    from .sandbox import ROLES as R
+    out, main = {}, on_main(bundle) if os.path.isdir(bundle.zone) else {}
+    for role in ROLES:
+        now = blobs(bundle, R[role].made)
+        apps = status(bundle, role).get('approvals', [])
+        if not now or apps and not _diff(_current(apps[-1].get('outputs', {}), R[role].made), now):
+            continue
+        was = _current(main, R[role].made)
+        left = sorted(k for k in set(now) | set(was) if now.get(k) != was.get(k))
+        if left:
+            out[role] = left
     return out
-
-
-def pending(bundle, role):
-    """{output: blob} of the role's last pending change (recorded, awaiting the owner's re-check), {} when none."""
-    p = status(bundle, role).get('pending', [])
-    return dict(p[-1].get('outputs', {})) if p else {}
 
 
 def _git(bundle, *args):
@@ -269,7 +272,7 @@ def today():
 
 
 def approve(bundle, role, by, what=None, pr=None):
-    """Record the owner's approval of the role's current outputs: the blobs of its inputs and outputs, the commit, and
+    """Record the owner's approval by hand of the role's current outputs, before a merge: the blobs of its inputs and outputs, the commit, and
     the answer (`what`) or the pull request whose merge is the approval (`pr`). Every file it records must be
     committed, so the approval names what is in git. Returns the approval."""
     from .sandbox import ROLES as R
@@ -295,8 +298,8 @@ def approve(bundle, role, by, what=None, pr=None):
 
 
 def mark_pending(bundle, role, by, what):
-    """Record the role's current outputs as pending the owner's check (SPEC 20, 21), with the blobs of its inputs and
-    outputs: a later role may build on them before any approval, and `notes` does not flag them. Returns the entry."""
+    """Record the role's current outputs, with the blobs of its inputs and outputs, for `stale` and `next`. Returns the
+    entry."""
     from .sandbox import ROLES as R
     outs = blobs(bundle, R[role].made)
     if not outs:
@@ -390,7 +393,7 @@ def leaks(doc, where=''):
 
 
 def problems(bundle):
-    """Format, leak and approval problems of a map's notes, status and findings files; [] when clean."""
+    """Format and leak problems of a map's notes, status and findings files; [] when clean."""
     from . import findings as F
     out, found = [], _read(F.path(bundle)) if os.path.exists(F.path(bundle)) else None
     if found is not None:
@@ -425,13 +428,5 @@ def problems(bundle):
                 if role in EXCLUDE_ROLES and n.get('kind') == 'exclude' and 'sub_area' in at and 'h' in at:
                     out.append(f'{rel}: note {n.get("id", "?")}: h is ignored on a sub_area, the whole room is left '
                                'out; use a box, or a notfloor op with source and h')
-        if role not in ROLES:
-            continue
-        waiting = pending(bundle, role)
-        for rel, was, now in changed(bundle, role):
-            if now is not None and waiting.get(rel) == now:
-                continue                          # a recorded change, pending the owner's re-check
-            out.append(f'{role}: approved output {rel} changed since its approval ({was[:10]} -> '
-                       f'{(now or "missing")[:10]})')
     from .review import problems as loop_problems
     return out + loop_problems(bundle)

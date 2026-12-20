@@ -245,6 +245,19 @@ class SweepTests(Base):
         SN.update_run(b, 'cartographer', end=SN.now())
         A.archive(b)
 
+    def test_a_refused_attempt_is_not_out(self):
+        """It has no `end`, refused or crashed on; a new agent-in of that role is out again."""
+        b = self.run_folder()
+        SN.start_run(b, 'reviewer', None)
+        b.log('agent-in', 0, role='reviewer')
+        SN.update_run(b, 'reviewer', refused='no review-delta.json')
+        self.assertIn('the reviewer has its sandbox', A.live(b))           # the log has it in flight
+        b.log('agent', 0, role='reviewer')
+        self.assertIsNone(A.live(b, ended=False))
+        SN.start_run(b, 'reviewer', None)
+        self.assertIn('`mapgen archive', A.live(b))
+        self.assertIn('`mapgen fresh', A.live(b, command='fresh'))
+
     def test_a_session_mg_did_not_write_down_is_at_work(self):
         """`mapgen run` was stopped between its launch and run.json: only its shell's pid file is there."""
         b = self.run_folder()

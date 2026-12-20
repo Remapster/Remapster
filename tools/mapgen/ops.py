@@ -64,6 +64,21 @@ def _owner(repo):
         return MISSING, str(e)
 
 
+def _git_user(repo):
+    """Who a commit made by hand in this checkout is by; mg's own go by `_owner`."""
+    who = [os.environ.get(f'GIT_AUTHOR_{k.upper()}') or A._git(repo, 'config', f'user.{k}', check=False).stdout.strip()
+           for k in ('name', 'email')]
+    fix = 'before a commit by hand, `git config user.name` and `user.email` in this repository'
+    if not all(who):
+        return WARN, f'git has no name and email to commit as: {fix}'
+    try:
+        same = A.owner(repo)[1] == who[1]
+    except A.Stop:
+        same = True
+    return (OK, f'commits by hand are by {who[0]}') if same else \
+        (WARN, f'commits by hand are by {who[0]} with another email than the owner\'s: {fix}')
+
+
 def _said(cmd, timeout):
     """(it worked, its output or error) of a command."""
     try:
@@ -128,7 +143,7 @@ def doctor(repo='.', smoke=False):
     claude for one answer."""
     rows = [('settings', *_settings(repo))]
     if rows[0][1] != MISSING or not os.path.exists(os.path.join(repo, SETTINGS)):      # broken: the rest reads it too
-        rows += [('FFXI', *_ffxi(repo)), ('owner', *_owner(repo))]
+        rows += [('FFXI', *_ffxi(repo)), ('owner', *_owner(repo)), ('git', *_git_user(repo))]
     return rows + [('claude', *_claude(smoke)), ('rsvg-convert', *_rsvg()), ('Recast', *_recast(repo)),
                    ('memory', *_memory())]
 
@@ -203,7 +218,7 @@ def fresh(bundle, by, repo='.', force=False):
     doc, composed = F.load(bundle), os.path.join(bundle.zone, 'map.svg')
     hand = hand_work(composed, repo) if os.path.exists(composed) else []
     worked = os.path.isdir(bundle.root) and set(os.listdir(bundle.root)) - {'seed', 'run.lock'}
-    out = [f'archived: {archive.archive(bundle, force=force)}'] if worked else []
+    out = [f'archived: {archive.archive(bundle, force=force, command='fresh')}'] if worked else []
     os.makedirs(os.path.join(bundle.root, 'seed'), exist_ok=True)      # empty: archive.seed_scratch has nothing to give
     before = F.text(doc)
     gone = F.withdraw_open(doc, by, 'fresh run')

@@ -139,7 +139,7 @@ class Advance(unittest.TestCase):
             with open(os.path.join(folder, 'START.md')) as fh:
                 self.assertIn('Failed stage, verbatim: extract cover failed', fh.read())
         self.assertEqual(code, 1, text)
-        self.assertIn('has used its 3 extra runs: the owner decides', text)
+        self.assertIn('has used its 3 extra runs: the coordinator decides', text)
         self.assertIn('errors: cover: layer ground shows 0.900 of its floor', text)
         self.assertIsNone(A.in_flight(self.b))
 
@@ -156,7 +156,7 @@ class Advance(unittest.TestCase):
             e = session.last_run(self.b, 'cartographer')
             self.assertEqual((e['round'], e['why']), (k + 1, 'refused'))
         self.assertEqual(code, 1, text)
-        self.assertIn("agent-out refused the cartographer's attempt 4 times running: the owner decides", text)
+        self.assertIn("agent-out refused the cartographer's attempt 4 times running: the coordinator decides", text)
         R.set_cap(self.b, 4, 'Akaden')
         self.assertEqual(self.advance()[0], 0)
         self.put(TS.PX_DRAWING)

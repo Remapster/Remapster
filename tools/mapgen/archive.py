@@ -116,27 +116,29 @@ def _locked(repo):
         yield
 
 
-def archive(bundle, today=None, force=False):
+def archive(bundle, today=None, force=False, command='archive'):
     """Archive the map's run folder and delete it. Returns the archive's path. SystemExit when there is no run, when an
     agent may be at work in it (`force`: it is dead), or when the archive does not read back whole (the run is then left
-    as it was)."""
+    as it was). `command`: what the refusal says to run with --force."""
     with _locked(bundle.repo):
         recover(bundle)
-        return _archive(bundle, today, force=force)
+        return _archive(bundle, today, force=force, command=command)
 
 
-def live(bundle, ended=True, force=False):
+def live(bundle, ended=True, force=False, command='archive'):
     """Why the run may not be archived, or None: an agent may be at work in it, or (`ended`) its run.json does not say it
     ended (a run from before run.json has none). `force`: only a session mg started that is still at work."""
     from . import advance, run, sandbox
     from . import session as SN
-    hint = f'; if none is at work: `mapgen archive {bundle.map} --force`'
+    hint = f'; if none is at work: `mapgen {command} {bundle.map} --force`'
     try:
         role = run.working(bundle)
         if role:
             return f'the {role} is at work'
         flight = advance.in_flight(bundle)             # of the last agent only: two may have been started by hand
-        out = [r for r in sandbox.ORDER if flight and r == flight[0] or 'end' not in (SN.last_run(bundle, r) or {'end': 0})]
+        # an attempt agent-out refused or crashed on has no `end`, but its agent has finished
+        out = [r for r in sandbox.ORDER if flight and r == flight[0]
+               or not {'end', 'refused'} & set(SN.last_run(bundle, r) or {'end': 0})]
         if out and not force:
             return f'the {" and the ".join(out)} {"have their sandboxes and have" if out[1:] else "has its sandbox and has"} ' \
                    f'not finished{hint}'
@@ -146,14 +148,14 @@ def live(bundle, ended=True, force=False):
     return None if state == 'ended' else f'its state is {state!r}, not ended'
 
 
-def _archive(bundle, today=None, ended=False, force=False):
+def _archive(bundle, today=None, ended=False, force=False, command='archive'):
     """`archive`, with the archive lock held. `ended`: only a run that has ended."""
     from . import advance, run
     if not os.path.isdir(bundle.root):
         raise SystemExit(f'{bundle.root}: no run to archive')
 
     def check(b):
-        why = live(b, ended, force)
+        why = live(b, ended, force, command)
         if why:
             raise SystemExit(f'{bundle.root}: not archived: {why}')
     try:

@@ -244,7 +244,7 @@ class Loops(Base):
         code, text = self.go()
         self.assertEqual(code, 1, text)
         self.assertEqual(self.ran()[-4:], [f'reviewer{k}' for k in range(1, 5)])
-        self.assertIn("agent-out refused the reviewer's attempt 4 times running: the owner decides", text)
+        self.assertIn("agent-out refused the reviewer's attempt 4 times running: the coordinator decides", text)
 
     def test_a_failed_session_stops_and_resumes(self):
         self.can('cartographer', 1, exit='1', reply__txt='API Error: usage limit')
@@ -447,7 +447,7 @@ class Loops(Base):
         self.assertEqual(code, 1)
         self.assertEqual(self.ran(), ['surveyor1', 'surveyor2', 'surveyor3', 'surveyor4'])
         self.assertIn("agent-out could not read your output, it crashed with KeyError: 'spam'", self.message('surveyor', 2))
-        self.assertIn('the owner decides', text)
+        self.assertIn('the coordinator decides', text)
         self.assertIn('Traceback (most recent call last):', text)
         self.review(1)
         R.set_cap(self.b, 9, 'owner')
