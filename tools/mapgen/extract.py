@@ -1156,14 +1156,15 @@ def main(argv=None):
         sp = floor_spans(b, trim, sc)
         _, _, per = cover_all(b, sc=sc, sp=sp, trim=trim)
         rooms = XT.room_report(b, sc, sp, per, trim, ceilings=True)
+        small = NF.candidates(b, sp, XT.small_pieces(b), sc) if a.small else None
         if a.json:
-            print(json.dumps(rooms, indent=1))
+            print(json.dumps({'rooms': rooms, 'small': small} if a.small else rooms, indent=1))
         else:
             print(XT.rooms_text(rooms, a.layer, a.flagged))
-        if a.small:
+        if a.small and not a.json:
             print(f'\nwalkable pieces above level 0 under {XT.SMALL_YALM2:g} yalm² (notfloor candidates: carts, crates, '
                   'canopy tops)')
-            print(NF.candidates_text(NF.candidates(b, sp, XT.small_pieces(b), sc)))
+            print(NF.candidates_text(small))
     elif a.action == 'floors':
         print(XT.floors_text(b, a.level, a.box))
     elif a.action == 'hidden':

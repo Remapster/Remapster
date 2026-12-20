@@ -1077,6 +1077,8 @@ def cmd_room(a):
         p = Point(*a.at)
         rs = scene.data.rooms_at(p, tol=2.0)
         known = [r for r in scene.data.rooms.values() if r['floor'] is not None]
+        if known:                                 # and a room with no known floor whose trigger holds the point
+            rs += [r for r in scene.data.rooms.values() if r['floor'] is None and r['box'].distance(p) <= 2.0]
         if not rs and not known:                  # only the triggers at the doors: one that holds the point names a room
             rs = [r for r in scene.data.rooms.values() if r['box'].distance(p) <= 2.0]
             if not rs:

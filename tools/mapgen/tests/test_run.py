@@ -488,6 +488,7 @@ class Loops(Base):
                           (bad(anchor={'map': ['300', '300']}), 'label 1 (east) cannot be drawn: TypeError'),
                           (bad(anchor={'world': {'x': 1}}), 'label 1 (east) has no y'),
                           (bad(label={'text': 'East', 'offset': 'x'}), 'label 1 (east) cannot be drawn: '),
+                          (bad(label={'text': 'Ea\x01st'}), 'which no SVG can hold, in label.text: U+0001'),
                           (bad(arrow={'angle': 'x'}), 'label 1 (east) cannot be drawn: TypeError')):
             with self.subTest(want):
                 self.assertTrue(any(want in p for p in compose.label_problems(json.loads(lab), self.b, self.root)),

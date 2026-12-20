@@ -92,6 +92,8 @@ class Line:
 def chain(a, b, ppy, spur):
     """Segments (a[i], b[i]) -> [Line]. ppy: px per yalm, so the node test is a true 3D distance; dangling bits shorter
     than `spur` px at a junction are dropped."""
+    if not len(a):
+        return []
     k = np.array([1.0, 1.0, ppy])
     P = np.vstack([a, b])
     pr = cKDTree(P * k).query_pairs(NODE, output_type='ndarray')

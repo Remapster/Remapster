@@ -508,9 +508,10 @@ def px_entry(entry, person=False):
     """A note or finding in px: its box and the map-unit coordinates its words give. A person's note (`person`) is an
     instruction in their own words, which may give px, map units or only directions: its words stay as written, and
     only a place marked as map units gets its px added beside it (`px_gloss`). A role's finding without `units` was
-    written in map units, so its coordinates become px (`px_text`)."""
-    if entry.get('units') == 'px':
-        return {k: v for k, v in entry.items() if k != 'units'}
+    written in map units, so its coordinates become px (`px_text`). `units` is left out of what it returns."""
+    entry, px = {k: v for k, v in entry.items() if k != 'units'}, entry.get('units') == 'px'
+    if px:
+        return entry
     words = px_gloss if person else px_text
     out = {k: words(v) if k in ('text', 'why', 'reason') and isinstance(v, str) else copy.deepcopy(v)
            for k, v in entry.items()}

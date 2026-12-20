@@ -166,13 +166,15 @@ def handoff_section(bundle):
 def answers_section(bundle):
     """One line per finding of the map that was answered or ruled on: what it asked, the role's last answer, and the last
     word of the reviewer or a person on it. The full texts are in findings.json; the open ones are in their role's round
-    message too."""
+    message too. Of a finding from before the last `mapgen fresh` only a person's ruling counts still."""
     from . import findings as F
     from .sandbox import TRACES
     rows = {True: [], False: []}
-    for f in F.load(bundle)['findings']:
+    for f in F.for_agents(F.load(bundle))['findings']:
+        if F.since_fresh(f) == [] and not F._settled(f):
+            continue
         said = next((h for h in reversed(f['history']) if h['by'] in F.ROLES), None)
-        word = next((h for h in reversed(f['history']) if h['by'] not in F.ROLES), None)
+        word = next((h for h in reversed(f['history']) if h['by'] not in F.ROLES and not h.get('fresh')), None)
         if f['status'] == 'open' and said is None:
             continue
         parts = [short(f['title'])]

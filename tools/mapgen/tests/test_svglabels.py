@@ -358,6 +358,9 @@ class RoomTests(Labels):
         self.assertEqual((r['source'], r['anchor']), ('unknown: walkable.geojson has no floor for it', None))
         self.assertEqual(self.json_q('room', '455')[0]['stacked'], [])
         self.assertEqual([x['sub_area'] for x in self.json_q('room', '--at', 700, 700)], [455])
+        self.assertEqual([(x['sub_area'], x['floor']) for x in self.json_q('room', '--at', 630, 600)], [(456, None)])
+        self.run_q('room', '--at', 300, 300, code=2)
+        self.assertIn('not known: the floor of sub-area 456', self.err)
 
     def test_room_not_in_the_data(self):
         doc = json.loads(json.dumps(LABELS))

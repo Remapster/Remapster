@@ -1,0 +1,227 @@
+"""Looking after a machine and a map: `mapgen doctor` and `mapgen fresh <map>` (tooling plan B.7). Our own code.
+
+`doctor` says whether this checkout can run the pipeline: one line per thing a run needs, and how to put right what is
+missing. It changes nothing.
+
+`fresh` makes a map ready to be drawn from nothing: its run is archived, the roles' outputs, notes/<role>.md and status
+files go, and what people made stays: every <role>.notes.json, findings.json, whose open findings are withdrawn
+(`fresh run`), so a note that cites F012 still finds it and no id is used again, and a map.svg with hand work in it, which
+the next compose carries over. The next run gets nothing of the old agents' work: no scratch files, handoffs or notes of
+theirs, and not what they answered to a finding (findings.for_agents). Stopped part way, it goes on when it is run again.
+"""
+import fnmatch
+import glob
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+
+from . import advance as A
+from . import notes as N
+from . import sandbox as S
+from .bundle import SETTINGS, WORK_KEY, local_settings, work_root
+
+NEED_GB = 10                                # free memory a heavy stage may take (its cap on the shared machine)
+OK, WARN, MISSING = 'ok', 'warning', 'missing'
+SMOKE = ['claude', '-p', '--model', 'haiku', '--output-format', 'json', 'Reply with the word ok.']
+
+
+# ---- doctor ---------------------------------------------------------------------------------------------------------
+
+def _settings(repo):
+    """(state, text) of local.settings.json: there, readable, and naming what a run reads."""
+    path = os.path.join(repo, SETTINGS)
+    if not os.path.exists(path):
+        main = A._git(repo, 'rev-parse', '--path-format=absolute', '--git-common-dir', check=False).stdout.strip()
+        src = os.path.join(os.path.dirname(main), SETTINGS) if main else ''
+        there = os.path.exists(src) and os.path.abspath(src) != os.path.abspath(path)
+        return MISSING, f'no {SETTINGS} here: ' + (f'cp {src} .' if there else 'docs/mapgen/INSTALL.md says what is in it')
+    try:
+        st = local_settings(repo)
+    except (ValueError, OSError) as e:
+        return MISSING, f'{SETTINGS} cannot be read as JSON: {e}'
+    if not isinstance(st, dict):
+        return MISSING, f'{SETTINGS} is not an object'
+    bad = [k for k in (WORK_KEY, 'ffxi_dir', 'ownerName', 'ownerEmail') if not isinstance(st.get(k) or '', str)]
+    if bad:
+        return MISSING, f'{SETTINGS}: {", ".join(bad)} must be text'
+    root = os.path.abspath(work_root(repo))
+    return (OK, f'work root {root}') if st.get(WORK_KEY) else (WARN, f'no "{WORK_KEY}": runs go to {root}')
+
+
+def _ffxi(repo):
+    root = os.environ.get('FFXI_DIR') or local_settings(repo).get('ffxi_dir')
+    if not root:
+        return MISSING, f'no FFXI install named: "ffxi_dir" in {SETTINGS}, or $FFXI_DIR'
+    return (OK, root) if os.path.isdir(os.path.expanduser(root)) else (MISSING, f'{root} is not there')
+
+
+def _owner(repo):
+    try:
+        return OK, f'commits as {A.owner(repo)[0]}'
+    except A.Stop as e:
+        return MISSING, str(e)
+
+
+def _said(cmd, timeout):
+    """(it worked, its output or error) of a command."""
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return False, str(e)
+    return p.returncode == 0, (p.stdout.strip() if not p.returncode else p.stderr.strip() or p.stdout.strip())
+
+
+def _claude(smoke=False):
+    if not shutil.which('claude'):
+        return WARN, 'no claude on PATH: `mapgen run` cannot launch the roles, `mapgen advance` has them started by hand'
+    ok, text = _said(['claude', '--version'], 60)
+    if not ok or not smoke:
+        return (OK if ok else MISSING), (text.splitlines() or ['no answer'])[0]
+    ok, text = _said(SMOKE, 180)
+    try:
+        doc = json.loads(text)
+        ok, text = ok and not doc.get('is_error'), str(doc.get('result'))
+    except (ValueError, AttributeError):
+        ok = False
+    return (OK, 'a session answers') if ok else (MISSING, f'a session does not answer: {text[:300]}')
+
+
+def _rsvg():
+    return (OK, shutil.which('rsvg-convert')) if shutil.which('rsvg-convert') else \
+        (MISSING, 'no rsvg-convert on PATH (package librsvg2-bin): compose and check draw with it')
+
+
+def _recast(repo):
+    from . import bake
+    path = os.path.join(repo, bake.BAKE_BIN)
+    if not os.path.exists(path):
+        return MISSING, f'no {bake.BAKE_BIN}: `mapgen build-recast`'
+    if os.path.getmtime(path) < os.path.getmtime(bake.BAKE_SRC):
+        return WARN, f'{bake.BAKE_BIN} is older than its source: the next bake builds it again'
+    return OK, bake.BAKE_BIN
+
+
+def free_gb(path='/proc/meminfo'):
+    """Memory a new process can have, in GB, or None where the system does not say."""
+    try:
+        with open(path, encoding='ascii') as fh:
+            for line in fh:
+                if line.startswith('MemAvailable:'):
+                    return int(line.split()[1]) * 1024 / 1000 ** 3
+    except OSError:
+        pass
+    return None
+
+
+def _memory():
+    gb = free_gb()
+    if gb is None:
+        return WARN, 'free memory not known on this system'
+    return (OK if gb >= NEED_GB else WARN), f'{gb:.1f} GB free' + (
+        '' if gb >= NEED_GB else f', under the {NEED_GB} GB a heavy stage may take')
+
+
+def doctor(repo='.', smoke=False):
+    """[(name, state, text)] of what a run needs on this machine; state is ok, warning or missing. `smoke` also asks
+    claude for one answer."""
+    rows = [('settings', *_settings(repo))]
+    if rows[0][1] != MISSING or not os.path.exists(os.path.join(repo, SETTINGS)):      # broken: the rest reads it too
+        rows += [('FFXI', *_ffxi(repo)), ('owner', *_owner(repo))]
+    return rows + [('claude', *_claude(smoke)), ('rsvg-convert', *_rsvg()), ('Recast', *_recast(repo)),
+                   ('memory', *_memory())]
+
+
+# ---- fresh ----------------------------------------------------------------------------------------------------------
+
+def made(bundle, hand=()):
+    """Patterns in the map's folder of the files its runs make, not people: the roles' outputs, the composed map (unless
+    people drew in it: `hand`), notes/<role>.md and the status files."""
+    files = [S.checked_in(bundle, r) for r in N.NOTE_ROLES] + [N.status_path(bundle, r) for r in N.NOTE_ROLES]
+    return [n for r in N.ROLES for n in S.ROLES[r].made] + ([] if hand else ['map.svg']) + \
+        [os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in files]
+
+
+def _head(repo, path):
+    """The file as committed, or None."""
+    p = subprocess.run(['git', '-C', repo, 'show', f'HEAD:./{path}'], capture_output=True, stdin=subprocess.DEVNULL)
+    return None if p.returncode else p.stdout
+
+
+def _unexplained(bundle, repo, paths):
+    """The map's uncommitted changes, as git status gives them, that a `fresh` stopped part way did not make: it deletes
+    what `made` names and withdraws the open findings."""
+    from . import findings as F
+    from .compose import hand_work
+    said = A._git(repo, 'status', '--porcelain', '--no-renames', '--untracked-files=all', '-z', '--', *paths).stdout
+    zone = os.path.relpath(bundle.zone, repo).replace(os.sep, '/')
+    top = A._git(repo, 'rev-parse', '--show-prefix').stdout.strip()
+    out = []
+    for line in filter(None, said.split('\0')):
+        how, path = line[:2].strip(), line[3:].removeprefix(top)
+        name = path.removeprefix(f'{zone}/')
+        if how == 'D' and name == 'map.svg':         # hand work in it would have kept it
+            with tempfile.TemporaryDirectory() as d:
+                was = os.path.join(d, name)
+                with open(was, 'wb') as fh:
+                    fh.write(_head(repo, path) or b'<svg/>')
+                if not hand_work(was, repo):
+                    continue
+        elif how == 'D' and any(fnmatch.fnmatch(name, n) for n in made(bundle)):
+            continue
+        elif how == 'M' and name == F.FILE:
+            was, now_ = json.loads(_head(repo, path) or b'{"findings": []}'), F.load(bundle)
+            F.withdraw_open(was, '', '')
+            for f in was['findings'] + now_['findings']:
+                if f['history'][-1].get('fresh'):
+                    f['history'][-1].update(by='', at='', text='')
+            if was == now_:
+                continue
+        out.append(line)
+    return out
+
+
+def fresh(bundle, by, repo='.', force=False):
+    """Drop the map's run and everything its runs made, and commit that. Returns [lines]. SystemExit, with nothing
+    changed, while an agent may be at work (`force`: it is dead) or the map has uncommitted changes."""
+    from . import archive
+    from . import findings as F
+    from .compose import hand_work
+    if not os.path.isdir(bundle.zone):
+        raise SystemExit(f'{bundle.zone}: no such map')
+    archive.put_back(bundle)
+    A._clear_torn(bundle)
+    dirty = _unexplained(bundle, repo, A.stage_paths(bundle, repo))
+    if dirty:
+        raise SystemExit('\n'.join([f'{bundle.map}: commit or restore these first, a fresh run drops what the map has:',
+                                    *dirty]))
+    try:
+        A.owner(repo)                             # who the commit is by: asked before anything goes
+    except A.Stop as e:
+        raise SystemExit(str(e)) from None
+    doc, composed = F.load(bundle), os.path.join(bundle.zone, 'map.svg')
+    hand = hand_work(composed, repo) if os.path.exists(composed) else []
+    worked = os.path.isdir(bundle.root) and set(os.listdir(bundle.root)) - {'seed', 'run.lock'}
+    out = [f'archived: {archive.archive(bundle, force=force)}'] if worked else []
+    os.makedirs(os.path.join(bundle.root, 'seed'), exist_ok=True)      # empty: archive.seed_scratch has nothing to give
+    before = F.text(doc)
+    gone = F.withdraw_open(doc, by, 'fresh run')
+    if F.text(doc) != before:
+        F.save(bundle, doc)
+    if gone:
+        out.append(f'withdrawn: {", ".join(gone)}')
+    drop = sorted({p for n in made(bundle, hand) for p in glob.glob(os.path.join(glob.escape(bundle.zone), n))
+                   if os.path.isfile(p)})
+    for p in drop:
+        os.remove(p)
+    out.append('removed: ' + (', '.join(os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in drop) or 'nothing'))
+    shutil.rmtree(bundle.extract, ignore_errors=True)             # the replay of the trim that went
+    kept = sum(len(N.notes(bundle, r)) for r in N.NOTE_ROLES)
+    out.append(f'kept: {kept} notes of people and {len(doc["findings"])} findings'
+               + (f', and map.svg for the hand work in it ({", ".join(hand)})' if hand else ''))
+    try:
+        c = A.commit(bundle, 'fresh run: the outputs and status files removed', repo)
+    except A.Stop as e:
+        raise SystemExit('\n'.join([*out, str(e)])) from None
+    return out + ([f'committed: {c}'] if c else []) + [f'next: `mapgen run {bundle.map}`']
