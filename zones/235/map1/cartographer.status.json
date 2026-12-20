@@ -50,6 +50,24 @@
    "by": "runner",
    "at": "2026-12-19",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "what": "drawcheck passed with 12 warnings in 1 rounds and 1 previews; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "a59c247b579cd62dfbc73264b15768b9da809c40",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pending: pipeline run"
   }
  ],
  "state": "pending",
@@ -57,14 +75,29 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-01",
-   "text": "Fixed: every room outline in interiors is now one open outline with its gap ends at the two ends of each door box (two-door West Gate shops are one path of two parts; floor-283 merged into floor-282). The street wall is cut across each door's width at _6j0, _6j1, _6j2, _6j3, _6j4, _6j6 and the six West Gate doors; _6j5 and _6j7 were already open. drawcheck room and door checks pass.",
+   "id": "review-1-2-01",
+   "text": "Fixed: the Gold Street drop at I-9 is drawn. wall-300 runs from the end of wall-239 (1117.7,1203.2) along the traced drop (walls.svg wall-67) to the shop 281 rim at (1181.3,1220.7). The traced 2-yalm kerb on x 1134 is wall-301. The traced drop runs SE to the shop's south rim, not to wall-248.",
    "applies_to": {
     "box": [
-     620,
-     590,
+     1110,
+     1135,
+     1185,
+     1225
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-2-02",
+   "text": "Fixed: traced kerb lines added, open at the stairs. North plaza: wall-302 to wall-307. Sunken stair west side: wall-308. I-8 kerb x 1134: wall-309. K-10 kerb: wall-310. Shop 282 terrace: wall-312 and wall-313.",
+   "applies_to": {
+    "box": [
+     900,
+     540,
      1640,
-     1410
+     1290
     ]
    },
    "units": "px"
@@ -72,14 +105,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-03",
-   "text": "Fixed: the oval rim's traced outer line is restored on the east, south and west (wall-76), closed except at door _6j1. floor-1's southward part at x 864-903 is the stair down, which is floor, so it stays.",
+   "id": "review-1-2-03",
+   "text": "Fixed: wall-311, the traced segment along y 1072.7, closes the gap between wall-119 and wall-120 behind shop 284.",
    "applies_to": {
     "box": [
-     936,
-     636,
-     1064,
-     694
+     1350,
+     1065,
+     1405,
+     1080
     ]
    },
    "units": "px"
@@ -87,29 +120,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-04",
-   "text": "Fixed: wall-117 extended along its traced line to meet wall-118 at y 996.",
-   "applies_to": {
-    "box": [
-     992,
-     990,
-     1082,
-     1002
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-1-05",
-   "text": "Partly: the room outlines are open at their doors, and the stub wall-194 is cut. The other short pieces follow the landing and stair-well drops the height map shows, so they stay; drawcheck's ledge check needs them. The owner may want to look again.",
+   "id": "review-1-2-04",
+   "text": "Partly: at the West Gate stairs I cut the ticks that boxed the landings (wall-292, wall-220, wall-294, wall-221, wall-215, wall-296, wall-216). The pit outlines, the landing drop lines (wall-150, wall-153) and the L1 bars stay: drawcheck's edge coverage (p95 now 1.94 of 2.0) and L1 coverage need them. Decorator: the stairs run SE from the street to the landings between the shops, beside the dark pits.",
    "applies_to": {
     "box": [
      620,
      1220,
      820,
-     1415
+     1420
     ]
    },
    "units": "px"
@@ -117,14 +135,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-08",
-   "text": "Fixed: west wall gap at (864, 627-636) closed; wall-161 and wall-224 cut.",
+   "id": "review-1-2-06",
+   "text": "Fixed: cut the ticks wall-164 and wall-165. wall-234 now closes the front from 1051.3 to wall-66 at 1064.7 (my own line: walls.svg has no traced line there), leaving only door _6j2's opening.",
    "applies_to": {
     "box": [
-     848,
-     570,
-     870,
-     706
+     1000,
+     1038,
+     1070,
+     1055
     ]
    },
    "units": "px"
@@ -132,44 +150,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-09",
-   "text": "Fixed: shop 282's east end is one traced outer line plus one traced inner chord; the zigzags are cut and the gap to wall-103 is closed. Planter beds at J-9/K-9 squared, and the H-11 and H-6 joins straightened.",
+   "id": "review-1-2-07",
+   "text": "Fixed: shop 283's spikes removed (wall-87 cut, wall-88 and wall-188 joined at 1155.7,576). The oval hooks wall-196, wall-159 and wall-122 are cut. The music shop's loose ends are joined (wall-270 to wall-271, wall-314 along y 1278, wall-315 to wall-261). wall-297 is extended to wall-108 at both ends.",
    "applies_to": {
     "box": [
-     1020,
-     740,
-     1645,
-     1450
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-1-10",
-   "text": "Fixed: the Port Bastok approach (floor-270) runs from the exit north to y 128.",
-   "applies_to": {
-    "box": [
-     912,
-     128,
-     984,
-     540
-    ]
-   },
-   "units": "px"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-19",
-   "id": "review-1-1-11",
-   "text": "Fixed: the West Gate approach (floor-273) follows the road from the zone line to (447, 1477); stub wall-162 cut.",
-   "applies_to": {
-    "box": [
-     446,
-     1412,
+     940,
      540,
-     1480
+     1640,
+     1290
     ]
    },
    "units": "px"
@@ -177,14 +165,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-12",
-   "text": "Fixed: the separate pillar boxes are cut; the back edge is one line (wall-171) that steps round each pillar. The pillars are holes in the measured floor: cutting them outright failed edge covered.",
+   "id": "review-1-2-08",
+   "text": "Fixed: cut wall-138, wall-139 and the stub wall-27. The two pits at the Auction House ends (a 20-yalm drop in the data) keep one edge line each, wall-178 and wall-179, now joined to the back edge wall-171.",
    "applies_to": {
     "box": [
-     604,
-     984,
-     642,
-     1116
+     600,
+     955,
+     650,
+     1145
     ]
    },
    "units": "px"
@@ -192,8 +180,23 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-13",
-   "text": "Not done (owner decision): the diamonds P23-P25 (floor-17 to 19) are measured as level-1 floor. Removing them with the carts dropped L1 coverage to 0.825 (needs 0.97), so they are back. Add exclude notes for them if they are to go.",
+   "id": "review-1-2-09",
+   "text": "Fixed: the Bastok Mines approach floor-271 now has the T the height map shows (1005-1094 by 1510-1549) and runs on to y 1636, where the measured floor ends.",
+   "applies_to": {
+    "box": [
+     1000,
+     1460,
+     1100,
+     1640
+    ]
+   },
+   "units": "px"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-19",
+   "id": "review-1-2-10",
+   "text": "Not done, owner decision: the diamonds P23-P25 (floor-17/18/19) are measured level-1 floor, about 10% of L1. Without them L1 coverage falls under 97%. Add exclude notes for them if they are lanterns, and they go.",
    "applies_to": {
     "box": [
      650,
@@ -207,14 +210,14 @@
   {
    "by": "cartographer",
    "at": "2026-12-19",
-   "id": "review-1-1-14",
-   "text": "Not done (owner decision): the carts P21/P22 (floor-20, floor-21) are measured as level-1 floor and drawcheck's L1 coverage needs them. Add exclude notes for them if they are to go.",
+   "id": "auction-hall",
+   "text": "Done: the hall behind the auction counter (606-645, 986-1114) is floor, one piece with the Auction House platform out to the back edge wall-171. No counter is drawn: the decorator adds it.",
    "applies_to": {
     "box": [
-     978,
-     1123,
-     1106,
-     1191
+     604,
+     984,
+     648,
+     1116
     ]
    },
    "units": "px"
@@ -250,6 +253,22 @@
    },
    "outputs": {
     "drawing.svg": "b0ecb17ce7233e25dea1857e536addbba46bf7a4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-19",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "a59c247b579cd62dfbc73264b15768b9da809c40",
+    "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
+    "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
+    "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+   },
+   "outputs": {
+    "drawing.svg": "1f142617e21ce3e15127f6671e60124ed4f6efcd"
    }
   }
  ]
