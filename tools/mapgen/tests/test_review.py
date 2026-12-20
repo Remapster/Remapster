@@ -502,8 +502,11 @@ class Sandbox(unittest.TestCase):
         height, texture and original pictures from the run folder's cells-cache/ when their inputs are the same."""
         line = sandbox.cut_cells(self.b, self.folder, workers=2)
         self.assertRegex(line, r'^\d+ cells in .* 2 workers, 0 pictures from the cache\)')
-        cells = sorted(os.listdir(self.path('views', 'cells')))
+        cells = sorted(n for n in os.listdir(self.path('views', 'cells'))
+                       if os.path.isdir(self.path('views', 'cells', n)))      # beside them index.json (cells.py next)
         self.assertTrue(cells)
+        with open(self.path('views', 'cells', 'index.json')) as fh:
+            self.assertEqual(sorted(json.load(fh)['drawn']), cells)
         self.assertIn('sheet.webp', os.listdir(self.path('views', 'cells', cells[0])))
         cache = os.path.join(self.b.root, sandbox.CELLS_CACHE)
         kept = sorted(os.listdir(cache))
