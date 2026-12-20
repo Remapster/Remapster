@@ -13,3 +13,8 @@ Unsure of:
 - The court pillar is smaller than on the game map, because people walk where the game map draws its western half.
 - The arcs are fitted to the game map by eye, to within a few px.
 - The preview shows no marker icons, so the gaps between them and the leaders are unchecked.
+
+## Round 2
+
+- F016: the Kazham label moved 19 px west, clear of the grid line at x 1216.
+- The drawing's dock walls are 5 to 6 px longer and the agency rooms' shared walls are gone. The water still follows the dock walls and runs past their new ends, so the decor is unchanged.
