@@ -9,10 +9,23 @@
     svgq lint   [--hidden]                                                loose wall ends, stubs, slivers, small gaps
     svgq diff   [OLD NEW]                                                 what changed between two SVGs (or labels files),
                                                                           by id
-    svgq labels [--label ID]                                              each label's text box and what crosses it
+    svgq labels [--label ID] [--full]                                     each label's text box and what crosses it;
+                                                                          --full adds anchor, leader, room, class,
+                                                                          clearance, frame and exits
     svgq labelspot (--label ID | --text T [--type K] | --size W H) [--at X Y] [--area X0 Y0 X1 Y1 | --within ID]
-                                                                          boxes for a label that sit between the grid's
-                                                                          lines and cross no line, nearest first
+                   [--rank] [--soft LAYERS] [--all]                       boxes for a label that sit between the grid's
+                                                                          lines and cross no line, nearest first;
+                                                                          --rank: every box near, with a leader to the
+                                                                          anchor, best first
+    svgq leaders [--label ID]                                             each leader: where it ends, what it crosses,
+                                                                          runs along or runs beside
+    svgq room   (SUB-AREA | --at X Y)                                     a room: its data floor, drawn outline,
+                                                                          markers, height, doors, stacked rooms, and
+                                                                          a point for its label
+    svgq inside ID X Y [X Y ...]                                          whether points lie inside an element
+    svgq decor-vs-drawing [--old FILE]                                    the decor and labels the drawing's changes
+                                                                          now touch, or that left the floor
+    svgq label  (set ID KEY.PATH=VALUE ... | add JSON | rm ID ...)        edit out/labels.json
     svgq rm     ID [ID ...]                                               edits, in out/ files only: remove elements,
     svgq set    ID KEY=VALUE [...]                                        set attributes (points=..., d=..., class=...;
                                                                           KEY= removes one),
@@ -52,6 +65,12 @@ walls it crosses (decorcheck refuses those) and the other lines, label boxes and
 that lie between two grid lines, inside the area, and clear (by --clear px) of every line of the drawing and the decor
 (walls, ledges, room outlines, treads, decorations, landmarks, doors), every building, and every other label's box and
 leader. With --label it prints the `offset` that puts the label there.
+
+The label commands (leaders, room, inside, decor-vs-drawing, label, labels --full, labelspot --rank/--all) live in
+svglabels.py beside this file; `svgq <command> --help` says more about each. They report and never refuse.
+
+An exit label's zone name is read from the repository's metadata/zones (found from $REMAPSTER_REPO, this file's folder
+or the current one); without the repository, exit labels with a zone name are skipped as before.
 
 Needs numpy, shapely and lxml. Exit codes: 0 done; 2 wrong arguments or a wrong id, nothing written.
 """
@@ -658,15 +677,26 @@ def cmd_at(a):
     for d in docs(a):
         for it in d.items:
             dist = it.geom.distance(p)
-            if dist <= a.r:
+            if dist <= a.r or (d.kind == 'decor' and enclosure(it).covers(p)):
                 r = it.row()
                 r['distance'] = round(dist, 2)
-                r['inside'] = bool(not it.area.is_empty and it.area.covers(p))
+                r['inside'] = bool(enclosure(it).covers(p)) if d.kind == 'decor' else bool(
+                    not it.area.is_empty and it.area.covers(p))
                 rows.append(r)
     rows.sort(key=lambda r: (r['distance'], not r['inside']))
     text = [f'{r["file"]}: {r["distance"]:g} px{" (inside)" if r["inside"] else ""}  {row_text(r)}' for r in rows]
     text.append(f'{len(rows)} elements within {a.r:g} px of {fmt(a.x)},{fmt(a.y)}')
     emit(a, rows, text)
+
+
+def enclosure(it):
+    """What an element encloses: its filled area, else (a decor shape: a landmark's outline, a ring of planters) the
+    inside of its closed rings."""
+    if not it.area.is_empty:
+        return it.area
+    if not hasattr(it, '_enclosed'):
+        it._enclosed = even_odd([p for p, c in it.rings if c])
+    return it._enclosed
 
 
 def cmd_floor(a):
@@ -1052,11 +1082,54 @@ def read_labels(path):
     labels = doc.get('labels', doc) if isinstance(doc, dict) else doc
     if isinstance(doc, dict) and doc.get('units') == 'map':           # an old file in map units
         labels = json.loads(json.dumps(labels))
-        for lab in labels:
-            a = lab.get('anchor', {})
-            if 'map' in a:
-                a['map'] = [v * 4 for v in a['map']]
+        times = lambda v: [times(t) for t in v] if isinstance(v, list) else v * 4
+        for lab in labels:                    # every position and length, as layout.labels_scaled
+            for part, keys in (('anchor', ('map',)), ('label', ('offset', 'wrap', 'path')), ('leader', ('points',)),
+                               ('arrow', ('from', 'to', 'length', 'gap'))):
+                for key in keys:
+                    if isinstance(lab.get(part), dict) and lab[part].get(key) is not None:
+                        lab[part][key] = times(lab[part][key])
     return labels
+
+
+ZONES = 'metadata/zones'
+_NAMES = {}
+
+
+def repo_root():
+    """The repository (the folder holding metadata/zones): $REMAPSTER_REPO, else an ancestor of this file's folder or
+    of the current folder; None in a sandbox with neither."""
+    tries = [os.environ.get('REMAPSTER_REPO')]
+    for start in (os.path.dirname(os.path.abspath(__file__)), os.getcwd()):
+        d = start
+        while True:
+            tries.append(d)
+            up = os.path.dirname(d)
+            if up == d:
+                break
+            d = up
+    for d in tries:
+        if d and os.path.isdir(os.path.join(d, ZONES)):
+            return d
+    return None
+
+
+def zone_name(zone):
+    """A zone's name from the first line of metadata/zones/<zone>.json (`// Name`), as compose names it; None when
+    the repository is not found."""
+    if zone in _NAMES:
+        return _NAMES[zone]
+    root = repo_root()
+    if root is None:
+        return None
+    name = ''
+    p = os.path.join(root, ZONES, f'{zone}.json')
+    if os.path.exists(p):
+        with open(p, encoding='utf-8', errors='replace') as fh:
+            m = re.search(r'//\s*(.+)', fh.readline())
+        name = m.group(1).strip().strip('"\'').replace('"', "'") if m else ''
+    _NAMES[zone] = name or f'Zone {zone}'
+    return _NAMES[zone]
 
 
 def text_of(text):
@@ -1067,9 +1140,11 @@ def text_of(text):
     if 'en' in text:
         return text['en']
     key, args = text.get('key'), text.get('args', {})
+    if key == 'zone.name':
+        return zone_name(args.get('zone'))           # None: the repository is not here
     if key in STRINGS:
         return STRINGS[key].format(**{k: v for k, v in args.items() if not isinstance(v, dict)})
-    return None                                    # a zone's name: not known here
+    return None                                    # a text only the pipeline knows
 
 
 def wrap(text, width, size):
@@ -1166,13 +1241,13 @@ def grid_lines(y0, y1):
     return out
 
 
-def obstacles(ds, skip=()):
+def obstacles(ds, skip=(), soft=()):
     """[(what, name, geometry)] a label must keep clear of: every line of the drawing and decor (not the floor fills,
-    the context or the water), and buildings whole."""
+    the context or the water, nor the layers in `soft`), and buildings whole."""
     out = []
     for d in ds:
         for it in d.items:
-            if it.name in skip or FLOOR_LAYER.match(it.layer) or it.layer in ('context', 'water'):
+            if it.name in skip or FLOOR_LAYER.match(it.layer) or it.layer in ('context', 'water') or it.layer in soft:
                 continue
             if 'rm-f-building' in it.cls or it.layer == 'buildings' or (it.tag == 'use' and it.layer != 'doors'):
                 g = it.area if not it.area.is_empty else it.geom
@@ -1192,13 +1267,24 @@ def labels_file(a):
     return p
 
 
-def exit_labels():
-    """The exit labels compose draws (exits.json beside this file) whose text is known here."""
-    p = os.path.join(HERE, 'exits.json')
-    if not os.path.exists(p):
-        return []
-    with open(p, encoding='utf-8') as fh:
-        return json.load(fh).get('exits', [])
+def exit_labels(near=None):
+    """The exit labels compose draws: exits.json beside this file, else beside `near` (a labels file given with -l)
+    or in its folder's parent, in px. Their zone names are resolved where the repository is found (text_of)."""
+    nd = os.path.dirname(os.path.abspath(near)) if near else None
+    for d in (HERE, nd, os.path.dirname(nd) if nd else None):
+        p = os.path.join(d, 'exits.json') if d else None
+        if p and os.path.exists(p):
+            with open(p, encoding='utf-8') as fh:
+                doc = json.load(fh)
+            exits = [e for e in doc.get('exits', []) if e.get('label')]      # not the passage stubs: no text
+            if doc.get('units') == 'map':
+                exits = json.loads(json.dumps(exits))
+                for e in exits:
+                    a = e.get('anchor', {})
+                    if 'map' in a:
+                        a['map'] = [v * 4 for v in a['map']]
+            return exits
+    return []
 
 
 def label_rows(labels, ds, others=()):
@@ -1239,10 +1325,15 @@ def cmd_labels(a):
         missing = set(a.label) - {lab.get('id') for lab in labels}
         if missing:
             raise Wrong(f'no label {", ".join(sorted(missing))}')
-        others = [lab for lab in labels_all if lab not in labels] + exit_labels()
+        others = [lab for lab in labels_all if lab not in labels]
     else:
-        others = exit_labels()
-    rows = label_rows(labels, docs(a), others)
+        labels_all, others = labels, []
+    exits = [e for e in exit_labels(a.labels) if e.get('id') not in {lab.get('id') for lab in labels_all}]
+    others += exits
+    ds = docs(a)
+    rows = label_rows(labels, ds, others)
+    if a.full:
+        rows = _labels_mod().full_rows(rows, labels, labels_all, exits, ds, a)
     text = []
     for r in rows:
         if r['box'] is None:
@@ -1255,21 +1346,26 @@ def cmd_labels(a):
         note += [f'its leader crosses the wall {w}' for w in r['leader_walls']]
         text.append(f'{r["id"]}  "{r["text"]}"  box {fmt_box(r["box"])}  ' + ('OK' if r['ok'] else 'NOT OK'))
         text += [f'    {x}' for x in bad + note]
+        if a.full:
+            text += [f'    {x}' for x in _labels_mod().full_text(r)]
     text.append(f'{sum(1 for r in rows if r.get("ok"))} of {len(rows)} labels clear of grid lines and walls')
     emit(a, rows, text)
 
 
 # ---- labelspot -------------------------------------------------------------------------------------------------------------
 
-def spots(size, target, ds, area=None, radius=160.0, step=2.0, clear=2.0, keep=5, avoid=(), spread=None):
+def spots(size, target, ds, area=None, radius=160.0, step=2.0, clear=2.0, keep=5, avoid=(), spread=None, soft=()):
     """Boxes of `size` (w, h) near `target` that sit between two horizontal grid lines, inside `area` and clear of every
-    line and box in `avoid` + the drawing's and decor's lines, nearest (by the box's centre) first; one per
-    neighbourhood of `spread` px."""
+    line and box in `avoid` + the drawing's and decor's lines (but those of the `soft` layers), nearest (by the box's
+    centre) first; one per neighbourhood of `spread` px. Touching counts as crossing, also with clear 0."""
     import numpy as np
     w, h = size
     tx, ty = target
-    obs = [g for _, _, g in obstacles(ds)] + list(avoid)
-    blocked = shapely.union_all(obs).buffer(clear) if obs else Polygon()
+    obs = [g for _, _, g in obstacles(ds, soft=soft)] + list(avoid)
+    # buffer(0) of lines is empty: with --clear 0 every line vanished and only filled shapes blocked (235, wall-53)
+    blocked = shapely.union_all(obs) if obs else Polygon()
+    if clear > 0:
+        blocked = blocked.buffer(clear)
     shapely.prepare(blocked)
     inside = area.buffer(1e-6) if area is not None else box(0, 0, SIZE, SIZE)
     shapely.prepare(inside)
@@ -1301,6 +1397,12 @@ def spots(size, target, ds, area=None, radius=160.0, step=2.0, clear=2.0, keep=5
 
 
 def cmd_labelspot(a):
+    a.soft = [w for x in (a.soft or []) for w in x.split(',') if w]
+    if a.rank or a.all:
+        return _labels_mod().cmd_labelspot_rank(a)
+    if a.label and len(a.label) > 1:
+        raise Wrong('one --label at a time; --all places several together')
+    a.label = a.label[0] if a.label else None
     ds = docs(a)
     lab, lay, avoid = None, None, []
     labels = []
@@ -1310,7 +1412,8 @@ def cmd_labelspot(a):
         except Wrong:
             if a.label:
                 raise
-    for other in list(labels) + exit_labels():
+    known = {lab.get('id') for lab in labels}
+    for other in list(labels) + [e for e in exit_labels(a.labels) if e.get('id') not in known]:
         if a.label and other.get('id') == a.label:
             lab = other
             continue
@@ -1358,7 +1461,7 @@ def cmd_labelspot(a):
             raise Wrong('where? give --at X Y, --area or --within (or --label, whose anchor is the target)')
         c = area.representative_point()
         target = (c.x, c.y)
-    found = spots(size, target, ds, area, a.radius, a.step, a.clear, a.n, avoid)
+    found = spots(size, target, ds, area, a.radius, a.step, a.clear, a.n, avoid, soft=a.soft)
     for f in found:
         if lay is not None:
             dx, dy = (lab.get('label') or {}).get('offset', [0, 0])
@@ -1369,7 +1472,8 @@ def cmd_labelspot(a):
         text.append(f'  {f["distance"]:6.1f} px  box {fmt_box(f["box"])}' + (f'  offset {fmt(f["offset"][0])} '
                                                                              f'{fmt(f["offset"][1])}' if 'offset' in f else ''))
     if not found:
-        text.append(f'  none within {a.radius:g} px: widen --radius, wrap the text, or loosen --clear')
+        text.append(f'  none within {a.radius:g} px: widen --radius, wrap the text, or try --rank (the best boxes '
+                    'with what they cross, a leader, a wrap and one class smaller)')
     emit(a, {'size': [round(v, 1) for v in size], 'target': list(target), 'spots': found}, text)
 
 
@@ -1424,8 +1528,11 @@ def parser():
         s.add_argument('-l', '--labels', help='the labels.json (default out/labels.json, else labels.json)')
     s = sub.choices['labels']
     s.add_argument('--label', action='append', help='only this label (repeatable)')
+    s.add_argument('--full', action='store_true', help='also each label\'s anchor, leader, room, class, clearance, '
+                   'frame and exits; and the exit labels compose places')
     s = sub.choices['labelspot']
-    s.add_argument('--label', help='the label to place: its size from its text, the target its anchor')
+    s.add_argument('--label', action='append', help='the label to place: its size from its text, the target its anchor '
+                   '(repeatable with --all)')
     s.add_argument('--text', help='or a text (\\n breaks a line) ...')
     s.add_argument('--type', default='place', help='... of this type (place, building, region, door, water_name, ...)')
     s.add_argument('--style', help='... or style (label.exit, label.exit.city)')
@@ -1438,7 +1545,35 @@ def parser():
     s.add_argument('--step', type=float, default=2.0, help='px between tries (2)')
     s.add_argument('--clear', type=float, default=2.0, help='px to keep from every line (2)')
     s.add_argument('-n', type=int, default=5, help='how many to print (5)')
+    s.add_argument('--rank', action='store_true', help='every box near, best first by what it and a leader to the '
+                   'anchor cross, grid lines, leader length and distance; tries a wrap and one class smaller')
+    s.add_argument('--soft', action='append', help='layers whose lines a box may cross, counted not blocking '
+                   '(landmarks,decorations)')
+    s.add_argument('--all', action='store_true', help='place the --label labels (default every label but the exits) '
+                   'together, each avoiding the ones placed before it')
+    mod = _labels_mod(required=False)
+    if mod is not None:
+        mod.add_parsers(sub, common)
     return p
+
+
+def _labels_mod(required=True):
+    """svglabels.py beside this file, given this module as its Q (None when it is not there and not `required`)."""
+    me = sys.modules[__name__]
+    mod = sys.modules.get('svglabels')
+    if mod is None or getattr(mod, 'Q', None) is not me:
+        import importlib.util
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'svglabels.py')
+        if not os.path.exists(path):
+            if required:
+                raise Wrong('svglabels.py is not beside svgq.py here, so this label command is missing')
+            return None
+        spec = importlib.util.spec_from_file_location('svglabels', path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.Q = me
+        sys.modules['svglabels'] = mod
+    return mod
 
 
 COMMANDS = {'list': cmd_list, 'show': cmd_show, 'at': cmd_at, 'floor': cmd_floor, 'rm': cmd_rm, 'set': cmd_set,
@@ -1453,7 +1588,7 @@ def main(argv=None):
             pass
     a = parser().parse_args(argv)
     try:
-        COMMANDS[a.cmd](a)
+        (COMMANDS.get(a.cmd) or _labels_mod().COMMANDS[a.cmd])(a)
     except Wrong as e:
         print(f'svgq {a.cmd}: {e}', file=sys.stderr)
         return 2

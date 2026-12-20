@@ -1,0 +1,375 @@
+"""Tooling plan F.1 #6-11, 13 (T3): svgq's label commands in agent/svglabels.py: leaders, labelspot --rank and --all
+(and the --clear 0 false clear of 235's wall-53), labels --full, label set/add/rm, room, inside, at on decor fills,
+decor-vs-drawing, and exit labels' zone names."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from shapely.geometry import box
+
+from tools.mapgen.tests.test_svgq import Folder, Q, REPO
+
+CSS = '<defs><style id="rm-tokens">.rm-s-wall_built{stroke:#000}</style></defs>'
+SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">'
+# A street (100-900 px square) with a room (sub-area 455, drawn as floor-10, open at its door at the top), a wall
+# down the street (wall-1) and one (wall-3) that a leader runs along.
+DRAWING = f'''{SVG}
+{CSS}
+<g id="street">
+  <path id="floor-1" class="rm-f-floor_built" d="M100,100 L900,100 L900,900 L100,900 Z"/>
+  <polyline id="wall-1" class="rm-s-wall_built" points="500,100 500,520"/>
+  <polyline id="wall-3" class="rm-s-wall_built" points="300,502 480,502"/>
+</g>
+<g id="room-455">
+  <polyline id="floor-10" data-layer="interiors" class="rm-s-detail" points="640,600 800,600 800,800 600,800 600,600 620,600"/>
+</g>
+</svg>
+'''
+DECOR = f'''{SVG}
+{CSS}
+<g id="street">
+  <path id="statue" data-layer="landmarks" class="rm-s-building" d="M200,200 L260,200 L260,260 L200,260 Z"/>
+</g>
+</svg>
+'''
+FEATURES = {'type': 'FeatureCollection', 'units': 'px of the 2048 px map (x east, y south)', 'features': [
+    {'type': 'Feature', 'properties': {'kind': 'sub_area', 'param': 455, 'rid': 'm1', 'world': [0, 0, 2],
+                                       'size': [10, 4, 10]},
+     'geometry': {'type': 'Polygon', 'coordinates': [[[600, 600], [800, 600], [800, 800], [600, 800], [600, 600]]]}},
+    {'type': 'Feature', 'properties': {'kind': 'sub_area', 'param': 456, 'rid': 'm2', 'world': [0, 0, 8],
+                                       'size': [10, 4, 10]},
+     'geometry': {'type': 'Polygon', 'coordinates': [[[600, 600], [800, 600], [800, 800], [600, 800], [600, 600]]]}},
+    {'type': 'Feature', 'properties': {'kind': 'door', 'rid': '_d1'},
+     'geometry': {'type': 'Polygon', 'coordinates': [[[620, 596], [640, 596], [640, 604], [620, 604], [620, 596]]]}},
+    {'type': 'Feature', 'properties': {'kind': 'marker', 'marker': 'shopkeeper'},
+     'geometry': {'type': 'Point', 'coordinates': [700, 760]}}]}
+# The baked floors: 456 sits above the inner part of 455.
+WALKABLE = {'type': 'FeatureCollection', 'units': 'px', 'features': [
+    {'type': 'Feature', 'properties': {'kind': 'interior', 'sub_area': 455, 'h': [0, 4], 'level': 0},
+     'geometry': {'type': 'Polygon', 'coordinates': [[[610, 610], [790, 610], [790, 790], [610, 790], [610, 610]]]}},
+    {'type': 'Feature', 'properties': {'kind': 'interior', 'sub_area': 456, 'h': [6, 9], 'level': 1},
+     'geometry': {'type': 'Polygon', 'coordinates': [[[650, 650], [790, 650], [790, 790], [650, 790], [650, 650]]]}}]}
+LABELS = {'units': 'px', 'labels': [
+    # its leader runs left out of its room through the room's own outline: one line, its own
+    {'id': 'shop.a', 'type': 'building', 'room': 455, 'anchor': {'map': [630, 700]},
+     'label': {'text': 'Arms', 'offset': [-330, 0], 'align': 'right'}, 'leader': {'points': [], 'shape': 'straight'},
+     'note': 'gamemap: x'},
+    # no room: it bends left along wall-3 and crosses wall-1
+    {'id': 'shop.b', 'type': 'building', 'anchor': {'map': [700, 500]},
+     'label': {'text': 'Bows', 'offset': [-600, -150], 'align': 'right'},
+     'leader': {'points': [[-420, 0]], 'shape': 'straight'}, 'note': 'gamemap: x'},
+    # 8 px under shop.b's leader for 250 px
+    {'id': 'shop.c', 'type': 'building', 'anchor': {'map': [650, 508]},
+     'label': {'text': 'Cloth', 'offset': [-500, 200], 'align': 'right'},
+     'leader': {'points': [[-250, 0]], 'shape': 'straight'}, 'note': 'gamemap: x'},
+    # past the right of the grid frame, on an exit's label
+    {'id': 'place.east', 'type': 'place', 'anchor': {'map': [1960, 1000]}, 'label': {'text': 'East End'},
+     'note': 'gamemap: x'}]}
+EXITS = {'units': 'px', 'exits': [
+    {'id': 'exit.zone_line:z1', 'type': 'exit', 'style': 'label.exit.field', 'link': {'zone': 100},
+     'anchor': {'map': [1900, 1010]}, 'label': {'text': {'key': 'zone.name', 'args': {'zone': 100}}},
+     'arrow': {'angle': 0, 'gap': 20, 'length': 40}}]}
+
+
+class Labels(Folder):
+    """The fixture above in a sandbox-like folder (Folder: Q.HERE is the folder)."""
+
+    def setUp(self):
+        super().setUp()
+        for name, text in (('drawing.svg', DRAWING), ('decor.svg', DECOR)):
+            with open(self.path(name), 'w') as fh:
+                fh.write(text)
+        for name, doc in (('features.geojson', FEATURES), ('walkable.geojson', WALKABLE), ('labels.json', LABELS),
+                          ('exits.json', EXITS)):
+            with open(self.path(name), 'w') as fh:
+                json.dump(doc, fh)
+
+    def labels(self, *p):
+        with open(self.path(*p)) as fh:
+            return {lab['id']: lab for lab in json.load(fh)['labels']}
+
+
+class LeaderTests(Labels):
+    def test_crossings(self):
+        rows = {r['id']: r for r in self.json_q('leaders')}
+        self.assertEqual(sorted(rows), ['shop.a', 'shop.b', 'shop.c'])
+        a = rows['shop.a']
+        self.assertEqual(a['end']['room'], 455)
+        self.assertTrue(a['end']['on_room_floor'])
+        self.assertEqual(a['end']['room_outline'], ['floor-10'])
+        self.assertEqual(a['end']['floor'], ['floor-1', 'floor-10'])
+        self.assertEqual(a['lines_crossed'], ['floor-10'])
+        self.assertEqual(a['own_outline_crossed'], ['floor-10'])
+        self.assertEqual(a['end']['door']['id'], '_d1')
+        self.assertEqual(a['along'], [])
+        b = rows['shop.b']
+        self.assertNotIn('room', {k for k, v in b['end'].items() if v is not None})      # in no room's box
+        self.assertEqual(b['lines_crossed'], ['wall-1'])
+        crossing = next(c for c in b['crossings'] if c['id'] == 'wall-1')
+        self.assertEqual(crossing['at'], [[500, 500]])
+        self.assertEqual([x['id'] for x in b['along']], ['wall-3'])
+        self.assertGreater(b['along'][0]['px'], 150)
+        self.assertEqual([x['id'] for x in b['beside']], ['shop.c'])
+        self.assertEqual(b['leader']['bends'], 1)
+        text = self.run_q('leaders', '--label', 'shop.b')
+        self.assertIn('runs along wall-3', text)
+        self.assertIn('crossing walls wall-1 at 500,500', text)
+        self.assertIn('runs beside the leader of shop.c', text)
+        self.assertNotIn('shop.a', text)
+        self.run_q('leaders', '--label', 'nope', code=2)
+
+    def test_room_given_or_found(self):
+        """A leader ending off its room's floor says how far; with no `room` the room it is in is assumed."""
+        lab = LABELS['labels'][0]
+        moved = json.loads(json.dumps(LABELS))
+        moved['labels'][0]['anchor']['map'] = [630, 605]                    # in the doorway
+        moved['labels'][0].pop('room')
+        with open(self.path('labels.json'), 'w') as fh:
+            json.dump(moved, fh)
+        r = self.json_q('leaders', '--label', lab['id'])[0]
+        self.assertEqual((r['end']['room'], r['end'].get('room_inferred'), r['end']['on_room_floor']), (455, True, False))
+        self.assertEqual(r['end']['room_floor_px'], 5)
+        self.assertTrue(any('5 px off room 455' in n for n in r['notes']))
+
+
+class LabelsFullTests(Labels):
+    def test_full(self):
+        rows = {r['id']: r for r in self.json_q('labels', '--full')}
+        a = rows['shop.a']
+        self.assertEqual((a['class'], a['size_px'], a['room'], a['anchor']), ('building', 34, 455, [630, 700]))
+        self.assertEqual(a['sub_areas'], [455])
+        self.assertEqual(a['leader'][0], [630, 700])
+        self.assertEqual(a['frame'], [])
+        self.assertIsNotNone(a['clearance']['px'])
+        east = rows['place.east']
+        self.assertEqual(east['frame'], ['right'])
+        self.assertEqual(east['exits'], ['exit.zone_line:z1'])
+        ex = rows['exit.zone_line:z1']                                       # compose's exit, its name resolved
+        self.assertEqual(ex['text'], 'West Ronfaure')
+        self.assertIn('compose', ex['placed_by'])
+        text = self.run_q('labels', '--full', '--label', 'place.east')
+        self.assertIn('past the grid frame (64-1984 px) on the right', text)
+        self.assertIn('overlaps exit exit.zone_line:z1', text)
+        plain = self.json_q('labels')
+        self.assertNotIn('frame', plain[0])
+
+
+class LabelspotTests(Labels):
+    def test_rank_gives_a_leader(self):
+        out = self.json_q('labelspot', '--label', 'shop.a', '--rank', '-n', 3)
+        spots = out[0]['spots']
+        self.assertEqual(len(spots), 3)
+        best = spots[0]
+        self.assertEqual(best['crosses'], [])
+        self.assertEqual(best['gridlines'], 0)
+        scores = [s['score'] for s in spots]
+        self.assertEqual(scores, sorted(scores))
+        self.assertIn('label.offset', best['set'])
+        text = self.run_q('labelspot', '--label', 'shop.a', '--rank', '-n', 2)
+        self.assertIn('set: label.offset=', text)
+
+    def test_rank_tries_wrap_and_smaller(self):
+        """With nothing clear (a ring of walls round the target), the wrap and the smaller class are tried too."""
+        ring = ''.join(f'<polyline id="r{i}" class="rm-s-wall_built" points="{x},300 {x},1700"/>'
+                       for i, x in enumerate(range(1000, 1700, 30)))
+        with open(self.path('drawing.svg'), 'w') as fh:
+            fh.write(DRAWING.replace('</g>\n<g id="room-455">', ring + '</g>\n<g id="room-455">'))
+        out = self.json_q('labelspot', '--text', 'Grand Plaza Fountain', '--type', 'place', '--at', 1300, 1000,
+                          '--radius', 60, '--rank', '-n', 40)
+        variants = {s['variant'] for s in out['spots']}
+        self.assertTrue(any(v.startswith('wrap') for v in variants), variants)
+        self.assertTrue(any(v.startswith('type region') for v in variants), variants)
+
+    def test_soft_layers(self):
+        """--soft landmarks: the statue's lines count, not block."""
+        hard = self.json_q('labelspot', '--size', 80, 20, '--at', 230, 230, '--radius', 6)['spots']
+        soft = self.json_q('labelspot', '--size', 80, 20, '--at', 230, 230, '--radius', 6, '--soft', 'landmarks')
+        self.assertEqual(hard, [])
+        self.assertTrue(soft['spots'])
+
+    def test_all_places_together(self):
+        out = self.json_q('labelspot', '--label', 'shop.b', '--label', 'shop.c', '--all')
+        self.assertEqual(sorted(x['id'] for x in out), ['shop.b', 'shop.c'])
+        b1, b2 = (box(*x['spots'][0]['box']) for x in out)
+        self.assertFalse(b1.intersects(b2))
+        self.run_q('labelspot', '--label', 'shop.b', '--label', 'shop.c', code=2)        # several need --all
+
+    def test_clear_zero_still_blocks_lines(self):
+        """--clear 0 used to buffer the lines by 0, which empties them: every line stopped blocking."""
+        ds = [Q.Doc(self.path('drawing.svg'))]
+        found = Q.spots((60, 20), (500, 300), ds, radius=40, step=2, clear=0, keep=50)
+        self.assertTrue(found)
+        wall = ds[0].item('wall-1').geom
+        self.assertFalse(any(box(*f['box']).intersects(wall) for f in found))
+
+
+class Wall53Tests(unittest.TestCase):
+    """235 decorator fix 2 (commit 85b3ad6 started from drawing cb56967): `labelspot --label place.firewater --area
+    640 918 1120 962 --clear 0 --step 1` called the box 804 921.6 1076 957.4 clear while wall-53 runs through it."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        try:
+            for name in ('drawing.svg', 'decor.svg', 'labels.json'):
+                data = subprocess.run(['git', 'show', f'cb56967:zones/235/map1/{name}'], cwd=REPO, check=True,
+                                      capture_output=True).stdout
+                with open(os.path.join(self.dir, name), 'wb') as fh:
+                    fh.write(data)
+        except (OSError, subprocess.CalledProcessError):
+            shutil.rmtree(self.dir)
+            self.skipTest('the 235 drawing of commit cb56967 is not in this clone')
+        self.old = Q.HERE
+        Q.HERE = self.dir
+
+    def tearDown(self):
+        Q.HERE = self.old
+        shutil.rmtree(self.dir)
+
+    def test_no_false_clear(self):
+        args = ['labelspot', '-f', 'drawing.svg', '-f', 'decor.svg', '--label', 'place.firewater', '--area', '640',
+                '918', '1120', '962', '--clear', '0', '--step', '1', '-n', '5', '--json']
+        import contextlib
+        import io
+        out = io.StringIO()
+        cwd = os.getcwd()
+        os.chdir(self.dir)
+        try:
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(Q.main(args), 0)
+        finally:
+            os.chdir(cwd)
+        got = json.loads(out.getvalue())['spots']
+        wall = Q.Doc(os.path.join(self.dir, 'drawing.svg')).item('wall-53').geom
+        self.assertTrue(wall.intersects(box(804, 921.6, 1076, 957.4)))          # the box it called clear
+        self.assertFalse(any(box(*s['box']).intersects(wall) for s in got))
+        self.assertNotIn([804, 921.6, 1076, 957.4], [s['box'] for s in got])
+
+
+class EditTests(Labels):
+    def setUp(self):
+        super().setUp()
+        shutil.copyfile(self.path('labels.json'), self.path('out', 'labels.json'))
+
+    def test_set_add_rm(self):
+        self.run_q('label', 'set', 'shop.a', 'label.offset=[-200,10]', 'leader.shape=elbow', 'note=')
+        a = self.labels('out', 'labels.json')['shop.a']
+        self.assertEqual((a['label']['offset'], a['leader']['shape']), ([-200, 10], 'elbow'))
+        self.assertNotIn('note', a)
+        self.run_q('label', 'set', 'shop.b', 'leader.points.0=[-100,0]', 'label.sub=Shop')
+        b = self.labels('out', 'labels.json')['shop.b']
+        self.assertEqual((b['leader']['points'], b['label']['sub']), ([[-100, 0]], 'Shop'))
+        out = self.run_q('label', 'add', '{"id": "shop.d", "type": "building", "anchor": {"map": [300, 300]}, '
+                                         '"label": {"text": "Dyes"}}')
+        self.assertIn('no "note"', out)
+        self.assertIn('shop.d', self.labels('out', 'labels.json'))
+        self.run_q('label', 'rm', 'shop.d', 'shop.c')
+        self.assertEqual(sorted(self.labels('out', 'labels.json')), ['place.east', 'shop.a', 'shop.b'])
+        self.assertEqual(self.labels('labels.json'), {lab['id']: lab for lab in LABELS['labels']})   # placed: as is
+
+    def test_wrong_writes_nothing(self):
+        before = self.labels('out', 'labels.json')
+        self.run_q('label', 'set', 'nope', 'type=place', code=2)
+        self.run_q('label', 'set', 'shop.a', 'id=shop.b', code=2)
+        self.run_q('label', 'rm', 'shop.a', 'nope', code=2)
+        self.run_q('label', 'add', '{"id": "shop.a", "anchor": {"map": [1, 1]}}', code=2)
+        self.run_q('label', 'add', '{"id": "x"', code=2)
+        self.run_q('label', 'set', 'shop.a', 'type=place', '-l', 'labels.json', code=2)     # a placed input
+        self.assertEqual(self.labels('out', 'labels.json'), before)
+        os.remove(self.path('out', 'labels.json'))
+        self.run_q('label', 'rm', 'shop.a', code=2)
+        self.assertIn('copy labels.json into out/', self.err)
+
+
+class RoomTests(Labels):
+    def test_room(self):
+        r = self.json_q('room', '455')[0]
+        self.assertEqual(r['source'], 'walkable.geojson (the baked floor)')
+        self.assertEqual((r['height'], r['levels']), ([0, 4], [0]))
+        self.assertEqual([o['id'] for o in r['outlines']], ['floor-10'])
+        self.assertEqual(r['stacked'], [{'sub_area': 456, 'is': 'above', 'height': [6, 9]}])
+        self.assertEqual(r['upper'], 456)
+        self.assertEqual([m['marker'] for m in r['markers']], ['shopkeeper'])
+        self.assertEqual(r['doors'], ['_d1'])
+        self.assertEqual(r['labels'], ['shop.a'])
+        x, y = r['anchor']                          # on its own floor, not under the room above
+        self.assertTrue(610 <= x <= 790 and 610 <= y <= 790)
+        self.assertFalse(650 < x < 790 and 650 < y < 790)
+        self.assertEqual(self.json_q('room', 'room-455')[0]['sub_area'], 455)
+        stack = self.json_q('room', '--at', 700, 700)
+        self.assertEqual([x['sub_area'] for x in stack], [456, 455])           # upper first
+        self.run_q('room', '999', code=2)
+        self.run_q('room', '--at', 300, 300, code=2)
+        self.assertIn('nearest is room', self.err)
+        self.assertIn('upper of the stack: room 456', self.run_q('room', '455'))
+
+    def test_without_walkable(self):
+        """In a sandbox there is no walkable.geojson: the data floor is the sub-area box."""
+        os.remove(self.path('walkable.geojson'))
+        r = self.json_q('room', '455')[0]
+        self.assertEqual(r['source'], 'features.geojson (the sub-area box)')
+        self.assertEqual(r['height'], [0, 4])
+        self.assertEqual(r['floor']['bounds'], [600, 600, 800, 800])
+
+
+class InsideAndAtTests(Labels):
+    def test_inside_closes_open_lines(self):
+        r = self.json_q('inside', 'floor-10', 700, 700, 610, 590)
+        self.assertTrue(r['closed_from_open_lines'])
+        self.assertEqual([p['inside'] for p in r['points']], [True, False])
+        self.assertEqual(r['points'][0]['edge_px'], 100)
+        self.run_q('inside', 'floor-10', 700, code=2)
+        self.run_q('inside', 'nope', 1, 2, code=2)
+
+    def test_at_reports_decor_fills(self):
+        """The statue is an unfilled closed outline in the decor: a point in it is inside, however far its lines."""
+        rows = [r for r in self.json_q('at', 230, 230) if r['file'] == 'decor.svg']
+        self.assertEqual([(r['id'], r['inside'], r['distance']) for r in rows], [('statue', True, 30)])
+
+
+class DecorVsDrawingTests(Labels):
+    def test_changes(self):
+        os.makedirs(self.path('previous'))
+        shutil.copyfile(self.path('drawing.svg'), self.path('previous', 'drawing.svg'))
+        new = (DRAWING.replace('points="500,100 500,520"', 'points="230,100 230,520"')       # onto the statue
+               .replace('d="M100,100 L900,100 L900,900 L100,900 Z"', 'd="M100,100 L900,100 L900,680 L100,680 Z"'))
+        with open(self.path('drawing.svg'), 'w') as fh:
+            fh.write(new)
+        out = self.json_q('decor-vs-drawing')
+        rows = {r['id']: r['why'] for r in out['touched']}
+        self.assertEqual(out['drawing_changes'], {'added': 0, 'removed': 0, 'changed': 2})
+        self.assertIn('touches the changed wall-1', rows['statue'][0])
+        self.assertEqual(rows['shop.b'], ['its leader crosses the changed wall-1'])      # not floor-1's still edge
+        self.assertTrue(any('leader crossed wall-1' in w for w in rows['shop.c']), rows['shop.c'])
+        self.assertNotIn('shop.a', rows)               # its anchor is still on floor-10
+        os.makedirs(self.path('previous', 'r2'))
+        shutil.copyfile(self.path('drawing.svg'), self.path('previous', 'r2', 'drawing.svg'))
+        self.assertEqual(self.json_q('decor-vs-drawing')['touched'], [])        # the newest round is the base
+        shutil.rmtree(self.path('previous'))
+        self.run_q('decor-vs-drawing', code=2)
+
+
+class StandaloneTests(unittest.TestCase):
+    def test_svgq_without_svglabels(self):
+        """A sandbox with svgq.py alone (before agent-in places svglabels.py) still runs svgq; the label commands
+        say what is missing."""
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        shutil.copyfile(os.path.join(REPO, 'tools', 'mapgen', 'agent', 'svgq.py'), os.path.join(d, 'svgq.py'))
+        with open(os.path.join(d, 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING)
+        run = lambda *a: subprocess.run([sys.executable, os.path.join(d, 'svgq.py'), *a], cwd=d, capture_output=True,
+                                        text=True)
+        got = run('list', '--layer', 'walls')
+        self.assertEqual(got.returncode, 0, got.stderr)
+        self.assertIn('wall-1', got.stdout)
+        got = run('labelspot', '--size', '10', '10', '--at', '300', '300', '--rank')
+        self.assertEqual(got.returncode, 2)
+        self.assertIn('svglabels.py is not beside svgq.py', got.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()
