@@ -457,6 +457,24 @@ class DecoratorFiles(FX.Decorator):
         self.assertIn('sandbox clean', st['history'][-1]['what'])
         self.assertFalse([n for n in os.listdir(self.folder) if n.startswith(('decorcheck', 'preview.log'))])
 
+    def test_exit_labels_are_seeded_on_any_run(self):
+        """Tooling plan E: out/labels.json holds every exit label of exits.json, as a label of type `exit` with the
+        exit's id, on the first run and on a run whose labels.json has none; the decorator's own placement is kept."""
+        with open(self.path('out', 'labels.json')) as fh:
+            doc = json.load(fh)
+        self.assertEqual([(l['id'], l['type']) for l in doc['labels']], [('exit.zone_line:z1', 'exit')])
+        self.write(labels=(FX.SHOP,), px=True)
+        moved = {**doc['labels'][0], 'label': {**doc['labels'][0]['label'], 'offset': [8, 8]}}
+        sandbox.take_out(self.b, self.repo.root, role='decorator')
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
+        with open(os.path.join(folder, 'out', 'labels.json')) as fh:
+            self.assertEqual([l['id'] for l in json.load(fh)['labels']], [FX.SHOP['id'], 'exit.zone_line:z1'])
+        FX.write_json(os.path.join(folder, 'out', 'labels.json'), {'units': 'px', 'labels': [moved]})
+        sandbox.take_out(self.b, self.repo.root, role='decorator')
+        folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
+        with open(os.path.join(folder, 'out', 'labels.json')) as fh:
+            self.assertEqual(json.load(fh)['labels'], [moved])
+
     def test_prepared_decor_has_the_drawings_areas(self):
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
             fh.write(TS.PX_DRAWING)
