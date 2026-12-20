@@ -1,5 +1,8 @@
 # Lower Jeuno
 
+## Round 3
+- rolanberry-road, F024: the road past the south gate (`floor-14`) is cut off square at y 1525 to 1570. Nothing else changed.
+
 ## Round 2
 - The new pictures show the Upper Jeuno stairs whole. The way past that exit now runs on to (1032,488), where the model ends.
 - The way to Port Jeuno follows the uncovered stairs; its edges moved by 1 to 2 px.
@@ -17,7 +20,7 @@
 - Sides shared by a room and a passage are drawn once.
 - Upper piece P5 at the Chamber of Commerce is not drawn: it is a thin strip along the front, read as an eave, not a walk.
 - P13 and P17 are walkway overhangs in front of the lower shops. The room fronts stand for the street wall below; no dashed copy.
-- The road to Rolanberry Fields stops just inside the grid; the model runs on past it.
+- The road to Rolanberry Fields stops just past the south gate, by note rolanberry-road; the model runs on past it.
 - The ramp to the Mog House ends at the exit, with nothing past it.
 
 ## Unsure
