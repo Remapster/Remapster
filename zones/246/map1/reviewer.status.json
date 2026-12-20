@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -63,8 +63,61 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
+      "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459",
+      "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
+      "map.svg": "4edd0002636d794400c263fe9f717fb4d51a4707"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {
+      "cartographer:airship-decks": "7447dc4a9e7b",
+      "surveyor:airship-decks": "7447dc4a9e7b"
+     }
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-20",
+    "how": "review 2: no open med+",
+    "seen": [
+     "surveyor:airship-decks",
+     "cartographer:airship-decks"
+    ],
+    "notes": {
+     "surveyor:airship-decks": "7447dc4a9e7b",
+     "cartographer:airship-decks": "7447dc4a9e7b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "a4f333d7ff2f49a3660908afdccaec6fbab30948",
+      "surveyor.notes.json": "98995fd6753c02284c576119f93c6e5237d87d51",
+      "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "eb44986f1e21ce49432dc8771037f8dac7cdc7a0",
+      "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "a4f333d7ff2f49a3660908afdccaec6fbab30948",
+      "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
+      "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+     },
+     "decorator": {
+      "decorator.notes.json": "f9d00eb9050f5ef8218ee84b4974185adb3920e9",
+      "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459",
+      "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "a4f333d7ff2f49a3660908afdccaec6fbab30948",
+      "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
+      "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -77,6 +130,16 @@
    "by": "reviewer",
    "at": "2026-12-20",
    "what": "loop 2 review 1: open for the roles: 1 med, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 review 2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 completed: review 2: no open med+"
   }
  ]
 }

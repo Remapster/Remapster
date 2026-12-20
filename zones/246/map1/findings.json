@@ -54,6 +54,18 @@
     "cartographer:airship-decks": "followed"
    },
    "summary": "A clear, faithful map: all four exits, the ten rooms and the four docks can be reached and followed, the pits are open, and every name and landmark of the game's map is there. One label, Kazham, has a grid line running along it. The other findings are blemishes."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-20T18:56Z",
+   "reviewed": {
+    "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
+    "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459",
+    "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
+    "map.svg": "4edd0002636d794400c263fe9f717fb4d51a4707"
+   },
+   "summary": "The map is clear and complete. All three findings of the last review are put right, and the changes brought no new fault."
   }
  ],
  "findings": [
@@ -715,7 +727,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "A grid line runs through the whole length of 'Kazham'",
@@ -737,6 +749,13 @@
      "changed": [
       "dock.kazham"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Kazham now stands at x 1181 to 1211, left of the grid line x 1216 and clear of the quay."
     }
    ]
   },
@@ -756,7 +775,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The arms of the dock walls stop about 6 px short",
@@ -809,6 +828,13 @@
       "wall-t5e2d9",
       "wall-16"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight arms, their end lines and the foot strips now reach y 524 in the north and y 1523 in the south, as texture L0 shows. This is not the point of F002: F002 was about missing lines across the ends, and those lines are still there. F017 was about the length of the arms, so F002 stays fixed."
     }
    ]
   },
@@ -831,7 +857,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Shared room edges are drawn twice, one line on top of the other",
@@ -868,6 +894,13 @@
       "wall-tc73c3",
       "wall-t79a16"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shared edges at y 902, y 1146, x 1032 and x 1163 are now one line, the room outline. The doors are still open, and the thick and dashed walls meet the outlines."
     }
    ]
   }
