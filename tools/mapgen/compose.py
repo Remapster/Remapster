@@ -507,14 +507,17 @@ def tone_regions(floor, walls, Y):
     return [p for p in polygons(cut) if p.area > 0.05 * Y * Y]
 
 
-def level_low_raises(bands, h, mask, small=0):
+def level_low_raises(bands, h, mask, small=0, apart=None):
     """The band raster with low raises and dips taken out. A patch (touching pixels of one band) gets the band of a
     larger patch it touches whose height (median) is within MIN_DROP of its own, the smallest patches first. With such
     neighbours both above and below, it is part of a climb and stays, and what has joined a patch must be within
     MIN_DROP of the next one too, so slopes keep their bands. Pixels of `mask` with no height count with their nearest
     neighbour, so walls do not part patches. A patch of fewer than `small` pixels, with all that joined it, joins the
-    larger one nearest in height whatever the difference: the steps of a slope add up until they are large enough."""
+    larger one nearest in height whatever the difference: the steps of a slope add up until they are large enough.
+    Patches do not touch across `apart`, the pixels of drawn walls; those pixels take the band of the nearest patch."""
     solid = mask & np.isfinite(h)
+    if apart is not None and (solid & ~apart).any():
+        solid &= ~apart
     if not solid.any():
         return bands
     lab, n = np.zeros(h.shape, np.int64), 0
@@ -525,7 +528,7 @@ def level_low_raises(bands, h, mask, small=0):
     med = np.concatenate([[0.0], ndimage.median(h, lab, np.arange(1, n + 1))])
     area = np.bincount(lab.ravel(), minlength=n + 1)
     near = lab[tuple(ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True))]
-    near = np.where(mask, near, 0)
+    near = np.where(mask if apart is None else mask & ~apart, near, 0)
     pairs = [np.stack([a.ravel(), b.ravel()]) for a, b in ((near[:, 1:], near[:, :-1]), (near[1:], near[:-1]))]
     pairs = np.concatenate([p[:, (p[0] != p[1]) & (p > 0).all(axis=0)] for p in pairs], axis=1)
     touch = {i: set() for i in range(1, n + 1)}
@@ -558,6 +561,9 @@ def level_low_raises(bands, h, mask, small=0):
     band_of[lab[solid]] = bands[solid]
     out = bands.copy()
     out[solid] = band_of[into[lab[solid]]]
+    if apart is not None:
+        rest = mask & ~solid
+        out[rest] = nearest(out, solid)[rest]
     return out
 
 
@@ -599,6 +605,31 @@ def nearest(a, known):
     return a[tuple(ndimage.distance_transform_edt(~known, return_distances=False, return_indices=True))]
 
 
+def nearest_side(a, known, within, apart):
+    """As `nearest`, but a pixel of `within` takes the value of the nearest known one it reaches without crossing
+    `apart`, the pixels of drawn walls. Where none is reached it is `nearest` again."""
+    out, have = np.where(known, a, 0), known & ~apart
+    if not have.any():
+        return nearest(a, known)
+    free = within & ~apart
+    out = np.where(have, a, 0)
+    for _ in range(sum(a.shape)):
+        todo = free & ~have
+        got = np.zeros(have.shape, bool)
+        for sh, ax in ((1, 0), (-1, 0), (1, 1), (-1, 1)):
+            from_ = np.roll(have, sh, ax)
+            edge = [slice(None)] * 2
+            edge[ax] = 0 if sh > 0 else -1
+            from_[tuple(edge)] = False
+            new = todo & from_ & ~got
+            out[new] = np.roll(out, sh, ax)[new]
+            got |= new
+        if not got.any():
+            break
+        have |= got
+    return np.where(have, out, nearest(out, have))
+
+
 def window(mask, pad):
     """The slices of the mask's bounding box grown by `pad` pixels."""
     r, c = np.flatnonzero(mask.any(axis=1)), np.flatnonzero(mask.any(axis=0))
@@ -627,6 +658,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
     bands, size = heights.bands, heights.size
     climb = frame['params'].get('climb', 1.0)
     level_flat = min(LEVEL_FLAT, heights.step() / 3)
+    every = [ln for k in drawing.levels for ln in walls_by_level.get(k, [])]      # a ledge may be filed one floor up
     paths, light, info = [], [], {'regions': 0, 'isoband_regions': 0, 'level_regions': 0}
     for k in drawing.levels:
         floor, raster = drawing.floors.get(k), heights.h.get(k)
@@ -635,8 +667,9 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
         walls = walls_by_level.get(k, [])
         known = np.isfinite(raster)
         clear = known                            # heights on and beside a wall are noise: the tone changes on its line
-        if walls:
-            clear = known & (ndimage.distance_transform_edt(~line_mask(walls, size)) > WALL_CLEAR * Y * size / 512)
+        if every:
+            clear = known & (ndimage.distance_transform_edt(~line_mask(every, size)) > WALL_CLEAR * Y * size / 512)
+        lines = line_mask(every, size)
         regions, h = [], np.full(raster.shape, np.nan)
         raw, mask = np.zeros(raster.shape, int), np.zeros(raster.shape, bool)
         for reg in tone_regions(floor, walls, Y) if town else [floor]:
@@ -650,7 +683,8 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             win = window(m, 0)
             inside = m[win]
             use = next((u for u in (clear[win] & inside, known[win] & inside) if u.any()), None)
-            filled = np.full(inside.shape, np.median(v)) if use is None else nearest(raster[win], use)
+            apart = lines[win]                   # a tone ends at a drawn wall, also where its region goes on past the end
+            filled = np.full(inside.shape, np.median(v)) if use is None else nearest_side(raster[win], use, inside, apart)
             b = heights.band(float(np.median(v)))
             p = [heights.band(float(t)) for t in np.percentile(v, (1, 10, 90, 99))]
             split = not town or p[1] != p[2]
@@ -660,7 +694,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             cliff = cliffs(filled, inside, climb) if town else None
             if split or (town and (p[0] != p[3] or cliff.any())):
                 small = MIN_PATCH * (Y * size / 512) ** 2
-                steps = level_low_raises(heights.band(filled), filled, inside, small)
+                steps = level_low_raises(heights.band(filled), filled, inside, small, apart)
                 # levels joined by a stair or a ramp with no wall between (and decks over a street, parted from it by
                 # a cliff no wall follows) keep their own tone: the region is shaded step by step, as in fields
                 levels = town and len(level_bands(steps, filled, inside, cliff, small, level_flat)) > 1

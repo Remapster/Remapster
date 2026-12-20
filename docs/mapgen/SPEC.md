@@ -511,7 +511,7 @@ This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno p
 - **Regions** are grown back by the 0.25-yalm wall strip, clipped to the floor, and painted lightest first, so the tone edge falls on the wall's centre line under the stroke. Upper levels are painted after lower ones and cover them.
 - **A flat map** (5th and 95th percentile under 0.001 yalm apart) is all in the top band, so it is untinted.
 - **Clean shapes.** One path per level and tone step; a region's lighter isobands, which its flat tone covers, are left out, and a flight whose two ends have one tone joins that shape.
-  - Heights within 0.75 yalm of a drawn wall are left out. They and the holes in the height map take the nearest height left in the region, so a tone edge beside a wall falls on its line.
+  - Heights within 0.75 yalm of a drawn wall are left out. They and the holes in the height map take the nearest height left in the region, so a tone edge beside a wall falls on its line. They never take it, nor a tone, from across a drawn wall of any level, also where the region goes on round the wall's open end (2026-12-20).
   - Inside a region a patch under 40 yalm² takes the tone beside it (on 230 and 245 the scraps reach 31, the one real patch 1,095). Edges that follow no wall are simplified to 0.5 yalm.
 - **Low raises are never shaded** (the owner's rule: kerbs, counters, benches, crates). A patch of one band takes the band of a larger patch it touches when their median heights differ by under 1 yalm. A patch with such neighbours both above and below is part of a climb and keeps its band.
 - **Rooms** (`interiors`) get no tone from the lowest level; an upper floor over a room keeps its own.
