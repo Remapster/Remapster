@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "48",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -57,6 +57,55 @@
     "J-11": "the game map's shapes here are the Residential Area arrow and the Mog House icon; our exit arrow is there, and the floor past zone line zmrw is rightly left out (a residential exit has no way beyond, brief); the traced line wall-td75c2 there is that floor's edge, rightly not drawn"
    },
    "summary": "Al Zahbi reads well: the seven squares, the moat and the decks over the gate tunnels follow the game map, every exit is reachable and the labels are clear. Two walkway edges are left open over drops of about 5 yalm (Ulthalam's north walkway, Galeserpent's east walkway); the rest is small: two gaps in the Hall of Binding's north wall, the West Gate plaza edge a little off, a deck edge standing in a walkway, and no shop names."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-21T10:37Z",
+   "reviewed": {
+    "decor.svg": "3ab9d342db858914da7577f5cd7cf92c2b2752c2",
+    "drawing.svg": "4dd62d01a9dc78e99d5fd90db90d9e105c4562b8",
+    "labels.json": "9d870f07f4a0a08448bd05e3b9655da3b0bacc40",
+    "map.svg": "fc0925a015a5050f7d530c107a0c0cf1dd10d0f4"
+   },
+   "coverage": {
+    "I-5": "Flameserpent's north-west walkway, channel and posts unchanged; walls join",
+    "J-5": "east walkway and the passage to the Hall of Binding under bridge P12; open, fine",
+    "I-6": "west and south walkway, the way down at b1, tunnel south with its deck; fine",
+    "J-6": "south-east walkway and the tunnel mouths; a shop leader enters at d4 from the south-east, fine",
+    "K-5": "Hall of Binding antechamber, open from the passage; unchanged",
+    "L-5": "Hall of Binding's north wall now whole (wall-t3d08d); platform outline and label fine",
+    "K-6": "south of the antechamber; the Weapon Shop label sits in the paper below, as the game map puts its icons outside the town",
+    "L-6": "south half of the Hall, closed; Garments Shop label and leader begin at d4",
+    "E-7": "context road past the Wajaom exit and the West Gate label; unchanged",
+    "F-7": "West Gate plaza and exit; the plaza edge over the moat at x 774 matches the heights (F002 withdrawn)",
+    "F-8": "West Gate ring walkway and the moat corner; the Blacksmith label sits in the paper below it",
+    "G-7": "diagonal walkway, Bastion corner block, moat edges; unchanged and fine",
+    "H-7": "Bastion's north walkway and deck to Ulthalam; fine",
+    "G-8": "Bastion's west walkway and the passage south; the Blacksmith leader passes the corner at a4, fine",
+    "H-8": "Bastion's inner square and the tunnel south with its deck; fine",
+    "I-7": "Ulthalam's north-west walkway and the tunnel from the Bastion with its deck; fine",
+    "J-7": "the north walkway's inner edge now runs whole along y 883 (F003); the Weapon Shop leader ends in the walkway passage at its marker (1277,854); stalls fine",
+    "I-8": "west walkway and the tunnel south with its deck; fine",
+    "J-8": "south walkway; the Magic Shop leader ends in the notch by its marker (1274,1048); stalls fine",
+    "K-7": "east end of Ulthalam and the gate's north jamb; the Garments Shop leader comes down into the north walkway at a2, ending near its marker (1353,854)",
+    "L-7": "exit to Aht Urhgan Whitegate open, context road and Victory Gate label; the Garments leader runs in the paper above, clear of walls",
+    "K-8": "gate's south jamb and the south walkway; the Item Shop leader ends on the walkway at its marker (1348,1048) and runs east in the paper 13 px below the wall, fine",
+    "L-8": "context road under the Victory Gate label; the Item Shop leader passes to its label in the paper",
+    "G-9": "Chocobo Alley's north-west walkway; Blacksmith and Chocobo Stables leaders end on the walkway (b2, a3 niche), each crossing only the outer wall; tower and tower bridge box fine",
+    "H-9": "north-east walkway and the deck to Galeserpent; fine",
+    "G-10": "west walkway: wall-148 now dashed and faint under deck P24, the walkway reads whole (F004); Carpenter leader ends in the a2 niche, fine",
+    "H-10": "south tower with its inner square, tower bridge box, tunnel south with its deck; fine",
+    "I-9": "passage from Chocobo Alley with its deck, Galeserpent's north-west walkway; fine",
+    "J-9": "Galeserpent tower and tower bridge box; Culinarian leader ends at the north-east corner by its marker (1319,1116), crossing only the outer wall",
+    "I-10": "south-west walkway and the tunnel to the Mog House with its deck; fine",
+    "J-10": "east walkway's inner edge now runs down x 1293 to y 1274 and meets wall-t2f719 (F005); Goldsmith leader ends on the south walkway and Weaver sits beside the south-east corner; residential exit open",
+    "G-11": "Springserpent's west side and the tunnel from Chocobo Alley; Tanner leader ends in the a3 niche, fine; the Boneworker leader runs alongside the north wall (finding)",
+    "H-11": "north-east walkway and deck P25 with wall-151 now hidden; east niche fine",
+    "G-12": "canopy and plinths in gold, channels; unchanged and fine",
+    "H-12": "south channel and south walkway; fine"
+   },
+   "summary": "Al Zahbi reads well and the fixes hold: the Hall of Binding is closed, both open walkway edges are drawn, and the deck edges are dashed. The shops now have names with leaders, which helps a player. What is left is small: one leader that runs alongside a wall."
   }
  ],
  "findings": [
@@ -77,7 +126,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Hall of Binding's north wall has two gaps",
@@ -99,6 +148,13 @@
      "changed": [
       "wall-t3d08d"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t3d08d runs 1508-1559 at y 646; the north wall is whole"
     }
    ]
   },
@@ -117,7 +173,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 1,
    "title": "the plaza's west edge over the moat sits 16 px too far west",
@@ -136,6 +192,13 @@
      "by": "cartographer",
      "reply": "refused",
      "text": "The heights put the edge at x 774, where it is drawn. In both layers the plaza is at -1.95 yalm from x 775 east, and the moat is -6 (street) or -4.9 (bridges) from x 755 to 770. I checked this at y 930, 950, 970 and 990 with measure.py profile. There is no step at x 790. The floor already stops at 774, and the moat's west arm is the 755-774 strip."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "I misread the height scale. measure.py profile at y 950 and 980 puts the plaza at -1.95 from x 775 and the moat at -6 from 755 to 770, so the edge at 774 is right"
     }
    ]
   },
@@ -155,7 +218,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Ulthalam's north walkway open over a 5.5 yalm drop",
@@ -177,6 +240,13 @@
      "changed": [
       "wall-t0d665"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t0d665 now meets wall-t465f0; the edge at y 883 is whole from 1223 to 1337"
     }
    ]
   },
@@ -196,7 +266,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "deck edge drawn solid down the middle of the walkway",
@@ -219,6 +289,13 @@
       "wall-148",
       "wall-151"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-148 and wall-151 are in walls-hidden and draw dashed; the walkways read whole"
     }
    ]
   },
@@ -239,7 +316,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Galeserpent's east walkway open over a 5 yalm drop",
@@ -263,6 +340,13 @@
       "wall-t2f719",
       "wall-tecaec"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tcbbfa runs to 1293,1274 and meets wall-t2f719; the jog is gone; 1274 matches the heights as the reply says"
     }
    ]
   },
@@ -278,7 +362,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "no shop names where the game map marks shops",
@@ -314,6 +398,43 @@
       "place.chocobo-alley",
       "exit.residential:zmrw"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all 12 shops have labels with leaders ending on the floor at or near their markers. Blacksmith ends in Chocobo Alley, where the game map's leader points too. The mix of building and region sizes follows labels.md"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "decorator",
+   "cell": "G-11/b1",
+   "box": [
+    836,
+    1362,
+    910,
+    1380
+   ],
+   "ids": [
+    "shop.boneworker"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "Boneworker leader runs alongside the wall",
+   "text": "The leader of shop.boneworker runs straight east at y 1371 from 837 to 905, only about 4-5 px above Springserpent's north wall (wall-t77e3b / wall-td2622 at about y 1376) for some 60 px, so it reads as a doubled wall line rather than a pointer. Let it reach its end at 905,1371 from above or at a slant (for example move the label up a band and use an elbow that drops onto the notch), so it is clear of the wall along its length.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
