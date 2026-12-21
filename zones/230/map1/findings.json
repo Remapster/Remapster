@@ -336,6 +336,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "It is back on this drawing: the 'Watchdog Alley' text box (904-1040, 871-943) overlaps house 343's outline (floor-19, to x 942 and y 893); the 'Wat' letters sit over the outline's east side and bottom edge, so the house reads as the one named. Move the label east or south so about half a letter's height stays clear of the outline."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "I moved 'Watchdog Alley' east: its box is now 958-1094, 868-939, which leaves 16 px between the 'W' and the east side of house 343's outline (x 942). The short second line ('Alley') keeps clear of Victory Square's corner wall wall-t19520. labels finds nothing crossing it.",
+     "changed": [
+      "street.watchdog"
+     ]
     }
    ]
   },
@@ -1622,6 +1632,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader keeps its route, with the anchor still at (712,950) and the text where it was. I cut the lawn's north-east corner back instead: its east edge is now at x 668 down to y 906, then a slant to (686,928). The leader now passes at least 9 px clear of the lawn and crosses no fill. Its other crossings are unchanged: room 333's outline, wall-t9bf2e and wall-t73376, as in handoff raimbroy-leader-crossings.",
+     "changed": [
+      "lawn.watchdog"
+     ]
     }
    ]
   },

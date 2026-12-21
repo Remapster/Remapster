@@ -21,12 +21,31 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "b6b39cb21a9071be6543a66632990bf7c629616d",
+    "drawing.svg": "ce8d562ff13f38ea2f4926a45832a827363412de",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
    "id": "raimbroy-leader-crossings",
-   "text": "Per note raimbroy-on-room-333 the Raimbroy's Grocery label is anchored in room 333 (712,950) and keeps the game map's route to the text at the top left. Every way out of room 333 towards that text crosses the Watchdog courtyard: the leader crosses the room outline, the courtyard edge wall-t9bf2e, the gallery edge wall-t73376 and the lawn fill. I found no route with one crossing that keeps the text where the game map prints it.",
+   "text": "Per note raimbroy-on-room-333 the Raimbroy's Grocery label is anchored in room 333 (712,950) and keeps the game map's route to the text at the top left. Every way out of room 333 towards that text crosses the Watchdog courtyard: the leader crosses the room outline, the courtyard edge wall-t9bf2e and the gallery edge wall-t73376; the lawn is cut back so that it passes clear of it (round 2, F031). I found no route with one crossing that keeps the text where the game map prints it.",
    "applies_to": {
     "box": [
      480,
@@ -96,6 +115,24 @@
    "outputs": {
     "decor.svg": "74604f2c0bc56b14863046c7c4ac660e99b07265",
     "labels.json": "1a4307f50abf7ae979a3e31591debe970e7e15ca"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "b6b39cb21a9071be6543a66632990bf7c629616d",
+    "drawing.svg": "ce8d562ff13f38ea2f4926a45832a827363412de",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "decor.svg": "3c99915179dff6880a8adbf7ade90b98cb9954be",
+    "labels.json": "aa7d6483103f2464bcb0f4e1640dff1ef91b9dce"
    }
   }
  ]

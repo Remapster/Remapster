@@ -18,3 +18,9 @@ Every name the game map prints is in out/labels.json, taken from the game map (n
 - The Raimbroy leader breaks the one-crossing rule. The alternative is to move the text far from where the game map has it.
 - The Chocobo Stables are left without a fill, though the game map shades them.
 - The lawn shapes are traced by eye. The game map draws the Victory Square beds a bit larger, with their steps included.
+
+## Round 2
+- The drawing changes (small wall stubs removed) touch nothing of mine.
+- F004: I moved Watchdog Alley east, clear of house 343's outline.
+- F031: I cut the Watchdog lawn's north-east corner back so the Raimbroy leader passes clear of it. The leader and its text are unchanged.
+- Still unsure: the Raimbroy leader crosses three lines, and the Chocobo Stables have no fill.
