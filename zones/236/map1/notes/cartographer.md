@@ -15,3 +15,8 @@ No notes or findings this round.
 - The level-1 pieces P8 (deck tip) and P11/P18 (air agency balcony and porch) are drawn as plain shapes from the texture. Their exact outlines are rough.
 - The heap band (y 640-672) has walls on both sides. The game map shows a single line there.
 - The edge between the two floor pieces at the deck by the drawbridge (1295-1305, 913-921) has no line. The deck's own edge (t15eaa) stands for it.
+
+## Round 2
+- F005: the line at x 1254 is open across the stair, so the side square with the crates joins the drawbridge.
+- F001: one line along the south edge of the heap band, following the heaps' foot as the game map draws it. It replaces two partial lines on that edge.
+- Also removed the stray wall-t99434 near the North Gustaberg exit, which had cut off a flat pocket of the square.

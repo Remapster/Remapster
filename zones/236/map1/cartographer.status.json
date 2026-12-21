@@ -19,6 +19,23 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "d943af04b607ab81d57d35ee78b09496f520cbf2",
+    "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
+    "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -43,7 +60,7 @@
   },
   {
    "id": "ore-heaps",
-   "text": "The ore heaps behind Harbor Way have no floor under them, as the brief says, so the floor stops at the heaps' foot line (y 640). The narrow raised band between that line and the street edge at y 666-672 is floor nobody walks, kept as floor. The heaps need a landmark there, as the game map draws them.",
+   "text": "The ore heaps behind Harbor Way have no floor under them, as the brief says. The floor stops at the heaps' foot line (y 640). The raised band between that line and the yard (y 664-672) is floor nobody walks, walled off from the yard by one line (F001). The heaps need a landmark there, as the game map draws them.",
    "applies_to": {
     "box": [
      845,
@@ -170,6 +187,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-20"
+  },
+  {
+   "id": "stray-l7",
+   "text": "wall-t99434 at (1546-1574, 848-877) is removed: it walled off a pocket of flat square floor with nothing in it.",
+   "applies_to": {
+    "box": [
+     1540,
+     840,
+     1580,
+     880
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
   }
  ],
  "pending": [
@@ -186,6 +221,21 @@
    },
    "outputs": {
     "drawing.svg": "e53754be26bcb86500848fc717bafc05f831afe4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "d943af04b607ab81d57d35ee78b09496f520cbf2",
+    "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
+    "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+   },
+   "outputs": {
+    "drawing.svg": "e436a2042da99bceedadabb94d66af756fae0369"
    }
   }
  ]
