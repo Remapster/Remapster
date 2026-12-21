@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-20",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "7e08ccd80c7f6e474887a475dc22f875b8953753",
+      "drawing.svg": "4bfb2f7ca6ff805f74187fcb088c035e227aca52",
+      "labels.json": "ec10d7b557a9581923a00cc167d38d133183c68c",
+      "map.svg": "0a5590197cb083ef383c51f05bf574d78d900ba4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "decorator",
+       "cell": "H-4/c4",
+       "severity": "med",
+       "category": "readability",
+       "title": "palace.hall fill hides the palace's walls, rooms 440 and 441 and their doors"
+      },
+      {
+       "id": "F002",
+       "agent": "decorator",
+       "cell": "H-5/b3",
+       "severity": "med",
+       "category": "missing",
+       "title": "Planted beds of the palace court are missing"
+      },
+      {
+       "id": "F003",
+       "agent": "cartographer",
+       "cell": "I-7/c1",
+       "severity": "med",
+       "category": "correctness",
+       "title": "East arc of the ring walk is broken into unjoined pieces and drawn too narrow"
+      },
+      {
+       "id": "F004",
+       "agent": "cartographer",
+       "cell": "F-8/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "North-west niche of the auction house has no wall"
+      },
+      {
+       "id": "F005",
+       "agent": "cartographer",
+       "cell": "H-8/c2",
+       "severity": "high",
+       "category": "wrong",
+       "title": "wall-ta5fc3 closes the corridor between the Quadrangle and the palace"
+      },
+      {
+       "id": "F006",
+       "agent": "cartographer",
+       "cell": "I-9/b2",
+       "severity": "high",
+       "category": "wrong",
+       "title": "Walls of the sunk rooms drawn as solid walls on the flat plaza"
+      },
+      {
+       "id": "F007",
+       "agent": "cartographer",
+       "cell": "H-10/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Short wall pieces at the stair heads north of room 431 do not join"
+      },
+      {
+       "id": "F008",
+       "agent": "decorator",
+       "cell": "H-11/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Exit labels float far south of their exits"
+      },
+      {
+       "id": "F009",
+       "agent": "decorator",
+       "cell": "F-8/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Upper Auction House leader ends off the floor"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 1 review 1: open for the roles: 2 high, 3 med, 4 low, sent back from the cartographer"
+  }
+ ]
+}
