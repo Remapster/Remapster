@@ -1,0 +1,358 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1478.76,
+          959.96
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 92,
+        "length": 84
+      },
+      "id": "exit.zone_line:z1c4",
+      "label": {
+        "align": "left",
+        "offset": [
+          192,
+          -63
+        ],
+        "text": "Aht Urhgan Whitegate",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 50
+      },
+      "note": "exits.json: the exit label compose generates (rid:z1c4>z1e1)",
+      "style": "label.exit.city",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          703.4,
+          870.48
+        ]
+      },
+      "arrow": {
+        "angle": 180.0,
+        "gap": 92,
+        "length": 84
+      },
+      "id": "exit.zone_line:z1c0",
+      "label": {
+        "align": "right",
+        "offset": [
+          -192,
+          26
+        ],
+        "text": "Wajaom Woodlands",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 51
+      },
+      "note": "exits.json: the exit label compose generates (rid:z1c0>z1fl)",
+      "style": "label.exit.field",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          870.36,
+          703.96
+        ]
+      },
+      "arrow": {
+        "angle": 270.0,
+        "gap": 92,
+        "length": 84
+      },
+      "comment": "Arrival map number not resolved yet: check sub.args.n.",
+      "id": "exit.zone_line:z1c2",
+      "label": {
+        "align": "left",
+        "offset": [
+          24,
+          -192
+        ],
+        "sub": {
+          "args": {
+            "n": 1
+          },
+          "key": "map.link.sub"
+        },
+        "text": "Bhaflau Thickets",
+        "valign": "middle",
+        "wrap": 440
+      },
+      "link": {
+        "zone": 52
+      },
+      "note": "exits.json: the exit label compose generates (rid:z1c2>z1g7)",
+      "style": "label.exit.field",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1216,
+          1324.8
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 92,
+        "length": 84
+      },
+      "id": "exit.residential:zmrw",
+      "label": {
+        "align": "left",
+        "offset": [
+          180,
+          90
+        ],
+        "text": {
+          "key": "exit.residential"
+        },
+        "valign": "middle",
+        "wrap": 320
+      },
+      "note": "exits.json: the exit label compose generates (rid:zmrw)",
+      "style": "label.exit.residential",
+      "type": "exit"
+    },
+    {
+      "id": "place.north-gate",
+      "type": "place",
+      "anchor": {
+        "map": [
+          910,
+          700
+        ]
+      },
+      "label": {
+        "text": "North Gate",
+        "offset": [
+          0,
+          -23
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (910, 684), over the road north of the gate"
+    },
+    {
+      "id": "place.west-gate",
+      "type": "place",
+      "anchor": {
+        "map": [
+          740,
+          905
+        ]
+      },
+      "label": {
+        "text": "West Gate",
+        "offset": [
+          -63,
+          0
+        ],
+        "align": "center",
+        "valign": "middle",
+        "rotate": -90
+      },
+      "note": "gamemap: printed at (677, 905), turned to read upward"
+    },
+    {
+      "id": "water.moat",
+      "type": "water_name",
+      "anchor": {
+        "map": [
+          925,
+          815
+        ]
+      },
+      "label": {
+        "text": "Moat",
+        "offset": [
+          0,
+          -4
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (925, 815)"
+    },
+    {
+      "id": "place.bastion",
+      "type": "region",
+      "anchor": {
+        "map": [
+          967,
+          945
+        ]
+      },
+      "label": {
+        "text": "Bastion",
+        "offset": [
+          0,
+          -4.2
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (967, 945); a size smaller (region) to fit between the walls under the grid line y=960"
+    },
+    {
+      "id": "place.flameserpent",
+      "type": "place",
+      "anchor": {
+        "map": [
+          1210,
+          640
+        ]
+      },
+      "label": {
+        "text": "Flameserpent Square",
+        "offset": [
+          85,
+          -106
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 220
+      },
+      "note": "gamemap: printed at (1295, 537)"
+    },
+    {
+      "id": "building.hall-of-binding",
+      "type": "building",
+      "anchor": {
+        "map": [
+          1515,
+          700
+        ]
+      },
+      "label": {
+        "text": "Hall of Binding",
+        "offset": [
+          135,
+          -90
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1650, 610)"
+    },
+    {
+      "id": "place.ulthalam",
+      "type": "region",
+      "anchor": {
+        "map": [
+          1245,
+          957
+        ]
+      },
+      "label": {
+        "text": "Ulthalam Parade",
+        "offset": [
+          36,
+          -16.2
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 400
+      },
+      "note": "gamemap: printed at (1245, 957) on two lines; two lines cross the grid line y=960 and the stalls, so one line a size smaller (region) just above it"
+    },
+    {
+      "id": "door.victory-gate",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1460,
+          960
+        ]
+      },
+      "label": {
+        "text": "Victory Gate",
+        "offset": [
+          45,
+          0
+        ],
+        "align": "center",
+        "valign": "middle",
+        "rotate": 90
+      },
+      "note": "gamemap: printed at (1497, 960), turned to read downward"
+    },
+    {
+      "id": "place.chocobo-alley",
+      "type": "place",
+      "anchor": {
+        "map": [
+          870,
+          1185
+        ]
+      },
+      "label": {
+        "text": "Chocobo Alley",
+        "offset": [
+          -125,
+          -35
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 140
+      },
+      "note": "gamemap: printed at (745, 1185)"
+    },
+    {
+      "id": "place.galeserpent",
+      "type": "place",
+      "anchor": {
+        "map": [
+          1312,
+          1185
+        ]
+      },
+      "label": {
+        "text": "Galeserpent Square",
+        "offset": [
+          128,
+          -35
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 200
+      },
+      "note": "gamemap: printed at (1440, 1185)"
+    },
+    {
+      "id": "place.springserpent",
+      "type": "place",
+      "anchor": {
+        "map": [
+          960,
+          1568
+        ]
+      },
+      "label": {
+        "text": "Springserpent Square",
+        "offset": [
+          -20,
+          67
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 220
+      },
+      "note": "gamemap: printed at (940, 1635)"
+    }
+  ],
+  "units": "px"
+}
