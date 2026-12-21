@@ -42,7 +42,7 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from
 |---|---|
 | see your work over the game map | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps original-decor,texture-decor` |
 | trace the water in a box | `./mgpy measure.py water 600 900 900 1200 --minus-floor --into out/decor.svg --area docks --id water.docks` |
-| add a shape | `./mgpy svgq.py add docks '<circle id="fountain" data-layer="landmarks" class="rm-s-building rm-f-building" cx="1104" cy="784" r="12"/>'` |
+| add a shape | `./mgpy svgq.py add docks '<circle id="fountain" data-layer="landmarks" class="rm-s-building" cx="1104" cy="784" r="12"/>'` (add `rm-f-building` only where the game's map fills it) |
 | find a room's floor and a point for its label | `./mgpy svgq.py room 468` |
 | find where a label fits | `./mgpy svgq.py labelspot --label shop.gems --rank` |
 | change a label | `./mgpy svgq.py label set shop.gems label.offset=[40,-12]` |
@@ -60,7 +60,7 @@ Put each thing in the group of its area and name its layer: `water`, `landmarks`
 - Simple, flat shapes: lines, circles, rectangles, polygons. Classes only from `tokens.css`, for dashes too (`rm-s-trail`). No inline styles, shading or hatching. No floor or wall classes, and no id the drawing uses.
 - A stencil is `<use href="#rm-tower" x=".." y=".." width=".." height=".."/>`. Width and height are its `size_px`; x and y are the place minus its `anchor_px`.
 - **Water**: where the game's map shows it and within `water.webp`. Stop at the floor. Draw open sea only a little way out from the shore; compose fades it.
-- **Landmarks**: every one the game's map has. A landmark always stays; a label makes way for it.
+- **Landmarks**: every one the game's map has, drawn as it draws them: its outline and inner shapes where it draws an outline, gold fill only where it fills one. Never delete a landmark's shape to fit a label: move the label.
 - **Decorations**: what explains the place, such as trees, planters, plinths, or why floor is not walked. A room may stay empty; draw something in it where that helps.
 - **One-way drops and gates**: a line with `rm-s-decoration rm-c-one_way`, and a small triangle with `rm-f-one_way`.
 - **Stairs and door symbols**: none. agent-out refuses a `decor.svg` with a shape on a `stairs` or `doors` layer, a tread or a door symbol, and names each.

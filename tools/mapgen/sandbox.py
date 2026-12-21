@@ -391,7 +391,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         old = next((e.get('notes') for e in SN.runs(bundle, role) if e['round'] == base), None)
         hashes = SN.note_hashes(bundle, (role,))
         entry.update(notes=hashes, notes_changed=SN.changed_notes(old, hashes) if old is not None else [],
-                     findings=SN.open_findings(bundle, role))
+                     findings=SN.open_findings(bundle, role), keep=SN.keep_findings(bundle, role))
         if open_run:                              # the reason it was sent back stands too
             entry.update({x: open_run[x] for x in ('why', 'feedback', 'failed') if x in open_run})
 
@@ -950,11 +950,12 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     before = next((e for e in SN.runs(bundle, REVIEWER) if e['round'] == run.get('base')), {}).get('handoffs')
     new = None if before is None else set(run.get('handoffs', [])) - set(before)
     try:
-        drawn = json.loads(_read(os.path.join(folder, 'views', 'cells', 'index.json')))['drawn']
+        index = json.loads(_read(os.path.join(folder, 'views', 'cells', 'index.json')))
+        drawn, game = index['drawn'], index.get('game_only') or []
     except (OSError, ValueError, KeyError):
-        drawn = None
+        drawn, game = None, []
     need = looked.needed(folder, drawn, cells, new)
-    SN.update_run(bundle, REVIEWER, cells_needed=need)
+    SN.update_run(bundle, REVIEWER, cells_needed=need, cells_game_only=[c for c in game if c in (need or [])])
     if need:
         good, said = _cells_py(bundle, folder, workers, 'blocks', *need)
         line += f'; {said}' if good else f'; the larger pictures failed: {said}'

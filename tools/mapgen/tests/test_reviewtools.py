@@ -131,6 +131,26 @@ class TestReachPortJeuno(unittest.TestCase):
         self.assertIn('1 not reachable', out)
 
 
+class TestReachSouthernSandoria(unittest.TestCase):
+    """svgq reach on the committed 230 drawings: round 1 (b47aa0e) walled the residential exit zmr0 along its zone line
+    (wall-82, -84, -86, from a script); round 2 (69dd750) opened it."""
+
+    def test_the_residential_exit(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        got = {}
+        for sha in ('b47aa0e', '69dd750'):
+            os.makedirs(os.path.join(tmp, sha))
+            for name in ('drawing.svg', 'features.geojson', 'frame.json'):
+                if not git_show(sha, f'zones/230/map1/{name}', os.path.join(tmp, sha, name)):
+                    self.skipTest('needs the repository history (b47aa0e, 69dd750)')
+            p = os.path.join(tmp, sha, 'drawing.svg')
+            got[sha] = {e['id']: e for e in R.reach(Q.Doc(p), R.features(p))['exits']}
+        self.assertFalse(got['b47aa0e']['zmr0']['reachable'])
+        self.assertEqual(got['b47aa0e']['zmr0']['mouth'], ['wall-82', 'wall-84', 'wall-86'])
+        self.assertTrue(all(e['reachable'] for e in got['69dd750'].values()), got['69dd750'])
+
+
 class TestMadeUp(unittest.TestCase):
     """Doors, islands, diff --cells and the grid's names on made-up drawings."""
 
@@ -175,6 +195,36 @@ class TestMadeUp(unittest.TestCase):
                            f'<polyline id="wall-2" points="300,{200 + gap} 300,260"/>')
             r = R.reach(Q.Doc(p), R.features(p))
             self.assertEqual(all(e['reachable'] for e in r['exits']), joined, gap)
+
+    def test_a_wall_along_an_exits_mouth(self):
+        """Fixes of 2026-12-20 (3): a wall along an exit's zone line shuts it, though the flood reaches its floor from
+        inside (230's residential exit); a wall across the way beside it does not."""
+        floor = '<path id="floor-1" class="rm-f-floor_built" d="M100,150 L500,150 L500,250 L100,250 Z"/>'
+        p = self.write('drawing.svg', floor + '<polyline id="wall-1" class="rm-s-wall_built" points="106,155 106,245"/>')
+        by = {e['id']: e for e in R.reach(Q.Doc(p), R.features(p))['exits']}
+        self.assertFalse(by['zw']['reachable'])
+        self.assertEqual(by['zw']['mouth'], ['wall-1'])
+        self.assertIn('wall-1 runs across its mouth (opening 0 of 80 px)', by['zw']['why'])
+        self.assertTrue(by['ze']['reachable'])
+        p = self.write('drawing.svg', floor + '<polyline id="wall-1" class="rm-s-wall_built" points="106,155 106,190"/>'
+                       '<polyline id="wall-2" class="rm-s-wall_built" points="100,200 140,200"/>')
+        by = {e['id']: e for e in R.reach(Q.Doc(p), R.features(p))['exits']}
+        self.assertTrue(by['zw']['reachable'], by['zw'])                    # half of it free; wall-2 runs across
+
+    def test_a_door_shut_since_the_last_round(self):
+        """Fixes of 2026-12-20 (6): a door open in the drawing the round started from and shut now is named."""
+        a = '<polyline id="wall-1" class="rm-s-wall_built" points="150,100 200,100"/>' \
+            '<polyline id="wall-2" class="rm-s-wall_built" points="208,100 260,100"/>'
+        os.makedirs(os.path.join(self.tmp, 'out'))
+        self.write('drawing.svg', a)
+        self.write(os.path.join('out', 'drawing.svg'), a + '<polyline id="wall-3" points="199,100 209,100"/>')
+        code, out = run_q('doors', '-f', os.path.join(self.tmp, 'out', 'drawing.svg'), '--box', 0, 90, 400, 110)
+        self.assertEqual(code, 0)
+        self.assertIn('door d0 at 204,100 B-1/a2: shut; it was open in', out)
+        self.assertIn('1 door open in', out)
+        self.assertIn('and shut now: d0', out)
+        code, out = run_q('doors', '-f', os.path.join(self.tmp, 'drawing.svg'), '--box', 0, 90, 400, 110)
+        self.assertNotIn('SHUT SINCE', out)                                  # no previous/ beside it
 
     def test_doors(self):
         a = '<polyline id="wall-1" class="rm-s-wall_built" points="150,{y} 200,{y}"/>' \
@@ -291,6 +341,29 @@ class TestCells(unittest.TestCase):
             self.assertEqual(len(set(got)), len(got))
             self.assertTrue(all(0 <= v <= 13 for w in got for v in w), got)
             self.assertLessEqual(set(want), {(c + i, r + j) for c, r in got for i in (0, 1) for j in (0, 1)})
+
+    def test_cells_the_game_map_draws_and_ours_does_not(self):
+        """Fixes of 2026-12-20 (9): a long stroke of the game map's ink near the drawing where our map has none counts;
+        its text, its grid lines and anything far from the drawing do not."""
+        code = """
+import json, numpy as np, cells
+from PIL import Image, ImageDraw
+X = cells.X
+game = Image.new('RGB', (2048, 2048), (200, 180, 140))
+d = ImageDraw.Draw(game)
+d.line([(64 + 2 * 128 + 10, 64 + 4 * 128 + 10), (64 + 2 * 128 + 118, 64 + 4 * 128 + 118)], fill=(90, 70, 40), width=4)  # C-5
+d.line([(64 + 11 * 128 + 10, 64 + 11 * 128 + 10), (64 + 11 * 128 + 118, 64 + 11 * 128 + 118)], fill=(90, 70, 40), width=4)  # L-12, far
+for i in range(8):                                                       # text in E-3: small marks
+    d.rectangle([64 + 4 * 128 + 10 + 12 * i, 64 + 2 * 128 + 40, 64 + 4 * 128 + 18 + 12 * i, 64 + 2 * 128 + 60], fill=(90, 70, 40))
+d.line([(64 + 3 * 128, 64), (64 + 3 * 128, 2000)], fill=(90, 70, 40), width=2)        # a grid line
+ours = Image.new('RGB', (2048, 2048), (230, 210, 160))
+X.View.original = lambda self: (game, '')
+X.draw_map = lambda v, _: X.Picture(ours)
+print(json.dumps([cells.name(*c) for c in cells.game_only(None, {(3, 5), (2, 2)})]))
+"""
+        r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, cwd=os.path.join(self.box, 'skill'))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), ['C-5'])
 
     def test_bad_cell(self):
         r = self.run_('blocks', 'Z-99')

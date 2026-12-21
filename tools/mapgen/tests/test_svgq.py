@@ -208,6 +208,18 @@ class EditTests(Folder):
         self.run_q('set', 'wall-1', 'data-name=')
         self.assertNotIn('data-name="west"', self.text('out', 'drawing.svg'))
 
+    def test_rm_in_bulk_warns(self):
+        """Fixes of 2026-12-20 (3): more than BULK ids no open finding names is a warning, never a refusal."""
+        with open(self.path('findings.json'), 'w') as fh:
+            json.dump({'findings': [{'id': 'F001', 'status': 'open', 'ids': ['wall-1', 'wall-2']},
+                                    {'id': 'F002', 'status': 'fixed', 'ids': ['wall-3']}]}, fh)
+        got = json.loads(self.run_q('rm', 'wall-1', 'wall-2', 'wall-3', 'wall-4', '--json'))
+        self.assertNotIn('warning', got)
+        got = json.loads(self.run_q('rm', 'wall-5', 'wall-6', 'wall-7', 'wall-8', 'wall-9', 'wall-word', '--json'))
+        self.assertEqual(got['removed'], ['wall-5', 'wall-6', 'wall-7', 'wall-8', 'wall-9', 'wall-word'])
+        self.assertIn('6 of them named in no open finding', got['warning'])
+        self.assertNotIn('wall-9', self.text('out', 'drawing.svg'))           # removed all the same
+
     def test_wrong_ids_and_values_write_nothing(self):
         before = self.text('out', 'drawing.svg')
         self.run_q('rm', 'wall-5', 'wall-99', code=2)
@@ -346,7 +358,9 @@ class LabelTests(Folder):
         self.assertIn('wall-word', across['walls'])
         gems = rows['shop.gems']
         self.assertEqual(gems['gridlines'], [])
-        self.assertIn('interiors floor-4', gems['lines'])                     # starts in the room, crosses its edge
+        self.assertEqual(gems['outlines'], ['floor-4'])                       # starts in the room, crosses its edge
+        self.assertFalse(gems['ok'])                                          # a room outline fails it (230's F004)
+        self.assertIn('touches the room outline floor-4', self.run_q('labels', '--label', 'shop.gems'))
         text = self.run_q('labels', '--label', 'place.across')
         self.assertIn('grid line y=320 (the line between rows 2 and 3) runs through it', text)
         self.assertIn('0 of 1 labels', text)

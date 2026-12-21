@@ -95,6 +95,7 @@ DECOR_MAP = {'water': 'water.gen.fill', 'landmarks': 'buildings.gen.landmarks', 
 CLOSE_GAP = 2.0           # yalm: wall ends this close to another wall or the floor edge are joined for the tone
 WALL_STRIP = 0.25         # yalm: walls buffered by this split the tone regions
 WALL_CLEAR = 0.75         # yalm: heights this close to a drawn wall are left out, the nearest ones beyond stand in
+FILLS = {True: ('floor_built',), False: ('floor_built', 'floor_field')}   # floor fills a town's, a field's tone lies on
 MIN_DROP = 1.0            # yalm: a lower raise gets no tone of its own
 MIN_PATCH = 40.0          # square yalm: nor does a smaller patch inside a region, whatever its height. On 230 and
                           # 245 the scraps reach 31, the one real patch (230's sunken street) is 1,095
@@ -468,11 +469,36 @@ class Heights:
         return float(h[r, c]) if 0 <= r < self.size and 0 <= c < self.size else float('nan')
 
 
-def tone_colour(tokens, band, bands):
-    """The multiplied tone of a step (Heights.band): white on the main floor and above, down to `low` at -(bands-1)."""
+def luminance(rgb):
+    return float(np.dot(rgb, (0.2126, 0.7152, 0.0722)))
+
+
+def tone_reach(tokens, fills=('floor_built', 'floor_field')):
+    """How far toward `low` the deepest step goes (0 to 1): as far as keeps every floor fill, toned, `over_water`
+    luminance levels lighter than the lightest water wash over the paper (Bastok Markets' road below the main floor
+    came out darker than its river, 2026-12-20). The tone is multiplied at its opacity, so the toned floor's
+    luminance falls in a straight line from the fill's own toward the fill times `low`."""
+    sh, pal = tokens['shading']['height'], tokens['palette']
+    lo, hi = hex_rgb(colour_of(tokens, sh['low'])), hex_rgb(colour_of(tokens, sh['high']))
+    op, paper = float(sh['opacity']), hex_rgb(pal['paper']['value'])
+    water = max(luminance(paper * (1 - w.get('opacity', 1)) + hex_rgb(w['value']) * w.get('opacity', 1))
+                for k, w in pal.items() if k.startswith('water') and k != 'water_line')
+    reach = 1.0
+    for k in fills:
+        f = hex_rgb(pal[k]['value'])
+        top = luminance(f * (1 - op + op * hi / 255))
+        deep = luminance(f * (1 - op + op * lo / 255))
+        if top - deep > 1e-6:
+            reach = min(reach, (top - water - sh.get('over_water', 0)) / (top - deep))
+    return float(np.clip(reach, 0.0, 1.0))
+
+
+def tone_colour(tokens, band, bands, fills=('floor_built', 'floor_field')):
+    """The multiplied tone of a step (Heights.band): white on the main floor and above, down toward `low` at
+    -(bands-1); the deeper steps stop at tone_reach on these floor fills, the shallower ones are as they were."""
     sh = tokens['shading']['height']
     lo, hi = hex_rgb(colour_of(tokens, sh['low'])), hex_rgb(colour_of(tokens, sh['high']))
-    t = max(-band, 0) / (bands - 1) if bands > 1 else 0.0
+    t = min(max(-band, 0) / (bands - 1) if bands > 1 else 0.0, tone_reach(tokens, fills))
     r, g, b = np.rint(hi + (lo - hi) * t).astype(int)
     return f'#{r:02x}{g:02x}{b:02x}'
 
@@ -737,7 +763,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                 g = g.difference(drawing.rooms)
             if not g.is_empty:
                 d = D.poly_d(g)
-                paths.append(f'<path id="tone.L{k}.b{b}" fill="{tone_colour(tokens, b, bands)}" d="{d}"/>')
+                paths.append(f'<path id="tone.L{k}.b{b}" fill="{tone_colour(tokens, b, bands, FILLS[town])}" d="{d}"/>')
                 light.append(f'<path fill="{light_grey(b, bands)}" d="{d}"/>')
     info['shapes'] = len(paths)
     return paths, light, info
@@ -894,6 +920,8 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level):
                 continue
             place_wall(root, el, lns, k, frame, tokens, field, drawing.px)
     by_id(root, 'walls.gen.hidden').attrib.update(HIDDEN_DASH)
+    if drawing.groups.get('context'):          # the way on past the exits, faint (fills.context)
+        by_id(root, 'terrain.gen.context').set('opacity', str(tokens['fills'].get('context', {}).get('opacity', 1)))
 
 
 def read_decor(path, repo='.', skipped=None):

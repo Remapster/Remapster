@@ -4,9 +4,10 @@
         floods the drawn floor from each exit's zone line: which exits the drawn floor joins, the walled-off islands
         of drawn floor (over --island yalm², 9 by default) with their box and cells, and, with a walkable.geojson
         (beside the drawing in the repository; never in a sandbox), the walls that cut one data floor piece in two.
-    svgq doors [--box X0 Y0 X1 Y1]
+    svgq doors [--box X0 Y0 X1 Y1] [--was FILE]
         each door of features.geojson: the lines that cross its box, the drawn opening against the door's width, and
-        open / narrow / shut / wall through / no line.
+        open / narrow / shut / wall through / no line; and the doors open in the drawing the round started from
+        (--was, by default the placed drawing.svg for out/drawing.svg, else previous/drawing.svg) that are shut now.
     svgq diff --cells [OLD NEW]
         svgq diff, grouped by the map's grid cells: each changed id in each cell it changed in, with its bounds
         before and after and how far it moved.
@@ -18,7 +19,9 @@ interiors that is open (at its doors), the hull of the outline. All levels lie i
 joins it, and so do pieces less than --gap px apart (a doorway drawn between two pieces). Walls block (walls, a room outline's lines, buildings); hidden walls (walls-hidden) do not. An opening
 narrower than --gap px (default 1 yalm) counts as shut. An exit is a zone line that is not an arrival; the flood starts
 on the drawn floor within --near px of it (default 1 yalm). The exits that share the region most exits reach (or
---from X Y's region) are reachable; the others are cut off, and say which other exits they share a region with.
+--from X Y's region) are reachable; the others are cut off, and say which other exits they share a region with. An
+exit whose mouth (its zone line's long side) blocking lines run along within --near px, leaving less than half of it
+free, is not reachable either, whatever the flood says: a wall shuts it.
 
 doors. A door's box is the door's plane: its long side is the doorway. svgq looks along that side (--side px beyond
 each end, default 1 yalm) within --band px of it (default 1 yalm): the walls, hidden walls, room outlines and buildings
@@ -267,7 +270,11 @@ def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable
         c = g.centroid
         row = {'id': i, 'dest_zone': props.get('dest_zone'), 'role': props.get('role'),
                'at': [round(c.x, 1), round(c.y, 1)], 'cell': cell_at(c.x, c.y), 'regions': seeds[i]}
-        if not seeds[i]:
+        width, opening, across = mouth(g, walls, near)
+        if across and opening < MOUTH_OPEN * width:
+            row.update(reachable=False, why=f'{", ".join(across)} run{"s" * (len(across) == 1)} across its mouth (opening '
+                       f'{opening:.0f} of {width:.0f} px)', mouth=across)
+        elif not seeds[i]:
             row.update(reachable=False, why=f'no drawn floor within {near:.0f} px of the zone line')
         elif main in seeds[i]:
             row.update(reachable=True)
@@ -289,6 +296,41 @@ def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable
     if walkable is not None:
         out['splits'] = splits(walkable, walls, gap, min_area, k)
     return out
+
+
+MOUTH_OPEN = 0.5            # of an exit's width that must stay free of walls along its zone line
+
+
+def mouth(g, walls, band):
+    """(width, opening, [ids]) of an exit's mouth, its zone line's long side: the widest stretch of it no blocking line
+    along it covers within `band` px, and the lines that do (230's residential exit, walled along its zone line by a
+    script, 2026-12-20: the flood still reached it from inside)."""
+    (cx, cy), (ux, uy), w, _ = door_axis(g)
+    nx, ny, half = -uy, ux, w / 2
+    strip = Polygon([(cx - ux * half - nx * band, cy - uy * half - ny * band),
+                     (cx + ux * half - nx * band, cy + uy * half - ny * band),
+                     (cx + ux * half + nx * band, cy + uy * half + ny * band),
+                     (cx - ux * half + nx * band, cy - uy * half + ny * band)])
+    covered, who = [], set()
+    for it, ln in walls:
+        part = ln.intersection(strip)
+        for seg in getattr(part, 'geoms', [part]):
+            if seg.is_empty or seg.geom_type != 'LineString' or seg.length == 0:
+                continue
+            cs = list(seg.coords)
+            s = [(x - cx) * ux + (y - cy) * uy for x, y in cs]
+            t = [(x - cx) * nx + (y - cy) * ny for x, y in cs]
+            if max(s) - min(s) >= max(t) - min(t):
+                covered.append((min(s), max(s)))
+                who.add(it.name)
+    covered.sort()
+    free, at = [], -half
+    for s0, s1 in covered:
+        if s0 > at:
+            free.append(s0 - at)
+        at = max(at, s1)
+    free.append(max(half - at, 0.0))
+    return w, max(free), sorted(who)
 
 
 def splits(walkable, walls, gap, min_area, k):
@@ -477,13 +519,41 @@ def door_report(d, feats, band=None, side=None, box_=None):
     return out
 
 
+def before_of(path):
+    """The drawing a round started from, beside the one checked: the placed drawing.svg for out/drawing.svg, else
+    previous/drawing.svg; None when there is none."""
+    folder, name = os.path.split(os.path.abspath(path))
+    for p in ((os.path.join(os.path.dirname(folder), name),) if os.path.basename(folder) == 'out' else ()) + (
+            os.path.join(folder, 'previous', name),):
+        if os.path.exists(p) and os.path.abspath(p) != os.path.abspath(path):
+            return p
+    return None
+
+
+OPEN = ('open', 'narrow')
+SHUT = ('shut', 'wall through')
+
+
+def newly_shut(rows, was_rows):
+    """{door id: its status before} of the doors open before (open or narrow) and shut now (shut or wall through)."""
+    was = {r['id']: r['status'] for r in was_rows}
+    return {r['id']: was[r['id']] for r in rows if r['status'] in SHUT and was.get(r['id']) in OPEN}
+
+
 def cmd_doors(a):
     d = Q.drawing(a)
-    rows = door_report(d, features(d.path, a.features and Q.find(a.features)), band=a.band, side=a.side, box_=a.box)
+    feats = features(d.path, a.features and Q.find(a.features))
+    rows = door_report(d, feats, band=a.band, side=a.side, box_=a.box)
+    before = Q.find(a.was) if getattr(a, 'was', None) else before_of(d.path)
+    shut = newly_shut(rows, door_report(Q.Doc(before, Q.show_path(before)), feats, band=a.band, side=a.side,
+                                        box_=a.box)) if before else {}
     text = []
     for r in rows:
         els = ', '.join(f'{e["id"]} ({e["layer"]}, {e["how"]})' for e in r['elements']) or '-'
         extra = f' by {", ".join(r["through"])}' if r['through'] else ''
+        if r['id'] in shut:
+            r['was'] = shut[r['id']]
+            extra += f'; it was {shut[r["id"]]} in {Q.show_path(before)}: SHUT SINCE'
         text.append(f'door {r["id"]} at {Q.fmt(r["at"][0])},{Q.fmt(r["at"][1])} {r["cell"]}: {r["status"]}{extra}, '
                     f'opening {r["opening_px"]} of {r["width_px"]} px; {els}')
     counts = {}
@@ -491,6 +561,9 @@ def cmd_doors(a):
         counts[r['status']] = counts.get(r['status'], 0) + 1
     text.append(f'{d.label}: {len(rows)} doors' + (': ' + ', '.join(f'{v} {k}' for k, v in sorted(counts.items()))
                                                      if counts else ''))
+    if shut:
+        text.append(f'{len(shut)} door{"s" * (len(shut) > 1)} open in {Q.show_path(before)} and shut now: '
+                    f'{", ".join(sorted(shut))}')
     Q.emit(a, rows, text)
 
 

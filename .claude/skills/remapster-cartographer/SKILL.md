@@ -77,7 +77,7 @@ Each piece sits in its area group and names its layer:
 - **Lines follow the floor.** Beside brick, tile or planks they run straight. Beside rock, sand, grass or snow they run uneven.
 - Walls reach their corners and join. No wall crosses a way people walk.
 - Outside rooms, every cliff edge and every drop people cannot walk up has a line. The brief gives the climb, about 1 yalm. Lower steps, kerbs, counters and posts get none. The tracer leaves out drops under 1.5 yalms, so look for those yourself.
-- Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them.
+- Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them. Never wall every free floor edge by script. `svgq rm` warns when it removes more than five ids no finding names.
 - Simplify as the game's map does: long straight runs, no small nooks or jogs.
 - Draw all the floor, also where nobody walks: under a fountain, behind a counter, under a planter.
 - A bridge is a plain piece on the upper level. Its own edges are solid lines in `walls`; the tracer may miss them. The street runs on below it, its walls in `walls-hidden`.
@@ -85,7 +85,7 @@ Each piece sits in its area group and names its layer:
 - Floor the brief lists behind a door goes in `interiors`, unless the game's map draws it as street.
 - Stacked rooms each get their own outline, even where they cross.
 - Remove the empty group of a room the brief does not list.
-- **Exits**: leave the wall open, and draw the way beyond it in `context`. An exit to the residential area has no way beyond.
+- **Exits**: leave the wall open: a floor edge at an exit gets no wall. Draw the way beyond it in `context`. An exit to the residential area has no way beyond.
 - **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. The map has no stairs and no door symbols: agent-out refuses a `drawing.svg` with a shape on a `stairs` or `doors` layer, a tread or a door symbol.
 
 ## For the next roles
@@ -102,4 +102,4 @@ Answer each finding in `out/replies.json`, in the form the message shows. Use `r
 
 ## Done
 
-You have looked at the preview of every part of the map, each note and finding has its answer, and the map would guide a player.
+You have looked at the preview of every part of the map, each note and finding has its answer, and the map would guide a player. Last, on the whole map: `svgq.py lint` and `measure.py drops 64 64 1984 1984 --layer L0 --drawing` (each layer), each loose end joined or explained in `handoff.json`; `svgq.py reach` with every exit reachable; `svgq.py doors` with no door shut since the last round.

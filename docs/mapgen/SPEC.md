@@ -316,7 +316,7 @@ The agent writes `drawing.svg` and `labels.json` into `agent-in/out/`. `agent-ou
 |---|---|
 | `floor-L0`, `floor-L1`, ... | the walkable floor per level, simplified: filled paths with `rm-f-floor_built` or `rm-f-floor_field` |
 | `water` | water the map shows (`rm-f-water`, `rm-f-water_city`) |
-| `context` | faint context outside the walkable area: neighbouring roads, the gate houses (`rm-f-*` at the opacities the style sheet gives) |
+| `context` | faint context outside the walkable area: neighbouring roads, the gate houses (`rm-f-*`; `compose` draws the group at `fills.context.opacity`, 0.45, 2026-12-20) |
 | `interiors` | shop interiors as faint outlines (v1 Q5 stands) |
 | `buildings` | empty since 2026-12-17 (section 18) |
 | `walls` | the edges of the floor: `rm-m-wall_built` in towns and dungeons; `rm-m-wall` (natural edges, wobbled later by `compose`) and `rm-m-water_edge` in fields |
@@ -967,7 +967,8 @@ Added 2026-12-16, the owner's decisions after the city runs of 230, 235 and 246.
 **Shading from the main floor.** Section 10.1's tone ran from dark at the lowest floor to white at the highest, so 230's street, near the bottom of its range, came out dark. Now the main floor keeps the plain floor colour, higher floors get lighter and lower floors darker:
 - The main floor is the area-weighted median height of the drawn lowest-level floor: the street a reader stands on. 230: -0.83 yalm (range -2.17 to 8.82); 245: -0.02 (range -6 to 6.03).
 - A height is a signed step from the main floor, `trunc((h - main) / span * (bands - 1))`, where `span` is the larger of the two sides, so a step means the same height above and below.
-- Steps below are multiplied toward `shading.height.low` as before. Steps above get `shading.height.light` (white) at up to `light_opacity` in a normal-blend group in `terrain`, because the multiplied `shading` layer can only darken.
+- Steps below are multiplied toward `shading.height.low` as before, but no further than keeps the floor fill `shading.height.over_water` (8) luminance levels lighter than the lightest water wash over the paper (2026-12-20: Bastok Markets' road below the main floor came out darker than its river). In a town that stops the tone at 46% of the way to `low`, in a field at 37%; shallower steps are unchanged.
+- Steps above get `shading.height.light` (white) at up to `light_opacity` in a normal-blend group in `terrain`, because the multiplied `shading` layer can only darken.
 - The level height maps `heightmap.L<k>` are committed in `zones/` for every map again (section 18 had moved them to `build/` for extracted maps). `compose` reads them only, so a clean checkout and one with `build/` give byte-identical maps (checked on 245).
 
 **Vehicles are not floor.** The walkable deck of an airship or a boat is reached in the bake, but the map does not draw it. The surveyor marks each deck with a `scenery` op that has a `box` (and `h`) instead of `ids`. Floor there leaves the coverage target and the floor nobody walks ~~and `drawcheck`'s floor (it counts as excluded)~~. On 246, four boxes over the airship decks (-10 to -7.6) take 378 reached spans out of the target; `extract cover` still passes.
@@ -1077,6 +1078,9 @@ After the decorator the map is composed and the reviewer looks at it, cell by ce
 `agent` is `surveyor`, `cartographer`, `decorator`, `data` or `compose`; `severity` `critical`, `high`, `med` or `low`; `category` `missing`, `wrong`, `correctness`, `readability` or `design`. `notes` answers every note `round.json` asks about. An entry that cannot be taken is skipped and named in the reviewer's next message. A round that may have lost a medium or worse finding that way is sent again as the same review.
 
 **The cells it looks at** (2026-12-20, `looked.py`). A full review (the first and the 8th of a loop) needs every drawn cell; the others need the changed cells and their neighbours, and the places of the open findings, the new notes and the new handoffs. When the session ends, mg reads its transcript and counts the cells whose pictures of the map were opened with Read. Listing a cell does not count. A picture counts at zoom 4 or closer, for every cell it shows whole when those are 6 at most, a wider one for its middle cell only.
+- A picture read before the session's last compaction does not count: the compaction took it out of the reviewer's context (2026-12-20: in review 2 of 230 and 235 twelve blocks dropped out of context and were still counted). The transcript of one session is read from the review's first part on, so a compaction in a later part takes out the cells of the earlier ones too; cells counted in another session's transcript stay counted. The reviewer reads one picture per turn and writes its cells' words at once.
+- The reviewer's auto-compact window is 800K tokens (`claude --autocompact 800000`, `run.AUTOCOMPACT`). claude's default on a model with a 1M context is 400K, where it compacts near 367K tokens (https://code.claude.com/docs/en/model-config#set-the-auto-compact-window); the other roles keep it. An agent started by hand keeps the default of whoever starts it.
+- In a full review, the needed cells also take in each cell within 2 of a drawn one where the game's map draws shapes (strokes of its ink 64 px across both ways, off its grid lines, so not its text) and our finished map has no ink (`game_only` in `views/cells/index.json`; 235's trusses, removed by the trim and looked at by nobody). The reviewer's message names them.
 - A needed cell missing: mg sends the same session back once, with the missing cells named.
 - After that, 90% of the needed cells is enough. Below it, or without a transcript, the run stops for the coordinator: `review --again` or `accept <map> reviewer`. The transcript of an agent started by hand is found by the id given with `run note <map> --role reviewer --agent-id ID`.
 - A review that is sent back is still the same review: one number, one of the 8, one entry in the findings' history. Its cells add up over its parts, its findings are merged once, after the count, and its time and cost are the sum, shown per part.
@@ -1086,7 +1090,8 @@ After the decorator the map is composed and the reviewer looks at it, cell by ce
 - Ids are `F001`, `F002`, ... per map, never reused. A problem that comes back reopens its id.
 - `status` is `open`, `fixed`, `withdrawn` or `accepted`. Only the reviewer or a person sets it, and what a person settled stays.
 - A role answers the findings open for it in `out/replies.json`, `[{id, reply, text, changed}]`, with `reply` one of `fixed`, `partly`, `refused`, `question`. `agent-out` adds the answers to the history; they close nothing.
-- In what the agents get, a finding of before the last `mg fresh` that nobody has spoken on since, and no person ruled on, is marked `earlier_run`: history, no order for the new drawing.
+- In what the agents get, a finding of before the last `mg fresh` that nobody has spoken on since, and no person ruled on, is marked `earlier_run`: history, no order for the new drawing. Those of a role that were fixed come in its round message as one short "keep" line each, a lesson to keep (2026-12-20: 230's F004 and 235's F007 came back).
+- An open finding in a role's round message that was opened again carries the reviewer's words that reopened it as `reopened`: they are newer than its text.
 - Findings for `data` and `compose` are the owner's. They start no rerun and hold no loop open.
 
 **The loop.**
@@ -1115,9 +1120,9 @@ Every sandbox has the tools its role needs, pinned. They also run in the reposit
 
 **`svgq`** reads the SVGs by element and edits files in an `out/` folder only.
 - Look: `list`, `show`, `at`, `floor`, `path`, `diff` (by id; `--cells` by grid cell; `--traced` against the traced walls).
-- Check: `lint` (loose ends, stubs, slivers), `reach` (floor cut off from the exits; in a sandbox, which has no `walkable.geojson`, walls that cut a floor are looked for in `rooms.geojson`, the rooms' floors only), `doors`, `inside`, `decor-vs-drawing`, `decor-check` (fills on a drawn wall, lines that stick out of their room).
-- Labels: `labels` (walls, the grid lines that run along the text, kinked leaders), `labelspot`, `leaders`, `room`, `label set|add|rm`.
-- Edit: `add`, `set`, `rm`, `nextid`, and for lines `cut`, `move`, `straighten`, `join`, `snap`, `split-hidden` (`svgedit.py`; not for the surveyor); `traced` copies lines from `walls.svg`.
+- Check: `lint` (loose ends, stubs, slivers), `reach` (floor cut off from the exits, and exits whose zone line a wall runs along, leaving under half of it free; in a sandbox, which has no `walkable.geojson`, walls that cut a floor are looked for in `rooms.geojson`, the rooms' floors only), `doors` (also those open in the drawing the round started from and shut now), `inside`, `decor-vs-drawing`, `decor-check` (fills on a drawn wall, lines that stick out of their room).
+- Labels: `labels` (walls, room outlines and the grid lines that run along the text fail a label; kinked leaders), `labelspot`, `leaders`, `room`, `label set|add|rm`.
+- Edit: `add`, `set`, `rm` (it warns when it removes more than 5 ids no open finding names), `nextid`, and for lines `cut`, `move`, `straighten`, `join`, `snap`, `split-hidden` (`svgedit.py`; not for the surveyor); `traced` copies lines from `walls.svg`.
 
 **`measure`** reads the height maps: `outline` and `room` trace floors, `line`, `profile`, `at` and `grid` give heights, `drops` finds ledges, `water` traces the water, `fit` fits an arc or circle. Where it makes a shape, `--into out/FILE --area A` writes it.
 
@@ -1133,7 +1138,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 | launcher | how |
 |---|---|
-| `claude-p` (default where `claude` is) | `claude -p`, in the role's sandbox, with the role's agent definition, model and effort |
+| `claude-p` (default where `claude` is) | `claude -p`, in the role's sandbox, with the role's agent definition, model and effort; the reviewer with an 800K auto-compact window (section 27) |
 | `agent-tool` | the coordinator starts the agent itself with the message printed, then `advance <map> --done ROLE` (Windows, Codex) |
 | `fake` | canned outputs, for tests (`--fake DIR`) |
 

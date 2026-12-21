@@ -33,6 +33,7 @@ Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder
 2. Look at the whole map once, as a player who wants to find a shop.
 3. Go through the cells. In reviews 1 and 8, every drawn cell. In between, the changed cells (their neighbours are in the list), the place of every open finding, and of every new note and handoff. `START.md` lists them.
    - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` and `sheet.webp` (heights, texture, the game's map) of every one.
+   - Read one picture per turn, and write its cells' words in `out/review-delta.json` at once. A picture you read before your context was compacted no longer counts: mg sends you back for it.
    - `views/cells/<cell>/` has each cell with its 8 neighbours; judge the middle one. `roles.webp` there shows who drew what; `./mgpy skill/cells.py before H-8` draws the map as the last review saw it.
    - mg counts the pictures you Read, not what you list. A picture of the map counts for the cells it shows whole at zoom 4 or closer, up to six; a wider one only for its middle cell.
 4. Write each fault down as you see it, and a few words on every cell.
@@ -43,7 +44,7 @@ Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder
 | list the pictures of this review's cells; those still without your words | `./mgpy skill/cells.py pictures`, `... pictures --left` |
 | crop the place of each open finding | `./mgpy skill/cells.py findings` |
 | see any region closer | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,height,texture,walls,original-overlay` |
-| find cut-off places, loose wall ends, closed doors | `./mgpy svgq.py reach`, `./mgpy svgq.py lint`, `./mgpy svgq.py doors` |
+| find cut-off places and shut exits, loose wall ends, closed doors (and those shut since the last review) | `./mgpy svgq.py reach`, `./mgpy svgq.py lint`, `./mgpy svgq.py doors` |
 | check labels, leaders and the decor's edges | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders`, `./mgpy svgq.py decor-check` |
 | find drops with no line | `./mgpy measure.py drops 836 798 1000 932 --layer L0 --drawing` |
 | see what changed, by cell | `./mgpy svgq.py diff --cells` (needs an earlier review) |
@@ -60,7 +61,7 @@ When sources differ, people's notes come first, then the data (height, texture, 
 3. **Outside rooms, every cliff edge and every drop people cannot walk up has a line.** The brief gives the climb, about 1 yalm. Lower steps and kerbs need none.
 4. The floor is right: nothing missing, nothing that is not there, levels clear, bridges over streets.
 5. Rooms are in the right place and open at their doors.
-6. The landmarks and names of the game's map are there, and point at the right thing. Check every label: no line runs through it or presses against it.
+6. The landmarks and names of the game's map are there, and point at the right thing, each drawn in its style there: outline or gold fill, with its inner shapes. Check every label: no line runs through it or presses against it.
 7. It looks like a map drawn by hand, not like a scan.
 
 A role's handoff may explain what looks wrong. If it is for an earlier role, judge it, and raise a finding if you agree.
@@ -86,6 +87,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 - `category`: `missing` not drawn, or only in part; `wrong` the wrong thing is drawn, or one that is not there; `correctness` the right thing, but its place, shape or level is off; `readability` right, but hard to make out; `design` right and readable, but not in the style of the game's map.
 - In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
 - One fault, one finding. If it shows in more cells, name them in the text: "Also in: H-9, I-9."
+- Name the ids to change. Never ask to drop or change a whole class of shapes ("drop them", "every small wall"); the role takes it as leave to clear more. Never offer to move or cut a landmark's shape for a label: the label moves.
 - `coverage` has a few words on every cell this review needs.
 - `notes` answers every note in `new_notes`, by its key there.
 - `changes` gives every open finding a word, in each review. Look at the place; do not go by the role's reply. `status` is `open`, `fixed`, `withdrawn` (you were wrong) or `accepted` (it differs, and that is fine). `why` is always needed.

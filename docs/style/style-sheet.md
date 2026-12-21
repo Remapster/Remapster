@@ -61,7 +61,7 @@ Measured colours are the median of a box of the art; ink colours are the median 
 | canopy | `#d1ac64` | | Yuhtunga Jungle canopy |
 | mountain_wash | `#856438` at 0.5 | `#b99a63` | Mount Yuhtunga, shadow side |
 | rock | `#c9ad7c` | | **guess** |
-| building | `#e8c058` | | Windurst Woods, S. San d'Oria |
+| building | `#e8c058` | | Windurst Woods, S. San d'Oria: only the buildings the game map fills. Many it draws as an ink outline with its inner shapes (`rm-s-building`, no fill), as Bastok Markets' Metalworks |
 | snow | `#f6ecd4` | | **guess**: Beaucedine uses the ordinary field fill |
 | sand | `#e6c27c` | | **guess**: Altepa uses the ordinary field fill |
 | lava | `#b5482a` at 0.7 | | **guess**: no hand-drawn map has lava |
@@ -74,7 +74,7 @@ Label colours come unchanged from the ornament theme ([`../ornaments/examples/th
 
 Paper per theme, measured: shadowreign `#dac8a1`, abyssea `#d5a886`, dynamis `#ae957e`, escha `#ccc3af`. Walk of Echoes has a painting under it and no single paper colour.
 
-What surprised me: the maps are nearly monochrome. Snowfields, deserts and grassland all get the same ochre floor; only water, ponds, farms and gold buildings add colour. I kept it that way and gave snow, sand and lava tokens only so the generator has somewhere to put them if Spalose wants them.
+What surprised me: the maps are nearly monochrome. Snowfields, deserts and grassland all get the same ochre floor; only water, ponds, farms and gold buildings add colour; a building the game map draws as an outline stays an outline. I kept it that way and gave snow, sand and lava tokens only so the generator has somewhere to put them if Spalose wants them.
 
 ## Fills and hatching
 

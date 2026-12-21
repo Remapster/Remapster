@@ -9,7 +9,8 @@ texture.<layer>, original, and sheet (all of them side by side, smaller), as Web
 (ximap --ids: drawing, decor and traced lines, by status colour; --ids none leaves them off); the cached types do not.
 Each picture has its ximap sidecar <picture>.json, so `xi px views/cells/H-9/map.webp IX IY` gives map px, on the
 sheet too. A cell counts as drawn when the
-floorplan has anything in it. It replaces a cell's earlier folder.
+floorplan has anything in it, or when it lies near a drawn one and the game's map draws shapes there that our map has
+no ink for (game_only: what the trim or a role may have left out). It replaces a cell's earlier folder.
 
 The cells are cut in parallel, by up to --workers processes (default: the CPUs, at most 6). With --cache (agent-in
 gives the run folder's cells-cache/), the height, texture and original pictures are kept there under a key made of the
@@ -33,7 +34,7 @@ For the reviewer:
 
 mg counts the pictures that are read, from the session itself: nothing here logs a cell.
 
-The cut writes views/cells/index.json (the drawn cells). Findings are read from
+The cut writes views/cells/index.json (the drawn cells, and of them the game_only ones). Findings are read from
 findings.json, {"findings": [...]}: each open one (no status, or "open") with a
 `box` in px or a `cell` (H-6 or H-6/b3), and optionally `evidence`, the picture types to crop.
 """
@@ -82,6 +83,49 @@ def drawn_cells(place):
         for c in range(X.CELLS):
             y, x = X.ORIGIN + r * X.CELL, X.ORIGIN + c * X.CELL
             if ink[y:y + X.CELL, x:x + X.CELL].any():
+                out.append((c, r))
+    return out
+
+
+INK = 30                            # levels darker than the game map's paper (its median) that count as its ink
+GRID_BAND = 4                       # px either side of a grid line where ink is the grid's
+STROKE = 64                         # px a stroke of ink spans both ways to count as a drawn shape (not text, not a leader)
+GAME_SHARE, OURS_SHARE = 0.005, 0.002   # of a cell: the game map's strokes there, at most this much of our map's ink
+NEAR = 2                            # cells from a drawn one
+
+
+def game_only(place, drawn):
+    """[(column, row)] of the cells within NEAR of a drawn one where the game's map draws shapes and our finished map
+    has no ink (Bastok Markets' trusses, cut by the trim and seen by nobody, 2026-12-20). The game map's ink: its
+    pixels INK darker than its paper, off the grid lines, in strokes that span STROKE px both ways, so its text and
+    leaders do not count. [] when the game map or the map is missing."""
+    from scipy import ndimage
+    v = X.View(place, (0, 0, X.SIZE, X.SIZE), 1)
+    try:
+        game = np.asarray(v.original()[0]).astype(float) @ (0.2126, 0.7152, 0.0722)
+        ours = np.asarray(X.draw_map(v, None).img).astype(float) @ (0.2126, 0.7152, 0.0722)
+    except X.Missing:
+        return []
+    grid = np.zeros(game.shape, bool)
+    for k in range(X.CELLS + 1):
+        g = X.ORIGIN + k * X.CELL
+        grid[:, max(g - GRID_BAND, 0):g + GRID_BAND + 1] = True
+        grid[max(g - GRID_BAND, 0):g + GRID_BAND + 1, :] = True
+    inside = game < 254                                         # off the game map is white
+    ink = (game < np.median(game[inside]) - INK) & inside & ~grid if inside.any() else np.zeros(game.shape, bool)
+    lab, _ = ndimage.label(ink, structure=np.ones((3, 3)))
+    big = [i + 1 for i, sl in enumerate(ndimage.find_objects(lab)) if sl
+           and sl[0].stop - sl[0].start >= STROKE and sl[1].stop - sl[1].start >= STROKE]
+    shapes = np.isin(lab, big)
+    mine = (np.abs(ours - np.median(ours)) > 25) & ~grid
+    out = []
+    for r in range(X.CELLS):
+        for c in range(X.CELLS):
+            if (c, r) in drawn or not any(abs(c - a) <= NEAR and abs(r - b) <= NEAR for a, b in drawn):
+                continue
+            y, x = X.ORIGIN + r * X.CELL, X.ORIGIN + c * X.CELL
+            if shapes[y:y + X.CELL, x:x + X.CELL].mean() >= GAME_SHARE and \
+                    mine[y:y + X.CELL, x:x + X.CELL].mean() < OURS_SHARE:
                 out.append((c, r))
     return out
 
@@ -535,6 +579,12 @@ Without a command it cuts the pictures of the cells again.''', formatter_class=a
     X.safe_output()
     place = Place(BOX)
     cells = drawn_cells(place)
+    try:
+        extra = [] if a.cells else game_only(place, set(cells))
+    except Exception as e:                        # the count goes on without them
+        print(f'the cells the game map draws and ours does not: not found ({e})', file=sys.stderr)
+        extra = []
+    cells = sorted(cells + extra, key=lambda cr: (cr[1], cr[0]))
     if a.cells:
         want = {s.upper() for s in a.cells}
         cells = [(c, r) for c, r in cells if name(c, r) in want]
@@ -563,7 +613,8 @@ Without a command it cuts the pictures of the cells again.''', formatter_class=a
                 os.remove(os.path.join(a.cache, f))
     if not a.cells:                               # what mg counts as drawn
         with open(os.path.join(root, INDEX), 'w', encoding='utf-8') as fh:
-            json.dump({'drawn': [name(c, r) for c, r in cells], 'review': review_key(),
+            json.dump({'drawn': [name(c, r) for c, r in cells], 'game_only': [name(c, r) for c, r in extra],
+                       'review': review_key(),
                        'at': time.strftime('%Y-%m-%dT%H:%M:%S')}, fh)
     print(f'{len(cells)} cells in {root} ({time.time() - t0:.0f} s, {n} workers'
           + (f', {copied} pictures from the cache' if a.cache else '') + f'): '
