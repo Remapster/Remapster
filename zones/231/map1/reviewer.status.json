@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -137,8 +137,74 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "6e541a893ac67bdabe507e7f5ca533bad2d9c22d",
+      "drawing.svg": "cf7125fb1d84667b0640147f67b36716d36f0e92",
+      "labels.json": "a4a22622d265afae96a9b16e95a73c6f44962f7b",
+      "map.svg": "cbdd386a941e730ee0b8db523cd36dd467521f64"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F014",
+       "agent": "decorator",
+       "cell": "E-5/a4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Blacksmiths' Guild leader crosses a wall as well as its room outline"
+      },
+      {
+       "id": "F015",
+       "agent": "decorator",
+       "cell": "B-7/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Watchtower and West Ronfaure labels stack between their two arrows"
+      },
+      {
+       "id": "F016",
+       "agent": "cartographer",
+       "cell": "M-9/c1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A sliver of floor-106 lies outside the moat below its south bank"
+      }
+     ],
+     "notes": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-20",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+      "frame.json": "24c3842fbd9c0cebafd3f7ec056a8558aa33ab89",
+      "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+     },
+     "cartographer": {
+      "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
+      "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+      "frame.json": "24c3842fbd9c0cebafd3f7ec056a8558aa33ab89",
+      "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
+      "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+     },
+     "decorator": {
+      "drawing.svg": "cf7125fb1d84667b0640147f67b36716d36f0e92",
+      "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
+      "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+      "frame.json": "24c3842fbd9c0cebafd3f7ec056a8558aa33ab89",
+      "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
+      "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -151,6 +217,16 @@
    "by": "reviewer",
    "at": "2026-12-20",
    "what": "loop 1 review 1: open for the roles: 1 high, 5 med, 7 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 1 review 2: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 1 completed: review 2: no open med+"
   }
  ]
 }
