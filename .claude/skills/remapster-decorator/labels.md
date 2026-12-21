@@ -21,4 +21,4 @@
 | `room` | the sub-area id, for a label on a room |
 | `link` | on exits: the zone it leads to. Keep it |
 
-Types, with their size in px: `place` (34) for squares and streets, inside the place and turned along a slanted street; `building` (34) for shops and buildings; `region` (30) for districts; `door` (28) for named doors; `exit` (42 or 48), where you keep `id`, `link`, arrow and style; `water_name`; `relief_name` for hills and cliffs; `callout` and `note` for a remark. A label that does not fit may take the next smaller type: `building` or `place` becomes `region`, `region` becomes `door`.
+Types, with their size in px: `place` (34) for squares and streets, inside the place and turned along a slanted street; `building` (34) for shops and buildings; `region` (30) for districts; `door` (28) for named doors; `exit` (42 or 48), where you keep `id`, `link`, arrow and style; `water_name`; `relief_name` for hills and cliffs; `callout` and `note` for a remark. A label that does not fit where the game map prints it may take the next smaller type: `building` or `place` becomes `region`, `region` becomes `door`.

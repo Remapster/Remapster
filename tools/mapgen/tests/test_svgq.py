@@ -222,6 +222,25 @@ class EditTests(Folder):
         self.run_q('set', 'wall-1', 'data-name=')
         self.assertNotIn('data-name="west"', self.text('out', 'drawing.svg'))
 
+    def test_finish_runs_the_checks_verdicts_first(self):
+        """Run fixes 3: lint, drops on every layer, reach and doors in one go, offered; a report that blocks nothing."""
+        out = self.run_q('finish', '-f', 'drawing.svg').splitlines()
+        self.assertRegex(out[0], r'^finish: (NOT OK, \d+ of \d+ checks to look at|OK: all \d+ checks clear)$')
+        names = [x.strip().split(':')[0] for x in out[1:out.index('')]]
+        self.assertEqual([n for n in names if not n.startswith('drops')], ['lint', 'reach', 'doors'])
+        self.assertIn('== lint ==', out)
+        self.assertIn('== doors ==', out)
+
+    def test_add_refuses_what_compose_refuses(self):
+        """Run fixes 3 (244, 236): ids and layers compose would refuse are refused when added, not at the compose."""
+        for xml in ('<path id="floor-street" class="rm-f-floor_built" d="M0,0 L9,0 L9,9 Z"/>',
+                    '<path id="floor-g3" class="rm-f-floor_built" d="M0,0 L9,0 L9,9 Z"/>',
+                    '<path id="floor-30" class="rm-f-floor_built" data-layer="street" d="M0,0 L9,0 L9,9 Z"/>',
+                    '<g id="wall-31"><path id="wall-32" class="rm-s-wall_built" d="M0,0 L9,9"/></g>'):
+            self.run_q('add', 'market', xml, code=2)
+            self.assertIn('compose would refuse it', self.err, xml)
+        self.run_q('add', 'market', '<path id="floor-30" class="rm-f-floor_built" data-layer="floor-L1" d="M0,0 L9,0 L9,9 Z"/>')
+
     def test_rm_in_bulk_warns(self):
         """Fixes of 2026-12-20 (3): more than BULK ids no open finding names is a warning, never a refusal."""
         with open(self.path('findings.json'), 'w') as fh:
@@ -232,6 +251,9 @@ class EditTests(Folder):
         got = json.loads(self.run_q('rm', 'wall-5', 'wall-6', 'wall-7', 'wall-8', 'wall-9', 'wall-word', '--json'))
         self.assertEqual(got['removed'], ['wall-5', 'wall-6', 'wall-7', 'wall-8', 'wall-9', 'wall-word'])
         self.assertIn('6 of them named in no open finding', got['warning'])
+        shutil.copyfile(self.path('drawing.svg'), self.path('out', 'drawing.svg'))
+        self.assertTrue(self.run_q('rm', 'wall-5', 'wall-6', 'wall-7', 'wall-8', 'wall-9', 'wall-word')
+                        .startswith('WARNING: '), 'first, so no head or tail hides it')
         self.assertNotIn('wall-9', self.text('out', 'drawing.svg'))           # removed all the same
 
     def test_wrong_ids_and_values_write_nothing(self):
@@ -380,6 +402,45 @@ class LabelTests(Folder):
         self.assertIn('0 of 1 labels', text)
         self.run_q('labels', '--label', 'nope', code=2)
 
+    def test_verdict_first_and_the_new_rules(self):
+        """2026-12-21: the first line says OK or NOT OK and names each label's problems; a label 3 px or less from a wall,
+        within 4 px of the frame, or over water (but a water name) is NOT OK; the text is measured 0.6 em a glyph."""
+        first = self.run_q('labels').splitlines()[0]
+        self.assertTrue(first.startswith('labels: NOT OK, 2 of 3: '), first)
+        self.assertIn('place.across grid line y=320', first)
+        self.assertIn('shop.gems touches the room outline floor-4', first)
+        lab = lambda x, y, t='place', text='Gate': {'id': 'x', 'type': t, 'anchor': {'map': [x, y]},
+                                                     'label': {'text': text}}
+        wall = Q.Doc(self.path('drawing.svg'))
+        r = Q.label_rows([lab(300, 278)], [wall])[0]                          # its text 1.6 px above the wall at y 300
+        lay = Q.label_layout(lab(300, 278))
+        self.assertGreater(Q.text_shape(lay).bounds[2] - Q.text_shape(lay).bounds[0],
+                           lay['box'][2] - lay['box'][0])                      # wider than compose's average
+        self.assertEqual(r['walls'], [])
+        self.assertFalse(r['ok'])
+        self.assertLess(r['close'][0]['px'], Q.LABEL_CLEAR)
+        self.assertTrue(Q.label_rows([lab(300, 262)], [wall])[0]['ok'])        # 10 px clear
+        edge = Q.label_rows([lab(80, 200)], [])[0]                             # its text past x = 68
+        self.assertEqual(edge['off_frame'], ['left'])
+        self.assertFalse(edge['ok'])
+        sea = '<svg xmlns="http://www.w3.org/2000/svg"><g id="w"><rect id="sea" data-layer="water" x="900" y="900" ' \
+              'width="300" height="300"/></g></svg>'
+        with open(self.path('sea.svg'), 'w') as fh:
+            fh.write(sea)
+        wet = Q.Doc(self.path('sea.svg'))
+        self.assertTrue(Q.label_rows([lab(1000, 1010)], [wet])[0]['over_water'])
+        self.assertFalse(Q.label_rows([lab(1000, 1010, 'water_name', 'Bay')], [wet])[0]['over_water'])
+        deco = ('<svg xmlns="http://www.w3.org/2000/svg"><g id="d"><path id="tree" data-layer="decorations" '
+                'class="rm-s-decoration" d="M960,1400 L1040,1400"/><rect id="hall" data-layer="buildings" '
+                'class="rm-f-building" x="1400" y="1400" width="400" height="200"/></g></svg>')
+        with open(self.path('decor2.svg'), 'w') as fh:
+            fh.write(deco)
+        decor = Q.Doc(self.path('decor2.svg'))
+        through = Q.label_rows([lab(1000, 1400)], [decor])[0]                  # a decoration line through the text
+        self.assertFalse(through['ok'])
+        self.assertEqual(through['close'][0], {'px': 0.0, 'to': 'tree'})
+        self.assertTrue(Q.label_rows([lab(1600, 1500)], [decor])[0]['ok'])     # well inside a building: its edge counts
+
     def test_gridlines_of_a_turned_label(self):
         """Fixes of 2026-12-20, 7 (246's F016): a label turned on its side has the vertical line between two columns along
         all its letters; a horizontal line only crosses it, as the vertical ones cross every other label."""
@@ -432,10 +493,10 @@ class LabelTests(Folder):
         for s in out['spots']:
             moved = json.loads(json.dumps(lab))
             moved['label']['offset'] = s['offset']
-            b = Q.label_layout(moved)['box']                                  # the offset puts it there
-            np.testing.assert_allclose(b, s['box'], atol=0.11)
+            b = Q.text_shape(Q.label_layout(moved)).bounds                    # the offset puts it there, as labels
+            np.testing.assert_allclose(b, s['box'], atol=0.11)                 # measures it
             self.assertEqual(Q.grid_lines(b[1], b[3]), [])
-            self.assertFalse(any(box(*b).buffer(2).intersects(g) for g in blocked))
+            self.assertFalse(any(box(*b).buffer(Q.LABEL_CLEAR).intersects(g) for g in blocked))
         ds = [s['distance'] for s in out['spots']]
         self.assertEqual(ds, sorted(ds))
         inside = self.json_q('labelspot', '--text', 'Gems', '--type', 'building', '--within', 'floor-4')

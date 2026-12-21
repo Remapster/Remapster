@@ -119,6 +119,10 @@ class LeaderTests(Labels):
         self.assertEqual([x['id'] for x in b['beside']], ['shop.c'])
         self.assertEqual(b['leader']['bends'], 1)
         text = self.run_q('leaders', '--label', 'shop.b')
+        first = text.splitlines()[0]                                                  # verdict first (2026-12-21)
+        self.assertTrue(first.startswith('leaders: NOT OK, 1 of 1: shop.b '), first)
+        self.assertIn('runs along wall-3', first)
+        self.assertTrue(self.run_q('leaders', '--label', 'shop.a').startswith('leaders: OK'))
         self.assertIn('runs along wall-3', text)
         self.assertIn('crossing walls wall-1 at 500,500', text)
         self.assertIn('runs beside the leader of shop.c', text)
@@ -174,6 +178,16 @@ class LabelspotTests(Labels):
         self.assertIn('label.offset', best['set'])
         text = self.run_q('labelspot', '--label', 'shop.a', '--rank', '-n', 2)
         self.assertIn('set: label.offset=', text)
+
+    def test_the_game_maps_place_is_the_target(self):
+        """244's F003 (2026-12-21): a note `gamemap: printed at (X, Y)` is where labelspot looks first, not the anchor."""
+        lab = {'id': 'x', 'note': 'gamemap: printed at (1300, 700)', 'anchor': {'map': [600, 600]}}
+        a = type('A', (), {'area': None, 'within': None, 'at': None})()
+        self.assertEqual(Q._labels_mod()._target_and_area(a, lab, [])[0], (1300.0, 700.0))
+        a.at = (5, 6)
+        self.assertEqual(Q._labels_mod()._target_and_area(a, lab, [])[0], (5, 6))          # --at still wins
+        a.at = None
+        self.assertEqual(Q._labels_mod()._target_and_area(a, {**lab, 'note': 'brief: x'}, [])[0], (600, 600))
 
     def test_rank_tries_wrap_and_smaller(self):
         """With nothing clear (a ring of walls round the target), the wrap and the smaller class are tried too."""
@@ -499,6 +513,8 @@ class DecorVsDrawingTests(Labels):
         self.assertGreaterEqual(got[0]['px'], 100)
         self.assertEqual(got[1]['px'], 1.5)
         text = self.run_q('decor-check')
+        self.assertEqual(text.splitlines()[0], 'decor-check: NOT OK, 2 to look at: gold on the wall wall-1; stall out '
+                                               'of the room floor-10')                # verdict first (2026-12-21)
         self.assertIn('gold: its fill lies on the wall wall-1 for', text)
         self.assertIn('stall: sticks 1.5 px out of the room outline floor-10', text)
         os.remove(self.path('decor.svg'))

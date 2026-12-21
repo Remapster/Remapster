@@ -2,8 +2,9 @@
 
     <sandbox>/mgpy <sandbox>/skill/cells.py [--cells H-9 I-9] [--workers N] [--cache DIR] [--ids all|none|...]
 
-`agent-in --role reviewer` runs it, so the folders are there when the reviewer starts; run it again only to recut
-some cells. It reads only the sandbox (review-in/), through the sandbox's own ximap.py, and writes views/cells/<cell>/,
+`agent-in --role reviewer` runs it with --index, which only lists the drawn cells in views/cells/index.json and cuts
+no picture: the reviewer reads the larger pictures (below) and cuts a cell's own folder only when it wants one,
+`cells.py --cells H-9`. It reads only the sandbox (review-in/), through the sandbox's own ximap.py, and writes views/cells/<cell>/,
 each picture showing the cell and its 8 neighbours at zoom 4 (1536 px), with the grid: map, roles, height.<layer>,
 texture.<layer>, original, and sheet (all of them side by side, smaller), as WebP. map and roles carry the element ids
 (ximap --ids: drawing, decor and traced lines, by status colour; --ids none leaves them off); the cached types do not.
@@ -397,17 +398,36 @@ def windows(cells):
 
 
 def block(job):
-    """Cut one larger picture folder. Returns (name, [missing lines], cached pictures copied)."""
+    """Cut one larger picture folder. Returns (name, [missing lines], cached pictures copied, [cache keys used])."""
     c, r, root, cache, ids = job
     cell = f'{name(c, r)}_{name(c + 1, r + 1)}'
     x, y = X.ORIGIN + c * X.CELL, X.ORIGIN + r * X.CELL
     folder = os.path.join(root, cell)
     os.makedirs(folder, exist_ok=True)
     order_ = [(label, kind) for label, kind in labels(_place) if kind != 'roles']
-    missing, _, copied = draw(folder, cell, (x, y, x + 2 * X.CELL, y + 2 * X.CELL), order_, cache, ids,
-                              lambda label: BLOCK_ZOOM if label == 'map' else SHEET_ZOOM)
+    missing, keys, copied = draw(folder, cell, (x, y, x + 2 * X.CELL, y + 2 * X.CELL), order_, cache, ids,
+                                 lambda label: BLOCK_ZOOM if label == 'map' else SHEET_ZOOM)
     sheet(folder, [label for label, _ in order_ if label != 'map'])
-    return cell, missing, copied
+    return cell, missing, copied, keys
+
+
+CACHE_DAYS = 30                     # a cached picture no review used for this long goes
+
+
+def prune(cache, used):
+    """Mark the cached pictures this cut used as fresh, and remove those no cut used for CACHE_DAYS."""
+    now = time.time()
+    for f in os.listdir(cache):
+        if not f.endswith(('.webp', '.json')):
+            continue
+        p = os.path.join(cache, f)
+        try:
+            if os.path.splitext(f)[0] in used:
+                os.utime(p, (now, now))
+            elif now - os.path.getmtime(p) > CACHE_DAYS * 86400:
+                os.remove(p)
+        except OSError:
+            pass
 
 
 def cmd_blocks(a):
@@ -439,12 +459,14 @@ def cmd_blocks(a):
     else:
         with ProcessPoolExecutor(n, initializer=_init) as pool:
             results = list(pool.map(block, jobs))
-    for cell, missing, _ in results:
+    for cell, missing, _, _ in results:
         for line in missing:
             print(f'{cell}: not available: {line}', file=sys.stderr)
+    if a.cache:                                   # mg cuts no cell folders since 2026-12-21: the cache is kept here
+        prune(a.cache, {k for *_, keys in results for k in keys})
     doc = {'review': review_key(), 'needed': sorted({name(c, r) for c, r in cells}, key=order), 'blocks': [
         {'name': cell, 'cells': [name(c + i, r + j) for j in (0, 1) for i in (0, 1)]}
-        for (cell, _, _), (c, r) in zip(results, places)]}
+        for (cell, *_), (c, r) in zip(results, places)]}
     with open(os.path.join(root, INDEX), 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, indent=1)
     print(f'{len(doc["needed"])} cells in {len(places)} larger pictures ({time.time() - t0:.0f} s)')
@@ -553,6 +575,15 @@ def picker(argv):
 PICKING = ('pictures', 'blocks', 'findings', 'before')
 
 
+def write_index(root, cells, extra):
+    """views/cells/index.json, the drawn cells mg counts, and game_only.json beside it."""
+    with open(os.path.join(root, GAME_ONLY), 'w', encoding='utf-8') as fh:
+        json.dump({'game_only': [name(c, r) for c, r in extra]}, fh)
+    with open(os.path.join(root, INDEX), 'w', encoding='utf-8') as fh:
+        json.dump({'drawn': [name(c, r) for c, r in cells], 'game_only': [name(c, r) for c, r in extra],
+                   'review': review_key(), 'at': time.strftime('%Y-%m-%dT%H:%M:%S')}, fh)
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] in PICKING:
@@ -564,12 +595,14 @@ def main(argv=None):
   blocks CELL [CELL ...]          cut the larger pictures that show these cells
   findings [--id F012]            crop each open finding's box into views/findings/<id>/
   before CELL [CELL ...]          the map the last review saw, at these cells
-Without a command it cuts the pictures of the cells again.''', formatter_class=argparse.RawDescriptionHelpFormatter)
+Without a command it cuts each drawn cell's own pictures, views/cells/<cell>/ (--cells H-9: only these).''', formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--cells', nargs='*', help='only these cells (H-9)')
     p.add_argument('--workers', type=int, help=f'processes cutting cells at once (default: the CPUs, at most '
                    f'{MAX_WORKERS})')
     p.add_argument('--cache', help='a folder outside the sandbox that keeps the height, texture and original pictures '
                    'between reviews')
+    p.add_argument('--index', action='store_true', help='only list the drawn cells in views/cells/index.json, cutting '
+                   'no picture (what mg runs at agent-in)')
     p.add_argument('--ids', default='all', help='the ids drawn on map and roles: traced, drawing, decor, all (default) '
                    'or none')
     a = p.parse_args(argv)
@@ -586,10 +619,16 @@ Without a command it cuts the pictures of the cells again.''', formatter_class=a
         print(f'the cells the game map draws and ours does not: not found ({e})', file=sys.stderr)
         extra = []
     cells = sorted(cells + extra, key=lambda cr: (cr[1], cr[0]))
+    root = os.path.join(BOX, 'views', 'cells')
+    if a.index:
+        os.makedirs(root, exist_ok=True)
+        write_index(root, cells, extra)
+        print(f'{len(cells)} drawn cells listed in {root}/{INDEX}, no picture cut: '
+              + ', '.join(name(c, r) for c, r in cells))
+        return 0
     if a.cells:
         want = {s.upper() for s in a.cells}
         cells = [(c, r) for c, r in cells if name(c, r) in want]
-    root = os.path.join(BOX, 'views', 'cells')
     os.makedirs(root, exist_ok=True)
     if a.cache:
         os.makedirs(a.cache, exist_ok=True)
@@ -612,13 +651,11 @@ Without a command it cuts the pictures of the cells again.''', formatter_class=a
         for f in os.listdir(a.cache):
             if f.endswith(('.webp', '.json')) and os.path.splitext(f)[0] not in used:
                 os.remove(os.path.join(a.cache, f))
-    with open(os.path.join(root, GAME_ONLY), 'w', encoding='utf-8') as fh:      # for mg's index after a part cut
-        json.dump({'game_only': [name(c, r) for c, r in extra]}, fh)
-    if not a.cells:                               # what mg counts as drawn
-        with open(os.path.join(root, INDEX), 'w', encoding='utf-8') as fh:
-            json.dump({'drawn': [name(c, r) for c, r in cells], 'game_only': [name(c, r) for c, r in extra],
-                       'review': review_key(),
-                       'at': time.strftime('%Y-%m-%dT%H:%M:%S')}, fh)
+    if a.cells:
+        with open(os.path.join(root, GAME_ONLY), 'w', encoding='utf-8') as fh:      # for mg's index after a part cut
+            json.dump({'game_only': [name(c, r) for c, r in extra]}, fh)
+    else:                                         # what mg counts as drawn
+        write_index(root, cells, extra)
     print(f'{len(cells)} cells in {root} ({time.time() - t0:.0f} s, {n} workers'
           + (f', {copied} pictures from the cache' if a.cache else '') + f'): '
           + ', '.join(name(c, r) for c, r in cells))

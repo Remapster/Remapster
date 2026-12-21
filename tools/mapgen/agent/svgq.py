@@ -89,12 +89,15 @@ class or a floor-<n> id. A piece inside a group takes the group's layer.
 or zone line, a door feature or a seam between two floor pieces (a walkway joins), and loose otherwise; a stub is a wall
 shorter than --stub px; a sliver is a floor piece under --area px² or a part of one narrower than --width px.
 
-`labels`: the text box of each label as compose draws it (the font sizes of the style guide's label classes, half an em
-a glyph), the grid lines that run through its text (every 128 px from 64: the horizontal ones, for a turned label the
-vertical ones; none may), kinks in its leader, the
-walls it crosses and the other lines, label boxes and leaders it touches.
+`labels`: the text box of each label as compose places it (the font sizes of the style guide's label classes; 0.6 em
+a glyph and 2 px each side, as real glyphs run wider than compose's average), the grid lines that run through its text
+(every 128 px from 64: the horizontal ones, for a turned label the vertical ones; none may), kinks in its leader, the
+walls it crosses and the other lines, label boxes and leaders it touches. NOT OK: a grid line through it, a wall or
+room outline it touches, a wall, room outline or decoration closer than 3 px, text within 4 px of the grid frame or
+past it, or a label over water that is not a water name. Its first line is the verdict, naming every problem.
 
-`labelspot` tries boxes every --step px within --radius of the target (default the label's anchor) and keeps those
+`labelspot` tries boxes every --step px within --radius of the target (default the game map's place its note gives as
+`gamemap: printed at (X, Y)`, else the label's anchor; with --rank the label's own size first while it fits there) and keeps those
 that lie between two grid lines, inside the area, and clear (by --clear px) of every line of the drawing and the decor
 (walls, ledges, room outlines, decorations, landmarks), every building, and every other label's box and
 leader. With --label it prints the `offset` that puts the label there.
@@ -114,6 +117,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 import tempfile
 
@@ -165,6 +169,12 @@ TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door
               'water_name': 'water', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
               'floor_link': 'exit'}
 GLYPH_EM = 0.5
+TEXT_EM, TEXT_PAD = 0.6, 2.0    # the checks' text width (2026-12-21): about 0.6 em a glyph, and 2 px each side (compose
+                                # wraps at GLYPH_EM; real glyphs of a label class run wider than its average)
+LABEL_CLEAR = 3.0               # px a label's text keeps from walls, room outlines and decoration, or it is NOT OK
+FRAME, FRAME_MARGIN = (64, 1984), 4.0    # the grid frame in px, and what a label keeps inside it
+CLEAR_LAYERS = ('walls', 'interiors', 'buildings', 'decorations', 'landmarks')
+WATER_TYPES = ('water_name', 'sea')     # labels that belong on water
 LEVEL_EM = 0.35                 # how far round the text's middle a leader may meet it, in font sizes
 KINK_PX = 5.0                   # a leader's step or slant under this reads as a mistake, not as a bend
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
@@ -845,7 +855,7 @@ def cmd_rm(a):
     if len(unnamed) > BULK:     # 235's batches of 39 and 45 took real walls with them (2026-12-20)
         out['warning'] = (f'{len(unnamed)} of them named in no open finding: a removal in bulk takes real walls with it. '
                           'Look at each in the preview; `svgq diff` lists them, `svgq add` puts one back.')
-        text.append(f'warning: {out["warning"]}')
+        text.insert(0, f'WARNING: {out["warning"]}')          # first, so no head or tail hides it (2026-12-21)
     emit(a, out, text)
 
 
@@ -884,6 +894,34 @@ def cmd_set(a):
          [f'{d.label}: {a.id}: ' + ', '.join(f'{k}={v!r}' if v else f'{k} removed' for k, v in changes)])
 
 
+PIECE_ID = re.compile(r'(floor|wall|ledge)-(t[0-9a-f]+(x\d+)?|\d+)(\.\d+)*$')     # as layout.PIECE
+KEPT_LAYERS = ('doors', 'buildings', 'decorations', 'stairs', 'water')   # as layout: not the cartographer's, kept as is
+
+
+def compose_refuses(d, el):
+    """What compose's reading of an area layout (layout.from_px) would refuse in a piece added to an area group of a px
+    drawing: its id, its data-layer, a group. [] for decor and the older layered files."""
+    if d.kind != 'drawing' or d.layered or not d.px:
+        return []
+    name, layer = el.get('id') or f'a <{local(el)}> with no id', el.get('data-layer')
+    out = []
+    if local(el) == 'g':
+        out.append(f'{name}: an area group holds its pieces themselves, no groups')
+    if layer in KEPT_LAYERS:
+        return out
+    if not PIECE_ID.match(el.get('id') or ''):
+        out.append(f'{name}: name a piece by its kind and a number (floor-149, wall-388, ledge-232) or keep a traced '
+                   f'line\'s id (wall-t3f9a, cut: wall-t3f9a.1)')
+    if layer is not None and not (FLOOR_LAYER.match(layer) or layer in DRAWING_LAYERS):
+        out.append(f'{name}: data-layer is floor-L0, floor-L1, ..., context or interiors for a floor, walls or '
+                   f'walls-hidden for a wall or ledge, not {layer}')
+    for x in el.iter():
+        if x is not el and isinstance(x.tag, str) and x.get('data-layer'):
+            out.append(f'{name}: data-layer goes on the element directly in the area group')
+            break
+    return out
+
+
 def cmd_add(a):
     path = edit_target(a)
     d = Doc(path, show_path(path))
@@ -904,6 +942,9 @@ def cmd_add(a):
         for x in c.iter():
             if x.get('id') in d.by_id:
                 raise Wrong(f'id {x.get("id")} is taken in {d.label}')
+    bad = [why for c in new for why in compose_refuses(d, c)]
+    if bad:
+        raise Wrong(f'compose would refuse it: {"; ".join(bad)}')
     after = d.by_id.get(a.after) if a.after else None
     if a.after and (after is None or after.getparent() is not group):
         raise Wrong(f'--after {a.after}: no such element in {a.area}')
@@ -1322,7 +1363,16 @@ def label_layout(lab):
     x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
     y0 = top - size * 0.8
     return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'size': size, 'lines': lines, 'rotate': lb.get('rotate'),
-            'box': (x0, y0, x0 + w, y0 + total * size * 1.05)}
+            'box': (x0, y0, x0 + w, y0 + total * size * 1.05), 'align': anchor}
+
+
+def text_shape(lay):
+    """The label's text as the checks measure it (2026-12-21): compose's box widened to TEXT_EM a glyph and TEXT_PAD
+    each side, from the same anchor."""
+    x0, y0, x1, y1 = lay['box']
+    w = (x1 - x0) * TEXT_EM / GLYPH_EM + 2 * TEXT_PAD
+    a = {'start': x0 - TEXT_PAD, 'end': x1 + TEXT_PAD - w}.get(lay.get('align'), (x0 + x1 - w) / 2)
+    return label_shape({**lay, 'box': (a, y0, a + w, y1)})
 
 
 def label_shape(lay):
@@ -1440,8 +1490,16 @@ def exit_labels(near=None):
     return []
 
 
+def water_areas(ds):
+    """The water drawn in the files (decor's `water` layer), one shape."""
+    w = [it.area for d in ds for it in d.items if it.layer == 'water' and not it.area.is_empty]
+    return shapely.union_all(w) if w else None
+
+
 def label_rows(labels, ds, others=()):
     obs = obstacles(ds)
+    water = water_areas(ds)
+    lo, hi = FRAME[0] + FRAME_MARGIN, FRAME[1] - FRAME_MARGIN
     shapes = {}
     for lab in list(labels) + list(others):
         lay = label_layout(lab)
@@ -1454,7 +1512,8 @@ def label_rows(labels, ds, others=()):
         if lay is None:
             rows.append({'id': lid, 'text': None, 'box': None, 'problem': 'no anchor, or a text only compose knows'})
             continue
-        r, lead = shapes[lid]
+        _, lead = shapes[lid]
+        r = text_shape(lay)
         b = r.bounds
         up = turned(lay)
         grid = grid_lines(b[0], b[2], True) if up else grid_lines(b[1], b[3])
@@ -1465,11 +1524,20 @@ def label_rows(labels, ds, others=()):
                                                                                                  and r.intersects(ld))))
         lead_walls = sorted({n for what, n, g in obs if what == 'walls' and lead is not None
                              and lead.intersects(g)}) if lead is not None else []
+        # a line through it too (walls and outlines that cross it are named above); a building by its edge
+        close = sorted({(round(dd, 1), n) for what, n, g in obs if what in CLEAR_LAYERS
+                        for dd in [(g.boundary if g.geom_type in ('Polygon', 'MultiPolygon') else g).distance(r)]
+                        if dd < LABEL_CLEAR and not (dd == 0 and what in ('walls', 'interiors'))})
+        frame = [side for side, out in (('left', b[0] < lo), ('top', b[1] < lo), ('right', b[2] > hi),
+                                        ('bottom', b[3] > hi)) if out]
+        wet = (water is not None and lab.get('type') not in WATER_TYPES and r.intersects(water)
+               and r.intersection(water).area > 0.05 * r.area)
         rows.append({'id': lid, 'text': ' / '.join(lay['lines']), 'box': [round(v, 1) for v in b],
                      'gridlines': [{'x' if up else 'y': y, 'where': w} for y, w in grid], 'walls': walls,
                      'outlines': outlines, 'lines': lines,
                      'labels': over, 'leader_walls': lead_walls, 'leader_kinks': kinks(lead) if lead is not None else [],
-                     'ok': not grid and not walls and not outlines})
+                     'close': [{'px': d_, 'to': n} for d_, n in close], 'off_frame': frame, 'over_water': wet,
+                     'ok': not grid and not walls and not outlines and not close and not frame and not wet})
     return rows
 
 
@@ -1500,6 +1568,11 @@ def cmd_labels(a):
                 for g in r['gridlines']]
         bad += [f'crosses the wall {w}' for w in r['walls']]
         bad += [f'touches the room outline {w}' for w in r.get('outlines', [])]
+        bad += [f'{c["px"]:g} px from {c["to"]} (under {LABEL_CLEAR:g})' for c in r.get('close', [])]
+        bad += [f'within {FRAME_MARGIN:g} px of the grid frame or past it, on the {", ".join(r["off_frame"])}']\
+            if r.get('off_frame') else []
+        bad += ['over water'] if r.get('over_water') else []
+        r['problems'] = bad
         note = [f'touches {x}' for x in r['lines']] + [f'overlaps label {x}' for x in r['labels']]
         note += [f'its leader crosses the wall {w}' for w in r['leader_walls']]
         note += [f'its leader {k}' for k in r['leader_kinks']]
@@ -1507,7 +1580,12 @@ def cmd_labels(a):
         text += [f'    {x}' for x in bad + note]
         if a.full:
             text += [f'    {x}' for x in _labels_mod().full_text(r)]
-    text.append(f'{sum(1 for r in rows if r.get("ok"))} of {len(rows)} labels clear of grid lines, walls and room outlines')
+    text.append(f'{sum(1 for r in rows if r.get("ok"))} of {len(rows)} labels clear of grid lines, walls, room outlines, '
+                f'decoration (by {LABEL_CLEAR:g} px), the frame\'s edge and water')
+    bad = [r for r in rows if not r.get('ok')]       # verdict first (2026-12-21): every problem on the first line
+    text.insert(0, (f'labels: NOT OK, {len(bad)} of {len(rows)}: ' + '; '.join(
+        f'{r["id"]} ' + (', '.join(r.get('problems') or []) or r.get('problem') or 'NOT OK') for r in bad))
+        if bad else f'labels: OK: all {len(rows)} labels clear')
     emit(a, rows, text)
 
 
@@ -1589,14 +1667,14 @@ def cmd_labelspot(a):
         lay = label_layout(lab)
         if lay is None:
             raise Wrong(f'{a.label}: no anchor, or a text only compose knows')
-        b = label_shape(lay).bounds
+        b = text_shape(lay).bounds                # as `labels` measures it
         size = (b[2] - b[0], b[3] - b[1])
     elif a.text:
         fake = {'type': a.type, 'anchor': {'map': [0, 0]}, 'label': {'text': a.text.replace('\\n', '\n'),
                                                                      'wrap': a.wrap}}
         if a.style:
             fake['style'] = a.style
-        b = label_layout(fake)['box']
+        b = text_shape(label_layout(fake)).bounds
         size = (b[2] - b[0], b[3] - b[1])
     elif a.size:
         size = tuple(a.size)
@@ -1636,6 +1714,55 @@ def cmd_labelspot(a):
         text.append(f'  none within {a.radius:g} px: widen --radius, wrap the text, or try --rank (the best boxes '
                     'with what they cross, a leader, a wrap and one class smaller)')
     emit(a, {'size': [round(v, 1) for v in size], 'target': list(target), 'spots': found}, text)
+
+
+# ---- finish ----------------------------------------------------------------------------------------------------------------
+
+def floor_layers(path):
+    """The layers with a height map beside the drawing (or beside svgq): L0, L1, rooms, ..."""
+    for d in (os.path.dirname(os.path.dirname(os.path.abspath(path))), os.path.dirname(os.path.abspath(path)), HERE):
+        names = sorted(n[len('heightmap.'):-len('.json')] for n in os.listdir(d)
+                       if n.startswith('heightmap.') and n.endswith('.json'))
+        if names:
+            return names
+    return []
+
+
+def cmd_finish(a):
+    """lint, drops on every layer, reach and doors, one after another, as each runs alone; the verdicts first."""
+    path = drawing(a).path                        # out/drawing.svg when there is one, as lint
+    here = os.path.dirname(os.path.abspath(__file__))
+    me, measure = os.path.join(here, 'svgq.py'), os.path.join(here, 'measure.py')
+    runs = [('lint', [me, 'lint', '-f', path]), ('reach', [me, 'reach', '-f', path]),
+            ('doors', [me, 'doors', '-f', path])]
+    if os.path.exists(measure):
+        runs[1:1] = [(f'drops {n}', [measure, 'drops', '0', '0', str(SIZE), str(SIZE), '--layer', n, '--drawing', path])
+                     for n in floor_layers(path)]
+    verdicts, parts = [], []
+    for name, args in runs:
+        r = subprocess.run([sys.executable, *args], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        lines = r.stdout.rstrip().splitlines()
+        if r.returncode:
+            v = f'{name}: did not run: ' + ' '.join((r.stderr.strip().splitlines() or ['?'])[-1:])
+        elif name == 'lint':
+            last = lines[-1].split(': ', 1)[-1] if lines else ''
+            v = 'lint: OK: nothing found' if last in ('', 'nothing found') else f'lint: NOT OK, {last}'
+        elif name.startswith('drops'):
+            m = re.search(r': (\d+) drops', lines[0]) if lines else None
+            n = int(m.group(1)) if m else None
+            v = f'{name}: OK: no drop without a line' if n == 0 else \
+                f'{name}: NOT OK, {n} drops with no drawn line near' if n else f'{name}: {lines[0] if lines else "?"}'
+        else:
+            v = lines[0] if lines else f'{name}: no output'
+        verdicts.append(v)
+        parts.append((name, lines + ([f'({x})' for x in r.stderr.strip().splitlines()[-3:]] if r.returncode else [])))
+    bad = [v for v in verdicts if ' OK' not in v.split(',')[0] or 'NOT OK' in v]
+    head = f'finish: NOT OK, {len(bad)} of {len(verdicts)} checks to look at' if bad else \
+        f'finish: OK: all {len(verdicts)} checks clear'
+    text = [head] + [f'  {v}' for v in verdicts]
+    for name, lines in parts:
+        text += ['', f'== {name} =='] + lines
+    emit(a, {'ok': not bad, 'verdicts': verdicts, 'checks': {n: ls for n, ls in parts}}, text)
 
 
 # ---- the command line ------------------------------------------------------------------------------------------------------
@@ -1681,6 +1808,8 @@ def parser():
     s.add_argument('--stub', type=float, help='px: a shorter wall is a stub (default 2 yalm)')
     s.add_argument('--width', type=float, help='px: a narrower part of a floor is a sliver (default 1 yalm)')
     s.add_argument('--min-area', type=float, help='px²: a smaller floor piece is a sliver (default 4 yalm²)')
+    sub.add_parser('finish', parents=[common], help='lint, drops on every layer, reach and doors in one go, the verdicts '
+                   'first (a report: it blocks nothing)')
     s = sub.add_parser('diff', parents=[common], help='what changed between two SVGs (or labels files)')
     s.add_argument('files', nargs='*', metavar='OLD NEW', help='default: each placed file against its copy in out/')
     g = s.add_mutually_exclusive_group()
@@ -1725,7 +1854,8 @@ def parser():
     s.add_argument('--within', help='or inside this element or area group (its floors and rooms)')
     s.add_argument('--radius', type=float, default=160.0, help='px from the target to look (160)')
     s.add_argument('--step', type=float, default=2.0, help='px between tries (2)')
-    s.add_argument('--clear', type=float, default=2.0, help='px to keep from every line (2)')
+    s.add_argument('--clear', type=float, default=LABEL_CLEAR, help=f'px to keep from every line ({LABEL_CLEAR:g}, as '
+                   '`labels`)')
     s.add_argument('-n', type=int, default=5, help='how many to print (5)')
     s.add_argument('--rank', action='store_true', help='every box near, best first by what it and a leader to the '
                    'anchor cross, grid lines, leader length and distance; tries a wrap and one class smaller')
@@ -1793,7 +1923,7 @@ def run_helper(a):
 
 
 COMMANDS = {'list': cmd_list, 'show': cmd_show, 'at': cmd_at, 'floor': cmd_floor, 'rm': cmd_rm, 'set': cmd_set,
-            'add': cmd_add, 'lint': cmd_lint, 'diff': cmd_diff, 'labels': cmd_labels, 'labelspot': cmd_labelspot,
+            'add': cmd_add, 'lint': cmd_lint, 'finish': cmd_finish, 'diff': cmd_diff, 'labels': cmd_labels, 'labelspot': cmd_labelspot,
             'reach': lambda a: extension('svgreach').cmd_reach(a), 'doors': lambda a: extension('svgreach').cmd_doors(a)}
 
 

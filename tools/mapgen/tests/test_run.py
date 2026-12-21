@@ -164,7 +164,8 @@ class Loops(Base):
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
         rounds = SN.load(self.b)['rounds']
         self.assertEqual([(x['n'], x['route'] and x['route']['first']) for x in rounds], [(1, 'cartographer'), (2, None)])
-        self.assertIn('compose_s', rounds[0])
+        self.assertTrue(all('compose_s' in x for x in rounds))              # each review's own compose (234)
+        self.assertNotIn('compose_s_next', SN.load(self.b))
         with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:
             body = fh.read()
         for word in ('The run ended: review 2: no open med+.', 'Open lows, for the owner', 'Data and compose findings',
@@ -961,14 +962,16 @@ class Claude(Base):
         os.remove(slow)
         os.killpg(e['pid'], 9)
 
-    def test_only_the_reviewer_compacts_late(self):
-        """The reviewer's auto-compact window is 800K tokens, new or resumed; the other roles keep claude's default."""
+    def test_the_reviewer_and_cartographer_compact_late(self):
+        """The reviewer's and the cartographer's auto-compact window is 800K tokens, new or resumed; the other roles keep
+        claude's default."""
         self.step(launcher=self.how)
         self.finished()
         for new in (True, False):
-            cmd = self.how.command(self.b, 'reviewer', 'Map key: 900', 's', new, self.root)
-            self.assertEqual(cmd[cmd.index('--autocompact') + 1], '800000')
-            for role in ('surveyor', 'cartographer', 'decorator'):
+            for role in ('reviewer', 'cartographer'):
+                cmd = self.how.command(self.b, role, 'Map key: 900', 's', new, self.root)
+                self.assertEqual(cmd[cmd.index('--autocompact') + 1], '800000')
+            for role in ('surveyor', 'decorator'):
                 self.assertNotIn('--autocompact', self.how.command(self.b, role, 'Map key: 900', 's', new, self.root))
 
     def test_a_long_message_points_to_start_md(self):

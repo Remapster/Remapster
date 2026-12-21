@@ -106,4 +106,4 @@ Answer each finding in `out/replies.json`, in the form the message shows. Use `r
 
 You have looked at the preview of every part of the map, each note and finding has its answer, and the map would guide a player.
 
-Before you finish, these look over the whole map for you, if you want them: `svgq.py lint` (loose ends), `measure.py drops 64 64 1984 1984 --layer L0 --drawing` (each layer), `svgq.py reach` (exits cut off) and `svgq.py doors` (doors shut since the last round).
+Before you finish, these look over the whole map for you, if you want them: `svgq.py lint` (loose ends), `measure.py drops 64 64 1984 1984 --layer L0 --drawing` (each layer), `svgq.py reach` (exits cut off) and `svgq.py doors` (doors shut since the last round). `./mgpy svgq.py finish` runs all of them, every layer's drops too, and prints their verdicts first.

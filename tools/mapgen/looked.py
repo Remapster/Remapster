@@ -11,7 +11,8 @@ single cell's picture with its 8 neighbours, counts for the cell in its middle. 
 
 **The cells a review needs** (`needed`, kept in run.json when the pictures are cut): every drawn cell in a full review (the
 first and the last of a loop, or when mg cannot say what changed); in the others the changed cells and their neighbours,
-and the places of the open findings, the new notes and the new handoffs.
+and the places of the open findings (a finding's own cell and the drawn cells in its box), the new notes and the new
+handoffs.
 
 **What follows** (`verdict`). With every needed cell opened the review goes on. The first time one is missing, mg sends the
 same session back with the list. After that ENOUGH of them is enough; below it, or without a transcript, the run stops for
@@ -111,7 +112,11 @@ def needed(folder, drawn, changed, handoffs=None):
     out = set(changed)
     for f in (_json(os.path.join(folder, 'findings.json')) or {}).get('findings', []):
         if f.get('status') == 'open' and (f.get('box') or f.get('cell')):
-            out |= set(box_cells(f.get('box') or cell_box(f['cell'])))      # also where nothing is drawn: it may be missing
+            # its own cell, where something may be missing, and the drawn cells in its box: not the empty paper under a
+            # large box (244's F003 made 81 cells of 34; 2026-12-21)
+            own = set(box_cells(cell_box(f['cell']))) if f.get('cell') else set()
+            inside = set(box_cells(f['box'])) & set(drawn) if f.get('box') else set()
+            out |= own | inside or set(box_cells(f['box']))
     places = []
     for key in asked.get('new_notes', []):
         role, _, nid = key.partition(':')

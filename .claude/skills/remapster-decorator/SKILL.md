@@ -69,7 +69,7 @@ Put each thing in the group of its area and name its layer: `water`, `landmarks`
 ## The labels
 
 - The text comes from a file here, never from memory. `note` says which: `gamemap:`, `brief:`, `notes:`, `zone:` or `exits:`.
-- A label sits between two of the grid's horizontal lines (every 128 px from y = 64), one turned on its side between two vertical ones, and never crosses a wall. If it does not fit: wrap it, make it a size smaller by giving it the next smaller type (`skill/labels.md`), or move it out and give it a leader. `labelspot --rank` proposes these.
+- A label sits between two of the grid's horizontal lines (every 128 px from y = 64), one turned on its side between two vertical ones, and never crosses a wall. Put it where the game map prints it, at the game map's size, and write that place in `note` as `gamemap: printed at (X, Y)`: `labelspot --rank` starts there. Only if it does not fit there: wrap it, make it a size smaller by giving it the next smaller type (`skill/labels.md`), or move it out and give it a leader, and say why in `note`.
 - A label on or beside what it names needs no leader.
 - A shop's leader ends on that room's floor. It may cross one line, the room's outline or the street's edge. It never runs along a line, and two leaders never run side by side closer than 12 px.
 - The exit labels are in `labels.json` from the start. They are yours: move them to fit, inside the frame (64 to 1984), and keep their `id`, `link` and arrow.
