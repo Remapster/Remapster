@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image
 from shapely.geometry import Point, box
 
-from tools.mapgen import brief, imgio, notes, review, sandbox, session
+from tools.mapgen import brief, imgio, notes, review, sandbox, sandgit, session
 from tools.mapgen import notes as N
 from tools.mapgen import layout as LY
 from tools.mapgen.bundle import Bundle, feature
@@ -97,6 +97,152 @@ class Sandbox(unittest.TestCase):
         return os.path.join(self.folder, *p)
 
 
+@unittest.skipUnless(HAVE_GIT, 'needs git')
+class GitTests(Sandbox):
+    """A git repository in each sandbox (the owner, 2026-12-20): made at agent-in with everything as its first commit,
+    what the role left committed at agent-out, kept over refreshes and a fresh start."""
+    def git(self, *args):
+        return subprocess.run(['git', '-C', self.folder, *args], capture_output=True, text=True).stdout
+
+    def subjects(self):
+        return self.git('log', '--format=%s').splitlines()
+
+    def test_the_first_commit_holds_everything(self):
+        self.assertEqual(self.subjects(), ['agent-in: round 1 of the cartographer, as mg placed it'])
+        files = self.git('ls-files').split()
+        for rel in ('START.md', 'brief.md', 'MANIFEST.txt', 'skill/SKILL.md'):
+            self.assertIn(rel, files)
+        self.assertEqual(self.git('log', '--format=%an <%ae>').strip(), 'mg <mg@remapster.invalid>')
+        self.assertEqual(self.git('config', 'user.name').strip(), 'mg')    # an agent's own commits too
+        self.assertEqual(self.git('remote').strip(), '')                  # nothing to push to
+        self.assertFalse(os.access(self.path('skill', 'SKILL.md'), os.W_OK))
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_mgs_pictures_stay_out_and_the_roles_files_go_in(self):
+        """The pictures mg makes and can make again are left out (the owner, 2026-12-20): those it places, the cell
+        pictures it cuts, compose's preview. The files stay in the folder; everything the role writes is committed."""
+        pics = [rel for rel in os.listdir(self.folder) if rel.endswith(('.webp', '.png', '.npy'))]
+        self.assertTrue(pics)
+        self.assertFalse(set(pics) & set(self.git('ls-files').split()), pics)
+        mg_made = [('views', 'cells', 'H-8', 'sheet.webp'), ('views', 'blocks', 'b1.png'), ('preview', 'map.png')]
+        mine = [('views', 'mine.png'), ('out', 'drawing.svg'), ('scratch', 'try.py'), ('views', 'cells', 'index.json'),
+                ('preview', 'map.svg')]
+        for parts in mg_made + mine:
+            os.makedirs(self.path(*parts[:-1]), exist_ok=True)
+            with open(self.path(*parts), 'w') as fh:
+                fh.write(PX_DRAWING if parts[-1] == 'drawing.svg' else 'x')
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(self.subjects()[0], 'agent-out: what the cartographer left after round 1')
+        files = set(self.git('ls-files').split())
+        self.assertFalse({'/'.join(p) for p in mg_made} & files)
+        self.assertLessEqual({'/'.join(p) for p in mine}, files)
+        self.assertNotIn('views/cells/H-8/sheet.webp', self.git('log', '--all', '--name-only', '--format='))
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x',
+                                            'text': 'The gate is open.'})
+        sandbox.build(self.b, self.repo.root, pin=False)                          # a refresh: still out
+        self.assertEqual(self.subjects()[0], 'inputs for round 2')
+        self.assertFalse(set(pics) & set(self.git('ls-files').split()))
+        sandgit.commit(self.folder, 'round 2: the sandbox as the cartographer gets it')     # as advance.launch
+        self.git('reset', '--hard')                                               # an undo leaves mg's pictures
+        self.assertTrue(all(os.path.exists(self.path(p)) for p in pics))
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_agent_out_commits_what_is_left_even_when_it_refuses(self):
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING.replace('</g>', ''))                          # does not parse
+        with open(self.path('scratch', 'try.py'), 'w') as fh:
+            fh.write('print(1)')
+        with self.assertRaises(SystemExit):
+            sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(self.subjects()[0], 'agent-out: what the cartographer left after round 1')
+        self.assertIn('scratch/try.py', self.git('ls-files').split())
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        self.assertEqual(len(self.subjects()), 3)
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, '.git')))       # out/'s outputs only
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        self.assertEqual(len(self.subjects()), 3)                                  # nothing new: no empty commit
+
+    def test_a_refresh_and_a_fresh_start_keep_the_history(self):
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)
+        sandbox.take_out(self.b, self.repo.root)
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x',
+                                            'text': 'The gate is open.'})
+        sandbox.build(self.b, self.repo.root, pin=False)                          # a resume: new inputs
+        self.assertEqual(self.subjects()[0], 'inputs for round 2')
+        self.assertIn('cartographer.notes.json', self.git('show', '--name-only', '--format=', 'HEAD').split())
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        os.makedirs(self.path('scratch', 'old'))
+        with open(self.path('scratch', 'old', 'x.py'), 'w') as fh:
+            fh.write('x')
+        sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        subjects = self.subjects()
+        self.assertEqual(subjects[0], 'agent-in: round 3 of the cartographer starts over from nothing')
+        self.assertEqual(subjects[-1], 'agent-in: round 1 of the cartographer, as mg placed it')
+        self.assertNotIn('scratch/old/x.py', self.git('ls-files').split())        # gone, and in the history
+        self.assertEqual(self.git('show', 'HEAD~1:scratch/old/x.py'), 'x')
+
+    def test_an_undo_of_the_whole_folder_after_the_launch(self):
+        """mg commits just before it starts the role, after its last writes (START.md, MANIFEST.txt, the cells): a
+        `git reset --hard` or `git stash` by the agent then leaves a sandbox agent-out takes."""
+        from tools.mapgen import advance
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x', 'text': 'Open.'})
+        sandbox.build(self.b, self.repo.root, pin=False)                          # a refresh: new inputs
+        sandbox.set_start(self.b, 'cartographer', self.folder, self.repo.root)
+
+        class Launcher:
+            def launch(self, *a):
+                pass
+        advance.launch(self.b, 'cartographer', Launcher(), [], self.repo.root)
+        self.assertEqual(self.git('status', '--porcelain'), '')
+        self.assertEqual(self.subjects()[0], 'round 2: the sandbox as the cartographer gets it')
+        with open(self.path('out', 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)
+        self.git('stash', '-u')
+        self.git('reset', '--hard')
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        self.git('stash', 'pop')
+        self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+
+    def test_l11_looks_into_the_history(self):
+        """An art file committed and deleted stays in the history; one in .git/ too; a .git that is a link is no
+        repository of the sandbox's."""
+        with open(self.path('scratch', 'art.png'), 'w') as fh:
+            fh.write('x')
+        sandgit.commit(self.folder, 'oops')
+        os.remove(self.path('scratch', 'art.png'))
+        sandgit.commit(self.folder, 'gone')
+        self.assertIn('scratch/art.png (in the .git history): an art file',
+                      sandbox.verify(self.folder, self.repo.root, pin=False))
+        with open(self.path('.git', 'art.webp'), 'w') as fh:
+            fh.write('x')
+        self.assertIn('.git/art.webp: an art file', sandbox.verify(self.folder, self.repo.root, pin=False))
+        other = tempfile.mkdtemp(dir=self.repo.root)
+        shutil.move(self.path('.git'), os.path.join(other, '.git'))
+        os.symlink(os.path.join(other, '.git'), self.path('.git'))
+        self.assertIn(".git: .git is a link, not the sandbox's own repository",
+                      sandbox.verify(self.folder, self.repo.root, pin=False))
+        self.assertIsNone(sandgit.commit(self.folder, 'into the other'))
+        self.assertIsNone(sandgit.init(self.folder, 'into the other'))
+
+    def test_a_fresh_start_stopped_half_way_keeps_the_history(self):
+        aside = os.path.join(self.b.root, '.agent-in.git')
+        shutil.move(self.path('.git'), aside)                                     # as a --force stopped there
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertFalse(os.path.exists(aside))
+        self.assertEqual(self.subjects()[-1], 'agent-in: round 1 of the cartographer, as mg placed it')
+
+    def test_the_archive_keeps_it(self):
+        import tarfile
+        from tools.mapgen import archive as A
+        session.update_run(self.b, 'cartographer', end='then')
+        p = A.archive(self.b, today='2026-12-20', force=True)
+        with tarfile.open(p) as tf:
+            self.assertTrue(any(n.endswith('/agent-in/.git/HEAD') for n in tf.getnames()))
+
+
 class BriefTests(Sandbox):
     def test_facts(self):
         with open(brief.path(self.b)) as fh:
@@ -139,7 +285,9 @@ class BriefTests(Sandbox):
                                     {**new, 'text': 'No ledge.'}, {**new, 'text': 'A loose end.'}]}, 1, 1)
         F.add_replies(doc, 'cartographer', [{'id': 'F001', 'reply': 'fixed', 'text': 'Joined it. And more.'},
                                             {'id': 'F002', 'reply': 'question', 'text': 'Which one?'}], 1, 1)
-        F.merge_delta(doc, {'new': [], 'changes': [{'id': 'F001', 'status': 'fixed', 'why': 'joined'}]}, 1, 2)
+        F.merge_delta(doc, {'new': [], 'changes': [{'id': 'F001', 'status': 'fixed', 'why': 'joined'},
+                                                   {'id': 'F003', 'status': 'withdrawn', 'why': 'not there'}]}, 1, 2)
+        F.add_replies(doc, 'cartographer', [{'id': 'F003', 'reply': 'refused', 'text': 'It is joined.'}], 1, 2)
         F.person(doc, 'F002', 'Spalose', 'The east one.')
         F.save(self.b, doc)
         text = brief.text(self.b, self.repo.root)
@@ -156,7 +304,7 @@ class BriefTests(Sandbox):
         self.assertIn('- F001 (cartographer, H-8/b3, fixed): The wall stops short. / cartographer, fixed: Joined it. / '
                       'reviewer: joined', text[text.index('## Done'):])
         self.assertNotIn('More words', text)
-        self.assertNotIn('F003', text)                                              # open, not answered: in the message
+        self.assertNotIn('F003', text)                       # withdrawn: nothing to keep (230's brief had 9 of 12)
         self.assertIsNone(sandbox.TRACES.search(text))
         self.assertEqual([(x['from'], x['id']) for x in N.handoffs_to_reviewer(self.b)],
                          [('cartographer', 'trim'), ('cartographer', 'look'), ('decorator', 'wall')])
@@ -705,6 +853,15 @@ class RefreshTests(Sandbox):
         self.assertTrue(os.path.exists(self.path('previous', 'r1', 'brief.md')))
         runs = session.runs(self.b, 'cartographer')
         self.assertEqual([r['round'] for r in runs], [1, 2, 3, 4])
+        session.update_run(self.b, 'cartographer', end='then')
+        p = N.notes_path(self.b, 'cartographer')                               # a person removes the note
+        with open(p) as fh:
+            doc = json.load(fh)
+        sandbox._unlock(p) if not os.access(p, os.W_OK) else None
+        with open(p, 'w') as fh:
+            json.dump({**doc, 'notes': []}, fh)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertIn('Notes removed since your last run: cartographer:gate. They no longer hold', self.start())
 
     def test_peoples_edits_win(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:

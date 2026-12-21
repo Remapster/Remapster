@@ -473,6 +473,7 @@ class Sandbox(unittest.TestCase):
         session.start_run(self.b, 'cartographer', None, end='then')
         for step in ('cartographer', 'decorator', 'compose'):
             R.step_done(self.b, step)
+        session.step(self.b, 'compose', time.time(), ok=True)
 
         def put(name, text):
             with open(os.path.join(self.b.zone, name), 'w') as fh:
@@ -487,7 +488,12 @@ class Sandbox(unittest.TestCase):
                 self.assertEqual(fh.read(), seen)
             with open(self.path('START.md')) as fh:
                 start = fh.read()
-            self.assertIn('Roles that reran: cartographer.', start)
+            self.assertIn('Roles that reran: cartographer; compose ran after them (', start)     # 235's review 2
+            e = {'roles_reran': ['cartographer'], 'composed': '2026-12-20T18:44:55',
+                 'roles_after': '2026-12-20T18:50:00'}
+            self.assertIn('but a role ran again after it', session._composed(e))
+            self.assertIn('compose did not run', session._composed({**e, 'composed': None}))
+            self.assertEqual(session._composed({}), '')
             self.assertRegex(start, r'Inputs changed: [^\n]*labels\.json, map\.svg')
             self.assertIn('your out/ is as you left it', start)
             with open(self.path('out', 'review-delta.json')) as fh:
@@ -725,7 +731,7 @@ class Sandbox(unittest.TestCase):
     def test_agent_in_cuts_the_cells_and_reuses_what_did_not_change(self):
         """SPEC 29, tooling plan B.2: mg cuts every drawn cell for the first review; after a refresh only the cells
         whose map changed and their neighbours, the height, texture and original pictures copied from the run folder's
-        cells-cache/; the map the last review saw only when asked for."""
+        <cache>/cells/; the map the last review saw only when asked for."""
         line, cut = sandbox.cut_cells(self.b, self.folder, workers=2)
         self.assertRegex(line, r'^\d+ cells in .* 2 workers, 0 pictures from the cache\)')
         self.assertEqual(cut, 'all')
@@ -735,7 +741,8 @@ class Sandbox(unittest.TestCase):
         with open(self.path('views', 'cells', 'index.json')) as fh:
             self.assertEqual(sorted(json.load(fh)['drawn']), cells)
         self.assertIn('sheet.webp', os.listdir(self.path('views', 'cells', cells[0])))
-        cache = os.path.join(self.b.root, sandbox.CELLS_CACHE)
+        cache = os.path.join(self.b.cache, sandbox.CELLS_CACHE)
+        self.assertFalse(os.path.abspath(cache).startswith(os.path.abspath(self.b.root) + os.sep))   # fresh keeps it
         kept = sorted(os.listdir(cache))
         with open(self.path('views', 'blocks', 'index.json')) as fh:   # the larger pictures show every drawn cell
             blocks = json.load(fh)

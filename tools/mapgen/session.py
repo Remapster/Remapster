@@ -348,6 +348,11 @@ def changed_notes(old, new):
     return [k for k, h in new.items() if old.get(k) != h]
 
 
+def removed_notes(old, new):
+    """Ids of notes in the first note_hashes map and gone from the second (a person removed them)."""
+    return [k for k in (old or {}) if k not in new]
+
+
 def part_due(e):
     """Whether the run `e` was sent back to its session (advance.send_back) and that is not started yet."""
     return e.get('part', 1) > 1 and not e.get('launched')
@@ -465,6 +470,31 @@ def _saved(e):
             + ', '.join(f'{rel} in {at}' for rel, at in sorted(s.items())) + '.'] if s else []
 
 
+def _composed(e):
+    """Whether compose ran since the last review (sandbox.build): 235's review 2 said it had not."""
+    if 'composed' not in e:                       # a run recorded before 2026-12-20
+        return ''
+    if e['composed'] and e.get('roles_after') and e['composed'] < e['roles_after']:
+        return (f'; compose ran ({e["composed"]}), but a role ran again after it ({e["roles_after"]}): map.svg may '
+                'not show its last outputs')
+    if e['composed']:
+        return (f'; compose ran{" after them" if e.get("roles_reran") else ""} ({e["composed"]}): map.svg is made '
+                'from the outputs as they are')
+    return '; compose did not run since your last review'
+
+
+def _removed(e, reviewer=False):
+    """The notes a person removed since the role's last run: what they said no longer holds."""
+    gone = e.get('notes_removed')
+    if not gone:
+        return []
+    if reviewer:
+        return [f'Notes removed since your last review: {_list(gone)}. They no longer hold: do not check the map '
+                'against them.']
+    return [f'Notes removed since your last run: {_list(gone)}. They no longer hold: undo nothing you did for them '
+            'unless the drawing is wrong without them, and do not follow them from memory.']
+
+
 def _not_drawn(bundle, role, e):
     """The stairs and door symbols agent-out found in what the role's last round left (sandbox.take_out, a report)."""
     prev = [r for r in runs(bundle, role) if r.get('round', 0) < e['round']]
@@ -500,12 +530,13 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
             *_prior(e),
             *_told(bundle),
             *([e['feedback']] if e.get('part', 1) > 1 else _failed(e)),
-            f'Roles that reran: {_list(reran)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
+            f'Roles that reran: {_list(reran)}{_composed(e)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
             f'Cells changed: {cells_text}.',
             *_needed(e),
             *_not_drawn_review(bundle),
             f'Open findings: {open_counts(bundle)}; replies since your last '
             f'review: {_list(e.get("replies", []))}. Notes changed: {_list(e.get("notes_changed", []))}.']
+            + _removed(e, reviewer=True)
             + (['The inputs changed before this review was taken: your out/ is as you left it, bring it up to date.']
                if e.get('out_kept') else []) + _saved(e))
     lines = [f'Round {k} of map {bundle.map}. {_session(e)}, same folder; START.md repeats this.']
@@ -537,6 +568,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
         lines.append(f'Notes for you, in {role}.notes.json: {_list(e["notes"])}.')
     else:
         lines.append(f'Notes changed since your last run: {_list(e.get("notes_changed", []))}.')
+        lines += _removed(e)
     for w in e.get('remap', []):
         lines.append(f'Traced ids: {w}')
     lines += _saved(e)

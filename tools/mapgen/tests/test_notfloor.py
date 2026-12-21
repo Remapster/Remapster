@@ -4,6 +4,7 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 from types import SimpleNamespace
 
 import numpy as np
@@ -85,6 +86,25 @@ class OpTests(unittest.TestCase):
             self.assertEqual(int(m.sum()), int((sp['h'] == 1.5).sum()))
         self.assertFalse(NF.match({'names': ['crate*']}, sp, FRAME, lambda: sc).any())
         self.assertFalse(NF.match({'names': ['cart_*'], 'h': [3, 4]}, sp, FRAME, lambda: sc).any())
+
+    def test_a_shells_walls_mark_no_floor(self):
+        """235's oval roofs: a shell's steep sides reach down to the street beside it. Only the floor on its top is
+        marked, so its height range is the roof's, not floor to roof."""
+        sp = join(grid(0, 400, 50, 450, 0.0), grid(20, 420, 30, 430, 6.0))
+        sp['cell_u2'] = 0.25
+        x0, n0, x1, n1 = 20.5, 82.5, 29.5, 91.5                                    # v 420.5..429.5
+        top = quad(x0, n0, x1, n1, 6.0)
+        xnh = np.array([[x0 - 3, n0 - 3, 0], [x1 + 3, n0 - 3, 0], [x1 + 3, n1 + 3, 0], [x0 - 3, n1 + 3, 0],   # 63°
+                        [x0, n0, 6], [x1, n0, 6], [x1, n1, 6], [x0, n1, 6]], float)
+        tri = np.array([[0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7]])
+        sides = type(top)(xnh, np.tile(np.array((128,) * 4, np.uint8), (8, 1)), np.zeros((8, 2), np.float32), tri,
+                          't', False, 'm', 0, False)
+        sc = scene(quad(0, 0, 512, 512, 0.0), top, sides)
+        sc.placed[1].mesh = sc.placed[2].mesh = 'shp_roof_h'
+        m = NF.match({'names': ['shp_*_h']}, sp, FRAME, lambda: sc)
+        self.assertEqual(set(sp['h'][m]), {6.0})
+        with mock.patch.object(NF, 'MESH_SLOPE', 90.0):                            # as before: the street too
+            self.assertIn(0.0, set(sp['h'][NF.match({'names': ['shp_*_h']}, sp, FRAME, lambda: sc)]))
 
 
 @unittest.skipUnless(soup.HAVE_RECAST, 'Recast not fetched (python -m tools.mapgen build-recast)')
@@ -223,6 +243,19 @@ class StageTests(unittest.TestCase):
         self.assertEqual(self.levels(), [0])
         self.assertIn('already not floor', NF.candidates_text(c))
         self.assertIn('keep `h` with them', NF.candidates_text(open_))
+
+    def test_the_sidecar_is_cut_in_height_slices(self):
+        """An op over the bridge and the street under it, with no `h`: one piece from 0 to 6 yalm would leave out the
+        street under the bridge in measure.py too (235's roof shells and the shop under them). The sidecar's outlines
+        come in slices of SIDECAR_BAND, each with its own heights; the summary keeps the piece whole."""
+        b = self.b
+        write_trim(b, {k: v for k, v in BRIDGE.items() if k != 'h'})
+        sp = X.floor_spans(b, X.read_trim(b))
+        hs = [p['h'] for p in NF.sidecar(b, sp)]
+        self.assertGreater(len(hs), 1, hs)
+        self.assertTrue(all(h[1] - h[0] <= NF.SIDECAR_BAND for h in hs), hs)
+        whole = NF.parts(b, sp)
+        self.assertGreater(max(p['h'][1] - p['h'][0] for p in whole), NF.SIDECAR_BAND)
 
     def test_taken(self):
         """agent-out's words: the floor each op took out, and in all, where two ops overlap once."""

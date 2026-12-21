@@ -184,7 +184,7 @@ def answers_section(bundle):
             who = 'reviewer' if word['by'] == F.REVIEWER else 'a person'
             parts.append(f'{who}: {short(word.get("text", ""))}')
         line = f'- {f["id"]} ({f["agent"]}{", " + f["cell"] if f.get("cell") else ""}, {f["status"]}): ' + ' / '.join(parts)
-        if not TRACES.search(line):
+        if not TRACES.search(line) and f['status'] != 'withdrawn':      # a withdrawn one asks nothing to keep
             rows[f['status'] == 'open'].append(line)
     out = []
     if rows[True]:
@@ -213,7 +213,13 @@ def not_floor(summary, notes=()):
             pcs = [{'h': [min(h[0] for h in hs), max(h[1] for h in hs)],
                     'bbox': [*(min(b[i] for b in bs) for i in (0, 1)), *(max(b[i] for b in bs) for i in (2, 3))]}]
         by = e['by'] + (f' (sub-area {sa[2:]})' if sa.startswith('sa') else '')
-        rows += [f'| {by} | {px_text(e["why"])} | {pc["h"][0]} to {pc["h"][1]} | {_bbox(pc["bbox"])} |' for pc in pcs]
+        rows.append((by, px_text(e['why']), pcs))
+    folded = {}                                   # one row per text: 235 had 56 rows of one roof's words
+    for by, why, pcs in rows:
+        folded.setdefault((by, why), []).extend(pcs)
+    rows = [f'| {by} | {why}{f" ({len(pcs)} pieces)" if len(pcs) > 1 else ""} | {min(pc["h"][0] for pc in pcs)} to '
+            f'{max(pc["h"][1] for pc in pcs)} | {"; ".join(_bbox(pc["bbox"]) for pc in pcs)} |'
+            for (by, why), pcs in folded.items()]
     if not rows:
         return []
     words = ['What the pictures show that is not floor for this map. It is in none of the tables above. Draw no floor, '
@@ -373,7 +379,7 @@ def text(bundle, repo='.'):
 
     lines += not_floor(summary, [n['id'] for n in N.notes(bundle, 'cartographer')])
 
-    warn = []
+    warn, unreached = [], []
     for u in summary.get('unreached', []):
         if u['area_u2'] >= 20:
             from shapely.geometry import box as _box
@@ -390,9 +396,11 @@ def text(bundle, repo='.'):
                             f'{yalm2(u["area_u2"])} yalm² at {_bbox(u["bbox"])}, height {u["h"]}. It leads to the '
                             'Mog House, not a road: draw nothing past it, in `context` or anywhere.')
                 continue
-            warn.append(f'Floor no path reaches: {yalm2(u["area_u2"])} yalm² at {_bbox(u["bbox"])}, height {u["h"]}. '
-                        'Where the pictures show it at floor height it is in "Floor nobody walks": draw it as floor. '
-                        'The rest (a roof, the top of a wall) stays out.')
+            unreached.append(f'{yalm2(u["area_u2"])} yalm² at {_bbox(u["bbox"])}, height {u["h"]}')
+    if unreached:                                 # one line: 230 had 13 of the same words
+        warn.append(f'Floor no path reaches ({len(unreached)}): {"; ".join(unreached)}. Where the pictures show it at '
+                    'floor height it is in "Floor nobody walks": draw it as floor. The rest (a roof, the top of a '
+                    'wall) stays out.')
     for w in summary.get('water', []):
         if w.get('touches'):        # water no floor touches is hidden under the town (drains, a cistern): not listed
             warn.append(f'Water: {yalm2(w["area_u2"])} yalm² at {_bbox(w["bbox"])}, height {w["h"]}. The decorator '

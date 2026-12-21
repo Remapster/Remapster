@@ -32,6 +32,7 @@ import time
 from . import notes as N
 from . import review as R
 from . import sandbox as S
+from . import sandgit as SG
 from .bundle import local_settings
 
 LOG_LINE = re.compile(r'^(\S+) (\S+) [\d.]+s(.*)$')
@@ -271,7 +272,10 @@ def launch(bundle, role, launcher, out, repo='.'):
         SN.update_run(bundle, role, part_start=SN.now(), part_start_s=int(time.time()))
     elif not e.get('launched_at'):                # its time starts here, not at agent-in: the cells come between
         SN.update_run(bundle, role, launched_at=SN.now())
-    launcher.launch(bundle, role, SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo), out, repo)
+    text = SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo)
+    part = f', part {e["part"]}' if e.get('part', 1) > 1 else ''
+    SG.commit(S.folder_of(bundle, role), f'round {e.get("round", 1)}{part}: the sandbox as the {role} gets it')
+    launcher.launch(bundle, role, text, out, repo)
     SN.put(bundle, starting=None)
 
 

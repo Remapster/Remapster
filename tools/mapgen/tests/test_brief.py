@@ -68,6 +68,21 @@ class RoomsTests(unittest.TestCase):
         self.assertIn('one outline each, even where the outlines cross', rooms)
         self.assertNotIn('ONE outline', rooms)
 
+    def test_floor_no_path_reaches_is_one_line(self):
+        """230's brief had 13 warnings of the same words: the pieces go in one line."""
+        import os
+        from tools.mapgen.tests import test_compose as TC, test_sandbox as TS
+        with TC.TempRepo() as repo:
+            b = TS.make_map(repo, ornaments=False)
+            p = os.path.join(b.root, 'geometry', 'summary.json')
+            summary = b.read_json('geometry', 'summary.json') if os.path.exists(p) else {}
+            summary['unreached'] = [{'area_u2': 30.0, 'bbox': [300, 300, 310, 310], 'h': 4.0},
+                                    {'area_u2': 40.0, 'bbox': [320, 300, 330, 310], 'h': 5.0}]
+            b.write_json(summary, 'geometry', 'summary.json')
+            text = B.text(b, repo.root)
+        self.assertEqual(text.count('Floor no path reaches'), 1)
+        self.assertIn('Floor no path reaches (2): ', text)
+
     def test_near_ids(self):
         doors = [feature('door.1', 'door', box(4, 40, 6, 45), rid='_1'), feature('door.2', 'door', box(80, 40, 82, 45),
                                                                                  rid='_2')]
@@ -97,6 +112,15 @@ class NotFloorTests(unittest.TestCase):
         self.assertNotIn('in the notes', '\n'.join(text))            # a surveyor's note: the brief does not print it
         self.assertIn('is in the notes: house.', '\n'.join(B.not_floor(room, ['door', 'house'])))
         self.assertNotIn('runs on under them', '\n'.join(text))
+
+    def test_the_same_words_are_one_row(self):
+        """235's brief had 56 rows of one roof's words: one row, with every piece's box."""
+        roof = {'by': 'L0.ops[2]', 'why': 'the oval roof', 'pieces': [
+            {'h': [8.0, 9.0], 'bbox': [245.0, 281.0, 250.5, 285.5], 'area_u2': 12.0}]}
+        two = {**roof, 'pieces': [{'h': [7.0, 8.5], 'bbox': [100.0, 100.0, 101.0, 101.0], 'area_u2': 1.0}]}
+        rows = [x for x in B.not_floor({'notfloor': [roof, two]}) if x.startswith('| L0')]
+        self.assertEqual(rows, ['| L0.ops[2] | the oval roof (2 pieces) | 7.0 to 9.0 | (980, 1124) to (1002, 1142); '
+                                '(400, 400) to (404, 404) |'])
 
 
 if __name__ == '__main__':

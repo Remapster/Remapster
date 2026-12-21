@@ -25,7 +25,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `rules/<role>/`: what each role is told to do. Read it before the first review, and again before you call something a fault that may be a rule, such as stacked rooms whose outlines cross, or dashed walls under a bridge.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
-Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
+Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you leave, but not the pictures it makes. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 
@@ -90,7 +90,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 - Name the ids to change. Never ask to drop or change a whole class of shapes ("drop them", "every small wall"); the role takes it as leave to clear more. Never offer to move or cut a landmark's shape for a label: the label moves.
 - `coverage` has a few words on every cell this review needs.
 - `notes` answers every note in `new_notes`, by its key there.
-- `changes` gives every open finding a word, in each review. Look at the place; do not go by the role's reply. `status` is `open`, `fixed`, `withdrawn` (you were wrong) or `accepted` (it differs, and that is fine). `why` is always needed.
+- `changes` gives every open finding a word, in each review. Look at the place; do not go by the role's reply. `status` is `open`, `fixed`, `withdrawn` (you were wrong, or it is a duplicate: then say of which in `why`, and carry its points into that one) or `accepted` (it differs, and that is fine). `why` is always needed.
 - A fault that comes back opens its old id again. What a person has settled stays settled.
 - A role may refuse a finding. If its reason is good, accept it; if not, say why and leave it open.
 - Do not ask for stairs, door symbols or anything else the rules leave out.

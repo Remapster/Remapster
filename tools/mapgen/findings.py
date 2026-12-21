@@ -555,10 +555,12 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
                   'history': [{**stamp, 'by': by, 'status': 'open', 'text': 'raised'}]})
         if box:
             near = [g['id'] for g in doc['findings'] if g['agent'] == f['agent'] and g.get('box')
-                    and (g['status'] in ('fixed', 'accepted') or _settled(g)) and _overlap(g['box'], box)]
+                    and (g['status'] in ('fixed', 'accepted') or _settled(g)) and not earlier_run(g)
+                    and _overlap(g['box'], box)]
             if near:
-                report.append(f'{f["id"]} lies on {", ".join(near)} (dealt with): if it is the same point, '
-                              f'withdraw {f["id"]} and reopen that one, unless a person settled it')
+                report.append(f'{f["id"]} lies on {", ".join(near)} (dealt with this run): if it is the same point, '
+                              f'it is a duplicate: reopen that one with every point {f["id"]} makes, and set '
+                              f'{f["id"]} withdrawn, why "duplicate of {near[0]}"; unless a person settled it')
         doc['findings'].append(f)
         raised.append(f)
 
@@ -692,6 +694,13 @@ def since_fresh(f):
     return None
 
 
+def earlier_run(f):
+    """Whether the finding is of a run before the last `mg fresh` and only the roles spoke on it since (for_agents
+    marks such a closed one `earlier_run`): a new finding on the same place is no duplicate of it."""
+    new_ = since_fresh(f)
+    return new_ is not None and all(h['by'] in ROLES for h in new_)
+
+
 def for_agents(doc):
     """The document as the agents get it: without what the roles answered before the last `mg fresh`. They draw anew;
     what people and the reviewer said stays. A finding nobody but a role spoke on since, and no person ruled on, is
@@ -704,7 +713,7 @@ def for_agents(doc):
         if new_ is not None:
             old = f['history'][:len(f['history']) - len(new_)]
             f['history'] = [h for h in old if h['by'] not in ROLES] + new_
-            if f['status'] != 'open' and not _settled(f) and all(h['by'] in ROLES for h in new_):
+            if f['status'] != 'open' and not _settled(f) and earlier_run(f):
                 f = doc['findings'][i] = {'id': f['id'], 'earlier_run': EARLIER, **f}
     return doc
 
@@ -819,11 +828,17 @@ def render(doc):
     if skipped_medplus(doc):
         out += ['', 'Skipped in the latest round and possibly med+, so the loop is not done:', ''] + _skips(doc)
     out.append('')
-    by_status = {s: [f for f in doc['findings'] if f['status'] == s] for s in STATUSES}
+    now_ = [f for f in doc['findings'] if this_run(f)]
+    by_status = {s: [f for f in now_ if f['status'] == s] for s in STATUSES}
     for s in STATUSES:
         if by_status[s]:
             out += [f'## {s.capitalize()} ({counts_text(_counts(by_status[s]))})', '']
             out += _table(sorted(by_status[s], key=_order)) + ['']
+    before = [f for f in doc['findings'] if not this_run(f)]
+    if before:                                    # as render_pr: their fixes are not this run's
+        c = {s: sum(1 for f in before if f['status'] == s) for s in STATUSES}
+        out += [f'## Earlier runs, before the last `mg fresh` ({counts_text(c)})', '']
+        out += _table(sorted(before, key=lambda f: (STATUSES.index(f['status']), _order(f)))) + ['']
     if doc['rounds']:
         out += ['## Rounds', '']
         for r in doc['rounds']:
@@ -844,16 +859,20 @@ def render(doc):
     return '\n'.join(out).rstrip() + '\n'
 
 
+def this_run(f):
+    """Whether the finding is this run's: raised since the last `mg fresh`, or ruled on again since (reopened, say)."""
+    since = since_fresh(f)
+    return since is None or any('status' in h for h in since)
+
+
 def render_pr(doc):
     """The PR body's findings section: counts, the open lows left for the owner, the data and compose findings. The
     counts are this run's: the findings raised since the last `mg fresh`, and an older one the reviewer or a person
     ruled on again since (reopened, say). Those of the runs before it get one line of their own, so their fixes are not
     read as this run's."""
     out = ['### Findings', '']
-    now_, before = [], []
-    for f in doc['findings']:
-        since = since_fresh(f)
-        (now_ if since is None or any('status' in h for h in since) else before).append(f)
+    now_ = [f for f in doc['findings'] if this_run(f)]
+    before = [f for f in doc['findings'] if not this_run(f)]
     out.append(f'{len(now_)} findings, ' + ', '.join(f'{sum(1 for f in now_ if f["status"] == s)} {s}'
                                                     for s in STATUSES) + '.')
     if before:

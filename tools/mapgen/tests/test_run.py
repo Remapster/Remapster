@@ -651,6 +651,20 @@ class Loops(Base):
         self.assertEqual(code, 0, text)
         self.assertIn('Notes changed: decorator:n.', self.message('reviewer', 2))
 
+    def test_a_note_removed_after_the_loop(self):
+        N.add_note(self.b, 'decorator', {'id': 'n', 'by': 'owner', 'kind': 'note', 'text': 'x', 'why': 'y'})
+        self.review(1, notes={'decorator:n': 'followed'})
+        self.assertEqual(self.go()[0], 0)
+        p = os.path.join(self.b.zone, 'decorator.notes.json')
+        with open(p) as fh:
+            doc = json.load(fh)
+        with open(p, 'w') as fh:
+            json.dump({**doc, 'notes': []}, fh)
+        self.review(2)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertIn('Notes removed since your last review: decorator:n.', self.message('reviewer', 2))
+
     def test_a_refused_review_is_not_told_that_the_inputs_changed(self):
         self.can('reviewer', 1, **{'review-delta.json': '[]'})
         self.review(2)

@@ -879,6 +879,23 @@ def drawn_lines(path=None):
     return shapely.union_all(lines) if lines else None, doc.label
 
 
+def wide_parts(lab, r):
+    """The pixels of the labelled parts (lab >= 0) that something of survives r erosions by the 4-neighbour cross,
+    each part on its own: those with a pixel r or more steps (taxicab) from every pixel of another part, of no part or
+    off the grid. One distance transform for all parts."""
+    from scipy import ndimage
+    pad = np.pad(lab, 1, constant_values=-1)
+    inner = pad[1:-1, 1:-1]
+    edge = (inner < 0) | (pad[:-2, 1:-1] != inner) | (pad[2:, 1:-1] != inner) | (pad[1:-1, :-2] != inner) | \
+        (pad[1:-1, 2:] != inner)
+    if not (lab >= 0).any():
+        return np.zeros(lab.shape, bool)
+    t = ndimage.distance_transform_cdt(~edge, metric='taxicab')
+    ids = np.unique(lab[lab >= 0])
+    deep = ids[np.asarray(ndimage.maximum(t, lab, ids)) >= r]
+    return np.isin(lab, deep)
+
+
 def drops(a):
     import shapely
     from scipy import ndimage
@@ -888,11 +905,7 @@ def drops(a):
     f, k, origin, _ = floor_heights(a.layer, u0, v0, u1, v1)
     lab = floors(f, climb)
     r = max(1, round(WIDE / 2 * s * k))
-    wide = np.zeros(f.shape, bool)
-    for i in np.unique(lab[lab >= 0]):
-        part = lab == i
-        if ndimage.binary_erosion(part, iterations=r).any():
-            wide |= part
+    wide = wide_parts(lab, r)
     edge = np.zeros(f.shape, bool)
     lo = np.full(f.shape, np.nan)
     for axis in (0, 1):
@@ -923,9 +936,12 @@ def drops(a):
     keep[rr[~covered], cc[~covered]] = True
     lab2, n = ndimage.label(keep, structure=np.ones((3, 3)))
     out, total = [], 0.0
+    of = lab2[rr, cc]                             # each drop's edge pixels, in one pass (235's map-wide run: 120 s)
+    order = np.argsort(of, kind='stable')
+    cuts = np.searchsorted(of[order], np.arange(1, n + 2))
     for i in range(1, n + 1):
-        ii = lab2[rr, cc] == i
-        if not ii.any():
+        ii = order[cuts[i - 1]:cuts[i]]
+        if not len(ii):
             continue
         pts = np.column_stack([pu[ii], pv[ii]])
         c = pts.mean(axis=0)
