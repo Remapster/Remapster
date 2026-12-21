@@ -16,3 +16,9 @@ No notes (decorator.notes.json) and no findings this round.
 - The game map has an arrow with no label on the south road (about 836, 1636). No exit in exits.json matches it, so it has no label.
 - Huntsman's Court and Acolyte Hostel are one size smaller (region) to fit between walls and grid lines.
 - The faint paving ring in Huntsman's Court is not drawn: it would run through the court's label.
+
+## Round 2
+
+- The drawing changed round the Acolyte Hostel and at the Aurastery pond's north-west shore. I clipped water.aurastery-w to the new floor; nothing else of mine was touched.
+- F001: moved the West Sarutabaruta arrow north of the context road. F003: added a dashed trail along the Odin's Gate road's west edge. F004: moved the Catalyst Shop label above the floor edge. F006: added the south road's trail edges and the game map's unlabelled down arrow.
+- Unsure: the south arrow has no text, because no file names where it leads.

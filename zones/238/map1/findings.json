@@ -135,6 +135,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The z6m0 arrow now starts north of the context road's end: gap 128, length 66, so it runs from y 388 up to y 322 and no longer crosses the road's bend. The label stays right of it, as the game map prints it.",
+     "changed": [
+      "exit.zone_line:z6m0"
+     ]
     }
    ]
   },
@@ -209,6 +219,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added a dashed trail along the Odin's Gate road's west edge, from the gate (815, 586) down to the boardwalk (819, 798), following the dirt road in the texture. The east side keeps the cartographer's drawn edge.",
+     "changed": [
+      "path.odin-west"
+     ]
     }
    ]
   },
@@ -236,6 +256,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved the Ensasa's Catalyst Shop label up into the same row, so both lines sit in y 589 to 661, wholly above the floor edge at y 672. Its leader is lengthened to match.",
+     "changed": [
+      "shop.catalyst"
+     ]
     }
    ]
   },
@@ -307,6 +337,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Drew the south road's two edges as dashed trails from the causeway's landing to the floor's south edge (y 1566), as the texture shows it, and the game map's plain down arrow below it (836, 1590 to 1688) as decoration, with no label: no exit in exits.json names it.",
+     "changed": [
+      "path.south-west",
+      "path.south-east",
+      "arrow.south-shaft",
+      "arrow.south-head"
+     ]
     }
    ]
   }
