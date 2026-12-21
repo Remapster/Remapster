@@ -168,7 +168,7 @@ def floor_and_walls(d, seam=0.0):
 
 
 UPPER_EDGE = 0.7           # of a line's length along an upper floor's edge, for it to be that floor's edge
-OVER_LOWER = 0.5           # of its length over lower drawn floor, for that floor to run on under it
+OVER_LOWER = 0.5           # of its length with lower drawn floor on both sides, for that floor to run on under it
 UNDER_DH = 2.0             # yalm: a room whose floor tops lie this far under the floor seen over it is under it
 OVER_ROOM = 0.5            # of a room's outline hull that floor drawn outside rooms must cover, for it to lie over it
 
@@ -210,7 +210,19 @@ def set_aside(d, walls, gap, rooms=None, heights=None):
              and not it.area.is_empty]
     lower = [it.area for it in d.items if it.layer in ('floor-L0', 'context') and not it.area.is_empty]
     edge = shapely.union_all([g.boundary for g in upper]).buffer(gap) if upper and lower else None
-    low = shapely.union_all(lower).buffer(gap) if edge is not None else None
+    low = shapely.union_all(lower) if edge is not None else None
+
+    def over_low(ln):
+        """Lower floor on both sides of it, 2 gaps out, along OVER_LOWER of it: a bar over the street, not a ledge
+        between the street and a terrace beside it (that one still splits them)."""
+        for side in (2 * gap, -2 * gap):
+            try:
+                o = ln.offset_curve(side)
+            except (ValueError, shapely.errors.GEOSException):
+                return False
+            if o.is_empty or o.length == 0 or o.intersection(low).length < OVER_LOWER * o.length:
+                return False
+        return True
     Y = Q.px_per_yalm(d.path)
     under = set()
     over = [it.area for it in d.items if (Q.FLOOR_LAYER.match(it.layer) or it.layer == 'context')
@@ -238,8 +250,7 @@ def set_aside(d, walls, gap, rooms=None, heights=None):
         if it.layer == 'interiors' and it.area_id in under:
             why = f'the outline of {it.area_id}, under the floor drawn over it'
         elif edge is not None and it.layer == 'walls' and ln.length > 0 and \
-                ln.intersection(edge).length >= UPPER_EDGE * ln.length and \
-                ln.intersection(low).length >= OVER_LOWER * ln.length:
+                ln.intersection(edge).length >= UPPER_EDGE * ln.length and over_low(ln):
             why = 'the edge of an upper floor drawn over lower floor'
         if why:
             if {'line': it.name, 'why': why} not in aside:
@@ -396,7 +407,7 @@ def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable
         out['islands'].append({'area_px2': round(area, 1), 'area_yalm2': round(area / (Y * Y), 1), 'box': list(bx),
                                'at': [round(pt[0], 1), round(pt[1], 1)], 'cell': cell_at(*pt),
                                'cells': cells_of(box(*bx)),
-                               'walls': sorted({it.name for it, ln in walls if ln.intersects(box(*bx).buffer(gap))})[:12]})
+                               'walls': sorted({it.name for it, ln in walls if ln.intersects(box(*bx).buffer(gap))})})
     if walkable is not None:
         out['splits'] = splits(walkable, walls, gap, min_area, k)
     return out
@@ -502,7 +513,8 @@ def reach_text(r):
         t.append(f'  exit {e["id"]}{dest}: ' + ('reachable' if e['reachable'] else f'NOT reachable: {e["why"]}') + where)
     for i in r['islands']:
         t.append(f'  island {i["area_yalm2"]} yalm² at {i["cell"]}, box {Q.fmt_box(i["box"])}, cells '
-                 f'{" ".join(i["cells"])}; walls round it: {", ".join(i["walls"]) or "-"}'
+                 f'{" ".join(i["cells"])}; walls round it: {", ".join(i["walls"][:12]) or "-"}'
+                 + (f' and {len(i["walls"]) - 12} more' if len(i["walls"]) > 12 else '')
                  + ''.join(f'; {x}' for x in i.get('flags', [])))
     if r['splits'] is not None:
         for s in r['splits']:

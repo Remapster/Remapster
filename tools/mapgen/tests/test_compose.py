@@ -991,3 +991,21 @@ class UnderUpperTests(unittest.TestCase):
     def test_an_upper_level_far_from_the_floor_round_it_is_not_taken(self):
         h = self.heights(-9.0, 6.0)
         self.assertEqual(self.run_it(h, {0: box(100, 100, 400, 400)}), 0)
+
+
+class TestLabelInFrame(unittest.TestCase):
+    """Run fixes 3: an exit label's text, measured as svgq labels measures it, keeps 1 map unit inside the frame."""
+
+    def shifted(self, anchor, x0, x1):
+        from unittest import mock
+        from tools.mapgen import features as FT
+        lay = {'box': (x0, 100.0, x1, 110.0), 'anchor': anchor}
+        with mock.patch.object(D, 'label_layout', return_value=lay):
+            return FT.label_in_frame({'label': {'offset': [0.0, 0.0]}}, None, None, None)['label']['offset'][0]
+
+    def test_it_grows_away_from_its_anchor(self):
+        # 40 m.u. at 0.5 em a glyph run 48 at 0.6, with 0.5 each side; the text keeps left of 495
+        self.assertAlmostEqual(self.shifted('start', 400.0, 440.0), 0.0)          # 399.5 to 448.5
+        self.assertAlmostEqual(self.shifted('start', 450.0, 490.0), -3.5)         # 449.5 to 498.5
+        self.assertAlmostEqual(self.shifted('end', 450.0, 490.0), 0.0)            # 441.5 to 490.5
+        self.assertAlmostEqual(self.shifted('middle', 455.0, 495.0), -4.5)        # 450.5 to 499.5

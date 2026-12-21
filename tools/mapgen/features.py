@@ -339,8 +339,9 @@ def label_in_frame(o, frame, tokens, zone_name):
         return o
     lo, hi = GRID_FRAME[0] + FRAME_MARGIN, GRID_FRAME[1] - FRAME_MARGIN
     x0, y0, x1, y1 = lay['box']
-    grow = (x1 - x0) * (TEXT_EM / D.GLYPH_EM - 1) / 2 + TEXT_PAD     # the real text runs wider than compose's average
-    x0, x1 = x0 - grow, x1 + grow
+    grow = (x1 - x0) * (TEXT_EM / D.GLYPH_EM - 1)     # the real text runs wider than compose's average, away from its
+    x0, x1 = {'start': (x0, x1 + grow), 'end': (x0 - grow, x1)}.get(lay.get('anchor'), (x0 - grow / 2, x1 + grow / 2))
+    x0, x1 = x0 - TEXT_PAD, x1 + TEXT_PAD             # anchor, as svgq's text_shape
     shift = [lo - a if a < lo else (hi - b if b > hi else 0.0) for a, b in ((x0, x1), (y0, y1))]
     if any(shift):
         lb = o['label']

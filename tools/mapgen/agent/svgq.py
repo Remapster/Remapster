@@ -895,7 +895,7 @@ def cmd_set(a):
 
 
 PIECE_ID = re.compile(r'(floor|wall|ledge)-(t[0-9a-f]+(x\d+)?|\d+)(\.\d+)*$')     # as layout.PIECE
-KEPT_LAYERS = ('stairs', 'water')                                                  # as layout: not the cartographer's
+KEPT_LAYERS = ('doors', 'buildings', 'decorations', 'stairs', 'water')   # as layout: not the cartographer's, kept as is
 
 
 def compose_refuses(d, el):
@@ -904,11 +904,11 @@ def compose_refuses(d, el):
     if d.kind != 'drawing' or d.layered or not d.px:
         return []
     name, layer = el.get('id') or f'a <{local(el)}> with no id', el.get('data-layer')
-    if layer in KEPT_LAYERS:
-        return []
     out = []
     if local(el) == 'g':
         out.append(f'{name}: an area group holds its pieces themselves, no groups')
+    if layer in KEPT_LAYERS:
+        return out
     if not PIECE_ID.match(el.get('id') or ''):
         out.append(f'{name}: name a piece by its kind and a number (floor-149, wall-388, ledge-232) or keep a traced '
                    f'line\'s id (wall-t3f9a, cut: wall-t3f9a.1)')
@@ -1524,8 +1524,10 @@ def label_rows(labels, ds, others=()):
                                                                                                  and r.intersects(ld))))
         lead_walls = sorted({n for what, n, g in obs if what == 'walls' and lead is not None
                              and lead.intersects(g)}) if lead is not None else []
-        close = sorted({(round(g.distance(r), 1), n) for what, n, g in obs if what in CLEAR_LAYERS
-                        and 0 < g.distance(r) < LABEL_CLEAR})
+        # a line through it too (walls and outlines that cross it are named above); a building by its edge
+        close = sorted({(round(dd, 1), n) for what, n, g in obs if what in CLEAR_LAYERS
+                        for dd in [(g.boundary if g.geom_type in ('Polygon', 'MultiPolygon') else g).distance(r)]
+                        if dd < LABEL_CLEAR and not (dd == 0 and what in ('walls', 'interiors'))})
         frame = [side for side, out in (('left', b[0] < lo), ('top', b[1] < lo), ('right', b[2] > hi),
                                         ('bottom', b[3] > hi)) if out]
         wet = (water is not None and lab.get('type') not in WATER_TYPES and r.intersects(water)
@@ -1665,14 +1667,14 @@ def cmd_labelspot(a):
         lay = label_layout(lab)
         if lay is None:
             raise Wrong(f'{a.label}: no anchor, or a text only compose knows')
-        b = label_shape(lay).bounds
+        b = text_shape(lay).bounds                # as `labels` measures it
         size = (b[2] - b[0], b[3] - b[1])
     elif a.text:
         fake = {'type': a.type, 'anchor': {'map': [0, 0]}, 'label': {'text': a.text.replace('\\n', '\n'),
                                                                      'wrap': a.wrap}}
         if a.style:
             fake['style'] = a.style
-        b = label_layout(fake)['box']
+        b = text_shape(label_layout(fake)).bounds
         size = (b[2] - b[0], b[3] - b[1])
     elif a.size:
         size = tuple(a.size)
@@ -1852,7 +1854,8 @@ def parser():
     s.add_argument('--within', help='or inside this element or area group (its floors and rooms)')
     s.add_argument('--radius', type=float, default=160.0, help='px from the target to look (160)')
     s.add_argument('--step', type=float, default=2.0, help='px between tries (2)')
-    s.add_argument('--clear', type=float, default=2.0, help='px to keep from every line (2)')
+    s.add_argument('--clear', type=float, default=LABEL_CLEAR, help=f'px to keep from every line ({LABEL_CLEAR:g}, as '
+                   '`labels`)')
     s.add_argument('-n', type=int, default=5, help='how many to print (5)')
     s.add_argument('--rank', action='store_true', help='every box near, best first by what it and a leader to the '
                    'anchor cross, grid lines, leader length and distance; tries a wrap and one class smaller')

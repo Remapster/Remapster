@@ -609,7 +609,7 @@ def rank(lab, anchor, target, scene, area, radius, step, clear, soft, avoid, kee
     lay0 = Q.label_layout(_with(lab, {'anchor.map': list(anchor), 'label.offset': [0, 0]}))
     if lay0 is None:
         return []
-    b0, up = Q.label_shape(lay0).bounds, Q.turned(lay0)
+    b0, up = Q.text_shape(lay0).bounds, Q.turned(lay0)       # as `labels` measures it
     w, h = b0[2] - b0[0], b0[3] - b0[1]
     hard = [(lay_, n, g) for lay_, n, g in scene.obs if lay_ not in soft] + [('label', n, g) for n, g in avoid]
     softs = [(lay_, n, g) for lay_, n, g in scene.obs if lay_ in soft]

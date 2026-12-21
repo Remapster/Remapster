@@ -430,6 +430,16 @@ class LabelTests(Folder):
         wet = Q.Doc(self.path('sea.svg'))
         self.assertTrue(Q.label_rows([lab(1000, 1010)], [wet])[0]['over_water'])
         self.assertFalse(Q.label_rows([lab(1000, 1010, 'water_name', 'Bay')], [wet])[0]['over_water'])
+        deco = ('<svg xmlns="http://www.w3.org/2000/svg"><g id="d"><path id="tree" data-layer="decorations" '
+                'class="rm-s-decoration" d="M960,1400 L1040,1400"/><rect id="hall" data-layer="buildings" '
+                'class="rm-f-building" x="1400" y="1400" width="400" height="200"/></g></svg>')
+        with open(self.path('decor2.svg'), 'w') as fh:
+            fh.write(deco)
+        decor = Q.Doc(self.path('decor2.svg'))
+        through = Q.label_rows([lab(1000, 1400)], [decor])[0]                  # a decoration line through the text
+        self.assertFalse(through['ok'])
+        self.assertEqual(through['close'][0], {'px': 0.0, 'to': 'tree'})
+        self.assertTrue(Q.label_rows([lab(1600, 1500)], [decor])[0]['ok'])     # well inside a building: its edge counts
 
     def test_gridlines_of_a_turned_label(self):
         """Fixes of 2026-12-20, 7 (246's F016): a label turned on its side has the vertical line between two columns along
@@ -483,10 +493,10 @@ class LabelTests(Folder):
         for s in out['spots']:
             moved = json.loads(json.dumps(lab))
             moved['label']['offset'] = s['offset']
-            b = Q.label_layout(moved)['box']                                  # the offset puts it there
-            np.testing.assert_allclose(b, s['box'], atol=0.11)
+            b = Q.text_shape(Q.label_layout(moved)).bounds                    # the offset puts it there, as labels
+            np.testing.assert_allclose(b, s['box'], atol=0.11)                 # measures it
             self.assertEqual(Q.grid_lines(b[1], b[3]), [])
-            self.assertFalse(any(box(*b).buffer(2).intersects(g) for g in blocked))
+            self.assertFalse(any(box(*b).buffer(Q.LABEL_CLEAR).intersects(g) for g in blocked))
         ds = [s['distance'] for s in out['spots']]
         self.assertEqual(ds, sorted(ds))
         inside = self.json_q('labelspot', '--text', 'Gems', '--type', 'building', '--within', 'floor-4')

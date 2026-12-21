@@ -398,17 +398,36 @@ def windows(cells):
 
 
 def block(job):
-    """Cut one larger picture folder. Returns (name, [missing lines], cached pictures copied)."""
+    """Cut one larger picture folder. Returns (name, [missing lines], cached pictures copied, [cache keys used])."""
     c, r, root, cache, ids = job
     cell = f'{name(c, r)}_{name(c + 1, r + 1)}'
     x, y = X.ORIGIN + c * X.CELL, X.ORIGIN + r * X.CELL
     folder = os.path.join(root, cell)
     os.makedirs(folder, exist_ok=True)
     order_ = [(label, kind) for label, kind in labels(_place) if kind != 'roles']
-    missing, _, copied = draw(folder, cell, (x, y, x + 2 * X.CELL, y + 2 * X.CELL), order_, cache, ids,
-                              lambda label: BLOCK_ZOOM if label == 'map' else SHEET_ZOOM)
+    missing, keys, copied = draw(folder, cell, (x, y, x + 2 * X.CELL, y + 2 * X.CELL), order_, cache, ids,
+                                 lambda label: BLOCK_ZOOM if label == 'map' else SHEET_ZOOM)
     sheet(folder, [label for label, _ in order_ if label != 'map'])
-    return cell, missing, copied
+    return cell, missing, copied, keys
+
+
+CACHE_DAYS = 30                     # a cached picture no review used for this long goes
+
+
+def prune(cache, used):
+    """Mark the cached pictures this cut used as fresh, and remove those no cut used for CACHE_DAYS."""
+    now = time.time()
+    for f in os.listdir(cache):
+        if not f.endswith(('.webp', '.json')):
+            continue
+        p = os.path.join(cache, f)
+        try:
+            if os.path.splitext(f)[0] in used:
+                os.utime(p, (now, now))
+            elif now - os.path.getmtime(p) > CACHE_DAYS * 86400:
+                os.remove(p)
+        except OSError:
+            pass
 
 
 def cmd_blocks(a):
@@ -440,12 +459,14 @@ def cmd_blocks(a):
     else:
         with ProcessPoolExecutor(n, initializer=_init) as pool:
             results = list(pool.map(block, jobs))
-    for cell, missing, _ in results:
+    for cell, missing, _, _ in results:
         for line in missing:
             print(f'{cell}: not available: {line}', file=sys.stderr)
+    if a.cache:                                   # mg cuts no cell folders since 2026-12-21: the cache is kept here
+        prune(a.cache, {k for *_, keys in results for k in keys})
     doc = {'review': review_key(), 'needed': sorted({name(c, r) for c, r in cells}, key=order), 'blocks': [
         {'name': cell, 'cells': [name(c + i, r + j) for j in (0, 1) for i in (0, 1)]}
-        for (cell, _, _), (c, r) in zip(results, places)]}
+        for (cell, *_), (c, r) in zip(results, places)]}
     with open(os.path.join(root, INDEX), 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, indent=1)
     print(f'{len(doc["needed"])} cells in {len(places)} larger pictures ({time.time() - t0:.0f} s)')

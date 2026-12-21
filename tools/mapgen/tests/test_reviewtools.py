@@ -80,6 +80,14 @@ class TestReachByLevel(unittest.TestCase):
         self.assertTrue(R.reach_text(r)[0].startswith('reach: OK'))
         self.assertIn('not a split: wall-a, the edge of an upper floor drawn over lower floor', '\n'.join(R.reach_text(r)))
 
+    def test_a_ledge_between_the_street_and_a_terrace_still_splits(self):
+        """Review of run fixes 3: the terrace's edge runs along the street, not over it: it stays a wall."""
+        d = self.drawing(self.STREET + '<path id="floor-2" data-layer="floor-L1" class="rm-f-floor_built" '
+                         'd="M800,200 L1000,200 L1000,400 L800,400 Z"/><polyline id="wall-a" points="800,200 800,400"/>')
+        r = R.reach(d, [], start=(250, 300))
+        self.assertEqual(r['set_aside'], [])
+        self.assertEqual(len(r['islands']), 1)
+
     def test_a_wall_across_the_street_still_splits(self):
         d = self.drawing(self.STREET + '<polyline id="wall-c" points="500,180 500,420"/>')
         r = R.reach(d, [], start=(250, 300))
