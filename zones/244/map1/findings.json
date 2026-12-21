@@ -87,6 +87,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Batallia Downs is now two lines and shifted west (box 380-548, 358-446), standing on plain paper beside floor-13. Its id, link and arrow are kept.",
+     "changed": [
+      "exit.zone_line:z6s0"
+     ]
     }
    ]
   },
@@ -118,6 +128,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The stables label moved east of the street with F003 (box 1260-1515, 645-680). The nearest thing to it is now another label, 113 px away.",
+     "changed": [
+      "stables"
+     ]
     }
    ]
   },
@@ -153,6 +173,22 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All seven shop names now use type building and sit on open paper where the game map prints them: M & P's Market moved up to about (1129, 514), Chocobo Stables is east at (1260-1515, 645-680) below it, Viette's Finest Weapons at (1270, 864-935), Durable Shields at (1260, 1009-1044), Marble Bridge Eatery west at (339-560, 864-935), Infirmary Monberaux at (537-690, 1258-1329) and Temple of the Goddess at (474-695, 1376-1447). Each leader still ends on its room's floor. I put the infirmary leader on one bend so it clears terrace.sw. Temple is not set in italics: the label format has no italic field.",
+     "changed": [
+      "shop.mp",
+      "stables",
+      "shop.viette",
+      "shop.shields",
+      "eatery",
+      "infirmary",
+      "temple"
+     ]
     }
    ]
   }

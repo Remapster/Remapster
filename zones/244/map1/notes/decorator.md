@@ -12,6 +12,10 @@ From the game map: M & P's Market, Chocobo Stables, Viette's Finest Weapons, Dur
 
 ## What I am unsure of
 - I matched Viette's Finest Weapons to room 445 and Temple of the Goddess to room 449 by where the game map's leaders end. The weaponshop marker stands far east at (1162, 902).
-- The game map does not fill the Chocobo Stables label's room. There was no room for the label inside floor-1, so it sits west with a leader.
 - The tower arcs are fitted by eye from the blurry game map.
 - Shops 450, 451, 452 and the auction house have no name on the game map, so they have no label.
+
+## Round 2
+- F003: all shop labels set to building type and placed on open paper where the game map prints them, with long leaders into their rooms. F002 went with it: the stables label is now east of the street.
+- F001: Batallia Downs is now two lines, shifted west off the context road.
+- Unsure: the label format has no italic field, so Temple of the Goddess is not in italics. Five leaders still cross both the room outline and the street edge (see handoff leaders-cross-street-edge).

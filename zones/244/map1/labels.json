@@ -16,12 +16,12 @@
       "label": {
         "align": "right",
         "offset": [
-          -96,
+          -200,
           -166.4
         ],
         "text": "Batallia Downs",
         "valign": "bottom",
-        "wrap": 320
+        "wrap": 160
       },
       "link": {
         "zone": 105
@@ -132,8 +132,8 @@
       "label": {
         "text": "M & P's Market",
         "offset": [
-          40,
-          -150
+          54,
+          -272
         ],
         "align": "left",
         "valign": "middle"
@@ -143,7 +143,7 @@
         "points": [
           [
             0,
-            -150
+            -272
           ]
         ],
         "shape": "elbow",
@@ -152,34 +152,35 @@
     },
     {
       "id": "stables",
-      "type": "door",
+      "type": "building",
       "room": 443,
       "anchor": {
         "map": [
-          885,
-          835
+          925,
+          860
         ]
       },
       "label": {
         "text": "Chocobo Stables",
         "offset": [
-          -134,
-          -42.8
+          335,
+          -200
         ],
-        "align": "center",
+        "align": "left",
         "rotate": 0,
-        "wrap": 100
+        "wrap": 400,
+        "valign": "middle"
       },
       "note": "gamemap: printed at about (1418, 631), leader to the stables; brief: stables-under-street",
       "leader": {
         "points": [],
-        "shape": "elbow",
+        "shape": "straight",
         "start": "dot"
       }
     },
     {
       "id": "shop.viette",
-      "type": "region",
+      "type": "building",
       "room": 445,
       "anchor": {
         "map": [
@@ -190,11 +191,12 @@
       "label": {
         "text": "Viette's Finest Weapons",
         "offset": [
-          198,
-          -32
+          278,
+          -116
         ],
         "align": "left",
-        "valign": "middle"
+        "valign": "middle",
+        "wrap": 260
       },
       "note": "gamemap: printed at about (1426, 837), leader ends in this shop",
       "leader": {
@@ -210,22 +212,23 @@
     },
     {
       "id": "shop.shields",
-      "type": "region",
+      "type": "building",
       "room": 444,
       "anchor": {
         "map": [
-          1076,
-          1086
+          1085,
+          1105
         ]
       },
       "label": {
         "text": "Durable Shields",
         "offset": [
-          96,
-          31
+          175,
+          -81
         ],
-        "align": "center",
-        "wrap": 136
+        "align": "left",
+        "wrap": 400,
+        "valign": "middle"
       },
       "note": "gamemap: printed at about (1452, 1063), leader ends in this shop",
       "leader": {
@@ -236,22 +239,23 @@
     },
     {
       "id": "eatery",
-      "type": "region",
+      "type": "building",
       "room": 448,
       "anchor": {
         "map": [
-          757,
-          935
+          750,
+          950
         ]
       },
       "label": {
         "text": "Marble Bridge Eatery",
         "offset": [
-          -148,
-          55
+          -190,
+          -54
         ],
-        "align": "center",
-        "wrap": 221
+        "align": "right",
+        "wrap": 230,
+        "valign": "middle"
       },
       "note": "gamemap: printed at about (403, 890), leader ends in this shop",
       "leader": {
@@ -262,49 +266,55 @@
     },
     {
       "id": "infirmary",
-      "type": "region",
+      "type": "building",
       "room": 446,
       "anchor": {
         "map": [
-          912,
-          1236
+          905,
+          1250
         ]
       },
       "label": {
         "text": "Infirmary Monberaux",
         "offset": [
-          -52,
-          70
+          -215,
+          40
         ],
         "align": "right",
         "valign": "middle",
-        "wrap": 200
+        "wrap": 230
       },
       "note": "gamemap: printed at about (588, 1330), leader ends in this room",
       "leader": {
-        "points": [],
+        "points": [
+          [
+            -60,
+            32
+          ]
+        ],
         "shape": "straight",
         "start": "dot"
       }
     },
     {
       "id": "temple",
-      "type": "region",
+      "type": "building",
       "room": 449,
       "anchor": {
         "map": [
-          1005,
-          1215
+          1000,
+          1220
         ]
       },
       "label": {
         "text": "Temple of the Goddess",
         "offset": [
-          -138,
-          159
+          -305,
+          188
         ],
-        "align": "center",
-        "wrap": 187
+        "align": "right",
+        "wrap": 230,
+        "valign": "middle"
       },
       "note": "gamemap: printed at about (551, 1468) in italics, leader ends in this room",
       "leader": {
