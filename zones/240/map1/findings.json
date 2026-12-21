@@ -1,0 +1,337 @@
+{
+ "format": "remapster-findings/1",
+ "map": "240",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-21T10:25Z",
+   "reviewed": {
+    "decor.svg": "e818e62cef336c950b354a923c44b519cdcfb7d6",
+    "drawing.svg": "eb667a0546c146238af451e5621c20feff96ca6e",
+    "labels.json": "5d2f1f36c70257078445d02e65bd99f1becd95fb",
+    "map.svg": "b293a15b7c8f76377bee6ed5e2024afd0158d086"
+   },
+   "coverage": {
+    "H-2": "Empty on purpose: the game map's shapes here are the left end of its title scroll, not land; the data holds only a small floating three-bladed object (pinwheel/ornament) at about (1065, 300) on the upper layer, no floor.",
+    "N-2": "Empty on purpose: the game map draws only the right end of its title scroll here, and the data has no floor in N-2. Nothing missing.",
+    "L-3": "The lane up to the Mog House: walls wall-t3da32 and wall-t927e9 follow it, open at the top at exit zmre; nothing drawn past it beyond a few px of the lane's end. Clean.",
+    "M-3": "East wall of the Mog House lane (wall-t927e9) and the plaza's north wall (wall-46/47); the rest is empty, as in the data. The game map's arches/tower loops over the plaza's north wall have no floor or height in the data; leaving them out is fine.",
+    "L-4": "West half of the residential plaza: wall follows the floor, stone and grass even in tone, the raised strip along its north wall (13 yalm, unreached) drawn as floor, as the brief asks. Clean.",
+    "M-4": "Also seen in this block: the plaza's east wall and the lane walls join cleanly.",
+    "E-3": "Only the context road to Windurst Waters (floor-70, faint) and the exit arrow over it, pointing up the road. Fine.",
+    "E-4": "Exit z6o2 left open between the road walls; a thin strip of floor-55 sticks out east past the wall end (finding). The Consulate leader passes down the east side, clear of walls.",
+    "D-4": "West wall of the exit road (wall-td4f58) follows the bank; empty otherwise, as in the data.",
+    "A-4": "Context road to West Sarutabaruta (floor-72) and the exit gap at z6o0 between wall-t371d3 and the plaza wall; open. Fine.",
+    "B-4": "Gate plaza (floor-50) with its north wall following the grass edge; the gate bastions are not outlined (low finding).",
+    "A-5": "Context road west, faint; wall-t984f6 down the plaza west side ends loose at (192,704) where the data edge begins, as the heights-data-edge handoff explains. Fine.",
+    "B-5": "Plaza and the cliff up to the grassy heights (wall-tf32f5, wall-t85c33, wall-tdcfff) follow the edge; the heights floor beyond is lighter field. Clean apart from the bastion in a1.",
+    "C-4": "Only the north edge of the gate plaza (wall-t19535); empty to the north as in the data. Fine.",
+    "C-5": "The road from Shiva's Gate to Fishmonger Landing between wall-56 and the cliff to the heights (wall-t86be3, wall-75); both follow the floor. dec.palm2 stands on the heights where the data shows none (low finding).",
+    "D-5": "The road bends down to Fishmonger Landing; walls t8e8a6/td4f58/t5a8a9 follow it, the cliff wall-74/58/59 runs down to the landing. dec.palm1 sits over the cliff wall (low finding).",
+    "F-4": "Empty, as in the data and the game map.",
+    "G-4": "Only the Warehouse 1 and 2 labels and their leaders down to the warehouses; nothing crosses the text. Fine.",
+    "F-5": "The road down from the Windurst Waters exit (wall-t1c7e3, wall-t8e8a6) and the Consulate's corner in a4; walls follow the floor. Clean.",
+    "M-5": "The lane from the residential plaza meets the east road; exit z6o4 is left open at x 1698 between floor-65's wall and wall-t1d331, the context road (floor-71) runs on east. Clean.",
+    "N-5": "Only the faint context road to Windurst Woods and the exit arrow along it. Fine.",
+    "E-5": "The Consulate of Bastok: room outline floor-27 open at door _6o3 (8.5 of 8 px), gold fill and outline lm.consulate inside it, leader from its label ends on it. The plaza wall to the north follows the edge. The palm the data shows at about (623,660) is not drawn (in the palm finding).",
+    "E-6": "Fishmonger Landing plaza with its label, which no line crosses; the Orastery hall begins at the bottom. Clean.",
+    "F-6": "The plaza's east bay and the bridge to the east road (floor-57); walls follow the edge. dec.palm3's trunk crosses wall-t69452 (palm finding).",
+    "G-5": "The warehouse yard round Warehouse 1 and 2: walls follow its rounded edge, the two warehouses are closed gold blocks (no doors in the data, as the warehouses-closed handoff says) with their labels' leaders ending inside. Clean.",
+    "H-5": "The yard's east wall and the Blacktea River label; empty otherwise, as in the data. Fine.",
+    "G-6": "The yard's south part and the road loop round the hole at c3-d3 (no floor there, rightly); walls on both sides join. Clean.",
+    "H-6": "The east road's north edge (wall-taf4b5) and the square basin at c3-d4, walled round and filled with water.sea, as the height (-5 yalm) shows. Clean.",
+    "J-5": "The east road's north wall and the bulge north of it (floor-63), walls follow the floor; the Blacktea River label west of it floats over nothing (river finding, I-4).",
+    "K-5": "The east road bends round the hill; wall-tb83a7 and wall-t4a4bc follow it. Clean.",
+    "J-6": "The road and the pier on the east side of the harbour basin; walls follow the floor, the shoal edge shore.shoal-east starts at b3. Clean.",
+    "K-6": "The east road round the hill and the quay down to the harbour (wall-38, wall-t4ad3e); walls follow the floor. wall-38 ends in a sharp spike at (1408, 832) where it meets the shoal edge, a small blemish only.",
+    "L-5": "The east road and the lane up to the residential plaza; walls follow the floor on both sides and join. Clean.",
+    "L-6": "The square west of the Agency and its quay edge to the sea (wall-t84982, wall-39); plain, even tone. Clean.",
+    "M-6": "The quay north-east of the Agency (wall-45) and the north tip of the Agency (floor-25/26, lm.agency); the water beyond follows the thin stone rim the texture shows. Clean.",
+    "A-6": "Grassy heights, filled where the data has a hole, as the heights-data-edge handoff says; the Shiva's Gate label sits where the game map prints it. Fine.",
+    "B-6": "Heights with the Shiva's Gate label; a straight-edged pale tone patch on the field (low, compose).",
+    "A-7": "Grassy heights, empty and even. Fine.",
+    "B-7": "The coast cliff down to the sea (wall-13, wall-t646dd, wall-t11915) follows the edge the texture shows, sea beyond it. Clean.",
+    "C-6": "The Fishmonger Landing warehouse: closed gold block (no door in the data, as the warehouses-closed handoff says), walls round it; the coast cliff west of it (wall-63/70/71) follows the edge. Clean.",
+    "D-6": "The landing's north wall and the plaza with its label; the warehouse's east side. Clean.",
+    "C-7": "The Fishermen's Guild pier head and dec.palm4 on the data's palm; the cliff foot at b2 is a tangle of short walls with a water sliver (low finding).",
+    "D-7": "The pier west of the Orastery and the sea basin inside it (wall-30, wall-tae854); the Orastery's west side at d1-d4. Clean.",
+    "I-6": "The east road's bridge over the Blacktea River (walls wall-t17737 and wall-tecac5 as its edges, water on both sides), and the harbour basin below between wall-t521c5 and wall-36. Clean; the river north of it is the I-4 finding.",
+    "I-7": "Open harbour, the pier ends at a1 and d1, and the Kususu leader running to the shop ship. Fine.",
+    "J-7": "The pale shoal east of the harbour (a hole in the water, as the shoals-not-floor handoff says, like the game map's pale shallows) with the Kususu's Hoodoos label on it, where the game map prints it. Fine.",
+    "K-7": "The pale shoal with the Kususu's Hoodoos label, its edge shore.shoal-east; open sea east of it. Fine.",
+    "L-7": "The quay wall-39 down to the sea and the Agency's west corner (lm.agency, floor-26) with its outlines. Clean.",
+    "C-8": "The Fishermen's Guild ships: the small ship with the outline of sa412 (holds, no door in the data) and the big ship with its closed raised deck (floor-23/29) and gold fill lm.guild-ship. Reach lists them as islands only because the stacked hold outline lies along the gangway side, as the fishermen-ship handoff says; the deck above is boarded over the gangway, so this is fine. Hull walls join; the bows end in points (wall-19, wall-20).",
+    "D-8": "The curved pier (floor-54) running south-west from the Orastery ring; walls on both sides follow it. Clean.",
+    "E-7": "The Orastery: hall sa411 (floor-28) open at doors _6o0, _6o1, _6o2 (7 of 6.9 px each), the round terrace (floor-22, level 1) round it, gold fill and dome rings inside as the game map draws them; the plaza edge to the ring pier follows the floor. Clean.",
+    "F-7": "The east side of the Orastery plaza and the pier south (wall-t49f31); the shoal edge to the east. Clean.",
+    "E-8": "The ring pier round the Orastery basin (floor-54), walled on both sides; reached only through the Orastery (door _6o2), as the orastery-terrace handoff says. The Orastery leader runs out over the water to its label. Clean.",
+    "F-8": "The ring pier's east end and the pale shoal; the Orastery label sits over the water where the game map prints it, and no line crosses its text (checked at zoom 3). Fine.",
+    "G-7": "The head of the long shop pier and the quay north of it; the pale shoal west of the pier with its edge line. Walls follow the floor. Clean.",
+    "H-7": "The harbour basin's south quay and Kususu's Hoodoos' ship (floor-48, gold, cabin sa413 closed as the shop-ships handoff says); the Kususu leader ends in the cabin after crossing the hull. Clean.",
+    "G-8": "The long shop pier (walls on both sides, straight) and the pale shoal west of it. Clean.",
+    "H-8": "The pier's side arm to the small moored boat and the ship's stern; the hull walls join, the decks are reached from the arm. Hohbiba's ship begins at the bottom. Clean.",
+    "M-7": "The Agency's east side and its plaza: the round platform landmark (lm.agency-platform, gold as the game map fills it), the dock running south-east (floor-67) and the Agency leader. Walls follow the floor and join. Clean.",
+    "N-7": "The plaza's east quay (wall-43) and open sea. Clean.",
+    "M-8": "The dock's tip at door _6os: doors reports it narrow (62.8 of 102.8 px) because the dock narrows to its tip there; the door is the way out to the lighthouse room's model in the sea, and the tip is left open as the lighthouse-room handoff says, so this is fine. The Air Travel Agency label sits on the water where the game map prints it.",
+    "N-8": "The lighthouse room sa416's model, a diamond in the sea (floor-49), where the game map draws the same diamond; unreached on purpose (lighthouse-room handoff). Fine.",
+    "A-8": "Grassy heights (filled data hole) and the coast cliff wall-11/wall-tc58b8 down to the sea; a small kink at d2 where wall-tf646c meets wall-11, a blemish only. Fine.",
+    "B-8": "Coast cliff wall-12 in the north-west corner, open sea. Clean.",
+    "A-9": "Coast cliff wall-10/wall-9 along the heights, uneven as rock should be; the west islet's edge begins at c3. Clean.",
+    "B-9": "Open sea. Fine.",
+    "I-8": "Open sea east of the shop ships. Fine.",
+    "H-9": "Hohbiba-Mubiba's ship and its moored boat with the pier arms; hull walls join, the gold cabin (sa413, closed) and the leader to the Hohbiba label end in the cabin. Guruna's ship begins at the bottom. Clean.",
+    "I-9": "Sea, the Hohbiba leader crossing it to its label, and the east shoal's edge at d3. Fine.",
+    "G-9": "The long pier's south end and the pale shoal west of it with its edge line. Clean.",
+    "G-10": "Pale shoal with a small islet (islet.piers) on it, as the shoals-not-floor handoff says; the bow of Guruna's ship at d1. Fine.",
+    "H-10": "Guruna-Maguruna's ship: hull walls join, gold cabin sa413 (closed, so reach lists it as an island, as the shop-ships handoff says). The Guruna leader ends 2.8 px short of the cabin's data floor (leaders), inside the drawn cabin, which reads right; like the other shop leaders it crosses the cabin outline and the hull, as the labels-on-sea handoff explains. Fine.",
+    "A-10": "Coast cliff (wall-8, wall-te77a9) below the grassy heights, rough as rock; the west islet's south tip at d1. Clean.",
+    "B-10": "Coast cliff wall-7 in the south-west, open sea. Clean.",
+    "A-11": "Grassy heights, filled where the data has a hole (heights-data-edge handoff); even tone. Fine.",
+    "B-11": "Coast cliff wall-6/wall-t9632c running south, sea beyond. Clean.",
+    "C-10": "The north plank raft (floor-76), walled round, with its boom (dec.raft-boom1) beside it, as the game map draws the pair; unreached on purpose (moorings handoff). Clean.",
+    "C-11": "The south raft (floor-75) and its boom, same as the north one; the round mooring's ring begins at d4. Clean.",
+    "D-11": "The west round mooring's stem (floor-74) and the east mooring's edge at d3; open sea. Clean.",
+    "C-12": "Open sea, the little headland of the coast at a3-a4 walled round by wall-5 and the west mooring's stem at d1. Clean.",
+    "D-12": "Open sea under the west mooring, which is drawn as a ring with a stem, as the game map draws it (moorings handoff). Clean.",
+    "E-11": "The east round mooring with its stem (floor-73): rim and stem walled, but its middle is filled as floor where the data shows an open well (low finding).",
+    "E-12": "Open sea. Fine.",
+    "A-12": "Grassy heights, filled where the data has a hole (heights-data-edge handoff); even tone. Fine.",
+    "B-12": "Coast cliff wall-5, rough as rock; a tiny spike in it at about (393, 1500), a blemish only. The paler strip inside the cliff at d3-d4 is the lower beach ground, by its height. Fine.",
+    "A-13": "Grassy heights, even. Fine.",
+    "B-13": "Coast cliff wall-4/wall-3 running south-west; wall-3 ends loose at (236, 1720) where the data ends, as the sea-southwest-cut and heights-data-edge handoffs say. Fine.",
+    "C-13": "Open sea, the coast cliff (wall-4) touching its north-west corner. Fine.",
+    "K-14": "The lighthouse island's north shore (wall-t1f6b6), rough as rock, and the top of the octagonal terrace landmark. Clean.",
+    "L-14": "The island's north-east shore and the Lighthouse label over the water where the game map prints it. Clean.",
+    "K-15": "The lighthouse: outer terrace octagon, inner octagon and round tower (lm.lighthouse-terrace/base/tower), as the game map draws them, centred within a few px of the octagon in the texture map (about 1455, 1883); the island is unreached field floor, as the lighthouse-room handoff says. Clean.",
+    "L-15": "The island's east lobe and shore; the paved square at c1-c2 in the texture is left plain, as the game map does. Clean."
+   },
+   "summary": "Port Windurst reads well as a whole: the streets, piers, ships, Orastery, Air Travel Agency, rooms and doors are drawn, joined and open where they should be, and every name of the game map is there in its place. One thing sends the map back: the Blacktea River north of the east road has no banks, so its water fades to nothing and its label floats over empty ground (med, cartographer). The rest are small: a floor sliver at the Windurst Waters exit, the Shiva's Gate bastions, a wall tangle at the Fishermen's cliff, a solid mooring centre, misplaced palms and a tone patch on the western heights."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "E-4/c3",
+   "box": [
+    610,
+    520,
+    652,
+    532
+   ],
+   "ids": [
+    "floor-55"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "floor-55 pokes a thin tongue past the Windurst Waters exit",
+   "text": "At the exit z6o2 floor-55 runs on east past the end of wall-t1c7e3 as a strip 2 to 4 px thick, from (613,532) by (620,527), (643,526), (648,524) back to (602,524). It lies over the context road (floor-70) and outside the walls, so it shows as a pale sliver. The floor should end at the exit line between the two wall ends, about (585,517) to (616,529), with no strip east of it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "cartographer",
+   "cell": "B-4/a4",
+   "box": [
+    190,
+    510,
+    232,
+    652
+   ],
+   "ids": [
+    "floor-50",
+    "wall-t4320e",
+    "wall-te0ec2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Shiva's Gate bastions not drawn",
+   "text": "The game map draws the gate at exit z6o0 as two small square bastions either side of the road, at about (192-230, 512-559) and (192-230, 594-650). The brief lists both as raised floor nobody reaches (floor.0.a8dc5ccf, floor.0.76033c33), and the traced lines wall-t4320e and wall-te0ec2 run round them, but floor-50 runs over them plain, so the gate does not read as a gate. Outline each bastion with a short wall (from those traced lines, squared off) that leaves the road between them open. Also in: B-5/a1.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "decorator",
+   "cell": "D-5/a3",
+   "box": [
+    396,
+    618,
+    486,
+    710
+   ],
+   "ids": [
+    "dec.palm1",
+    "dec.palm2",
+    "dec.palm3"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Palms at Fishmonger cliff stand off the data's palms, one over the cliff wall",
+   "text": "dec.palm1 (x 438-486, y 618-670) stands on the cliff line, its trunk over wall-74 and wall-58, and dec.palm2 (396-444, 658-710) on the grassy heights. The data has no palm at either place: heightmap.upper and texturemap.upper show two palm crowns on the road below, at about (547, 664) and (519, 694). Move the two palms there (centre on those points), so they explain the road's things and leave the cliff wall clear. Also in: C-5/d4. The same with dec.palm3 (722-770, 722-774) in F-6/b2: its trunk crosses wall-t69452; the data's palm crown there is at about (706, 752), on the plaza. Another palm stands at about (623, 660) in E-5/b3 with none drawn.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "cartographer",
+   "cell": "I-4",
+   "box": [
+    1100,
+    184,
+    1210,
+    740
+   ],
+   "ids": [
+    "water.blacktea"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Blacktea River has no banks, so it does not show",
+   "text": "North of the east road the Blacktea River runs from the top of the map (about y 192) down to the bridge at y 740 to 780. The texture map shows a dark channel 40 to 60 px wide with a stone rim on both sides, the height map its bed at about 5 yalm with a step down to the deep basin at y 630; the game map draws it as a pale channel between two brown bank lines and names it. On our map there is no line at all there: the decorator's water.blacktea is drawn, but with no edge near it compose fades it to a faint blur, and the label Blacktea River floats over empty ground. Draw the two banks as natural edges (rm-s-wall), from the road's north wall at about (1120, 736) and (1184, 736) up the channel as the texture shows it: west bank about (1112, 700), (1112, 448), (1120, 410), (1150, 350), (1170, 300) and on north; east bank about (1180, 700), (1186, 600), (1184, 448), (1200, 400), (1215, 350) and on north, to the map's edge or the end of the data. Also in: I-2, I-3, I-5, I-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "compose",
+   "cell": "B-6/c2",
+   "box": [
+    256,
+    704,
+    320,
+    800
+   ],
+   "ids": [
+    "floor-68"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Straight-edged pale patch on the western heights",
+   "text": "On the grassy heights (floor-68) the height tone has a paler patch with a straight vertical edge at x 278 and a 45 degree edge down to (300, 800) in B-6 c1 to d3. It follows no ground: it is where the heights data has a hole (the heights-data-edge handoff: A-6 to B-7 were filled as field floor) and a few tree crowns on the height map stand in it. The fill should take one even tone with the heights round it, with no edge. Also in the paler blobs at about (130 to 240, 700 to 760) in A-6 and B-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "cartographer",
+   "cell": "C-7/b2",
+   "box": [
+    294,
+    866,
+    392,
+    890
+   ],
+   "ids": [
+    "wall-14",
+    "wall-15",
+    "wall-78",
+    "wall-teb099",
+    "wall-t11915",
+    "wall-16",
+    "wall-t96b4b",
+    "floor-51",
+    "floor-68"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Tangle of short walls and a water sliver at the foot of the Fishermen's cliff",
+   "text": "Where the coast cliff meets the Fishermen's Guild pier, six short walls (wall-14, wall-15, wall-78, wall-teb099, wall-t11915, wall-16) cross and overlap between x 294 and 387 at y 870 to 883, and between them and wall-t96b4b (y 886) a strip of sea shows through a gap between floor-68 and floor-51 (lint: floor-51 sliver at 341-373, 874-882). At zoom it reads as a dark knot. The data has one clean cliff here: heights fall from 20 to 5 yalm along a curve from (320, 879) by (352, 884) to (392, 862). Draw it as one wall along that curve, joined to wall-t11915 in the west and to the pier wall in the east, and let floor-51 meet floor-68 under it with no gap.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "cartographer",
+   "cell": "E-11/a3",
+   "box": [
+    578,
+    1394,
+    612,
+    1426
+   ],
+   "ids": [
+    "floor-73"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "East mooring ring drawn solid in its middle",
+   "text": "The east round mooring (floor-73) has its inner ring wall, but the floor fills the middle too, so the centre reads as deck. The texture and height maps show it hollow: a raised rim round an open well of sea at about (594, 1410), r 12 px, the same as the west mooring (floor-74), whose middle is drawn as sea. Cut the inner octagon out of floor-73 (a hole, as in floor-74) so both moorings read alike.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-21",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "e818e62cef336c950b354a923c44b519cdcfb7d6",
+      "drawing.svg": "eb667a0546c146238af451e5621c20feff96ca6e",
+      "labels.json": "5d2f1f36c70257078445d02e65bd99f1becd95fb",
+      "map.svg": "b293a15b7c8f76377bee6ed5e2024afd0158d086"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "E-4/c3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "floor-55 pokes a thin tongue past the Windurst Waters exit"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "B-4/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Shiva's Gate bastions not drawn"
+      },
+      {
+       "id": "F003",
+       "agent": "decorator",
+       "cell": "D-5/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Palms at Fishmonger cliff stand off the data's palms, one over the cliff wall"
+      },
+      {
+       "id": "F004",
+       "agent": "cartographer",
+       "cell": "I-4",
+       "severity": "med",
+       "category": "missing",
+       "title": "Blacktea River has no banks, so it does not show"
+      },
+      {
+       "id": "F005",
+       "agent": "compose",
+       "cell": "B-6/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Straight-edged pale patch on the western heights"
+      },
+      {
+       "id": "F006",
+       "agent": "cartographer",
+       "cell": "C-7/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Tangle of short walls and a water sliver at the foot of the Fishermen's cliff"
+      },
+      {
+       "id": "F007",
+       "agent": "cartographer",
+       "cell": "E-11/a3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "East mooring ring drawn solid in its middle"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
+  }
+ ]
+}
