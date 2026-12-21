@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7617b0a91c8171549b30be6b3b3099b56e095d98",
+    "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "24c3842fbd9c0cebafd3f7ec056a8558aa33ab89",
+    "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
+    "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "water-under-moat-floor",
+   "text": "The moat (floor-106, floor-107), the Laborman's Way channels and the pool by the Parade Ground are drawn as walkable floor (rm-f-floor_built in floor-L0). compose puts the water layer under the walkable floor, so the water drawn in decor (water.moat1, water.moat2, water.channel1-5) does not show at all in the preview: the moat reads as street. The game map fills all of it green. Leaving the water areas out of the walkable floor (keep only the banks and walls), or drawing them in another layer, would let the water show. Nobody walks these areas; the brief lists them as water.",
+   "applies_to": {
+    "box": [
+     640,
+     380,
+     1800,
+     1230
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "cathedral-fill-and-turrets",
+   "text": "The cathedral cross is filled gold (lm.cathedral) because the game map fills it, set 2.5 px inside wall-3. The three corner turrets in the moat are tower stencils (lm.turret1-3), as the cartographer suggested. The small gold blocks in Laborman's Way (lm.block1-4) follow the gold squares of the game map; some walls the cartographer traced lie inside them, on purpose.",
+   "applies_to": {
+    "box": [
+     640,
+     320,
+     1800,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "label-moves",
+   "text": "Laborman's Way is printed across the street on the game map; the street is too narrow for it, so it sits east of the channel with a leader. Cathedral is printed in the moat beside the cross, not north of it with a long leader. The Chateau d'Oraguille label sits north of the drawbridge gate, with a short arrow drawn as the game map draws it (deco.chateau-arrow); the data has no zone line there. Shop leaders cross their room's outline where the outline and a wall lie on the same line.",
+   "applies_to": {
+    "box": [
+     700,
+     450,
+     1700,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "7617b0a91c8171549b30be6b3b3099b56e095d98",
+    "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "24c3842fbd9c0cebafd3f7ec056a8558aa33ab89",
+    "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
+    "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+   },
+   "outputs": {
+    "decor.svg": "5a1444cae5ba5a98005c29a99f53ca528e55bcdb",
+    "labels.json": "0ea2068312831798bf6600f41e2f5b1e0c467c70"
+   }
+  }
+ ]
+}
