@@ -1,0 +1,71 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-20",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "a90619476dafd5aa26cc346733aa4a819ce656fc",
+      "drawing.svg": "4d1312f36af6f96ea54830a9fea1dad62399e862",
+      "labels.json": "41c911a2287f24443daa13caa6e59c93d14185a9",
+      "map.svg": "fcb692e38c21ab4e9268841f752509368e985045"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "decorator",
+       "cell": "D-3/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Batallia Downs label lies on the context road"
+      },
+      {
+       "id": "F002",
+       "agent": "decorator",
+       "cell": "F-6/a3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Chocobo Stables label presses against the street wall"
+      },
+      {
+       "id": "F003",
+       "agent": "decorator",
+       "cell": "H-7",
+       "severity": "med",
+       "category": "design",
+       "title": "Shop labels shrunk and pulled in, unlike the game map"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 1 review 1: open for the roles: 1 med, 2 low, sent back from the decorator"
+  }
+ ]
+}
