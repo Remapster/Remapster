@@ -1073,7 +1073,8 @@ def parse(argv):
     p.add_argument('--diff', **({'nargs': 2, 'metavar': ('OLD', 'NEW')} if walls else
                                 {'nargs': '?', 'const': 'prev', 'metavar': 'N|prev'}),
                    help='cover: compare with cover run N or the previous one (default prev); '
-                   'walls: compare two walls.svg files OLD NEW')
+                   'walls: compare two walls.svg files OLD NEW (lines kept, moved, removed and added, and the line '
+                   'quality of each)')
     p.add_argument('--history', action='store_true', help='cover: list the kept cover runs')
     p.add_argument('--no-history', action='store_true', help='cover: do not keep this run in the history')
     p.add_argument('--preview', action='store_true', help='walls: trace into views/ (not the cache) with a PNG')
@@ -1106,7 +1107,10 @@ def main(argv=None):
     logging.basicConfig(level=logging.WARNING, format='%(message)s')
     from . import extract_tools as XT
     if a.action == 'walls' and a.diff:
+        from .geolines import measure
         print(XT.walls_diff(*a.diff)[0])
+        for name, path in zip(('old', 'new'), a.diff):
+            print(f'line quality, {name} (geolines.measure):\n' + measure.text(measure.svg_quality(path)))
         return 0
     b = Bundle(a.map)
     work = trim_arg(b, a.trim) if a.action in ('view', 'meshes', 'cover', 'probe', 'rooms', 'hidden', 'bare') or \
