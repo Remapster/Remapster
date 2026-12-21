@@ -9,7 +9,8 @@ a `mapgen run` holding its run.lock), counted from its start. Each checkout that
 the list beside the lock (`.repos`), so the runs of every work root on the machine show. It binds to `uiBind` (default
 127.0.0.1) and port `uiPort` (default 8790, any free one when that is taken).
 
-**What it reads.** Run folders (run.json, the sandboxes' out/, views/ and preview/, history.jsonl), the map's cache
+**What it reads.** Run folders (run.json, the sandboxes' out/, views/ and preview/, history.jsonl,
+progress.jsonl), the map's cache
 (texture maps, the traced walls.svg) and the map's zones/ folder in the checkout run.json names (findings.json, status
 files, height maps, map.svg).
 
@@ -44,6 +45,7 @@ import urllib.parse
 from . import advance as A
 from . import archive as AR
 from . import findings as F
+from . import progress as P
 from . import review as RV
 from . import run as U
 from . import sandbox as S
@@ -443,6 +445,15 @@ def zone_of(b, doc):
     return zone_dir(b.map, doc['repo']) if (doc or {}).get('repo') else b.zone
 
 
+def notes_json(b, doc, role):
+    """The roles' progress notes (progress.py): {status, earlier}. `status`: the newest of the role at work now, in the
+    round it is in, or None; `earlier`: the others of the run, oldest first. [{at, role, rev, text}]."""
+    out = [{'at': x['at'], 'role': x['role'], 'rev': _rev(x['round']), 'text': x['text']} for x in P.notes(b.root)]
+    runs = doc.get('roles', {}).get(role, {}).get('runs') or [{}]
+    now = bool(out) and role is not None and (out[-1]['role'], out[-1]['rev']) == (role, _rev(runs[-1].get('round')))
+    return {'status': out[-1] if now else None, 'earlier': out[:-1] if now else out}
+
+
 def run_json(listed, w, key, history=None):
     """One run, all the page shows of it. `history`: the run's History (the server keeps them)."""
     b = Bundle(key, checkout_of(listed, w))
@@ -459,12 +470,13 @@ def run_json(listed, w, key, history=None):
             with open(os.path.join(zone, f'{r}.status.json'), encoding='utf-8') as fh:
                 status[r] = json.load(fh).get('state')
     head = summary(w, b, doc)
+    told = notes_json(b, doc, role if head['working'] else None)
     found = findings_json(zone)
     hist = history or History(b.root)
     hist.refresh()
     return {'summary': head, 'now': time.time(), 'stages': stages(doc, role, since, head['working'], found),
             'lock_waits': [x for x in doc.get('steps', []) if x['step'] == 'lock wait'],
-            'view': VIEW.get(role, ('map',)), 'history': hist.index(), 'under': under(w, b, zone),
+            'notes': told, 'view': VIEW.get(role, ('map',)), 'history': hist.index(), 'under': under(w, b, zone),
             'gallery': gallery(w, b), 'findings': found, 'status': status, 'warnings': doc.get('warnings', []),
             'decisions': doc.get('decisions', []), 'crash': bool(SN.crash(b)), 'zone': zone}
 

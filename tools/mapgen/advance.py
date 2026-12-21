@@ -30,6 +30,7 @@ import sys
 import time
 
 from . import notes as N
+from . import progress as P
 from . import review as R
 from . import sandbox as S
 from . import sandgit as SG
@@ -275,8 +276,10 @@ def launch(bundle, role, launcher, out, repo='.'):
     text = SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo)
     part = f', part {e["part"]}' if e.get('part', 1) > 1 else ''
     SG.commit(S.folder_of(bundle, role), f'round {e.get("round", 1)}{part}: the sandbox as the {role} gets it')
+    base = SG.head(S.folder_of(bundle, role))
     launcher.launch(bundle, role, text, out, repo)
     SN.put(bundle, starting=None)
+    P.start(bundle, role, base, repo)
 
 
 def _lost(bundle, role, launcher):

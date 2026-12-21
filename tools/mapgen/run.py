@@ -38,6 +38,7 @@ import uuid
 
 from . import advance as A
 from . import notes as N
+from . import progress as P
 from . import review as R
 from . import sandbox as S
 from . import session as SN
@@ -548,6 +549,10 @@ def timings_md(bundle):
                                                           else ' | | |'))
     total = [sum(groups[k][i] for k in groups) for i in range(5)]
     out.append(f'| all | | {total[1] / 60:.1f} | {total[2] / 60:.1f} | {total[3]} | {total[4]:.2f} |')
+    p = P.totals(bundle.root)
+    if p:
+        out += ['', f'Progress notes, not in the table: {p["calls"]} model calls ({p["failed"]} failed), '
+                f'{p["s"] / 60:.1f} min beside the roles, ${p["cost_usd"]:.3f}.']
     if doc.get('rounds'):
         out += ['', '| Loop | Review | Cells looked at | Open for the roles after it | Sent back from | Cells s | Compose s |',
                 '|---|---|---|---|---|---|---|']
