@@ -19,12 +19,29 @@
    "by": "runner",
    "at": "2026-12-21",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
+    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
+    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
    "id": "blacktea-river",
-   "text": "The dark channel north of the east road (I-2 to I-7) is the Blacktea River. The data does not flag it as water, but it is: no floor is drawn over it, only its banks. Fill it with water; the bridge across it at about y 760 to 780 is drawn as floor.",
+   "text": "The dark channel north of the east road (I-2 to I-7) is the Blacktea River. The data does not flag it as water, but it is: no floor is drawn over it. Its two banks are natural edges (wall-t10d68) from the top of the data at y 192 down to the road. Fill it with water. The bridge across it at about y 760 to 780 is drawn as floor.",
    "applies_to": {
     "box": [
      1099,
@@ -61,7 +78,7 @@
   },
   {
    "id": "heights-data-edge",
-   "text": "The grassy heights over the western shore have three square holes in the data (A-6 to B-7, A-8, A-11 to A-13), where the ground mesh is missing but the texture and the game map show land. I filled them as field floor. The straight edges at x 64, at y 1727 and along y 704 west of x 192 are where the data ends: they have no wall on purpose. Only the coast cliff and the cliff down to the town are walled.",
+   "text": "The grassy heights over the western shore have three square holes in the data (A-6 to B-7, A-8, A-11 to A-13), where the ground mesh is missing but the texture and the game map show land. I filled them as field floor. The straight edges at x 64, at y 1727 and along y 704 west of x 192 are where the data ends: they have no wall on purpose. Only the coast cliff and the cliff down to the town are walled. The heights are walled by cliffs on every side, so reach lists them as an island: their walkable piece is separate from the town's.",
    "applies_to": {
     "box": [
      64,
@@ -99,7 +116,7 @@
   },
   {
    "id": "orastery-terrace",
-   "text": "The Orastery's round terrace (level 1) is drawn as one plain U from the building to the round end. The walkable data has a hole in it over the room below (sa411), which I did not copy. It is open only at the two side stairs where it meets the plaza (x 548 to 557 and 646 to 656, y 858). The plaza drops about 2 yalm to the ring pier along y 871. The ring pier is reached only through the Orastery (door _6o2).",
+   "text": "The Orastery's round terrace (level 1) is drawn as one plain U from the building to the round end. The walkable data has a hole in it over the room below (sa411), which I did not copy. It is open only at the two side stairs where it meets the plaza (x 548 to 557 and 646 to 656, y 858). The plaza drops about 2 yalm to the ring pier along y 871. The ring pier is reached only through the Orastery (door _6o2). The Orastery building wall (wall-t287df) is open at the side doors _6o0 and _6o1, which lead into sa411.",
    "applies_to": {
     "box": [
      470,
@@ -221,6 +238,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-21"
+  },
+  {
+   "id": "gate-bastions",
+   "text": "The two bastions of Shiva's Gate (192-230, 513-558 and 192-230, 594-637) are raised floor nobody reaches. They are outlined on purpose, so reach lists them as small islands. The road between them stays open to exit z6o0.",
+   "applies_to": {
+    "box": [
+     190,
+     510,
+     232,
+     640
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
   }
  ],
  "pending": [
@@ -237,6 +273,21 @@
    },
    "outputs": {
     "drawing.svg": "eb667a0546c146238af451e5621c20feff96ca6e"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
+    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
+    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+   },
+   "outputs": {
+    "drawing.svg": "d46bede366306cb97231702fd1fc1dae434edb1e"
    }
   }
  ]

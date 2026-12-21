@@ -138,6 +138,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The town floor now ends at the exit line from the end of wall-td4f58 (571, 527) to the end of wall-t1c7e3 (614, 530), so no strip pokes past it. The floor was rebuilt, so its pieces have new ids; the piece at the exit is now floor-101. The context road floor-70 now starts on the same line, and its east tongue is cut back to the road as the texture shows it.",
+     "changed": [
+      "floor-101",
+      "floor-70"
+     ]
     }
    ]
   },
@@ -170,6 +181,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both bastions of Shiva's Gate are outlined from their traced lines, squared off: the north one is (192-230, 513-558) and the south one (192-230, 594-637). The road between them and the exit stays open. I also tidied the cliff south of the south bastion into one line (wall-tf32f5). Reach now lists both bastions as small islands: they are raised floor nobody reaches.",
+     "changed": [
+      "wall-t4320e",
+      "wall-te0ec2",
+      "wall-tf32f5"
+     ]
     }
    ]
   },
@@ -232,6 +255,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both banks of the Blacktea River are now drawn as natural edges (rm-s-wall) from the traced bed line wall-t10d68. They run from the top of the data at y 192 down the channel, past the step to the deep basin at y 630, to the road's north walls at (1110, 732) and (1194, 746). There is no line across the top: the data ends there.",
+     "changed": [
+      "wall-t10d68"
+     ]
     }
    ]
   },
@@ -300,6 +333,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The six short walls are replaced by one cliff line, wall-t11915, along the curve the heights show: (294, 882) by (320, 879), (360, 882) and (390, 868), then on up the cliff to (400, 834). wall-t96b4b is now only the pier's west edge, from the cliff down. The floor now fills the strip under the cliff (the floor was rebuilt; this piece is floor-97), so no sea shows through. With this knot gone, reach shows the western heights as closed by cliffs on every side. That is right: their walkable piece is separate from the town's.",
+     "changed": [
+      "wall-t11915",
+      "wall-t96b4b",
+      "wall-14",
+      "wall-15",
+      "wall-16",
+      "wall-78",
+      "wall-teb099",
+      "floor-97"
+     ]
     }
    ]
   },
@@ -330,6 +380,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The inner octagon is now a hole in floor-73, so the well shows as sea. floor-74 was also drawn solid, so I cut its well the same way; both moorings now read alike.",
+     "changed": [
+      "floor-73",
+      "floor-74"
+     ]
     }
    ]
   }

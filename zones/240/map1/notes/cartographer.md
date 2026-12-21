@@ -25,3 +25,13 @@ There were no notes and no findings this round.
 - Rooms 412 and 413 have no doors in the data, so their closed outlines make reach report islands. This is most visible at the Fishermen's ship.
 - The game map shows a broad strip of land between the Orastery and the shop piers. The data has only sea floor there, so I did not draw it.
 - The game map seems shifted against the data by roughly 20 to 40 px, so I took the shapes from the data.
+
+## Round 2
+
+- **F004:** drew the Blacktea River banks from the traced bed line wall-t10d68, as natural edges.
+- **F001:** the town floor now ends on the Windurst Waters exit line, and the context road starts on the same line.
+- **F002:** outlined Shiva's Gate bastions from their traced lines, squared off.
+- **F006:** replaced the knot at the foot of the Fishermen's cliff with one cliff line and filled the strip of sea under it.
+- **F007:** both mooring rings now have an open well.
+- **Also fixed:** the Orastery building wall I added in round 1 ran across doors _6o0 and _6o1. They are now open, so the ring pier can be reached through the Orastery again.
+- **Expected islands in reach:** with the cliff knot gone, the western heights and the gate bastions now show as islands. They are raised floor separate from the town's walkable floor.
