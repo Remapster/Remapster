@@ -1,0 +1,106 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "runner",
+   "at": "2026-12-20",
+   "why": "after the decorator",
+   "new_notes": [
+    "cartographer:tanners-one-room",
+    "decorator:auction-label-side",
+    "decorator:no-auction-block",
+    "decorator:raimbroy-on-room-333"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "74604f2c0bc56b14863046c7c4ac660e99b07265",
+      "drawing.svg": "53edc8512de0e130fe9287f4a65189cfe0eef03f",
+      "labels.json": "1a4307f50abf7ae979a3e31591debe970e7e15ca",
+      "map.svg": "4939127c9e3ce63ac26c7799d5323d81d3eed206"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "agent": "decorator",
+       "cell": "G-7/d2",
+       "severity": "med",
+       "category": "readability",
+       "title": "The label 'Watchdog Alley' (box 922-1058, 867-939) is laid over the outline…"
+      },
+      {
+       "id": "F028",
+       "agent": "cartographer",
+       "cell": "M-4/c4",
+       "severity": "med",
+       "category": "wrong",
+       "title": "The residential exit zmr0 is drawn shut by a wall"
+      },
+      {
+       "id": "F029",
+       "agent": "cartographer",
+       "cell": "D-8/c1",
+       "severity": "med",
+       "category": "wrong",
+       "title": "Stray traced bits on the Tanners' walkway, against note tanners-one-room"
+      },
+      {
+       "id": "F030",
+       "agent": "cartographer",
+       "cell": "F-6/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Tiny closed wall triangles read as arrow symbols"
+      },
+      {
+       "id": "F031",
+       "agent": "decorator",
+       "cell": "E-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Raimbroy's Grocery leader grazes the courtyard lawn"
+      },
+      {
+       "id": "F032",
+       "agent": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Floor past the exits draws at full strength, not faint"
+      }
+     ],
+     "notes": {
+      "cartographer:tanners-one-room": "7ebbbfedd1f0",
+      "decorator:auction-label-side": "ece35dcd5a3f",
+      "decorator:no-auction-block": "8c2dd7f5f2ad",
+      "decorator:raimbroy-on-room-333": "3509bd7b2066"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 review 1: open for the roles: 3 med, 2 low, sent back from the cartographer"
+  }
+ ]
+}
