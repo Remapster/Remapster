@@ -1,6 +1,6 @@
-"""`mapgen ui`: a page that shows what the map pipeline's runs are doing (run.py): the role at work and its last tool
-calls, each role's rounds with their times and costs, the composed map after each commit, the findings per review round,
-each sandbox's outputs, and the archived runs. View only. Our own code.
+"""`mapgen ui`: a page that shows what the map pipeline's runs are doing (run.py): the stages with their times and
+revisions, the SVG the role at work is editing, live, with each change marked, every version of it to replay, the
+pictures the roles made, the findings, and the archived runs. View only. Our own code.
 
 **One server per machine.** The first `mapgen run` or `mapgen wait` starts it in the background when it is not up;
 `mapgen ui` starts it by hand and prints its URL. While it serves it holds `uiLock` (local.settings.json, default
@@ -9,17 +9,22 @@ a `mapgen run` holding its run.lock), counted from its start. Each checkout that
 the list beside the lock (`.repos`), so the runs of every work root on the machine show. It binds to `uiBind` (default
 127.0.0.1) and port `uiPort` (default 8790, any free one when that is taken).
 
-**What it reads.** Run folders (run.json, sessions/, the sandboxes' out/, maps/: advance.keep_map's copy of map.svg after
-each commit that changed it, pr/, check/, review/), the role transcripts, the map's cache (texture maps, the traced
-walls.svg) and the map's zones/ folder in the checkout run.json names (findings.json, status files, height maps).
+**What it reads.** Run folders (run.json, the sandboxes' out/, views/ and preview/, history.jsonl), the map's cache
+(texture maps, the traced walls.svg) and the map's zones/ folder in the checkout run.json names (findings.json, status
+files, height maps, map.svg).
 
-**What it writes.** Only an archived run, extracted back into runs/ by its button (refused while that map has a run).
+**What it writes.** <run>/history.jsonl (History): every EVERY seconds it looks at the SVGs of each run that has not
+ended (slot_files: the traced walls, the cartographer's drawing.svg, the decorator's drawing.svg and decor.svg, the
+composed map.svg) and keeps each new version, so the page can replay them; it goes with the run when it is archived.
+And an archived run, extracted back into runs/ by its button (refused while that map has a run).
 
 **What it never serves.** Anything outside those folders (a link out of them included), anything under img/maps, an
 art.* file (the cache's ref/art.png), a ref/ folder, a path with `..`, and file types other than TYPES. Agents in their
-sandboxes can reach localhost too.
+sandboxes can reach localhost too: the page strips scripts and event attributes from the SVGs it draws.
 """
+import base64
 import contextlib
+import difflib
 import hashlib
 import http.server
 import json
@@ -39,6 +44,7 @@ import urllib.parse
 from . import advance as A
 from . import archive as AR
 from . import findings as F
+from . import review as RV
 from . import run as U
 from . import sandbox as S
 from . import session as SN
@@ -52,8 +58,14 @@ WATCH = 30                                  # seconds between two looks for a ru
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ui.html')
 TYPES = {'.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json',
          '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8'}
-CALLS = 8                                   # tool calls shown of the session at work
-TAIL = 512 * 1024                           # bytes read from a transcript's end
+EVERY = 2                                   # seconds between two looks at the map's SVGs (record_runs)
+HISTORY = 'history.jsonl'                   # in the run folder: the versions of the map's SVGs (History)
+KEY = 20                                    # a full text at least every KEY versions of a slot, else line edits
+LZMA = [{'id': lzma.FILTER_LZMA2, 'preset': 6}]
+VIEW = {'surveyor': ('walls',), 'cartographer': ('drawing',), 'decorator': ('decor-drawing', 'decor')}  # else map
+GALLERY = 48                                # pictures shown, the newest
+PICTURES = ('.png', '.webp')
+CAMERA = 96                                 # px around a camera view's place, the box the map zooms to
 ARCHIVED = re.compile(r'(\d{4}-\d{2}-\d{2})-(\d+)-map(\d+)(?:-[\w.-]+)?\.tar\.xz')
 NEVER = re.compile(r'(^|/)(img/maps|ref)(/|$)|(^|/)art\.[^/]*$', re.I)
 HEADER = 'X-Remapster'                      # a POST needs it: a page of another site cannot send it without asking
@@ -91,9 +103,9 @@ def paths(repo='.'):
     return lock, stem + '.repos', stem + '.log'
 
 
-def register(repo='.'):
-    """Add the checkout to the server's list, once."""
-    _, listed, _ = paths(repo)
+def register(repo='.', listed=None):
+    """Add the checkout to the server's list (or the list `listed`), once."""
+    listed = listed or paths(repo)[1]
     me = os.path.abspath(repo)
     if me not in checkouts(listed):
         with open(listed, 'a', encoding='utf-8') as fh:
@@ -228,7 +240,7 @@ def summary(w, b, doc):
     if doc is None:
         return {**out, 'state': 'no run.json'}
     role, k, since = current(b, doc)
-    return {**out, 'state': doc.get('state'), 'role': role, 'round': k, 'since': since,
+    return {**out, 'state': doc.get('state'), 'role': role, 'rev': _rev(k), 'since': since,
             'checkout': os.path.basename(doc.get('repo') or '') or None, 'end': doc.get('end')}
 
 
@@ -251,87 +263,66 @@ def runs_json(listed):
     return {'now': time.time(), 'roots': {w: work for w, (work, _) in found.items()}, 'runs': runs, 'archived': archived}
 
 
-def _what(inp, folder):
-    """A tool call's input in one line."""
-    if not isinstance(inp, dict):
-        return ''
-    for k in ('description', 'command', 'file_path', 'pattern', 'path', 'prompt'):
-        v = inp.get(k)
-        if isinstance(v, str) and v.strip():
-            v = v.strip().splitlines()[0]
-            return (v.replace(folder + os.sep, '') if folder else v)[:200]
-    return ''
+def _rev(k):
+    """A round (1-based, per role) as the page names it: r0 the first pass, r1 after the first return, ..."""
+    return k - 1 if isinstance(k, int) else None
 
 
-def calls(path, folder=None, n=CALLS):
-    """The last `n` tool calls of a transcript, [{at, tool, what}], and the last text its agent wrote."""
-    size = os.path.getsize(path)
-    with open(path, 'rb') as fh:
-        fh.seek(max(0, size - TAIL))
-        lines = fh.read().split(b'\n')[1 if size > TAIL else 0:]
-    out, said = [], ''
-    for line in lines:
-        try:
-            x = json.loads(line)
-        except ValueError:
-            continue
-        if not isinstance(x, dict) or x.get('type') != 'assistant':
-            continue
-        for c in (x.get('message') or {}).get('content') or []:
-            if isinstance(c, dict) and c.get('type') == 'tool_use':
-                out.append({'at': x.get('timestamp'), 'tool': c.get('name'), 'what': _what(c.get('input'), folder)})
-            elif isinstance(c, dict) and c.get('type') == 'text' and str(c.get('text', '')).strip():
-                said = str(c['text']).strip()
-    return out[-n:], said[-600:]
-
-
-def transcript_of(b, doc, role):
-    """The role's transcript, whichever launcher started it, or None."""
-    r = doc.get('roles', {}).get(role) or {}
-    launched = ((r.get('runs') or [{}])[-1].get('launched')) or doc.get('launcher')
-    if launched == U.Fake.name:
-        p = os.path.join(b.root, SN.SESSIONS, f'fake-{role}.jsonl')
-        return p if os.path.exists(p) else None
-    if launched == A.ByHand.name:
-        return U.agent_transcript(r.get('agent_id')) if r.get('agent_id') else None
-    return U.transcript(r.get('session'))
-
-
-def activity(b, doc, role):
-    """The role's session: its last tool calls, what it last said, how long its transcript has been quiet."""
-    if role not in S.ORDER:
-        started = [(SN.began(r['runs'][-1]), x) for x, r in doc.get('roles', {}).items() if r.get('runs')]
-        if not started:
-            return None
-        role = max(started)[1]                    # the last one that ran
-    path = transcript_of(b, doc, role)
-    out = {'role': role, 'session': (doc.get('roles', {}).get(role) or {}).get('session')}
-    if not path:
-        return out
-    got, said = calls(path, os.path.abspath(S.folder_of(b, role)))
-    return {**out, 'calls': got, 'said': said, 'quiet': time.time() - os.path.getmtime(path)}
-
-
-def timeline(b, doc, role, since):
-    """The bars of the run's timeline: [{lane, label, start, s, now, cost, turns}], lanes data, the roles and mg."""
-    rows, out, now = U.timing_rows(b), [], time.time()
-    open_ = {(x, (r.get('runs') or [{}])[-1].get('round')) for x, r in doc.get('roles', {}).items()
-             if r.get('runs') and not r['runs'][-1].get('end')}
-    for start, what, k, why, wall, _, api, turns, cost in rows:
-        t = _t(start)
+def stages(doc, role, since, working, findings=None):
+    """The stage widget: {roles: {role: {runs: [{r, why, s, live, cost, turns}], s}}, arrows: {role: {s, waits, live}}}.
+    A role's s is its sessions' wall time. An arrow is the way into a role: mg's time between the roles, its steps
+    (lock waits, commits, compose, the sandboxes' agent-in, the reviewer's cells), each counted on the arrow into the
+    role it led to; the data stages always on the arrow into the surveyor. `live` marks the role or arrow the run is
+    in now; between roles that is the arrow into the role mg is getting ready."""
+    now = time.time()
+    runs = sorted((SN.began(e), r, e) for r, x in doc.get('roles', {}).items() if r in S.ORDER
+                  for e in x.get('runs', []) if e.get('start'))
+    out = {r: {'runs': [], 's': 0.0} for r in S.ORDER}
+    for t, r, e in runs:
+        live = not e.get('end') and r == role
+        s = e['wall_s'] if e.get('wall_s') is not None else now - t if live else 0.0
+        out[r]['runs'].append({'r': _rev(e.get('round')), 'why': e.get('why'), 's': s, 'live': live,
+                               'cost': e.get('cost_usd'), 'turns': e.get('num_turns')})
+        out[r]['s'] += s
+    arrows = {r: {'s': 0.0, 'waits': 0.0, 'live': False} for r in S.ORDER}
+    starts = [(t, r) for t, r, _ in runs]
+    last = max((_t(e.get('end')) or 0 for _, _, e in runs), default=0)
+    loose = 0.0                                   # steps after the last role's start: mg is between roles, or done
+    for x in doc.get('steps', []):
+        t = _t(x.get('start'))
         if t is None:
             continue
-        if what in S.ORDER:
-            live = isinstance(k, int) and what == role and (what, k) in open_
-            out.append({'lane': what, 'label': f'r{k}'.replace(',', ''), 'why': why, 'start': t, 's': wall if wall != '' else
-                        (now - t if live else 0), 'now': live, 'cost': cost if cost != '' else None,
-                        'turns': turns or None, 'api_s': api if api != '' else None})
+        s = x.get('s') or 0.0
+        last = max(last, t + s)
+        if x['step'] == 'data':
+            to = 'surveyor'
+        elif x['step'] in ('agent-in', 'refresh', 'cells') and x.get('role') in arrows:
+            to = x['role']
         else:
-            step = what.removeprefix('mg ')
-            out.append({'lane': 'data' if step == 'data' else 'mg', 'label': step, 'start': t, 's': wall or 0})
-    if role == 'data' and since:
-        out.append({'lane': 'data', 'label': 'data', 'start': since, 's': now - since, 'now': True})
-    return out
+            to = next((r for st, r in starts if st >= t), None)
+        if to is None:
+            loose += s
+            continue
+        arrows[to]['s'] += s
+        if x['step'] == 'lock wait':
+            arrows[to]['waits'] += s
+    if role == 'data':
+        arrows['surveyor'].update(live=True, s=arrows['surveyor']['s'] + max(0.0, now - (since or last or now)))
+    elif role is None and working and doc.get('state') != 'ended':
+        nxt = following(runs[-1][1] if runs else None, findings)
+        arrows[nxt].update(live=True, s=arrows[nxt]['s'] + loose + max(0.0, now - (last or now)))
+    return {'roles': out, 'arrows': arrows}
+
+
+def following(last, findings=None):
+    """The role mg gets ready after `last` (None: before any): the next in order; after the reviewer the first role with
+    an open finding, the cartographer when none has one."""
+    if last is None:
+        return S.ORDER[0]
+    if last != S.REVIEWER:
+        return S.ORDER[S.ORDER.index(last) + 1]
+    open_ = {f.get('agent') for f in (findings or {}).get('items', []) if f.get('status') == 'open'}
+    return next((r for r in S.RULES if r in open_), 'cartographer')
 
 
 def finding_rounds(doc):
@@ -395,70 +386,240 @@ def _levels(folder, pattern):
     return {f'L{m[1]}': n for n in sorted(names) for m in [re.fullmatch(pattern, n)] if m}
 
 
-def pictures(w, b, doc, zone, role):
-    """The map after each commit (run.json `maps`), the live outputs of a drawing role at work, and what can go under
-    them: the traced walls, the texture and the height maps."""
-    frames = [{**_file(w, b, 'run', m['file'], b.root), 'label': f'{m["what"]}', 'commit': m.get('commit'),
-               'at': m.get('at'), 'layers': None} for m in doc.get('maps', [])
-              if os.path.exists(os.path.join(b.root, m['file']))]
-    if not frames and os.path.exists(os.path.join(zone, 'map.svg')):
-        frames.append({**_file(w, b, 'zones', 'map.svg', zone), 'label': 'map.svg in zones/ now', 'layers': None})
-    out = os.path.join(S.folder_of(b, role), 'out') if role in ('cartographer', 'decorator') else None
-    if out:
-        layers = ([_file(w, b, 'zones', 'drawing.svg', zone)] if role == 'decorator' and
-                  os.path.exists(os.path.join(zone, 'drawing.svg')) else [])
-        rel = f'{S.ROLES[role].folder}/out/{"drawing.svg" if role == "cartographer" else "decor.svg"}'
-        if os.path.exists(os.path.join(b.root, rel)):
-            frames.append({**_file(w, b, 'run', rel, b.root), 'label': f'{role} at work: {rel}', 'live': True,
-                           'layers': layers + [_file(w, b, 'run', rel, b.root)]})
-    under = {'walls': _file(w, b, 'cache', 'extract/walls.svg', b.cache)
-             if os.path.exists(os.path.join(b.cache, 'extract', 'walls.svg')) else None,
-             'texture': {k: _file(w, b, 'cache', n, b.cache)
-                         for k, n in _levels(b.cache, r'texturemap\.L(\d+)\.webp').items()},
-             'height': {k: _file(w, b, 'zones', n, zone) for k, n in _levels(zone, r'heightmap\.L(\d+)\.webp').items()}}
-    return frames, under
+def under(w, b, zone):
+    """What can go under the map: the traced walls, the texture and the height maps."""
+    return {'walls': _file(w, b, 'cache', 'extract/walls.svg', b.cache)
+            if os.path.exists(os.path.join(b.cache, 'extract', 'walls.svg')) else None,
+            'texture': {k: _file(w, b, 'cache', n, b.cache)
+                        for k, n in _levels(b.cache, r'texturemap\.L(\d+)\.webp').items()},
+            'height': {k: _file(w, b, 'zones', n, zone) for k, n in _levels(zone, r'heightmap\.L(\d+)\.webp').items()}}
 
 
-def artifacts(w, b):
-    """[{group, files: [{path, size, mtime, url}]}]: each sandbox's out/, and pr/, check/ and review/ (no deeper)."""
-    groups = [(f'{S.ROLES[r].folder}/out', r) for r in S.ORDER] + [('pr', None), ('check', None), ('review', None)]
+def box_of(path, rel):
+    """[x0, y0, x1, y1], the map px a picture shows, or None: its ximap sidecar's box, else the box, cell or camera
+    place in its name."""
+    with contextlib.suppress(OSError, ValueError, TypeError, KeyError):
+        with open(os.path.splitext(path)[0] + '.json', encoding='utf-8') as fh:
+            box = json.load(fh)['box']
+        if len(box) == 4:
+            return [float(v) for v in box]
+    name = rel.rsplit('/', 1)[-1]
+    if m := re.search(r'-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)-x\d', name):
+        return [float(v) for v in m.groups()]
+    if m := re.match(r'view_(-?\d+(?:\.\d+)?)_(-?\d+(?:\.\d+)?)_yaw', name):
+        x, y = float(m[1]), float(m[2])
+        return [x - CAMERA, y - CAMERA, x + CAMERA, y + CAMERA]
+    if m := re.search(r'(?<![A-Za-z])([A-O]-\d{1,2})(?:[/_]([a-d][1-4]))?(?![\d])', rel):
+        with contextlib.suppress(ValueError):
+            return [float(v) for v in RV.cell_box(m[1] + (f'/{m[2]}' if m[2] else ''))]
+    return None
+
+
+def gallery(w, b, n=GALLERY):
+    """The pictures the roles made that are still on disk, newest first, at most `n`: their sandboxes' views/ (but mg's
+    cut of the reviewer's cells) and preview/. [{url, path, role, mtime, box}]."""
+    found = []
+    for role in S.ORDER:
+        top = S.folder_of(b, role)
+        for sub in ('views', 'preview'):
+            for d, dirs, files in os.walk(os.path.join(top, sub)):
+                here = os.path.relpath(d, top).replace(os.sep, '/')
+                dirs[:] = [x for x in dirs if f'{here}/{x}' not in S.CUT]
+                for f in files:
+                    if f.lower().endswith(PICTURES):
+                        rel = f'{S.ROLES[role].folder}/{here}/{f}'
+                        with contextlib.suppress(OSError):
+                            found.append((os.path.getmtime(os.path.join(d, f)), role, rel))
     out = []
-    for rel, role in groups:
-        folder = os.path.join(b.root, rel)
-        files = []
-        for n in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-            p = f'{rel}/{n}'
-            if resolve(b.root, p):
-                st = os.stat(os.path.join(folder, n))
-                files.append({**_file(w, b, 'run', p, b.root), 'size': st.st_size, 'mtime': st.st_mtime})
-        if files:
-            out.append({'group': rel, 'role': role, 'files': files})
+    for mtime, role, rel in sorted(found, reverse=True)[:n]:
+        p = resolve(b.root, rel)
+        if p:
+            out.append({**_file(w, b, 'run', rel, b.root), 'role': role, 'mtime': mtime, 'box': box_of(p, rel)})
     return out
 
 
-def run_json(listed, w, key):
-    """One run, all the page shows of it."""
+def zone_of(b, doc):
+    """The map's zones/ folder in the checkout run.json names."""
+    return zone_dir(b.map, doc['repo']) if (doc or {}).get('repo') else b.zone
+
+
+def run_json(listed, w, key, history=None):
+    """One run, all the page shows of it. `history`: the run's History (the server keeps them)."""
     b = Bundle(key, checkout_of(listed, w))
     if not os.path.isdir(b.root):
         raise LookupError(f'no run of {key}')
     doc = _load(b)
     if doc is None:
         return {'summary': summary(w, b, None)}
-    role, k, since = current(b, doc)
-    zone = zone_dir(b.map, doc['repo']) if doc.get('repo') else b.zone
-    frames, under = pictures(w, b, doc, zone, role)
+    role, _, since = current(b, doc)
+    zone = zone_of(b, doc)
     status = {}
     for r in S.ORDER:
         with contextlib.suppress(OSError, ValueError):
             with open(os.path.join(zone, f'{r}.status.json'), encoding='utf-8') as fh:
                 status[r] = json.load(fh).get('state')
-    steps = doc.get('steps', [])
-    return {'summary': summary(w, b, doc), 'now': time.time(), 'timeline': timeline(b, doc, role, since),
-            'rows': [dict(zip(U.COLUMNS, r)) for r in U.timing_rows(b)],
-            'lock_waits': [x for x in steps if x['step'] == 'lock wait'],
-            'activity': activity(b, doc, role), 'frames': frames, 'under': under, 'findings': findings_json(zone),
-            'status': status, 'artifacts': artifacts(w, b), 'warnings': doc.get('warnings', []),
+    head = summary(w, b, doc)
+    found = findings_json(zone)
+    hist = history or History(b.root)
+    hist.refresh()
+    return {'summary': head, 'now': time.time(), 'stages': stages(doc, role, since, head['working'], found),
+            'lock_waits': [x for x in doc.get('steps', []) if x['step'] == 'lock wait'],
+            'view': VIEW.get(role, ('map',)), 'history': hist.index(), 'under': under(w, b, zone),
+            'gallery': gallery(w, b), 'findings': found, 'status': status, 'warnings': doc.get('warnings', []),
             'decisions': doc.get('decisions', []), 'crash': bool(SN.crash(b)), 'zone': zone}
+
+
+# ---- the history of the map's SVGs -----------------------------------------------------------------------------------
+
+def slot_files(b, doc):
+    """{slot: path} of the SVGs whose versions the history keeps."""
+    return {'walls': os.path.join(b.cache, 'extract', 'walls.svg'),
+            'drawing': os.path.join(S.folder_of(b, 'cartographer'), 'out', 'drawing.svg'),
+            'decor-drawing': os.path.join(S.folder_of(b, 'decorator'), 'drawing.svg'),
+            'decor': os.path.join(S.folder_of(b, 'decorator'), 'out', 'decor.svg'),
+            'map': os.path.join(zone_of(b, doc), 'map.svg')}
+
+
+def _pack(text):
+    return base64.b64encode(lzma.compress(text.encode(), format=lzma.FORMAT_RAW, filters=LZMA)).decode()
+
+
+def _unpack(z):
+    return lzma.decompress(base64.b64decode(z), format=lzma.FORMAT_RAW, filters=LZMA).decode()
+
+
+def edits(old, new):
+    """`new` as edits of `old`, line by line: [[i, j] (old's lines i to j) or 'text', ...]."""
+    a, b = old.splitlines(True), new.splitlines(True)
+    return [[i1, i2] if tag == 'equal' else ''.join(b[j1:j2])
+            for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+            if tag == 'equal' or j2 > j1]
+
+
+def apply(old, ops):
+    a = old.splitlines(True)
+    return ''.join(''.join(a[x[0]:x[1]]) if isinstance(x, list) else x for x in ops)
+
+
+class History:
+    """The versions of one run's SVGs (slot_files), <run>/history.jsonl: a line per version, {slot, at (the file's
+    mtime), sha, base, z}, z its text packed (LZMA, base64), or with `base` (the sha of the slot's version before it)
+    its line edits of that version; a full text at least every KEY versions of a slot. Only the server writes it, one
+    line at a time; a line that does not read (a write cut short) is passed over."""
+    def __init__(self, root):
+        self.root, self.path = root, os.path.join(root, HISTORY)
+        self.lock = threading.Lock()
+        self._reset(None)
+
+    def _reset(self, ino):
+        self.lines, self.read_to, self.seen, self.texts, self.ino = [], 0, {}, {}, ino
+
+    def refresh(self):
+        """Read the lines written since the last look; start again when the file is another or gone (a new run in the
+        folder, or none)."""
+        with self.lock:
+            try:
+                st = os.stat(self.path)
+            except OSError:
+                return self._reset(None)
+            if st.st_ino != self.ino or st.st_size < self.read_to:
+                self._reset(st.st_ino)
+            with open(self.path, 'rb') as fh:
+                fh.seek(self.read_to)
+                data = fh.read(st.st_size - self.read_to)
+            whole = data[:data.rfind(b'\n') + 1]
+            for line in whole.splitlines():
+                with contextlib.suppress(ValueError):
+                    x = json.loads(line)
+                    if isinstance(x, dict) and {'slot', 'sha', 'z'} <= set(x):
+                        self.lines.append(x)
+            self.read_to += len(whole)
+
+    def index(self):
+        """[{slot, at, sha}] of every version, in the order they were kept."""
+        with self.lock:
+            return [{'slot': x['slot'], 'at': x.get('at'), 'sha': x['sha']} for x in self.lines]
+
+    def text(self, i, sha=None):
+        """Version i's text, or None (no such version, or not of that sha)."""
+        with self.lock:
+            if not 0 <= i < len(self.lines) or (sha and self.lines[i]['sha'] != sha):
+                return None
+            return self._text(i)
+
+    def _text(self, i):
+        x = self.lines[i]
+        if x['sha'] not in self.texts:
+            if x.get('base') is None:
+                text = _unpack(x['z'])
+            else:
+                j = next((j for j in range(i - 1, -1, -1) if self.lines[j]['slot'] == x['slot'] and
+                          self.lines[j]['sha'] == x['base']), None)
+                if j is None:
+                    return None
+                old = self._text(j)
+                text = None if old is None else apply(old, json.loads(_unpack(x['z'])))
+            if len(self.texts) > 64:
+                self.texts.clear()
+            self.texts[x['sha']] = text
+        return self.texts[x['sha']]
+
+    def record(self, slot, path):
+        """Keep the file `path` as the slot's next version when it changed. Returns whether it kept one."""
+        try:
+            st = os.stat(path)
+        except OSError:
+            return False
+        if self.seen.get(slot) == (st.st_mtime_ns, st.st_size):
+            return False
+        with open(path, 'rb') as fh:
+            data = fh.read()
+        if not data.rstrip().endswith(b'</svg>'):        # half written: the next look takes it
+            return False
+        self.refresh()
+        self.seen[slot] = (st.st_mtime_ns, st.st_size)
+        sha = hashlib.sha1(data).hexdigest()[:16]
+        text = data.decode('utf-8', 'replace')
+        with self.lock:
+            mine = [i for i, x in enumerate(self.lines) if x['slot'] == slot]
+            if mine and self.lines[mine[-1]]['sha'] == sha:
+                return False
+            line = {'slot': slot, 'at': st.st_mtime, 'sha': sha, 'base': None, 'z': _pack(text)}
+            chain = next((n for n, i in enumerate(reversed(mine)) if self.lines[i].get('base') is None), len(mine))
+            old = self._text(mine[-1]) if mine and chain < KEY - 1 else None
+            if old is not None:
+                z = _pack(json.dumps(edits(old, text), separators=(',', ':')))
+                if len(z) < len(line['z']):
+                    line.update(base=self.lines[mine[-1]]['sha'], z=z)
+            data = (json.dumps(line, separators=(',', ':')) + '\n').encode()
+            try:                                  # never makes the run folder: gone, or being archived, it stays so
+                with open(self.path, 'ab') as fh:
+                    if fh.tell() and self.read_to != fh.tell():
+                        fh.write(b'\n')           # after a line cut short
+                    fh.write(data)
+                    self.read_to, self.ino = fh.tell(), os.fstat(fh.fileno()).st_ino
+            except OSError:
+                return False
+            self.lines.append(line)
+            self.texts[sha] = text
+        return True
+
+
+def record_runs(histories, listed):
+    """One look at every run's SVGs: a version kept of each that changed, for the runs that have not ended (and once
+    for one that has, when it has no history yet)."""
+    for _, repo in roots(listed).values():
+        for b in AR.runs(repo):
+            doc = _load(b)
+            if doc is None or (doc.get('state') == 'ended' and os.path.exists(os.path.join(b.root, HISTORY))):
+                continue
+            hist = histories(b.root)
+            for slot, path in slot_files(b, doc).items():
+                try:
+                    if hist.record(slot, path):
+                        log.info('%s: kept a version of %s', b.map, slot)
+                except (OSError, ValueError, lzma.LZMAError) as e:
+                    log.warning('%s: no version of %s kept: %s', b.map, slot, e)
 
 
 def file_path(listed, w, key, area, rel):
@@ -471,8 +632,7 @@ def file_path(listed, w, key, area, rel):
         return None
     b = Bundle(key, checkout_of(listed, w))
     if area == 'zones':
-        doc = _load(b) or {}
-        base = zone_dir(key, doc['repo']) if doc.get('repo') else b.zone
+        base = zone_of(b, _load(b))
     else:
         base = b.root if area == 'run' else b.cache
     return resolve(base, rel)
@@ -544,7 +704,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if u.path == '/api/runs':
                 return self.send(200, runs_json(listed))
             if u.path == '/api/run':
-                return self.send(200, run_json(listed, q.get('w', ''), q.get('map', '')))
+                b = self.server.bundle(q.get('w', ''), q.get('map', ''))
+                return self.send(200, run_json(listed, q.get('w', ''), q.get('map', ''), self.server.history(b.root)))
+            if u.path == '/api/version':              # immutable: its sha is in the URL
+                b = self.server.bundle(q.get('w', ''), q.get('map', ''))
+                text = self.server.history(b.root).text(int(q.get('i', -1)), q.get('sha'))
+                if text is None:
+                    return self.send(404, {'error': 'no such version'})
+                return self.send(200, text.encode(), 'text/plain; charset=utf-8', 'max-age=31536000, immutable')
             if u.path == '/file':
                 p = file_path(listed, q.get('w', ''), q.get('map', ''), q.get('area'), q.get('path', ''))
                 if not p:
@@ -585,8 +752,28 @@ class Server(http.server.ThreadingHTTPServer):
     def __init__(self, address, listed):
         super().__init__(address, Handler)
         self.listed = listed
+        self.histories, self.lock = {}, threading.Lock()
         with open(PAGE, 'rb') as fh:              # read once: the checkout it came from may go while it serves
             self.page = fh.read()
+
+    def bundle(self, w, key):
+        map_parts(key)                            # ValueError for anything but a map key
+        return Bundle(key, checkout_of(self.listed, w))
+
+    def history(self, root):
+        """The run's History, one per run folder for the server's life."""
+        with self.lock:
+            return self.histories.setdefault(os.path.realpath(root), History(root))
+
+
+def keep(server, listed, every=EVERY):
+    """Look at every run's SVGs each `every` seconds and keep their new versions (record_runs)."""
+    while True:
+        try:
+            record_runs(server.history, listed)
+        except Exception:                         # a run folder half made, say: the next look
+            log.exception('keeping the versions')
+        time.sleep(every)
 
 
 def watch(server, listed, idle=IDLE, every=WATCH):
@@ -632,6 +819,7 @@ def serve(repo='.', say=print):
         log.warning('serving %s (pid %d) for %s', address, os.getpid(), ', '.join(checkouts(listed)))
         say(address, flush=True)
         threading.Thread(target=watch, args=(server, listed), daemon=True).start()
+        threading.Thread(target=keep, args=(server, listed), daemon=True).start()
         try:
             server.serve_forever()
         finally:
