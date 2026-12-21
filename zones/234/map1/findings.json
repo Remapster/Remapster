@@ -1,0 +1,327 @@
+{
+ "format": "remapster-findings/1",
+ "map": "234",
+ "next_id": 9,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-21T05:19Z",
+   "reviewed": {
+    "decor.svg": "8a5ccefe288a3c9742d3264f65ee675d4c27bfe6",
+    "drawing.svg": "e7b94db011c1098eebb86ec6d748671a05fb28b9",
+    "labels.json": "874e7f1cb59f527e372973433b94476c2770456e",
+    "map.svg": "787324436fd10407f9aabd0c683c63c9cb501d69"
+   },
+   "coverage": {
+    "F-3": "Faint context tunnel north to the Bastok Markets exit, with its arrow and label above; nothing else, clean.",
+    "F-4": "Tunnel to Bastok Markets as context past the zone line at y 561; walls stop at the line and the exit is open; clean.",
+    "E-5": "Only the west wall of the north tunnel (wall-12) at its east edge; clean.",
+    "F-5": "North tunnel down to the Bastok Markets line, shaded as it falls to -12; walls follow the floor and match the game map shape; the gold block at d4 is the building the game map fills.",
+    "E-6": "Rock knob drawn as natural uneven walls, open to the yard at its foot where the slope runs down (heights 10 to 2); matches the game map outline. Unused traced crate lines at b4 are left out, fine.",
+    "F-6": "Tunnel walls and the gold building at d1-d3 fine; the yard shed at a4 is filled as the game map does. wall-1 stops 6 px short of wall-te7dc4 at a3 (low).",
+    "G-5": "North wall of the open square west of the shops (wall-t7f3ad), at the floor edge y 690; clean.",
+    "H-5": "Inn (271) filled gold with its outline open at door _6i0, and the cellar 264 outlined over it as the rules ask; label above. Matches the game map block. Loose end of wall-t21615 at 1050,689 sits inside the inn fill but does not show.",
+    "G-6": "Open square, clean. The Deegis's Armour label stands on its side here with its leader east over wall-te1553 and wall-t355b4 (handoff shop-leaders-cross-wall, accepted). Scaffold deck floor-16 at d3 fine.",
+    "H-6": "West arm of the Ore Street trench: the ramp top is closed by wall-t43bbb and walls cross the trench at x 1037 and 1050, so the lower street is cut off (high). Room 262 outline open at _6i2; the leader reads a little heavy at zoom 4.",
+    "I-5": "Gold Ore Street roof block with its slanted north edge, as the game map draws it; Inn label over it. Clean.",
+    "I-6": "Curve of the west trench arm and the stairwell box at d2 to d3. wall-t1d090 crosses the walkway at x 1179 (high); the stairwell is shut.",
+    "J-6": "Roof block filled gold; room 265 outline open at _6i7 with 270 under it, gold fill inside. wall-tcd40a.2 crosses room 265 (low).",
+    "D-6": "North rim of the Zeruhn yard in natural uneven walls, and the top of scaffold deck floor-17; clean.",
+    "C-7": "Faint context path past the Zeruhn Mines line, curving south as the texture shows, and the exit arrow; no walls past the line. Clean.",
+    "D-7": "Rock ledge rising west to the Zeruhn Mines line at 461,902, open there; natural walls follow the rock. The short wall-t88824 in the slope at d3 has two loose ends but marks a real rise; measure drops finds nothing open but small steps by the scaffold. Clean.",
+    "K-6": "Room 266 outline open at _6i9 with gold fill; roof blocks filled gold as the game map fills Ore Street; east end of the walkway closes at the guild. Clean.",
+    "L-6": "Only the top of room 259's closed outline (handoff room-259-shape, accepted); the rest is paper as on the game map. Clean.",
+    "K-7": "Alchemists' Guild: room 260 gold, outline open at _6ia, its leader runs east under room 259; east end of the trench and the south roof filled gold. Clean.",
+    "L-7": "Room 259 drawn as its whole hall, outline closed as the handoff says; the guild leader and label sit on paper. Clean.",
+    "E-7": "Zeruhn yard and the top of its mound, gold-filled as on the game map. The mound has two uneven lines 13 px apart (wall-t15641 and wall-tda7ba) where the game map draws one; the outer one carries the 2.8 yalm drop, so it reads busy but is not wrong.",
+    "E-8": "Mound fill and natural edges down to the scaffold deck floor-18 at d4; the Boytz leader is out of this cell. Clean apart from the doubled mound lines noted at E-7.",
+    "F-7": "Street down the west side of the Depot; depot-north filled gold under the Depot label, as the game map does (handoff depot-not-water, accepted). Clean.",
+    "F-8": "Depot: the two roof blocks and the raised passage between them (handoff depot-passage); the ramp edge wall-t0ef8e ends loose at 730,945 where the ramp meets the yard, which is right. Clean.",
+    "G-7": "Sunken channel between two walls, turning south at c3, as the game map draws it; Boytz leader runs over the street to the shops. Clean.",
+    "G-8": "East wing of the Depot raised (unreached terrace) and the wedge wall-18; the channel end and floor-101 are ragged at c1 (low).",
+    "H-7": "Room 263 gold with its outline open at _6i3, room 268 under it (its outline is closed at y 865; _6i3 lies on it, but the door is at street height and belongs to 263), shop block wall-te1553, north rim of the auction house. Clean.",
+    "H-8": "Auction house terrace west side and the inner U block filled gold (handoff gold-on-rooms). The curving terrace walls follow the stone rim in the texture. Clean.",
+    "I-7": "Trench lobes at -7 shaded, room 269 outline at b2 open at _6i5; auction house north rim with its inner wall. Cut off with the rest of the trench (see the Ore Street findings); otherwise clean.",
+    "J-7": "Main trench, bridge floor-15 at b1 with its dashed edges, room 267 gold and open at _6i6; matches the game map shapes. Clean apart from the reach findings.",
+    "I-8": "Auction house terrace and its curving rim; the stairs at a3 to b4 are left open between wall-t2fd45 and the rim. Gold U block inside. Clean.",
+    "J-8": "Raised roof block south of Ore Street filled gold as the game map fills it; street wall along its south side. Clean.",
+    "D-8": "Only the west rim of the Zeruhn yard at d1 to d2, natural wall on the rock edge; the game map's long South Auction House leader is replaced by a label on the building, which is better. Clean.",
+    "K-8": "Mog Court: walls follow the hall, open east for zmrg (handoff mog-exit); the centrepiece plinth is a traced squiggle (med). The south roof fill touches its NW corner. Clean otherwise.",
+    "L-8": "East side of the Mog Court, open from y 1039 to 1086 at the residential exit, nothing drawn past it; exit arrow and label to the east. Clean.",
+    "K-9": "South end of the Mog Court and its west wall stub; the bottom loop of the plinth squiggle (see K-8). Clean otherwise.",
+    "L-9": "Mog Court SE corner only; paper past it. Clean.",
+    "E-9": "South rim of the Zeruhn yard in natural uneven walls (wall-8 and the traced rock edge), following the texture; clean.",
+    "F-9": "SW corner of the Depot: the high wedge at b1 to c2 (unreached floor at 14 to 20 yalm, top of the ramp beside the Depot) closed by wall-15, wall-16, wall-17; the depot-south fill reaches d2. Plausible; the game map shows only a single line here. Clean.",
+    "G-9": "SE corner of the Depot with its small yard structures; floor-103 shows a thin spike at c2 (added to the G-8 finding). Street wall wall-t94c17 down to the gate court. Clean otherwise.",
+    "H-9": "Open plaza south of the auction house; the South Auction House label sits here on the plaza, south of the building, with no leader. It reads well enough, but it is 80 px from the building it names.",
+    "H-10": "South Gate: gate pillars gold over the wall caps (handoff gate-pillars-on-wall, accepted), the gate passage open at the z6i0 line, context road faint beyond, South Gate label on it. Matches the game map.",
+    "I-9": "Stable arch (room 261) filled gold inside its outline, open at _6ib at the top, as the handoffs stable-outline and gold-on-rooms say; the auction plaza wall wall-t010fe on the west. The Chocobo leader runs down the middle of the fill (low).",
+    "J-9": "Stable tower as a gold circle and the walls of the lane NE toward the Mog Court; matches the game map. Clean.",
+    "I-10": "Outer stable wall wall-t915e2 and the gate court east wall; South Gate label to the west. Clean.",
+    "J-10": "South half of the stable inside wall-t915e2 (plank floor nobody reaches) and the Chocobo Stables label below. Clean.",
+    "H-11": "End of the South Gate context road (floor-106 to about y 1345) with the South Gustaberg arrow and label below; clean."
+   },
+   "summary": "The town reads well from above: streets, the Depot, the auction house, the stable, the Mog Court and the exits follow the game map, and every name it prints is there. The main fault is in Ore Street: the -7 trench and the walkways round it are cut by walls that cross them (the ramp top, the stair over the west arm, the cellar front under the north walkway, wall-t1d090 on the south walkway), so the lower street and its shops look unreachable. Smaller things: a traced squiggle for the Mog Court plinth, a stray line across room 265, ragged floor at the channel end, and a long stable leader."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "F-6/a3",
+   "box": [
+    704,
+    780,
+    730,
+    800
+   ],
+   "ids": [
+    "wall-1",
+    "wall-te7dc4"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "wall-1 stops 6 px short of wall-te7dc4",
+   "text": "wall-1 (the east face of the rock knob) ends at 716,788, 6 px above wall-te7dc4 at 717,794, so a notch opens into the empty block north of the yard shed. The height map shows no floor there, so the two lines should meet: end wall-1 on wall-te7dc4 at 717,794.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "cartographer",
+   "cell": "H-6/a2",
+   "box": [
+    960,
+    712,
+    1060,
+    770
+   ],
+   "ids": [
+    "wall-t43bbb",
+    "wall-tdcb0d",
+    "wall-t63d28",
+    "wall-t21615",
+    "wall-tb465f"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Ore Street lower level shut off from its ramp",
+   "text": "svgq reach finds the whole -7 trench of Ore Street cut off from every exit (islands at J-7 1120 yalm2, I-7 720, J-6 618, I-6 406, I-6 219), so the map shows the lower street and the doors on it as places nobody can reach. The way down is the plank ramp at [976,723,1037,755]: height L0 and L1 show it falling east from 0 at x 976 to -7 at x 1030, and the 3D view (mg view at 1010,790, yaw 0, pitch -50) shows its top meeting the street by the round tower with no step and its foot running on into the trench under the stair at x 1037-1050. Now wall-t43bbb closes its top at x 976, and wall-tdcb0d (x 1037) and the 1050,723-1050,749 part of wall-t63d28 run across the trench floor at its foot. The stair at x 1037-1050 (P11, at 0 over the trench in height L0) is drawn as a walled strip closed at both ends by wall-t21615 (1034-1050 at y 723) and wall-tb465f. Right: wall-t43bbb removed so the ramp opens to the street; the crossing drawn as a floor-L1 bar like floor-14 and floor-15, its side edges solid, with the trench floor running on under it and no wall across the trench; then reach should join the trench to the town. While there, look at the smaller slopes into the trench that height L1 shows at [1145,770,1165,810] and [1215,800,1240,818].",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "cartographer",
+   "cell": "H-5/c4",
+   "box": [
+    1008,
+    686,
+    1056,
+    726
+   ],
+   "ids": [
+    "wall-t21615",
+    "wall-t4a460",
+    "wall-t3a6b4"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Cellar walls cut the north walkway at x 1050",
+   "text": "The plank walkway along the north side of Ore Street runs unbroken at height 0 from x 960 to 1100, y 700 to 726 (height L0). Across it stand lines of the -7 cellar room 264, which lies under the inn and the walkway: wall-t4a460 (1027,715 to 1011,715 to 1011,708), wall-t3a6b4 (1027,716 to 1027,723) and the head of wall-t21615 (1050,689 down to 1050,715, then to 1034,715 and 1034,723). wall-t21615 closes the walkway at x 1050, and reach cuts everything east of it off (island 406 yalm2 at I-6, box 1035 to 1177, 700 to 818). These are the cellar front and its door frame at -7, under the walkway, seen through it. Right: the walkway drawn whole across y 700 to 723, and these cellar pieces either left out or put in walls-hidden. Room 264 keeps its outline in interiors, open at _6i1.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "cartographer",
+   "cell": "I-6/d4",
+   "box": [
+    1170,
+    780,
+    1222,
+    822
+   ],
+   "ids": [
+    "wall-t1d090",
+    "floor-101"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "wall-t1d090 crosses the Ore Street walkway at x 1179",
+   "text": "The walkway on the north side of the main trench runs at height 0 from x 1140 to 1390, y 794 to 818 (height L0, no break). wall-t1d090 runs straight across it at x 1179 from y 794 to 819, and the 1179 to 1214 stretch is shaded as the trench floor, so the walkway looks cut in two; reach splits it as well (islands at I-6 and J-6). Under the walkway is the -7 passage from the stairwell at [1179,742,1214,795] (texture L1 shows the stairs going down at x 1180 to 1195 and the passage at x 1200 to 1215 running on south into the trench). Right: the walkway drawn over the passage as a plain bar, like floor-14 and floor-15, with the passage edges under it in walls-hidden and no solid wall across the walkway. The stairwell box (wall-t3a6dc, wall-29, wall-tb900e) should open where the stairs are entered.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "cartographer",
+   "cell": "J-6/d2",
+   "box": [
+    1300,
+    748,
+    1334,
+    760
+   ],
+   "ids": [
+    "wall-tcd40a.2",
+    "wall-tcd40a.1"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "wall-tcd40a.2 runs across room 265",
+   "text": "Room 265 should be an empty outline (floor-7), but wall-tcd40a.2 goes on from the door at 1316,792 up the east side and then across the room at y 754 from x 1330 to 1306; with wall-tcd40a.1 it also doubles the room outline on the west and south. The bar at y 754 is the counter (height L0 about 4 there), which needs no line. Right: drop the 1330,754 to 1306,752 part, and let floor-7 alone show the room.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "cartographer",
+   "cell": "G-8/c1",
+   "box": [
+    900,
+    940,
+    940,
+    995
+   ],
+   "ids": [
+    "floor-101",
+    "wall-tdbd40",
+    "wall-18",
+    "floor-103"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Spiky floor and an open corner where the channel meets the Depot wing",
+   "text": "At the south end of the sunken channel, floor-101 has thin triangular spikes (about 912-922,952-958 and 925-935,976-990) that show as pale slivers in the map, and wall-tdbd40 stops at 909,947 while the channel floor (height L0 about -3) runs on to y 963, so its west side is open for 16 px toward wall-18. It reads as scan noise. Right: straighten floor-101 along the walls there, and close the channel end by running wall-tdbd40 down to 909,963 to meet wall-t94c17 (918,963). Also in G-9/c2: floor-103 has the same kind of spike at 917-932,1120-1130 (lint calls it a sliver).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "cartographer",
+   "cell": "K-8/b3",
+   "box": [
+    1386,
+    1024,
+    1410,
+    1100
+   ],
+   "ids": [
+    "wall-t9e476",
+    "wall-t8ab92",
+    "wall-t9f004",
+    "wall-tf9226",
+    "wall-t316a5",
+    "wall-tf5272"
+   ],
+   "severity": "med",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Mog Court centrepiece is a traced squiggle",
+   "text": "In the middle of the Mog Court the raised stone plinth (floor nobody walks, about 7.9 yalm, at [1390,1026,1406,1098]; pale in texture L2) is drawn as six traced pieces that zigzag down its middle, cross themselves in loops at both ends and leave a spur with a loose end at 1398,1067. It reads as scan noise in an open hall. The game map draws it as a plain upright rectangle. Right: one clean closed outline of the plinth, about 1390,1027 to 1406,1097, in place of these six pieces, with the plinth top inside it as floor.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "agent": "decorator",
+   "cell": "I-9/d4",
+   "box": [
+    1205,
+    1160,
+    1222,
+    1310
+   ],
+   "ids": [
+    "shop.chocobo"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Chocobo Stables leader splits the stable in two",
+   "text": "The leader of shop.chocobo starts at 1213,1166, just inside door _6ib, and runs 140 px straight down the middle of the gold stable fill, out through floor-1 and wall-t915e2, to the label at y 1306. At map scale it reads as a wall cutting the stable in half. Right: anchor it low in the room, about 1215,1250, so only a short leader crosses the south edge to the label below. The label itself is placed well.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
