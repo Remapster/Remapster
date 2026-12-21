@@ -150,6 +150,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label now wraps to two lines, 'North' over 'Gustaberg' (wrap 220). Its box is (1669-1858, 592-680), well inside the frame, between the grid lines at y 576 and 704.",
+     "changed": [
+      "exit.zone_line:z6k0"
+     ]
     }
    ]
   },
@@ -181,6 +191,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved 9 px east and 5 px down (offset [57, 8]). The box is (1622-1692, 771-830): clear of wall-t67a22 and of deco.land-edge-east, and still inside the band 704-832.",
+     "changed": [
+      "place.north-gate"
+     ]
     }
    ]
   },
@@ -213,6 +233,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label is building size now, at (880-1169, 1152-1187) in the river south of the airship walkway, clear of room 315. Its leader starts on room 316's floor in the south door (_6k9), so it crosses no room outline and no gold fill. It goes down the middle of the passage to the walkway (x 850, 12 px from both walls) and crosses one line, the walkway's edge at (850, 1007). The leaders report gives 1 crossing and runs along nothing. I did not use the game map's north-west spot: from there any leader crosses the town wall, the arcs round the agency's north and west doors, and the agency's outline, so several lines.",
+     "changed": [
+      "shop.air-travel-agency"
+     ]
     }
    ]
   },
@@ -287,6 +317,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added deco.ground-edge-square-east as the game map draws it: from (1580,832) east to (1672,832), down x 1672 to y 1060, then SW to (1640,1086). Same style as deco.land-edge-east.",
+     "changed": [
+      "deco.ground-edge-square-east"
+     ]
     }
    ]
   },
@@ -317,6 +357,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow now stands just south of the pier's square end: gap 454, length 70, so about y 1555-1625, still pointing south. The label sits right under it (offset [0, 530], box from y 1631).",
+     "changed": [
+      "exit.zone_line:z6k2"
+     ]
     }
    ]
   },
@@ -348,6 +398,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added the south bank as decoration lines along water.river's south edge, stopped at the drawn floor. deco.bank-west runs from x 318 along y 1420 to the pier, then on east with the step down to y 1461-1471 and back up to 1420 and 1367. deco.bank-east runs from the residential quay (1384,1414) up to (1405,1370), along y 1370 to x 1463, down to 1447 and east to the edge. I moved water.river's east bank to match. deco.land-edge-west now carries on south to (320,1590), with a small arch round the pylon (deco.bank-pylon). The west bank stays at y 1420 (the river's edge here), not the game map's 1390-1410, so that the line and the water fill meet.",
+     "changed": [
+      "deco.bank-west",
+      "deco.bank-east",
+      "deco.bank-pylon",
+      "deco.land-edge-west",
+      "water.river"
+     ]
     }
    ]
   }

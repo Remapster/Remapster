@@ -17,3 +17,10 @@ Every name the game map prints: Harbor Way, Beligen Square, North Gate, Dalha Ri
 - The land edge line is traced by eye from the game map. It is rough, mostly in the west.
 - I left the Beligen south strip dry, against the brief's "water" (see handoff).
 - Is the "North Gate" type right? I used `door`.
+
+## Round 2
+- The drawing changed at the ore heaps' band and the side square west of the drawbridge. I traced water.river again against the new floor. The heaps still stop at y 640.
+- F002 North Gustaberg in two lines. F003 North Gate moved off the wall. F007 Bastok Markets arrow and label brought together under the pier.
+- F004: Air Travel Agency at building size in the river, its leader down the south door's passage (one crossing). I did not use the game map's north-west spot, because every leader from there crosses several lines.
+- F006: ground edge east of Beligen Square. F008: the river's south bank as lines, with water.river's east bank moved to match.
+- Unsure: the pylon arch at (250-320, 1560-1600) is a guess at what the game map draws there. North Gate is still type `door`.

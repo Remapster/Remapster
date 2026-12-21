@@ -21,7 +21,7 @@
         ],
         "text": "North Gustaberg",
         "valign": "bottom",
-        "wrap": 320
+        "wrap": 220
       },
       "link": {
         "zone": 106
@@ -39,15 +39,15 @@
       },
       "arrow": {
         "angle": 90.0,
-        "gap": 92,
-        "length": 84
+        "gap": 454,
+        "length": 70
       },
       "id": "exit.zone_line:z6k2",
       "label": {
         "align": "center",
         "offset": [
           0,
-          505
+          530
         ],
         "text": "Bastok Markets",
         "valign": "top",
@@ -140,8 +140,8 @@
       "label": {
         "text": "North Gate",
         "offset": [
-          48.0,
-          3.2
+          57,
+          8
         ],
         "align": "center",
         "wrap": 120
@@ -271,25 +271,39 @@
     },
     {
       "id": "shop.air-travel-agency",
-      "type": "region",
+      "type": "building",
       "room": 316,
       "anchor": {
         "map": [
-          835,
-          895
+          831,
+          909
         ]
       },
       "label": {
         "text": "Air Travel Agency",
         "offset": [
-          35,
-          165
+          49,
+          258
         ],
-        "align": "center"
+        "align": "left",
+        "valign": "middle"
       },
       "note": "gamemap: printed at (360, 525) with a leader to the agency",
       "leader": {
-        "points": [],
+        "points": [
+          [
+            0,
+            16
+          ],
+          [
+            19,
+            35
+          ],
+          [
+            19,
+            258
+          ]
+        ],
         "shape": "straight",
         "start": "dot"
       }
