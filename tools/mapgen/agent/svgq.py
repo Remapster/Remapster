@@ -814,6 +814,21 @@ def _remove(el):
     parent.remove(el)
 
 
+BULK = 5                    # ids removed at once that no open finding names, past which `rm` warns
+
+
+def named_in_findings(base=None):
+    """The element ids the open findings beside this file name (findings.json); an empty set without one."""
+    p = os.path.join(base or HERE, 'findings.json')
+    try:
+        with open(p, encoding='utf-8') as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    return {i for f in doc.get('findings', []) if isinstance(f, dict) and f.get('status', 'open') == 'open'
+            for i in (f.get('ids') or []) if isinstance(i, str)}
+
+
 def cmd_rm(a):
     path = edit_target(a)
     d = Doc(path, show_path(path))
@@ -823,7 +838,15 @@ def cmd_rm(a):
     for i in a.ids:
         _remove(d.by_id[i])
     save(d)
-    emit(a, {'file': d.label, 'removed': a.ids}, [f'{d.label}: removed {", ".join(a.ids)}'])
+    named = named_in_findings()
+    unnamed = [i for i in a.ids if i not in named]
+    text = [f'{d.label}: removed {", ".join(a.ids)}']
+    out = {'file': d.label, 'removed': a.ids}
+    if len(unnamed) > BULK:     # 235's batches of 39 and 45 took real walls with them (2026-12-20)
+        out['warning'] = (f'{len(unnamed)} of them named in no open finding: a removal in bulk takes real walls with it. '
+                          'Look at each in the preview; `svgq diff` lists them, `svgq add` puts one back.')
+        text.append(f'warning: {out["warning"]}')
+    emit(a, out, text)
 
 
 def cmd_set(a):
@@ -1436,15 +1459,17 @@ def label_rows(labels, ds, others=()):
         up = turned(lay)
         grid = grid_lines(b[0], b[2], True) if up else grid_lines(b[1], b[3])
         walls = sorted({n for what, n, g in obs if what == 'walls' and r.intersects(g)})
-        lines = sorted({f'{what} {n}' for what, n, g in obs if what != 'walls' and r.intersects(g)})
+        outlines = sorted({n for what, n, g in obs if what == 'interiors' and r.intersects(g)})
+        lines = sorted({f'{what} {n}' for what, n, g in obs if what not in ('walls', 'interiors') and r.intersects(g)})
         over = sorted(o for o, (g, ld) in shapes.items() if o != lid and (r.intersects(g) or (ld is not None
                                                                                                  and r.intersects(ld))))
         lead_walls = sorted({n for what, n, g in obs if what == 'walls' and lead is not None
                              and lead.intersects(g)}) if lead is not None else []
         rows.append({'id': lid, 'text': ' / '.join(lay['lines']), 'box': [round(v, 1) for v in b],
-                     'gridlines': [{'x' if up else 'y': y, 'where': w} for y, w in grid], 'walls': walls, 'lines': lines,
+                     'gridlines': [{'x' if up else 'y': y, 'where': w} for y, w in grid], 'walls': walls,
+                     'outlines': outlines, 'lines': lines,
                      'labels': over, 'leader_walls': lead_walls, 'leader_kinks': kinks(lead) if lead is not None else [],
-                     'ok': not grid and not walls})
+                     'ok': not grid and not walls and not outlines})
     return rows
 
 
@@ -1474,6 +1499,7 @@ def cmd_labels(a):
         bad += [f'grid line {"x" if "x" in g else "y"}={g.get("x", g.get("y"))} ({g["where"]}) runs through it'
                 for g in r['gridlines']]
         bad += [f'crosses the wall {w}' for w in r['walls']]
+        bad += [f'touches the room outline {w}' for w in r.get('outlines', [])]
         note = [f'touches {x}' for x in r['lines']] + [f'overlaps label {x}' for x in r['labels']]
         note += [f'its leader crosses the wall {w}' for w in r['leader_walls']]
         note += [f'its leader {k}' for k in r['leader_kinks']]
@@ -1481,7 +1507,7 @@ def cmd_labels(a):
         text += [f'    {x}' for x in bad + note]
         if a.full:
             text += [f'    {x}' for x in _labels_mod().full_text(r)]
-    text.append(f'{sum(1 for r in rows if r.get("ok"))} of {len(rows)} labels clear of grid lines and walls')
+    text.append(f'{sum(1 for r in rows if r.get("ok"))} of {len(rows)} labels clear of grid lines, walls and room outlines')
     emit(a, rows, text)
 
 
@@ -1676,6 +1702,8 @@ def parser():
     s.add_argument('--band', type=float, help='px either side of the doorway to look (default 1 yalm)')
     s.add_argument('--side', type=float, help='px beyond each end of the doorway to look (default 1 yalm)')
     s.add_argument('--features', help='the features.geojson (default beside the drawing, else beside svgq)')
+    s.add_argument('--was', help='the drawing before this round, to name the doors it had open that are shut now '
+                   '(default: the placed drawing.svg for out/drawing.svg, previous/drawing.svg for drawing.svg)')
     for name in ('labels', 'labelspot'):
         s = sub.add_parser(name, parents=[common], help={'labels': 'each label\'s text box and what crosses it',
                                                          'labelspot': 'where a label fits'}[name])

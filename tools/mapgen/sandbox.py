@@ -391,7 +391,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         old = next((e.get('notes') for e in SN.runs(bundle, role) if e['round'] == base), None)
         hashes = SN.note_hashes(bundle, (role,))
         entry.update(notes=hashes, notes_changed=SN.changed_notes(old, hashes) if old is not None else [],
-                     findings=SN.open_findings(bundle, role))
+                     findings=SN.open_findings(bundle, role), keep=SN.keep_findings(bundle, role))
         if open_run:                              # the reason it was sent back stands too
             entry.update({x: open_run[x] for x in ('why', 'feedback', 'failed') if x in open_run})
 
@@ -950,11 +950,12 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     before = next((e for e in SN.runs(bundle, REVIEWER) if e['round'] == run.get('base')), {}).get('handoffs')
     new = None if before is None else set(run.get('handoffs', [])) - set(before)
     try:
-        drawn = json.loads(_read(os.path.join(folder, 'views', 'cells', 'index.json')))['drawn']
+        index = json.loads(_read(os.path.join(folder, 'views', 'cells', 'index.json')))
+        drawn, game = index['drawn'], index.get('game_only') or []
     except (OSError, ValueError, KeyError):
-        drawn = None
+        drawn, game = None, []
     need = looked.needed(folder, drawn, cells, new)
-    SN.update_run(bundle, REVIEWER, cells_needed=need)
+    SN.update_run(bundle, REVIEWER, cells_needed=need, cells_game_only=[c for c in game if c in (need or [])])
     if need:
         good, said = _cells_py(bundle, folder, workers, 'blocks', *need)
         line += f'; {said}' if good else f'; the larger pictures failed: {said}'
@@ -1046,7 +1047,8 @@ def _cut_cells(bundle, folder, workers):
         return f'the cell pictures failed (the reviewer can run skill/cells.py itself): {line}', tell(), False
     if todo != 'all':                             # cells.py writes it only when it cuts every cell
         asked = doc_of(os.path.join(folder, 'round.json'))
-        atomic_write(index, json_text({'drawn': sorted(folders(), key=lambda c: (int(c[2:]), c[0])),
+        game = doc_of(os.path.join(root, 'game_only.json')).get('game_only', [])     # the whole map's, cells.py's
+        atomic_write(index, json_text({'drawn': sorted(folders(), key=lambda c: (int(c[2:]), c[0])), 'game_only': game,
                                        'review': f'{asked.get("loop", 1)}.{asked.get("review")}', 'at': SN.now()}))
     state['files'] = sorted({n for c in folders() for n in os.listdir(os.path.join(root, c))})    # mg's names there
     atomic_write(made, json_text(state))
@@ -1445,7 +1447,7 @@ def take_out(bundle, repo='.', role='cartographer'):
         return _take_review(bundle, folder, t0)
     _people_first(bundle, folder, R, repo)        # before a long check; again just before the copy (_copy_out)
     _parses(bundle, folder, R, repo)
-    _no_stairs_or_doors(folder, R)
+    not_drawn = _stairs_or_doors_found(folder, R)
     handed = _read_handed(bundle, folder)
     measured = {}                                 # the surveyor's cover, for the replay of the same trim
     errors, summary = role_check(bundle, folder, R, repo, measured)
@@ -1459,8 +1461,12 @@ def take_out(bundle, repo='.', role='cartographer'):
                          f'coordinator reruns or accepts it, `mapgen next {bundle.map}` gives both commands')
     copied = _copy_out(bundle, folder, R, handed, lambda took: f'{summary}; agent-out took {took} into zones/', repo=repo,
                        measured=measured)
+    if not_drawn:
+        from . import session as SN
+        SN.update_run(bundle, role, not_drawn=not_drawn)
     _ran(bundle, role, t0, ok=True)               # first: the log says the run is over
     bundle.log('agent-out', t0, role=role, copied=','.join(copied), handoff=len(handed.handoff or ()),
+               not_drawn=len(not_drawn),
                replies=len(handed.replies) if isinstance(handed.replies, list) else 0)
     return copied
 
@@ -1525,10 +1531,11 @@ def stairs_or_doors(path, kind):
     return out
 
 
-def _no_stairs_or_doors(folder, R):
-    """Refuse a drawing.svg or decor.svg that draws stairs or door symbols, naming each shape, so the role takes them
-    out itself (compose would only skip them, and the reviewer might not say)."""
-    bad = []
+def _stairs_or_doors_found(folder, R):
+    """A line for each of drawing.svg and decor.svg that draws stairs or door symbols, naming each shape. A report, not
+    a refusal (the owner, 2026-12-20): agent-out takes the files, compose skips the shapes, and the lines go in the
+    run (`not_drawn`) for the role's next round and for the reviewer."""
+    out = []
     for name, kind in (('drawing.svg', 'drawing'), ('decor.svg', 'decor')):
         p = os.path.join(folder, 'out', name)
         if name not in R.outputs or not os.path.exists(p):
@@ -1536,10 +1543,9 @@ def _no_stairs_or_doors(folder, R):
         found = stairs_or_doors(p, kind)
         if found:
             more = f' and {len(found) - 80} more' if len(found) > 80 else ''
-            bad.append(f'out/{name}: {len(found)} shapes of stairs or door symbols, which the map does not draw; take '
-                       f'them out (the doors stay openings in the walls): {", ".join(found[:80])}{more}')
-    if bad:
-        raise SystemExit(f'{folder}: the map draws no stairs and no door symbols, nothing copied:\n  ' + '\n  '.join(bad))
+            out.append(f'{name}: {len(found)} shapes of stairs or door symbols, which the map does not draw and '
+                       f'compose leaves out: {", ".join(found[:80])}{more}')
+    return out
 
 
 def is_stale(refusal):

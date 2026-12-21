@@ -90,6 +90,37 @@ class TestTranscript(unittest.TestCase):
         self.read('START.md', result=[{'type': 'text'}])
         self.assertEqual(self.opened(), [])
 
+    def test_a_compaction_drops_what_came_before(self):
+        """A picture read before the session's last compaction is out of the reviewer's context: it no longer counts."""
+        self.read(self.pic('A-1'))
+        self.read(self.pic('B-1'))
+        self.lines.append({'type': 'system', 'subtype': 'compact_boundary', 'timestamp': '2026-12-20T18:00:01Z',
+                           'content': 'Conversation compacted'})
+        self.read(self.pic('C-1'), at='2026-12-20T18:00:02Z')
+        squeezed = []
+        p = os.path.join(self.tmp.name, 't.jsonl')
+        self.assertEqual(self.opened(), ['C-1'])
+        self.assertEqual(L.opened(p, L._when('2026-12-20T17:00:00'), self.box, squeezed), ['C-1'])
+        self.assertEqual(squeezed, [True])
+        squeezed = []                                                         # one before the review: nothing lost
+        self.assertEqual(L.opened(p, L._when('2026-12-20T18:00:02'), self.box, squeezed), ['C-1'])
+        self.assertEqual(squeezed, [])
+
+    def test_what_a_compaction_keeps(self):
+        """A compaction keeps its last few messages as they were (`preservedMessages`): a picture read there counts,
+        also through a second compaction that keeps it again."""
+        self.read(self.pic('A-1'))
+        self.read(self.pic('B-1'))
+        self.lines[-1]['uuid'] = 'u-b1'
+        keep = {'type': 'system', 'subtype': 'compact_boundary', 'timestamp': '2026-12-20T18:00:01Z',
+                'compactMetadata': {'preservedMessages': {'uuids': ['u-b1']}}}
+        self.lines.append(keep)
+        self.assertEqual(self.opened(), ['B-1'])
+        self.lines.append({**keep, 'timestamp': '2026-12-20T18:00:02Z'})
+        self.assertEqual(self.opened(), ['B-1'])
+        self.lines.append({**keep, 'timestamp': '2026-12-20T18:00:03Z', 'compactMetadata': {}})
+        self.assertEqual(self.opened(), [])
+
     def test_outside_the_sandbox(self):
         with open(os.path.join(self.tmp.name, 'x.json'), 'w') as fh:
             json.dump(side(*R.cell_box('A-1'), ('map', 4)), fh)
@@ -130,6 +161,13 @@ class TestNeeded(unittest.TestCase):
             self.put('round.json', {'loop': 1, 'review': k})
             self.assertEqual(L.needed(self.tmp.name, self.drawn, []), every)
         self.assertIsNone(L.needed(self.tmp.name, None, 'all'))               # the cut failed: not "nothing to see"
+
+    def test_the_cells_the_game_map_draws_are_named(self):
+        """Fixes of 2026-12-20 (9): the needed cells where the game's map draws shapes and ours nothing are named."""
+        text = '\n'.join(SN._needed({'cells_needed': ['B-2', 'C-5'], 'cells_game_only': ['C-5']}))
+        self.assertIn('Cells this review needs (2): B-2, C-5.', text)
+        self.assertIn("the game's map draws shapes where our map has nothing in: C-5", text)
+        self.assertNotIn("game's map", '\n'.join(SN._needed({'cells_needed': ['B-2']})))
 
     def test_a_box_that_is_none(self):
         for bad in ('H-8', [1, 2, 3], [1, 2, 3, None], [1, 2, 3, float('nan')], {'x': 1}):
@@ -192,6 +230,56 @@ class TestSentBack(Base):
         self.assertNotIn('Review 2', msg)
         self.assertIn('Review 2 of 8', self.message('reviewer', 2))
         self.assertIn('| 1 | 1 | 10 of 10, sent back for the rest |', U.timings_md(self.b))
+
+    def test_a_compaction_in_the_middle_of_the_pass(self):
+        """The cells read before it go through the send-back; the parts are still one review, counted once."""
+        self.review(1, [LOW])
+        self.opens(1, *TEN[:4], 'compact', *TEN[4:])
+        self.can('reviewer', '1-2', **{'review-delta.json': json.dumps(TR.delta([LOW]))})
+        self.opens(1, *TEN[:4], part=2)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertIn('6 of 10 needed cells opened; not: A-5, B-5, C-5, D-5; the session was compacted', text)
+        msg = self.message('reviewer', '1-2')
+        self.assertIn('SENT BACK: you opened no picture of 4 of the 10 cells this review needs: A-5, B-5, C-5, D-5. '
+                      'Your context was compacted', msg)
+        self.assertIn('still the same review', msg)
+        self.once()
+        one = SN.runs(self.b, 'reviewer')[0]
+        self.assertEqual((one['looked']['opened'], one['looked']['missing'], one['part']), (TEN, [], 2))
+
+    def test_a_compaction_in_the_second_part(self):
+        """It takes out what the first part read too: the same session, the same context."""
+        self.review(1)
+        self.opens(1, *TEN[:9])
+        self.opens(1, 'compact', 'J-5', part=2)
+        code, text = self.go()
+        self.assertEqual(code, 1, text)
+        self.assertIn('1 of 10 needed cells opened', text)
+        self.assertEqual(self.ran(), BUILD + ['reviewer1'])
+        self.assertEqual(F.load(self.b)['findings'], [])                      # nothing merged
+
+    def test_a_part_with_a_transcript_of_its_own(self):
+        """A part read from another transcript (agent-tool starts the sent-back part as a new agent, under the same
+        session id): what the first part's transcript counted stays counted."""
+        self.review(1)
+        self.opens(1, *TEN[:5])
+        self.opens(1, *TEN[5:9], part=2)
+        real = U.Fake.transcript
+        parts = iter(['a', 'b'])
+
+        def own(launcher, bundle, role):
+            p = real(launcher, bundle, role)
+            if role != 'reviewer' or not os.path.exists(p):
+                return p
+            mine = f'{p}.{next(parts, "b")}'
+            shutil.copyfile(p, mine)
+            os.remove(p)                          # the next part's transcript starts empty
+            return mine
+        with mock.patch.object(U.Fake, 'transcript', own):
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertIn('9 of 10, sent back for the rest', U.timings_md(self.b))
 
     def test_the_last_review_sent_back(self):
         """It does not use up one of the 8, nor end the loop early."""

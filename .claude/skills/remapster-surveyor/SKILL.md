@@ -73,7 +73,7 @@ Write only in `out/`, `scratch/` and `views/`. Run the commands from this folder
 - **Every walkable floor shows in some layer.** `extract cover` must pass: 98% of each layer's target and of the whole floor. This is the only gate. If it fails you get its report and go on.
 - `scenery` and `notfloor` take floor out of the count. Use them only for what is truly no floor, not for real floor that is hard to show.
 - The cover only measures what is visible from above. Judge by eye whether rooms and ways still read as one place.
-- Keep what the game's map draws, such as fountains, towers and stairways that leave the zone, as long as it hides no walkable floor.
+- Keep what the game's map draws, such as fountains, towers and stairways that leave the zone, as long as it hides no walkable floor. List in `handoff.json`, `for` the reviewer, each shape the game's map draws that your trim removes, and why ("the trusses over the canal: no floor under them").
 - Use few operations, each on a real object, with a `why` a person can check.
 - Do not trim for stray wall lines. The cartographer cuts those.
 

@@ -353,10 +353,41 @@ def part_due(e):
     return e.get('part', 1) > 1 and not e.get('launched')
 
 
+def reopened(f):
+    """The reviewer's newest words on a finding it opened again (it had been fixed, withdrawn or accepted): those that
+    reopened it, or a later review's that kept it open; None when it never came back. They are newer than its text,
+    which stays as it was first raised."""
+    prev, out = None, None
+    for h in f.get('history', []):
+        if 'status' not in h:
+            continue
+        if h['status'] == 'open' and h.get('by') == 'reviewer' and h.get('text') and \
+                (out is not None and prev == 'open' or prev is not None and prev != 'open'):
+            out = {k: h[k] for k in ('loop', 'round', 'text') if k in h}
+        prev = h['status']
+    return out
+
+
 def open_findings(bundle, role):
-    """The findings open for the role in the map's findings.json, worst first, verbatim but for their history."""
+    """The findings open for the role in the map's findings.json, worst first, verbatim but for their history; one
+    that came back carries the words it was opened again with as `reopened`."""
     from . import findings as F
-    return [{k: v for k, v in f.items() if k != 'history'} for f in F.open_for(F.load(bundle), role)]
+    out = []
+    for f in F.open_for(F.load(bundle), role):
+        g = {k: v for k, v in f.items() if k != 'history'}
+        if reopened(f):
+            g['reopened'] = reopened(f)
+        out.append(g)
+    return out
+
+
+def keep_findings(bundle, role):
+    """One short line each for the role's findings of earlier runs of the map that were fixed: they were lessons
+    learnt on an older drawing, and a new one keeps them (230's F004 and 235's F007 came back, 2026-12-20)."""
+    from . import findings as F
+    return [f'{f["id"]}' + (f' ({f["cell"]})' if f.get('cell') else '') + f': {f["title"]}'
+            for f in F.for_agents(F.load(bundle))['findings']
+            if f.get('earlier_run') and f['agent'] == role and f['status'] == 'fixed']
 
 
 # ---- the generator ------------------------------------------------------------------------------------------------------
@@ -412,8 +443,11 @@ def _prior(e):
 def _needed(e):
     """The line on the cells this review has to look at."""
     need = e.get('cells_needed')
+    game = e.get('cells_game_only') or []
     return [] if need is None else [f'Cells this review needs ({len(need)}): {_list(need)}. `./mgpy skill/cells.py '
-                                    'pictures` lists the pictures that show them.']
+                                    'pictures` lists the pictures that show them.'] + (
+        [f'Of them, the game\'s map draws shapes where our map has nothing in: {_list(game)}. Look whether something '
+         'is missing there, or say why it is right to leave it out.'] if game else [])
 
 
 def _session(e):
@@ -429,6 +463,21 @@ def _saved(e):
     s = e.get('saved') or {}
     return ['You changed placed files; they are inputs and were put back, agent-out takes only out/. Your versions: '
             + ', '.join(f'{rel} in {at}' for rel, at in sorted(s.items())) + '.'] if s else []
+
+
+def _not_drawn(bundle, role, e):
+    """The stairs and door symbols agent-out found in what the role's last round left (sandbox.take_out, a report)."""
+    prev = [r for r in runs(bundle, role) if r.get('round', 0) < e['round']]
+    found = prev[-1].get('not_drawn') if prev else None
+    return (['Your last round drew what the map does not draw; agent-out took it and compose leaves it out. Take it '
+             'out (a door stays an opening in the wall):'] + [f'- {x}' for x in found]) if found else []
+
+
+def _not_drawn_review(bundle):
+    """The same, of the drawing roles' last rounds, for the reviewer."""
+    found = [f'{r} {x}' for r in ('cartographer', 'decorator') for x in (last_run(bundle, r) or {}).get('not_drawn', [])]
+    return (['agent-out took shapes the map does not draw, and compose left them out: ' + '; '.join(found) + '.']
+            if found else [])
 
 
 def round_text(bundle, role, repo='.', cells=None, entry=None):
@@ -454,6 +503,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
             f'Roles that reran: {_list(reran)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
             f'Cells changed: {cells_text}.',
             *_needed(e),
+            *_not_drawn_review(bundle),
             f'Open findings: {open_counts(bundle)}; replies since your last '
             f'review: {_list(e.get("replies", []))}. Notes changed: {_list(e.get("notes_changed", []))}.']
             + (['The inputs changed before this review was taken: your out/ is as you left it, bring it up to date.']
@@ -474,7 +524,14 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
     if found:
         lines.append('Their history (earlier answers, people\'s words) is in findings.json. Answer each in '
                      'out/replies.json: [{"id", "reply": "fixed|partly|refused|question", "text", "changed": [element ids]}].')
+        if any(f.get('reopened') for f in found):
+            lines.append('A finding with `reopened` came back: its words there are the newest, where they differ from '
+                         'its text.')
+    if e.get('keep'):
+        lines.append('Fixed in earlier runs of this map; keep them so (one line each, the texts in findings.json):')
+        lines += [f'- keep: {x}' for x in e['keep']]
     lines += _answers(bundle, role)
+    lines += _not_drawn(bundle, role, e)
     lines += _failed(e)
     if k == 1 and not e.get('changed_inputs') and 'notes' in e:
         lines.append(f'Notes for you, in {role}.notes.json: {_list(e["notes"])}.')

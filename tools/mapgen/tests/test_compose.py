@@ -208,6 +208,7 @@ class ComposeTests(unittest.TestCase):
                           ('decorations.0', 'decorations.gen.stencils'), ('grid.lines', 'grid.gen')):
             self.assertEqual(parent_id(root, el), group, el)
         self.assertEqual(by_id(root, 'walls.gen.hidden').get('stroke-dasharray'), '1 1.5')
+        self.assertEqual(by_id(root, 'terrain.gen.context').get('opacity'), str(TOKENS['fills']['context']['opacity']))
         for el in ('door.1', 'door.2', 'flight.gate', 'tread.1'):                 # no door symbols, no stairs
             self.assertIsNone(by_id(root, el), el)
         for group in ('buildings.gen.doors', 'steps.gen.stairs'):                # their groups stay, empty
@@ -271,6 +272,21 @@ class ComposeTests(unittest.TestCase):
             self.assertIsNone(by_id(root, gone), gone)
         for kept in ('tree.x', 'arch'):
             self.assertIsNotNone(by_id(root, kept), kept)
+
+    def test_stairs_in_a_drawing_are_skipped(self):
+        """agent-out takes a drawing with stairs and reports them (2026-12-20), so compose skips a `stairs` group, a
+        tread and the stairs stencil in drawing.svg and names each, where it refused the drawing before."""
+        drawing = PLAIN.replace('<g id="walls">', '<g id="walls"><path id="wall.step" class="rm-m-step" '
+                                'd="M30,45 L40,45"/>').replace('</svg>', '<g id="stairs"><path id="flight" '
+                                'class="rm-m-step" d="M60,45 L70,45"/></g><g id="decorations"><use id="up" '
+                                'href="#rm-stairs" x="80" y="80" width="6" height="6"/></g></svg>')
+        b = self.repo.bundle(drawing, {0: street(lambda x, y: np.zeros_like(x))})
+        root = parse(compose.build(b, self.repo.root))
+        info = b.read_json('compose', 'compose.json')
+        self.assertEqual(sorted(info['decor_skipped']), ['drawing.svg decorations: up', 'drawing.svg stairs',
+                                                         'drawing.svg walls: wall.step'])
+        for gone in ('wall.step', 'flight', 'up'):
+            self.assertIsNone(by_id(root, gone), gone)
 
     def test_terraces_joined_by_stairs(self):
         """The map draws no stairs (2026-12-19): a decorator's flight between two terraces with no wall between them
@@ -438,8 +454,33 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(list(hs.band(np.array([-2.0, 0.0, 1.9, 2.0, 8.0, 20.0]))), [-1, 0, 0, 1, 4, 4])
         hs.lo = hs.hi = hs.main = 3.0
         self.assertEqual(hs.band(3.0), 0)
-        self.assertEqual(compose.tone_colour(TOKENS, -4, 5), TOKENS['shading']['height']['low'])
         self.assertEqual(compose.tone_colour(TOKENS, 4, 5), '#ffffff')
+        flat = {**TOKENS, 'shading': {**TOKENS['shading'], 'height': {**TOKENS['shading']['height'], 'opacity': 0}}}
+        self.assertEqual(compose.tone_colour(flat, -4, 5), TOKENS['shading']['height']['low'])   # no cap needed
+
+    def test_floor_stays_lighter_than_water(self):
+        """Fixes of 2026-12-20 (4): the deepest step of a town or a field keeps its floor over_water luminance levels
+        lighter than the lightest water wash over the paper (235's road came out darker than its river); the steps up
+        to half the way there are as they were, and each is darker than the one above it."""
+        pal, sh = TOKENS['palette'], TOKENS['shading']['height']
+        paper = compose.hex_rgb(pal['paper']['value'])
+        water = max(compose.luminance(paper * (1 - pal[k]['opacity']) + compose.hex_rgb(pal[k]['value']) * pal[k]['opacity'])
+                    for k in ('water', 'water_city'))
+        for fills in (('floor_built',), ('floor_built', 'floor_field')):
+            for bands in (5, 12):
+                lum = []
+                for b in range(0, -bands, -1):
+                    tone = compose.hex_rgb(compose.tone_colour(TOKENS, b, bands, fills))
+                    lum.append(min(compose.luminance(compose.hex_rgb(pal[k]['value']) * (1 - sh['opacity'] + sh['opacity']
+                                                                                          * tone / 255)) for k in fills))
+                self.assertTrue(all(p > q for p, q in zip(lum, lum[1:])), lum)
+                half = compose.tone_reach(TOKENS, fills) / 2
+                for k in (k for k in range(1, bands) if k / (bands - 1) <= half):                # a shallow step: no cap
+                    self.assertEqual(compose.tone_colour(TOKENS, -k, bands, fills), compose.tone_colour(
+                        {**TOKENS, 'palette': {**TOKENS['palette'], 'water': {'value': '#000000'},
+                                               'water_city': {'value': '#000000'}}}, -k, bands, fills))
+                self.assertGreaterEqual(lum[-1], water + sh['over_water'] - 0.5, (fills, bands))
+                self.assertLess(lum[-1], water + sh['over_water'] + 1.5)          # and goes no lighter than it must
         self.assertEqual((compose.light_grey(-2, 5), compose.light_grey(4, 5)), ('#000000', '#ffffff'))
 
     def test_walkway_above_the_main_floor_is_lighter(self):

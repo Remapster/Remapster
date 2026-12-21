@@ -823,6 +823,8 @@ class Sandbox(unittest.TestCase):
         self.assertNotIn('M-13', there())
         self.assertEqual(sorted(index()['drawn']), there())
         self.assertIn('A-1', there())
+        with open(self.path('views', 'cells', 'game_only.json')) as fh:         # the whole map's, from a part cut too
+            self.assertEqual(index()['game_only'], json.load(fh)['game_only'])
 
         self.reviewed()
         TS.extracted(self.b, 100)                                         # the surveyor reran: new layers, a trace

@@ -50,6 +50,10 @@ AGENTS_JSON, ROLE_SETTINGS = 'agents.json', 'role-settings.json'
 EFFORT = 'medium'                           # for an agent definition that names none
 TOOLS = ('Bash', 'Read', 'Write', 'Edit')
 MAX_ARG = 100_000                           # bytes of a message given as an argument (Linux allows 128 KiB)
+# claude's auto-compact window per role, where it is not claude's default. On a model with a 1M context the default
+# window is 400K: the session compacts near 367K tokens (https://code.claude.com/docs/en/model-config#set-the-auto-compact-window).
+# The reviewer of 230 and 235 compacted there in the middle of its picture pass (2026-12-20); the owner set it to 800K.
+AUTOCOMPACT = {'reviewer': 800_000}
 
 
 # ---- locks ------------------------------------------------------------------------------------------------------------
@@ -282,8 +286,9 @@ class ClaudeP(Session):
         if len(text.encode()) > MAX_ARG:
             text = (f'{text.splitlines()[0]}\nThis round\'s message is too long to send: read all of START.md in your '
                     'sandbox, it is that message.')
+        window = ['--autocompact', str(AUTOCOMPACT[role])] if role in AUTOCOMPACT else []
         return ['claude', '-p', '--session-id' if new else '--resume', session, '--agents', agents, '--agent',
-                f'remapster-{role}', '--settings', settings, '--effort', agent.get('effort') or EFFORT,
+                f'remapster-{role}', '--settings', settings, '--effort', agent.get('effort') or EFFORT, *window,
                 '--output-format', 'json', text]
 
     def launch(self, bundle, role, text, out, repo='.'):
@@ -352,19 +357,25 @@ class Fake(Session):
         out.append(f'launched: the {role}, round {SN.last_run(bundle, role)["round"]} (fake)')
 
     def open(self, bundle, cells):
-        """Write the transcript of a reviewer that read the pictures of `cells` (None: of every cell it needs)."""
+        """Write the transcript of a reviewer that read the pictures of `cells` (None: of every cell it needs); the word
+        `compact` among them is a compaction of its context there."""
         from . import looked as L
         folder, at = os.path.abspath(S.folder_of(bundle, S.REVIEWER)), time.strftime('%Y-%m-%dT%H:%M:%S.500Z', time.gmtime())
         need = (SN.last_run(bundle, S.REVIEWER).get('cells_needed') or []) if cells is None else cells
         pics = L.blocks_with(folder, need) if cells is None else []
-        pics = pics or [f'views/cells/{c}/map.webp' for c in need]
+        pics = pics or [c if c == 'compact' else f'views/cells/{c}/map.webp' for c in need]
         os.makedirs(os.path.dirname(self.transcript(bundle, S.REVIEWER)), exist_ok=True)
+        images = any(p != 'compact' for p in pics)
         with open(self.transcript(bundle, S.REVIEWER), 'a', encoding='utf-8') as fh:
             for i, p in enumerate(pics or ['START.md']):
+                if p == 'compact':
+                    fh.write(json.dumps({'type': 'system', 'subtype': 'compact_boundary', 'timestamp': at,
+                                         'content': 'Conversation compacted'}) + '\n')
+                    continue
                 for kind, c in (('assistant', {'type': 'tool_use', 'id': f'{at}-{i}', 'name': 'Read',
                                                'input': {'file_path': os.path.join(folder, p)}}),
                                 ('user', {'type': 'tool_result', 'tool_use_id': f'{at}-{i}', 'content': [
-                                    {'type': 'image' if pics else 'text'}]})):
+                                    {'type': 'image' if images else 'text'}]})):
                     fh.write(json.dumps({'type': kind, 'timestamp': at, 'cwd': folder, 'message': {'content': [c]}}) + '\n')
 
     def transcript(self, bundle, role):

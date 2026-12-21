@@ -324,6 +324,40 @@ class Loops(Base):
         self.assertIn('This is a first run.\nOpen findings for you, verbatim: \n{"id": "F001"',
                       self.message('cartographer', 1))
 
+    def test_the_newest_words_of_a_reopened_finding(self):
+        """Words a later review kept it open with are newer than those that reopened it; a finding that never came
+        back has none."""
+        h = [{'status': 'open', 'by': 'reviewer', 'loop': 1, 'round': 1, 'text': 'first'},
+             {'status': 'fixed', 'by': 'reviewer', 'loop': 1, 'round': 2, 'text': 'drawn'}]
+        self.assertIsNone(SN.reopened({'history': h[:1]}))
+        h.append({'status': 'open', 'by': 'reviewer', 'loop': 2, 'round': 1, 'text': 'back'})
+        self.assertEqual(SN.reopened({'history': h})['text'], 'back')
+        h.append({'reply': 'fixed', 'by': 'cartographer', 'text': 'moved it'})
+        h.append({'status': 'open', 'by': 'reviewer', 'loop': 2, 'round': 2, 'text': 'still back'})
+        self.assertEqual(SN.reopened({'history': h}), {'loop': 2, 'round': 2, 'text': 'still back'})
+
+    def test_lessons_of_an_earlier_run(self):
+        """Fixes of 2026-12-20 (2): a role's findings fixed in an earlier run come as short keep lines; one that comes back
+        carries the words it was opened again with."""
+        doc = F.load(self.b)
+        F.merge_delta(doc, TR.delta([TR.finding('decorator', text='The label lies on the outline.'),
+                                     TR.finding('cartographer', text='The gate is shut.')]), 1, 1)
+        F.merge_delta(doc, TR.delta(changes=[{'id': i, 'status': 'fixed', 'why': 'drawn'} for i in ('F001', 'F002')]), 1, 2)
+        F.withdraw_open(doc, 'Akaden', 'fresh run')
+        for f in doc['findings']:
+            f['history'].append({'by': 'Akaden', 'at': '2026-12-20T23:37Z', 'text': 'fresh run', 'fresh': True})
+        F.merge_delta(doc, TR.delta(changes=[{'id': 'F002', 'status': 'open', 'why': 'It is back: wall-84 shuts it.'}]), 2, 1)
+        F.save(self.b, doc)
+        self.review(1, changes=[{'id': 'F002', 'status': 'fixed', 'why': 'open now'}])
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        deco, carto = self.message('decorator', 1), self.message('cartographer', 1)
+        self.assertIn('keep them so', deco)
+        self.assertIn('- keep: F001 (H-9/b3): The label lies on the outline.', deco)
+        self.assertNotIn('- keep:', carto)                                    # its one is open again
+        self.assertIn('"reopened": {"loop": 2, "round": 1, "text": "It is back: wall-84 shuts it."}', carto)
+        self.assertIn('A finding with `reopened` came back', carto)
+
     def test_one_run_at_a_time(self):
         self.said = []
         with U._flock(os.path.join(self.b.root, 'run.lock')):
@@ -912,6 +946,16 @@ class Claude(Base):
         self.assertEqual(len(self.calls()), 1)
         os.remove(slow)
         os.killpg(e['pid'], 9)
+
+    def test_only_the_reviewer_compacts_late(self):
+        """The reviewer's auto-compact window is 800K tokens, new or resumed; the other roles keep claude's default."""
+        self.step(launcher=self.how)
+        self.finished()
+        for new in (True, False):
+            cmd = self.how.command(self.b, 'reviewer', 'Map key: 900', 's', new, self.root)
+            self.assertEqual(cmd[cmd.index('--autocompact') + 1], '800000')
+            for role in ('surveyor', 'cartographer', 'decorator'):
+                self.assertNotIn('--autocompact', self.how.command(self.b, role, 'Map key: 900', 's', new, self.root))
 
     def test_a_long_message_points_to_start_md(self):
         self.step(launcher=self.how)
