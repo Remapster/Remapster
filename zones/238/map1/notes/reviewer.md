@@ -5,3 +5,8 @@
 - The narrow sunken strips beside the hostel huts and east of the Optistery plaza (x 935-960) are drawn as tone only, with no edge line. They read as ramps and stairs in the data, so I left them alone.
 - Doors _6m2, _6m4, _6m5 and _6m6 at the tavern and hostelry: I accepted the handoff stacked-doors and rule 88 (stacked rooms each keep their own outline).
 - The south road and its arrow (G-12): the rules say nothing about markers that link to another map of the same zone, so I raised it as low design only.
+
+## Review 2
+- The two pond banks north of the Optistery (G-6, F-6) are steep slopes, not sharp drops: the ground falls 8 to 11 yalm over 3 to 5 yalm, so `drops` hardly flags them. I called them shores that need a line because the water lies right at their foot and every other shore has one. It is a judgement call. I missed the G-6 bank in review 1.
+- I can't tell whether the pond's lighter edges come from shading by depth on purpose, so that finding is only low.
+- The hostel ridge: on the walkable floor the rock is three outcrops with gaps of about 1.5 yalm between them. The game map draws one closed outline. I asked for a single line on the court's side.

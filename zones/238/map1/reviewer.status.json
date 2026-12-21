@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -81,6 +81,50 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "0daf4bc8b8180f5d9d0f8b7e943176cac882d8aa",
+      "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb",
+      "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
+      "map.svg": "0a7e71b52c31b4ba10f2ec6906882e9352b8bc99"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "agent": "cartographer",
+       "cell": "G-6/c2",
+       "severity": "med",
+       "category": "missing",
+       "title": "Pond banks with no shore line at the water's edge north of the Optistery"
+      },
+      {
+       "id": "F008",
+       "agent": "compose",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Pond fill fades almost to the floor's tone near its edges"
+      },
+      {
+       "id": "F009",
+       "agent": "cartographer",
+       "cell": "K-4/a2",
+       "severity": "med",
+       "category": "wrong",
+       "title": "Hostel ridge drawn as a floored band that reach reports as an island"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ]
   }
@@ -95,6 +139,11 @@
    "by": "reviewer",
    "at": "2026-12-21",
    "what": "loop 1 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 2: open for the roles: 2 med, sent back from the cartographer"
   }
  ]
 }
