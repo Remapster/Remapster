@@ -1,0 +1,312 @@
+{
+ "format": "remapster-findings/1",
+ "map": "244",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-21T05:33Z",
+   "reviewed": {
+    "decor.svg": "a90619476dafd5aa26cc346733aa4a819ce656fc",
+    "drawing.svg": "4d1312f36af6f96ea54830a9fea1dad62399e862",
+    "labels.json": "41c911a2287f24443daa13caa6e59c93d14185a9",
+    "map.svg": "fcb692e38c21ab4e9268841f752509368e985045"
+   },
+   "coverage": {
+    "C-1": "only the faint context road to Batallia Downs (floor-13), as the texture shows it; the game map draws nothing here, fine",
+    "D-1": "context road floor-13 runs on, plain; nothing else to draw",
+    "C-2": "only the edge of the context road; empty paper, right",
+    "D-2": "context road floor-13, faint and unwalled as context should be",
+    "H-2": "empty paper; the game map's shapes here are the edge of its UPPER JEUNO title scroll (banner at 1700-2000, 200-330), a cartouche and not a place, so leaving it out is right; no floor in the data",
+    "E-2": "context road floor-13 bends at its east side, unwalled; matches the texture; game map draws nothing here",
+    "D-3": "context road with its sunken side channel folded in, as the handoff says; the Batallia Downs label stands where the game map prints it, but on our longer road (low finding)",
+    "E-3": "context road edge and the end of the Batallia Downs label; clean",
+    "D-4": "empty paper west of the road; right",
+    "E-4": "context road floor-13 and the exit arrow of z6s0 pointing up the road, as the game map's red arrow does; clean ; the arrow ends at the road's edge near the zone line",
+    "E-5": "the context road floor-13 ends at the zone line z6s0 with a jagged edge, as the texture's rim shows; empty paper west of it, right",
+    "F-4": "context road on to the north-west, unwalled; matches the game map's long road lines",
+    "F-5": "north gate: the street opens at the zone line with no wall across it (right), the two void blocks either side are walled and left unfilled, and the narrow parapet rims outside them match the game map's double lines and the raised rims in the height map; clean",
+    "G-5": "the gold square with its X (bldg.roof-nw) stands where the game map fills one; walls round it join; the M & P's Market leader rises along the east edge; clean",
+    "F-6": "west street wall and the paper outside it; the Chocobo Stables label sits here, far from where the game prints it and pressed against wall-te80a8 (findings)",
+    "G-6": "street with the stacked stables outline floor-1 crossing it on purpose (handoff stables-under-street), the NE cross-street wall wall-tf1e84 along the sunk roof strip the brief leaves out, and the corner of M & P's Market (bldg.447); walls join, street open",
+    "H-6": "terrace.ne drawn as the game map's double outline, the corner of M & P's Market gold (bldg.447) and the street wall; walls join; clean",
+    "I-6": "empty paper. The game map's shapes here are its chocobo icon (a marker symbol, which this map does not draw) and the long leader from its Chocobo Stables label; that leader comes back if the label moves to the game's place (the finding on the shop labels). No floor or wall in the data, so nothing is missing",
+    "H-7": "gold square with X (bldg.roof-ne) as the game map fills it; the sunken stables yard and its rim wall-35.2 at the west edge; the NE cross street opens off the main street; clean",
+    "I-7": "the NE cross street runs to its end as the height map shows (to about 1148, 880), with the gold block bldg.block-e1 south of it as in the game map; the small round fixture with rails east of it is not floor and rightly left out; clean",
+    "F-7": "west shop row: terrace.w outline, Marble Bridge Eatery (bldg.448, room floor-6 open at _6s1), shop 452 and the back passage floor-10 open at _6s2, all gold where the game map fills them; walls join",
+    "G-7": "stables yard sunk under the street: rims wall-35.1 and wall-35.2 open at door _6s6, ramp floor-12 behind rail wall-36 runs from the street at its west end into the yard, as the L1 texture's steps show; the stacked stables outline floor-1 crosses the street on purpose; Artisan Bridge is printed along the street as in the game map; reach finds no islands",
+    "F-8": "gold blocks bldg.block-w2 and shop 451 (floor-9, open at _6s4) as the game map fills them; the eatery leader crosses open paper; empty paper west of the row, right",
+    "G-8": "shop 450 (floor-8, open at _6s5) gold, the light well wall-39 left unfilled on the east side, the small closed wall-3 by bldg.block-w1, and the Artisan Bridge label on the street; the grid line x=832 through its first letter is the decorator's known compromise (handoff artisan-bridge-slanted), acceptable",
+    "H-8": "tower plaza: Viette's shop 445 (floor-3, open at _6s7), the gold gap bldg.gap-ne over wall-38 as the game map fills it (handoff gold-over-gap-ne, fine), the light well wall-39 unfilled, and Durable Shields 444 open at _6sa; the lower NE cross street is shaded; the long Viette's leader crosses the plaza (see the shop labels finding)",
+    "I-8": "the big gold block bldg.block-e2 as in the game map, closed to the street by wall-24 and wall-25; the end of floor-11 and the start of the Viette's label; clean",
+    "H-9": "Temple of the Goddess (bldg.449, floor-7, open at _6s9) gold as the game fills it, and the corner of Durable Shields; unused traced lines are not drawn, right",
+    "I-9": "the east street wall wall-t195d3 follows the deep drop the height map shows down to the tower ring; the Durable Shields label sits on paper beside it, close to the wall (2.5 px by svgq; goes with the shop labels finding); tower.ring arc starts here",
+    "F-9": "gold block bldg.block-w1 and the small building with the well (well.sw) where the texture shows a ring; outline-only rooms where the game map draws only outlines; walls join",
+    "G-9": "the street narrows south-west past the outline-only blocks to the infirmary; the temple's corner (bldg.449) and the infirmary's north door _6s8 open onto the street; clean",
+    "G-10": "Infirmary 446 (floor-4) gold, one outline with the wing corner drawn in, open at _6s8 and _6sb as the cartographer's handoff says; the narrow walkway bar south of it (wall-7, wall-t751f7) follows the low strip in the height map. Whether _6sb is reached stays unsure (handoff infirmary-two-wings); the gap leads onto floor-level ground west of the room, so I leave it. The infirmary leader crosses that bar (two lines), a small blemish within the decorator's handoff leaders-cross-street-edge",
+    "H-10": "south end of the temple and the infirmary walkway; the curved ramp to Lower Jeuno is faint context (floor-14) and tower.ring-r1.2 follows the game map's arc beside it; the temple leader crosses paper; clean",
+    "I-10": "tower plaza drawn as the game map's octagon, with the pillar wall-37 as its small square; the passage north to the street and the east arm to Ru'Lude Gardens open; walls join",
+    "H-11": "context floor-14 (bridge and ramp toward Lower Jeuno) faint and unwalled, the tower ring arc west of it; matches the texture's bridge and arc ; its northern part, the curved ramp, is drawn straight and a few px east of the arc in the height map, which is fine for faint context",
+    "I-11": "the exit z6s2 at I-11/a2 is open between wall-10 and wall-11 onto the context bridge floor-14, as reach confirms; the residential passage east of wall-12 and tower rings r3.0, r3.1 as in the game map; clean",
+    "J-10": "the exit z6s4 opens between wall-15 and wall-16 onto the short context bridge floor-17, which ends where the texture's bridge ends (about 1295, 1290); the exit arrow and tower rings r1.3, r2.0 follow the game map's arcs; clean",
+    "J-11": "the passage to the Mog House runs south between wall-13 and the tower ring r3.1; nothing past the exit, as the brief asks; clean",
+    "H-12": "the context bridge floor-14 runs on toward Lower Jeuno with the exit arrow along it, as the game map's arrow; tower ring arc beside it; the deep strip further east is not this zone's floor and is left out, right",
+    "I-12": "empty paper with only the tower ring r4.0 at its edge; the game map draws only arcs here too; clean",
+    "J-12": "the residential passage ends at the zone line zmro with a floor edge and no wall, and nothing is drawn past it as the brief asks, though the game map draws the walkway on; the residential arrow points down it as the game's blue arrow does; clean"
+   },
+   "summary": "Upper Jeuno reads well: the street, the shops with their doors, the sunken stables yard, the tower plaza and all four exits are drawn and reachable, and the gold blocks, outlines and tower arcs follow the game map. The one thing to fix is the labels: six of the seven shop names are set smaller than the game map's and pulled in close to the street, and Chocobo Stables is on the wrong side and pressed against a wall. The Batallia Downs label also lies across the context road."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-21T05:39Z",
+   "reviewed": {
+    "decor.svg": "a90619476dafd5aa26cc346733aa4a819ce656fc",
+    "drawing.svg": "4d1312f36af6f96ea54830a9fea1dad62399e862",
+    "labels.json": "a6567165420ea9daa49449fb72e633c23fc1a09c",
+    "map.svg": "83214881280cc1f10c879a7fa5afbad322410522"
+   },
+   "coverage": {
+    "C-2": "empty paper; nothing in the data or the game map",
+    "D-2": "faint context road floor-13, unwalled; clean",
+    "C-3": "empty paper, the start of the Batallia Downs label; clean",
+    "D-3": "Batallia Downs now two lines on paper west of the road, but the last letters of both lines ('a', 's') still reach over the road's edge at x about 540 (F001)",
+    "E-2": "context road floor-13 bends at its east side, unwalled, matching the texture; clean",
+    "E-3": "context road on its own; the label no longer reaches this cell; clean",
+    "D-4": "empty paper; clean",
+    "D-5": "empty paper; clean",
+    "E-4": "context road floor-13 with the z6s0 exit arrow up the road; clean",
+    "E-5": "the context road ends at the zone line with its jagged rim; empty paper west; clean",
+    "F-4": "context road on to the north-west, unwalled; unchanged and clean",
+    "F-5": "north gate: the street is open at the zone line, the void blocks are walled and unfilled, and the parapet rims match the game map's double lines; unchanged and clean",
+    "G-5": "gold square with X (bldg.roof-nw) as in the game map; the M & P's Market leader now rises the whole way up the east edge to its label at y 512; clean",
+    "F-6": "west street wall only; the stables label has gone from here, so the paper is clear; clean",
+    "G-6": "street with the stacked stables outline floor-1, the NE cross-street wall wall-tf1e84 and M & P's Market (bldg.447) with its leader's dot; clean",
+    "H-5": "empty paper; the game map's item-shop icon here is a marker symbol this map does not draw; clean",
+    "I-5": "empty paper with the stables leader passing its corner, on the same line as the game map's leader; clean",
+    "H-6": "terrace.ne double outline, M & P's Market gold and the street wall as before; the stables leader crosses the corner of terrace.ne as the game's own leader does; clean",
+    "I-6": "the stables leader now runs through here as the game map's does (last review's missing shape); the chocobo icon is a marker symbol and is rightly left out; clean",
+    "J-5": "'Chocobo Stables' now in type building on open paper where the game map prints it (about 30 px lower), with its leader ending at the left of the text; clean",
+    "K-5": "the end of the Chocobo Stables label; clean",
+    "J-6": "empty paper; clean",
+    "K-6": "empty paper; clean ; the game's Viette's label begins here and ours sits a little lower, fine",
+    "L-5": "the end of 'Stables', on open paper as in the game map; clean",
+    "L-6": "empty paper. The game prints Viette's Finest Weapons here, about 50 px higher than ours, which is close enough; clean",
+    "D-6": "empty paper; clean",
+    "E-6": "empty paper; clean",
+    "D-7": "'Marble Bridge / Eatery' in type building on open paper where the game map prints it, with its leader leaving just right of 'Eatery'; clean",
+    "E-7": "the eatery leader crosses open paper toward the shop; the corner of terrace.w at the edge; clean",
+    "F-7": "west shop row as before; the eatery leader now ends on Marble Bridge Eatery's floor (floor-6), coming in from the west across paper; clean",
+    "G-7": "stables yard, ramp floor-12 and the stacked stables outline floor-1 as before; the stables leader starts on floor-1 (dot at about 925, 860) and goes out north-east; Artisan Bridge on the street; clean",
+    "F-8": "gold blocks bldg.block-w2 and shop 451; empty paper west; clean",
+    "G-8": "shop 450, the light well wall-39 and Artisan Bridge as before; the grid line through its first letter is accepted (handoff); clean",
+    "H-7": "gold square with X (bldg.roof-ne), the stables yard rim and the NE cross street as before; clean",
+    "I-7": "the NE cross street and the gold block bldg.block-e1; the stables leader passes north-east of it on open paper; clean",
+    "H-8": "tower plaza with shops 445 and 444, bldg.gap-ne, the light well; the Viette's leader starts in shop 445 and crosses the plaza with one bend; clean",
+    "I-8": "bldg.block-e2 gold; the Viette's leader crosses the cross street and wall-t14699 on its way out east, and the Durable Shields leader leaves the south-east corner, as the game map's leaders do; clean",
+    "J-7": "'Viette's Finest / Weapons' in two lines of building type on open paper, with 'Weapons' where the game map prints it and the first line about 50 px lower than the game's; the leader meets the text's left side; clean",
+    "K-7": "the rest of the Viette's label; clean ; the label keeps between two of the grid's horizontal lines",
+    "J-8": "'Durable Shields' on open paper about 40 px above the game's place, with its leader from the shop; clean",
+    "K-8": "the end of 'Durable Shields'; clean",
+    "L-7": "empty paper; clean",
+    "L-8": "the last letter of 'Durable Shields'; the game's label runs further east, ours is close enough; clean",
+    "D-8": "empty paper in the map, the data and the game map; clean",
+    "D-9": "empty paper in the map, the data and the game map; clean",
+    "E-9": "empty paper in the map, the data and the game map; clean",
+    "E-8": "empty paper; the game map's eatery icon at its corner is a marker symbol this map does not draw; clean",
+    "F-9": "gold block bldg.block-w1, the well building with well.sw, and outline-only rooms as the game map draws them; clean",
+    "F-10": "the small outline-only block; the infirmary leader runs west across open paper at y 1282 and the temple leader crosses lower down, well apart; clean",
+    "G-9": "the street past outline-only blocks to the infirmary, the temple corner; clean",
+    "G-10": "Infirmary 446 gold, with its leader starting at the room's south-west corner (905, 1250) and bending once beside the walkway bar wall-7. It stays about 10 px off the bar, close but clear. The temple leader passes below the bar's east end; clean",
+    "H-9": "temple 449 gold; the Durable Shields leader now starts inside shop 444's outline near its south corner (1085, 1105), on the drawn room though 8.5 px off the data floor svgq knows, which is fine; clean",
+    "I-9": "the east street wall along the deep drop and the tower ring; the Durable Shields label has moved off this cell, so the wall is clear; clean",
+    "H-10": "the temple leader starts in the temple's south corner (1000, 1220) and leaves south-west; the curved ramp context and tower.ring-r1.2 as before; clean",
+    "I-10": "tower plaza octagon with the pillar wall-37; unchanged; clean",
+    "J-9": "empty paper with the tower ring r1.3's arc crossing the corner, as the game map's arc does; clean",
+    "K-9": "the start of 'Ru'Lude / Gardens', about 200 px west and 80 px higher than the game prints it but on open paper and clear of the arcs (31 px); unchanged and acceptable",
+    "J-10": "exit z6s4 opens onto the context bridge floor-17, which ends where the texture's bridge ends; tower rings r1.3, r2.0 and the exit arrow as before; clean",
+    "K-10": "tower ring arcs r2.0 and r3.1 and the exit arrow's head, as in the game map; clean",
+    "L-9": "the rest of 'Ru'Lude / Gardens'. The game map prints it about 80 px lower, on open paper either way; clean",
+    "L-10": "tower ring r2.0 follows the game map's arc, which lies a little north of the texture's tower_a2 piece (handoff tower-rings-from-gamemap); clean",
+    "D-10": "'Infirmary / Monberaux' in building type, about 30 px above the game's place, on open paper; clean",
+    "E-10": "the end of the infirmary label with its leader leaving east; clean",
+    "D-11": "'Temple of the / Goddess' in building type at the game's height on open paper. It is upright where the game prints it in italics; the decorator says the label format has no italic, so that is a blemish to accept",
+    "E-11": "the end of the temple label where its leader begins; clean",
+    "D-12": "empty paper. The game's 'the Goddess' line runs here, ours sits about 60 px higher, which is acceptable; clean",
+    "E-12": "empty paper; the edge of 'Lower Jeuno' is just beyond; clean",
+    "F-11": "the temple leader crosses here on its way to the label, where the game map's own temple leader also runs; clean",
+    "G-11": "empty paper; clean",
+    "F-12": "'Lower Jeuno' exit label, about 50 px above the game's, on open paper; clean",
+    "G-12": "the rest of 'Lower Jeuno'; clean",
+    "H-11": "context floor-14 bridge and ramp toward Lower Jeuno, faint and unwalled, with tower.ring-r1.2 west of it; unchanged; clean",
+    "I-11": "exit z6s2 open onto floor-14, the residential passage east of wall-12, rings r3.0, r3.1; unchanged; clean",
+    "H-12": "floor-14 runs on with the Lower Jeuno arrow along it; unchanged; clean",
+    "I-12": "empty paper with ring r4.0 at its edge; clean",
+    "J-11": "the residential passage between wall-14 and wall-13 down to zmro, ring r3.1; the game's residential icon is a marker symbol; clean",
+    "K-11": "tower ring r1.3 at the top; the game map's tower pieces beyond are shown only as arcs, as the handoff says; clean",
+    "J-12": "the passage ends at zmro with nothing beyond, as the brief asks; ring r4.0 and the residential arrow as in the game map; clean",
+    "K-12": "ring r4.0's arc as in the game map; clean",
+    "L-11": "tower ring r3.1's arc as the game map draws it; the texture's tower roof beyond is not floor and is rightly left out; clean",
+    "L-12": "ring r4.0 ends in L-12/c4 where the game map's arc fades; clean"
+   },
+   "summary": "The labels now follow the game map: all seven shop names are in one large type on open paper with long leaders, and Chocobo Stables is east of the street. Walls, floors, rooms and exits are unchanged and sound. Only a low blemish is left: the Batallia Downs label still reaches a few px over the context road."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "decorator",
+   "cell": "D-3/c4",
+   "box": [
+    388,
+    396,
+    652,
+    440
+   ],
+   "ids": [
+    "exit.zone_line:z6s0",
+    "floor-13"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Batallia Downs label lies on the context road",
+   "text": "The exit label for z6s0 lies across the faint context road floor-13: the road's edge runs through 'Downs' (D-3/d4 to E-3/a4). The game map prints the name at the same height (about 509-687, 412-477) but draws no road there, so it stands on plain paper. Our road runs on to the frame, so shift the label west or wrap it in two lines as the game does, so that it sits beside the road, not on it; keep its arrow. Also in: E-3.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Batallia Downs is now two lines and shifted west (box 380-548, 358-446), standing on plain paper beside floor-13. Its id, link and arrow are kept.",
+     "changed": [
+      "exit.zone_line:z6s0"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Better: two lines and on paper, but the last letters still reach over the road. 'Batallia' ends at about x 548 and the road's edge is at about x 540 at that height (D-3/c3-d3), and the 's' of 'Downs' sits on the edge at D-3/d4. Shift the label about 15 px further west so that both lines stop short of the road."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "decorator",
+   "cell": "F-6/a3",
+   "box": [
+    702,
+    765,
+    800,
+    825
+   ],
+   "ids": [
+    "stables",
+    "wall-te80a8"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Chocobo Stables label presses against the street wall",
+   "text": "The label 'Chocobo / Stables' has 2.5 px clearance to wall-te80a8 (svgq labels): the last 'o' of 'Chocobo' and the end of 'Stables' touch the west street wall in F-6/c3-d3. Give it clear paper round it; if the label moves to where the game map prints it (see the finding on the shop labels' type and place), this goes with it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The stables label moved east of the street with F003 (box 1260-1515, 645-680). The nearest thing to it is now another label, 113 px away.",
+     "changed": [
+      "stables"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The stables label is now east of the street on open paper (1260-1515, 645-680), far from any wall; F-6 is clear."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "decorator",
+   "cell": "H-7",
+   "box": [
+    500,
+    600,
+    1560,
+    1480
+   ],
+   "ids": [
+    "stables",
+    "shop.viette",
+    "shop.shields",
+    "eatery",
+    "infirmary",
+    "temple"
+   ],
+   "severity": "med",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Shop labels shrunk and pulled in, unlike the game map",
+   "text": "The game map prints all seven shop names in one large type on open paper, with long leaders: Chocobo Stables at about (1418, 631) east of the street, Viette's Finest Weapons (1426, 837), Durable Shields (1452, 1063), Marble Bridge Eatery (403, 890), Infirmary Monberaux (588, 1330), Temple of the Goddess (551, 1468, in italics). Our map gives only shop.mp the type building; the others are region (30 px) and stables is door (28 px), all set close to the street, so they read as a second, paler rank of names and stables ends up pressed against a wall on the wrong side of the street. There is plenty of free paper where the game prints them, so the smaller type is not needed to fit. Set these labels to type building and place them as the game map does (Chocobo Stables east, near M & P's Market's label), with leaders ending in each room as now. Also in: F-6, I-7, I-8, I-9, F-8, G-10, H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All seven shop names now use type building and sit on open paper where the game map prints them: M & P's Market moved up to about (1129, 514), Chocobo Stables is east at (1260-1515, 645-680) below it, Viette's Finest Weapons at (1270, 864-935), Durable Shields at (1260, 1009-1044), Marble Bridge Eatery west at (339-560, 864-935), Infirmary Monberaux at (537-690, 1258-1329) and Temple of the Goddess at (474-695, 1376-1447). Each leader still ends on its room's floor. I put the infirmary leader on one bend so it clears terrace.sw. Temple is not set in italics: the label format has no italic field.",
+     "changed": [
+      "shop.mp",
+      "stables",
+      "shop.viette",
+      "shop.shields",
+      "eatery",
+      "infirmary",
+      "temple"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All seven shop names are type building, set on open paper where the game map prints them, give or take 30-60 px, with leaders ending in their rooms. Temple is not in italics, which the label format cannot do, and I accept that."
+    }
+   ]
+  }
+ ]
+}

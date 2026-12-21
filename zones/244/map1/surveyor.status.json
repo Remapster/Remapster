@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-20",
+   "what": "extract cover passed (L0 0.992, L1 0.994; all floor 0.992); marked not floor, in none of these shares: 6.6 m.u.² of reached floor: L1.ops[1] 5.8 (the canopy (tento) over the stable ramp); L1.ops[2] 1.6 (the top of the stable entrance frame (iriguti)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "4d700bd6f0f89bcd7a381f3f2bb8c3b37e1a835d",
+    "walkable.geojson": "c26d94cca93e33b197734361592bb512bafb2b76"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stables-layer",
+   "text": "The chocobo stables (sa443) and the ramp down to them lie about 8 yalms under the street deck. They are drawn on their own layer L1. Only the stables and that ramp are its target. Everything else on L1 is the base of walls left by the cut and can be left out of the drawing.",
+   "applies_to": {
+    "box": [
+     216,
+     200,
+     244,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "shop-lofts-under-95",
+   "text": "Two shops show about 94.5% of their floor. In sa447 (M&P's Market, roof ju205_roof01) and sa444 (Durable Shields, roofs h_shop and ju_roof01), small pieces of their upper storey and stairs, 4 to 7 yalms up, stay under the slope of their roofs. A lower cut would cut those storeys open, so I left it.",
+   "applies_to": {
+    "box": [
+     232,
+     189,
+     278,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "tower-rings-kept",
+   "text": "To the south-east, the outer rings of the great tower (0:411 tower_b2, 0:413 and 0:415 tower_a2) are kept because the game map draws them as arcs. They stand outside the zone and have no floor under them, so they are not walls of Upper Jeuno. The inner rings (tower_a1, tower_b1), the tower_f pieces over the south-east bridge and the small tower ornaments (t_obj) are removed by the cut because they hang over the bridge.",
+   "applies_to": {
+    "box": [
+     244,
+     300,
+     416,
+     450
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "removed-drawn-shapes",
+   "text": "The game map draws the inner arcs around the tower, toward Lower Jeuno and Ru'Lude Gardens. They come from tower_a1 and tower_b1 (0:410, 0:412, 0:414), which the trim removes because they lie over the bridge floor south-east of the street (keeping them drops the cover by 3%). The shop roofs are removed too, to show the shop floors.",
+   "applies_to": {
+    "box": [
+     261,
+     309,
+     360,
+     393
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-20"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "4d700bd6f0f89bcd7a381f3f2bb8c3b37e1a835d",
+    "walkable.geojson": "c26d94cca93e33b197734361592bb512bafb2b76"
+   },
+   "outputs": {
+    "trim.json": "8b515b8507ec5daca1cf7aa83a0d5c4e19ee328e"
+   }
+  }
+ ]
+}
