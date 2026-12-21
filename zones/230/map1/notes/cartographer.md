@@ -18,3 +18,10 @@ First drawing of this map.
 - The galleries are not cut by split-hidden; I judged that they run beside the streets, not across them. The brief marks them as "crosses the street", so the reviewer may disagree.
 - `reach` reports 38 small islands: planters, tower bases at Westgate and Eastgate, small corners next to houses, and a stair pocket at E-7/a1. I left them as walled floor.
 - The tavern's back passage is drawn as street, not as an interiors outline (see the handoff).
+
+## Round 2
+- The brief changed only by taking in my handoff entries; nothing in the drawing depended on it.
+- F028: the residential exit is now open. I removed the line across it and trimmed the two gate posts and the floor past the zone line.
+- F029: I removed the three stray street lines on the Tanners' walkway and filled street floor-1 solid under the bar.
+- F030: I dropped the closed triangles that read as arrowheads, and every other wall of 10 px or less. The 12 to 14 px posts stay.
+- Still unsure: whether the 12 to 14 px diamond posts (G-8, F-8) read as blocks or as symbols. I also have not rechecked the hand-drawn edge walls for kerbs lower than 1 yalm.

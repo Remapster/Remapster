@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -44,7 +62,7 @@
   },
   {
    "id": "tanners-walkway",
-   "text": "Per note tanners-one-room the raised walkway over the guild's entrance landing is one plain bar (floor-22, floor-L1) with one edge line (wall-1). It has a short tab down to the guild door _6e6. The small L1 end pieces P50 and P54 are left out: the bar stops halfway across each. Its south-west edge is open between the stair top and the tab. The traced L0 lines of the walkway were dropped.",
+   "text": "Per note tanners-one-room the raised walkway over the guild's entrance landing is one plain bar (floor-22, floor-L1) with one edge line (wall-1). It has a short tab down to the guild door _6e6. The small L1 end pieces P50 and P54 are left out: the bar stops halfway across each. Its south-west edge is open between the stair top and the tab. The traced L0 lines of the walkway were dropped. Street floor-1 is filled solid under the bar (round 2, F029).",
    "applies_to": {
     "box": [
      512,
@@ -171,6 +189,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-20"
+  },
+  {
+   "id": "residential-gate",
+   "text": "The residential exit zmr0 is open between two short gate posts (wall-t04e3a and wall-t31752, trimmed to the posts the texture shows). The street floor stops at the zone line (round 2, F028).",
+   "applies_to": {
+    "box": [
+     1650,
+     540,
+     1700,
+     590
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
   }
  ],
  "pending": [
@@ -188,6 +225,22 @@
    },
    "outputs": {
     "drawing.svg": "53edc8512de0e130fe9287f4a65189cfe0eef03f"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
+    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+    "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
+    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+   },
+   "outputs": {
+    "drawing.svg": "ce8d562ff13f38ea2f4926a45832a827363412de"
    }
   }
  ]
