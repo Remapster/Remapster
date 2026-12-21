@@ -15,3 +15,11 @@ All names the game map prints: the six manors, Heavens Tower, North Auction Hous
 - The Toraimarai Canal label is far north of its arrow; no clear box nearer.
 - Windurst Waters is above its road, not below it as on the game map.
 - The Consulate fill covers only its roofed top, not the whole building the game map fills.
+
+## Round 2
+- F001 (partly): the Toraimarai Canal label is now west of the Hero's island, with a leader from the exit. The House of the Hero label moved up one row.
+- F002 (fixed): islets moved to the data's islets at (806,448) and (1241,449). The rock stencil is gone.
+- F003 (partly): six labels moved off the belt edge. Windurst Waters and Yoran-Oran's Manor still cross it: no clear box near them.
+- F004 (fixed): two belt trees moved off the leaders.
+- F005 (fixed): the tower fill is the no-floor disc inside the ring, minus the door spur.
+- The drawing's changes (wall-97 joined the old wall-99 and others) touch nothing of mine except the water's outline, which still matches.

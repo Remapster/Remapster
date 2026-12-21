@@ -204,6 +204,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "No box beside the arrow fits the exit label: one line is 407 x 88 px, and two lines are 132 px, taller than a grid row. I moved the House of the Hero label up one row (248-320) and put Toraimarai Canal in the freed row (E-3 to C-3, 112-519 x 342-430), off the belt edge. A leader now runs from the exit on the Hero's island to the label, bending at (845,428) to miss islet.nw. The label is still about 450 px from the exit along that leader, but the leader ties the two together, and the label no longer sits at the north edge of the map.",
+     "changed": [
+      "exit.zone_line:z6n6",
+      "manor.hero"
+     ]
     }
    ]
   },
@@ -236,6 +247,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved islet.nw to (806,448). Removed rock.moat-n and the old islet.ne, and drew one hex islet, islet.ne, at (1241,449).",
+     "changed": [
+      "islet.nw",
+      "islet.ne",
+      "rock.moat-n"
+     ]
     }
    ]
   },
@@ -272,6 +295,21 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "Shifted these labels so each lies wholly on one side of the belt edge: Toraimarai Canal (with F001), Koru-Moru's Manor (120 px left), Zonpa-Zippa's Manor (136 px right, anchor moved within room 404), Consulate of Jeuno (40 px right), Shantotto's Manor (32 px right, anchor moved within room 405) and North Auction House (144 px right). Windurst Waters and Yoran-Oran's Manor still cross the edge. Within 240 px sideways and 24 px up or down, every box either crosses a wall or grid line or still meets the edge. The nearest clear boxes are rows away from their exit or manor (Waters would go to row 10).",
+     "changed": [
+      "exit.zone_line:z6n6",
+      "manor.koru-moru",
+      "manor.zonpa-zippa",
+      "consulate.jeuno",
+      "manor.shantotto",
+      "auction.north"
+     ]
     }
    ]
   },
@@ -305,6 +343,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved tree.belt-3 to the belt at (740,290) and tree.belt-4 to (550,650), both off the leaders. svgq leaders no longer lists a tree.",
+     "changed": [
+      "tree.belt-3",
+      "tree.belt-4"
+     ]
     }
    ]
   },
@@ -335,6 +384,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "heavens-tower is now the data's no-floor disc inside the ring, 3 px in from the ring's inner wall, with the door spur cut out. The label is still inside it.",
+     "changed": [
+      "heavens-tower"
+     ]
     }
    ]
   },

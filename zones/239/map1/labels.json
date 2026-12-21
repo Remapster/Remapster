@@ -17,8 +17,8 @@
       "label": {
         "align": "right",
         "offset": [
-          201.6,
-          -366.1
+          -448.4,
+          -126
         ],
         "sub": {
           "args": {
@@ -33,9 +33,19 @@
       "link": {
         "zone": 169
       },
-      "note": "exits.json: the exit label compose generates (rid:z6n6>z4p3). Moved north of the town: no clear box for it nearer the exit on the Hero's island; one line (wrap 420)",
+      "note": "exits.json: the exit label compose generates (rid:z6n6>z4p3). No clear box beside its arrow; in the outer belt west of the Hero's island (where the House of the Hero label was, now moved up a row), with a leader to the exit that bends to miss islet.nw; one line (wrap 420)",
       "style": "label.exit.field",
-      "type": "exit"
+      "type": "exit",
+      "leader": {
+        "points": [
+          [
+            -120,
+            -40
+          ]
+        ],
+        "shape": "straight",
+        "start": "none"
+      }
     },
     {
       "anchor": {
@@ -145,14 +155,14 @@
       "label": {
         "text": "House of the Hero",
         "offset": [
-          -434,
-          -8
+          -412,
+          -111.4
         ],
         "align": "center",
         "valign": "middle",
         "wrap": 260
       },
-      "note": "gamemap: printed at (456, 384); leader to room 403 crosses the moat's two shores (one line, wall-29) and the room outline: no way round from the printed spot",
+      "note": "gamemap: printed at (456, 384); moved up one row (box 384-632 x 248-320) to free the row for the Toraimarai Canal exit label (F001). The leader to room 403 crosses the moat's shores (wall-29) and the room outline",
       "room": 403,
       "leader": {
         "points": [],
@@ -199,7 +209,7 @@
       "label": {
         "text": "Koru-Moru's Manor",
         "offset": [
-          -269,
+          -389,
           223
         ],
         "align": "center",
@@ -219,15 +229,15 @@
       "type": "building",
       "anchor": {
         "map": [
-          1369,
-          614
+          1392,
+          645
         ]
       },
       "label": {
         "text": "Zonpa-Zippa's Manor",
         "offset": [
-          291,
-          -94
+          404,
+          -137
         ],
         "align": "center",
         "valign": "middle",
@@ -253,7 +263,7 @@
       "label": {
         "text": "Consulate of Jeuno",
         "offset": [
-          307,
+          347,
           -141
         ],
         "align": "center",
@@ -273,15 +283,15 @@
       "type": "building",
       "anchor": {
         "map": [
-          1394,
-          939
+          1400,
+          944
         ]
       },
       "label": {
         "text": "Shantotto's Manor",
         "offset": [
-          346,
-          81
+          372,
+          77
         ],
         "align": "center",
         "valign": "middle",
@@ -307,7 +317,7 @@
       "label": {
         "text": "North Auction House",
         "offset": [
-          325,
+          469,
           -20
         ],
         "align": "center",
