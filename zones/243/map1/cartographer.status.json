@@ -19,12 +19,29 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "0315374ebcc8cc008ca887ac3aec5d1d2c04d4a2",
+    "trim.json": "ebe18e599f6d8967f32c505b68c910d26b78b18f",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
    "id": "sunk-rooms-stacked",
-   "text": "The embassy and residence rooms (sa431-sa436) lie about 9 yalms under the Quadrangle paving, so their outlines are drawn over the plaza floor on purpose, as stacked rooms. svgq reach counts room outlines as walls, so it reports the plaza as split into islands, and the Upper Jeuno exit as cut off where sa431's outline crosses the gate mouth. On the ground both are open.",
+   "text": "The embassy and residence rooms (sa431-sa436) lie about 9 yalms under the Quadrangle paving, so their outlines are drawn over the plaza floor on purpose, as stacked rooms. svgq reach counts room outlines as walls, so it reports the plaza as split into islands, and the Upper Jeuno exit as cut off where sa431's outline crosses the gate mouth. On the ground both are open. Traced walls that only followed the room boxes over flat paving were removed (F006). Only the room outlines show there.",
    "applies_to": {
     "box": [
      890,
@@ -170,6 +187,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-20"
+  },
+  {
+   "id": "court-corridor",
+   "text": "South of the sunk court, a lower corridor (x 1021-1052) runs to y 1228 and ends below the plaza edge, about 9 yalms up. The bar across it at y 1204-1210 is floor-24 (floor-L1), a small upper piece (P22). The plaza piece north of room 431 (1021-1052, 1228-1236) stands over the corridor's end.",
+   "applies_to": {
+    "box": [
+     1000,
+     1196,
+     1062,
+     1250
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
   }
  ],
  "pending": [
@@ -186,6 +222,21 @@
    },
    "outputs": {
     "drawing.svg": "4bfb2f7ca6ff805f74187fcb088c035e227aca52"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "0315374ebcc8cc008ca887ac3aec5d1d2c04d4a2",
+    "trim.json": "ebe18e599f6d8967f32c505b68c910d26b78b18f",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   },
+   "outputs": {
+    "drawing.svg": "955f3cd5bb6e6d10826e595909b21c5717de7304"
    }
   }
  ]

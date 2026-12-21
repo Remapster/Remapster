@@ -15,3 +15,11 @@ No notes or findings this round. This is the first drawing.
 - The audience hall's inner lines (t077fc, t8aa3f, t4e200, teb6dc) follow the game map. How the deck and the lower hall join (the throne steps) is simplified.
 - Many short gaps of 4-6 px remain round the sunk court's stairs. I left them open, because some may be real stair openings.
 - The palace side strips are drawn as floor even though no path reaches them.
+
+## Round 2
+- F005: removed wall-ta5fc3 (the end of the stair below the corridor). The corridor to the palace is open.
+- F006: removed the sunk-room box walls on the flat plaza (rooms 431-436). Plaza south edges are now ruled: wall-tb720d along y 1280, and the new wall-1 along y 1283 east of the gate.
+- F003: joined the east and the west ring arcs into continuous inner and walk/rim lines. I did not widen the walk, because the heights give about 8-12 px on the east, not 20. Answered as partly.
+- F004: walled the Auction House north niche.
+- F007: redrew the stair-head cluster as a corridor (closed at y 1228) with a small L1 bar across it, plus the plaza edges at y 1236.
+- Unsure: I could not move the corridor walls under the bar to walls-hidden (split-hidden found nothing; it is 6 px). The ring rim still tapers to open ends near (1140, 749) and (1140, 915), where the rim floor ends.

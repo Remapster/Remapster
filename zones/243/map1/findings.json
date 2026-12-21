@@ -135,6 +135,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "The east arc now has one inner edge (wall-t956a8). It joins wall-t6f673 at (1156, 788) and wall-tf343c at (1158, 876); I merged wall-t3d86a into it. The walk/rim line is one unbroken run (wall-t9cea5) from (1162, 785) to (1162, 879), meeting wall-tcdc86 and wall-td5bdc. wall-t6078b stays as the outer edge. The walk floor (floor-6) now follows those two lines. On width, I differ: measure grid at x 1130-1190, y 770-890, reads the -2 walk only about 8-12 px wide on the east (for example 1166-1174 at y 806-822), and void west of it from 1150 to 1166. So the walk was not widened to 20 px. I joined the west arc the same way (wall-t50f65 now runs alone from wall-t33297 to wall-tbe181; I removed wall-td698d).",
+     "changed": [
+      "wall-t956a8",
+      "wall-t9cea5",
+      "wall-t6f673",
+      "wall-tf343c",
+      "wall-t3d86a",
+      "floor-6",
+      "wall-t50f65",
+      "wall-td698d",
+      "wall-t33297",
+      "wall-tbe181"
+     ]
     }
    ]
   },
@@ -166,6 +185,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-t29bc9 now goes round the north niche of the Auction House, (765, 982) to (765, 991) to (751, 991) to (751, 1010), and ends at the top of wall-t8e529, (761, 1010).",
+     "changed": [
+      "wall-t29bc9"
+     ]
     }
    ]
   },
@@ -196,6 +225,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "I removed wall-ta5fc3. It was the end of the lower stair beneath the corridor, not an edge on the walked floor. The corridor from the Quadrangle north to the ring gate is now open. I did not keep it as a hidden line, because the stair below is not drawn.",
+     "changed": [
+      "wall-ta5fc3"
+     ]
     }
    ]
   },
@@ -231,6 +270,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "I removed the traced lines round the sunk rooms where the paving above is flat: wall-tc3375 and wall-t81cfa (rooms 435 and 436), wall-ta4850 (433), wall-t29949.2 (431), and wall-t1f7a2 with its neighbour wall-tb1539 (432; the plaza is flat across x 1085 too). Only the room outlines show over the plaza now. For room 434, wall-tb720d is now the plaza's real south edge, a straight run along y 1280 from 907 to 995 (the floor reaches about 1278). Its flat east side at x 944 is gone, and so is the duplicate wall-t4c107. The south edge of the plaza by room 432 is a new line, wall-1, along y 1283 from 1104 to 1142. There the floor drops 2-3 yalms to the strip south of it.",
+     "changed": [
+      "wall-tc3375",
+      "wall-t81cfa",
+      "wall-ta4850",
+      "wall-t29949.2",
+      "wall-t1f7a2",
+      "wall-tb1539",
+      "wall-tb720d",
+      "wall-t4c107",
+      "wall-1"
+     ]
     }
    ]
   },
@@ -269,6 +326,31 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The heights show that this place is a lower corridor running south from the sunk court (-9). It ends at y 1228 against the plaza edge, about 9 yalms up, with a small bar (P22, -2.5) across it at y 1204-1210. I redrew it as a few runs that meet at their corners. wall-t6ba7b is the corridor's U (x 1021 and 1052, closed at y 1228). wall-t44a64 and wall-t470bb are the plaza edge along y 1236, meeting the U. wall-t2ef85 and wall-t9577e are the north edges of the two voids, and wall-t9956f now ends at y 1236. The bar is floor-24 (floor-L1) with its edges in wall-2. I removed the short pieces: wall-tc889d, wall-tede8c, wall-t33141.1/.2, wall-t8b453, wall-t33c6d, wall-t0484a and wall-t29949.1. Door _6r0 still opens through room 431's outline. wall-tc8442 was not in the drawing.",
+     "changed": [
+      "wall-t6ba7b",
+      "wall-t44a64",
+      "wall-t470bb",
+      "wall-t2ef85",
+      "wall-t9577e",
+      "wall-t9956f",
+      "floor-24",
+      "wall-2",
+      "wall-tc889d",
+      "wall-tede8c",
+      "wall-t33141.1",
+      "wall-t33141.2",
+      "wall-t8b453",
+      "wall-t33c6d",
+      "wall-t0484a",
+      "wall-t29949.1"
+     ]
     }
    ]
   },
