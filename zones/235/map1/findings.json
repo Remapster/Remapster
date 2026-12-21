@@ -114,6 +114,84 @@
     "decorator:auction-counter": "followed: the counter is a thin bar at x 632-638, y 994-1106, between the hall and the arcade"
    },
    "summary": "The town reads well overall: the shops, Firewater Circle, the auction house with its hall and counter, and every exit are in place and can be reached. The faults that matter are edges with no line: Gold Street's south edge above the river, the short drops either side of the Firewater steps, and the Firewater plaza's east edge, where two stray wall boxes stand on open floor. The gate towers on the Port Bastok road are missing again (F007), and shop 282's back wing is open to the street."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-21T00:50Z",
+   "reviewed": {
+    "decor.svg": "8987d9abbc78e4dbd05d715786c97a2ff323c1c1",
+    "drawing.svg": "31b7f6a56aa8241a979e5aba42d6ac499e8c9181",
+    "labels.json": "85caea11ccbaf4546afee82a67ec047c8878f8bd",
+    "map.svg": "9c0e538e238a0a17c18873c4f1bc377d1322c18e"
+   },
+   "coverage": {
+    "F-2": "Port Bastok exit arrow and the road edge clean, label now inside the 192-320 band",
+    "G-2": "Port Bastok label clears the grid line, road walls join",
+    "H-2": "road's east wall joins, nothing else drawn",
+    "F-3": "road and riverbank lines join, clean",
+    "G-3": "Port Bastok road walls meet the block wall, label clear",
+    "H-3": "road east wall and plaza corner join",
+    "G-4": "west gate tower drawn (x 907-925), stands across wall-t5d35e as the texture shows",
+    "H-4": "east gate tower drawn (x 969-987), Sororo label above it on one line",
+    "I-4": "plaza wall at y 538 now runs on to shop 283's wall-19",
+    "G-5": "block walls and the plaza west edge join, clean",
+    "H-5": "shop 277's back wall closed at y 688; front closed apart from door _6j1",
+    "I-5": "plaza wall at y 666 joins wall-19; shop 283 octagon closed",
+    "E-6": "Metalworks label on the tower fill, tower.core ellipse gone",
+    "F-6": "tower and river edge clean",
+    "G-6": "plaza north wall clean, no slivers",
+    "H-6": "middle passage straightened, zigzag and notch gone",
+    "I-6": "shop 283 walls and passage edge join",
+    "J-6": "street and block walls clean",
+    "D-7": "West Gate tower walls and river line clean",
+    "E-7": "floor strip into the river removed, only a tiny outline bump left",
+    "F-7": "plaza north wall and the river edge clean",
+    "G-7": "plaza walls clean, slivers gone",
+    "H-7": "posts clean; faint shading patches only",
+    "I-7": "street edge and shop walls join",
+    "J-7": "street walls clean",
+    "D-8": "West Gate upper rooms over the lower ones, as before",
+    "E-8": "West Gate rooms; door _6j9 now shut by floor-1 running under the upper door, same stacked case as _6jb/_6jd",
+    "F-8": "Firewater plaza west side clean",
+    "G-8": "stray boxes gone, plaza east edge one line at x 915",
+    "H-8": "stairs open, walls join",
+    "I-8": "shop 280 and street walls clean",
+    "J-8": "street walls and channels clean",
+    "K-8": "shop 284 and street walls join, Gold Street label clear",
+    "L-8": "shop 282 outline closed, street walls join",
+    "M-8": "shop 282 outer wall wall-16 clean",
+    "E-9": "West Gate lower rooms and the bridge clean",
+    "F-9": "steps south of the plaza open; both drops lined (wall-t78f8b, wall-24)",
+    "G-9": "Firewater plaza south edge clean",
+    "H-9": "Galkan stair head: wall-22 and wall-23 close both sides, the stairs stay open",
+    "I-9": "Gold Street edge at y 1202 still lined, jewelry leader ends in shop 280",
+    "J-9": "channel walls and the street edge clean",
+    "K-9": "channels and Gold Street label clean",
+    "L-9": "shop 282 wing closed on its SW side by wall-t9a0e9 out to wall-16",
+    "M-9": "shop 282 east end clean, channel end lined",
+    "D-10": "river and West Gate bridge lines clean",
+    "E-10": "bridge walkway walls and the Dragon's Claws block clean",
+    "F-10": "Dragon's Claws rooms stacked over the lower outline, leader accepted before",
+    "G-10": "Galkan plaza rim and label clean",
+    "H-10": "stair down to the bridge open; its road is still shaded darker than the river (F042)",
+    "I-10": "walkway to Gold Street lined on both sides",
+    "J-10": "river edge lined (wall-t1d90b), drops check finds nothing",
+    "K-10": "shop 278 and the street edge joined by wall-20, Carmelide leader crosses only the shore",
+    "L-10": "wall-21 and wall-t7593a close the river edge to wall-tacd9e",
+    "C-11": "Gustaberg label and exit line clean",
+    "D-11": "bridge to the West Gate lined, clean",
+    "E-11": "Mjoll's anchor on room 279, crossing only its outline over wall-12",
+    "F-11": "Brunhilde leader as accepted before, rooms clean",
+    "H-11": "Galkan Bridge road walled both sides, darker shading here (F042)",
+    "I-11": "Goldsmiths' Guild label clear",
+    "J-11": "only river and label, clean",
+    "K-11": "Carmelide's label and leader clean",
+    "C-12": "Gustaberg exit arrow clean",
+    "D-12": "river edge line clean",
+    "I-12": "bridge end and Bastok Mines exit clean"
+   },
+   "summary": "The cartographer closed the river edge, the stair-head sides, shop 282's wing and shop 277, and cleaned the Firewater plaza. The decorator drew the gate towers and fixed the label points. Only the shading of the Galkan Bridge road (F042, compose) is still open."
   }
  ],
  "findings": [
@@ -234,6 +312,13 @@
      "at": "2026-12-20T23:38Z",
      "text": "fresh run",
      "fresh": true
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "it came back last review as F038 (shop 277's back wall open at 987-1017, y 688) and is closed now: wall-tbb9bc joins wall-t987ec"
     }
    ]
   },
@@ -399,7 +484,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The pair of octagonal gate towers on either side of the Port Bastok road, at…",
@@ -443,6 +528,13 @@
       "gate-tower.east",
       "shop.sororo"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both gate towers are now landmarks at x 907-925 and 969-987, y 496-564, matching the L1 heights; the 20 px on each wall is where the texture shows them standing"
     }
    ]
   },
@@ -1497,7 +1589,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Gold Street's south edge above the river has no line in several places",
@@ -1525,6 +1617,13 @@
       "wall-22",
       "wall-23"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "not F019's point: F019 is the short I-9 edge at y 1202 from x 1118 to 1163, and it is still lined. F032 is the river edge (x 1250-1540) and the stair-head sides at x 1005-1118. The river edge is now lined (wall-t1d90b, wall-20, wall-21, wall-t7593a), wall-22 and wall-23 close the stair head, and drops over 1240-1600 finds only a 1.6 yalm point at (1456,1270) under the line"
     }
    ]
   },
@@ -1540,7 +1639,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The drops either side of the steps south of the Firewater plaza have no line",
@@ -1563,6 +1662,13 @@
       "wall-t78f8b",
       "wall-24"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t78f8b runs to x 780 and wall-24 from 820; only the steps stay open"
     }
    ]
   },
@@ -1583,7 +1689,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Two stray wall boxes stand on open plaza floor, and the plaza's east edge has gaps",
@@ -1607,6 +1713,13 @@
       "wall-te8293",
       "wall-tc0e4f"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the box and diamond are gone; the plaza's east edge is one line at x 915"
     }
    ]
   },
@@ -1626,7 +1739,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Shop 282's back wing is open to Gold Street on its south-west side",
@@ -1648,6 +1761,13 @@
      "changed": [
       "wall-t9a0e9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "not F009's point: F009 is shop 282's east end and the gap at (1632,1125-1140). F035 is the wing's SW side, and wall-t9a0e9 now runs round it from the outline's corner to wall-16; lint lists no free end there"
     }
    ]
   },
@@ -1666,7 +1786,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "A floor strip juts into the river north-west of the Firewater plaza",
@@ -1688,6 +1808,13 @@
      "changed": [
       "floor-100"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the strip north of the plaza wall is out of floor-100"
     }
    ]
   },
@@ -1707,7 +1834,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Jagged pieces and floor slivers round the middle passage and the plaza's north wall",
@@ -1740,6 +1867,13 @@
       "floor-1",
       "floor-100"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the zigzag and the notch are gone; the slivers through the north wall are removed"
     }
    ]
   },
@@ -1755,7 +1889,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 2,
    "raised": 1,
    "title": "Walls stop short of corners at shops 277 and 283",
@@ -1781,6 +1915,13 @@
       "wall-t150e8",
       "wall-t20b02"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "same point as F003: shop 277's back wall at y 688, which is F003's south rim. It is withdrawn so the old id carries it. The other part, the plaza walls at y 538 and 666, now runs to wall-19 at x 1158"
     }
    ]
   },
@@ -1799,7 +1940,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The Port Bastok label crosses grid line y=320",
@@ -1821,6 +1962,13 @@
      "changed": [
       "exit.zone_line:z6j2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the Port Bastok label sits at y 262-313, inside the 192-320 band"
     }
    ]
   },
@@ -1840,7 +1988,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The tower.core ellipse runs through the Metalworks label",
@@ -1862,6 +2010,13 @@
      "changed": [
       "tower.core"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tower.core is removed; no line runs through 'Me' now"
     }
    ]
   },
@@ -1881,7 +2036,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Carmelide's leader crosses three lines; Mjoll's dot sits on its room outline",
@@ -1904,6 +2059,13 @@
       "shop.carmelide",
       "shop.mjoll"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "not F016's point: F016 is the jewelry leader's end at shop 280, which is still right. Carmelide's leader now crosses only the shore line (wall-t7b9f5). Mjoll's ends on room 279 and crosses only its outline, which lies on wall-12"
     }
    ]
   },
@@ -1931,6 +2093,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the finished map still shades the bridge road (x 1028-1070, y 1360-1465) darker than the river round it; compose did not run"
     }
    ]
   }
