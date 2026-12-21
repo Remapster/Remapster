@@ -227,6 +227,18 @@ def findings_main(a, p):
     return 0
 
 
+def start_ui():
+    """`mapgen ui`'s server, started in the background when it is not up: (URL, whether it was started now), or None
+    when it cannot be. The run goes on either way."""
+    from . import ui
+    try:
+        got, started = ui.ensure()
+    except OSError as e:
+        logging.getLogger('mapgen').warning(f'ui: not started: {e}')
+        return None
+    return (got, started) if got else None
+
+
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
@@ -241,13 +253,16 @@ def main(argv=None):
     if argv[:1] == ['view']:
         from . import view
         return view.main(argv[1:])
+    if argv[:1] == ['ui']:
+        from . import ui
+        return ui.main(argv[1:])
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'doctor', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view',
+                                                'archive', 'doctor', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'ui',
                                                 'trim'],
-                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; trim: see `trim -h` (the '
+                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; ui: see `ui -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
@@ -434,6 +449,9 @@ def main(argv=None):
             p.error(f'{a.stage} <map> [--launcher claude-p|agent-tool|fake] [--fake DIR] [--done ROLE]')
         b = Bundle(a.maps[0])
         how = run.launcher_of(b, a.launcher, a.fake) if a.launcher or a.fake else None
+        page = start_ui()
+        if page and (page[1] or a.stage == 'wait'):
+            print(f'ui: {page[0]}', flush=True)
         if a.stage == 'run':
             code, lines = run.run(b, launcher=how, done=a.done, by=a.by or 'runner', heavy=run.heavy_lock(bundle=b))
             print('\n'.join(lines), flush=True)
