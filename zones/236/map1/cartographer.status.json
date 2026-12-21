@@ -1,0 +1,192 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "d943af04b607ab81d57d35ee78b09496f520cbf2",
+    "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
+    "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "room-315-island",
+   "text": "Room 315 (the small wooden cabin south of the airship walkway) stands alone with no door and no floor around it. Its outline is closed on purpose. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     996,
+     1058,
+     1052,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "ore-heaps",
+   "text": "The ore heaps behind Harbor Way have no floor under them, as the brief says, so the floor stops at the heaps' foot line (y 640). The narrow raised band between that line and the street edge at y 666-672 is floor nobody walks, kept as floor. The heaps need a landmark there, as the game map draws them.",
+   "applies_to": {
+    "box": [
+     845,
+     580,
+     1090,
+     675
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "harbor-way-bridge",
+   "text": "The central bay of Harbor Way spans a passage under the street (x 992-1005). The bay is drawn as a floor-L1 bar, and the passage walls under it are in walls-hidden (dashed).",
+   "applies_to": {
+    "box": [
+     985,
+     730,
+     1012,
+     830
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "upper-pieces",
+   "text": "Upper pieces drawn in floor-L1: the loading platform (1071-1110, 654-680), the deck tip by the drawbridge (1300-1344, 896-926), the air agency's west balcony (766-781, 842-873) and north porch (821-843, 804-818). P28, P33 (the air agency's upper floor) and P36 (over the restaurant door) lie inside rooms or over a door nook, so they are not drawn.",
+   "applies_to": {
+    "box": [
+     760,
+     640,
+     1350,
+     930
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "market-tents",
+   "text": "The traced lines round the five market tents are removed (their canopy tops are not floor). The street runs on under them, ready for stall stencils at (916-938, 813-878) and (1206-1286, 818-878).",
+   "applies_to": {
+    "box": [
+     900,
+     800,
+     1300,
+     890
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "drawbridge",
+   "text": "The drawbridge (x 1261-1299, y 1088-1344) is one big door in the data, and the game map draws it as street. It is drawn open, with walls along both sides only. The lines that crossed it at y 1088, 1139, 1293 and 1344 were texture seams on flat floor, so they are removed.",
+   "applies_to": {
+    "box": [
+     1250,
+     1080,
+     1310,
+     1350
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "water-channels",
+   "text": "The two slots west of the drawbridge (1230-1269, 880-964 and 1230-1241, 982-1100), and the one at 1230-1241, 1395-1431, are water channels with no floor. They are walled round, ready for the decorator's water. The strip along the south of Beligen Square (1394-1562, 1049-1114) is drawn as floor, as the brief asks: the water goes over it.",
+   "applies_to": {
+    "box": [
+     1220,
+     870,
+     1570,
+     1440
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "markets-pier",
+   "text": "The zone line to Bastok Markets crosses the west pier at y 1101. The pier south of it is drawn as context, down to its square end at y 1549.",
+   "applies_to": {
+    "box": [
+     420,
+     1100,
+     530,
+     1550
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "d943af04b607ab81d57d35ee78b09496f520cbf2",
+    "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
+    "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+   },
+   "outputs": {
+    "drawing.svg": "e53754be26bcb86500848fc717bafc05f831afe4"
+   }
+  }
+ ]
+}
