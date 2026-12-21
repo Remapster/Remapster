@@ -946,3 +946,46 @@ class DrawTests(unittest.TestCase):
         g = compose.mask_polygons(m, 8)
         self.assertAlmostEqual(g.area, 2 * 4 * 64 * 64)
         self.assertEqual(g.bounds, (64.0, 128.0, 320.0, 256.0))
+
+
+class UnderUpperTests(unittest.TestCase):
+    """Heights.under_upper (243's plaza over its sunk rooms, 2026-12-21)."""
+
+    def heights(self, own, upper, rest=0.0):
+        l0 = np.full((512, 512), rest, float)
+        l0[200:260, 200:260] = own
+        l1 = np.full((512, 512), np.nan)
+        l1[200:260, 200:260] = upper
+        h = compose.Heights.__new__(compose.Heights)
+        h.h, h.size = {0: l0, 1: l1}, 512
+        return h
+
+    def run_it(self, h, floors):
+        class Drawn:
+            pass
+        d = Drawn()
+        d.floors = floors
+        with tempfile.TemporaryDirectory() as folder:
+            return h.under_upper(folder, d, {k: [g] for k, g in floors.items()}, 1.0)
+
+    def patch(self, h):
+        return float(np.median(h.h[0][200:260, 200:260]))
+
+    def test_a_floor_drawn_over_a_sunk_passage_takes_the_upper_heights(self):
+        h = self.heights(-9.0, 0.0)
+        self.assertEqual(self.run_it(h, {0: box(100, 100, 400, 400)}), 60 * 60)
+        self.assertEqual(self.patch(h), 0.0)
+
+    def test_a_street_under_a_walkway_nobody_drew_keeps_its_heights(self):
+        h = self.heights(-2.0, 6.8, rest=-2.0)
+        self.assertEqual(self.run_it(h, {0: box(100, 100, 400, 400)}), 0)
+        self.assertEqual(self.patch(h), -2.0)
+
+    def test_an_upper_floor_drawn_there_leaves_the_lower_one(self):
+        h = self.heights(-9.0, 0.0)
+        self.assertEqual(self.run_it(h, {0: box(100, 100, 400, 400), 1: box(200, 200, 260, 260)}), 0)
+        self.assertEqual(self.patch(h), -9.0)
+
+    def test_an_upper_level_far_from_the_floor_round_it_is_not_taken(self):
+        h = self.heights(-9.0, 6.0)
+        self.assertEqual(self.run_it(h, {0: box(100, 100, 400, 400)}), 0)

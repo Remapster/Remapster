@@ -22,9 +22,12 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   labels; each anchor in px) and brief.md, which agent-in regenerates in the run folder;
 - features.geojson (RID boxes and markers) and the texture and height map of each extracted layer
   (the replay of trim.json in the map's cache folder, Bundle.extract, SPEC 16; a map with no extraction gets the level
-  maps of SPEC 7 instead), with sidecars. Not walkable.geojson, edges.geojson or extract/floor.geojson: the floor is the checks' reference only (SPEC 9.1, 18);
+  maps of SPEC 7 instead), with sidecars. Not edges.geojson or extract/floor.geojson: the checks' reference only (SPEC 9.1, 18);
 - rooms.geojson: each room's baked floor, the `interior` features of walkable.geojson and nothing else of it (no street
   floor), in px (SPEC 22.8), for `svgq room`, `leaders` and `labels --full`;
+- walkable.geojson (every role's, the surveyor's too): the walkable floor of each level and the rooms' floors, its
+  `walkable` and `interior` features only (in px for the roles in px), and walkable.floor-L<k>.png, a picture of each
+  level's floor on the 2048 px grid: inputs, to tell walkways from decoration and scenery; no check reads them;
 - gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
   texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn, its caption in
   gallery.json too (SPEC 9.5);
@@ -105,7 +108,9 @@ COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tool
                *SVGQ_PARTS, SVGEDIT,
                ('style/style-sheet.md', 'docs/style/style-sheet.md')]
 TOKENS, TOKENS_CSS = 'docs/style/tokens.json', 'docs/style/tokens.css'
-WITHHELD = ('walkable.geojson', 'edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
+WITHHELD = ('edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
+WALKABLE = 'walkable.geojson'               # the walkable floor by level and the rooms: every role's input (Akaden)
+WALK_KINDS = ('walkable', 'interior')       # of its features: not the floor nobody walks, the edges or the water
 ROOMS = 'rooms.geojson'                     # the rooms' floors from walkable.geojson, no street floor (SPEC 22.8)
 GALLERY = 'docs/mapgen/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
@@ -305,6 +310,83 @@ def rooms_doc(doc):
                                               if (f.get('properties') or {}).get('kind') == 'interior']})
 
 
+def walkable_doc(doc, px=True):
+    """walkable.geojson as a sandbox holds it: the walkable floor of each level and the rooms' floors (kinds
+    `walkable` and `interior`), in px for the roles in px. Only the data's floor: nothing of an old map or the art."""
+    out = {**doc, 'features': [f for f in doc['features'] if (f.get('properties') or {}).get('kind') in WALK_KINDS]}
+    return LY.px_geojson(out) if px else out
+
+
+WALK_RGB = {0: (60, 170, 70), 1: (230, 140, 30), 2: (150, 70, 200), 3: (200, 60, 90)}   # the levels' floor
+ROOM_RGB = (60, 110, 230)
+
+
+def walkable_pictures(doc):
+    """{level: RGB picture (PIL) of 2048 px}: one per level of walkable.geojson (map units), that level's floor
+    filled in its colour and its rooms in blue over the other levels' floor in grey, with the cell grid."""
+    from PIL import Image, ImageDraw
+    from shapely.geometry import shape
+    feats = [(f['properties'], shape(f['geometry'])) for f in doc['features']
+             if (f.get('properties') or {}).get('kind') in WALK_KINDS and f.get('geometry')]
+    levels = sorted({int(p.get('level') or 0) for p, _ in feats})
+    s = LY.PX
+
+    def rings(g):
+        for poly in getattr(g, 'geoms', [g]):
+            if poly.geom_type == 'Polygon':
+                yield [(x * s, y * s) for x, y in poly.exterior.coords], [
+                    [(x * s, y * s) for x, y in r.coords] for r in poly.interiors]
+
+    out = {}
+    for lv in levels:
+        im = Image.new('RGB', (2048, 2048), (255, 255, 255))
+        dr = ImageDraw.Draw(im)
+        order = sorted(feats, key=lambda pg: (int(pg[0].get('level') or 0) == lv, pg[0].get('kind') == 'interior'))
+        for p, g in order:
+            mine = int(p.get('level') or 0) == lv
+            rgb = (ROOM_RGB if p.get('kind') == 'interior' else WALK_RGB.get(lv, (120, 120, 120))) if mine \
+                else (215, 215, 215)
+            for ext, holes in rings(g):               # through a mask: a hole shows what lies under it
+                x0, y0 = int(min(x for x, _ in ext)), int(min(y for _, y in ext))
+                x1, y1 = int(max(x for x, _ in ext)) + 2, int(max(y for _, y in ext)) + 2
+                mask = Image.new('L', (x1 - x0, y1 - y0), 0)
+                md = ImageDraw.Draw(mask)
+                md.polygon([(x - x0, y - y0) for x, y in ext], fill=255)
+                for h in holes:
+                    md.polygon([(x - x0, y - y0) for x, y in h], fill=0)
+                im.paste(rgb, (x0, y0), mask)
+                edge = tuple(int(c * 0.6) for c in rgb)
+                for ring in (ext, *holes):
+                    dr.line(ring, fill=edge)
+        for i in range(16):                          # the cells: A-O east, 1-15 south, 128 px from 64
+            v = 64 + 128 * i
+            dr.line([(v, 0), (v, 2047)], fill=(150, 150, 150))
+            dr.line([(0, v), (2047, v)], fill=(150, 150, 150))
+            if i < 15:
+                dr.text((128 + 128 * i - 4, 4), 'ABCDEFGHIJKLMNO'[i], fill=(0, 0, 0))
+                dr.text((4, 124 + 128 * i), str(i + 1), fill=(0, 0, 0))
+        dr.text((80, 2030), f'walkable floor of level {lv} (colour), its rooms (blue), the other levels (grey)',
+                fill=(0, 0, 0))
+        out[lv] = im
+    return out
+
+
+def _walkable_files(bundle, R, folder, placed):
+    """walkable.geojson and walkable.floor-L<k>.png in the sandbox: what people walk on, to tell walkways from
+    decoration and scenery (Akaden, 2026-12-20). An input only: no check reads the sandbox's copy."""
+    src = os.path.join(bundle.zone, WALKABLE)
+    if not os.path.exists(src):
+        return
+    with open(src, encoding='utf-8') as fh:
+        doc = json.load(fh)
+    atomic_write(os.path.join(folder, WALKABLE), json_text(walkable_doc(doc, px=R.in_px)))
+    placed[WALKABLE] = None
+    for lv, im in walkable_pictures(doc).items():
+        rel = f'walkable.floor-L{lv}.png'
+        im.save(os.path.join(folder, rel), optimize=True)
+        placed[rel] = None
+
+
 def _px_text(name, text, css, repo):
     """A drawing role's file (its notes, outputs or input) as its sandbox holds it: in px."""
     if name.endswith('.svg'):
@@ -489,16 +571,21 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
 
 PICTURES = ('.webp', '.png', '.npy')
 CUT = ('views/cells', 'views/blocks')                   # the reviewer's cell pictures, cut by mg (cut_cells)
+# What a role's commands make and can make again (Akaden, 2026-12-21): crops and sheets from xi, mg view and the wall
+# previews in views/ (with their sidecars), compose's preview, pictures its own scripts draw in scratch/, Python's
+# bytecode. What it writes by hand (outputs, handoff, notes, replies, scripts) stays in.
+REMADE = ([f'/views/**/*{ext}' for ext in PICTURES + ('.jpg', '.svg', '.json')] + ['/preview/'] +
+          [f'/scratch/**/*{ext}' for ext in PICTURES + ('.jpg',)] + ['__pycache__/'])
 
 
 def _mg_pictures(placed):
-    """What the sandbox's repository leaves out (sandgit.exclude; the owner, 2026-12-20): the pictures mg places
-    (height, texture, the game's map), their old copies in previous/, the cell pictures it cuts and compose's
-    preview. mg makes them again; the role's own files, pictures included, stay in."""
+    """What the sandbox's repository leaves out (sandgit.exclude; the owner, 2026-12-20 and 2026-12-21): the
+    pictures mg places (height, texture, the game's map, the walkable floor), their old copies in previous/, the cell
+    pictures it cuts, and every picture a command makes again (REMADE). The role's hand work stays in."""
     pics = sorted(rel for rel in placed if rel.endswith(PICTURES))
     return ([f'/{rel}' for rel in pics] + [f'/{PREVIOUS}/{rel}' for rel in pics] +
             [f'/{PREVIOUS}/*/{rel}' for rel in pics] +
-            [f'/{d}/**/*{ext}' for d in CUT for ext in PICTURES] + ['/preview/map.png'])
+            [f'/{d}/**/*{ext}' for d in CUT for ext in PICTURES] + REMADE)
 
 
 def _git_aside(bundle, R):
@@ -566,6 +653,11 @@ def _fill(bundle, repo, R, folder, css, home):
     placed['frame.json'] = None
     if R.in_px:
         _drawing_files(bundle, repo, R, folder, placed, link)
+    else:                                         # the surveyor: the brief too, from the data (its positions in px)
+        from . import brief
+        brief.build(bundle, repo)
+        link(brief.path(bundle), 'brief.md')
+    _walkable_files(bundle, R, folder, placed)
     if R.name == REVIEWER:
         _review_maps(bundle, folder, placed)
     for name in sorted(os.listdir(bundle.cache)) if os.path.isdir(bundle.cache) else []:

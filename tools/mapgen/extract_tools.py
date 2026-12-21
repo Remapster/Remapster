@@ -717,6 +717,48 @@ def room_geometry(bundle, trim=None, sc=None):
     return rooms
 
 
+STOREY_MIN = 50.0           # yalm² of a room's floor over its own lower floor (a yalm a cell) that make a storey,
+STOREY_SHARE = 0.25         # and the share of the room's floor they must be: less is a counter, a shelf, a stair
+
+
+def room_storeys(bundle, rooms):
+    """{sub-area: [the heights of its storeys, lowest first]} for the rooms whose own bake holds floor over floor:
+    reached floor spans of one sub-area more than the agent height apart at the same place, over at least STOREY_MIN
+    yalm² and STOREY_SHARE of the room (236's warehouses: a ground floor and a loft; 231's cathedral, 2026-12-21). Needs the bakes in the map's cache; {} without."""
+    from . import bake as B
+    from . import reach as R
+    frame = bundle.frame()
+    Y, gap = frame['s'], frame['params'].get('agent_height', 2.0)
+    try:
+        rz = R.load(bundle)
+    except (FileNotFoundError, OSError):
+        return {}
+    out = {}
+    for rm in rooms:
+        nm = rm['room']
+        p = bundle.path('nav', f'{nm}.spans.npz')
+        if not os.path.exists(p) or f'{nm}_reached' not in rz:
+            continue
+        s = B.load_spans(p)
+        keep = rz[f'{nm}_reached'] & (s['area'] == B.AREA_FLOOR)
+        x, n = R.centres(s)
+        u, v = project(frame, x[keep], n[keep])
+        h = R.floor_h(s)[keep]
+        if not h.size:
+            continue
+        cell = np.round(np.stack([u, v], 1) / Y).astype(np.int64)     # a yalm a cell
+        key = cell[:, 0] * 100003 + cell[:, 1]
+        order = np.argsort(key, kind='stable')
+        key, h = key[order], h[order]
+        starts = np.flatnonzero(np.r_[True, key[1:] != key[:-1]])
+        lo, hi = np.minimum.reduceat(h, starts), np.maximum.reduceat(h, starts)
+        two = hi - lo > gap
+        if two.sum() < STOREY_MIN or two.sum() < STOREY_SHARE * rm['area_u2'] / (Y * Y):
+            continue
+        out[rm['sub_area']] = [round(float(np.median(lo[two])), 1), round(float(np.median(hi[two])), 1)]
+    return out
+
+
 def brief_rooms(bundle, trim=None):
     """{sub-area: {layers, stacked, markers, scenery}} for the brief's Rooms table: the layers that show a room with
     the share of its floor visible in each (from the run's extract/cover.json, written by `extract build`; '' when
@@ -728,15 +770,19 @@ def brief_rooms(bundle, trim=None):
         with open(p, encoding='utf-8') as fh:
             cover = {r['sub_area']: r for r in json.load(fh).get('rooms', [])}
     out = {}
-    for rm in room_geometry(bundle, trim):
+    rooms = room_geometry(bundle, trim)
+    storeys = room_storeys(bundle, rooms)
+    for rm in rooms:
         sa = rm['sub_area']
         c = cover.get(sa, {})
         lay = sorted(((k, v['visible']) for k, v in c.get('layers', {}).items() if v['visible'] >= 0.05),
                      key=lambda t: -t[1])
         st = rm['stacked']
+        own = storeys.get(sa)
         out[sa] = {'layers': ', '.join(f'`{k}` {round(100 * x)}%' for k, x in lay),
                    'stacked': '; '.join(([f'upper, over {", ".join(map(str, st["over"]))}'] if st['over'] else []) +
-                                        ([f'lower, under {", ".join(map(str, st["under"]))}'] if st['under'] else [])),
+                                        ([f'lower, under {", ".join(map(str, st["under"]))}'] if st['under'] else []) +
+                                        ([f'two storeys of its own, at {own[0]:g} and {own[1]:g}'] if own else [])),
                    'markers': rm['markers'], 'scenery': bool(rm['scenery'] or c.get('scenery'))}
     return out
 

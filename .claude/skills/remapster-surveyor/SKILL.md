@@ -20,15 +20,17 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 - `surveyor.notes.json`, if there are notes: what people want on this map. It overrides the rules here. `box_mu` is the place in map units.
 - `trim.json`, if there is one: the last trim. Work in its copy in `out/`.
 - `gamemap.webp`: the game's own map, 1 px per map unit. Its `.json` has the `shift` to line it up.
+- `brief.md`: levels, exits, rooms, water and floor nobody walks, from the data. Its positions are px: divide by 4.
+- `walkable.geojson` (map units) and `walkable.floor-L<k>.png` (4 px per map unit): the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery.
 - `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 
 Positions are in map units: 512 by 512, x east, y south. Other roles and findings use px, which is map units times 4. Heights are in yalms, up is positive.
-Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you leave, but not the pictures it makes. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
+Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you write, but no picture a command can make again: `views/`, `preview/` and the pictures in `scratch/` stay out of git. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 
 1. Read the notes, then look at the game map, the whole place and its floors.
-2. Choose the layers. Without a trim yet, write `out/trim.json` in the form below; the commands with `--layer L0` need it. A layer is one picture. Floor that lies over other floor needs a layer of its own, or a trim that shows both.
+2. Choose the layers. Without a trim yet, write `out/trim.json` in the form below; the commands with `--layer street` need it. A layer is one picture: name it for what it shows, such as `street` or `cellars`, since `L1` is also a drawing level (`floor-L1`). Floor that lies over other floor needs a layer of its own, or a trim that shows both.
 3. Remove what hides the floor, then check the cover and look at the picture.
 4. When the trim is done, preview the wall lines, once per layer (about a minute each). A roof left standing or a floor cut open shows there at once.
 
@@ -36,14 +38,14 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 |---|---|
 | see the whole place, nothing removed | `./mg extract view 246 --layer none` |
 | list its floors by level | `./mg extract floors 246` |
-| see a layer beside the game map | `./mg extract view 246 --layer L0 --kind compare` |
-| see what still hides floor, in red | `./mg extract view 246 --layer L0 --kind cover --box 235 205 315 230` |
-| list what hides it, ready to paste | `./mg extract hidden 246 --layer L0 --as-selectors` |
-| ask what lies over a point | `./mg extract probe 246 --layer L0 --at 256 256` |
+| see a layer beside the game map | `./mg extract view 246 --layer street --kind compare` |
+| see what still hides floor, in red | `./mg extract view 246 --layer street --kind cover --box 235 205 315 230` |
+| list what hides it, ready to paste | `./mg extract hidden 246 --layer street --as-selectors` |
+| ask what lies over a point | `./mg extract probe 246 --layer street --at 256 256` |
 | list the rooms, with carts, crates and canopy tops | `./mg extract rooms 246 --small` |
-| add an operation | `./mg trim 246 add-op L0 '{"op": "cut", "above": 3, "why": "roofs over the street"}'` |
+| add an operation | `./mg trim 246 add-op street '{"op": "cut", "above": 3, "why": "roofs over the street"}'` |
 | check the cover | `./mg extract cover 246`, once per trim: it keeps its text in a file and says where; grep that |
-| preview the wall lines | `./mg extract walls 246 --preview --layer L0` |
+| preview the wall lines | `./mg extract walls 246 --preview --layer street` |
 | look at the place in 3D | `./mg view 246 1 --at 1100,1024 --yaw 90 --pitch -20` |
 
 `mg view` takes px and shows the place untrimmed. Use it when the top view does not tell you what a thing is: a cart, a roof or a raised floor.
@@ -52,7 +54,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 
 ```json
 {"format": "remapster-trim/1", "layers": [
-  {"name": "L0", "why": "the street and its shops",
+  {"name": "street", "why": "the street and its shops",
    "target": [{"source": "main", "level": 0}, {"source": "sub"}],
    "ops": [{"op": "cut", "above": 3, "why": "roofs over the street"},
            {"op": "keep", "ids": ["0:12"], "why": "the fountain"}]}]}

@@ -21,13 +21,14 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 - `brief.md`: levels, exits, doors, rooms, floor nobody walks, and what the surveyor tells you. Read it once, whole.
 - `walls.svg`: the wall lines traced from the geometry, per layer. Your starting point.
 - `texturemap.<layer>.webp`, `heightmap.<layer>.webp`: the place from above and its heights.
+- `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
 - `gamemap.webp`: the game's own map. `xi` shows it lined up, as `original`.
 - `rooms.geojson`: the floor of each room. `style/tokens.css`: the classes you may use.
 - `gallery/`: places in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how far to simplify. It is not a source for this map, and you leave out the stairs and doors you see in it.
 - `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one. `frame.json` has `px_per_yalm`.
-Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you leave, but not the pictures it makes. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
+Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you write, but no picture a command can make again: `views/`, `preview/` and the pictures in `scratch/` stay out of git. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 
@@ -77,6 +78,7 @@ Each piece sits in its area group and names its layer:
 - **Lines follow the floor.** Beside brick, tile or planks they run straight. Beside rock, sand, grass or snow they run uneven.
 - Walls reach their corners and join. No wall crosses a way people walk.
 - Outside rooms, every cliff edge and every drop people cannot walk up has a line. The brief gives the climb, about 1 yalm. Lower steps, kerbs, counters and posts get none. The tracer leaves out drops under 1.5 yalms, so look for those yourself.
+- `traced list` and `traced copy` name the lines that lie more than 1.5 yalm under the floor round them: a room or passage below, or a wall under a deck. Look at each before you keep it.
 - Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them. Never wall every free floor edge by script. `svgq rm` warns when it removes more than five ids no open finding names.
 - Simplify as the game's map does: long straight runs, no small nooks or jogs.
 - Draw all the floor, also where nobody walks: under a fountain, behind a counter, under a planter.

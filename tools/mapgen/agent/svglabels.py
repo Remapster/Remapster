@@ -90,7 +90,8 @@ def geojson(name, paths):
     return out, p
 
 
-FLOORS = ('walkable.geojson', 'rooms.geojson')       # where the rooms' baked floors are, the first found
+FLOORS = ('rooms.geojson', 'walkable.geojson')       # where the rooms' baked floors are, the first found (a sandbox's
+                                                     # rooms.geojson before its walkable.geojson, an input only)
 
 
 class Data:

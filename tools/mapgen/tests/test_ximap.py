@@ -110,6 +110,9 @@ class Base(unittest.TestCase):
         self.put('drawing.svg', PX_DRAWING)
         self.put('decor.svg', DECOR)
         self.put('walls.svg', WALLS)
+        self.put('walkable.geojson', json.dumps({'type': 'FeatureCollection', 'units': 'px', 'features': [
+            {'type': 'Feature', 'properties': {'kind': 'walkable', 'level': 0},
+             'geometry': {'type': 'Polygon', 'coordinates': [[[900, 900], [1100, 900], [1100, 1100], [900, 900]]]}}]}))
         self.x = load(os.path.join(self.dir, 'ximap.py'))
 
     def put(self, name, text):
@@ -417,8 +420,7 @@ class Limits(Base):
         for p in reads:
             self.assertTrue(p.startswith(root) or p.startswith(os.path.dirname(os.__file__)) or 'site-packages' in p
                             or '/fonts/' in p or 'PIL' in p, p)
-        self.assertFalse([p for p in opened if os.path.basename(p) in ('walkable.geojson', 'edges.geojson',
-                                                                         'floor.geojson')])
+        self.assertFalse([p for p in opened if os.path.basename(p) in ('edges.geojson', 'floor.geojson')])
 
     def test_never_the_art(self):
         for path in (XIMAP, os.path.join(HERE, '..', 'ximap_repo.py')):

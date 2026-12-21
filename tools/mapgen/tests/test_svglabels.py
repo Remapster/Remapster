@@ -310,11 +310,12 @@ class RoomTests(Labels):
         self.assertIn('upper of the stack: room 456', self.run_q('room', '455'))
 
     def test_rooms_geojson(self):
-        """Without walkable.geojson (a sandbox) the floors come from rooms.geojson; with both, from walkable.geojson."""
+        """The floors come from rooms.geojson when it is there, the sandbox's walkable.geojson beside it or not
+        (2026-12-21: that is an input only); in the repository, from walkable.geojson."""
+        want = self.json_q('room', '455')[0]                               # walkable.geojson only
         with open(self.path('rooms.geojson'), 'w') as fh:
             json.dump({**ROOMS, 'features': ROOMS['features'][:1]}, fh)
-        self.assertEqual(len(self.json_q('room', '455')[0]['stacked']), 1)
-        want = self.json_q('room', '455')[0]
+        self.assertEqual(len(self.json_q('room', '455')[0]['stacked']), 0)  # one room in rooms.geojson: it wins
         with open(self.path('rooms.geojson'), 'w') as fh:
             json.dump(ROOMS, fh)
         os.remove(self.path('walkable.geojson'))
@@ -328,7 +329,7 @@ class RoomTests(Labels):
         """With neither file the floor is unknown: no verdict on a leader's end, no anchor, outlines by name only."""
         os.remove(self.path('walkable.geojson'))
         r = self.json_q('room', '455')[0]
-        self.assertEqual(r['source'], 'unknown: no walkable.geojson or rooms.geojson here')
+        self.assertEqual(r['source'], 'unknown: no rooms.geojson or walkable.geojson here')
         for k in ('floor', 'height', 'levels', 'drawn_layers', 'stacked', 'upper', 'markers', 'anchor'):
             self.assertIsNone(r[k], k)
         self.assertEqual(r['boxes'], [[615, 590, 645, 612]])

@@ -231,7 +231,7 @@ def safe_output():
 
 REPLAY = "the surveyor's replay, `mapgen extract build {map}`"
 STEPS = {'texturemap': REPLAY, 'heightmap': REPLAY, 'water': REPLAY + ' (none where no water shows)',
-         'walls.svg': REPLAY,
+         'walls.svg': REPLAY, 'walkable.geojson': 'the data stages, `mapgen walkable {map}`',
          'gamemap': '`mapgen refs {map}`', 'drawing.svg': 'the cartographer', 'decor.svg': 'the decorator',
          'map.svg': '`mapgen compose {map}`', 'trim.json': 'the surveyor', 'findings.json': 'the review loop',
          'reach.npz': '`mapgen bake {map}` and `mapgen reach {map}`'}
@@ -313,7 +313,8 @@ class Sandbox(Place):
                      'decor.svg': [here('out', 'decor.svg'), here('decor.svg')],
                      # a drawing role's last preview; the reviewer's sandbox holds the composed map and its roles.svg
                      'map.svg': [here('preview', 'map.svg'), here('map.svg')], 'roles.svg': [here('roles.svg')],
-                     'walls.svg': [here('walls.svg')], 'findings.json': [here('findings.json')]}
+                     'walls.svg': [here('walls.svg')], 'findings.json': [here('findings.json')],
+                     'walkable.geojson': [here('walkable.geojson')]}
         self.css, self.stencils = here('style', 'tokens.css'), here('style', 'stencils', 'stencils.svg')
         self.out = here('views')
 
@@ -419,6 +420,7 @@ class Repository(Place):
         self.svgs = {name: [at(b.zone, name)] for name in ('drawing.svg', 'decor.svg', 'map.svg', 'labels.json')}
         self.svgs['walls.svg'] = [at(b.extract, 'walls.svg')]
         self.svgs['findings.json'] = [at(b.zone, 'findings.json')]
+        self.svgs['walkable.geojson'] = [at(b.zone, 'walkable.geojson')]
         if source == 'run':                       # the run's newest work, then what agent-in placed, then zones/
             for name, box in (('drawing.svg', 'agent-in'), ('decor.svg', 'decor-in'), ('labels.json', 'decor-in')):
                 self.svgs[name] = [at(b.root, box, 'out', name), at(b.root, box, name), at(b.zone, name)]
@@ -1220,6 +1222,40 @@ def draw_walls(v, layer):
     return Picture(img, 'magenta: the wall lines traced from the geometry')
 
 
+# walkable: each level's floor in its colour, the rooms in blue
+LEVEL_RGB = ('#10a020', '#e07000', '#9020c0', '#c01060', '#008080')
+ROOM_RGB = '#1050e0'
+
+
+def draw_walkable(v, layer):
+    """The layer's texture map with walkable.geojson on top: each level's walkable floor outlined and lightly filled
+    in its colour, the rooms' floors in blue. What people walk, to tell from decoration and scenery."""
+    path = v.use(v.place.svg('walkable.geojson'))
+    v.used['walkable.geojson'] = path
+    with open(path, encoding='utf-8') as fh:
+        doc = json.load(fh)
+    k = 1.0 if 'px' in str(doc.get('units', '')) else SIZE / 512
+    parts, levels = [], set()
+    for f in doc.get('features', []):
+        p, g = f.get('properties') or {}, f.get('geometry') or {}
+        if p.get('kind') not in ('walkable', 'interior') or g.get('type') not in ('Polygon', 'MultiPolygon'):
+            continue
+        if p['kind'] == 'walkable':
+            levels.add(p.get('level', 0))
+        colour = ROOM_RGB if p['kind'] == 'interior' else LEVEL_RGB[p.get('level', 0) % len(LEVEL_RGB)]
+        polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+        d = ' '.join('M' + ' L'.join(f'{x * k:.2f},{y * k:.2f}' for x, y in ring) + ' Z'
+                     for poly in polys for ring in poly)
+        parts.append(f'<path d="{d}" fill="{colour}" fill-opacity="0.22" fill-rule="evenodd" stroke="{colour}" '
+                     f'stroke-width="{v.width:g}" stroke-linejoin="round"/>')
+    text = f'<svg xmlns="{SVG}" viewBox="0 0 {SIZE} {SIZE}">{"".join(parts)}</svg>'
+    top = rsvg(viewport(text, v.box, v.size), v.size)
+    img = v.texture(layer).copy()
+    img.paste(top, mask=top.getchannel('A'))
+    key = ', '.join(f'{("green", "orange", "purple", "red", "teal")[lv % 5]} level {lv}' for lv in sorted(levels))
+    return Picture(img, f'the walkable floor: {key}; blue the rooms')
+
+
 def draw_texture_decor(v, layer):
     img = v.over(v.over(v.texture(layer), 'drawing.svg', RED, LINES), 'decor.svg', BLUE)
     return Picture(img, 'red: the floorplan, blue: the decor')
@@ -1287,6 +1323,9 @@ TYPES = {t.key: t for t in (
          draw_original_decor),
     Type('walls', 'the texture map with the wall lines traced from that layer\'s geometry (walls.svg) in magenta; '
          'the cartographer starts from them', ('texturemap', 'walls.svg'), draw_walls, merge=False),
+    Type('walkable', 'the texture map with the walkable floor of every level (walkable.geojson) on top, each level '
+         'in its colour and the rooms in blue: what people walk, to tell from decoration and scenery',
+         ('texturemap', 'walkable.geojson'), draw_walkable, merge=False),
     Type('texture-overlay', 'the texture map with the floorplan as red lines', ('texturemap', 'drawing.svg'),
          draw_texture_overlay),
     Type('texture-decor', 'texture-overlay with the decor\'s outlines in blue', ('texturemap', 'drawing.svg', 'decor.svg'),
@@ -1303,7 +1342,9 @@ def check_needs(place, t, layer=None):
     if place.sandbox and (t.repo or layer == 'merged'):
         raise Missing(f'`{t.key}{":" + layer if layer else ""}` is not for a sandbox', None)
     for name in (t.boxed or t.needs) if place.sandbox else t.needs:
-        if name.endswith('.svg'):
+        if name.endswith('.geojson'):
+            place.svg_all(name)
+        elif name.endswith('.svg'):
             paths = place.svg_all(name)
             if name not in ('map.svg', 'roles.svg'):
                 if all(empty(p) for p in paths):

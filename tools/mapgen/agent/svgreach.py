@@ -103,7 +103,9 @@ def read_geojson(path):
     """[(feature, geometry in px)]: a file in map units (the repository's) is scaled to px; a sandbox's is in px."""
     with open(path, encoding='utf-8') as fh:
         fc = json.load(fh)
-    px = fc.get('units') == 'px' or os.path.exists(os.path.join(os.path.dirname(path), 'MANIFEST.txt'))
+    u = str(fc.get('units') or '')          # the surveyor's sandbox holds a walkable.geojson in map units
+    px = u.startswith('px') or (not u.startswith('map') and os.path.exists(os.path.join(os.path.dirname(path),
+                                                                                         'MANIFEST.txt')))
     out = []
     for f in fc.get('features', []):
         if not f.get('geometry'):
@@ -415,7 +417,8 @@ def cmd_reach(a):
         else:
             raise Q.Wrong('reach --from: exits, or X Y')
     walk = None
-    p = a.walkable or (beside(d.path, 'walkable.geojson') or beside(d.path, 'rooms.geojson') if not a.no_walkable else None)
+    # rooms.geojson first: a sandbox holds walkable.geojson too, as an input to look at, and its reach stays the rooms'
+    p = a.walkable or (beside(d.path, 'rooms.geojson') or beside(d.path, 'walkable.geojson') if not a.no_walkable else None)
     if p:
         walk = read_geojson(Q.find(p) if a.walkable else p)
     r = reach(d, features(d.path, a.features and Q.find(a.features)), start=start, gap=a.gap, near=a.near,
