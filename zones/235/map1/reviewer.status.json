@@ -4,70 +4,26 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "runner",
-   "at": "2026-12-19",
+   "at": "2026-12-20",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_notes": [
+    "cartographer:auction-hall",
+    "decorator:auction-counter"
+   ],
    "rounds": [
     {
      "round": 1,
-     "at": "2026-12-19",
+     "at": "2026-12-20",
      "reviewed": {
-      "decor.svg": "efbfbdd47ff4204a80e3f5b35424713d8aca23b5",
-      "drawing.svg": "e713eaefdf767a27567a81a4971913505bfd3be7",
-      "labels.json": "ac2244851a583776f6028a61a69ff20318846cfa",
-      "map.svg": "d5a378ffc97fd7467b5c3c0f7be217feb988a686"
+      "decor.svg": "c3bd36e421c604795994de498a4552ff454358ed",
+      "drawing.svg": "ff829facc1c4d9279dc714cd2967548fffc19794",
+      "labels.json": "9ccdd5a054237167ff65bab55dcaf52e20fefdd8",
+      "map.svg": "332c2ca91b9d1c3376adc38ef1c370d75ad86236"
      },
+     "sent_back": true,
      "findings": [
-      {
-       "id": "F001",
-       "agent": "cartographer",
-       "cell": "I-8/d4",
-       "severity": "high",
-       "category": "wrong",
-       "title": "The shop doors are not open."
-      },
-      {
-       "id": "F002",
-       "agent": "decorator",
-       "cell": "K-6/c4",
-       "severity": "high",
-       "category": "missing",
-       "title": "The big octagonal tower (chimney cap) at about (1413, 831), radius about 50…"
-      },
-      {
-       "id": "F003",
-       "agent": "cartographer",
-       "cell": "H-5/b4",
-       "severity": "med",
-       "category": "missing",
-       "title": "The rim of the raised oval plaza (Sororo's area) is broken."
-      },
-      {
-       "id": "F004",
-       "agent": "cartographer",
-       "cell": "H-8/b2",
-       "severity": "med",
-       "category": "missing",
-       "title": "The edge between the street (about 1 yalm) and the Goldsmiths' platform…"
-      },
-      {
-       "id": "F005",
-       "agent": "cartographer",
-       "cell": "F-10/b3",
-       "severity": "med",
-       "category": "readability",
-       "title": "The three two-storey West Gate shops (E-10/d3 to F-10/b3, E-11/c1 to d1,…"
-      },
-      {
-       "id": "F006",
-       "agent": "decorator",
-       "cell": "F-8/d3",
-       "severity": "med",
-       "category": "missing",
-       "title": "The fountain is drawn only as the pool of radius 35 px around (812, 1049)."
-      },
       {
        "id": "F007",
        "agent": "decorator",
@@ -77,332 +33,168 @@
        "title": "The pair of octagonal gate towers on either side of the Port Bastok road, at…"
       },
       {
-       "id": "F008",
+       "id": "F032",
        "agent": "cartographer",
-       "cell": "G-5/a2",
-       "severity": "low",
-       "category": "correctness",
-       "title": "Small faults on the plaza's west wall: a 9 px gap at (864, 627-636) between…"
+       "cell": "J-10/c3",
+       "severity": "med",
+       "category": "missing",
+       "title": "Gold Street's south edge above the river has no line in several places"
       },
       {
-       "id": "F009",
+       "id": "F033",
+       "agent": "cartographer",
+       "cell": "F-9/c2",
+       "severity": "med",
+       "category": "missing",
+       "title": "The drops either side of the steps south of the Firewater plaza have no line"
+      },
+      {
+       "id": "F034",
+       "agent": "cartographer",
+       "cell": "G-8/d4",
+       "severity": "med",
+       "category": "wrong",
+       "title": "Two stray wall boxes stand on open plaza floor, and the plaza's east edge has gaps"
+      },
+      {
+       "id": "F035",
        "agent": "cartographer",
        "cell": "M-9/a2",
-       "severity": "low",
-       "category": "design",
-       "title": "The east end of shop 282 is drawn as jagged zigzag walls (wall-182, wall-189,…"
-      },
-      {
-       "id": "F010",
-       "agent": "cartographer",
-       "cell": "G-3/d4",
-       "severity": "low",
+       "severity": "med",
        "category": "missing",
-       "title": "The Port Bastok approach (floor-270) starts at y 440, but the texture and…"
+       "title": "Shop 282's back wing is open to Gold Street on its south-west side"
       },
       {
-       "id": "F011",
+       "id": "F036",
        "agent": "cartographer",
-       "cell": "D-11/c3",
-       "severity": "low",
-       "category": "correctness",
-       "title": "The West Gate approach (floor-273) is a rotated square (497-539, 1412-1455)…"
-      },
-      {
-       "id": "F012",
-       "agent": "cartographer",
-       "cell": "E-8/b3",
-       "severity": "low",
-       "category": "design",
-       "title": "The Auction House platform's back edge is a row of small boxes drawn around…"
-      },
-      {
-       "id": "F013",
-       "agent": "cartographer",
-       "cell": "F-10/a4",
+       "cell": "E-7/c3",
        "severity": "low",
        "category": "wrong",
-       "title": "The small pale diamond-shaped L1 pieces P23 (652-665, 1361-1375), P24…"
+       "title": "A floor strip juts into the river north-west of the Firewater plaza"
       },
       {
-       "id": "F014",
+       "id": "F037",
        "agent": "cartographer",
-       "cell": "H-9/a2",
+       "cell": "H-6/c2",
        "severity": "low",
-       "category": "wrong",
-       "title": "The carts P21 (980-1002, 1125-1143) and P22 (1086-1104, 1168-1189) are drawn…"
+       "category": "design",
+       "title": "Jagged pieces and floor slivers round the middle passage and the plaza's north wall"
       },
       {
-       "id": "F015",
-       "agent": "decorator",
-       "cell": "H-9/a2",
+       "id": "F038",
+       "agent": "cartographer",
+       "cell": "H-5/c4",
        "severity": "low",
        "category": "missing",
-       "title": "The two carts at (980-1002, 1125-1143) and (1086-1104, 1168-1189) are not…"
+       "title": "Walls stop short of corners at shops 277 and 283"
       },
       {
-       "id": "F016",
+       "id": "F039",
        "agent": "decorator",
-       "cell": "I-9/d1",
+       "cell": "G-3/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The Port Bastok label crosses grid line y=320"
+      },
+      {
+       "id": "F040",
+       "agent": "decorator",
+       "cell": "E-6/c4",
        "severity": "low",
        "category": "readability",
-       "title": "The jewelry shop label's leader ends at (1196, 1093) on the street just…"
+       "title": "The tower.core ellipse runs through the Metalworks label"
       },
       {
-       "id": "F017",
+       "id": "F041",
        "agent": "decorator",
-       "cell": "E-7/d3",
+       "cell": "J-9/d2",
        "severity": "low",
-       "category": "missing",
-       "title": "Two round raised features at about (695, 918) and (770, 918) on the north…"
+       "category": "readability",
+       "title": "Carmelide's leader crosses three lines; Mjoll's dot sits on its room outline"
       },
       {
-       "id": "F018",
-       "agent": "decorator",
-       "cell": "N-8/c3",
-       "severity": "low",
-       "category": "design",
-       "title": "buoy.1 (1806-1836, 935-965) and pier.1 to pier.3 (1876-1925, 1345-1548) are…"
+       "id": "F042",
+       "agent": "compose",
+       "cell": "H-11/c2",
+       "severity": "med",
+       "category": "readability",
+       "title": "The Galkan Bridge road is shaded as dark as the river"
       }
      ],
-     "sent_back": true,
+     "notes": {
+      "cartographer:auction-hall": "a26d63183df6",
+      "decorator:auction-counter": "6165a5dd6512"
+     },
      "redo": [
       "cartographer",
       "decorator",
-      "compose",
-      "check"
+      "compose"
      ],
      "done": [
       "cartographer",
       "decorator",
-      "compose",
-      "check"
+      "compose"
      ]
     },
     {
      "round": 2,
-     "at": "2026-12-19",
+     "at": "2026-12-20",
      "reviewed": {
-      "decor.svg": "7beea18594fda39d935e9f557028290204722791",
-      "drawing.svg": "b0ecb17ce7233e25dea1857e536addbba46bf7a4",
-      "labels.json": "371cad58868cf5d16d5e9e88f2f29fbfc8d0585f",
-      "map.svg": "5827a23c717d56dbcbc8e94bfeba4bba7c14ef7f"
+      "decor.svg": "8987d9abbc78e4dbd05d715786c97a2ff323c1c1",
+      "drawing.svg": "31b7f6a56aa8241a979e5aba42d6ac499e8c9181",
+      "labels.json": "85caea11ccbaf4546afee82a67ec047c8878f8bd",
+      "map.svg": "9c0e538e238a0a17c18873c4f1bc377d1322c18e"
      },
+     "sent_back": false,
      "findings": [
       {
-       "id": "F019",
-       "agent": "cartographer",
-       "cell": "I-9/b4",
-       "severity": "high",
-       "category": "missing",
-       "title": "The edge where Gold Street (about 4.1 yalm) drops to the walkway down to…"
-      },
-      {
-       "id": "F020",
-       "agent": "cartographer",
-       "cell": "H-5/d1",
-       "severity": "med",
-       "category": "missing",
-       "title": "Several terrace kerbs that drop by 2 to 6 yalm have no edge line."
-      },
-      {
-       "id": "F021",
-       "agent": "cartographer",
-       "cell": "K-8/b4",
-       "severity": "med",
-       "category": "missing",
-       "title": "The north wall of Gold Street has a 44-px gap behind shop 284, between the…"
-      },
-      {
-       "id": "F005",
-       "agent": "cartographer",
-       "cell": "F-10/b3",
+       "id": "F042",
+       "agent": "compose",
+       "cell": "H-11/c2",
        "severity": "med",
        "category": "readability",
-       "title": "This repeats review-1-1-05, which was only partly done."
-      },
-      {
-       "id": "F022",
-       "agent": "decorator",
-       "cell": "F-7/a4",
-       "severity": "med",
-       "category": "readability",
-       "title": "The label 'Firewater Circle' (box 668 to 940 by 924 to 960) is written across…"
-      },
-      {
-       "id": "F023",
-       "agent": "cartographer",
-       "cell": "H-8/c3",
-       "severity": "low",
-       "category": "correctness",
-       "title": "The Goldsmiths' front (door _6j2, box 1042 to 1051 at y 1042) is cluttered."
-      },
-      {
-       "id": "F024",
-       "agent": "cartographer",
-       "cell": "I-4/b4",
-       "severity": "low",
-       "category": "design",
-       "title": "Some loose and spiky ends are left."
-      },
-      {
-       "id": "F025",
-       "agent": "cartographer",
-       "cell": "E-8/b1",
-       "severity": "low",
-       "category": "design",
-       "title": "Short pieces float on the Auction House platform's ends, joined to nothing:…"
-      },
-      {
-       "id": "F026",
-       "agent": "cartographer",
-       "cell": "H-12/c2",
-       "severity": "low",
-       "category": "correctness",
-       "title": "The Bastok Mines approach floor-271 is a plain strip from 1030 to 1069 by…"
-      },
-      {
-       "id": "F013",
-       "agent": "cartographer",
-       "cell": "F-10/a4",
-       "severity": "low",
-       "category": "wrong",
-       "title": "This repeats review-1-1-13."
-      },
-      {
-       "id": "F027",
-       "agent": "decorator",
-       "cell": "F-10/a2",
-       "severity": "low",
-       "category": "design",
-       "title": "Flights kulatz-1 and kulatz-2 each start with a 7 px tread, (716 to 721, 1260…"
-      },
-      {
-       "id": "F028",
-       "agent": "decorator",
-       "cell": "K-8/c3",
-       "severity": "low",
-       "category": "readability",
-       "title": "The label 'Gold Street' (box 1282 to 1470 by 1033 to 1068) sits on the dark…"
+       "title": "The Galkan Bridge road is shaded as dark as the river"
       }
      ],
-     "sent_back": true,
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose",
-      "check"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose",
-      "check"
-     ]
-    },
-    {
-     "round": 3,
-     "at": "2026-12-19",
-     "reviewed": {
-      "decor.svg": "270a68b9c0fcfd2fed26f1cab7ac6cd573fa832b",
-      "drawing.svg": "1f142617e21ce3e15127f6671e60124ed4f6efcd",
-      "labels.json": "72e83e326119c2ca2550344603ee2df28990d4f0",
-      "map.svg": "2c3fc27cbee53b484d97d348468250fb78823cad"
-     },
-     "findings": [
-      {
-       "id": "F029",
-       "agent": "decorator",
-       "cell": "G-8/c3",
-       "severity": "med",
-       "category": "missing",
-       "title": "Four flights of stairs have no treads; our map shows plain floor between the…"
-      },
-      {
-       "id": "F022",
-       "agent": "decorator",
-       "cell": "F-7/a4",
-       "severity": "med",
-       "category": "readability",
-       "title": "This repeats review-1-2-05, which was not done: only the label's note changed."
-      },
-      {
-       "id": "F005",
-       "agent": "cartographer",
-       "cell": "F-10/b3",
-       "severity": "low",
-       "category": "readability",
-       "title": "This repeats review-1-2-04, which was partly done: the landing ticks…"
-      },
-      {
-       "id": "F013",
-       "agent": "cartographer",
-       "cell": "F-10/a4",
-       "severity": "low",
-       "category": "wrong",
-       "title": "This repeats review-1-2-10 and review-1-1-14, still not done."
-      },
-      {
-       "id": "F030",
-       "agent": "decorator",
-       "cell": "I-9/c2",
-       "severity": "low",
-       "category": "missing",
-       "title": "The canal along Gold Street is not drawn as water."
-      },
-      {
-       "id": "F031",
-       "agent": "decorator",
-       "cell": "K-9/b2",
-       "severity": "low",
-       "category": "readability",
-       "title": "The label 'Gold Street' is now on the street, as review-1-2-12 asked (box…"
-      }
-     ],
-     "sent_back": true,
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose",
-      "check"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose",
-      "check"
-     ]
+     "notes": {
+      "cartographer:auction-hall": "a26d63183df6",
+      "decorator:auction-counter": "6165a5dd6512"
+     }
     }
    ],
    "end": {
-    "at": "2026-12-19",
-    "how": "3 reviews, and the fixes for the last one made",
+    "at": "2026-12-20",
+    "how": "review 2: no open med+",
     "seen": [
      "cartographer:auction-hall",
      "decorator:auction-counter"
     ],
+    "notes": {
+     "cartographer:auction-hall": "a26d63183df6",
+     "decorator:auction-counter": "6165a5dd6512"
+    },
     "inputs": {
      "surveyor": {
       "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-      "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
-      "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+      "frame.json": "3ea02b17f33bdb3ff76ad13157e10679067721e4",
+      "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
      },
      "cartographer": {
-      "cartographer.notes.json": "ef5fdbf0cc3b05d8a7dc45bf770fbdcb5cbda3e7",
-      "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+      "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+      "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
       "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-      "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
-      "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
-      "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+      "frame.json": "3ea02b17f33bdb3ff76ad13157e10679067721e4",
+      "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
+      "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
      },
      "decorator": {
       "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
-      "drawing.svg": "93f5735beb8d904be59c875a5f109f9adcaa8bf8",
-      "edges.geojson": "55be176b01210cb102fb222c5cd5c7da1df708c3",
+      "drawing.svg": "31b7f6a56aa8241a979e5aba42d6ac499e8c9181",
+      "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
       "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-      "frame.json": "ef98dabd7544f40dd36a595e35bb872c18ca9029",
-      "trim.json": "c7d2c470da1f9810a74f9661cec022743686eb60",
-      "walkable.geojson": "9441ab64913618dcc6029a3a719e4d88aedb8aa8"
+      "frame.json": "3ea02b17f33bdb3ff76ad13157e10679067721e4",
+      "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
+      "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
      }
     }
    }
@@ -411,33 +203,23 @@
  "history": [
   {
    "by": "runner",
-   "at": "2026-12-19",
-   "what": "loop 1 started: after the decorator"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-19",
-   "what": "loop 1 review 1: 18 findings, sent back from the cartographer"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-19",
-   "what": "loop 1 review 2: 12 findings, sent back from the cartographer"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-19",
-   "what": "loop 1 review 3: 6 findings, sent back from the cartographer"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-19",
-   "what": "loop 1 completed: 3 reviews, and the fixes for the last one made"
-  },
-  {
-   "by": "Bev",
    "at": "2026-12-20",
-   "what": "the reviews of before 2026-12-19 moved to findings.json; the recorded blobs of the notes files follow"
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 review 1: open for the roles: 5 med, 6 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 review 2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 completed: review 2: no open med+"
   }
  ]
 }

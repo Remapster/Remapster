@@ -3,13 +3,27 @@
  "layers": [
   {
    "name": "L0",
-   "why": "the market streets and every shop and house on the ground",
+   "why": "the streets, plazas and every shop's ground floor",
    "target": [
     {
-     "source": "main"
+     "source": "main",
+     "level": 0
     },
     {
      "source": "sub"
+    },
+    {
+     "source": "main",
+     "box": [
+      155,
+      237,
+      175,
+      288
+     ],
+     "h": [
+      13,
+      16.3
+     ]
     }
    ],
    "exclude": [
@@ -21,166 +35,115 @@
     },
     {
      "source": "sa287"
+    },
+    {
+     "source": "main",
+     "box": [
+      150,
+      300,
+      205,
+      356
+     ],
+     "h": [
+      15.8,
+      23
+     ]
     }
    ],
    "ops": [
     {
      "op": "cut",
-     "above": 1.8,
-     "why": "roofs, awnings and ceilings over the streets and shops"
+     "above": 2,
+     "why": "shop roofs and canopies over the streets and ground floors"
     },
     {
-     "op": "cut",
-     "h": 14.0,
+     "op": "notfloor",
+     "names": [
+      "shp_center_h",
+      "shp_cen_cap_h",
+      "shp_prt1_h",
+      "shp_prt2_h",
+      "shp_prt3_h",
+      "shp_prt2_cap_h"
+     ],
+     "why": "the roofs of the eight oval shops, centre and wings: no one walks on them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "tent_b_h"
+     ],
+     "h": [
+      8.4,
+      9.8
+     ],
+     "why": "the canvas tops of the two market stalls on Gold Street, at about (248, 283) and (274, 295)"
+    },
+    {
+     "op": "notfloor",
      "box": [
       150,
       300,
-      210,
-      360
+      205,
+      356
      ],
-     "why": "the three two-storey shops by the West Gate: their upper floors (sa285-287), ceilings and roofs over the ground-floor shops (sa275, 276, 279)"
-    },
-    {
-     "op": "cut",
-     "h": 10.8,
-     "box": [
-      246.9,
-      250.2,
-      275.8,
-      260.6
+     "h": [
+      20.5,
+      23
      ],
-     "why": "the sunken shop sa274 (floor about 6.8): its front wall's lintel and roof sit lower over the doorway steps than the street-level cut, hiding the way in"
-    },
-    {
-     "op": "cut",
-     "h": 7.0,
-     "box": [
-      238.7,
-      161.5,
-      261.3,
-      171.6
-     ],
-     "why": "the sunken shop sa277 (floor about 2.8): its front wall's lintel and roof sit lower over the doorway steps than the street-level cut, hiding the way in"
-    },
-    {
-     "op": "cut",
-     "h": 9.0,
-     "box": [
-      355.4,
-      308.8,
-      371.3,
-      319.0
-     ],
-     "why": "the sunken shop sa278 (floor about 4.8): its front wall's lintel and roof sit lower over the doorway steps than the street-level cut, hiding the way in"
-    },
-    {
-     "op": "cut",
-     "h": 8.8,
-     "box": [
-      290.4,
-      257.6,
-      316.4,
-      275.6
-     ],
-     "why": "the sunken shop sa280 (floor about 4.8): its front wall's lintel and roof sit lower over the doorway steps than the street-level cut, hiding the way in"
-    },
-    {
-     "op": "cut",
-     "h": 9.0,
-     "box": [
-      290.7,
-      295.7,
-      317.8,
-      313.5
-     ],
-     "why": "the sunken shop sa281 (floor about 4.8): its front wall's lintel and roof sit lower over the doorway steps than the street-level cut, hiding the way in"
-    },
-    {
-     "op": "cut",
-     "h": 10.8,
-     "box": [
-      382.4,
-      255.0,
-      408.1,
-      280.7
-     ],
-     "why": "the sunken shop sa282 (floor about 6.6): its front wall's lintel and roof sit lower over the doorway steps than the street-level cut, hiding the way in"
-    },
-    {
-     "op": "cut",
-     "h": 9.0,
-     "box": [
-      278.6,
-      139.1,
-      289.0,
-      161.9
-     ],
-     "why": "the sunken shop sa283 (floor about 4.8): its front wall's lintel and roof sit lower over the doorway steps than the street-level cut, hiding the way in"
-    },
-    {
-     "op": "cut",
-     "h": 8.7,
-     "box": [
-      335.5,
-      269.7,
-      351.6,
-      280.0
-     ],
-     "why": "the sunken shop sa284 (floor about 4.7): its front wall's lintel and roof sit lower over the doorway steps than the street-level cut, hiding the way in"
-    },
-    {
-     "op": "drop",
-     "ids": [
-      "0:595",
-      "0:596",
-      "0:599",
-      "0:600"
-     ],
-     "why": "the cloth canopies (tent_b_h outside, tent_bin_h inside) of the two market stalls south of Firewater Circle: roofs over the floor in the stalls; their counters and poles stay"
+     "why": "the domed roofs of the three West Gate shops and the caps on them"
     },
     {
      "op": "keep",
-     "ids": [
-      "0:243",
-      "0:244",
-      "0:245",
-      "0:246",
-      "0:247",
-      "0:248",
-      "0:251",
-      "0:252",
-      "0:253",
-      "0:254",
-      "0:255"
+     "names": [
+      "main_tower",
+      "main_tower_w",
+      "big_pipe2",
+      "sidetower",
+      "sidetower_p",
+      "mini_tower",
+      "con_roof_big",
+      "con_roof_min"
      ],
-     "why": "the round side towers (sidetower, their tops sidetower_p) and the small mini_towers north of Firewater Circle and by the north gate, which the game map draws as circles; no walkable floor under them"
+     "why": "the main tower, its pipes, the side towers and the Metalworks chimneys, as the game map draws them; they stand over no floor"
     },
     {
      "op": "keep",
-     "ids": [
-      "0:256",
-      "0:261",
-      "0:658",
-      "0:659"
+     "box": [
+      278,
+      186,
+      372,
+      228
      ],
-     "why": "the great tower (main_tower) west of the bridges to the north plaza, the long oval the game map draws there; it stands over no walkable floor"
+     "h": [
+      12,
+      40
+     ],
+     "why": "the Metalworks block east of the north road, a closed building the game map draws"
     },
     {
      "op": "keep",
-     "ids": [
-      "0:632",
-      "0:633",
-      "0:634",
-      "0:635",
-      "0:636"
+     "names": [
+      "divmdl_001",
+      "divmdl_003"
      ],
-     "why": "the caps of the round chimneys east of the north bridges (con_roof_min, con_roof_big), the circles the game map draws there; no walkable floor under them"
+     "box": [
+      138,
+      236,
+      155.5,
+      288
+     ],
+     "h": [
+      15,
+      30
+     ],
+     "why": "the body of the West Auction House west of its arcade, a closed building the game map draws"
     }
    ]
   },
   {
    "name": "L1",
-   "why": "the upper floors of the three shops by the West Gate, stacked over the ground-floor shops",
+   "why": "the upper storeys of the three West Gate shops and their open terraces",
    "target": [
     {
      "source": "sa285"
@@ -190,14 +153,26 @@
     },
     {
      "source": "sa287"
+    },
+    {
+     "source": "main",
+     "box": [
+      150,
+      300,
+      205,
+      356
+     ],
+     "h": [
+      15.8,
+      17.5
+     ]
     }
    ],
-   "exclude": [],
    "ops": [
     {
      "op": "cut",
-     "h": 19.0,
-     "why": "the upper-floor ceilings (about 19.5 to 20.3) and the shop roofs over the upper floors at about 16"
+     "h": 18.6,
+     "why": "the domed roofs, the upper ceilings and the terrace awnings, all over 18.6 yalm; the upper floors lie at 16 to 18"
     }
    ]
   }
