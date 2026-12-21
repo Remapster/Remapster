@@ -1,0 +1,247 @@
+{
+ "format": "remapster-findings/1",
+ "map": "48",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-21T10:28Z",
+   "reviewed": {
+    "decor.svg": "3ab9d342db858914da7577f5cd7cf92c2b2752c2",
+    "drawing.svg": "ef0b62fa14fda590ea65a6f57fff52ac38326eed",
+    "labels.json": "076e05e147a96175c8e208cc0c6b40a1b9d7d459",
+    "map.svg": "8d3080bebfec47af563e1a27fc4a824575836278"
+   },
+   "coverage": {
+    "F-5": "only the faint context road past the North Gate exit (floor-11); nothing else to draw",
+    "G-5": "exit arrow to Bhaflau Thickets and the North Gate label; road context below, fine",
+    "F-6": "West Gate walkway corner and the diagonal walkway start; walls join",
+    "G-6": "North Gate exit open between the two jambs, plaza walls and the moat's north-west corner join",
+    "I-5": "Flameserpent's north-west ring walkway and the sunken square's corner; channel and post decor in place, walls join",
+    "H-6": "moat north arm (water.moat-north) between the plaza edge and the Bastion walkway; walls join",
+    "I-6": "Flameserpent's west and south walkway, the plinth and channel; the opening in the inner wall at b1 is the way down into the square, fine",
+    "J-5": "Flameserpent's east walkway; the passage east to the Hall of Binding runs open under bridge P12 (wall-124, wall-125 are its edges, per the bridge rule); doors _1cw.._jc0 sit in open floor, fine",
+    "J-6": "Flameserpent's south-east walkway and its tunnel mouth south (floor-120, wall-140/141 deck); walls join",
+    "K-5": "antechamber of the Hall of Binding, open from the passage at 1357; partition at x 1408 leaves door _1c6 open, the side slots _jc4/_jc5 narrower (5.6 of 8 px) but the middle opening carries the way, fine",
+    "K-6": "south half of the same antechamber, walls join; nothing else in the cell",
+    "L-5": "Hall of Binding: entry walkway and the platform outline read well, label beside it as the game map prints it; the north wall has two gaps to nowhere (finding)",
+    "L-6": "south half of the Hall of Binding, outline closed and joined",
+    "E-7": "faint context road past the Wajaom exit and the West Gate label on it, as the game map prints it; fine",
+    "F-7": "West Gate plaza and its gate jambs, exit open; the moat's west arm is drawn too narrow (finding)",
+    "F-8": "West Gate ring walkway and the moat's south-west corner; walls join, water shows",
+    "G-7": "diagonal walkway (floor-106) meets the Bastion corner with its gold block as the game map draws it; moat edges join. The 4.5 px lint gap between wall-te3373 and wall-2 at 881,907 is inside the walkway's parapet, the moat side (x 864) is whole: no leak. Doors _1cc/_1ce under deck edges wall-123/wall-127, as the decks handoff says, fine",
+    "H-7": "Bastion's north walkway and the deck over the tunnel to Ulthalam (wall-127, P19 side); free end of wall-t51064 at 1023,896 opens the walkway onto the plaza, fine; door _1c2 open",
+    "G-8": "Bastion's west walkway and the passage south (floor-111) to Chocobo Alley; door _1c0 open; walls join",
+    "H-8": "Bastion's inner square and the tunnel south with its deck (wall-130/131); doors _1c3 open, _1ci under deck edge wall-139, fine",
+    "I-7": "Ulthalam Parade's north-west walkway and the tunnel from the Bastion with its deck (wall-144/145); the free end of wall-t440ad at 1153,883 is a way down drops does not flag, fine",
+    "J-7": "Ulthalam's north walkway and the two stalls (gold, as the game map); the inner edge of the walkway is open over a 5.5 yalm drop at x 1265-1283 (finding); door _1c4 open",
+    "I-8": "west walkway and the tunnel south to Galeserpent with its deck (wall-114/115); walls join",
+    "J-8": "south part of the parade, stall and the diamond stall as the game map draws them; the south walkway (floor behind doors _1c8/_1cn) drawn as street as the game map does, and the notch in its south wall matches the game map",
+    "K-7": "east end of Ulthalam: the lighter tone east of x 1392 is the ramp up of about 2.5 yalm, not a patch; the Victory Gate's north jamb and niche (island at K-7/d4 is floor nobody walks, in the brief) as the game map draws them",
+    "L-7": "exit to Aht Urhgan Whitegate open, faint context road and the rotated Victory Gate label as the game map prints it",
+    "K-8": "south jamb and niche of the gate (island K-8/d2, floor nobody walks), the south walkway's east end; walls join",
+    "L-8": "only the context road (floor-13) under the Victory Gate label; fine",
+    "G-9": "Chocobo Alley's north-west walkway, the north tower in gold as the game map fills it, the small tower bridge box (floor-127, island per the small-tower-bridges handoff); doors _1cu/_1cv sit in open floor, fine",
+    "H-9": "north-east walkway and the deck over the tunnel to Galeserpent (wall-118/119); door _1ct under deck edge wall-119, fine; door _1cb open",
+    "G-10": "west walkway; deck P24 drawn with a solid edge (wall-148) in the middle of the walkway (finding); the niches on the west wall match the game map",
+    "H-10": "the south tower with its inner square as the game map draws it, tower bridge box floor-126 (island, per handoff), tunnel south with deck wall-128/129; door _1ca open, _1cs under deck edge, fine",
+    "I-9": "passage from Chocobo Alley with its deck (wall-132/133), Galeserpent's north-west walkway; walls join",
+    "J-9": "Galeserpent's tower in gold with its inner square, as the game map; tower bridge box floor-128 (island, per handoff); east niche as the game map draws it",
+    "I-10": "south-west walkway and the tunnel to the Mog House with its deck (wall-116/117); doors _1cq/_1cr under the deck edge, _1c9 open, fine",
+    "J-10": "residential exit open at y 1325 with nothing past it; the east walkway's inner edge is open over a 5 yalm drop at 1243-1263 (finding); the 6 px lint gap of wall-tff55d at 1315,1264 is the niche's mouth onto the walkway, fine",
+    "G-11": "Springserpent's north-west walkway, the tunnel from Chocobo Alley with its deck (wall-134/135), the west channel in green as the game map tints it; walls join",
+    "H-11": "north-east walkway and the inner square; deck P25 with wall-150/151 on the east walkway (see the deck-edge finding); east niche as the game map draws it",
+    "G-12": "the canopy and plinths in gold, as the game map fills them (islands at G-12 are the plinths, per the tower-blocks handoff); south-west walkway joins",
+    "H-12": "south channel and the south walkway; short drop at 1018,1546 (2.4 yalm long) at the small bump of wall-t05499, too small to matter; walls join",
+    "J-11": "the game map's shapes here are the Residential Area arrow and the Mog House icon; our exit arrow is there, and the floor past zone line zmrw is rightly left out (a residential exit has no way beyond, brief); the traced line wall-td75c2 there is that floor's edge, rightly not drawn"
+   },
+   "summary": "Al Zahbi reads well: the seven squares, the moat and the decks over the gate tunnels follow the game map, every exit is reachable and the labels are clear. Two walkway edges are left open over drops of about 5 yalm (Ulthalam's north walkway, Galeserpent's east walkway); the rest is small: two gaps in the Hall of Binding's north wall, the West Gate plaza edge a little off, a deck edge standing in a walkway, and no shop names."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "L-5/b3",
+   "box": [
+    1500,
+    640,
+    1562,
+    652
+   ],
+   "ids": [
+    "wall-t80dfc",
+    "wall-t3d08d",
+    "wall-t6b1a0"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Hall of Binding's north wall has two gaps",
+   "text": "The north wall of the Hall of Binding stops at x 1508-1521 (between wall-t80dfc and wall-t3d08d) and 1547-1559 (between wall-t3d08d and wall-t6b1a0), at y 646, so the hall looks open to the empty land north of it. No floor lies past it (walkable shows only the entry walkway at y 696-712), the height map shows only small window slots there, and the game map draws a closed box. Close both gaps so the north wall runs whole from 1460 to 1569.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "cartographer",
+   "cell": "F-8/c1",
+   "box": [
+    770,
+    920,
+    795,
+    995
+   ],
+   "ids": [
+    "wall-t2927a.2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "the plaza's west edge over the moat sits 16 px too far west",
+   "text": "wall-t2927a.2, the edge of the West Gate plaza above the moat's west arm, runs down x 774. The height map and the texture put the plaza's edge at about x 790 (plaza at -2 yalm, moat at -5 west of it, y 944-992), so the moat strip reads half its width and the plaza runs over water. The game map has the line near 770, but the data comes first. Move the vertical run of wall-t2927a.2 to about x 790, from its corner at y 944 down to y 992, and let the floor follow.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "cartographer",
+   "cell": "J-7/b2",
+   "box": [
+    1263,
+    878,
+    1285,
+    888
+   ],
+   "ids": [
+    "wall-t465f0",
+    "wall-t0d665"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Ulthalam's north walkway open over a 5.5 yalm drop",
+   "text": "The inner edge of Ulthalam Parade's north walkway (y 883) stops between wall-t465f0 (ends at 1265) and wall-t0d665 (starts at 1283). The height map has the walkway at about 6.9 yalm and the parade at about 1.4 right below it, all along that line, with a railing in the texture and no steps; drops flags it at 1272,882 (5.5 yalm). As drawn, the passage from Flameserpent at x 1258-1280 seems to lead straight down into the parade. Close the gap so the edge runs whole from 1223 to 1337 at y 883.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "cartographer",
+   "cell": "G-10/b1",
+   "box": [
+    864,
+    1200,
+    886,
+    1232
+   ],
+   "ids": [
+    "wall-148",
+    "wall-151"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "deck edge drawn solid down the middle of the walkway",
+   "text": "wall-148 (x 870, y 1203-1229) is the west edge of deck P24, but the walkway on the bridges layer runs on at the same height out to the outer wall at x 864: the height map shows no edge at 870. So a solid wall stands lengthwise in the walkway and splits it in two thin strips. Only the alcove under the deck ends at 870, and that belongs in walls-hidden. Make wall-148 a hidden line, or remove it. Also in: H-12, wall-151 at x 1050 beside deck P25 in Springserpent Square's east walkway, as lint's 6 px gaps to wall-tceef9 show; look at it the same way.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "cartographer",
+   "cell": "J-10/c2",
+   "box": [
+    1282,
+    1240,
+    1298,
+    1278
+   ],
+   "ids": [
+    "wall-tcbbfa",
+    "wall-tecaec",
+    "wall-t2f719"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Galeserpent's east walkway open over a 5 yalm drop",
+   "text": "The inner edge of Galeserpent Square's east walkway runs down x 1293 and stops at y 1243 (wall-tcbbfa); wall-tecaec then starts at 1293,1263 and turns west to 1285, and wall-t2f719 runs west at y 1274 from 1285. The height map has the walkway at about 6-7 yalm east of x 1293 and the square at about 0.5-1 west of it all the way from y 1228 to 1276, with crates and no steps between; drops flags 1294,1250 and 1294,1270 (about 5.5 yalm). Draw the edge down x 1293 to y 1276 and the square's south edge along y 1276 to meet it, and drop the jog of wall-tecaec, so the square's corner is not shown as walkway.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "decorator",
+   "cell": "I-9/a2",
+   "box": [
+    780,
+    1080,
+    1360,
+    1460
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "no shop names where the game map marks shops",
+   "text": "The game map marks the shops with icons and leaders (chocobo stables, blacksmith, item shop, culinarian, weapon and garment shops, goldsmith, boneworker, tanner, carpenter, weaver). Our map has no mark or name at any of them, and the brief lists a marker for each (for example chocobostables at 786,1095, blacksmith 1048,1082, goldsmith 1138,1353). A player looking for a shop finds nothing. If the rules let you, add a small label for each, anchored on the floor at its marker, as labels.md has for shops; if compose places markers itself, say so in your reply.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

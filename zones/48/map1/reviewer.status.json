@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-21",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "3ab9d342db858914da7577f5cd7cf92c2b2752c2",
+      "drawing.svg": "ef0b62fa14fda590ea65a6f57fff52ac38326eed",
+      "labels.json": "076e05e147a96175c8e208cc0c6b40a1b9d7d459",
+      "map.svg": "8d3080bebfec47af563e1a27fc4a824575836278"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "L-5/b3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Hall of Binding's north wall has two gaps"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "F-8/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the plaza's west edge over the moat sits 16 px too far west"
+      },
+      {
+       "id": "F003",
+       "agent": "cartographer",
+       "cell": "J-7/b2",
+       "severity": "med",
+       "category": "missing",
+       "title": "Ulthalam's north walkway open over a 5.5 yalm drop"
+      },
+      {
+       "id": "F004",
+       "agent": "cartographer",
+       "cell": "G-10/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "deck edge drawn solid down the middle of the walkway"
+      },
+      {
+       "id": "F005",
+       "agent": "cartographer",
+       "cell": "J-10/c2",
+       "severity": "med",
+       "category": "missing",
+       "title": "Galeserpent's east walkway open over a 5 yalm drop"
+      },
+      {
+       "id": "F006",
+       "agent": "decorator",
+       "cell": "I-9/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "no shop names where the game map marks shops"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 1: open for the roles: 2 med, 4 low, sent back from the cartographer"
+  }
+ ]
+}
