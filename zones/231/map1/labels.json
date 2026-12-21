@@ -54,7 +54,7 @@
         "align": "right",
         "offset": [
           -9.5,
-          -47.2
+          -70
         ],
         "text": "West Ronfaure",
         "valign": "middle",
@@ -81,19 +81,19 @@
       },
       "id": "exit.zone_line:z6f8",
       "label": {
-        "align": "right",
+        "align": "center",
         "offset": [
-          -115.2,
-          0
+          -152,
+          30
         ],
-        "text": "West Ronfaure",
-        "valign": "middle",
+        "text": "Watchtower",
+        "valign": "top",
         "wrap": 320
       },
       "link": {
         "zone": 100
       },
-      "note": "exits.json: the exit label compose generates (rid:z6f8>z2sb)",
+      "note": "gamemap: the game map names this exit Watchtower (in red at 160-280, 805); it leads to West Ronfaure (exits.json)",
       "style": "label.exit.field",
       "type": "exit"
     },
@@ -173,7 +173,7 @@
       "label": {
         "align": "left",
         "offset": [
-          105.2,
+          80,
           135.6
         ],
         "text": {
@@ -221,28 +221,23 @@
       "type": "building",
       "anchor": {
         "map": [
-          624,
-          552
+          616,
+          545
         ]
       },
       "label": {
         "text": "Royal Armoury",
         "offset": [
-          -100,
-          -40
+          -92,
+          0
         ],
         "align": "right"
       },
       "note": "gamemap: printed west of the guild quarter, leader to the weapon shop",
       "room": 355,
       "leader": {
-        "points": [
-          [
-            -60,
-            -40
-          ]
-        ],
-        "shape": "elbow",
+        "points": [],
+        "shape": "straight",
         "start": "dot"
       }
     },
@@ -401,15 +396,15 @@
       "type": "building",
       "anchor": {
         "map": [
-          1345,
-          1235
+          1335,
+          1228
         ]
       },
       "label": {
         "text": "Consulate of Bastok",
         "offset": [
-          45,
-          155
+          20,
+          162
         ],
         "align": "left"
       },
@@ -419,7 +414,7 @@
         "points": [
           [
             0,
-            155
+            162
           ]
         ],
         "shape": "elbow",
@@ -450,14 +445,14 @@
       "type": "place",
       "anchor": {
         "map": [
-          790,
+          832,
           512
         ]
       },
       "label": {
         "text": "Laborman's Way",
         "offset": [
-          120,
+          78,
           0
         ],
         "align": "left"
@@ -493,7 +488,7 @@
       "type": "place",
       "anchor": {
         "map": [
-          1330,
+          1345,
           840
         ]
       },
@@ -531,8 +526,8 @@
       "type": "place",
       "anchor": {
         "map": [
-          600,
-          1130
+          484,
+          1075
         ]
       },
       "label": {
@@ -542,9 +537,10 @@
           0
         ],
         "align": "center",
-        "wrap": 150
+        "wrap": 150,
+        "rotate": -90
       },
-      "note": "gamemap: printed at the gate square"
+      "note": "gamemap: printed at the gate square; here turned inside the lawn square"
     },
     {
       "id": "region.chateau",
