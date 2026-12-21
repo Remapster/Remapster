@@ -8,6 +8,7 @@ line each under Done, SPEC 29), never the art, check output or any earlier attem
 same data writes the same file. It is generated, so it is not committed. Every position is in px of the 2048 px map,
 the drawing roles' one space (SPEC 25), and every area in yalm²; the data is in map units, converted here.
 """
+import math
 import os
 import re
 import time
@@ -67,24 +68,30 @@ def crossing_pieces(feats, edges, bundle=None):
         c, w = np.clip((xs * f).astype(int), 0, n - 1), np.clip((ys * f).astype(int), 0, n - 1)
         return r[w, c]
 
+    pieces = {}                                   # a piece's parts (one feature each) are tested as one
     for f_ in feats:
         pr = f_['properties']
-        if pr['kind'] != 'walkable' or pr.get('piece') not in out:
-            continue
-        g, (lo, hi) = f_['geometry'], pr['h']
+        if pr['kind'] == 'walkable' and pr.get('piece') in out:
+            gs, lo, hi = pieces.get(pr['piece'], ([], math.inf, -math.inf))
+            pieces[pr['piece']] = (gs + [f_['geometry']], min(lo, pr['h'][0]), max(hi, pr['h'][1]))
+    for piece, (gs, lo, hi) in pieces.items():
+        g = shapely.union_all(gs)
         h = (lo + hi) / 2
         x0, y0, x1, y1 = g.bounds
         xs, ys = np.meshgrid(np.arange(x0, x1, 1 / f) + 0.5 / f, np.arange(y0, y1, 1 / f) + 0.5 / f)
         inside = shapely.contains_xy(g, xs, ys)
         under = at(low, xs[inside], ys[inside]) if inside.any() else np.zeros(0)
-        ring = g.buffer(1.5 * Y).boundary
-        pts = [ring.interpolate(t, normalized=True) for t in np.linspace(0, 1, 80, endpoint=False)]
-        beside = at(top, np.array([q.x for q in pts]), np.array([q.y for q in pts]))
+        rings = [ln for ln in getattr(g.buffer(1.5 * Y).boundary, 'geoms', [g.buffer(1.5 * Y).boundary])
+                 if ln.length > 0]
+        total = sum(ln.length for ln in rings) or 1
+        pts = [ln.interpolate(t) for ln in rings
+               for t in np.linspace(0, ln.length, max(1, round(80 * ln.length / total)), endpoint=False)]
+        beside = at(top, np.array([q.x for q in pts]), np.array([q.y for q in pts])) if pts else np.zeros(0)
         with np.errstate(invalid='ignore'):
-            ok = (hi - lo <= BAR_SPAN and under.size and np.mean(under <= h - dh) >= UNDER_SHARE
+            ok = (hi - lo <= BAR_SPAN and under.size and beside.size and np.mean(under <= h - dh) >= UNDER_SHARE
                   and np.mean(beside <= h - dh) >= OPEN_SHARE)
         if not ok:
-            out.pop(pr['piece'], None)
+            out.pop(piece, None)
     return out
 
 
@@ -332,7 +339,11 @@ def water_section(bundle, feats, summary, free):
     import shapely
     s = bundle.frame()['s']
     rows, seen = [], []
-    comps = {f['properties'].get('component'): f['geometry'] for f in feats if f['properties']['kind'] == 'water'}
+    parts = {}                                    # a component's parts, one feature each
+    for f in feats:
+        if f['properties']['kind'] == 'water':
+            parts.setdefault(f['properties'].get('component'), []).append(f['geometry'])
+    comps = {c: shapely.union_all(gs) for c, gs in parts.items()}
     gm = game_map(bundle)
     for w in summary.get('water', []):
         if not w.get('touches'):    # water no floor touches is hidden under the town (drains, a cistern): not listed

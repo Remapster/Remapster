@@ -1725,3 +1725,19 @@ class XimapTests(Sandbox):
         self.assertEqual(a.shape[:2], (1280, 1280))
         self.assertLess(a[400, (880 - 800) * 8].sum(), 300)          # the east wall in ink, drawn at this size
 
+
+
+class WalkablePictureTests(unittest.TestCase):
+    def test_a_hole_shows_the_other_level_under_it(self):
+        """A level's floor with a hole over another level's floor: the hole shows that floor grey, not white."""
+        from shapely.geometry import mapping
+        ring = box(10, 10, 110, 110).difference(box(40, 40, 80, 80))
+        doc = {'features': [{'type': 'Feature', 'properties': {'kind': 'walkable', 'level': 0},
+                             'geometry': mapping(ring)},
+                            {'type': 'Feature', 'properties': {'kind': 'walkable', 'level': 1},
+                             'geometry': mapping(box(50, 50, 70, 70))}]}
+        pics = sandbox.walkable_pictures(doc)
+        self.assertEqual(sorted(pics), [0, 1])
+        self.assertEqual(pics[0].getpixel((240, 240)), (215, 215, 215))      # level 1 in level 0's hole, at 60 x 4
+        self.assertEqual(pics[0].getpixel((100, 100)), sandbox.WALK_RGB[0])
+        self.assertEqual(pics[0].getpixel((170, 170)), (255, 255, 255))      # the hole, nothing under it

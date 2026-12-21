@@ -179,6 +179,20 @@ class ReadTests(Folder):
         self.assertIn('wall-1', {r['id'] for r in rows})
 
 
+class GeojsonUnitsTests(Folder):
+    def test_a_sandbox_file_in_map_units_is_scaled(self):
+        """The surveyor's sandbox holds walkable.geojson in map units (2026-12-21): read as such, MANIFEST or not."""
+        R = Q.extension('svgreach')
+        for units, side in (('map units (512 space, y south)', 40.0), ('px', 10.0)):
+            with open(self.path('walkable.geojson'), 'w') as fh:
+                json.dump({'type': 'FeatureCollection', 'units': units, 'features': [
+                    {'type': 'Feature', 'properties': {'kind': 'walkable'},
+                     'geometry': {'type': 'Polygon', 'coordinates': [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]]}}]},
+                          fh)
+            g = R.read_geojson(self.path('walkable.geojson'))[0][1]
+            self.assertEqual(g.bounds[2], side, units)
+
+
 class EditTests(Folder):
     def setUp(self):
         super().setUp()

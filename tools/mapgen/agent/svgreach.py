@@ -103,7 +103,9 @@ def read_geojson(path):
     """[(feature, geometry in px)]: a file in map units (the repository's) is scaled to px; a sandbox's is in px."""
     with open(path, encoding='utf-8') as fh:
         fc = json.load(fh)
-    px = fc.get('units') == 'px' or os.path.exists(os.path.join(os.path.dirname(path), 'MANIFEST.txt'))
+    u = str(fc.get('units') or '')          # the surveyor's sandbox holds a walkable.geojson in map units
+    px = u.startswith('px') or (not u.startswith('map') and os.path.exists(os.path.join(os.path.dirname(path),
+                                                                                         'MANIFEST.txt')))
     out = []
     for f in fc.get('features', []):
         if not f.get('geometry'):

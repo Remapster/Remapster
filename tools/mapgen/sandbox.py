@@ -346,10 +346,18 @@ def walkable_pictures(doc):
             mine = int(p.get('level') or 0) == lv
             rgb = (ROOM_RGB if p.get('kind') == 'interior' else WALK_RGB.get(lv, (120, 120, 120))) if mine \
                 else (215, 215, 215)
-            for ext, holes in rings(g):
-                dr.polygon(ext, fill=rgb, outline=tuple(int(c * 0.6) for c in rgb))
+            for ext, holes in rings(g):               # through a mask: a hole shows what lies under it
+                x0, y0 = int(min(x for x, _ in ext)), int(min(y for _, y in ext))
+                x1, y1 = int(max(x for x, _ in ext)) + 2, int(max(y for _, y in ext)) + 2
+                mask = Image.new('L', (x1 - x0, y1 - y0), 0)
+                md = ImageDraw.Draw(mask)
+                md.polygon([(x - x0, y - y0) for x, y in ext], fill=255)
                 for h in holes:
-                    dr.polygon(h, fill=(255, 255, 255))
+                    md.polygon([(x - x0, y - y0) for x, y in h], fill=0)
+                im.paste(rgb, (x0, y0), mask)
+                edge = tuple(int(c * 0.6) for c in rgb)
+                for ring in (ext, *holes):
+                    dr.line(ring, fill=edge)
         for i in range(16):                          # the cells: A-O east, 1-15 south, 128 px from 64
             v = 64 + 128 * i
             dr.line([(v, 0), (v, 2047)], fill=(150, 150, 150))
