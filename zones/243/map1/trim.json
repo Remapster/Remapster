@@ -1,0 +1,176 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "L0",
+   "why": "the ground: the Quadrangle plaza, the palace courts and the palace side rooms",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "h": [
+      -1,
+      3
+     ]
+    },
+    {
+     "source": "main",
+     "level": 2,
+     "h": [
+      -1,
+      3
+     ]
+    },
+    {
+     "source": "sa438"
+    },
+    {
+     "source": "sa439"
+    },
+    {
+     "source": "sa440"
+    },
+    {
+     "source": "sa441"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      214,
+      260,
+      296,
+      332
+     ],
+     "h": [
+      -12,
+      -4.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs and the outer ring wall over the ground"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "en_wa01",
+      "en_wa02",
+      "en_wa03",
+      "en_wa04",
+      "en_wa05"
+     ],
+     "why": "the outer ring wall of the city, which the game map draws; no floor under it"
+    }
+   ]
+  },
+  {
+   "name": "L1",
+   "why": "the embassy and residence rooms sunk under the Quadrangle plaza",
+   "target": [
+    {
+     "source": "sa431"
+    },
+    {
+     "source": "sa432"
+    },
+    {
+     "source": "sa433"
+    },
+    {
+     "source": "sa434"
+    },
+    {
+     "source": "sa435"
+    },
+    {
+     "source": "sa436"
+    },
+    {
+     "source": "main",
+     "box": [
+      214,
+      260,
+      296,
+      332
+     ],
+     "h": [
+      -12,
+      -4.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -4.5,
+     "why": "the Quadrangle plaza and the room ceilings over the sunk rooms"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "door lintels of the sunk rooms and the residential-area lift cage, over the passages below them"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "en_wa01",
+      "en_wa02",
+      "en_wa03",
+      "en_wa04",
+      "en_wa05"
+     ],
+     "why": "the outer ring wall of the city, which the game map draws; no floor under it"
+    }
+   ]
+  },
+  {
+   "name": "L2",
+   "why": "the palace deck that stands over the stair down at the palace gate",
+   "target": [
+    {
+     "source": "main",
+     "level": 1,
+     "h": [
+      4,
+      10
+     ]
+    },
+    {
+     "source": "main",
+     "level": 2,
+     "h": [
+      8,
+      10
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the palace roofs over the deck"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "en_wa01",
+      "en_wa02",
+      "en_wa03",
+      "en_wa04",
+      "en_wa05"
+     ],
+     "why": "the outer ring wall of the city, which the game map draws; no floor under it"
+    }
+   ]
+  }
+ ]
+}
