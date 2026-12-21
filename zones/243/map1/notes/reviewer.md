@@ -1,8 +1,10 @@
-# Review 1, map 243 (Ru'Lude Gardens)
+# Review 2, map 243 (Ru'Lude Gardens)
+
+All nine findings from review 1 are fixed, and I raised none this round.
 
 What I am unsure of:
 
-- Sunk rooms. I followed the surveyor's and cartographer's handoffs: rooms 431-436 lie about 9 yalms under a flat plaza that people walk on (L0 reads -0.08 over all of them). If the plaza over them is in fact a roof nobody walks on, the high finding on the -3 room walls (wall-tc3375, wall-t81cfa and the others) is wrong. But reach does not list that plaza as floor nobody reaches.
-- Audience hall. svgq reach splits the palace from the plaza at the inner rectangle of the hall (wall-t8aa3f). I take that as the deck's own edge over the hall floor, which runs on beneath it, and did not raise it. The corridor cut by wall-ta5fc3 is a real cut.
-- Palace gold fill. The game map does fill these blocks gold. My finding asks to keep the fill but let the walls, the room outlines and the door gaps read through it. That may need compose to draw walls over landmarks, rather than the decorator.
-- Ring east arc: I judged it from the height map. The walk and the rim may be meant narrower than I measured.
+- F003: I accepted the cartographer's width for the ring's east walk. measure profile at y 815 shows it only about 5 px wide, so my review-1 reading of 20 px was wrong.
+- ah.counter is drawn just west of the auction house wall, over ground with no floor. It follows the game map's gold bar, so I left it.
+- Residential Area sits over the ring and ramp lines. labels says it touches them; I accepted this because the game map sets its names the same way.
+- Sunk rooms: as in review 1, everything here assumes people walk on the plaza above rooms 431-436.

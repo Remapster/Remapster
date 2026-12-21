@@ -40,6 +40,52 @@
     "H-11": "The exit passage to Upper Jeuno is open at z6r0, with the way beyond in context (floor-4). The exit arrow and label float far south of it (low). ramp.inner and ramp.outer end at d2."
    },
    "summary": "The map has the whole of Ru'Lude Gardens in the game map's composition: the palace, the ring, the audience hall, the plaza with its stacked embassies, and the rings and platforms as outlines. Two drawing faults mislead a player. wall-ta5fc3 shuts the corridor from the Quadrangle to the palace, and the traced walls of the sunk rooms stand as solid boxes on the flat plaza. The palace gold fill also hides its walls and doors. The east arc of the ring, the palace court beds and a few small joins and labels need work."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-21T05:36Z",
+   "reviewed": {
+    "decor.svg": "b469b02ca8c380f4b45ee282fedaaf5dba3ad7d4",
+    "drawing.svg": "955f3cd5bb6e6d10826e595909b21c5717de7304",
+    "labels.json": "683f81f50430cebbe908c9fe7682645df0341db6",
+    "map.svg": "1c26867df64f6b63263e01fb8b46b21175956494"
+   },
+   "coverage": {
+    "G-4": "Only the city ring arcs, as the game map has them. Clean.",
+    "G-5": "plinth.palace.w and the end of bridge.north are outlines. The palace west edge in d4 is joined. Clean.",
+    "H-4": "The palace north block: three gold fills inside the walls of rooms 441 and 440 and the hall, with palace.throne in the hall, as the game map draws it. The walls read. Clean.",
+    "H-5": "The court has its four beds round the cross. The hall's south front shows the gap at door _6rc. The court walls are joined. Clean.",
+    "I-4": "The ring arcs and the palace east edge wall-t9e6cf. Clean.",
+    "I-5": "plinth.palace.e and the two ramp arcs, as the game map has them. wall-t3fd36 is joined. Clean.",
+    "G-6": "The west arc of the ring now runs as joined lines (wall-t50f65 alone from wall-t33297). room438.fill sits inside room 438's outline, and the opening east at door _6ra shows. bridge.north is an outline. Clean.",
+    "G-7": "The ring band runs on joined to the south-west, with the buttress jogs. The bottom of room 438 shows its outline under the fill. Clean.",
+    "H-6": "The corridor south from the court, with the hidden side walls under the deck, and the stepped top of the hall. Clean.",
+    "H-7": "The audience hall's inner rectangle and throne pits follow the game map. The walls are joined. Clean.",
+    "I-6": "The east arc of the ring is joined (F003). room439.fill sits inside room 439's outline, and the opening west at door _6rb shows. ramp.inner is clean.",
+    "I-7": "The east and south-east arcs of the ring are joined. The bottom of room 439 shows its outline. Clean.",
+    "F-8": "The auction house is walled all round now (F004). The leader dot sits in the hall. ah.counter is set just west of wall-t8e529, where the game map has its gold bar; there is no floor under it, but it follows the game map and misleads nobody.",
+    "G-8": "plinth.ah, and the north wall of the plaza with the opening to the stair. Clean.",
+    "F-9": "The south part of the auction house with ah.counter-foot inside wall-tbac8e. platform.southwest is an outline. Clean.",
+    "G-9": "Room 433 shows only its outline over the plaza now (wall-ta4850 removed, F006). room433.basin and the San d'Oria leader are right. The walls at door _6r3 are joined. Clean.",
+    "H-8": "The corridor to the palace is open (F005). Quadrangle sits clear between the walls. The walls of the corridor south to the lower court are joined. Clean.",
+    "I-8": "The east arm of the plaza shows only room 436's outline floor-15 now (F006). The north edge wall-t6c2e7 against the -9 stair is right. Clean.",
+    "H-9": "The lower court, its passage east and quad.plinth. The south edge of the court and the bar floor-24 were redrawn (F007); see H-10.",
+    "I-9": "Room 435 shows as an outline only. wall-tcc2c5 is a real edge onto the -9 strip. The Windurst leader ends in the room. Clean.",
+    "G-10": "The bottom of room 433, and room 434 as an outline. wall-tb720d is now the plaza's real south edge along y 1280 (F006). plinth.sw is clean.",
+    "H-10": "Room 431 is an outline over the flat south plaza, and wall-t29949.2 is gone. The court corridor at c1-d1 is redrawn simply (F007). The Bastok leader follows the game map. The corridor to the exit is walled.",
+    "G-11": "Only the Bastok leader and the start of the Upper Jeuno label. The free bridge in the texture is not on the game map and holds no floor, so leaving it out is right. Clean.",
+    "H-11": "The exit passage is open at z6r0, with the arrow inside it, and the way beyond is in context. Upper Jeuno is set just below it, between the ring lines. Clean.",
+    "I-10": "Room 432 is an outline only now (wall-t1f7a2 gone). wall-1 along y 1283 is the plaza's real south edge. The lift gold fill sits inside its walls, as the game map has it, and the residential arrow starts at the lift. Clean.",
+    "I-11": "The two ramp arcs come in to the exit passage as outlines. Residential Area is set across the ring lines, as the game map sets its own names. Clean.",
+    "G-12": "Only the two city ring arcs, which follow the game map's arcs and the wall in the texture. Clean.",
+    "H-12": "Only the two city ring arcs, which follow the game map's arcs and the wall in the texture. Clean.",
+    "G-13": "Empty, past the outer ring, as the game map is. Clean.",
+    "H-13": "Empty, past the outer ring, as the game map is. Clean.",
+    "I-12": "Only the two city ring arcs, as the game map has them. Clean.",
+    "I-13": "Empty, past the outer ring. Clean."
+   },
+   "summary": "Every finding from review 1 is fixed. The corridor to the palace is open, the plaza over the sunk rooms shows only their outlines, the palace's gold fills sit inside its walls, and the ring, the court beds and the exit labels read as on the game map. I found nothing new that needs another round. The map would guide a player."
   }
  ],
  "findings": [
@@ -61,7 +107,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "palace.hall fill hides the palace's walls, rooms 440 and 441 and their doors",
@@ -91,6 +137,13 @@
       "ah.counter-foot",
       "lift"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The palace block now has three gold fills (room441.fill, palace.hall, room440.fill), each inside its outline. The walls, the room outlines and the gaps at _6rc and _6re show. palace.throne lies inside the hall. room438.fill and room439.fill are checked in G-6 and I-6."
     }
    ]
   },
@@ -106,7 +159,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Planted beds of the palace court are missing",
@@ -131,6 +184,13 @@
       "court.bed.sw",
       "court.bed.se"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four court.bed shapes now sit round the paved cross, where the texture shows the tree beds and the game map draws its cross."
     }
    ]
   },
@@ -154,7 +214,7 @@
    ],
    "severity": "med",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "East arc of the ring walk is broken into unjoined pieces and drawn too narrow",
@@ -185,6 +245,13 @@
       "wall-t33297",
       "wall-tbe181"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The east arc is now one inner edge (wall-t956a8) and one unbroken walk/rim line (wall-t9cea5), joined to wall-t6f673 and wall-tf343c, and it reads as a ring. On the width, the cartographer is right: measure profile at y 815 gives the -2 walk only from x 1170 to 1175 and the rim from 1176 to 1179, with void west of it. My first reading was wrong. wall-t6078b still ends 5.8 px short of wall-tcdc86 and wall-td5bdc at both ends (lint), but that is a small blemish."
     }
    ]
   },
@@ -204,7 +271,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "North-west niche of the auction house has no wall",
@@ -226,6 +293,13 @@
      "changed": [
       "wall-t29bc9"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t29bc9 now goes round the north niche of the auction house, to the top of wall-t8e529. The corner is closed."
     }
    ]
   },
@@ -244,7 +318,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "wall-ta5fc3 closes the corridor between the Quadrangle and the palace",
@@ -266,6 +340,13 @@
      "changed": [
       "wall-ta5fc3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-ta5fc3 is gone. The corridor from the Quadrangle north to the ring gate is open in the map."
     }
    ]
   },
@@ -289,7 +370,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Walls of the sunk rooms drawn as solid walls on the flat plaza",
@@ -319,6 +400,13 @@
       "wall-t4c107",
       "wall-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Over the east plaza only the outlines of rooms 435 and 436 (floor-14, floor-15) and the passage floor-22 show. The walls left round them stand on real edges: wall-tcc2c5 at x 1142 has the plaza at 1.5 yalms to its west and the -9 strip to its east (measure profile at y 1200), and the west edge at x 1101 has void beyond it. Rooms 431-434 are checked in G-9, G-10, H-10 and I-10."
     }
    ]
   },
@@ -345,7 +433,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Short wall pieces at the stair heads north of room 431 do not join",
@@ -382,6 +470,13 @@
       "wall-t0484a",
       "wall-t29949.1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The place is now a lower corridor drawn as a U (wall-t6ba7b), with the plaza edge along y 1236 (wall-t44a64, wall-t470bb) and the bar floor-24. It reads cleanly. Lint leaves one 4 px gap, wall-t6ba7b to wall-2 at (1052, 1200), which is too small to matter."
     }
    ]
   },
@@ -401,7 +496,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Exit labels float far south of their exits",
@@ -424,6 +519,13 @@
       "exit.zone_line:z6r0",
       "exit.residential:zmrm"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The Upper Jeuno arrow runs in the exit passage, with the name just below it at y 1404-1454. The Residential Area arrow starts at the lift, with its name right below. The ring lines run behind it, as on the game map."
     }
    ]
   },
@@ -442,7 +544,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Upper Auction House leader ends off the floor",
@@ -464,6 +566,13 @@
      "changed": [
       "auction-house"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The leader starts at (800, 1055) on the auction house floor inside the curved counter. It runs north and then west, crossing only the niche wall on its way out."
     }
    ]
   }
