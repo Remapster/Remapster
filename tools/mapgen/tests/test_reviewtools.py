@@ -52,6 +52,63 @@ def run_q(*args):
     return code, out.getvalue()
 
 
+class TestReachByLevel(unittest.TestCase):
+    """2026-12-21 (234, 243): a bar drawn over the street and a room's outline under the street split nothing."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.dir)
+        with open(os.path.join(self.dir, 'frame.json'), 'w') as fh:
+            json.dump({'px_per_yalm': 4.0, 'units': 'px'}, fh)
+
+    def drawing(self, body):
+        p = os.path.join(self.dir, 'drawing.svg')
+        with open(p, 'w') as fh:
+            fh.write(svg(body))
+        return Q.Doc(p)
+
+    STREET = ('<path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" d="M200,200 L800,200 L800,400 '
+              'L200,400 Z"/>')
+
+    def test_a_bar_over_the_street(self):
+        d = self.drawing(self.STREET + '<path id="floor-2" data-layer="floor-L1" class="rm-f-floor_built" '
+                         'd="M480,180 L520,180 L520,420 L480,420 Z"/>'
+                         '<polyline id="wall-a" points="480,180 480,420"/><polyline id="wall-b" points="520,180 520,420"/>')
+        r = R.reach(d, [], start=(250, 300))
+        self.assertEqual(r['islands'], [])
+        self.assertEqual(sorted(x['line'] for x in r['set_aside']), ['wall-a', 'wall-b'])
+        self.assertTrue(R.reach_text(r)[0].startswith('reach: OK'))
+        self.assertIn('not a split: wall-a, the edge of an upper floor drawn over lower floor', '\n'.join(R.reach_text(r)))
+
+    def test_a_wall_across_the_street_still_splits(self):
+        d = self.drawing(self.STREET + '<polyline id="wall-c" points="500,180 500,420"/>')
+        r = R.reach(d, [], start=(250, 300))
+        self.assertEqual(len(r['islands']), 1)
+        self.assertEqual(r['set_aside'], [])
+        first = R.reach_text(r)[0]
+        self.assertTrue(first.startswith('reach: NOT OK, 1 problem: island '), first)
+
+    def test_a_room_under_the_street(self):
+        import numpy as np
+        from PIL import Image
+        arr = np.zeros((512, 512, 4), np.uint8)
+        arr[..., 0], arr[..., 3] = 128, 255                     # the street at 0 everywhere (-10 to 10 yalm)
+        Image.fromarray(arr).save(os.path.join(self.dir, 'heightmap.L0.webp'), lossless=True)
+        with open(os.path.join(self.dir, 'heightmap.L0.json'), 'w') as fh:
+            json.dump({'size': [512, 512], 'tiles': None, 'height': {'min': -10.0, 'max': 10.0}}, fh)
+        body = (self.STREET + '</g><g id="room-7"><polyline id="floor-9" data-layer="interiors" '
+                'points="480,180 520,180 520,420 480,420"/>')
+        from shapely.geometry import box as box_
+        rooms = [({'properties': {'kind': 'interior', 'sub_area': 7, 'h': [-6.0, -4.0]}}, box_(482, 182, 518, 418))]
+        r = R.reach(self.drawing(body), [], start=(250, 300), walkable=rooms)
+        self.assertEqual(r['islands'], [])
+        self.assertEqual(r['set_aside'], [{'line': 'floor-9', 'why': 'the outline of room-7, under the floor drawn over it'}])
+        rooms[0][0]['properties']['h'] = [-1.0, 0.5]             # at the street's height: its outline is a wall
+        r = R.reach(self.drawing(body), [], start=(250, 300), walkable=rooms)
+        self.assertEqual(r['set_aside'], [])
+        self.assertEqual(len(r['islands']), 1)
+
+
 class TestReachPortJeuno(unittest.TestCase):
     """svgq reach on the committed 246 map: the Qufim exit (z6u4) is cut off before the fix and joined after it."""
 
@@ -223,6 +280,8 @@ class TestMadeUp(unittest.TestCase):
         self.assertIn('door d0 at 204,100 B-1/a2: shut; it was open in', out)
         self.assertIn('1 door open in', out)
         self.assertIn('and shut now: d0', out)
+        self.assertEqual(out.splitlines()[0], 'doors: NOT OK, 1 door to look at: d0 shut (shut since the round '
+                                              'started) at B-1/a2')                  # verdict first (2026-12-21)
         code, out = run_q('doors', '-f', os.path.join(self.tmp, 'drawing.svg'), '--box', 0, 90, 400, 110)
         self.assertNotIn('SHUT SINCE', out)                                  # no previous/ beside it
 

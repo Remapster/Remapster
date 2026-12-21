@@ -2,8 +2,9 @@
 
     svgq reach [--from exits | --from X Y] [--gap PX] [--walkable FILE]
         floods the drawn floor from each exit's zone line: which exits the drawn floor joins, the walled-off islands
-        of drawn floor (over --island yalm², 9 by default) with their box and cells, and, with a walkable.geojson
-        (beside the drawing in the repository; never in a sandbox), the walls that cut one data floor piece in two.
+        of drawn floor (over --island yalm², 9 by default) by area with their box and cells, and, with a
+        rooms.geojson or walkable.geojson beside the drawing, the walls that cut one data floor piece in two. Its
+        first line is the verdict, OK or NOT OK, naming every problem.
     svgq doors [--box X0 Y0 X1 Y1] [--was FILE]
         each door of features.geojson: the lines that cross its box, the drawn opening against the door's width, and
         open / narrow / shut / wall through / no line; and the doors open in the drawing the round started from
@@ -16,7 +17,12 @@ They report and never refuse: no pass or fail, nothing is written.
 
 reach. The drawn floor is every floor piece (floor-L<k>, context, a closed interiors piece) and, for a room outline in
 interiors that is open (at its doors), the hull of the outline. All levels lie in one plane: a floor drawn over another
-joins it, and so do pieces less than --gap px apart (a doorway drawn between two pieces). Walls block (walls, a room outline's lines, buildings); hidden walls (walls-hidden) do not. An opening
+joins it, and so do pieces less than --gap px apart (a doorway drawn between two pieces). Walls block (walls, a room outline's lines, buildings); hidden walls (walls-hidden) do not.
+Two kinds of line split nothing, as they lie on another level than the floor they cross (2026-12-21): a wall along the
+edge of an upper floor (floor-L1 and up) drawn over lower drawn floor, such as a bar over the street, and the outline
+of a room that floor drawn outside rooms covers for at least half, and whose floor lies 2 yalm or more under the
+highest floor the height maps show over it (a room under the street). The report names them. An island on a piece of floor behind a door that brief.md names, or bounded by a line
+changed since the round started, says so. An opening
 narrower than --gap px (default 1 yalm) counts as shut. An exit is a zone line that is not an arrival; the flood starts
 on the drawn floor within --near px of it (default 1 yalm). The exits that share the region most exits reach (or
 --from X Y's region) are reachable; the others are cut off, and say which other exits they share a region with. An
@@ -35,6 +41,7 @@ Cells are the map's grid: A-1 to O-15, 128 px from 64 px; a point's sub-cell (a-
 import json
 import math
 import os
+import re
 
 import numpy as np
 import shapely
@@ -160,6 +167,99 @@ def floor_and_walls(d, seam=0.0):
     return floor, walls
 
 
+UPPER_EDGE = 0.7           # of a line's length along an upper floor's edge, for it to be that floor's edge
+OVER_LOWER = 0.5           # of its length over lower drawn floor, for that floor to run on under it
+UNDER_DH = 2.0             # yalm: a room whose floor tops lie this far under the floor seen over it is under it
+OVER_ROOM = 0.5            # of a room's outline hull that floor drawn outside rooms must cover, for it to lie over it
+
+
+def top_heights(folder):
+    """(heights, px per raster pixel) of the highest floor seen at each place over every height map beside the
+    drawing (heightmap.<layer>.json and its picture), or None."""
+    import glob
+    try:
+        import ximap
+    except ImportError:
+        return None
+    best = None
+    for side_path in sorted(glob.glob(os.path.join(folder, 'heightmap.*.json'))):
+        name = os.path.basename(side_path)[:-len('.json')]
+        try:
+            with open(side_path, encoding='utf-8') as fh:
+                side = json.load(fh)
+            w, h = side['size']
+            arr = ximap.read_window(folder, name, 0, 0, w, h, side)
+            lo, hi = side['height']['min'], side['height']['max']
+        except (OSError, KeyError, ValueError):
+            continue
+        f = lo + arr[..., 0].astype(float) / 255 * (hi - lo)
+        f[arr[..., 3] == 0] = np.nan
+        if best is None:
+            best = f
+        elif best.shape == f.shape:
+            best = np.fmax(best, f)
+    return (best, Q.SIZE / best.shape[1]) if best is not None else None
+
+
+def set_aside(d, walls, gap, rooms=None, heights=None):
+    """(blocking lines, [{line, why}]) for a reach by level (2026-12-21): a line along the edge of an upper floor
+    (floor-L1 and up) drawn over lower drawn floor is that upper floor's edge, and the lower floor runs on under it;
+    a room outline whose room (`rooms`: {sub_area: [low, high]}) floor drawn outside rooms covers (OVER_ROOM), and
+    which lies UNDER_DH or more under the highest floor the height maps show over it (`heights`), is under that floor. Neither splits the floor it lies under."""
+    upper = [it.area for it in d.items if Q.FLOOR_LAYER.match(it.layer) and it.layer != 'floor-L0'
+             and not it.area.is_empty]
+    lower = [it.area for it in d.items if it.layer in ('floor-L0', 'context') and not it.area.is_empty]
+    edge = shapely.union_all([g.boundary for g in upper]).buffer(gap) if upper and lower else None
+    low = shapely.union_all(lower).buffer(gap) if edge is not None else None
+    Y = Q.px_per_yalm(d.path)
+    under = set()
+    over = [it.area for it in d.items if (Q.FLOOR_LAYER.match(it.layer) or it.layer == 'context')
+            and not it.area.is_empty and not (it.area_id or '').startswith('room-')]
+    street = shapely.union_all(over) if over else None
+    if rooms and heights is not None:
+        f, s = heights
+        for it in d.items:
+            sa = (it.area_id or '').removeprefix('room-')
+            if it.layer != 'interiors' or not sa.isdigit() or int(sa) not in rooms or it.area_id in under:
+                continue
+            hull = shapely.convex_hull(shapely.union_all([it.area, *it.lines]))
+            if hull.area <= 0 or street is None or hull.intersection(street).area < OVER_ROOM * hull.area:
+                continue                              # no floor drawn over the room
+            x0, y0, x1, y1 = (max(int(v / s), 0) for v in hull.bounds)
+            ys, xs = np.mgrid[y0:min(y1 + 1, f.shape[0]), x0:min(x1 + 1, f.shape[1])]
+            inside = shapely.contains_xy(hull, (xs + 0.5) * s, (ys + 0.5) * s)
+            win = f[ys[inside], xs[inside]]
+            seen = win[np.isfinite(win)]
+            if seen.size and rooms[int(sa)][1] + UNDER_DH <= float(np.median(seen)):
+                under.add(it.area_id)
+    keep, aside = [], []
+    for it, ln in walls:
+        why = None
+        if it.layer == 'interiors' and it.area_id in under:
+            why = f'the outline of {it.area_id}, under the floor drawn over it'
+        elif edge is not None and it.layer == 'walls' and ln.length > 0 and \
+                ln.intersection(edge).length >= UPPER_EDGE * ln.length and \
+                ln.intersection(low).length >= OVER_LOWER * ln.length:
+            why = 'the edge of an upper floor drawn over lower floor'
+        if why:
+            if {'line': it.name, 'why': why} not in aside:
+                aside.append({'line': it.name, 'why': why})
+        else:
+            keep.append((it, ln))
+    return keep, aside
+
+
+def room_heights(walkable):
+    """{sub_area: [low, high]} of the rooms' floors in walkable.geojson or rooms.geojson ([(feature, geometry)])."""
+    out = {}
+    for f, _ in walkable or []:
+        p = f.get('properties') or {}
+        if p.get('kind') == 'interior' and p.get('sub_area') is not None and p.get('h'):
+            lo, hi = out.get(p['sub_area'], [math.inf, -math.inf])
+            out[p['sub_area']] = [min(lo, p['h'][0]), max(hi, p['h'][1])]
+    return out
+
+
 class Raster:
     """A px area drawn at `k` raster cells a px: fill polygons, burn lines, label regions."""
 
@@ -237,10 +337,12 @@ def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable
     gap = Y if gap is None else gap
     near = Y if near is None else near
     floor, walls = floor_and_walls(d, seam=gap / 2)
+    walls, aside = set_aside(d, walls, gap, room_heights(walkable), top_heights(os.path.dirname(os.path.abspath(d.path)))
+                             or top_heights(os.path.dirname(os.path.dirname(os.path.abspath(d.path)))))
     ex = exits(feats)
     min_area = island * Y * Y
     out = {'file': d.label, 'gap_px': round(gap, 2), 'near_px': round(near, 2), 'island_px2': round(min_area, 1),
-           'exits': [], 'islands': [], 'splits': None}
+           'exits': [], 'islands': [], 'splits': None, 'set_aside': aside, 'from': 'exits'}
     if floor.is_empty:
         out['exits'] = [{'id': i, 'reachable': False, 'why': 'nothing drawn as floor'} for i, _, _ in ex]
         return out
@@ -382,25 +484,69 @@ def splits(walkable, walls, gap, min_area, k):
 
 
 def reach_text(r):
-    t = [f'{r["file"]}: reach from {"the exits" if r["from"] == "exits" else "%s,%s (%s)" % (Q.fmt(r["from"]["at"][0]), Q.fmt(r["from"]["at"][1]), r["from"]["cell"])}'
-         f' (openings under {r["gap_px"]:.1f} px count as shut)']
+    """The report, verdict first (2026-12-21): its first line says OK or NOT OK and names every problem, so no `head`,
+    `tail` or `grep` hides one; the details follow, islands by area."""
+    cut = [e for e in r['exits'] if not e['reachable']]
+    probs = [f'exit {e["id"]} not reachable' for e in cut]
+    probs += [f'island {i["area_yalm2"]} yalm² at {i["cell"]}' + (f' ({"; ".join(i["flags"])})' if i.get('flags') else '')
+              for i in r['islands']]
+    probs += [f'{s["wall"]} cuts data floor {s["piece"]} at {s["cell"]}' for s in r['splits'] or []]
+    t = [(f'reach: NOT OK, {len(probs)} problem{"s" * (len(probs) != 1)}: ' + '; '.join(probs)) if probs else
+         f'reach: OK: all {len(r["exits"])} exits reachable, no island'
+         + ('' if r['splits'] is None else ', no wall cuts a data floor piece')]
+    t.append(f'{r["file"]}: reach from {"the exits" if r["from"] == "exits" else "%s,%s (%s)" % (Q.fmt(r["from"]["at"][0]), Q.fmt(r["from"]["at"][1]), r["from"]["cell"])}'
+             f' (openings under {r["gap_px"]:.1f} px count as shut)')
     for e in r['exits']:
         dest = f' to zone {e["dest_zone"]}' if e.get('dest_zone') is not None else ''
         where = f'  at {Q.fmt(e["at"][0])},{Q.fmt(e["at"][1])} {e["cell"]}' if 'at' in e else ''
         t.append(f'  exit {e["id"]}{dest}: ' + ('reachable' if e['reachable'] else f'NOT reachable: {e["why"]}') + where)
     for i in r['islands']:
         t.append(f'  island {i["area_yalm2"]} yalm² at {i["cell"]}, box {Q.fmt_box(i["box"])}, cells '
-                 f'{" ".join(i["cells"])}; walls round it: {", ".join(i["walls"]) or "-"}')
+                 f'{" ".join(i["cells"])}; walls round it: {", ".join(i["walls"]) or "-"}'
+                 + ''.join(f'; {x}' for x in i.get('flags', [])))
     if r['splits'] is not None:
         for s in r['splits']:
             t.append(f'  {s["wall"]} cuts data floor {s["piece"]} at {s["cell"]} ({Q.fmt(s["at"][0])},{Q.fmt(s["at"][1])}):'
                      f' {s["parts"]} parts, {s["joined_without"]} without it')
-    n_cut = sum(1 for e in r['exits'] if not e['reachable'])
-    t.append(f'  {len(r["exits"])} exits, {n_cut} not reachable; {len(r["islands"])} islands'
+    for a in r.get('set_aside', []):
+        t.append(f'  not a split: {a["line"]}, {a["why"]}')
+    t.append(f'  {len(r["exits"])} exits, {len(cut)} not reachable; {len(r["islands"])} islands'
              + (f'; {len(r["splits"])} walls cut a data floor piece' if r['splits'] is not None
                 else '; no walkable.geojson: data floor cuts not looked for')
-             + (' (the rooms\' floors only: the street\'s is not in this folder)' if r.get('rooms_only') else ''))
+             + (' (the rooms\' floors only: the street\'s is not in this folder)' if r.get('rooms_only') else '')
+             + (f'; {len(r["set_aside"])} lines of another level split nothing' if r.get('set_aside') else ''))
     return t
+
+
+BEHIND = re.compile(r'Floor behind a door: ([\d.]+) yalm² at \((\d+), (\d+)\) to \((\d+), (\d+)\)')
+
+
+def flag_islands(r, path, d):
+    """Mark each island that lies on a piece of floor behind a door the brief beside the drawing names, or that a line
+    changed since the round started (svgq doors' --was drawing) bounds: the places a round 2 came from."""
+    behind = []
+    p = beside(path, 'brief.md')
+    if p:
+        with open(p, encoding='utf-8') as fh:
+            for m in BEHIND.finditer(fh.read()):
+                behind.append((m.group(1), box(*(float(v) for v in m.groups()[1:]))))
+    was = before_of(path)
+    changed = set()
+    if was and r['islands']:
+        old = Q.Doc(was)
+        if set(old.by_id) & {it.id for it in d.items if it.layer in BLOCKING}:   # not the first round's empty start
+            for it in d.items:
+                o = old.by_id.get(it.id) if it.id else None
+                if it.id and (o is None or o.get('d') != it.el.get('d') or o.get('points') != it.el.get('points')):
+                    changed.add(it.id)
+    for i in r['islands']:
+        flags = [f'on the brief\'s floor behind a door ({a} yalm² at {Q.fmt_box(list(b.bounds))})'
+                 for a, b in behind if b.intersects(box(*i['box']))]
+        edited = sorted(set(i['walls']) & changed)
+        if edited:
+            flags.append(f'bounded by lines changed this round: {", ".join(edited)}')
+        if flags:
+            i['flags'] = flags
 
 
 def cmd_reach(a):
@@ -425,6 +571,7 @@ def cmd_reach(a):
               island=a.island, k=a.scale, walkable=walk)
     if p and os.path.basename(p) == 'rooms.geojson':     # a sandbox's: what it may see of the data floor
         r['rooms_only'] = True
+    flag_islands(r, d.path, d)
     Q.emit(a, r, reach_text(r))
 
 
@@ -567,6 +714,10 @@ def cmd_doors(a):
     if shut:
         text.append(f'{len(shut)} door{"s" * (len(shut) > 1)} open in {Q.show_path(before)} and shut now: '
                     f'{", ".join(sorted(shut))}')
+    odd = [r for r in rows if r['status'] != 'open' or r['id'] in shut]       # verdict first (2026-12-21)
+    text.insert(0, (f'doors: NOT OK, {len(odd)} door{"s" * (len(odd) != 1)} to look at: ' + '; '.join(
+        f'{r["id"]} {r["status"]}{" (shut since the round started)" if r["id"] in shut else ""} at {r["cell"]}'
+        for r in odd)) if odd else f'doors: OK: all {len(rows)} doors open')
     Q.emit(a, rows, text)
 
 

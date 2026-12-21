@@ -36,6 +36,8 @@ LABEL_DIST = 48.0         # map units from the anchor to the label centre
 ARROW_GAP, ARROW_LEN = 23.0, 21.0
 LABEL_WRAP = 80.0
 GRID_FRAME = (16.0, 496.0)  # map units: the grid's frame (64 to 1984 px), draw.grid_lines; a label's text stays inside
+FRAME_MARGIN = 1.0          # map units (4 px) a label's text keeps inside the frame (2026-12-21; svgq's FRAME_MARGIN)
+TEXT_EM, TEXT_PAD = 0.6, 0.5    # the text's real width in font sizes a glyph, and a margin (map units): svgq's
 MARKER_PAIR_PX = 250      # 2048 px: a generated marker this close to a hand-placed one of its family is the same one
 ORNAMENTS_DIR = 'metadata/ornaments'
 
@@ -335,8 +337,10 @@ def label_in_frame(o, frame, tokens, zone_name):
     lay = D.label_layout(o, frame, tokens, zone_name)
     if lay is None:
         return o
-    lo, hi = GRID_FRAME
+    lo, hi = GRID_FRAME[0] + FRAME_MARGIN, GRID_FRAME[1] - FRAME_MARGIN
     x0, y0, x1, y1 = lay['box']
+    grow = (x1 - x0) * (TEXT_EM / D.GLYPH_EM - 1) / 2 + TEXT_PAD     # the real text runs wider than compose's average
+    x0, x1 = x0 - grow, x1 + grow
     shift = [lo - a if a < lo else (hi - b if b > hi else 0.0) for a, b in ((x0, x1), (y0, y1))]
     if any(shift):
         lb = o['label']

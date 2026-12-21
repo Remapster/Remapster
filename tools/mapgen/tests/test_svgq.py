@@ -232,6 +232,9 @@ class EditTests(Folder):
         got = json.loads(self.run_q('rm', 'wall-5', 'wall-6', 'wall-7', 'wall-8', 'wall-9', 'wall-word', '--json'))
         self.assertEqual(got['removed'], ['wall-5', 'wall-6', 'wall-7', 'wall-8', 'wall-9', 'wall-word'])
         self.assertIn('6 of them named in no open finding', got['warning'])
+        shutil.copyfile(self.path('drawing.svg'), self.path('out', 'drawing.svg'))
+        self.assertTrue(self.run_q('rm', 'wall-5', 'wall-6', 'wall-7', 'wall-8', 'wall-9', 'wall-word')
+                        .startswith('WARNING: '), 'first, so no head or tail hides it')
         self.assertNotIn('wall-9', self.text('out', 'drawing.svg'))           # removed all the same
 
     def test_wrong_ids_and_values_write_nothing(self):
@@ -379,6 +382,35 @@ class LabelTests(Folder):
         self.assertIn('grid line y=320 (the line between rows 2 and 3) runs through it', text)
         self.assertIn('0 of 1 labels', text)
         self.run_q('labels', '--label', 'nope', code=2)
+
+    def test_verdict_first_and_the_new_rules(self):
+        """2026-12-21: the first line says OK or NOT OK and names each label's problems; a label 3 px or less from a wall,
+        within 4 px of the frame, or over water (but a water name) is NOT OK; the text is measured 0.6 em a glyph."""
+        first = self.run_q('labels').splitlines()[0]
+        self.assertTrue(first.startswith('labels: NOT OK, 2 of 3: '), first)
+        self.assertIn('place.across grid line y=320', first)
+        self.assertIn('shop.gems touches the room outline floor-4', first)
+        lab = lambda x, y, t='place', text='Gate': {'id': 'x', 'type': t, 'anchor': {'map': [x, y]},
+                                                     'label': {'text': text}}
+        wall = Q.Doc(self.path('drawing.svg'))
+        r = Q.label_rows([lab(300, 278)], [wall])[0]                          # its text 1.6 px above the wall at y 300
+        lay = Q.label_layout(lab(300, 278))
+        self.assertGreater(Q.text_shape(lay).bounds[2] - Q.text_shape(lay).bounds[0],
+                           lay['box'][2] - lay['box'][0])                      # wider than compose's average
+        self.assertEqual(r['walls'], [])
+        self.assertFalse(r['ok'])
+        self.assertLess(r['close'][0]['px'], Q.LABEL_CLEAR)
+        self.assertTrue(Q.label_rows([lab(300, 262)], [wall])[0]['ok'])        # 10 px clear
+        edge = Q.label_rows([lab(80, 200)], [])[0]                             # its text past x = 68
+        self.assertEqual(edge['off_frame'], ['left'])
+        self.assertFalse(edge['ok'])
+        sea = '<svg xmlns="http://www.w3.org/2000/svg"><g id="w"><rect id="sea" data-layer="water" x="900" y="900" ' \
+              'width="300" height="300"/></g></svg>'
+        with open(self.path('sea.svg'), 'w') as fh:
+            fh.write(sea)
+        wet = Q.Doc(self.path('sea.svg'))
+        self.assertTrue(Q.label_rows([lab(1000, 1010)], [wet])[0]['over_water'])
+        self.assertFalse(Q.label_rows([lab(1000, 1010, 'water_name', 'Bay')], [wet])[0]['over_water'])
 
     def test_gridlines_of_a_turned_label(self):
         """Fixes of 2026-12-20, 7 (246's F016): a label turned on its side has the vertical line between two columns along

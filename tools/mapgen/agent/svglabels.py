@@ -453,6 +453,16 @@ def leader_notes(r):
     return out
 
 
+def leader_problems(r):
+    """The notes of a leader report that go against the rules (not those that say it ends well or that its floor is
+    unknown): what the verdict line names."""
+    if r.get('leader') is None:
+        return [r.get('problem', 'no leader')]
+    ok = ('ends on room ', 'room ')
+    return [x for x in r['notes'] if not x.startswith(ok) and not (x.startswith('crosses 1 line:')
+                                                                    and '(one line may be crossed' not in x)]
+
+
 def cmd_leaders(a):
     labels = Q.read_labels(Q.labels_file(a))
     ds = Q.docs(a)
@@ -489,6 +499,10 @@ def cmd_leaders(a):
     text.append(f'{len(rows)} leaders. Rules: ends on its room\'s data floor; crosses at most one line (its own '
                 f'outline, or the street edge); never along a line (<{ALONG_PX:g} px for >{ALONG_LEN:g} px) nor beside '
                 f'another leader (<{BESIDE_PX:g} px)')
+    bad = [(r['id'], leader_problems(r)) for r in rows]
+    bad = [(i, p) for i, p in bad if p]               # verdict first (2026-12-21): every problem on the first line
+    text.insert(0, (f'leaders: NOT OK, {len(bad)} of {len(rows)}: ' + '; '.join(f'{i} {", ".join(p)}' for i, p in bad))
+                if bad else f'leaders: OK: all {len(rows)} leaders keep the rules')
     Q.emit(a, rows, text)
 
 
@@ -608,7 +622,8 @@ def rank(lab, anchor, target, scene, area, radius, step, clear, soft, avoid, kee
     cx, cy = (tx + dx).ravel(), (ty + dy).ravel()
     dist = np.hypot(cx - tx, cy - ty)
     x0, y0 = cx - w / 2, cy - h / 2
-    ok = (dist <= radius) & (x0 >= FRAME[0]) & (y0 >= FRAME[0]) & (x0 + w <= FRAME[1]) & (y0 + h <= FRAME[1])
+    lo, hi = FRAME[0] + Q.FRAME_MARGIN, FRAME[1] - Q.FRAME_MARGIN
+    ok = (dist <= radius) & (x0 >= lo) & (y0 >= lo) & (x0 + w <= hi) & (y0 + h <= hi)
     idx = np.nonzero(ok)[0]
     boxes = shapely.box(x0[idx], y0[idx], x0[idx] + w, y0[idx] + h)
     if area is not None:
@@ -1289,6 +1304,9 @@ def cmd_decor_check(a):
              f'{r["id"]}: sticks {r["px"]:g} px out of the room outline {r["on"]}')
             + '  at ' + ' '.join(f'{Q.fmt(x)},{Q.fmt(y)}' for x, y in r['at']) for r in rows]
     text.append(f'{len(rows)} to look at' if rows else 'nothing lies on a wall or sticks out of its room')
+    text.insert(0, (f'decor-check: NOT OK, {len(rows)} to look at: ' + '; '.join(
+        f'{r["id"]} {"on the wall" if r["kind"] == "fill" else "out of the room"} {r["on"]}' for r in rows)) if rows
+        else 'decor-check: OK')                       # verdict first (2026-12-21)
     Q.emit(a, rows, text)
 
 

@@ -89,10 +89,12 @@ class or a floor-<n> id. A piece inside a group takes the group's layer.
 or zone line, a door feature or a seam between two floor pieces (a walkway joins), and loose otherwise; a stub is a wall
 shorter than --stub px; a sliver is a floor piece under --area px² or a part of one narrower than --width px.
 
-`labels`: the text box of each label as compose draws it (the font sizes of the style guide's label classes, half an em
-a glyph), the grid lines that run through its text (every 128 px from 64: the horizontal ones, for a turned label the
-vertical ones; none may), kinks in its leader, the
-walls it crosses and the other lines, label boxes and leaders it touches.
+`labels`: the text box of each label as compose places it (the font sizes of the style guide's label classes; 0.6 em
+a glyph and 2 px each side, as real glyphs run wider than compose's average), the grid lines that run through its text
+(every 128 px from 64: the horizontal ones, for a turned label the vertical ones; none may), kinks in its leader, the
+walls it crosses and the other lines, label boxes and leaders it touches. NOT OK: a grid line through it, a wall or
+room outline it touches, a wall, room outline or decoration closer than 3 px, text within 4 px of the grid frame or
+past it, or a label over water that is not a water name. Its first line is the verdict, naming every problem.
 
 `labelspot` tries boxes every --step px within --radius of the target (default the label's anchor) and keeps those
 that lie between two grid lines, inside the area, and clear (by --clear px) of every line of the drawing and the decor
@@ -165,6 +167,12 @@ TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door
               'water_name': 'water', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
               'floor_link': 'exit'}
 GLYPH_EM = 0.5
+TEXT_EM, TEXT_PAD = 0.6, 2.0    # the checks' text width (2026-12-21): about 0.6 em a glyph, and 2 px each side (compose
+                                # wraps at GLYPH_EM; real glyphs of a label class run wider than its average)
+LABEL_CLEAR = 3.0               # px a label's text keeps from walls, room outlines and decoration, or it is NOT OK
+FRAME, FRAME_MARGIN = (64, 1984), 4.0    # the grid frame in px, and what a label keeps inside it
+CLEAR_LAYERS = ('walls', 'interiors', 'buildings', 'decorations', 'landmarks')
+WATER_TYPES = ('water_name', 'sea')     # labels that belong on water
 LEVEL_EM = 0.35                 # how far round the text's middle a leader may meet it, in font sizes
 KINK_PX = 5.0                   # a leader's step or slant under this reads as a mistake, not as a bend
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
@@ -845,7 +853,7 @@ def cmd_rm(a):
     if len(unnamed) > BULK:     # 235's batches of 39 and 45 took real walls with them (2026-12-20)
         out['warning'] = (f'{len(unnamed)} of them named in no open finding: a removal in bulk takes real walls with it. '
                           'Look at each in the preview; `svgq diff` lists them, `svgq add` puts one back.')
-        text.append(f'warning: {out["warning"]}')
+        text.insert(0, f'WARNING: {out["warning"]}')          # first, so no head or tail hides it (2026-12-21)
     emit(a, out, text)
 
 
@@ -1322,7 +1330,16 @@ def label_layout(lab):
     x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
     y0 = top - size * 0.8
     return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'size': size, 'lines': lines, 'rotate': lb.get('rotate'),
-            'box': (x0, y0, x0 + w, y0 + total * size * 1.05)}
+            'box': (x0, y0, x0 + w, y0 + total * size * 1.05), 'align': anchor}
+
+
+def text_shape(lay):
+    """The label's text as the checks measure it (2026-12-21): compose's box widened to TEXT_EM a glyph and TEXT_PAD
+    each side, from the same anchor."""
+    x0, y0, x1, y1 = lay['box']
+    w = (x1 - x0) * TEXT_EM / GLYPH_EM + 2 * TEXT_PAD
+    a = {'start': x0 - TEXT_PAD, 'end': x1 + TEXT_PAD - w}.get(lay.get('align'), (x0 + x1 - w) / 2)
+    return label_shape({**lay, 'box': (a, y0, a + w, y1)})
 
 
 def label_shape(lay):
@@ -1440,8 +1457,16 @@ def exit_labels(near=None):
     return []
 
 
+def water_areas(ds):
+    """The water drawn in the files (decor's `water` layer), one shape."""
+    w = [it.area for d in ds for it in d.items if it.layer == 'water' and not it.area.is_empty]
+    return shapely.union_all(w) if w else None
+
+
 def label_rows(labels, ds, others=()):
     obs = obstacles(ds)
+    water = water_areas(ds)
+    lo, hi = FRAME[0] + FRAME_MARGIN, FRAME[1] - FRAME_MARGIN
     shapes = {}
     for lab in list(labels) + list(others):
         lay = label_layout(lab)
@@ -1454,7 +1479,8 @@ def label_rows(labels, ds, others=()):
         if lay is None:
             rows.append({'id': lid, 'text': None, 'box': None, 'problem': 'no anchor, or a text only compose knows'})
             continue
-        r, lead = shapes[lid]
+        _, lead = shapes[lid]
+        r = text_shape(lay)
         b = r.bounds
         up = turned(lay)
         grid = grid_lines(b[0], b[2], True) if up else grid_lines(b[1], b[3])
@@ -1465,11 +1491,18 @@ def label_rows(labels, ds, others=()):
                                                                                                  and r.intersects(ld))))
         lead_walls = sorted({n for what, n, g in obs if what == 'walls' and lead is not None
                              and lead.intersects(g)}) if lead is not None else []
+        close = sorted({(round(g.distance(r), 1), n) for what, n, g in obs if what in CLEAR_LAYERS
+                        and 0 < g.distance(r) < LABEL_CLEAR})
+        frame = [side for side, out in (('left', b[0] < lo), ('top', b[1] < lo), ('right', b[2] > hi),
+                                        ('bottom', b[3] > hi)) if out]
+        wet = (water is not None and lab.get('type') not in WATER_TYPES and r.intersects(water)
+               and r.intersection(water).area > 0.05 * r.area)
         rows.append({'id': lid, 'text': ' / '.join(lay['lines']), 'box': [round(v, 1) for v in b],
                      'gridlines': [{'x' if up else 'y': y, 'where': w} for y, w in grid], 'walls': walls,
                      'outlines': outlines, 'lines': lines,
                      'labels': over, 'leader_walls': lead_walls, 'leader_kinks': kinks(lead) if lead is not None else [],
-                     'ok': not grid and not walls and not outlines})
+                     'close': [{'px': d_, 'to': n} for d_, n in close], 'off_frame': frame, 'over_water': wet,
+                     'ok': not grid and not walls and not outlines and not close and not frame and not wet})
     return rows
 
 
@@ -1500,6 +1533,11 @@ def cmd_labels(a):
                 for g in r['gridlines']]
         bad += [f'crosses the wall {w}' for w in r['walls']]
         bad += [f'touches the room outline {w}' for w in r.get('outlines', [])]
+        bad += [f'{c["px"]:g} px from {c["to"]} (under {LABEL_CLEAR:g})' for c in r.get('close', [])]
+        bad += [f'within {FRAME_MARGIN:g} px of the grid frame or past it, on the {", ".join(r["off_frame"])}']\
+            if r.get('off_frame') else []
+        bad += ['over water'] if r.get('over_water') else []
+        r['problems'] = bad
         note = [f'touches {x}' for x in r['lines']] + [f'overlaps label {x}' for x in r['labels']]
         note += [f'its leader crosses the wall {w}' for w in r['leader_walls']]
         note += [f'its leader {k}' for k in r['leader_kinks']]
@@ -1507,7 +1545,12 @@ def cmd_labels(a):
         text += [f'    {x}' for x in bad + note]
         if a.full:
             text += [f'    {x}' for x in _labels_mod().full_text(r)]
-    text.append(f'{sum(1 for r in rows if r.get("ok"))} of {len(rows)} labels clear of grid lines, walls and room outlines')
+    text.append(f'{sum(1 for r in rows if r.get("ok"))} of {len(rows)} labels clear of grid lines, walls, room outlines, '
+                f'decoration (by {LABEL_CLEAR:g} px), the frame\'s edge and water')
+    bad = [r for r in rows if not r.get('ok')]       # verdict first (2026-12-21): every problem on the first line
+    text.insert(0, (f'labels: NOT OK, {len(bad)} of {len(rows)}: ' + '; '.join(
+        f'{r["id"]} ' + (', '.join(r.get('problems') or []) or r.get('problem') or 'NOT OK') for r in bad))
+        if bad else f'labels: OK: all {len(rows)} labels clear')
     emit(a, rows, text)
 
 
