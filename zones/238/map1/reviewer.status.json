@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -129,8 +129,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 3,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "e09ceda1ac43eb1fc1b4f1287a43b081acc989b3",
+      "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
+      "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
+      "map.svg": "6f55e8351daf826e84522db3e44cd8711b9ad682"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "agent": "compose",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Pond fill fades almost to the floor's tone near its edges"
+      }
+     ],
+     "notes": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-21",
+    "how": "review 3: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+      "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+      "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+     },
+     "cartographer": {
+      "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+      "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+      "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+      "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+      "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+     },
+     "decorator": {
+      "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
+      "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+      "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+      "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+      "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+      "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -148,6 +198,16 @@
    "by": "reviewer",
    "at": "2026-12-21",
    "what": "loop 1 review 2: open for the roles: 2 med, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 3: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 completed: review 3: no open med+"
   }
  ]
 }

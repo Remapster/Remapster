@@ -168,6 +168,53 @@
     "H-12": "Pond tip wall-1067; grass to the data bound. Clean."
    },
    "summary": "Five of the six findings are fixed: the exit arrow, the Odin's Gate and south road trails, the Ensasa's label and the pond-shore gap. The hostel ridge now closes the court, but it is drawn as a floored double band that reach reports as an island, and on the east it covers part of a walkway (med). New: two pond banks north of the Optistery have no shore line at the water's edge (med), and the pond fill fades almost to the grass tone near its edges (low, compose)."
+  },
+  {
+   "loop": 1,
+   "round": 3,
+   "at": "2026-12-21T10:26Z",
+   "reviewed": {
+    "decor.svg": "e09ceda1ac43eb1fc1b4f1287a43b081acc989b3",
+    "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
+    "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
+    "map.svg": "6f55e8351daf826e84522db3e44cd8711b9ad682"
+   },
+   "coverage": {
+    "K-3": "High grass north of the ridge, data bound at y 416. Clean.",
+    "J-4": "North wall of the hostel grounds wall-1164..1167 and the outcrop's walls; high ground in a pale tone. Clean.",
+    "K-4": "The ridge is now one line on the court's side, wall-1112..1114 on the north and wall-1904 on the west down to y 560, as the game map draws it; no band, no island. Hut acolyte.hostel-west. Clean.",
+    "L-3": "High grass, data bound at y 416. Clean.",
+    "L-4": "The east ridge is one line, wall-1903 at x 1534 east of the stairs and the walkway, meeting wall-1057/1058 below; the rock beyond stays grass (hostel-ridge). Hut acolyte.hostel-east fine. Clean.",
+    "M-4": "High grass east of the hostel, data bound at y 544. Clean.",
+    "E-5": "Odin's Gate label clear; grass from y 670. Clean.",
+    "D-6": "Grass only, even tone. Clean.",
+    "E-6": "NW pond shore wall-1031..1034 joins wall-1030 at d2. Clean.",
+    "F-5": "Trail path.odin-west down the road's west edge; east edge wall-1121/1125/1126. Clean.",
+    "G-5": "Road's east drop wall-1124/1125. Clean.",
+    "F-6": "wall-1025 now follows the water's edge from the road (822, 801) round to wall-1030 (F007 fixed); the bank floor-902 behind it is an unreached island (bank-islands), shown only by a faint outline. Clean.",
+    "G-6": "New shore wall-1905 along the NE pond's NW bank from the road to wall-1145 (F007 fixed); the water now reads as water up to it. Bank floor-901 as at F-6. Clean.",
+    "H-5": "Ensasa's Catalyst Shop label above the floor edge, its leader down at x 1000. Clean.",
+    "I-5": "Aurastery pond west shore wall-1148/1149. Clean.",
+    "H-6": "NE pond shore wall-1143/1144 meets wall-1145/1905 at a2. Clean.",
+    "I-6": "Aurastery pond west shore wall-1150. Clean.",
+    "J-5": "Outcrop walls wall-1160..1163, wall-1147/1148 joined; the Aurastery pond's NW corner still fades to almost the grass tone (F008 open).",
+    "K-5": "Acolyte Hostel label clear; entry between the inner pool's arms. Clean.",
+    "K-6": "Aurastery west building and bridge, door _6mk open. Clean.",
+    "L-5": "wall-1903 meets the ridge's south end (wall-1057/1058), which runs on to the pond's north shore wall-1056/1059/1060. Walls join. Clean.",
+    "M-5": "Grass east of the pond; the Aurastery leader's last run is clear of its label. Clean.",
+    "L-6": "Aurastery east building, door _6ml open; the leader crosses the inner pool's walls (leaders-cross-ponds). Clean.",
+    "M-6": "East shore of the Aurastery pond wall-1055. Clean.",
+    "D-7": "Optistery label as the game map prints it; pond shore wall-1035..1037. Clean.",
+    "E-7": "NW pond north shore wall-1034; Optistery leader across the water. Clean.",
+    "F-7": "Optistery plaza north edge wall-1021..1024; walls join. Clean.",
+    "G-7": "Plaza north edge wall-1129..1131; wall-1900's free end is the ramp top. Clean.",
+    "F-8": "Optistery west building and bridge, door _6m9 open. Clean.",
+    "G-8": "Optistery east building, door _6m8 open; Huntsman's Court label clear. Clean.",
+    "H-7": "NE pond north shore wall-1143; Ensasa's leader over the water. Clean.",
+    "I-7": "Grass ridge between the ponds in pale tones. Clean.",
+    "H-8": "NE pond east of the court, catalyst hut's island wall-1134..1136. Clean."
+   },
+   "summary": "The hostel ridge is now one line on the court's side, and the two pond banks north of the Optistery have shore lines at the water's edge. The map reads cleanly in every changed cell. Only the low compose finding on the pond fill fading toward its edges is open. reach's small islands are the steep banks the cartographer explains, and the dip east."
   }
  ],
  "findings": [
@@ -266,6 +313,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The ridge now closes the court on both sides, as asked. How it is drawn (a floored band, and its east position) is a new finding."
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Carries F009's points: the ridge must close the court, be no floored band and no island, and sit east of the stairs. It is now one line on the court's side of the rock, as the game map draws it (wall-1112..1114, wall-1904, and wall-1903 at x 1534 east of the stairs), meeting wall-1057/1058. reach no longer lists an island there."
     }
    ]
   },
@@ -475,7 +529,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 2,
    "title": "Pond banks with no shore line at the water's edge north of the Optistery",
@@ -505,6 +559,13 @@
       "wall-1028",
       "wall-1029"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "New shore lines at the water's edge: wall-1905 from the road (842, 805) to wall-1145, and wall-1025 from (822, 801) round to wall-1030. The water now reads up to them. The bank pieces behind them are the small islands that reach lists (bank-islands handoff), accepted."
     }
    ]
   },
@@ -535,6 +596,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "No reply. The Aurastery pond's north-west corner at (1225-1255, 660-690) is still about rgb(208,192,125), close to the grass tone."
     }
    ]
   },
@@ -561,7 +629,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 2,
    "title": "Hostel ridge drawn as a floored band that reach reports as an island",
@@ -590,6 +658,13 @@
       "wall-1118",
       "wall-1119"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "duplicate of F002"
     }
    ]
   }
