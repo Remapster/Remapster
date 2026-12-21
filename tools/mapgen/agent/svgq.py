@@ -838,7 +838,8 @@ def cmd_rm(a):
     for i in a.ids:
         _remove(d.by_id[i])
     save(d)
-    unnamed = [i for i in a.ids if i not in named_in_findings()]
+    named = named_in_findings()
+    unnamed = [i for i in a.ids if i not in named]
     text = [f'{d.label}: removed {", ".join(a.ids)}']
     out = {'file': d.label, 'removed': a.ids}
     if len(unnamed) > BULK:     # 235's batches of 39 and 45 took real walls with them (2026-12-20)

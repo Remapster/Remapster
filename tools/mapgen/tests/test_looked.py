@@ -106,6 +106,21 @@ class TestTranscript(unittest.TestCase):
         self.assertEqual(L.opened(p, L._when('2026-12-20T18:00:02'), self.box, squeezed), ['C-1'])
         self.assertEqual(squeezed, [])
 
+    def test_what_a_compaction_keeps(self):
+        """A compaction keeps its last few messages as they were (`preservedMessages`): a picture read there counts,
+        also through a second compaction that keeps it again."""
+        self.read(self.pic('A-1'))
+        self.read(self.pic('B-1'))
+        self.lines[-1]['uuid'] = 'u-b1'
+        keep = {'type': 'system', 'subtype': 'compact_boundary', 'timestamp': '2026-12-20T18:00:01Z',
+                'compactMetadata': {'preservedMessages': {'uuids': ['u-b1']}}}
+        self.lines.append(keep)
+        self.assertEqual(self.opened(), ['B-1'])
+        self.lines.append({**keep, 'timestamp': '2026-12-20T18:00:02Z'})
+        self.assertEqual(self.opened(), ['B-1'])
+        self.lines.append({**keep, 'timestamp': '2026-12-20T18:00:03Z', 'compactMetadata': {}})
+        self.assertEqual(self.opened(), [])
+
     def test_outside_the_sandbox(self):
         with open(os.path.join(self.tmp.name, 'x.json'), 'w') as fh:
             json.dump(side(*R.cell_box('A-1'), ('map', 4)), fh)
@@ -243,6 +258,28 @@ class TestSentBack(Base):
         self.assertIn('1 of 10 needed cells opened', text)
         self.assertEqual(self.ran(), BUILD + ['reviewer1'])
         self.assertEqual(F.load(self.b)['findings'], [])                      # nothing merged
+
+    def test_a_part_with_a_transcript_of_its_own(self):
+        """A part read from another transcript (agent-tool starts the sent-back part as a new agent, under the same
+        session id): what the first part's transcript counted stays counted."""
+        self.review(1)
+        self.opens(1, *TEN[:5])
+        self.opens(1, *TEN[5:9], part=2)
+        real = U.Fake.transcript
+        parts = iter(['a', 'b'])
+
+        def own(launcher, bundle, role):
+            p = real(launcher, bundle, role)
+            if role != 'reviewer' or not os.path.exists(p):
+                return p
+            mine = f'{p}.{next(parts, "b")}'
+            shutil.copyfile(p, mine)
+            os.remove(p)                          # the next part's transcript starts empty
+            return mine
+        with mock.patch.object(U.Fake, 'transcript', own):
+            code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertIn('9 of 10, sent back for the rest', U.timings_md(self.b))
 
     def test_the_last_review_sent_back(self):
         """It does not use up one of the 8, nor end the loop early."""

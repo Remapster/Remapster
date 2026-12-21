@@ -284,6 +284,7 @@ def workers_for(n, asked=None):
 # ---- the larger pictures, and what the reviewer asks for -------------------------------------------------------------
 
 INDEX = 'index.json'
+GAME_ONLY = 'game_only.json'          # the game_only cells of the last cut, whole or part
 CELL_RE = re.compile(r'^([A-O])-(\d{1,2})(?:/([a-d])([1-4]))?$')
 
 
@@ -580,7 +581,7 @@ Without a command it cuts the pictures of the cells again.''', formatter_class=a
     place = Place(BOX)
     cells = drawn_cells(place)
     try:
-        extra = [] if a.cells else game_only(place, set(cells))
+        extra = game_only(place, set(cells))
     except Exception as e:                        # the count goes on without them
         print(f'the cells the game map draws and ours does not: not found ({e})', file=sys.stderr)
         extra = []
@@ -611,6 +612,8 @@ Without a command it cuts the pictures of the cells again.''', formatter_class=a
         for f in os.listdir(a.cache):
             if f.endswith(('.webp', '.json')) and os.path.splitext(f)[0] not in used:
                 os.remove(os.path.join(a.cache, f))
+    with open(os.path.join(root, GAME_ONLY), 'w', encoding='utf-8') as fh:      # for mg's index after a part cut
+        json.dump({'game_only': [name(c, r) for c, r in extra]}, fh)
     if not a.cells:                               # what mg counts as drawn
         with open(os.path.join(root, INDEX), 'w', encoding='utf-8') as fh:
             json.dump({'drawn': [name(c, r) for c, r in cells], 'game_only': [name(c, r) for c, r in extra],

@@ -3,8 +3,8 @@
 `python -m tools.mapgen compose <map>` reads zones/<zone>/map<N>/drawing.svg (the cartographer's), decor.svg and
 labels.json (the decorator's, SPEC 19) and writes map.svg and map.png beside them. decor.svg's `landmarks` and
 `decorations` go to buildings.gen.landmarks and decorations.gen.decor, above the drawing's. The map draws no door
-symbols and no stairs (2026-12-19): a `stairs` or `doors` group in decor.svg (or a door symbol or tread inside a group it draws), or a `doors` group in an older
-drawing.svg, is skipped and named in compose.json (`decor_skipped`); steps.gen.stairs and buildings.gen.doors stay
+symbols and no stairs (2026-12-19): a `stairs` or `doors` group in decor.svg (or a door symbol or tread inside a group it draws), or a `doors` or `stairs` group,
+a tread, a door symbol or the stairs stencil in drawing.svg, is skipped and named in compose.json (`decor_skipped`); steps.gen.stairs and buildings.gen.doors stay
 in the layer contract, empty. It writes the layer contract (every layer of the tokens with its `.gen` groups and,
 for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table below), then adds:
 
@@ -307,9 +307,11 @@ class Drawing:
 
     def __init__(self, path, repo='.'):
         d = SR.read_drawing(path, repo)
-        if d.errors:
+        errors = [x for x in d.errors if SR.STAIRS not in x[1]]      # stairs are skipped, as below
+        if errors:
             raise SystemExit(f'{path}: not a valid drawing:\n  '
-                             + '\n  '.join(m for _, m, _ in d.errors[:20]))
+                             + '\n  '.join(m for _, m, _ in errors[:20]))
+        self.dropped = _drop_not_drawn(d.root)
         self.floors = {k: shapely.make_valid(g) for k, g in d.floors.items()}
         self.levels = sorted(self.floors) or [0]
         self.rooms = shapely.make_valid(d.interiors)         # rooms and back passages: never shaded
@@ -495,10 +497,15 @@ def tone_reach(tokens, fills=('floor_built', 'floor_field')):
 
 def tone_colour(tokens, band, bands, fills=('floor_built', 'floor_field')):
     """The multiplied tone of a step (Heights.band): white on the main floor and above, down toward `low` at
-    -(bands-1); the deeper steps stop at tone_reach on these floor fills, the shallower ones are as they were."""
+    -(bands-1), but no further than tone_reach on these floor fills: the steps up to half of it are as they were, the
+    deeper ones spread evenly from there to it, so each stays darker than the one above."""
     sh = tokens['shading']['height']
     lo, hi = hex_rgb(colour_of(tokens, sh['low'])), hex_rgb(colour_of(tokens, sh['high']))
-    t = min(max(-band, 0) / (bands - 1) if bands > 1 else 0.0, tone_reach(tokens, fills))
+    t = max(-band, 0) / (bands - 1) if bands > 1 else 0.0
+    reach = tone_reach(tokens, fills)
+    knee = reach / 2
+    if t > knee:
+        t = knee + (t - knee) * (reach - knee) / (1 - knee) if knee < 1 else t
     r, g, b = np.rint(hi + (lo - hi) * t).astype(int)
     return f'#{r:02x}{g:02x}{b:02x}'
 
@@ -953,6 +960,26 @@ def read_decor(path, repo='.', skipped=None):
     return out
 
 
+def _drop_not_drawn(root):
+    """Take out of drawing.svg's root what the map does not draw (2026-12-19), and name each: a `stairs` group, a
+    stair tread, a door symbol or the stairs stencil. agent-out takes such a drawing and reports them (2026-12-20)."""
+    out = []
+    for g in [g for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']:
+        if g.get('id') == 'stairs':
+            if any(isinstance(c.tag, str) for c in g):
+                out.append('drawing.svg stairs')
+            root.remove(g)
+            continue
+        if g.get('id') in DRAWING_DROPPED:        # skipped whole, and named so
+            continue
+        for el in [x for x in g.iter() if isinstance(x.tag, str) and x is not g]:
+            href = el.get('href') or el.get('{%s}href' % NS['xlink']) or ''
+            if (_not_drawn(el) or href == '#rm-stairs') and el.getparent() is not None:
+                out.append(f'drawing.svg {g.get("id")}: {el.get("id") or etree.QName(el).localname}')
+                el.getparent().remove(el)
+    return out
+
+
 def _not_drawn(el):
     """A door symbol or a stair tread: the map draws neither (2026-12-19)."""
     if etree.QName(el).localname == 'use' and (el.get('href') or el.get('{%s}href' % NS['xlink'])) == '#rm-door':
@@ -1087,6 +1114,7 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     drawing = Drawing(src, repo)
     decor_skipped = [f'drawing.svg {g}' for g in DRAWING_DROPPED
                      if any(etree.QName(el).localname not in ('desc', 'title') for el in drawing.groups.get(g, []))]
+    decor_skipped += drawing.dropped
     decor = read_decor(os.path.join(decor_folder, 'decor.svg'), repo, decor_skipped)
     levels = drawing.levels
     sh = tokens['shading']['height']

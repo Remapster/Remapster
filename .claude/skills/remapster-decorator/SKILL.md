@@ -63,7 +63,7 @@ Put each thing in the group of its area and name its layer: `water`, `landmarks`
 - **Landmarks**: every one the game's map has, drawn as it draws them: its outline and inner shapes where it draws an outline, gold fill only where it fills one. Never delete a landmark's shape to fit a label: move the label.
 - **Decorations**: what explains the place, such as trees, planters, plinths, or why floor is not walked. A room may stay empty; draw something in it where that helps.
 - **One-way drops and gates**: a line with `rm-s-decoration rm-c-one_way`, and a small triangle with `rm-f-one_way`.
-- **Stairs and door symbols**: none. agent-out refuses a `decor.svg` with a shape on a `stairs` or `doors` layer, a tread or a door symbol, and names each.
+- **Stairs and door symbols**: none. compose leaves out a shape on a `stairs` or `doors` layer, a tread or a door symbol, and your next round names each.
 
 ## The labels
 

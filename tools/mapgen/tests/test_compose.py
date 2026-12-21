@@ -273,6 +273,21 @@ class ComposeTests(unittest.TestCase):
         for kept in ('tree.x', 'arch'):
             self.assertIsNotNone(by_id(root, kept), kept)
 
+    def test_stairs_in_a_drawing_are_skipped(self):
+        """agent-out takes a drawing with stairs and reports them (2026-12-20), so compose skips a `stairs` group, a
+        tread and the stairs stencil in drawing.svg and names each, where it refused the drawing before."""
+        drawing = PLAIN.replace('<g id="walls">', '<g id="walls"><path id="wall.step" class="rm-m-step" '
+                                'd="M30,45 L40,45"/>').replace('</svg>', '<g id="stairs"><path id="flight" '
+                                'class="rm-m-step" d="M60,45 L70,45"/></g><g id="decorations"><use id="up" '
+                                'href="#rm-stairs" x="80" y="80" width="6" height="6"/></g></svg>')
+        b = self.repo.bundle(drawing, {0: street(lambda x, y: np.zeros_like(x))})
+        root = parse(compose.build(b, self.repo.root))
+        info = b.read_json('compose', 'compose.json')
+        self.assertEqual(sorted(info['decor_skipped']), ['drawing.svg decorations: up', 'drawing.svg stairs',
+                                                         'drawing.svg walls: wall.step'])
+        for gone in ('wall.step', 'flight', 'up'):
+            self.assertIsNone(by_id(root, gone), gone)
+
     def test_terraces_joined_by_stairs(self):
         """The map draws no stairs (2026-12-19): a decorator's flight between two terraces with no wall between them
         is skipped and adds no ramp. The terraces share one tone region, and each keeps its own tone."""
@@ -445,8 +460,8 @@ class ComposeTests(unittest.TestCase):
 
     def test_floor_stays_lighter_than_water(self):
         """Fixes of 2026-12-20 (4): the deepest step of a town or a field keeps its floor over_water luminance levels
-        lighter than the lightest water wash over the paper (235's road came out darker than its river); the shallower
-        steps are as they were, and none is lighter than one above it."""
+        lighter than the lightest water wash over the paper (235's road came out darker than its river); the steps up
+        to half the way there are as they were, and each is darker than the one above it."""
         pal, sh = TOKENS['palette'], TOKENS['shading']['height']
         paper = compose.hex_rgb(pal['paper']['value'])
         water = max(compose.luminance(paper * (1 - pal[k]['opacity']) + compose.hex_rgb(pal[k]['value']) * pal[k]['opacity'])
@@ -458,10 +473,12 @@ class ComposeTests(unittest.TestCase):
                     tone = compose.hex_rgb(compose.tone_colour(TOKENS, b, bands, fills))
                     lum.append(min(compose.luminance(compose.hex_rgb(pal[k]['value']) * (1 - sh['opacity'] + sh['opacity']
                                                                                           * tone / 255)) for k in fills))
-                self.assertEqual(lum, sorted(lum, reverse=True))
-                self.assertEqual(compose.tone_colour(TOKENS, -1, bands, fills), compose.tone_colour(
-                    {**TOKENS, 'palette': {**TOKENS['palette'], 'water': {'value': '#000000'}, 'water_city': {'value': '#000000'}}},
-                    -1, bands, fills))                                            # a shallow step: no cap
+                self.assertTrue(all(p > q for p, q in zip(lum, lum[1:])), lum)
+                half = compose.tone_reach(TOKENS, fills) / 2
+                for k in (k for k in range(1, bands) if k / (bands - 1) <= half):                # a shallow step: no cap
+                    self.assertEqual(compose.tone_colour(TOKENS, -k, bands, fills), compose.tone_colour(
+                        {**TOKENS, 'palette': {**TOKENS['palette'], 'water': {'value': '#000000'},
+                                               'water_city': {'value': '#000000'}}}, -k, bands, fills))
                 self.assertGreaterEqual(lum[-1], water + sh['over_water'] - 0.5, (fills, bands))
                 self.assertLess(lum[-1], water + sh['over_water'] + 1.5)          # and goes no lighter than it must
         self.assertEqual((compose.light_grey(-2, 5), compose.light_grey(4, 5)), ('#000000', '#ffffff'))

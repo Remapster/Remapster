@@ -17,8 +17,8 @@ and the places of the open findings, the new notes and the new handoffs.
 same session back with the list. After that ENOUGH of them is enough; below it, or without a transcript, the run stops for
 the coordinator, who accepts the review as it is or sends it back once more. All of it is one review: the cells add up over
 its parts, and over its further runs while the map is the same, and nothing is merged before the count is through.
-In one session the transcript is read from the review's first part on, so a compaction in a later part takes out the
-cells of the earlier ones too; cells counted in another session's transcript stay counted."""
+One transcript is read from the review's first part on, so a compaction in a later part takes out the
+cells of the earlier ones too; cells counted in another transcript (another session, or an agent-tool part) stay counted."""
 import calendar
 import hashlib
 import json
@@ -159,8 +159,9 @@ def compaction(d):
 
 def read_pictures(transcript, since):
     """([(path, how much smaller it was shown)] of the pictures a session opened with Read from `since` (seconds) on and
-    after its last compaction, whether there was a compaction from `since` on); None when the transcript is missing or
-    says nothing of that time."""
+    still had after its last compaction, whether there was a compaction from `since` on); None when the transcript is
+    missing or says nothing of that time. A compaction keeps the last few messages as they were (`preservedMessages`
+    in its line): a picture read in one of them still counts."""
     if not transcript or not os.path.exists(transcript):
         return None
     reads, out, any_of_it, compacted = {}, [], False, False
@@ -173,8 +174,9 @@ def read_pictures(transcript, since):
             if not isinstance(d, dict):
                 continue
             at = _when(d.get('timestamp'))
-            if compaction(d) and at is not None and at >= since:       # what was read before is out of its context
-                out, compacted = [], True
+            if compaction(d) and at is not None and at >= since:       # what was read before is out of its context,
+                kept = set((((d.get('compactMetadata') or {}).get('preservedMessages') or {}).get('uuids')) or ())
+                out, compacted = [(x, u) for x, u in out if u in kept], True    # but the last few messages it keeps
                 continue
             if d.get('type') not in ('assistant', 'user'):              # the rest repeats them
                 continue
@@ -194,8 +196,8 @@ def read_pictures(transcript, since):
                     got = d.get('toolUseResult')
                     dim = ((got.get('file') or {}).get('dimensions') or {}) if isinstance(got, dict) else {}
                     full, shown = dim.get('originalWidth'), dim.get('displayWidth')
-                    out.append((reads[b['tool_use_id']], shown / full if full and shown else 1.0))
-    return (out, compacted) if any_of_it else None
+                    out.append(((reads[b['tool_use_id']], shown / full if full and shown else 1.0), d.get('uuid')))
+    return ([x for x, _ in out], compacted) if any_of_it else None
 
 
 def pictures(transcript, since):
@@ -257,9 +259,11 @@ def count(bundle, transcript):
     first = min([SN.began(x) for x in parts if x.get('start')] or [SN.began(e)])
     squeezed = []
     now = opened(transcript, first, folder, squeezed) if want != [] else []
-    # this session's transcript is read from the review's first run on; what another session counted stays
-    elsewhere = [x['looked']['opened'] for x in parts if x.get('looked') and x['looked'].get('session')
-                 and x['looked']['session'] != session]
+    # this transcript is read from the review's first run on; what another transcript counted stays (claude-p's
+    # session id is not enough: an agent-tool part has its own transcript under the same id)
+    here = os.path.realpath(transcript) if transcript else None
+    elsewhere = [x['looked']['opened'] for x in parts if x.get('looked')
+                 and (x['looked'].get('transcript') or x['looked'].get('session')) != here]
     seen = set(now or []).union(*(elsewhere or [()]))
     if now is None:                               # no transcript now: what was counted before stands
         seen |= set().union(*([x['looked']['opened'] for x in parts if x.get('looked')] or [()]))
@@ -270,7 +274,7 @@ def count(bundle, transcript):
         problem = 'there is no transcript of its session, so nobody knows which cells it opened'
     want = want or []
     out = {'needed': want, 'opened': sorted(seen, key=order), 'missing': [c for c in want if c not in seen],
-           'problem': problem, 'session': session}
+           'problem': problem, 'session': session, 'transcript': here}
     if squeezed:
         out['compacted'] = True
     SN.update_run(bundle, ROLE, looked=out)

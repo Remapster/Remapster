@@ -324,6 +324,18 @@ class Loops(Base):
         self.assertIn('This is a first run.\nOpen findings for you, verbatim: \n{"id": "F001"',
                       self.message('cartographer', 1))
 
+    def test_the_newest_words_of_a_reopened_finding(self):
+        """Words a later review kept it open with are newer than those that reopened it; a finding that never came
+        back has none."""
+        h = [{'status': 'open', 'by': 'reviewer', 'loop': 1, 'round': 1, 'text': 'first'},
+             {'status': 'fixed', 'by': 'reviewer', 'loop': 1, 'round': 2, 'text': 'drawn'}]
+        self.assertIsNone(SN.reopened({'history': h[:1]}))
+        h.append({'status': 'open', 'by': 'reviewer', 'loop': 2, 'round': 1, 'text': 'back'})
+        self.assertEqual(SN.reopened({'history': h})['text'], 'back')
+        h.append({'reply': 'fixed', 'by': 'cartographer', 'text': 'moved it'})
+        h.append({'status': 'open', 'by': 'reviewer', 'loop': 2, 'round': 2, 'text': 'still back'})
+        self.assertEqual(SN.reopened({'history': h}), {'loop': 2, 'round': 2, 'text': 'still back'})
+
     def test_lessons_of_an_earlier_run(self):
         """Fixes of 2026-12-20 (2): a role's findings fixed in an earlier run come as short keep lines; one that comes back
         carries the words it was opened again with."""
