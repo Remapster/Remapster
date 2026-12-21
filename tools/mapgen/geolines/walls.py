@@ -65,7 +65,7 @@ def layer_lines(layer, frame, city=None):
         rays = ray_walls + cliffs
         natural = [C.Line(ln.pts.copy(), ln.closed) for ln in rays]
         built = K.houses(lines, nat, ppy, want)
-        town = K.built_layer(lines, natural, ppy, want)
+        town = K.built_layer(lines, natural, ppy, want, K.TOWN)
         bad = K.clutter(lines, natural, floor, ppy, want, built)
         st['clutter'] = int(sum(bad))
         lines, nat = [ln for ln, b in zip(lines, bad) if not b], [n for n, b in zip(nat, bad) if not b]
@@ -119,8 +119,8 @@ def layer_lines(layer, frame, city=None):
         lines, n = K.close([ln for ln, b in zip(lines, bad) if not b], natural, floor, ppy)
         st['clutter'] += int(sum(bad))
         st['closed'] += n
-        ck = C.check(lines, [])
-        if ck['crossings'] or ck['beside'] or ck['loose_ends']:      # a join can bring two lines side by side
+        ck = C.check(lines, []) if n else {}
+        if any(ck.get(k) for k in ('crossings', 'beside', 'loose_ends')):   # a join can bring two lines side by side
             lines = rounds(lines, CLEAN_ROUNDS, False)
     lap('clean')
     _mark_cliffs(lines, cliffs)

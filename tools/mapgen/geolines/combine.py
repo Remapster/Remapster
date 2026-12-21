@@ -5,7 +5,8 @@
    lines beside it (within clean.BESIDE, parallel; NEAR yalm for a city line along leaning faces shorter than PIECE
    yalm: a long one is a wall of its own, as a curb's other edge) go; but beside a built city line (not along leaning
    faces) PIECE yalm or longer, the ray line gives way instead (all of it when BUILT of it runs beside such lines).
-   On a built layer (built_layer) every city line that long counts as built: a parapet with a sloped foot.
+   In a town (TOWN times as much long built line as natural) every city line that long counts as built: a parapet with
+   a sloped foot.
 2. clutter: on a natural layer (more natural line than long built line) a small group of touching city lines that is no
    edge of the walkable floor (none near it, or floor on both sides) is a rock or a crate: it goes, before take and
    again after the clean-up. The walls of a house (houses) are none, though one walks on both sides of them.
@@ -26,6 +27,7 @@ COVERED = 0.8        # share of a ray line with city lines beside it ...
 PIECE = 10.0         # yalm: ... in at most one city line, and one more per this length: the city lines stay
 BUILT = 0.3          # share of a ray line beside long built city lines: it is in a built place and goes whole
 NEAR = 3.0           # yalm: a natural city line this near a ray line is the same bank, traced again
+TOWN = 5.0           # times as much built line as natural makes a town (Windurst 1.3 to 4.6; 234 to 246 from 5.1)
 FAR = 2.0            # yalm: a line with no walkable floor this near ...
 FLOORLESS = 0.7      # ... along this share of it bounds no floor
 SIDE = 1.0           # yalm: a line with walkable floor this far off both sides of it ...
@@ -61,7 +63,7 @@ def _beside(lines, others, reach=C.BESIDE):
 def take(rays, city, ppy, natural=None, shortest=Tracing().min_kept, town=False):
     """(ray lines kept, city lines kept, stats) where the two tracers meet (module notes, 1). natural: per city
     line, whether it runs along leaning ground; such a line, if shorter than PIECE yalm, gives way to a ray line further
-    off (NEAR yalm). town: on a built layer (built_layer) every city line PIECE yalm or longer is a built one."""
+    off (NEAR yalm). town: on a town's layer (built_layer, TOWN times) every city line PIECE yalm or longer is a built one."""
     st = {'ray_dropped': 0, 'city_cut': 0}
     if not rays:
         return rays, city, st
@@ -171,14 +173,14 @@ def houses(city, natural, ppy, want=Tracing()):
     return [ln for ln, size in zip(built, _groups(built)) if size >= want.clutter * ppy]
 
 
-def built_layer(lines, natural, ppy, want=Tracing()):
-    """Whether a layer has at least as much long built line (city lines in groups of Tracing.clutter yalm or more, not
+def built_layer(lines, natural, ppy, want=Tracing(), times=1.0):
+    """Whether a layer has at least `times` as much long built line (city lines in groups of Tracing.clutter yalm or more, not
     beside a natural line) as natural line: a town, or a building."""
     if not lines:
         return False
     size = np.array([ln.length() for ln in lines])
     return bool(size[(_groups(lines) >= want.clutter * ppy) & ~beside(lines, natural)].sum()
-                >= sum(ln.length() for ln in natural))
+                >= times * sum(ln.length() for ln in natural))
 
 
 def clutter(lines, natural, walk, ppy, want=Tracing(), keep=()):

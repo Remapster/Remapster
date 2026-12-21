@@ -72,13 +72,12 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 
 **Wall lines, optional.** The defaults do for most maps; nobody asks you to change them. When a preview shows natural walls (rock, banks, cliffs) traced badly, a layer may say otherwise in `tracing`. Try a value first, `./mg extract walls 246 --preview --layer street --try waist_yalm=0.6`, which prints what it changed; save it with `./mg trim 246 set street.tracing.waist_yalm 0.6`. `./mg trim -h` lists all of them.
 
-| you see | try |
-|---|---|
-| many short strokes on open ground | `shortest_line_yalm` 12 to 16 (default 8) |
-| lines along low banks one steps over, or low walls missing | `waist_yalm` up or down (1) |
-| lines along small drops | `cliff_drop_yalm` 2 to 3 (1) |
-| a wall that stands well back from the floor is missing | `reach_yalm` 3 to 4 (2) |
-| natural lines where everything is built | `tracers` `"city-wall-tracer"` |
+- `shortest_line_yalm` 12 to 16 (default 8): many short strokes on open ground. It costs a few short real edges.
+- `waist_yalm` lower (1): low natural walls are missing. Higher: lines along banks one steps over.
+- `cliff_drop_yalm` (1) and `reach_yalm` (2): small drops traced that should not be, or a wall that stands back from the floor missed.
+- `tracers` `"city-wall-tracer"`: natural lines where everything is built.
+
+The other settings seldom move a line.
 
 ## Rules
 
