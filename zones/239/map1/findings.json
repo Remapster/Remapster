@@ -1,0 +1,399 @@
+{
+ "format": "remapster-findings/1",
+ "map": "239",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-21T10:41Z",
+   "reviewed": {
+    "decor.svg": "d17a740ee2fa3ca04a058e0fed012660bba96445",
+    "drawing.svg": "333118cbd7e9862e52629b15c29e5512918fea23",
+    "labels.json": "c3ecc51c6eb5a42c0f9662188f5f5b79c7a88e1f",
+    "map.svg": "ca31ee0e89a91d0445d56b4330d976d1ef184a7c"
+   },
+   "coverage": {
+    "E-1": "Empty paper. The game map's shape here is its title banner scroll, not a place: right to leave out.",
+    "F-1": "Outer forest belt starts (no data north of y=256); its rounded unlined edge is the cartographer's outer-belt-edge, fine. Toraimarai label top.",
+    "E-2": "Outer belt edge only, unlined as it is not a wall; clean.",
+    "F-2": "Outer forest belt floor, edge unlined on purpose; clean.",
+    "G-1": "Outer belt only; the Toraimarai Canal exit label sits here, far from its exit (see the finding on it); the floor's straight north edge at y=138 runs under the label.",
+    "H-1": "Outer belt and the Toraimarai label; nothing else.",
+    "G-2": "North moat shore wall-29 closed and joined, water up to it; clean.",
+    "H-2": "Moat shore wall-29 runs on, water inside; outer belt unlined on purpose; clean.",
+    "I-1": "Outer belt under the Toraimarai label; clean.",
+    "J-1": "Outer belt with a forest tree stencil, as the cartographer's handoff asks; clean.",
+    "I-2": "North moat shore wall-29 closed, water inside; clean.",
+    "J-2": "Moat shore wall-29 turns south and stays joined; clean.",
+    "K-1": "Corner of the outer belt, edge unlined on purpose; clean.",
+    "K-2": "Outer belt, clean.",
+    "L-2": "Outer belt corner with a tree stencil; clean.",
+    "D-3": "House of the Hero label, as the game map prints it west of the island; outer belt edge unlined; clean.",
+    "C-4": "Yoran-Oran's Manor label where the game map prints it; outer belt; clean.",
+    "D-4": "Outer belt; the Yoran-Oran leader passes over the tree stencil tree.belt-4 (low finding).",
+    "E-3": "Outer belt and moat corner; the House of the Hero leader runs through tree.belt-3 (low finding).",
+    "F-3": "North-west moat shore wall-29 closed, water to it; clean.",
+    "E-4": "Moat shore and the top of Yoran-Oran's island; clean.",
+    "F-4": "islet.nw is drawn at (752,452) but the hex islet in the data (traced wall-t5da30) is at (806,448): misplaced (finding).",
+    "G-3": "Hero's island west half: house shell wall-85 with its gold fill and room 403 (floor-6) open at _6n2; shore wall-29 closed. Reach's islands G-3/d2 and G-3/c4 are the house interior and a roof patch, fine.",
+    "H-3": "Hero's yard behind _6n8 with the P3 walkway (floor-11) and the back passage outline floor-12; busy but it follows the game map's island shape. Reach's islands here (H-3/b2) are on the brief's floor behind door _6n8, reached through it.",
+    "G-4": "Bridge from the Hero's island south-west, walls on both sides; the Toraimarai exit arrow points from here into the moat with its label far north (finding).",
+    "H-4": "South half of the Hero's island, shore wall-57/58/59 closed; the exit z6n6 at (965,468) has no label near it (finding). Island H-4/c1 is the passage under P3, behind _6n8.",
+    "I-3": "Bridge-head on the Hero's island's east side, shore closed; floating stars in the moat left plain as the decorator's handoff says; clean.",
+    "I-4": "Long bridge from the Hero's island to the east island, both edges drawn; islet.ne at (1170,452) has nothing under it in the data (finding).",
+    "J-4": "Rock rock.moat-n where the data shows the rock; the plank pier next to it is not floor, rightly left out.",
+    "K-3": "East moat shore wall-29 closed, water to it; clean.",
+    "L-3": "Outer belt, edge unlined on purpose; clean.",
+    "K-4": "Moat shore and the top of Zonpa-Zippa's island; clean.",
+    "L-4": "Outer belt with the Zonpa-Zippa's label and leader crossing the shore, as the decorator's handoff explains; clean.",
+    "A-4": "Corner of the outer belt, its edge unlined on purpose; clean.",
+    "B-4": "Outer belt under the Yoran-Oran's label; clean.",
+    "A-5": "The Windurst Waters exit label sits here over the outer belt, its thin floor edge passing under the W; readable. The game map prints it below the road, which is clear in A-7/B-7 (low finding).",
+    "B-5": "Windurst Waters label and the top of the road to the west exit (wall-18/19); clean.",
+    "M-4": "Zonpa-Zippa's Manor label on the outer belt; the belt's thin outer edge runs through 'Manor' (low finding on labels over the belt edge).",
+    "M-5": "Consulate of Jeuno label; the outer belt's edge line at x=1663 runs through its C (same low finding).",
+    "C-5": "Windurst Waters label over the outer belt; the belt's rounded floor edge runs under '(Map #1)' and 'aters' (same low finding).",
+    "D-5": "Outer belt and the moat shore corner; clean.",
+    "C-6": "Outer belt and two short cliff edges above the west road; clean.",
+    "D-6": "West moat shore wall-29 joined to the road wall-87/88 at the west bridge; a large star-shaped hole in the water stays (over 700 px²) but does not show; clean.",
+    "E-5": "Yoran-Oran's manor: gold fill on shell wall-29 part, room 402 (floor-5) open at _6n1; leader ends on the fill. Reach's island E-5/d2 is the house roof terrace, on purpose (manor-shells).",
+    "F-5": "North end of Yoran-Oran's island and the bridge north-east, both shores drawn; terrace edges as short ledges; clean.",
+    "E-6": "West shore of Yoran-Oran's island (wall-29) joined down to the west bridge road wall-88/89; clean.",
+    "F-6": "Middle of the island, terrace ledges and the east shore wall-53; clean.",
+    "G-5": "West bridge onto the tower ring and the root knots in the inner moat (not floor, left out); ring shore wall-39 closed; clean.",
+    "H-5": "North side of the tower ring, inner and outer edges drawn; the gold disc heavens-tower (r=64) stops short of the ring's inner wall (r about 82), leaving a band of paper the game map fills (low finding).",
+    "G-6": "West side of the tower ring, both edges drawn, inner moat water to them; clean.",
+    "H-6": "Heavens Tower disc and label as the game map prints them, spur to the door at wall-73; same gap round the disc.",
+    "I-5": "End of the long bridge (wall-61/62) and the north-east of the tower ring; root knots in the inner moat not drawn as floor; clean.",
+    "J-5": "Bridge lands on Zonpa-Zippa's island; shore wall-29 joins wall-62; terrace ledges; clean.",
+    "I-6": "East side of the tower ring, both edges drawn, Heavens Tower label inside; clean.",
+    "J-6": "West shore of Zonpa-Zippa's island wall-63 and terrace ledges; clean.",
+    "K-5": "Zonpa-Zippa's manor: gold fill on its shell, room 404 (floor-7) open at _6n3; leader to the label east; reach's island K-5/b2 is the house roof, on purpose; clean.",
+    "L-5": "East moat and its outer shore wall-29, closed; clean.",
+    "K-6": "Consulate of Jeuno: gold fill on the roofed top, room 406 (floor-9) below it open at _6n6/_6n7, leader ends in the room; as the decorator's handoff says.",
+    "L-6": "Moat crossed by the Consulate leader; outer shore closed, tree on the belt; clean.",
+    "A-6": "Outer belt and the end of the road to Windurst Waters (wall-28's free end at the data's edge, fine); clean.",
+    "B-6": "The sunken road past the zone line (context floor-3) winding north-west between wall-19 to wall-28, as the texture shows; clean.",
+    "A-7": "Outer belt, the Waters exit arrow's tip; clean.",
+    "B-7": "The road's south wall-24 and the west exit arrow along y=832 as the game map draws it; clean.",
+    "M-6": "East edge of the outer belt, unlined on purpose; clean.",
+    "M-7": "Outer belt with tree.belt-5; clean.",
+    "C-7": "Zone line of the Waters exit: the context road (floor-3) ends at x=368 and the south wall-24 runs on to the belt; exit open; clean.",
+    "D-7": "West moat outer shore wall-86/87 closed, water to it; clean.",
+    "C-8": "Outer belt, edge unlined; clean.",
+    "D-8": "Moat shore wall-99 and the Koru-Moru's leader crossing it, as the decorator's handoff says; clean.",
+    "E-7": "Koru-Moru's manor: gold fill on shell wall-104, room 401 (floor-4) open at _6n0, leader ends on the room; reach's island E-7/c2 is the roof, on purpose; island shore wall-90/91 closed.",
+    "F-7": "East half of Koru-Moru's island, terrace ledges, the tower bridge's P4 end (floor-10) with the shore under it hidden; clean.",
+    "E-8": "Moat south-west of the island, crossed by the Koru-Moru's leader; clean.",
+    "F-8": "Straight causeway south (wall-94/wall-36) over the moat, both edges drawn; clean.",
+    "G-7": "Tower bridge from Koru-Moru's island (wall-52/wall-38) onto the ring, ring shore wall-39 closed; root knots in the moat not floor; clean.",
+    "H-7": "South of the tower ring with the spur to the tower door; both edges drawn; clean.",
+    "I-7": "South-east of the tower ring, shore wall-39 closed; root knot in the moat not floor; clean.",
+    "J-7": "South-west shore of Zonpa-Zippa's island (wall-63) and terrace ledges; clean.",
+    "I-8": "Open moat; islet.se at its corner (see the islet finding); clean otherwise.",
+    "J-8": "Bridge south from Zonpa-Zippa's island (wall-64/wall-29) to the south-east island; both edges drawn; clean.",
+    "K-7": "Shantotto's manor: gold fill on its shell, room 405 (floor-8) open at _6n4 and _6n5, leader starts in the room; reach's islands K-7/c3, a4, d3 are the roof and room corners, on purpose; clean.",
+    "L-7": "Outer moat shore wall-29 closed, water to it; clean.",
+    "K-8": "South shore of the east island and its ledges; clean.",
+    "L-8": "Moat crossed by the Shantotto's leader; outer shore closed; clean.",
+    "A-8": "Rounded corner of the outer belt, unlined on purpose; clean.",
+    "B-8": "Straight south edge of the west belt (data ends at y=1024); clean.",
+    "M-8": "Shantotto's Manor label; the outer belt's edge line at x=1663 runs through the S of 'Shantotto's' (same low finding).",
+    "M-9": "Rounded corner of the outer belt, unlined on purpose; clean.",
+    "C-9": "Koru-Moru's Manor label; the belt's rounded edge line runs through 'Moru' and 'Manor' (same low finding).",
+    "D-9": "Outer belt, end of the Koru-Moru's leader; clean.",
+    "D-10": "Outer belt, its edge unlined on purpose; clean.",
+    "E-9": "South-west moat outer shore, closed, water to it; clean.",
+    "F-9": "The causeway from Koru-Moru's island ends in the round node (wall-95/72) and turns south-east (wall-71/96); edges drawn; clean.",
+    "E-10": "Outer belt (the plateau over the missing data block is the cartographer's missing-block note); clean.",
+    "F-10": "Moat shore wall-97/98 and the south-east road's edges; clean.",
+    "I-9": "West shore of the south-east island (wall-65/66/67) closed; islet.se matches the data's hex islet; clean.",
+    "J-9": "South-east island with its terrace ledges, shore closed; clean.",
+    "I-10": "Diagonal road south-west from the south-east island (wall-68/wall-29), both edges; moat shore south closed; clean.",
+    "J-10": "South moat shore, closed; clean.",
+    "K-9": "East moat outer shore wall-29, closed; clean.",
+    "L-9": "Outer belt with tree.belt-6, its edge unlined; clean.",
+    "K-10": "South-east corner of the moat, shore closed; clean.",
+    "L-10": "Outer belt, edge unlined; clean.",
+    "G-10": "The south-east road from the F-9 node (wall-71/96) enters the south square's north-west corner; moat shore wall-97 closed; clean.",
+    "H-10": "North part of the south square (wall-70/69), terrace ledges inside; clean.",
+    "G-11": "West side of the south square plateau, ledges down toward the ponds (wall-103); clean.",
+    "H-11": "Middle of the south square with its ledges and steps; clean.",
+    "C-11": "Rounded corner of the forest plateau and the Residential Area label; clean.",
+    "D-11": "Forest plateau north of the residential path, edge at the data's end; clean.",
+    "C-12": "The data has no block at 320-384 x 1472-1536 and the map leaves it out, as the data does; the residential path's north cliff wall-t0771b starts; clean.",
+    "D-12": "Forest plateau, floor only; clean.",
+    "E-11": "Forest plateau; the cartographer drew the missing data block (640-768 x 1408-1536) as plain floor, fine, but compose's shading puts a light wedge of another tone at its north-west corner (low finding for compose).",
+    "F-11": "Forest plateau, floor only; clean.",
+    "E-12": "Forest plateau, floor only; clean.",
+    "F-12": "Forest plateau sloping to the ponds; the pond shore wall-103 starts at its corner; clean.",
+    "I-11": "South square's east lane and stairs with their ledges; North Auction House leader starts at its marker (1195,1405); clean.",
+    "J-11": "East end of the square and the head of the pond inlet (wall-30/35), the leader runs east over floor to its label; clean.",
+    "I-12": "Ponds' north shore wall-10 closed, water to it; clean.",
+    "J-12": "Pond inlet between wall-35 and wall-31, the bridge south-east (wall-34/11) and the path on to the Woods exit; edges drawn; clean.",
+    "K-11": "Forest plateau east of the square; North Auction House label and the end of its leader; clean.",
+    "L-11": "North Auction House label; the belt's straight edge at x=1536 runs through 'House' (same low finding).",
+    "K-12": "Forest plateau, east shore of the inlet (wall-31) at its corner; clean.",
+    "L-12": "Belt edge at x=1536 unlined on purpose; clean.",
+    "B-12": "North end of the castle wall (wall-t09e03.2, free end at the data's edge) and a raised light patch under a tree crown at (256-320, 1472-1550); left as it is, unsure whether it is floor or crown (notes).",
+    "A-13": "Nothing past the residential exit, as the brief asks; only the exit arrow; clean.",
+    "B-13": "The gate passage (wall-t7c678/wall-tda027) through the castle wall (wall-t09e03) to the residential exit zmr8 at x=192, open there; clean.",
+    "G-12": "Bridge south-west over the ponds (wall-100/wall-9), both edges drawn; pond shore wall-103 closed; clean.",
+    "H-12": "Ponds with the pond island H-13 (floor-2, shore wall-105) and its tree, as the cartographer's south-bank handoff asks; clean.",
+    "G-13": "South pond shore (wall-101/8/107) and the edge of the forest bank (context); clean.",
+    "H-13": "Pond island with tree.pond-island; south shore wall-112; clean.",
+    "C-13": "The residential path between its cliff edges (wall-t0771b, wall-tbc41b and the ledges), as the texture shows; clean.",
+    "D-13": "Residential path, both cliff edges drawn and joined to the plateau; clean.",
+    "C-14": "Forest bank south of the path (context past the Woods exit per the brief), edge unlined; clean.",
+    "D-14": "wall-1 is a 4 px stray stub alone on the forest floor at (509,1733) (low finding); the context bank floor-3 starts east; otherwise clean.",
+    "E-13": "East end of the residential path turning north-east to the bridge's west end between wall-t74eff and wall-6; open; clean.",
+    "F-13": "Bridge over the ponds (wall-102/wall-7) and the pond's south shore wall-108; clean.",
+    "E-14": "South edge of the residential path (wall-2/3/4/5) and the faint forest bank past the Woods exit (context); clean.",
+    "F-14": "Context forest bank only; clean.",
+    "I-13": "South pond shore wall-112/106 closed; the forest bank south is context; clean.",
+    "J-13": "The causeway south (wall-13/wall-32) to the octagon pier and on down the bank toward the Woods exit; edges drawn, water to them; clean.",
+    "I-14": "Context forest bank, faint; clean.",
+    "J-14": "The Woods exit path's west edge wall-15/16/17 ending at the zone line, the context road beyond; clean.",
+    "K-13": "East pond inlet shore wall-31 closed, water to it; clean.",
+    "L-13": "Outer belt, its straight edge at x=1536 unlined on purpose; clean.",
+    "K-14": "The Woods exit z6n2 open between wall-17 and wall-t5f469; the context road starts at the zone line y=1813; clean.",
+    "L-14": "Outer belt corner; clean.",
+    "M-13": "Empty paper; the game map's shape here is its compass rose, not a place: right to leave out.",
+    "N-13": "Empty paper; the game map's compass rose, rightly left out.",
+    "M-14": "Empty paper; compass rose on the game map, rightly left out.",
+    "N-14": "Empty paper; compass rose on the game map, rightly left out.",
+    "B-14": "South end of the castle wall (wall-t09e03.1) and the path's south cliff edge at the data's end; clean.",
+    "E-15": "Context forest bank past the Woods exit, faint; clean.",
+    "F-15": "Context forest bank, faint; clean.",
+    "G-14": "Context forest bank, faint (reach's island G-14/a1 is this context bank, on purpose); clean.",
+    "H-14": "Context forest bank, faint; clean.",
+    "I-15": "Windurst Woods exit label where the game map prints it, left of the arrow; the context road's edge wall-t87041 beyond the zone line; clean.",
+    "J-15": "Windurst Woods label and the context road edges (wall-t90084); clean.",
+    "K-15": "Context road edge (wall-t5f469) and the Woods exit arrow pointing south along x=1346; clean.",
+    "L-15": "Outer belt's straight edge at x=1536, unlined on purpose; clean."
+   },
+   "summary": "Windurst Walls reads well as a player's map: the ring moat, the six manor islands with their gold fills and rooms, the tower ring, the south square, ponds and the three exits all follow the data and the game map's composition, and every door is open. The one fault that misleads is the Toraimarai Canal exit label, printed at the top edge far from its exit on the Hero's island. The rest are small: two north moat islets misplaced, labels with the belt's edge line through them, leaders over tree stencils, a gap round the tower disc, a stray wall stub and one tone patch."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "decorator",
+   "cell": "H-4/a1",
+   "box": [
+    880,
+    430,
+    1000,
+    600
+   ],
+   "ids": [
+    "exit.zone_line:z6n6"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Toraimarai Canal label is far from its exit",
+   "text": "The Toraimarai Canal exit z6n6 is at (965,468) on the Hero's island, and its arrow points south-west from (900,533) over the bridge. Its label, though, sits at the top edge of the map (761-1169 x 102-190, G-1 to I-1), more than 280 px north, with no leader. A player reading the map looks for the canal past the north edge of the forest, where there is no way out. Right: the label next to its arrow, so the two read as one exit. The label could be wrapped to two lines and moved to the moat's outer belt west or south-west of the Hero's island (swapping places with the House of the Hero label if that frees a box). Or, if no box fits, give it a leader that ends at the exit's arrow. The decorator's toraimarai-label-north handoff gives the reason it moved; it still misleads. Also in: G-1, H-1, I-1, G-4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "decorator",
+   "cell": "F-4/b1",
+   "box": [
+    740,
+    430,
+    1260,
+    470
+   ],
+   "ids": [
+    "islet.nw",
+    "islet.ne",
+    "rock.moat-n"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The two north moat islets are misplaced",
+   "text": "In the data the north moat has two hex islets, like the two in the south moat that are drawn right (islet.sw, islet.se). The north-west one is at (806,448): it is traced as wall-t5da30 and shows in the height and texture maps at F-3/d4. islet.nw is drawn 54 px west of it, at (752,452). The north-east one is at about (1241,449) (the brief's 44 yalm² piece at 1228-1254 x 436-461, heights 0.8-3.2), and is drawn there as the rock stencil rock.moat-n. islet.ne at (1170,452), I-4/c1, has only open water under it. Right: islet.nw moved to (806,448), and one hex islet at (1241,449) in place of islet.ne and rock.moat-n. Also in: I-4, J-3, J-4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "decorator",
+   "cell": "M-5/b3",
+   "box": [
+    1600,
+    620,
+    1880,
+    1070
+   ],
+   "ids": [
+    "exit.zone_line:z6n0",
+    "manor.zonpa-zippa",
+    "consulate.jeuno",
+    "manor.shantotto",
+    "manor.koru-moru",
+    "auction.north",
+    "exit.zone_line:z6n6"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The outer belt's edge line runs through several labels",
+   "text": "The thin edge of the outer forest belt (floor-1) runs through the text of labels printed on the belt. It goes at x=1663 through 'Consulate' (M-5), the S of 'Shantotto's' (M-8) and 'Manor' of Zonpa-Zippa's (M-4). It also goes through 'Moru' and 'Manor' of Koru-Moru's (C-9), 'House' of the North Auction House (x=1536, L-11), and 'aters (Map #1)' of Windurst Waters (A-5 to C-5). Under Toraimarai Canal it runs along y=138. The labels check does not count this line, but a line runs through each one. Right: each label wholly on one side of the edge, by a small shift. Also in: A-5, C-5, M-4, M-8, C-9, L-11, G-1.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "decorator",
+   "cell": "E-3/d2",
+   "box": [
+    530,
+    330,
+    710,
+    580
+   ],
+   "ids": [
+    "manor.hero",
+    "manor.yoran-oran",
+    "tree.belt-3",
+    "tree.belt-4"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Two manor leaders run over tree stencils",
+   "text": "svgq leaders reports that the House of the Hero leader runs along tree.belt-3 for 52 px (E-3/d2-d3, the line at y=392 through the tree's trunk), and that the Yoran-Oran's leader runs along tree.belt-4 for 28 px (D-4/c4-d4). The leader is hard to follow where it passes through the tree. Right: these two belt trees moved a little off the leaders. They are decorations, not landmarks. Also in: D-4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "decorator",
+   "cell": "H-6/a1",
+   "box": [
+    940,
+    660,
+    1110,
+    830
+   ],
+   "ids": [
+    "heavens-tower"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Heavens Tower disc leaves a gap inside the ring",
+   "text": "heavens-tower is a circle of r=64 at (1024,742). The ring's inner wall is at about r=82: the data's no-floor disc reaches x=942 on the west. This leaves a band of plain paper about 18 px wide between the gold and the ring, which reads like water or ground. The game map fills the gold disc out to the ring. Right: a radius that reaches the ring's inner edge, with the label still inside. Also in: G-6, H-5, I-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "cartographer",
+   "cell": "D-14/c1",
+   "box": [
+    500,
+    1725,
+    520,
+    1740
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "wall-1 is a stray 4 px stub",
+   "text": "wall-1 (M507,1733 L511,1733) is a 4 px wall alone on the forest floor south of the residential path. It joins nothing, and the data has no edge there (lint lists it as a stub). On the map it shows as a dark dash. Right: no line there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "compose",
+   "cell": "E-11/b3",
+   "box": [
+    600,
+    1400,
+    660,
+    1460
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Light tone patch at the missing data block",
+   "text": "The forest plateau at E-11 is flat. At the north-west corner of the block the data lacks (640-768 x 1408-1536, the cartographer's missing-block handoff), the shading has a light wedge of another tone, about 608-650 x 1408-1450. It looks like a raised patch where there is none. Right: an even tone over the plateau there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
