@@ -22,3 +22,7 @@ No notes and no findings this round.
 - Whether the outer forest belt should be cut back nearer the shore path, as the game map draws only the shore streets.
 - Many terrace lines on the islands end loose where the bank fades into a walkable slope. I left them that way.
 - The 'drops' check still lists many drops with no line. Most are the edges of buildings, trees and steps under 1.5 yalm. I did not go through them one by one.
+
+## Round 2
+- F006: removed the stray dash wall-1. I joined the other 4-6 px stubs into their shore and bank lines: wall-97 (with 98, 99, 86, 87), wall-91 (with 92, 93), wall-65 (with 66, 67), wall-19 (with 18) and wall-16 (with 17). Lint lists no stubs now.
+- The brief changed only by taking in my round-1 handoff. Nothing else to fit.
