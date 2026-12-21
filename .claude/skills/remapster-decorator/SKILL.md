@@ -29,7 +29,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 - `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
-Write only in `out/`, `scratch/`, `views/` and `preview/`. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
+Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you leave. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 

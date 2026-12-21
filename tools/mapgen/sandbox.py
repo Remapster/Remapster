@@ -84,6 +84,7 @@ import time
 from dataclasses import dataclass, field
 
 from . import layout as LY
+from . import sandgit as SG
 from .imgio import atomic_write, json_text
 
 SKILLS = '.claude/skills'
@@ -380,17 +381,24 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         since = next((e['start'] for e in SN.runs(bundle, REVIEWER) if e['round'] == base and e.get('end')), '')
         from . import findings as F
         from . import looked
-        entry.update(notes_changed=doc['new_notes'], review=doc['review'], loop=doc['loop'],
+        entry.update(notes_changed=doc['new_notes'], notes_removed=doc.get('removed_notes', []), review=doc['review'],
+                     loop=doc['loop'],
                      map=doc['reviewed'].get('map.svg'), handoffs=[looked.handoff_key(h) for h in doc['handoffs']],
                      replies=F.replies_since(F.load(bundle)),
                      out_kept=same and any(os.path.exists(os.path.join(folder, 'out', n)) for n in R.outputs)
                      and (_moved_on(target, placed, SN.load_manifest(bundle, role, open_run['round']))
                           or bool(open_run.get('out_kept') and not open_run.get('refused'))),     # not read yet
-                     roles_reran=[r for r in RULES if any(e.get('start', '') > since for e in SN.runs(bundle, r))])
+                     roles_reran=[r for r in RULES if any(e.get('start', '') > since for e in SN.runs(bundle, r))],
+                     composed=max([x['start'] for x in SN.load(bundle).get('steps', []) if x.get('step') == 'compose'
+                                   and x.get('ok', True) and x.get('start', '') > since] or [None],
+                                  key=lambda x: x or ''),
+                     roles_after=max([e.get('start', '') for r in RULES for e in SN.runs(bundle, r)
+                                      if e.get('start', '') > since] or [None], key=lambda x: x or ''))
     else:
         old = next((e.get('notes') for e in SN.runs(bundle, role) if e['round'] == base), None)
         hashes = SN.note_hashes(bundle, (role,))
         entry.update(notes=hashes, notes_changed=SN.changed_notes(old, hashes) if old is not None else [],
+                     notes_removed=SN.removed_notes(old, hashes),
                      findings=SN.open_findings(bundle, role), keep=SN.keep_findings(bundle, role))
         if open_run:                              # the reason it was sent back stands too
             entry.update({x: open_run[x] for x in ('why', 'feedback', 'failed') if x in open_run})
@@ -427,6 +435,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
             st.setdefault('applied', {})[rel.split('/', 1)[1]] = sha(os.path.join(target, rel))
         entry.update(changed_inputs=[], edits={}, saved={}, previous=None, zones=zones, remap=[])
         _write_manifest(target, manifest)
+        if os.path.isdir(folder):                 # `--force`: a fresh start, with what it held in its history
+            SG.commit(folder, f'before round {k} starts over: what the sandbox held')
+            SG.hold(folder, _git_aside(bundle, R))
         _remove(folder)
         os.rename(target, folder)
     else:
@@ -458,15 +469,26 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         manifest, problems = seal(folder, seeded)
         if problems:
             refuse(problems)
+    SG.put_back(_git_aside(bundle, R), folder)    # also after a fresh start that was stopped half way
+    had = SG.has_repo(folder)
+    took = SG.init(folder, f'agent-in: round {k} of the {R.name}, as mg placed it' if fresh and not had else
+                  f'agent-in: round {k} of the {R.name} starts over from nothing' if fresh else
+                  f'inputs for round {k}' + ('' if had else ' (the sandbox had no repository before)'))
     SN.start_run(bundle, role, os.path.abspath(folder), **entry)      # first: without it the next refresh would take
     SN.save_manifest(bundle, role, k, manifest)   # zones/ over out/; without the manifest it only looks again
     _write_manifest(folder, manifest)
     SN.save_refresh_state(bundle, role, {x: v for x, v in st.items() if x in ('applied', 'kept', 'deleted')})
     _remove(_undo_folder(bundle, R))
     bundle.log('agent-in', t0, role=role, files=len(placed), problems=0, round=k, refreshed=not fresh,
-               changed=len(entry['changed_inputs']))
+               changed=len(entry['changed_inputs']), git_s=took[0] if took else None,
+               git=(took[1] or '-') if took else 'none')
     SN.step(bundle, 'agent-in' if fresh else 'refresh', t0, role=role)
     return folder
+
+
+def _git_aside(bundle, R):
+    """Where the sandbox's repository waits while `agent-in --force` replaces the folder."""
+    return os.path.join(bundle.root, f'.{R.folder}.git')
 
 
 def _moved_on(staging, placed, had):
@@ -667,7 +689,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
     if old is None:                               # a sandbox from before run.json: what it holds is all there is
         SN.save_manifest(bundle, R.name, base, _read(os.path.join(folder, 'MANIFEST.txt')))
         old = now
-    _unlock(folder, skip=WRITABLE)
+    _unlock(folder, skip=(*WRITABLE, SG.GIT))
     for d in WRITABLE:
         if os.path.isdir(os.path.join(folder, d)):
             os.chmod(os.path.join(folder, d), 0o755)
@@ -910,7 +932,8 @@ def _read(path):
 
 WINS = 'their edit wins'
 STALE = 'run agent-in again'                # ends an agent-out refusal that a refresh settles, not the agent
-CELLS_CACHE = 'cells-cache'                 # the run folder's: the reviewer's cached cell pictures (SPEC 29)
+CELLS_CACHE = 'cells'                       # in the map's cache: the reviewer's cached cell pictures (SPEC 29), kept
+                                            # across `mg fresh` (they are keyed by their inputs; 2026-12-20)
 
 
 def _cells_made_of(folder):
@@ -932,7 +955,7 @@ def first_review(bundle):
 
 def cut_cells(bundle, folder=None, workers=None, repo='.'):
     """The reviewer's pictures, cut by mg when its sandbox is refreshed (SPEC 29, tooling plan B.2): the sandbox's
-    skill/cells.py, run on it with the run folder's cells-cache/, so the height, texture and original pictures of cells
+    skill/cells.py, run on it with the map's cache, <cache>/cells/, so the height, texture and original pictures of cells
     whose inputs did not change are copied from the last review. views/cells/cut.json says what the pictures there were
     made of. The first review gets every drawn cell; a later one the cells whose map changed since the last review and
     their neighbours, or every cell again when the layers or the traced lines changed (a surveyor rerun). The map the
@@ -969,7 +992,7 @@ def _cells_py(bundle, folder, workers, *args):
     """Run the sandbox's skill/cells.py. Returns (whether it went well, what it said last, with its complaints)."""
     import sys
     args = [sys.executable, os.path.join(folder, 'skill', 'cells.py'), *args, '--cache',
-            os.path.join(bundle.root, CELLS_CACHE)]
+            os.path.join(bundle.cache, CELLS_CACHE)]
     if workers:
         args += ['--workers', str(workers)]
     r = subprocess.run(args, capture_output=True, text=True, stdin=subprocess.DEVNULL)
@@ -1344,7 +1367,7 @@ def clear_torn(folder):
     <name>.tmp<pid>), outside the agent's folders."""
     for d, dirs, files in os.walk(folder):
         if d == folder:
-            dirs[:] = [n for n in dirs if n not in WRITABLE]
+            dirs[:] = [n for n in dirs if n not in WRITABLE and n != SG.GIT]
         for name in files:
             if re.search(r'.\.tmp\d+$', name):
                 os.chmod(d, 0o755)
@@ -1382,6 +1405,7 @@ def verify(folder, repo='.', pin=True, man=None, role=None):
         with open(os.path.join(folder, 'frame.json'), encoding='utf-8') as fh:
             zone = json.load(fh).get('zone')
     problems += _strays(folder, {*man, 'MANIFEST.txt'}, zone)
+    problems += _git_strays(folder, zone)
     for rel in sorted(grep):
         if rel.endswith('.notes.json') or rel == FINDINGS:     # signed by anyone: the leak check skips the `by` fields (SPEC 21)
             from .notes import leaks
@@ -1396,12 +1420,46 @@ def verify(folder, repo='.', pin=True, man=None, role=None):
     return problems
 
 
+def _git_strays(folder, zone):
+    """L11 in the sandbox's repository (sandgit): an art file, the checks' floor or a gallery example of the zone
+    under .git/ or anywhere in its history (a deleted file stays there), and a .git that is not its own."""
+    why = SG.foreign(folder)
+    if why:
+        return [f'{SG.GIT}: {why}, not the sandbox\'s own repository']
+    if not SG.has_repo(folder):
+        return []
+    names = [os.path.relpath(os.path.join(d, n), folder).replace(os.sep, '/')
+             for d, _, files in os.walk(os.path.join(folder, SG.GIT)) for n in files]
+    out = [f'{p[0]}: {p[1]}' for p in _bad_names(names, zone)]
+    out += [f'{rel} (in the {SG.GIT} history): {what}' for rel, what in _bad_names(SG.history_names(folder), zone,
+                                                                                   writable=True)]
+    return out
+
+
+def _bad_names(rels, zone, writable=False):
+    """[(rel, why)] of the paths whose names L11 refuses anywhere: art, the checks' floor (but the agent's own
+    floor.geojson in its folders, or anywhere with `writable`), a gallery example of the zone."""
+    out = []
+    for rel in rels:
+        name = rel.rsplit('/', 1)[-1]
+        if name == 'art.png' or 'img/maps' in rel or name.startswith('art.'):
+            out.append((rel, 'an art file'))
+        if name in WITHHELD and not (name == 'floor.geojson' and (writable or top_of(rel) in WRITABLE)):
+            out.append((rel, 'the checks\' reference floor'))
+        if rel.startswith('gallery/') and name != 'gallery.json' and zone is not None:
+            from . import gallery as GA
+            if GA.from_zone([name], zone):
+                out.append((rel, f'a gallery example from the zone being drawn ({zone})'))
+    return out
+
+
 def _strays(folder, listed, zone, skip=()):
     """Problems with the files of a sandbox that agent-in did not place (`listed`), and with their names: art, the
     checks' floor, a gallery example of the zone being drawn. `skip`: what the refresh at work removes."""
     problems = []
     for d, dirs, files in os.walk(folder):
-        dirs[:] = [x for x in dirs if x != '__pycache__']   # Python's bytecode of ximap.py, imported by a scratch script
+        dirs[:] = [x for x in dirs if x != '__pycache__'    # Python's bytecode of ximap.py, imported by a scratch script
+                   and not (d == folder and x == SG.GIT)]     # the sandbox's own repository (sandgit)
         for name in files:
             rel = os.path.relpath(os.path.join(d, name), folder).replace(os.sep, '/')   # as MANIFEST.txt spells it
             if rel == 'MANIFEST.txt' or rel in skip and rel not in listed:
@@ -1433,9 +1491,14 @@ def take_out(bundle, repo='.', role='cartographer'):
     t0 = time.time()
     R = ROLES[role]
     folder = folder_of(bundle, role)
+    from . import session as SN
+    clear_torn(folder)
+    left = SG.commit(folder, f'agent-out: what the {role} left after round '      # first: whatever agent-out says
+                    f'{(SN.last_run(bundle, role) or {}).get("round", 1)}')
+    if left:
+        bundle.log('git', t0, role=role, s=left[0], commit=left[1] or '-')
     main = os.path.join(folder, 'out', R.outputs[0])
     if not os.path.exists(main):
-        from . import session as SN
         gone = SN.refresh_state(bundle, role).get('deleted', [])          # by a person, in zones/: the rest is taken
         if R.outputs[0] not in gone or not any(os.path.exists(os.path.join(folder, 'out', n)) for n in R.outputs):
             raise SystemExit(f'{main}: nothing to take out')

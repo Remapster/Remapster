@@ -5,6 +5,7 @@ import glob
 import io
 import json
 import os
+import re
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -244,6 +245,19 @@ class CommandTests(unittest.TestCase):
         for argv in (['cover', '--diff'], ['cover', '230', '--diff', 'x'], ['walls', '--diff', 'a.svg'], ['rooms']):
             with self.assertRaises(SystemExit), redirect_stderr(io.StringIO()):
                 X.parse(argv)
+
+    def test_the_cover_text_is_kept(self):
+        """230's surveyor ran cover twice on one trim to cut its text with head and tail: it is kept in a file."""
+        with tempfile.TemporaryDirectory() as d:
+            b = rooms_bundle(d)
+            XT.write_file(os.path.join(b.zone, 'trim.json'), TRIM)
+            with mock.patch.object(X, 'cover_all', return_value=('the cover\nline two', report(0.99, []), {})), \
+                    _cwd(d), redirect_stdout(io.StringIO()) as out:
+                X.main(['cover', b.map])
+                kept = re.search(r'this text is in (\S+/001/cover\.txt): read or grep it', out.getvalue())
+                self.assertIsNotNone(kept, out.getvalue())
+                with open(kept[1]) as fh:
+                    self.assertEqual(fh.read(), 'the cover\nline two\n')
 
     def test_cover_json_holds_the_diff(self):
         with tempfile.TemporaryDirectory() as d:

@@ -1152,7 +1152,11 @@ def main(argv=None):
             return 0
         print(text)
         if n is not None:
-            print(f'cover run {n} kept in {folder} (`--diff` compares, `mg trim <map> restore {n}` brings it back)')
+            kept = os.path.join(folder, f'{n:03d}', 'cover.txt')     # 230's surveyor ran it twice to cut its text
+            with open(kept, 'w', encoding='utf-8') as fh:
+                fh.write(text + '\n')
+            print(f'cover run {n} kept in {folder} (`--diff` compares, `mg trim <map> restore {n}` brings it back); '
+                  f'this text is in {kept}: read or grep it there rather than run cover again')
         if old:
             print(XT.cover_diff(report, old[1], old[0]))
     elif a.action == 'probe':

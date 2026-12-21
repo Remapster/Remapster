@@ -322,6 +322,27 @@ class DropTests(Folder):
         self.assertEqual(self.json('drops', 0, 0, 1024, 1024, '--min', 200)['drops'], [])
 
 
+class WideTests(unittest.TestCase):
+    def test_one_transform_as_the_erosions(self):
+        """drops' wide parts in one distance transform (235's map-wide drops took 207 s, 1.5 s now): the same parts
+        as eroding each part on its own r times."""
+        import importlib.util
+        from scipy import ndimage
+        spec = importlib.util.spec_from_file_location('measure_wide', os.path.join(AGENT, 'measure.py'))
+        M = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(M)
+        rng = np.random.default_rng(1)
+        for _ in range(100):
+            lab = ndimage.median_filter(rng.integers(-1, 4, rng.integers(3, 40, 2)), size=int(rng.integers(1, 6)))
+            r = int(rng.integers(1, 6))
+            want = np.zeros(lab.shape, bool)
+            for i in np.unique(lab[lab >= 0]):
+                if ndimage.binary_erosion(lab == i, iterations=r).any():
+                    want |= lab == i
+            self.assertTrue((M.wide_parts(lab, r) == want).all())
+        self.assertFalse(M.wide_parts(np.full((4, 4), -1), 1).any())
+
+
 class FitTests(Folder):
     def test_fit(self):
         pts = ' '.join(f'{500 + 100 * math.cos(t):.2f},{300 + 100 * math.sin(t):.2f}' for t in np.linspace(0, 2, 7))

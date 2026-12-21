@@ -212,6 +212,9 @@ def round_doc(bundle, check=True):
     from . import session as SN
     hashes = SN.note_hashes(bundle, N.NOTE_ROLES)
     last = loop['rounds'][-1] if loop['rounds'] else None
+    seen = last or next((lp['rounds'][-1] for lp in reversed(record(bundle).get('loops', []))
+                         if lp is not loop and lp.get('rounds') and lp['loop'] < loop['loop']), None)
+    gone = SN.removed_notes(seen['notes'], hashes) if seen and 'notes' in seen else []    # since the last review
     if last is not None and 'notes' in last:
         new = SN.changed_notes(last['notes'], hashes)
     elif last is not None:                        # a review recorded before round.json kept the notes
@@ -220,7 +223,7 @@ def round_doc(bundle, check=True):
         new = list(dict.fromkeys(loop['new_notes'] + [n for n in _unseen(bundle, record(bundle).get('loops', []))
                                                       if n in hashes]))
     return {'map': bundle.map, 'loop': loop['loop'], 'review': k, 'of': REVIEWS, 'why': loop['why'],
-            'new_notes': new, 'notes': hashes,
+            'new_notes': new, 'removed_notes': gone, 'notes': hashes,
             'again': bool(held(loop)), 'sends': (held(loop) or {}).get('sends', 1 if held(loop) else 0),
              'handoffs': N.handoffs_to_reviewer(bundle),
             'earlier': [{'review': r['round'], 'sent_back': r['sent_back'], 'findings': r['findings']}

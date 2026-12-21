@@ -13,7 +13,7 @@ floorplan has anything in it, or when it lies near a drawn one and the game's ma
 no ink for (game_only: what the trim or a role may have left out). It replaces a cell's earlier folder.
 
 The cells are cut in parallel, by up to --workers processes (default: the CPUs, at most 6). With --cache (agent-in
-gives the run folder's cells-cache/), the height, texture and original pictures are kept there under a key made of the
+gives the map's cache, <cache>/cells/), the height, texture and original pictures are kept there under a key made of the
 contents of the files they are drawn from, ximap.py and this file: only the map and roles change between reviews, so
 the next review copies those three instead of drawing them again.
 

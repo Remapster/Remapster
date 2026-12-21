@@ -7,8 +7,9 @@ Two things say so, and both end up as the same list of ops (`ops`):
 
 An op holds for the whole map, whichever layer it is in, and all its keys must hold:
 - `box`, `h`, `source`: as a selector's (extract.py): a box in map units, a height range in yalm, main, sub or sa<id>;
-- `ids`, `names`: the floor lying on those meshes: within TOL yalm of one of their surfaces, in its own cell or the
-  next one (the bake's cells reach a little past an edge).
+- `ids`, `names`: the floor lying on those meshes: within TOL yalm of one of their surfaces that slope no more than
+  MESH_SLOPE, in its own cell or the next one (the bake's cells reach a little past an edge). The steeper ones are the
+  mesh's walls: a roof shell's sides reach down to the street, and the street beside it is floor (235, 2026-12-20).
 Water is never marked: it is drawn as water.
 
 Who honours it: extract.floor_spans takes the spans out of `reached` (so out of the targets, the cover's shares, the
@@ -24,6 +25,9 @@ import numpy as np
 
 KEYS = ('source', 'box', 'h', 'ids', 'names')
 TOL = 0.5                   # yalm between a floor span and the surface of a mesh it lies on
+SIDECAR_BAND = 2.0          # yalm: a height map sidecar's outlines, one per slice this high of a piece (235's roof
+                            # shells run from the street to their tops: one outline and band masked the shop under them)
+MESH_SLOPE = 60.0           # degrees: a mesh's steeper triangles hold no floor (its walls), for `ids` and `names`
 PART_YALM2 = 1.0            # smaller scraps of an op are not listed, unless it has nothing else
 
 
@@ -49,6 +53,14 @@ def ops(bundle, trim):
     return out
 
 
+def _floorish(s, rows, per_yalm):
+    """Which of the soup's triangles (rows) slope no more than MESH_SLOPE: a surface floor could lie on."""
+    p = np.stack([s.u[rows] / per_yalm, s.v[rows] / per_yalm, s.h[rows]], axis=2).astype(float)
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    size = np.linalg.norm(n, axis=1)
+    return (size > 0) & (np.abs(n[:, 2]) >= np.cos(np.radians(MESH_SLOPE)) * size)
+
+
 def on_meshes(op, sp, cand, sc, frame):
     """Which of the candidate spans (indices) lie on a mesh the op's ids or names pick."""
     from . import extract as X
@@ -67,6 +79,7 @@ def on_meshes(op, sp, cand, sc, frame):
     near = X.in_box(s.u[rows].min(1), s.v[rows].min(1), [-np.inf, -np.inf, float(u.max()) + step, float(v.max()) + step])
     near &= X.in_box(s.u[rows].max(1), s.v[rows].max(1), [*org, np.inf, np.inf])
     rows = rows[near]
+    rows = rows[_floorish(s, rows, frame['s'])]     # a shell's walls reach the floor beside it (235's oval roofs)
     if not len(rows):
         return out
     _, r, c, z = cover(np.stack([s.u[rows], s.v[rows]], axis=2), s.h[rows], shape, org, step, centroids=True)
@@ -159,8 +172,9 @@ def text(rs):
     return '\n'.join(lines)
 
 
-def parts(bundle, sp):
-    """Each op's floor as pieces: [{by, why, h, geom (map units), area_u2}], op by op, the largest first."""
+def parts(bundle, sp, band=None):
+    """Each op's floor as pieces: [{by, why, h, geom (map units), area_u2}], op by op, the largest first. With `band`
+    (yalm), each piece is cut in height slices that wide, each with its own outline and heights."""
     import shapely
     from . import bake as B
     from .bundle import polygons
@@ -172,26 +186,34 @@ def parts(bundle, sp):
         for src in np.unique(sp['source'][m]):
             if src not in frames:
                 frames[src] = CellFrame(B.load_spans(bundle.path('nav', f'{src}.spans.npz')), frame)
-            sel = np.flatnonzero(m & (sp['source'] == src))
-            for g in polygons(frames[src].mask_polygon(sp['i'][sel], sp['j'][sel])):
-                inside = shapely.contains_xy(g.buffer(0.01 * Y), sp['u'][sel], sp['v'][sel])
-                h = sp['h'][sel][inside]
-                got.append({'by': op['by'], 'why': op['why'], 'h': [round(float(h.min()), 2), round(float(h.max()), 2)],
-                            'geom': g, 'area_u2': round(g.area, 1)})
+            every = np.flatnonzero(m & (sp['source'] == src))
+            slices = np.floor((sp['h'][every] - sp['h'][every].min()) / band).astype(int) if band else \
+                np.zeros(len(every), int)
+            for b in np.unique(slices):
+                sel = every[slices == b]
+                for g in polygons(frames[src].mask_polygon(sp['i'][sel], sp['j'][sel])):
+                    inside = shapely.contains_xy(g.buffer(0.01 * Y), sp['u'][sel], sp['v'][sel])
+                    if not inside.any():
+                        continue
+                    h = sp['h'][sel][inside]
+                    got.append({'by': op['by'], 'why': op['why'],
+                                'h': [round(float(h.min()), 2), round(float(h.max()), 2)], 'geom': g,
+                                'area_u2': round(g.area, 1)})
         got.sort(key=lambda p: -p['geom'].area)
         out += [p for k, p in enumerate(got) if k == 0 or p['geom'].area >= PART_YALM2 * Y * Y]
     return out
 
 
 def sidecar(bundle, sp):
-    """The pieces for a layer height map's sidecar: [{why, h, px: [ring, ...]}], the outline (and its holes) grown by
-    one cell, in px of the 2048 px map."""
+    """The pieces for a layer height map's sidecar: [{why, h, px: [ring, ...]}], each in slices SIDECAR_BAND high, the
+    outline (and its holes) grown by one cell, in px of the 2048 px map. measure.py leaves out a pixel in an outline
+    and its slice's heights: the floor under a roof shell, at the height of the shell's rim elsewhere, stays floor."""
     from .bundle import polygons
     from .layout import PX
     grow = sp['cell_u2'] ** 0.5
     return [{'why': p['why'], 'h': p['h'],
              'px': [[[round(x * PX, 1), round(y * PX, 1)] for x, y in r.coords] for r in (g.exterior, *g.interiors)]}
-            for p in parts(bundle, sp)
+            for p in parts(bundle, sp, SIDECAR_BAND)
             for g in polygons(p['geom'].buffer(grow, join_style='mitre').simplify(grow / 2))]
 
 

@@ -186,7 +186,18 @@ class Merge(unittest.TestCase):
         F.merge_delta(doc, delta(changes=[{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}]), 1, 2)
         rep = merge(doc, delta([new(text='Again no wall.')]), 1, 3)
         self.assertTrue(any(r.startswith('F002 lies on F001') for r in rep), rep)
+        self.assertIn('it is a duplicate', ' '.join(rep))
+        self.assertIn('why "duplicate of F001"', ' '.join(rep))
         self.assertEqual(len(doc['findings']), 2)                                     # taken all the same
+
+    def test_a_finding_of_an_earlier_run_is_no_twin(self):
+        """230's review 2 was asked to withdraw F028 for F006, fixed in an earlier run: a new drawing, no duplicate."""
+        doc = F.new('900')
+        F.merge_delta(doc, delta([new()]), 1, 1)
+        F.merge_delta(doc, delta(changes=[{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}]), 1, 2)
+        F.withdraw_open(doc, 'fresh', 'a fresh start')
+        rep = merge(doc, delta([new(text='Again no wall.')]), 2, 1)
+        self.assertFalse([r for r in rep if 'lies on' in r], rep)
 
     def test_repeat_reopens_the_same_id(self):
         doc = F.new('900')
@@ -436,6 +447,11 @@ class Reading(unittest.TestCase):
         self.assertIn('2 findings, 2 open, 0 fixed, 0 withdrawn, 0 accepted.', pr)
         self.assertIn('earlier runs: 2 findings, 2 fixed; not counted above.', pr)
         self.assertNotIn('Before the last', F.render_pr(self.doc))               # no fresh: no such line
+        md = F.render(doc)                                                        # review.md splits them the same
+        self.assertIn('## Open (2 med)', md)
+        self.assertNotIn('## Fixed', md)
+        self.assertIn('## Earlier runs, before the last `mg fresh` (2 fixed)', md)
+        self.assertNotIn('Earlier runs', F.render(self.doc))
 
 
 BROKEN = 'half \ud83d a face'
