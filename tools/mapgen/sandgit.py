@@ -21,6 +21,7 @@ import time
 log = logging.getLogger(__name__)
 
 GIT = '.git'
+PROGRESS = 'refs/mapgen/progress'       # the timer's own refs (progress.py), never the role's branch
 IDENTITY = {'user.name': 'mg', 'user.email': 'mg@remapster.invalid'}
 CONFIG = {**IDENTITY, 'commit.gpgsign': 'false', 'tag.gpgsign': 'false', 'core.hooksPath': os.devnull,
           'core.autocrlf': 'false', 'core.eol': 'lf',    # an agent's checkout on Windows leaves placed files as they were
@@ -47,14 +48,16 @@ def foreign(folder):
     return None
 
 
-def _git(folder, *args):
-    """Run git in the sandbox, with its own config only: none of the person's (signing, hooks, a template)."""
+def _git(folder, *args, env=None, timeout=None):
+    """Run git in the sandbox, with its own config only: none of the person's (signing, hooks, a template). `env`: more
+    of its environment."""
+    more = env or {}
     env = {**os.environ, 'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_ATTR_NOSYSTEM': '1',
            'GIT_TERMINAL_PROMPT': '0'}
     for k in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'):          # mg may run inside another repo's hook
         env.pop(k, None)
-    return subprocess.run(['git', *FORCED, '-C', folder, *args], capture_output=True, text=True, env=env,
-                          stdin=subprocess.DEVNULL)
+    return subprocess.run(['git', *FORCED, '-C', folder, *args], capture_output=True, text=True, encoding='utf-8',
+                          errors='replace', env={**env, **more}, stdin=subprocess.DEVNULL, timeout=timeout)
 
 
 def _ok(r, what, folder):
@@ -116,6 +119,13 @@ def exclude(folder, patterns):
         _ok(_git(folder, 'rm', '-q', '--cached', '--', *tracked[i:i + 200]), 'rm --cached', folder)
 
 
+def head(folder):
+    """The full hash of the sandbox repository's HEAD, or None."""
+    if not has_repo(folder) or shutil.which('git') is None:
+        return None
+    return _git(folder, 'rev-parse', '-q', '--verify', 'HEAD').stdout.strip() or None
+
+
 def log_lines(folder, n=20):
     """The sandbox repository's last commits, newest first, as `hash subject` lines ([] when there is none)."""
     if not has_repo(folder):
@@ -137,8 +147,9 @@ def put_back(aside, folder):
 
 
 def history_names(folder):
-    """Every path any commit or stash of the sandbox's repository ever held (for L11's name checks)."""
+    """Every path any commit or stash of the sandbox's repository ever held (for L11's name checks). Not the timer's
+    commits (progress.py): a file the role made and removed between its own commits never failed it."""
     if not has_repo(folder) or shutil.which('git') is None:
         return []
-    r = _git(folder, 'rev-list', '--objects', '--all', '--reflog')
+    r = _git(folder, 'rev-list', '--objects', f'--exclude={PROGRESS}/*', '--all', '--reflog')
     return sorted({ln.split(' ', 1)[1] for ln in r.stdout.splitlines() if ' ' in ln})

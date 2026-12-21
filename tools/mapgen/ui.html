@@ -67,6 +67,14 @@ section { margin-bottom: 22px; }
 .arrow.lit .lbl { color: var(--text); }
 @keyframes flow { to { background-position: 14px 0; } }
 
+.doing { display: flex; gap: 10px; align-items: baseline; margin: 12px 0 4px; font-size: 16px; }
+.doing .who { color: var(--c); font-weight: 600; }
+.doing .muted { font-size: 13px; white-space: nowrap; }
+.told { max-height: 30vh; overflow-y: auto; font-size: 13px; }
+.told table { width: auto; }
+.told td { white-space: nowrap; }
+.told td:last-child { white-space: normal; }
+
 /* the map */
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 430px); gap: 20px; align-items: start; }
 .mapcol { max-width: 72vh; min-width: 0; }
@@ -219,6 +227,21 @@ function stagesHtml(st) {
       <div class="name">${role}</div><div class="t num">${r.runs.length ? esc(dur(r.s)) : 'not yet'}</div>
       <div class="revs">${revs}</div></div>`;
   }).join('') + '</div>';
+}
+
+// ---- what the roles are doing: a note a minute ----
+
+const who = (n) => `<span class="who" style="--c:${ROLES.includes(n.role) ? roleColor(n.role) : 'inherit'};color:var(--c)">${esc(n.role)} r${esc(n.rev ?? '')}</span>`;
+
+function drawNotes() {
+  const { status, earlier } = run.notes;
+  $('doing').innerHTML = status ? `<div class="doing">${who(status)}<span>${esc(status.text)}</span>
+    <span class="muted num">${esc(dur(run.now - status.at))} ago</span></div>` : '';
+  once('told', JSON.stringify(earlier), () => {          // the details element stays, so it stays open
+    $('told').hidden = !earlier.length;
+    $('told-n').textContent = `${earlier.length} ${status ? 'earlier ' : ''}progress note${earlier.length === 1 ? '' : 's'}`;
+    $('told-list').innerHTML = `<table>${earlier.map((n) => `<tr><td class="num muted" title="${esc(day(n.at))}">${esc(clock(n.at))}</td><td>${who(n)}</td><td>${esc(n.text)}</td></tr>`).join('')}</table>`;
+  });
 }
 
 // ---- the map: versions, layers, highlights ----
@@ -515,7 +538,8 @@ function drawRun() {
   if (!$('viewer')) {
     drawn = {};
     m.innerHTML = `<header id="ui-head"></header>
-      <section id="ui-stages"></section>
+      <section><div id="ui-stages"></div><div id="ui-doing"></div>
+        <details id="ui-told" hidden><summary id="ui-told-n"></summary><div class="told" id="ui-told-list"></div></details></section>
       <div class="cols">
         <section class="mapcol">
           <div class="viewer" id="ui-viewer">
@@ -563,6 +587,7 @@ function drawRun() {
     ${status ? `<span class="muted">status: ${esc(status)}</span>` : ''}
     ${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
   $('stages').innerHTML = stagesHtml(run.stages);
+  drawNotes();
   once('gallery', JSON.stringify(run.gallery) + pinned, () => { $('gallery').innerHTML = galleryHtml(run.gallery); });
   once('findings', JSON.stringify(run.findings), () => { $('findings').innerHTML = findingsHtml(run.findings); });
   const notes = [...run.warnings.map((w) => `warning, ${w.at}: ${w.what}`), ...run.decisions.map((d) => `decided by ${d.by}, ${d.at}: ${d.what} (${d.why})`)];

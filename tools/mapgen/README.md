@@ -17,6 +17,7 @@ Machine settings go in `local.settings.json` at the repository root (git ignores
 | `workDirCapacity` | its size budget in GB, for pruning archives (default: the disk's) |
 | `ownerName`, `ownerEmail` | who a run commits as (default: git's user) |
 | `commitTrailer` | a line added to each of those commits |
+| `progressEvery`, `progressModel` | the progress notes (SPEC 29): seconds between two looks at the role's sandbox (default 60; `0`: none), and the model that writes them (default `claude-haiku-5-5`; `false`: no model calls, notes counted from the diff) |
 | `heavyLock` | the machine's lock for heavy stages (default `/tmp/remapster-heavy.lock`) |
 | `uiBind`, `uiPort`, `uiLock` | `mg ui`'s address (default `127.0.0.1`), port (default 8790) and lock (default `/tmp/remapster-ui.lock`) |
 
@@ -71,6 +72,7 @@ Data and tools:
 `./mg ui` prints the URL of a page (default http://127.0.0.1:8790/) that shows each run in the work root:
 
 - **Stages.** surveyor, cartographer, decorator and reviewer, left to right. Each shows its sessions' total wall time and its revisions: r0 is the first pass, then one more for each time the reviewer sends it back. The role at work pulses. The arrows between them carry mg's time: the data stages on the arrow into the surveyor, and compose, commits, sandbox refreshes, the reviewer's cell cut and lock waits on the arrow into the role they led to. An arrow lights up while mg is on it.
+- **What the role is doing.** Under the stages, the newest progress note of the role at work and its age; the run's earlier notes are under it, oldest first (SPEC 29).
 - **The map.** The SVG the role at work is editing, redrawn as it changes: the surveyor's traced `walls.svg` (over the texture map), the cartographer's `drawing.svg`, the decorator's `drawing.svg` and `decor.svg` (each with its own toggle), and `map.svg` once composed. Elements added or changed since the last version flash thick and green and fade over 5 s; removed ones flash red and vanish. Scroll to zoom toward the cursor and drag to pan; the zoom bar has a whole-map button. The texture map, height map, traced walls and the grid can be turned on.
 - **History.** The timeline under the map holds every version the server saw of those files, oldest left, coloured by role. Drag it, step with the arrow keys or press Play to replay them with the same highlights. Live goes back to the newest.
 - **Pictures.** The crops, previews and camera views in the sandboxes' `views/` and `preview/`, newest first and large beside the map (mg's cut of the reviewer's cells is left out). A picture deleted on disk drops out. Clicking a picture whose sidecar, name or cell gives a box zooms the map to that box; so does a finding's cell.
