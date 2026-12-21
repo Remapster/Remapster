@@ -1,11 +1,12 @@
-"""Built walls from the textured geometry: where a floor-ish triangle meets a wall-ish one (detect.meetings), kept
-where a wall stands WALL_UP over the floor or the floor ends over a drop (a ledge), or where the floor's rim runs out
-over nothing (detect.open_edges); with floor FLOOR_DEPTH in on one side, not BURIED under the floor above. The kept
-meetings are chained (clean.chain), straightened (clean.collinear), columns flattened (clean.columns), and lines too
-small to be walls dropped (sized). walls.layer_lines then puts them with the rock tracer's lines and cleans both.
+"""city-wall-tracer: built walls, from exact meetings of floor and wall in the textured geometry.
 
-The brick tracer keeps straight walls straight and corners sharp; on natural ground (a bank, a cliff, roots) its
-meetings come and go, and the rock tracer (rock_wall_tracer) draws those walls instead.
+A line is where a floor-ish triangle meets a wall-ish one (detect.meetings), kept where a wall stands WALL_UP over the
+floor or the floor ends over a drop (a ledge), or where the floor's rim runs out over nothing (detect.open_edges); with
+floor FLOOR_DEPTH in on one side, not BURIED under the floor above. The kept meetings are chained (clean.chain),
+straightened (clean.collinear), columns flattened (clean.columns), and lines too small to be walls dropped (sized).
+
+It keeps straight walls straight and corners sharp. On natural ground (a bank, a cliff, roots) its meetings come and
+go, and ray_tracer.py draws those walls instead; walls.layer_lines puts the two together.
 """
 import logging
 import time
@@ -30,12 +31,9 @@ MIN_STUB = 3.0        # yalm: a line with one end on another line and one free: 
 MIN_ALONE = 4.0       # yalm: a line touching no other: shorter is a crate side, a cart, a bench
 MIN_LOOP = 8.0        # yalm round: smaller closed lines are wells, posts, crates, planters
 TOUCH = 1.0           # px: an end this close to another line touches it
-PLUMB_DEG = 87.0      # a wall face this near upright is built; one that leans is ground (as rock_wall_tracer's)
-VARIED = 3.0          # degrees: ... and whose leaning faces vary in slope this much (std; as rock_wall_tracer's):
-#                       a battered wall or a moulding leans at one slope and is built
 NATURAL = 0.5         # share of a line along leaning faces that makes it a natural line
 LEAN_NEAR = 4.0       # px: evidence further from a point of a line says nothing about it ...
-VARY_NEAR = 10.0      # px: ... but the faces this near it (about 3 yalm) say whether its ground varies (VARIED)
+VARY_NEAR = 10.0      # px: ... but the faces this near it (about 3 yalm) say whether its ground varies (detect.VARIED)
 NATURAL_SCALE = 2.0   # a natural line alone or with one free end must be this many times as long as a built one
 
 
@@ -71,7 +69,7 @@ def sized(lines, ppy, natural=None):
 
 
 def lines(layer, frame):
-    """(lines, stats, floors, solids, natural, lean) of one layer: the brick tracer's lines before the clean-up
+    """(lines, stats, floors, solids, natural, lean) of one layer: the tracer's lines before the clean-up
     rounds, the detect.Surfaces of its floor and of all its surfaces, whether each line is natural, and the Lean of
     its meetings."""
     st = {}
@@ -145,13 +143,13 @@ def lines(layer, frame):
 
 class Lean:
     """Where the traced faces lean (ground, a bank, roots) and where they are plumb (built): points on the 2048 px
-    frame and the slope of the face there (degrees; nan: known natural, as a rock line). A line is natural when at
-    least NATURAL of its px have leaning evidence (under PLUMB_DEG) nearest (within LEAN_NEAR px) and that evidence
-    is known natural, or the leaning faces around it (within VARY_NEAR px) vary in slope (VARIED)."""
+    frame and the slope of the face there (degrees; nan: known natural, as a ray tracer's line). A line is natural when at
+    least NATURAL of its px have leaning evidence (under detect.PLUMB_DEG) nearest (within LEAN_NEAR px) and that evidence
+    is known natural, or the leaning faces around it (within VARY_NEAR px) vary in slope (detect.VARIED)."""
 
     def __init__(self, pts, slope):
         self.pts, self.slope = np.asarray(pts, float).reshape(-1, 2), np.asarray(slope, float)
-        self.lean = ~(self.slope >= PLUMB_DEG)
+        self.lean = ~(self.slope >= D.PLUMB_DEG)
 
     def add(self, lines):
         """More evidence: every px of these lines, known natural."""
@@ -179,14 +177,14 @@ class Lean:
             around = np.unique(np.concatenate([np.asarray(q, int) for q in tree.query_ball_point(P, VARY_NEAR)]
                                               + [kk]))
             sl = self.slope[around]
-            sl = sl[sl < PLUMB_DEG]
-            out.append(bool(np.isnan(sl).any() or sl.std() >= VARIED))
+            sl = sl[sl < D.PLUMB_DEG]
+            out.append(bool(np.isnan(sl).any() or sl.std() >= D.VARIED))
         return out
 
 
-def specks(lines, lean, ppy):
-    """Drop natural lines (Lean) that touch no other line at either end and are shorter than a natural line alone
-    may be (MIN_ALONE times NATURAL_SCALE): what the clean-up rounds leave of a bank's stray pieces. Returns (lines,
+def specks(lines, lean, ppy, shortest=MIN_ALONE * NATURAL_SCALE):
+    """Drop natural lines (Lean) that touch no other line at either end and are shorter than `shortest` yalm (a natural
+    line alone: Tracing.shortest_line_yalm): what the clean-up rounds leave of a bank's stray pieces. Returns (lines,
     dropped)."""
     if not lines:
         return lines, 0
@@ -195,7 +193,7 @@ def specks(lines, lean, ppy):
     nat = lean.lines(lines)
     out = []
     for i, ln in enumerate(lines):
-        if not ln.closed and nat[i] and ln.length() < MIN_ALONE * NATURAL_SCALE * ppy:
+        if not ln.closed and nat[i] and ln.length() < shortest * ppy:
             lone = all(not any(j != i for j in tree.query(shapely.Point(e), predicate='dwithin', distance=TOUCH))
                        for e in (ln.pts[0, :2], ln.pts[-1, :2]))
             if lone:

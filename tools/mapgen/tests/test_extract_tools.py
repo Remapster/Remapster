@@ -9,13 +9,15 @@ import re
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from types import SimpleNamespace
 from unittest import mock
 
 import numpy as np
 from shapely.geometry import Point, box
 
-from tools.mapgen import extract as X, extract_tools as XT, imgio
+from tools.mapgen import extract as X, extract_tools as XT, imgio, run as RUN
 from tools.mapgen.bundle import Bundle, feature
+from tools.mapgen.geolines import settings as TS
 from tools.mapgen.tests import soup
 from tools.mapgen.tests.test_extract import scene
 from tools.mapgen.tests.test_texture import FRAME, HAVE_GL, quad
@@ -125,6 +127,36 @@ class TrimSchemaTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 XT.edit(t, action, args)
         self.assertIn('+     "above": 3.5', XT.diff_text(TRIM, XT.edit(TRIM, 'set', ['L0.ops[0].above', '3.5'])))
+
+    def test_tracing_settings(self):
+        trim = {'format': 'remapster-trim/1', 'layers': [{'name': 'L0', 'target': [{'source': 'main'}]}]}
+        new = XT.edit(trim, 'set', ['L0.tracing.waist_yalm', '0.6'])
+        self.assertEqual(new['layers'][0]['tracing'], {'waist_yalm': 0.6})
+        self.assertEqual(XT.check_trim(new), [])
+        self.assertIn('tracing waist_yalm 0.6', XT.show(new))
+        self.assertEqual(XT.edit(new, 'unset', ['L0.tracing.waist_yalm']), trim)       # no empty object left behind
+        for path, v, say in (('waist_yalm', '9', 'from 0.3 to 5 yalm (default 1), got 9'),
+                             ('waist_yalm', 'true', 'a number'), ('waist', '1', "unknown setting 'waist'"),
+                             ('tracers', 'none', '"both" or "city-wall-tracer", got "none"')):
+            errs = XT.check_trim(XT.edit(trim, 'set', [f'L0.tracing.{path}', v]))
+            self.assertEqual(len(errs), 1, errs)
+            self.assertIn(say, errs[0])
+        with self.assertRaisesRegex(SystemExit, 'from 0.5 to 8 yalm'):
+            TS.parse(['reach_yalm=50'])
+        self.assertEqual(TS.parse(['reach_yalm=3', 'tracers=both']), {'reach_yalm': 3, 'tracers': 'both'})
+        self.assertEqual(TS.trim_changes(trim), {})
+        self.assertEqual(TS.trim_changes(XT.edit(new, 'set', ['L0.tracing.reach_yalm', '2'])), {'L0': {'waist_yalm': 0.6}})
+
+    def test_the_maps_pull_request_names_settings_only_when_changed(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = SimpleNamespace(zone=d)
+            self.assertEqual(RUN.tracing_md(b), [])
+            for lay, want in (({}, None), ({'tracing': {'waist_yalm': 1.0}}, None),
+                              ({'tracing': {'waist_yalm': 0.6}}, '- L0: waist_yalm 0.6 (the rest as the defaults)')):
+                with open(os.path.join(d, 'trim.json'), 'w', encoding='utf-8') as fh:
+                    json.dump({'layers': [{'name': 'L0', **lay}]}, fh)
+                got = RUN.tracing_md(b)
+                self.assertEqual(got[-1] if got else None, want)
 
     def test_trim_command_writes_only_checked_trims(self):
         with tempfile.TemporaryDirectory() as d:

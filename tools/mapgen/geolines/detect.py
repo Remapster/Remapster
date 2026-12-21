@@ -21,8 +21,13 @@ import dataclasses
 
 import numpy as np
 
+from .settings import Tracing, of as settings_of
+
 FLOOR_MAX_DEG = 35.0      # streets and ramps are under 20 degrees, rough ground under 30
 WALL_MIN_DEG = 60.0       # house walls are 90, cliffs and rock banks 60 to 85
+PLUMB_DEG = 87.0          # a wall face this near upright is built (a house, a parapet); ground leans ...
+VARIED = 3.0              # degrees: ... and varies: the slopes of its faces spread this much (std); a battered wall or a
+                          # moulding leans at one slope all along and is built
 CONTACT = 0.02            # yalm: touching faces sit within 0.001 (float noise); past that, gaps are just nearby faces
 EPS = 1e-4                # yalm: a vertex this close to the level is on it
 CELL = 4.0                # yalm: pairing grid
@@ -36,6 +41,9 @@ class Layer:
     alpha: np.ndarray     # (N,) alpha-tested submesh (foliage, lattices, railings)
     scenery: np.ndarray   # (N,) the trim's scenery: meshes that are context, not this place, and vehicle decks
     cut: np.ndarray       # (2048, 2048) cut height over the map frame (512 units), or None
+    walk: np.ndarray = None    # (2048, 2048) height of the layer's walkable floor per px, NaN off it (the ray tracer)
+    floor: np.ndarray = None   # (2048, 2048) ... of every layer's: a line never crosses floor, whichever layer has it
+    tracing: Tracing = Tracing()   # the trim's settings for its walls
 
 
 def _triangles(placed, frame, layer, ids):
@@ -64,16 +72,22 @@ def _triangles(placed, frame, layer, ids):
     return np.concatenate(tri), np.concatenate(alpha), np.concatenate(scen)
 
 
-def load_layers(sc, sp, trim, frame):
-    """[Layer] of the map, one per trim layer. sc: extract.scene; sp: extract.floor_spans, read only to rebuild the very
-    cut the texture map was rendered with (the trim's cuts sit on its target floor surface), never to place or pick a
-    line."""
+def load_layers(sc, sp, trim, frame, only=None):
+    """[Layer] of the map, one per trim layer (or the one named `only`). sc: extract.scene; sp: extract.floor_spans,
+    read to rebuild the very cut the texture map was rendered with (the trim's cuts sit on its target floor surface),
+    and for where one walks: where the ray tracer's rays start, and what no joined line may cross. Never a line's place."""
     from .. import extract as X
+    from .ray_tracer import walk_raster
+    walks = {lay['name']: walk_raster(sp, X.targets(lay, sp)) for lay in trim['layers']}
+    every = np.fmax.reduce(list(walks.values())) if walks else None
     out = []
     for lay in trim['layers']:
+        if only and lay['name'] != only:
+            continue
         placed, meta = X.trimmed(sc, lay)
         ids = [sc.ids[int(m[0, 0])] for m in meta]
-        out.append(Layer(lay['name'], *_triangles(placed, frame, lay, ids), X.cut_raster(lay, sp, frame)))
+        out.append(Layer(lay['name'], *_triangles(placed, frame, lay, ids), X.cut_raster(lay, sp, frame),
+                         walks[lay['name']], every, settings_of(lay)))
     return out
 
 

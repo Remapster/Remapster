@@ -575,6 +575,19 @@ def write_timings(bundle):
     return tsv, md
 
 
+def tracing_md(bundle):
+    """The pull request's section on the trim's wall-tracing settings: nothing when every layer has the defaults."""
+    from .extract import TRIM
+    from .geolines import settings as TS
+    path = os.path.join(bundle.zone, TRIM)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as fh:
+        got = TS.trim_changes(json.load(fh))
+    return ['', '### Wall tracing settings', '', *(f'- {k}: {TS.text(v)} (the rest as the defaults)'
+                                                  for k, v in got.items())] if got else []
+
+
 def write_pr(bundle):
     """pr/body.md: what the map's pull request says of the run (B.4): how it ended, the findings, what the coordinator
     let through or decided, the times and the session ids. Returns its path."""
@@ -592,6 +605,7 @@ def write_pr(bundle):
         out += ['', '### From the roles, for the owner', ''] + [f'- {r}, {e["id"]}: {e["text"]}' for r, e in told]
     if doc.get('decisions'):
         out += ['', '### Decisions', ''] + [f'- {d["by"]}, {d["at"]}: {d["what"]} ({d["why"]})' for d in doc['decisions']]
+    out += tracing_md(bundle)
     out += ['', '### Time', '', timings_md(bundle).rstrip(), '', '### Sessions', '']
     out += [f'- {role}: {x.get("session") or x.get("agent_id") or "not recorded"}, {len(x["runs"])} runs'
             for role, x in sorted(doc.get('roles', {}).items(), key=lambda kv: S.ORDER.index(kv[0]))]
