@@ -241,6 +241,12 @@ class Joins(unittest.TestCase):
         out, n = self.close(walk, line((110, 98), (204, 98)), line((226, 98), (380, 98)))
         self.assertEqual((n, len(out)), (0, 2))
 
+    def test_a_corner_stays_sharp(self):
+        from tools.mapgen.tests.test_rockwalls import line
+        out, n = self.close(self.walk, line((200, 98), (120, 98)), line((98, 200), (98, 120)))
+        self.assertEqual((n, len(out)), (1, 1))
+        self.assertIn((98, 98), {tuple(p) for p in out[0].pts[:, :2]})
+
     def test_ends_heading_elsewhere_do_not_join(self):
         from tools.mapgen.tests.test_rockwalls import line
         out, n = self.close(self.walk, line((200, 40), (200, 98)), line((230, 98), (230, 40)))

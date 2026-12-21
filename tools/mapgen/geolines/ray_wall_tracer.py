@@ -745,11 +745,23 @@ def _besides(new, lines, owner, but, s):
     return C.check(new + near, [])['beside']
 
 
+def _corner(p, hp, q, hq, most):
+    """Where two ends (points p, q; headings hp, hq) going straight on meet at a corner of 30 to 150 degrees, both
+    under `most` px on; else None. A house's corner is carried round, not cut across."""
+    det = hp[0] * -hq[1] + hq[0] * hp[1]
+    if abs(det) < 0.5:
+        return None
+    r = q - p
+    a, b = (r[0] * -hq[1] + hq[0] * r[1]) / det, (hp[0] * r[1] - hp[1] * r[0]) / det
+    return np.round(p + a * hp) if 1.0 < a <= most and 1.0 < b <= most else None
+
+
 def close(lines, natural, walk, ppy):
     """(lines, gaps closed): free ends within CLOSE yalm of each other that lead into each other join with a straight
     piece, where one of the two lines is natural and the piece crosses neither walkable floor (over CROSS_IN yalm
     inside its edge) nor another line. Nearest pairs first."""
     import shapely
+    import shapely.ops
     from scipy import ndimage
     from scipy.spatial import cKDTree
     lines = list(lines)
@@ -792,12 +804,15 @@ def close(lines, natural, walk, ppy):
         v = (q - p) / max(d[k], 1e-9)
         if d[k] > NEAR_END * ppy and (hp @ v < LEAD or hq @ -v < LEAD):
             continue
-        m = max(int(d[k]), 2)
-        t = p + (np.arange(1, m) / m)[:, None] * (q - p)
+        turn = _corner(p, hp, q, hq, CLOSE * ppy)
+        way = [p, q] if turn is None else [p, turn, q]
+        t, _, td = C._samples(C.Line(np.c_[np.array(way), np.zeros(len(way))], False))
+        t = t[:, :2]
         if (_at(inside, t) > CROSS_IN * ppy).any() or (
-                d[k] > NEAR_END * ppy and _across(t, np.tile(v, (len(t), 1)), floor, 1.5 * SIDE * ppy).mean() > 0.3):
+                d[k] > NEAR_END * ppy and _across(t, td, floor, 1.5 * SIDE * ppy).mean() > 0.3):
             continue                                         # it would shut a way through, or cut a floor in two
-        s = shapely.LineString([p + 0.02 * (q - p), q + 0.02 * (p - q)])
+        s = shapely.LineString(way)
+        s = shapely.ops.substring(s, 0.02, 0.98, normalized=True)
         if any(
                 o not in (i, j) and (geoms[o].distance(s) <= 1.0 or
                                      s.intersection(geoms[o].buffer(C.BESIDE)).length > max(C.BESIDE, 0.6 * s.length))
@@ -806,16 +821,21 @@ def close(lines, natural, walk, ppy):
             continue
         ri, rj = find(i), find(j)
         if ri == rj:
+            A0 = lines[ri].pts
+            if np.linalg.norm(A0[0, :2] - q) > np.linalg.norm(A0[-1, :2] - q):
+                A0 = A0[::-1]
             if _besides([C.Line(lines[ri].pts, True, lines[ri].h)], lines, owner, {ri}, s) > _besides(
                     [lines[ri]], lines, owner, {ri}, s):
                 continue
-            lines[ri] = C.Line(lines[ri].pts, True, lines[ri].h)
+            lines[ri] = C.Line(np.vstack([A0, np.r_[turn, A0[-1, 2]]]) if turn is not None else A0, True, lines[ri].h)
             used |= {a, b}
             n += 1
             continue
         A, B_ = lines[ri].pts, lines[rj].pts
         A = A[::-1] if np.linalg.norm(A[0, :2] - p) < np.linalg.norm(A[-1, :2] - p) else A
         B_ = B_[::-1] if np.linalg.norm(B_[-1, :2] - q) < np.linalg.norm(B_[0, :2] - q) else B_
+        if turn is not None:
+            A = np.vstack([A, np.r_[turn, A[-1, 2]]])
         one = C.Line(np.vstack([A, B_[1:] if np.allclose(A[-1, :2], B_[0, :2]) else B_]), False)
         if _besides([one], lines, owner, {ri, rj}, s) > _besides([lines[ri], lines[rj]], lines, owner, {ri, rj}, s):
             continue
