@@ -57,7 +57,7 @@ class Bank(unittest.TestCase):
         foot = 5 / TAN60
         walk = walk_where(lambda x, y: np.where(x < bank_x(y) - 0.3, 5.0,
                                                 np.where(x > bank_x(y) + foot + 0.3, 0.0, np.nan)))
-        cls.walls, cls.cliffs, cls.probes, cls.st = RT.lines(layer(cls.tri), FRAME, walk)
+        cls.walls, cls.cliffs, cls.st = RT.lines(layer(cls.tri), FRAME, walk)
 
     def test_the_bank_is_one_cliff_line_along_its_top(self):
         c = middle(self.cliffs)
@@ -100,7 +100,7 @@ class Walls(unittest.TestCase):
         return RT.lines(layer(tri), FRAME, walk)
 
     def test_a_wall_waist_high_or_more_is_one_closed_line_on_its_faces(self):
-        walls, cliffs, _, st = self.trace(3.0)
+        walls, cliffs, st = self.trace(3.0)
         self.assertEqual(len(walls), 1, st)
         ln = walls[0]
         self.assertTrue(ln.closed)
@@ -113,17 +113,17 @@ class Walls(unittest.TestCase):
         self.assertEqual(cliffs, [])
 
     def test_a_battered_wall_one_slope_all_round_is_the_city_wall_tracers(self):
-        walls, cliffs, _, st = self.trace(3.0, lean=0.5)
+        walls, cliffs, st = self.trace(3.0, lean=0.5)
         self.assertEqual((walls, cliffs), ([], []))
         self.assertGreater(st['built_samples'], 0)
 
     def test_an_upright_wall_is_the_city_wall_tracers(self):
-        walls, cliffs, _, st = self.trace(3.0, lean=0.0)
+        walls, cliffs, st = self.trace(3.0, lean=0.0)
         self.assertEqual((walls, cliffs), ([], []))
         self.assertGreater(st['built_samples'], 0)
 
     def test_a_curb_under_waist_height_is_no_wall(self):
-        walls, cliffs, _, st = self.trace(0.6)
+        walls, cliffs, st = self.trace(0.6)
         self.assertEqual(middle(walls), [])
         self.assertEqual(middle(cliffs), [])
 
@@ -137,7 +137,7 @@ class Cracks(unittest.TestCase):
             return np.where((x > 19.9) & (x < 20.6), -3.0, -np.clip((x - 30.1) * face, 0, 3))
         tri = grid(h, step=0.25)
         walk = walk_where(lambda x, y: np.where((x < 19.6) | ((x > 20.9) & (x < 29.8)), 0.0, np.nan))
-        walls, cliffs, _, st = RT.lines(layer(tri), FRAME, walk)
+        walls, cliffs, st = RT.lines(layer(tri), FRAME, walk)
         xs = [float(np.median(world_x(ln))) for ln in middle(cliffs) if np.ptp(world_y(ln)) > 10]
         self.assertTrue(any(abs(x - 30) < 0.6 for x in xs), (xs, st))
         self.assertFalse(any(abs(x - 20.2) < 1.5 for x in xs), xs)
@@ -220,7 +220,7 @@ class Holes(unittest.TestCase):
         tri = np.concatenate([grid(lambda x, y: 0 * x), box(10, 11, 20, 21, 3.0, LEAN), box(24, 30, 15, 25, 3.0, LEAN)])
         walk = walk_where(lambda x, y: np.where(((x > 9.7) & (x < 11.3) & (y > 19.7) & (y < 21.3)) |
                                                 ((x > 23.7) & (x < 30.3) & (y > 14.7) & (y < 25.3)), np.nan, 0.0))
-        walls, _, _, st = RT.lines(layer(tri), FRAME, walk)
+        walls, _, st = RT.lines(layer(tri), FRAME, walk)
         mid = [ln for ln in walls if 8 < np.median(world_x(ln)) < 32 and 12 < np.median(world_y(ln)) < 28]
         self.assertEqual(len(mid), 1, st)                    # the 6 x 10 block, not the 1 x 1 post
         self.assertGreater(np.median(world_x(mid[0])), 23)

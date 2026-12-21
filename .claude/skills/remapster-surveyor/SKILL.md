@@ -70,6 +70,16 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 | `scenery` | things that are not part of the place, and the decks of ships: give a tight `box` and `h` |
 | `notfloor` | things one could stand on that are no floor: carts, crates, canopy tops, roof ornaments. It holds on every layer and removes nothing; add a `drop` to remove the object. By `ids` or `names` it takes the floor on the object's flatter faces only, not the street its sides reach down to |
 
+**Wall lines, optional.** The defaults do for most maps; nobody asks you to change them. When a preview shows natural walls (rock, banks, cliffs) traced badly, a layer may say otherwise in `tracing`. Try a value first, `./mg extract walls 246 --preview --layer street --try waist_yalm=0.6`, which prints what it changed; save it with `./mg trim 246 set street.tracing.waist_yalm 0.6`. `./mg trim -h` lists all of them.
+
+| you see | try |
+|---|---|
+| many short strokes on open ground | `shortest_line_yalm` 12 to 16 (default 8) |
+| lines along low banks one steps over, or low walls missing | `waist_yalm` up or down (1) |
+| lines along small drops | `cliff_drop_yalm` 2 to 3 (1) |
+| a wall that stands well back from the floor is missing | `reach_yalm` 3 to 4 (2) |
+| natural lines where everything is built | `tracers` `"city-wall-tracer"` |
+
 ## Rules
 
 - **Every walkable floor shows in some layer.** `extract cover` must pass: 98% of each layer's target and of the whole floor. This is the only gate. If it fails you get its report and go on.

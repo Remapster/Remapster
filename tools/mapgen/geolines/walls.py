@@ -60,7 +60,7 @@ def layer_lines(layer, frame, city=None):
         log.info('  %s %s: %.1f s', layer.name, name, time.time() - t0)
     natural, cliffs, built = [], [], []                      # what the rays found, as found: evidence for the steps below
     if want.rays and walk is not None:
-        ray_walls, cliffs, _, rst = RT.lines(layer, frame, walk, want=want)
+        ray_walls, cliffs, rst = RT.lines(layer, frame, walk, want)
         st['rays'] = rst
         rays = ray_walls + cliffs
         natural = [C.Line(ln.pts.copy(), ln.closed) for ln in rays]

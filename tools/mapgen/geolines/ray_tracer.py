@@ -78,16 +78,14 @@ def height_map(tri, mask, frame, grid=2048):
 _OUT = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 
-def outline(walk, step=None):
+def outline(walk):
     """Loops round the walkable px: [(points (K,2) px, outward (K,2), floor h (K,))], one point per px edge (its
-    middle), in order with the floor on the left. With `step` (yalm), a px whose neighbour's floor is that much lower
-    ends there too (a terrace edge the bake walks down): the outline runs along the step's top."""
+    middle), in order with the floor on the left."""
     W = np.isfinite(walk)
     G = W.shape[0]
     edges = []
     for ox, oy in _OUT:
         nb = np.zeros_like(W)
-        nh = np.full(walk.shape, np.nan, walk.dtype)
         if ox:
             sl = (slice(None), slice(1, None)) if ox > 0 else (slice(None), slice(None, -1))
             src = (slice(None), slice(None, -1)) if ox > 0 else (slice(None), slice(1, None))
@@ -95,11 +93,7 @@ def outline(walk, step=None):
             sl = (slice(1, None), slice(None)) if oy > 0 else (slice(None, -1), slice(None))
             src = (slice(None, -1), slice(None)) if oy > 0 else (slice(1, None), slice(None))
         nb[src] = W[sl]
-        nh[src] = walk[sl]
         end = W & ~nb
-        if step is not None:
-            with np.errstate(invalid='ignore'):
-                end |= W & nb & (nh < walk - step)
         r, c = np.nonzero(end)
         mx, my = c + 0.5 + 0.5 * ox, r + 0.5 + 0.5 * oy
         dx, dy = oy, -ox                                   # outward is (-dy, dx): floor on the left
@@ -228,10 +222,9 @@ def _cast(O, Dr, L, tri, index=False):
     return (out, idx) if index else out
 
 
-def lines(layer, frame, walk, hmap=None, want=Tracing()):
-    """(walls, cliffs, probes, stats) of one layer on the 2048 px frame (points px, px, yalm). walk: walk_raster of
-    the layer's target floor. hmap: the layer's height map (height_map), made here when not given. probes: the
-    cliff points as the probes alone place them (no height map), one short line each, to show what the hint moved."""
+def lines(layer, frame, walk, want=Tracing()):
+    """(walls, cliffs, stats) of one layer on the 2048 px frame (points px, px, yalm). walk: walk_raster of the layer's
+    target floor; want: the layer's settings."""
     t0 = time.time()
     st = {}
     ppy = frame['s'] * 4
@@ -239,8 +232,7 @@ def lines(layer, frame, walk, hmap=None, want=Tracing()):
     _, area = D.normals(tri)
     ok = ~layer.alpha & ~layer.scenery & (area > 1e-6) & D.below_cut(layer, frame, tri.mean(1))
     floor, _ = D.classify(tri)
-    if hmap is None:
-        hmap = height_map(tri, floor & ok, frame)
+    hmap = height_map(tri, floor & ok, frame)
     # what rays and probes meet: every solid triangle that reaches under the cut (a mountain's big faces have their
     # middles over it); the probes' own ceiling (waist height, under the cut) does the rest
     reach = ~layer.alpha & ~layer.scenery & (area > 1e-6) & (tri[:, :, 2].min(1) <= D.cut_at(layer, frame, tri.mean(1)))
@@ -250,7 +242,7 @@ def lines(layer, frame, walk, hmap=None, want=Tracing()):
              if len(lp[0]) >= 3 and _length(lp[0]) >= (want.min_hole if _hole(lp[0]) else want.min_loop) * ppy]
     st['loops'] = len(loops)
     if not loops:
-        return [], [], [], st
+        return [], [], st
     sizes = [len(lp[0]) for lp in loops]
     P = np.concatenate([lp[0] for lp in loops])
     N = np.concatenate([lp[1] for lp in loops])
@@ -337,18 +329,14 @@ def lines(layer, frame, walk, hmap=None, want=Tracing()):
     kind = np.where(wall, 1, np.where(cliff, 2, 0))
     t = np.where(wall, t_wall, np.where(cliff, t_cliff, 0.0))
     pts = np.c_[P + (t * ppy)[:, None] * N, H]
-    probe_pts = np.c_[P + (np.where(cliff, t_probe, 0) * ppy)[:, None] * N, H]
     # 4. join, 5. smooth
     out = {1: [], 2: []}
-    probes = []
     o = 0
     for n in sizes:
         sl = slice(o, o + n)
         o += n
         for kd, line_pts in _runs(kind[sl], pts[sl], ppy, weak[sl], want):
             out[kd].append(C.Line(line_pts[0], line_pts[1]))
-        for p in probe_pts[sl][cliff[sl]]:
-            probes.append(C.Line(np.array([p, p + [0.6, 0, 0]]), False))
     st['links'] = 0
     for kd in (1, 2):
         out[kd], n = link(out[kd], LINK * ppy)
@@ -360,7 +348,7 @@ def lines(layer, frame, walk, hmap=None, want=Tracing()):
     st['rejoined'] = _rejoin(out[1], out[2], held, ppy)
     st['ray_walls'], st['ray_cliffs'] = len(out[1]), len(out[2])
     st['seconds'] = round(time.time() - t0, 1)
-    return out[1], out[2], probes, st
+    return out[1], out[2], st
 
 
 def _under(walls, cliffs, ppy, held=frozenset(), min_run=Tracing().min_run):

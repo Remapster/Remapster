@@ -77,7 +77,7 @@ Each piece sits in its area group and names its layer:
 - You may move any line, traced ones too.
 - **Lines follow the floor.** Beside brick, tile or planks they run straight. Beside rock, sand, grass or snow they run uneven.
 - Walls reach their corners and join. No wall crosses a way people walk.
-- Outside rooms, every cliff edge and every drop people cannot walk up has a line. The brief gives the climb, about 1 yalm. Lower steps, kerbs, counters and posts get none. The tracer leaves out drops under 1.5 yalms, so look for those yourself.
+- Outside rooms, every cliff edge and every drop people cannot walk up has a line. The brief gives the climb, about 1 yalm. Lower steps, kerbs, counters and posts get none. The traced lines leave out drops under 1.5 yalms at built walls and under 1 yalm on natural ground, so look for those yourself. A traced line with `data-kind="cliff"` is the top edge of a drop.
 - `traced list` and `traced copy` name the lines that lie more than 1.5 yalm under the floor round them: a room or passage below, or a wall under a deck. Look at each before you keep it.
 - Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them. Never wall every free floor edge by script. `svgq rm` warns when it removes more than five ids no open finding names.
 - Simplify as the game's map does: long straight runs, no small nooks or jogs.
