@@ -13,3 +13,7 @@ No notes and no findings this round.
 - The leaders to the shop cabins and the Agency cross more than one line; the cabins sit inside ships, so I see no way round it.
 - Seven labels sit on the sea, as on the game map; `svgq labels` reports them as over water.
 - The "PORT WINDURST" banner and the compass rose of the game map are not drawn. I took them as compose's to draw.
+
+## Round 2
+- F003: the palms now stand on the data's palm crowns (three on the plaza and road, one by the Guild pier), and a fifth palm is added at (623, 660).
+- The drawing changed. I rebuilt the sea against the new floor, and redrew the Blacktea River between its new bank walls (wall-t10d68). The river label is now turned along the river, inside its banks: the banks are walls now, so the game map's horizontal spot crossed them.
