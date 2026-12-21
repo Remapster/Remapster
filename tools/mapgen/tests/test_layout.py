@@ -380,7 +380,8 @@ class AgentFiles(TS.Sandbox):
 
     def test_the_rooms_floors_are_given(self):
         """SPEC 22.8: rooms.geojson holds the interior features of walkable.geojson and nothing else of it, in px, in
-        the cartographer's, the decorator's and the reviewer's sandbox; walkable.geojson itself stays out."""
+        the cartographer's, the decorator's and the reviewer's sandbox. (walkable.geojson came in on 2026-12-21,
+        its walkways and rooms only: SPEC 22.9.)"""
         self.b.write_features(self.b.read_features('geometry', 'walkable.geojson') + [
             feature('interior.0.r', 'interior', box(150, 30, 170, 50), level=0, sub_area=466, h=[6, 7])],
             'geometry', 'walkable.geojson')
@@ -393,7 +394,8 @@ class AgentFiles(TS.Sandbox):
         xy = np.array(doc['features'][0]['geometry']['coordinates'][0])
         self.assertEqual((xy.min(0).tolist(), xy.max(0).tolist()), ([600, 120], [680, 200]))
         self.assertIn('rooms.geojson', sandbox.read_manifest(folder))
-        self.assertNotIn('walkable.geojson', os.listdir(folder))
+        with open(os.path.join(folder, 'walkable.geojson'), encoding='utf-8') as fh:
+            self.assertLessEqual({f['properties']['kind'] for f in json.load(fh)['features']}, {'walkable', 'interior'})
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
 
     def test_an_old_drawing_comes_converted(self):
@@ -433,7 +435,7 @@ class DecoratorFiles(FX.Decorator):
         names = set(os.listdir(self.folder))
         self.assertLessEqual({'skill', 'decorator.notes.json', 'drawing.svg', 'brief.md',
                               'exits.json', 'gamemap.webp', 'rooms.geojson'}, names)
-        self.assertFalse({'cartographer.notes.json', 'walkable.geojson', 'unwalked.json'} & names)
+        self.assertFalse({'cartographer.notes.json', 'edges.geojson', 'unwalked.json'} & names)
         self.assertIn('labels.md', os.listdir(self.path('skill')))
         self.assertFalse(os.access(self.path('drawing.svg'), os.W_OK))
         self.assertEqual(sandbox.role_of(self.folder).name, 'decorator')

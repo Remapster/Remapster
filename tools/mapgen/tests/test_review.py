@@ -524,7 +524,8 @@ class Sandbox(unittest.TestCase):
                     'style/stencils/tower.svg'):
             self.assertIn(rel, man, rel)
         self.assertTrue(man['rules/cartographer/SKILL.md']['blob'])
-        for name in ('gallery/gallery.json', 'walkable.geojson', 'edges.geojson', 'floor.geojson',
+        self.assertIn('walkable.geojson', man)                         # the walkways and rooms (SPEC 22.9)
+        for name in ('gallery/gallery.json', 'edges.geojson', 'floor.geojson',
                      'trim.json', 'unwalked.json'):
             self.assertNotIn(name, man)
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
@@ -656,7 +657,8 @@ class Sandbox(unittest.TestCase):
 
     def test_out_checks_the_sandbox(self):
         self.write_out([], 'street: followed')
-        with open(self.path('walkable.geojson'), 'w') as fh:
+        os.chmod(self.folder, 0o755)
+        with open(self.path('edges.geojson'), 'w') as fh:
             fh.write('{}')
         with self.assertRaises(SystemExit):
             sandbox.take_out(self.b, self.repo.root, role='reviewer')

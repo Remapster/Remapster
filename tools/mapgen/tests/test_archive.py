@@ -54,7 +54,7 @@ class ArchiveTests(Base):
         self.assertEqual(A.seed_scratch(Bundle('235', self.repo), 'decor-in', os.path.join(self.work, 'x')), 0)
         for day, text in (('2026-12-16', 'old'), ('2026-12-17', 'new')):
             b = self.run_folder()
-            for rel in ('decor-in/scratch/a/build.py', 'decor-in/scratch/art.png', 'decor-in/scratch/walkable.geojson',
+            for rel in ('decor-in/scratch/a/build.py', 'decor-in/scratch/art.png', 'decor-in/scratch/edges.geojson',
                         'agent-in/scratch/mine.py', 'decor-in/views/v.txt'):
                 self.put(os.path.join(b.root, *rel.split('/')), text)
             self.put(os.path.join(b.root, 'decor-in', 'scratch', 'big.bin'), 'x' * 99)
