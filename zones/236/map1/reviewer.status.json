@@ -1,0 +1,112 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-20",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "9c5dcff3c1c7488d335e9ea589e33e22107c4739",
+      "drawing.svg": "e53754be26bcb86500848fc717bafc05f831afe4",
+      "labels.json": "e282a54ea800237e306ff5cf5f3dbf52f500b659",
+      "map.svg": "ffb3e95f36cd16b648cb4e73abb5e33307e32a85"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "G-5/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "no line along the raised band at the ore heaps' foot"
+      },
+      {
+       "id": "F002",
+       "agent": "decorator",
+       "cell": "N-5",
+       "severity": "med",
+       "category": "readability",
+       "title": "North Gustaberg exit label cut off at the map's east edge"
+      },
+      {
+       "id": "F003",
+       "agent": "decorator",
+       "cell": "M-6/a3",
+       "severity": "low",
+       "category": "readability",
+       "title": "North Gate label presses on the passage wall"
+      },
+      {
+       "id": "F004",
+       "agent": "decorator",
+       "cell": "G-8/a4",
+       "severity": "med",
+       "category": "readability",
+       "title": "Air Travel Agency label sits in the river, its leader runs along the walkway wall"
+      },
+      {
+       "id": "F005",
+       "agent": "cartographer",
+       "cell": "J-9/a1",
+       "severity": "med",
+       "category": "wrong",
+       "title": "side square west of the drawbridge is walled off from it"
+      },
+      {
+       "id": "F006",
+       "agent": "decorator",
+       "cell": "M-8/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "edge of the high ground east of Beligen Square not drawn"
+      },
+      {
+       "id": "F007",
+       "agent": "decorator",
+       "cell": "D-10/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Bastok Markets arrow is far from its label"
+      },
+      {
+       "id": "F008",
+       "agent": "decorator",
+       "cell": "K-11/c2",
+       "severity": "low",
+       "category": "missing",
+       "title": "the river's south bank has no line"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 1 review 1: open for the roles: 3 med, 5 low, sent back from the cartographer"
+  }
+ ]
+}

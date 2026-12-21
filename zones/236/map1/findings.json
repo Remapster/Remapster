@@ -1,0 +1,331 @@
+{
+ "format": "remapster-findings/1",
+ "map": "236",
+ "next_id": 9,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-21T05:18Z",
+   "reviewed": {
+    "decor.svg": "9c5dcff3c1c7488d335e9ea589e33e22107c4739",
+    "drawing.svg": "e53754be26bcb86500848fc717bafc05f831afe4",
+    "labels.json": "e282a54ea800237e306ff5cf5f3dbf52f500b659",
+    "map.svg": "ffb3e95f36cd16b648cb4e73abb5e33307e32a85"
+   },
+   "coverage": {
+    "D-6": "only the town's west land-edge line and the restaurant's west wall (wall-10) reach here; clean",
+    "E-6": "Steaming Sheep restaurant drawn gold as the game map has it, door _6k0 open; wall-10 and wall-tb7cd5 stop at the gold fill's north edge (570-601, 757) instead of joining, but the room outline closes it",
+    "F-5": "back yard behind the warehouses walled along y 640 (wall-tb306a) as the game map draws it; the warehouse leaders run north through it; clean",
+    "G-5": "the two ore heaps are gold with outlines as on the game map; the raised band at their foot (y 640-664) has no line along its 2-yalm south edge (finding)",
+    "F-6": "Warehouse 2 and 1 gold, doors _6k2/_6k3/_6k4/_6k5 open, the street edge west of them steps right; clean",
+    "G-6": "Warehouse 1's east side and the stair down to the back yard (walls t2ab79/t99442/tcc34f, open at x 904-925) match texture and heights; Harbor Way label clear",
+    "H-5": "east ore heap gold as the game map draws it; the loading platform P7 drawn as a small gold square in its walled nook, as the game map has it; the heap-foot band's missing edge runs on here",
+    "I-5": "the raised ground to room 322 and its NE stair: edges t18a46/t73012 and the V wall leave the stair open (their lint loose ends sit at the stair); room 322 gold, door _6ka open",
+    "H-6": "Harbor Way's central bay: the arc edges are solid, the passage under the P3 bar dashed (walls-hidden) as the rules ask; the stair at x 1075-1088 down to the back yard is open",
+    "I-6": "the walled crate yard with lm.crates-1/2 as the game map draws them; the diagonal NE edge and stair at d3 fine; the E-W stair at (1090-1140, 806-830) runs below wall-tf09a7 along its side",
+    "J-5": "room 322 gold with door _6ka open; the raised walk east of it edged by t860d8/t19792 and open south past room 321 (gap at 1233-1246, y 704 is the walk); clean",
+    "K-5": "only the land-edge line; no floor in the data, none on the game map; clean",
+    "J-6": "room 321 gold, door _6kb open to the lower street; the raised square and its diagonal stair at c4-d4 between t8b28e/t652c0/tc892e match texture and the game map",
+    "K-6": "room 323 gold (cross shape as on the game map), door _6kc open; the raised square's east edge t88db5/te29ca meets the room; Beligen's NW corner below is clean",
+    "L-6": "the North Gate passage past exit z6k0 drawn as context, walled both sides and open at the zone line; the walk from Beligen Square up to it is open; clean",
+    "M-6": "the passage's east wall t67a22 and the land-edge line; the North Gate label presses on wall-t67a22 (finding), the exit arrow points NE as on the game map",
+    "C-7": "land-edge line and the north end of the west pier; the small dark object at (405-432, 880-905) is not floor and the game map draws nothing there, so leaving it out is right",
+    "D-7": "the stair from the restaurant square down to the west pier (wall-2, wall-t9de5b, wall-t464a0) and the green fountain match texture, heights and the game map",
+    "C-8": "the west pier's edge steps from x 422 to 448 at y 1024 as the heights do; the river starts beside it; clean",
+    "D-8": "the walled island (wall-4/5/6) and the curved stair down from D-7 match the game map's shapes; the pier runs south into Rye Bridge; clean",
+    "E-7": "Galvin's (room 319) gold in its sunken court; t44f58 edges the raised square around the court and stops at the two stairs, so its lint loose ends are right; door _6k1 open; matches the game map",
+    "F-7": "air agency (room 316) gold with the west balcony P11 as floor-L1; the 5-yalm edge to the lower deck along y 924 and the water slot at x 771-820 are drawn; the Air Travel Agency label sits far south (see H-8)",
+    "E-8": "river edge wall-7, the stair down to the lower deck at (639-663, 960-975) and the deck's south finger match texture and heights; no drop without a line",
+    "F-8": "the lower deck and its two fingers (south and SE) follow the data and the game map; river round them; clean",
+    "G-7": "air agency gold, door _6k8 open; the two Harbor Way stalls (lm.stall-hw-1/2) as the game map draws them; the curved edge wall-11 between the street (-1) and the lower quay (-4.5) is right",
+    "H-7": "the lower quay strip (y 832-896) at -4.5 is floor with its river edge along y 896; matches heights, texture and the game map",
+    "G-8": "the airship walkway slopes down east between wall-tdb06b.1/.2, open at door _6ku; the Air Travel Agency leader runs down the walkway's west wall (finding)",
+    "H-8": "walkway end closed at x 1024; room 315 drawn as a lone closed outline in the river (cartographer's handoff room-315-island), and the agency label presses on it (finding)",
+    "I-7": "the lower quay at -4.5 under Harbor Way's east end, its edge wall-tf09a7/wall-16 and the stair from the street at (1088-1140, 808-832) match texture and heights; the strip down to the round platform at x 1190-1216 is open",
+    "J-7": "the square by the drawbridge with three stalls (lm.stall-bs-1/2/3), the curved water channel between t14f6b/tf9024, and the deck at -7 around it match the data; the game map draws two stalls, a third is fine",
+    "I-8": "river and the strip's curved south end round the small round platform; clean",
+    "J-8": "water slot wall-14, the drawbridge's north deck and its east wall t69520 are drawn; the small walled pieces at (1216-1254, 1011-1078) are water and floor nobody walks; the side square west of the drawbridge is walled off (finding, at J-9)",
+    "K-7": "Beligen Square's west side: the stair and ramp down from the drawbridge square (ta5f4c, t133ec/t1ec9c, the 5-px gap between those two is the ramp's width) and the label; the square's inner line deco.square-walk follows the game map",
+    "L-7": "the square's NE edge and the opening to the North Gate passage (exit z6k1) are open; the small pocket behind the low railing t99434 (reach island 26.8 yalm²) matches the railing in the data",
+    "K-8": "the green monument and the two gold boxes (lm.square-box-1/2) as the game map draws them; their fills cover the traced lines round them (decor-check), which reads fine",
+    "L-8": "the square's stepped east edge follows the data and the game map; the diagonal walk at the SE corner and the dry south strip run into L-9",
+    "M-8": "no floor in the data; the river's north bank is drawn at y 1088 as the game map has it, but the game map's line down x 1672 and its turn to the bank at (1650-1672, 1060-1084), the edge of the high ground east of Beligen, is missing (finding)",
+    "C-9": "river and its west bank; the thin dark object along x 345-360 is not floor; clean",
+    "D-9": "Rye Bridge walled both sides, open across the zone line at y 1101 (exit z6k2); the exit arrow sits here, far from its label (finding); Galvin's label clear",
+    "C-10": "the land-edge line and river; clean",
+    "D-10": "Rye Bridge south of the zone line as context, walls both sides; Rye Bridge label beside it, clear of the wall (4 px)",
+    "H-9": "open river; only room 315's south side reaches in at the top; nothing else in the data or on the game map (bar its 'Galvin's Travel Gear' text); clean",
+    "J-9": "the drawbridge (x 1261-1299) drawn open with walls along both sides only, its wide north end and the walled-off side square at a1-a2 (finding above); matches the game map",
+    "K-9": "Beligen's south strip and its edge (t69520, tf864d, t4ab22) with deco.square-walk inside; the river south of it; see L-9 for the strip",
+    "J-10": "the drawbridge's middle and its wider south end; walls both sides; clean",
+    "L-9": "the square's SE corner and the end of the south strip; the strip shows paving in the texture, so leaving it dry as the game map draws it (decorator handoff beligen-south-strip-dry) is right; water.river leaves a small dry wedge at (1520-1557, 1088-1122) by the corner, hardly visible",
+    "C-11": "the river's south bank at y 1395 and the west pier's context walls (t8bc71, t22be5, ta2e76); land-edge-west ends at (316,1462)",
+    "B-12": "the two octagon rings in the data are the removed sea pylons (surveyor's removed-shapes), no floor, so leaving them out is right; the game map's land line down x 320 to y 1590 and its arch round the pylon at (250-320, 1560-1600) is not drawn (finding)",
+    "C-12": "the pier's square end drawn as context, walled; clean",
+    "D-11": "Rye Bridge's south landing and the pier's square end as context, walled; the river bank at y 1395 matches the game map's bank line; the game map's exit arrow stands here (see the arrow finding)",
+    "D-12": "the pier's square end, closed at y 1549 as the data shows; clean",
+    "I-11": "the south quay's west edge tb6858 and its corner by the small round platform; river north of it; clean",
+    "J-11": "the drawbridge lands on the south quay with walls t0e672/t66a14 widening as on the game map; the south water slot is walled (wall-17) and filled (water.channel-south), open at its north end onto the river",
+    "I-12": "the quay's stepped west edge t09bb3/ta6ce2 follows the data; clean",
+    "J-12": "the step along y 1478-1493 with its two hexagonal posts and the stair gap between them, and the raised block at (1242-1318, 1522-1537) walled as the game map draws it; clean",
+    "K-11": "the south quay's east edge t66a14/t907c8 and the stepped river bank (water.river) as the game map shapes it; the bank has no line (finding, the south-bank one)",
+    "K-12": "the quay's east edge t137dd/t53c6f steps as the data does; clean",
+    "I-13": "the quay's SW corner (ta6ce2); clean",
+    "J-13": "the quay's south edge open at the three stairs down to the Mog House exit (x 1250-1259, 1274-1285, 1300-1310), with nothing past the residential exit as the rules ask; the exit arrow and label below match the game map",
+    "K-13": "the quay's SE corner (t137dd/t53c6f); the hexagonal floor at (1330-1355, 1715-1750) below lies past the residential exit, so it stays out as the rules ask; clean",
+    "M-13": "the game map's shapes here are its compass rose, a sheet ornament and not part of the place; no floor in the data; right to leave out",
+    "M-14": "the rest of the game map's compass rose; nothing in the data; right to leave out"
+   },
+   "summary": "Port Bastok reads well: streets, the drawbridge, Beligen Square, the warehouses, shops and the agency follow the data and the game map, and every exit is reached. Three things need fixing: the North Gustaberg exit label runs off the east edge, the Air Travel Agency label sits in the river with a leader along the walkway wall, and the small side square west of the drawbridge is walled off from it. The rest are small: a missing edge at the ore heaps' foot, land lines the game map draws (the south bank, the high ground east of Beligen), the Bastok Markets arrow far from its name, and the North Gate label touching a wall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "G-5/b3",
+   "box": [
+    858,
+    640,
+    1082,
+    672
+   ],
+   "ids": [
+    "floor.0.3807911a"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "no line along the raised band at the ore heaps' foot",
+   "text": "The band of floor nobody walks between the heaps' foot (y 640) and y 664-672, x 858-1080, stands about 2 yalm over the back yard south of it (measure.py drops: (860,648)-(916,664), -2.8 down to -4.8). Its south edge has no line, so the band reads as part of the yard a player can walk to. The traced lines there (wall-tc66ee, wall-t0bd65, wall-t5ba50) were left out. Draw one straight line along the band's south edge, from the yard's west wall to its east wall. Also in: H-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "decorator",
+   "cell": "N-5",
+   "box": [
+    1669,
+    634,
+    1984,
+    678
+   ],
+   "ids": [
+    "exit.zone_line:z6k0"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "North Gustaberg exit label cut off at the map's east edge",
+   "text": "The label's box runs to x 1984, the frame edge, and the rendered text runs past it: the finished map reads 'North Gustabe' (see ./xi crop 236 1 M-4 O-6 --zoom 2 --maps map). The game map prints it as two lines, 'North' over 'Gustaberg', at about (1670-1915, 520-600). Move it west or break it into two lines so all of it lies inside the frame with room to spare. Also in: M-5, O-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "decorator",
+   "cell": "M-6/a3",
+   "box": [
+    1613,
+    766,
+    1683,
+    826
+   ],
+   "ids": [
+    "place.north-gate",
+    "wall-t67a22"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "North Gate label presses on the passage wall",
+   "text": "The 'N' of 'North' sits 2 px from wall-t67a22 (labels --full: clearance 2.1 px), so the letter touches the passage's east wall at zoom 4 and closer. Move the label about 8-10 px east (the land-edge line to its NE leaves room) so it stands clear of the wall.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "decorator",
+   "cell": "G-8/a4",
+   "box": [
+    742,
+    895,
+    1000,
+    1080
+   ],
+   "ids": [
+    "shop.air-travel-agency",
+    "wall-tdb06b.2",
+    "floor-10"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Air Travel Agency label sits in the river, its leader runs along the walkway wall",
+   "text": "The label is set small (region type) at (742-997, 1046-1078), south of the airship walkway, and its straight leader from (835,895) runs down x 835 right beside the walkway's west wall for about 43 px (leaders report: runs along wall-tdb06b.2), then crosses it. The label's right end also stands 0.5 px from room 315's outline (floor-10), so 'Agency' touches that box. The game map prints 'Air Travel Agency' to the north-west, outside the town at about (200-560, 530-560), with a long leader down to the agency, as this map already does for the restaurant and the warehouses. Put the label there (or another spot clear of walls) at building size, with a leader that ends on room 316's floor, crosses at most one line, and runs along none. Also in: F-7, G-7, H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "cartographer",
+   "cell": "J-9/a1",
+   "box": [
+    1216,
+    1076,
+    1262,
+    1140
+   ],
+   "ids": [
+    "wall-t6eaad",
+    "wall-t9ae37",
+    "wall-t1ba62"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "side square west of the drawbridge is walled off from it",
+   "text": "The paved square with crates at (1218-1254, 1100-1126), about 2 yalm below the drawbridge's floor, is reached by a short stair at (1240-1258, 1116-1126) that climbs east onto the drawbridge (texture L0 shows the treads, heights go from -7.5 to -5.5). wall-t9ae37 and wall-t6eaad run down x 1254 from y 1014 to 1139 and cross the head of that stair, so reach reports the square as an island (100.5 yalm², J-9/a1). The brief lists this piece as floor behind doors _6ks/_6ke. Leave the line at x 1254 open across the stair, about y 1114-1127, so the square joins the drawbridge's floor, and keep the wall north of it beside the raised block. Also in: J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "decorator",
+   "cell": "M-8/c3",
+   "box": [
+    1580,
+    830,
+    1680,
+    1090
+   ],
+   "ids": [
+    "deco.land-edge-east"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "edge of the high ground east of Beligen Square not drawn",
+   "text": "The game map draws a ground edge east of Beligen Square: from the square's NE corner at about (1580,832) east to (1672,832), down x 1672 to y 1060, then SW to the river bank near (1640,1086). The data has no floor there, so this is a land line like deco.land-edge-east, not a wall. Our map shows only the outer land edge at x 1700-1800, so the ground between the square and that edge reads the same as the open land north of it. Add it as one decoration line in the same style as deco.land-edge-east. Also in: M-7, L-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "decorator",
+   "cell": "D-10/a2",
+   "box": [
+    440,
+    1150,
+    500,
+    1660
+   ],
+   "ids": [
+    "exit.zone_line:z6k2"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Bastok Markets arrow is far from its label",
+   "text": "The exit arrow for Bastok Markets stands on Rye Bridge at about (468, 1170-1230), while the label 'Bastok Markets' is at (301-637, 1606-1656), some 380 px further south past the pier's end. A player sees an arrow with no name beside it. The game map puts the arrow just under the pier's square end, at about (470, 1555-1620), with the name right below. Bring the arrow and the label together there (keep the arrow pointing south along the bridge). Also in: D-9, C-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "agent": "decorator",
+   "cell": "K-11/c2",
+   "box": [
+    240,
+    1360,
+    1984,
+    1600
+   ],
+   "ids": [
+    "deco.land-edge-west",
+    "water.river"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "the river's south bank has no line",
+   "text": "The game map draws the Dalha River's south bank as a firm brown line: from x 320 at y 1590 (with an arch round the pylon at (250-320, 1560-1600)) north to y 1390, east along about y 1390-1410 to the Rye Bridge pier, and east of the drawbridge's south quay from (1381,1420) up to (1405,1370), along y 1370 to x 1462, down to y 1440 and on east along y 1440 to the map's edge. Our map shows that bank only where water.river's fill fades out, so the south shore has no edge at zoom 1-2, while the north shore and the town's outer land have lines (deco.land-edge-west/east). There is no floor there, so this is a land line, not a wall: draw it as decoration lines in the style of deco.land-edge-west, along water.river's south edge as the game map has it, and carry deco.land-edge-west on from (316,1462) to meet it. Also in: B-12, C-11, D-11, E-11, L-11, M-11, N-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
