@@ -1,0 +1,86 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "town",
+   "why": "the town: the terraces round Heavens Tower, the outer walk under the forest, the south squares, the walkways and the house terraces",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the tower's canopy, the forest crowns and the house roofs over the walks"
+    }
+   ]
+  },
+  {
+   "name": "interiors",
+   "why": "what lies under other floor: the six rooms under the manors' terraces, the Hero's back passage under its raised walkway, the street under the bridge east of Koru-Moru's",
+   "target": [
+    {
+     "source": "sub"
+    },
+    {
+     "source": "main",
+     "box": [
+      237.5,
+      97,
+      256.5,
+      124.5
+     ],
+     "h": [
+      -1,
+      7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      197,
+      222,
+      205.5,
+      231
+     ],
+     "h": [
+      5,
+      8.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs and the rooms' upper walls"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "wi_h_cho00h",
+      "wi_h_ryoji00h"
+     ],
+     "why": "the manor shells and the consulate: their terraces lie over the rooms"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:56"
+     ],
+     "why": "the raised walkway over the Hero's back passage"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:219",
+      "0:1382"
+     ],
+     "why": "the bridge over the street east of Koru-Moru's, deck and rails"
+    }
+   ]
+  }
+ ]
+}
