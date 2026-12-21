@@ -1,5 +1,5 @@
-"""`mapgen ui` (ui.py): the guard on what it serves, its JSON, the findings per review round, the extract of an archived
-run, and advance.keep_map's copies of the map for its filmstrip."""
+"""`mapgen ui` (ui.py): the guard on what it serves, its JSON, the stage widget's figures, the gallery, the findings per
+review round, the extract of an archived run, and the history of the map's SVGs."""
 import http.client
 import io
 import json
@@ -8,10 +8,11 @@ import shutil
 import tarfile
 import tempfile
 import threading
+import time
 import unittest
 import unittest.mock
 
-from tools.mapgen import advance as A, archive as AR, session as SN, ui
+from tools.mapgen import archive as AR, session as SN, ui
 from tools.mapgen.bundle import Bundle
 
 MAP = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="10" height="10"/></svg>\n'
@@ -29,23 +30,22 @@ def history(*steps):
 
 
 class Base(unittest.TestCase):
-    """A checkout whose work root holds one run of map 900, with a map copy, a cache and an archive folder; and the
-    server's list naming it."""
+    """A checkout whose work root holds one run of map 900, with the cartographer's drawing, a cache and an archive
+    folder; and the server's list naming it."""
     def setUp(self):
         self.repo = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.repo)
         put(os.path.join(self.repo, 'local.settings.json'), json.dumps({'workDir': 'work'}))
         self.b = Bundle('900', self.repo)
         doc = SN.load(self.b)
-        doc.update(state='build', repo=self.repo, maps=[{'file': 'maps/001.svg', 'commit': 'abc1234', 'what': 'compose',
-                                                         'at': '2026-12-20T10:00:00'}],
+        doc.update(state='build', repo=self.repo,
                    steps=[{'step': 'data', 'start': '2026-12-20T09:00:00', 's': 60.0, 'ok': True},
                           {'step': 'lock wait', 'role': 'surveyor', 'start': '2026-12-20T09:01:00', 's': 5.0}],
                    roles={'surveyor': {'session': 's1', 'runs': [
                        {'round': 1, 'why': 'build', 'start': '2026-12-20T09:02:00', 'end': '2026-12-20T09:12:00',
                         'wall_s': 600, 'cost_usd': 1.5, 'num_turns': 30, 'launched': 'claude-p'}]}})
         SN.save(self.b, doc)
-        put(os.path.join(self.b.root, 'maps', '001.svg'), MAP)
+        put(os.path.join(self.b.root, 'agent-in', 'out', 'drawing.svg'), MAP)
         put(os.path.join(self.b.root, 'survey-in', 'out', 'trim.json'), '{}')
         put(os.path.join(self.b.cache, 'texturemap.L0.webp'))
         put(os.path.join(self.b.cache, 'ref', 'art.png'))
@@ -63,7 +63,8 @@ class Base(unittest.TestCase):
 
 class Guard(Base):
     def test_a_run_file_is_served(self):
-        self.assertEqual(ui.resolve(self.b.root, 'maps/001.svg'), os.path.realpath(os.path.join(self.b.root, 'maps', '001.svg')))
+        self.assertEqual(ui.resolve(self.b.root, 'agent-in/out/drawing.svg'),
+                         os.path.realpath(os.path.join(self.b.root, 'agent-in', 'out', 'drawing.svg')))
 
     def test_img_maps_is_refused(self):
         put(os.path.join(self.b.root, 'img', 'maps', '900.svg'), MAP)
@@ -76,10 +77,10 @@ class Guard(Base):
         self.assertIsNone(ui.resolve(self.b.cache, 'extract/art.png'))
 
     def test_dot_dot_is_refused(self):
-        self.assertIsNone(ui.resolve(os.path.join(self.b.root, 'maps'), '../maps/001.svg'))
-        self.assertIsNone(ui.resolve(self.b.root, 'maps/../maps/001.svg'))
+        self.assertIsNone(ui.resolve(os.path.join(self.b.root, 'agent-in'), '../agent-in/out/drawing.svg'))
+        self.assertIsNone(ui.resolve(self.b.root, 'agent-in/../agent-in/out/drawing.svg'))
         self.assertIsNone(ui.resolve(self.b.root, '/etc/passwd.txt'))
-        self.assertIsNone(ui.resolve(self.b.root, 'maps//001.svg'))
+        self.assertIsNone(ui.resolve(self.b.root, 'agent-in//out/drawing.svg'))
 
     def test_a_link_out_of_the_folder_is_refused(self):
         put(os.path.join(self.repo, 'img', 'maps', '900.png'))
@@ -96,8 +97,8 @@ class Guard(Base):
         self.assertTrue(ui.file_path(self.listed, self.w, '900', 'zones', 'findings.json'))
         self.assertTrue(ui.file_path(self.listed, self.w, '900', 'cache', 'texturemap.L0.webp'))
         self.assertIsNone(ui.file_path(self.listed, self.w, '900', 'repo', 'local.settings.json'))
-        self.assertIsNone(ui.file_path(self.listed, 'deadbeef', '900', 'run', 'maps/001.svg'))
-        self.assertIsNone(ui.file_path(self.listed, self.w, '../900', 'run', 'maps/001.svg'))
+        self.assertIsNone(ui.file_path(self.listed, 'deadbeef', '900', 'run', 'agent-in/out/drawing.svg'))
+        self.assertIsNone(ui.file_path(self.listed, self.w, '../900', 'run', 'agent-in/out/drawing.svg'))
 
 
 class Json(Base):
@@ -108,15 +109,14 @@ class Json(Base):
 
     def test_a_run(self):
         got = ui.run_json(self.listed, self.w, '900')
-        self.assertEqual([f['commit'] for f in got['frames']], ['abc1234'])
         self.assertEqual(list(got['under']['texture']), ['L0'])
         self.assertEqual(list(got['under']['height']), ['L0'])
-        self.assertEqual([(x['lane'], x['label']) for x in got['timeline']],
-                         [('data', 'data'), ('mg', 'lock wait (surveyor)'), ('surveyor', 'r1')])
-        self.assertEqual(got['timeline'][2]['cost'], 1.5)
+        self.assertEqual(got['stages']['roles']['surveyor']['runs'], [
+            {'r': 0, 'why': 'build', 's': 600, 'live': False, 'cost': 1.5, 'turns': 30}])
+        self.assertEqual(got['stages']['arrows']['surveyor'], {'s': 65.0, 'waits': 5.0, 'live': False})
         self.assertEqual([x['s'] for x in got['lock_waits']], [5.0])
         self.assertEqual(got['findings']['counts'], {'open': 1, 'fixed': 1})
-        self.assertEqual([g['group'] for g in got['artifacts']], ['survey-in/out'])
+        self.assertEqual((got['view'], got['history'], got['gallery']), (('map',), [], []))
 
     def test_a_run_that_is_not_there(self):
         with self.assertRaises(LookupError):
@@ -130,16 +130,6 @@ class Json(Base):
         self.assertEqual([(r['round'], r['raised'], r['closed'], r['reopened'], r['open']) for r in got],
                          [(1, ['F001'], [], [], 1), (2, ['F002'], ['F001'], [], 1), (3, [], [], ['F001'], 2),
                           (4, [], ['F001'], [], 1)])
-
-    def test_tool_calls_of_a_transcript(self):
-        path = os.path.join(self.repo, 't.jsonl')
-        lines = [{'type': 'assistant', 'timestamp': f'T{i}', 'message': {'content': [
-            {'type': 'text', 'text': f'step {i}'},
-            {'type': 'tool_use', 'name': 'Read', 'input': {'file_path': f'/sb/views/{i}.png'}}]}} for i in range(12)]
-        put(path, '\n'.join(json.dumps(x) for x in lines) + '\nnot json\n{"type": "user"}\n')
-        got, said = ui.calls(path, '/sb')
-        self.assertEqual([c['what'] for c in got], [f'views/{i}.png' for i in range(4, 12)])
-        self.assertEqual(said, 'step 11')
 
 
 class Server(Base):
@@ -164,11 +154,22 @@ class Server(Base):
         code, data = self.get('/api/runs')
         self.assertEqual((code, json.loads(data)['runs'][0]['key']), (200, '900'))
         code, data = self.get(f'/api/run?w={self.w}&map=900')
-        self.assertEqual((code, json.loads(data)['frames'][0]['commit']), (200, 'abc1234'))
+        self.assertEqual((code, json.loads(data)['summary']['key']), (200, '900'))
         self.assertEqual(self.get(f'/api/run?w={self.w}&map=901')[0], 404)
+        self.assertEqual(self.get(f'/api/run?w={self.w}&map=..%2F900')[0], 404)
+
+    def test_versions(self):
+        ui.record_runs(self.server.history, self.listed)
+        hist = json.loads(self.get(f'/api/run?w={self.w}&map=900')[1])['history']
+        self.assertEqual([x['slot'] for x in hist], ['drawing'])
+        sha = hist[0]['sha']
+        self.assertEqual(self.get(f'/api/version?w={self.w}&map=900&i=0&sha={sha}'), (200, MAP.encode()))
+        self.assertEqual(self.get(f'/api/version?w={self.w}&map=900&i=0&sha=0000')[0], 404)
+        self.assertEqual(self.get(f'/api/version?w={self.w}&map=900&i=1')[0], 404)
 
     def test_files(self):
-        self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=run&path=maps/001.svg'), (200, MAP.encode()))
+        got = self.get(f'/file?w={self.w}&map=900&area=run&path=agent-in/out/drawing.svg')
+        self.assertEqual(got, (200, MAP.encode()))
         for path in ('ref/art.png', '..%2Fwork%2Fcache%2F900%2Fmap1%2Fref%2Fart.png', 'img/maps/900.png'):
             self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=cache&path={path}')[0], 404, path)
         self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=run&path=..%2F..%2F..%2F..%2Flocal.settings.json')[0], 404)
@@ -196,7 +197,7 @@ class Extract(Base):
         with tarfile.open(path, 'w:xz') as tf:
             for arc, data in (('900/map1/run.json', b'{"state": "ended"}'), ('900/map1/ref/art.png', b'art'),
                               ('900/map1/agent-in/out/art.webp', b'art'), ('900/map1/../evil.txt', b'evil'),
-                              ('900/map1/img/maps/900.png', b'art'), ('900/map1/maps/001.svg', MAP.encode())):
+                              ('900/map1/img/maps/900.png', b'art'), ('900/map1/history.jsonl', b'{}\n')):
                 info = tarfile.TarInfo(arc)
                 info.size = len(data)
                 tf.addfile(info, io.BytesIO(data))
@@ -209,7 +210,7 @@ class Extract(Base):
         root = ui.extract(self.repo, name)
         self.assertEqual(root, self.b.root)
         found = sorted(os.path.relpath(os.path.join(d, n), root) for d, _, ns in os.walk(root) for n in ns)
-        self.assertEqual(found, ['maps/001.svg', 'run.json'])
+        self.assertEqual(found, ['history.jsonl', 'run.json'])
         self.assertFalse(os.path.exists(os.path.join(self.repo, 'work', 'runs', '900', 'evil.txt')))
 
     def test_refused_while_the_map_has_a_run(self):
@@ -245,19 +246,212 @@ class Locks(Base):
             self.assertEqual(ui.url(lock), 'http://127.0.0.1:1/')
 
 
-class KeepMap(Base):
-    def test_one_copy_per_change(self):
-        put(os.path.join(self.b.zone, 'map.svg'), MAP.replace('10', '20'))
-        A.keep_map(self.b, 'b1', 'compose')
-        A.keep_map(self.b, 'b2', 'decorator')                   # the same map: no copy
-        put(os.path.join(self.b.zone, 'map.svg'), MAP.replace('10', '30'))
-        A.keep_map(self.b, 'b3', 'compose')
-        kept = SN.load(self.b)['maps']
-        self.assertEqual([(m['file'], m['commit']) for m in kept],
-                         [('maps/001.svg', 'abc1234'), ('maps/002.svg', 'b1'), ('maps/003.svg', 'b3')])
-        with open(os.path.join(self.b.root, 'maps', '003.svg')) as fh:
-            self.assertIn('30', fh.read())
+def run(role, k, start, end=None, wall=None, why='build'):
+    return {'round': k, 'why': why, 'start': start, 'end': end, 'wall_s': wall, 'launched': 'claude-p'}
 
+
+class Stages(Base):
+    """The stage widget's figures: each role's revisions and time, mg's time on the arrows between them."""
+    def doc(self, **kw):
+        doc = {'state': 'review', 'roles': {
+            'surveyor': {'runs': [run('surveyor', 1, '2026-12-20T09:02:00', '2026-12-20T09:12:00', 600)]},
+            'cartographer': {'runs': [
+                run('cartographer', 1, '2026-12-20T09:13:00', '2026-12-20T09:33:00', 1200),
+                run('cartographer', 2, '2026-12-20T09:50:00', '2026-12-20T09:55:00', 300, 'findings')]},
+            'decorator': {'runs': [run('decorator', 1, '2026-12-20T09:34:00', '2026-12-20T09:40:00', 360)]},
+            'reviewer': {'runs': [run('reviewer', 1, '2026-12-20T09:42:00', '2026-12-20T09:49:00', 400, 'review')]}},
+            'steps': [{'step': 'lock wait', 'start': '2026-12-20T08:59:00', 's': 30.0},
+                      {'step': 'data', 'start': '2026-12-20T09:00:00', 's': 60.0},
+                      {'step': 'commit', 'start': '2026-12-20T09:12:01', 's': 1.0},
+                      {'step': 'agent-in', 'role': 'cartographer', 'start': '2026-12-20T09:12:30', 's': 2.0},
+                      {'step': 'compose', 'start': '2026-12-20T09:40:10', 's': 7.0},
+                      {'step': 'lock wait', 'start': '2026-12-20T09:40:20', 's': 20.0},
+                      {'step': 'cells', 'role': 'reviewer', 'start': '2026-12-20T09:42:01', 's': 90.0},
+                      {'step': 'refresh', 'role': 'cartographer', 'start': '2026-12-20T09:49:30', 's': 1.0},
+                      {'step': 'sheets', 'start': '2026-12-20T09:56:00', 's': 40.0}]}
+        doc.update(kw)
+        return doc
+
+    def test_revisions_and_times(self):
+        got = ui.stages(self.doc(), None, None, False)
+        self.assertEqual([x['r'] for x in got['roles']['cartographer']['runs']], [0, 1])
+        self.assertEqual({r: x['s'] for r, x in got['roles'].items()},
+                         {'surveyor': 600, 'cartographer': 1500, 'decorator': 360, 'reviewer': 400})
+
+    def test_mg_time_on_the_arrow_into_the_next_role(self):
+        got = ui.stages(self.doc(), None, None, False)['arrows']
+        self.assertEqual({r: (x['s'], x['waits']) for r, x in got.items()},
+                         {'surveyor': (90.0, 30.0), 'cartographer': (4.0, 0.0), 'decorator': (0.0, 0.0),
+                          'reviewer': (117.0, 20.0)})              # the sheets after the last role: on no arrow
+        self.assertFalse(any(x['live'] for x in got.values()))
+
+    def test_a_role_at_work_is_live(self):
+        doc = self.doc()
+        doc['roles']['reviewer']['runs'].append(run('reviewer', 2, '2026-12-20T09:57:00', why='review'))
+        got = ui.stages(doc, 'reviewer', None, True)
+        self.assertEqual([(x['r'], x['live']) for x in got['roles']['reviewer']['runs']], [(0, False), (1, True)])
+        self.assertGreater(got['roles']['reviewer']['runs'][1]['s'], 0)
+        self.assertFalse(any(x['live'] for x in got['arrows'].values()))
+
+    def test_between_roles_the_arrow_into_the_next_is_live(self):
+        doc = self.doc()
+        del doc['roles']['cartographer']['runs'][1]                      # the reviewer ran last
+        got = ui.stages(doc, None, None, True)['arrows']
+        self.assertEqual([r for r, x in got.items() if x['live']], ['cartographer'])   # after the reviewer, none open
+        self.assertGreater(got['cartographer']['s'], 4.0 + 40.0)
+        findings = {'items': [{'agent': 'decorator', 'status': 'open'}, {'agent': 'cartographer', 'status': 'fixed'}]}
+        got = ui.stages(doc, None, None, True, findings)['arrows']
+        self.assertEqual([r for r, x in got.items() if x['live']], ['decorator'])
+        got = ui.stages(self.doc(), None, None, True)['arrows']           # after the cartographer's r1
+        self.assertEqual([r for r, x in got.items() if x['live']], ['decorator'])
+        ended = ui.stages(self.doc(state='ended'), None, None, True)['arrows']
+        self.assertFalse(any(x['live'] for x in ended.values()))
+
+    def test_the_data_stages_light_the_arrow_into_the_surveyor(self):
+        got = ui.stages({'state': 'data', 'roles': {}, 'steps': []}, 'data', time.time() - 30, True)['arrows']
+        self.assertTrue(got['surveyor']['live'])
+        self.assertAlmostEqual(got['surveyor']['s'], 30, delta=5)
+
+    def test_the_role_after(self):
+        self.assertEqual([ui.following(r) for r in (None, 'surveyor', 'cartographer', 'decorator')],
+                         ['surveyor', 'cartographer', 'decorator', 'reviewer'])
+        self.assertEqual(ui.following('reviewer', {'items': [{'agent': 'surveyor', 'status': 'open'}]}), 'surveyor')
+
+
+class Gallery(Base):
+    def pic(self, rel, age, side=None):
+        put(os.path.join(self.b.root, rel))
+        t = time.time() - age
+        os.utime(os.path.join(self.b.root, rel), (t, t))
+        if side:
+            put(os.path.join(self.b.root, os.path.splitext(rel)[0] + '.json'), json.dumps(side))
+
+    def test_the_roles_pictures_newest_first(self):
+        self.pic('agent-in/views/map-100-200-300-400-x2.png', 30)
+        self.pic('agent-in/preview/map.png', 10)
+        self.pic('review-in/views/cells/H-6/map.webp', 0)                 # mg's cut: not shown
+        self.pic('review-in/views/blocks/A-1_B-2/sheet.webp', 0)
+        self.pic('review-in/views/findings/F001/map.webp', 20, {'box': [1, 2, 3, 4]})
+        self.pic('decor-in/views/notes.json', 0)
+        self.pic('survey-in/views/view_640_320_yaw90_pitch-10_low.png', 40)
+        self.pic('review-in/views/before/H-6_c1.webp', 50)
+        got = ui.gallery(self.w, self.b)
+        self.assertEqual([(x['path'], x['role'], x['box']) for x in got], [
+            ('agent-in/preview/map.png', 'cartographer', None),
+            ('review-in/views/findings/F001/map.webp', 'reviewer', [1, 2, 3, 4]),
+            ('agent-in/views/map-100-200-300-400-x2.png', 'cartographer', [100, 200, 300, 400]),
+            ('survey-in/views/view_640_320_yaw90_pitch-10_low.png', 'surveyor',
+             [640 - ui.CAMERA, 320 - ui.CAMERA, 640 + ui.CAMERA, 320 + ui.CAMERA]),
+            ('review-in/views/before/H-6_c1.webp', 'reviewer', [960 + 64, 704, 960 + 96, 736])])
+        self.assertTrue(got[0]['url'].startswith('/file?'))
+        self.assertEqual(len(ui.gallery(self.w, self.b, 2)), 2)
+
+    def test_a_picture_deleted_drops_out(self):
+        self.pic('agent-in/views/a.png', 0)
+        os.remove(os.path.join(self.b.root, 'agent-in', 'views', 'a.png'))
+        self.assertEqual(ui.gallery(self.w, self.b), [])
+
+
+SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">\n{}</svg>\n'
+
+
+def drawing(n, moved=0):
+    return SVG.format(''.join(f'<rect id="r{i}" x="{i * 10 + (moved if i == 0 else 0)}" y="0" width="5" height="5"/>\n'
+                              for i in range(n)))
+
+
+class History(Base):
+    def setUp(self):
+        super().setUp()
+        self.path = os.path.join(self.b.root, 'agent-in', 'out', 'drawing.svg')
+        self.hist = ui.History(self.b.root)
+        self.t = 1_700_000_000
+
+    def write(self, text, path=None):
+        path = path or self.path
+        put(path, text)
+        self.t += 10
+        os.utime(path, (self.t, self.t))
+
+    def test_each_change_once(self):
+        self.write(drawing(1))
+        self.assertTrue(self.hist.record('drawing', self.path))
+        self.assertFalse(self.hist.record('drawing', self.path))          # not modified
+        self.write(drawing(1))
+        self.assertFalse(self.hist.record('drawing', self.path))          # modified, the same text
+        self.write(drawing(2))
+        self.assertTrue(self.hist.record('drawing', self.path))
+        self.assertEqual([(x['slot'], x['at']) for x in self.hist.index()],
+                         [('drawing', self.t - 20), ('drawing', self.t)])
+
+    def test_versions_read_back_from_the_file(self):
+        texts = [drawing(n, moved) for n in range(40, 69) for moved in (0, 3)]
+        for text in texts:
+            self.write(text)
+            self.hist.record('drawing', self.path)
+        again = ui.History(self.b.root)
+        again.refresh()
+        self.assertEqual([again.text(i) for i in range(len(texts))], texts)
+        with open(os.path.join(self.b.root, ui.HISTORY)) as fh:
+            lines = [json.loads(x) for x in fh]
+        full = [i for i, x in enumerate(lines) if x['base'] is None]
+        self.assertEqual(full[:4], [0, ui.KEY, 2 * ui.KEY][:len(full[:4])])   # a full text every KEY versions
+        self.assertLess(os.path.getsize(os.path.join(self.b.root, ui.HISTORY)), sum(map(len, texts)) / 4)
+
+    def test_slots_apart(self):
+        decor = os.path.join(self.b.root, 'decor-in', 'out', 'decor.svg')
+        self.write(drawing(1))
+        self.write(drawing(3), decor)
+        self.hist.record('drawing', self.path)
+        self.hist.record('decor', decor)
+        self.write(drawing(2))
+        self.hist.record('drawing', self.path)
+        self.assertEqual([x['slot'] for x in self.hist.index()], ['drawing', 'decor', 'drawing'])
+        self.assertEqual([self.hist.text(i) for i in range(3)], [drawing(1), drawing(3), drawing(2)])
+        self.assertIsNone(self.hist.text(3))
+        self.assertIsNone(self.hist.text(0, 'not-its-sha'))
+
+    def test_half_written_waits(self):
+        self.write(drawing(2)[:30])
+        self.assertFalse(self.hist.record('drawing', self.path))
+        self.write(drawing(2))
+        self.assertTrue(self.hist.record('drawing', self.path))
+
+    def test_a_line_cut_short_is_passed_over(self):
+        self.write(drawing(1))
+        self.hist.record('drawing', self.path)
+        with open(os.path.join(self.b.root, ui.HISTORY), 'a') as fh:
+            fh.write('{"slot": "drawing", "sh')
+        hist = ui.History(self.b.root)
+        self.write(drawing(2))
+        self.assertTrue(hist.record('drawing', self.path))
+        again = ui.History(self.b.root)
+        again.refresh()
+        self.assertEqual([again.text(i) for i in range(2)], [drawing(1), drawing(2)])
+
+    def test_never_makes_the_run_folder(self):
+        self.write(drawing(1))
+        hist = ui.History(os.path.join(self.b.root, 'gone'))
+        self.assertFalse(hist.record('drawing', self.path))
+        self.assertFalse(os.path.exists(os.path.join(self.b.root, 'gone')))
+
+    def test_every_run_that_has_not_ended(self):
+        kept = {}
+        histories = lambda root: kept.setdefault(root, ui.History(root))
+        ui.record_runs(histories, self.listed)
+        self.assertEqual([x['slot'] for x in kept[self.b.root].index()], ['drawing'])
+        doc = SN.load(self.b)
+        doc['state'] = 'ended'
+        SN.save(self.b, doc)
+        self.write(drawing(4))
+        ui.record_runs(histories, self.listed)                          # ended, with a history: left alone
+        self.assertEqual(len(kept[self.b.root].index()), 1)
+
+    def test_the_slots(self):
+        got = ui.slot_files(self.b, SN.load(self.b))
+        self.assertEqual(set(got), {'walls', 'drawing', 'decor-drawing', 'decor', 'map'})
+        self.assertEqual(got['map'], os.path.join(self.b.zone, 'map.svg'))
+        self.assertTrue(all(ui.VIEW[r][-1] in got for r in ui.VIEW))
 
 if __name__ == '__main__':
     unittest.main()

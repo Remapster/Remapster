@@ -548,29 +548,6 @@ def settle(bundle, what, out, repo='.', by='runner'):
     if h:
         SN.step(bundle, 'commit', t0)
         out.append(f'committed {h} as the owner: {what}')
-        keep_map(bundle, h, what)
-
-
-def keep_map(bundle, h, what):
-    """A copy of map.svg as commit `h` has it, <run>/maps/<nnn>.svg, listed in run.json `maps`, for `mapgen ui`'s
-    filmstrip; none when it did not change since the last copy."""
-    from . import session as SN
-    from .imgio import atomic_write
-    src = os.path.join(bundle.zone, 'map.svg')
-    if not os.path.exists(src):
-        return
-    with open(src, 'rb') as fh:
-        data = fh.read()
-    doc = SN.load(bundle)
-    kept = doc.setdefault('maps', [])
-    if kept and os.path.exists(os.path.join(bundle.root, kept[-1]['file'])):
-        with open(os.path.join(bundle.root, kept[-1]['file']), 'rb') as fh:
-            if fh.read() == data:
-                return
-    rel = f'maps/{len(kept) + 1:03d}.svg'
-    atomic_write(os.path.join(bundle.root, rel), data)
-    kept.append({'file': rel, 'commit': h, 'what': what, 'at': SN.now()})
-    SN.save(bundle, doc)
 
 
 def report(bundle, name, repo='.'):
