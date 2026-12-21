@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-21",
+   "what": "extract cover passed (street 0.992, upper 1.000, gatetops 1.000; all floor 0.992); marked not floor, in none of these shares: 322.4 m.u.² of reached floor: street.ops[1] 322.4 (cloth tops of the market tents on the teahouse and guild terraces); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "736fe3e73675e09bee293378d07100fdacaca593",
+    "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "market-tents-removed",
+   "text": "The red market tents (rm_tent01, rm_tent02) on the terraces of rooms sa565 (Shararat Teahouse), sa566, sa567 and sa568 are dropped in the street layer, and their cloth tops are marked not floor: they are the 'upper storey at 10-11.5' the brief lists for sa565, sa567 and sa568. The terrace floor at 6-8 yalm under them is the real floor. The game map draws no tents.",
+   "applies_to": {
+    "box": [
+     165,
+     165,
+     430,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "layers",
+   "text": "Three layers. street: all of level 0 and every room, with everything more than 3 yalm over the floor cut away. upper: the level-1 bridges and walkways over the streets, at about 6-7 yalm. gatetops: the two small walks on top of the south and east gate houses at 12.66 yalm (P12, P13), which lie over the level-1 walkways P6 and P7, so they need a layer of their own.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "east-hall-edge",
+   "text": "About 10 m.u.² of floor at 6.8-7.9 yalm stays hidden in street under bus_bl_cen_b, a narrow strip on the east edge of the Way of the Devout hall. Take its line from the floor beside it.",
+   "applies_to": {
+    "box": [
+     424,
+     329,
+     428,
+     339
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "gate-lintels",
+   "text": "The thin level-1 slivers (4.4 yalm² each, mesh gate_f1_t_b_h) at the gate arches are the tops of the gate lintels. I left them as floor because they are too small to matter; they are not walkways.",
+   "applies_to": {
+    "box": [
+     185,
+     185,
+     340,
+     360
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "736fe3e73675e09bee293378d07100fdacaca593",
+    "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+   },
+   "outputs": {
+    "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d"
+   }
+  }
+ ]
+}
