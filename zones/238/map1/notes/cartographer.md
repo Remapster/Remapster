@@ -13,3 +13,8 @@ What I am unsure of
 - The Aurastery inner pool: the data has it at 0 yalm as floor, but the game map shows water.
 - Doors _6m2 and _6m4 read as shut or narrow because the upper storey outlines cross them.
 - The remaining drops are mostly outside this map (south and west of the bounds) or gentle grass slopes of 1 to 3 yalm. A few shore drops sit 2 to 3 yalm from the wall line, where the walkable edge runs a little past the drop.
+
+## Round 2
+- F002: the Acolyte Hostel ridge now runs on as a band of two lines down the east side to the shore band at y 585, and down the west side to (1372,560). Its floor is filled all along: the north part was a hole before.
+- F005: the north-west shore of the Aurastery pond now joins up. The spike into the empty slot at (1216,614) is gone.
+- From now on I edit the drawing in place: the ids stay as they are.
