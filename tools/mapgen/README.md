@@ -18,6 +18,7 @@ Machine settings go in `local.settings.json` at the repository root (git ignores
 | `ownerName`, `ownerEmail` | who a run commits as (default: git's user) |
 | `commitTrailer` | a line added to each of those commits |
 | `heavyLock` | the machine's lock for heavy stages (default `/tmp/remapster-heavy.lock`) |
+| `uiBind`, `uiPort`, `uiLock` | `mg ui`'s address (default `127.0.0.1`), port (default 8790) and lock (default `/tmp/remapster-ui.lock`) |
 
 Below, `<run>` is `<work root>/runs/<zone>/map<N>/` and `<cache>` is `<work root>/cache/<zone>/map<N>/`. A map key is the zone, with `_<n>` on a zone of several maps (`151_1`).
 
@@ -41,6 +42,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg notes 246`, `./mg stale 246` | check the notes and status files; the roles whose inputs changed since they ran. Both list what waits for the owner's merge |
 | `./mg notes approve 246 --role R --by WHO --what ANSWER` | the owner's approval by hand; a merged PR needs none (SPEC 21) |
 | `./mg timings 246` | times and costs |
+| `./mg ui` | start the page that shows the runs (below) and print its URL; `run` and `wait` start it too |
 | `./mg sheets 246` | the PR's review sheets, in `docs/mapgen/sheets/` |
 | `./mg fresh 246 --by WHO` | start the map over, keeping people's notes and the findings (`--force`, here and for `archive`: its agent is dead) |
 | `./mg archive 246`, `./mg archive --sweep` | archive a run; every ended run whose map PR has merged, then prune old archives |
@@ -64,6 +66,14 @@ Data and tools:
 | `./mgpy tools/mapgen/agent/svgq.py list -f FILE --box 800 900 900 1000` | the SVGs by element (SPEC 28) |
 | `./mgpy -m unittest discover -s tools/mapgen/tests -t .` | the tests |
 
+## ui: a page that shows the runs
+
+`./mg ui` prints the URL of a page (default http://127.0.0.1:8790/) that shows each run in the work root: the role at work and for how long, its session's last tool calls, every role's rounds with their times, costs and lock waits, the map after each commit (a filmstrip, with the texture map, the height map and the traced `walls.svg` to turn on, and the drawing role's `out/` file while it works), the findings raised, closed and reopened per review, and each sandbox's outputs. It only reads the run folders. Its one action extracts an archived run back into `runs/`, refused while the map has a run there.
+
+There is one server per machine. The first `mg run` or `mg wait` starts it in the background and prints the URL. It stops 15 minutes after no run is at work, and `mg ui` starts it again. Every checkout that starts it or finds it running adds itself to `/tmp/remapster-ui.repos`, so runs from all work roots show up. It binds to localhost; set `uiBind` to `0.0.0.0` to reach it from another machine. Its log is `/tmp/remapster-ui.log`. It never serves anything under `img/maps`, an `art.*` file, a `ref/` folder, or anything outside the run folder, the map's cache and its `zones/` folder.
+
+Each commit that changes `map.svg` leaves a copy in `<run>/maps/` (listed in `run.json` `maps`) for the filmstrip. To try the page without an agent, run `./mgpy -m tools.mapgen.tests.demo_ui 20`: a rehearsal run on a made-up map, where each fake session takes 20 s.
+
 ## Data stages
 
 Each needs the ones before it; `frame` alone resets what later stages add to `frame.json`.
@@ -82,7 +92,7 @@ Each needs the ones before it; `frame` alone resets what later stages add to `fr
 
 - **Committed**, in `zones/<zone>/map<N>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `<role>.notes.json` (people's), `<role>.status.json`, `findings.json`, `notes/<role>.md`. Also the review sheets, the `generated` section of `metadata/ornaments/<map>.json`, and per-map settings in `metadata/mapgen/<map>.json` (`params`, and `hidden`: ids `compose` hides).
 - **`<cache>`**, rebuilt from the DATs: texture maps, game map, collision, bake, heights, renders and the replay of `trim.json` (`extract/`).
-- **`<run>`**: the sandboxes, `run.json`, `sessions/`, `brief.md`, `check/`, `review/`, `pr/`.
+- **`<run>`**: the sandboxes, `run.json`, `sessions/`, `brief.md`, `check/`, `review/`, `pr/`, `maps/`.
 
 Renders and decoded images are Square Enix data: they stay in the work root, never in git or on GitHub. `collision.py` and `mmb.py` are GordianXI-derived (MIT) and Recast (Zlib) is fetched at build time: [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
