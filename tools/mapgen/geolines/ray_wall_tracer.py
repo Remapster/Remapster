@@ -41,6 +41,9 @@ walkable outline itself.
 7. strays: an open line under STRAY yalm with a free end that bounds no floor, or that one walks across (walkable
    floor on both sides of CROSS of it), is a stray stroke and goes when it is natural (brick_wall_tracer.Lean): a
    root's or a rock's edge. Built ones stay (a hut's side, a low wall one walks round).
+8. clutter: on a natural layer (more natural line than long built line) a small group of brick lines
+   that is no edge of the walkable floor (none near it, or floor on both sides) is a rock, a crate: it goes, before the two tracers' lines are taken together.
+9. close: then free ends that lead into each other join, never across the walkable floor.
 """
 import time
 
@@ -53,6 +56,7 @@ from . import rock_wall_tracer as R
 WAIST = 1.0          # yalm over the floor: a character's waist; walls this tall or taller are hit
 BACK = 0.5           # yalm: rays start this far inside the floor (the bake's floor stops short of a wall)
 REACH = 2.0          # yalm past the outline a ray looks ...
+HOLE_AREA = 40.0     # square yalm: holes in the floor smaller than this are things standing on it
 SAMPLE = 0.25        # yalm between samples along the outline, on every map whatever its px a yalm
 SMOOTH = 3           # outline points (px edges) averaged before resampling: the raster's staircase out (a px setting:
                      # the floor raster's own grain, not a distance in the world)
@@ -61,6 +65,8 @@ STEP = 0.25          # yalm between cliff probes
 DROP = 1.0           # yalm: the ground past the edge this far under the floor is a cliff (owner: drops over ~1 yalm)
 DROP_RUN = 1.0       # yalm: ... reached within this of the last probe at the floor (a steep drop, not a hillside)
 EDGE = 0.3           # yalm: ground within this of the floor is still the floor
+WEAK_RUN = 2.0       # yalm: a drop reached within this carries a cliff's line on where it eases for a while ...
+WEAK_SHARE = 0.5     # ... but a line more than this share of such drops is a hillside
 HOLE = 1.0           # yalm the drop must last past where it is first found (a crack or a hole does not)
 GAP = 3.0            # yalm of other samples bridged inside a run
 JUMP = 3.0           # yalm between neighbouring points that breaks a run (a rock face's hits jump about)
@@ -72,8 +78,17 @@ MIN_HOLE = 10.0      # yalm round: smaller holes in the floor are a rock, a trun
 PLUMB_DEG = 87.0     # a face this near upright is built (brick_wall_tracer, rock_wall_tracer): the brick tracer's
 VARIED = 3.0         # degrees: the slopes of a line's faces spread at least this much (std), or it is built
                      # (brick_wall_tracer.VARIED, rock_wall_tracer.VARIED)
+WINDOW = 5.0         # yalm each side of a sample: built when ...
+BUILT = 0.7          # ... this share of its faces there are upright ...
+EVEN = 40.0          # yalm each side of a sample: ... or when its faces' slopes there spread under VARIED
+BUILT_RUN = 20.0     # yalm: a built stretch in natural ground (or the other way) shorter than this takes what is round it
 FACE_UNDER = 0.5     # yalm under the floor where the face under a cliff's edge is read
 FACE = 3.0           # yalm: a wall line this near a cliff line, alongside it, is that cliff's face seen from below
+CLUTTER = 20.0       # yalm: brick lines touching each other, shorter than this in all, are clutter on natural ground
+CLOSE = 12.0         # yalm: free ends this near that lead into each other join, one of them natural ...
+NEAR_END = 3.0       # yalm: ... ends nearer than this join whichever way they head
+LEAD = 0.3           # cosine between an end's heading and the way to the other end: at most about 70 degrees off
+CROSS_IN = 2.0       # yalm inside the walkable floor: a join never crosses it
 FAR = 2.0            # yalm: a natural line with no walkable floor this near ...
 FLOORLESS = 0.7      # ... along this share of it bounds no floor and goes
 STRAY = 8.0          # yalm: an open line shorter than this with a free end ...
@@ -301,12 +316,15 @@ def lines(layer, frame, walk, hmap=None):
     ceil = np.repeat(H + WAIST, len(ks))
     cut = D.cut_at(layer, frame, np.c_[Q, ceil])
     g = ground.top(Q, np.minimum(ceil, cut)).reshape(len(P), len(ks))
-    above = ground.top(Q, np.full(len(Q), np.inf)).reshape(len(P), len(ks)) > (H + WAIST)[:, None]
+    above = np.zeros(g.shape, bool)                        # ground over the waist, asked only where none is under it
+    none = np.isneginf(g)
+    above[none] = ground.top(Q[none.ravel()], np.full(int(none.sum()), np.inf)) > np.repeat(H + WAIST, len(ks))[none.ravel()]
     down = (g < (H - DROP)[:, None]) & ~(np.isneginf(g) & above)      # nothing under waist, ground over it: rising
     at_floor = g >= (H - EDGE)[:, None]
     in_reach = s <= reach_y
     t_cliff = np.full(len(P), np.inf)
     t_probe = np.full(len(P), np.inf)
+    weak = np.zeros(len(P), bool)                          # a gentler drop: only ever part of a cliff's line
     n_hint = n_disagree = 0
     shift = []
     for i in np.flatnonzero((down & in_reach).any(1)):
@@ -315,8 +333,9 @@ def lines(layer, frame, walk, hmap=None):
             continue                                         # it comes back up: a crack or a hole
         last = np.flatnonzero(at_floor[i, :k])
         s0 = s[last[-1]] if len(last) else 0.0
-        if s[k] - s0 > DROP_RUN:
+        if s[k] - s0 > WEAK_RUN:
             continue                                         # a hillside going down, not a cliff
+        weak[i] = s[k] - s0 > DROP_RUN
         t_probe[i] = (s0 + s[k]) / 2
         # the height map between the two probes, every px
         u = np.arange(s0, s[k] + 1e-9, 1 / ppy)
@@ -338,18 +357,23 @@ def lines(layer, frame, walk, hmap=None):
     ci = np.flatnonzero(cliff)
     Oc = np.c_[w0[ci] + (t_cliff[ci] - FACE_UNDER)[:, None] * dw[ci], H[ci] - FACE_UNDER]
     _, cliff_tri = _cast(Oc, np.c_[dw[ci], np.zeros(len(ci))], 2 * FACE_UNDER + 1.0, solid, index=True)
-    built = np.zeros(len(P), bool)
-    built[wall] = plumb[wall_tri[wall]]
-    built[ci] = (cliff_tri >= 0) & plumb[np.maximum(cliff_tri, 0)]
-    st['built_samples'] = int(built.sum())
-    wall &= ~built
-    cliff &= ~built
+    upright = np.zeros(len(P), bool)
+    upright[wall] = plumb[wall_tri[wall]]
+    upright[ci] = (cliff_tri >= 0) & plumb[np.maximum(cliff_tri, 0)]
     slope = np.full(len(P), np.nan)                       # the slope of the face each sample's point is on
     sdeg = np.degrees(np.arccos(np.clip(np.abs(sn[:, 2]), 0, 1)))
     slope[wall] = sdeg[wall_tri[wall]]
-    cf = np.zeros(len(P), bool)
-    cf[ci] = cliff_tri >= 0
-    slope[cf & cliff] = sdeg[cliff_tri[cf[ci] & cliff[ci]]]
+    slope[ci] = np.where(cliff_tri >= 0, sdeg[np.maximum(cliff_tri, 0)], np.nan)
+    built = np.zeros(len(P), bool)
+    o = 0
+    for n in sizes:
+        sl = slice(o, o + n)
+        o += n
+        built[sl] = _built((wall | cliff)[sl], slope[sl], upright[sl])
+    st['built_samples'] = int(built.sum())
+    wall &= ~built
+    cliff &= ~built
+    weak &= cliff
     st['wall_samples'], st['cliff_samples'] = int(wall.sum()), int(cliff.sum())
     st['hint_placed'], st['hint_disagreed'] = n_hint, n_disagree
     st['hint_shift_px'] = round(float(np.mean(shift)) * ppy, 2) if shift else 0.0
@@ -364,7 +388,7 @@ def lines(layer, frame, walk, hmap=None):
     for n in sizes:
         sl = slice(o, o + n)
         o += n
-        for kd, line_pts in _runs(kind[sl], pts[sl], ppy):
+        for kd, line_pts in _runs(kind[sl], pts[sl], ppy, weak[sl]):
             out[kd].append(C.Line(line_pts[0], line_pts[1]))
         for p in probe_pts[sl][cliff[sl]]:
             probes.append(C.Line(np.array([p, p + [0.6, 0, 0]]), False))
@@ -374,23 +398,6 @@ def lines(layer, frame, walk, hmap=None):
         st['links'] += n
         sm = [R.smooth(ln) for ln in out[kd]]
         out[kd] = [ln for ln in sm if ln is not None and ln.length() >= (MIN_LOOP if ln.closed else MIN_RUN) * ppy]
-    # a line whose faces all lean the same (a battered wall, a moulding) is built: ground's slopes vary
-    edge_pts = pts[(kind > 0) & np.isfinite(slope), :2]
-    edge_slope = slope[(kind > 0) & np.isfinite(slope)]
-    st['uniform'] = 0
-    if len(edge_pts):
-        from scipy.spatial import cKDTree
-        tree = cKDTree(edge_pts)
-        for kd in (1, 2):
-            keep = []
-            for ln in out[kd]:
-                near = tree.query_ball_point(C._samples(ln)[0][:, :2], 1.0)
-                idx = np.unique(np.concatenate([np.asarray(q, int) for q in near])) if len(near) else []
-                if len(idx) >= 3 and np.std(edge_slope[idx]) < VARIED:
-                    st['uniform'] += 1
-                    continue
-                keep.append(ln)
-            out[kd] = keep
     held = _held(out[1] + out[2])
     out[1], st['walls_under_cliffs'] = _under(out[1], out[2], ppy, held)
     st['rejoined'] = _rejoin(out[1], out[2], held, ppy)
@@ -500,7 +507,42 @@ def _rejoin(walls, cliffs, held, ppy):
     return n
 
 
-def _runs(kind, pts, ppy):
+def _stretches(edge):
+    """The edge samples of one loop (indices, in order round it) split where more than GAP yalm of others lie between."""
+    idx = np.flatnonzero(edge)
+    if not len(idx):
+        return []
+    n = len(edge)
+    gap = max(int(round(GAP / SAMPLE)), 1)
+    after = np.diff(np.r_[idx, idx[0] + n]) > gap + 1        # a break after this sample
+    if after.any():
+        first = int(np.flatnonzero(after)[0]) + 1
+        idx, after = np.roll(idx, -first), np.roll(after, -first)
+    return np.split(idx, np.flatnonzero(after[:-1]) + 1)
+
+
+def _built(edge, slope, upright):
+    """Per sample of one loop: whether it is on a built wall (module notes, 4): the brick tracer's."""
+    out = np.zeros(len(edge), bool)
+    def windowed(c, w):
+        i = np.arange(len(c[0]) - 1)
+        a, b = np.maximum(i - w, 0), np.minimum(i + w + 1, len(i))
+        return [v[b] - v[a] for v in c]
+    for idx in _stretches(edge):
+        known = np.isfinite(slope[idx])
+        x = np.where(known, slope[idx], 0.0)
+        c = [np.r_[0.0, np.cumsum(v)] for v in (known, x, x * x, upright[idx])]
+        n_up, _, _, up = windowed(c, max(int(round(WINDOW / SAMPLE)), 1))
+        m, s1, s2, _ = windowed(c, max(int(round(EVEN / SAMPLE)), 1))
+        m1 = np.maximum(m, 1)
+        std = np.sqrt(np.maximum(s2 / m1 - (s1 / m1) ** 2, 0))
+        lab = ((n_up >= 3) & (up >= BUILT * n_up)) | ((m >= 3) & (std < VARIED))
+        lab = _settle(np.where(lab, 1, 2), np.ones(len(idx), bool), max(int(round(BUILT_RUN / SAMPLE)), 1)) == 1
+        out[idx] = lab
+    return out
+
+
+def _runs(kind, pts, ppy, weak=None):
     """[(kind, (points, closed))] along one loop of samples (module notes, 4)."""
     n = len(kind)
     gap, jump = max(int(round(GAP / SAMPLE)), 1), JUMP * ppy                  # samples are SAMPLE yalm apart
@@ -531,7 +573,7 @@ def _runs(kind, pts, ppy):
     out = []
     for sg in stretches:
         sg = sg[edge[sg]]                                    # the samples with a point
-        if len(sg) < 2:
+        if len(sg) < 2 or (weak is not None and weak[sg].mean() > WEAK_SHARE):
             continue
         Q = pts[sg]
         d = np.linalg.norm(np.diff(Q[:, :2], axis=0), axis=1)
@@ -627,3 +669,158 @@ def strays(lines, walk, ppy):
         both = np.isfinite(walk[ix(P[:, :2] + side * n)]) & np.isfinite(walk[ix(P[:, :2] - side * n)])
         out.append(bool(both.mean() >= CROSS))
     return out
+
+
+def _filled(walk, ppy):
+    """Where the floor is walkable, with holes under HOLE_AREA square yalm (a rock, a crate) filled: (G, G) bool."""
+    from scipy import ndimage
+    W = np.isfinite(walk)
+    lab, n = ndimage.label(~W)
+    if n:
+        small = np.bincount(lab.ravel()) < HOLE_AREA * ppy ** 2
+        small[0] = False
+        W = W | small[lab]
+    return W
+
+
+def _at(a, q):
+    G = a.shape[0]
+    return a[np.clip(q[:, 1].astype(int), 0, G - 1), np.clip(q[:, 0].astype(int), 0, G - 1)]
+
+
+def _across(P, d, floor, side):
+    """Per point of P (px, unit direction d): whether there is floor `side` px off both sides of it."""
+    n = np.stack([-d[:, 1], d[:, 0]], 1)
+    return _at(floor, P[:, :2] + side * n) & _at(floor, P[:, :2] - side * n)
+
+
+def _no_edge(lines, floor, ppy):
+    """Per line: whether it is no edge of the floor: no floor within FAR yalm along FLOORLESS of it, or floor on both
+    sides along CROSS of it."""
+    from scipy import ndimage
+    far = ndimage.distance_transform_edt(~floor) > FAR * ppy
+    out = []
+    for ln in lines:
+        P, _, d = C._samples(ln)
+        out.append(_at(far, P).mean() >= FLOORLESS or _across(P, d, floor, SIDE * ppy).mean() >= CROSS)
+    return np.array(out, bool)
+
+
+def clutter(lines, natural, walk, ppy):
+    """Per line: whether it is clutter on natural ground (module notes, 8): not beside a natural line, in a group of
+    touching lines under CLUTTER yalm in all, no edge of the walkable floor (_no_edge). Only on a layer with more natural
+    line than long built line: in a town the drawing keeps such strokes (a stall, a stair), on natural ground it does not."""
+    import shapely
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    if not lines or not natural:
+        return [False] * len(lines)
+    g = [shapely.LineString(ln.ring()[:, :2]) for ln in lines]
+    a, b = shapely.STRtree(g).query(g, predicate='dwithin', distance=1.0)
+    n, lab = connected_components(coo_matrix((np.ones(len(a)), (a, b)), shape=(len(g),) * 2), directed=False)
+    size = np.array([x.length for x in g])
+    total = np.bincount(lab, weights=size, minlength=n)[lab]
+    nat = beside(lines, natural)
+    small = (total < CLUTTER * ppy) & ~nat & _no_edge(lines, _filled(walk, ppy), ppy)
+    if sum(ln.length() for ln in natural) <= size[(total >= CLUTTER * ppy) & ~nat].sum():
+        return [False] * len(lines)
+    return list(small)
+
+
+def beside(lines, natural, px=3.0):
+    """Per line: whether half of it or more runs within px of a natural line."""
+    import shapely
+    if not natural:
+        return np.zeros(len(lines), bool)
+    u = shapely.unary_union([shapely.LineString(ln.ring()[:, :2]) for ln in natural]).buffer(px)
+    return np.array([shapely.LineString(ln.ring()[:, :2]).intersection(u).length >= 0.5 * ln.length() for ln in lines],
+                    bool)
+
+
+def _besides(new, lines, owner, but, s):
+    """How many pieces clean.check finds side by side among `new` and the current lines near the join s."""
+    import shapely
+    near = [ln for i, ln in enumerate(lines) if owner[i] == i and i not in but
+            and shapely.LineString(ln.ring()[:, :2]).distance(s) <= C.BESIDE]
+    return C.check(new + near, [])['beside']
+
+
+def close(lines, natural, walk, ppy):
+    """(lines, gaps closed): free ends within CLOSE yalm of each other that lead into each other join with a straight
+    piece, where one of the two lines is natural and the piece crosses neither walkable floor (over CROSS_IN yalm
+    inside its edge) nor another line. Nearest pairs first."""
+    import shapely
+    from scipy import ndimage
+    from scipy.spatial import cKDTree
+    lines = list(lines)
+    if len(lines) < 1 or not natural:
+        return lines, 0
+    nat = list(beside(lines, natural))
+    floor = np.isfinite(walk)
+    inside = ndimage.distance_transform_edt(floor)
+    geoms = [shapely.LineString(ln.ring()[:, :2]) for ln in lines]
+    tree = shapely.STRtree(geoms)
+
+    def heading(ln, e):                                      # out of the line at its end, over 2 yalm of it
+        P = ln.pts[:, :2] if e == 0 else ln.pts[::-1, :2]
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+        k = min(int(np.searchsorted(s, 2 * ppy)), len(P) - 1)
+        d = P[0] - P[max(k, 1)]
+        return d / max(np.linalg.norm(d), 1e-9)
+    ends = [(i, e, p, heading(lines[i], e)) for i, e, p in _free(lines)]
+    if len(ends) < 2:
+        return lines, 0
+    X = np.array([p for _, _, p, _ in ends])
+    pairs = cKDTree(X).query_pairs(CLOSE * ppy, output_type='ndarray')
+    d = np.linalg.norm(X[pairs[:, 0]] - X[pairs[:, 1]], axis=1)
+    used, n = set(), 0
+    owner = list(range(len(lines)))                          # the line a line was joined into
+
+    def find(i):
+        while owner[i] != i:
+            i = owner[i]
+        return i
+    for k in np.argsort(d, kind='stable'):
+        a, b = pairs[k]
+        if a in used or b in used:
+            continue
+        (i, ei, p, hp), (j, ej, q, hq) = ends[a], ends[b]
+        if not (nat[i] or nat[j]):
+            continue
+        if i == j and d[k] > 0.3 * lines[i].length():
+            continue                                         # a line bent back on itself is no loop
+        v = (q - p) / max(d[k], 1e-9)
+        if d[k] > NEAR_END * ppy and (hp @ v < LEAD or hq @ -v < LEAD):
+            continue
+        m = max(int(d[k]), 2)
+        t = p + (np.arange(1, m) / m)[:, None] * (q - p)
+        if (_at(inside, t) > CROSS_IN * ppy).any() or (
+                d[k] > NEAR_END * ppy and _across(t, np.tile(v, (len(t), 1)), floor, 1.5 * SIDE * ppy).mean() > 0.3):
+            continue                                         # it would shut a way through, or cut a floor in two
+        s = shapely.LineString([p + 0.02 * (q - p), q + 0.02 * (p - q)])
+        if any(
+                o not in (i, j) and (geoms[o].distance(s) <= 1.0 or
+                                     s.intersection(geoms[o].buffer(C.BESIDE)).length > max(C.BESIDE, 0.6 * s.length))
+                for o in tree.query(s, predicate='dwithin', distance=C.BESIDE)) or (
+                geoms[i].intersects(s) or geoms[j].intersects(s)):
+            continue
+        ri, rj = find(i), find(j)
+        if ri == rj:
+            if _besides([C.Line(lines[ri].pts, True, lines[ri].h)], lines, owner, {ri}, s) > _besides(
+                    [lines[ri]], lines, owner, {ri}, s):
+                continue
+            lines[ri] = C.Line(lines[ri].pts, True, lines[ri].h)
+            used |= {a, b}
+            n += 1
+            continue
+        A, B_ = lines[ri].pts, lines[rj].pts
+        A = A[::-1] if np.linalg.norm(A[0, :2] - p) < np.linalg.norm(A[-1, :2] - p) else A
+        B_ = B_[::-1] if np.linalg.norm(B_[-1, :2] - q) < np.linalg.norm(B_[0, :2] - q) else B_
+        one = C.Line(np.vstack([A, B_[1:] if np.allclose(A[-1, :2], B_[0, :2]) else B_]), False)
+        if _besides([one], lines, owner, {ri, rj}, s) > _besides([lines[ri], lines[rj]], lines, owner, {ri, rj}, s):
+            continue
+        used |= {a, b}
+        n += 1
+        lines[ri] = one
+        owner[rj] = ri
+    return [ln for i, ln in enumerate(lines) if owner[i] == i], n

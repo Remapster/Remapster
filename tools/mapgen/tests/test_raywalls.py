@@ -133,7 +133,7 @@ class Walls(unittest.TestCase):
     def test_a_battered_wall_one_slope_all_round_is_the_brick_tracers(self):
         walls, cliffs, _, st = self.trace(3.0, lean=0.5)
         self.assertEqual((walls, cliffs), ([], []))
-        self.assertGreater(st['uniform'], 0)
+        self.assertGreater(st['built_samples'], 0)
 
     def test_an_upright_wall_is_the_brick_tracers(self):
         walls, cliffs, _, st = self.trace(3.0, lean=0.0)
@@ -216,6 +216,44 @@ class Holes(unittest.TestCase):
         mid = [ln for ln in walls if 8 < np.median(world_x(ln)) < 32 and 12 < np.median(world_y(ln)) < 28]
         self.assertEqual(len(mid), 1, st)                    # the 6 x 10 block, not the 1 x 1 post
         self.assertGreater(np.median(world_x(mid[0])), 23)
+
+
+class Joins(unittest.TestCase):
+    """close and clutter: a floor 100 to 400 px square (4 px a yalm), natural lines along its north edge (y 100)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.walk = np.full((2048, 2048), np.nan, np.float32)
+        cls.walk[100:400, 100:400] = 0.0
+
+    def close(self, walk, *lines):
+        return Y.close(list(lines), list(lines), walk, 4.0)
+
+    def test_two_ends_along_the_floors_edge_join(self):
+        from tools.mapgen.tests.test_rockwalls import line
+        out, n = self.close(self.walk, line((110, 98), (200, 98)), line((230, 99), (380, 99)))
+        self.assertEqual((n, len(out)), (1, 1))
+
+    def test_a_way_through_stays_open(self):
+        from tools.mapgen.tests.test_rockwalls import line
+        walk = self.walk.copy()
+        walk[60:100, 205:225] = 0.0                          # a passage 5 yalm wide north out of the floor
+        out, n = self.close(walk, line((110, 98), (204, 98)), line((226, 98), (380, 98)))
+        self.assertEqual((n, len(out)), (0, 2))
+
+    def test_ends_heading_elsewhere_do_not_join(self):
+        from tools.mapgen.tests.test_rockwalls import line
+        out, n = self.close(self.walk, line((200, 40), (200, 98)), line((230, 98), (230, 40)))
+        self.assertEqual(n, 0)
+
+    def test_clutter_goes_on_natural_layers_only(self):
+        from tools.mapgen.tests.test_rockwalls import line
+        shore, crate = line((110, 98), (380, 98)), line((200, 250), (240, 250))
+        edge = line((398, 200), (398, 240))                  # as short, but the floor's own edge
+        far = line((900, 900), (940, 900))                   # no floor near it
+        self.assertEqual(Y.clutter([crate, edge, far], [shore], self.walk, 4.0), [True, False, True])
+        town = line((600, 100), (600, 1000))
+        self.assertEqual(Y.clutter([crate, far, town], [shore], self.walk, 4.0), [False] * 3)
 
 
 if __name__ == '__main__':
