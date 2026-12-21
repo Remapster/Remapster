@@ -1,0 +1,1007 @@
+{
+ "format": "remapster-findings/1",
+ "map": "231",
+ "next_id": 17,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-21T05:33Z",
+   "reviewed": {
+    "decor.svg": "5a1444cae5ba5a98005c29a99f53ca528e55bcdb",
+    "drawing.svg": "7617b0a91c8171549b30be6b3b3099b56e095d98",
+    "labels.json": "0ea2068312831798bf6600f41e2f5b1e0c467c70",
+    "map.svg": "72341b308bd99cf21e3e08da1e76f2d61a014066"
+   },
+   "coverage": {
+    "E-2": "only the tops of the carpenters' guild walls and the Carpenters' Guild leader; clean",
+    "F-2": "walls of the Port ramp's north end; nothing drawn wrong",
+    "E-3": "carpenters' guild: walls, interiors and dashed hidden lines pile up in a tangle of short pieces (see finding on the guild clutter)",
+    "F-3": "Port San d'Oria ramp and the north plaza of Laborman's Way; gold block lm.block1 sits on two walls; the west channel south of it reads as floor, not water",
+    "G-2": "Port San d'Oria exit arrow, off the ramp's end as on the game map; clean",
+    "G-3": "the Port ramp's top (context) and the north tip of the east channel; the channel reads as floor (water finding)",
+    "E-4": "Royal Armoury (room 355) outline open at _6f2; its leader crosses both wall-t54a3e and the room outline (finding); street walls to the east follow the floor",
+    "D-5": "only the Blacksmiths' Guild label and leader; clean",
+    "E-5": "blacksmiths' street and lm.block2; short traced pieces and hidden lines tangle at c3-d4 (guild clutter finding)",
+    "F-4": "west channel and the north plaza of Laborman's Way; walls follow the floor; channel floor (-20) reads as street (water finding); a few traced stubs at b2 (wall-t89451, wall-teeab8) stand loose in the plaza",
+    "G-4": "east channel at -20 drawn as floor between walls (water finding); Laborman's Way leader crosses both channel walls (finding)",
+    "F-5": "bar P7 over the plaza with its walls; hidden walls under it dashed; stair jog at d2 kept; readable",
+    "G-5": "east channel and its bank; label Carpenter's Landing to the east; nothing else wrong",
+    "K-4": "empty paper and the Chateau d'Oraguille label; the moat's north edge starts at its south-east corner; clean",
+    "J-5": "Carpenter's Landing exit label and the Chateau arrowhead; the arrowhead nearly touches the exit label (5.9 px) but reads",
+    "K-5": "north-west corner of the moat: drawn as a square box corner (floor-106/107 edges) where the game map chamfers it; moat reads as floor (water finding)",
+    "L-4": "empty paper; the moat's north edge on its south border; clean",
+    "M-4": "empty paper; clean",
+    "L-5": "north part of the moat, its north edge at y 576 near the railing line at 582; Moat label in place; reads as floor (water finding)",
+    "M-5": "wall-9 follows the moat's north-east railing well, but floor-107 goes on past it to the box corner (finding)",
+    "N-4": "empty paper; clean",
+    "N-5": "empty but for the box edge of the moat floor at its west and south borders, where nothing is in the data (moat box finding)",
+    "C-6": "empty paper; clean",
+    "D-6": "empty but for the blacksmiths' west wall at its north-east corner; clean",
+    "C-7": "west end of the Watchtower road (context) and the z6f8 exit label, which is cut by the frame and struck through by its arrow (finding)",
+    "D-7": "Watchtower road from the gate east: both walls straight and following the floor; exit open at 452; clean",
+    "E-6": "blacksmiths' lower rooms (352, floor-4) and lm.block3; walls follow the floor but the traced jogs pile up at c1-d2 (guild clutter finding); the guild's south-west diagonal wall is clean",
+    "F-6": "south plaza of Laborman's Way and the gate; the channel at d3-d4 (-20) draws as pale floor (water finding)",
+    "E-7": "the Watchtower road meeting the gate plaza; walls straight; the Ranperre gate building at a3-a4 closed as it should be",
+    "F-7": "small gatehouse floor-104 at b1 and the channel's diagonal walls; channel at c1-d2 is the palest floor on the map though it is water at -20 (water finding)",
+    "G-6": "east channel (-20) between its walls, drawn as floor (water finding); a pale lawn patch at a3-b4 sits on the channel's floor",
+    "H-6": "empty paper but for the north-west corner of the drawbridge moat at c4-d4, which has no wall on its north edge (finding)",
+    "G-7": "the guild quarter's south-east channel and its banks, walls follow the floor; channel reads as floor (water finding)",
+    "H-7": "west half of the drawbridge moat: no wall on its west edge at x 1011 (finding), and the water draws as pale floor",
+    "I-6": "drawbridge's west wall and gate; wall-11 off the railing and no north edge to the moat (drawbridge moat finding); the game map's two round bays beside the gate are not drawn",
+    "J-6": "drawbridge's east wall and gate, open at the north on purpose (handoff drawbridge-end), clean; no moat edge from 1240 to 1312 at y 768 (drawbridge moat finding)",
+    "I-7": "drawbridge meets the Parade Ground lawns; walls follow the floor; moat west of it reads as floor (water finding)",
+    "J-7": "drawbridge's east side and the lawn's diagonal wall; clean but for the moat reading as floor",
+    "K-6": "open moat with the rails of the turret walkway; lm.turret1 on the round turret at d4; moat reads as floor (water finding)",
+    "L-6": "west wing (room 359) of the cathedral in gold, wall-3 round it; lm.turret2 on the small square tower; clean apart from the moat",
+    "K-7": "open moat and the Drawbridge label; nothing drawn wrong but the moat reading as floor",
+    "L-7": "cathedral causeway from the Parade Ground, its two walls straight, and the cross's south arm; clean",
+    "M-6": "the cathedral's long nave in gold, wall-3 round it, rooms 360 and 361 crossing inside as the rules allow; clean",
+    "N-6": "wall-9 on the moat's north-east rail, then no line along the east rail at x 1730; floor runs past it (moat box finding)",
+    "M-7": "cathedral's south arm and porch, lm.turret3 on the south-east turret; clean",
+    "N-7": "no east edge to the moat at x 1730, moat floor runs to 1799 (moat box finding)",
+    "B-8": "West Ronfaure road (context) with its exit arrow; the label's foot sits on the road's north wall (finding)",
+    "C-8": "road meets the Ranperre Gate at the exit line 409; walls join; label pressed on the wall as in B-8",
+    "B-9": "empty paper; clean",
+    "C-9": "Ranperre Gate's west wall, straight; clean",
+    "D-8": "lawn of the Ranperre Gate square (field) and its north-east chamfer wall-2; walls follow the floor; clean",
+    "E-8": "north wall of the gate building row and paper south of it; clean",
+    "D-9": "east wall of the Ranperre Gate square; the Ranperre Gate label sits outside the square on paper, 3 px from wall-2 (finding)",
+    "E-9": "paper and the Ranperre Gate label; nothing drawn wrong",
+    "F-8": "Phoenix Perch Inn (room 353): its walls and the zigzag south front follow the floor, floor-5 outline open at _6f5; the inn leader crosses only the front wall; lawn edges thin as fields; traced stubs left at b1-c2 inside the lawn are only in walls.svg",
+    "G-8": "Justi's Furniture (room 354) with floor-114 behind _6f6 as the brief asks; street and lawns south of the channel; walls follow the floor",
+    "F-9": "empty paper with the inn's leader; clean",
+    "G-9": "furniture shop's south bay and the leaders of the shops; clean",
+    "H-8": "west arm of the Parade Ground: the small gatehouse at a1-b2 and the Windurst consulate's north front (room 356); walls follow the floor; lawns as fields",
+    "I-8": "Parade Ground lawns and the north side of the fountain; Parade Ground label in the square; clean",
+    "H-9": "Consulate of Windurst (room 356, floor-8) open at _6f7, and the south-west wing toward Jeuno; walls follow the floor",
+    "I-9": "the fountain landmark (octagon plinth, basin, two planters) as the game map draws it; south lawns; clean",
+    "J-8": "east half of the fountain and the Parade Ground lawns; label in place; clean",
+    "K-8": "south bank of the drawbridge moat along y 970 and the cathedral causeway's west wall; lawns as fields; clean",
+    "J-9": "south-east lawns and the Bastok wing's north corner; clean",
+    "K-9": "the moat's south-west bank (diagonal wall) and the north front of the Bastok consulate row; walls follow the floor",
+    "L-8": "cathedral causeway's west wall and the open moat; floor-104 and floor-106 lie over the water here, which draws as a pale patch (water finding)",
+    "M-8": "south-east turret's walkway and the open moat; floor over water (water finding)",
+    "L-9": "the moat's south-east bank (diagonal wall on the railing) and the residential way's start; the causeway's rail line in the water is left out, rightly; moat pale floor (water finding)",
+    "M-9": "bank wall to the east and the residential gate building at a4-b4; walls follow the floor",
+    "N-8": "moat's south-east corner: wall-10 on the diagonal rail is right, but the box corner past it (1730-1792, 1030-1088, walled by wall-t1f2b4) is floor outside the moat (moat box finding)",
+    "N-9": "empty paper; clean",
+    "H-10": "Consulate of Jeuno (room 358, floor-10) as a diamond open at _6f8; Windurst and Jeuno leaders run clear; clean",
+    "I-10": "south-west lawn of the Parade Ground: its west wall at x 1131 is missing and floor runs past the data at b3-c4 (finding); the gate bastion at c3-d4 is boxed in short walls",
+    "H-11": "empty paper and the shop leaders; clean",
+    "I-11": "the road south to Southern San d'Oria, west wall straight (context); clean",
+    "J-10": "south-east lawn by the gate: the tall wall at x 1300 has no line and floor runs past the data (south-west lawn finding, also here); gate bastion boxed in short walls",
+    "K-10": "Consulate of Bastok (room 357, floor-9) as a diamond; its opening at _6f9 is wider than the door (finding); moat's south bank at c1-d2",
+    "J-11": "the south road's east wall (context), straight; clean",
+    "K-11": "paper and the Consulate of Bastok label; clean",
+    "L-10": "residential way leaving the Parade Ground east: walls wall-5 and wall-4 follow the floor round the lawn bays; moat corner at a1-a2; clean",
+    "M-10": "residential way ends at the Mog House exit line (1632,1261 to 1662,1229) as the rules ask; nothing past it; the Residential Area label just touches the right frame (finding)",
+    "L-11": "paper and the Consulate of Bastok label; clean",
+    "M-11": "paper; the residential path beyond the exit rightly left out; clean",
+    "I-12": "south road (context) to Southern San d'Oria, both walls straight, far end open, exit arrow inside the road; clean",
+    "J-12": "south road's east wall and the Southern San d'Oria label clear of it; clean"
+   },
+   "summary": "The streets, shops, consulates, fountain, cathedral cross and exits are all there and reachable, and the labels follow the game map. The main fault is water: the moat, the Laborman's Way channels and the pool are drawn as walkable floor, so the water never shows and they read as wide streets. The moat is also ruled as boxes past its own banks, the drawbridge moat lacks its outline, and the carpenters' guild is still a tangle of traced pieces."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-21T05:51Z",
+   "reviewed": {
+    "decor.svg": "6e541a893ac67bdabe507e7f5ca533bad2d9c22d",
+    "drawing.svg": "cf7125fb1d84667b0640147f67b36716d36f0e92",
+    "labels.json": "a4a22622d265afae96a9b16e95a73c6f44962f7b",
+    "map.svg": "cbdd386a941e730ee0b8db523cd36dd467521f64"
+   },
+   "coverage": {
+    "E-2": "carpenters' guild top: rooms 349/350 as plain outlines now, two short wall stubs at 650,295 and 690,315 (wall-tcb9a9 loose) but readable; leader clean",
+    "F-2": "Port ramp's north end; clean",
+    "E-3": "carpenters' guild reads as two room outlines and one street wall now; the tangle is gone (F002)",
+    "F-3": "north plaza with lm.block1; the west channel now shows as water; clean",
+    "G-2": "Port San d'Oria exit arrow; unchanged; clean",
+    "G-3": "the Port ramp's top and the east channel's north tip; channel now water; clean",
+    "D-4": "Royal Armoury label and its straight leader; clean",
+    "E-4": "Royal Armoury (floor-7) open at _6f2, the leader enters through its outline only (F003); street walls straightened; clean",
+    "D-5": "Blacksmiths' Guild label and leader; the leader crosses a wall (finding)",
+    "E-5": "blacksmiths' street, cleaner now; rooms 351/352 as outlines; the leader of the guild crosses wall-t9fa0a before the room outline (finding); lm.block2 clean",
+    "F-4": "north plaza of Laborman's Way between the two channels, both now shown as water; walls follow the floor; a few traced stubs only in walls.svg",
+    "G-4": "east channel as water between its walls; Laborman's Way leader ends on the street edge and crosses only the channel's outer wall (F004)",
+    "F-5": "bar P7 over the plaza with hidden walls dashed under it; readable",
+    "G-5": "east channel and its bank; clean",
+    "H-4": "paper with the Laborman's Way label; clean",
+    "I-4": "paper with the end of the Laborman's Way label; clean",
+    "K-4": "paper and the Chateau label; the moat's north edge at its south-east corner; clean",
+    "J-5": "Carpenter's Landing label and the Chateau arrowhead; clean",
+    "K-5": "moat's north-west corner now chamfered on the railing (wall-t8ed5c) and filled as water; clean",
+    "L-4": "paper; the moat's north wall on its south border; clean",
+    "L-5": "north moat as water with Moat label; north wall along the railing; clean",
+    "M-5": "wall-9 on the north-east railing, nothing outside it now (F005); clean",
+    "N-5": "paper; the old box edge is gone; clean",
+    "A-7": "paper and the start of the Watchtower label; clean",
+    "B-7": "Watchtower exit arrow and its label below it; the label now sits between its own arrow and the West Ronfaure label (finding)",
+    "D-6": "paper; blacksmiths' west wall at its corner; clean",
+    "C-7": "Watchtower road's west end (context) and the end of the Watchtower label; the label stays clear of the road's walls; clean",
+    "D-7": "Watchtower road, both walls straight, exit open at 452; clean",
+    "E-6": "blacksmiths' lower rooms (352, floor-4) and lm.block3, fewer pieces now; the guild's diagonal south-west wall is clean",
+    "F-6": "south plaza and gate of Laborman's Way; the channel at d3-d4 now water; clean",
+    "E-7": "Watchtower road meets the gate plaza; walls straight; clean",
+    "F-7": "gatehouse floor-104 and the channel's diagonal walls, the channel now water; clean",
+    "G-6": "east channel as water between its walls; clean",
+    "H-6": "north-west corner of the drawbridge moat now walled (wall-t10fff at x 1011 and y 812) and filled as water (F007); clean",
+    "G-7": "the pool south-east of the guilds now shows as water; the bridge-roof pieces kept as traced; clean",
+    "H-7": "west edge of the drawbridge moat ruled at x 1011, water inside; clean",
+    "I-6": "drawbridge gate and the moat's north wall at y 768 west of the bridge (wall-t10fff), water below; wall-11 gone (F007); clean",
+    "J-6": "drawbridge's east side; moat north wall continues east of the bridge (wall-t8ed5c); clean",
+    "I-7": "drawbridge over water meeting the lawns; clean",
+    "J-7": "drawbridge's east side; the Drawbridge label now clear of its wall (F010); clean",
+    "K-6": "open moat as water with the turret walkway rails left out; lm.turret1 on the round turret; clean",
+    "L-6": "west wing of the cathedral in gold inside wall-3, lm.turret2; clean",
+    "K-7": "open moat as water and the Drawbridge label; clean",
+    "L-7": "cathedral causeway now reads as a road across the water, its walls straight; clean",
+    "M-6": "the cathedral nave in gold inside wall-3; moat as water; clean",
+    "N-6": "wall-9 on the moat's north-east and east railing at x 1788 (F005: the east rail is at 1788, as the cartographer says); the water fill runs a few px past it to 1799, faint",
+    "M-7": "cathedral's south arm and lm.turret3 on the south-east turret; the moat south of it as water; clean",
+    "N-7": "east wall of the moat at x 1788, straight; clean",
+    "A-8": "paper and the West Ronfaure label; the detached square of West Ronfaure left out as the handoff exit-roads says; clean",
+    "B-8": "West Ronfaure road (context), its far end open, the arrow inside it; the label now clear of the road's wall (F008)",
+    "B-9": "the road's south wall; clean",
+    "C-8": "road meets the Ranperre Gate at 409, walls join; West Ronfaure label clear; clean",
+    "D-8": "Ranperre Gate lawn with the label turned inside it (F009); chamfer wall-2 on the data's edge; clean",
+    "C-9": "the gate square's west wall; clean",
+    "D-9": "square's east and south walls and the label's foot inside the lawn; clean",
+    "E-8": "north wall of the Ranperre gate building row; paper south of it; clean",
+    "F-8": "Phoenix Perch Inn (room 353) with floor-5 now along the door at _6f5 (9.9 of 9 px, F012); inn leader crosses only the front wall where the outline lies on it; lawns as fields; clean",
+    "E-9": "paper; clean",
+    "F-9": "paper with the inn's leader; clean",
+    "G-8": "the pool at a1-c1 now water; Justi's Furniture (room 354) with floor-114 behind _6f6; walls follow the floor; clean",
+    "H-8": "west arm of the Parade Ground with the gatehouse and the Windurst consulate's north front; clean",
+    "G-9": "furniture shop's south bay and its leader; clean",
+    "H-9": "Consulate of Windurst (floor-8) open at _6f7, and the wing toward Jeuno; clean",
+    "I-8": "Parade Ground lawns and label, the fountain plinth's north-west corner; clean",
+    "J-8": "fountain plinth, basin and planters as the game map draws them; clean",
+    "I-9": "south lawns and the Jeuno wing's corner; clean",
+    "J-9": "fountain's south side and Bastok wing's corner; Bastok's opening at _6f9 now the door's width (F012); clean",
+    "K-8": "south bank of the drawbridge moat and the lawns either side of the cathedral causeway; clean",
+    "L-8": "moat's west bank along the causeway, water east of it; clean",
+    "K-9": "moat's south-west bank and the Bastok row's north front; clean",
+    "L-9": "moat's south-east bank and the start of the residential way; the rail line in the water rightly left out; clean",
+    "M-8": "open moat as water with the south-east turret's walkway; bank wall wall-t6f89f along y 1088; clean",
+    "N-8": "moat's south-east corner: wall-9 down x 1788, then wall-t1f2b4 on the diagonal rail; the old box corner is gone (F005)",
+    "M-9": "moat's south bank diagonal (wall-t97553); a sliver of floor-106 sticks out below the moat at c1-d1 (finding)",
+    "N-9": "paper; clean",
+    "H-10": "Consulate of Jeuno (floor-10) re-ruled through _6f8 (9.2 of 9 px); leaders run clear; clean",
+    "I-10": "south-west lawn now closed by wall-t9fd78 at x 1131 down to y 1303, floor clipped to it (F011); gate bastion boxes; clean",
+    "H-11": "paper and the shop leaders; clean",
+    "I-11": "south road's west wall; clean",
+    "J-10": "south-east lawn now closed by wall-t705c7 at x 1301 (F011, mirror); gate bastion boxes; clean",
+    "K-10": "Consulate of Bastok (floor-9) re-ruled, open at _6f9 to the door's width (F012); moat's south bank at c1-d2; clean",
+    "J-11": "south road's east wall; clean",
+    "K-11": "paper with the Bastok leader and label; clean",
+    "L-10": "residential way round its lawn bays, wall-5 and wall-4 on the floor's edges; clean",
+    "M-10": "residential way ends at the Mog House exit line as the rules ask; clean",
+    "L-11": "paper and the Bastok label; clean",
+    "M-11": "paper and the end of the Bastok label; clean",
+    "N-11": "Residential Area label and its arrow; inside the frame now (F013); clean",
+    "O-11": "end of the Residential label, inside the frame; clean",
+    "I-12": "south road (context), both walls straight, far end open; clean",
+    "J-12": "south road's east wall and the Southern San d'Oria label; clean"
+   },
+   "summary": "The water now shows: the moat is an octagon on its railings, the channels and the pool are water, and the drawbridge moat has its outline, so the map reads much like the game map. The guild quarter is clean enough to read, and the labels sit inside the frame and in their places. Left are blemishes: two shop leaders that cross a wall, the two west exit labels stacked between their arrows, and a sliver of moat floor outside its bank."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "F-4",
+   "box": [
+    640,
+    380,
+    900,
+    780
+   ],
+   "ids": [
+    "floor-106",
+    "floor-107"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Water drawn as walkable floor: moat and channels read as street",
+   "text": "The moat round the drawbridge and the cathedral (floor-106, floor-107 and the pieces round them), the Laborman's Way channels at -20 and the pool by the Parade Ground are drawn as rm-f-floor_built in floor-L0. Water may not go over the floor, so water.moat1/2 and water.channel1-5 never show: on the map the moat and channels read as broad streets a player would try to walk, while the game map fills all of them green. The brief's warnings say for both water bodies: draw only the floor and walls round it. Right: leave the water's surface out of the walkable floor, keep the banks and the walls on the water's edge, so the decorator's water fills the gap. Also in: F-3, G-4, F-5, G-5, F-6, G-6, H-6, I-6, J-6, K-5..N-9 (moat round the cathedral), K-9, L-9 (pool). See the decorator's handoff water-under-moat-floor.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The water is cut out of the L0 floor: the moat, the channels at -20 round Laborman's Way, the pool south-east of the guilds, and the water south-west of the residential way. It now shows as paper inside its outlines. The handoff moat-floor is rewritten to match.",
+     "changed": [
+      "floor-101",
+      "floor-102",
+      "floor-103",
+      "floor-104",
+      "floor-105",
+      "floor-106",
+      "floor-107",
+      "floor-108",
+      "floor-109"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The moat, the Laborman's Way channels and the pool are cut out of the floor and draw as water in every cell I looked at (F-3 to G-7, H-6 to N-9)."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "cartographer",
+   "cell": "E-3",
+   "box": [
+    596,
+    290,
+    730,
+    410
+   ],
+   "ids": [
+    "wall-t22a09",
+    "wall-tcac73",
+    "wall-t3ac35",
+    "floor-1",
+    "floor-2"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Carpenters' guild is a tangle of short traced pieces",
+   "text": "Round rooms 349 and 350 the traced walls, the hidden (dashed) walls and the two room outlines are all kept, crossing and overlapping in pieces of 5 to 15 px (E-3 b1-d3). It reads as noise, not as a building: one cannot tell where the guild's door is or where the street runs. The game map draws a simple stepped block here. Right: one closed outline per guild room, the street walls round it straightened to the few long runs the game map shows, and the stair and balcony jogs cut. The handoff guild-district-traced says this part was left nearly as traced. Also in: E-2, E-4, E-5 (the blacksmiths' building has the same tangle).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "E-3: rooms 349/350 keep only their outlines floor-1/floor-2. The traced lines crossing them, the hidden balcony lines and the stair jogs are cut. The street wall wall-te0393 is one run, and the P6 landing edge is wall-12. E-4: room 355 keeps floor-7. Its traced copies (t54a3e, t34afe, t57563, t4623b) are cut, and wall-t1c856 and wall-ta2ee6 are straightened. E-5: the blacksmiths' rooms 351/352 keep floor-3/floor-4. The stair boxes, balcony lines and jogs between them are cut, and the outer wall is one run (wall-tf6c0f.1, wall-t9fa0a). E-2 has only the street's north tip, so nothing there changed. Doors _6f0 to _6f4 all read open at their widths. Kept: wall-t2a702, the step-lane edge parallel to wall-t38711.",
+     "changed": [
+      "wall-te0393",
+      "wall-12",
+      "floor-113",
+      "wall-t49835",
+      "wall-tc06e0",
+      "wall-t3a200",
+      "wall-t39bf3",
+      "wall-te060d.1",
+      "wall-te060d.2",
+      "wall-te060d.3",
+      "wall-t22a09",
+      "wall-tcac73",
+      "wall-tf1947.1",
+      "wall-tf1947.2",
+      "wall-t0213a",
+      "wall-t8f56f.1",
+      "wall-t8f56f.2",
+      "wall-t067e1",
+      "wall-tda6d5.1",
+      "wall-tce28b",
+      "wall-t531e5",
+      "wall-t08a40",
+      "wall-t3ac35",
+      "wall-td815c.1",
+      "wall-td815c.2",
+      "wall-td815c.3",
+      "wall-te68b7",
+      "wall-t8dbd8",
+      "wall-t54a3e",
+      "wall-t34afe",
+      "wall-t57563",
+      "wall-t4623b",
+      "wall-t1c856",
+      "wall-ta2ee6",
+      "wall-tfe720",
+      "wall-tf6c0f.1",
+      "wall-tf6c0f.2",
+      "wall-t9fa0a",
+      "wall-t6fd63",
+      "wall-tb09ae",
+      "wall-tdeb35",
+      "wall-tdc531",
+      "wall-t7684c.1",
+      "wall-t7684c.2",
+      "wall-tc750d.1",
+      "wall-tc750d.2",
+      "wall-ta1673.1",
+      "wall-ta1673.2",
+      "wall-t9a253",
+      "wall-tc32ac",
+      "wall-t8a3ec",
+      "wall-t86f0e",
+      "wall-t1270a",
+      "wall-t71147.1",
+      "wall-t71147.2"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Rooms 349/350 and 351/352 are plain outlines with one street wall each; the tangle of traced pieces at E-3 and E-5 is gone. Two short stubs remain at E-2 (wall-tcb9a9), not worth a finding."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "decorator",
+   "cell": "E-4/b4",
+   "box": [
+    560,
+    505,
+    630,
+    560
+   ],
+   "ids": [
+    "shop.armoury"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Royal Armoury leader crosses a wall as well as its room outline",
+   "text": "shop.armoury's leader (624,552 to 564,512) crosses wall-t54a3e and then floor-7, two lines; a shop leader may cross one. Move the label or bend the leader so it enters room 355 through its outline only, e.g. from the west side at y 545.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label sits at y 545 (box 303-524 by 527-563). Its leader is straight, from 616,545 on room 355's floor, and enters through the room's west outline only. `svgq leaders` reports one line crossed.",
+     "changed": [
+      "shop.armoury"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The Royal Armoury leader is straight at y 545 and crosses only floor-7."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "decorator",
+   "cell": "G-4/a3",
+   "box": [
+    780,
+    500,
+    1130,
+    525
+   ],
+   "ids": [
+    "place.laborman"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "accepted",
+   "loop": 1,
+   "raised": 1,
+   "title": "Laborman's Way sits outside the street, its leader across the channel",
+   "text": "The label is out east of the channel, in empty paper, and its leader runs about 130 px west across the east channel and both its walls to a point in the plaza. The game map prints it in the plaza itself (F-5/G-5, round 700-830, 600-640). The plaza at F-4 b3-d4 is wide enough for a turned or wrapped place label (it is the size of the type, two lines of about 90 px), which would need no leader. If it must stay outside, end the leader at the plaza edge without crossing both walls of the water.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "No in-street spot fits. On one line the label is 238 px wide at place size and 196 px at door size; wrapped on two lines it is 140-170 px wide. The plaza at F-4 b3-d4 is about 96 by 64 px, and the street is about 110 px wide. `labelspot` found no clear box, flat or turned, anywhere in 690-840 by 380-860. So the label stays east of the channel, but its leader now ends on the street edge (wall-t64475 at 832,512) and crosses only the channel's outer wall, wall-tf978b.",
+     "changed": [
+      "place.laborman"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "No box fits in the street; the label stays east of the channel, but its leader now ends on the street edge at 832,512 and crosses only the channel's outer wall. Fine."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "cartographer",
+   "cell": "M-5/d1",
+   "box": [
+    1600,
+    576,
+    1800,
+    1092
+   ],
+   "ids": [
+    "floor-107",
+    "floor-106",
+    "wall-9",
+    "wall-10"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Moat floor drawn as boxes past the moat's own edges",
+   "text": "floor-107 (1440,860 1580,720 1760,720 1760,1000) and floor-106 are ruled rectangles. Where wall-9 and wall-10 follow the moat's chamfered banks (the railing lines in the height and texture maps, which the game map draws as the moat's outline), the box corners stay outside them: reach lists them as islands, 766 yalm² at M-5 (1602-1727, 578-703), 183 yalm² at N-6 (1730-1791, 706-767) and 149 yalm² at N-8 (1736-1791, 1031-1086). On the map they read as three triangles of street outside the town wall, and the square north-west corner at K-5 (1344,576) shows the same box where the game map cuts the corner. On the east side the water ends at x 1730 (the railing in N-6 c, N-7 c), but floor-106 and floor-107 run on to 1760-1799 with no line at 1730 from y 768 to 1000, so the moat has no east edge at all.  Right: the moat's area ends at wall-9 and wall-10 along x 1730, and at a chamfer at the north-west corner, an octagon as on the game map, with nothing outside. Also in: N-6, N-7, N-8, K-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "The moat is re-ruled as an octagon on its railings (wall-t8ed5c NW chamfer, wall-9 NE and east, wall-t1f2b4 SE), and wall-10 is cut. The floor boxes outside are gone with the water cut (F001). I did not move the east edge to x 1730. At zoom 2 the railing and the water's edge in the texture and steps maps are at x about 1788, and 1730 is still water there. Please point me to what shows 1730 if it should move.",
+     "changed": [
+      "wall-t8ed5c",
+      "wall-9",
+      "wall-t1f2b4",
+      "wall-10",
+      "floor-106"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The moat is an octagon on its railings, with no floor outside. I was wrong about the east edge: the rail is at x 1788, as the cartographer says (I misread the cell offsets), and wall-9 is on it. A small sliver below the south bank is a new low finding."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "decorator",
+   "cell": "C-7/a2",
+   "box": [
+    40,
+    850,
+    460,
+    905
+   ],
+   "ids": [
+    "exit.zone_line:z6f8"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Watchtower exit label runs off the frame, its arrow through the text",
+   "text": "exit.zone_line:z6f8 is right-aligned at offset -115 from 452,877, so its text box is 64-337 and the first letter falls off the frame (the map shows 'est Ronfaure'); the arrow (gap 92, length 84) runs from 360 to 276 straight through the last letters. Move the text clear of the arrow (offset about -200 with a smaller wrap, or put the text above the arrow on two lines) and keep it inside 64-1984. The game map names this exit 'Watchtower' (in red at 160-280, 805), which also tells it apart from the other West Ronfaure exit at 409,1075 and is shorter; worth taking with note gamemap:.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label now reads Watchtower, as the game map names it (note gamemap:). It is centred below the arrow, box 197-407 by 907-951: inside the frame, clear of the arrow (276-360 at y 877) and of the gate wall.",
+     "changed": [
+      "exit.zone_line:z6f8"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Reads Watchtower now, inside the frame and clear of its arrow. How it sits beside the West Ronfaure label is a new low finding."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "cartographer",
+   "cell": "H-7/c2",
+   "box": [
+    1005,
+    760,
+    1345,
+    965
+   ],
+   "ids": [
+    "wall-11",
+    "wall-t10fff",
+    "wall-t2e777",
+    "wall-t8ed5c",
+    "floor-106"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Moat round the drawbridge has no outline on its west and north sides",
+   "text": "The texture map shows the moat west of the drawbridge from x 1011 (y 812-960) and north to y 812 (x 1011-1138), then y 768 to the bridge; the game map outlines it there. The drawing has no line along x 1011 or along y 812: the moat's floor just fades into paper at H-7 c1-c4. North of it, wall-t10fff ends loose at 1152,768, and east of the bridge wall-t8ed5c ends loose at 1312,768, with no wall from the bridge (1240) to there. wall-11 (1075,820 to 1120,768) stands in the water and follows no edge in the data (the railing in the texture runs 1118,830 to 1205,760). Right: one line round each half of the moat along the water's outer edge (west 1011, north 812 then 768, joined to the bridge's walls at 1190 and 1240), and wall-11 moved onto the railing or cut. Also in: H-6, I-6, I-7, J-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The moat's west and north sides are now ruled: wall-t10fff runs up from 1011,960 to the bridge at 1203,768, and wall-t8ed5c continues east of the bridge from 1229,768. wall-11, a beam floating in the water, is cut.",
+     "changed": [
+      "wall-t10fff",
+      "wall-t8ed5c",
+      "wall-11"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t10fff rules the drawbridge moat's west (x 1011) and north sides up to the bridge, wall-t8ed5c goes on east of it, and wall-11 is gone."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "agent": "decorator",
+   "cell": "C-8/a4",
+   "box": [
+    126,
+    1005,
+    400,
+    1060
+   ],
+   "ids": [
+    "exit.zone_line:z6f2"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "West Ronfaure label presses on the road's wall",
+   "text": "exit.zone_line:z6f2's text box (126-399, 1009-1053) stops 2.5 px above wall-t6bc2b, the north wall of the road: the letters sit on the line. Lift it to the band between y 960 and 1024 (offset about -70 in y), or set it below the road, so a clear gap shows.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Lifted 23 px: box 127-400 by 987-1031, 25 px clear of the road's north wall and inside the band 960-1088.",
+     "changed": [
+      "exit.zone_line:z6f2"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "West Ronfaure sits 25 px above the road's wall."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "agent": "decorator",
+   "cell": "D-9/d2",
+   "box": [
+    528,
+    1095,
+    670,
+    1172
+   ],
+   "ids": [
+    "place.ranperre"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Ranperre Gate label stands outside the square, against its wall",
+   "text": "place.ranperre (box 532-668, 1098-1169) is east of wall-2, the square's east wall at x 528, on empty paper, with 3 px between the R and the wall. A place label goes inside the place: the lawn square is 422-528 by 944-1210, room for the two lines turned on their side (rotate 90, between the vertical grid lines at 448 and 576 it would cross the wall, so keep it within 430-520), or for a smaller region type in the band 1088-1152. If it stays outside, leave a clear gap from the wall.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved inside the lawn square: two lines turned -90, anchor 484,1075, between the vertical grid lines at 448 and 576 and clear of the square's walls.",
+     "changed": [
+      "place.ranperre"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Ranperre Gate is turned inside the lawn square, clear of its walls."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "agent": "decorator",
+   "cell": "J-7/b1",
+   "box": [
+    1240,
+    830,
+    1420,
+    870
+   ],
+   "ids": [
+    "place.drawbridge"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Drawbridge label touches the bridge's east wall",
+   "text": "place.drawbridge (box 1245-1415, 832-868) starts 3 px from wall-t042e8, the drawbridge's east wall at x 1240: the D sits on the line. Move it a little east (anchor x about 1345) so a gap shows, or set it turned along the bridge if it should name the bridge itself.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Anchor moved to x 1345, so the box starts at 1260, 18 px east of wall-t042e8.",
+     "changed": [
+      "place.drawbridge"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The Drawbridge label starts 18 px east of the bridge's wall."
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "agent": "cartographer",
+   "cell": "I-10/b3",
+   "box": [
+    1120,
+    1260,
+    1170,
+    1335
+   ],
+   "ids": [
+    "floor-104",
+    "floor-121"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "South-west lawn by the south gate has no west wall, and its floor runs past the data",
+   "text": "West of the south gate road the lawn (floor-121 over floor-104) is closed on the west by a tall wall at x 1131, about 13 yalm high in the height map, from 1264 down to 1330. The drawing has no line there: the wall pieces stop at 1125,1275, and floor-104/floor-121 go on as a pale strip down to 1330 and east under 1135-1165, 1305-1330, where the data has no floor (grey in the height map, white in the texture). It reads as a path running off south-west into nothing. Right: a wall along x 1131 from the diagonal at 1125,1265 down to the gate building at 1330, and the floor ending at the gate building's north wall (y 1305) between 1131 and 1165. Also in: J-10, the mirror place east of the road: the tall wall at x about 1300 from 1260 to 1330 has no line, and floor runs past the data at 1265-1300, 1305-1330.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both lawns beside the south gate now have walls: x 1131 on the west (wall-t9fd78) and the mirror at x 1301 (wall-t705c7). Each runs to y 1303 and turns toward the road. wall-t50d46 is cut. The floor and lawns are clipped to those lines.",
+     "changed": [
+      "wall-t9fd78",
+      "wall-t705c7",
+      "wall-t50d46",
+      "floor-103",
+      "floor-104",
+      "floor-120",
+      "floor-121"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t9fd78 at x 1131 and wall-t705c7 at x 1301 close both lawns by the south gate; the floor ends at them."
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "agent": "cartographer",
+   "cell": "J-9/d4",
+   "box": [
+    1300,
+    1195,
+    1330,
+    1220
+   ],
+   "ids": [
+    "floor-9",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Room outlines open wider than their doors at _6f9 and _6f5",
+   "text": "doors reports the gap in floor-9 (room 357, Bastok) at door _6f9 (1316,1207) as 15.4 px for a 9 px door, with no line at the door itself, and the gap in floor-5 (room 353, the inn) at _6f5 (795,1009) as 15.4 px for 9 px. A room outline is open at its door, as wide as the door. Close each gap to the door's width. Also in: F-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Rooms 357 and 358 are re-ruled so their front edges pass through doors _6f9 and _6f8. Room 353 (floor-5) runs along the door axis at _6f5. The doors check now reads _6f8 9.2 of 9, _6f9 9.2 of 9 and _6f5 9.9 of 9.",
+     "changed": [
+      "floor-9",
+      "floor-10",
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "doors reads _6f5 9.9, _6f8 9.2 and _6f9 9.2 px for 9 px doors."
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "agent": "decorator",
+   "cell": "O-11",
+   "box": [
+    1750,
+    1375,
+    1990,
+    1470
+   ],
+   "ids": [
+    "exit.residential:zmr2"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Residential Area label touches the right frame",
+   "text": "exit.residential:zmr2's box runs to 1984.2, past the frame at 1984: on the map the last letter of 'Residential' is cut at the edge. Move it left by 20 px or so (it has room: the Bastok label ends at 1713) so both lines sit inside 64-1984.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved 25 px left: box 1728-1959, inside the frame. Consulate of Bastok moved left too (box 1355-1678), so the two no longer touch.",
+     "changed": [
+      "exit.residential:zmr2",
+      "shop.bastok"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Residential Area ends at 1959, inside the frame, clear of the Bastok label."
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "agent": "decorator",
+   "cell": "E-5/a4",
+   "box": [
+    560,
+    635,
+    610,
+    700
+   ],
+   "ids": [
+    "shop.blacksmiths"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "Blacksmiths' Guild leader crosses a wall as well as its room outline",
+   "text": "shop.blacksmiths' leader (604,697 to 564,640) crosses wall-t9fa0a at 584,669 and then floor-3, room 351's outline: two lines, where a shop leader may cross one. Bring it in through the outline only, as was done for the Royal Armoury, e.g. a straight leader at y 697 from the west, or end it on the room's west side.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "agent": "decorator",
+   "cell": "B-7/c3",
+   "box": [
+    160,
+    860,
+    420,
+    1040
+   ],
+   "ids": [
+    "exit.zone_line:z6f8",
+    "exit.zone_line:z6f2"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "Watchtower and West Ronfaure labels stack between their two arrows",
+   "text": "exit.zone_line:z6f8 (Watchtower, box 197-407 by 907-951) now sits under its arrow (y 877), and exit.zone_line:z6f2 (West Ronfaure, 127-400 by 987-1031) sits over its arrow (y 1075). The two labels stand one under the other, 36 px apart, in the same colour and size, between the two arrows: at a glance it reads as one two-line label, and which arrow is whose is not plain. Put Watchtower above its arrow (box ending near y 860), as the game map does, so each label has its arrow under it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "agent": "cartographer",
+   "cell": "M-9/c1",
+   "box": [
+    1660,
+    1086,
+    1735,
+    1112
+   ],
+   "ids": [
+    "floor-106"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "A sliver of floor-106 lies outside the moat below its south bank",
+   "text": "floor-106 runs down to y 1110 at M-9 c1-d1: a thin parallelogram of floor (about 1662-1734 by 1088-1110, reach lists it as a 31 yalm² island walled only by wall-t1f2b4 and wall-t97553) south of the bank wall along y 1088. The data has no floor there, only the end of the railing. Trim floor-106 to the bank (y 1088 and the diagonal).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
