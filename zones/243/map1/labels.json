@@ -9,15 +9,15 @@
       },
       "arrow": {
         "angle": 90.0,
-        "gap": 92,
-        "length": 84
+        "gap": -40,
+        "length": 60
       },
       "id": "exit.zone_line:z6r0",
       "label": {
         "align": "center",
         "offset": [
           0,
-          236
+          29
         ],
         "text": "Upper Jeuno",
         "valign": "top",
@@ -39,15 +39,15 @@
       },
       "arrow": {
         "angle": 90.0,
-        "gap": 92,
-        "length": 84
+        "gap": 8,
+        "length": 50
       },
       "id": "exit.residential:zmrm",
       "label": {
-        "align": "center",
+        "align": "left",
         "offset": [
-          268,
-          204
+          -5,
+          68
         ],
         "text": {
           "key": "exit.residential"
@@ -84,22 +84,27 @@
       "type": "building",
       "anchor": {
         "map": [
-          770,
+          800,
           1055
         ]
       },
       "label": {
         "text": "Upper Auction House",
         "offset": [
-          -300,
-          -159
+          -340,
+          -55
         ],
         "align": "right",
         "valign": "middle",
         "wrap": 260
       },
       "leader": {
-        "points": [],
+        "points": [
+          [
+            0,
+            -55
+          ]
+        ],
         "shape": "straight",
         "start": "dot"
       },

@@ -17,3 +17,11 @@ Grand Duke Palace, Upper Auction House, Quadrangle, Embassy of Windurst (435), E
 - Quadrangle had to go down to door size to fit.
 - Each embassy leader crosses its own outline plus one plaza wall.
 - The Residential Area label sits about 150 px from its arrow, with no leader.
+
+## Round 2
+- F001: split the palace gold into three fills, one per block (room 441, the hall, room 440), and put the throne shape inside the hall. All gold fills, including the auction house counter and the lift, now sit about 3 px inside their lines.
+- F002: drew the four planted beds of the palace court.
+- F008: both exit arrows now start at their gaps, with the names close below, as on the game map.
+- F009: the auction house anchor is now on the hall floor at (800, 1055). Its leader runs north and then west, crossing one wall.
+- The drawing changes (walls removed round the sunk rooms) touch none of my shapes. The Windurst leader now crosses only its own room outline.
+- Unsure: the Upper Jeuno arrow uses a negative gap, so that it starts inside the passage. The Residential Area label crosses the ramp and ring lines.

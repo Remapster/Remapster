@@ -73,6 +73,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "palace.hall is now only the middle hall (1006-1044, 559-605), and new fills room441.fill and room440.fill sit inside the outlines of rooms 441 and 440. palace.throne is smaller and lies inside the hall only. room438.fill and room439.fill are drawn 3 px inside their room outlines. Each fill keeps clear of the walls, so the walls, outlines and the gaps at doors _6rc, _6rd, _6re, _6ra and _6rb show. The same goes for the auction house counter (now ah.counter plus ah.counter-foot, inside wall-t8e529 and wall-tbac8e) and the lift.",
+     "changed": [
+      "palace.hall",
+      "room441.fill",
+      "room440.fill",
+      "palace.throne",
+      "room438.fill",
+      "room439.fill",
+      "ah.counter",
+      "ah.counter-foot",
+      "lift"
+     ]
     }
    ]
   },
@@ -100,6 +118,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Drew the four planted beds round the paved cross of the palace court as outlined vegetation beds, with the inner corners cut as the game map and texture show (NW and NE at y 619-634, SW and SE at y 662-681).",
+     "changed": [
+      "court.bed.nw",
+      "court.bed.ne",
+      "court.bed.sw",
+      "court.bed.se"
+     ]
     }
    ]
   },
@@ -382,6 +413,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The Upper Jeuno arrow now runs in the exit passage (gap -40, length 60), with the label just below it at y 1404-1454, inside the inner ring. The Residential Area arrow starts at the lift gap (gap 8, length 50), with the label right below it at (1176-1407, 1348-1436). The ring and ramp lines run behind that label, as on the game map.",
+     "changed": [
+      "exit.zone_line:z6r0",
+      "exit.residential:zmrm"
+     ]
     }
    ]
   },
@@ -412,6 +454,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The anchor is now at (800, 1055), on the auction house floor inside the curved counter. The leader goes north to y 1000 and then west, so it crosses only wall-t29bc9 and no longer crosses the counter fill. The label moved to (239-460, 968-1039).",
+     "changed": [
+      "auction-house"
+     ]
     }
    ]
   }
