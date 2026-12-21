@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-21",
+   "what": "extract cover passed (street 0.986, upper 0.996; all floor 0.986); marked not floor, in none of these shares: 1983.2 m.u.² of reached floor: street.ops[1] 186.8 (roof and inner ceiling of the hut over shop 383: the bake joins them to the room through the door, no one walks on them); street.ops[2] 192.4 (roof and inner ceiling of the hut over shop 380: the bake joins them to the room through the door, no one walks on them); street.ops[3] 193.5 (roof and inner ceiling of the hut over shop 379: the bake joins them to the room through the door, no one walks on them); street.ops[4] 152.2 (top roof of the hostelry over rooms 385 and 387: the bake joins it to the room through the door, no one walks on it); street.ops[5] 129.6 (top roof of the tavern over rooms 384 and 386: the bake joins it to the room through the door, no one walks on it); street.ops[6] 545.2 (roofs of the twin building over rooms 394 and 395: the bake joins it to the room through the door, no one walks on it); street.ops[7] 583.4 (roof of the twin building over rooms 398 and 399: the bake joins it to the room through the door, no one walks on it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "roofs-not-floor",
+   "text": "The data counts the roofs of the shop huts (rooms 379, 380, 383), of the twin buildings (rooms 394/395 and 398/399, with the short roof bridge between each pair) and the top roofs of the tavern and the hostelry as reached floor, joined to the rooms through the doors. They are marked notfloor: draw the rooms under them in interiors, not the roofs as floor-L0 or floor-L1. The small level-1 pieces at 11.75 and 6.75 yalm on those roofs and the hut ceilings at about 7 yalm (P12, P13, P14) fall in the same boxes.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "upper-storeys",
+   "text": "Layer upper shows the upper storeys of the tavern (room 386 over 384) and the hostelry (room 387 over 385) at 9.25 yalm, with the zone's own copy of those floors (P10, P15). Layer street shows the ground rooms 384 and 385 under them.",
+   "applies_to": {
+    "box": [
+     167,
+     298,
+     203,
+     340
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "shapes-removed",
+   "text": "The game map draws these shapes, which the street layer removes: the round shop-hut roofs west and east of Huntsman's Court (rooms 379, 380, 383 under them), the Optistery twin roofs north of the court (rooms 394, 395), the Aurastery twin roofs (rooms 398, 399), and the roofs of the Timbre Timbers Tavern and the Rarab Tail Hostelry (rooms 384 to 387). Each one hides a room's floor. The Acolyte Hostel blocks are kept: they hide no floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "acolyte-raised",
+   "text": "North of the Aurastery, the hostel yard is raised (7.9 to 12.5 yalm) and a thin strip at 8.85 yalm (P32, on wi_h_bigi00) lies over it. I left the strip as floor: it may be a landing or a ledge.",
+   "applies_to": {
+    "box": [
+     330,
+     120,
+     372,
+     160
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+   },
+   "outputs": {
+    "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9"
+   }
+  }
+ ]
+}
