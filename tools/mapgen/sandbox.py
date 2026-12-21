@@ -1062,8 +1062,10 @@ def first_review(bundle):
 
 def cut_cells(bundle, folder=None, workers=None, repo='.'):
     """The reviewer's pictures, cut by mg when its sandbox is refreshed (SPEC 29, tooling plan B.2): the sandbox's
-    skill/cells.py, run on it with the map's cache, <cache>/cells/, so the height, texture and original pictures of cells
-    whose inputs did not change are copied from the last review. views/cells/cut.json says what the pictures there were
+    skill/cells.py, run on it with the map's cache, <cache>/cells/. Unless EACH_CELL it only lists the drawn cells
+    (views/cells/index.json) and the changed ones, and cuts no picture per cell; the reviewer cuts one when it asks.
+    With EACH_CELL: the height, texture and original pictures of cells whose inputs did not change are copied from the
+    last review. views/cells/cut.json says what the pictures there were
     made of. The first review gets every drawn cell; a later one the cells whose map changed since the last review and
     their neighbours, or every cell again when the layers or the traced lines changed (a surveyor rerun). The map the
     last review saw is drawn only when the reviewer asks for it (`cells.py before`). A cell with nothing drawn in it any more loses its folder, and index.json lists the drawn ones.
@@ -1107,8 +1109,56 @@ def _cells_py(bundle, folder, workers, *args):
     return r.returncode == 0, ' | '.join(lines)
 
 
+EACH_CELL = False                           # mg cuts each cell's own pictures too; off since 2026-12-21: the reviewer
+                                            # reads the larger ones and cuts a cell's (cells.py --cells) when it asks
+
+
+def _index_cells(bundle, folder, workers):
+    """cut_cells' first part when mg cuts no picture per cell: cells.py --index lists the drawn cells. A cell folder the
+    reviewer cut from another map goes (a file of its own there to previous/). Returns (line, changed cells, whether it
+    went well)."""
+    from . import session as SN
+    root = os.path.join(folder, 'views', 'cells')
+    prev, now_map = os.path.join(folder, PREVIOUS, 'map.svg'), os.path.join(folder, 'map.svg')
+    made = os.path.join(root, 'cut.json')
+    try:
+        was = json.loads(_read(made))
+    except (OSError, ValueError):
+        was = {}
+    state = {'map': sha(now_map)}
+    changed = changed_cells(prev, now_map) if os.path.exists(prev) else []
+    cells = 'all' if first_review(bundle) or (not os.path.exists(prev) and was.get('map') not in (None, state['map'])) \
+        else changed
+    if was.get('map') != state['map'] and os.path.isdir(root):
+        last = (SN.last_run(bundle, REVIEWER) or {'round': 1})['round'] - 1
+        for c in os.listdir(root):
+            here = os.path.join(root, c)
+            if not (re.fullmatch(r'[A-O]-\d{1,2}', c) and os.path.isdir(here)):
+                continue
+            for d, _, files in os.walk(here):
+                for n in files:
+                    if not re.fullmatch(r'(map|roles|sheet|original|height\..+|texture\..+)\.(webp|json)', n):
+                        rel = os.path.relpath(os.path.join(d, n), folder).replace(os.sep, '/')
+                        _keep_beside(os.path.join(d, n), folder, f'{PREVIOUS}/r{last}/{rel}')
+            shutil.rmtree(here)
+    ok, line = _cells_py(bundle, folder, workers, '--index')
+    try:
+        now = json.loads(_read(os.path.join(root, 'index.json'))).get('drawn')
+    except (OSError, ValueError):
+        now = None
+    told = cells if cells == 'all' or now is None else [c for c in cells if c in now]
+    SN.update_run(bundle, REVIEWER, cells_changed=told)
+    if not ok:
+        return f'the drawn cells were not listed (the reviewer can run skill/cells.py --index): {line}', told, False
+    atomic_write(made, json_text(state))
+    return line, told, True
+
+
 def _cut_cells(bundle, folder, workers):
-    """cut_cells' first part, the pictures per cell. Returns (line, changed cells, whether it went well)."""
+    """cut_cells' first part, the pictures per cell (or only their list, _index_cells, unless EACH_CELL). Returns (line,
+    changed cells, whether it went well)."""
+    if not EACH_CELL:
+        return _index_cells(bundle, folder, workers)
     from . import session as SN
     root = os.path.join(folder, 'views', 'cells')
     prev, now_map = os.path.join(folder, PREVIOUS, 'map.svg'), os.path.join(folder, 'map.svg')

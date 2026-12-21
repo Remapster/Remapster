@@ -117,6 +117,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 import tempfile
 
@@ -893,6 +894,34 @@ def cmd_set(a):
          [f'{d.label}: {a.id}: ' + ', '.join(f'{k}={v!r}' if v else f'{k} removed' for k, v in changes)])
 
 
+PIECE_ID = re.compile(r'(floor|wall|ledge)-(t[0-9a-f]+(x\d+)?|\d+)(\.\d+)*$')     # as layout.PIECE
+KEPT_LAYERS = ('stairs', 'water')                                                  # as layout: not the cartographer's
+
+
+def compose_refuses(d, el):
+    """What compose's reading of an area layout (layout.from_px) would refuse in a piece added to an area group of a px
+    drawing: its id, its data-layer, a group. [] for decor and the older layered files."""
+    if d.kind != 'drawing' or d.layered or not d.px:
+        return []
+    name, layer = el.get('id') or f'a <{local(el)}> with no id', el.get('data-layer')
+    if layer in KEPT_LAYERS:
+        return []
+    out = []
+    if local(el) == 'g':
+        out.append(f'{name}: an area group holds its pieces themselves, no groups')
+    if not PIECE_ID.match(el.get('id') or ''):
+        out.append(f'{name}: name a piece by its kind and a number (floor-149, wall-388, ledge-232) or keep a traced '
+                   f'line\'s id (wall-t3f9a, cut: wall-t3f9a.1)')
+    if layer is not None and not (FLOOR_LAYER.match(layer) or layer in DRAWING_LAYERS):
+        out.append(f'{name}: data-layer is floor-L0, floor-L1, ..., context or interiors for a floor, walls or '
+                   f'walls-hidden for a wall or ledge, not {layer}')
+    for x in el.iter():
+        if x is not el and isinstance(x.tag, str) and x.get('data-layer'):
+            out.append(f'{name}: data-layer goes on the element directly in the area group')
+            break
+    return out
+
+
 def cmd_add(a):
     path = edit_target(a)
     d = Doc(path, show_path(path))
@@ -913,6 +942,9 @@ def cmd_add(a):
         for x in c.iter():
             if x.get('id') in d.by_id:
                 raise Wrong(f'id {x.get("id")} is taken in {d.label}')
+    bad = [why for c in new for why in compose_refuses(d, c)]
+    if bad:
+        raise Wrong(f'compose would refuse it: {"; ".join(bad)}')
     after = d.by_id.get(a.after) if a.after else None
     if a.after and (after is None or after.getparent() is not group):
         raise Wrong(f'--after {a.after}: no such element in {a.area}')
@@ -1682,6 +1714,55 @@ def cmd_labelspot(a):
     emit(a, {'size': [round(v, 1) for v in size], 'target': list(target), 'spots': found}, text)
 
 
+# ---- finish ----------------------------------------------------------------------------------------------------------------
+
+def floor_layers(path):
+    """The layers with a height map beside the drawing (or beside svgq): L0, L1, rooms, ..."""
+    for d in (os.path.dirname(os.path.dirname(os.path.abspath(path))), os.path.dirname(os.path.abspath(path)), HERE):
+        names = sorted(n[len('heightmap.'):-len('.json')] for n in os.listdir(d)
+                       if n.startswith('heightmap.') and n.endswith('.json'))
+        if names:
+            return names
+    return []
+
+
+def cmd_finish(a):
+    """lint, drops on every layer, reach and doors, one after another, as each runs alone; the verdicts first."""
+    path = drawing(a).path                        # out/drawing.svg when there is one, as lint
+    here = os.path.dirname(os.path.abspath(__file__))
+    me, measure = os.path.join(here, 'svgq.py'), os.path.join(here, 'measure.py')
+    runs = [('lint', [me, 'lint', '-f', path]), ('reach', [me, 'reach', '-f', path]),
+            ('doors', [me, 'doors', '-f', path])]
+    if os.path.exists(measure):
+        runs[1:1] = [(f'drops {n}', [measure, 'drops', '0', '0', str(SIZE), str(SIZE), '--layer', n, '--drawing', path])
+                     for n in floor_layers(path)]
+    verdicts, parts = [], []
+    for name, args in runs:
+        r = subprocess.run([sys.executable, *args], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        lines = r.stdout.rstrip().splitlines()
+        if r.returncode:
+            v = f'{name}: did not run: ' + ' '.join((r.stderr.strip().splitlines() or ['?'])[-1:])
+        elif name == 'lint':
+            last = lines[-1].split(': ', 1)[-1] if lines else ''
+            v = 'lint: OK: nothing found' if last in ('', 'nothing found') else f'lint: NOT OK, {last}'
+        elif name.startswith('drops'):
+            m = re.search(r': (\d+) drops', lines[0]) if lines else None
+            n = int(m.group(1)) if m else None
+            v = f'{name}: OK: no drop without a line' if n == 0 else \
+                f'{name}: NOT OK, {n} drops with no drawn line near' if n else f'{name}: {lines[0] if lines else "?"}'
+        else:
+            v = lines[0] if lines else f'{name}: no output'
+        verdicts.append(v)
+        parts.append((name, lines + ([f'({x})' for x in r.stderr.strip().splitlines()[-3:]] if r.returncode else [])))
+    bad = [v for v in verdicts if ' OK' not in v.split(',')[0] or 'NOT OK' in v]
+    head = f'finish: NOT OK, {len(bad)} of {len(verdicts)} checks to look at' if bad else \
+        f'finish: OK: all {len(verdicts)} checks clear'
+    text = [head] + [f'  {v}' for v in verdicts]
+    for name, lines in parts:
+        text += ['', f'== {name} =='] + lines
+    emit(a, {'ok': not bad, 'verdicts': verdicts, 'checks': {n: ls for n, ls in parts}}, text)
+
+
 # ---- the command line ------------------------------------------------------------------------------------------------------
 
 def parser():
@@ -1725,6 +1806,8 @@ def parser():
     s.add_argument('--stub', type=float, help='px: a shorter wall is a stub (default 2 yalm)')
     s.add_argument('--width', type=float, help='px: a narrower part of a floor is a sliver (default 1 yalm)')
     s.add_argument('--min-area', type=float, help='px²: a smaller floor piece is a sliver (default 4 yalm²)')
+    sub.add_parser('finish', parents=[common], help='lint, drops on every layer, reach and doors in one go, the verdicts '
+                   'first (a report: it blocks nothing)')
     s = sub.add_parser('diff', parents=[common], help='what changed between two SVGs (or labels files)')
     s.add_argument('files', nargs='*', metavar='OLD NEW', help='default: each placed file against its copy in out/')
     g = s.add_mutually_exclusive_group()
@@ -1837,7 +1920,7 @@ def run_helper(a):
 
 
 COMMANDS = {'list': cmd_list, 'show': cmd_show, 'at': cmd_at, 'floor': cmd_floor, 'rm': cmd_rm, 'set': cmd_set,
-            'add': cmd_add, 'lint': cmd_lint, 'diff': cmd_diff, 'labels': cmd_labels, 'labelspot': cmd_labelspot,
+            'add': cmd_add, 'lint': cmd_lint, 'finish': cmd_finish, 'diff': cmd_diff, 'labels': cmd_labels, 'labelspot': cmd_labelspot,
             'reach': lambda a: extension('svgreach').cmd_reach(a), 'doors': lambda a: extension('svgreach').cmd_doors(a)}
 
 

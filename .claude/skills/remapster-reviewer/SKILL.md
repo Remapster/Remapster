@@ -33,11 +33,12 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 1. Read `round.json`, the notes, the brief and the open findings.
 2. Look at the whole map once, as a player who wants to find a shop.
 3. Go through the cells. In reviews 1 and 8, every drawn cell. In between, the changed cells (their neighbours are in the list), the place of every open finding, and of every new note and handoff. `START.md` lists them.
-   - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` and `sheet.webp` (heights, texture, the game's map) of every one.
+   - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` of every one. Open `sheet.webp` beside it (heights, texture, the game's map) where the map raises a question; mg counts only the map.
    - Read one picture per turn, and write its cells' words in `out/review-delta.json` at once. A picture you read before your context was compacted no longer counts: mg sends you back for it.
-   - `views/cells/<cell>/` has each cell with its 8 neighbours; judge the middle one. `roles.webp` there shows who drew what; `./mgpy skill/cells.py before H-8` draws the map as the last review saw it.
+   - `./mgpy skill/cells.py --cells H-8` cuts `views/cells/H-8/`, the cell with its 8 neighbours (judge the middle one), with `roles.webp`, who drew what. `./mgpy skill/cells.py before H-8` draws the map as the last review saw it.
    - mg counts the pictures you Read, not what you list. A picture of the map counts for the cells it shows whole at zoom 4 or closer, up to six; a wider one only for its middle cell.
 4. Write each fault down as you see it, and a few words on every cell.
+5. Run reach, doors, labels, leaders and drops (on every layer; `svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine.
 
 | to | command |
 |---|---|
@@ -47,7 +48,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 | see any region closer | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,height,texture,walls,original-overlay` |
 | find cut-off places and shut exits, loose wall ends, closed doors (and those shut since the last review) | `./mgpy svgq.py reach`, `./mgpy svgq.py lint`, `./mgpy svgq.py doors` |
 | check labels, leaders and the decor's edges | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders`, `./mgpy svgq.py decor-check` |
-| find drops with no line | `./mgpy measure.py drops 836 798 1000 932 --layer L0 --drawing` |
+| find drops with no line, on each layer | `./mgpy measure.py drops 0 0 2048 2048 --layer L0 --drawing` |
 | see what changed, by cell | `./mgpy svgq.py diff --cells` (needs an earlier review) |
 | look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
 
@@ -60,7 +61,7 @@ When sources differ, people's notes come first, then the data (height, texture, 
 1. **No wall crosses a way people walk**, and every place can be reached.
 2. **Walls reach their corners and join.**
 3. **Outside rooms, every cliff edge and every drop people cannot walk up has a line.** The brief gives the climb, about 1 yalm. Lower steps and kerbs need none.
-4. The floor is right: nothing missing, nothing that is not there, levels clear, bridges over streets.
+4. The floor is right: nothing missing, nothing that is not there, levels clear, bridges over streets. On flat floor the height tone is even: a patch of another tone there is a finding for `compose`.
 5. Rooms are in the right place and open at their doors.
 6. The landmarks and names of the game's map are there, and point at the right thing, each drawn in its style there: outline or gold fill, with its inner shapes. Check every label: no line runs through it or presses against it.
 7. It looks like a map drawn by hand, not like a scan.

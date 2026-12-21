@@ -154,6 +154,16 @@ class TestNeeded(unittest.TestCase):
         self.assertEqual(L.needed(self.tmp.name, self.drawn, [], handoffs={L.handoff_key(self.hand)}),
                          ['C-3', 'D-4', 'O-15'])
 
+    def test_a_large_box_counts_only_its_drawn_cells(self):
+        """Run fixes 3 (244's F003 made 81 needed cells of 34): an open finding's own cell and the drawn cells in its box;
+        a box with nothing drawn in it is still looked at."""
+        self.put('round.json', {'loop': 1, 'review': 2})
+        self.put('findings.json', {'findings': [
+            {'id': 'F001', 'status': 'open', 'cell': 'H-8', 'box': [64, 64, 64 + 8 * 128, 64 + 8 * 128]},
+            {'id': 'F002', 'status': 'open', 'box': [1600, 1600, 1610, 1610]}]})                # M-13, nothing drawn
+        self.assertEqual(L.needed(self.tmp.name, self.drawn, []),
+                         ['A-1', 'B-2', 'C-3', 'D-4', 'E-5', 'F-6', 'H-8', 'M-13'])
+
     def test_a_full_review(self):
         every = ['A-1', 'B-2', 'C-3', 'D-4', 'E-5', 'F-6']
         self.assertEqual(L.needed(self.tmp.name, self.drawn, 'all'), every)

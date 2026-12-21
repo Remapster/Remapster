@@ -32,7 +32,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 1. Read the notes, then look at the game map, the whole place and its floors.
 2. Choose the layers. Without a trim yet, write `out/trim.json` in the form below; the commands with `--layer street` need it. A layer is one picture: name it for what it shows, such as `street` or `cellars`, since `L1` is also a drawing level (`floor-L1`). Floor that lies over other floor needs a layer of its own, or a trim that shows both.
 3. Remove what hides the floor, then check the cover and look at the picture.
-4. When the trim is done, preview the wall lines, once per layer (about a minute each). A roof left standing or a floor cut open shows there at once.
+4. When the trim is done, preview the wall lines of every layer in one call: the layers are traced side by side, and a layer whose trim did not change comes from the cache. A roof left standing or a floor cut open shows there at once.
 
 | to | command |
 |---|---|
@@ -45,7 +45,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 | list the rooms, with carts, crates and canopy tops | `./mg extract rooms 246 --small` |
 | add an operation | `./mg trim 246 add-op street '{"op": "cut", "above": 3, "why": "roofs over the street"}'` |
 | check the cover | `./mg extract cover 246`, once per trim: it keeps its text in a file and says where; grep that |
-| preview the wall lines | `./mg extract walls 246 --preview --layer street` |
+| preview the wall lines (every layer, or one) | `./mg extract walls 246 --preview`, `... --preview --layer street` |
 | look at the place in 3D | `./mg view 246 1 --at 1100,1024 --yaw 90 --pitch -20` |
 
 `mg view` takes px and shows the place untrimmed. Use it when the top view does not tell you what a thing is: a cart, a roof or a raised floor.

@@ -164,7 +164,8 @@ class Loops(Base):
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
         rounds = SN.load(self.b)['rounds']
         self.assertEqual([(x['n'], x['route'] and x['route']['first']) for x in rounds], [(1, 'cartographer'), (2, None)])
-        self.assertIn('compose_s', rounds[0])
+        self.assertTrue(all('compose_s' in x for x in rounds))              # each review's own compose (234)
+        self.assertNotIn('compose_s_next', SN.load(self.b))
         with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:
             body = fh.read()
         for word in ('The run ended: review 2: no open med+.', 'Open lows, for the owner', 'Data and compose findings',

@@ -686,6 +686,8 @@ class ComposeTests(unittest.TestCase):
                              {0: street(lambda x, y: np.zeros(x.shape))})
         with self.assertRaises(SystemExit):
             compose.build(b, self.repo.root)
+        with open(b.path('log.txt')) as fh:                     # a failed compose has its line too (236)
+            self.assertRegex(fh.read().splitlines()[-1], r' compose [\d.]+s failed="[^"]*not a valid drawing')
 
     def test_no_drawing_no_map(self):
         b = Bundle(KEY, repo=self.repo.root)

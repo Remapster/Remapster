@@ -222,6 +222,25 @@ class EditTests(Folder):
         self.run_q('set', 'wall-1', 'data-name=')
         self.assertNotIn('data-name="west"', self.text('out', 'drawing.svg'))
 
+    def test_finish_runs_the_checks_verdicts_first(self):
+        """Run fixes 3: lint, drops on every layer, reach and doors in one go, offered; a report that blocks nothing."""
+        out = self.run_q('finish', '-f', 'drawing.svg').splitlines()
+        self.assertRegex(out[0], r'^finish: (NOT OK, \d+ of \d+ checks to look at|OK: all \d+ checks clear)$')
+        names = [x.strip().split(':')[0] for x in out[1:out.index('')]]
+        self.assertEqual([n for n in names if not n.startswith('drops')], ['lint', 'reach', 'doors'])
+        self.assertIn('== lint ==', out)
+        self.assertIn('== doors ==', out)
+
+    def test_add_refuses_what_compose_refuses(self):
+        """Run fixes 3 (244, 236): ids and layers compose would refuse are refused when added, not at the compose."""
+        for xml in ('<path id="floor-street" class="rm-f-floor_built" d="M0,0 L9,0 L9,9 Z"/>',
+                    '<path id="floor-g3" class="rm-f-floor_built" d="M0,0 L9,0 L9,9 Z"/>',
+                    '<path id="floor-30" class="rm-f-floor_built" data-layer="street" d="M0,0 L9,0 L9,9 Z"/>',
+                    '<g id="wall-31"><path id="wall-32" class="rm-s-wall_built" d="M0,0 L9,9"/></g>'):
+            self.run_q('add', 'market', xml, code=2)
+            self.assertIn('compose would refuse it', self.err, xml)
+        self.run_q('add', 'market', '<path id="floor-30" class="rm-f-floor_built" data-layer="floor-L1" d="M0,0 L9,0 L9,9 Z"/>')
+
     def test_rm_in_bulk_warns(self):
         """Fixes of 2026-12-20 (3): more than BULK ids no open finding names is a warning, never a refusal."""
         with open(self.path('findings.json'), 'w') as fh:

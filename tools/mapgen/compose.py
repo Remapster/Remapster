@@ -1159,6 +1159,17 @@ def render_png(svg_path, png_path, size):
 
 
 def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=None, labels=True, role='cartographer'):
+    """_build, with a line in log.txt when it fails too (236's refused compose left none; 2026-12-21)."""
+    t0 = time.time()
+    try:
+        return _build(bundle, repo, preview, previous, folder, png_size, labels, role)
+    except (SystemExit, Exception) as e:
+        why = ' '.join(str(e).split())[:200] or type(e).__name__
+        bundle.log('compose', t0, failed=f'"{why}"', preview=preview, role=role)
+        raise
+
+
+def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=None, labels=True, role='cartographer'):
     """Compose map.svg (and map.png) from the drawing and the decor. Returns the svg path, or None when there is no
     drawing. `folder` holds drawing.svg, decor.svg and labels.json (default: zones/...; with preview, the role's
     sandbox: agent-in/out, or decor-in for the drawing and decor-in/out for the decor and labels). With labels=False

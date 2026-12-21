@@ -534,7 +534,8 @@ def flag_islands(r, path, d):
     changed = set()
     if was and r['islands']:
         old = Q.Doc(was)
-        if set(old.by_id) & {it.id for it in d.items if it.layer in BLOCKING}:   # not the first round's empty start
+        ids = {it.id for it in d.items if it.layer in BLOCKING and it.id}
+        if len(set(old.by_id) & ids) >= len(ids) / 2:     # a later round: not the first one's start (floor-1, wall-1)
             for it in d.items:
                 o = old.by_id.get(it.id) if it.id else None
                 if it.id and (o is None or o.get('d') != it.el.get('d') or o.get('points') != it.el.get('points')):

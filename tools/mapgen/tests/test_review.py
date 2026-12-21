@@ -11,6 +11,7 @@ import tempfile
 import time
 import unittest
 from unittest import mock
+from unittest import mock
 
 from shapely.geometry import box
 
@@ -730,6 +731,38 @@ class Sandbox(unittest.TestCase):
         self.assertNotEqual(now[1], was[1])
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    def test_agent_in_lists_the_cells_and_cuts_only_the_larger_pictures(self):
+        """Run fixes 3 (2026-12-21): mg lists the drawn cells and cuts the larger pictures, no folder per cell; one the
+        reviewer cut goes when the map changes, a file of its own there to previous/."""
+        line, cut = sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.assertIn('no picture cut', line)
+        self.assertEqual(cut, 'all')
+        with open(self.path('views', 'cells', 'index.json')) as fh:
+            drawn = json.load(fh)['drawn']
+        self.assertTrue(drawn)
+        self.assertFalse([n for n in os.listdir(self.path('views', 'cells'))
+                          if os.path.isdir(self.path('views', 'cells', n))])
+        with open(self.path('views', 'blocks', 'index.json')) as fh:
+            self.assertEqual(sorted(json.load(fh)['needed']), sorted(drawn))
+        self.assertEqual(sorted(session.last_run(self.b, 'reviewer')['cells_needed']), sorted(drawn))
+        r = subprocess.run([sys.executable, self.path('skill', 'cells.py'), '--cells', drawn[0]], capture_output=True,
+                           text=True, cwd=self.folder)                          # the reviewer asks for one
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('map.webp', os.listdir(self.path('views', 'cells', drawn[0])))
+        with open(self.path('views', 'cells', drawn[0], 'mine.md'), 'w') as fh:
+            fh.write('mine')
+        self.reviewed()
+        with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:
+            fh.write(MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,60"'))
+        k = session.last_run(self.b, 'reviewer')['round']
+        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
+        line, cut = sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.assertIn('B-2', cut)
+        self.assertFalse(os.path.exists(self.path('views', 'cells', drawn[0])))
+        self.assertEqual(os.listdir(self.path('previous', f'r{k}', 'views', 'cells', drawn[0])), ['mine.md'])
+
+    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    @mock.patch.object(sandbox, 'EACH_CELL', True)
     def test_agent_in_cuts_the_cells_and_reuses_what_did_not_change(self):
         """SPEC 29, tooling plan B.2: mg cuts every drawn cell for the first review; after a refresh only the cells
         whose map changed and their neighbours, the height, texture and original pictures copied from the run folder's
@@ -798,6 +831,7 @@ class Sandbox(unittest.TestCase):
             self.assertIn(' cells ', fh.read())
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    @mock.patch.object(sandbox, 'EACH_CELL', True)
     def test_a_later_cut_keeps_up(self):
         """A partial cut lists the drawn cells in index.json and clears a cell that became empty; after a surveyor
         rerun every cell is cut again, with the changed cells those of the map."""
@@ -849,6 +883,7 @@ class Sandbox(unittest.TestCase):
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    @mock.patch.object(sandbox, 'EACH_CELL', True)
     def test_a_map_that_looks_the_same(self):
         """Third review of #58: a map that differs in its text only: the pictures stand for it, so the next review is
         not told that every cell changed. And a file the reviewer keeps beside a cell's pictures is not lost."""

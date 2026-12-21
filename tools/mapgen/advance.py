@@ -448,6 +448,8 @@ def _review_round(bundle):
             'review': {'start': e.get('start'), 'end': e.get('end'), 'counts': counts},
             'route': {'first': R.redo(r)[0], 'rerun': [x for x in R.redo(r) if x in R.AGENTS]}
             if r.get('sent_back') else None, 'cells_s': sum(cells)}
+    if run.get('compose_s_next') is not None:
+        line['compose_s'] = run.pop('compose_s_next')
     got = e.get('looked') or {}
     if got.get('needed'):
         line['cells'] = {'needed': len(got['needed']), 'opened': len(got['needed']) - len(got['missing']),
@@ -466,10 +468,8 @@ def run_compose(bundle, out, heavy=contextlib.nullcontext):
         t1 = time.time()
         ok, line = final_compose(bundle)
     SN.step(bundle, 'compose', t0 if t1 - t0 < 1 else t1, ok=ok)           # not the wait for the lock
-    doc = SN.load(bundle)
-    if doc.get('rounds') and R.active(R.record(bundle)):
-        doc['rounds'][-1]['compose_s'] = round(time.time() - t1, 1)
-        SN.save(bundle, doc)
+    # for the line of the review that reads this map (_review_round): rounds[-1] is the review before it (234, 2026-12-20)
+    SN.put(bundle, compose_s_next=round(time.time() - t1, 1))
     out.append(line)
     return 'compose' + ('' if ok else ' failed')
 

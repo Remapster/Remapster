@@ -45,7 +45,8 @@ from .bundle import local_settings
 from .imgio import atomic_write, json_text
 
 HEAVY_LOCK = '/tmp/remapster-heavy.lock'
-POLL = 5                                    # seconds between two looks at a working session
+POLL = 1                                    # seconds between two looks at a working session (5 until 2026-12-21:
+                                            # 243 and 245 lost 22 to 24 s a run noticing a finished one late)
 AGENTS_JSON, ROLE_SETTINGS = 'agents.json', 'role-settings.json'
 EFFORT = 'medium'                           # for an agent definition that names none
 TOOLS = ('Bash', 'Read', 'Write', 'Edit')
