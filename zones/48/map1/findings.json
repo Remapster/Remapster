@@ -290,6 +290,30 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "compose draws no shop markers, so each of the 12 shop markers in the brief now has a building label: Chocobo Stables, Blacksmith, Carpenter, Boneworker, Tanner, Goldsmith, Weaver, Culinarian, Item Shop, Magic Shop, Weapon Shop and Garments Shop (the names are taken from the marker ids). Each label sits in the paper beside the town, as the game map's icons do, and its leader ends on the walkway floor nearest the marker, crossing only the outer wall. Where a full-size name did not fit, it is one size smaller (region). Blacksmith is the only one off its marker: nothing near (1048, 1082) holds the name with a leader over a single line, so it is anchored at Chocobo Alley's north-west walkway. Its note says so. To make room, Galeserpent Square now sits on one line, and Chocobo Alley moved 26 px down in its band, nearer where the game map prints it.",
+     "changed": [
+      "shop.chocobostables",
+      "shop.blacksmith",
+      "shop.carpenter",
+      "shop.boneworker",
+      "shop.tanner",
+      "shop.goldsmith",
+      "shop.weaver",
+      "shop.culinarian",
+      "shop.itemshop",
+      "shop.magicshop",
+      "shop.weaponshop",
+      "shop.garmentsshop",
+      "place.galeserpent",
+      "place.chocobo-alley",
+      "exit.residential:zmrw"
+     ]
     }
    ]
   }

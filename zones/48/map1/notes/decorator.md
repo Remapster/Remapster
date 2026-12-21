@@ -17,3 +17,14 @@ All from the game map, at its places: North Gate, West Gate (turned), Moat, Bast
 - Whether the Flameserpent/Springserpent channels are water in the game; I drew them green as decorations.
 - Shops: the game map shows icons only, no names, so I added no shop labels.
 - The small outlined stall in Galeserpent Square (about 1147, 1182) is left out.
+
+# Round 2
+
+The drawing's changes (Hall of Binding north wall, Ulthalam and Galeserpent walkway edges, two deck edges made hidden) touch nothing of mine.
+
+F006: compose places no shop markers, so the 12 shop markers in the brief now have labels. The names come from the marker ids. Each label sits beside the town with a leader to the nearest walkway floor, crossing only the outer wall. Where a full-size name did not fit, it is one size smaller (region).
+- Blacksmith: its marker (1048, 1082) lies in the paper between the Bastion and Chocobo Alley, and there is no room near it. The label is in the west column, anchored on the alley's north-west walkway. That is the right square but a different corner from the one the game map points to.
+- Garments Shop and Item Shop have bent leaders so they do not cross the Weapon Shop label or the Magic Shop label.
+- Galeserpent Square is on one line, and Chocobo Alley moved 26 px down in its band (nearer the game map). The Residential Area label moved 20 px right.
+
+Unsure: whether the people want "Garments Shop" or another wording. The marker id is the only source for these names.
