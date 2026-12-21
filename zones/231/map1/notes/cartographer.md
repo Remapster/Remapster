@@ -38,3 +38,12 @@ No notes and no findings this round.
 - **The pool south-east of the guilds**: it and its roofed structures (L1 shows ledges at -3/-4 there) may need the reviewer's eye.
 - **Drawbridge north end**: left open toward the Chateau. Reach does not depend on it.
 - **Upper pieces left out**: P22, the Ranperre alcoves and the cathedral galleries are not drawn in `floor-L1`.
+
+## Round 2
+
+- **Water (F001)**: scratch/water.py finds the water from the L0 heights (moat and pool below -7.5, channels below -19). mkfloor.py cuts it out of the floor. Floor pieces under 45 px² are now dropped.
+- **Moat (F005, F007)**: an octagon on the railings. The east side stays at x 1788, where the railing is in the texture and steps maps. The finding said 1730, but that is still water, so F005 is answered "partly". The west and north sides run to the bridge, and the floating wall-11 is cut.
+- **South gate lawns (F011)**: walls at x 1131 and x 1301, down to y 1303. The floor and lawns are clipped to them.
+- **Doors (F012)**: the room edges of 357, 358 and 353 now pass through their doors, and all 13 room doors read open (_6fd is the inn's inner door, off the outline).
+- **Guilds (F002)**: rooms 349/350, 355, 351/352 each keep one outline, with their traced copies, balcony lines and stair jogs cut. The street walls are fewer, longer runs. E-2 is empty but for the street's tip. Reach went from 40 islands to 37, with no new ones.
+- **Unsure**: wall-t2a702 is kept as a step-lane edge beside wall-t38711. The strip east of the moat's east side is still floor. Lint's gap from wall-tb54ea to wall-9 does not match their points.

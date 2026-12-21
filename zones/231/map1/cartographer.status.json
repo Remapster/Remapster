@@ -19,6 +19,23 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "24c3842fbd9c0cebafd3f7ec056a8558aa33ab89",
+    "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
+    "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -62,7 +79,7 @@
   },
   {
    "id": "moat-floor",
-   "text": "Floor runs under all the water: the moat round the drawbridge and cathedral, the channels at -20 round Laborman's Way, and the pool south-east of it. The walls follow the water's outer edge and the moat's chamfered banks. Water is the decorator's to draw on top.",
+   "text": "The water is left out of the floor (paper): the moat round the drawbridge and cathedral, the channels at -20 round Laborman's Way, the pool south-east of it, and the water south-west of the residential way. The moat is ruled as an octagon on its railings, with the east side at x 1788, where the railing is in the texture and steps maps. The west and north sides run from the Ranperre side to the bridge. Water is the decorator's to draw.",
    "applies_to": {
     "box": [
      820,
@@ -194,7 +211,7 @@
   },
   {
    "id": "guild-district-traced",
-   "text": "Laborman's Way (the stacked guild district) still uses the traced lines nearly as traced: strays, log piles and lines across walkways are cut, but the stair and balcony jogs round the carpenters' and blacksmiths' buildings are less simplified than elsewhere. The east channel's outer edge and the pool's bridge roofs (840-900, 840-900, about 10 yalm) are kept as traced.",
+   "text": "Laborman's Way, round 2: the carpenters' rooms 349/350, the shop room 355 and the blacksmiths' rooms 351/352 each keep one outline. The traced copies of those outlines, the hidden balcony lines and the stair jogs between them are cut, and the street walls are fewer and longer runs. The P6 landing edge is wall-12. Left as traced: the parallel step-lane edge wall-t2a702 beside wall-t38711, the east channel's outer edge, and the pool's bridge roofs (840-900, 840-900, about 10 yalm).",
    "applies_to": {
     "box": [
      568,
@@ -225,6 +242,21 @@
    },
    "outputs": {
     "drawing.svg": "7617b0a91c8171549b30be6b3b3099b56e095d98"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "24c3842fbd9c0cebafd3f7ec056a8558aa33ab89",
+    "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
+    "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+   },
+   "outputs": {
+    "drawing.svg": "cf7125fb1d84667b0640147f67b36716d36f0e92"
    }
   }
  ]
