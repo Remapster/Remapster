@@ -77,7 +77,7 @@
         "align": "center",
         "offset": [
           0,
-          -218
+          -226
         ],
         "text": "Port Bastok",
         "valign": "bottom",
@@ -333,7 +333,7 @@
     },
     {
       "id": "shop.sororo",
-      "type": "building",
+      "type": "region",
       "room": 277,
       "anchor": {
         "map": [
@@ -344,17 +344,24 @@
       "label": {
         "text": "Sororo - Scribe and Notary",
         "offset": [
-          -180.0,
-          -163.4
+          -50,
+          -184
         ],
         "align": "center",
-        "wrap": 255.0
+        "wrap": 500,
+        "valign": "middle"
       },
       "note": "gamemap: printed at about (1500, 450), leader to room 277",
       "leader": {
-        "points": [],
+        "points": [
+          [
+            -50,
+            -148
+          ]
+        ],
         "shape": "straight",
-        "start": "dot"
+        "start": "dot",
+        "attach": "bottom"
       }
     },
     {
@@ -411,7 +418,7 @@
       "label": {
         "text": "Carmelide's Jewelry",
         "offset": [
-          154,
+          166,
           372
         ],
         "align": "left",
@@ -422,18 +429,30 @@
         "points": [
           [
             0,
-            44
+            36
           ],
           [
-            136,
-            44
+            75,
+            36
           ],
           [
-            136,
+            143,
+            76
+          ],
+          [
+            143,
+            189
+          ],
+          [
+            156,
+            189
+          ],
+          [
+            156,
             372
           ]
         ],
-        "shape": "elbow",
+        "shape": "straight",
         "start": "dot",
         "attach": "left"
       }
@@ -524,15 +543,15 @@
       "room": 279,
       "anchor": {
         "map": [
-          665,
-          1395
+          640,
+          1365
         ]
       },
       "label": {
         "text": "Mjoll's General Goods",
         "offset": [
-          -55,
-          95
+          -30,
+          128
         ],
         "align": "center",
         "valign": "top",

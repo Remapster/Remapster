@@ -21,6 +21,25 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
+    "drawing.svg": "31b7f6a56aa8241a979e5aba42d6ac499e8c9181",
+    "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "3ea02b17f33bdb3ff76ad13157e10679067721e4",
+    "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
+    "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -62,24 +81,6 @@
    "at": "2026-12-20"
   },
   {
-   "id": "gold-street-leaders",
-   "text": "Gold Street has no free room for the Goldsmiths' Guild and Carmelide's Jewelry labels. As on the game map, they sit over the river to the south, with elbow leaders. Goldsmiths' runs down the Galkan Bridge road and crosses its own room outline and the road's edge. Carmelide's leaves through its door and crosses at a channel walkway, which means three lines.",
-   "applies_to": {
-    "box": [
-     1040,
-     1030,
-     1640,
-     1470
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-20"
-  },
-  {
    "id": "auction-counter",
    "text": "Per note auction-counter: the counter is a thin bar at x 632-638, y 994-1106, between the staff hall (x 607-632) and the arcade the players walk. The gold fill west of the hall is the closed body of the West Auction House, inside the cartographer's cut-out.",
    "applies_to": {
@@ -114,6 +115,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-20"
+  },
+  {
+   "id": "gold-street-leaders",
+   "text": "Gold Street has no free room for the Goldsmiths' Guild and Carmelide's Jewelry labels. As on the game map, they sit over the river to the south. Goldsmiths' leader runs down the Galkan Bridge road and crosses its own room outline and the road's edge. Carmelide's leaves through its door and crosses only the shore line.",
+   "applies_to": {
+    "box": [
+     1040,
+     1030,
+     1660,
+     1470
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "gate-towers-on-wall",
+   "text": "Per F007, the two gate towers beside the Port Bastok road stand across the block's north wall at y 548. Their fill covers 20 px of wall-t5d35e and wall-t150e8 on purpose; it is not a misplaced fill.",
+   "applies_to": {
+    "box": [
+     900,
+     490,
+     995,
+     570
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
   }
  ],
  "pending": [
@@ -133,6 +170,24 @@
    "outputs": {
     "decor.svg": "c3bd36e421c604795994de498a4552ff454358ed",
     "labels.json": "9ccdd5a054237167ff65bab55dcaf52e20fefdd8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
+    "drawing.svg": "31b7f6a56aa8241a979e5aba42d6ac499e8c9181",
+    "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "3ea02b17f33bdb3ff76ad13157e10679067721e4",
+    "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
+    "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
+   },
+   "outputs": {
+    "decor.svg": "8987d9abbc78e4dbd05d715786c97a2ff323c1c1",
+    "labels.json": "85caea11ccbaf4546afee82a67ec047c8878f8bd"
    }
   }
  ]

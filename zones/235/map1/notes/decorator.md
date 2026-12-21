@@ -15,3 +15,11 @@
 - The leaders for Goldsmiths' and Carmelide's are long and cross more than one line, as on the game map.
 - The shops at West Gate are matched to their names by the game map's leaders and the shop markers: 275 is weapons, 276 armour, 279 goods.
 - Dragon's Claws uses the smaller `door` type so it fits between its shop and the Galkan Bridge road.
+
+## Round 2
+- The drawing changed, so I traced the river again and clipped it as before.
+- F007: drew the two gate towers by the Port Bastok road, and moved Sororo's label above them on one line.
+- F039: moved Port Bastok into the y 192-320 band.
+- F040: removed tower.core; the Metalworks label had no other place to go.
+- F041: rerouted Carmelide's leader so it crosses only the shore line, and moved Mjoll's anchor onto room 279's floor.
+- Unsure: the gate towers' fill lies over 20 px of the block's north wall each, as the texture shows.

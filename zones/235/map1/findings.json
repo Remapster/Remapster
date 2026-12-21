@@ -431,6 +431,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so in this drawing. The game map draws two tall yellow towers either side of the Port Bastok road, at about (930,470-520) and (968,470-520), and the L1 heights show them (about 12 yalm, G-4 c2-c3 and H-4 a2-a3). decor.svg has no shape for them."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Drew the two gate towers as landmarks: elongated octagons at x 907-925 and 969-987, y 496-564, shaped from the L1 height map. Their south ends stand across the block's north wall (wall-t5d35e, wall-t150e8), as the texture map shows, so decor-check reports 20 px of fill on each wall. I kept the full shape so the floorplan stays unchanged. Sororo's label moved above the towers to make room.",
+     "changed": [
+      "gate-tower.west",
+      "gate-tower.east",
+      "shop.sororo"
+     ]
     }
    ]
   },
@@ -1799,6 +1811,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved the Port Bastok label up into the y 192-320 band (box 815-1079 by 262-313).",
+     "changed": [
+      "exit.zone_line:z6j2"
+     ]
     }
    ]
   },
@@ -1830,6 +1852,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Removed the tower.core ellipse. The label cannot move east without running onto the exit arrow, and it cannot move off the tower's band. The tower itself stays whole.",
+     "changed": [
+      "tower.core"
+     ]
     }
    ]
   },
@@ -1861,6 +1893,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Carmelide's leader now leaves through the door and runs along the street below shop 284. It angles down past the end of wall-t770ec, goes through the channel walkway at x 1343, then steps to x 1356 between the ends of wall-tfb9a2 and wall-20. It crosses only the shore line (wall-t7b9f5), the street edge. Mjoll's anchor moved to (640,1365), on room 279's floor. Its leader now crosses only the room's outline, which lies on wall-12.",
+     "changed": [
+      "shop.carmelide",
+      "shop.mjoll"
+     ]
     }
    ]
   },
