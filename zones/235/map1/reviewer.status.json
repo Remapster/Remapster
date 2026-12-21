@@ -1,0 +1,150 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "runner",
+   "at": "2026-12-20",
+   "why": "after the decorator",
+   "new_notes": [
+    "cartographer:auction-hall",
+    "decorator:auction-counter"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "c3bd36e421c604795994de498a4552ff454358ed",
+      "drawing.svg": "ff829facc1c4d9279dc714cd2967548fffc19794",
+      "labels.json": "9ccdd5a054237167ff65bab55dcaf52e20fefdd8",
+      "map.svg": "332c2ca91b9d1c3376adc38ef1c370d75ad86236"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "agent": "decorator",
+       "cell": "G-4/c3",
+       "severity": "med",
+       "category": "missing",
+       "title": "The pair of octagonal gate towers on either side of the Port Bastok road, at…"
+      },
+      {
+       "id": "F032",
+       "agent": "cartographer",
+       "cell": "J-10/c3",
+       "severity": "med",
+       "category": "missing",
+       "title": "Gold Street's south edge above the river has no line in several places"
+      },
+      {
+       "id": "F033",
+       "agent": "cartographer",
+       "cell": "F-9/c2",
+       "severity": "med",
+       "category": "missing",
+       "title": "The drops either side of the steps south of the Firewater plaza have no line"
+      },
+      {
+       "id": "F034",
+       "agent": "cartographer",
+       "cell": "G-8/d4",
+       "severity": "med",
+       "category": "wrong",
+       "title": "Two stray wall boxes stand on open plaza floor, and the plaza's east edge has gaps"
+      },
+      {
+       "id": "F035",
+       "agent": "cartographer",
+       "cell": "M-9/a2",
+       "severity": "med",
+       "category": "missing",
+       "title": "Shop 282's back wing is open to Gold Street on its south-west side"
+      },
+      {
+       "id": "F036",
+       "agent": "cartographer",
+       "cell": "E-7/c3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A floor strip juts into the river north-west of the Firewater plaza"
+      },
+      {
+       "id": "F037",
+       "agent": "cartographer",
+       "cell": "H-6/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Jagged pieces and floor slivers round the middle passage and the plaza's north wall"
+      },
+      {
+       "id": "F038",
+       "agent": "cartographer",
+       "cell": "H-5/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Walls stop short of corners at shops 277 and 283"
+      },
+      {
+       "id": "F039",
+       "agent": "decorator",
+       "cell": "G-3/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The Port Bastok label crosses grid line y=320"
+      },
+      {
+       "id": "F040",
+       "agent": "decorator",
+       "cell": "E-6/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The tower.core ellipse runs through the Metalworks label"
+      },
+      {
+       "id": "F041",
+       "agent": "decorator",
+       "cell": "J-9/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Carmelide's leader crosses three lines; Mjoll's dot sits on its room outline"
+      },
+      {
+       "id": "F042",
+       "agent": "compose",
+       "cell": "H-11/c2",
+       "severity": "med",
+       "category": "readability",
+       "title": "The Galkan Bridge road is shaded as dark as the river"
+      }
+     ],
+     "notes": {
+      "cartographer:auction-hall": "a26d63183df6",
+      "decorator:auction-counter": "6165a5dd6512"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 review 1: open for the roles: 5 med, 6 low, sent back from the cartographer"
+  }
+ ]
+}
