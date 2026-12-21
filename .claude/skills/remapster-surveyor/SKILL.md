@@ -23,7 +23,7 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 - `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 
 Positions are in map units: 512 by 512, x east, y south. Other roles and findings use px, which is map units times 4. Heights are in yalms, up is positive.
-Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you leave. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
+Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you leave, but not the pictures it makes. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 

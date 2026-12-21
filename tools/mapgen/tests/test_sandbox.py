@@ -118,6 +118,35 @@ class GitTests(Sandbox):
         self.assertFalse(os.access(self.path('skill', 'SKILL.md'), os.W_OK))
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
+    def test_mgs_pictures_stay_out_and_the_roles_files_go_in(self):
+        """The pictures mg makes and can make again are left out (the owner, 2026-12-20): those it places, the cell
+        pictures it cuts, compose's preview. The files stay in the folder; everything the role writes is committed."""
+        pics = [rel for rel in os.listdir(self.folder) if rel.endswith(('.webp', '.png', '.npy'))]
+        self.assertTrue(pics)
+        self.assertFalse(set(pics) & set(self.git('ls-files').split()), pics)
+        mg_made = [('views', 'cells', 'H-8', 'sheet.webp'), ('views', 'blocks', 'b1.png'), ('preview', 'map.png')]
+        mine = [('views', 'mine.png'), ('out', 'drawing.svg'), ('scratch', 'try.py'), ('views', 'cells', 'index.json'),
+                ('preview', 'map.svg')]
+        for parts in mg_made + mine:
+            os.makedirs(self.path(*parts[:-1]), exist_ok=True)
+            with open(self.path(*parts), 'w') as fh:
+                fh.write(PX_DRAWING if parts[-1] == 'drawing.svg' else 'x')
+        sandbox.take_out(self.b, self.repo.root)
+        self.assertEqual(self.subjects()[0], 'agent-out: what the cartographer left after round 1')
+        files = set(self.git('ls-files').split())
+        self.assertFalse({'/'.join(p) for p in mg_made} & files)
+        self.assertLessEqual({'/'.join(p) for p in mine}, files)
+        self.assertNotIn('views/cells/H-8/sheet.webp', self.git('log', '--all', '--name-only', '--format='))
+        N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x',
+                                            'text': 'The gate is open.'})
+        sandbox.build(self.b, self.repo.root, pin=False)                          # a refresh: still out
+        self.assertEqual(self.subjects()[0], 'inputs for round 2')
+        self.assertFalse(set(pics) & set(self.git('ls-files').split()))
+        sandgit.commit(self.folder, 'round 2: the sandbox as the cartographer gets it')     # as advance.launch
+        self.git('reset', '--hard')                                               # an undo leaves mg's pictures
+        self.assertTrue(all(os.path.exists(self.path(p)) for p in pics))
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
     def test_agent_out_commits_what_is_left_even_when_it_refuses(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
             fh.write(PX_DRAWING.replace('</g>', ''))                          # does not parse

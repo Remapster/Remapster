@@ -3,6 +3,8 @@
 agent-in makes it on a first run, with everything it placed as the first commit; a refresh commits the new inputs
 ("inputs for round N"); `agent-in --force` keeps the history and commits the fresh start; agent-out first commits what
 the role left, whether it then takes the outputs or refuses them. The agent may commit, look back and undo as it likes.
+The pictures mg makes and can make again stay out, through the repository's own exclude file (`exclude`); everything
+the role writes goes in.
 
 The repository is the sandbox's alone: its identity is mg's (IDENTITY, in its own config, so an agent's commit never
 carries a person's name), it has no remote and nothing pushes it. It lives in <sandbox>/.git: the sandbox's checks
@@ -61,9 +63,9 @@ def _ok(r, what, folder):
     return not r.returncode
 
 
-def init(folder, message):
-    """Make the sandbox's repository, if there is none, and commit everything in it. Returns the commit's
-    seconds and hash, or None when git is missing or failed."""
+def init(folder, message, leave_out=None):
+    """Make the sandbox's repository, if there is none, and commit everything in it but `leave_out` (`exclude`).
+    Returns the commit's seconds and hash, or None when git is missing or failed."""
     if shutil.which('git') is None:
         log.warning(f'{folder}: no git: the sandbox gets no repository')
         return None
@@ -75,6 +77,8 @@ def init(folder, message):
             return None
         for k, v in CONFIG.items():
             _git(folder, 'config', k, v)
+    if leave_out is not None:
+        exclude(folder, leave_out)
     return commit(folder, message, allow_empty=True)
 
 
@@ -93,6 +97,23 @@ def commit(folder, message, allow_empty=False):
         return None
     head = _git(folder, 'rev-parse', '--short', 'HEAD').stdout.strip()
     return round(time.time() - t0, 2), head
+
+
+def exclude(folder, patterns):
+    """Leave mg's pictures out of the repository (the owner, 2026-12-20): the ones mg makes again and the role cannot
+    edit; everything the role writes stays in. `patterns` (gitignore lines, from the sandbox's top) go in the
+    repository's own exclude file, rewritten each time; a file tracked before that one now matches is untracked (its
+    old commits keep it)."""
+    if not has_repo(folder):
+        return
+    os.makedirs(os.path.join(folder, GIT, 'info'), exist_ok=True)
+    with open(os.path.join(folder, GIT, 'info', 'exclude'), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write("# mg's pictures: made again by mg, not the role's to edit (sandgit.exclude)\n" +
+                 ''.join(f'{x}\n' for x in sorted(set(patterns))))
+    r = _git(folder, 'ls-files', '-z', '--cached', '--ignored', '--exclude-standard')
+    tracked = [x for x in r.stdout.split('\0') if x]
+    for i in range(0, len(tracked), 200):
+        _ok(_git(folder, 'rm', '-q', '--cached', '--', *tracked[i:i + 200]), 'rm --cached', folder)
 
 
 def log_lines(folder, n=20):

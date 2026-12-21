@@ -471,9 +471,10 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
             refuse(problems)
     SG.put_back(_git_aside(bundle, R), folder)    # also after a fresh start that was stopped half way
     had = SG.has_repo(folder)
-    took = SG.init(folder, f'agent-in: round {k} of the {R.name}, as mg placed it' if fresh and not had else
-                  f'agent-in: round {k} of the {R.name} starts over from nothing' if fresh else
-                  f'inputs for round {k}' + ('' if had else ' (the sandbox had no repository before)'))
+    took = SG.init(folder, leave_out=_mg_pictures(placed),
+                   message=f'agent-in: round {k} of the {R.name}, as mg placed it' if fresh and not had else
+                   f'agent-in: round {k} of the {R.name} starts over from nothing' if fresh else
+                   f'inputs for round {k}' + ('' if had else ' (the sandbox had no repository before)'))
     SN.start_run(bundle, role, os.path.abspath(folder), **entry)      # first: without it the next refresh would take
     SN.save_manifest(bundle, role, k, manifest)   # zones/ over out/; without the manifest it only looks again
     _write_manifest(folder, manifest)
@@ -484,6 +485,20 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
                git=(took[1] or '-') if took else 'none')
     SN.step(bundle, 'agent-in' if fresh else 'refresh', t0, role=role)
     return folder
+
+
+PICTURES = ('.webp', '.png', '.npy')
+CUT = ('views/cells', 'views/blocks')                   # the reviewer's cell pictures, cut by mg (cut_cells)
+
+
+def _mg_pictures(placed):
+    """What the sandbox's repository leaves out (sandgit.exclude; the owner, 2026-12-20): the pictures mg places
+    (height, texture, the game's map), their old copies in previous/, the cell pictures it cuts and compose's
+    preview. mg makes them again; the role's own files, pictures included, stay in."""
+    pics = sorted(rel for rel in placed if rel.endswith(PICTURES))
+    return ([f'/{rel}' for rel in pics] + [f'/{PREVIOUS}/{rel}' for rel in pics] +
+            [f'/{PREVIOUS}/*/{rel}' for rel in pics] +
+            [f'/{d}/**/*{ext}' for d in CUT for ext in PICTURES] + ['/preview/map.png'])
 
 
 def _git_aside(bundle, R):

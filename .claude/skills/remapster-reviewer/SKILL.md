@@ -25,7 +25,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `rules/<role>/`: what each role is told to do. Read it before the first review, and again before you call something a fault that may be a rule, such as stacked rooms whose outlines cross, or dashed walls under a bridge.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
-Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you leave. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
+Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you leave, but not the pictures it makes. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 
