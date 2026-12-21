@@ -3,7 +3,8 @@ test_run in a temporary checkout, the fake launcher holding each role session SE
 SVG a step at a time (the surveyor the traced walls.svg, the cartographer drawing.svg, the decorator decor.svg) and
 leaves pictures in its views/ and preview/; compose held COMPOSE seconds; four reviews (one finding fixed, reopened and
 fixed again). It starts the machine's ui server from this checkout (its local.settings.json's uiLock), prints its URL
-and the checkout, and leaves the checkout behind in /tmp for the page."""
+and the checkout, and leaves the checkout behind in /tmp for the page. The progress notes (progress.py) come every
+HOLD / 6 seconds, counted from the diff; `progressModel` in this checkout's local.settings.json has a model write them."""
 import json
 import logging
 import os
@@ -16,6 +17,7 @@ import time
 from PIL import Image, ImageDraw
 
 from tools.mapgen import run as U, sandbox, session as SN, ui
+from tools.mapgen.bundle import local_settings
 from tools.mapgen.imgio import atomic_write
 from tools.mapgen.tests import test_review as TR
 from tools.mapgen.tests import test_run as T
@@ -144,6 +146,10 @@ def main():
     t = T.Base('setUp')
     t.compose = lambda bundle: (time.sleep(COMPOSE), t.final_compose(bundle))[1]   # the real compose, held a while
     t.setUp()
+    with open(os.path.join(t.root, 'local.settings.json'), encoding='utf-8') as fh:
+        st = json.load(fh)
+    atomic_write(os.path.join(t.root, 'local.settings.json'), json.dumps(
+        {**st, 'progressEvery': HOLD / 6, 'progressModel': local_settings(T.REPO).get('progressModel', False)}))
     t.can('cartographer', 1, **{'drawing.svg': DRAWING1})
     t.can('decorator', 1, **{'decor.svg': DECOR, 'labels.json': T.LABELS})
     t.can('cartographer', 2, **{'drawing.svg': DRAWING2})
