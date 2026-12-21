@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e7b94db011c1098eebb86ec6d748671a05fb28b9",
+    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
+    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "01fa37b49069fc2d18b8e2e1e442a4d60fa3c038",
+    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
+    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-pillars-on-wall",
+   "text": "The two South Gate pillars (gate-pillar-w, gate-pillar-e) are gold circles that sit across the gate wall's small caps, as the game map draws them. decor-check reports their fill on walls wall-t4a6cb and wall-t45f2d; this is on purpose.",
+   "applies_to": {
+    "box": [
+     990,
+     1230,
+     1085,
+     1265
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "depot-not-water",
+   "text": "water.webp and the brief mark the north Depot block (about 755-920, 870-1010) as water, but the game map fills it gold as a building with the Depot name. I followed the game map: depot-north is a building fill and no water is drawn on this map.",
+   "applies_to": {
+    "box": [
+     755,
+     870,
+     922,
+     1010
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "shop-leaders-cross-wall",
+   "text": "Deegis's Armour (room 262), Boytz's Knickknacks (263) and Chocobo Stables (261) are closed behind a second line (the shop block's wall wall-te1553, the stable's outer wall wall-t915e2), so each leader crosses that line as well as the room outline. No label spot nearby reaches those rooms across only one line. Deegis's Armour is turned on its side to fit the narrow street west of the shops.",
+   "applies_to": {
+    "box": [
+     640,
+     700,
+     1070,
+     1335
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "gold-on-rooms",
+   "text": "The game map fills the Ore Street shops, the inn, the Alchemists' Guild and the stable gold, so rooms 260, 261, 262, 263, 265, 266, 267 and 271 carry a gold fill set 4 px inside their outlines. The lower rooms 264, 268, 269 and 270 have none. The auction house fill covers only the U-shaped building block inside wall-tcb21a, not the walled terrace around it.",
+   "applies_to": {
+    "box": [
+     980,
+     640,
+     1460,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "e7b94db011c1098eebb86ec6d748671a05fb28b9",
+    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
+    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+   },
+   "outputs": {
+    "decor.svg": "8a5ccefe288a3c9742d3264f65ee675d4c27bfe6",
+    "labels.json": "874e7f1cb59f527e372973433b94476c2770456e"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "01fa37b49069fc2d18b8e2e1e442a4d60fa3c038",
+    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
+    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+   },
+   "outputs": {
+    "decor.svg": "7299907bdef8b84f8c28b2f7a1ba80877f74a655",
+    "labels.json": "a55e59219400e6b8d8126e19a19ba0191fbea51c"
+   }
+  }
+ ]
+}

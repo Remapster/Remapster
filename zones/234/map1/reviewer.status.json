@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-20",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "8a5ccefe288a3c9742d3264f65ee675d4c27bfe6",
+      "drawing.svg": "e7b94db011c1098eebb86ec6d748671a05fb28b9",
+      "labels.json": "874e7f1cb59f527e372973433b94476c2770456e",
+      "map.svg": "787324436fd10407f9aabd0c683c63c9cb501d69"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "F-6/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "wall-1 stops 6 px short of wall-te7dc4"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "H-6/a2",
+       "severity": "high",
+       "category": "wrong",
+       "title": "Ore Street lower level shut off from its ramp"
+      },
+      {
+       "id": "F003",
+       "agent": "cartographer",
+       "cell": "H-5/c4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "Cellar walls cut the north walkway at x 1050"
+      },
+      {
+       "id": "F004",
+       "agent": "cartographer",
+       "cell": "I-6/d4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "wall-t1d090 crosses the Ore Street walkway at x 1179"
+      },
+      {
+       "id": "F005",
+       "agent": "cartographer",
+       "cell": "J-6/d2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "wall-tcd40a.2 runs across room 265"
+      },
+      {
+       "id": "F006",
+       "agent": "cartographer",
+       "cell": "G-8/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Spiky floor and an open corner where the channel meets the Depot wing"
+      },
+      {
+       "id": "F007",
+       "agent": "cartographer",
+       "cell": "K-8/b3",
+       "severity": "med",
+       "category": "design",
+       "title": "Mog Court centrepiece is a traced squiggle"
+      },
+      {
+       "id": "F008",
+       "agent": "decorator",
+       "cell": "I-9/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Chocobo Stables leader splits the stable in two"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "7299907bdef8b84f8c28b2f7a1ba80877f74a655",
+      "drawing.svg": "01fa37b49069fc2d18b8e2e1e442a4d60fa3c038",
+      "labels.json": "a55e59219400e6b8d8126e19a19ba0191fbea51c",
+      "map.svg": "e4ba509ef7a4d20978734ca531ea8cc5cea64b81"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F009",
+       "agent": "cartographer",
+       "cell": "H-6/c1",
+       "severity": "low",
+       "category": "missing",
+       "title": "Walkway edge left open over the cellar door at x 1027-1034"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-20",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+      "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+      "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+     },
+     "cartographer": {
+      "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+      "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+      "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+      "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
+      "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+     },
+     "decorator": {
+      "drawing.svg": "01fa37b49069fc2d18b8e2e1e442a4d60fa3c038",
+      "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+      "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+      "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+      "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
+      "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 1 review 1: open for the roles: 3 high, 1 med, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 1 review 2: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 1 completed: review 2: no open med+"
+  }
+ ]
+}
