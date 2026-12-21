@@ -1,0 +1,241 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "L0",
+   "why": "the harbor streets, squares, bridges, decks and the top floor of every room",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa317",
+     "h": [
+      -5.5,
+      -4
+     ]
+    },
+    {
+     "source": "sa320",
+     "h": [
+      -5.5,
+      -4
+     ]
+    },
+    {
+     "source": "sa316",
+     "h": [
+      -2.5,
+      -1.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      246,
+      181,
+      253,
+      209
+     ],
+     "h": [
+      -5.5,
+      -4.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      266,
+      162,
+      279,
+      171
+     ],
+     "h": [
+      -5.5,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      325,
+      222,
+      337,
+      233
+     ],
+     "h": [
+      -8,
+      -3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs and ceilings over the streets and rooms"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:115",
+      "0:120",
+      "0:121"
+     ],
+     "h": [
+      4.5,
+      6
+     ],
+     "why": "canopy tops of the market tents in the square by the drawbridge"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:136",
+      "0:137"
+     ],
+     "h": [
+      0,
+      1.5
+     ],
+     "why": "canopy tops of the two market tents on Harbor Way"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:112",
+      "0:113"
+     ],
+     "h": [
+      6,
+      8.5
+     ],
+     "why": "the pitched roofs over the south ends of the two warehouses"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:115",
+      "0:120",
+      "0:121",
+      "0:136",
+      "0:137"
+     ],
+     "why": "the market tents hide the street under them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:112",
+      "0:113"
+     ],
+     "why": "the warehouse roofs hide the lofts under them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "315:11",
+      "315:12",
+      "315:13",
+      "315:14"
+     ],
+     "why": "the roof of the small room south of Harbor Way (sa315): its rim hides the floor along the walls"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "b_heap",
+      "s_heap"
+     ],
+     "why": "the ore heaps behind Harbor Way: the game map draws them and no floor lies under them"
+    }
+   ]
+  },
+  {
+   "name": "L1",
+   "why": "the lower floors under upper storeys, bridges and decks: the warehouses' and the air agency's ground floors, the passage under the bridge, under the wooden loading platform and under the deck by the drawbridge",
+   "target": [
+    {
+     "source": "sa317",
+     "h": [
+      -5.5,
+      -4
+     ]
+    },
+    {
+     "source": "sa320",
+     "h": [
+      -5.5,
+      -4
+     ]
+    },
+    {
+     "source": "sa316",
+     "h": [
+      -2.5,
+      -1.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      246,
+      181,
+      253,
+      209
+     ],
+     "h": [
+      -5.5,
+      -4.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      266,
+      162,
+      279,
+      171
+     ],
+     "h": [
+      -5.5,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      325,
+      222,
+      337,
+      233
+     ],
+     "h": [
+      -8,
+      -3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the lofts, the air agency's upper floor, the bridge, the platform and the deck over these floors"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "b_heap",
+      "s_heap"
+     ],
+     "why": "the ore heaps behind Harbor Way: the game map draws them and no floor lies under them"
+    }
+   ]
+  }
+ ]
+}
