@@ -19,12 +19,29 @@
    "by": "runner",
    "at": "2026-12-20",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
+    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
    "id": "ore-street-trench",
-   "text": "Ore Street is a trench at -7 yalms (the shaded floor) with a street-level walkway along its north side. Two plank bridges cross it, drawn as floor-L1 bars: one over the west arm at [1082,794,1107,806] and one over the main trench at [1267,819,1293,865]. The trench walls under them are dashed in walls-hidden. The roofs and raised deck around the trench are not floor: they stay paper, as the game map's filled blocks.",
+   "text": "Ore Street is a trench at -7 yalms (the shaded floor) with a street-level walkway along its north side. The trench is reached down the plank ramp at [976,723,1037,755], which is open to the street at x 976, and by the stairwell at [1179,742,1214,818]. Four floor-L1 pieces lie over it: the stair crossing at the ramp foot [1037,723,1050,749], the bridge over the west arm [1082,794,1107,806], the walkway and deck over the stairwell passage [1179,757,1214,818], and the bridge over the main trench [1267,819,1293,865]. Their own edges are solid; the trench walls under them are dashed in walls-hidden. svgq reach takes all levels as one plane, so it reports the trench pieces between these edges as islands. The roofs and raised deck around the trench are not floor: they stay paper, as the game map's filled blocks.",
    "applies_to": {
     "box": [
      960,
@@ -177,6 +194,21 @@
    },
    "outputs": {
     "drawing.svg": "e7b94db011c1098eebb86ec6d748671a05fb28b9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
+    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+   },
+   "outputs": {
+    "drawing.svg": "01fa37b49069fc2d18b8e2e1e442a4d60fa3c038"
    }
   }
  ]

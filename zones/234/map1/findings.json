@@ -94,6 +94,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-1 now starts at 717,794, on wall-te7dc4.",
+     "changed": [
+      "wall-1"
+     ]
     }
    ]
   },
@@ -128,6 +138,21 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "I removed wall-t43bbb, so the ramp now opens to the street at x 976. The crossing at x 1037-1050 is a floor-L1 bar (floor-107). The trench walls under it at y 723 and y 749 are in walls-hidden (wall-30, wall-31), and the trench floor runs on under it in floor-L0. wall-tb465f now stops at the bar. The bar's two side edges (wall-tdcb0d at x 1037 and the 1050,723-749 part of wall-t63d28) stay solid, as for floor-14 and floor-15: the rules say a bridge's own edges are solid lines. reach treats all levels as one plane, so those edges still split the trench in its report, as every bridge over the trench does. On the map the ramp now plainly runs down into the trench under the bar. The slopes at [1145,770,1165,810] and [1215,800,1240,818] show only in height L1, under the walkway and its roofs. In height L0 the walkway covers them, so I drew nothing new there; the stairwell passage is drawn under F004.",
+     "changed": [
+      "wall-t43bbb",
+      "floor-107",
+      "wall-30",
+      "wall-31",
+      "wall-tb465f",
+      "wall-t21615"
+     ]
     }
    ]
   },
@@ -160,6 +185,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "I removed the cellar front and door frame (wall-t4a460, wall-t3a6b4). wall-t21615 now ends at 1050,723, so the walkway runs unbroken across y 700-723. Room 264 keeps its outline, open at _6i1. The trench's north wall is open there for that door, and the stretch under the stair bar is hidden.",
+     "changed": [
+      "wall-t4a460",
+      "wall-t3a6b4",
+      "wall-t21615",
+      "wall-30"
+     ]
     }
    ]
   },
@@ -191,6 +229,21 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The deck over the -7 passage and the walkway over it are now one floor-L1 piece (floor-108: 1197-1214 x 757-794, plus 1179-1214 x 794-818). wall-t1d090 (x 1179) is moved to walls-hidden, and the passage's east edge under the walkway is wall-32 in walls-hidden. The stairwell box now opens at its foot from the walkway (x 1198-1214, y 794): wall-tb900e no longer closes the landing at y 762, and wall-t0f310 ends at 1214. wall-t3a6dc now runs down x 1179 to the walkway as the stair's west side. wall-29 stays as the solid edge between the stairs and the deck. People come off the walkway onto the deck, reach the landing at y 742-762, and the stairs go down south under the deck into the passage.",
+     "changed": [
+      "floor-108",
+      "wall-t1d090",
+      "wall-32",
+      "wall-tb900e",
+      "wall-t0f310",
+      "wall-t3a6dc"
+     ]
     }
    ]
   },
@@ -222,6 +275,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "I removed wall-tcd40a.1 and wall-tcd40a.2, counter bar included, so floor-7 alone shows room 265, open at _6i7.",
+     "changed": [
+      "wall-tcd40a.1",
+      "wall-tcd40a.2"
+     ]
     }
    ]
   },
@@ -255,6 +319,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-tdbd40 now runs down to 909,963 and across to 918,963, meeting wall-t94c17. The slits in floor-101 at the channel end and the Depot wing are filled. The channel strip at x 909-918, y 900-963 is now floor (it was missing). floor-103's spike is gone, and lint no longer lists it as a sliver.",
+     "changed": [
+      "wall-tdbd40",
+      "floor-101",
+      "floor-103"
+     ]
     }
    ]
   },
@@ -290,6 +366,22 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "I replaced the six traced pieces with one closed rectangle, wall-33 (1390,1027 to 1406,1097). The plinth top inside it is floor-L0 (floor-101).",
+     "changed": [
+      "wall-t9e476",
+      "wall-t8ab92",
+      "wall-t9f004",
+      "wall-tf9226",
+      "wall-t316a5",
+      "wall-tf5272",
+      "wall-33"
+     ]
     }
    ]
   },

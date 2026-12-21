@@ -15,3 +15,11 @@ No notes and no findings this round.
 - East of the Ore Street T at [1336,864,1390,954], the drops are 1.2 to 1.8 yalms with no line. They look like steps or ramps, so I left them.
 - Reach lists many small islands. Most are pockets inside or between room outlines, or decks. The 4 exits are all reachable.
 - The auction house's inner counter lines are kept as traced. They may want simplifying to fit the game map's half-ring.
+
+## Round 2
+- F002: the ramp is open to the street and the stair crossing at its foot is a floor-L1 bar with the trench walls hidden under it. Partly: the bar's side edges stay solid, as the rules ask for a bridge, so reach still splits the trench at each bridge.
+- F003: the cellar lines across the north walkway are removed, so the walkway runs whole.
+- F004: the stairwell deck and the walkway over its passage are one floor-L1 piece with the passage edges hidden. The stairwell opens to the walkway.
+- F007: the plinth in the Mog Court is one rectangle.
+- F001, F005, F006: the gap is closed, the counter line in room 265 is gone, and the channel end is closed. The floor slits are filled and the channel strip is now floor.
+- Unsure: whether the reviewer will accept solid bridge edges given what reach reports. I drew nothing for the L1-only slopes under the walkway.
