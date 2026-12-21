@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -91,8 +91,99 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "3c99915179dff6880a8adbf7ade90b98cb9954be",
+      "drawing.svg": "ce8d562ff13f38ea2f4926a45832a827363412de",
+      "labels.json": "aa7d6483103f2464bcb0f4e1640dff1ef91b9dce",
+      "map.svg": "97798234577505203ba8572bdf34aca5b1e249c0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F030",
+       "agent": "cartographer",
+       "cell": "F-6/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Tiny closed wall triangles read as arrow symbols"
+      },
+      {
+       "id": "F031",
+       "agent": "decorator",
+       "cell": "E-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Raimbroy's Grocery leader grazes the courtyard lawn"
+      },
+      {
+       "id": "F032",
+       "agent": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Floor past the exits draws at full strength, not faint"
+      },
+      {
+       "id": "F033",
+       "agent": "cartographer",
+       "cell": "M-6/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Dropping every wall of 10 px or less opened two corners"
+      }
+     ],
+     "notes": {
+      "cartographer:tanners-one-room": "7ebbbfedd1f0",
+      "decorator:auction-label-side": "ece35dcd5a3f",
+      "decorator:no-auction-block": "8c2dd7f5f2ad",
+      "decorator:raimbroy-on-room-333": "3509bd7b2066"
+     }
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-20",
+    "how": "review 2: no open med+",
+    "seen": [
+     "cartographer:tanners-one-room",
+     "decorator:auction-label-side",
+     "decorator:no-auction-block",
+     "decorator:raimbroy-on-room-333"
+    ],
+    "notes": {
+     "cartographer:tanners-one-room": "7ebbbfedd1f0",
+     "decorator:auction-label-side": "ece35dcd5a3f",
+     "decorator:no-auction-block": "8c2dd7f5f2ad",
+     "decorator:raimbroy-on-room-333": "3509bd7b2066"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+      "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
+      "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+      "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
+      "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+     },
+     "decorator": {
+      "decorator.notes.json": "b6b39cb21a9071be6543a66632990bf7c629616d",
+      "drawing.svg": "ce8d562ff13f38ea2f4926a45832a827363412de",
+      "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
+      "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
+      "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -105,6 +196,16 @@
    "by": "reviewer",
    "at": "2026-12-20",
    "what": "loop 2 review 1: open for the roles: 3 med, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 review 2: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 completed: review 2: no open med+"
   }
  ]
 }

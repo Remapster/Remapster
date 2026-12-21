@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "230",
- "next_id": 33,
+ "next_id": 34,
  "rounds": [
   {
    "loop": 1,
@@ -119,6 +119,77 @@
     "decorator:raimbroy-on-room-333": "followed: the label names room 333 and its anchor (712,950) is inside the room 333 outline. The leader keeps the game map's route to the text at the top left; see the low finding on how it grazes the lawn."
    },
    "summary": "The map reads well as a town: streets, squares, arcades, galleries and all 18 rooms are in place. Every shop label points at its room, and the notes on the auction house and the Tanners' Guild outline are followed. What is left: the residential exit is drawn shut, the Tanners' walkway still has stray traced bits on it against note tanners-one-room, 'Watchdog Alley' is laid over house 343 again, and a few small things to tidy."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-21T00:33Z",
+   "reviewed": {
+    "decor.svg": "3c99915179dff6880a8adbf7ade90b98cb9954be",
+    "drawing.svg": "ce8d562ff13f38ea2f4926a45832a827363412de",
+    "labels.json": "aa7d6483103f2464bcb0f4e1640dff1ef91b9dce",
+    "map.svg": "97798234577505203ba8572bdf34aca5b1e249c0"
+   },
+   "coverage": {
+    "M-4": "residential exit zmr0 now open between two gate posts; floor stops at the zone line",
+    "C-5": "west houses unchanged, walls join",
+    "K-5": "Lion Springs side walls unchanged, clean",
+    "L-5": "alley walls clean, unchanged",
+    "M-5": "alley to the residential gate reads open and clean",
+    "C-6": "house outlines unchanged, doors open",
+    "D-6": "house doors open after the sweep, fine",
+    "E-6": "street walls fine; dropped posts leave no gap",
+    "F-6": "wall-27 gone from house 338's door; clean",
+    "G-6": "Watchdog Alley walls fine",
+    "I-6": "unchanged, clean",
+    "K-6": "unchanged, clean",
+    "L-6": "unchanged, clean",
+    "M-6": "wall-83 dropped: corner at about (1666,704) now open, wall-t3d1dd loose end (F033)",
+    "C-7": "unchanged, clean",
+    "D-7": "room 333 door open; wall-17/18 gone",
+    "E-7": "lawn.watchdog cut back off the texture shape to clear Raimbroy leader (F031)",
+    "F-7": "stairs court fine",
+    "G-7": "'Watchdog Alley' now 16 px clear of house 343 (F004 fixed)",
+    "H-7": "label tail clear of the square's corner wall",
+    "I-7": "Victory Square north edge clean",
+    "J-7": "clean",
+    "K-7": "clean",
+    "L-7": "clean",
+    "M-7": "wall-80 gone by house 339's door; clean",
+    "D-8": "Tanners' walkway one clean bar (F029 fixed)",
+    "E-8": "stray triangle gone beside room 333",
+    "F-8": "street walls join; nothing lost",
+    "G-8": "long diagonal wall clean, landmarks fine",
+    "H-8": "square corner wall fine",
+    "I-8": "Victory Square lawns and label fine",
+    "J-8": "square east wall clean",
+    "K-8": "diagonal wall and landmark-4 fine",
+    "L-8": "stair notch slivers gone; walls still join",
+    "M-8": "building outlines unchanged",
+    "D-9": "unchanged, clean",
+    "E-9": "unchanged, clean",
+    "F-9": "lawn diagonal clean; small posts dropped without gaps",
+    "G-9": "arcade blocks fine",
+    "H-9": "plinth and lawn fine",
+    "I-9": "auction north wall fine",
+    "J-9": "plinth and lawn fine",
+    "K-9": "arcade blocks fine",
+    "L-9": "lawn diagonal clean; 'Cavalry Way' clear",
+    "E-10": "west bridge context floor, still full strength (F032)",
+    "F-10": "bridge context floor full strength (F032); walls fine",
+    "G-10": "lawn wedge walls join",
+    "H-10": "wall-40 dropped: corner at about (1070,1297) opened (F033); loop at start of wall-t35647 left (F030)",
+    "I-10": "auction hall street wall clean; wall-43 gone",
+    "J-10": "lane walls fine",
+    "K-10": "lawn wedge clean",
+    "L-10": "east bridge context floor, full strength (F032)",
+    "M-10": "bridge end at zone line fine",
+    "H-11": "lane walls fine",
+    "I-11": "auction rooms unchanged",
+    "J-11": "lane wall fine",
+    "I-12": "Chocobo Stables label and leader fine"
+   },
+   "summary": "This round closes the residential exit, the Tanners' walkway and the Watchdog Alley label. Taking the triangles out by size went too far: it opened two small corners (M-6, H-10) and still left one loop. The lawn by Raimbroy's was cut back to suit its leader instead of the leader moving. The context floor is still drawn at full strength."
   }
  ],
  "findings": [
@@ -304,7 +375,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The label 'Watchdog Alley' (box 922-1058, 867-939) is laid over the outline…",
@@ -346,6 +417,13 @@
      "changed": [
       "street.watchdog"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The 'Watchdog Alley' box now starts at x 958, about 16 px east of house 343's outline. No letter touches it, and the tail stays clear of the square's corner wall."
     }
    ]
   },
@@ -1452,7 +1530,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The residential exit zmr0 is drawn shut by a wall",
@@ -1479,6 +1557,13 @@
       "wall-t31752",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The exit zmr0 is open between the two gate posts, and the floor stops at the zone line. This is not the point of F006, which was about small gaps in walls in general, so F028 stays as its own finding and F006 stays fixed."
     }
    ]
   },
@@ -1499,7 +1584,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Stray traced bits on the Tanners' walkway, against note tanners-one-room",
@@ -1524,6 +1609,13 @@
       "wall-tdbc8f",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-8, wall-11 and wall-tdbc8f are gone. The walkway reads as one bar with one edge line, as note tanners-one-room asks."
     }
    ]
   },
@@ -1601,6 +1693,13 @@
       "wall-83",
       "wall-40"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The five named triangles are gone. A tiny closed loop is still there at the start of wall-t35647, at (1051-1059, 1315-1318) in H-10/d4. It was missed because it is part of a long wall. Cut that loop off and start the wall at (1051,1318). The corners opened by dropping walls by size are raised as their own finding."
     }
    ]
   },
@@ -1642,6 +1741,13 @@
      "changed": [
       "lawn.watchdog"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The leader was not moved. Instead the lawn was cut back to x 668 with a slant to (686,928), but the lawn in the texture runs to about x 698. The lawn now has the wrong shape to suit a label, and the rule is that the label makes way. Put the lawn back to the texture outline, and move the leader's bend or anchor so that it crosses the lawn corner cleanly or passes clear of it. This is not the point of F012 (stair treads, settled by a person)."
     }
    ]
   },
@@ -1671,6 +1777,45 @@
     {
      "loop": 2,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "There is no reply, and map.svg still draws the context floor (floor-2/3/4, class floor_built) with the same fill and wall weight as the streets. The bridges in E-10, F-10 and L-10 still read as part of the town."
+    }
+   ]
+  },
+  {
+   "id": "F033",
+   "agent": "cartographer",
+   "cell": "M-6/c1",
+   "box": [
+    1656,
+    694,
+    1680,
+    714
+   ],
+   "ids": [
+    "wall-83",
+    "wall-t3d1dd",
+    "wall-40"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 2,
+   "title": "Dropping every wall of 10 px or less opened two corners",
+   "text": "Dropping every wall whose box is 10 px or less also took out two short pieces that closed corners. That goes against the rule to look at each traced line and never filter by size. wall-83 closed the corner at about (1664-1672, 704). Without it there is a gap of about 6-8 px, and wall-t3d1dd ends loose at (1664,704), where the texture shows a closed corner. wall-40 closed the corner at about (1068-1072, 1297) in H-10/c4. Without it there is a gap of about 5 px, and a sliver of floor pokes into the auction hole. Put back a short joining piece at each place, so that the walls meet at the corner. Look at each of the other dropped walls to check that none of them was holding a corner. Also in: H-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
