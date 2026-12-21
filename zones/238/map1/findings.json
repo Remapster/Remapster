@@ -487,6 +487,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "(1) North-east pond: new shore wall-1905 runs from the road's east wall at (842,805) through (863,808), (901,799), (913,756) and (932,749) to (961,741), where wall-1145 starts. The bank between it and the empty gap is floored (floor-901). (2) North-west pond: wall-1025 now follows the water's edge from the road at (822,801) through (786,801), (752,787) and (730,760) to (730,742), where it meets wall-1030. I removed the step lines wall-1026..wall-1029 and floored the bank down to the new shore (floor-902). I also took a spike out of wall-1030. The new bank pieces lie beyond the road's walls and are too steep to climb, so reach lists them as small islands.",
+     "changed": [
+      "wall-1905",
+      "floor-901",
+      "wall-1025",
+      "wall-1030",
+      "floor-902",
+      "wall-1026",
+      "wall-1027",
+      "wall-1028",
+      "wall-1029"
+     ]
     }
    ]
   },
@@ -555,6 +573,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The ridge is now one line on the court's side of the rock, as the game map draws it: wall-1112, wall-1113 and wall-1114 on the north, wall-1904 on the west, and wall-1903 on the east. I moved wall-1903 to x 1533-1534 from y 498 down, east of the stairs, to meet wall-1057/wall-1058 at (1537,582). The outer lines wall-1115..wall-1119 are gone, so there is no closed band and no island. The rock is left as floor, joined to the walkable grass outside the court: with one line there is nothing to cut it against, and a hole without an outer line would read as a gap in the map.",
+     "changed": [
+      "wall-1903",
+      "wall-1057",
+      "wall-1058",
+      "wall-1115",
+      "wall-1116",
+      "wall-1117",
+      "wall-1118",
+      "wall-1119"
+     ]
     }
    ]
   }

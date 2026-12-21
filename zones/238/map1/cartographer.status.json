@@ -36,6 +36,23 @@
    "by": "runner",
    "at": "2026-12-21",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+    "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -168,6 +185,43 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-21"
+  },
+  {
+   "id": "bank-islands",
+   "text": "The steep pond banks north of the Optistery (floor-901, floor-902) lie between the Odin's road walls and the new shore lines. Nobody walks them, so reach lists them as small islands.",
+   "applies_to": {
+    "box": [
+     720,
+     735,
+     965,
+     812
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "hostel-ridge",
+   "text": "The rock ridge round the Acolyte Hostel court is one line on the court side (wall-1112..1114, wall-1904, wall-1903), as on the game map. The rock beyond it is left as part of the grass floor. A rock decoration could show it.",
+   "applies_to": {
+    "box": [
+     1365,
+     465,
+     1558,
+     600
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
   }
  ],
  "pending": [
@@ -199,6 +253,21 @@
    },
    "outputs": {
     "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+    "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+   },
+   "outputs": {
+    "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f"
    }
   }
  ]

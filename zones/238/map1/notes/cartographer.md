@@ -18,3 +18,7 @@ What I am unsure of
 - F002: the Acolyte Hostel ridge now runs on as a band of two lines down the east side to the shore band at y 585, and down the west side to (1372,560). Its floor is filled all along: the north part was a hole before.
 - F005: the north-west shore of the Aurastery pond now joins up. The spike into the empty slot at (1216,614) is gone.
 - From now on I edit the drawing in place: the ids stay as they are.
+
+## Round 3
+- F007: added shore lines at the two pond corners north of the Optistery: wall-1905 with floor-901 on the north-east, and wall-1025 rerouted with floor-902 on the north-west. The old step lines wall-1026..1029 are gone. The new bank strips are steep and lie beyond the road's walls, so reach shows them as small islands.
+- F009: the hostel ridge is now a single line on the court's side, and its outer lines are gone. wall-1903 now runs east of the stairs.
