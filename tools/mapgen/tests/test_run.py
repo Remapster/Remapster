@@ -961,14 +961,16 @@ class Claude(Base):
         os.remove(slow)
         os.killpg(e['pid'], 9)
 
-    def test_only_the_reviewer_compacts_late(self):
-        """The reviewer's auto-compact window is 800K tokens, new or resumed; the other roles keep claude's default."""
+    def test_the_reviewer_and_cartographer_compact_late(self):
+        """The reviewer's and the cartographer's auto-compact window is 800K tokens, new or resumed; the other roles keep
+        claude's default."""
         self.step(launcher=self.how)
         self.finished()
         for new in (True, False):
-            cmd = self.how.command(self.b, 'reviewer', 'Map key: 900', 's', new, self.root)
-            self.assertEqual(cmd[cmd.index('--autocompact') + 1], '800000')
-            for role in ('surveyor', 'cartographer', 'decorator'):
+            for role in ('reviewer', 'cartographer'):
+                cmd = self.how.command(self.b, role, 'Map key: 900', 's', new, self.root)
+                self.assertEqual(cmd[cmd.index('--autocompact') + 1], '800000')
+            for role in ('surveyor', 'decorator'):
                 self.assertNotIn('--autocompact', self.how.command(self.b, role, 'Map key: 900', 's', new, self.root))
 
     def test_a_long_message_points_to_start_md(self):

@@ -700,6 +700,9 @@ def rank(lab, anchor, target, scene, area, radius, step, clear, soft, avoid, kee
     return out
 
 
+GAMEMAP_AT = re.compile(r'gamemap:[^()]*\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)')    # note "gamemap: printed at (x, y)"
+
+
 def _target_and_area(a, lab, ds):
     area = None
     if a.area:
@@ -714,8 +717,11 @@ def _target_and_area(a, lab, ds):
             break
         if area is None or area.is_empty:
             raise Q.Wrong(f'--within {a.within}: no element or area group with an inside of that id')
+    printed = GAMEMAP_AT.search(str((lab or {}).get('note') or ''))
     if a.at:
         target = tuple(a.at)
+    elif printed:                                 # the game map's place wins over the anchor's pull (244's F003)
+        target = (float(printed.group(1)), float(printed.group(2)))
     elif lab is not None and (lab.get('anchor') or {}).get('map'):
         target = tuple(lab['anchor']['map'])
     elif area is not None:
@@ -738,7 +744,10 @@ def place(lab, scene, a, ds, avoid, try_variants=True):
         for name, v in variants(lab, True)[1:]:
             got += [(s, name, v, sp) for s, sp in rank(v, anchor, target, scene, area, a.radius, a.step, a.clear,
                                                         a.soft, avoid, a.n)]
-    got.sort(key=lambda t: (t[0], t[1] != 'as is'))
+    # The game map's size wins (2026-12-21): the label as it is comes first while its best box crosses no more than a
+    # soft line; a wrap or a smaller type only when it does not fit there.
+    keep = any(t[1] == 'as is' and t[0][0] < PENALTY['leader'] for t in got)
+    got.sort(key=lambda t: ((t[1] != 'as is') if keep else 0, t[0], t[1] != 'as is'))
     return got
 
 

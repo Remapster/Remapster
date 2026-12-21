@@ -179,6 +179,16 @@ class LabelspotTests(Labels):
         text = self.run_q('labelspot', '--label', 'shop.a', '--rank', '-n', 2)
         self.assertIn('set: label.offset=', text)
 
+    def test_the_game_maps_place_is_the_target(self):
+        """244's F003 (2026-12-21): a note `gamemap: printed at (X, Y)` is where labelspot looks first, not the anchor."""
+        lab = {'id': 'x', 'note': 'gamemap: printed at (1300, 700)', 'anchor': {'map': [600, 600]}}
+        a = type('A', (), {'area': None, 'within': None, 'at': None})()
+        self.assertEqual(Q._labels_mod()._target_and_area(a, lab, [])[0], (1300.0, 700.0))
+        a.at = (5, 6)
+        self.assertEqual(Q._labels_mod()._target_and_area(a, lab, [])[0], (5, 6))          # --at still wins
+        a.at = None
+        self.assertEqual(Q._labels_mod()._target_and_area(a, {**lab, 'note': 'brief: x'}, [])[0], (600, 600))
+
     def test_rank_tries_wrap_and_smaller(self):
         """With nothing clear (a ring of walls round the target), the wrap and the smaller class are tried too."""
         ring = ''.join(f'<polyline id="r{i}" class="rm-s-wall_built" points="{x},300 {x},1700"/>'

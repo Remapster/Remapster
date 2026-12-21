@@ -53,7 +53,10 @@ MAX_ARG = 100_000                           # bytes of a message given as an arg
 # claude's auto-compact window per role, where it is not claude's default. On a model with a 1M context the default
 # window is 400K: the session compacts near 367K tokens (https://code.claude.com/docs/en/model-config#set-the-auto-compact-window).
 # The reviewer of 230 and 235 compacted there in the middle of its picture pass (2026-12-20); the owner set it to 800K.
-AUTOCOMPACT = {'reviewer': 800_000}
+# 231's cartographer compacted at 367K in round 2 and slipped after it (2026-12-20); it gets the 800K window too
+# (Akaden, 2026-12-21). Cost: each turn past 367K reads its whole context from cache, $0.20 a million tokens on Opus
+# 5.5, so about $0.07 a turn more than a compacted session would, against the summary's own cost.
+AUTOCOMPACT = {'reviewer': 800_000, 'cartographer': 800_000}
 
 
 # ---- locks ------------------------------------------------------------------------------------------------------------
