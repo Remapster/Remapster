@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e53754be26bcb86500848fc717bafc05f831afe4",
+    "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "d943af04b607ab81d57d35ee78b09496f520cbf2",
+    "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
+    "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "heaps-foot-band",
+   "text": "The ore heaps are drawn north of the street edge at y 640 only. The band from 640 to 672 under them is the cartographer's floor nobody walks, left uncovered so the walls show. The game map draws the heaps down to y 672.",
+   "applies_to": {
+    "box": [
+     855,
+     584,
+     1050,
+     675
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "beligen-south-strip-dry",
+   "text": "The strip along the south of Beligen Square (floor.0.1b33231a) is left dry. The brief calls it water, but the game map draws it as part of the square with a line along its inner edge, and that is what is drawn (deco.square-walk).",
+   "applies_to": {
+    "box": [
+     1340,
+     880,
+     1565,
+     1115
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "river-shape",
+   "text": "water.river is the Dalha River as the game map draws it: from the land edge west of Rye Bridge to the east edge, with the stepped south bank at y 1420-1471 (west) and y 1367-1447 (east), minus the drawn floor. water.webp is water everywhere, so the bank comes from the game map.",
+   "applies_to": {
+    "box": [
+     318,
+     868,
+     1910,
+     1471
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "shop-leaders-cross",
+   "text": "The shop labels sit outside the town as the game map has them. Their leaders cross the town's outer wall (and, for the warehouses and the restaurant, the land edge line). The restaurant's leader also crosses its own room outline, because the room's west wall and the town wall are two separate lines there. Gold fills (bldg.*) count as a crossing in the leaders report.",
+   "applies_to": {
+    "box": [
+     230,
+     360,
+     1050,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-20"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "e53754be26bcb86500848fc717bafc05f831afe4",
+    "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "d943af04b607ab81d57d35ee78b09496f520cbf2",
+    "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
+    "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+   },
+   "outputs": {
+    "decor.svg": "9c5dcff3c1c7488d335e9ea589e33e22107c4739",
+    "labels.json": "e282a54ea800237e306ff5cf5f3dbf52f500b659"
+   }
+  }
+ ]
+}
