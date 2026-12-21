@@ -21,3 +21,7 @@ No notes and no findings were open this round.
 - The raised ring walkways reached through the gate-tower doors are drawn as street, not interiors, following the game map.
 - Some short drops are left without lines: the sides of stairs, and the stall roofs in Ulthalam Parade that show in the bridges layer.
 - The tunnel ends on the outer walls (west of Chocobo Alley, east of Galeserpent and Springserpent) are drawn as they were traced, as short niches. I could not tell whether they lead anywhere.
+
+## Round 2
+- F003, F005, F001 and F004 are fixed as replied in replies.json. The deck edges wall-148 and wall-151 are now hidden lines.
+- I refused F002: the street and bridges heights both put the West Gate plaza's edge at x 774, not 790.

@@ -89,6 +89,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-t3d08d now runs from 1508 to 1559 at y 646, closing both gaps. The north wall is whole from 1460 to 1569.",
+     "changed": [
+      "wall-t3d08d"
+     ]
     }
    ]
   },
@@ -119,6 +129,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "refused",
+     "text": "The heights put the edge at x 774, where it is drawn. In both layers the plaza is at -1.95 yalm from x 775 east, and the moat is -6 (street) or -4.9 (bridges) from x 755 to 770. I checked this at y 930, 950, 970 and 990 with measure.py profile. There is no step at x 790. The floor already stops at 774, and the moat's west arm is the 755-774 strip."
     }
    ]
   },
@@ -150,6 +167,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-t0d665 now runs on west to 1265,883 and meets wall-t465f0, so the inner edge of the north walkway is whole from 1223 to 1337. drops no longer reports 1272,882.",
+     "changed": [
+      "wall-t0d665"
+     ]
     }
    ]
   },
@@ -181,6 +208,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-148 and wall-151 are now in walls-hidden. The bridges heights show the walkway at 6.6 yalm running past both lines to the outer wall (x 864, and x 1056 in Springserpent), so only the alcove under each deck ends at 870 or 1050.",
+     "changed": [
+      "wall-148",
+      "wall-151"
+     ]
     }
    ]
   },
@@ -213,6 +251,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-tcbbfa now runs down x 1293 to y 1274, and wall-t2f719 runs along y 1274 to meet it. The jog in wall-tecaec is removed. I used y 1274, not 1276: that is where the street heights reach the walkway (1285,1275 is 6.9 yalm). The crate block at 1285-1293, 1263-1274 is 1.4 yalm high and has no line.",
+     "changed": [
+      "wall-tcbbfa",
+      "wall-t2f719",
+      "wall-tecaec"
+     ]
     }
    ]
   },
