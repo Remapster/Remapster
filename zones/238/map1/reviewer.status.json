@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-21",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "7fccffda041f9869b09e6b0b28b38acee6c58a82",
+      "drawing.svg": "67b4059a2d1279ed886e012d7fd405d7fe5e5d1f",
+      "labels.json": "c52390919e74b0ff1a808cbe8b118011d6d67555",
+      "map.svg": "a4ef941be3735c000df048ec2b79fad335f96b13"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "decorator",
+       "cell": "F-3/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "West Sarutabaruta exit arrow runs across the context road edge"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "L-4/c2",
+       "severity": "med",
+       "category": "missing",
+       "title": "Acolyte Hostel ridge has gaps on its east and west sides"
+      },
+      {
+       "id": "F003",
+       "agent": "decorator",
+       "cell": "F-5/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Odin's Gate road cannot be told from the grass on its west side"
+      },
+      {
+       "id": "F004",
+       "agent": "decorator",
+       "cell": "H-5/b4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Floor edge line runs through the Ensasa's Catalyst Shop label"
+      },
+      {
+       "id": "F005",
+       "agent": "cartographer",
+       "cell": "J-5/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Pond shore wall-1147 stops 6 px short of wall-1148"
+      },
+      {
+       "id": "F006",
+       "agent": "decorator",
+       "cell": "G-12/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Road south to the other half of Windurst Waters is not shown"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
+  }
+ ]
+}
