@@ -22,3 +22,8 @@ No notes (decorator.notes.json) and no findings this round.
 - The drawing changed round the Acolyte Hostel and at the Aurastery pond's north-west shore. I clipped water.aurastery-w to the new floor; nothing else of mine was touched.
 - F001: moved the West Sarutabaruta arrow north of the context road. F003: added a dashed trail along the Odin's Gate road's west edge. F004: moved the Catalyst Shop label above the floor edge. F006: added the south road's trail edges and the game map's unlabelled down arrow.
 - Unsure: the south arrow has no text, because no file names where it leads.
+
+## Round 3
+
+- The drawing gained shore floor north of the Optistery (floor-901, floor-902, wall-1905), and the hostel ridge became one line. I clipped water.pond-nw and water.pond-ne to the new floor. path.odin-west still ends on the road at the new shore.
+- hostel-ridge: I drew no rock decoration beyond the ridge, because the game map draws only the one line there.
