@@ -123,5 +123,23 @@ class NotFloorTests(unittest.TestCase):
                                 '(400, 400) to (404, 404) |'])
 
 
+class GameWaterTests(unittest.TestCase):
+    """The water table's last column: what the game map shows under a piece the data calls water (2026-12-21)."""
+
+    def gm(self, rgb):
+        import numpy as np
+        img = np.full((512, 512, 3), (225, 205, 165), np.uint8)          # plain ground
+        img[100:200, 100:200] = rgb
+        return img, (0, 0)
+
+    def test_colours(self):
+        piece = box(100, 100, 200, 200)                                  # map units; the game map is 1 per unit here
+        self.assertEqual(B.game_water(self.gm((150, 160, 150)), piece), 'water')            # 231's moat, green-grey
+        self.assertEqual(B.game_water(self.gm((200, 150, 60)), piece), 'no water: a filled shape')   # 234's Depot
+        self.assertEqual(B.game_water(self.gm((225, 205, 165)), piece), 'no water: plain ground')
+        self.assertEqual(B.game_water(self.gm((150, 160, 150)), box(100, 100, 102, 102)), 'too small to tell')
+        self.assertEqual(B.game_water(None, piece), '-')
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -32,6 +32,7 @@ writes only <sandbox>/preview/map.png and map.svg (which `ximap`'s `map` draws):
 import base64
 import copy
 import functools
+import glob
 import importlib.util
 import io
 import json
@@ -405,6 +406,10 @@ def colour_of(tokens, value):
 
 # ---- tone by height (SPEC 10.1) -------------------------------------------------------------------------------------
 
+UPPER_DH = 2.0          # yalm: a drawn floor's heights this near the floor round it are its own (Heights.under_upper)
+UPPER_RING = 4.0        # yalm: how far round such a patch the floor of its tone region is read
+
+
 class Heights:
     """The height raster per drawn level, its grid, and the tone scale: the 5th to 95th percentile of all levels, and
     the main floor, which keeps the plain floor colour (`set_main`; the top of the scale until it is set)."""
@@ -422,6 +427,72 @@ class Heights:
         self.lo, self.hi = (float(np.percentile(vals, 5)), float(np.percentile(vals, 95)))
         self.main = self.hi
         self.bands = bands
+
+    def under_upper(self, folder, drawing, regions, Y):
+        """A drawn floor of level k over a data floor of a higher level that the drawing draws no floor of (Ru'Lude
+        Gardens' plaza, drawn as one floor over the rooms and passages sunk under it, 2026-12-21): there the level-k
+        raster holds the floor below. `regions`: {k: the tone regions of the drawn floor of level k} (tone_regions:
+        split by the drawn walls). Each such patch whose own heights lie more than UPPER_DH from the median of its
+        region's floor round it (UPPER_RING yalm wide) takes the heights of the data level whose median in it lies
+        nearest that median, and within UPPER_DH of it: the plaza keeps
+        the plaza's tone, and a street through a gate under a rampart nobody drew keeps the street's. Changes self.h;
+        returns how many pixels took a higher level's heights."""
+        data = dict(self.h)
+        for p in glob.glob(os.path.join(glob.escape(folder), 'heightmap.L*.json')):
+            m = re.fullmatch(r'heightmap\.L(\d+)\.json', os.path.basename(p))
+            if m and int(m.group(1)) not in data:
+                try:
+                    data[int(m.group(1))] = imgio.read_height(folder, f'heightmap.L{m.group(1)}')[0]
+                except FileNotFoundError:
+                    continue
+        if not self.h or len(data) < 2:
+            return 0
+        drawn = {k: poly_mask(g, self.size) for k, g in drawing.floors.items() if not g.is_empty}
+        ring_px = max(2, int(round(UPPER_RING * Y * self.size / 512)))
+        changed = 0
+        for k in sorted(self.h):
+            upper = [j for j in sorted(data) if j > k and data[j].shape == self.h[k].shape]
+            if k not in drawn or not upper:
+                continue
+            above = np.zeros(self.h[k].shape, bool)
+            for j, m in drawn.items():
+                if j > k:
+                    above |= m
+            some = np.zeros(self.h[k].shape, bool)
+            for j in upper:
+                some |= np.isfinite(data[j])
+            under = drawn[k] & ~above & some
+            if not under.any():
+                continue
+            raster = self.h[k].copy()
+            for reg in regions.get(k, []):
+                m = poly_mask(reg, self.size)
+                if not (m & under).any():
+                    continue
+                rest = m & ~under & np.isfinite(self.h[k])
+                lab, n = ndimage.label(m & under, np.ones((3, 3), bool))
+                for i, sl in enumerate(ndimage.find_objects(lab), 1):
+                    sl = tuple(slice(max(s.start - ring_px, 0), s.stop + ring_px) for s in sl)
+                    part = lab[sl] == i
+                    ring = ndimage.binary_dilation(part, iterations=ring_px) & rest[sl]
+                    if not ring.any():
+                        continue
+                    ref = float(np.median(self.h[k][sl][ring]))
+                    meds = {}
+                    for j in [k] + upper:
+                        v = data[j][sl][part]
+                        v = v[np.isfinite(v)]
+                        if v.size:
+                            meds[j] = float(np.median(v))
+                    if k in meds and abs(meds[k] - ref) <= UPPER_DH:
+                        continue                         # its own heights join its region: a ramp, a step
+                    best = min(meds, key=lambda j: (abs(meds[j] - ref), j != k), default=k)
+                    if best != k and abs(meds[best] - ref) <= UPPER_DH:
+                        sub = raster[sl]
+                        sub[part] = data[best][sl][part]   # no floor of that level there: filled from beside
+                        changed += int(part.sum())
+            self.h[k] = raster
+        return changed
 
     def set_main(self, level, floor):
         """The main floor: the area-weighted median height of the drawn floor of the lowest level (`level`), so the
@@ -1119,8 +1190,11 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     levels = drawing.levels
     sh = tokens['shading']['height']
     heights = Heights(bundle.zone, levels, sh['bands_town'] if town else sh['bands_field'])
-    heights.set_main(levels[0], drawing.floors.get(levels[0], Polygon()))
     walls = walls_index(drawing, frame['s'])
+    upper_px = heights.under_upper(bundle.zone, drawing, {
+        k: (tone_regions(g, walls.get(k, []), frame['s']) if town else polygons(g))
+        for k, g in drawing.floors.items() if not g.is_empty}, frame['s'])
+    heights.set_main(levels[0], drawing.floors.get(levels[0], Polygon()))
     labels = read_labels(os.path.join(decor_folder, 'labels.json')) if with_labels else []
 
     tone_paths, light_paths, tone_info = tone(drawing, walls, heights, frame, tokens)
@@ -1202,10 +1276,12 @@ def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()),
             'decor_skipped': decor_skipped, 'copied': copied, 'hidden_missing': missing,
             'contract_missing': contract, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
-            'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2)}
+            'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
+            'tone_from_upper_px': upper_px}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:
         MADE.record(bundle, 'compose', [svg_path])
     bundle.log('compose', t0, preview=preview, levels=len(levels), regions=tone_info['regions'],
-               shapes=tone_info['shapes'], labels=len(labels), art=len(copied['art']))
+               shapes=tone_info['shapes'], labels=len(labels), art=len(copied['art']),
+               **({'tone_from_upper_px': upper_px} if upper_px else {}))
     return out

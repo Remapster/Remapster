@@ -2,7 +2,9 @@
 `svgq diff --traced`.
 
     svgq traced list [--box X0 Y0 X1 Y1] [--layer L] [--unused | --used | --moved] [--walls FILE] [-f DRAWING]
-        each traced line: id, layer, height, length, bounds, and what the drawing made of it:
+        each traced line: id, layer, height, the floor round it (its layer's height map 3 px each side, the lower
+        side), length, bounds, and what the drawing made of it; first, the lines more than 1.5 yalm under the floor
+        round them (a room or passage below, a wall under a deck: look before you copy them). Then:
           unused         no live piece of the drawing carries its id or joined it: what copy --all adds, but for the
                          lines listed with an old piece in the way (marked data-trace-gone, or with the id in its
                          data-joined-gone), which copy leaves out
@@ -15,7 +17,8 @@
     svgq traced copy (ID ... | --box X0 Y0 X1 Y1 | --all) --area AREA [--layer L] [--hidden] [--dry-run]
         adds traced lines to the drawing (out/drawing.svg, or -f out/FILE) in the area group AREA, each as it was traced,
         with its traced id, class rm-s-wall_built, data-layer walls (walls-hidden with --hidden), and its data-trace and
-        data-h. Left out and listed: a line the drawing already carries or a live piece joined (data-joined), one whose
+        data-h. Its first line names those added that lie more than 1.5 yalm under the floor round them. Left out
+        and listed: a line the drawing already carries or a live piece joined (data-joined), one whose
         id, cut or as a ledge too, a piece marked data-trace-gone still has, and one in a live piece's data-joined-gone.
         For the last two it says what to do first. --box takes the lines that touch the box.
     svgq traced remap [OLD NEW] [-f DRAWING] [--max PX] [--dry-run]
@@ -48,6 +51,7 @@ drawing.svg beside svgq.py; copy, remap and adopt write out/drawing.svg.
 This module is a part of svgq (svgq.py loads it from beside itself and hands itself over as Q); run it as `svgq traced`.
 """
 import hashlib
+import math
 import os
 import re
 
@@ -67,6 +71,9 @@ SHA = 'data-trace-sha'                           # on walls.svg: which trace it 
 TOLD_DH = 0.1                                    # yalm: a line over this much higher or lower after a retrace is told
 GONE = 'data-trace-gone'                         # on a piece whose traced line a retrace changed
 JOINED_GONE = 'data-joined-gone'                 # data-joined's lines that a retrace changed, with their height: ID@5.0
+UNDER = 1.5                                      # yalm: a line this far under the floor on both sides of it lies under
+#                                                  that floor (a room or passage below, a wall under a deck; 243, 2026-12-20)
+SIDE = 3.0                                       # px each side of a line where the floor round it is read
 
 
 def key_of(ident):
@@ -91,6 +98,62 @@ class Line:
         self.closed = any(c for _, c in it.rings)
         self.length = round(self.geom.length, 1)
         self.bounds = it.bounds()
+
+
+def floor_round(lines, folder):
+    """{key: the height of the floor round a traced line, in yalm}, read in its layer's height map beside walls.svg
+    (heightmap.<layer>.webp) SIDE px each side of it, every 4 px along it: the lower side's median, or the one side
+    that shows floor. None where there is no height map or no floor beside the line."""
+    import numpy as np
+    try:
+        import ximap
+    except ImportError:
+        return {}
+    maps, out = {}, {}
+    for ln in lines:
+        if ln.layer not in maps:
+            maps[ln.layer] = None
+            name = f'heightmap.{ln.layer}'
+            if ln.layer and os.path.exists(os.path.join(folder, f'{name}.json')):
+                import json
+                with open(os.path.join(folder, f'{name}.json'), encoding='utf-8') as fh:
+                    side = json.load(fh)
+                w, h = side['size']
+                arr = ximap.read_window(folder, name, 0, 0, w, h, side)
+                lo, hi = side['height']['min'], side['height']['max']
+                f = lo + arr[..., 0].astype(float) / 255 * (hi - lo)
+                f[arr[..., 3] == 0] = np.nan
+                maps[ln.layer] = (f, w / ximap.SIZE)
+        got = maps[ln.layer]
+        path = ln.path
+        if got is None or path.is_empty or path.length == 0:
+            out[ln.key] = None
+            continue
+        f, k = got
+        sides = ([], [])
+        n = max(2, int(path.length // 4) + 1)
+        for t in np.linspace(0, path.length, n):
+            p = path.interpolate(t)
+            a, b = path.interpolate(max(t - 1, 0)), path.interpolate(min(t + 1, path.length))
+            dx, dy = b.x - a.x, b.y - a.y
+            d = math.hypot(dx, dy)
+            if d == 0:
+                continue
+            nx, ny = -dy / d, dx / d
+            for i, s in enumerate((1, -1)):
+                c, r = int((p.x + s * SIDE * nx) * k), int((p.y + s * SIDE * ny) * k)
+                if 0 <= r < f.shape[0] and 0 <= c < f.shape[1] and np.isfinite(f[r, c]):
+                    sides[i].append(f[r, c])
+        meds = [float(np.median(v)) for v in sides if v]
+        out[ln.key] = round(min(meds), 1) if meds else None
+    return out
+
+
+def under(ln, floor):
+    """yalm a traced line lies under the floor round it, when that is over UNDER; else None."""
+    if floor is None or ln.height is None or floor - ln.height <= UNDER:
+        return None
+    return round(floor - ln.height, 1)
 
 
 def walls_file(a):
@@ -226,8 +289,12 @@ def cmd_list(a):
     wd, lines = traced_lines(a)
     dr = Q.drawing(a)
     rows, stale = status(lines, dr)
+    picked = select(lines, a)
+    floors = floor_round(picked, os.path.dirname(wd.path))
+    for ln in picked:
+        rows[ln.key]['floor'], rows[ln.key]['under'] = floors.get(ln.key), under(ln, floors.get(ln.key))
     out = []
-    for ln in select(lines, a):
+    for ln in picked:
         r = rows[ln.key]
         used = bool(r['carried_by']) or r['status'].startswith('joined')
         if (a.unused and used) or (a.used and not used) or (a.moved and not (r['moved'] or 0) > TOL):
@@ -240,8 +307,14 @@ def cmd_list(a):
         by = f'  ({", ".join(r["carried_by"])})' if r['carried_by'] and r['carried_by'] != [r['id']] else ''
         if r['status'] == 'unused' and (r['old_pieces'] or r['joined_gone_in']):
             by = f'  (in the way: {", ".join(r["old_pieces"] + r["joined_gone_in"])})'
-        text.append(f'{r["id"]}  {r["layer"] or "-"}  h {r["h"] if r["h"] is not None else "-"}  {r["length"]:g} px  '
-                    f'bounds {b}  {r["status"]}{by}')
+        fl = f'  floor {r["floor"]:g}' if r.get('floor') is not None else ''
+        low = f'  {r["under"]:g} yalm UNDER the floor round it' if r.get('under') else ''
+        text.append(f'{r["id"]}  {r["layer"] or "-"}  h {r["h"] if r["h"] is not None else "-"}{fl}  {r["length"]:g} px  '
+                    f'bounds {b}  {r["status"]}{by}{low}')
+    low = [r for r in out if r.get('under')]
+    if low:
+        text.insert(0, f'{len(low)} of these {len(out)} lines lie more than {UNDER:g} yalm under the floor round them '
+                       '(a room or passage below, a wall under a deck): ' + ', '.join(r['id'] for r in low))
     text.append(f'{len(out)} traced lines in {wd.label} against {dr.label}' + (f' in {Q.fmt_box(a.box)}' if a.box else '')
                 + ': ' + ', '.join(f'{k} {n} ({L:.0f} px)' for k, (n, L) in sorted(totals.items())))
     if stale:
@@ -322,8 +395,14 @@ def cmd_copy(a):
         _append(group, els)
         Q.save(d)
     verb = 'would add' if a.dry_run else 'added'
+    floors = floor_round(new, os.path.dirname(wd.path))
+    low = {ln.id: under(ln, floors.get(ln.key)) for ln in new if under(ln, floors.get(ln.key))}
     text = [f'{d.label}: {verb} {len(new)} traced lines to {a.area} ({sum(ln.length for ln in new):.0f} px)'
             + (f': {", ".join(ln.id for ln in new)}' if new else '')]
+    if low:
+        text.insert(0, f'{len(low)} of the {len(new)} lines {"it would add" if a.dry_run else "added"} lie more than {UNDER:g} yalm under the floor round '
+                       'them (a room or passage below, a wall under a deck): '
+                       + ', '.join(f'{i} ({v:g} under)' for i, v in low.items()))
     if have:
         text.append('already in the drawing, left out: ' + ', '.join(
             f'{ln.id} ({rows[ln.key]["status"]})' for ln in have))
@@ -349,6 +428,7 @@ def cmd_copy(a):
     if other:
         text.append('on another layer than --layer, left out: ' + ', '.join(f'{ln.id} ({ln.layer})' for ln in other))
     Q.emit(a, {'file': d.label, 'area': a.area, 'added' if not a.dry_run else 'would_add': [ln.id for ln in new],
+               'under_floor': low,
                'left_out': [ln.id for ln in have + joined + held + over],
                'joined': {ln.id: rows[ln.key]['joined_by'] for ln in joined}, 'id_held': [ln.id for ln in held],
                'joined_gone': {ln.id: rows[ln.key]['joined_gone_in'] for ln in over},

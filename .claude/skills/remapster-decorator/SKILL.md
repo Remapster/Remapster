@@ -21,6 +21,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 - `decorator.notes.json`: what people want on this map. It overrides the rules here.
 - `brief.md`: exits, doors, rooms, markers, floor nobody walks, and what the earlier roles tell you. Read it once, whole.
 - `drawing.svg`: the floorplan. It is not yours to change.
+- `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
 - `gamemap.webp`: the game's own map. `xi` shows it lined up, as `original`.
 - `texturemap.<layer>.webp`, `heightmap.<layer>.webp`, and `water.webp` if the map has water.
 - `rooms.geojson`: the floor of each room.
@@ -29,7 +30,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 - `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
-Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you leave, but not the pictures it makes. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
+Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you write, but no picture a command can make again: `views/`, `preview/` and the pictures in `scratch/` stay out of git. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 

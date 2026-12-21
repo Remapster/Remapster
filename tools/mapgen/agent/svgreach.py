@@ -415,7 +415,8 @@ def cmd_reach(a):
         else:
             raise Q.Wrong('reach --from: exits, or X Y')
     walk = None
-    p = a.walkable or (beside(d.path, 'walkable.geojson') or beside(d.path, 'rooms.geojson') if not a.no_walkable else None)
+    # rooms.geojson first: a sandbox holds walkable.geojson too, as an input to look at, and its reach stays the rooms'
+    p = a.walkable or (beside(d.path, 'rooms.geojson') or beside(d.path, 'walkable.geojson') if not a.no_walkable else None)
     if p:
         walk = read_geojson(Q.find(p) if a.walkable else p)
     r = reach(d, features(d.path, a.features and Q.find(a.features)), start=start, gap=a.gap, near=a.near,

@@ -27,13 +27,64 @@ def _bbox(b):
     return f'({b[0]}, {b[1]}) to ({b[2]}, {b[3]})'
 
 
-def crossing_pieces(feats, edges):
-    """{piece number: True} for the upper pieces that cross the street (structure.overlaps kind crossing)."""
+BAR_SPAN = 3.0         # yalm: an upper piece whose own heights span more is a ramp or a stair, not a bar
+UNDER_SHARE = 0.5      # of the piece with level-0 floor a storey (agent height) under it
+OPEN_SHARE = 0.2       # of the ring round it (1.5 yalm out) where the top floor lies a storey under it
+
+
+def crossing_pieces(feats, edges, bundle=None):
+    """{piece number: True} for the upper pieces that cross the street: structure.overlaps kind crossing, and, when
+    the map's level height maps are there, only where level-0 floor lies under the piece (2026-12-21): a storey
+    (the agent height) under at least UNDER_SHARE of it, the floor round it a storey lower over at least OPEN_SHARE
+    of a ring 1.5 yalm out (a floor flush with the street round it is that street, over a passage below: 243's plaza),
+    and the piece level within BAR_SPAN (244's ramp down into the stables is no bar)."""
     from . import structure as ST
     out = {}
     for o in ST.overlaps(feats, edges):
         if o['kind'] == 'crossing' and o['cover'] == 'piece':
             out[o['piece']] = True
+    if not out or bundle is None:
+        return out
+    import numpy as np
+    import shapely
+    rasters = {}
+    for k in range(16):
+        try:
+            rasters[k] = imgio.read_height(bundle.zone, f'heightmap.L{k}')[0]
+        except FileNotFoundError:
+            break
+    if 0 not in rasters:
+        return out
+    p = bundle.frame()['params']
+    Y, dh = bundle.frame()['s'], p.get('agent_height', 2.0)
+    low = rasters[0]
+    with np.errstate(invalid='ignore'):
+        top = np.fmax.reduce([r for r in rasters.values() if r.shape == low.shape])
+    n = low.shape[0]
+    f = n / 512
+
+    def at(r, xs, ys):
+        c, w = np.clip((xs * f).astype(int), 0, n - 1), np.clip((ys * f).astype(int), 0, n - 1)
+        return r[w, c]
+
+    for f_ in feats:
+        pr = f_['properties']
+        if pr['kind'] != 'walkable' or pr.get('piece') not in out:
+            continue
+        g, (lo, hi) = f_['geometry'], pr['h']
+        h = (lo + hi) / 2
+        x0, y0, x1, y1 = g.bounds
+        xs, ys = np.meshgrid(np.arange(x0, x1, 1 / f) + 0.5 / f, np.arange(y0, y1, 1 / f) + 0.5 / f)
+        inside = shapely.contains_xy(g, xs, ys)
+        under = at(low, xs[inside], ys[inside]) if inside.any() else np.zeros(0)
+        ring = g.buffer(1.5 * Y).boundary
+        pts = [ring.interpolate(t, normalized=True) for t in np.linspace(0, 1, 80, endpoint=False)]
+        beside = at(top, np.array([q.x for q in pts]), np.array([q.y for q in pts]))
+        with np.errstate(invalid='ignore'):
+            ok = (hi - lo <= BAR_SPAN and under.size and np.mean(under <= h - dh) >= UNDER_SHARE
+                  and np.mean(beside <= h - dh) >= OPEN_SHARE)
+        if not ok:
+            out.pop(pr['piece'], None)
     return out
 
 
@@ -80,7 +131,7 @@ def pictures(bundle, trim):
              'The texture and height maps come in layers. Each layer shows a set of floors seen from above, with '
              'everything over them taken away (roofs, ceilings, the floor of a room stacked above). Layers are '
              'pictures, not drawing levels: the levels above decide `floor-L<k>`, and a floor of level 0 may show '
-             'in either layer. Name the layer after a colon in `ximap`\'s map types, as `texture:<layer>`.', '',
+             'in either layer. A layer named `L1` is a picture, not `floor-L1`. Name the layer after a colon in `ximap`\'s map types, as `texture:<layer>`.', '',
              '| layer | what it shows | walkable floor (yalm) | height map range (yalm) | floor visible |',
              '|---|---|---|---|---|']
     notes = []
@@ -233,6 +284,78 @@ def not_floor(summary, notes=()):
             '| marked by | why | height (yalm) | box (px) |', '|---|---|---|---|'] + rows
 
 
+GAME_PX = 12          # game map pixels a water piece needs before its colour there is read
+
+
+def game_map(bundle):
+    """(the game map as an RGB array, its px_2048 shift), or None when there is none."""
+    side = imgio.sidecar(bundle.cache, 'gamemap')
+    p = os.path.join(bundle.cache, 'gamemap.webp')
+    if not side or not os.path.exists(p) or side.get('tiles'):
+        return None
+    import numpy as np
+    from PIL import Image
+    with Image.open(p) as im:
+        return np.asarray(im.convert('RGB')).astype(float), tuple((side.get('shift') or {}).get('px_2048', (0, 0)))
+
+
+def game_water(gm, geom):
+    """What the game map shows over a piece (map units): `water` where its median colour there is the maps' water
+    (green-grey: green as strong as red, or blue stronger than green; 231's moat), else what it shows instead, or
+    `too small to tell`. A check of the data's water flag (234's Depot is filled gold on the game map, 236's south
+    strip plain ground), never a rule."""
+    if gm is None:
+        return '-'
+    import numpy as np
+    import shapely
+    img, (dx, dy) = gm
+    n = img.shape[0]
+    k = n / 2048
+    x0, y0, x1, y1 = geom.bounds
+    c0, r0 = max(int((x0 * PX + dx) * k), 0), max(int((y0 * PX + dy) * k), 0)
+    c1, r1 = min(int((x1 * PX + dx) * k) + 1, n), min(int((y1 * PX + dy) * k) + 1, n)
+    if c0 >= c1 or r0 >= r1:
+        return 'too small to tell'
+    ys, xs = np.mgrid[r0:r1, c0:c1]
+    inside = shapely.contains_xy(geom, ((xs + 0.5) / k - dx) / PX, ((ys + 0.5) / k - dy) / PX)
+    if inside.sum() < GAME_PX:
+        return 'too small to tell'
+    r, g, b = np.median(img[r0:r1, c0:c1][inside], axis=0)
+    if g >= 0.95 * r or b >= g:
+        return 'water'
+    return 'no water: a filled shape' if g < 0.86 * r else 'no water: plain ground'
+
+
+def water_section(bundle, feats, summary, free):
+    """The water the data shows (the walkable stage's water that floor touches, and the surveyor's visible water
+    not in it), each with what the game map shows there. [] when there is none."""
+    import shapely
+    s = bundle.frame()['s']
+    rows, seen = [], []
+    comps = {f['properties'].get('component'): f['geometry'] for f in feats if f['properties']['kind'] == 'water'}
+    gm = game_map(bundle)
+    for w in summary.get('water', []):
+        if not w.get('touches'):    # water no floor touches is hidden under the town (drains, a cistern): not listed
+            continue
+        g = comps.get(w.get('component'))
+        if g is not None:
+            seen.append(g)
+        rows.append((w['area_u2'] / (s * s), w['h'], _bbox(w['bbox']), game_water(gm, g) if g is not None else '-'))
+    near = shapely.union_all(seen) if seen else None
+    for x in free:
+        if near is not None and x['geom'].intersection(near).area > 0.5 * x['geom'].area:
+            continue
+        rows.append((x['area'], x['h'], _bbox(x['geom'].bounds), game_water(gm, x['geom'])))
+    if not rows:
+        return []
+    return ['', '## Water', '', 'Water the data shows. Water is cut out of the floor: draw the floor and walls round '
+            'it, no floor over it. Compose draws the decorator\'s water under the floor, so floor drawn over water '
+            'hides it. The data\'s water flag can be wrong (a building filled on the game map, a dry strip): the last '
+            'column says what the game map shows there. Where it shows no water, the flag is unsure: look at both.',
+            '', '| yalm² | height | box (px) | on the game map |', '|---|---|---|---|'] + \
+        [f'| {round(a, 1)} | {h} | {b} | {gm_} |' for a, h, b, gm_ in sorted(rows, key=lambda r: -r[0])]
+
+
 def zone_title(frame, repo):
     from tools.gatherers.cli import zone_name
     return zone_name(repo, frame['zone']) or f'Zone {frame["zone"]}'
@@ -280,7 +403,7 @@ def text(bundle, repo='.'):
     big = [pc for pc in summary.get('pieces', []) if pc['level'] > 0 and pc['area_u2'] >= 2]
     if big:
         edges = bundle.read_features('geometry', 'edges.geojson') if bundle.exists('geometry', 'edges.geojson') else []
-        cross = crossing_pieces(feats, edges)
+        cross = crossing_pieces(feats, edges, bundle)
         lines += ['', 'Upper-level pieces (walkways, bridges, crossbars; the street edge under '
                   'each goes in `walls-hidden`). A piece that **crosses** the street is a bar over it: draw it in '
                   '`floor-L1` as a plain bar from wall to wall, and the street\'s walls under it in `walls-hidden` '
@@ -341,7 +464,7 @@ def text(bundle, repo='.'):
                   'map shows, not the trigger box in `features.geojson`, and nothing else in it. A room\'s floor includes the part nobody '
                   'reaches (behind its counter, under its furniture): see "Floor nobody walks". Rooms the notes '
                   'exclude are not listed. Rooms stacked one above the other get one outline each, even where the '
-                  'outlines cross: `stacked` says which is upper and which room it lies over. `layers` lists the '
+                  'outlines cross: `stacked` says which is upper and which room it lies over, and which room holds two storeys of its own. `layers` lists the '
                   'layers that show the room\'s floor, with the share of it visible in each (the surveyor\'s cover): '
                   'find the room in those layers. `markers` are the markers on the room\'s floor (a stacked room '
                   'shares them with the room under or over it: the marker holds no height). '
@@ -368,15 +491,18 @@ def text(bundle, repo='.'):
     lines += answers_section(bundle)
     free = [x for x in unwalked(bundle, ex_sa, shapely_box_union(ex_boxes), N.floor_reasons(bundle))
             if not x['context']]
+    wet = [x for x in free if x['water']]
+    free = [x for x in free if not x['water']]
     if free:
         lines += ['', '## Floor nobody walks', '', 'Floor the pictures show that no path reaches: a fountain\'s basin, '
                   'the strip behind a counter, a planter, a raised plinth. It is still floor: draw it as floor (in '
-                  'its room\'s outline when it is in a room). Water is the decorator\'s: draw no water. Someone '
+                  'its room\'s outline when it is in a room). Water is not floor, and not in this table. Someone '
                   'else draws later why nobody walks there (a tree, a basin).', '',
                   '| piece | level | room | yalm² | box (px) | reason |', '|---|---|---|---|---|---|']
         lines += [f'| {x["id"]} | {x["level"]} | {x["sub_area"] or ""} | {x["area"]} | {_bbox(x["geom"].bounds)} | '
                   f'{px_text(x["reason"])} |' for x in sorted(free, key=lambda x: -x['area'])]
 
+    lines += water_section(bundle, feats, summary, wet)
     lines += not_floor(summary, [n['id'] for n in N.notes(bundle, 'cartographer')])
 
     warn, unreached = [], []
@@ -401,10 +527,6 @@ def text(bundle, repo='.'):
         warn.append(f'Floor no path reaches ({len(unreached)}): {"; ".join(unreached)}. Where the pictures show it at '
                     'floor height it is in "Floor nobody walks": draw it as floor. The rest (a roof, the top of a '
                     'wall) stays out.')
-    for w in summary.get('water', []):
-        if w.get('touches'):        # water no floor touches is hidden under the town (drains, a cistern): not listed
-            warn.append(f'Water: {yalm2(w["area_u2"])} yalm² at {_bbox(w["bbox"])}, height {w["h"]}. The decorator '
-                        'draws it: draw only the floor and walls round it.')
     if rooms and not trim:
         warn.append(f'{len(rooms)} rooms (see Rooms): not street. Draw each as an outline in `interiors`, open at its doors.')
     for k, area, b, g in behind_doors(feats, door_feats, s):

@@ -468,6 +468,23 @@ class TracedTests(Folder):
         self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--box', 650, 650, 720, 720)['lines']],
                          [self.c])
 
+    def test_lines_under_the_floor_round_them(self):
+        """2026-12-21 (243's F005, F006): list and copy name the lines more than 1.5 yalm under the floor round them,
+        read in the layer's height map beside walls.svg."""
+        import numpy as np
+        from PIL import Image
+        arr = np.zeros((512, 512, 4), np.uint8)
+        arr[..., 0], arr[..., 3] = 51, 255                              # floor at 2.0 everywhere (0 to 10 yalm)
+        Image.fromarray(arr).save(self.path('heightmap.L0.webp'), lossless=True)
+        with open(self.path('heightmap.L0.json'), 'w') as fh:
+            json.dump({'size': [512, 512], 'tiles': None, 'height': {'min': 0.0, 'max': 10.0}}, fh)
+        text = self.run_q('traced', 'list', '--layer', 'L0')
+        self.assertTrue(text.startswith('2 of these 3 lines lie more than 1.5 yalm under the floor round them'), text)
+        self.assertIn(self.a, text.splitlines()[0])
+        self.assertNotIn(self.b, text.splitlines()[0])                 # 1.5 against 2.0: not under
+        out = self.json_q('traced', 'copy', self.a, self.b, '--area', 'market', '--layer', 'L0', '--dry-run')
+        self.assertEqual(list(out['under_floor']), [self.a])
+
     def test_copy_keeps_the_ids_and_skips_what_is_there(self):
         self.assertIn('would add 1', self.run_q('traced', 'copy', '--box', 90, 90, 110, 310, '--area', 'market',
                                                 '--layer', 'L0', '--dry-run'))

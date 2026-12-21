@@ -119,14 +119,17 @@ class GitTests(Sandbox):
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
     def test_mgs_pictures_stay_out_and_the_roles_files_go_in(self):
-        """The pictures mg makes and can make again are left out (the owner, 2026-12-20): those it places, the cell
-        pictures it cuts, compose's preview. The files stay in the folder; everything the role writes is committed."""
+        """The pictures a command makes and can make again are left out (the owner, 2026-12-20 and 2026-12-21): those
+        mg places, the cell pictures it cuts, compose's preview, the crops and sheets in views/, pictures drawn in
+        scratch/. The files stay in the folder; everything the role writes by hand is committed."""
         pics = [rel for rel in os.listdir(self.folder) if rel.endswith(('.webp', '.png', '.npy'))]
         self.assertTrue(pics)
         self.assertFalse(set(pics) & set(self.git('ls-files').split()), pics)
-        mg_made = [('views', 'cells', 'H-8', 'sheet.webp'), ('views', 'blocks', 'b1.png'), ('preview', 'map.png')]
-        mine = [('views', 'mine.png'), ('out', 'drawing.svg'), ('scratch', 'try.py'), ('views', 'cells', 'index.json'),
-                ('preview', 'map.svg')]
+        mg_made = [('views', 'cells', 'H-8', 'sheet.webp'), ('views', 'blocks', 'b1.png'), ('preview', 'map.png'),
+                   ('preview', 'map.svg'), ('views', 'mine.png'), ('views', 'crop.json'), ('views', 'z', 'a.jpg'),
+                   ('views', 'cells', 'index.json'), ('scratch', 'plot.png'), ('scratch', 'tools', '__pycache__', 'a.pyc')]
+        mine = [('out', 'drawing.svg'), ('out', 'notes.md'), ('scratch', 'try.py'), ('scratch', 'cut.svg'),
+                ('scratch', 'walls.json'), ('views', 'notes.md')]
         for parts in mg_made + mine:
             os.makedirs(self.path(*parts[:-1]), exist_ok=True)
             with open(self.path(*parts), 'w') as fh:
@@ -209,12 +212,12 @@ class GitTests(Sandbox):
     def test_l11_looks_into_the_history(self):
         """An art file committed and deleted stays in the history; one in .git/ too; a .git that is a link is no
         repository of the sandbox's."""
-        with open(self.path('scratch', 'art.png'), 'w') as fh:
+        with open(self.path('scratch', 'art.svg'), 'w') as fh:
             fh.write('x')
         sandgit.commit(self.folder, 'oops')
-        os.remove(self.path('scratch', 'art.png'))
+        os.remove(self.path('scratch', 'art.svg'))
         sandgit.commit(self.folder, 'gone')
-        self.assertIn('scratch/art.png (in the .git history): an art file',
+        self.assertIn('scratch/art.svg (in the .git history): an art file',
                       sandbox.verify(self.folder, self.repo.root, pin=False))
         with open(self.path('.git', 'art.webp'), 'w') as fh:
             fh.write('x')
@@ -412,10 +415,20 @@ class AgentInTests(Sandbox):
         with self.assertRaises(SystemExit):
             sandbox.build(self.b, self.repo.root, pin=False, force=True)
 
-    def test_walkable_in_the_sandbox_fails_verify(self):
+    def test_the_walkable_floor_is_an_input(self):
+        """walkable.geojson (Akaden, 2026-12-20): its walkways and rooms in px, and a picture per level; the checks'
+        floor (edges.geojson) stays out."""
+        man = sandbox.read_manifest(self.folder)
+        self.assertIn('walkable.floor-L0.png', man)
+        with open(self.path('walkable.geojson')) as fh:
+            doc = json.load(fh)
+        self.assertEqual({f['properties']['kind'] for f in doc['features']} - {'walkable', 'interior'}, set())
+        self.assertEqual(doc['features'][0]['geometry']['coordinates'][0][0], [880, 80])     # map units (220, 20) x 4
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
         os.chmod(self.folder, 0o755)
-        shutil.copyfile(os.path.join(self.b.zone, 'walkable.geojson'), self.path('walkable.geojson'))
-        self.assertTrue(any('walkable.geojson' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
+        with open(self.path('edges.geojson'), 'w') as fh:
+            fh.write('{}')
+        self.assertTrue(any('edges.geojson' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
 
     def test_frame_and_exits(self):
         with open(self.path('frame.json')) as fh:
@@ -1388,7 +1401,7 @@ class RefreshTests(Sandbox):
         with open(self.path('scratch', 'floor.geojson'), 'w') as fh:
             fh.write('{}')
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
-        with open(self.path('scratch', 'walkable.geojson'), 'w') as fh:
+        with open(self.path('scratch', 'edges.geojson'), 'w') as fh:
             fh.write('{}')
         self.assertTrue(sandbox.verify(self.folder, self.repo.root, pin=False))
 
@@ -1544,9 +1557,11 @@ class SurveyorTests(Sandbox):
         with open(os.path.join(folder, 'surveyor.notes.json')) as fh:
             self.assertEqual(json.load(fh)['notes'][0]['applies_to'], {'box': [1, 2, 3, 4], 'box_mu': [1, 2, 3, 4]})
         for rel in ('skill/SKILL.md', 'surveyor.notes.json', 'trim.json', 'frame.json',
-                    'gamemap.webp', 'gamemap.json'):
+                    'gamemap.webp', 'gamemap.json', 'brief.md', 'walkable.geojson', 'walkable.floor-L0.png'):
             self.assertIn(rel, man, rel)
-        for rel in ('brief.md', 'ximap.py', 'svgedit.py', 'features.geojson', 'texturemap.L0.webp', 'skill/labels.md',
+        with open(os.path.join(folder, 'walkable.geojson')) as fh:                     # in map units, as its folder
+            self.assertEqual(json.load(fh)['features'][0]['geometry']['coordinates'][0][0], [220, 20])
+        for rel in ('ximap.py', 'svgedit.py', 'features.geojson', 'texturemap.L0.webp', 'skill/labels.md',
                     'rooms.geojson'):                                  # the rooms' floors: SPEC 22.8, not for it
             self.assertNotIn(rel, man, rel)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
