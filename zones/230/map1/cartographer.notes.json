@@ -3,27 +3,11 @@
  "role": "cartographer",
  "notes": [
   {
-   "id": "no-residential-approach",
-   "by": "Akaden",
-   "at": "2026-12-18",
-   "kind": "draw",
-   "text": "Do not draw the floor past the Residential Area exit (`floor-36` in `context`, north-east of Lion Square). That exit leads to the Mog House, not a road: end the street at the zone line.",
-   "why": "owner review of PR #34",
-   "applies_to": {
-    "box": [
-     411.0,
-     99.0,
-     454.0,
-     145.0
-    ]
-   }
-  },
-  {
    "id": "tanners-one-room",
    "by": "Akaden",
    "at": "2026-12-18",
    "kind": "draw",
-   "text": "Tanners' Guild: draw the two stacked rooms (sub-areas 326 and 327, one above the other) as one room outline, the union of their floors, not two crossing outlines. Keep the gallery over the entrance landing as one simple shape with one edge line, and drop the small upper pieces and their stubs and dashes at D-8/c1 and E-8/a3 unless the texture shows a real walkway there.",
+   "text": "Tanners' Guild: draw the two stacked rooms (sub-areas 326 and 327, one above the other) as one room outline, the union of their floors, open at the doors _6e6/_6e7. On this map that replaces the rule of one outline per stacked room. Draw the raised walkway over the entrance landing (L1, D-8/c1 to E-8/a3) as one simple shape with one edge line, and leave out the small L1 pieces at its two ends unless the texture shows a real walkway there.",
    "why": "owner review of PR #34",
    "applies_to": {
     "box": [

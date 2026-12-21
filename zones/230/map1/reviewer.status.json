@@ -4,46 +4,28 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "runner",
-   "at": "2026-12-19",
+   "at": "2026-12-20",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_notes": [
+    "cartographer:tanners-one-room",
+    "decorator:auction-label-side",
+    "decorator:no-auction-block",
+    "decorator:raimbroy-on-room-333"
+   ],
    "rounds": [
     {
      "round": 1,
-     "at": "2026-12-19",
+     "at": "2026-12-20",
      "reviewed": {
-      "decor.svg": "3bf97a55d1e7ad21c02cb77bd60d2e73ab41d800",
-      "drawing.svg": "8bb1c247af36879666f8f82a85e2691a5fb49796",
-      "labels.json": "11667f148272ed25a8a432d7698fd79134c1e1fa",
-      "map.svg": "979a0bdf8404b6a04b7170b3c598e2bc56f2b9a1"
+      "decor.svg": "74604f2c0bc56b14863046c7c4ac660e99b07265",
+      "drawing.svg": "53edc8512de0e130fe9287f4a65189cfe0eef03f",
+      "labels.json": "1a4307f50abf7ae979a3e31591debe970e7e15ca",
+      "map.svg": "4939127c9e3ce63ac26c7799d5323d81d3eed206"
      },
+     "sent_back": true,
      "findings": [
-      {
-       "id": "F001",
-       "agent": "cartographer",
-       "cell": "G-9/b2",
-       "severity": "critical",
-       "category": "wrong",
-       "title": "The arcade between the Westgate street and the Westgate square (G-9/a1 to…"
-      },
-      {
-       "id": "F002",
-       "agent": "cartographer",
-       "cell": "D-8/d2",
-       "severity": "med",
-       "category": "readability",
-       "title": "The Tanners' Guild veranda and porch (D-8/c1 to E-8/a3, px about 520,960 to…"
-      },
-      {
-       "id": "F003",
-       "agent": "decorator",
-       "cell": "L-6/c2",
-       "severity": "med",
-       "category": "readability",
-       "title": "Several short flights are drawn as two long parallel lines across the full…"
-      },
       {
        "id": "F004",
        "agent": "decorator",
@@ -53,314 +35,130 @@
        "title": "The label 'Watchdog Alley' (box 922-1058, 867-939) is laid over the outline…"
       },
       {
-       "id": "F005",
-       "agent": "decorator",
-       "cell": "K-7/d1",
-       "severity": "med",
-       "category": "readability",
-       "title": "The leaders of 'Helbort's Blades' and 'Rosel's Armour Shop' (and nearby that…"
-      },
-      {
-       "id": "F006",
+       "id": "F028",
        "agent": "cartographer",
        "cell": "M-4/c4",
-       "severity": "low",
-       "category": "correctness",
-       "title": "Many walls stop 3 to 6 px short of the wall they meet (svgq lint lists 173…"
-      },
-      {
-       "id": "F007",
-       "agent": "cartographer",
-       "cell": "L-8/b3",
-       "severity": "low",
+       "severity": "med",
        "category": "wrong",
-       "title": "wall-21 (1519-1528, 1028-1034) and wall-32 (1519-1528, 1052-1058) are two…"
+       "title": "The residential exit zmr0 is drawn shut by a wall"
       },
       {
-       "id": "F008",
+       "id": "F029",
        "agent": "cartographer",
-       "cell": "B-6/a2",
-       "severity": "low",
-       "category": "correctness",
-       "title": "Count Caffaule's manor room (sub-area 335, floor-395, outline 173-270 x…"
+       "cell": "D-8/c1",
+       "severity": "med",
+       "category": "wrong",
+       "title": "Stray traced bits on the Tanners' walkway, against note tanners-one-room"
       },
       {
-       "id": "F009",
+       "id": "F030",
        "agent": "cartographer",
-       "cell": "I-11/c2",
+       "cell": "F-6/c3",
        "severity": "low",
-       "category": "correctness",
-       "title": "In the stable square, wall-57 starts with a loose stub at about (1150-1163,…"
+       "category": "readability",
+       "title": "Tiny closed wall triangles read as arrow symbols"
+      },
+      {
+       "id": "F031",
+       "agent": "decorator",
+       "cell": "E-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Raimbroy's Grocery leader grazes the courtyard lawn"
+      },
+      {
+       "id": "F032",
+       "agent": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Floor past the exits draws at full strength, not faint"
       }
      ],
-     "sent_back": true,
+     "notes": {
+      "cartographer:tanners-one-room": "7ebbbfedd1f0",
+      "decorator:auction-label-side": "ece35dcd5a3f",
+      "decorator:no-auction-block": "8c2dd7f5f2ad",
+      "decorator:raimbroy-on-room-333": "3509bd7b2066"
+     },
      "redo": [
       "cartographer",
       "decorator",
-      "compose",
-      "check"
+      "compose"
      ],
      "done": [
       "cartographer",
       "decorator",
-      "compose",
-      "check"
+      "compose"
      ]
     },
     {
      "round": 2,
-     "at": "2026-12-19",
+     "at": "2026-12-20",
      "reviewed": {
-      "decor.svg": "9dbb49922810b46f8b36444ddbc0f64b934194ff",
-      "drawing.svg": "c01a368c5b7d0badbedec809975fb37e1b2e3bd9",
-      "labels.json": "a5485274506475b6962908ab55c4e7b43552d466",
-      "map.svg": "d10f8fbab0258db7b87539469e6fecd46f1fd4d7"
+      "decor.svg": "3c99915179dff6880a8adbf7ade90b98cb9954be",
+      "drawing.svg": "ce8d562ff13f38ea2f4926a45832a827363412de",
+      "labels.json": "aa7d6483103f2464bcb0f4e1640dff1ef91b9dce",
+      "map.svg": "97798234577505203ba8572bdf34aca5b1e249c0"
      },
+     "sent_back": false,
      "findings": [
       {
-       "id": "F010",
+       "id": "F030",
        "agent": "cartographer",
-       "cell": "L-7",
-       "severity": "high",
-       "category": "missing",
-       "title": "The raised walkway along the west face of the block east of the sunken Lion…"
-      },
-      {
-       "id": "F011",
-       "agent": "cartographer",
-       "cell": "F-7",
-       "severity": "high",
-       "category": "wrong",
-       "title": "wall-247 is a solid wall at x 717.4, y 830.5-847.4."
-      },
-      {
-       "id": "F005",
-       "agent": "decorator",
-       "cell": "J-7",
-       "severity": "med",
-       "category": "readability",
-       "title": "Repeats review-1-1-05 in a new form."
-      },
-      {
-       "id": "F012",
-       "agent": "decorator",
-       "cell": "F-7",
-       "severity": "med",
-       "category": "readability",
-       "title": "The three flight.ring-n treads (y 832, 840 and 848, x 713-744) lie on the L1…"
-      },
-      {
-       "id": "F002",
-       "agent": "cartographer",
-       "cell": "D-8",
-       "severity": "med",
-       "category": "readability",
-       "title": "Repeats review-1-1-02."
-      },
-      {
-       "id": "F013",
-       "agent": "cartographer",
-       "cell": "F-8",
-       "severity": "med",
-       "category": "readability",
-       "title": "15 solid walls lie exactly on top of hidden walls, so edges that should be…"
-      },
-      {
-       "id": "F014",
-       "agent": "decorator",
-       "cell": "B-6",
-       "severity": "low",
-       "category": "wrong",
-       "title": "Repeats review-1-1-08."
-      },
-      {
-       "id": "F015",
-       "agent": "cartographer",
-       "cell": "L-6",
-       "severity": "low",
-       "category": "wrong",
-       "title": "Small kerb and bench boxes are drawn as walls, like the brackets removed for…"
-      },
-      {
-       "id": "F016",
-       "agent": "cartographer",
-       "cell": "F-8",
+       "cell": "F-6/c3",
        "severity": "low",
        "category": "readability",
-       "title": "18 solid walls are under 6 px long and read as specks: wall-61, 162, 237,…"
+       "title": "Tiny closed wall triangles read as arrow symbols"
       },
       {
-       "id": "F017",
-       "agent": "cartographer",
-       "cell": "J-11",
-       "severity": "low",
-       "category": "wrong",
-       "title": "The stable square's outer wall has two 8 px gaps that open onto ground that…"
-      },
-      {
-       "id": "F018",
+       "id": "F031",
        "agent": "decorator",
-       "cell": "I-10",
+       "cell": "E-7/d3",
        "severity": "low",
-       "category": "design",
-       "title": "The gold auction-hall landmark is outlined 3-5 px inside the cartographer's…"
+       "category": "readability",
+       "title": "Raimbroy's Grocery leader grazes the courtyard lawn"
       },
       {
-       "id": "F019",
+       "id": "F032",
+       "agent": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Floor past the exits draws at full strength, not faint"
+      },
+      {
+       "id": "F033",
        "agent": "cartographer",
-       "cell": "I-8",
+       "cell": "M-6/c1",
        "severity": "low",
-       "category": "missing",
-       "title": "The two Victory Square lawn beds (H-8/c4 to I-9, I-8/c4 to J-9) sit about 2…"
-      },
-      {
-       "id": "F020",
-       "agent": "decorator",
-       "cell": "E-8",
-       "severity": "low",
-       "category": "missing",
-       "title": "Two side-by-side stair flights at E-8/c1-d2 (x 653-680, y 956-1000) rise…"
+       "category": "correctness",
+       "title": "Dropping every wall of 10 px or less opened two corners"
       }
      ],
-     "sent_back": true,
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose",
-      "check"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose",
-      "check"
-     ]
-    },
-    {
-     "round": 3,
-     "at": "2026-12-19",
-     "reviewed": {
-      "decor.svg": "3ac8412ee6d19a5af7e29644624b887fb326d876",
-      "drawing.svg": "03ae4cac70997b997ff07a410a1aca52608a0f2b",
-      "labels.json": "20a11cd5528a88c84a68192b1e24286c606ec766",
-      "map.svg": "eb616eaff1bcee61db47d85eaabfd6ded090417f"
-     },
-     "findings": [
-      {
-       "id": "F021",
-       "agent": "decorator",
-       "cell": "K-7",
-       "severity": "high",
-       "category": "correctness",
-       "title": "Rosel's Armour Shop label (box 1235-1354 x 850-957 px) sits level with room…"
-      },
-      {
-       "id": "F018",
-       "agent": "decorator",
-       "cell": "I-10",
-       "severity": "med",
-       "category": "wrong",
-       "title": "Owner note no-auction-block not followed: auction-house.hall (1050-1254 x…"
-      },
-      {
-       "id": "F022",
-       "agent": "decorator",
-       "cell": "H-11",
-       "severity": "med",
-       "category": "correctness",
-       "title": "Owner note auction-label-side not followed: the South Auction House label was…"
-      },
-      {
-       "id": "F023",
-       "agent": "decorator",
-       "cell": "D-8",
-       "severity": "med",
-       "category": "missing",
-       "title": "Owner note tanners-one-flight not followed: the tanners-guild group has no…"
-      },
-      {
-       "id": "F024",
-       "agent": "decorator",
-       "cell": "D-8",
-       "severity": "med",
-       "category": "readability",
-       "title": "Owner note tanners-one-flight, doors part, not followed: door symbols…"
-      },
-      {
-       "id": "F025",
-       "agent": "decorator",
-       "cell": "E-7",
-       "severity": "med",
-       "category": "readability",
-       "title": "Raimbroy's Grocery leader runs from the text at (557,554) as a straight…"
-      },
-      {
-       "id": "F026",
-       "agent": "decorator",
-       "cell": "D-8",
-       "severity": "med",
-       "category": "readability",
-       "title": "Three labels are squeezed against lines, each 2-3 px clear where about half a…"
-      },
-      {
-       "id": "F002",
-       "agent": "cartographer",
-       "cell": "D-8",
-       "severity": "med",
-       "category": "readability",
-       "title": "Owner note tanners-one-room partly followed: the room is now one union…"
-      },
-      {
-       "id": "F027",
-       "agent": "decorator",
-       "cell": "E-8",
-       "severity": "low",
-       "category": "correctness",
-       "title": "Owner note raimbroy-on-room-333 partly followed: the label now names room…"
-      },
-      {
-       "id": "F009",
-       "agent": "cartographer",
-       "cell": "I-11",
-       "severity": "low",
-       "category": "correctness",
-       "title": "wall-58 still starts with a free 13 px stub (1163,1391)-(1163,1404) on the…"
-      },
-      {
-       "id": "F015",
-       "agent": "cartographer",
-       "cell": "L-6",
-       "severity": "low",
-       "category": "wrong",
-       "title": "wall-203 is three sides of an inner diamond (1528-1544 x 798-814 px, data-h…"
-      }
-     ],
-     "sent_back": true,
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose",
-      "check"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose",
-      "check"
-     ]
+     "notes": {
+      "cartographer:tanners-one-room": "7ebbbfedd1f0",
+      "decorator:auction-label-side": "ece35dcd5a3f",
+      "decorator:no-auction-block": "8c2dd7f5f2ad",
+      "decorator:raimbroy-on-room-333": "3509bd7b2066"
+     }
     }
    ],
    "end": {
-    "at": "2026-12-19",
-    "how": "3 reviews, and the fixes for the last one made",
+    "at": "2026-12-20",
+    "how": "review 2: no open med+",
     "seen": [
-     "cartographer:no-residential-approach",
      "cartographer:tanners-one-room",
      "decorator:auction-label-side",
      "decorator:no-auction-block",
-     "decorator:tanners-one-flight",
      "decorator:raimbroy-on-room-333"
     ],
+    "notes": {
+     "cartographer:tanners-one-room": "7ebbbfedd1f0",
+     "decorator:auction-label-side": "ece35dcd5a3f",
+     "decorator:no-auction-block": "8c2dd7f5f2ad",
+     "decorator:raimbroy-on-room-333": "3509bd7b2066"
+    },
     "inputs": {
      "surveyor": {
       "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
@@ -368,20 +166,20 @@
       "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
      },
      "cartographer": {
-      "cartographer.notes.json": "66eebca6cbac74029d7f32c835616fa78abe59c0",
+      "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
       "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
       "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
       "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-      "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+      "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
       "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
      },
      "decorator": {
-      "decorator.notes.json": "54a1f6bf0603cf155e51b208556bb9b9678c5ecf",
-      "drawing.svg": "14ec26be16a9f1b3c61327f04de3c0650367f028",
+      "decorator.notes.json": "b6b39cb21a9071be6543a66632990bf7c629616d",
+      "drawing.svg": "ce8d562ff13f38ea2f4926a45832a827363412de",
       "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
       "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
       "frame.json": "a502ddda98cbb3a7ddb52db71c9251cd50d2eed7",
-      "trim.json": "822dfa629a0ee991d909b94b355f884dad3f6456",
+      "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
       "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
      }
     }
@@ -391,33 +189,23 @@
  "history": [
   {
    "by": "runner",
-   "at": "2026-12-19",
-   "what": "loop 1 started: after the decorator"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-19",
-   "what": "loop 1 review 1: 9 findings, sent back from the cartographer"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-19",
-   "what": "loop 1 review 2: 13 findings, sent back from the cartographer"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-19",
-   "what": "loop 1 review 3: 11 findings, sent back from the cartographer"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-19",
-   "what": "loop 1 completed: 3 reviews, and the fixes for the last one made"
-  },
-  {
-   "by": "Bev",
    "at": "2026-12-20",
-   "what": "the reviews of before 2026-12-19 moved to findings.json; the recorded blobs of the notes files follow"
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 review 1: open for the roles: 3 med, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 review 2: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 2 completed: review 2: no open med+"
   }
  ]
 }
