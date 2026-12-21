@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -97,8 +97,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-20",
+     "reviewed": {
+      "decor.svg": "7299907bdef8b84f8c28b2f7a1ba80877f74a655",
+      "drawing.svg": "01fa37b49069fc2d18b8e2e1e442a4d60fa3c038",
+      "labels.json": "a55e59219400e6b8d8126e19a19ba0191fbea51c",
+      "map.svg": "e4ba509ef7a4d20978734ca531ea8cc5cea64b81"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F009",
+       "agent": "cartographer",
+       "cell": "H-6/c1",
+       "severity": "low",
+       "category": "missing",
+       "title": "Walkway edge left open over the cellar door at x 1027-1034"
+      }
+     ],
+     "notes": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-20",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+      "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+      "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+     },
+     "cartographer": {
+      "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+      "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+      "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+      "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
+      "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+     },
+     "decorator": {
+      "drawing.svg": "01fa37b49069fc2d18b8e2e1e442a4d60fa3c038",
+      "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+      "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+      "frame.json": "d8f7da27d7f1e5e7fd15cffb70b0284647648d20",
+      "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
+      "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -111,6 +161,16 @@
    "by": "reviewer",
    "at": "2026-12-20",
    "what": "loop 1 review 1: open for the roles: 3 high, 1 med, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 1 review 2: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-20",
+   "what": "loop 1 completed: review 2: no open med+"
   }
  ]
 }

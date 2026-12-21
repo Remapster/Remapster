@@ -1,11 +1,11 @@
-# Review 1, map 234 (Bastok Mines)
+# Review 2, map 234 (Bastok Mines)
+
+All eight findings from review 1 are fixed. There is one new low finding (a 7 px gap in the walkway edge above cellar door _6i1).
 
 What I am unsure of:
 
-- **Ore Street access.** I am sure the trench is drawn closed off: reach finds it cut off, and walls cross the ramp, the stair and both walkways. I am less sure exactly which openings are right. The west plank ramp at [976,723,1037,755] is clear in 3D. The smaller slopes in height L1 at [1145,770,1165,810] and [1215,800,1240,818], and the stairwell at [1179,742,1214,795], may be more ways down; I asked the cartographer to look at them, not to open them blindly.
-- **Cellar 264's walls under the north walkway.** I read wall-t4a460, wall-t3a6b4 and the head of wall-t21615 as the -7 cellar front seen through the walkway. If they are a real railing at street height, the finding is wrong. Height L0 shows the walkway unbroken there.
-- **Room 268 and door _6i3.** The brief lists _6i3 for both 263 and 268. I took it to be 263's door (it is at street height), so I left 268's closed outline alone.
-- **Zeruhn mound.** It has two uneven lines 13 px apart where the game map draws one. Only the outer one carries a measured drop. I left it as a coverage remark, not a finding.
-- **Depot SW wedge (F-9).** This is floor at 14 to 20 yalm that the brief says nobody reaches, drawn closed. It could be a roof rather than floor; the game map shows only a line there.
-- **South Auction House label.** It sits on the plaza about 80 px south of the building with no leader. It reads fine to me, but someone may want it closer.
-- The decorator's handoffs (gate pillars on the wall caps, depot drawn as a building not water, shop leaders crossing two lines, gold on rooms) and the cartographer's (room 259 drawn closed as a whole hall, stable outline, mog exit, context cuts) all look right, and I accepted them as they are.
+- **Reach still reports the Ore Street trench as islands.** It splits the trench at every bridge's solid side edges (the stair bar floor-107, floor-14, floor-15, floor-108). The cartographer says reach treats all levels as one plane. On the map the trench reads as one street running on under the bars, and the ramp at x 976 is open, so I closed F002. If reach is meant to understand floor-L1 bars, this needs a look by the owner, not the cartographer.
+- **The stairwell at [1179,742,1214,818].** The new deck, landing and stairs are plausible, but I could not tell from above exactly where the stair top is. I took the cartographer's account (walkway to deck to landing, then down south under the deck).
+- **The cellar door gap (new, low).** I read _6i1 as a door at -7 under the walkway, so the walkway edge above it should be continuous. If the cellar is in fact entered from the walkway down a stair, the gap is right.
+- **Chocobo leader anchor.** It is now off the small data floor of room 261 but inside the drawn stable outline. I accepted that, given the stable-outline handoff.
+- Still open from review 1: the doubled lines round the Zeruhn mound, and the South Auction House label sitting about 80 px from the building. I left both as remarks.
