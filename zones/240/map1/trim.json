@@ -1,0 +1,184 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "street",
+   "why": "the port's streets, piers and the rooms on the ground",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree canopy, roofs and arches over the street"
+    }
+   ]
+  },
+  {
+   "name": "upper",
+   "why": "walkways and upper floors over the street",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "main",
+     "level": 2
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree canopy and roofs over the upper floors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      100.4,
+      186.9,
+      114.8,
+      210.1
+     ],
+     "h": [
+      10.4,
+      21.0
+     ],
+     "why": "the warehouse roof at Fishmonger Landing: a thatched roof level with the cliff top, not a floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      89.6,
+      226.5,
+      95.7,
+      232.4
+     ],
+     "h": [
+      11.75,
+      15.35
+     ],
+     "why": "the crown of the palm by the Fishermen Guild pier"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      163.6,
+      172.5,
+      169.9,
+      178.8
+     ],
+     "h": [
+      10.35,
+      11.75
+     ],
+     "why": "ornaments on the Consulate of Bastok roof"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      139.4,
+      209.0,
+      161.4,
+      215.8
+     ],
+     "h": [
+      10.45,
+      10.85
+     ],
+     "why": "lamp posts at the top of the Orastery stairs"
+    }
+   ]
+  },
+  {
+   "name": "rooms",
+   "why": "the shops and rooms under the Orastery terrace, the Air Travel Agency roof and the ships",
+   "target": [
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa412",
+     "h": [
+      2,
+      4.9
+     ]
+    },
+    {
+     "source": "sa413",
+     "h": [
+      2,
+      4.9
+     ]
+    },
+    {
+     "source": "sa416",
+     "h": [
+      2,
+      4.9
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "roofs and canopy over the rooms"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:111",
+      "0:868",
+      "0:254",
+      "0:871",
+      "0:259"
+     ],
+     "why": "the shells of the Orastery and the Air Travel Agency, whose terrace and roof lie over the rooms"
+    }
+   ]
+  },
+  {
+   "name": "holds",
+   "why": "the lower storeys of the ships' cabins and of the lighthouse room, under their own upper floors",
+   "target": [
+    {
+     "source": "sa412",
+     "h": [
+      2,
+      4.9
+     ]
+    },
+    {
+     "source": "sa413",
+     "h": [
+      2,
+      4.9
+     ]
+    },
+    {
+     "source": "sa416",
+     "h": [
+      2,
+      4.9
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 4.9,
+     "why": "the cabin decks and the lighthouse room's upper storey over the lower floors"
+    }
+   ]
+  }
+ ]
+}
