@@ -54,6 +54,8 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 
 Use `mg view` when the pictures disagree: is it a cart, a roof or a kerb, and how do the levels join? A report's line is a place to look, not a finding.
 
+`--filter dark` on `xi crop` (texture and game map) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./xi crop -h`). Use them where they help; the colours are then not the real ones.
+
 ## What to look for
 
 When sources differ, people's notes come first, then the data (height, texture, walls), then the game map's composition.

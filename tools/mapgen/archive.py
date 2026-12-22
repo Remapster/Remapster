@@ -37,6 +37,7 @@ import shutil
 import subprocess
 import tarfile
 
+from . import filteruse
 from .bundle import Bundle, local_settings, map_parts, work_root
 from .imgio import atomic_write
 
@@ -326,6 +327,7 @@ def _finish(bundle, src, today=None):
         _same(tmp, src, top)
         if _state(src) != was:                       # by a process that was in the folder
             raise tarfile.TarError('something was written there meanwhile')
+        filteruse.keep(src, folder)
         atomic_write(mark, os.path.basename(path))    # if it has that name, it is whole: `recover` makes no second one
         os.replace(tmp, path)
         _sync(folder)

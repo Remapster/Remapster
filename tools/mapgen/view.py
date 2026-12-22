@@ -39,6 +39,7 @@ import numpy as np
 from PIL import Image
 
 from . import imgio, mmb
+from .agent import ximap as X
 from .bundle import Bundle, work_root
 
 DRAWING = 2048               # px a side of the map's drawing space
@@ -394,16 +395,17 @@ def inside(path, folder):
     return os.path.commonpath([path, folder]) == folder
 
 
-def default_name(x, y, yaw, pitch, level, height):
+def default_name(x, y, yaw, pitch, level, height, filt=None):
     where = f'L{level}' if level is not None else (f'h{height:g}' if height is not None else 'low')
-    return f'view_{x:g}_{y:g}_yaw{yaw:g}_pitch{pitch:g}_{where}.png'
+    return f'view_{x:g}_{y:g}_yaw{yaw:g}_pitch{pitch:g}_{where}{"-" + filt.tag if filt else ""}.png'
 
 
-def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=None, out=None, client=None):
-    """Render one view; returns its sidecar (camera, timings, path)."""
+def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=None, out=None, client=None,
+        filt=None):
+    """Render one view, with the ximap.Filter `filt` on it; returns its sidecar (camera, timings, path)."""
     from .extract import scene
     t0 = time.time()
-    name = default_name(*at, yaw, pitch, level, height)
+    name = default_name(*at, yaw, pitch, level, height, filt)
     path = sandbox_out(bundle, name, out) or out or os.path.join(bundle.root, 'views', name)
     if inside(path, bundle.repo) and not inside(path, work_root(bundle.repo)):
         raise ValueError(f'{path} is in the repository: renders are Square Enix data and stay in the work root')
@@ -424,14 +426,22 @@ def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=N
     rgb = render(sc.placed, sc.lookup, mvp, size)
     t_render = time.time() - t1
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    Image.fromarray(rgb).save(path)
+    img = Image.fromarray(rgb)
+    if filt:
+        img = X.sourced(Image.fromarray(filt.apply(rgb)), f'{filt.text}, not the real colours')
+    img.save(path)
     side = {'map': bundle.map, 'at_px': [x, y], 'at_cell': cell_name(x, y), 'yaw': yaw, 'pitch': pitch, 'fov': fov, 'size': list(size),
             'eye_world_xnh': [round(v, 3) for v in eye], 'stands_on': stand,
             'floor_h': None if floor_h is None else round(floor_h, 3), 'floors_here': here, 'height_given': height is not None,
             'instances': len(sc.placed), 'scene_s': round(t_scene, 2), 'render_s': round(t_render, 2),
-            'total_s': round(time.time() - t0, 2), 'png': os.path.abspath(path)}
+            'total_s': round(time.time() - t0, 2), 'png': os.path.abspath(path),
+            **({'filter': filt.record} if filt else {})}
     with open(os.path.splitext(path)[0] + '.json', 'w', encoding='utf-8') as fh:
         json.dump(side, fh, indent=1)
+    if filt:
+        sandbox = os.environ.get(SANDBOX_ENV) or None
+        X.log_use(os.path.dirname(os.path.abspath(sandbox)) if sandbox else bundle.root, sandbox, 'view', bundle.map, filt,
+                  types=['view'], at_px=[x, y], yaw=yaw, pitch=pitch)
     return side
 
 
@@ -447,6 +457,8 @@ EPILOG = '''conventions:
 output     <work root>/runs/<zone>/map<N>/views/view_<X>_<Y>_yaw<..>_pitch<..>_<level>.png and a .json sidecar
            with the camera; through a sandbox's mg, the sandbox's views/. Renders are Square Enix data: never commit
            them or attach them to GitHub.
+filters    --filter and the single values work on the whole picture, sky included; the name, the sidecar and a line
+           at the bottom say so. Local contrast goes by 128 px parts of the picture, so a spot changes with the view
 geometry   every zone and sub-area mesh, roofs and overhangs included (the untrimmed scene, cached as scene.pkl
            in the map's cache folder; the first view of a map decodes the DATs)'''
 
@@ -472,7 +484,12 @@ def main(argv=None):
     p.add_argument('--out', help='the PNG to write (outside the repository; default under the run\'s views/, or the '
                    'sandbox\'s views/ through its mg)')
     p.add_argument('--client', help='FFXI install folder, for the first view of a map (default as mapgen)')
+    X.add_filters(p)
     a = p.parse_args(argv)
+    try:
+        filt = X.filter_of(a)
+    except X.Wrong as e:
+        p.error(str(e))
     if not 1 <= a.fov <= 170:
         p.error('--fov must be between 1 and 170 degrees')
     if not (16 <= a.size[0] <= 4096 and 16 <= a.size[1] <= 4096):
@@ -490,7 +507,7 @@ def main(argv=None):
         from tools.gatherers.dat import Client
         client = Client(a.client)
     try:
-        side = run(bundle, a.at, a.yaw, a.pitch, a.fov, a.size, a.level, a.height, a.out, client)
+        side = run(bundle, a.at, a.yaw, a.pitch, a.fov, a.size, a.level, a.height, a.out, client, filt)
     except ValueError as e:
         raise SystemExit(f'view: {e}') from None
     lev = 'given' if side['floor_h'] is None else f'{side["stands_on"]} floor {side["floor_h"]:g} + {EYE:g}'
