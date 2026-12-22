@@ -1,0 +1,112 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (halls 0.995, trapdoor-room 0.981; all floor 0.984); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+    "frame.json": "6b1ba90352d3da29cdf48ebaf68e2e45c21f7b19",
+    "walkable.geojson": "946c99a25fd53ee5728ca6944754674dacdae64c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trapdoor-room",
+   "text": "A sealed room at height -24 over the north end of the low east corridor (-40). It has no way out at the sides: its only door, _47d at px (1184, 1064), is a trapdoor in its floor down to the corridor, so its outline needs no gap. It is alone on the layer trapdoor-room; halls shows the corridor under it, which ends at v 264. The small hole at its middle is a stone pillar, not a pit.",
+   "applies_to": {
+    "box": [
+     292,
+     259,
+     300,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "removed-from-halls",
+   "text": "The trim removes no shape that the game's map draws. The game's map shows the low east corridor as a plain strip and does not draw the trapdoor room over it, so on halls that room is absent on purpose.",
+   "applies_to": {
+    "box": [
+     292,
+     259,
+     300,
+     269
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pool",
+   "text": "The dark round shape in the middle of the big hall is a pool with a raised stone rim, not a hole left by the trim. The game's map draws plain floor there.",
+   "applies_to": {
+    "box": [
+     250,
+     266,
+     262,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "niche-ledges",
+   "text": "The four small square rooms have ledges about 4 yalm over their floor along the outer walls and in the corners. The data counts them as floor, but nothing climbs to them. The white slivers in the corners are cut wall. Draw these rooms by the floor inside the ledges, as the walkable floor has it. The rooms are at map units (232, 168), (232, 264), (248, 296) and (264, 296).",
+   "applies_to": {
+    "box": [
+     228,
+     164,
+     268,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+    "frame.json": "6b1ba90352d3da29cdf48ebaf68e2e45c21f7b19",
+    "walkable.geojson": "946c99a25fd53ee5728ca6944754674dacdae64c"
+   },
+   "outputs": {
+    "trim.json": "d2240080384489763e5ce2ee595842875ca8a225"
+   }
+  }
+ ]
+}
