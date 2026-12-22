@@ -23,6 +23,7 @@ from PIL import Image
 FORMAT = 'remapster-raster/1'
 MAX_SIDE = 16383          # the WebP limit; larger images are tiled
 TILE = 8192               # tile side
+SMALL = 2048              # file side of a picture the tools cut from again and again (the texture maps)
 WRITERS = 2               # tiles encoded at once while the next is drawn (Pillow lets go of the GIL for it)
 WEBP = {'format': 'WEBP', 'lossless': True, 'exact': True, 'method': 1}
 # The texture maps (cached, never committed): lossless WebP's `quality` is its effort, 80 unless given. At 0 an 8192 px
@@ -105,22 +106,36 @@ class Encoders:
         self.pool.shutdown(wait=True)
 
 
-def write_parts(folder, name, shape, channels, part, meta, empty=None, webp=WEBP):
+def _files(part, rows, cols, small):
+    """(suffix, x, y, w, h, pixels or None) of each file to write: the parts, cut in files of `small` px when given."""
+    for suffix, x, y, w, h in windows(rows, cols):
+        px = part(x, y, w, h)
+        if not small or px is None:
+            yield suffix, x, y, w, h, px
+            continue
+        for v in range(0, h, small):
+            for u in range(0, w, small):
+                yield (f'{(y + v) // small}_{(x + u) // small}', x + u, y + v, min(small, w - u), min(small, h - v),
+                       px[v:v + small, u:u + small])
+
+
+def write_parts(folder, name, shape, channels, part, meta, empty=None, webp=WEBP, small=None):
     """As write_image, for an image made one part at a time: part(x, y, w, h) returns the (h, w, channels) uint8
     pixels of one window of `windows(*shape)`. The parts are asked for in order, on the caller's thread, and encoded
     beside it, at most WRITERS at a time. `empty`: the colour of a 3-channel image where it shows nothing. A tile that
     is all `empty` is not written, and part may return None for one it knows to be so without drawing it; the
     sidecar's `empty` lists them, so they read as they would have. `webp`: the encoder's settings (TEXTURE for texture
-    maps)."""
+    maps). `small`: the side of the files, when a part is to be written in several: a crop then decodes little more
+    than it shows. The parts are drawn as without it."""
     with Encoders() as encoders:
-        return start_parts(folder, name, shape, channels, part, meta, encoders, empty, webp)()
+        return start_parts(folder, name, shape, channels, part, meta, encoders, empty, webp, small)()
 
 
-def start_parts(folder, name, shape, channels, part, meta, encoders, empty=None, webp=WEBP):
+def start_parts(folder, name, shape, channels, part, meta, encoders, empty=None, webp=WEBP, small=None):
     """write_parts with the Encoders of several images: draws every part now, and returns a function that waits for
     this image's files and writes its sidecar (the sidecar, as write_parts)."""
     rows, cols = shape
-    tiled = tile_layout(rows, cols) is not None
+    tiled = tile_layout(rows, cols) is not None or bool(small and max(rows, cols) > small)
     files, tiles, blank, writing = [], [] if tiled else None, [], []
 
     def store(px, p):
@@ -132,8 +147,7 @@ def start_parts(folder, name, shape, channels, part, meta, encoders, empty=None,
                     return False
         atomic_write(p, data)
         return True
-    for suffix, x, y, w, h in windows(rows, cols):
-        px = part(x, y, w, h)
+    for suffix, x, y, w, h, px in _files(part, rows, cols, small if tiled else None):
         if px is None:
             if empty is None:
                 raise ValueError(f'{name}: no part at {x},{y}, and no colour for an empty one')
@@ -218,7 +232,8 @@ def read_image(folder, name, window=None):
 
 def reduced(folder, name, px):
     """A whole picture as RGB, at most about `px` pixels a side, for a look at it: a tiled one is shrunk tile by tile
-    by a whole number, so it never sits in memory whole; one in a single file comes as it is."""
+    by a whole number, no more than its files' side, so it never sits in memory whole; one in a single file comes as
+    it is."""
     side = sidecar(folder, name)
     if side is None:
         raise FileNotFoundError(os.path.join(folder, f'{name}.json'))
@@ -227,8 +242,9 @@ def reduced(folder, name, px):
             return im.convert('RGB')
     cols, rows = side['size']
     k = 1
-    while max(cols, rows) / k > px and TILE % (2 * k) == 0:
-        k *= 2
+    corners = [v for t in side['tiles'] for v in (t['x'], t['y'])] + [TILE]
+    while max(cols, rows) / k > px and all(v % (2 * k) == 0 for v in corners):
+        k *= 2                                    # a whole number of each tile's pixels to one: tiles may be SMALL
     out = Image.new('RGB', (-(-cols // k), -(-rows // k)), tuple((side.get('empty') or {}).get('colour', (0, 0, 0))))
     for t in side['tiles']:
         with Image.open(os.path.join(folder, t['file'])) as im:

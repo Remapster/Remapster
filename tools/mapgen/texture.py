@@ -442,7 +442,7 @@ def build(bundle, client):
                     'frame': 'frame.json', 'grid': g, 'px_per_yalm': round(ppy, 4), 'level': lev,
                     'cut': None if lev is None else {'above': frame['params']['cut_above'], 'smooth_yalm': 2.0},
                     'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen texture'}},
-                    encoders, BACKGROUND, imgio.TEXTURE))
+                    encoders, BACKGROUND, imgio.TEXTURE, imgio.SMALL))
                 if drawn is None:
                     continue
                 floor = fill_mask(union([f for f in walk if f['properties']['level'] == lev], {'walkable'}), fg)

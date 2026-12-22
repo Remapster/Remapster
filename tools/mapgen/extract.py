@@ -944,7 +944,7 @@ def build(bundle, client=None, measured=None):
 
                 finish.append(imgio.start_parts(folder, f'texturemap.{name}', (g, g), 3, part, {
                     'frame': '../frame.json', 'grid': g, 'px_per_yalm': round(frame['s'] * g / 512, 4), 'level': None,
-                    'layer': name, 'coverage': cov, 'source': src}, encoders, BACKGROUND, imgio.TEXTURE))
+                    'layer': name, 'coverage': cov, 'source': src}, encoders, BACKGROUND, imgio.TEXTURE, imgio.SMALL))
                 gd = gr['height']
                 h = drawing.heights(gd, cut=window_cut(cut, (0.0, 0.0, 512.0)))
                 drawing.release()
