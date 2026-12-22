@@ -340,5 +340,19 @@ class PureTests(unittest.TestCase):
         self.assertEqual(size.tolist(), np.bincount(inv, minlength=len(uniq)).tolist())
 
 
+    def test_span_cache_reads_back_as_numpy_wrote_it(self):
+        from tools.mapgen import bake
+        arrays = {'i': np.arange(7, dtype=np.int32), 'h': np.array([0.5, np.nan, -2.0]), 'ok': np.array([True, False]),
+                  'name': np.array(['main', 'sa408']), 'nbr': np.arange(12).reshape(3, 4), 'cs': np.float64(0.25)}
+        with tempfile.TemporaryDirectory() as d:
+            bake.save_spans(f'{d}/ours.npz', arrays)
+            np.savez_compressed(f'{d}/numpy.npz', **arrays)
+            with np.load(f'{d}/ours.npz') as a, np.load(f'{d}/numpy.npz') as b:
+                self.assertEqual(a.files, b.files)
+                for k in b.files:
+                    self.assertEqual(a[k].dtype, b[k].dtype)
+                    self.assertTrue(np.array_equal(a[k], b[k], equal_nan=a[k].dtype.kind == 'f'), k)
+
+
 if __name__ == '__main__':
     unittest.main()

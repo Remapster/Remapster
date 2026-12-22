@@ -16,6 +16,7 @@ import time
 import numpy as np
 
 from . import collision
+from .imgio import write_npz
 from .params import floor_cos
 from .raster import cover
 
@@ -113,7 +114,7 @@ def run_bake(tri, areas, bmin, bmax, params, workdir, name):
 
 
 def save_spans(path, s):
-    np.savez_compressed(path, **{k: np.asarray(v) for k, v in s.items()})
+    write_npz(path, **{k: np.asarray(v) for k, v in s.items()})
 
 
 def load_spans(path, only=None):

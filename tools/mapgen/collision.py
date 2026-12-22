@@ -233,7 +233,8 @@ def load_zone(client, zone, sub_areas=()):
 
 
 def save(path, tris):
-    np.savez_compressed(path, pairs=tris['pairs'], **{k: tris[k] for k in KEYS})
+    from .imgio import write_npz
+    write_npz(path, pairs=tris['pairs'], **{k: tris[k] for k in KEYS})
 
 
 def load(path):

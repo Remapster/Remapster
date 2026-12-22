@@ -12,6 +12,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from . import bake as B
+from .imgio import write_npz
 from .params import cell_u2
 
 DIRS = ((-1, 0), (0, 1), (1, 0), (0, -1))   # Recast directions: (di, dj) for 0 -x, 1 +n, 2 +x, 3 -n
@@ -424,7 +425,7 @@ def build(bundle, client, settings):
             sm['fallback'] = 'all floor'
         out.update({f'sa{sa}_{k}': v for k, v in a.items()})
         summaries[f'sa{sa}'] = sm
-    np.savez_compressed(bundle.path('nav', 'reach.npz'), **out)
+    write_npz(bundle.path('nav', 'reach.npz'), **out)
     bundle.write_json(summaries, 'nav', 'reach.json')
     bundle.log('reach', t0, reached=summary['reached'], spans=summary['spans'], pieces=summary['pieces'],
                relabelled=summary['relabelled'], unreached=summary['unreached_components'],
