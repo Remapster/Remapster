@@ -106,7 +106,9 @@ Each needs the ones before it; `frame` alone resets what later stages add to `fr
 `extract` traces the wall lines the cartographer starts from (`walls.svg`, SPEC 30) with two tracers, both on every layer:
 
 - **city-wall-tracer**, for built walls: exact lines, where a floor and a wall of the game's geometry meet.
-- **ray-tracer**, for natural walls and cliffs: lines through the points that rays hit, sent out from the edge of the walkable floor.
+- **ray-tracer**, for natural walls and cliffs: lines through the points that rays hit, sent out from the edge of the walkable floor. Where the zone's data has water, it adds the **shore**: where the ground meets the water (`data-kind="shore"`).
+
+A wall that several layers show is in `walls.svg` once; `data-also` names the other layers that have it.
 
 A layer of `trim.json` may change how, in its optional `tracing` object; the defaults do for most maps. `./mg trim -h` lists the settings (those that begin with `city_` are the city-wall-tracer's, the others the ray-tracer's), `./mg extract walls 246 --preview --layer L0 --try waist_yalm=0.6` tries one without saving it, and `./mg trim 246 set L0.tracing.waist_yalm 0.6` saves it.
 
