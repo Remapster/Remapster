@@ -1,0 +1,203 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "39c8868ef0b0bd8321e9de87e221b6969da5b986",
+    "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+    "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+    "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "agency-label-in-river",
+   "text": "Air Travel Agency stands in the river, not north-west where the game map prints it: from there its leader would cut the yard wall and Warehouse 2. The leader leaves the agency southward, down the walkway, and crosses only the walkway's edge. Galvin's Travel Gear and Dalha River each moved down to make room.",
+   "applies_to": {
+    "box": [
+     640,
+     880,
+     1200,
+     1275
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "travel-gear-leader",
+   "text": "The leader of Galvin's Travel Gear crosses two street edges (y 974 and y 990) as well as its own outline. The shop is walled in by them on the river side, and the game map's leader goes the same way.",
+   "applies_to": {
+    "box": [
+     640,
+     900,
+     660,
+     1185
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "leaders-over-land-edge",
+   "text": "The leaders of both warehouses and the restaurant cross the land edge outside the town as well as one wall, as on the game map.",
+   "applies_to": {
+    "box": [
+     480,
+     340,
+     840,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "bridge-names-turned",
+   "text": "Rye Bridge and Drawbridge are turned along their bridges and one or two sizes smaller. The game map prints them level, across both walls.",
+   "applies_to": {
+    "box": [
+     440,
+     1150,
+     1310,
+     1390
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "beligen-steps",
+   "text": "The double lines the game map draws inside Beligen Square, on its west and south-east sides, are flights of steps in the texture, so they are left out.",
+   "applies_to": {
+    "box": [
+     1328,
+     880,
+     1565,
+     1115
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "loading-platform-fill",
+   "text": "The game map tints the loading platform gold. It is floor people walk on, so it has no fill here.",
+   "applies_to": {
+    "box": [
+     1070,
+     645,
+     1112,
+     686
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "airship-cabin",
+   "text": "The shape in the river south of the walkway is the airship's cabin, room 315. The game map does not draw it. It has a plain tan fill so that it does not read as a hole in the water.",
+   "applies_to": {
+    "sub_area": 315
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ore-heaps-on-ledge",
+   "text": "decor-check names the ore heaps and the crane: the heaps end on the line along their foot on purpose, and the crane stands across the quay's edge as on the game map.",
+   "applies_to": {
+    "box": [
+     850,
+     580,
+     1155,
+     962
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "land-edge-at-gate",
+   "text": "The town's outer land edge is open where the North Gustaberg passage goes through it.",
+   "applies_to": {
+    "box": [
+     1585,
+     705,
+     1620,
+     745
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "39c8868ef0b0bd8321e9de87e221b6969da5b986",
+    "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+    "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+    "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
+   },
+   "outputs": {
+    "decor.svg": "68049c33b34ba1a368eb45e3c6e5076a42fd4990",
+    "labels.json": "f75e0720f76f89499403d79d77828cf2acce689c"
+   }
+  }
+ ]
+}
