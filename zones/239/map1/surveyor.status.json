@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-21",
+   "what": "extract cover passed (street 0.994, under 0.989; all floor 0.994); marked not floor, in none of these shares: 17.2 m.u.² of reached floor: street.ops[4] 9.5 (the top of a boulder in the forest, no way over the ground); street.ops[5] 7.7 (the top of a grassy boulder on the slope, no way over the ground); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "4fa2508acdd18e94dbd540fe0f1d101997bf7cbb",
+    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-layers",
+   "text": "Boxes and positions in this file are map units (px / 4). Layer street is the place from above, with the manors from outside. Layer under holds only what lies below it: the six rooms, the canal passage and the ground under the west end of the tower bridge. Everything else is dropped from under on purpose.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "manor-terraces",
+   "text": "The flat roofs of the five manors are walkable floor: an outside stairway behind each house climbs from the hill to the terrace (seen in 3D at the House of the Hero, stairs at (242, 91), and at Yoran-Oran's, (173, 148)). The room lies under the terrace, on layer under. The round turret in the middle is a solid roof ornament with no floor of its own.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "tower-inside",
+   "text": "The white disc inside Heavens Tower is no floor and no water: it is the solid core of the tower, and nothing at floor height is modelled there. The game's map fills it as a building. Only the short entrance corridor (253 to 259, 202 to 218) is floor, at 16.8 yalms, level with the ring. The trim removes the trunk and the crown because they hide the corridor and most of the islands.",
+   "applies_to": {
+    "box": [
+     228,
+     165,
+     284,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "canal-passage",
+   "text": "On layer under: the passage from door _6n8 at (259, 99.5), 2.5 yalms, down the stairs to the exit to Toraimarai Canal at (241, 117), -0.1 yalms. The hill and its paths, 8 to 14 yalms, lie over it on layer street. The strip of grass outside the door at (260, 98) is the path that leads to it.",
+   "applies_to": {
+    "box": [
+     237,
+     96,
+     262,
+     125
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "tower-bridge-west-end",
+   "text": "The plank bridge to Heavens Tower starts on the hill at (197, 230), 10 yalms, and passes over a grassy slope 3 yalms lower. Layer under shows that slope. Its lines along the straight outer borders of the two ground tiles (x 192, y 192, y 256, x 219 to 225) are cut edges, no walls: use only what is in this box, the rest is on street.",
+   "applies_to": {
+    "box": [
+     196,
+     221,
+     207,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "boulders",
+   "text": "Pieces P5 at (169, 394) and P6 at (169, 188) in the brief are the tops of boulders, marked as no floor. They are no bars over a way, though the brief says P5 crosses the street.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "forest-ground",
+   "text": "The swamp forest round the water counts as reached floor in the data and shows on street, with its trees cut away. The game's map leaves it blank and draws only the islands, the bridges and the roads. The straight stepped outer borders are where the ground model ends, no walls. I could not tell from the data whether a player can get onto the forest ground, so it stays in the count.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "water-frames",
+   "text": "The long double lines south of the tower (247 and 265, 230 to 302, and again at 384 to 400) and the ring at (211, 294) stand in the water. Nobody walks there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "map-shapes-removed",
+   "text": "Shapes of the game's map that the trim removes: the filled body of Heavens Tower (its trunk and crown hide the ring, the corridor and the islands). The manors and the consulate stay on street from outside. On layer under their roofs are off, to show the rooms.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "4fa2508acdd18e94dbd540fe0f1d101997bf7cbb",
+    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+   },
+   "outputs": {
+    "trim.json": "e50252a40a0d0ed58f6d3ec3891b5c74974293dc"
+   }
+  }
+ ]
+}
