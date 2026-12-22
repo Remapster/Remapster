@@ -1,9 +1,10 @@
 """One map's wall lines from its textured geometry: walls.svg beside the surveyor's layer maps (extract build, SPEC 30).
 
 walls.svg is on the 2048 px frame, one group `walls-<layer>` per trim layer, each line a <path> with its median height
-in yalm as data-h, its layer as data-trace and, where the ground falls away past it, data-kind="cliff". A layer's lines
-come from two tracers: city-wall-tracer (built walls, from exact meetings of floor and wall) and ray-tracer (natural
-walls and cliffs, from ray hits), put together by combine.py and cleaned by clean.py's rounds. A layer's `tracing` in the
+in yalm as data-h, its layer as data-trace and data-kind="cliff" where the ground falls away past it, "shore" where it
+meets the zone's water. A layer's lines come from two tracers: city-wall-tracer (built walls, from exact meetings of
+floor and wall) and ray-tracer (natural walls and cliffs, from ray hits; the shores, shore.py), put together by
+combine.py and cleaned by clean.py's rounds. A layer's `tracing` in the
 trim changes how (settings.py). The lines are where the geometry puts them (straightened and rounded to whole pixels
 by geolines.clean; a natural line smoothed along its curve); the cartographer copies, moves, cuts or adds them.
 
@@ -30,7 +31,8 @@ import time
 import numpy as np
 import shapely
 
-from . import city_wall_tracer as CW, clean as C, combine as K, detect as D, ray_tracer as RT, settings as S, smooth
+from . import city_wall_tracer as CW, clean as C, combine as K, detect as D, ray_tracer as RT, settings as S, \
+    shore as SH, smooth
 from .settings import Tracing
 from ..imgio import atomic_write
 
@@ -63,14 +65,17 @@ def layer_lines(layer, frame, city=None):
         st['t'][name] = round(time.time() - t0, 1)
         log.info('  %s %s: %.1f s', layer.name, name, time.time() - t0)
     kept_rays = None                                         # where the ray tracer's lines run, once put together
-    natural, cliffs, built = [], [], []                      # what the rays found, as found: evidence for the steps below
+    natural, cliffs, built, shores = [], [], [], []          # what the rays found, as found: evidence for the steps below
     if want.rays and walk is not None:
         ray_walls, cliffs, rst = RT.lines(layer, frame, walk, want)
         st['rays'] = rst
-        rays = ray_walls + cliffs
+        shores, st['shore'] = SH.lines(layer, frame, want)
+        rays, st['shore']['banks_cut'] = SH.without_banks(ray_walls + cliffs, shores, ppy, want.min_kept)
+        rays = [C.Line(ln.pts.copy(), ln.closed) for ln in shores] + rays
         natural = [C.Line(ln.pts.copy(), ln.closed) for ln in rays]
+        dry = natural[len(shores):]                          # a town on a lake is still a town
         built = K.houses(lines, nat, ppy, want)
-        town = K.built_layer(lines, natural, ppy, want, K.TOWN)
+        town = K.built_layer(lines, dry, ppy, want, K.TOWN)
         bad = K.clutter(lines, natural, floor, ppy, want, built)
         st['clutter'] = int(sum(bad))
         lines, nat = [ln for ln, b in zip(lines, bad) if not b], [n for n, b in zip(nat, bad) if not b]
@@ -136,7 +141,9 @@ def layer_lines(layer, frame, city=None):
         if any(ck.get(k) for k in ('crossings', 'beside', 'loose_ends')):   # a join can bring two lines side by side
             lines = rounds(lines, CLEAN_ROUNDS, False)
     lap('clean')
-    _mark_cliffs(lines, cliffs)
+    _mark(lines, cliffs, 'cliff')
+    _mark(lines, shores, 'shore')
+    st['shores'] = sum(ln.kind == 'shore' for ln in lines)
     st['cliffs'] = sum(ln.kind == 'cliff' for ln in lines)
     st['lines'] = len(lines)
     st['length_px'] = round(sum(ln.length() for ln in lines), 1)
@@ -155,15 +162,15 @@ def _along(ln, near):
     return shapely.LineString(ln.ring()[:, :2]).intersection(near).length >= 0.5 * ln.length()
 
 
-def _mark_cliffs(lines, cliffs):
-    """kind 'cliff' on every line that half its length or more follows the ray tracer's cliffs: the ground falls away
-    past it, where a wall stands up."""
-    if not cliffs:
+def _mark(lines, found, kind):
+    """`kind` on every line that half its length or more follows the lines found: 'cliff', the ground falls away past
+    it, where a wall stands up; 'shore', the ground meets the water there."""
+    if not found:
         return
-    near = _near(cliffs)
+    near = _near(found)
     for ln in lines:
         if _along(ln, near):
-            ln.kind = 'cliff'
+            ln.kind = kind
 
 
 def num(v):
@@ -255,10 +262,10 @@ def trace_digest(layer, frame):
     layer's among them), its settings, the frame's place and scale, the code."""
     r = frame['record']
     h = hashlib.sha256(repr((frame['s'], r['off_x'], r['off_y'], layer.tracing)).encode())
-    for a in (layer.tri, layer.alpha, layer.scenery, layer.cut, layer.walk, layer.floor):
+    for a in (layer.tri, layer.alpha, layer.scenery, layer.cut, layer.walk, layer.floor, getattr(layer, 'water', None)):
         a = np.zeros(0) if a is None else np.ascontiguousarray(a)
         h.update(f'{a.dtype}{a.shape}'.encode() + a.tobytes())
-    for p in (__file__, *(m.__file__ for m in (CW, C, K, D, RT, S, smooth))):
+    for p in (__file__, *(m.__file__ for m in (CW, C, K, D, RT, S, SH, smooth))):
         with open(p, 'rb') as fh:
             h.update(fh.read())
     return h.hexdigest()[:32]
@@ -317,11 +324,12 @@ def _trace(layers, frame, workers=None):
     return [got[k] for k in range(len(layers))]
 
 
-def write(path, sc, sp, trim, frame, workers=None, cache=None):
+def write(path, sc, sp, trim, frame, workers=None, cache=None, water=None):
     """Trace every layer of the trim and write walls.svg at `path`. Returns {layer: stats} (counts per step, seconds,
     and the hard checks: crossings, beside, loose_ends all 0 when the clean-up converged). `workers`: most processes
-    (default one a layer, up to the CPUs; 1 traces in this process); `cache`: as trace's."""
-    layers = D.load_layers(sc, sp, trim, frame)
+    (default one a layer, up to the CPUs; 1 traces in this process); `cache`: as trace's; `water`: the zone's
+    (watersurface.raster)."""
+    layers = D.load_layers(sc, sp, trim, frame, water=water)
     groups, stats = [], {}
     for lay, (lines, st) in zip(layers, trace(layers, frame, workers, cache)):
         log.info('walls %s: %d lines, %.0f px, check %s', lay.name, st['lines'], st['length_px'], st['check'])

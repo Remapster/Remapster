@@ -579,9 +579,10 @@ def write_water(bundle, tops):
 def write_walls(bundle, sc, sp, trim):
     """extract/walls.svg: the wall lines of each layer of the trim (geolines). Returns {layer: the tracer's stats}."""
     from .extract_tools import resolve_names
+    from . import watersurface as WS
     from .geolines import walls
     return walls.write(os.path.join(bundle.extract, WALLS), sc, sp, resolve_names(trim, sc), bundle.frame(),
-                       cache=bundle.path(*TRACES))
+                       cache=bundle.path(*TRACES), water=WS.raster(WS.surfaces(bundle), bundle.frame()))
 
 
 def layer_tops(bundle, sc, sp, trim, ctx):

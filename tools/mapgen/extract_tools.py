@@ -1293,7 +1293,7 @@ def near_box(lay, frame, box, pad=8.0):
         out[w] = a[w]
         return out
     return dataclasses.replace(lay, tri=lay.tri[keep], alpha=lay.alpha[keep], scenery=lay.scenery[keep],
-                               walk=cut(lay.walk), floor=cut(lay.floor))
+                               walk=cut(lay.walk), floor=cut(lay.floor), water=cut(lay.water))
 
 
 def tracing_diff(name, before, after, changed, ppy):
@@ -1316,6 +1316,7 @@ def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=No
     over the trim's, for this preview only. Where a layer's settings are not the defaults the text says what they
     changed. Returns (text, svg path, png paths)."""
     from PIL import ImageDraw
+    from . import watersurface as WS
     from .geolines import city_wall_tracer as CW, detect as D, walls as W
     from .texture import context
     frame = bundle.frame()
@@ -1327,7 +1328,7 @@ def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=No
     if tries:
         t = {**t, 'layers': [{**lay, TS.KEY: {**lay.get(TS.KEY, {}), **tries}} for lay in t['layers']]}
     groups, lines = [], []
-    layers = D.load_layers(sc, sp, t, frame, layer_name)
+    layers = D.load_layers(sc, sp, t, frame, layer_name, WS.raster(WS.surfaces(bundle, client), frame))
     t = {**t, 'layers': [lay for lay in t['layers'] if not layer_name or lay['name'] == layer_name]}
     plain = [dataclasses.replace(lay, tracing=TS.Tracing()) for lay in layers if lay.tracing.changed()]
     whole = base = None

@@ -3,8 +3,9 @@
 A line is where a floor-ish triangle meets a wall-ish one (detect.meetings), kept where a wall stands WALL_UP over the
 floor or the floor ends over a drop (a ledge), or where the floor's rim runs out over nothing (detect.open_edges); with
 floor FLOOR_DEPTH in on one side, not deeper than Tracing.city_deepest_line_yalm under the top surface (under the cut),
-or with that floor in the open (a cliff over its own foot): deeper lines are hidden under the floor above. The kept meetings are chained (clean.chain),
-straightened (clean.collinear), columns flattened (clean.columns), and lines too small to be walls dropped (sized).
+or with that floor in the open (a cliff over its own foot): deeper lines are hidden under the floor above, and a bank's
+foot on the bed of a lake or the sea (shore.sunk). The kept meetings are chained (clean.chain), straightened
+(clean.collinear), columns flattened (clean.columns), and lines too small to be walls dropped (sized).
 
 It keeps straight walls straight and corners sharp. On natural ground (a bank, a cliff, roots) its meetings come and
 go, and ray_tracer.py draws those walls instead; walls.layer_lines puts the two together.
@@ -15,7 +16,7 @@ import time
 import numpy as np
 import shapely
 
-from . import clean as C, detect as D
+from . import clean as C, detect as D, shore
 from .settings import Tracing
 
 log = logging.getLogger('mapgen')
@@ -136,6 +137,8 @@ def lines(layer, frame, want=Tracing()):
     b = np.c_[D.to_px(frame, p1), p1[:, 2]]
     inside = np.all((a[:, :2] >= 0) & (a[:, :2] <= 2048) & (b[:, :2] >= 0) & (b[:, :2] <= 2048), axis=1)
     a, b, lean = a[inside], b[inside], lean[inside]     # scenery past the map's frame
+    dry = ~shore.sunk(layer, (a + b) / 2) | (lean >= D.PLUMB_DEG)     # a quay's upright wall stands in the water
+    a, b, lean = a[dry], b[dry], lean[dry]
     lines = C.chain(a, b, ppy, SPUR * ppy)
     st['chained'] = len(lines)
     lap('chain')

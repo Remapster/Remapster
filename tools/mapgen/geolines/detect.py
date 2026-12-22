@@ -44,6 +44,7 @@ class Layer:
     walk: np.ndarray = None    # (2048, 2048) height of the layer's walkable floor per px, NaN off it (the ray tracer)
     floor: np.ndarray = None   # (2048, 2048) ... of every layer's: a line never crosses floor, whichever layer has it
     tracing: Tracing = Tracing()   # the trim's settings for its walls
+    water: np.ndarray = None   # (G, G) height of the zone's water over the map, NaN off it (watersurface.raster)
 
 
 def _triangles(placed, frame, layer, ids):
@@ -101,10 +102,11 @@ def lifted(cut, placed, meta, frame):
     return np.where(top > cut, top + KEPT_OVER, cut).astype(np.float32)
 
 
-def load_layers(sc, sp, trim, frame, only=None):
+def load_layers(sc, sp, trim, frame, only=None, water=None):
     """[Layer] of the map, one per trim layer (or the one named `only`). sc: extract.scene; sp: extract.floor_spans,
     read to rebuild the very cut the texture map was rendered with (the trim's cuts sit on its target floor surface),
-    and for where one walks: where the ray tracer's rays start, and what no joined line may cross. Never a line's place."""
+    and for where one walks: where the ray tracer's rays start, and what no joined line may cross. Never a line's place.
+    water: watersurface.raster, for the shores."""
     from .. import extract as X
     from .ray_tracer import walk_raster
     walks = {lay['name']: walk_raster(sp, X.targets(lay, sp)) for lay in trim['layers']}
@@ -116,7 +118,8 @@ def load_layers(sc, sp, trim, frame, only=None):
         placed, meta = X.trimmed(sc, lay)
         ids = [sc.ids[int(m[0, 0])] for m in meta]
         out.append(Layer(lay['name'], *_triangles(placed, frame, lay, ids),
-                         lifted(X.cut_raster(lay, sp, frame), placed, meta, frame), walks[lay['name']], every, settings_of(lay)))
+                         lifted(X.cut_raster(lay, sp, frame), placed, meta, frame), walks[lay['name']], every,
+                         settings_of(lay), water))
     return out
 
 
