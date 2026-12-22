@@ -1,6 +1,7 @@
 """`mapgen ui`: a page that shows what the map pipeline's runs are doing (run.py), as a board: the completed maps, the
 maps at work, one row each with the four roles' times and revisions and the status of the one at work, and the queue for
-places (places.py), in its order. Below it the map picked: the SVG its role is editing, live, with each change marked,
+places (places.py), in its order; a zone run's zone review (zonerun.py) is one more entry, with the zone reviewer alone,
+behind the zone's maps in the queue until they are done. Below it the map picked: the SVG its role is editing, live, with each change marked,
 every version of it to replay, the pictures the roles made, the findings; and the archived runs. View only. Our own
 code.
 
@@ -11,9 +12,10 @@ a `mapgen run` holding its run.lock), counted from its start. Each checkout that
 the list beside the lock (`.repos`), so the runs of every work root on the machine show. It binds to `uiBind` (default
 127.0.0.1) and port `uiPort` (default 8790, any free one when that is taken).
 
-**What it reads.** Run folders (run.json, the sandboxes' out/, views/ and preview/, history.jsonl, progress.jsonl,
+**What it reads.** Where SPEC.md section 33 says the state is. Run folders (run.json, the sandboxes' out/, views/ and preview/, history.jsonl, progress.jsonl,
 sessions/), the map's cache (texture maps, the traced walls.svg), the map's zones/ folder in the checkout run.json names
-(findings.json, status files, height maps, map.svg), the zone's zone.json, and the tickets of the places folder
+(findings.json, status files, height maps, map.svg), the zone's zone.json; of a zone run its folder runs/<zone>/zone/
+(zone-run.json, the zone reviewer's run.json, log and sessions/) and zones/<zone>/review.json; and the tickets of the places folder
 (places.look, which also clears the tickets of dead owners, as every look does).
 
 **What it writes.** <run>/history.jsonl (History): every EVERY seconds it looks at the SVGs of each run that has not
@@ -57,6 +59,8 @@ from . import run as U
 from . import sandbox as S
 from . import session as SN
 from . import zonefile
+from . import zonereview as ZV
+from . import zonerun as ZR
 from .bundle import Bundle, local_settings, map_parts, work_root, zone_dir
 
 log = logging.getLogger('mapgen.ui')
@@ -78,6 +82,8 @@ PICTURES = ('.png', '.webp')
 CAMERA = 96                                 # px around a camera view's place, the box the map zooms to
 NEVER = re.compile(r'(^|/)(img/maps|ref)(/|$)|(^|/)art\.[^/]*$', re.I)
 HEADER = 'X-Remapster'                      # a POST needs it: a page of another site cannot send it without asking
+ZONE_KEY = re.compile(r'(\d+)/' + ZR.FOLDER)   # the page's key of a zone run's zone review: its folder runs/<zone>/zone/
+AT_WORK = ('cut', 'maps', 'review')         # the states of a zone run that has not ended
 
 
 # ---- the guard ----------------------------------------------------------------------------------------------------------
@@ -298,7 +304,8 @@ def queued(b, doc, role, ticket, zone):
     else the one mg gets ready next. `order` sorts the queue as places.py does: the tickets' names, a retry or a run cut
     off by a usage limit first (0-), then first come, first served (1-); a run with no ticket yet (mg composing, cutting
     cells, or the data stages) comes after them all (2-), as its ticket will. `rev`, `retry` ({n, of}), `until` (when a
-    usage limit ends) and `usage` (it in words) are None where nothing says."""
+    usage limit ends) and `usage` (it in words) are None where nothing says. A zone's map not in line yet has its place
+    from the start of the zone run (`queued` in run.json), as its first ticket will."""
     pending = role in S.ORDER and not SN.is_done(b, role)
     if ticket and ticket.get('role') in S.ORDER:
         waits = ticket['role']
@@ -311,9 +318,15 @@ def queued(b, doc, role, ticket, zone):
                                                  if e.get('start')), default=(0, None))[1]
         waits = following(last, findings_json(zone))
     e = (_runs(doc, waits) or [{}])[-1] if ticket or pending else {}
+    later = f'1-{doc["queued"]:020d}' if doc.get('queued') else f'2-{changed(b) * 1e9:020.0f}'
+    return in_line(waits, e, ticket, later)
+
+
+def in_line(waits, e, ticket, later):
+    """queued's dict for the role `waits`, `e` its last run (when in flight), `later` the order without a ticket."""
     retry, limit = e.get('retry') or {}, e.get('limit') or {}
     first = limit.get('ns') or retry.get('ns')
-    order = ticket['name'] if ticket else f'0-{first:020d}' if first else f'2-{changed(b) * 1e9:020.0f}'
+    order = ticket['name'] if ticket else f'0-{first:020d}' if first else later
     until = limit.get('until')
     return {'role': waits, 'order': order, 'rev': _rev((ticket or e).get('round')),
             'retry': {'n': retry['n'], 'of': retry.get('of')} if retry.get('n') else None,
@@ -324,16 +337,16 @@ GRACE = 20                                  # seconds a run that is neither at w
                                             # last change: `mg wait` takes a second to see that a session ended
 
 
-def lane(doc, session, working, since_change):
+def lane(doc, session, working, since_change, lined=False):
     """Where the board shows a run: 'work' (a role session runs), 'queue' (mg is at it between two sessions, or was a
-    moment ago), 'done' (it ended) or 'idle' (stopped, or no run.json)."""
+    moment ago, or the zone run at work has it in line: `lined`), 'done' (it ended) or 'idle' (stopped, or no run.json)."""
     if doc is None:
         return 'idle'
     if doc.get('state') == 'ended':
         return 'done'
     if session:
         return 'work'
-    return 'queue' if working or since_change < GRACE else 'idle'
+    return 'queue' if working or lined or since_change < GRACE else 'idle'
 
 
 def zone_doc(repo, zone, seen=None):
@@ -347,10 +360,27 @@ def zone_doc(repo, zone, seen=None):
     return seen[repo, zone]
 
 
+def lined(b, seen=None):
+    """Whether the zone run of the map's zone is at work and has the map waiting or running (zone-run.json)."""
+    seen = {} if seen is None else seen
+    top = os.path.join(os.path.dirname(b.root), ZR.FOLDER)
+    if top not in seen:
+        seen[top] = {}
+        if lock_held(os.path.join(top, 'run.lock')):
+            with contextlib.suppress(OSError, ValueError):
+                with open(os.path.join(top, ZR.FILE), encoding='utf-8') as fh:
+                    seen[top] = json.load(fh).get('maps') or {}
+    return (seen[top].get(b.map) or {}).get('state') in (ZR.WAITING, ZR.RUNNING)
+
+
+def _seen():
+    return {'places': {}, 'zones': {}, 'lined': {}}
+
+
 def summary(w, b, doc, seen=None):
-    """One run, as the board shows it. `seen`: what one look at every run reads once, {places, zones} (places',
-    zone_doc's)."""
-    seen = seen or {'places': {}, 'zones': {}}
+    """One run, as the board shows it. `seen`: what one look at every run reads once (_seen: places', zone_doc's,
+    lined's)."""
+    seen = seen or _seen()
     session = session_of(b)
     zone, mid = b.map.split('/')
     names = zone_doc((doc or {}).get('repo') or b.repo, zone, seen['zones'])
@@ -359,7 +389,7 @@ def summary(w, b, doc, seen=None):
            'zone': zone, 'zone_name': names.get('name'),
            'name': next((x.get('name') for x in names.get('maps', []) if str(x.get('id')) == mid), None)}
     out['session'] = session
-    out['lane'] = lane(doc, session, out['working'], time.time() - out['changed'])
+    out['lane'] = lane(doc, session, out['working'], time.time() - out['changed'], doc is not None and lined(b, seen['lined']))
     if doc is None:
         return {**out, 'state': 'no run.json'}
     at = places(b.repo, seen['places'])
@@ -379,12 +409,13 @@ def runs_json(listed):
     """Every run and archived run of the listed checkouts' work roots, and the places for agents now: {working, limit},
     the sessions at work in all their places folders (one per machine, unless a checkout names its own) and the largest
     of their limits."""
-    runs, archived, seen = [], [], {'places': {}, 'zones': {}}
+    runs, archived, seen = [], [], _seen()
     found = roots(listed)
     for w, (work, repo) in found.items():
         for b in AR.runs(repo):
             if os.path.isdir(b.root):
                 runs.append(summary(w, b, _load(b), seen))
+        runs += [zone_summary(w, z, zr, seen) for z, zr in zone_runs(repo)]
         folder = AR.archive_dir(repo)
         for name in sorted(os.listdir(folder), reverse=True) if os.path.isdir(folder) else []:
             of = AR.map_of(name, repo)
@@ -408,13 +439,13 @@ def _rev(k):
     return k - 1 if isinstance(k, int) else None
 
 
-def role_runs(doc, session, waiting=None):
+def role_runs(doc, session, waiting=None, roles=S.ORDER):
     """Each role's rectangle on the board: {role: {runs: [{r, why, s, live, cost, turns}], s}}, `s` its sessions' wall
     time. `live` marks the run of the session at work now (`session`), counted to now; not while it waits for a place or
-    a usage limit (`waiting`, waiting_for's)."""
+    a usage limit (`waiting`, waiting_for's). `roles`: a map's four, or a zone run's zone reviewer."""
     now = time.time()
-    out = {r: {'runs': [], 's': 0.0} for r in S.ORDER}
-    for t, r, e in sorted((SN.began(e), r, e) for r in S.ORDER for e in _runs(doc, r) if e.get('start')):
+    out = {r: {'runs': [], 's': 0.0} for r in roles}
+    for t, r, e in sorted((SN.began(e), r, e) for r in roles for e in _runs(doc, r) if e.get('start')):
         live = not e.get('end') and r == session and not waiting
         s = e['wall_s'] if e.get('wall_s') is not None else now - (_t(e.get('launched_at')) or t) if live else 0.0
         out[r]['runs'].append({'r': _rev(e.get('round')), 'why': e.get('why'), 's': s, 'live': live,
@@ -434,16 +465,17 @@ def following(last, findings=None):
     return next((r for r in S.RULES if r in open_), 'cartographer')
 
 
-def finding_rounds(doc):
-    """Per review round, in order: [{loop, round, at, summary, raised, closed, reopened, open}], from the findings'
-    history (`open`: how many were open for anyone after it)."""
+def finding_rounds(doc, by=F.REVIEWER):
+    """Per review round, in order: [{loop, round, at, summary, raised, closed, reopened, open, sent, end}], from the
+    findings' history by the reviewer `by` (`open`: how many were open for anyone after it). `sent` (the maps it sent
+    back) and `end` (why no review followed) are a zone review's (zonereview.py)."""
     rounds, marks = {}, []
     for f in doc.get('findings', []):
         was, seen = None, []
         for h in f.get('history', []):
             if 'status' not in h:
                 continue
-            if 'round' in h and h.get('by') == F.REVIEWER:
+            if 'round' in h and h.get('by') == by:
                 k = (h.get('loop', 1), h['round'])
                 r = rounds.setdefault(k, {'raised': [], 'closed': [], 'reopened': []})
                 if h['status'] == 'open' and was is None:
@@ -460,28 +492,31 @@ def finding_rounds(doc):
     for k in sorted(set(rounds) | {k for k in meta if k[1] is not None}):
         r = rounds.get(k) or {'raised': [], 'closed': [], 'reopened': []}
         still = sum(1 for seen in marks if [s for kk, s in seen if kk <= k][-1:] == ['open'])
-        out.append({'loop': k[0], 'round': k[1], 'at': meta.get(k, {}).get('at'), 'summary': meta.get(k, {}).get('summary'),
-                    **r, 'open': still})
+        m = meta.get(k, {})
+        out.append({'loop': k[0], 'round': k[1], 'at': m.get('at'), 'summary': m.get('summary'), **r, 'open': still,
+                    'sent': sorted(m.get('sent') or {}), 'end': m.get('end')})
     return out
 
 
 SEVERITY = {'critical': 0, 'high': 1, 'med': 2, 'low': 3}
 
 
-def findings_json(zone):
-    p = os.path.join(zone, 'findings.json')
+def findings_json(zone, name='findings.json', by=F.REVIEWER):
+    """The findings file `name` in the folder `zone`, as the page shows it: {counts, rounds, items}, or None. A zone
+    review's is review.json, by the zone reviewer, with the `map` of each finding."""
+    p = os.path.join(zone, name)
     try:
         with open(p, encoding='utf-8') as fh:
             doc = json.load(fh)
     except (OSError, ValueError):
         return None
-    items = [{k: f.get(k) for k in ('id', 'agent', 'severity', 'status', 'title', 'cell', 'loop', 'raised')}
+    items = [{k: f.get(k) for k in ('id', 'map', 'agent', 'severity', 'status', 'title', 'cell', 'loop', 'raised')}
              for f in doc.get('findings', [])]
     items.sort(key=lambda f: (f['status'] != 'open', SEVERITY.get(f['severity'], 9), f['id'] or ''))
     counts = {}
     for f in items:
         counts[f['status']] = counts.get(f['status'], 0) + 1
-    return {'counts': counts, 'rounds': finding_rounds(doc), 'items': items}
+    return {'counts': counts, 'rounds': finding_rounds(doc, by), 'items': items}
 
 
 def _file(w, b, area, rel, base):
@@ -607,6 +642,84 @@ def run_json(listed, w, key, history=None):
             'under': under(w, b, zone), 'gallery': gallery(w, b), 'findings': findings_json(zone), 'status': status,
             'warnings': doc.get('warnings', []), 'decisions': doc.get('decisions', []), 'crash': bool(SN.crash(b)),
             'zone': zone}
+
+
+# ---- a zone run's zone review (SPEC.md section 33) ---------------------------------------------------------------------
+
+def zone_runs(repo):
+    """[(ZoneBundle, zone-run.json)] of the zone runs in the checkout's work root. The bundle is of the checkout the zone
+    run names (its zones/<zone>/review.json), its folder the one found."""
+    top, out = os.path.join(work_root(repo), 'runs'), []
+    for zone in sorted(os.listdir(top)) if os.path.isdir(top) else []:
+        p = os.path.join(top, zone, ZR.FOLDER, ZR.FILE)
+        if not zone.isdigit() or not os.path.isfile(p):
+            continue
+        with contextlib.suppress(OSError, ValueError):
+            with open(p, encoding='utf-8') as fh:
+                zr = json.load(fh)
+            z = ZR.ZoneBundle(zone, zr['repo'] if os.path.isdir(zr.get('repo') or '') else repo)
+            z.root = os.path.dirname(p)
+            out.append((z, zr))
+    return out
+
+
+def zone_lane(zr, session, running):
+    """Where the board shows the zone review: 'work' (its session runs), 'queue' (the zone run is at work: behind its maps,
+    or waiting for a place, or between two reviews), 'done' (the zone run ended, or the zone review did) or 'idle'
+    (stopped, failed, or killed)."""
+    if session:
+        return 'work'
+    if running and zr.get('state') in AT_WORK:
+        return 'queue'
+    return 'done' if zr.get('state') == 'ended' or (zr.get('review') or {}).get('end') else 'idle'
+
+
+def zone_summary(w, z, zr, seen=None):
+    """The zone review of one zone run, as the board shows it: a run with the zone reviewer alone. `review`:
+    zone-run.json's (loop, round, of, end); `reviews`: the rounds in review.json; `left`: what the last one ended with."""
+    seen = seen or _seen()
+    doc = _load(z) or {}
+    session = session_of(z)
+    running = lock_held(os.path.join(z.root, 'run.lock'))
+    stamp = os.path.getmtime(os.path.join(z.root, ZR.FILE)) if os.path.exists(os.path.join(z.root, ZR.FILE)) else 0
+    found = findings_json(z.zone, z.findings, ZV.ROLE) or {'rounds': []}
+    last = found['rounds'][-1] if found['rounds'] else {}
+    review = zr.get('review') or {}
+    out = {'w': w, 'map': f'{z.map}/{ZR.FOLDER}', 'key': f'{z.map}/{ZR.FOLDER}', 'kind': 'zone', 'root': z.root,
+           'zone': z.map, 'zone_name': zone_doc(z.repo, z.map, seen['zones']).get('name'), 'name': 'zone review',
+           'session': session, 'working': session is not None or running, 'changed': max(changed(z), stamp),
+           'state': zr.get('state'), 'review': review, 'reviews': len(found['rounds']),
+           'left': review.get('end') or last.get('end') or (f'sent back {", ".join(last["sent"])}' if last.get('sent')
+                                                            else None)}
+    out['lane'] = zone_lane(zr, session, running)
+    at = places(z.repo, seen['places'])
+    ticket = ticket_of(z, at)
+    flight = A.in_flight(z)
+    e = (_runs(doc, ZV.ROLE) or [{}])[-1] if flight else {}
+    out['retry'] = U.retry_text(e) if flight else None
+    out['waiting'] = waiting_for(z, at) if running and flight else None
+    out['roles'] = role_runs(doc, session, out['waiting'], (ZV.ROLE,))
+    out['status'] = notes_json(z, doc, session)['status'] if session else None
+    behind = zr.get('state') != 'review'            # the maps first
+    out['queue'] = {**in_line(ZV.ROLE, e, ticket,
+                              f'3-{int(z.map):020d}' if behind else f'2-{out["changed"] * 1e9:020.0f}'),
+                    'behind': behind} if out['lane'] == 'queue' else None
+    how = out['left'] or zr.get('why') or zr.get('state')
+    return {**out, 'role': ZV.ROLE if flight else None, 'rev': _rev(e.get('round')), 'since': SN.began(e) if e.get('start')
+            else None, 'checkout': os.path.basename(zr.get('repo') or '') or None,
+            'end': {'at': zr['ended'], 'how': how} if zr.get('ended') and out['lane'] in ('done', 'idle') else None}
+
+
+def zone_run_json(listed, w, zone):
+    """The zone review of a zone run, all the page shows of it: its entry, notes and findings, and the zone run's maps."""
+    z, zr = next(((z, zr) for z, zr in zone_runs(checkout_of(listed, w)) if z.map == str(int(zone))), (None, None))
+    if z is None:
+        raise LookupError(f'no zone run of zone {zone}')
+    doc = _load(z) or {}
+    head = zone_summary(w, z, zr)
+    return {'summary': head, 'now': time.time(), 'notes': notes_json(z, doc, head['session']),
+            'findings': findings_json(z.zone, z.findings, ZV.ROLE), 'maps': zr.get('maps') or {}, 'of': ZV.ROUNDS,
+            'warnings': doc.get('warnings', []), 'crash': bool(SN.crash(z)), 'cut': zr.get('cut'), 'why': zr.get('why')}
 
 
 # ---- the history of the map's SVGs -----------------------------------------------------------------------------------
@@ -849,6 +962,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return self.send(200, self.server.page, 'text/html; charset=utf-8')
             if u.path == '/api/runs':
                 return self.send(200, runs_json(listed))
+            if u.path == '/api/run' and ZONE_KEY.fullmatch(q.get('map', '')):
+                return self.send(200, zone_run_json(listed, q.get('w', ''), q['map'].split('/')[0]))
             if u.path == '/api/run':
                 b = self.server.bundle(q.get('w', ''), q.get('map', ''))
                 return self.send(200, run_json(listed, q.get('w', ''), q.get('map', ''), self.server.history(b.root)))
@@ -928,11 +1043,12 @@ def keep(server, listed, every=EVERY):
 
 
 def watch(server, listed, idle=IDLE, every=WATCH):
-    """Stop the server once no run of the listed work roots has been at work for `idle` seconds."""
+    """Stop the server once no run of the listed work roots, nor zone run, has been at work for `idle` seconds."""
     last = time.time()
     while True:
         time.sleep(every)
-        busy = [b.map for _, repo in roots(listed).values() for b in AR.runs(repo) if at_work(b)]
+        busy = [b.map for _, repo in roots(listed).values()
+                for b in [*AR.runs(repo), *(z for z, _ in zone_runs(repo))] if at_work(b)]
         if busy:
             last = time.time()
         elif time.time() - last >= idle:
