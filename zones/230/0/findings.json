@@ -424,6 +424,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The 'Watchdog Alley' box now starts at x 958, about 16 px east of house 343's outline. No letter touches it, and the tail stays clear of the square's corner wall."
+    },
+    {
+     "by": "Akaden (via Bev)",
+     "at": "2026-12-22T11:34Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -548,6 +554,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Lint now finds 29 small gaps rather than 173, and the examples named (M-4/c4, M-5, E-6, D-6, F-7) read as solid walls at map size."
+    },
+    {
+     "by": "Akaden (via Bev)",
+     "at": "2026-12-22T11:34Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1564,6 +1576,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The exit zmr0 is open between the two gate posts, and the floor stops at the zone line. This is not the point of F006, which was about small gaps in walls in general, so F028 stays as its own finding and F006 stays fixed."
+    },
+    {
+     "by": "Akaden (via Bev)",
+     "at": "2026-12-22T11:34Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1616,6 +1634,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-8, wall-11 and wall-tdbc8f are gone. The walkway reads as one bar with one edge line, as note tanners-one-room asks."
+    },
+    {
+     "by": "Akaden (via Bev)",
+     "at": "2026-12-22T11:34Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1638,7 +1662,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 2,
    "raised": 1,
    "title": "Tiny closed wall triangles read as arrow symbols",
@@ -1700,6 +1724,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The five named triangles are gone. A tiny closed loop is still there at the start of wall-t35647, at (1051-1059, 1315-1318) in H-10/d4. It was missed because it is part of a long wall. Cut that loop off and start the wall at (1051,1318). The corners opened by dropping walls by size are raised as their own finding."
+    },
+    {
+     "by": "Akaden (via Bev)",
+     "at": "2026-12-22T11:34Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -1719,7 +1750,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 2,
    "raised": 1,
    "title": "Raimbroy's Grocery leader grazes the courtyard lawn",
@@ -1748,6 +1779,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The leader was not moved. Instead the lawn was cut back to x 668 with a slant to (686,928), but the lawn in the texture runs to about x 698. The lawn now has the wrong shape to suit a label, and the rule is that the label makes way. Put the lawn back to the texture outline, and move the leader's bend or anchor so that it crosses the lawn corner cleanly or passes clear of it. This is not the point of F012 (stair treads, settled by a person)."
+    },
+    {
+     "by": "Akaden (via Bev)",
+     "at": "2026-12-22T11:34Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -1768,7 +1806,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 2,
    "raised": 1,
    "title": "Floor past the exits draws at full strength, not faint",
@@ -1787,6 +1825,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "There is no reply, and map.svg still draws the context floor (floor-2/3/4, class floor_built) with the same fill and wall weight as the streets. The bridges in E-10, F-10 and L-10 still read as part of the town."
+    },
+    {
+     "by": "Akaden (via Bev)",
+     "at": "2026-12-22T11:34Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -1807,7 +1852,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 2,
    "raised": 2,
    "title": "Dropping every wall of 10 px or less opened two corners",
@@ -1819,6 +1864,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "Akaden (via Bev)",
+     "at": "2026-12-22T11:34Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   }
