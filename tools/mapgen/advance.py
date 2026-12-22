@@ -256,6 +256,11 @@ def _verbatim(n):
     return S.TRACES.sub('[...]', head + '; '.join(n['errors']))
 
 
+def light(heavy):
+    """The lock of a light step (run.py): `heavy`'s own for them, or `heavy` itself where it has none."""
+    return getattr(heavy, 'light', heavy)
+
+
 def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contextlib.nullcontext, built=False,
                 lean=False):
     """agent-in for the role `n` (review.next_step's, or a refusal's) names: its sandbox made, or refreshed (never
@@ -276,7 +281,7 @@ def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contex
     out += [f'warning: {w}' for w in e.get('pin_warnings', [])]
     cells, found = None, e.get('findings') or []
     if role == S.REVIEWER:
-        with heavy(S.REVIEWER):
+        with light(heavy)(S.REVIEWER):
             line, cells = S.cut_cells(bundle, folder, repo=repo)
         out.append(line)
     why = n.get('cause') or ('review' if role == S.REVIEWER else 'findings' if found else 'build'
@@ -502,7 +507,7 @@ def run_compose(bundle, out, heavy=contextlib.nullcontext):
     from . import session as SN
     from .cli import final_compose
     t0 = time.time()
-    with heavy():
+    with light(heavy)():
         t1 = time.time()
         ok, line = final_compose(bundle)
     SN.step(bundle, 'compose', t0 if t1 - t0 < 1 else t1, ok=ok)           # not the wait for the lock
@@ -621,7 +626,7 @@ def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
     from . import sheets
     from .run import write_pr
     for name in ('sheets',):                      # not under the heavy lock: 0.4 GB for a town, 1.7 GB for 112, the largest
-        with heavy() if _several(bundle, repo) else contextlib.nullcontext():      # but where many maps may end together
+        with light(heavy)() if _several(bundle, repo) else contextlib.nullcontext():      # but where many maps may end together
             t0 = time.time()
             r = report(bundle, name, repo)        # a process of its own: its memory goes with it
         SN.step(bundle, name, t0, ok=r.returncode == 0)

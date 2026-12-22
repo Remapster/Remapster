@@ -2,6 +2,8 @@
 map; the claude -p launcher's command and its handling of sessions, with a stand-in for claude; the timings and the PR's
 text."""
 import contextlib
+import glob
+import hashlib
 import io
 import json
 import os
@@ -17,7 +19,9 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import advance as A
-from tools.mapgen import cli, compose, extract, findings as F, notes as N, review as R, run as U, sandbox, session as SN
+from tools.mapgen import (cli, compose, extract, findings as F, notes as N, review as R, run as U, sandbox, session as SN,
+                          zonerun)
+from tools.mapgen.bundle import Bundle
 from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import test_review as TR
 from tools.mapgen.tests import test_sandbox as TS
@@ -799,6 +803,164 @@ class Loops(Base):
         self.assertIsNone(U.lock_holder(lock))
         with open(lock) as fh:
             self.assertEqual(fh.read(), '')
+
+
+class LightSteps(Base):
+    """compose, the reviewer's cells and a zone's sheets do not wait for the heavy lock (232 and 173, 2026-12-22:
+    294 s of waiting for 3.6 s of work). They have a small limit of their own."""
+
+    def settings(self, **more):
+        p = os.path.join(self.root, 'local.settings.json')
+        with open(p) as fh:
+            own = json.load(fh)
+        with open(p, 'w') as fh:
+            json.dump({**own, 'heavyLock': os.path.join(self.root, 'heavy.lock'), **more}, fh)
+
+    def test_which_steps_take_which_lock(self):
+        took = []
+
+        def lock(name):
+            @contextlib.contextmanager
+            def held(role=None):
+                took.append((name, role))
+                yield
+            return held
+        heavy = lock('heavy')
+        heavy.light = lock('light')
+        out = []
+        with mock.patch('subprocess.run', return_value=mock.Mock(returncode=0, stdout='', stderr='')):
+            U.run_data(self.b, out, self.root, heavy)
+            zonerun.cut(900, self.root, heavy)
+        self.assertEqual(took, [('heavy', None)] * 2)                          # the data stages, a zone's cut
+        took.clear()
+        self.review(1)
+        code, text = self.go(heavy=heavy)
+        self.assertEqual((code, SN.load(self.b)['state']), (0, 'ended'), text)
+        self.assertEqual(took[:3], [('heavy', 'surveyor'), ('light', None), ('light', 'reviewer')])    # agent-out, compose,
+                                                                               # cells
+        self.assertEqual(len(took), 3)
+        took.clear()
+        for several in (False, True):                                          # the sheets
+            with mock.patch('tools.mapgen.advance._several', return_value=several), \
+                    mock.patch('tools.mapgen.advance.commit', return_value=None):
+                A.wrap_up(self.b, {}, out, self.root, U.unless_stopped(self.b, heavy))
+            self.assertEqual(took, [('light', None)] * several)
+
+    def test_a_light_step_goes_while_a_heavy_one_works(self):
+        self.settings(maxLightJobs=2)
+        lock = U.unless_stopped(self.b, U.heavy_lock(self.root, self.b))
+        self.assertEqual(U.light_paths(self.root), [os.path.join(self.root, 'heavy.lock.light'),
+                                                    os.path.join(self.root, 'heavy.lock.light.2')])
+        got = threading.Event()
+
+        def third():
+            with A.light(lock)():
+                got.set()
+        with lock('surveyor'), A.light(lock)(), A.light(lock)('reviewer'):     # none of them waits
+            t = threading.Thread(target=third)
+            t.start()
+            self.assertFalse(got.wait(0.6))                                    # the limit
+        t.join(10)
+        self.assertTrue(got.is_set())
+        got.clear()
+
+        def cells():
+            with A.light(lock)('reviewer'):
+                got.set()
+        with A.light(lock)('reviewer'):                                        # one map's cells at a time: 4.9 GB on 111
+            t = threading.Thread(target=cells)
+            t.start()
+            self.assertFalse(got.wait(0.6))
+            with A.light(lock)():                                              # the one that waits takes no other's place
+                pass
+        t.join(10)
+        self.assertTrue(got.is_set())
+        self.assertIs(A.light(contextlib.nullcontext), contextlib.nullcontext)       # a lock with no light one
+
+    def test_a_stopped_run_takes_no_light_step(self):
+        self.settings()
+        lock = U.unless_stopped(self.b, U.heavy_lock(self.root, self.b))
+        SN.ensure(self.b, self.root)
+        U.stop(self.b)
+        with self.assertRaises(A.Stop), A.light(lock)():
+            self.fail('it went on')
+
+
+
+LIGHT = """import sys
+from tools.mapgen import cli, sandbox as S, session as SN
+from tools.mapgen.bundle import Bundle
+b = Bundle(sys.argv[1])
+ok, line = cli.final_compose(b)
+SN.ensure(b, '.')
+S.build(b, '.', role=S.REVIEWER, by='runner', pin=False)
+print(ok, S.cut_cells(b)[0])
+"""
+
+
+@unittest.skipUnless(shutil.which('rsvg-convert'), 'needs rsvg-convert')
+class LightStepsAtOnce(unittest.TestCase):
+    def test_compose_and_cells_of_several_maps_at_once(self):
+        """Four maps of one zone, each in a process of its own as mg runs them: all at once they write what they write
+        one after the other."""
+        with TC.TempRepo() as repo:
+            self.addCleanup(shutil.rmtree, repo.root, ignore_errors=True)
+            repo.code()
+            first = TS.make_map(repo, ornaments=False)
+            keys = [f'900/{i}' for i in range(4)]
+            for i, key in enumerate(keys):
+                b = Bundle(key, repo.root)
+                if i:
+                    shutil.copytree(first.zone, b.zone, dirs_exist_ok=True)
+                    shutil.copytree(first.cache, b.cache, dirs_exist_ok=True)
+                    shutil.copytree(first.root, b.root, dirs_exist_ok=True)
+                    b.write_json({**b.frame(), 'map': b.map, 'map_id': i}, 'frame.json')
+            for i, key in enumerate(keys):                                     # after the copies: each its own drawing
+                b = Bundle(key, repo.root)
+                for name, text in (('drawing.svg', TS.PX_DRAWING.replace(TS.PX_FLOOR, TS.PX_FLOOR.replace('800', str(800 - 80 * i)))),
+                                   ('decor.svg', DECOR), ('labels.json', LABELS), ('trim.json', '{"layers": []}\n')):
+                    with open(os.path.join(b.zone, name), 'w') as fh:
+                        fh.write(text)
+                for role in R.AGENTS:
+                    N.record_run(b, role, 'agent-out')
+            clean = tempfile.mkdtemp(dir=repo.root)
+            for part in ('zones', 'build'):
+                shutil.copytree(os.path.join(repo.root, part), os.path.join(clean, part))
+
+            def run(key):
+                return subprocess.Popen([sys.executable, '-c', LIGHT, key], cwd=repo.root, text=True,
+                                        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+            def made(key):
+                b, got = Bundle(key, repo.root), {}
+                for top in (os.path.join(b.zone, 'map.svg'), os.path.join(b.root, 'review-in', 'views'),
+                            os.path.join(b.cache, 'cells')):
+                    for p in [top] if os.path.isfile(top) else glob.glob(os.path.join(top, '**', '*.webp'), recursive=True):
+                        with open(p, 'rb') as fh:
+                            got[os.path.relpath(p, repo.root)] = hashlib.sha256(fh.read()).hexdigest()
+                return got
+            out = {}
+            for how in ('in turn', 'at once'):
+                jobs = []
+                for key in keys:
+                    jobs.append(run(key))
+                    if how == 'in turn':
+                        jobs[-1].wait()
+                for key, r in zip(keys, jobs):
+                    said = r.communicate(timeout=120)[0]
+                    self.assertEqual(r.returncode, 0, said)
+                    self.assertIn('True ', said)
+                    self.assertIn('larger pictures', said)
+                out[how] = [made(key) for key in keys]
+                self.assertEqual(glob.glob(os.path.join(repo.root, '[zb]*', '**', '*.tmp*'), recursive=True), [])
+                sandbox._unlock(repo.root)
+                for part in ('zones', 'build'):
+                    shutil.rmtree(os.path.join(repo.root, part))
+                    shutil.copytree(os.path.join(clean, part), os.path.join(repo.root, part))
+            self.assertEqual(out['at once'], out['in turn'])
+            self.assertEqual(len({next(iter(x.values())) for x in out['at once']}), 4)     # each map its own
+            self.assertTrue(all(any('blocks' in p for p in x) for x in out['at once']))
+
 
 
 class Data(Base):

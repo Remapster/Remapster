@@ -40,6 +40,7 @@ SETTINGS = {
     'maxAgents': (_whole, 'a whole number, 1 or more', 'role agents at once on this PC'),
     'agentRetries': (_count, 'a whole number, 0 for none', 'retries of a role agent that crashed'),
     'maxHeavyJobs': (_whole, 'a whole number, 1 or more', 'heavy steps of mg at once on this PC'),
+    'maxLightJobs': (_whole, 'a whole number, 1 or more', 'light steps of mg (compose, cells, sheets) at once on this PC'),
     'progressEvery': (_seconds, 'a number of seconds, 0 for no notes', 'seconds between two progress notes'),
     'progressModel': (_model, 'the name of a model, or false for none', 'the model that writes them'),
 }
@@ -125,7 +126,7 @@ def _who(x):
 def show(repo='.'):
     """`mapgen config`: the values in use, the file each comes from, and who has the places now."""
     from . import places
-    from .run import heavy_paths, lock_holder
+    from .run import heavy_paths, light_paths, lock_holder
     got = values(repo)
     wide = max(len(json.dumps(v)) for v, _ in got.values())
     out = [f'{k:<14} {json.dumps(v):<{wide}}  {SETTINGS[k][2]}  ({os.path.relpath(p, CODE) if p.startswith(CODE + os.sep) else p})'
@@ -139,9 +140,10 @@ def show(repo='.'):
     for x in L.load(places.folder(repo)):
         if L.active([x], x['account']):
             out.append(L.text(x) + ('' if x['account'] == me else ' (another account than this shell\'s)'))
-    paths = heavy_paths(repo)
-    held = [x for x in map(lock_holder, paths) if x]
-    return out + [f'heavy jobs at work: {len(held)} of {len(paths)} ({paths[0]})', *(f'  {x}' for x in held)]
+    for what, paths in (('heavy jobs', heavy_paths(repo)), ('light steps', light_paths(repo))):
+        held = [x for x in map(lock_holder, paths) if x]
+        out += [f'{what} at work: {len(held)} of {len(paths)} ({paths[0]})', *(f'  {x}' for x in held)]
+    return out
 
 
 def main(argv=None):

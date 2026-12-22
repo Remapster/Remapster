@@ -1078,7 +1078,7 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     of drawn cells); a failure is a line too, and the reviewer can cut them."""
     from . import looked
     from . import session as SN
-    t0 = time.time()
+    t0, workers = time.time(), workers or CELL_WORKERS
     folder = folder or folder_of(bundle, REVIEWER)
     line, cells, ok = _cut_cells(bundle, folder, workers)
     run = SN.last_run(bundle, REVIEWER) or {}
@@ -1111,6 +1111,8 @@ def _cells_py(bundle, folder, workers, *args):
     lines = (r.stdout.strip().splitlines() or [''])[-1:] + (r.stderr.strip().splitlines()[-5:] if r.returncode else [])
     return r.returncode == 0, ' | '.join(lines)
 
+
+CELL_WORKERS = 2                            # processes for mg's cut: 4.9 GB and 26 s on 111, where 6 took 9.9 GB and 22 s
 
 EACH_CELL = False                           # mg cuts each cell's own pictures too; off since 2026-12-21: the reviewer
                                             # reads the larger ones and cuts a cell's (cells.py --cells) when it asks

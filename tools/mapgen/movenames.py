@@ -114,8 +114,8 @@ def _quiet(repo, force=False, hold=False):
             except advance.Stop:
                 why.append(what)
         take(os.path.join(AR.archive_dir(repo), '.lock'), 'a run is being archived')
-        for path in run.heavy_paths(repo):
-            take(path, f'{path} is held: {run.lock_holder(path) or "a heavy step is at work"}')
+        for path in run.heavy_paths(repo) + run.light_paths(repo):
+            take(path, f'{path} is held: {run.lock_holder(path) or "a step of mg is at work"}')
         old = [_at(f'{zone}/{zonefile.old_id(zone, n, repo) or 0}', root, repo) for kind, zone, n, root in _old_dirs(repo)
                if kind == 'runs' and os.path.isdir(root)]
         for b in [*old, *AR.runs(repo)]:
