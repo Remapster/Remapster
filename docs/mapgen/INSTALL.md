@@ -2,16 +2,25 @@
 
 What you need to run `tools/mapgen` (mapgen) and the sessions of its roles on Windows, Linux or macOS. The commands and mapgen itself are described in [`tools/mapgen/README.md`](../../tools/mapgen/README.md).
 
-Linux is tested: everything here runs there. On Windows, Bev tried some of it on a Windows 11 VM on 2026-12-22, and this page says what, each time. Steps marked **(not verified)** or **(not tried)** come from the tools' own documentation and have not been run on that system yet. If you run them, fix this page with what actually worked.
+Linux is tested: everything here runs there. On Windows, Bev tried most of it on a Windows 11 VM with PowerShell 5.1 on 2026-12-22, as a user with administrator rights, and this page says what, each time. Steps marked **(not verified)** or **(not tried)** come from the tools' own documentation and have not been run on that system yet. If you run them, fix this page with what actually worked.
 
 On Windows that is so far:
 
-- tried: winget for uv and gh; winget for Git, which asks for an administrator; claude's native installer; the librsvg packages of conda-forge, installed with pixi, which draw the same as on Linux with `PANGOCAIRO_BACKEND=fc`; the fonts, copied by a script into the user's font folder and named in the registry; a `bake.exe` built with zig, which baked the same spans as Linux on one made-up terrain. That build had neither `-mcpu=baseline` nor `-ffp-contract=off`, which mg now adds.
-- **not tried**: `mg install` itself (its download, unpacking and font registration), and the checks of `mg doctor` that only Windows has.
+- tried, and works:
+  - winget for uv and gh; winget for Git, which asks for an administrator; claude's native installer.
+  - The first `mg` call: 76 seconds, to fetch Python 3.13.18 and the packages.
+  - `mg install`: 240 seconds the first time, 1.9 seconds the second. That covers rsvg-convert, Recast and the fonts. `--force` works too, except that once in four tries a font that another program held for a moment could not be replaced (the font there went on working; run it again).
+  - `bake.exe`, built by `mg install` with `-mcpu=baseline` and `-ffp-contract=off`, bakes the same bytes as on Linux on four made-up terrains, up to 950,000 spans. No real map was tried, because no game files may be on that VM.
+  - rsvg-convert draws 48/0, 231/0 and 246/0 at 2048 px into the same PNG files as on Linux, with `PANGOCAIRO_BACKEND=fc`.
+  - The doctor's checks of Git Bash beside `git.exe`, of a `claude.exe` in `.local\bin` but not on `PATH`, of the `claude.cmd` of npm, of the memory, and of a work root longer than 60 characters, on a network share, or on a drive that is not there.
+- **not tried**:
+  - a user without administrator rights;
+  - the clone from GitHub with the sparse checkout (step 0);
+  - a work root in a temporary folder.
 
 ## The short way
 
-First Git and the repository (step 0), then uv (step 1). From the repository root, two commands then do the rest that needs no administrator.
+First Git, gh and the repository (step 0), then uv (step 1). From the repository root, two commands then do the rest that needs no administrator.
 
 Linux, macOS:
 
@@ -20,7 +29,7 @@ Linux, macOS:
 ./mg doctor
 ```
 
-Windows, in PowerShell **(not tried)**:
+Windows, in PowerShell (240 seconds the first time on Bev's VM, most of it the first Recast build):
 
 ```
 .\mg.cmd install
@@ -46,9 +55,9 @@ Windows, in PowerShell **(not tried)**:
 
 Node is not needed. Nothing in the repository runs JavaScript.
 
-## 0. Git and the repository
+## 0. Git, gh and the repository
 
-Everything else runs from a checkout, so Git comes first.
+Everything else runs from a checkout, so this comes first. The repository is private: your GitHub account needs access to it. Ask an editor for it.
 
 | OS | Git |
 |---|---|
@@ -58,7 +67,26 @@ Everything else runs from a checkout, so Git comes first.
 | macOS | `xcode-select --install` **(not verified)** |
 | Windows | `winget install --id Git.Git -e`, which brings Git Bash. It asks for an administrator, even with `--scope user` (Bev's Windows 11 VM, 2026-12-22) |
 
-On Windows, open a new PowerShell window after winget installs Git: one opened before it does not find `git`. The same holds for uv (step 1) and gh (step 8).
+The GitHub CLI signs git in to GitHub, and later opens the pull request for a finished map:
+
+| OS | gh |
+|---|---|
+| Debian, Ubuntu | GitHub's apt repository, see cli.github.com |
+| Fedora | `sudo dnf install gh` |
+| Arch | `sudo pacman -S github-cli` |
+| macOS | `brew install gh` **(not verified)** |
+| Windows | `winget install --id GitHub.cli -e` (Bev's Windows 11 VM, 2026-12-22) |
+
+On Windows, open a new PowerShell window after winget installs Git or gh: one opened before it does not find them. The same holds for uv (step 1).
+
+Sign in, and let git use that sign-in for github.com:
+
+```
+gh auth login
+gh auth setup-git
+```
+
+Without it, git asks for a password over https, and GitHub does not take one. On Linux git fails that way on this repository, and with gh as its credential helper it reads it (2026-12-22). Git for Windows has its own sign-in window, which may do instead **(not tried)**.
 
 Then clone the repository. The hand-drawn maps are large, and mapgen does not need them, so leave them out:
 
@@ -69,7 +97,7 @@ git sparse-checkout set --no-cone '/*' '!/img/maps/' '!/addons/remapster/img/map
 git checkout master
 ```
 
-Every later command runs from this folder, the repository root.
+Every later command runs from this folder, the repository root. On Windows this clone is **not tried**.
 
 ## 1. uv and Python
 
@@ -89,7 +117,7 @@ The versions of Python and of the packages are pinned, so that every computer dr
 ./mg --help
 ```
 
-Run that once from the repository root; uv downloads that Python and the packages, and later runs start at once. In PowerShell it is `.\mg.cmd --help`, and `mgpy` is `.\mgpy.cmd`. The tests use the same versions:
+Run that once from the repository root; uv downloads that Python and the packages, and later runs start at once. In PowerShell it is `.\mg.cmd --help`, and `mgpy` is `.\mgpy.cmd`. It took 76 seconds on Bev's Windows VM. The tests use the same versions:
 
 ```
 ./mgpy -m unittest discover -s tools/mapgen/tests -t .
@@ -101,13 +129,13 @@ Run that once from the repository root; uv downloads that Python and the package
 
 `mg install rsvg` downloads librsvg 2.62.4 from conda-forge, with the libraries it needs, into `build/third_party/librsvg/` (about 45 MB of packages, 150 MB unpacked). `tools/mapgen/librsvg.lock.json` names every package and its SHA-256, for Linux (x86-64) and Windows (x64); mg checks each download against it and installs nothing else. Of the programs in those packages it keeps only `rsvg-convert`. The download goes in the checkout, so do it in each checkout or worktree that runs mapgen.
 
-On Windows `mg install rsvg` itself is **not tried**: the same packages, installed with pixi, are (below).
+On Windows `mg install rsvg` works (Bev's Windows 11 VM, 2026-12-22).
 
 When it is there, every `mg` command puts its folder first on `PATH`, for itself and the sessions it starts. Without it, mg uses the system's `rsvg-convert`, as before. `mg doctor` says which one draws. It uses the fonts the system has; conda's own fonts are left out.
 
 On Linux the downloaded and the system's rsvg-convert draw the same maps: on three finished maps, only 83 to 176 of 4.2 million pixels differ, all on the edges of label glyphs, by at most 8 of 255. No label moves or changes width.
 
-On Windows, conda-forge's librsvg 2.62.4, installed with pixi, drew the same pictures as on Linux, byte for byte, with `PANGOCAIRO_BACKEND=fc` set: then pango lays out text with fontconfig, as on Linux. Without it, it uses Windows' own font backend and every label shifts. Every `mg` command sets it on Windows (unless it is set already), for itself and the sessions it starts. Set it yourself when you run `rsvg-convert` outside mg, as `xi` in a session started by hand does: `$env:PANGOCAIRO_BACKEND = 'fc'` in PowerShell, or once for the user with `setx PANGOCAIRO_BACKEND fc`. Its DLLs all sit beside `rsvg-convert.exe` in `Library\bin`, and its fontconfig reads the system's and the user's font folders (Bev's Windows 11 VM, 2026-12-22).
+On Windows the download draws the same pictures as on Linux, byte for byte, with `PANGOCAIRO_BACKEND=fc` set: 48/0, 231/0 and 246/0 at 2048 px gave the same PNG files. then pango lays out text with fontconfig, as on Linux. Without it, it uses Windows' own font backend and every label shifts. Every `mg` command sets it on Windows (unless it is set already), for itself and the sessions it starts. Set it yourself when you run `rsvg-convert` outside mg, as `xi` in a session started by hand does: `$env:PANGOCAIRO_BACKEND = 'fc'` in PowerShell, or once for the user with `setx PANGOCAIRO_BACKEND fc`. Its DLLs all sit beside `rsvg-convert.exe` in `Library\bin`, and its fontconfig reads the system's and the user's font folders (Bev's Windows 11 VM, 2026-12-22).
 
 To use the system's instead, install it and delete `build/third_party/librsvg/`:
 
@@ -138,11 +166,11 @@ To pin another librsvg, change `RSVG` in `tools/mapgen/downloads.py` and run `./
 
 `mg install recast` (or `mg build-recast`) downloads Recast v1.6.0 into `build/third_party/`, checks it against a pinned SHA-256, and compiles `tools/mapgen/recast/bake.cpp` with it. There is no CMake step. Recast is fetched at build time and never committed (`tools/mapgen/THIRD_PARTY.md`).
 
-No compiler needs installing. mg compiles with `zig c++` from the PyPI package `ziglang`. Its version is in `tools/mapgen/downloads.py`, and the SHA-256 of every file of that release in `tools/mapgen/pins/ziglang.txt`. The first time, uv installs it into `build/third_party/pypi/` (about 400 MB unpacked) and checks every file against those hashes; a file with another hash stops the install. The build takes about 20 seconds. It builds for any x86-64 processor and without fused multiply-add, so every computer bakes the same spans: on Linux the zig build and a g++ build bake identical spans for 18 maps (232/0, 111/0 and the 16 maps of 9).
+No compiler needs installing. mg compiles with `zig c++` from the PyPI package `ziglang`. Its version is in `tools/mapgen/downloads.py`, and the SHA-256 of every file of that release in `tools/mapgen/pins/ziglang.txt`. The first time, uv installs it into `build/third_party/pypi/` (about 400 MB unpacked) and checks every file against those hashes; a file with another hash stops the install. The build takes about 20 seconds on Linux, and 2 to 4 minutes the first time on Bev's Windows VM. zig keeps a cache of about 160 MB, in `%LOCALAPPDATA%\zig` on Windows. It builds for any x86-64 processor and without fused multiply-add, so every computer bakes the same spans: on Linux the zig build and a g++ build bake identical spans for 18 maps (232/0, 111/0 and the 16 maps of 9).
 
 `$CXX`, when set, wins: mg compiles with it instead, with GCC-style flags (`-O2 -std=c++14 -ffp-contract=off`). `$CXX` must be the compiler's path alone, without flags. Visual Studio's `cl.exe` takes other flags and does not work.
 
-On Windows, a `bake.exe` that zig built baked the same spans as Linux, on one made-up terrain (Bev's Windows 11 VM, 2026-12-22). That build had neither `-mcpu=baseline` nor `-ffp-contract=off`. A build by `mg install recast` on Windows is **not tried**.
+On Windows, the `bake.exe` of `mg install recast` bakes the same bytes as Linux on four made-up terrains, up to 950,000 spans (Bev's Windows 11 VM, 2026-12-22). No real map was tried there, because no game files may be on that VM.
 
 Two more PyPI packages are pinned the same way, in `tools/mapgen/pins/`: zstandard, which unpacks the librsvg packages on a Python older than 3.14, and py-rattler, which only `downloads lock` uses. `./mgpy -m tools.mapgen.downloads lock` writes all three pin files again from PyPI, for the versions in `downloads.py`.
 
@@ -191,10 +219,10 @@ Composed maps and the style previews use Crimson Pro (upright and italic) and Un
 `mg install fonts` downloads them from a pinned commit of github.com/google/fonts, checks each file's SHA-256, and installs them for the current user. No administrator is needed.
 
 - Linux: into `~/.local/share/fonts/remapster/` (`$XDG_DATA_HOME/fonts/remapster/`), then `fc-cache`.
-- Windows: into `%LOCALAPPDATA%\Microsoft\Windows\Fonts\`, each named in the user's font list in the registry (`HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Fonts`), as Windows' own "Install" does. Done by a script of Bev's, this worked without an administrator (Windows 11 VM, 2026-12-22). `mg install fonts` does the same, but has **not been tried** on Windows.
-
-Each file is downloaded into `build/third_party/downloads/fonts/` first, and only a checked one goes into the font folder, in place of a file of the same name.
+- Windows: into `%LOCALAPPDATA%\Microsoft\Windows\Fonts\`, each named in the user's font list in the registry (`HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Fonts`), as Windows' own "Install" does. `mg install fonts` works there (Bev's Windows 11 VM, 2026-12-22). A user without administrator rights is **not tried**.
 - macOS **(not tried)**: into `~/Library/Fonts/`.
+
+Each file is downloaded into `build/third_party/downloads/fonts/` first, and only a checked one goes into the font folder, in place of a file of the same name and another content. On Windows a font that another program has open cannot be replaced: then the one there stays, and `install fonts` says so. Run it again.
 
 ## 7. The role skills for Codex
 
@@ -207,17 +235,7 @@ git does not ignore `.agents/`; add it to `.git/info/exclude` so it is never com
 
 ## 8. gh
 
-The GitHub CLI opens the pull request for a finished map.
-
-| OS | Install |
-|---|---|
-| Debian, Ubuntu | GitHub's apt repository, see cli.github.com |
-| Fedora | `sudo dnf install gh` |
-| Arch | `sudo pacman -S github-cli` |
-| macOS | `brew install gh` **(not verified)** |
-| Windows | `winget install --id GitHub.cli -e` (Bev's Windows 11 VM, 2026-12-22), then a new window |
-
-Then `gh auth login`.
+The GitHub CLI opens the pull request for a finished map. It is installed and signed in in step 0.
 
 ## 9. claude
 
@@ -236,12 +254,12 @@ Then sign in: run `claude` once.
 
 ## Checking the install
 
-From the repository root, `./mg doctor` (`.\mg.cmd doctor` in PowerShell; its checks that only Windows has are **not tried**). Each line is `ok`, `warning` or `missing`, and a fault says how to mend it on your system. Only a `missing` line stops a run; the checks added on 2026-12-22 only warn. It checks:
+From the repository root, `./mg doctor` (`.\mg.cmd doctor` in PowerShell). Each line is `ok`, `warning` or `missing`, and a fault says how to mend it on your system. Only a `missing` line stops a run, and makes the doctor end with exit code 1. The checks added on 2026-12-22 only warn, even when one cannot run; one of the checks of before that cannot run (no `git` on `PATH`, a file it may not read) is `missing`. It checks:
 
 - the settings, the FFXI install, who commits and the git user (as before);
-- git, and on Windows Git Bash, which Claude Code needs (`$CLAUDE_CODE_GIT_BASH_PATH`, else beside `git.exe`) **(not tried)**. Step 0;
+- git, and on Windows Git Bash, which Claude Code needs (`$CLAUDE_CODE_GIT_BASH_PATH`, else beside `git.exe`; a `$CLAUDE_CODE_GIT_BASH_PATH` that names no file is a warning). Step 0;
 - gh, and whether it is signed in to github.com;
-- claude and its version. On Windows it must be a real `claude.exe`, as the native installer puts it: mg cannot start the `claude.cmd` of an npm install. When claude is not on `PATH` but `%USERPROFILE%\.local\bin\claude.exe` is there, it says to add that folder (step 9) **(not tried)**;
+- claude and its version. On Windows it must be a real `claude.exe`, as the native installer puts it: mg cannot start the `claude.cmd` of an npm install. When claude is not on `PATH` but `%USERPROFILE%\.local\bin\claude.exe` is there, it says to add that folder (step 9);
 - uv 0.13.17 or newer (step 1), and Python 3.12 or newer;
 - the fonts;
 - rsvg-convert, the downloaded one or the system's;
@@ -249,8 +267,8 @@ From the repository root, `./mg doctor` (`.\mg.cmd doctor` in PowerShell; its ch
 - OpenGL: it opens the context the texture render uses, in a process of its own;
 - the memory, all and free;
 - the free disk space for the work root: under 20 GB is a warning;
-- the work root's place: a warning for a temporary folder, a network share, or a folder in the repository that git does not ignore. The settings line already warns about a folder a sync program copies (OneDrive, Dropbox, ...) and, on Windows, a work root longer than 60 characters: a run's deepest files are about 140 characters below it, and Windows stops at 260 **(not tried)**;
-- and it suggests `maxAgents`, `maxHeavyJobs` and `maxLightJobs` for the computer's memory and processors, next to what is set. It changes none of them: put the ones you want in `local.settings.json`. A session mostly waits, so four fit on a small computer: Bev's 6 processors and 20 GB ran 4 sessions, 1 heavy step and 2 light ones well (2026-12-22), and the doctor suggests those. 64 GB and 16 processors give the defaults, the same 4, 1 and 2; 12 GB and 4 processors give 2, 1 and 2. A heavy step (setup, cut, texture) may take 10 GB: where that hardly fits beside the system, as on 12 GB with Windows, the line is a warning, and other programs are best closed while one runs.
+- the work root's place: a warning for a temporary folder, a network share, or a folder in the repository that git does not ignore. The settings line already warns about a folder a sync program copies (OneDrive, Dropbox, ...) and, on Windows, a work root longer than 60 characters: a run's deepest files are about 140 characters below it, and Windows stops at 260. On Windows a temporary folder is **not tried**;
+- and it suggests `maxAgents`, `maxHeavyJobs` and `maxLightJobs` for the computer's memory and processors, next to what is set. It changes none of them: put the ones you want in `local.settings.json`. A session mostly waits, so four fit on a small computer: Bev's 6 processors and 20 GB ran 4 sessions, 1 heavy step and 2 light ones well (2026-12-22), and the doctor suggests those. 64 GB and 16 processors give the defaults, the same 4, 1 and 2; 12 GB and 4 processors give 1, 1 and 1. A heavy step (setup, cut, texture) may take 10 GB: where that hardly fits beside the system, as on 12 GB with Windows, the line is a warning, and other programs are best closed while one runs.
 
 `./mg doctor --smoke` also asks claude for one short answer.
 
@@ -260,4 +278,4 @@ Then the tests:
 ./mgpy -m unittest discover -s tools/mapgen/tests -t .
 ```
 
-Tests that need OpenGL or `rsvg-convert` skip without them. The Lower Jeuno texture tests (`test_texture.LowerJeunoTextureMapTests`) run whenever OpenGL works, and need the client and a built 245: run `mg install recast` and `setup 245` first, or expect those three to fail in a fresh checkout.
+Tests that need OpenGL or `rsvg-convert` skip without them, and the two that look at the hand-drawn maps skip in a checkout without them (step 0). The Lower Jeuno texture tests (`test_texture.LowerJeunoTextureMapTests`) run whenever OpenGL works, and need the client and a built 245: run `mg install recast` and `setup 245` first, or expect those three to fail in a fresh checkout.
