@@ -9,8 +9,6 @@ import time
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.sparse import csr_matrix
-from scipy.sparse.csgraph import breadth_first_order, connected_components
 
 from . import bake as B
 from .params import cell_u2
@@ -179,6 +177,8 @@ def flood(n, src, dst, seeds):
         return reached, seed_of
     src = np.r_[src, np.full(len(seeds), n)]
     dst = np.r_[dst, seeds]
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import breadth_first_order
     g = csr_matrix((np.ones(len(src), np.int8), (src, dst)), shape=(n + 1, n + 1))
     order, pred = breadth_first_order(g, n, directed=True, return_predecessors=True)
     order = order[order != n]
@@ -233,6 +233,8 @@ def components(s, sel, same=None):
     if same is not None:
         e &= same[src] == same[dst]
     src, dst = src[e], dst[e]
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import connected_components
     g = csr_matrix((np.ones(len(src), np.int8), (src, dst)), shape=(n, n))
     _, lab = connected_components(g, directed=False)
     lab = np.where(sel, lab, -1)
@@ -418,6 +420,7 @@ def build(bundle, client, settings):
     return summaries
 
 
-def load(bundle):
+def load(bundle, only=None):
+    """reach.npz; `only`: the kinds of array to read ('reached', 'level', ...), for every bake."""
     with np.load(bundle.path('nav', 'reach.npz')) as z:
-        return {k: z[k] for k in z.files}
+        return {k: z[k] for k in z.files if only is None or k.partition('_')[2] in only}

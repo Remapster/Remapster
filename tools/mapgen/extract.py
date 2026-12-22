@@ -59,7 +59,6 @@ import time
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy import ndimage
 
 from . import bake as B, imgio, reach as R
 from . import made as MADE
@@ -145,11 +144,11 @@ def floor_spans(bundle, trim=None, sc=None):
     boxes) is not reached: it is not the place's floor. Nor is what a `notfloor` op or an `exclude` note marks
     (notfloor.mark; only with a trim, {'layers': []} for the notes alone). `sc` saves loading the scene for ops by mesh."""
     frame = bundle.frame()
-    rz = R.load(bundle)
+    rz = R.load(bundle, ('level', 'reached'))
     names = ['main'] + [f'sa{k}' for k in sorted(int(k) for k in frame['client'].get('sub_area_dats', {}))]
     parts = {k: [] for k in ('u', 'v', 'h', 'source', 'level', 'reached', 'water', 'i', 'j')}
     for nm in names:
-        s = B.load_spans(bundle.path('nav', f'{nm}.spans.npz'))
+        s = B.load_spans(bundle.path('nav', f'{nm}.spans.npz'), ('i', 'j', 'y', 'area'))
         dry = (s['area'] == B.AREA_FLOOR) | (s['area'] == B.AREA_WATER)
         x, n = R.centres(s)
         u, v = project(frame, x[dry], n[dry])
@@ -237,6 +236,7 @@ def targets(layer, sp):
 
 def floor_surface(sp, mask, frame, g):
     """Highest target floor per pixel of a g grid, filled from the nearest floor and smoothed over 2 yalm."""
+    from scipy import ndimage
     k = g / 512
     c = np.clip((sp['u'][mask] * k).astype(int), 0, g - 1)
     r = np.clip((sp['v'][mask] * k).astype(int), 0, g - 1)
@@ -249,13 +249,13 @@ def floor_surface(sp, mask, frame, g):
     return ndimage.uniform_filter(fill_nearest(a), size).astype(np.float32)
 
 
-def cut_raster(layer, sp, frame, g=2048):
-    """The layer's cut on a g grid (NO_CUT where nothing is cut), or None when the layer has no cut."""
+def cut_raster(layer, sp, frame, g=2048, surf=None):
+    """The layer's cut on a g grid (NO_CUT where nothing is cut), or None when the layer has no cut. `surf`: the layer's
+    floor_surface on that grid, when the caller has it."""
     cuts = [op for op in layer.get('ops', []) if op['op'] == 'cut']
     if not cuts:
         return None
     out = np.full((g, g), NO_CUT, np.float32)
-    surf = None
     centres = (np.arange(g) + 0.5) * 512 / g
     for op in cuts:
         if 'above' in op:
@@ -375,20 +375,23 @@ def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID, h_all=None):
     for dc, dr in ((0, 0), (d, 0), (-d, 0), (0, d), (0, -d)):
         hs = h[np.clip(rr + dr, 0, g - 1), np.clip(cc + dc, 0, g - 1)]
         near |= np.abs(hs - sp['h']) <= TOL
-    status = np.full(len(sp['u']), '', dtype='<U7')
-    status[tmask & ~inside] = 'outside'
+    code = np.zeros(len(sp['u']), np.int8)              # as numbers, and the names at the end: text is slow to compare
+    names = np.array(['', 'outside', 'empty', 'hidden', 'visible', 'bare'], dtype='<U7')
+    code[tmask & ~inside] = 1
     on = tmask & inside
-    status[on & np.isnan(surf)] = 'empty'
-    status[on & (surf > sp['h'] + TOL)] = 'hidden'
+    code[on & np.isnan(surf)] = 2
+    code[on & (surf > sp['h'] + TOL)] = 3
     vis = inside & ((surf <= sp['h'] + TOL) | near)
-    status[on & vis] = 'visible'
-    status[on & np.isnan(h_all[rr, cc])] = 'bare'
-    hider = np.where(status == 'hidden', hid, -1)
+    code[on & vis] = 4
+    code[on & np.isnan(h_all[rr, cc])] = 5
+    status = names[code]
+    count = dict(zip(names.tolist(), np.bincount(code, minlength=len(names)).tolist()))
+    hider = np.where(code == 3, hid, -1)
     a = sp['cell_u2']
-    n = max(int((tmask & (status != 'bare')).sum()), 1)
+    n = max(int(tmask.sum()) - count['bare'], 1)
     summ = {'layer': layer['name'], 'target_u2': round(tmask.sum() * a, 1),
-            'bare_u2': round(float((status == 'bare').sum() * a), 1),
-            **{f'{s}_share': round(float((status == s).sum() / n), 4) for s in ('visible', 'hidden', 'empty', 'outside')},
+            'bare_u2': round(float(count['bare'] * a), 1),
+            **{f'{s}_share': round(float(count[s] / n), 4) for s in ('visible', 'hidden', 'empty', 'outside')},
             'unreached_floor_visible_u2': round(float((vis & ~sp['reached']).sum() * a), 1),
             'hiders': hiders(sc, sp, status, hider, surf)}
     return summ, status, hider, vis, (rgb, h, top)
@@ -397,11 +400,12 @@ def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID, h_all=None):
 def hiders(sc, sp, status, hider, surf, top_n=15):
     """The meshes over hidden target floor, largest hidden area first."""
     out = []
-    hidden = status == 'hidden'
-    for k in np.unique(hider[hidden]):
-        m = hidden & (hider == k)
+    at = np.flatnonzero(status == 'hidden')
+    at = at[np.argsort(hider[at], kind='stable')]
+    ks, first = np.unique(hider[at], return_index=True)
+    for k, m in zip(ks, np.split(at, first[1:])):          # each mesh's own spans, not a scan of all of them per mesh
         p = sc.placed[k]
-        out.append({'id': sc.ids[k], 'mesh': p.mesh, 'hidden_u2': round(float(m.sum() * sp['cell_u2']), 1),
+        out.append({'id': sc.ids[k], 'mesh': p.mesh, 'hidden_u2': round(float(len(m) * sp['cell_u2']), 1),
                     'box': [round(float(f(x)), 1) for f, x in ((np.min, sp['u'][m]), (np.min, sp['v'][m]),
                                                                (np.max, sp['u'][m]), (np.max, sp['v'][m]))],
                     'floor_h': [round(float(sp['h'][m].min()), 1), round(float(sp['h'][m].max()), 1)],
@@ -567,6 +571,7 @@ def write_water(bundle, tops):
     for h in tops.values():
         shows |= np.isfinite(w) & ~(h > w + WATER_TOL)
         open_ &= np.isnan(h)
+    from scipy import ndimage
     lab, _ = ndimage.label(shows | open_)
     shows = np.isin(lab, np.unique(lab[shows]))
     if not shows.any():
@@ -847,9 +852,9 @@ def summary_text(summs, tot=None, rooms=None):
     return '\n'.join(lines)
 
 
-def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=None):
+def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=None, rooms=True):
     """Coverage of every layer of `trim` (default zones' trim.json) and overall: (text, report dict, per-layer
-    (status, hider, render)). `keep`, a dict, gets all of it, for a `build` of the same trim."""
+    (status, hider, render)). `rooms`: with the room table. `keep`, a dict, gets all of it, for a `build` of the same trim."""
     from .texture import context
     frame = bundle.frame()
     sc = sc or scene(bundle, client)
@@ -873,7 +878,7 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=N
     tot['unreached_floor_visible_share'] = round(float((seen & un).sum() / max(un.sum(), 1)), 4)
     report = {'layers': summs, 'overall': tot, 'tol_yalm': TOL, 'goal': GOAL,
               'passed': all(s['visible_share'] >= GOAL for s in summs) and tot['visible_share'] >= GOAL}
-    if bundle.exists('geometry', 'walkable.geojson'):
+    if rooms and bundle.exists('geometry', 'walkable.geojson'):
         from .extract_tools import room_report
         report['rooms'] = room_report(bundle, sc, sp, per, trim)
     report['notfloor'] = NF.rows(sp)
@@ -1257,7 +1262,7 @@ def main(argv=None):
         trim = read_trim(b, work)
         sc = scene(b)
         sp = floor_spans(b, trim, sc)
-        _, _, per = cover_all(b, sc=sc, sp=sp, trim=trim)
+        _, _, per = cover_all(b, sc=sc, sp=sp, trim=trim, rooms=False)
         rooms = XT.room_report(b, sc, sp, per, trim, ceilings=True)
         small = NF.candidates(b, sp, XT.small_pieces(b), sc) if a.small else None
         if a.json:

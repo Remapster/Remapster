@@ -811,7 +811,11 @@ def room_report(bundle, sc, sp, per, trim, ceilings=False):
     some layer (flagged under FLAG), the mesh hiding most of it, and the vehicle share. With ceilings, also the
     lowest surface of the untrimmed scene over its floor (ceiling or lintel). Sorted by visible share, lowest first."""
     out = []
+    whole, every = sp, per
     for rm in room_geometry(bundle, trim, sc):
+        own = np.flatnonzero(whole['source'] == rm['room'])         # a room is one bake: a few of millions of spans
+        sp = {k: v[own] if isinstance(v, np.ndarray) and len(v) == len(whole['u']) else v for k, v in whole.items()}
+        per = {k: (st[own], hd[own], None, None) for k, (st, hd, _, _) in every.items()}
         m = room_spans(sp, rm)
         off = sp.get('notfloor', np.zeros(len(sp['u']), bool)) & (sp['source'] == rm['room'])
         allsp = (sp['source'] == rm['room']) & (sp['reached'] | sp['vehicle'])
@@ -1088,7 +1092,7 @@ class Probed:
         self.layer = X.layer_named(trim, layer_name)
         self.targets = X.targets(self.layer, self.sp)
         self.surf = X.floor_surface(self.sp, self.targets, self.frame, 2048) if self.targets.any() else None
-        self.cut = X.cut_raster(self.layer, self.sp, self.frame)
+        self.cut = X.cut_raster(self.layer, self.sp, self.frame, surf=self.surf)
 
 
 def probes(bundle, layer_name, points, r=1.0, client=None, trim_path=None):
