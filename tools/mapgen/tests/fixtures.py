@@ -120,8 +120,8 @@ class Decorator(unittest.TestCase):
         with open(os.path.join(b.zone, 'drawing.svg'), 'w') as fh:
             fh.write(DRAWING)
         self.approve()
-        write_json(os.path.join(b.zone, 'decorator.notes.json'), {
-            'format': 'remapster-notes/1', 'role': 'decorator', 'notes': [
+        write_json(os.path.join(b.zone, 'decorator.feedback.json'), {
+            'format': 'remapster-feedback/1', 'role': 'decorator', 'remarks': [
                 {'id': 'counter-note', 'by': 'owner', 'at': '2026-12-15', 'kind': 'draw', 'text': 'a counter',
                  'applies_to': {'sub_area': 5, 'box': [180, 50, 195, 90]}}]})
         self.folder = sandbox.build(b, self.repo.root, pin=False, role='decorator')
@@ -132,7 +132,7 @@ class Decorator(unittest.TestCase):
 
     def approve(self, blob=None):
         write_json(os.path.join(self.b.zone, 'cartographer.status.json'), {
-            'format': 'remapster-status/1', 'role': 'cartographer', 'state': 'approved',
+            'format': 'remapster-status/2', 'role': 'cartographer', 'state': 'approved',
             'approvals': [{'by': 'owner', 'at': '2026-12-15', 'what': 'test', 'commit': 'x',
                            'outputs': {'drawing.svg': blob or sandbox.git_blob(os.path.join(self.b.zone,
                                                                                          'drawing.svg'))}}]})

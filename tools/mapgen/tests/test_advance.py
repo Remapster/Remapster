@@ -26,7 +26,7 @@ class Advance(unittest.TestCase):
         self.git('init', '-q')
         self.git('add', '-A', '--', 'zones', 'addons')
         self.git('commit', '-q', '-m', 'start', env={**os.environ, **ME})
-        self.settings(ownerName='The Owner', ownerEmail='owner@example.org', commitTrailer='Co-Authored-By: Test')
+        self.settings(editorName='The Owner', editorEmail='owner@example.org', commitTrailer='Co-Authored-By: Test')
         p = mock.patch('tools.mapgen.advance.report', return_value=mock.Mock(returncode=0, stdout='ok\n'))
         p.start()                                                        # check and picture
         self.addCleanup(p.stop)
@@ -45,7 +45,7 @@ class Advance(unittest.TestCase):
             json.dump(kw, fh)
 
     def put(self, drawing):
-        for name, text in (('drawing.svg', drawing), ('notes.md', '# notes\n')):
+        for name, text in (('drawing.svg', drawing), ('report.md', '# notes\n')):
             with open(os.path.join(self.folder, 'out', name), 'w') as fh:
                 fh.write(text)
 
@@ -74,17 +74,17 @@ class Advance(unittest.TestCase):
         self.assertIn(f'--done surveyor', text)
         self.assertIn(f'Map key: 900/0 (', text)
         self.assertIn(f'Your sandbox: {sandbox.folder_of(self.b, "surveyor")}{os.sep}.', text)
-        self.assertIn('Round 1 of map 900/0.', text)
+        self.assertIn('Round r0 of map 900/0.', text)
         self.assertIn('This is a first run (no send-back).', text)
         self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
-        with open(os.path.join(self.b.root, 'sessions', 'surveyor-r1.msg')) as fh:
+        with open(os.path.join(self.b.root, 'sessions', 'surveyor-r0.msg')) as fh:
             msg = fh.read()
         with open(os.path.join(sandbox.folder_of(self.b, 'surveyor'), 'START.md')) as fh:
             self.assertIn(msg.split('\n', 1)[1].strip(), fh.read())
         run = session.load(self.b)
-        self.assertEqual(run['format'], 'remapster-run/1')
+        self.assertEqual(run['format'], 'remapster-run/2')
         self.assertEqual(run['roles']['cartographer']['runs'][0]['agent_out']['ok'], True)
-        self.assertEqual(run['roles']['surveyor']['runs'][0]['message'], 'sessions/surveyor-r1.msg')
+        self.assertEqual(run['roles']['surveyor']['runs'][0]['message'], 'sessions/surveyor-r0.msg')
         self.assertIn('cartographer', run['pins']['skills'])
         self.assertEqual(run['state'], 'build')
 
@@ -114,9 +114,9 @@ class Advance(unittest.TestCase):
     def test_a_failed_cover_resumes_the_surveyor(self):
         """The surveyor's cover check, the one role check left: the surveyor goes on with its output verbatim."""
         with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
-            json.dump({'format': 'remapster-trim/1', 'layers': []}, fh)
+            json.dump({'format': 'remapster-trim/2', 'trims': []}, fh)
         folder = sandbox.build(self.b, self.root, pin=False, role='surveyor')
-        trim = {'format': 'remapster-trim/1', 'layers': [{'name': 'ground'}]}
+        trim = {'format': 'remapster-trim/2', 'trims': [{'name': 'ground'}]}
         with open(os.path.join(folder, 'out', 'trim.json'), 'w') as fh:
             json.dump(trim, fh)
         for p in (mock.patch('tools.mapgen.extract.cover_all', return_value=(None, TS.COVER_FAILS, None)),
@@ -131,7 +131,7 @@ class Advance(unittest.TestCase):
                 break
             self.assertEqual(code, 0, text)
             self.assertIn('Failed stage, verbatim: extract cover failed on your last trim: cover: layer ground', text)
-            self.assertIn(f'Round {k + 1} of map 900/0.', text)
+            self.assertIn(f'Round r{k} of map 900/0.', text)
             self.assertEqual(session.last_run(self.b, 'surveyor')['why'], 'cover')
             self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')     # the failure is committed
             with open(os.path.join(folder, 'out', 'trim.json')) as fh:     # the same session's attempt, kept
@@ -154,7 +154,7 @@ class Advance(unittest.TestCase):
             self.assertIn('Failed stage, verbatim: agent-out refused your last attempt: ', text)
             self.assertIn('an output does not parse, nothing copied', text)
             e = session.last_run(self.b, 'cartographer')
-            self.assertEqual((e['round'], e['why']), (k + 1, 'refused'))
+            self.assertEqual((e['round'], e['why']), (k, 'refused'))
         self.assertEqual(code, 1, text)
         self.assertIn("agent-out refused the cartographer's attempt 4 times running: the coordinator decides", text)
         R.set_cap(self.b, 4, 'Akaden')
@@ -188,11 +188,11 @@ class Advance(unittest.TestCase):
         self.settings()
         with self.assertRaises(A.Stop) as e:
             A.owner(self.root)
-        self.assertIn('ownerName', str(e.exception))
+        self.assertIn('editorName', str(e.exception))
         self.git('config', 'user.name', 'Git Owner')
         self.git('config', 'user.email', 'git@example.org')
         self.assertEqual(A.owner(self.root), ('Git Owner', 'git@example.org'))
-        self.settings(ownerName='Set', ownerEmail='set@example.org')
+        self.settings(editorName='Set', editorEmail='set@example.org')
         self.assertEqual(A.owner(self.root), ('Set', 'set@example.org'))
         with open(A.__file__, encoding='utf-8') as fh:
             self.assertNotRegex(fh.read(), r'[\w.]+@(?!example)[\w-]+\.\w+')

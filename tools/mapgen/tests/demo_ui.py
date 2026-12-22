@@ -207,9 +207,9 @@ def one(k=None):
     t.can('cartographer', 2, **{'drawing.svg': DRAWING2})
     t.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': T.LABELS})
     t.can('cartographer', 3, **{'drawing.svg': DRAWING2.replace('x="880" y="200"', 'x="900" y="200"')})
-    t.review(1, [T.MED, TR.finding('decorator', 'low', 'D-4')], summary='1 med, 1 low')
-    t.review(2, [TR.finding('decorator', 'med', 'C-3', 'readability', 'The label crosses the wall.')],
-             [{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}], summary='1 med')
+    t.review(1, [T.MED, TR.finding('decorator', 'low', 'D-4')], summary='1 medium, 1 low')
+    t.review(2, [TR.finding('decorator', 'medium', 'C-3', 'readability', 'The label crosses the wall.')],
+             [{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}], summary='1 medium')
     t.review(3, [], [{'id': 'F001', 'status': 'open', 'why': 'the wall is gone again'},
                      {'id': 'F003', 'status': 'fixed', 'why': 'moved'}], summary='1 reopened')
     t.review(4, [], [{'id': 'F001', 'status': 'fixed', 'why': 'drawn again'}], summary='none open')

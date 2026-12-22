@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "9/10",
  "next_id": 2,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:13Z",
    "reviewed": {
     "decor.svg": "25f68bf65e575b9a1d24a9259d220c9fd0e747da",
@@ -30,7 +30,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T13:29Z",
    "reviewed": {
     "decor.svg": "8d30514b37e557b246221b4396e3979b86ff46e4",
@@ -42,7 +42,7 @@
     "H-7": "two north rooms and the link between them open, corners joined, south corridor open to its warp at y 928; its floor ends in a hard cut (see the finding)",
     "I-7": "both east corridors open to their warps at x 1136, side walls even; their floor ends in a hard cut (see the finding)"
    },
-   "notes": {
+   "remarks": {
     "surveyor:north-rooms-only": "followed: the pictures show the two north rooms and their corridors, cut at the three warps",
     "cartographer:north-rooms-only": "followed: walls and floor stop at y 928 and at x 1136, nothing past them is drawn",
     "decorator:north-rooms-only": "followed: no label, arrow or mark is left, Beaucedine Glacier is gone",
@@ -52,7 +52,7 @@
   },
   {
    "loop": 3,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T13:44Z",
    "reviewed": {
     "decor.svg": "8d30514b37e557b246221b4396e3979b86ff46e4",
@@ -64,7 +64,7 @@
     "H-7": "doorway to the south corridor and both doorways east are open and in their measured places; link between the rooms open; south corridor fades out before y 928; clean",
     "I-7": "both east corridors join the room wall and fade out before x 1136, nothing past the warps; clean"
    },
-   "notes": {
+   "remarks": {
     "cartographer:narrow-doorways": "followed: walls stand beside the openings at x 987 to 997 on y 890, and at y 859 to 869 and y 923 to 933 on x 1082, as traced; the link between the rooms is not narrowed in the data and stays wide",
     "reviewer:narrow-doorways": "followed: checked against the texture and the traced lines; the difference from the game's map is not raised"
    },
@@ -74,7 +74,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/a3",
    "box": [
     976,
@@ -92,20 +92,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The three corridors end in a hard cut at their warps",
    "text": "At (992, 928), (1136, 864) and (1136, 928) the floor of floor-2 stops in a straight edge between two full-weight wall ends, so the corridors look like an unfinished drawing instead of ways that go on. Other open ends fade out. Right would be the same fade, kept inside the warps: draw about the last 14 px of each corridor before its warp as a piece on the context layer, and end floor-2 and the side walls where that piece starts. Nothing goes past y 928 or x 1136, and no label or mark is added, as note north-rooms-only asks. Also in: I-7.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The end of each corridor is now a piece on the context layer and fades out with thin sides; floor-2 and the side walls end where it starts. The pieces are 27 px long, not 14: compose fades a piece and draws its sides only when it is longer than the corridor is wide (26 px), and at 14 to 26 px it showed a flat pale block with no sides. Nothing goes past y 928 or x 1136, and no label or mark is added.",
@@ -127,7 +127,7 @@
     },
     {
      "loop": 3,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "all three corridors now fade out with thin sides inside their warps, with no label or mark; the 27 px length is fine, since compose needs more than the corridor's width"

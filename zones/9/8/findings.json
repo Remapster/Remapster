@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "9/8",
  "next_id": 3,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:13Z",
    "reviewed": {
     "decor.svg": "a6f5aab01f829183eff0aef8cc39a2663af2c286",
@@ -30,7 +30,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T13:45Z",
    "reviewed": {
     "decor.svg": "a6f5aab01f829183eff0aef8cc39a2663af2c286",
@@ -51,7 +51,7 @@
     "G-10": "unchanged: straight staircase, both walls whole; the traced strokes at y 1328 are pillars, not a doorway, rightly left out",
     "G-11": "unchanged: stairs open at the zone line, the way fades out, the arrow starts where it ends"
    },
-   "notes": {
+   "remarks": {
     "cartographer:narrow-doorways": "followed",
     "reviewer:narrow-doorways": "followed"
    },
@@ -61,7 +61,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "data",
+   "role": "data",
    "cell": "G-11/c1",
    "box": [
     883,
@@ -76,20 +76,20 @@
    "category": "wrong",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The exit data spells Beaucedine as Beaucidine",
    "text": "exits.json and brief.md name exit z098 'Beaucidine Glacier'. The game's map prints 'Beaucedine Glacier', and the label on the drawn map already reads so. Right is 'Beaucedine Glacier' in the exit data too; nothing on the map has to change.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "exits.json still has 'Beaucidine Glacier'; the label on the map is right"
@@ -98,7 +98,7 @@
   },
   {
    "id": "F002",
-   "agent": "compose",
+   "role": "compose",
    "cell": "G-7",
    "box": [
     560,
@@ -113,20 +113,20 @@
    "category": "missing",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "No title banner and no compass on the map",
    "text": "The game's map has the banner PSO'XJA at the top (about 560-1490, 195-390) and a compass at the bottom right (about 1540-1925, 1480-1925). In map.svg the layer ornaments.gen is empty, though style-sheet.md lists banner and compass for it. If another step adds them later, withdraw this; otherwise compose should write both.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "the layer ornaments.gen in map.svg is still empty: no banner, no compass"

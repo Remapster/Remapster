@@ -40,7 +40,7 @@ def until(ok, s=60):
 class Base(TR.Base):
     def setUp(self):
         super().setUp()
-        self.settings(owner='Akaden', bot='Bev')
+        self.settings(editor='Akaden', bot='Bev')
         U.Fake.asked.clear()
 
     def settings(self, **more):
@@ -70,7 +70,7 @@ class Ended(Base):
     def test_a_run_that_ends(self):
         self.says('cartographer', SAID)
         self.says('decorator', exit='1')                                # both tries
-        self.can('decorator', 1, **{'notes__md': 'Fountains need a rim.'})
+        self.can('decorator', 1, **{'report__md': 'Fountains need a rim.'})
         self.review(1)
         code, text = self.go()
         self.assertEqual(code, 0, text)
@@ -79,15 +79,15 @@ class Ended(Base):
                          ('ended', 'done', 4, 3))
         self.assertTrue(D.closed(self.b))
         e = self.history('cartographer')[0]
-        self.assertEqual({k: e[k] for k in ('run', 'part', 'outcome', 'owner', 'bot', 'rounds', 'from', 'summary', 'choices')},
-                         {'run': doc['started'], 'part': 1, 'outcome': 'ended', 'owner': 'Akaden', 'bot': 'Bev', 'rounds': 1,
+        self.assertEqual({k: e[k] for k in ('run', 'part', 'outcome', 'editor', 'bot', 'rounds', 'from', 'summary', 'choices')},
+                         {'run': doc['started'], 'part': 1, 'outcome': 'ended', 'editor': 'Akaden', 'bot': 'Bev', 'rounds': 1,
                           'from': 'session', 'summary': 'Drew the floor.', 'choices': SAID['choices']})
         self.assertNotIn('issues', e)
         d = self.history('decorator')[0]
-        self.assertEqual((d['from'], d['why'], d['notes'], self.asked('decorator')),
-                         ('notes', 'exit 1: canned', 'Fountains need a rim.', 2))
+        self.assertEqual((d['from'], d['why'], d['report'], self.asked('decorator')),
+                         ('report', 'exit 1: canned', 'Fountains need a rim.', 2))
         got = self.issues()
-        self.assertEqual((len(got), got[0]['maps'], got[0]['run'], got[0]['sessions'], got[0]['from_notes']),
+        self.assertEqual((len(got), got[0]['maps'], got[0]['run'], got[0]['sessions'], got[0]['from_reports']),
                          (1, ['900/0'], doc['started'], 4, 1))
         self.assertEqual([(x['severity'], x['by'], x['cost']) for x in got[0]['issues']][:1], [('critical', 'cartographer', None)])
         self.assertIn('[email]', json.dumps(got))
@@ -193,7 +193,7 @@ class Ended(Base):
         self.can('cartographer', 1, exit='1', **{'drawing.svg': TR.TS.PX_DRAWING})
         with mock.patch.object(D, 'known', side_effect=ValueError('a bug')):
             self.assertEqual(self.go()[0], 1)
-        os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))
+        os.remove(os.path.join(self.canned.name, 'cartographer-r0', 'exit'))
         self.review(1)
         with mock.patch.object(D, '_go_on', side_effect=ValueError('a bug')):
             self.assertEqual(self.go()[0], 0)
@@ -222,15 +222,15 @@ class Ended(Base):
                 ops.fresh(self.b, 'Akaden', self.root)
 
     def test_whose_name_and_words_stay_in_git(self):
-        self.settings(owner='Spalose', bot='art')
+        self.settings(editor='Spalose', bot='art')
         self.says('cartographer', {**SAID, 'summary': 'The game art shows a bridge.'})
         self.review(1)
         self.go()
         e = self.history('cartographer')[0]
-        self.assertEqual((e['owner'], e['bot'], e['summary']), ('Spalose', 'art', 'The game art shows a bridge.'))
+        self.assertEqual((e['editor'], e['bot'], e['summary']), ('Spalose', 'art', 'The game art shows a bridge.'))
         self.assertIn('The game [...] shows a bridge.', H.for_role(self.b, 'cartographer'))       # a sandbox may not have it
-        self.settings(owner='', bot=' ')
-        self.assertEqual(D._who(self.root), {'owner': None, 'bot': None})
+        self.settings(editor='', bot=' ')
+        self.assertEqual(D._who(self.root), {'editor': None, 'bot': None})
         self.assertIn('null', ops._history(self.root)[1])
 
     def test_ids_of_its_sessions(self):
@@ -274,7 +274,7 @@ class Ended(Base):
         self.assertIn("The surveyor's session crashed", got)
         self.assertIn("mg refused the cartographer's output", got)
         self.assertIn('compose failed', got)
-        self.assertIn('Review 1.1 sent the map back to the cartographer', got)
+        self.assertIn('Review r0 sent the map back to the cartographer', got)
         wait = got["Waited for mg's lock for heavy or light steps 2 times"]
         self.assertEqual((wait['severity'], wait['cost'], wait['by']), ('medium', '15.0 min', 'mg'))
         self.assertNotIn('4711', json.dumps(got))
@@ -300,14 +300,14 @@ class Back(Base):
         with open(p, 'w') as fh:
             fh.write(text.replace(first['started'], '2026-12-01T10:00:00'))
         self.note()
-        self.review(1, notes={'cartographer:gate': 'followed'})
+        self.review(1, remarks={'cartographer:gate': 'followed'})
         code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(len([n for n in os.listdir(archive.archive_dir(self.root)) if n.endswith('.tar.xz')]), 1)
         box = S.folder_of(self.b, 'cartographer')
         got = read(os.path.join(box, 'history.json'))
         self.assertEqual([e['summary'] for e in got['entries']], ['Drew the floor.'])
-        self.assertFalse({'owner', 'bot', 'cost_usd', 'model', 'run'} & set(got['entries'][0]))
+        self.assertFalse({'editor', 'bot', 'cost_usd', 'model', 'run'} & set(got['entries'][0]))
         self.assertEqual(os.listdir(os.path.join(box, 'scratch')), [])
         self.assertIn('history.json: what earlier sessions of your role did', self.message('cartographer', 1))
         self.assertEqual(SN.load(self.b)['launcher'], 'fake')           # as the last run
@@ -363,7 +363,7 @@ class Failed(Base):
         e = self.issues()[0]
         self.assertEqual((e['outcome'], e['issues'][0]['severity'], e['issues'][0]['by']), ('failed', 'critical', 'mg'))
         self.assertEqual(sum(x['severity'] == 'critical' for x in e['issues']), 1)
-        os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))
+        os.remove(os.path.join(self.canned.name, 'cartographer-r0', 'exit'))
         self.review(1)
         code, text = self.go()
         self.assertEqual(code, 0, text)
@@ -377,8 +377,8 @@ class Failed(Base):
         self.settings(agentRetries=0)
         self.can('cartographer', 1, exit='1', **{'drawing.svg': TR.TS.PX_DRAWING})
         self.assertEqual(self.go()[0], 1)
-        self.assertIn('after your session was cut off in round 1', D.prompt(self.b, 'cartographer'))
-        os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))
+        self.assertIn('after your session was cut off in r0', D.prompt(self.b, 'cartographer'))
+        os.remove(os.path.join(self.canned.name, 'cartographer-r0', 'exit'))
         self.says('cartographer', SAID)
         self.review(1)
         code, text = self.go()
@@ -404,7 +404,7 @@ class Failed(Base):
                     return got
                 with mock.patch.object(mod, name, side_effect=die), self.assertRaises(KeyboardInterrupt):
                     self.go()
-                os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))
+                os.remove(os.path.join(self.canned.name, 'cartographer-r0', 'exit'))
                 self.review(1)
                 code, text = self.go()
                 self.assertEqual(code, 0, text)
@@ -444,7 +444,7 @@ class Failed(Base):
         D.close(self.b, out)
         self.assertTrue(D.closed(self.b), out)
         self.assertEqual(len(self.issues()), 1)
-        os.remove(os.path.join(self.canned.name, 'surveyor-r1', 'exit'))
+        os.remove(os.path.join(self.canned.name, 'surveyor-r0', 'exit'))
         self.review(1)
         code, text = self.go()
         self.assertEqual(code, 0, text)
@@ -568,7 +568,7 @@ class Zone(TZ.Zone):
             before = fh.read()
         N.add_note(self.map(2), 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x', 'text': 'Open.'})
         self.can('cartographer', 1, 2, **{'drawing.svg': TR.TS.PX_DRAWING.replace('L80,320', 'L80,330')})
-        self.can('reviewer', 1, 2, **{'review-delta.json': json.dumps(TV.delta(notes={'cartographer:gate': 'followed'}))})
+        self.can('reviewer', 1, 2, **{'review-delta.json': json.dumps(TV.delta(remarks={'cartographer:gate': 'followed'}))})
         self.zone_says(1)
         self.launched = []
         time.sleep(1.1)                                                 # a run's name is the second it began
@@ -611,7 +611,7 @@ class Zone(TZ.Zone):
         self.can('decorator', 1, 2, exit='1')
         self.zone_says(1)
         self.assertEqual(self.zone(), 1)
-        os.remove(os.path.join(self.canned.name, '2', 'decorator-r1', 'exit'))
+        os.remove(os.path.join(self.canned.name, '2', 'decorator-r0', 'exit'))
         k = 1 + len(SN.runs(self.z, Z.ROLE))
         self.sent_back(k)
         self.went_on(['900/2:decorator1', '900/2:reviewer1', f'900:zone-reviewer{k}', '900/1:cartographer2', '900/1:decorator2',
@@ -622,7 +622,7 @@ class Zone(TZ.Zone):
         self.can(Z.ROLE, 1, 'zone', exit='1')
         self.assertEqual(self.zone(), 1)
         self.assertFalse(D.closed(self.map(1)))
-        os.remove(os.path.join(self.canned.name, 'zone', 'zone-reviewer-r1', 'exit'))
+        os.remove(os.path.join(self.canned.name, 'zone', 'zone-reviewer-r0', 'exit'))
         self.sent_back(1)
         self.went_on(['900:zone-reviewer1', '900/1:cartographer2', '900/1:decorator2', '900/1:reviewer2', '900:zone-reviewer2'])
         self.assertEqual([x['part'] for x in H.entries(self.map(2), 'cartographer')], [1])
@@ -702,7 +702,7 @@ class Zone(TZ.Zone):
             self.assertEqual(self.zone(), 0)
         run = ZR.load(self.z)['started']
         N.add_note(self.map(2), 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x', 'text': 'Open.'})
-        self.can('reviewer', 1, 2, **{'review-delta.json': json.dumps(TV.delta(notes={'cartographer:gate': 'followed'}))})
+        self.can('reviewer', 1, 2, **{'review-delta.json': json.dumps(TV.delta(remarks={'cartographer:gate': 'followed'}))})
         time.sleep(1.1)
         self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
         got = H.issues('900', self.root)
@@ -871,7 +871,7 @@ class Fork(Base):
 
 class Settings(unittest.TestCase):
     def test_a_name_is_no_address(self):
-        ok = config.SETTINGS['owner'][0]
+        ok = config.SETTINGS['editor'][0]
         self.assertEqual([ok(v) for v in (None, 'Akaden', '', 'me@example.org', 3)], [True, True, True, False, False])
 
 

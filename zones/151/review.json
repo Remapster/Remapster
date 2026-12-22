@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "151",
  "next_id": 14,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:00Z",
    "reviewed": {
     "151/1": "7de32015e65d327acb5cb2446c9a5ad70550e8f4",
@@ -25,7 +25,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T11:06Z",
    "reviewed": {
     "151/1": "7de32015e65d327acb5cb2446c9a5ad70550e8f4",
@@ -44,7 +44,7 @@
   },
   {
    "loop": 1,
-   "round": 3,
+   "round": 2,
    "at": "2026-12-22T11:09Z",
    "reviewed": {
     "151/1": "7de32015e65d327acb5cb2446c9a5ad70550e8f4",
@@ -64,7 +64,7 @@
   {
    "id": "F001",
    "map": "151/4",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-5/b1",
    "box": [
     984,
@@ -78,24 +78,24 @@
     "wall-t44d77",
     "wall-t8023c"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The ledge down to map 2 has no line",
    "text": "The north corridor looks open and level into map 2, but it ends in a drop of about 6 yalms. The floor is at 61.8 at (992,590) and at 55.8 at (992,582). Map 2 draws the foot of this ledge as a wall across the same corridor, at y 782 there, which is y 590 here. So a player on map 2 sees a dead end, while map 4 shows an open way. People can only drop from map 4 to map 2. Right: a ledge line across the corridor from (986,588) to (998,588), with the floor beyond it left as it is. Map 15 draws its own 6-yalm drop at (1120,1100) this way, as ledge-t4cca5. Map 2 is right and stays.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "fixed",
      "text": "A ledge line crosses the corridor at y 588 and joins both walls. It lies where map 2 draws the foot of the ledge, so the two maps agree."
@@ -105,7 +105,7 @@
   {
    "id": "F002",
    "map": "151/4",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-5/b1",
    "box": [
     984,
@@ -117,20 +117,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The one-way drop to map 2 has no red marker",
    "text": "The corridor drops about 6 yalms at y 588, from map 4 down to map 2, with no way back up. Map 15 marks the same kind of drop with a red line and an arrow pointing down the drop (its drop-line and drop-arrow at (1120,1100)). Right: the same marker here on the ledge at (992,588), with the arrow pointing north.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "fixed",
      "text": "The red line lies on the ledge and the arrow points north, down to map 2, in the style of map 15's drop."
@@ -140,7 +140,7 @@
   {
    "id": "F003",
    "map": "151/6",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/c3",
    "box": [
     966,
@@ -154,24 +154,24 @@
     "wall-td19f1",
     "floor-3"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The solid bays along the gallery are missing",
    "text": "Maps 5 and 6 are twin gardens with the same gallery. Map 5 draws the round bays that stand out from its outer wall; map 6 draws a plain straight wall and shows the gallery floor running through them. In 3D the bays are solid stone from floor level up on both maps: look north from (1030,920) on level L1. The arcs are also in this map's walls.svg on the gallery layer, along the north wall (y 902 to 915), the west wall, the east wall and the south-east piece near (1106,1070). Right: draw the bays as map 5 does, with no gallery floor inside them, and keep the ways out open. Also in: G-7, G-8, H-8, I-7, I-8.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "fixed",
      "text": "The bays are drawn on all sides where walls.svg has their arcs, with no gallery floor inside them. The passage under the first west bay and the missing straight wall are new findings of their own."
@@ -181,7 +181,7 @@
   {
    "id": "F004",
    "map": "151/6",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/c4",
    "box": [
     966,
@@ -197,20 +197,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Garden and gallery have one tone, on map 5 they have two",
    "text": "The garden is at about 0 yalms and the gallery at 16, on this map as on its twin, map 5. Map 5 sets its tone heights (lowest -14, main 16), so the garden is darker than the gallery. Map 6 sets none, and both come out the same. Right: set the same heights here with mg tone, so that the two gardens look alike and the levels can be told apart.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "fixed",
      "text": "The garden is now darker than the gallery, in the same two tones as on map 5."
@@ -220,7 +220,7 @@
   {
    "id": "F005",
    "map": "151/1",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-8/d1",
    "box": [
     1166,
@@ -239,27 +239,27 @@
    "category": "design",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The small round rooms are wobbly here, octagons elsewhere",
    "text": "The three small rooms of map 1, at (1184,992), (1120,1184) and (1056,1120), have uneven outlines in the thick rock line. The same built rooms are clean octagons in the built line on maps 2, 4 and 15. Right: the same octagon here, joined to the corridors as now. Also in: I-9, H-9.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 1 has not changed: its three small rooms still have uneven outlines."
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 1 has not changed: its three small rooms still have uneven outlines."
@@ -269,7 +269,7 @@
   {
    "id": "F006",
    "map": "151/1",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "J-8/c2",
    "box": [
     1270,
@@ -285,27 +285,27 @@
    "category": "design",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The ways to maps 2, 5 and 6 stop short with no floor beyond",
    "text": "Three corridors that go on to other maps are cut off flat: at (1280,992) to map 2, at (1152,1312) to map 5 and at (896,864) to map 6. The other maps draw a piece of floor beyond such an end, which then fades out. Right: a short piece of the floor beyond each of the three ends, on the context layer, with its far end open, so that a player sees the way goes on. Also in: I-10, G-7.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 1 has not changed: the three ways to other maps still end flat."
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 1 has not changed: the three ways to other maps still end flat."
@@ -315,7 +315,7 @@
   {
    "id": "F007",
    "map": "151/1",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-9/d1",
    "box": [
     1048,
@@ -331,27 +331,27 @@
    "category": "design",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The statue has a round plinth here, a horseshoe dais on maps 2 and 15",
    "text": "The statue room of map 1 is built like the ones on map 2 at (1124,992) and map 15 at (1056,1187): a statue on a raised, horseshoe-shaped dais with a ramp up to it. The texture shows the dais here from y 1111 to y 1131, open to the north. Those two maps draw its outline round the statue; map 1 draws a filled ring. Right: the statue's dot in the open horseshoe outline, in the thin line of map 15's shrine-dais.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 1 has not changed: the statue still stands on a round plinth."
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 1 has not changed: the statue still stands on a round plinth."
@@ -361,7 +361,7 @@
   {
    "id": "F008",
    "map": "151/15",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-9/c1",
    "box": [
     1008,
@@ -376,27 +376,27 @@
    "category": "design",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The hall's pool has another colour than its twin on map 3",
    "text": "The round pool here and the one on map 3 at (1024,1152) are the same pool in the same kind of hall, and look the same in the texture. Map 3 fills it green (rm-f-pond), as the game's map 3 does and as the garden pools of maps 5 and 6 are; here it is the duller rm-f-water. Right: rm-f-pond here too.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 15 has not changed: its pool still has the other water colour."
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 15 has not changed: its pool still has the other water colour."
@@ -406,7 +406,7 @@
   {
    "id": "F009",
    "map": "151/3",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-9/b2",
    "box": [
     1002,
@@ -418,27 +418,27 @@
    "category": "missing",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The four posts round the pool are drawn on map 15 but not here",
    "text": "Four posts stand round the pool, at about (1005,1133), (1042,1133), (1006,1170) and (1042,1170) in the texture. The twin hall on map 15 draws its four as small dots (post-1 to post-4). Right: the same four dots here.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 3 has not changed: the four posts round the pool are still missing."
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 3 has not changed: the four posts round the pool are still missing."
@@ -448,7 +448,7 @@
   {
    "id": "F010",
    "map": "151/6",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/a4",
    "box": [
     964,
@@ -462,24 +462,24 @@
     "floor-7",
     "wall-te0e94"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "The way to the Altar Room looks shut by the first west bay",
    "text": "The passage from the Altar Room runs under the gallery and comes out in the garden: the garden's height map and the 3D view from (1000,935) show it open. On the map its floor ends inside the solid line of the bay at (979,932), like a closed pocket, and only two scraps of dashed line show past it. A player would take it for a dead end. The bay itself is right, it stands on the gallery above. Right: let the passage's dashed walls run on under the gallery to its edge over the garden, wall-3 to about (1005,929) and wall-4 to about (991,943). Map 5 does this with its passage from map 1, at (991,1041) and (1008,1058).",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "fixed",
      "text": "The dashed walls now run on past the bay to the gallery's edge at (1005,929) and (992,943), as on map 5, so the way reads as open below. This was not a duplicate of F003: that one was about bays that were missing, this one about a passage that looked shut once they were drawn."
@@ -489,7 +489,7 @@
   {
    "id": "F011",
    "map": "151/6",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/b3",
    "box": [
     964,
@@ -506,20 +506,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "The bays have no straight wall behind them, on map 5 they do",
    "text": "Map 5 draws the gallery's outer wall as one straight line with the bays standing in front of it, so its garden reads as a square building. Map 6 leaves out the straight pieces behind the bays, and its outline is scalloped. The two are twins, and this map's walls.svg has the straight line too, for example along y 902. Right: the straight wall behind each bay, as on map 5, with the bays kept as they are and the passage to the Altar Room left open at (966,928). Also in: G-7, G-8, H-8, I-7, I-8, I-9.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "fixed",
      "text": "The outer wall is straight on all sides with the bays in front of it, as on map 5, and it is open at all three ways out. This was not a duplicate of F003: the bays asked for there were drawn, and this was about the wall behind them."
@@ -529,7 +529,7 @@
   {
    "id": "F012",
    "map": "151/6",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-8/d2",
    "box": [
     1048,
@@ -541,20 +541,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "The tower on the island has no fill, on map 5 it has",
    "text": "The same tower stands in the middle of the island on maps 5 and 6. Map 5 fills it with the rock colour (its island-tower, rm-f-rock); here only its outline is drawn, with bare paper inside. Right: the same fill here, inside wall-td199f.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "fixed",
      "text": "The tower has the same rock colour inside its outline as on map 5."
@@ -564,7 +564,7 @@
   {
    "id": "F013",
    "map": "151/6",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-8/b3",
    "box": [
     1108,
@@ -580,13 +580,13 @@
    "category": "design",
    "status": "open",
    "loop": 1,
-   "raised": 3,
+   "raised": 2,
    "title": "The dashed walls of the passage from map 1 stop halfway",
    "text": "The passage from map 1 comes in at (1146,1056) under the gallery and leads to the garden. Its dashed walls end in the middle of the gallery, at (1132,1043) and (1126,1058). The passage from the Altar Room on this map, and the one from map 1 on map 5, have dashed walls that run on to the gallery's edge over the garden. Right: the same here, up to the ledge between about (1120,1041) and (1105,1057).",
    "history": [
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"

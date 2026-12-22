@@ -28,11 +28,11 @@ class NotesTests(unittest.TestCase):
                 'text': kw.pop('text', 'a note'), **kw}
 
     def test_excluded_reasons_and_review_spots(self):
-        self.write('cartographer.notes.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
+        self.write('cartographer.feedback.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'remarks': [
             self.note('house', 'exclude', {'sub_area': 466, 'box': [1, 2, 3, 4]}),
             self.note('door', 'exclude', {'feature': 'door._6t2', 'box': [0, 0, 5, 5]}),         # only where it is
             self.note('strip', 'floor', {'box': [5, 6, 7, 8]}, reason='behind a counter')]})
-        self.write('surveyor.notes.json', {'format': N.NOTES_FORMAT, 'role': 'surveyor', 'notes': [
+        self.write('surveyor.feedback.json', {'format': N.NOTES_FORMAT, 'role': 'surveyor', 'remarks': [
             self.note('review-a', 'review', {'name': 'a', 'box': [0, 0, 9, 9]}, text='spot a')]})
         self.assertEqual(N.excluded(self.b), ({466}, [], {'door._6t2'}))
         self.assertEqual(N.floor_reasons(self.b), [({'box': [5, 6, 7, 8]}, 'behind a counter', 'strip')])
@@ -45,7 +45,7 @@ class NotesTests(unittest.TestCase):
         """The checks and the floor read the same notes: the surveyor's and the cartographer's, not the decorator's."""
         from tools.mapgen import notfloor as NF
         for i, role in enumerate(N.ROLES):
-            self.write(f'{role}.notes.json', {'format': N.NOTES_FORMAT, 'role': role, 'notes': [
+            self.write(f'{role}.feedback.json', {'format': N.NOTES_FORMAT, 'role': role, 'remarks': [
                 self.note(f'room{i}', 'exclude', {'sub_area': i}), self.note(f'spot{i}', 'exclude', {'box': [i, 0, 9, 9]}),
                 self.note(f'cart{i}', 'exclude', {'box': [i, 1, 2, 3], 'h': [4, 5]})]})
         self.assertEqual(N.excluded(self.b), ({0, 1}, [[0, 0, 9, 9], [1, 0, 9, 9]], set()))   # a cart: not the street
@@ -60,11 +60,11 @@ class NotesTests(unittest.TestCase):
                  'text': "Leave out the Merchant's House above the Chocobo Stables (sub-area 466, behind door _6t2). Keep the "
                          'wall closed there: no opening, no door symbol and no room behind it.',
                  'why': 'its door only plays a cutscene and never opens: players never stand in it'}
-        self.write('cartographer.notes.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [house]})
+        self.write('cartographer.feedback.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'remarks': [house]})
         self.assertEqual(N.excluded(self.b), ({466}, [], set()))
 
     def test_h_on_a_sub_area_is_reported(self):
-        self.write('surveyor.notes.json', {'format': N.NOTES_FORMAT, 'role': 'surveyor', 'notes': [
+        self.write('surveyor.feedback.json', {'format': N.NOTES_FORMAT, 'role': 'surveyor', 'remarks': [
             self.note('loft', 'exclude', {'sub_area': 7, 'h': [4, 5]}),
             self.note('cart', 'exclude', {'box': [1, 2, 3, 4], 'h': [4, 5]})]})
         (p,) = N.problems(self.b)
@@ -73,15 +73,15 @@ class NotesTests(unittest.TestCase):
 
     def test_boxes_in_px(self):
         """A note whose box says px counts in map units for the tools; the surveyor's copy has both."""
-        doc = {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
+        doc = {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'remarks': [
             self.note('a', 'exclude', {'box': [4, 8, 12, 16]}, units='px'),
             self.note('b', 'floor', {'box': [4, 8, 12, 16]}, units='px', reason='r'),
             self.note('c', 'review', {'box': [1, 2, 3, 4]}, units='map'), self.note('d', 'note', {})]}
-        self.write('cartographer.notes.json', doc)
+        self.write('cartographer.feedback.json', doc)
         self.assertEqual(N.excluded(self.b)[1], [[1, 2, 3, 4]])
         self.assertEqual(N.floor_reasons(self.b)[0][0], {'box': [1, 2, 3, 4]})
         self.assertEqual(N.review_spots(self.b)[0]['box'], [1, 2, 3, 4])
-        mine = json.loads(N.for_surveyor(json.dumps(doc)))['notes']
+        mine = json.loads(N.for_surveyor(json.dumps(doc)))['remarks']
         self.assertEqual([n['applies_to'].get('box_mu') for n in mine], [[1, 2, 3, 4]] * 3 + [None])
         self.assertEqual(mine[0]['applies_to']['box'], [4, 8, 12, 16])
 
@@ -93,7 +93,7 @@ class NotesTests(unittest.TestCase):
         N.add_note(self.b, 'cartographer', note('roof'))
         with open(N.notes_path(self.b, 'cartographer')) as fh:
             doc = json.load(fh)
-        self.assertEqual(doc, {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
+        self.assertEqual(doc, {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'remarks': [
             {'id': 'roof', 'by': 'Akaden (owner)', 'at': N.today(), 'kind': 'exclude', 'text': 'leave the porch roof out',
              'why': 'a roof, not floor', 'applies_to': {'box': [1, 2, 3, 4]}, 'units': 'map'}]})
         self.assertNotIn('units', N.add_note(self.b, 'decorator', note('room', applies_to={'sub_area': 5})))
@@ -104,7 +104,7 @@ class NotesTests(unittest.TestCase):
                 N.add_note(self.b, 'cartographer', bad)
 
     def test_leak_check_and_format(self):
-        self.write('cartographer.notes.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
+        self.write('cartographer.feedback.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'remarks': [
             self.note('wall', 'note', {}, text="the art shows a wall here"),
             self.note('nothing', 'exclude', {}),
             {'id': 'bare', 'kind': 'note', 'text': 'x'}]})
@@ -146,7 +146,7 @@ class NotesTests(unittest.TestCase):
     def test_a_note_cites_findings(self):
         from tools.mapgen import findings as F
         doc = F.new('1')
-        F.merge_delta(doc, {'new': [{'agent': 'decorator', 'cell': 'H-9', 'severity': 'low', 'category': 'design',
+        F.merge_delta(doc, {'new': [{'role': 'decorator', 'cell': 'H-9', 'severity': 'low', 'category': 'design',
                                      'text': 'A label.'}]}, 1, 1)
         F.save(self.b, doc)
         note = {'id': 'n', 'by': 'owner', 'kind': 'note', 'text': 'Leave it.', 'why': 'x'}
@@ -170,7 +170,7 @@ class NotesTests(unittest.TestCase):
 
     def test_leaks_skip_by(self):
         """SPEC 21: a runner named Spalose may sign notes and status entries; anywhere else the name is a leak."""
-        self.write('cartographer.notes.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [
+        self.write('cartographer.feedback.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'remarks': [
             self.note('wall', 'note', {}, by='Spalose', text='a wall')]})
         self.write('decorator.status.json', {'format': N.STATUS_FORMAT, 'role': 'decorator',
                                              'history': [{'by': 'Spalose', 'at': '2026-12-15', 'what': 'a run'}]})
@@ -192,7 +192,7 @@ class ApprovalTests(unittest.TestCase):
                            ('drawing.svg', '<svg/>'), ('decor.svg', '<svg/>'), ('labels.json', '{}')):
             self.put(name, text)
         for role in N.ROLES:
-            self.put(f'{role}.notes.json', json.dumps({'format': N.NOTES_FORMAT, 'role': role, 'notes': []}))
+            self.put(f'{role}.feedback.json', json.dumps({'format': N.NOTES_FORMAT, 'role': role, 'remarks': []}))
         self.commit()
 
     def tearDown(self):
@@ -241,15 +241,15 @@ class ApprovalTests(unittest.TestCase):
         self.put('map.svg', '<svg/>')                                     # a person drew in it
         self.assertEqual(N.pending(self.b), {'compose': ['map.svg']})
         os.remove(os.path.join(self.b.zone, 'map.svg'))
-        self.put('decorator.notes.json', '{"notes": [{}]}')             # a note on a merged map: that role runs
+        self.put('decorator.feedback.json', '{"remarks": [{}]}')             # a note on a merged map: that role runs
         self.assertEqual(N.pending(self.b), {})
-        self.assertEqual(self.stale(), {'surveyor': [], 'cartographer': [], 'decorator': ['changed decorator.notes.json']})
+        self.assertEqual(self.stale(), {'surveyor': [], 'cartographer': [], 'decorator': ['changed decorator.feedback.json']})
 
     def test_a_note_the_review_answered_makes_no_role_stale(self):
         """The role did not run for it, the loop that checked it ended."""
         for role in N.ROLES:
             N.mark_pending(self.b, role, 'runner', 'pipeline run')
-        self.put('decorator.notes.json', '{"notes": [{}]}')
+        self.put('decorator.feedback.json', '{"remarks": [{}]}')
         self.assertTrue(self.stale()['decorator'])
         from tools.mapgen import review
         ends = {r: N.blobs(self.b, sandbox.ROLES[r].reads) for r in N.ROLES}
@@ -265,14 +265,14 @@ class ApprovalTests(unittest.TestCase):
         st = N.status(self.b, 'cartographer')
         self.assertEqual(st['state'], 'approved')
         self.assertEqual(set(st['approvals'][-1]['inputs']),
-                         {'cartographer.notes.json', 'frame.json', 'walkable.geojson', 'edges.geojson',
+                         {'cartographer.feedback.json', 'frame.json', 'walkable.geojson', 'edges.geojson',
                           'features.geojson', 'trim.json'})
         self.assertEqual(st['approvals'][-1]['outputs'], {'drawing.svg': sandbox.git_blob(
             os.path.join(self.b.zone, 'drawing.svg'))})
         self.assertEqual(self.stale(), {r: [] for r in N.ROLES})
-        self.put('cartographer.notes.json', json.dumps({'format': N.NOTES_FORMAT, 'role': 'cartographer',
-                                                        'notes': [{'id': 'x'}]}))
-        self.assertEqual(self.stale(), {'surveyor': [], 'cartographer': ['changed cartographer.notes.json'],
+        self.put('cartographer.feedback.json', json.dumps({'format': N.NOTES_FORMAT, 'role': 'cartographer',
+                                                        'remarks': [{'id': 'x'}]}))
+        self.assertEqual(self.stale(), {'surveyor': [], 'cartographer': ['changed cartographer.feedback.json'],
                                         'decorator': ['after the cartographer']})
         self.put('trim.json', '{"layers": [{"name": "upper"}]}')     # trim.json stands for its replay
         self.assertIn('changed trim.json', self.stale()['cartographer'])

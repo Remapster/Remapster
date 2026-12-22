@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "5152f7b44d2433ad2db912639b667373c3a146c9",
@@ -23,7 +23,7 @@
      "findings": [
       {
        "id": "F004",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "G-7/d3",
        "severity": "low",
        "category": "readability",
@@ -31,21 +31,21 @@
       },
       {
        "id": "F005",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "G-9/c2",
        "severity": "low",
        "category": "correctness",
        "title": "Court ledge lies over part of the warehouse steps"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-22",
     "how": "review 1: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
@@ -56,7 +56,7 @@
       "edges.geojson": "c3c61bb1dfa226531b6554b9f7da7630e149c7f5",
       "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
       "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
-      "trim.json": "a9fedb9f84c22f74f919bc86fddf31b021cf9e98",
+      "trim.json": "162f5dd504b74e7adabb83fb5046e9b218f09883",
       "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
      },
      "decorator": {
@@ -64,7 +64,7 @@
       "edges.geojson": "c3c61bb1dfa226531b6554b9f7da7630e149c7f5",
       "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
       "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
-      "trim.json": "a9fedb9f84c22f74f919bc86fddf31b021cf9e98",
+      "trim.json": "162f5dd504b74e7adabb83fb5046e9b218f09883",
       "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
      }
     }

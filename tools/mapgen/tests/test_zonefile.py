@@ -112,7 +112,7 @@ class Ignored(unittest.TestCase):
 
     GAME = ('texturemap.L0.webp', 'texturemap.full.0_1.webp', 'texturemap.L0.json', 'gamemap.webp', 'gamemap.json', 'map.png',
             'extract/texturemap.street.webp', 'extract/walls.svg', 'extract/floor.geojson', 'extract/water.webp',
-            'geometry.json', 'geometry/kept.npz', 'collision.npz', 'scene.pkl', 'connections.json', 'nav/main.spans.npz',
+            'geometry.json', 'geometry/kept.npz', 'collision.npz', 'scene.pkl', 'passages.json', 'nav/main.spans.npz',
             'nav/reach.json', 'render/R0_L0.png', 'render/cut_L0.npy', 'heights/L0.npy', 'ref/art.png', 'ref/game.png',
             'water.webp', 'walls.svg', 'views/a.webp', 'agent-in/texturemap.L0.webp', 'made/refs.json', '1.DAT', '1.dat',
             'renders/texturemap.webp', 'renders/a.webp', 'renders/map.png', 'renders/sub/map.webp', 'extract/renders/map.webp')
@@ -132,5 +132,5 @@ class Ignored(unittest.TestCase):
         self.assertGreater(len(paths), 200)
         self.assertEqual(self.ignored(paths), set())
         own = [f'zones/9/3/{n}' for n in ('frame.json', 'heightmap.L0.webp', 'heightmap.L0.json', 'walkable.geojson',
-                                          'drawing.svg', 'decor.svg', 'map.svg', 'trim.json', 'notes/surveyor.md', 'renders/map.webp', 'settings.json', 'ornaments.json')]
+                                          'drawing.svg', 'decor.svg', 'map.svg', 'trim.json', 'reports/surveyor.md', 'renders/map.webp', 'settings.json', 'ornaments.json')]
         self.assertEqual(self.ignored([*own, 'zones/9/zone.json']), set())

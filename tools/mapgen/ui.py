@@ -274,7 +274,7 @@ def setup_phase(doc, live_at=None, now=None):
 
 
 def debrief_phase(d, steps, live, waiting=0, now=None):
-    """The debrief's card on the board: {live, state, s, asked, answered, waiting, part, sessions, from_notes, cost,
+    """The debrief's card on the board: {live, state, s, asked, answered, waiting, part, sessions, from_reports, cost,
     error}, or None when there is none. `d`: run.json's `debrief` (`asked` and `answered` as the answers come, `error`
     when it broke); `steps`: its debrief steps, one per part; `live`: whether it runs now; `waiting`: its copies that wait
     for a place. Its time is the steps', else from its start to its end (or to now while live). A finished map of a zone
@@ -288,7 +288,7 @@ def debrief_phase(d, steps, live, waiting=0, now=None):
     add = lambda k: sum(x[k] for x in steps if x.get(k) is not None) if any(x.get(k) is not None for x in steps) else None
     return {'live': live, 'state': d.get('state') or 'done', 's': s, 'asked': d.get('asked'), 'answered': d.get('answered'),
             'waiting': waiting, 'part': d.get('part') or (steps[-1].get('part') if steps else None), 'sessions': add('sessions'),
-            'from_notes': add('from_notes'), 'cost': add('cost_usd'), 'error': d.get('error')}
+            'from_reports': add('from_reports'), 'cost': add('cost_usd'), 'error': d.get('error')}
 
 
 def phases(doc, working, waiting=0):
@@ -383,7 +383,7 @@ def in_line(waits, e, ticket, later):
     first = limit.get('ns') or retry.get('ns')
     order = ticket['name'] if ticket else f'0-{first:020d}' if first else later
     until = limit.get('until')
-    return {'role': waits, 'order': order, 'rev': _rev((ticket or e).get('round')),
+    return {'role': waits, 'order': order, 'rev': (ticket or e).get('round'),
             'retry': {'n': retry['n'], 'of': retry.get('of')} if retry.get('n') else None,
             'until': until if until and until > time.time() else None, 'usage': (ticket or {}).get('usage')}
 
@@ -459,7 +459,7 @@ def summary(w, b, doc, seen=None):
     out['status'] = notes_json(b, doc, session)['status'] if session else None
     out['queue'] = queued(b, doc, role, ticket, zone_of(b, doc)) if out['lane'] == 'queue' else None
     out['reviews'] = len(doc.get('rounds', []))           # a line per review (advance.py)
-    return {**out, 'state': doc.get('state'), 'role': role, 'rev': _rev(k), 'since': since,
+    return {**out, 'state': doc.get('state'), 'role': role, 'rev': k, 'since': since,
             'checkout': os.path.basename(doc.get('repo') or '') or None, 'end': doc.get('end')}
 
 
@@ -492,11 +492,6 @@ def runs_json(listed):
                        'limit': max(limits, default=None)}}
 
 
-def _rev(k):
-    """A round (1-based, per role) as the page names it: r0 the first pass, r1 after the first return, ..."""
-    return k - 1 if isinstance(k, int) else None
-
-
 def role_runs(doc, session, waiting=None, roles=S.ORDER):
     """Each role's rectangle on the board: {role: {runs: [{r, why, s, live, cost, turns}], s}}, `s` its sessions' wall
     time. `live` marks the run of the session at work now (`session`), counted to now; not while it waits for a place or
@@ -506,7 +501,7 @@ def role_runs(doc, session, waiting=None, roles=S.ORDER):
     for t, r, e in sorted(((SN.began(e), r, e) for r in roles for e in _runs(doc, r) if e.get('start')), key=lambda x: x[:2]):
         live = not e.get('end') and r == session and not waiting
         s = e['wall_s'] if e.get('wall_s') is not None else now - (_t(e.get('launched_at')) or t) if live else 0.0
-        out[r]['runs'].append({'r': _rev(e.get('round')), 'why': e.get('why'), 's': s, 'live': live,
+        out[r]['runs'].append({'r': e.get('round'), 'why': e.get('why'), 's': s, 'live': live,
                                'cost': e.get('cost_usd'), 'turns': e.get('num_turns')})
         out[r]['s'] += s
     return out
@@ -519,8 +514,8 @@ def following(last, findings=None):
         return S.ORDER[0]
     if last != S.REVIEWER:
         return S.ORDER[S.ORDER.index(last) + 1]
-    open_ = {f.get('agent') for f in (findings or {}).get('items', []) if f.get('status') == 'open'}
-    return next((r for r in S.RULES if r in open_), 'cartographer')
+    open_ = {f.get('role') for f in (findings or {}).get('items', []) if f.get('status') == 'open'}
+    return next((r for r in S.MAKERS if r in open_), 'cartographer')
 
 
 def finding_rounds(doc, by=F.REVIEWER):
@@ -556,7 +551,7 @@ def finding_rounds(doc, by=F.REVIEWER):
     return out
 
 
-SEVERITY = {'critical': 0, 'high': 1, 'med': 2, 'low': 3}
+SEVERITY = {'critical': 0, 'high': 1, 'medium': 2, 'low': 3}
 
 
 def findings_json(zone, name='findings.json', by=F.REVIEWER):
@@ -568,7 +563,7 @@ def findings_json(zone, name='findings.json', by=F.REVIEWER):
             doc = json.load(fh)
     except (OSError, ValueError):
         return None
-    items = [{k: f.get(k) for k in ('id', 'map', 'agent', 'severity', 'status', 'title', 'cell', 'loop', 'raised')}
+    items = [{k: f.get(k) for k in ('id', 'map', 'role', 'severity', 'status', 'title', 'cell', 'loop', 'raised')}
              for f in doc.get('findings', [])]
     items.sort(key=lambda f: (f['status'] != 'open', SEVERITY.get(f['severity'], 9), f['id'] or ''))
     counts = {}
@@ -671,9 +666,9 @@ def zone_of(b, doc):
 def notes_json(b, doc, role):
     """The roles' progress notes (progress.py): {status, earlier}. `status`: the newest of the role at work now, in the
     round it is in, or None; `earlier`: the others of the run, oldest first. [{at, role, rev, text}]."""
-    out = [{'at': x['at'], 'role': x['role'], 'rev': _rev(x['round']), 'text': x['text']} for x in P.notes(b.root)]
+    out = [{'at': x['at'], 'role': x['role'], 'rev': x['round'], 'text': x['text']} for x in P.notes(b.root)]
     runs = doc.get('roles', {}).get(role, {}).get('runs') or [{}]
-    now = bool(out) and role is not None and (out[-1]['role'], out[-1]['rev']) == (role, _rev(runs[-1].get('round')))
+    now = bool(out) and role is not None and (out[-1]['role'], out[-1]['rev']) == (role, runs[-1].get('round'))
     return {'status': out[-1] if now else None, 'earlier': out[:-1] if now else out}
 
 
@@ -714,7 +709,7 @@ def zone_runs(repo):
             continue
         with contextlib.suppress(OSError, ValueError):
             with open(p, encoding='utf-8') as fh:
-                zr = json.load(fh)
+                zr = ZR.from_r0(json.load(fh))
             z = ZR.ZoneBundle(zone, zr['repo'] if os.path.isdir(zr.get('repo') or '') else repo)
             z.root = os.path.dirname(p)
             out.append((z, zr))
@@ -781,7 +776,7 @@ def zone_summary(w, z, zr, seen=None):
                               f'3-{int(z.map):020d}' if behind else f'2-{out["changed"] * 1e9:020.0f}'),
                     'behind': behind} if out['lane'] == 'queue' else None
     how = out['left'] or zr.get('why') or zr.get('state')
-    return {**out, 'role': ZV.ROLE if flight else None, 'rev': _rev(e.get('round')), 'since': SN.began(e) if e.get('start')
+    return {**out, 'role': ZV.ROLE if flight else None, 'rev': e.get('round'), 'since': SN.began(e) if e.get('start')
             else None, 'checkout': os.path.basename(zr.get('repo') or '') or None,
             'end': {'at': zr['ended'], 'how': how} if zr.get('ended') and out['lane'] in ('done', 'idle') else None}
 

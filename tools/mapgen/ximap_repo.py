@@ -44,7 +44,7 @@ def check_merged(place):
 
 def layer_names(place):
     with open(os.path.join(place.bundle.zone, 'trim.json'), encoding='utf-8') as fh:
-        return [lay['name'] for lay in json.load(fh)['layers']]
+        return [lay['name'] for lay in json.load(fh)['trims']]
 
 
 def choose(target, has):
@@ -70,7 +70,7 @@ def target_heights(bundle, trim, size):
     k = size / 512
     reach = max(1, int(round(NEAR * bundle.frame()['s'] * k)))
     out = []
-    for lay in trim['layers']:
+    for lay in trim['trims']:
         m = extract.targets(lay, sp)
         row, col = (np.clip((sp[a][m] * k).astype(int), 0, size - 1) for a in 'vu')
         a = np.full((size, size), -np.inf, np.float32)
@@ -87,7 +87,7 @@ def merged(view):
     place = view.place
     with open(view.use(os.path.join(place.bundle.zone, 'trim.json')), encoding='utf-8') as fh:
         trim = json.load(fh)
-    names = [lay['name'] for lay in trim['layers']]
+    names = [lay['name'] for lay in trim['trims']]
     for n in names:
         view.use(place.file_of(f'heightmap.{n}'))
     whole = [imgio.read_height(place.raster(f'heightmap.{n}'), f'heightmap.{n}')[0] for n in names]

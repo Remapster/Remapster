@@ -2,7 +2,7 @@
 
 Two things say so, and both end up as the same list of ops (`ops`):
 - a `notfloor` op in any layer of trim.json: `box`, `source`, `ids` or `names`, with `h` and `why`;
-- an `exclude` note of the owner's (surveyor.notes.json or cartographer.notes.json) that applies to a `sub_area` (the
+- an `exclude` note of the owner's (surveyor.feedback.json or cartographer.feedback.json) that applies to a `sub_area` (the
   whole room, as in notes.excluded: a `box` beside it only says where the room is) or to a `box`, with an optional `h`.
 
 An op holds for the whole map, whichever layer it is in, and all its keys must hold:
@@ -36,7 +36,7 @@ def ops(bundle, trim):
     from . import notes as N
     from .layout import units_box
     out = []
-    for lay in (trim or {}).get('layers', []):
+    for lay in (trim or {}).get('trims', []):
         for i, op in enumerate(lay.get('ops', [])):
             if op.get('op') == 'notfloor':
                 out.append({'by': f'{lay["name"]}.ops[{i}]', 'why': op.get('why', ''),

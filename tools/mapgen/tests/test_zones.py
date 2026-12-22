@@ -472,7 +472,7 @@ class HeightStageTests(TempDir):
         an earlier version left in build/ are removed."""
         b = self.run_two_levels()
         with open(os.path.join(b.zone, 'trim.json'), 'w') as fh:
-            fh.write('{"format": "remapster-trim/1", "layers": []}\n')
+            fh.write('{"format": "remapster-trim/2", "trims": []}\n')
         old = os.path.join(b.path('heights'), 'heightmap.L0.json')
         with open(old, 'w') as fh:
             fh.write('{}\n')

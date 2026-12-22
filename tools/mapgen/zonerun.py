@@ -8,14 +8,14 @@ runs only while review.next_step has something for it, so the same command goes 
 **<work root>/runs/<zone>/zone/** is the zone's own run folder. Its run.json, log.txt, sessions/ and review-in/ are the zone
 reviewer's, as a map's are its roles'. `zone-run.json` is the zone run's own record, written only here:
 
-    {"format": "remapster-zone-run/1", "zone": 9, "repo": "...", "pid": 123, "state": "maps",
+    {"format": "remapster-zone-run/2", "zone": 9, "repo": "...", "pid": 123, "state": "maps",
      "started": "...", "ended": null, "cut": {"at": "...", "s": 61.0, "ok": true},
-     "debrief": {"part": 1, "start": "...", "s": 38.0, "cost_usd": 1.48, "sessions": 29, "from_notes": 0},
-     "maps": {"9/1": {"state": "running", "since": "...", "why": null}}, "review": {"loop": 1, "round": 2, "of": 8}}
+     "debrief": {"part": 1, "start": "...", "s": 38.0, "cost_usd": 1.48, "sessions": 29, "from_reports": 0},
+     "maps": {"9/1": {"state": "running", "since": "...", "why": null}}, "review": {"loop": 1, "round": 1, "of": 8}}
 
 `state` of the zone: cut, maps, review, debrief (debrief.py), then ended (with or without failed maps), stopped or failed (`why`). `state` of a map: waiting (its
 setup comes later), running, finished, failed, stopped, or `no run` (zone.json's marks), with `why`. `review`: the
-round at work or the last one, and `end`, why no other follows. What a running map waits for is where it is for every map:
+round at work or the last one, from 0, and `end`, why no other follows. What a running map waits for is where it is for every map:
 its ticket and its run.json.
 """
 import collections
@@ -33,6 +33,7 @@ from . import config as C
 from . import debrief as DB
 from . import findings as F
 from . import places as PL
+from . import review as R
 from . import run as U
 from . import session as SN
 from . import zonefile
@@ -40,7 +41,7 @@ from . import zonereview as Z
 from .bundle import ZONES_DIR, Bundle, work_root
 from .imgio import atomic_write, json_text
 
-FORMAT, FILE = 'remapster-zone-run/1', 'zone-run.json'
+FORMAT, FILE = 'remapster-zone-run/2', 'zone-run.json'
 FOLDER = 'zone'                             # runs/<zone>/zone/
 WAITING, RUNNING, FINISHED, FAILED, STOPPED, NONE = 'waiting', 'running', 'finished', 'failed', 'stopped', 'no run'
 BUSY = 'stop: another `mapgen run` is at work on this map'
@@ -83,10 +84,19 @@ def finished(b):
         return False
 
 
+def from_r0(doc):
+    """A zone-run.json of before 2026-12-22, whose reviews counted from 1, as one of today."""
+    if doc.get('format') == 'remapster-zone-run/1':
+        if isinstance((doc.get('review') or {}).get('round'), int):
+            doc['review']['round'] -= 1
+        doc['format'] = FORMAT
+    return doc
+
+
 def load(z):
     try:
         with open(os.path.join(z.root, FILE), encoding='utf-8') as fh:
-            return json.load(fh)
+            return from_r0(json.load(fh))
     except FileNotFoundError:
         return {'format': FORMAT, 'zone': int(z.map), 'state': None, 'started': None, 'ended': None, 'maps': {}}
 
@@ -223,7 +233,7 @@ class ZoneRun:
 
     def _review(self, at, done):
         self.put(state='review', review={'loop': at[0], 'round': at[1], 'of': Z.ROUNDS})
-        self.say(f'zone {self.z.map}: zone review {at[0]}.{at[1]} of {", ".join(b.map for b in done)}')
+        self.say(f'zone {self.z.map}: zone review {R.name(*at)} of {", ".join(b.map for b in done)}')
         out = []
         launcher = self.launcher or U.launcher_of(self.z, repo=self.repo)
         try:
@@ -336,7 +346,7 @@ class ZoneRun:
 def _told(start, got):
     """zone-run.json's `debrief`."""
     return {'start': start, 's': got['seconds'], **{k: v for k, v in got.items() if k != 'seconds'},
-            'asked': got['sessions'], 'answered': got['sessions'] - got['from_notes']}
+            'asked': got['sessions'], 'answered': got['sessions'] - got['from_reports']}
 
 
 def _renew(zone, repo):
@@ -437,7 +447,7 @@ def status(zone, repo='.'):
                    (f' ({x["why"]})' if x.get('why') and not finished(b) else ''))
     found = F.load(z)
     last = found['rounds'][-1] if found['rounds'] else None
-    said = 'none yet' if not last else f'{last["loop"]}.{last["round"]}, ' + (
+    said = 'none yet' if not last else f'{R.name(last["loop"], last["round"])}, ' + (
         last.get('end') or (f'sent back {", ".join(last["sent"])}' if last.get('sent') else 'open'))
     return out + [f'zone review: {said}; open findings: {F.counts_text(F._counts(Z.problems_left(z)))}',
                   f'`mapgen run {zone}` goes on']

@@ -274,7 +274,7 @@ class Rules(unittest.TestCase):
             self.assertEqual(os.listdir(d), [])
         self.assertEqual(set(z.wnum.tolist()), {1, 2})
         record = SimpleNamespace(off_x=0, off_y=0, scale=5)
-        got = Z.connections(z, {1: record, 2: record}, [])
+        got = Z.passages_of(z, {1: record, 2: record}, [])
         self.assertEqual([(c['maps'], c['kind']) for c in got], [([1, 2], 'floor')])
         self.assertAlmostEqual(got[0]['at'][0], 5, delta=.5)
         self.assertGreater(got[0]['width'], 7)

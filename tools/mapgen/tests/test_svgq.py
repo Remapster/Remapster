@@ -541,7 +541,7 @@ class TracedTests(Folder):
         self.assertEqual(out['totals'], {'unused': {'lines': 4, 'px': 680.0}})
         r = next(r for r in out['lines'] if r['id'] == self.b)
         self.assertEqual((r['layer'], r['h'], r['length']), ('L0', 1.5, 200.0))
-        self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--layer', 'L1')['lines']], [self.d])
+        self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--trim', 'L1')['lines']], [self.d])
         self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--box', 650, 650, 720, 720)['lines']],
                          [self.c])
 
@@ -551,9 +551,9 @@ class TracedTests(Folder):
             text = fh.read()
         with open(path, 'w') as fh:
             fh.write(text.replace('data-trace="L1" ', 'data-trace="L1" data-also="L0 L2" '))
-        self.assertIn(self.d, [r['id'] for r in self.json_q('traced', 'list', '--layer', 'L0')['lines']])
-        self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--layer', 'L2')['lines']], [self.d])
-        out = self.json_q('traced', 'copy', self.d, '--area', 'market', '--layer', 'L0')
+        self.assertIn(self.d, [r['id'] for r in self.json_q('traced', 'list', '--trim', 'L0')['lines']])
+        self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--trim', 'L2')['lines']], [self.d])
+        out = self.json_q('traced', 'copy', self.d, '--area', 'market', '--trim', 'L0')
         self.assertEqual((out['added'], out['other_layer']), ([self.d], []))
 
     def test_lines_under_the_floor_round_them(self):
@@ -566,24 +566,24 @@ class TracedTests(Folder):
         Image.fromarray(arr).save(self.path('heightmap.L0.webp'), lossless=True)
         with open(self.path('heightmap.L0.json'), 'w') as fh:
             json.dump({'size': [512, 512], 'tiles': None, 'height': {'min': 0.0, 'max': 10.0}}, fh)
-        text = self.run_q('traced', 'list', '--layer', 'L0')
+        text = self.run_q('traced', 'list', '--trim', 'L0')
         self.assertTrue(text.startswith('2 of these 3 lines lie more than 1.5 yalm under the floor round them'), text)
         self.assertIn(self.a, text.splitlines()[0])
         self.assertNotIn(self.b, text.splitlines()[0])                 # 1.5 against 2.0: not under
-        out = self.json_q('traced', 'copy', self.a, self.b, '--area', 'market', '--layer', 'L0', '--dry-run')
+        out = self.json_q('traced', 'copy', self.a, self.b, '--area', 'market', '--trim', 'L0', '--dry-run')
         self.assertEqual(list(out['under_floor']), [self.a])
 
     def test_copy_keeps_the_ids_and_skips_what_is_there(self):
         self.assertIn('would add 1', self.run_q('traced', 'copy', '--box', 90, 90, 110, 310, '--area', 'market',
-                                                '--layer', 'L0', '--dry-run'))
+                                                '--trim', 'L0', '--dry-run'))
         self.assertEqual(self.status()[self.a], 'unused')
-        added = self.json_q('traced', 'copy', '--box', 90, 90, 110, 310, '--area', 'market', '--layer', 'L0')
+        added = self.json_q('traced', 'copy', '--box', 90, 90, 110, 310, '--area', 'market', '--trim', 'L0')
         self.assertEqual(added['added'], [self.a])
-        out = self.json_q('traced', 'copy', self.a, self.b, self.d, '--area', 'market', '--layer', 'L0')
+        out = self.json_q('traced', 'copy', self.a, self.b, self.d, '--area', 'market', '--trim', 'L0')
         self.assertEqual((out['added'], out['left_out'], out['other_layer']), ([self.b], [self.a], [self.d]))
-        self.assertIn(f'on another layer than --layer, left out: {self.d} (L1)',
-                      self.run_q('traced', 'copy', self.d, '--area', 'market', '--layer', 'L0', '--dry-run'))
-        self.json_q('traced', 'copy', '--all', '--layer', 'L1', '--hidden', '--area', 'room-5')
+        self.assertIn(f'on another trim than --trim, left out: {self.d} (L1)',
+                      self.run_q('traced', 'copy', self.d, '--area', 'market', '--trim', 'L0', '--dry-run'))
+        self.json_q('traced', 'copy', '--all', '--trim', 'L1', '--hidden', '--area', 'room-5')
         d = Q.Doc(self.path('out', 'drawing.svg'))
         el = d.by_id[self.d]
         self.assertEqual((el.get('data-layer'), el.get('data-trace'), el.get('data-h'), el.getparent().get('id')),
@@ -598,7 +598,7 @@ class TracedTests(Folder):
         self.assertEqual([e[1].rsplit(': ', 1)[1] for e in errs], ['wall-word'])     # the fixture's own, not a t-id
 
     def test_moved_cut_ledge_joined_and_gone(self):
-        self.run_q('traced', 'copy', '--all', '--area', 'market', '--layer', 'L0')
+        self.run_q('traced', 'copy', '--all', '--area', 'market', '--trim', 'L0')
         self.run_q('set', self.a, 'd=M102,100 L102,300')                              # moved 2 px
         self.run_q('set', self.b, 'id=' + self.b.replace('wall-', 'ledge-'))         # a ledge now, not moved
         self.run_q('set', self.c, 'id=' + self.c + '.1', 'd=M700,700 L800,700')      # cut in two
@@ -1178,7 +1178,7 @@ class DecoratorTests(FX.Decorator):
     def test_profile(self):
         out = self.measure('profile', 400, 200, 560, 200, '--n', 4)
         self.assertIn('5 samples', out)
-        rows = json.loads(self.measure('profile', 400, 200, 560, 200, '--n', 4, '--layer', 'all', '--json'))
+        rows = json.loads(self.measure('profile', 400, 200, 560, 200, '--n', 4, '--trim', 'all', '--json'))
         hs = [r['L0'] for r in rows['samples']]
         self.assertEqual(hs[0], 0)
         self.assertAlmostEqual(hs[2], 3.0, delta=0.2)

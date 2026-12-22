@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "241/0",
  "next_id": 15,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T00:56Z",
    "reviewed": {
     "decor.svg": "b4a62b5b03516824c35cf48498433236aacc0b82",
@@ -93,7 +93,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T01:00Z",
    "reviewed": {
     "decor.svg": "ff691ab3f920b301248906e470b817489633a11a",
@@ -161,7 +161,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:26Z",
    "reviewed": {
     "decor.svg": "f06b3c2c551a06c5b579e279d54f2e5112be0737",
@@ -251,7 +251,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "K-4/a4",
    "box": [
     1336,
@@ -265,24 +265,24 @@
     "wall-t28dfa",
     "floor-11"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "two holes between deck and platform are drawn as floor",
    "text": "Between the long house's deck (5.3 yalm) and the square platform south of it there is a gap in the planks: the height map shows ground at about 1.5 yalm from x 1338 to 1357, y 563 to 570, and on down to y 573 at x 1338 to 1344. The texture shows grass there and the game map draws the gap's outline. Our map has unbroken deck floor with no line, so a player would walk into a drop of nearly 4 yalm. The traced line wall-t218bb runs round it but is not in the drawing. Right looks like its twin to the east (the hook of wall-t28dfa at 1370 to 1379, 563 to 570): the gap outlined and cut out of floor-11, with the short bridge at x 1357 to 1370 and the plank link at x 1338 to 1344, y 573 to 585 left open. Also in: J-7/a4 and J-8/a1. The south grove has the same gap at x 1219 to 1229, y 954 to 973 (drop of 2.5 yalm, traced as wall-t5b6d7, also not drawn); the deck stays joined to the platform north of it, and by the short bridge south of it at y 973 to 985.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Both gaps are outlined and cut out of the deck floor. The links you name stay open: at the north grove the short bridge at x 1357 to 1370 and the plank link at y 573 to 585, at the south grove the join to the north and the short bridge at y 973 to 986.",
@@ -294,7 +294,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "Both gaps are outlined and cut out of the deck, and the short bridges and plank links beside them are open."
@@ -309,7 +309,7 @@
   },
   {
    "id": "F002",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-7/b2",
    "box": [
     704,
@@ -322,24 +322,24 @@
     "floor-2",
     "floor-3"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "street floor has nearly the colour of the paper",
    "text": "The ground floor (floor-1) and the ways past the exits (floor-2, floor-3) use rm-f-floor_field (#f0d396) on paper #edd08e. In the finished map the roads measure 238,209,146 to 240,211,150 against paper 237,208,142, so between two walls one cannot see which side is road and which is hill. It is worst on the roads in F-5 to G-8, E-11 to F-10 and round the hills in G-9 to H-9. The game map shows all streets clearly lighter than the hills. The style sheet gives towns the flat rm-f-floor_built (#f1daa4), and field floor only with an edge glow this map does not have. Right looks like: these three floors with rm-f-floor_built, as the other floors here have, so streets read as one light network.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "floor-1, floor-2 and floor-3 now use rm-f-floor_built, like every other floor. In the preview the streets read lighter than the hills.",
@@ -351,7 +351,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The three floors use the town colour. Streets measure 241,218,164 against paper 237,208,142 and read lighter than the hills; the ways past the exits are fainter, as the rules ask."
@@ -366,7 +366,7 @@
   },
   {
    "id": "F003",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "E-8/c1",
    "box": [
     619,
@@ -379,24 +379,24 @@
     "wall-12",
     "floor-5"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "straight walls run through both gate towers",
    "text": "wall-11 and wall-12 are straight lines at x 640 where the data ends, not walls of the place. They cut through the two oval towers at (648, 973) and (648, 1076), so the towers read as scribbles. The game map has no such line and no floor west of the gate wall: only the towers, the wall between them and the way through. I agree with the decorator's handoff residential-gate-box. Right looks like: wall-11 and wall-12 gone, the closed-off floor between x 640 and the gate wall (x 662, wall-t8e562 and wall-t5d878) not drawn or ended at that gate wall, and the two walls of the way through (wall-te017c, wall-t7b0e0) kept as they are.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-11 and wall-12 are gone, and the floor ends at the gate wall and the tower fronts (wall-t8e562, wall-t5d878). The two walls of the way through are as they were.",
@@ -409,7 +409,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The straight walls and the floor behind them are gone; both towers stand clean and the way through is open."
@@ -424,7 +424,7 @@
   },
   {
    "id": "F004",
-   "agent": "compose",
+   "role": "compose",
    "cell": "E-8/c2",
    "box": [
     561,
@@ -439,20 +439,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "pale patches on level floor at the residential gate",
    "text": "The closed floor beside the north tower (x 640 to 672, y 953 to 1005) is the palest tone of the map, though it lies at about 4 to 5 yalm like the plaza beside it. The tower's roof over it, 15 to 19 yalm in the street height map, seems to set the tone. The south tower has a wedge of another tone at (664, 1090). Right looks like the plaza's tone.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The closed floor that carried the pale patches is no longer drawn; what is left at the gate has the plaza's tone."
@@ -467,7 +467,7 @@
   },
   {
    "id": "F005",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-9/d4",
    "box": [
     898,
@@ -483,20 +483,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "outcrop's outline stops short of the bank",
    "text": "The small rock outcrop's east side (wall-t96460) ends free at (918, 1214), some 8 px from the bank line wall-tfde4f. The texture and the game map show a closed drop shape that comes back to the bank. Right looks like that end led round to the bank at about (910, 1216).",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The outcrop's end is led round to the bank at (909, 1215), so its outline is closed. In the drawing the outcrop and the bank are one line, wall-tfde4f.",
@@ -506,7 +506,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The outcrop's outline comes back to the bank and is closed."
@@ -521,7 +521,7 @@
   },
   {
    "id": "F006",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-10/c2",
    "box": [
     998,
@@ -538,20 +538,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "inner edge of the bank south of the Manustery",
    "text": "Between the Manustery's yard (2.6 yalm) and Bomingo Round runs a grassy bank, up to 4.4 yalm high, that the data lists as not reached (floor.0.f38a0554). Our map draws only its plaza side (wall-t3eaf6), so the bank reads as part of the yard. The texture shows its inner edge from the canal's corner at (1000, 1272) by (1012, 1268) and (1038, 1266) to (1056, 1256), and the game map draws a line there. Right looks like that line, led on to the outcrop's west side (wall-t00a18) at the building's east end.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The bank's inner edge is drawn from the canal's corner to the ridge at (1071, 1242), where the texture shows the two edges meet. I did not lead it on to the outcrop's west side, because the building's wall stands between them; that side now ends on the building's corner instead. The stairs' south wall moved 2 px north to keep the two lines apart.",
@@ -564,7 +564,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The bank's inner edge runs from the canal to the ridge. Ending the outcrop on the building's corner is right, as the building stands between them. The stairs stay open."
@@ -579,7 +579,7 @@
   },
   {
    "id": "F007",
-   "agent": "compose",
+   "role": "compose",
    "cell": "I-10/a2",
    "box": [
     880,
@@ -590,24 +590,24 @@
    "ids": [
     "tone"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "dark tone of Bomingo Round ends in blocky patches",
    "text": "The low tone of the plaza runs out past it with straight, stepped edges that follow nothing on the ground: round the palm at (1060 to 1127, 1228 to 1300), and across the terrace at (870 to 920, 1275 to 1312). The height falls smoothly there, by a yalm or two. It reads as a stain or as another floor. Right looks like a tone that ends at the terrace lines and the plaza's walls, or fades out.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "The dark tone still ends in stepped edges east of the plaza (1060 to 1127, 1228 to 1300), across the terrace and at the road south, and it shows more against the lighter streets."
@@ -623,7 +623,7 @@
   },
   {
    "id": "F008",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "I-10/a2",
    "box": [
     1070,
@@ -638,20 +638,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "palm covers the mouth of the road east",
    "text": "The dark palm is about 48 by 52 px and fills the junction where the roads to Leviathan's Gate, the Manustery and the plaza meet, so it reads as something in the way. The game map draws no palm. The data has two, close to the walls at about (1109, 1260) and (1109, 1298). Right looks like a much smaller, paler palm at one of those places, or none, so that the junction stays clear.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The palm is gone, so the junction is clear. The stencil has one size, which is too large for the space beside the walls there, and the game map draws no palm.",
@@ -661,7 +661,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The palm is gone and the junction is clear. The game map has none, so leaving it out is fine."
@@ -676,7 +676,7 @@
   },
   {
    "id": "F009",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "D-12/d2",
    "box": [
     540,
@@ -691,20 +691,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "arrow to Port Windurst leaves the road's line",
    "text": "The arrow starts below the road and points south-west, into the hill, while the road itself runs on due west and ends at (512, 1467). The game map draws the arrow level, straight out of the road's end. Right looks like a level arrow at y 1467, from about x 500 to the west, with the name below it.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The arrow is level at y 1467, from x 500 to 416, straight out of the road's end, with the name centred below it at (390, 1545), where the game map prints it.",
@@ -714,7 +714,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The arrow runs level out of the road's end at y 1467 with the name below it."
@@ -729,7 +729,7 @@
   },
   {
    "id": "F010",
-   "agent": "compose",
+   "role": "compose",
    "cell": "K-4/d3",
    "box": [
     1048,
@@ -745,13 +745,13 @@
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "decks and the ground under them have the same tone",
    "text": "In the Mithra Groves the decks and walkways (floor-11, 4 to 6 yalm) and the low ground round them that nobody reaches (floor-1, about 1.5 yalm) both measure 241,218,164. Before F002 the ground's own colour told them apart. Now only the lines do, and the ring between deck and cliff reads as a path. The game map shows the ground darker than the decks. Right looks like the low ground one tone darker than the decks. Also in: I-3, J-3, I-4, J-4, I-7, J-7, I-8, J-8, K-5 to K-7.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -767,7 +767,7 @@
   },
   {
    "id": "F011",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-7/a3",
    "box": [
     954,
@@ -782,13 +782,13 @@
    "category": "readability",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "the lake's shore lines run through the name Dhalmel Farm",
    "text": "Both shore lines of water.lake cross the label: one cuts the D, the other the h and the r of Farm. It can be read, but no line should run through a name. There is clear ground on the hill just west of the farm, close to where the game's map prints the name: svgq labelspot --rank gives a free box near 795 to 911, 760 to 832 for the size it has now. Put it there with a short leader to the west meadow, near (945,850), which then crosses only the farm's west wall. The lake and the walls stay as they are.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -797,7 +797,7 @@
   },
   {
    "id": "F012",
-   "agent": "compose",
+   "role": "compose",
    "cell": "K-6/b2",
    "box": [
     1390,
@@ -812,13 +812,13 @@
    "category": "design",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "the inked bank wall-t156e1 breaks at a bend",
    "text": "The hand-inked stroke of wall-t156e1 is cut in two at (1395,742): a thin slit about 1 px wide goes right through the bank line, although the drawing has one unbroken line there. The two pieces of ink should overlap at the bend. The same joint slips without opening on wall-t5581c in J-12/b3, near (1256,1555): the two pieces sit about 1.5 px sideways of each other and leave a step. Also in: J-12.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -827,7 +827,7 @@
   },
   {
    "id": "F013",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "L-12/b2",
    "box": [
     1505,
@@ -845,13 +845,13 @@
    "category": "correctness",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "the stables' outer wall is open between (1510,1502) and (1518,1515)",
    "text": "wall-tbcc08 comes down the east side of the stalls and stops at (1510,1502), where it meets wall-t08729. The outer line starts again only at (1518,1515), where wall-t2c2f3 meets wall-tb49df. Between the two, the east end of the passage out of room 421 has no line, and the building's gold runs out onto the paper. The passage goes on a few px under the hill and is shut at x 1491, so nothing leads out there, and the game's map draws the outer line without a break. Right is one line from (1510,1502) to (1518,1515) that joins both ends.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -860,7 +860,7 @@
   },
   {
    "id": "F014",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "L-12/b3",
    "box": [
     1500,
@@ -875,13 +875,13 @@
    "category": "design",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "the stables' gold stops short of the outer wall",
    "text": "East of the inner wall, stables.fill does not reach the outline wall-t2c2f3: slivers of pale floor show between the gold and the bank along x 1521 to 1525, and the gold ends in the open at y 1611, with no line, between x 1506 and 1516, about 5 px above the bank. On the game's map the fill runs right up to the outline on this side. Carry the outer edge of the fill to the middle of wall-t2c2f3, from (1518,1515) round to where the wall turns west below the building. The stalls' fill leaves a thinner sliver of the same kind along wall-tbcc08 near (1508,1490). Also in: L-13.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

@@ -7,20 +7,20 @@ earliest role with one through the decorator, then compose and the reviewer agai
 after the fixes for the last one it ends, with those fixes unreviewed. `mapgen review <map>` starts a new loop on a
 finished map, after people have added notes.
 
-A review that was taken but may have lost a med+ finding on the way in (findings.loop_done False with no role to rerun)
+A review that was taken but may have lost a medium+ finding on the way in (findings.loop_done False with no role to rerun)
 is `held`: the reviewer sends it again, as the same review, which uses up none of the REVIEWS.
 
 The loop's record is reviewer.status.json in the map's folder, written only here:
 
-    {"format": "remapster-status/1", "role": "reviewer", "state": "review" | "fixing" | "completed",
-     "loops": [{"loop": 1, "by": "runner", "at": "2026-12-17", "why": "after the decorator",
-                "new_notes": ["cartographer:westgate"],            # notes the reviewer checks first
-                "rounds": [{"round": 1, "at": ..., "reviewed": {"map.svg": "<git blob>", ...},
-                            "findings": [{"id": "F001", "agent": "cartographer", "cell": "H-9/b3",     # open after it
+    {"format": "remapster-status/2", "role": "reviewer", "state": "review" | "fixing" | "completed",
+     "loops": [{"loop": 1, "by": "coordinator", "at": "2026-12-17", "why": "after the decorator",
+                "new_remarks": ["cartographer:westgate"],          # what the reviewer checks first
+                "rounds": [{"round": 0, "at": ..., "reviewed": {"map.svg": "<git blob>", ...},
+                            "findings": [{"id": "F001", "role": "cartographer", "cell": "H-9/b3",     # open after it
                                           "severity": "high", "category": "missing", "title": "..."}],
                             "sent_back": true, "redo": ["cartographer", "decorator", "compose"],
                             "done": ["cartographer"]}],             # or "held": true and how many "sends"
-                "end": {"at": ..., "how": "...", "seen": ["cartographer:westgate", ...], "notes": {id: hash}}}],
+                "end": {"at": ..., "how": "...", "seen": ["cartographer:westgate", ...], "remarks": {id: hash}}}],
      "history": [{"at": ..., "by": ..., "what": ...}]}
 
 `next_step` says what comes next, from the roles' records before any loop and from this file during one.
@@ -38,13 +38,13 @@ import subprocess
 from . import notes as N
 
 REVIEWS = 8                                 # reviews per loop (the owner, 2026-12-19; 3 before)
-FULL_REVIEWS = (1, REVIEWS)                 # those that look at every drawn cell (looked.py)
-SEVERITIES = ('critical', 'high', 'med', 'low')
+FULL_REVIEWS = (0, REVIEWS - 1)             # r0 and the last: those that look at every drawn cell (looked.py)
+SEVERITIES = ('critical', 'high', 'medium', 'low')
 CATEGORIES = ('missing', 'wrong', 'correctness', 'readability', 'design')
 AGENTS = ('surveyor', 'cartographer', 'decorator')
 # The owner's rule (2026-12-17, 2026-12-19): while a finding of these severities is open for a role, every open finding
 # goes back, low ones included; with only low ones open the loop ends, and they stay for the owner (findings.py).
-SENDS_BACK = ('critical', 'high', 'med')
+SENDS_BACK = ('critical', 'high', 'medium')
 AFTER = ('compose',)                        # the steps after the roles, before the next review
 ROLE = 'reviewer'
 ROUND = 'round.json'                        # what agent-in tells the reviewer about this review
@@ -131,8 +131,8 @@ def start(bundle, by, why):
                          'says what comes next')
     loops = doc.get('loops', [])
     loop = {'loop': _next_loop(bundle, doc), 'by': by, 'at': N.today(), 'why': why,
-            'new_notes': _unseen(bundle, loops), 'rounds': []}
-    named = named_roles(loop['new_notes']) if loops else []          # loop 1 follows the roles' first runs
+            'new_remarks': _unseen(bundle, loops), 'rounds': []}
+    named = named_roles(loop['new_remarks']) if loops else []          # loop 1 follows the roles' first runs
     if named:
         loop.update(redo=list(AGENTS[AGENTS.index(named[0]):] + AFTER), done=[])
     doc.update({'format': N.STATUS_FORMAT, 'role': ROLE, 'state': 'review', 'loops': loops + [loop]})
@@ -153,8 +153,8 @@ def open_for_zone(bundle, first, at):
         raise SystemExit(f'{bundle.map}: review loop {active(doc)["loop"]} is still open')
     new = _unseen(bundle, loops)
     first = min([first, *named_roles(new)], key=AGENTS.index)
-    loop = {'loop': _next_loop(bundle, doc), 'by': 'zone-reviewer', 'at': N.today(), 'why': f'zone review {at[0]}.{at[1]}',
-            'new_notes': new, 'rounds': [], 'reviews': 1, 'zone': at, 'redo': list(AGENTS[AGENTS.index(first):] + AFTER),
+    loop = {'loop': _next_loop(bundle, doc), 'by': 'zone-reviewer', 'at': N.today(), 'why': f'zone review {name(*at)}',
+            'new_remarks': new, 'rounds': [], 'reviews': 1, 'zone': at, 'redo': list(AGENTS[AGENTS.index(first):] + AFTER),
             'done': []}
     doc.update({'format': N.STATUS_FORMAT, 'role': ROLE, 'state': 'review', 'loops': loops + [loop]})
     _history(doc, 'zone-reviewer', f'loop {loop["loop"]} started: {loop["why"]}; first the {first}')
@@ -162,7 +162,7 @@ def open_for_zone(bundle, first, at):
     return loop
 
 
-def open_for_notes(bundle, role, by):
+def open_for_remarks(bundle, role, by):
     """agent-in for a role: when people's notes for it are why it runs (next_step), the new loop opens now."""
     if active(record(bundle)) is None and next_step(bundle).get('opens') and next_step(bundle)['step'] == role:
         start(bundle, by, 'notes changed since the last loop')
@@ -189,14 +189,14 @@ def _unseen(bundle, loops):
     from . import session as SN
     end = next((x['end'] for x in reversed(loops) if 'end' in x), {})
     seen = set(end.get('seen', []))
-    changed = SN.changed_notes(end['notes'], SN.note_hashes(bundle, N.NOTE_ROLES)) if 'notes' in end else []
+    changed = SN.changed_notes(end['remarks'], SN.note_hashes(bundle, N.NOTE_ROLES)) if 'remarks' in end else []
     return [n for n in note_ids(bundle) if n not in seen or n in changed]
 
 
 def late_notes(bundle, rnd):
     """The people's notes added or changed since the round's reviewer was given them (round.json's hashes)."""
     from . import session as SN
-    return SN.changed_notes(rnd['notes'], SN.note_hashes(bundle, N.NOTE_ROLES)) if 'notes' in rnd else []
+    return SN.changed_notes(rnd['remarks'], SN.note_hashes(bundle, N.NOTE_ROLES)) if 'remarks' in rnd else []
 
 
 def _end(bundle, doc, loop, how):
@@ -209,7 +209,7 @@ def _end(bundle, doc, loop, how):
         how += f'; not reviewed, written after that review began: the notes {", ".join(late)}'
     from . import session as SN
     loop['end'] = {'at': N.today(), 'how': how, 'seen': [n for n in note_ids(bundle) if n not in late],
-                   'notes': {n: h for n, h in SN.note_hashes(bundle, N.NOTE_ROLES).items() if n not in late},
+                   'remarks': {n: h for n, h in SN.note_hashes(bundle, N.NOTE_ROLES).items() if n not in late},
                    'inputs': {r: N.blobs(bundle, R[r].reads) for r in AGENTS}}
     doc['state'] = 'completed'
     _history(doc, ROLE, f'loop {loop["loop"]} completed: {how}')
@@ -230,7 +230,7 @@ def round_doc(bundle, check=True):
     """round.json, what the reviewer's sandbox says about this review: the loop and review number, the notes to check
     first, the earlier reviews of this loop with their findings, and the git blobs of the files reviewed. It is made
     afresh at every refresh: the notes to check are, for the loop's first review, every note not seen when the last
-    loop ended, and for a later one every note added or changed since the last review; `notes` keeps their hashes for
+    loop ended, and for a later one every note added or changed since the last review; `remarks` keeps their hashes for
     the next review. `handoffs` is what the roles hand the reviewer, a word on an earlier role's work included: only
     the reviewer makes it a finding."""
     from .sandbox import REVIEW_FILES
@@ -238,23 +238,23 @@ def round_doc(bundle, check=True):
     if loop is None:
         raise SystemExit(f'{bundle.map}: no review loop is open; `mapgen next {bundle.map}` says what comes next')
     k = due(loop)
-    if check and k > most(loop):
+    if check and k >= most(loop):
         raise SystemExit(f'{bundle.map}: loop {loop["loop"]} has had its {most(loop)} reviews')
     from . import session as SN
     hashes = SN.note_hashes(bundle, N.NOTE_ROLES)
     last = loop['rounds'][-1] if loop['rounds'] else None
     seen = last or next((lp['rounds'][-1] for lp in reversed(record(bundle).get('loops', []))
                          if lp is not loop and lp.get('rounds') and lp['loop'] < loop['loop']), None)
-    gone = SN.removed_notes(seen['notes'], hashes) if seen and 'notes' in seen else []    # since the last review
-    if last is not None and 'notes' in last:
-        new = SN.changed_notes(last['notes'], hashes)
+    gone = SN.removed_notes(seen['remarks'], hashes) if seen and 'remarks' in seen else []    # since the last review
+    if last is not None and 'remarks' in last:
+        new = SN.changed_notes(last['remarks'], hashes)
     elif last is not None:                        # a review recorded before round.json kept the notes
         new = []
     else:
-        new = list(dict.fromkeys(loop['new_notes'] + [n for n in _unseen(bundle, record(bundle).get('loops', []))
+        new = list(dict.fromkeys(loop['new_remarks'] + [n for n in _unseen(bundle, record(bundle).get('loops', []))
                                                       if n in hashes]))
     return {'map': bundle.map, 'loop': loop['loop'], 'review': k, 'of': most(loop), 'full': k in FULL_REVIEWS and not loop.get('zone'), 'why': loop['why'],
-            'new_notes': new, 'removed_notes': gone, 'notes': hashes,
+            'new_remarks': new, 'removed_remarks': gone, 'remarks': hashes,
             'again': bool(held(loop)), 'sends': (held(loop) or {}).get('sends', 1 if held(loop) else 0),
              'handoffs': N.handoffs_to_reviewer(bundle),
             'earlier': [{'review': r['round'], 'sent_back': r['sent_back'], 'findings': r['findings']}
@@ -269,9 +269,14 @@ def held(loop):
     return rnd if rnd and rnd.get('held') else None
 
 
+def name(loop, k):
+    """How a review is called: r2, or in a later loop `loop 2 r0`."""
+    return f'loop {loop} r{k}' if loop > 1 else f'r{k}'
+
+
 def due(loop):
-    """The number of the review that is due in the loop: a held one's own, else the next."""
-    return held(loop)['round'] if held(loop) else len(loop['rounds']) + 1
+    """The round of the review that is due in the loop, from 0: a held one's own, else the next."""
+    return held(loop)['round'] if held(loop) else len(loop['rounds'])
 
 
 def take(bundle, delta, reviewed, by=ROLE, notes=None, told=None):
@@ -287,7 +292,7 @@ def take(bundle, delta, reviewed, by=ROLE, notes=None, told=None):
         raise SystemExit(f'{bundle.map}: no review loop is open')
     again = held(loop)
     k = due(loop)
-    if k > most(loop):
+    if k >= most(loop):
         raise SystemExit(f'{bundle.map}: loop {loop["loop"]} has had its {most(loop)} reviews')
     found = F.load(bundle)
     if isinstance(delta, dict) and reviewed and any(delta.get(x) is not None for x in F.CONTENT):
@@ -308,9 +313,9 @@ def take(bundle, delta, reviewed, by=ROLE, notes=None, told=None):
     roles = [] if over else roles
     still = [f for f in found['findings'] if f['status'] == 'open']
     rnd = {'round': k, 'at': N.today(), 'reviewed': reviewed, 'sent_back': bool(roles), 'findings': [
-        {x: f[x] for x in ('id', 'agent', 'cell', 'severity', 'category', 'title') if x in f} for f in still]}
+        {x: f[x] for x in ('id', 'role', 'cell', 'severity', 'category', 'title') if x in f} for f in still]}
     if notes is not None:
-        rnd['notes'] = notes
+        rnd['remarks'] = notes
     if roles:
         rnd.update({'redo': roles + list(AFTER), 'done': []})
     elif not over and not F.loop_done(found):
@@ -320,16 +325,16 @@ def take(bundle, delta, reviewed, by=ROLE, notes=None, told=None):
         loop['rounds'][-1] = rnd
     else:
         loop['rounds'].append(rnd)
-    c = F.counts_text(F._counts([f for f in still if f['agent'] in AGENTS]))
-    _history(doc, by, f'loop {loop["loop"]} review {k}: open for the roles: {c}' +
+    c = F.counts_text(F._counts([f for f in still if f['role'] in AGENTS]))
+    _history(doc, by, f'loop {loop["loop"]} r{k}: open for the roles: {c}' +
              (f', sent back from the {roles[0]}' if roles else ', to be sent again' if rnd.get('held') else ''))
-    late = late_notes(bundle, rnd) if not roles and not rnd.get('held') and k < most(loop) else []
+    late = late_notes(bundle, rnd) if not roles and not rnd.get('held') and k + 1 < most(loop) else []
     if late:                                      # a person's note is never passed over: another review
-        rnd['late_notes'] = late
+        rnd['late_remarks'] = late
         doc['state'] = 'review'
         _history(doc, by, f'another review: {", ".join(late)} written while the reviewer worked')
     elif not roles and not rnd.get('held'):
-        _end(bundle, doc, loop, f'the one review after {loop["why"]}, open: {c}' if over else f'review {k}: no open med+')
+        _end(bundle, doc, loop, f'the one review after {loop["why"]}, open: {c}' if over else f'r{k}: no open medium+')
     else:
         doc['state'] = 'fixing' if roles else 'review'
     SN.update_run(bundle, ROLE, report=got.report, skipped=got.skipped)     # before the files: a stop loses no word of it
@@ -374,8 +379,8 @@ def step_done(bundle, step):
     i = rnd['redo'].index(step)
     rnd['done'] = [s for s in done_of(rnd) if rnd['redo'].index(s) < i] + [step]
     if rnd['done'] == redo(rnd):
-        if rnd is not loop and rnd['round'] >= most(loop):
-            _end(bundle, doc, loop, f'{REVIEWS} reviews; fixes after review {REVIEWS} unreviewed')
+        if rnd is not loop and rnd['round'] + 1 >= most(loop):
+            _end(bundle, doc, loop, f'{REVIEWS} reviews; the fixes after r{REVIEWS - 1} are not reviewed')
         else:
             doc['state'] = 'review'
     _write(bundle, doc)
@@ -537,12 +542,12 @@ def _accept_cells(bundle, by, why):
     if not held_back:
         raise SystemExit(f'{bundle.map}: no review waits for an accept; `mapgen next {bundle.map}` says what comes next')
     e = SN.last_run(bundle, ROLE)
-    acc = {'stage': ROLE, 'failure': f'review-{e["loop"]}-{e["review"]}-cells', 'loop': e['loop'], 'by': by, 'at': N.today(),
+    acc = {'stage': ROLE, 'failure': f'loop-{e["loop"]}-r{e["review"]}-cells', 'loop': e['loop'], 'by': by, 'at': N.today(),
            'why': why, 'errors': [looked.said(e['looked'])]}
     doc = record(bundle)
     if not any(a['failure'] == acc['failure'] for a in doc.get('accepted', [])):      # stopped between the two writes
         doc['accepted'] = doc.get('accepted', []) + [acc]
-        _history(doc, by, f'review {e["review"]} of loop {e["loop"]} accepted with cells not looked at: {why}')
+        _history(doc, by, f'loop {e["loop"]} r{e["review"]} accepted with cells not looked at: {why}')
         _write(bundle, doc)
     SN.update_run(bundle, ROLE, cells_accepted=acc['failure'])
     return acc
@@ -647,7 +652,7 @@ def notes_only(bundle):
         if not role_done(bundle, role):
             was = N._current(ends[0]['inputs'].get(role, {}), R[role].reads)
             changed += [d.split(' ', 1)[1] for d in N._diff(was, N.blobs(bundle, R[role].reads))]
-    return bool(changed) and all(c.endswith('.notes.json') for c in changed)
+    return bool(changed) and all(c.endswith('.feedback.json') for c in changed)
 
 
 def composed(bundle):
@@ -681,7 +686,7 @@ def mapgen(*args):
 
 def next_step(bundle):
     """What comes next on this map: {step, why, commands}, with step a role, `compose`, `review`, `done`, or `coordinator` when
-    a stage has used its extra runs and the coordinator decides. `done` has `left`: lines on the med+ findings still open.
+    a stage has used its extra runs and the coordinator decides. `done` has `left`: lines on the medium+ findings still open.
     After a failure also `cause` (cover, compose: the failed stage itself, upstream: a later role after it, resend), and
     for the failed stage's role `errors`."""
     doc = record(bundle)
@@ -709,18 +714,18 @@ def next_step(bundle):
         rnd = loop['rounds'][-1] if loop['rounds'] else None
         if rnd and rnd.get('sent_back') and done_of(rnd) != redo(rnd):
             step = next(s for s in redo(rnd) if s not in done_of(rnd))
-            return _step(bundle, step, f'review loop {loop["loop"]}, review {rnd["round"]} of {most(loop)} left '
+            return _step(bundle, step, f'review loop {loop["loop"]}, r{rnd["round"]} (at most {most(loop)} reviews) left '
                          f'{len(rnd["findings"])} findings open '
-                         f'({", ".join(sorted({f["agent"] for f in rnd["findings"]}, key=_agent))}); fixes left: '
+                         f'({", ".join(sorted({f["role"] for f in rnd["findings"]}, key=_agent))}); fixes left: '
                          f'{", ".join(s for s in redo(rnd) if s not in done_of(rnd))}')
         if not rnd and done_of(loop) != redo(loop):                   # people's notes named a role
             step = next(s for s in redo(loop) if s not in done_of(loop))
             return _step(bundle, step, f'review loop {loop["loop"]} began with ' + (
                 loop['why'] if loop.get('zone') else f'notes for the {redo(loop)[0]}') + f'; before '
                          f'its first review: {", ".join(s for s in redo(loop) if s not in done_of(loop))}')
-        why = f'review loop {loop["loop"]}, review {due(loop)} of {most(loop)}'
-        if rnd and rnd.get('late_notes'):
-            why += f': notes written while the reviewer worked ({", ".join(rnd["late_notes"])})'
+        why = f'review loop {loop["loop"]}, r{due(loop)} (at most {most(loop)} reviews)'
+        if rnd and rnd.get('late_remarks'):
+            why += f': notes written while the reviewer worked ({", ".join(rnd["late_remarks"])})'
         if held(loop):
             n = rnd.get('sends', 1)
             why += ': a finding may have been lost on the way in, so the reviewer sends it again'
@@ -748,18 +753,18 @@ def next_step(bundle):
     return {'step': 'done', 'why': f'review loop {last["loop"]} completed ({last["end"]["how"]}); the map is ready for '
                                    'the owner',
             'left': _left(bundle),
-            'commands': [f'to review again after people add notes (mapgen notes add {bundle.map} --role R ...): '
+            'commands': [f'to review again after people add notes (mapgen feedback add {bundle.map} --role R ...): '
                          + mapgen('review', bundle.map, '--by', 'WHO') + ', then ' + mapgen('run', bundle.map)]}
 
 
 def _left(bundle):
-    """Lines on the open critical, high and med findings of a map whose loop has ended: nobody reviewed the last fixes."""
+    """Lines on the open critical, high and medium findings of a map whose loop has ended: nobody reviewed the last fixes."""
     from . import findings as F
     left = F.open_medplus(F.load(bundle))
     if not left:
         return []
     return [f'still open, the last fixes were not reviewed ({len(left)}):'] + [
-        f'  {f["id"]} {f["severity"]} {f["cell"]} ({f["agent"]}): {f["title"]}' for f in left]
+        f'  {f["id"]} {f["severity"]} {f["cell"]} ({f["role"]}): {f["title"]}' for f in left]
 
 
 def _agent(a):
@@ -809,13 +814,13 @@ def summary(bundle):
                                     else 'the first review is next')
     r = rounds[-1]
     if held(last):
-        return f'{head}, open: the reviewer sends review {r["round"]} again'
-    if r.get('late_notes'):
-        return f'{head}, open: the next review is due, for notes written during review {r["round"]}'
-    to = ', '.join(f'{a} {sum(f["agent"] == a for f in r["findings"])}' for a in AGENTS
-                   if any(f['agent'] == a for f in r['findings']))
+        return f'{head}, open: the reviewer sends r{r["round"]} again'
+    if r.get('late_remarks'):
+        return f'{head}, open: the next review is due, for notes written during r{r["round"]}'
+    to = ', '.join(f'{a} {sum(f["role"] == a for f in r["findings"])}' for a in AGENTS
+                   if any(f['role'] == a for f in r['findings']))
     left = [s for s in redo(r) if s not in done_of(r)]
-    return f'{head}, open: review {r["round"]} sent findings to {to}; ' + \
+    return f'{head}, open: r{r["round"]} sent findings to {to}; ' + \
         (f'fixes left: {", ".join(left)}' if left else 'the next review is due')
 
 

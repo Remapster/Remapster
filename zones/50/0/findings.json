@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "50/0",
  "next_id": 9,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-21T10:34Z",
    "reviewed": {
     "decor.svg": "50fec7b87ba4ddf0ffb66bb62a3eae70185be862",
@@ -74,7 +74,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:28Z",
    "reviewed": {
     "decor.svg": "1c0d5c6120bac6198844ab0447960f26197a7818",
@@ -141,7 +141,7 @@
     "I-12": "both walk ends and the quay corner join, sea stops at the walls",
     "H-13": "Port Al Zahbi's name stands clear below the faded sea"
    },
-   "notes": {
+   "remarks": {
     "cartographer:arch-tops": "not followed in full: the game's map does draw them at the gates, and the walls run straight there; see the finding on the arch tops",
     "cartographer:colosseum-own-map": "followed",
     "decorator:ferry-labels": "followed",
@@ -151,7 +151,7 @@
   },
   {
    "loop": 2,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T11:35Z",
    "reviewed": {
     "decor.svg": "fd50db8a7a007e6fc85c75385e272795c947a584",
@@ -222,7 +222,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-8/c2",
    "box": [
     987,
@@ -237,13 +237,13 @@
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Serpentking Square label is struck through by the square's walls",
    "text": "svgq labels: square.serpentking crosses wall-t18f6d.1, wall-t1e940, wall-t5cf7b, wall-t70ccd and wall-te648a.1, and touches fountain-plinth. At zoom 1 the inner square's top line runs straight through 'Serpentking', so the name reads as struck out. The handoff serpentking-label-crosses-walls explains that no clear box fits, and the game map prints the name over the square too, so this is low. If a box can be found, a better place is a single line of door size (28) on open floor, with a short leader to the square: for example on the sunken floor south of the plinth, 1029-1146 x 1110-1160, if 'Serpentking Square' fits there in two lines without crossing t221b6.1. Otherwise move the two lines so the square's top line (y 1010) falls between them rather than through the letters.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -259,7 +259,7 @@
   },
   {
    "id": "F002",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-7/a3",
    "box": [
     949,
@@ -267,24 +267,24 @@
     1011,
     920
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "No exit signs at the two gates of the low passages (zones 52 and 51)",
    "text": "The low passages under the west walk of both ports go down a few steps to a pair of big closed gates: mg view --of zone at (1000,909) and (1000,1268), yaw 270, shows them. Hand-placed zone markers stand right there, zone 52 at (971,913) and zone 51 at (969,1265) in features.geojson. A gate with a zone marker is a way out, so the map should name it; today these read as dead ends. Right: an exit label for each, with a short arrow west from the gate at (949,908) and (949,1268), linked to zone 52 (Bhaflau Thickets) and zone 51 (Wajaom Woodlands). The names here are from the reviewer's knowledge of the zone ids: no file in the review folder gives them, so take them from your zone list. If neither fits between the blocks, put the name in the empty ground nearby with a leader. The brief lists no zone line there and the game's map names none, so if you find proof that they are not exits, refuse with it. Also in: G-7, G-10, H-10.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Both gates now have an exit sign in the field-exit style: a short arrow west from the gate at (949,908) for zone 52 and (949,1268) for zone 51. The names do not fit between the blocks, so they stand in the empty ground to the west with a leader. compose fills in the names from the zone numbers: Bhaflau Thickets and Wajaom Woodlands. I found no proof against the exits, only that the data has no zone line there.",
@@ -295,7 +295,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "both gates are signed, Bhaflau Thickets north and Wajaom Woodlands south, each with an arrow and a leader; the names stand clear of walls. What is left about the arrows is a new low finding"
@@ -304,7 +304,7 @@
   },
   {
    "id": "F003",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "I-6/a3",
    "box": [
     1075,
@@ -316,24 +316,24 @@
     "fence.ephramad",
     "fence.al-zahbi"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "correctness",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Fence lines close the open ways past both port offices",
    "text": "fence.ephramad and fence.al-zahbi run solid across the lanes beside the offices at (1075-1101, 784), (1139-1165, 752), (1011-1037, 1424) and (1075-1101, 1392). Nothing stands on the floor there: mg view at (1088,850), yaw 0, shows a tall open sign arch people walk under. The real low rails are at the other end of each lane and have a gate in the middle, as texture:street and the doors _1ec, _1ed, _1ea, _1eb show. With both lanes barred, the way to the two ferries looks shut. Right: draw the rails where they stand, each as two short pieces with the gate open between them. North port: y 752.5, x 1077-1084 and 1093-1100; and y 783, x 1140-1147 and 1156-1163. South port: y 1392.5, x 1013-1020 and 1029-1036; and y 1423, x 1076-1083 and 1092-1099. The game's map shows such a gap at the gates too. At the arches leave the lane open; two small posts at its sides are enough. Also in: H-6, H-11, I-11.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "You are right, I had the lines at the wrong ends. Each lane now has its low rail in two short pieces with the gate open between them, at the places you measured. The sign arches at the other ends are two small posts each, with the lane open.",
@@ -352,7 +352,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "rails stand at the measured places with their gate gaps, and the arches are open lanes between two posts"
@@ -361,7 +361,7 @@
   },
   {
    "id": "F004",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "B-8/d4",
    "box": [
     223,
@@ -377,20 +377,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Grid lines run through the Al Zahbi and Residential Area signs",
    "text": "svgq labels: the grid line y=1088 runs through 'Al Zahbi' and y=1344 lies between the two lines of 'Residential Area', touching their descenders and capitals. The label rule wants a sign between two grid lines. Right: move 'Al Zahbi' up or down until its box clears y=1088, and put both lines of 'Residential Area' on one side of y=1344, keeping clear of 'Stoneserpent Square'. The arrows stay where the roads end. Also in: C-8, C-10, C-11, D-10, D-11.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Both signs moved down and now lie wholly below their grid lines. The arrows stay at the road ends. Residential Area is about 20 px left of Stoneserpent Square; svgq reports the two as overlapping, but the drawn texts are apart in the preview.",
@@ -401,7 +401,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "both signs lie wholly below their grid lines and stay apart from Stoneserpent Square"
@@ -410,7 +410,7 @@
   },
   {
    "id": "F005",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "I-8/c2",
    "box": [
     1140,
@@ -425,20 +425,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Serpentking Square's leader runs through two wall corners",
    "text": "The leader crosses wall-89 at (1184,997) and wall-t18f6d at (1165,1013), each within 5 px of the wall's corner, so it reads as a stroke joining the two corners. The label's place outside the square is fine (handoff serpentking-label-outside). Right: let the leader cross both walls well away from the corners, for example by ending it lower on the open floor near (1145,1050) with its bend moved to match, or by coming down through the north walls.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The leader now ends lower on the open floor at (1148,1052), with its bend at (1232,1010). It crosses the two walls more than 25 px from their corners.",
@@ -448,7 +448,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the leader crosses both walls well away from their corners and ends on open floor at (1148,1052)"
@@ -457,7 +457,7 @@
   },
   {
    "id": "F006",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-7/d3",
    "box": [
     947,
@@ -473,20 +473,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The low passages are walled shut at their gates",
    "text": "wall-t81d2b closes the west end of the north low passage at (949,908), and wall-ta3e0a that of the south one at (949,1268). At both ends stands a pair of big gates (mg view --of zone at (1000,909) and (1000,1268), yaw 270), with hand-placed zone markers for zones 52 and 51 beside them. The rule leaves the wall open at an exit. Right: open each west end between its two side walls, y 899-917 and y 1259-1277, and keep the side walls. This goes with the decorator's finding on the missing exit signs; if that one is refused with proof, leave the walls. Also in: G-10.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Both west ends are open between their side walls (y 900-917 and y 1259-1276). wall-t81d2b and wall-ta3e0a became two side walls each. Checked in the 3D view of both passages: a pair of big closed gates stands at each end. The data has no floor or zone line past them, so nothing is drawn beyond. If F002 is refused with proof, the two ends should be closed again.",
@@ -499,7 +499,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "both west ends are open between their two side walls"
@@ -508,7 +508,7 @@
   },
   {
    "id": "F007",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-8/a2",
    "box": [
     1072,
@@ -523,20 +523,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The game's map draws the arch tops at the gates; the walls run straight",
    "text": "Note cartographer:arch-tops leaves short arch tops off unless the game map draws them. It does: the block walls bow about 4 px inward over some 24 px there. xi crop with --maps original --filter detail shows it clearly on Serpentking Square at (1088,992), (1088,1184), (992,1088) and (1184,1088), and on the north-west block at (832,736), (736,832), (928,832) and (832,928). The handoff arch-tops-left-off reads the note as leaving them all off. Right: draw the small bow where the game's map has one, at these places and at the same spots of the other blocks, and keep the rest straight. If a bow reads badly over a covered street, say so in the reply. Also in: F-6, F-7, G-7, H-8, I-9.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "You are right: the game's map draws the bow, clearly at most gates and faintly at a few (the ports' west gates, some gates of the south blocks). It is drawn at all 27 places, 28 px wide and 4 px deep with a flat middle as wide as the street. It reads well over the covered streets: the flat part is the edge of the bar and the street's walls meet it. At (1440,1344) and (1344,1440) it is 3 px deep, to stay clear of the doors _1e7 and _1e9. The bars and dashed walls behind the bows moved with them, and the blind niches are closed by the bow now.",
@@ -572,7 +572,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the bows stand at the gates in the size of the game's map and join the bars and the street walls"
@@ -581,7 +581,7 @@
   },
   {
    "id": "F008",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "G-7/d3",
    "box": [
     924,
@@ -597,13 +597,13 @@
    "category": "design",
    "status": "open",
    "loop": 2,
-   "raised": 2,
+   "raised": 1,
    "title": "The arrows of the two gate signs run into the block wall",
    "text": "The arrows of exit.low-gate:north and exit.low-gate:south start at x 947 and their heads end at x 926, on the outer wall of the block to the west (x 928), so they seem to point into that block. The gap between gate and wall is only 21 px. Right: shorten the arrow so its head ends at least 6 px before the wall, near x 936, or leave the arrow out and let the leader mark the gate. The southern leader also starts at its text with a slightly slanting piece near (710,1235); make that piece level. Also in: G-10.",
    "history": [
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "48/0",
  "next_id": 10,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-21T10:28Z",
    "reviewed": {
     "decor.svg": "3ab9d342db858914da7577f5cd7cf92c2b2752c2",
@@ -60,7 +60,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-21T10:37Z",
    "reviewed": {
     "decor.svg": "3ab9d342db858914da7577f5cd7cf92c2b2752c2",
@@ -109,7 +109,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:41Z",
    "reviewed": {
     "decor.svg": "c2bf9b059a00574dfd1277b03f01f4db3b73ecc0",
@@ -166,7 +166,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "L-5/b3",
    "box": [
     1500,
@@ -183,20 +183,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Hall of Binding's north wall has two gaps",
    "text": "The north wall of the Hall of Binding stops at x 1508-1521 (between wall-t80dfc and wall-t3d08d) and 1547-1559 (between wall-t3d08d and wall-t6b1a0), at y 646, so the hall looks open to the empty land north of it. No floor lies past it (walkable shows only the entry walkway at y 696-712), the height map shows only small window slots there, and the game map draws a closed box. Close both gaps so the north wall runs whole from 1460 to 1569.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-t3d08d now runs from 1508 to 1559 at y 646, closing both gaps. The north wall is whole from 1460 to 1569.",
@@ -206,7 +206,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-t3d08d runs 1508-1559 at y 646; the north wall is whole"
@@ -221,7 +221,7 @@
   },
   {
    "id": "F002",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "F-8/c1",
    "box": [
     770,
@@ -236,27 +236,27 @@
    "category": "correctness",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the plaza's west edge over the moat sits 16 px too far west",
    "text": "wall-t2927a.2, the edge of the West Gate plaza above the moat's west arm, runs down x 774. The height map and the texture put the plaza's edge at about x 790 (plaza at -2 yalm, moat at -5 west of it, y 944-992), so the moat strip reads half its width and the plaza runs over water. The game map has the line near 770, but the data comes first. Move the vertical run of wall-t2927a.2 to about x 790, from its corner at y 944 down to y 992, and let the floor follow.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "refused",
      "text": "The heights put the edge at x 774, where it is drawn. In both layers the plaza is at -1.95 yalm from x 775 east, and the moat is -6 (street) or -4.9 (bridges) from x 755 to 770. I checked this at y 930, 950, 970 and 990 with measure.py profile. There is no step at x 790. The floor already stops at 774, and the moat's west arm is the 755-774 strip."
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "withdrawn",
      "text": "I misread the height scale. measure.py profile at y 950 and 980 puts the plaza at -1.95 from x 775 and the moat at -6 from 755 to 770, so the edge at 774 is right"
@@ -271,7 +271,7 @@
   },
   {
    "id": "F003",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "J-7/b2",
    "box": [
     1263,
@@ -283,24 +283,24 @@
     "wall-t465f0",
     "wall-t0d665"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Ulthalam's north walkway open over a 5.5 yalm drop",
    "text": "The inner edge of Ulthalam Parade's north walkway (y 883) stops between wall-t465f0 (ends at 1265) and wall-t0d665 (starts at 1283). The height map has the walkway at about 6.9 yalm and the parade at about 1.4 right below it, all along that line, with a railing in the texture and no steps; drops flags it at 1272,882 (5.5 yalm). As drawn, the passage from Flameserpent at x 1258-1280 seems to lead straight down into the parade. Close the gap so the edge runs whole from 1223 to 1337 at y 883.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-t0d665 now runs on west to 1265,883 and meets wall-t465f0, so the inner edge of the north walkway is whole from 1223 to 1337. drops no longer reports 1272,882.",
@@ -310,7 +310,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-t0d665 now meets wall-t465f0; the edge at y 883 is whole from 1223 to 1337"
@@ -325,7 +325,7 @@
   },
   {
    "id": "F004",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-10/b1",
    "box": [
     864,
@@ -341,20 +341,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "deck edge drawn solid down the middle of the walkway",
    "text": "wall-148 (x 870, y 1203-1229) is the west edge of deck P24, but the walkway on the bridges layer runs on at the same height out to the outer wall at x 864: the height map shows no edge at 870. So a solid wall stands lengthwise in the walkway and splits it in two thin strips. Only the alcove under the deck ends at 870, and that belongs in walls-hidden. Make wall-148 a hidden line, or remove it. Also in: H-12, wall-151 at x 1050 beside deck P25 in Springserpent Square's east walkway, as lint's 6 px gaps to wall-tceef9 show; look at it the same way.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-148 and wall-151 are now in walls-hidden. The bridges heights show the walkway at 6.6 yalm running past both lines to the outer wall (x 864, and x 1056 in Springserpent), so only the alcove under each deck ends at 870 or 1050.",
@@ -365,7 +365,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-148 and wall-151 are in walls-hidden and draw dashed; the walkways read whole"
@@ -380,7 +380,7 @@
   },
   {
    "id": "F005",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "J-10/c2",
    "box": [
     1282,
@@ -393,24 +393,24 @@
     "wall-tecaec",
     "wall-t2f719"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Galeserpent's east walkway open over a 5 yalm drop",
    "text": "The inner edge of Galeserpent Square's east walkway runs down x 1293 and stops at y 1243 (wall-tcbbfa); wall-tecaec then starts at 1293,1263 and turns west to 1285, and wall-t2f719 runs west at y 1274 from 1285. The height map has the walkway at about 6-7 yalm east of x 1293 and the square at about 0.5-1 west of it all the way from y 1228 to 1276, with crates and no steps between; drops flags 1294,1250 and 1294,1270 (about 5.5 yalm). Draw the edge down x 1293 to y 1276 and the square's south edge along y 1276 to meet it, and drop the jog of wall-tecaec, so the square's corner is not shown as walkway.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-tcbbfa now runs down x 1293 to y 1274, and wall-t2f719 runs along y 1274 to meet it. The jog in wall-tecaec is removed. I used y 1274, not 1276: that is where the street heights reach the walkway (1285,1275 is 6.9 yalm). The crate block at 1285-1293, 1263-1274 is 1.4 yalm high and has no line.",
@@ -422,7 +422,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-tcbbfa runs to 1293,1274 and meets wall-t2f719; the jog is gone; 1274 matches the heights as the reply says"
@@ -437,7 +437,7 @@
   },
   {
    "id": "F006",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "I-9/a2",
    "box": [
     780,
@@ -449,20 +449,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "no shop names where the game map marks shops",
    "text": "The game map marks the shops with icons and leaders (chocobo stables, blacksmith, item shop, culinarian, weapon and garment shops, goldsmith, boneworker, tanner, carpenter, weaver). Our map has no mark or name at any of them, and the brief lists a marker for each (for example chocobostables at 786,1095, blacksmith 1048,1082, goldsmith 1138,1353). A player looking for a shop finds nothing. If the rules let you, add a small label for each, anchored on the floor at its marker, as labels.md has for shops; if compose places markers itself, say so in your reply.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "compose draws no shop markers, so each of the 12 shop markers in the brief now has a building label: Chocobo Stables, Blacksmith, Carpenter, Boneworker, Tanner, Goldsmith, Weaver, Culinarian, Item Shop, Magic Shop, Weapon Shop and Garments Shop (the names are taken from the marker ids). Each label sits in the paper beside the town, as the game map's icons do, and its leader ends on the walkway floor nearest the marker, crossing only the outer wall. Where a full-size name did not fit, it is one size smaller (region). Blacksmith is the only one off its marker: nothing near (1048, 1082) holds the name with a leader over a single line, so it is anchored at Chocobo Alley's north-west walkway. Its note says so. To make room, Galeserpent Square now sits on one line, and Chocobo Alley moved 26 px down in its band, nearer where the game map prints it.",
@@ -486,7 +486,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "all 12 shops have labels with leaders ending on the floor at or near their markers. Blacksmith ends in Chocobo Alley, where the game map's leader points too. The mix of building and region sizes follows labels.md"
@@ -501,7 +501,7 @@
   },
   {
    "id": "F007",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "G-11/b1",
    "box": [
     836,
@@ -516,13 +516,13 @@
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "Boneworker leader runs alongside the wall",
    "text": "The leader of shop.boneworker runs straight east at y 1371 from 837 to 905, only about 4-5 px above Springserpent's north wall (wall-t77e3b / wall-td2622 at about y 1376) for some 60 px, so it reads as a doubled wall line rather than a pointer. Let it reach its end at 905,1371 from above or at a slant (for example move the label up a band and use an elbow that drops onto the notch), so it is clear of the wall along its length.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -538,7 +538,7 @@
   },
   {
    "id": "F008",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "J-8/b2",
    "box": [
     1250,
@@ -553,13 +553,13 @@
    "category": "readability",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Magic Shop leader runs close beside a stall",
    "text": "The leader of shop.magic runs straight down x 1274 from y 998 to 1046, 6 px beside the east side of stall-parade-3 (x 1268, y 1007 to 1020). With the name right above the stall, a player can take the stall for the Magic Shop, though the leader means the walkway south of the parade. Let the leader pass the stall with clear room, for example by moving its line and the end on the walkway about 10 px east, to x 1284; the floor there is the same walkway. The stall stays as it is.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -568,7 +568,7 @@
   },
   {
    "id": "F009",
-   "agent": "data",
+   "role": "data",
    "cell": "G-4/a2",
    "box": [
     711,
@@ -583,13 +583,13 @@
    "category": "correctness",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "the map number under Bhaflau Thickets is not confirmed",
    "text": "The exit label reads 'Bhaflau Thickets (Map #1)'. exits.json says of it 'Arrival map number not resolved yet: check sub.args.n', and the game's map prints only the name. Check which map of zone 52 the exit z1c2 arrives on: keep the line if it is map 1, put the right number if not, or leave the line out.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

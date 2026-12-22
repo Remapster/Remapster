@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "fec37801173eb0ee939fc0f9688d419d22edcd86",
@@ -23,15 +23,15 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "H-5/a4",
-       "severity": "med",
+       "severity": "medium",
        "category": "correctness",
        "title": "The terrace edge is open above door _479, so the north bridge seems to lead onto the terrace"
       },
       {
        "id": "F002",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "G-5/d4",
        "severity": "low",
        "category": "missing",
@@ -39,14 +39,14 @@
       },
       {
        "id": "F003",
-       "agent": "compose",
+       "role": "compose",
        "cell": "H-5/a1",
        "severity": "low",
        "category": "design",
        "title": "The north corridor's open end has no thin fading sides"
       }
      ],
-     "notes": {},
+     "remarks": {},
      "redo": [
       "cartographer",
       "decorator",
@@ -59,7 +59,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "fec37801173eb0ee939fc0f9688d419d22edcd86",
@@ -71,21 +71,21 @@
      "findings": [
       {
        "id": "F003",
-       "agent": "compose",
+       "role": "compose",
        "cell": "H-5/a1",
        "severity": "low",
        "category": "design",
        "title": "The north corridor's open end has no thin fading sides"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-22",
     "how": "review 2: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
@@ -96,7 +96,7 @@
       "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
       "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
       "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
-      "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+      "trim.json": "0963c87dece5cc42657ac2b0f2d48ed40a571bbc",
       "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
      },
      "decorator": {
@@ -104,7 +104,7 @@
       "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
       "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
       "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
-      "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+      "trim.json": "0963c87dece5cc42657ac2b0f2d48ed40a571bbc",
       "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
      }
     }
@@ -115,10 +115,10 @@
    "by": "zone-reviewer",
    "at": "2026-12-22",
    "why": "zone review 1.1",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "492b01e7dc8c9e30f79b4e4647879dca298bef77",
@@ -130,20 +130,20 @@
      "findings": [
       {
        "id": "F003",
-       "agent": "compose",
+       "role": "compose",
        "cell": "H-5/a1",
        "severity": "low",
        "category": "design",
        "title": "The north corridor's open end has no thin fading sides"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "reviews": 1,
    "zone": [
     1,
-    1
+    0
    ],
    "redo": [
     "cartographer",
@@ -159,7 +159,7 @@
     "at": "2026-12-22",
     "how": "review 1: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
@@ -170,7 +170,7 @@
       "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
       "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
       "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
-      "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+      "trim.json": "0963c87dece5cc42657ac2b0f2d48ed40a571bbc",
       "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
      },
      "decorator": {
@@ -178,7 +178,7 @@
       "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
       "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
       "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
-      "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+      "trim.json": "0963c87dece5cc42657ac2b0f2d48ed40a571bbc",
       "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
      }
     }

@@ -132,7 +132,7 @@ th, td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(
 th { color: var(--muted); font-weight: 500; }
 td.r, th.r { text-align: right; }
 .sev-critical, .sev-high { color: #e08a7e; }
-.sev-med { color: var(--cartographer); }
+.sev-medium { color: var(--cartographer); }
 .sev-low { color: var(--muted); }
 .cell { cursor: zoom-in; color: var(--link); }
 .err { color: #e08a7e; }
@@ -337,7 +337,7 @@ function paintPhase(el, r, p) {
   const bad = over && (x.error || x.ok === false) ? 'failed' : '', shown = again ? `part ${x.part}` : part;
   const more = !x ? ['not yet'] : !over ? [x.state] : p === 'setup'
     ? [time, bad, ...Object.entries(x.parts || {}).map(([k, s]) => `${k} ${dur(s)}`)]
-    : [time, part, x.sessions != null ? plural(x.sessions, 'session') : '', x.from_notes ? `${x.from_notes} from the notes` : '',
+    : [time, part, x.sessions != null ? plural(x.sessions, 'session') : '', x.from_reports ? `${x.from_reports} from the reports` : '',
        cost(x.cost), x.error ? `failed: ${x.error}` : '', again ? 'the next part when the zone run goes on' : ''];
   off(el, `off${p}${more}`, `${p}: ${more.filter(Boolean).join(', ')}`,
       over ? `<span class="num">${esc(time)}</span><small${bad ? ' class="err"' : ''}>${esc(bad || shown)}</small>` : '&ndash;', !over);
@@ -693,9 +693,9 @@ function findingsHtml(f, zone = false) {   // zone: a zone review's, with each f
   const ids = (xs) => xs.length ? esc(xs.join(' ')) : '<span class="muted">none</span>';
   const then = (x) => x.sent.length ? `sent back ${esc(x.sent.join(' '))}` : x.end ? `ended: ${esc(x.end)}` : '';
   const rounds = f.rounds.length ? `<table class="num"><tr><th>Review</th><th>Raised</th><th>Closed</th><th>Reopened</th><th class="r">Open after</th>${zone ? '<th>Then</th>' : ''}</tr>` +
-    f.rounds.map((x) => `<tr title="${esc(x.summary || '')}"><td>${x.loop > 1 ? 'loop ' + x.loop + ', ' : ''}${x.round}</td><td>${ids(x.raised)}</td><td>${ids(x.closed)}</td><td>${ids(x.reopened)}</td><td class="r">${x.open}</td>${zone ? `<td>${then(x)}</td>` : ''}</tr>`).join('') + '</table>' : '';
+    f.rounds.map((x) => `<tr title="${esc(x.summary || '')}"><td>${x.loop > 1 ? 'loop ' + x.loop + ' ' : ''}r${x.round}</td><td>${ids(x.raised)}</td><td>${ids(x.closed)}</td><td>${ids(x.reopened)}</td><td class="r">${x.open}</td>${zone ? `<td>${then(x)}</td>` : ''}</tr>`).join('') + '</table>' : '';
   const cell = (c) => !c ? '' : zone ? esc(c) : `<span class="cell" data-cell="${esc(String(c).split(/\s/)[0])}" title="Show this cell on the map">${esc(c)}</span>`;
-  const row = (x) => `<tr><td class="sev-${esc(x.severity)}">${esc(x.severity)}</td><td>${esc(x.id)}</td>${zone ? `<td>${esc(x.map)}</td>` : ''}<td>${esc(label(x.agent))}</td><td>${cell(x.cell)}</td><td>${esc(x.title || '')}</td></tr>`;
+  const row = (x) => `<tr><td class="sev-${esc(x.severity)}">${esc(x.severity)}</td><td>${esc(x.id)}</td>${zone ? `<td>${esc(x.map)}</td>` : ''}<td>${esc(label(x.role))}</td><td>${cell(x.cell)}</td><td>${esc(x.title || '')}</td></tr>`;
   const open = f.items.filter((x) => x.status === 'open'), closed = f.items.filter((x) => x.status !== 'open');
   return `<p>${esc(counts)}</p>${rounds}` +
     (open.length ? `<h2 style="margin-top:12px">Open</h2><table>${open.map(row).join('')}</table>` : '') +
@@ -807,7 +807,7 @@ function drawZone() {           // a zone run's zone review: its reviewer, its r
     : s.lane === 'queue' || s.lane === 'idle' ? `<span class="now-role">${esc(where(s))}</span>` : '';
   $('head').innerHTML = `<h1>${esc(s.key)}</h1><span class="muted">${esc(['zone review', s.zone_name].filter(Boolean).join(', '))}</span>
     <span class="state">zone run: ${esc(s.state || 'not started')}${s.working ? ', at work' : ''}</span>${at}
-    ${rv.loop ? `<span class="muted">review ${esc(rv.loop > 1 ? rv.loop + '.' : '')}${esc(rv.round)} of at most ${esc(rv.of ?? run.of)}</span>` : ''}
+    ${rv.loop ? `<span class="muted">review ${esc(rv.loop > 1 ? 'loop ' + rv.loop + ' ' : '')}r${esc(rv.round)}, at most ${esc(rv.of ?? run.of)} in a loop</span>` : ''}
     ${s.left ? `<span class="muted">${esc(s.left)}</span>` : ''}
     ${s.end ? `<span class="muted">ended ${esc(s.end.at.replace('T', ' '))}</span>` : ''}
     ${run.why ? `<span class="err">${esc(run.why)}</span>` : ''}${broke(s)}${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;

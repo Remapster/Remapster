@@ -23,7 +23,7 @@ from tools.mapgen.tests import test_run as TR
 from tools.mapgen.tests import test_sandbox as TS
 from tools.mapgen.tests.test_advance import ME
 
-MED, LOW = TV.finding(severity='med'), TV.finding('decorator', 'low', 'D-4')
+MED, LOW = TV.finding(severity='medium'), TV.finding('decorator', 'low', 'D-4')
 CUT = ZR.cut                               # the real one: a zone's setUp puts a stand-in there
 ROLES = ('surveyor', 'cartographer', 'decorator', 'reviewer')
 
@@ -72,7 +72,7 @@ class Zone(TR.Base):
     def can(self, role, k, i=None, **files):
         if i is None:                             # Base's, of its one map
             return
-        d = os.path.join(self.canned.name, str(i), f'{role}-r{k}')
+        d = os.path.join(self.canned.name, str(i), f'{role}-r{k - 1}')
         os.makedirs(d, exist_ok=True)
         for name, text in files.items():
             with open(os.path.join(d, name), 'w') as fh:
@@ -89,7 +89,7 @@ class Zone(TR.Base):
         class Fake(U.Fake):
             def launch(self, bundle, role, text, out, repo='.'):
                 with test.guard:
-                    test.launched.append(f'{bundle.map}:{role}{SN.last_run(bundle, role)["round"]}')
+                    test.launched.append(f'{bundle.map}:{role}{SN.last_run(bundle, role)["round"] + 1}')
                 test.hook(bundle, role)
                 super().launch(bundle, role, text, out, repo)
         return Fake()
@@ -149,17 +149,17 @@ class Runs(Zone):
         self.assertEqual(self.of(4), BUILD[:2] + ['decorator1'] * 4)    # not again after each zone review
         doc = F.load(self.z)
         self.assertEqual([(r['loop'], r['round'], r.get('sent'), r.get('end')) for r in doc['rounds']],
-                         [(1, 1, {'900/1': 2, '900/3': 2}, None), (1, 2, None, Z.NOTHING)])
+                         [(1, 0, {'900/1': 2, '900/3': 2}, None), (1, 1, None, Z.NOTHING)])
         self.assertEqual(sorted(doc['rounds'][0]['reviewed']), ['900/1', '900/2', '900/3', '900/5'])
         loop = R.record(self.map(1))['loops'][-1]
-        self.assertEqual((loop['zone'], len(loop['rounds']), loop['end']['how']), ([1, 1], 1, 'review 1: no open med+'))
+        self.assertEqual((loop['zone'], len(loop['rounds']), loop['end']['how']), ([1, 0], 1, 'r0: no open medium+'))
         its = F.load(self.map(1))['findings'][0]
         self.assertEqual((its['zone_finding'], its['status']), ('F001', 'fixed'))
-        with open(os.path.join(self.map(1).root, 'sessions', 'cartographer-r2.msg')) as fh:
+        with open(os.path.join(self.map(1).root, 'sessions', 'cartographer-r1.msg')) as fh:
             self.assertIn('"zone_finding": "F001"', fh.read())
-        with open(os.path.join(self.map(1).root, 'sessions', 'reviewer-r2.msg')) as fh:
-            self.assertIn('Review 1 of 1 for map 900/1', fh.read())
-        with open(os.path.join(self.z.root, 'sessions', 'zone-reviewer-r2.msg')) as fh:
+        with open(os.path.join(self.map(1).root, 'sessions', 'reviewer-r1.msg')) as fh:
+            self.assertIn('Review r0 of map 900/1 (at most 1 in a loop', fh.read())
+        with open(os.path.join(self.z.root, 'sessions', 'zone-reviewer-r1.msg')) as fh:
             said = fh.read()
         self.assertIn('Zone: 900 (', said)
         self.assertIn('Changed since your last review: 900/1, 900/3. New: none.', said)
@@ -170,7 +170,7 @@ class Runs(Zone):
         self.assertIn('- 900/6 (Floor 6): no geometry of its own', body)
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
         # again: only the map that failed, then a new look at the zone
-        with open(os.path.join(self.canned.name, '4', 'decorator-r1', 'exit'), 'w') as fh:
+        with open(os.path.join(self.canned.name, '4', 'decorator-r0', 'exit'), 'w') as fh:
             fh.write('0')
         self.zone_says(3)
         self.launched = []
@@ -226,13 +226,13 @@ class Runs(Zone):
         self.assertEqual(F.load(self.z)['rounds'][-1]['end'], '3 zone reviews')
         self.assertEqual([h['text'] for h in F.load(self.map(1))['findings'][0]['history'] if h['by'] == Z.ROLE],
                          ['raised', 'still apart'])
-        self.assertIn('- **F001** (900/1, med, cartographer, ', self.body())
+        self.assertIn('- **F001** (900/1, medium, cartographer, ', self.body())
 
     def test_a_zone_review_that_cannot_be_read_goes_back_and_holds_up_nothing(self):
         self.can(Z.ROLE, 1, 'zone', **{'review-delta.json': '{"new": ['})
         self.assertEqual(self.zone(), 1)                                # the later rounds leave the file as it is
         self.assertEqual(len(SN.runs(self.z, Z.ROLE)), Z.REFUSED + 1)
-        with open(os.path.join(self.z.root, 'sessions', 'zone-reviewer-r2.msg')) as fh:
+        with open(os.path.join(self.z.root, 'sessions', 'zone-reviewer-r1.msg')) as fh:
             self.assertIn('Sent back: out/review-delta.json cannot be read', fh.read())
         self.assertEqual((ZR.load(self.z)['state'], set(self.states().values())), ('failed', {'finished', 'no run'}))
         self.assertIn('5 of 5 maps finished', self.body())
@@ -276,7 +276,7 @@ class Runs(Zone):
                     fh.write('<svg xmlns="http://www.w3.org/2000/svg"/>' if n == 'walls.svg' else '{}')
         self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
         box = S.folder_of(self.z, Z.ROLE)
-        for rel in ('skill/SKILL.md', 'rules/reviewer/SKILL.md', 'zone.webp', 'findings.json', 'maps/1/map.svg',
+        for rel in ('skill/SKILL.md', 'guides/reviewer/SKILL.md', 'zone.webp', 'findings.json', 'maps/1/map.svg',
                     'maps/5/gamemap.webp', 'maps/3/walkable.geojson'):
             self.assertTrue(os.path.exists(os.path.join(box, rel)), rel)
         with open(os.path.join(box, 'maps', '1', 'doors.md')) as fh:                # the Doors of the map's brief
@@ -306,7 +306,7 @@ class LowFindings(Zone):
     IDS = (1, 2, 3)
 
     def message(self, i, role, k):
-        with open(os.path.join(self.map(i).root, 'sessions', f'{role}-r{k}.msg')) as fh:
+        with open(os.path.join(self.map(i).root, 'sessions', f'{role}-r{k - 1}.msg')) as fh:
             return fh.read()
 
     def test_they_go_along_once_and_stay_for_the_report(self):
@@ -332,32 +332,32 @@ class LowFindings(Zone):
         self.assertEqual((F.open_for(its, 'decorator'), F.select(its, open_only=True)[-1]['zone_finding']), ([], 'F003'))
 
     def test_alone_they_start_no_round(self):
-        self.zone_says(1, [on('900/1', LOW), on('900/2', {**MED, 'agent': 'data'})])
+        self.zone_says(1, [on('900/1', LOW), on('900/2', {**MED, 'role': 'data'})])
         self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
         self.assertEqual([(r.get('sent'), r.get('end')) for r in F.load(self.z)['rounds']], [(None, Z.NOTHING)])
         self.assertEqual([self.of(i) for i in self.IDS], [BUILD] * 3)
 
     def test_a_send_back_that_was_stopped_sends_the_same(self):
-        doc = {**F.new('900'), 'rounds': [{'loop': 1, 'round': 1}]}
+        doc = {**F.new('900'), 'rounds': [{'loop': 1, 'round': 0}]}
         maps = [self.map(1), self.map(2)]
         for n, (m, f) in enumerate((('900/1', MED), ('900/1', LOW), ('900/2', LOW)), 1):
             doc['findings'].append({'id': f'F00{n}', 'map': m, **{('text' if k == 'description' else k): v for k, v in f.items()},
                                     'title': f['description'],
-                                    'status': 'open', 'loop': 1, 'raised': 1, 'history': []})
+                                    'status': 'open', 'loop': 1, 'raised': 0, 'history': []})
         ids = lambda: {m: [f['id'] for f in found] for m, found in Z.to_send(doc, maps).items()}
         both = {'900/1': ['F001', 'F002'], '900/2': ['F003']}
         self.assertEqual(ids(), both)
-        Z._give(maps[0], Z.to_send(doc, maps)['900/1'], [1, 1], doc)                       # and stopped here
+        Z._give(maps[0], Z.to_send(doc, maps)['900/1'], [1, 0], doc)                       # and stopped here
         self.assertEqual(ids(), both)
-        doc['rounds'].append({'loop': 1, 'round': 2})
+        doc['rounds'].append({'loop': 1, 'round': 1})
         self.assertEqual(ids(), {'900/1': ['F001'], '900/2': ['F003']})
         # a worse one that was sent and is low now had its turn; one that is worse now goes again
-        doc['findings'][0]['severity'], doc['findings'][1]['severity'] = 'low', 'med'
+        doc['findings'][0]['severity'], doc['findings'][1]['severity'] = 'low', 'medium'
         self.assertEqual(ids(), {'900/1': ['F002'], '900/2': ['F003']})
-        Z._give(maps[0], Z.to_send(doc, maps)['900/1'], [1, 2], doc)
+        Z._give(maps[0], Z.to_send(doc, maps)['900/1'], [1, 1], doc)
         its = F.load(maps[0])
-        self.assertEqual([f['severity'] for f in its['findings']], ['low', 'med'])
-        self.assertEqual((F.open_for(its, 'cartographer', [1, 2]), [f['id'] for f in F.open_for(its, 'decorator', [1, 2])]),
+        self.assertEqual([f['severity'] for f in its['findings']], ['low', 'medium'])
+        self.assertEqual((F.open_for(its, 'cartographer', [1, 1]), [f['id'] for f in F.open_for(its, 'decorator', [1, 1])]),
                          ([], ['F002']))
 
 
@@ -389,9 +389,9 @@ class PeopleAndStops(Zone):
         self.assertEqual(self.of(1), AGAIN)
         self.assertEqual(len(F.load(self.z)['rounds']), 2)
         self.assertFalse(Z.people_first(self.z, [self.map(1)]))         # once
-        self.says(self.z, severity='med')                               # and a later word on the zone's own holds
+        self.says(self.z, severity='medium')                               # and a later word on the zone's own holds
         self.assertFalse(Z.people_first(self.z, [self.map(1)]))
-        self.assertEqual(self.first()['severity'], 'med')
+        self.assertEqual(self.first()['severity'], 'medium')
 
     def test_what_a_person_settles_on_a_map_after_the_run_is_in_the_text(self):
         self.zone_says(1, [on('900/1', MED)])
@@ -399,18 +399,18 @@ class PeopleAndStops(Zone):
         self.can('reviewer', 2, 1, **{'review-delta.json': json.dumps(TV.delta())})
         with mock.patch.object(Z, 'ROUNDS', 2):
             self.assertEqual(self.zone(), 0)
-            self.assertIn('- **F001** (900/1, med, ', self.body())
+            self.assertIn('- **F001** (900/1, medium, ', self.body())
             self.says(self.map(1), status='accepted')
             launched = list(self.launched)
             self.assertEqual(self.zone(), 0)
         self.assertEqual((self.launched, self.first()['status']), (launched, 'accepted'))
-        self.assertNotIn('- **F001** (900/1, med, ', self.body())
+        self.assertNotIn('- **F001** (900/1, medium, ', self.body())
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones/900/review.json'), '')
 
     def test_a_map_drawn_again_while_the_zone_review_stood_still_is_reviewed_as_it_is_now(self):
         self.zone_says(1)
         self.zone_says(2)
-        self.can('reviewer', 2, 1, **{'review-delta.json': json.dumps({**TV.delta(), 'notes': {'decorator:n1': 'followed'}})})
+        self.can('reviewer', 2, 1, **{'review-delta.json': json.dumps({**TV.delta(), 'remarks': {'decorator:n1': 'followed'}})})
         # drawn again: with another decoration
         self.can('decorator', 2, 1, **{'decor.svg': TR.DECOR.replace('</svg>', '<!-- again --></svg>'), 'labels.json': TR.LABELS})
         stops = []
@@ -421,14 +421,14 @@ class PeopleAndStops(Zone):
         self.hook = hook
         self.assertEqual(self.zone(), 1)
         was = Z.blobs([self.map(1), self.map(2)])
-        with open(os.path.join(self.map(1).zone, 'decorator.notes.json'), 'w') as fh:
-            json.dump({'format': 'remapster-notes/1', 'role': 'decorator', 'notes': [
+        with open(os.path.join(self.map(1).zone, 'decorator.feedback.json'), 'w') as fh:
+            json.dump({'format': 'remapster-feedback/1', 'role': 'decorator', 'remarks': [
                 {'id': 'n1', 'by': 'a person', 'at': '2026-12-22', 'kind': 'fix', 'text': 'move it', 'why': 'x'}]}, fh)
         self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
         last = F.load(self.z)['rounds'][-1]
         self.assertNotEqual(last['reviewed'], was)
         self.assertEqual(last['reviewed'], Z.blobs([self.map(1), self.map(2)]))
-        self.assertEqual((last['loop'], last['round'], last['summary']), (1, 1, 'look 2'))
+        self.assertEqual((last['loop'], last['round'], last['summary']), (1, 0, 'look 2'))
 
     def test_a_stop_just_before_a_step_holds(self):
         """The wait has looked for a stop, the step's process starts, and only then the stop comes."""
@@ -489,7 +489,7 @@ class Texts(Zone):
             self.assertIn('Zone: 900 (Made-up Tunnel)', fh.read())
         with open(os.path.join(S.folder_of(self.map(1), 'reviewer'), S.START)) as fh:
             self.assertIn('Map key: 900/1 (Made-up Tunnel)', fh.read())
-        self.assertIn('Made-up Tunnel (900) zone review 1.1', self.git('log', '--format=%s', '-20'))
+        self.assertIn('Made-up Tunnel (900) zone review r0', self.git('log', '--format=%s', '-20'))
 
     IDS = (1, 2)
 

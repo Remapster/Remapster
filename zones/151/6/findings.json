@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "151/6",
  "next_id": 8,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:53Z",
    "reviewed": {
     "decor.svg": "70773deeb8eb59cf2b3c1316232128ec47710566",
@@ -25,7 +25,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:05Z",
    "reviewed": {
     "decor.svg": "f1de496bb317acbc719101975c4efbf354f8fda0",
@@ -45,7 +45,7 @@
   },
   {
    "loop": 3,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:09Z",
    "reviewed": {
     "decor.svg": "ad77bca116078cb696e45bf1cf93cd42103e728d",
@@ -67,7 +67,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-8/a1",
    "box": [
     1098,
@@ -83,20 +83,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The shore line leaves the water's edge at the bridge",
    "text": "North of the bridge the last piece of wall-1 runs from (1103,984) to (1106,988), but the hole in floor-1 and the water in it turn the other way, from (1103,984) to (1099,990). A small wedge of floor shows between the water and its shore line. The garden texture has the water meeting the bridge at about x 1102. Right is one edge for both: end wall-1 at about (1102,988) and take the hole in floor-1 through the same point. The decorator's water.pool has the same corner at (1099,990) and should follow.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The shore line and the hole in floor-1 now both run (1103,984) to (1102,988), where they meet the bridge. South of the bridge the hole now starts at (1098,996), as wall-2 does. The decorator's water.pool still has to follow at both places.",
@@ -107,7 +107,7 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "the shore line, the hole in the floor and the water now share one edge and meet the bridge at (1102,988) and (1098,996); no wedge is left"
@@ -118,22 +118,22 @@
    "id": "F002",
    "zone_finding": "F003",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Agreed: the bays are solid stone in 3D (looked north, west, east and south from the gallery). Drawn all thirteen from the arcs of walls.svg and the height map: four north, four west, four east and one on the south wall by the south-east tower. They are part of the outer wall's line, and the gallery floor goes round them. Their straight backs are not drawn, except a short piece at the west passage. Bays that touch have a 3 px flat between them, so that the line makes no spikes. The ways out north-east and east stay open. The first west bay stands right over the passage to the Altar Room: the passage floor shows inside it because it runs below. I could not see map 5's drawing from this folder, so please compare the two.",
@@ -149,13 +149,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "all thirteen bays are drawn, their fronts lie on the arcs of the gallery's height map, no gallery floor is inside them, and the north-east and east ways stay open. Map 5's drawing is not in this folder, so the two were not compared"
     }
    ],
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/c3",
    "box": [
     966,
@@ -169,7 +169,7 @@
     "wall-td19f1",
     "floor-3"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "title": "The solid bays along the gallery are missing",
    "text": "Maps 5 and 6 are twin gardens with the same gallery. Map 5 draws the round bays that stand out from its outer wall; map 6 draws a plain straight wall and shows the gallery floor running through them. In 3D the bays are solid stone from floor level up on both maps: look north from (1030,920) on level L1. The arcs are also in this map's walls.svg on the gallery layer, along the north wall (y 902 to 915), the west wall, the east wall and the south-east piece near (1106,1070). Right: draw the bays as map 5 does, with no gallery floor inside them, and keep the ways out open. Also in: G-7, G-8, H-8, I-7, I-8.",
@@ -179,22 +179,22 @@
    "id": "F003",
    "zone_finding": "F004",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Set with mg tone: lowest -14, main 16. The garden, island, bridge and west passage now come out darker than the gallery. Where garden floor lay under the gallery it darkened the gallery in patches, so floor-1 now ends at the gallery's edge, and the west passage has its own piece, floor-7.",
@@ -205,13 +205,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "garden, island, bridge and west passage are darker than the gallery, each in one even tone with no patches; the heights are set to -14 and 16 as the finding asks"
     }
    ],
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/c4",
    "box": [
     966,
@@ -231,7 +231,7 @@
   },
   {
    "id": "F004",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/a4",
    "box": [
     964,
@@ -245,24 +245,24 @@
     "wall-te0e94",
     "floor-7"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The passage to the Altar Room looks closed at the garden",
    "text": "The only way out with a name now reads as a dead end. The first west bay (part of wall-te0e94) closes round the end of the passage, floor-7 stops inside it, and of the dashed walls only small bits are left: one dash of wall-3 past the bay, and wall-4 broken up under the bay's front at about (976,936). In the last review both dashed lines still showed the way going on; now a player in the garden cannot see that it leads out. In 3D, from (1000,935) at garden height looking west, the passage is open to the garden. The bay is real at the gallery's height, so keep it. Right is a way one can follow by eye from the passage to the garden: for example, run wall-3 and wall-4 on as two clear dashed lines from the bay's front, under the gallery, to its scalloped edge ledge-tfb2bf, each long enough to show several dashes, and keep wall-4 from running along or across the bay's front at a slant.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-3 and wall-4 now run from the bay's front, under the gallery, to its scalloped edge: wall-3 from (979,924) to (1005,929) with three dashes, wall-4 from (980,936) to (992,943) with two. There is no room for more dashes on the south side. wall-4 now starts at the bay's front; the piece inside the bay is its own line, wall-9, and meets the front nearly square. The bay is kept. The lines are straighter than the real mouth, which widens to the south from about (980,941).",
@@ -274,7 +274,7 @@
     },
     {
      "loop": 3,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-3 and wall-4 now run as clear dashed lines from the bay's front to the gallery's edge, so the way into the garden can be followed. It was not the same point as F002 (missing bays) or F003 (tone), so it is no duplicate of either; both stay fixed. F005 makes the same point as this one"
@@ -285,22 +285,22 @@
    "id": "F005",
    "zone_finding": "F010",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      2
+      1
      ]
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Same change as for F004: the dashed walls end at the gallery's edge over the garden, at (1005,929) and (992,943). The bay's front is still a solid line across the way, as it stands on the gallery above.",
@@ -312,13 +312,13 @@
     },
     {
      "loop": 3,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "the dashed walls end at the gallery's edge at (1005,929) and (992,943), as asked; the bay's front stays solid across the way because it stands on the gallery above"
     }
    ],
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/a4",
    "box": [
     964,
@@ -332,7 +332,7 @@
     "floor-7",
     "wall-te0e94"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "title": "The way to the Altar Room looks shut by the first west bay",
    "text": "The passage from the Altar Room runs under the gallery and comes out in the garden: the garden's height map and the 3D view from (1000,935) show it open. On the map its floor ends inside the solid line of the bay at (979,932), like a closed pocket, and only two scraps of dashed line show past it. A player would take it for a dead end. The bay itself is right, it stands on the gallery above. Right: let the passage's dashed walls run on under the gallery to its edge over the garden, wall-3 to about (1005,929) and wall-4 to about (991,943). Map 5 does this with its passage from map 1, at (991,1041) and (1008,1058).",
@@ -342,22 +342,22 @@
    "id": "F006",
    "zone_finding": "F011",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      2
+      1
      ]
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The outer wall is straight again on all sides, and each of the thirteen bays is its own line in front of it, in the same place as before. The wall is open for the passage to the Altar Room at x 966, y 922 to 934, and at the ways out north-east and east. There is still no gallery floor inside the bays.",
@@ -384,13 +384,13 @@
     },
     {
      "loop": 3,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "the outer wall is straight on all sides with all thirteen bays kept in front of it, no gallery floor inside them, and the wall is open at the passage (x 966, y 922 to 934) and at the north-east and east ways"
     }
    ],
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/b3",
    "box": [
     964,
@@ -413,22 +413,22 @@
    "id": "F007",
    "zone_finding": "F012",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      2
+      1
      ]
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The tower's foot now has the rock colour (rm-f-rock) as a new landmark shape, island.tower. It ends at the inner edge of the line of wall-td199f, so the outline keeps its full width. Map 5 cannot be seen from this folder, so please compare the two.",
@@ -438,13 +438,13 @@
     },
     {
      "loop": 3,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "island.tower fills the ring with the rock colour (rm-f-rock) up to the inner edge of wall-td199f, and the outline keeps its width"
     }
    ],
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-8/d2",
    "box": [
     1048,

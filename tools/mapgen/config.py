@@ -47,7 +47,7 @@ SETTINGS = {
     'maxLightJobs': (_whole, 'a whole number, 1 or more', 'light steps of mg (compose, cells, pictures) at once on this PC'),
     'progressEvery': (_seconds, 'a number of seconds, 0 for no notes', 'seconds between two progress notes'),
     'progressModel': (_model, 'the name of a model, or false for none', 'the model that writes them'),
-    'owner': (_name, 'a name, no email address, or null', 'who runs the pipeline here, for the history in git'),
+    'editor': (_name, 'a name, no email address, or null', 'the editor whose runs these are, for the history in git'),
     'bot': (_name, 'a name, no email address, or null', 'the agent that runs it for them, for the same'),
 }
 
@@ -120,7 +120,7 @@ def value(repo, key):
 
 
 def name(repo, key):
-    """The `owner` or `bot`; an empty one is not set: None."""
+    """The `editor` or `bot`; an empty one is not set: None."""
     return (value(repo, key) or '').strip() or None
 
 
@@ -129,7 +129,7 @@ def _ago(s):
 
 
 def _who(x):
-    return (f'  {x.get("map", "?")}, the {x.get("role", "agent")}, round {x.get("round", "?")}: '
+    return (f'  {x.get("map", "?")}, the {x.get("role", "agent")}, r{x.get("round", "?")}: '
             f'{_ago(max(0, time.time() - x.get("since", time.time())))}, process {x.get("pid", "?")}, '
             f'from {x.get("repo", "?")}' + ''.join(f', {x[k]}' for k in ('retry', 'usage') if x.get(k)))
 

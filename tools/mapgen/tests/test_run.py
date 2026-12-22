@@ -30,14 +30,19 @@ from tools.mapgen.tests import test_sandbox as TS
 from tools.mapgen.tests.test_advance import ME
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-TRIM = '{"format": "remapster-trim/1", "layers": [{"name": "ground"}]}'
+TRIM = '{"format": "remapster-trim/2", "trims": [{"name": "ground"}]}'
 PASSES = {'passed': True, 'goal': 0.98, 'layers': [{'layer': 'ground', 'visible_share': 1.0}],
           'overall': {'visible_share': 1.0}}
 DECOR = TS.PX_DRAWING.replace(TS.PX_FLOOR, '<circle id="fountain" data-layer="landmarks" class="rm-s-landmark" '
                               'cx="400" cy="300" r="20"/>')
 LABELS = json.dumps({'units': 'px', 'labels': []})
-LOW, MED = TR.finding(severity='low', cell='C-3'), TR.finding(severity='med')
+LOW, MED = TR.finding(severity='low', cell='C-3'), TR.finding(severity='medium')
 FIXED = [{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}]
+
+
+def nth(k):
+    """The round's number in mapgen of a role's k-th visit, as these tests count them: 1 is r0, '1-cells' is r0-cells."""
+    return k - 1 if isinstance(k, int) else re.sub(r'^\d+', lambda m: str(int(m[0]) - 1), k)
 
 
 class Base(unittest.TestCase):
@@ -52,7 +57,7 @@ class Base(unittest.TestCase):
         self.git('add', '-A', '--', 'zones', 'addons')
         self.git('commit', '-q', '-m', 'start', env={**os.environ, **ME})
         with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
-            json.dump({'ownerName': 'The Owner', 'ownerEmail': 'owner@example.org',
+            json.dump({'editorName': 'The Owner', 'editorEmail': 'owner@example.org',
                        'agentPlaces': os.path.join(self.root, 'agents'),            # not the machine's
                        'progressEvery': 0}, fh)     # no timer: it outlives its session, and would write while tearDown
                                                     # removes the folder. A test of Claude may set it
@@ -109,7 +114,7 @@ class Base(unittest.TestCase):
         return '1 cell', ['H-9']
 
     def can(self, role, k, **files):
-        d = os.path.join(self.canned.name, f'{role}-r{k}')
+        d = os.path.join(self.canned.name, f'{role}-r{nth(k)}')
         os.makedirs(d, exist_ok=True)
         for name, text in files.items():
             with open(os.path.join(d, name.replace('__', '.')), 'w') as fh:
@@ -131,15 +136,15 @@ class Base(unittest.TestCase):
         return code, '\n'.join(self.said)
 
     def ran(self):
-        """The order the roles ran in, '<role><round>:<why>'."""
+        """The order the roles ran in, '<role><nth visit>': `cartographer2` is its r1."""
         rows = [x for x in U.timing_rows(self.b) if x[1] in sandbox.ORDER and 'sent back' not in str(x[2])]
         doc = SN.load(self.b)
         self.assertEqual(len(rows), sum(len(x['runs']) for x in doc['roles'].values()))
-        return [line.split(',')[0].split()[2] + line.split('round ')[1].split()[0]
-                for line in self.said if line.startswith('launched: the ')]
+        return [f'{m[1]}{int(m[2]) + 1}{m[3]}' for line in self.said
+                for m in [re.match(r'launched: the ([a-z-]+), r(\d+)(\S*)', line)] if m]
 
     def message(self, role, k):
-        with open(os.path.join(self.b.root, 'sessions', f'{role}-r{k}.msg')) as fh:
+        with open(os.path.join(self.b.root, 'sessions', f'{role}-r{nth(k)}.msg')) as fh:
             return fh.read()
 
     def why(self, role, k):
@@ -157,7 +162,7 @@ class Loops(Base):
         code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), BUILD + ['cartographer2', 'decorator2', 'reviewer2'])
-        self.assertEqual(SN.load(self.b)['end']['how'], 'review 2: no open med+')
+        self.assertEqual(SN.load(self.b)['end']['how'], 'r1: no open medium+')
         self.assertEqual(SN.load(self.b)['state'], 'ended')
         msg = self.message('cartographer', 2)
         f = F.load(self.b)['findings']
@@ -167,18 +172,18 @@ class Loops(Base):
         self.assertIn('"id": "F002"', self.message('decorator', 2))        # the low goes out too
         self.assertEqual([self.why('cartographer', 2), self.why('decorator', 2), self.why('reviewer', 2)],
                          ['findings', 'findings', 'review'])
-        self.assertIn('Open findings: 1 med, 1 low;', self.message('reviewer', 2))
+        self.assertIn('Open findings: 1 medium, 1 low;', self.message('reviewer', 2))
         log = self.git('log', '--format=%s').splitlines()
-        self.assertEqual(sum('review loop 1, review 1' in x for x in log), 1)        # one commit per review
+        self.assertEqual(sum('review loop 1, r0' in x for x in log), 1)        # one commit per review
         self.assertEqual(sum(x.endswith(' cartographer') for x in log), 2)           # and per agent-out
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
         rounds = SN.load(self.b)['rounds']
-        self.assertEqual([(x['n'], x['route'] and x['route']['first']) for x in rounds], [(1, 'cartographer'), (2, None)])
+        self.assertEqual([(x['n'], x['route'] and x['route']['first']) for x in rounds], [(0, 'cartographer'), (1, None)])
         self.assertTrue(all('compose_s' in x for x in rounds))              # each review's own compose (234)
         self.assertNotIn('compose_s_next', SN.load(self.b))
         with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:
             body = fh.read()
-        for word in ('The run ended: review 2: no open med+.', '(low, cartographer, ', '(high, data, A-1)', '| Cartographer | 2 |'):
+        for word in ('The run ended: r1: no open medium+.', '(low, cartographer, ', '(high, data, A-1)', '| Cartographer | 2 |'):
             self.assertIn(word, body)
         self.assertEqual(self.step(), 0)                                   # nothing more to do, and nothing done twice
         self.assertFalse([x for x in self.said if x.startswith('check')])          # a report only on request
@@ -188,7 +193,7 @@ class Loops(Base):
         """Tooling plan C.3, G16: a role's replies land in findings.json and the reviewer's message names them; what
         the decorator says of the drawing reaches the reviewer, who alone makes it a finding."""
         self.can('decorator', 1, **{'handoff.json': json.dumps(
-            [{'id': 'gate', 'for': ['cartographer'], 'text': 'a wall crosses the gate'}]), 'notes.md': 'mine'})
+            [{'id': 'gate', 'for': ['cartographer'], 'text': 'a wall crosses the gate'}]), 'report.md': 'mine'})
         self.review(1, [MED])
         self.can('cartographer', 2, **{'replies.json': json.dumps([{'id': 'F001', 'reply': 'fixed', 'text': 'cut it'}])})
         self.review(2, changes=FIXED)
@@ -202,7 +207,7 @@ class Loops(Base):
         self.assertNotIn('a wall crosses the gate', self.message('cartographer', 2))
         self.assertEqual([(h['by'], h.get('reply'), h.get('status')) for h in F.load(self.b)['findings'][0]['history']],
                          [('reviewer', None, 'open'), ('cartographer', 'fixed', None), ('reviewer', None, 'fixed')])
-        self.assertEqual(self.git('show', f'HEAD:{os.path.relpath(self.b.zone, self.root)}/notes/decorator.md'), 'mine')
+        self.assertEqual(self.git('show', f'HEAD:{os.path.relpath(self.b.zone, self.root)}/reports/decorator.md'), 'mine')
 
     def test_a_role_with_no_findings_reruns_with_none(self):
         self.review(1, [TR.finding('surveyor', 'high', 'B-2')])
@@ -221,7 +226,7 @@ class Loops(Base):
         code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran()[-3:], ['reviewer8', 'cartographer9', 'decorator9'])
-        self.assertEqual(SN.load(self.b)['end']['how'], '8 reviews; fixes after review 8 unreviewed')
+        self.assertEqual(SN.load(self.b)['end']['how'], '8 reviews; the fixes after r7 are not reviewed')
         self.assertEqual(len(self.composed), 9)
 
     def test_a_failed_cover_resumes_the_surveyor(self):
@@ -258,10 +263,10 @@ class Loops(Base):
         self.assertEqual(self.ran(), BUILD + ['reviewer2', 'reviewer3'])
         self.assertEqual([self.why('reviewer', 2), self.why('reviewer', 3)], ['resend', 'refused'])
         msg = self.message('reviewer', 2)
-        self.assertIn('Review 1 of 8 for map 900/0 again, the same review.', msg)
+        self.assertIn('Review r0 of map 900/0 (at most 8 in a loop, from r0) again, the same review.', msg)
         self.assertIn('NOT TAKEN from your last review, send it again if it still holds:\n- new: missing', msg)
         self.assertIn('nothing in it that is known', self.message('reviewer', 3))
-        self.assertEqual(SN.load(self.b)['end']['how'], 'review 1: no open med+')
+        self.assertEqual(SN.load(self.b)['end']['how'], 'r0: no open medium+')
         self.assertEqual(len(R.record(self.b)['loops'][0]['rounds']), 1)
 
     def test_a_reviewer_that_leaves_nothing_stops_for_the_owner(self):
@@ -277,7 +282,7 @@ class Loops(Base):
         self.assertIn("the cartographer's session failed: exit 1: Not logged in. `mapgen run 900/0` resumes it",
                       text)
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))    # nothing was taken
-        os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))
+        os.remove(os.path.join(self.canned.name, 'cartographer-r0', 'exit'))
         self.review(1)
         code, text = self.go()
         self.assertEqual(code, 0, text)
@@ -297,7 +302,7 @@ class Loops(Base):
         finally:
             os.chdir(cwd)
         self.assertEqual(SN.load(self.b)['state'], 'ended')                # that run is over
-        self.review(1, notes={'reviewer:stairs': 'followed'})
+        self.review(1, remarks={'reviewer:stairs': 'followed'})
         code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), ['reviewer1'])                        # of a new run, a new session
@@ -312,12 +317,12 @@ class Loops(Base):
         N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'before the PR',
                                             'text': 'The gate is open.'})
         self.can('cartographer', 1, **{'drawing.svg': TS.PX_DRAWING.replace('L80,320', 'L80,330')})
-        self.review(1, notes={'cartographer:gate': 'followed'})
+        self.review(1, remarks={'cartographer:gate': 'followed'})
         code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), ['cartographer1', 'decorator1', 'reviewer1'])
         self.assertIn("Notes new or changed since the map's last review: cartographer:gate.", self.message('cartographer', 1))
-        self.assertEqual([(x['loop'], x['round']) for x in F.load(self.b)['rounds']], [(1, 1), (2, 1)])
+        self.assertEqual([(x['loop'], x['round']) for x in F.load(self.b)['rounds']], [(1, 0), (2, 0)])
 
     def test_a_new_run_on_a_reviewed_map(self):
         """The run folder is new, the map's record is not: its reviewer has seen no cell, and a role's first run may
@@ -339,14 +344,14 @@ class Loops(Base):
     def test_the_newest_words_of_a_reopened_finding(self):
         """Words a later review kept it open with are newer than those that reopened it; a finding that never came
         back has none."""
-        h = [{'status': 'open', 'by': 'reviewer', 'loop': 1, 'round': 1, 'text': 'first'},
-             {'status': 'fixed', 'by': 'reviewer', 'loop': 1, 'round': 2, 'text': 'drawn'}]
+        h = [{'status': 'open', 'by': 'reviewer', 'loop': 1, 'round': 0, 'text': 'first'},
+             {'status': 'fixed', 'by': 'reviewer', 'loop': 1, 'round': 1, 'text': 'drawn'}]
         self.assertIsNone(SN.reopened({'history': h[:1]}))
-        h.append({'status': 'open', 'by': 'reviewer', 'loop': 2, 'round': 1, 'text': 'back'})
+        h.append({'status': 'open', 'by': 'reviewer', 'loop': 2, 'round': 0, 'text': 'back'})
         self.assertEqual(SN.reopened({'history': h})['text'], 'back')
         h.append({'reply': 'fixed', 'by': 'cartographer', 'text': 'moved it'})
-        h.append({'status': 'open', 'by': 'reviewer', 'loop': 2, 'round': 2, 'text': 'still back'})
-        self.assertEqual(SN.reopened({'history': h}), {'loop': 2, 'round': 2, 'text': 'still back'})
+        h.append({'status': 'open', 'by': 'reviewer', 'loop': 2, 'round': 1, 'text': 'still back'})
+        self.assertEqual(SN.reopened({'history': h}), {'loop': 2, 'round': 1, 'text': 'still back'})
 
     def test_lessons_of_an_earlier_run(self):
         """Fixes of 2026-12-20 (2): a role's findings fixed in an earlier run come as short keep lines; one that comes back
@@ -403,7 +408,7 @@ class Loops(Base):
         """`[]` read as the whole list of old marked F001 fixed and ended the run; one without cells crashed."""
         self.review(1, [MED])
         self.can('reviewer', 2, **{'review-delta.json': '[]'})
-        self.can('reviewer', 3, **{'review-delta.json': json.dumps([{'agent': 'cartographer', 'text': 'x'}])})
+        self.can('reviewer', 3, **{'review-delta.json': json.dumps([{'role': 'cartographer', 'text': 'x'}])})
         self.review(4, changes=FIXED)
         code, text = self.go()
         self.assertEqual(code, 0, text)
@@ -411,7 +416,7 @@ class Loops(Base):
         for k in (3, 4):
             self.assertIn('review-delta.json: want an object, {"format": "remapster-review-delta/1", "new": [...]',
                           self.message('reviewer', k))
-        self.assertEqual([(x['round'], len(x.get('skipped', []))) for x in F.load(self.b)['rounds']], [(1, 0), (2, 0)])
+        self.assertEqual([(x['round'], len(x.get('skipped', []))) for x in F.load(self.b)['rounds']], [(0, 0), (1, 0)])
 
     def test_stopped_while_it_cuts_the_cells(self):
         """The cells are cut before the reviewer starts, and the words it was sent back with stay."""
@@ -476,9 +481,9 @@ class Loops(Base):
                 self.assertEqual(A.in_flight(self.b)[0], 'reviewer')
                 code, text = self.go()
                 self.assertEqual(code, 0, text)
-                self.assertEqual([x['round'] for x in F.load(self.b)['rounds']], [1, 2])
+                self.assertEqual([x['round'] for x in F.load(self.b)['rounds']], [0, 1])
                 self.assertEqual(self.ran(), ['cartographer2', 'decorator2', 'reviewer2'])
-                self.assertEqual(SN.load(self.b)['end']['how'], 'review 2: no open med+')
+                self.assertEqual(SN.load(self.b)['end']['how'], 'r1: no open medium+')
 
     def after_ran(self, bundle, asked, rnd, told, t0):
         SN.update_run(bundle, 'reviewer', report=[], skipped=[])
@@ -500,20 +505,20 @@ class Loops(Base):
 
     def test_output_nobody_foresaw(self):
         """A trim without layers, a label without an id: the role gets the error, and then goes on."""
-        self.can('surveyor', 1, **{'trim.json': '{"format": "remapster-trim/1"}'})
+        self.can('surveyor', 1, **{'trim.json': '{"format": "remapster-trim/2"}'})
         self.can('surveyor', 2, **{'trim.json': TRIM})
         self.can('decorator', 1, **{'labels.json': '{"units": "px", "labels": [{"type": "area"}]}'})
         self.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': LABELS})
         self.review(1)
 
         def cover(bundle, trim, keep=None):
-            return None, (trim['layers'], PASSES)[1], None
+            return None, (trim['trims'], PASSES)[1], None
         with mock.patch('tools.mapgen.extract.read_trim', side_effect=self.read_trim), \
                 mock.patch('tools.mapgen.extract.cover_all', side_effect=cover):
             code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), ['surveyor1', 'surveyor2', 'cartographer1', 'decorator1', 'decorator2', 'reviewer1'])
-        self.assertIn('is not a trim, nothing copied:\n  layers: a list', self.message('surveyor', 2))
+        self.assertIn('is not a trim, nothing copied:\n  trims: a list', self.message('surveyor', 2))
         self.assertIn('out/labels.json: label 1 has no id: {"type": "area"}', self.message('decorator', 2))
 
     def test_a_crash_ends_with_the_owner_and_its_traceback(self):
@@ -590,14 +595,14 @@ class Loops(Base):
 
     def test_a_low_sent_again_as_med_holds_the_loop(self):
         self.review(1, [LOW, {**MED, 'cell': 'Z-99'}])
-        self.review(2, [{**LOW, 'severity': 'med'}])
+        self.review(2, [{**LOW, 'severity': 'medium'}])
         self.review(3, changes=FIXED)
         code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), BUILD + ['reviewer2', 'cartographer2', 'decorator2', 'reviewer3'])
         f, = F.load(self.b)['findings']
-        self.assertEqual((f['id'], f['severity'], f['status']), ('F001', 'med', 'fixed'))
-        self.assertEqual([h.get('set') for h in f['history']], [None, {'severity': ['low', 'med']}, None])
+        self.assertEqual((f['id'], f['severity'], f['status']), ('F001', 'medium', 'fixed'))
+        self.assertEqual([h.get('set') for h in f['history']], [None, {'severity': ['low', 'medium']}, None])
 
     def test_a_torn_file_in_zones_is_not_committed(self):
         dead = subprocess.Popen(['true'])
@@ -631,7 +636,7 @@ class Loops(Base):
         self.assertEqual(R.held(R.active(R.record(self.b))).get('sends', 1), 1)
         code, text = self.go()
         self.assertEqual(code, 0, text)
-        self.assertEqual([(f['id'], f['severity']) for f in F.load(self.b)['findings']], [('F001', 'low'), ('F002', 'med')])
+        self.assertEqual([(f['id'], f['severity']) for f in F.load(self.b)['findings']], [('F001', 'low'), ('F002', 'medium')])
 
     def test_stopped_once_the_findings_are_saved(self):
         """What the merge had to say still reaches the reviewer."""
@@ -651,27 +656,27 @@ class Loops(Base):
 
     def test_a_note_changed_after_the_loop(self):
         N.add_note(self.b, 'decorator', {'id': 'n', 'by': 'owner', 'kind': 'note', 'text': 'x', 'why': 'y'})
-        self.review(1, notes={'decorator:n': 'followed'})
+        self.review(1, remarks={'decorator:n': 'followed'})
         self.assertEqual(self.go()[0], 0)
-        p = os.path.join(self.b.zone, 'decorator.notes.json')
+        p = os.path.join(self.b.zone, 'decorator.feedback.json')
         with open(p) as fh:
             text = fh.read()
         with open(p, 'w') as fh:
             fh.write(text.replace('"x"', '"another"'))
-        self.review(1, notes={'decorator:n': 'followed'})
+        self.review(1, remarks={'decorator:n': 'followed'})
         code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertIn('Notes changed: decorator:n.', self.message('reviewer', 1))
 
     def test_a_note_removed_after_the_loop(self):
         N.add_note(self.b, 'decorator', {'id': 'n', 'by': 'owner', 'kind': 'note', 'text': 'x', 'why': 'y'})
-        self.review(1, notes={'decorator:n': 'followed'})
+        self.review(1, remarks={'decorator:n': 'followed'})
         self.assertEqual(self.go()[0], 0)
-        p = os.path.join(self.b.zone, 'decorator.notes.json')
+        p = os.path.join(self.b.zone, 'decorator.feedback.json')
         with open(p) as fh:
             doc = json.load(fh)
         with open(p, 'w') as fh:
-            json.dump({**doc, 'notes': []}, fh)
+            json.dump({**doc, 'remarks': []}, fh)
         self.review(1)
         code, text = self.go()
         self.assertEqual(code, 0, text)
@@ -687,14 +692,14 @@ class Loops(Base):
     def test_a_note_written_while_the_reviewer_works(self):
         """It is never passed over: another review, or after the last one, named at the end and first in the next loop."""
         self.review(1)
-        self.review(2, notes={'decorator:late': 'followed'})
+        self.review(2, remarks={'decorator:late': 'followed'})
         self.late = ['late']
         with mock.patch('tools.mapgen.sandbox.take_out', side_effect=self.note_first):
             code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), BUILD + ['reviewer2'])
         self.assertIn('Notes changed: decorator:late.', self.message('reviewer', 2))
-        self.assertEqual(SN.load(self.b)['end']['how'], 'review 2: no open med+')
+        self.assertEqual(SN.load(self.b)['end']['how'], 'r1: no open medium+')
 
     def test_a_note_after_the_last_review(self):
         self.review(1)
@@ -704,7 +709,7 @@ class Loops(Base):
         self.assertEqual(code, 0, text)
         with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:
             self.assertIn('not reviewed, written after that review began: the notes decorator:late', fh.read())
-        self.assertEqual(R.start(self.b, 'owner', 'again')['new_notes'], ['decorator:late'])
+        self.assertEqual(R.start(self.b, 'owner', 'again')['new_remarks'], ['decorator:late'])
 
     def note_first(self, bundle, repo='.', role='cartographer'):
         if role == 'reviewer' and self.late:
@@ -718,7 +723,7 @@ class Loops(Base):
         code, text = self.go()
         self.assertEqual(code, 0, text)
         doc = F.load(self.b)
-        self.assertEqual([(f['id'], f['severity']) for f in doc['findings']], [('F001', 'low'), ('F002', 'med')])
+        self.assertEqual([(f['id'], f['severity']) for f in doc['findings']], [('F001', 'low'), ('F002', 'medium')])
         self.assertIn(f'send only that. Already in findings.json: F001 ({doc["findings"][0]["title"]}).',
                       self.message('reviewer', 2))
 
@@ -1137,7 +1142,7 @@ class Claude(Base):
                                      'input_tokens': 10, 'output_tokens': 50_000}}}) + '\n')
         old = time.time() - 60                    # it thinks: no line in its transcript for a while
         os.utime(log, (old, old))
-        base = os.path.join(self.b.root, SN.SESSIONS, 'surveyor-r1')
+        base = os.path.join(self.b.root, SN.SESSIONS, 'surveyor-r0')
         with open(base + '.err', 'w') as fh:
             fh.write('its last words')
         time.sleep(1)
@@ -1155,7 +1160,7 @@ class Claude(Base):
         os.remove(slow)
         self.assertEqual(self.step(launcher=self.how), 0)
         self.finished()
-        self.assertEqual(f['files'], 'sessions/surveyor-r1.try1')
+        self.assertEqual(f['files'], 'sessions/surveyor-r0.try1')
         with open(base + '.try1.err') as one, open(base + '.err') as two:
             self.assertEqual((one.read(), two.read()), ('its last words', ''))
         self.assertTrue(os.path.exists(base + '.try1.json') and os.path.exists(base + '.try1.msg'))
@@ -1218,7 +1223,7 @@ class Claude(Base):
             return real(bundle, role, **kw)
         with mock.patch('tools.mapgen.session.update_run', side_effect=die), self.assertRaises(KeyboardInterrupt):
             self.step(launcher=self.how)
-        pid = os.path.join(self.b.root, SN.SESSIONS, 'surveyor-r1.pid')
+        pid = os.path.join(self.b.root, SN.SESSIONS, 'surveyor-r0.pid')
         for _ in range(500):
             if os.path.exists(pid) and U.transcript(SN.load(self.b)['roles']['surveyor']['session']):
                 break

@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,7 +8,7 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [
+   "new_remarks": [
     "cartographer:rock-passages",
     "cartographer:islets",
     "reviewer:rock-passages",
@@ -16,7 +16,7 @@
    ],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "ebc94590832929c978036dce03485ebeb9897c65",
@@ -28,7 +28,7 @@
      "findings": [
       {
        "id": "F005",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "E-5/c3",
        "severity": "low",
        "category": "readability",
@@ -36,7 +36,7 @@
       },
       {
        "id": "F006",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "I-6/b2",
        "severity": "low",
        "category": "design",
@@ -44,15 +44,15 @@
       },
       {
        "id": "F007",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "E-7/a4",
-       "severity": "med",
+       "severity": "medium",
        "category": "readability",
        "title": "the Orastery's fill hides the only way to the half ring in the south"
       },
       {
        "id": "F008",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "H-9/c1",
        "severity": "low",
        "category": "readability",
@@ -60,14 +60,14 @@
       },
       {
        "id": "F009",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "I-10/d4",
        "severity": "low",
        "category": "readability",
        "title": "the east cape's tip disappears under a grid line"
       }
      ],
-     "notes": {
+     "remarks": {
       "cartographer:islets": "58d4771d056c",
       "cartographer:rock-passages": "b77d8dd66f24",
       "reviewer:islets": "58d4771d056c",
@@ -85,7 +85,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "c58447d18f02f133c137e12044d97e6a1175c332",
@@ -95,7 +95,7 @@
      },
      "sent_back": false,
      "findings": [],
-     "notes": {
+     "remarks": {
       "cartographer:islets": "58d4771d056c",
       "cartographer:rock-passages": "b77d8dd66f24",
       "reviewer:islets": "58d4771d056c",
@@ -112,7 +112,7 @@
      "reviewer:rock-passages",
      "reviewer:islets"
     ],
-    "notes": {
+    "remarks": {
      "cartographer:rock-passages": "b77d8dd66f24",
      "cartographer:islets": "58d4771d056c",
      "reviewer:rock-passages": "b77d8dd66f24",
@@ -125,11 +125,11 @@
       "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
      },
      "cartographer": {
-      "cartographer.notes.json": "5ff92bbc30caa1423200c437bc7c3b2691e4f626",
+      "cartographer.feedback.json": "060200eaea4d13151405b510684466202b76e502",
       "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
       "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-      "trim.json": "0e90ef689f7ce5ae42ee89bcddd8f90336ab5732",
+      "trim.json": "ce913a1b872609fdd9d54ad329e91d2e18955a83",
       "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
      },
      "decorator": {
@@ -137,7 +137,7 @@
       "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
       "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-      "trim.json": "0e90ef689f7ce5ae42ee89bcddd8f90336ab5732",
+      "trim.json": "ce913a1b872609fdd9d54ad329e91d2e18955a83",
       "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
      }
     }
@@ -148,14 +148,14 @@
    "by": "Akaden",
    "at": "2026-12-22",
    "why": "the upper bridge over the Blacktea River comes back (pull request #150)",
-   "new_notes": [
+   "new_remarks": [
     "surveyor:upper-river-bridge",
     "cartographer:upper-river-bridge",
     "reviewer:upper-river-bridge"
    ],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "c58447d18f02f133c137e12044d97e6a1175c332",
@@ -165,7 +165,7 @@
      },
      "sent_back": false,
      "findings": [],
-     "notes": {
+     "remarks": {
       "cartographer:islets": "58d4771d056c",
       "cartographer:rock-passages": "b77d8dd66f24",
       "cartographer:upper-river-bridge": "38407c95c69a",
@@ -202,7 +202,7 @@
      "reviewer:islets",
      "reviewer:upper-river-bridge"
     ],
-    "notes": {
+    "remarks": {
      "surveyor:upper-river-bridge": "656c92f02207",
      "cartographer:rock-passages": "b77d8dd66f24",
      "cartographer:islets": "58d4771d056c",
@@ -216,24 +216,24 @@
      "surveyor": {
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
       "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-      "surveyor.notes.json": "752669cf5312c311129abf0089ab3859132b2313",
+      "surveyor.feedback.json": "5124e50848c08d46022f82bc56fee66a6886382a",
       "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
      },
      "cartographer": {
-      "cartographer.notes.json": "e9c40d07cf4ffc473bf19ae8aa8b1ce5a09cfd0f",
+      "cartographer.feedback.json": "915159201c3c01d1e293b945e7c464b8a95a091e",
       "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
       "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-      "trim.json": "0373316674718a84a29a6e769affb0d27580ce57",
+      "trim.json": "800761ceeca9eaacedd4c098867e2f63356cc5bc",
       "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
      },
      "decorator": {
-      "decorator.notes.json": "5a3cb696b7cd1b58970de62213b3a0f84360ab9d",
+      "decorator.feedback.json": "25ab77b97544b84d04f2cb77347b7ea04909f89f",
       "drawing.svg": "880fdb25ff618377fbef01e7a33551baeb4bb409",
       "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
       "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-      "trim.json": "0373316674718a84a29a6e769affb0d27580ce57",
+      "trim.json": "800761ceeca9eaacedd4c098867e2f63356cc5bc",
       "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
      }
     }

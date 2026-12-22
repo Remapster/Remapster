@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "232/0",
  "next_id": 5,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-21T10:03Z",
    "reviewed": {
     "decor.svg": "86a16ec4e589dcd6636c04f368f7c5a75739adf7",
@@ -54,7 +54,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:11Z",
    "reviewed": {
     "decor.svg": "60ee2a1b0cf2e44c7144b57b296fac5592695690",
@@ -102,7 +102,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "compose",
+   "role": "compose",
    "cell": "G-6/c2",
    "box": [
     898,
@@ -114,13 +114,13 @@
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Uneven tone on the flat agency square",
    "text": "West of block 364, the square is flat at about 8 yalm; the heights show only small crates on it. The map still draws irregular lighter patches there (x 898-932, v 712-805), and a lighter strip along the block's north side (v 712-725). On flat floor the tone should be even, the same tone as the rest of the square. Also in: G-7/c1. There are smaller patches of the same kind on unfloored ground at J-9 (x 1232-1262, v 1100-1118).",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -136,7 +136,7 @@
   },
   {
    "id": "F002",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-6/b1",
    "box": [
     960,
@@ -151,13 +151,13 @@
    "category": "missing",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Nothing shows that the strip north of the agency is blocked",
    "text": "The strip between the agency's north wall and wall-t634a1 (y 717 to 729) looks like an open way from the square to the yard and the airship pier. The walkable floor stops at both ends of it: a pillar and barrels stand at x 960 to 974, a pillar, a crate and barrels at x 1043 to 1062. The south side has the same case and is marked by agency-rope. Right would be a small plain mark of the same kind at the strip's west end, such as the pillar and barrels as simple outlines, so that a player goes through the agency. No wall is needed.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -166,7 +166,7 @@
   },
   {
    "id": "F003",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "G-7/c4",
    "box": [
     854,
@@ -183,13 +183,13 @@
    "category": "design",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The pub and the cargo rooms lack the ink outline of the game's map",
    "text": "The game's map draws the Rusty Anchor Pub as a square in the same ink line as Regine's Magicmart and the agency, and the walls of Cargo Rooms A and B in ink where they lie south of the gallery (y 1178 and on). Here only the thin room outlines floor-14, floor-16 and floor-17 stand on plain paper, much weaker than the two shops that have the landmark outlines magicmart and agency-outline. Right would be landmark outlines with rm-s-building and no gold fill: along floor-14, open at door _6g0 (907, 943 to 951), and along the cargo rooms' side walls and south ends below the gallery, open at doors _6g3 and _6g4. Under the gallery the thin lines are fine. Also in: G-8, H-9, H-10, I-9, I-10.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -198,7 +198,7 @@
   },
   {
    "id": "F004",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-10/b4",
    "box": [
     960,
@@ -218,13 +218,13 @@
    "category": "readability",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The auction square's south wall lies exactly under a grid line",
    "text": "The level runs of wall-t6282b (x 962 to 1030) and wall-tbe520 (x 1107 to 1176) are at y 1344, where the grid has a line, and the grid is drawn over the walls: only a thin dark fringe is left, and the square seems to have no south wall there. Right would be these runs 3 or 4 px off the grid line, with the ends of wall-tddd2b and the edge of floor-10 moved with them so that all still meet. Also in: I-10, and H-3, where the south side of the landing stage (wall-t7b14d and floor-1, x 976 to 1039) is at y 448 on a grid line in the same way.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

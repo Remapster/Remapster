@@ -1,19 +1,19 @@
 """The surveyor's helpers around extract.py (SPEC 16): look at a point, a room, a hidden blob or a walls trace before
 changing trim.json, and change it through a schema check instead of by hand.
 
-    mg extract probe  <map> --layer L --at U V [U V ...] [--r R]
+    mg extract probe  <map> --trim T --at U V [U V ...] [--r R]
                                                           floor spans, layer surface, cut and the op that set it, the
                                                           surfaces over the point (top first, what removed the rest);
                                                           many points: a line for each, the rest in a file
-    mg extract rooms  <map> [--layer L] [--json] [--small] per room: box, floor, storeys, stacking, visible share per
+    mg extract rooms  <map> [--trim T] [--json] [--small] per room: box, floor, storeys, stacking, visible share per
                                                           layer, top hider, the lowest surface over its floor, markers
     mg extract floors <map> [--level K] [--box ...]       the walkable pieces of walkable.geojson
-    mg extract hidden <map> --layer L [--min-area A] [--as-selectors]
+    mg extract hidden <map> --trim T [--min-area A] [--as-selectors]
                                                           clusters of hidden and empty target floor with their hiders
     mg extract bare   <map>                               reached floor with no visual mesh over it (a vehicle's deck)
     mg extract meshes <map> --name REGEX [--box ...] [--ids]
     mg extract view   <map> --kind compare|gamemap ...    the game map beside the untrimmed and trimmed texture
-    mg extract walls  <map> --trim out [--layer L] [--box ...] --preview    trace into views/, never the cache
+    mg extract walls  <map> --trim-file out [--trim T] [--box ...] --preview    trace into views/, never the cache
     mg extract walls  --diff OLD.svg NEW.svg              lines kept, moved, added and removed between two traces
     mg extract cover  <map> [--json] [--diff [N|prev]]    each run is kept in the cover history (scratch/cover-history);
                                                           --json --diff puts the change in the report as `diff`
@@ -146,10 +146,10 @@ def names_match(op, mesh):
 def resolve_names(trim, sc):
     """A copy of the trim with each op's `names` (mesh name globs) added to its `ids`, for readers that know only
     ids (the tracer's scenery, the height map's sidecar)."""
-    if not any('names' in op for lay in trim.get('layers', []) for op in lay.get('ops', [])):
+    if not any('names' in op for lay in trim.get('trims', []) for op in lay.get('ops', [])):
         return trim
     out = copy.deepcopy(trim)
-    for lay in out['layers']:
+    for lay in out['trims']:
         for op in lay.get('ops', []):
             if 'names' in op:
                 ids = list(op.get('ids', []))
@@ -281,25 +281,25 @@ def check_op(where, op):
 
 
 def check_trim(trim):
-    """Every schema error of a trim (remapster-trim/1), each naming where it is."""
+    """Every schema error of a trim (remapster-trim/2), each naming where it is."""
     if not isinstance(trim, dict):
         return ['the trim is a JSON object']
-    errs = [f'unknown top-level key {k!r} (format, layers)' for k in trim if k not in ('format', 'layers')]
-    if trim.get('format') != 'remapster-trim/1':
-        errs.append(f'format: "remapster-trim/1", got {json.dumps(trim.get("format"))}')
-    if not isinstance(trim.get('layers'), list):
-        return errs + ['layers: a list']
+    errs = [f'unknown top-level key {k!r} (format, trims)' for k in trim if k not in ('format', 'trims')]
+    if trim.get('format') != X.FORMAT:
+        errs.append(f'format: "' + X.FORMAT + f'", got {json.dumps(trim.get("format"))}')
+    if not isinstance(trim.get('trims'), list):
+        return errs + ['trims: a list']
     seen = set()
-    for i, lay in enumerate(trim['layers']):
+    for i, lay in enumerate(trim['trims']):
         if not isinstance(lay, dict):
-            errs.append(f'layers[{i}]: an object')
+            errs.append(f'trims[{i}]: an object')
             continue
         name = lay.get('name')
-        w = name if isinstance(name, str) and name else f'layers[{i}]'
+        w = name if isinstance(name, str) and name else f'trims[{i}]'
         if not (isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9_-]+', name)):
             errs.append(f'{w}.name: letters, digits, - and _, got {json.dumps(name)}')
         elif name in seen:
-            errs.append(f'{w}.name: two layers named {name!r}')
+            errs.append(f'{w}.name: two trims named {name!r}')
         if isinstance(name, str):
             seen.add(name)
         errs += [f'{w}: unknown key {k!r} (name, why, target, exclude, ops, tracing)' for k in lay
@@ -378,7 +378,7 @@ def op_line(i, op):
 
 def show(trim, layer=None):
     lines = []
-    for lay in trim['layers']:
+    for lay in trim['trims']:
         if layer and lay['name'] != layer:
             continue
         lines.append(f'{lay["name"]}: {lay.get("why", "")}')
@@ -432,27 +432,24 @@ def edit(trim, action, args):
                 del parent[key]
             except (KeyError, IndexError, TypeError):
                 raise SystemExit(f'nothing at {args[0]} to unset') from None
-            for lay in t['layers']:
+            for lay in t['trims']:
                 if lay.get(TS.KEY) == {}:
                     del lay[TS.KEY]
-    elif action == 'layer':
-        sub = args[0]
-        if sub == 'add':
-            lay = {'name': args[1], 'why': '', 'target': [], 'exclude': [], 'ops': []}
-            if len(args) > 2:
-                more = value(args[2])
+    elif action in ('add', 'rm'):
+        if action == 'add':
+            lay = {'name': args[0], 'why': '', 'target': [], 'exclude': [], 'ops': []}
+            if len(args) > 1:
+                more = value(args[1])
                 if not isinstance(more, dict):
-                    raise SystemExit(f'layer add NAME JSON: want an object such as {{"target": [...], "ops": [...]}}, not '
-                                     f'{args[2]}')
+                    raise SystemExit(f'add NAME JSON: want an object such as {{"target": [...], "ops": [...]}}, not '
+                                     f'{args[1]}')
                 lay.update(more)
-            if any(x['name'] == lay['name'] for x in t['layers']):
+            if any(x['name'] == lay['name'] for x in t['trims']):
                 raise SystemExit(f'there is a layer {lay["name"]!r} already')
-            t['layers'].append(lay)
-        elif sub == 'rm':
-            X.layer_named(t, args[1])
-            t['layers'] = [x for x in t['layers'] if x['name'] != args[1]]
+            t['trims'].append(lay)
         else:
-            raise SystemExit('layer add NAME [JSON] or layer rm NAME')
+            X.layer_named(t, args[0])
+            t['trims'] = [x for x in t['trims'] if x['name'] != args[0]]
     else:
         raise SystemExit(f'unknown trim action {action}')
     return t
@@ -486,7 +483,7 @@ def edit_source(bundle, target, path=None):
 
 def read_file(path):
     if not os.path.exists(path):
-        return {'format': 'remapster-trim/1', 'layers': []}
+        return {'format': X.FORMAT, 'trims': []}
     with open(path, encoding='utf-8') as fh:
         return json.load(fh)
 
@@ -677,7 +674,7 @@ def scenery_subareas(trim, sc=None):
     out = set()
     if trim and sc is not None:
         trim = resolve_names(trim, sc)
-    for lay in (trim or {}).get('layers', []):
+    for lay in (trim or {}).get('trims', []):
         for op in lay.get('ops', []):
             if op['op'] == 'scenery':
                 out |= {int(i.split(':')[0]) for i in op.get('ids', []) if not i.startswith('0:')}
@@ -1302,7 +1299,7 @@ def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_p
     if kind == 'compare':
         sc = X.scene(bundle, client)
         trim = X.read_trim(bundle, trim_path)
-        layer = X.layer_named(trim, layer_name or (trim['layers'][0]['name'] if trim['layers'] else 'none'))
+        layer = X.layer_named(trim, layer_name or (trim['trims'][0]['name'] if trim['trims'] else 'none'))
         cut = X.kept_cut(bundle, trim, layer)
         ctx = context()
         try:
@@ -1373,10 +1370,10 @@ def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=No
     if layer_name:
         X.layer_named(t, layer_name)                              # says which layers there are
     if tries:
-        t = {**t, 'layers': [{**lay, TS.KEY: {**lay.get(TS.KEY, {}), **tries}} for lay in t['layers']]}
+        t = {**t, 'trims': [{**lay, TS.KEY: {**lay.get(TS.KEY, {}), **tries}} for lay in t['trims']]}
     groups, lines = [], []
     layers = D.load_layers(sc, sp, t, frame, layer_name, WS.raster(WS.surfaces(bundle, client), frame))
-    t = {**t, 'layers': [lay for lay in t['layers'] if not layer_name or lay['name'] == layer_name]}
+    t = {**t, 'trims': [lay for lay in t['trims'] if not layer_name or lay['name'] == layer_name]}
     if box is not None:
         layers = [near_box(lay, frame, box) for lay in layers]
     plain = [dataclasses.replace(lay, tracing=TS.Tracing()) for lay in layers if lay.tracing.changed()]
@@ -1509,10 +1506,10 @@ def trim_main(argv=None):
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('map')
     p.add_argument('action', choices=['show', 'validate', 'add-op', 'rm-op', 'set', 'unset', 'add-sel', 'rm-sel',
-                                      'layer', 'restore', 'history'])
+                                      'add', 'rm', 'restore', 'history'])
     p.add_argument('args', nargs='*', help='add-op L JSON [AT] | rm-op L I | set PATH JSON | unset PATH | '
-                   'add-sel L target|exclude JSON | rm-sel L target|exclude I | layer add NAME [JSON] | layer rm NAME '
-                   '| restore N | show [L]. A PATH names a layer first: L0.why, L0.ops[2].above, L0.target[0].h, L0.tracing.waist_yalm')
+                   'add-sel L target|exclude JSON | rm-sel L target|exclude I | add NAME [JSON] | rm NAME '
+                   '| restore N | show [L]. A PATH names a trim first: L0.why, L0.ops[2].above, L0.target[0].h, L0.tracing.waist_yalm')
     p.add_argument('--file', help='the trim to edit (default out/trim.json in the surveyor\'s sandbox)')
     p.add_argument('--dry-run', action='store_true', help='print the diff, write nothing')
     p.add_argument('--cover', action='store_true', help='run cover on the result (and keep it in the history)')

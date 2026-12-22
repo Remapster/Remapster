@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "173/2",
  "next_id": 9,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:01Z",
    "reviewed": {
     "decor.svg": "bc68a702b9911acd9b9abdcbabf443ffb71233ff",
@@ -61,7 +61,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:12Z",
    "reviewed": {
     "decor.svg": "b2cda1eb33628beeb9affda6daf564a1146509d5",
@@ -120,7 +120,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "B-8/d3",
    "box": [
     226,
@@ -135,20 +135,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the faded road bends west, away from the exit arrow",
    "text": "floor-2, the context floor past the zone line to Eastern Altepa Desert, runs on round the bend to x 230. The arrow at x 310 points north, as on the game's map, so it starts beside the road (at 310, 1013) and seems to leave it through its side. The game's map ends the road at the zone line, below the arrow. Right would be a short stub: end floor-2 at about y 1040, before it turns west, so that the fade runs out under the arrow.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "floor-2 is now a short straight stub from the zone line north to y 1040, so the fade runs out under the arrow. The bend is gone.",
@@ -158,7 +158,7 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "floor-2 is a short straight stub to y 1040 and the arrow goes on north from its end"
@@ -167,7 +167,7 @@
   },
   {
    "id": "F002",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-10/d4",
    "box": [
     1058,
@@ -182,20 +182,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "notch where two walls meet at the shell cave's south side",
    "text": "At about (1068, 1315) wall-ta16de ends on the cave's wall, and the two strokes show as blunt ends with a thin gap and a burr between them. The rock runs on there without a break. Right looks like one unbroken line round the corner: join the two lines into one path, or let them run through the corner on the same direction.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The two lines are one path now, wall-ta16de, and the preview shows no gap or burr at the corner. wall-t13e4d went into it, so that id is no longer in the drawing.",
@@ -206,7 +206,7 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "one unbroken line runs round the corner at (1068, 1315); no gap or burr at zoom 8"
@@ -215,7 +215,7 @@
   },
   {
    "id": "F003",
-   "agent": "surveyor",
+   "role": "surveyor",
    "cell": "H-9/d1",
    "box": [
     1066,
@@ -227,20 +227,20 @@
    "category": "missing",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the rock bridge is cut out of the layer",
    "text": "The layer tunnel shows the hall floor (-1.5 yalm) at x 1081 to 1095, y 1060 to 1120, and not the rock bridge over it at 4.8 yalm, which mg view shows and the game's map draws. The cartographer drew it all the same, so the map is right, but the pictures and the walkable floor the later roles work from lack it. Right would be a layer, or an op, that shows the bridge as well as the floor below. Also in: H-8, I-8, I-9.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "the surveyor has not run since: the layer tunnel still shows the hall floor where the bridge is. The map draws the bridge rightly, so it stays low"
@@ -249,7 +249,7 @@
   },
   {
    "id": "F004",
-   "agent": "compose",
+   "role": "compose",
    "cell": "N-8/b1",
    "box": [
     1770,
@@ -264,20 +264,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "floor that goes on into other maps ends in a hard straight edge",
    "text": "At x 1792 the hall's floor tone and both walls stop on a ruler-straight line, and the side tunnels are cut the same way at y 832, 960 and 1216. The game's map lets the hall fade out here. Right would be a short fade at these cuts, as at the zone line in B-8, so that they read as a way that goes on. Also in: N-7, K-7, L-7, M-7, G-8, H-8, I-8, J-8, J-9, K-9.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "the context stubs floor-4 to floor-9 now fade out with thin sides at all six cuts; at x 1792 only a very faint step of tone is left"
@@ -288,22 +288,22 @@
    "id": "F005",
    "zone_finding": "F001",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Seen in mg view with the dark filter: the bottom is bare rock. Both holes are now filled with rm-f-edge_glow on the landmarks layer, as pit-north and pit-south, and the water and ripples are gone. The fill stops about 1 px inside wall-5 and wall-t3089e, because on the landmarks layer it would otherwise cover the inner half of those lines; a thin overlap is left, and hairline gaps show only at high zoom.",
@@ -318,13 +318,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "mg view with the dark filter shows bare rock in both holes; they are filled brown with no ripples. The fill lightens the inner rim of the outlines a little, which does not hurt the reading"
     }
    ],
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "M-7",
    "box": [
     1695,
@@ -338,7 +338,7 @@
     "ripple.stream-north",
     "ripple.stream-south"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "title": "The two pits at the east end are drawn as water",
    "text": "The two holes on either side of the path are filled as water with ripples. They are dry pits: seen from above in 3D with the dark filter, the bottom is bare rock some 7 yalm below the floor. Map 173/1 shows the same two holes, at its (182, 1180) and (196, 1238), as brown pits, and maps 173/3 and 173/4 draw their like as pits too. Draw them as map 173/1 does: the hole filled with rm-f-edge_glow on the landmarks layer, no ripples. The lines wall-5 and wall-t3089e around them are right.",
@@ -348,22 +348,22 @@
    "id": "F006",
    "zone_finding": "F002",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Each of the six openings has a piece of floor beyond it on the context layer: 32 px long, as wide as the opening, starting at the wall ends, with its far end open. The preview fades them out with thin sides.",
@@ -378,13 +378,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "all six openings have a stub that starts at the wall ends, is as wide as the opening and fades with its far end open"
     }
    ],
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-8",
    "box": [
     940,
@@ -395,7 +395,7 @@
    "ids": [
     "floor-1"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "title": "No way on is drawn at the six openings to the other maps",
    "text": "At the six places where this map goes on into another one, the floor and both walls stop dead: at (960, 960) to map 173/5, at (1215, 960), (1472, 832) and (1599, 832) to 173/3, at (1343, 1215) to 173/4 and at (1792, 961) to 173/1. The other side of each, on maps 173/1, 173/3 and 173/4, fades out with thin sides, and so do the exits to other zones. Here a player cannot tell a way on from a drawing that was cut off. Draw a short piece of the floor beyond each opening on the context layer, about 32 px long, as wide as the opening, its sides starting at the wall ends and its far end open. Only floor-2, the way to Eastern Altepa Desert, has one now. Also in: J-8, L-7, K-9, N-7.",
@@ -405,22 +405,22 @@
    "id": "F007",
    "zone_finding": "F005",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Same change as F001: floor-2 goes straight north from (302, 1076) and (337, 1076) to y 1040.",
@@ -430,13 +430,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "the way goes straight north from the wall ends to y 1040; the curl to the west is gone"
     }
    ],
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "B-8",
    "box": [
     226,
@@ -457,22 +457,22 @@
    "id": "F008",
    "zone_finding": "F006",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The label is flush left, with its left edge at x 170 where the game's map prints it, and the same line break. The arrow now starts at y 1035, at the end of the new short way.",
@@ -482,13 +482,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "both lines are flush left at x 170, where the game's map prints them, clear of walls"
     }
    ],
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "C-6",
    "box": [
     210,

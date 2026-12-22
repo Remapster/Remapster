@@ -551,7 +551,7 @@ class Limits(Retries):
         return t
 
     def begun(self, o):
-        with open(os.path.join(o.b.root, 'sessions', 'surveyor-r1.pid')) as fh:
+        with open(os.path.join(o.b.root, 'sessions', 'surveyor-r0.pid')) as fh:
             return os.fstat(fh.fileno()).st_mtime
 
     def test_a_run_goes_on_after_the_reset(self):
@@ -569,7 +569,7 @@ class Limits(Retries):
         self.assertEqual(p.communicate('')[0], 'has\n')     # another account is not held up
         shown = '\n'.join(C.show(self.root))
         self.assertRegex(shown, r'(?m)^usage limit \(5-hour\), goes on at \d\d:\d\d$')
-        self.assertRegex(shown, r'the surveyor, round 1.*usage limit \(5-hour\), goes on at')
+        self.assertRegex(shown, r'the surveyor, r0.*usage limit \(5-hour\), goes on at')
         until(lambda: any(x.get('commit') for x in P.read(self.b.root)))     # the cut off session's last picture, late
         self.assertRegex([x['text'] for x in P.notes(self.b.root)][-1], r'^Waiting: usage limit')
         t.join(30)

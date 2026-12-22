@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "78eeac8610e853b2318c92bfdba236644887720e",
@@ -23,22 +23,22 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "J-7/a2",
-       "severity": "med",
+       "severity": "medium",
        "category": "missing",
        "title": "Rock column in the upper tunnel is drawn as open floor"
       },
       {
        "id": "F002",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "J-7/c2",
        "severity": "low",
        "category": "design",
        "title": "Pale slivers between the pit fills and their edges"
       }
      ],
-     "notes": {},
+     "remarks": {},
      "redo": [
       "cartographer",
       "decorator",
@@ -51,7 +51,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "4b26c10e941a9fb411403a2aa32ab0479eaa9e76",
@@ -61,14 +61,14 @@
      },
      "sent_back": false,
      "findings": [],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-22",
     "how": "review 2: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
@@ -79,7 +79,7 @@
       "edges.geojson": "c92ff2aa6f0fc5cd53e9155a88a7ac41370cc6c8",
       "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
       "frame.json": "458efd0fba235411b210d1f2de91f7e20ee2a2d3",
-      "trim.json": "1b24953c293e9713204b0f4fa77e7babb9b3b9de",
+      "trim.json": "fb841f57a40f6b4d4e56466a481b5d13192d75e0",
       "walkable.geojson": "47496cc1ce509c34315064bbb0246c3f0e0b8c44"
      },
      "decorator": {
@@ -87,7 +87,7 @@
       "edges.geojson": "c92ff2aa6f0fc5cd53e9155a88a7ac41370cc6c8",
       "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
       "frame.json": "458efd0fba235411b210d1f2de91f7e20ee2a2d3",
-      "trim.json": "1b24953c293e9713204b0f4fa77e7babb9b3b9de",
+      "trim.json": "fb841f57a40f6b4d4e56466a481b5d13192d75e0",
       "walkable.geojson": "47496cc1ce509c34315064bbb0246c3f0e0b8c44"
      }
     }

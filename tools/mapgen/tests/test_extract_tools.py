@@ -43,7 +43,7 @@ def grid(u0, v0, u1, v1, h, step=0.5, **kw):
     return spans([[u, v, h] for u in np.arange(u0, u1, step) for v in np.arange(v0, v1, step)], **kw)
 
 
-TRIM = {'format': 'remapster-trim/1', 'layers': [
+TRIM = {'format': 'remapster-trim/2', 'trims': [
     {'name': 'L0', 'why': 'ground', 'target': [{'level': 0}], 'exclude': [{'source': 'sa2'}],
      'ops': [{'op': 'cut', 'above': 2.0, 'why': 'roofs'}]},
     {'name': 'L1', 'why': 'upper', 'target': [{'source': 'sa2'}], 'ops': []}]}
@@ -77,25 +77,25 @@ class TrimSchemaTests(unittest.TestCase):
 
     def test_errors_name_where(self):
         bad = json.loads(json.dumps(TRIM))
-        bad['layers'][0]['ops'] += [{'op': 'cut', 'above': 1, 'h': 3, 'why': 'x'},
+        bad['trims'][0]['ops'] += [{'op': 'cut', 'above': 1, 'h': 3, 'why': 'x'},
                                     {'op': 'drop', 'ids': ['0:1x'], 'box': [5, 0, 1, 1], 'why': 'x'},
                                     {'op': 'keep', 'idz': ['0:1'], 'why': 'x'},
                                     {'op': 'scenery', 'why': 'x'},
                                     {'op': 'drop', 'names': ['n*']},
                                     {'op': 'melt', 'why': 'x'}]
-        bad['layers'][1]['target'] = [{'source': 'sa', 'h': [3, 1]}]
-        bad['layers'].append({'name': 'L0', 'target': [{}]})
+        bad['trims'][1]['target'] = [{'source': 'sa', 'h': [3, 1]}]
+        bad['trims'].append({'name': 'L0', 'target': [{}]})
         errs = '\n'.join(XT.check_trim(bad))
         for want in ('L0.ops[1]: a cut has exactly one of above', 'L0.ops[2].ids', 'L0.ops[2].box: u0 > u1',
                      "L0.ops[3]: unknown key 'idz'", 'L0.ops[4]: scenery needs', 'L0.ops[5].why',
                      'L0.ops[6].op: one of', 'L1.target[0].source', 'L1.target[0].h: lo > hi',
-                     "L0.name: two layers named 'L0'"):
+                     "L0.name: two trims named 'L0'"):
             self.assertIn(want, errs)
 
     def test_names_and_ops_of_any_type(self):
         """A name or an op that is a list is said to be wrong; it does not crash the check."""
         for name in (['L0'], {}, None, 'L0\n'):
-            errs = XT.check_trim({**TRIM, 'layers': [{**TRIM['layers'][0], 'name': name}]})
+            errs = XT.check_trim({**TRIM, 'trims': [{**TRIM['trims'][0], 'name': name}]})
             self.assertIn('.name: letters, digits, - and _', errs[0])
         self.assertIn('.op: one of', XT.check_op('L0.ops[0]', {'op': ['cut'], 'why': 'x'})[0])
 
@@ -104,36 +104,36 @@ class TrimSchemaTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             XT.parse_path('L0..x[')
         t = XT.edit(TRIM, 'set', ['L0.ops[0].above', '3.5'])
-        self.assertEqual(t['layers'][0]['ops'][0]['above'], 3.5)
-        self.assertEqual(TRIM['layers'][0]['ops'][0]['above'], 2.0)                        # a copy
+        self.assertEqual(t['trims'][0]['ops'][0]['above'], 3.5)
+        self.assertEqual(TRIM['trims'][0]['ops'][0]['above'], 2.0)                        # a copy
         t = XT.edit(t, 'add-op', ['L1', '{"op": "drop", "names": ["roof_*"], "why": "roofs"}'])
-        self.assertEqual(t['layers'][1]['ops'][0]['names'], ['roof_*'])
+        self.assertEqual(t['trims'][1]['ops'][0]['names'], ['roof_*'])
         t = XT.edit(t, 'add-op', ['L1', '{"op": "keep", "ids": ["0:1"], "why": "tower"}', '0'])
-        self.assertEqual([o['op'] for o in t['layers'][1]['ops']], ['keep', 'drop'])
+        self.assertEqual([o['op'] for o in t['trims'][1]['ops']], ['keep', 'drop'])
         t = XT.edit(t, 'rm-op', ['L1', '0'])
-        self.assertEqual([o['op'] for o in t['layers'][1]['ops']], ['drop'])
+        self.assertEqual([o['op'] for o in t['trims'][1]['ops']], ['drop'])
         t = XT.edit(t, 'add-sel', ['L0', 'exclude', '{"box": [0, 0, 5, 5]}'])
         t = XT.edit(t, 'rm-sel', ['L0', 'exclude', '0'])
-        self.assertEqual(t['layers'][0]['exclude'], [{'box': [0, 0, 5, 5]}])
+        self.assertEqual(t['trims'][0]['exclude'], [{'box': [0, 0, 5, 5]}])
         t = XT.edit(t, 'unset', ['L0.why'])
-        self.assertNotIn('why', t['layers'][0])
-        t = XT.edit(t, 'layer', ['add', 'under', '{"target": [{"h": [-9, -3]}]}'])
-        self.assertEqual(t['layers'][-1]['target'], [{'h': [-9, -3]}])
-        t = XT.edit(t, 'layer', ['rm', 'under'])
-        self.assertEqual(len(t['layers']), 2)
+        self.assertNotIn('why', t['trims'][0])
+        t = XT.edit(t, 'add', ['under', '{"target": [{"h": [-9, -3]}]}'])
+        self.assertEqual(t['trims'][-1]['target'], [{'h': [-9, -3]}])
+        t = XT.edit(t, 'rm', ['under'])
+        self.assertEqual(len(t['trims']), 2)
         self.assertEqual(XT.check_trim(t), [])
         for action, args in (('rm-op', ['L1', '5']), ('set', ['L9.why', 'x']), ('unset', ['L0.ops[0].nothing']),
-                             ('layer', ['add', 'L0']), ('set', ['L0.ops.above', '3']),
-                             ('set', ['L0.why.x', '3']), ('layer', ['add', 'under', '[{"op": "drop"}]']),
-                             ('layer', ['add', 'under', 'why'])):
+                             ('add', ['L0']), ('set', ['L0.ops.above', '3']),
+                             ('set', ['L0.why.x', '3']), ('add', ['under', '[{"op": "drop"}]']),
+                             ('add', ['under', 'why'])):
             with self.assertRaises(SystemExit):
                 XT.edit(t, action, args)
         self.assertIn('+     "above": 3.5', XT.diff_text(TRIM, XT.edit(TRIM, 'set', ['L0.ops[0].above', '3.5'])))
 
     def test_tracing_settings(self):
-        trim = {'format': 'remapster-trim/1', 'layers': [{'name': 'L0', 'target': [{'source': 'main'}]}]}
+        trim = {'format': 'remapster-trim/2', 'trims': [{'name': 'L0', 'target': [{'source': 'main'}]}]}
         new = XT.edit(trim, 'set', ['L0.tracing.waist_yalm', '0.6'])
-        self.assertEqual(new['layers'][0]['tracing'], {'waist_yalm': 0.6})
+        self.assertEqual(new['trims'][0]['tracing'], {'waist_yalm': 0.6})
         self.assertEqual(XT.check_trim(new), [])
         self.assertIn('tracing waist_yalm 0.6', XT.show(new))
         self.assertEqual(XT.edit(new, 'unset', ['L0.tracing.waist_yalm']), trim)       # no empty object left behind
@@ -167,7 +167,7 @@ class TrimSchemaTests(unittest.TestCase):
                 self.assertEqual(run('set', 'L0.ops[0].above', '2.5', '--dry-run'), 0)
                 self.assertEqual(XT.read_file(p), TRIM)
                 self.assertEqual(run('set', 'L0.ops[0].above', '2.5'), 0)
-            self.assertEqual(XT.read_file(p)['layers'][0]['ops'][0]['above'], 2.5)
+            self.assertEqual(XT.read_file(p)['trims'][0]['ops'][0]['above'], 2.5)
             with redirect_stdout(io.StringIO()) as out, _cwd(d):
                 self.assertEqual(run('validate'), 0)
             self.assertIn('valid', out.getvalue())
@@ -196,7 +196,7 @@ class TrimSchemaTests(unittest.TestCase):
             code, text = run('set', 'L0.ops[0].above', '2.5')
             self.assertEqual(code, 0)
             self.assertIn('starting from', text)
-            self.assertEqual(XT.read_file(p)['layers'][0]['ops'][0]['above'], 2.5)
+            self.assertEqual(XT.read_file(p)['trims'][0]['ops'][0]['above'], 2.5)
             self.assertEqual(XT.read_file(os.path.join(b.zone, 'trim.json')), TRIM)
 
 
@@ -317,7 +317,7 @@ class RoomTests(unittest.TestCase):
     def test_stacked_markers_doors_and_scenery(self):
         with tempfile.TemporaryDirectory() as d:
             b = rooms_bundle(d)
-            trim = {**TRIM, 'layers': TRIM['layers'] + [{'name': 'x', 'target': [{}], 'ops': [
+            trim = {**TRIM, 'trims': TRIM['trims'] + [{'name': 'x', 'target': [{}], 'ops': [
                 {'op': 'scenery', 'ids': ['3:0', '3:1', '0:7'], 'why': 'the cabin'}]}]}
             rooms = {r['sub_area']: r for r in XT.room_geometry(b, trim)}
             self.assertEqual(rooms[2]['stacked'], {'over': [1], 'under': []})
@@ -329,7 +329,7 @@ class RoomTests(unittest.TestCase):
             # the same cabin marked by mesh name
             sc = scene(quad(0, 0, 9, 9, 0.0), quad(0, 0, 9, 9, 0.0))
             sc.placed[1].mesh, sc.ids[1] = 'sroom_wall', '3:0'
-            named = {'layers': [{'name': 'x', 'ops': [{'op': 'scenery', 'names': ['sroom_*'], 'why': 'the cabin'}]}]}
+            named = {'trims': [{'name': 'x', 'ops': [{'op': 'scenery', 'names': ['sroom_*'], 'why': 'the cabin'}]}]}
             self.assertEqual(XT.scenery_subareas(named, sc), {3})
             self.assertEqual([r['sub_area'] for r in XT.room_geometry(b, named, sc) if r['scenery']], [3])
             info = XT.brief_rooms(b, trim)
@@ -418,9 +418,9 @@ class SurfaceTests(unittest.TestCase):
         placed, _ = X.trimmed(sc, {'ops': [{'op': 'drop', 'ids': ['0:1'], 'box': small, 'overlap': True}]})
         self.assertEqual(len(placed), 2)
         self.assertIn('0:1', XT.overlap_only(sc, small))
-        t = XT.resolve_names({'layers': [{'name': 'a', 'ops': [{'op': 'scenery', 'names': ['roof_*'], 'ids': ['0:2']}]}]},
+        t = XT.resolve_names({'trims': [{'name': 'a', 'ops': [{'op': 'scenery', 'names': ['roof_*'], 'ids': ['0:2']}]}]},
                              sc)
-        self.assertEqual(t['layers'][0]['ops'][0], {'op': 'scenery', 'ids': ['0:2', '0:1']})
+        self.assertEqual(t['trims'][0]['ops'][0], {'op': 'scenery', 'ids': ['0:2', '0:1']})
 
 
 @unittest.skipUnless(HAVE_GL, 'needs moderngl and a headless EGL context')
@@ -541,7 +541,7 @@ class FilterTests(unittest.TestCase):
                 mock.patch.object(texture, 'context', lambda: SimpleNamespace(release=lambda: None)), \
                 mock.patch.dict(os.environ), redirect_stdout(io.StringIO()) as out:
             os.environ.pop('REMAPSTER_SANDBOX', None)
-            self.assertFalse(X.main(['view', '230', '--layer', 'L0', '--px', '512', *args]))
+            self.assertFalse(X.main(['view', '230', '--trim', 'L0', '--px', '512', *args]))
         self.out = out.getvalue()
         path = self.out.splitlines()[0]
         with Image.open(path) as im:
@@ -585,7 +585,7 @@ class FilterTests(unittest.TestCase):
 
 
 # The trim 230 had on 2026-12-20 (58dbb5c5): it stays here, whatever the finished map's trim is now.
-TRIM_230 = {'format': 'remapster-trim/1', 'layers': [
+TRIM_230 = {'format': 'remapster-trim/2', 'trims': [
     {'name': 'L0', 'why': 'the streets and the ground floors',
      'target': [{'source': 'main', 'level': 0}, {'source': 'sub', 'level': 0}],
      'ops': [{'op': 'cut', 'above': 2, 'why': 'roofs, upper storeys and arcade tops'}]},
@@ -674,7 +674,7 @@ class TrimArgTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             b = SimpleNamespace(zone=d)
             for which in ('scratch/t3.json', 'zones', os.path.join(d, 'none.json'), d):
-                with self.assertRaisesRegex(SystemExit, '--trim: no file'):
+                with self.assertRaisesRegex(SystemExit, '--trim-file: no file'):
                     X.trim_arg(b, which)
             p = os.path.join(d, X.TRIM)
             open(p, 'w').close()

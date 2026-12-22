@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-21",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-21",
      "reviewed": {
       "decor.svg": "f635351a4f5cf2322e048746860382c813aab99a",
@@ -23,15 +23,15 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "H-8/a3",
-       "severity": "med",
+       "severity": "medium",
        "category": "readability",
        "title": "The arrow of the middle tower does not start at the tower and runs 226 px over other terraces"
       },
       {
        "id": "F002",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "F-9/b4",
        "severity": "low",
        "category": "readability",
@@ -39,7 +39,7 @@
       },
       {
        "id": "F003",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "K-8/a1",
        "severity": "low",
        "category": "correctness",
@@ -47,30 +47,30 @@
       },
       {
        "id": "F004",
-       "agent": "compose",
+       "role": "compose",
        "cell": "K-6/c3",
-       "severity": "med",
+       "severity": "medium",
        "category": "design",
        "title": "The sea fades out before it reaches its coast line"
       },
       {
        "id": "F005",
-       "agent": "data",
+       "role": "data",
        "cell": "H-6/a3",
-       "severity": "med",
+       "severity": "medium",
        "category": "correctness",
        "title": "Seven exits say (Map #1) without a source"
       },
       {
        "id": "F006",
-       "agent": "data",
+       "role": "data",
        "cell": "H-8",
        "severity": "low",
        "category": "correctness",
        "title": "The zone's name is spelled differently from the game's map"
       }
      ],
-     "notes": {},
+     "remarks": {},
      "redo": [
       "decorator",
       "compose"
@@ -81,7 +81,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-21",
      "reviewed": {
       "decor.svg": "a43f69d515e9b8364a40a81a7cc6a60bfcdb5324",
@@ -93,23 +93,23 @@
      "findings": [
       {
        "id": "F004",
-       "agent": "compose",
+       "role": "compose",
        "cell": "K-6/c3",
-       "severity": "med",
+       "severity": "medium",
        "category": "design",
        "title": "The sea fades out before it reaches its coast line"
       },
       {
        "id": "F005",
-       "agent": "data",
+       "role": "data",
        "cell": "H-6/a3",
-       "severity": "med",
+       "severity": "medium",
        "category": "correctness",
        "title": "Seven exits say (Map #1) without a source"
       },
       {
        "id": "F006",
-       "agent": "data",
+       "role": "data",
        "cell": "H-8",
        "severity": "low",
        "category": "correctness",
@@ -117,21 +117,21 @@
       },
       {
        "id": "F007",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "H-8/b4",
        "severity": "low",
        "category": "readability",
        "title": "Two leaders start in the middle of their tower and cover its drawing"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-21",
     "how": "review 2: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
@@ -142,7 +142,7 @@
       "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
       "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
       "frame.json": "08da87c97752037a5c89b39bb7e033d732b4f6c2",
-      "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b",
+      "trim.json": "c23b757e3ab1434a1c2c56afeb17d4eb9e69a1d3",
       "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
      },
      "decorator": {
@@ -150,7 +150,7 @@
       "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
       "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
       "frame.json": "08da87c97752037a5c89b39bb7e033d732b4f6c2",
-      "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b",
+      "trim.json": "c23b757e3ab1434a1c2c56afeb17d4eb9e69a1d3",
       "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
      }
     }

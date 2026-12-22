@@ -43,7 +43,7 @@ class Base(unittest.TestCase):
                    steps=[{'step': 'data', 'start': '2026-12-20T09:00:00', 's': 60.0, 'ok': True},
                           {'step': 'lock wait', 'role': 'surveyor', 'start': '2026-12-20T09:01:00', 's': 5.0}],
                    roles={'surveyor': {'session': 's1', 'runs': [
-                       {'round': 1, 'why': 'build', 'start': '2026-12-20T09:02:00', 'end': '2026-12-20T09:12:00',
+                       {'round': 0, 'why': 'build', 'start': '2026-12-20T09:02:00', 'end': '2026-12-20T09:12:00',
                         'wall_s': 600, 'cost_usd': 1.5, 'num_turns': 30, 'launched': 'claude-p'}]}})
         SN.save(self.b, doc)
         put(os.path.join(self.b.root, 'agent-in', 'out', 'drawing.svg'), MAP)
@@ -52,9 +52,9 @@ class Base(unittest.TestCase):
         put(os.path.join(self.b.cache, 'ref', 'art.png'))
         put(os.path.join(self.b.zone, 'heightmap.L0.webp'))
         put(os.path.join(self.b.zone, 'findings.json'), json.dumps({'findings': [
-            {'id': 'F001', 'agent': 'cartographer', 'severity': 'med', 'status': 'fixed', 'title': 'a wall',
+            {'id': 'F001', 'role': 'cartographer', 'severity': 'medium', 'status': 'fixed', 'title': 'a wall',
              'history': history((1, 'open'), (2, 'fixed'), (3, 'open'), (4, 'fixed'))},
-            {'id': 'F002', 'agent': 'decorator', 'severity': 'low', 'status': 'open', 'title': 'a label',
+            {'id': 'F002', 'role': 'decorator', 'severity': 'low', 'status': 'open', 'title': 'a label',
              'history': history((2, 'open'))}],
             'rounds': [{'loop': 1, 'round': k, 'summary': f'review {k}'} for k in (1, 2, 3, 4)]}))
         self.listed = os.path.join(self.repo, 'ui.repos')
@@ -291,19 +291,19 @@ class Board(Base):
     what an old run.json, without the newer fields, shows (nothing)."""
     def doc(self, **kw):
         doc = {'state': 'review', 'repo': self.repo, 'roles': {
-            'surveyor': {'runs': [run('surveyor', 1, '2026-12-20T09:02:00', '2026-12-20T09:12:00', 600)]},
+            'surveyor': {'runs': [run('surveyor', 0, '2026-12-20T09:02:00', '2026-12-20T09:12:00', 600)]},
             'cartographer': {'runs': [
-                run('cartographer', 1, '2026-12-20T09:13:00', '2026-12-20T09:33:00', 1200),
-                run('cartographer', 2, '2026-12-20T09:50:00', '2026-12-20T09:55:00', 300, 'findings')]},
-            'decorator': {'runs': [run('decorator', 1, '2026-12-20T09:34:00', '2026-12-20T09:40:00', 360)]},
-            'reviewer': {'runs': [run('reviewer', 1, '2026-12-20T09:42:00', '2026-12-20T09:49:00', 400, 'review')]}},
-            'rounds': [{'loop': 1, 'n': 1, 'review': {'counts': {'med': 1}}}, {'loop': 1, 'n': 2, 'review': {}}]}
+                run('cartographer', 0, '2026-12-20T09:13:00', '2026-12-20T09:33:00', 1200),
+                run('cartographer', 1, '2026-12-20T09:50:00', '2026-12-20T09:55:00', 300, 'findings')]},
+            'decorator': {'runs': [run('decorator', 0, '2026-12-20T09:34:00', '2026-12-20T09:40:00', 360)]},
+            'reviewer': {'runs': [run('reviewer', 0, '2026-12-20T09:42:00', '2026-12-20T09:49:00', 400, 'review')]}},
+            'rounds': [{'loop': 1, 'n': 1, 'review': {'counts': {'medium': 1}}}, {'loop': 1, 'n': 2, 'review': {}}]}
         doc.update(kw)
         return doc
 
     def ticket(self, **kw):
         return {'name': '1-00000000000000000005-77.json', 'state': 'waiting', 'root': os.path.abspath(self.b.root),
-                'role': 'decorator', 'round': 2, 'since': 1.0, 'limit': 4, **kw}
+                'role': 'decorator', 'round': 0, 'since': 1.0, 'limit': 4, **kw}
 
     def test_revisions_and_times(self):
         got = ui.role_runs(self.doc(), None)
@@ -318,7 +318,7 @@ class Board(Base):
 
     def test_only_the_session_at_work_is_live(self):
         doc = self.doc()
-        doc['roles']['reviewer']['runs'].append(run('reviewer', 2, '2026-12-20T09:57:00', why='review'))
+        doc['roles']['reviewer']['runs'].append(run('reviewer', 1, '2026-12-20T09:57:00', why='review'))
         got = ui.role_runs(doc, 'reviewer')['reviewer']['runs']
         self.assertEqual([(x['r'], x['live']) for x in got], [(0, False), (1, True)])
         self.assertGreater(got[1]['s'], 0)
@@ -337,13 +337,13 @@ class Board(Base):
 
     def test_a_ticket_in_the_queue(self):
         got = ui.queued(self.b, self.doc(), 'decorator', self.ticket(), self.b.zone)
-        self.assertEqual(got, {'role': 'decorator', 'order': '1-00000000000000000005-77.json', 'rev': 1, 'retry': None,
+        self.assertEqual(got, {'role': 'decorator', 'order': '1-00000000000000000005-77.json', 'rev': 0, 'retry': None,
                                'until': None, 'usage': None})
 
     def test_a_usage_limit_says_when_it_goes_on(self):
         doc = self.doc()
         until = time.time() + 3600
-        doc['roles']['decorator']['runs'].append({**run('decorator', 2, None), 'limit': {'ns': 7, 'until': until}})
+        doc['roles']['decorator']['runs'].append({**run('decorator', 1, None), 'limit': {'ns': 7, 'until': until}})
         got = ui.queued(self.b, doc, 'decorator', self.ticket(usage='usage limit (weekly), goes on Thu 24 Dec'), self.b.zone)
         self.assertEqual((got['until'], got['usage']), (until, 'usage limit (weekly), goes on Thu 24 Dec'))
         doc['roles']['decorator']['runs'][-1]['limit']['until'] = time.time() - 5          # over: nothing to say
@@ -351,7 +351,7 @@ class Board(Base):
 
     def test_a_retry_goes_first(self):
         doc = self.doc()
-        doc['roles']['decorator']['runs'].append({**run('decorator', 2, '2026-12-20T09:56:00'),
+        doc['roles']['decorator']['runs'].append({**run('decorator', 1, '2026-12-20T09:56:00'),
                                                   'retry': {'n': 2, 'of': 3, 'ns': 1234}})
         got = ui.queued(self.b, doc, 'decorator', None, self.b.zone)      # crashed, its ticket not taken yet
         self.assertEqual((got['role'], got['order'], got['rev'], got['retry']), ('decorator', f'0-{1234:020d}', 1,
@@ -373,7 +373,7 @@ class Board(Base):
     def test_the_role_after(self):
         self.assertEqual([ui.following(r) for r in (None, 'surveyor', 'cartographer', 'decorator')],
                          ['surveyor', 'cartographer', 'decorator', 'reviewer'])
-        self.assertEqual(ui.following('reviewer', {'items': [{'agent': 'surveyor', 'status': 'open'}]}), 'surveyor')
+        self.assertEqual(ui.following('reviewer', {'items': [{'role': 'surveyor', 'status': 'open'}]}), 'surveyor')
 
     def test_a_run_on_the_board(self):
         SN.save(self.b, self.doc())
@@ -464,12 +464,12 @@ class Phases(Base):
         self.assertEqual(got['phases']['debrief']['asked'], None)            # as #166 writes it: no count until the end
 
     def test_the_debrief_over_in_two_parts(self):
-        steps = [{'step': 'debrief', 's': 11.2, 'ok': True, 'cost_usd': 0.21, 'sessions': 4, 'from_notes': 0, 'part': 1},
-                 {'step': 'debrief', 's': 5.0, 'ok': True, 'cost_usd': 0.09, 'sessions': 2, 'from_notes': 0, 'part': 2}]
+        steps = [{'step': 'debrief', 's': 11.2, 'ok': True, 'cost_usd': 0.21, 'sessions': 4, 'from_reports': 0, 'part': 1},
+                 {'step': 'debrief', 's': 5.0, 'ok': True, 'cost_usd': 0.09, 'sessions': 2, 'from_reports': 0, 'part': 2}]
         got = self.summary(state='ended', steps=SN.load(self.b)['steps'] + steps,
                            debrief={'state': 'done', 'part': 2, 'how': 'ended', 'start': ago(9), 'end': ago(4)})
         x = got['phases']['debrief']
-        self.assertEqual((got['lane'], x['live'], x['state'], x['s'], x['part'], x['sessions'], x['from_notes'], x['error']),
+        self.assertEqual((got['lane'], x['live'], x['state'], x['s'], x['part'], x['sessions'], x['from_reports'], x['error']),
                          ('done', False, 'done', 16.2, 2, 6, 0, None))
         self.assertAlmostEqual(x['cost'], 0.30)
 
@@ -495,7 +495,7 @@ class Phases(Base):
     def test_a_finished_map_of_a_failed_zone_run_is_due_again(self):
         """Its sessions stay open for the zone run's next debrief: its part is over, with its time, and it is completed."""
         got = self.summary(state='ended', steps=[{'step': 'debrief', 's': 9.0, 'ok': True, 'cost_usd': 0.1, 'sessions': 4,
-                                                  'from_notes': 1, 'part': 1}],
+                                                  'from_reports': 1, 'part': 1}],
                            debrief={'state': 'due', 'part': 1, 'how': 'ended', 'start': ago(30), 'end': ago(20), 'asked': 4,
                                     'answered': 3})
         x = got['phases']['debrief']
@@ -549,10 +549,10 @@ class ZoneReview(Base):
 
     def reviewed(self):
         put(os.path.join(self.repo, 'zones', '900', 'review.json'), json.dumps({'findings': [
-            {'id': 'F001', 'map': '900/0', 'agent': 'cartographer', 'severity': 'med', 'status': 'fixed', 'title': 'stairs',
-             'history': [{'loop': 1, 'round': 1, 'by': 'zone-reviewer', 'status': 'open', 'text': '.'},
-                         {'loop': 1, 'round': 2, 'by': 'zone-reviewer', 'status': 'fixed', 'text': '.'}]}],
-            'rounds': [{'loop': 1, 'round': 1, 'sent': {'900/0': 2}}, {'loop': 1, 'round': 2, 'end': 'no open med+'}]}))
+            {'id': 'F001', 'map': '900/0', 'role': 'cartographer', 'severity': 'medium', 'status': 'fixed', 'title': 'stairs',
+             'history': [{'loop': 1, 'round': 0, 'by': 'zone-reviewer', 'status': 'open', 'text': '.'},
+                         {'loop': 1, 'round': 1, 'by': 'zone-reviewer', 'status': 'fixed', 'text': '.'}]}],
+            'rounds': [{'loop': 1, 'round': 0, 'sent': {'900/0': 2}}, {'loop': 1, 'round': 1, 'end': 'no open medium+'}]}))
 
     def entry(self):
         got = [r for r in ui.runs_json(self.listed)['runs'] if r.get('kind') == 'zone']
@@ -578,32 +578,32 @@ class ZoneReview(Base):
 
     def test_at_work_with_its_reviewer_alone(self):
         self.held()
-        self.zone_run(state='review', review={'loop': 1, 'round': 1, 'of': 8})
+        self.zone_run(state='review', review={'loop': 1, 'round': 0, 'of': 8})
         z = ui.ZR.ZoneBundle('900', self.repo)
         SN.save(z, {'roles': {'zone-reviewer': {'runs': [
-            {'round': 1, 'start': '2026-12-22T09:30:00', 'launched_at': '2026-12-22T09:30:00', 'launched': 'claude-p'}]}}})
+            {'round': 0, 'start': '2026-12-22T09:30:00', 'launched_at': '2026-12-22T09:30:00', 'launched': 'claude-p'}]}}})
         with unittest.mock.patch.object(ui, 'session_of', lambda b: 'zone-reviewer' if b.root.endswith('zone') else None):
             got = self.entry()
         self.assertEqual((got['lane'], got['session'], list(got['roles']), got['review']['round'], got['queue']),
-                         ('work', 'zone-reviewer', ['zone-reviewer'], 1, None))
+                         ('work', 'zone-reviewer', ['zone-reviewer'], 0, None))
         self.assertTrue(got['roles']['zone-reviewer']['runs'][0]['live'])
 
     def test_waits_for_a_place_between_two_reviews(self):
         self.held()
-        self.zone_run(state='review', review={'loop': 1, 'round': 2, 'of': 8})
+        self.zone_run(state='review', review={'loop': 1, 'round': 1, 'of': 8})
         got = self.entry()
         self.assertEqual((got['lane'], got['queue']['behind']), ('queue', False))
         self.assertTrue(got['queue']['order'].startswith('2-'))
 
     def test_done(self):
-        self.zone_run(state='ended', ended='2026-12-22T10:00:00', review={'loop': 1, 'round': 2, 'of': 8, 'end': 'no open med+'})
+        self.zone_run(state='ended', ended='2026-12-22T10:00:00', review={'loop': 1, 'round': 1, 'of': 8, 'end': 'no open medium+'})
         self.reviewed()
         got = self.entry()
         self.assertEqual((got['lane'], got['reviews'], got['left'], got['end']),
-                         ('done', 2, 'no open med+', {'at': '2026-12-22T10:00:00', 'how': 'no open med+'}))
+                         ('done', 2, 'no open medium+', {'at': '2026-12-22T10:00:00', 'how': 'no open medium+'}))
         page = ui.zone_run_json(self.listed, self.w, '900')
         self.assertEqual([(r['round'], r['raised'], r['closed'], r['sent'], r['end']) for r in page['findings']['rounds']],
-                         [(1, ['F001'], [], ['900/0'], None), (2, [], ['F001'], [], 'no open med+')])
+                         [(0, ['F001'], [], ['900/0'], None), (1, [], ['F001'], [], 'no open medium+')])
         self.assertEqual(page['findings']['items'][0]['map'], '900/0')
         self.assertEqual(page['maps']['900/0']['state'], 'waiting')
 
@@ -632,7 +632,7 @@ class ZoneReview(Base):
 
     def test_the_zones_debrief_at_work(self):
         self.held()                                       # a zone run, or `mapgen debrief <zone>`: both say debrief
-        self.zone_run(state='debrief', review={'loop': 1, 'round': 2, 'of': 8, 'end': 'no open med+'},
+        self.zone_run(state='debrief', review={'loop': 1, 'round': 1, 'of': 8, 'end': 'no open medium+'},
                       debrief={'start': ago(20), 'asked': 29, 'answered': 11})
         got = self.entry()
         x = got['phases']['debrief']
@@ -642,14 +642,14 @@ class ZoneReview(Base):
         self.assertEqual(self.entry()['phases']['debrief']['live'], False)
 
     def test_the_zones_debrief_over(self):
-        self.zone_run(state='ended', ended='2026-12-22T10:00:00', review={'loop': 1, 'round': 2, 'of': 8, 'end': 'no open med+'},
+        self.zone_run(state='ended', ended='2026-12-22T10:00:00', review={'loop': 1, 'round': 1, 'of': 8, 'end': 'no open medium+'},
                       debrief={'part': 1, 'start': '2026-12-22T09:59:00', 's': 38.0, 'cost_usd': 1.48, 'sessions': 29,
-                               'from_notes': 0, 'asked': 29, 'answered': 29})
+                               'from_reports': 0, 'asked': 29, 'answered': 29})
         z = ui.ZR.ZoneBundle('900', self.repo)            # the zone reviewer's own step: a part of the whole
         SN.save(z, {'roles': {}, 'steps': [{'step': 'debrief', 's': 38.0, 'cost_usd': 0.06, 'sessions': 1, 'part': 1}],
                     'debrief': {'state': 'done', 'part': 1, 'how': 'ended', 'asked': 1, 'answered': 1}})
         x = self.entry()['phases']['debrief']
-        self.assertEqual((x['live'], x['state'], x['s'], x['cost'], x['sessions'], x['from_notes']),
+        self.assertEqual((x['live'], x['state'], x['s'], x['cost'], x['sessions'], x['from_reports']),
                          (False, 'done', 38.0, 1.48, 29, 0))
 
     def test_its_page(self):

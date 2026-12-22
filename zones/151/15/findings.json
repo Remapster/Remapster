@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "151/15",
  "next_id": 2,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:55Z",
    "reviewed": {
     "decor.svg": "cffa42a891cdce187517551e306878d0ba82bfc7",
@@ -39,7 +39,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-9/d4",
    "box": [
     1049,
@@ -55,13 +55,13 @@
    "category": "correctness",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "shrine statue stands 3 px too far north on its dais",
    "text": "shrine-statue is drawn at (1056, 1187). The halls height map has the statue's peak (-19.4 yalm) at (1056, 1190), and the texture shows the dark statue there. The dais top (-22.3) goes on south to about y 1195, but shrine-dais ends at y 1192. Right: the statue centred at (1056, 1190), and the closed south end of the dais at about y 1195, still clear of the room's wall at y 1197.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,7 +8,7 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [
+   "new_remarks": [
     "surveyor:airship-decks",
     "surveyor:terminal-rooms",
     "cartographer:airship-decks",
@@ -17,7 +17,7 @@
    ],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "38169c699057d83389cd53bf6ab887ad812b20b4",
@@ -29,14 +29,14 @@
      "findings": [
       {
        "id": "F020",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "F-8/d4",
        "severity": "low",
        "category": "correctness",
        "title": "The inner ring arc stops just short of the bridge wall"
       }
      ],
-     "notes": {
+     "remarks": {
       "cartographer:airship-decks": "7447dc4a9e7b",
       "cartographer:terminal-rooms": "8f6389053ce1",
       "decorator:terminal-counters": "672eb99d551b",
@@ -55,7 +55,7 @@
      "cartographer:terminal-rooms",
      "decorator:terminal-counters"
     ],
-    "notes": {
+    "remarks": {
      "surveyor:airship-decks": "7447dc4a9e7b",
      "surveyor:terminal-rooms": "9ada59381711",
      "cartographer:airship-decks": "7447dc4a9e7b",
@@ -66,24 +66,24 @@
      "surveyor": {
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
       "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
-      "surveyor.notes.json": "12b6fda16cab33030ce6a9764fe7065c00d260d7",
+      "surveyor.feedback.json": "21d1d0ef0675a3c02010c17e12bee98835878262",
       "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
      },
      "cartographer": {
-      "cartographer.notes.json": "37808a46f089f56f578de016bc2e3a58c9e68ab3",
+      "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
       "edges.geojson": "b094761b8581f43dbe8ffee6bc614886b00e375c",
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
       "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
-      "trim.json": "a131b40139c31fabf556fb1a4498e52f71b41229",
+      "trim.json": "934a3a38fa3192cdf14c5d95f0188dcfa90149f0",
       "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
      },
      "decorator": {
-      "decorator.notes.json": "1e89affa94857d45d0f765a83b9b790c25c0d5e6",
+      "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
       "drawing.svg": "8fa2e0160357879be2376a8b7718f6d6f959c21c",
       "edges.geojson": "b094761b8581f43dbe8ffee6bc614886b00e375c",
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
       "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
-      "trim.json": "a131b40139c31fabf556fb1a4498e52f71b41229",
+      "trim.json": "934a3a38fa3192cdf14c5d95f0188dcfa90149f0",
       "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
      }
     }

@@ -9,12 +9,12 @@ probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartog
 `agent-out <map>` takes its outputs into zones/ (the surveyor's once its cover check passes). `drawsheet <map> <name> [--against map.png ...]` writes the owner's local review sheet
 for the composed map into the run's review/<name>/, and `picture <map>` the committed picture for the map's pull request,
 zones/<zone>/<id>/renders/map.webp (SPEC 21). `notes <map>` checks the map's notes and status files (SPEC 18), `stale <map>` lists
-the roles whose inputs changed since they ran, `notes approve <map> --role R --by WHO (--what ANSWER | --pr URL)` records
-the owner's approval by hand (merging the pull request needs none), `notes pending <map> --role R --by WHO --what WHY` a
-role's inputs and outputs (SPEC 21) and `notes add
+the roles whose inputs changed since they ran, `feedback approve <map> --role R --by WHO (--what ANSWER | --pr URL)` records
+the owner's approval by hand (merging the pull request needs none), `feedback pending <map> --role R --by WHO --what WHY` a
+role's inputs and outputs (SPEC 21) and `feedback add
 <map> --role R --by WHO --id ID --kind K --text T --why W [--box ...]` a person's note. `next <map>` says what step comes
 next on the map, review loop included, and `review <map> --by WHO` starts a new review loop on a finished map (SPEC
-27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `findings list <map> [--agent R] [--open]
+27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `findings list <map> [--role R] [--open]
 [--status S] [--cell C]` prints the map's findings as the round messages quote them, `findings reply <map> F012 --by WHO
 --text T [--status S] [--severity V]` adds a person's word to one, which settles it, `findings render <map>` writes
 review.md into the run's review/, and `findings migrate <map>` moves the reviews of before
@@ -206,19 +206,12 @@ def final_compose(bundle):
 
 
 def findings_main(a, p):
-    """`mapgen findings list | reply | render | migrate` (tooling plan C.3)."""
+    """`mapgen findings list | reply | render` (tooling plan C.3)."""
     from . import findings as F
     how, rest = a.maps[0] if a.maps else '', a.maps[1:]
-    if not {'list': len(rest) == 1, 'reply': len(rest) == 2, 'render': rest, 'migrate': rest}.get(how):
-        p.error('findings list <map> [--agent R] [--open] [--status S] [--cell C] | reply <map> F012 --by WHO --text T '
-                '[--status S] [--severity V] | render <map> | migrate <map> ...')
-    if how == 'migrate':
-        from . import findings_migrate
-        for m in rest:
-            table = findings_migrate.migrate(Bundle(m), a.by or 'runner')
-            print(f'{m}: ' + (f'{len(table)} old ids are now {len(set(table.values()))} findings in findings.json: '
-                              + ', '.join(f'{k} {v}' for k, v in table.items()) if table else 'nothing to migrate'))
-        return 0
+    if not {'list': len(rest) == 1, 'reply': len(rest) == 2, 'render': rest}.get(how):
+        p.error('findings list <map> [--role R] [--open] [--status S] [--cell C] | reply <map> F012 --by WHO --text T '
+                '[--status S] [--severity V] | render <map>')
     if how == 'render':
         from .imgio import atomic_write
         for m in rest:
@@ -235,10 +228,10 @@ def findings_main(a, p):
         F.person(doc, rest[1], a.by, a.text, status=a.status, severity=a.severity)
         F.save(b, doc)
         f = F.find(doc, rest[1])
-        print(f'{b.map}: {f["id"]} ({f["severity"]}, for the {f["agent"]}, {f["status"]}): {a.by}\'s word added')
+        print(f'{b.map}: {f["id"]} ({f["severity"]}, for the {f["role"]}, {f["status"]}): {a.by}\'s word added')
         return 0
     try:
-        found = F.select(doc, agent=a.agent, open_only=a.open, cell=a.cell, status=a.status)
+        found = F.select(doc, role=a.role, open_only=a.open, cell=a.cell, status=a.status)
     except ValueError as e:
         p.error(str(e))
     if found:
@@ -312,6 +305,9 @@ def main(argv=None):
     if argv[:1] == ['filters']:
         from . import filteruse
         return filteruse.main(argv[1:])
+    if argv[:1] == ['new-terms']:
+        from . import newterms
+        return newterms.main(argv[1:])
     if argv[:1] == ['move-names']:
         from . import movenames
         return movenames.main(argv[1:])
@@ -319,48 +315,47 @@ def main(argv=None):
         from . import ui
         return ui.main(argv[1:])
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
-    p.add_argument('stage', choices=STAGES + ['setup', 'all', 'debrief', 'regress', 'build-recast', 'texprobe', 'agent-in',
+    p.add_argument('stage', metavar='command', choices=STAGES + ['setup', 'debrief', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
-                                                'gallery', 'extract', 'drawsheet', 'picture', 'notes', 'stale', 'workdir',
+                                                'gallery', 'extract', 'drawsheet', 'picture', 'feedback', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
-                                                'trim', 'zones', 'cut', 'move-names'],
+                                                'trim', 'zones', 'cut', 'move-names', 'new-terms'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
-    p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> (its one map) or <zone>/<game map id>; <zone>_<n> is Remapster\'s map n (regress: '
+    p.add_argument('maps', nargs='*', help='feedback: optionally `approve`, `pending` or `add` first; map keys: <zone> (its one map) or <zone>/<game map id>; <zone>_<n> is Remapster\'s map n (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', help='FFXI install folder (read-only; default $FFXI_DIR or local.settings.json)')
-    p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator', 'reviewer'],
+    p.add_argument('--role', choices=['surveyor', 'cartographer', 'decorator', 'reviewer', 'data', 'compose'],
                    help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21); '
-                   'notes add: whose notes (reviewer: for the reviewer to check, SPEC 27)')
+                   'feedback add: whose feedback (reviewer: for the reviewer to check, SPEC 27); findings list: who fixes it, data and '
+                   'compose too (default: cartographer; findings list: all)')
     p.add_argument('--step', action='store_true', help=argparse.SUPPRESS)       # `run` as a step of `wait`
     p.add_argument('--lean', action='store_true', help=argparse.SUPPRESS)       # `--step` of a zone's map
-    p.add_argument('--by', help='notes approve, notes pending, notes add, review, fresh, accept, reruns, decide, findings reply: who records it')
-    p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why; '
+    p.add_argument('--by', help='feedback approve, feedback pending, feedback add, review, fresh, accept, reruns, decide, findings reply: who records it')
+    p.add_argument('--what', help='feedback approve: the owner\'s answer, when approved by hand; feedback pending: why; '
                    'decide: the decision')
-    p.add_argument('--pr', help='notes approve: the pull request whose merge is the approval')
-    p.add_argument('--id', help='notes add: the note\'s id')
-    p.add_argument('--kind', help='notes add: exclude, floor, review, draw, note, ... (notes.py)')
-    p.add_argument('--finding', action='append', metavar='ID', help='notes add: the finding the note is about (F012); may '
+    p.add_argument('--pr', help='feedback approve: the pull request whose merge is the approval')
+    p.add_argument('--id', help='feedback add: the note\'s id')
+    p.add_argument('--kind', help='feedback add: exclude, floor, review, draw, note, ... (notes.py)')
+    p.add_argument('--finding', action='append', metavar='ID', help='feedback add: the finding the note is about (F012); may '
                    'be repeated')
-    p.add_argument('--agent', choices=['surveyor', 'cartographer', 'decorator', 'data', 'compose'], help='findings '
-                   'list: only those for this one')
     p.add_argument('--open', action='store_true', help='findings list: only the open ones')
     p.add_argument('--cell', help='findings list: only those in or over this cell (H-9) or sub-cell (H-9/b3)')
     p.add_argument('--status', choices=['open', 'fixed', 'withdrawn', 'accepted'], help='findings list: only these; '
                    'findings reply: set it')
-    p.add_argument('--severity', choices=['critical', 'high', 'med', 'low'], help='findings reply: set it')
-    p.add_argument('--text', help='findings reply: what you have to say; notes add: the instruction, in your own words; a place in it is kept as written, so say px '
+    p.add_argument('--severity', choices=['critical', 'high', 'medium', 'low'], help='findings reply: set it')
+    p.add_argument('--text', help='findings reply: what you have to say; feedback add: the instruction, in your own words; a place in it is kept as written, so say px '
                    '(2048 px map) or map units')
-    p.add_argument('--why', help='notes add: the reason for it; review: why the map is reviewed again; accept: why the '
+    p.add_argument('--why', help='feedback add: the reason for it; review: why the map is reviewed again; accept: why the '
                    'failure is let through; decide: why')
     p.add_argument('--again', action='store_true', help='review: the review that stopped because its reviewer did not look '
                    'at enough cells goes back to it once more')
     p.add_argument('--cap', type=int, help='reruns: extra runs per failed stage per review loop (the owner\'s; default '
                    '3, SPEC 22.7)')
-    p.add_argument('--reason', help='notes add, kind floor: why the floor is not walkable')
-    p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='notes add: applies to a box, in map units (a place in px, from a drawing or a report, divided by 4)')
-    p.add_argument('--sub-area', type=int, help='notes add: applies to a sub-area')
-    p.add_argument('--feature', help='notes add: applies to a feature id')
+    p.add_argument('--reason', help='feedback add, kind floor: why the floor is not walkable')
+    p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='feedback add: applies to a box, in map units (a place in px, from a drawing or a report, divided by 4)')
+    p.add_argument('--sub-area', type=int, help='feedback add: applies to a sub-area')
+    p.add_argument('--feature', help='feedback add: applies to a feature id')
     p.add_argument('--preview', action='store_true', help='compose: write only the agent preview, agent-in/preview/map.png')
     p.add_argument('--no-labels', action='store_true', help='compose: draw no labels, exits included, and leave the '
                    'ornament file alone (the walkable drawing step)')
@@ -368,8 +363,6 @@ def main(argv=None):
     p.add_argument('--force', action='store_true', help='agent-in: start the sandbox over, discarding out/, scratch/, '
                    'views/ and previous/ (a plain agent-in refreshes it and keeps them); archive, fresh: the agent that '
                    'has its sandbox and has not finished is dead')
-    p.add_argument('--from-failed', action='store_true', help='agent-in: the same as a plain agent-in, which keeps the '
-                   'failed attempt in out/ (kept for old commands)')
     p.add_argument('--done', metavar='ROLE', help='advance, run: the role whose agent, started by hand, has finished (the '
                    'launcher writes <run>/sessions/<role>.done instead)')
     p.add_argument('--launcher', choices=['claude-p', 'agent-tool', 'fake'], help='run, wait: how the roles are started; '
@@ -381,6 +374,9 @@ def main(argv=None):
     p.add_argument('--smoke', action='store_true', help='doctor: also ask claude for one short answer')
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
+    if a.role in ('data', 'compose') and a.stage != 'findings':
+        p.error(f'--role {a.role}: only for findings list')
+    a.role = a.role or (None if a.stage == 'findings' else 'cartographer')
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
     if a.stage == 'zones':
         for path in zonefile.write(Client(a.client), [int(z) for z in a.maps]) or ['every zone.json is up to date']:
@@ -436,10 +432,10 @@ def main(argv=None):
         return 0
     if a.stage == 'findings':
         return findings_main(a, p)
-    if a.stage == 'notes' and a.maps[:1] == ['add']:
+    if a.stage == 'feedback' and a.maps[:1] == ['add']:
         from . import notes
         if len(a.maps) != 2:
-            p.error('notes add <map> --role R --by WHO --id ID --kind K --text T --why W [--box U0 V0 U1 V1 | '
+            p.error('feedback add <map> --role R --by WHO --id ID --kind K --text T --why W [--box U0 V0 U1 V1 | '
                     '--sub-area N | --feature F] [--reason R] [--finding F012]')
         applies = {k: v for k, v in (('box', a.box), ('sub_area', a.sub_area), ('feature', a.feature)) if v is not None}
         n = notes.add_note(Bundle(a.maps[1]), a.role, {'id': a.id, 'by': a.by, 'kind': a.kind, 'text': a.text,
@@ -447,23 +443,23 @@ def main(argv=None):
                                                         **({'reason': a.reason} if a.reason else {})})
         print(f'{a.maps[1]}: {a.role} note {n["id"]} ({n["kind"]}) added by {n["by"]} on {n["at"]}')
         return 0
-    if a.stage == 'notes' and a.maps[:1] in (['approve'], ['pending']):
+    if a.stage == 'feedback' and a.maps[:1] in (['approve'], ['pending']):
         from . import notes
         if len(a.maps) != 2 or not a.by:
-            p.error('notes approve <map> --role R --by WHO (--what ANSWER | --pr URL); '
-                    'notes pending <map> --role R --by WHO --what WHY')
+            p.error('feedback approve <map> --role R --by WHO (--what ANSWER | --pr URL); '
+                    'feedback pending <map> --role R --by WHO --what WHY')
         b = Bundle(a.maps[1])
         if a.maps[0] == 'approve':
             e = notes.approve(b, a.role, a.by, a.what, a.pr)
             print(f'{b.map}: {a.role} approved at {e["commit"]}: ', end='')
         else:
             if not a.what:
-                p.error('notes pending needs --what (why it is pending)')
+                p.error('feedback pending needs --what (why it is pending)')
             e = notes.mark_pending(b, a.role, a.by, a.what)
             print(f'{b.map}: {a.role} pending: ', end='')
         print(f'{len(e["inputs"])} inputs and {len(e["outputs"])} outputs recorded in {notes.status_path(b, a.role)}')
         return 0
-    if a.stage == 'notes':
+    if a.stage == 'feedback':
         from . import notes
         bad = 0
         for m in a.maps:
@@ -502,7 +498,7 @@ def main(argv=None):
             return 0
         loop = review.begin(b, a.by, a.why or 'people added notes')
         print(f'{b.map}: review loop {loop["loop"]} started; notes to check first: '
-              f'{", ".join(loop["new_notes"]) or "none (no note is new since the last loop)"}')
+              f'{", ".join(loop["new_remarks"]) or "none (no note is new since the last loop)"}')
         print_next(b)
         return 0
     if a.stage == 'next':
@@ -526,7 +522,7 @@ def main(argv=None):
             raise SystemExit(str(e)) from None
         if said:
             print(said)
-        code, lines = advance.advance(Bundle(a.maps[0]), by=a.by or 'runner', done=a.done,
+        code, lines = advance.advance(Bundle(a.maps[0]), by=a.by or 'coordinator', done=a.done,
                                         heavy=run.heavy_lock(bundle=Bundle(a.maps[0])))
         print('\n'.join(lines))
         return code
@@ -563,7 +559,7 @@ def main(argv=None):
         if page and (page[1] or a.stage == 'wait'):
             print(f'ui: {page[0]}', flush=True)
         if a.stage == 'run':
-            code, lines = run.run(b, launcher=how, done=a.done, by=a.by or 'runner', heavy=run.heavy_lock(bundle=b),
+            code, lines = run.run(b, launcher=how, done=a.done, by=a.by or 'coordinator', heavy=run.heavy_lock(bundle=b),
                                   person=not a.step, lean=a.lean)
             print('\n'.join(lines), flush=True)
             return code
@@ -590,7 +586,7 @@ def main(argv=None):
     if a.stage == 'accept':
         from . import review
         if len(a.maps) != 2 or not a.by or not a.why:
-            p.error("accept <map> <stage> --by WHO --why '...': let a failed stage through (SPEC 22.7)")
+            p.error("accept <map> <role> --by WHO --why '...': let a failed stage through (SPEC 22.7)")
         b = Bundle(a.maps[0])
         acc = review.accept(b, a.maps[1], a.by, a.why)
         print(f'{b.map}: {acc["stage"]} accepted with {len(acc["errors"])} errors ({acc["failure"]}), recorded for the '
@@ -631,7 +627,7 @@ def main(argv=None):
                         print(said)
                     # not beside a `mapgen run`, nor while the run is archived
                     with run._flock(os.path.join(Bundle(m).root, 'run.lock'), wait=False):
-                        folder = sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)
+                        folder = sandbox.build(Bundle(m), force=a.force, role=a.role, by=a.by)
                         print(f'{m}: {folder}')
                         if session.load(Bundle(m)).get('state') == 'ended':         # the sweep takes ended runs
                             session.set_state(Bundle(m), 'review' if a.role == 'reviewer' else 'build', end=None)
@@ -669,7 +665,7 @@ def main(argv=None):
         return 0
     ok = True
     for m in a.maps:
-        if a.stage in ('setup', 'all'):
+        if a.stage == 'setup':
             r = run_all(m, client)
         elif a.stage == 'compose':
             from . import compose
@@ -693,7 +689,7 @@ def main(argv=None):
                 review.step_done(Bundle(m), 'compose')
         else:
             r = run_stage(a.stage, Bundle(m), client)
-        if a.stage in ('setup', 'all'):
+        if a.stage == 'setup':
             print(f'{m}: setup is done, frame to brief')
         if a.stage == 'check':                    # a report for the owner: it fails nothing (plan A.4)
             print(f'{m}: report {os.path.join(Bundle(m).root, "check", "report.md")} (gates for the owner: '

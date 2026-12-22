@@ -210,7 +210,7 @@ def pictures(bundle, trim):
              '| layer | what it shows | walkable floor (yalm) | height map range (yalm) | floor visible |',
              '|---|---|---|---|---|']
     notes = []
-    for lay in trim['layers']:
+    for lay in trim['trims']:
         side = imgio.sidecar(bundle.extract, f'heightmap.{lay["name"]}') or {}
         rng, h, cov = side.get('range', {}), side.get('height', {}), side.get('coverage', {})
         fl = rng.get('floor')
@@ -251,7 +251,7 @@ def notes_section(notes):
     leak check skips the `by` field (SPEC 21), so it stays out of the agent's files."""
     if not notes:
         return []
-    out = ['', '## Notes for this map', '', 'From `cartographer.notes.json`: instructions for this map from the owner. '
+    out = ['', '## Notes for this map', '', 'From `cartographer.feedback.json`: instructions for this map from the owner. '
            'They override the general rules where they differ. `exclude` means: do not draw it.', '']
     for n in (px_entry(n, person=True) for n in notes):
         at = ', '.join(f'{k} {v}' for k, v in n.get('applies_to', {}).items())
@@ -309,7 +309,7 @@ def answers_section(bundle):
         if word and word is not f['history'][0]:
             who = 'reviewer' if word['by'] == F.REVIEWER else 'a person'
             parts.append(f'{who}: {short(word.get("text", ""))}')
-        line = f'- {f["id"]} ({f["agent"]}{", " + f["cell"] if f.get("cell") else ""}, {f["status"]}): ' + ' / '.join(parts)
+        line = f'- {f["id"]} ({f["role"]}{", " + f["cell"] if f.get("cell") else ""}, {f["status"]}): ' + ' / '.join(parts)
         if not TRACES.search(line) and f['status'] != 'withdrawn':      # a withdrawn one asks nothing to keep
             rows[f['status'] == 'open'].append(line)
     out = []
@@ -546,13 +546,12 @@ def zone_title(frame, repo):
 
 
 def other_maps(bundle, repo='.'):
-    """Where the map meets the others of its zone (the cut's connections.json): the section's lines. None for a zone that
+    """Where the map meets the others of its zone (the cut's passages.json): the section's lines. None for a zone that
     is not cut and one whose collision is all one map's. svgq reach reads the table."""
-    p, me = os.path.join(os.path.dirname(bundle.cache), 'connections.json'), bundle.map.split('/')[-1]
-    if '/' not in bundle.map or not os.path.exists(p):
-        return []
-    with open(p, encoding='utf-8') as fh:
-        found = [c for c in json.load(fh)['connections'] if me in c['px']]
+    from . import zonecut
+    me = bundle.map.split('/')[-1]
+    met = zonecut.passages(os.path.dirname(bundle.cache)) if '/' in bundle.map else None
+    found = [c for c in (met or {'passages': []})['passages'] if me in c['px']]
     if not found:
         return []
     from . import zonefile
@@ -561,7 +560,7 @@ def other_maps(bundle, repo='.'):
 
     def beyond(m):
         return 'a place on no map' if m is None else f'{zone}/{m}' + (f' ({names[m]})' if names.get(m) else '')
-    out = ['', '## Ways to the other maps', '', 'Where people walk from this map to another map of the zone, measured from '
+    out = ['', '## Passages to the other maps', '', 'Where people walk from this map to another map of the zone, measured from '
            'the floor of both. This map\'s data stops there: a straight edge of the floor at such a place is where the data '
            'was cut, not a wall. `at` is the middle of the way at the cut. `mg view` with `--of zone` shows what lies beyond.',
            '', '| leads to | kind | at (px) | width (yalm) | height (yalm) |', '|---|---|---|---|---|']
@@ -653,7 +652,7 @@ def text(bundle, repo='.'):
         lines += [f'| {f["properties"].get("marker")} | {_at(f["geometry"])} |' for f in markers]
 
     trim = trim_doc(bundle)
-    if trim and trim.get('layers'):
+    if trim and trim.get('trims'):
         lines += pictures(bundle, trim)
 
     from . import notes as N
@@ -768,11 +767,11 @@ def text(bundle, repo='.'):
         if sh:
             dx, dy = sh['px_2048']
             lines.append(f'Measured against the data it is off by ({dx}, {dy}) px: a feature at (u, v) in the data shows at '
-                         f'(u + {dx}, v + {dy}) on the game map. `ximap`\'s `original` types are moved by it, so '
+                         f'(u + {dx}, v + {dy}) on the game map. `ximap`\'s `gamemap` types are moved by it, so '
                          'they line up with the data; take walls and label anchors from them.')
         else:
             lines.append('No shift against the data stands out: its lines do not fit the floor clearly at any offset, so '
-                         'it may sit off the data by an unknown amount. `ximap`\'s `original` types show it unmoved. Take '
+                         'it may sit off the data by an unknown amount. `ximap`\'s `gamemap` types show it unmoved. Take '
                          'positions from the texture and height maps, and only names and shapes from the game map.')
     else:
         lines.append('No game map for this map.')

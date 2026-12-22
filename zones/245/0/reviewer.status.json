@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,7 +8,7 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [
+   "new_remarks": [
     "surveyor:review-shops",
     "surveyor:review-stables",
     "surveyor:review-tenshodo",
@@ -33,7 +33,7 @@
    ],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "c1067edd4cc3368afc3cc2620c63b6fc8a1990ff",
@@ -45,14 +45,14 @@
      "findings": [
       {
        "id": "F029",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "G-11/a4",
        "severity": "low",
        "category": "readability",
        "title": "Room outlines lie on top of the street's wall and make it look hollow"
       }
      ],
-     "notes": {
+     "remarks": {
       "cartographer:aldos-room": "7c86063cad2c",
       "cartographer:kshama-counter-strip": "9d93815d505c",
       "cartographer:merchants-house": "4737507282a8",
@@ -103,7 +103,7 @@
      "decorator:stable-stalls",
      "reviewer:every-cell"
     ],
-    "notes": {
+    "remarks": {
      "surveyor:review-shops": "ecf8d1b16296",
      "surveyor:review-stables": "7a9d1f561cef",
      "surveyor:review-tenshodo": "2d410798cf94",
@@ -130,24 +130,24 @@
      "surveyor": {
       "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
       "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
-      "surveyor.notes.json": "ed86cedc96d7431724fb1cb033eb6d976ae8cc77",
+      "surveyor.feedback.json": "2c947b36cd260e227ccc9a761e56e7b31e7b6c02",
       "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
      },
      "cartographer": {
-      "cartographer.notes.json": "03d8e1bc9d3c864c7dee303e1b8b2fca01105b63",
+      "cartographer.feedback.json": "b92f4ebcc057ae02389a69fd331ab1053bba4394",
       "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
       "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
       "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
-      "trim.json": "9524bc86faac8b8fe7d376b024616d80409a8e39",
+      "trim.json": "8a49a5f2aa6cc9f1554f32d23059ecc784a0a236",
       "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
      },
      "decorator": {
-      "decorator.notes.json": "0cbb6d85acbd58409cfc7ee8555261fbff9a9148",
+      "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
       "drawing.svg": "459e9ded6837ff05b202777cb2169e2f4295897b",
       "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
       "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
       "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
-      "trim.json": "9524bc86faac8b8fe7d376b024616d80409a8e39",
+      "trim.json": "8a49a5f2aa6cc9f1554f32d23059ecc784a0a236",
       "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
      }
     }

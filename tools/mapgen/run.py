@@ -570,7 +570,7 @@ class ClaudeP(Session):
             print(f'the {role} waits for a place: {text} (`mapgen config` shows them)', flush=True)
             bundle.log('agent-queue', time.time(), role=role, working=n, limit=limit, ahead=ahead)
             P.say(bundle, role, e, f'Waited for a place: {text}', f'Waiting for a place: {text}')
-        self.place = PL.take(repo, {'map': bundle.map, 'role': role, 'round': e.get('round', 1), 'root':
+        self.place = PL.take(repo, {'map': bundle.map, 'role': role, 'round': e.get('round', 0), 'root':
                                     os.path.abspath(bundle.root), 'repo': os.path.abspath(repo), 'retry': retry_text(e),
                                     'account': L.account(), 'model': self.model(bundle, role, repo)}, waits,
                              (e.get('limit') or {}).get('ns') or (e.get('retry') or {}).get('ns'),
@@ -662,7 +662,7 @@ class ClaudeP(Session):
             self.place.owner(p.pid)
         self.leave_place()
         SN.update_run(bundle, role, launched=self.name, pid=p.pid, pid_start=_process(p.pid), account=L.account())
-        out.append(f'launched: the {role}, round {k}, {"new session" if new else "session"} {r["session"]}; '
+        out.append(f'launched: the {role}, r{k}, {"new session" if new else "session"} {r["session"]}; '
                    f'`mapgen wait {bundle.map}` goes on when it has finished')
 
 
@@ -703,7 +703,7 @@ class Fake(Session):
              'duration_api_ms': 0, 'total_cost_usd': 0}))
         SN.update_run(bundle, role, launched=self.name)
         atomic_write(SN.done_path(bundle, role), f'{code}\n')
-        out.append(f'launched: the {role}, round {SN.last_run(bundle, role)["round"]} (fake)')
+        out.append(f'launched: the {role}, r{SN.last_run(bundle, role)["round"]} (fake)')
 
     def fork(self, bundle, role, text, look=lambda: None):
         from .debrief import Bad
@@ -798,7 +798,7 @@ def run_setup(bundle, out, repo='.', heavy=contextlib.nullcontext):
     out.append(f'setup: frame to brief in {time.time() - t0:.0f} s')
 
 
-def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy=None, person=False, lean=False):
+def run(bundle, repo='.', launcher=None, pin=True, done=None, by='coordinator', heavy=None, person=False, lean=False):
     """`mapgen run`: one step. Returns (exit code, [lines]). `person`: not a step of `wait`; a run that waits for a usage
     limit then goes on at once, whoever does its waiting. `lean` (a zone's maps): the step ends with advance.AGAIN after what
     fills its memory, so that the process that then waits for a place is a small one."""
@@ -845,7 +845,7 @@ def at_work(bundle, role):
     e, log = SN.last_run(bundle, role), transcript(SN.role_doc(doc, role)['session'])
     since = SN.began(e)
     quiet = f', quiet for {(time.time() - os.path.getmtime(log)) / 60:.0f} min' if log else ''
-    return f'the {role}, round {e["round"]}: {(time.time() - since) / 60:.0f} min since agent-in{quiet}'
+    return f'the {role}, r{e["round"]}: {(time.time() - since) / 60:.0f} min since agent-in{quiet}'
 
 
 def working(bundle):
@@ -929,12 +929,12 @@ def timing_rows(bundle):
     for role, x in doc.get('roles', {}).items():
         for e, (api, usd) in zip(x.get('runs', []), SN.spent(x.get('runs', []))):
             for f in e.get('failed_launches', []):
-                rows.append((f.get('start') or f['at'], f'{role} (cut off)', e['round'], ' '.join(f['why'].split())[:60],
+                rows.append((f.get('start') or f['at'], f'{role} (cut off)', f'r{e["round"]}', ' '.join(f['why'].split())[:60],
                              f.get('wall_s', ''), '', sec(f.get('duration_api_ms')), '',
                              '' if f.get('cost_usd') is None else round(f['cost_usd'], 2)))
             for i, p in enumerate(e.get('parts') or [{**e, 'duration_api_ms': api, 'cost_usd': usd}]):
                 began = p.get('start', '') if i else e.get('launched_at') or e.get('start', '')    # not agent-in's
-                rows.append((began, role, e['round'] if not i else f'{e["round"]}, sent back',
+                rows.append((began, role, f'r{e["round"]}' + (', sent back' if i else ''),
                              e.get('why', '') if not i else 'cells', p.get('wall_s', ''), sec(p.get('duration_ms')),
                              sec(p.get('duration_api_ms')), p.get('num_turns') or '',
                              '' if p.get('cost_usd') is None else round(p['cost_usd'], 2)))
@@ -950,7 +950,7 @@ def timings_md(bundle):
     groups = {}
     for r in rows:
         g = groups.setdefault(r[1], [0, 0, 0, 0, 0])
-        for i, v in enumerate((0 if isinstance(r[2], str) and r[2] else 1, r[4], r[6], r[7], r[8])):      # a part is no run
+        for i, v in enumerate((0 if 'sent back' in r[2] else 1, r[4], r[6], r[7], r[8])):      # a part is no run
             g[i] += num(v)
     out = ['| What | Runs | Minutes | API minutes | Turns | Cost (USD) |', '|---|---|---|---|---|---|']
     order = sorted(groups, key=lambda k: (k.startswith('mg '), S.ORDER.index(k.split(' (')[0]) if k.split(' (')[0] in S.ORDER else 0, k))
@@ -981,7 +981,7 @@ def timings_md(bundle):
             seen = x.get('cells')
             seen = f'{seen["opened"]} of {seen["needed"]}' + (', sent back for the rest' if seen['sent_back'] else '') \
                 if seen else ''
-            out.append(f'| {x.get("loop", 1)} | {x["n"]}{" (sent again)" if x.get("sends", 1) > 1 else ""} | {seen} | {c} | '
+            out.append(f'| {x.get("loop", 1)} | r{x["n"]}{" (sent again)" if x.get("sends", 1) > 1 else ""} | {seen} | {c} | '
                        f'{(x.get("route") or {}).get("first", "")} | {x.get("cells_s", "")} | {x.get("compose_s", "")} |')
         first = min(x.get('loop', 1) for x in doc['rounds'])
         if first > 1:

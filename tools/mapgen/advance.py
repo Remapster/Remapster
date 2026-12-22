@@ -8,7 +8,7 @@ same step for a coordinator that starts the agents by hand (the fallback, the on
    its outputs (the reviewer's are merged into findings.json).
 2. The roles' outputs not yet recorded are recorded with their inputs (pending: the owner approves by merging the
    PR), and the map's files (zones/<zone>/<id>/ and its ornament file) are committed with the owner
-   as author and committer: `ownerName` and `ownerEmail` in local.settings.json, else the repository's git config
+   as author and committer: `editorName` and `editorEmail` in local.settings.json, else the repository's git config
    user.name and user.email, never a name written here. `commitTrailer` in local.settings.json, if set, ends each
    message.
 3. Then what `review.next_step` names: compose runs here and is committed; a role or the review gets its sandbox (made
@@ -97,15 +97,15 @@ def _git(repo, *args, env=None, check=True):
 
 
 def owner(repo='.'):
-    """(name, email) of the owner for the run's commits: local.settings.json's ownerName and ownerEmail, else the
+    """(name, email) of the owner for the run's commits: local.settings.json's editorName and editorEmail, else the
     repository's git config. Stop when neither names them."""
     st = local_settings(repo)
-    name, email = st.get('ownerName'), st.get('ownerEmail')
+    name, email = st.get('editorName'), st.get('editorEmail')
     if not (name and email):
         name = name or _git(repo, 'config', 'user.name', check=False).stdout.strip()
         email = email or _git(repo, 'config', 'user.email', check=False).stdout.strip()
     if not (name and email):
-        raise Stop('no owner to commit as: set "ownerName" and "ownerEmail" in local.settings.json, or git config '
+        raise Stop('no owner to commit as: set "editorName" and "editorEmail" in local.settings.json, or git config '
                    'user.name and user.email in this repository')
     return name, email
 
@@ -183,7 +183,7 @@ def commit_paths(repo, paths, msg):
     return _git(repo, 'rev-parse', '--short', 'HEAD').stdout.strip()
 
 
-def mark_pending(bundle, by='runner'):
+def mark_pending(bundle, by='coordinator'):
     """Record as pending every role's outputs that no pending entry or approval holds. Returns the
     roles."""
     out = []
@@ -272,7 +272,7 @@ def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contex
         SN.clear_done(bundle, role)
         new = launcher.is_new(bundle, role) and bool(SN.runs(bundle, role))
         SN.put(bundle, starting={'role': role, 'n': n, 'new': new})
-        folder = S.build(bundle, repo, role=role, by='runner', pin=pin)
+        folder = S.build(bundle, repo, role=role, by='coordinator', pin=pin)
     else:
         new = _lost(bundle, role, launcher) or SN.load(bundle)['starting'].get('new', False)
     out.append(f'agent-in: {folder}')
@@ -312,7 +312,7 @@ def launch(bundle, role, launcher, out, repo='.'):
         SN.update_run(bundle, role, launched_at=SN.now())
     text = SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo)
     part = f', part {e["part"]}' if e.get('part', 1) > 1 else ''
-    SG.commit(S.folder_of(bundle, role), f'round {e.get("round", 1)}{part}: the sandbox as the {role} gets it')
+    SG.commit(S.folder_of(bundle, role), f'r{e.get("round", 0)}{part}: the sandbox as the {role} gets it')
     base = SG.head(S.folder_of(bundle, role))
     launcher.launch(bundle, role, text, out, repo)
     SN.put(bundle, starting=None, failed=None)
@@ -382,7 +382,7 @@ def finish_agent(bundle, role, started, launcher, out, repo='.', heavy=contextli
     if role == S.REVIEWER:
         r = _review_round(bundle)
         out.append(f'agent-out: {R.summary(bundle)}')
-        what = f'review loop {r["loop"]}, review {r["n"]}' + (' again' if r.get('sends', 1) > 1 else '')
+        what = f'review loop {r["loop"]}, r{r["n"]}' + (' again' if r.get('sends', 1) > 1 else '')
         sev = ', '.join(f'{v} {k}' for k, v in r['review']['counts'].items() if v)
         return f'{what} ({f"open: {sev}" if sev else "nothing open"})' + (
             f': open findings to {", ".join(took)}' if took else '')
@@ -485,7 +485,7 @@ def _review_round(bundle):
     doc = R.record(bundle)
     loop = R.active(doc) or doc['loops'][-1]
     r = loop['rounds'][-1]
-    counts = {s: sum(f['severity'] == s and f['agent'] in R.AGENTS for f in r['findings']) for s in R.SEVERITIES}
+    counts = {s: sum(f['severity'] == s and f['role'] in R.AGENTS for f in r['findings']) for s in R.SEVERITIES}
     e = SN.last_run(bundle, S.REVIEWER) or {}
     run = SN.load(bundle)
     cells = [x['s'] for x in run.get('steps', []) if x['step'] == 'cells' and x['start'] >= e.get('start', '')]
@@ -546,7 +546,7 @@ def _flight(bundle, flight, launcher, out, repo, by, pin, done, heavy):
     return False
 
 
-def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, heavy=contextlib.nullcontext,
+def advance(bundle, repo='.', launcher=None, by='coordinator', pin=True, done=None, heavy=contextlib.nullcontext,
             lean=False):
     """One step of the map's run (the module's docstring), until an agent is started (or still works) or the run stops.
     `done` names the role whose agent has finished; `heavy` is the lock around what loads a zone's geometry, `lean` as run.run's. Returns
@@ -604,7 +604,7 @@ def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, h
         return e.code, out
 
 
-def settle(bundle, what, out, repo='.', by='runner'):
+def settle(bundle, what, out, repo='.', by='coordinator'):
     """Pending entries for new outputs, then the owner's commit of the map's files."""
     from . import session as SN
     roles = mark_pending(bundle, by)

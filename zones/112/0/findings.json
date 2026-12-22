@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "112/0",
  "next_id": 6,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T00:58Z",
    "reviewed": {
     "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
@@ -58,7 +58,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T01:04Z",
    "reviewed": {
     "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
@@ -103,7 +103,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-8/a4",
    "box": [
     842,
@@ -119,20 +119,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The upper cliff line loses its bend at (848, 1098)",
    "text": "wall-34 stops on the field's edge at (857, 1079) and wall-33 starts on it again at (859, 1090). In the texture map and on the game's map the upper cliff is one line that stays behind the field's edge: it comes round from (855, 1080), swings west to about (849, 1098) and runs on to (863, 1108). Right: wall-34 and wall-33 joined through that bend, touching the field's edge only where the two cliffs meet near (855, 1080). Also in: G-9.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-33 now runs as one line round the bend: from the field's edge at (857, 1079) through (849, 1095) and (848, 1102) to (863, 1110) and on. It touches the field's edge only at (857, 1079). wall-34 is joined into it and gone.",
@@ -143,7 +143,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-33 runs as one line round the bend at (848, 1098), on the rock in the texture map, and touches the field's edge only at (857, 1079)"
@@ -152,7 +152,7 @@
   },
   {
    "id": "F002",
-   "agent": "compose",
+   "role": "compose",
    "cell": "G-8/c1",
    "box": [
     898,
@@ -167,20 +167,20 @@
    "category": "readability",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Pale streaks lie on the open snow",
    "text": "The height tone shows four thin streaks on open floor: (901, 970) to (922, 981), (1049, 1034) to (1067, 1046), (1092, 1059) to (1112, 1068) and (1164, 1073) to (1190, 1077). In the texture map each is a loose beam lying on the snow, about 1.6 to 5 yalm high, not a step in the floor. Right: the tone runs on evenly there. Also in: H-8, I-8.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "compose has not changed it: the pale streaks still show at (911, 976), (1058, 1040), (1102, 1064) and (1177, 1075)"
@@ -189,7 +189,7 @@
   },
   {
    "id": "F003",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/b3",
    "box": [
     1001,
@@ -204,20 +204,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "A short step on the north ledge has no line",
    "text": "From the ledge's edge at about (1017, 919) a cliff line runs back north-west over the snow to about (1003, 910), where it fades out. The height map drops 1.3 to 2 yalm across it, more than the 1 yalm climb, and the texture map shows its rock. Right: one short line branching off wall-tb55ed there, with a free north-west end; people walk round it.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The heights confirm a step of up to 3 yalm there. wall-45 branches off wall-tb55ed at (1019, 919) and runs to a free end at (1002, 911), where the drop fades out.",
@@ -227,7 +227,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-45 follows the step's rock from the ledge's edge to a free end at (1002, 911), and people can walk round it"
@@ -236,7 +236,7 @@
   },
   {
    "id": "F004",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "J-8/d1",
    "box": [
     1330,
@@ -252,20 +252,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The cliff line does not go on past the east tunnel's end",
    "text": "wall-23 stops at the tunnel's wall and nothing carries on below it. The game's map draws this cliff on from there to about (1344, 984), and the texture map shows its rock from (1333, 978) to (1344, 983). Right: a short line from the tunnel's end at (1330, 979) to (1344, 983), with a free outer end.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-46 carries the cliff on from the tunnel's end at (1330, 979) to a free end at (1344, 983).",
@@ -275,7 +275,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-46 carries the cliff on from the tunnel's end to (1344, 983), on its rock"
@@ -284,7 +284,7 @@
   },
   {
    "id": "F005",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "K-9/d3",
    "box": [
     1434,
@@ -295,24 +295,24 @@
    "ids": [
     "exit.zone_line:z340"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The Beaucedine arrow does not lead on from its road",
    "text": "The arrow runs at y 1168, from x 1436 to 1528. The road it stands for ends below it, at (1440, 1195) to (1440, 1206), so the arrow starts in empty ground 32 px above the road's end and the road seems to stop at nothing. It took the height of the zone line at (1344, 1168), but the road bends south after that. The game's map draws the arrow at about y 1195, in line with the road. Right: the arrow at about y 1200, starting a little east of the road's open end, with the words still beside its tip and clear of the grid line at y 1216.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The arrow now runs at y 1200 from x 1452 to about 1538, starting 12 px east of the road's open end at (1440, 1200). The words start past its tip and sit between the grid lines y=1088 and y=1216. For this the label's anchor moved from the zone line at (1344, 1168) to the road's end.",
@@ -322,7 +322,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the arrow runs at y 1200 from just past the road's open end, and the words stand clear of it and of the grid line at y 1216"

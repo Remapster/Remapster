@@ -118,9 +118,9 @@ def needed(folder, drawn, changed, handoffs=None):
             inside = set(box_cells(f['box'])) & set(drawn) if f.get('box') else set()
             out |= own | inside or set(box_cells(f['box']))
     places = []
-    for key in asked.get('new_notes', []):
+    for key in asked.get('new_remarks', []):
         role, _, nid = key.partition(':')
-        places += [n for n in (_json(os.path.join(folder, f'{role}.notes.json')) or {}).get('notes', []) if n.get('id') == nid]
+        places += [n for n in (_json(os.path.join(folder, f'{role}.feedback.json')) or {}).get('remarks', []) if n.get('id') == nid]
     places += [h for h in asked.get('handoffs', []) if handoffs is None or handoff_key(h) in handoffs]
     for e in places:
         box = place_of(folder, e)
@@ -321,7 +321,7 @@ def why_stopped(bundle):
     got = e.get('looked')
     if not got or e.get('end') or not SN.is_done(bundle, ROLE) or SN.part_due(e) or verdict(bundle, got) != 'stop':
         return None
-    return (f'the reviewer did not look at enough of the map (loop {e.get("loop")}, review {e.get("review")}'
+    return (f'the reviewer did not look at enough of the map (loop {e.get("loop")} r{e.get("review")}'
             f'{", sent back " + str(sent(bundle)) + " time" + "s" * (sent(bundle) > 1) if sent(bundle) else ""}): {said(got)}')
 
 

@@ -139,7 +139,7 @@ def text(changed):
 
 def trim_changes(trim):
     """{layer: its settings that are not the defaults} for the layers of a trim that have any."""
-    got = {lay['name']: of(lay).changed() for lay in trim.get('layers', [])}
+    got = {lay['name']: of(lay).changed() for lay in trim.get('trims', [])}
     return {k: v for k, v in got.items() if v}
 
 

@@ -1,18 +1,18 @@
 """Notes and status files of the three map agents (SPEC.md section 18). Our own code.
 
 Each map's folder (zones/<zone>/<id>/) holds, per role (surveyor, cartographer, decorator):
-- <role>.notes.json: instructions and things to look at for that role on this map, written by people only (SPEC 21);
-  reviewer.notes.json holds people's notes for the reviewer. What the reviewer finds is in findings.json (findings.py);
+- <role>.feedback.json: instructions and things to look at for that role on this map, written by people only (SPEC 21);
+  reviewer.feedback.json holds people's notes for the reviewer. What the reviewer finds is in findings.json (findings.py);
 - <role>.status.json: the role's state, decisions, handoff, its runs and the revision history, for the next agent;
-- notes/<role>.md: the notes the role's agent keeps for itself and for people (its out/notes.md), from its last run.
+- reports/<role>.md: the notes the role's agent keeps for itself and for people (its out/report.md), from its last run.
 
-    notes:  {"format": "remapster-notes/1", "role": "cartographer",
-             "notes": [{"id": "tenshodo-hall", "by": "owner", "at": "2026-12-15", "kind": "draw",
+    feedback: {"format": "remapster-feedback/1", "role": "cartographer",
+             "remarks": [{"id": "tenshodo-hall", "by": "owner", "at": "2026-12-15", "kind": "draw",
                         "applies_to": {"box": [10, 20, 30, 40]}, "units": "map", "text": "...", "why": "...",
                         "refs": ["F012"]}]}
-    status: {"format": "remapster-status/1", "role": "surveyor", "state": "approved",
+    status: {"format": "remapster-status/2", "role": "surveyor", "state": "approved",
              "approvals": [{"by": "owner", "at": "2026-12-15", "what": "...", "pr": "<PR URL>", "commit": "<sha>",
-                            "inputs": {"surveyor.notes.json": "<git blob>", "frame.json": "<git blob>", ...},
+                            "inputs": {"surveyor.feedback.json": "<git blob>", "frame.json": "<git blob>", ...},
                             "outputs": {"trim.json": "<git blob>", ...}}],
              "decisions": [{"at": ..., "by": ..., "text": ..., "applies_to": ...}],
              "handoff": [{"id": ..., "at": ..., "by": ..., "for": ["decorator"], "text": ..., "applies_to": ...}],
@@ -32,7 +32,7 @@ kinds that tools act on:
 - `review`: a spot (`name`, `box`) that `drawsheet` and `extract sheet` show close up.
 Other kinds (`draw`, `confirm`, `note`, ...) are read by the agent and by people.
 
-`refs` names findings of findings.json the note is about (`notes add --finding F012`).
+`refs` names findings of findings.json the note is about (`feedback add --finding F012`).
 
 A person's `text` is an instruction in their own words: it may give px of the 2048 px map, map units or only
 directions. Nothing converts it (layout.px_gloss adds the px of a place marked as map units in the sandboxes).
@@ -64,17 +64,17 @@ import time
 from .imgio import json_text
 
 ROLES = ('surveyor', 'cartographer', 'decorator')
-OWNER = 'owner'
+EDITOR = 'editor'
 MAIN = 'origin/master'                      # where the map's pull request merges: what is there is approved
-NOTE_ROLES = ROLES + ('reviewer',)          # reviewer.notes.json: what people ask the reviewer to look at (SPEC 27)
-NOTES_FORMAT = 'remapster-notes/1'
-STATUS_FORMAT = 'remapster-status/1'
+NOTE_ROLES = ROLES + ('reviewer',)          # reviewer.feedback.json: what people ask the reviewer to look at (SPEC 27)
+NOTES_FORMAT = 'remapster-feedback/1'
+STATUS_FORMAT = 'remapster-status/2'
 EXCLUDE_ROLES = ('surveyor', 'cartographer')    # whose `exclude` notes count
 ACTIONS = ('exclude', 'floor', 'review')
 
 
 def notes_path(bundle, role):
-    return os.path.join(bundle.zone, f'{role}.notes.json')
+    return os.path.join(bundle.zone, f'{role}.feedback.json')
 
 
 def status_path(bundle, role):
@@ -93,7 +93,7 @@ def notes(bundle, role=None):
     out = []
     for r in ([role] if role else ROLES):
         doc = _read(notes_path(bundle, r)) or {}
-        out += [{**n, 'role': r} for n in doc.get('notes', [])]
+        out += [{**n, 'role': r} for n in doc.get('remarks', [])]
     return out
 
 
@@ -134,7 +134,7 @@ def in_map_units(note):
 def for_surveyor(text):
     """The surveyor's notes as its sandbox holds them: `box_mu`, the box in map units, beside every box."""
     doc = json.loads(text)
-    for n in doc.get('notes', []):
+    for n in doc.get('remarks', []):
         box = in_map_units(n).get('box')
         if box:
             n['applies_to'] = {**n['applies_to'], 'box_mu': box}
@@ -164,7 +164,7 @@ def meant_for(entry, role, reader):
     to = entry.get('for')
     if to:
         return reader in to
-    return reader == OWNER or NOTE_ROLES.index(reader) > NOTE_ROLES.index(role)
+    return reader == EDITOR or NOTE_ROLES.index(reader) > NOTE_ROLES.index(role)
 
 
 def handoffs_to_reviewer(bundle):
@@ -362,29 +362,29 @@ def mark_pending(bundle, role, by, what):
 
 
 def add_note(bundle, role, note):
-    """Append a person's note (id, kind, text, why, applies_to, ...) to <role>.notes.json, stamped with today's date;
+    """Append a person's note (id, kind, text, why, applies_to, ...) to <role>.feedback.json, stamped with today's date;
     `by` says who. Refuses an id the file already has, and `refs` to findings the map has not. Returns the note as
     written."""
     if not all(note.get(k) for k in ('id', 'by', 'kind', 'text', 'why')):
-        raise SystemExit('notes add: give --id, --by, --kind, --text and --why')
+        raise SystemExit('feedback add: give --id, --by, --kind, --text and --why')
     if note['kind'] in ACTIONS and not note.get('applies_to'):
-        raise SystemExit(f'notes add: a {note["kind"]} note needs what it applies to (--box, --sub-area or --feature)')
+        raise SystemExit(f'feedback add: a {note["kind"]} note needs what it applies to (--box, --sub-area or --feature)')
     from . import findings as F
     known = F.load(bundle) if note.get('refs') else None
     for fid in note.get('refs') or ():
         if F.find(known, fid) is None:
-            raise SystemExit(f'notes add: {bundle.map} has no finding {fid}')
+            raise SystemExit(f'feedback add: {bundle.map} has no finding {fid}')
     path = notes_path(bundle, role)
-    doc = _read(path) or {'format': NOTES_FORMAT, 'role': role, 'notes': []}
-    if any(n.get('id') == note['id'] for n in doc['notes']):
+    doc = _read(path) or {'format': NOTES_FORMAT, 'role': role, 'remarks': []}
+    if any(n.get('id') == note['id'] for n in doc['remarks']):
         raise SystemExit(f'{path}: a note {note["id"]!r} is there already')
     if (note.get('applies_to') or {}).get('box'):
         note = {**note, 'units': note.get('units') or 'map'}
     note = {'id': note['id'], 'by': note['by'], 'at': today(),
             **{k: v for k, v in note.items() if k not in ('id', 'by') and v not in (None, {}, '', [])}}
     for where, m in leaks(note):
-        raise SystemExit(f'notes add: {where[1:]}: "{m}": notes reach agents, they must not draw on the art')
-    doc['notes'].append(note)
+        raise SystemExit(f'feedback add: {where[1:]}: "{m}": notes reach agents, they must not draw on the art')
+    doc['remarks'].append(note)
     from .imgio import atomic_write
     atomic_write(path, _text(doc))
     return note
@@ -450,7 +450,7 @@ def problems(bundle):
                 for where, m in leaks(found)]
     cited = {f.get('id') for f in (found or {}).get('findings', []) if isinstance(f, dict)}
     for role in NOTE_ROLES:
-        for path, fmt, key in ((notes_path(bundle, role), NOTES_FORMAT, 'notes'),
+        for path, fmt, key in ((notes_path(bundle, role), NOTES_FORMAT, 'remarks'),
                                (status_path(bundle, role), STATUS_FORMAT, None) if role in ROLES else (None,) * 3):
             if not path or not os.path.exists(path):
                 continue
@@ -468,8 +468,8 @@ def problems(bundle):
                 out += [f'{rel}: note {n.get("id", "?")} cites {x}, which is not in {F.FILE}'
                         for x in n.get('refs', []) if x not in cited]
                 if n.get('kind') == 'fix' and n.get('by') == 'reviewer':
-                    out.append(f'{rel}: note {n.get("id", "?")} is a review finding of before 2026-12-19: run `mapgen '
-                               f'findings migrate {bundle.map}`')
+                    out.append(f'{rel}: note {n.get("id", "?")} is a review finding of before 2026-12-19: it '
+                               'belongs in findings.json')
                 if n.get('kind') in ACTIONS and not n.get('applies_to'):
                     out.append(f'{rel}: note {n["id"]} ({n["kind"]}) says nothing about what it applies to')
                 at = n.get('applies_to') or {}

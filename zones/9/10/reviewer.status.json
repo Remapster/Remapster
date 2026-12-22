@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "25f68bf65e575b9a1d24a9259d220c9fd0e747da",
@@ -21,14 +21,14 @@
      },
      "sent_back": false,
      "findings": [],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-22",
     "how": "review 1: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
@@ -39,7 +39,7 @@
       "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
       "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
       "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
-      "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812",
+      "trim.json": "d71cccd67eb8e3b702a8b5c1879967ee0e2003c6",
       "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
      },
      "decorator": {
@@ -47,7 +47,7 @@
       "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
       "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
       "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
-      "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812",
+      "trim.json": "d71cccd67eb8e3b702a8b5c1879967ee0e2003c6",
       "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
      }
     }
@@ -58,7 +58,7 @@
    "by": "Bev",
    "at": "2026-12-22",
    "why": "Akaden's note: north rooms only (relayed by Bev)",
-   "new_notes": [
+   "new_remarks": [
     "surveyor:north-rooms-only",
     "cartographer:north-rooms-only",
     "decorator:north-rooms-only",
@@ -66,7 +66,7 @@
    ],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "8d30514b37e557b246221b4396e3979b86ff46e4",
@@ -78,14 +78,14 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "H-7/a3",
        "severity": "low",
        "category": "design",
        "title": "The three corridors end in a hard cut at their warps"
       }
      ],
-     "notes": {
+     "remarks": {
       "cartographer:north-rooms-only": "5ded786348d9",
       "decorator:north-rooms-only": "9d3c93325d17",
       "reviewer:north-rooms-only": "83ae27be3245",
@@ -114,7 +114,7 @@
      "decorator:north-rooms-only",
      "reviewer:north-rooms-only"
     ],
-    "notes": {
+    "remarks": {
      "surveyor:north-rooms-only": "9c3b9f461476",
      "cartographer:north-rooms-only": "5ded786348d9",
      "decorator:north-rooms-only": "9d3c93325d17",
@@ -124,24 +124,24 @@
      "surveyor": {
       "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
       "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
-      "surveyor.notes.json": "e1d5664cfeaacbcc0e877e8cfd2a566387e9f6bc",
+      "surveyor.feedback.json": "238ab201bf13744a7c85a7cfae502cf2f8533f60",
       "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
      },
      "cartographer": {
-      "cartographer.notes.json": "71266c5ef43c2f80c4bbcf02582d7f25ff4a73ab",
+      "cartographer.feedback.json": "8a0bfe27ecb9b14fc5a54e341d979d10413784c9",
       "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
       "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
       "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
-      "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+      "trim.json": "8c1185b26acabfb54c37cda683139fd6277632d8",
       "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
      },
      "decorator": {
-      "decorator.notes.json": "5333a0cae70313e8ec4897b037c9abe43e32ceab",
+      "decorator.feedback.json": "c2fa43989e8888b31a2617d356ec1ce13410af98",
       "drawing.svg": "9c95025f88f68336e4c013b6fea254944ba2a8bd",
       "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
       "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
       "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
-      "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+      "trim.json": "8c1185b26acabfb54c37cda683139fd6277632d8",
       "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
      }
     }
@@ -152,13 +152,13 @@
    "by": "Bev",
    "at": "2026-12-22",
    "why": "Akaden's note: narrow doorways (relayed by Bev)",
-   "new_notes": [
+   "new_remarks": [
     "cartographer:narrow-doorways",
     "reviewer:narrow-doorways"
    ],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "8d30514b37e557b246221b4396e3979b86ff46e4",
@@ -168,7 +168,7 @@
      },
      "sent_back": false,
      "findings": [],
-     "notes": {
+     "remarks": {
       "cartographer:narrow-doorways": "8dd3c1a72c32",
       "cartographer:north-rooms-only": "5ded786348d9",
       "decorator:north-rooms-only": "9d3c93325d17",
@@ -199,7 +199,7 @@
      "reviewer:north-rooms-only",
      "reviewer:narrow-doorways"
     ],
-    "notes": {
+    "remarks": {
      "surveyor:north-rooms-only": "9c3b9f461476",
      "cartographer:north-rooms-only": "5ded786348d9",
      "cartographer:narrow-doorways": "8dd3c1a72c32",
@@ -211,24 +211,24 @@
      "surveyor": {
       "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
       "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
-      "surveyor.notes.json": "e1d5664cfeaacbcc0e877e8cfd2a566387e9f6bc",
+      "surveyor.feedback.json": "238ab201bf13744a7c85a7cfae502cf2f8533f60",
       "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
      },
      "cartographer": {
-      "cartographer.notes.json": "ef5ff790fb4b5adcfbabab29ce526e1bb0ae03db",
+      "cartographer.feedback.json": "979df05a410e63f534352df07419fc0e40f3f441",
       "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
       "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
       "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
-      "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+      "trim.json": "8c1185b26acabfb54c37cda683139fd6277632d8",
       "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
      },
      "decorator": {
-      "decorator.notes.json": "5333a0cae70313e8ec4897b037c9abe43e32ceab",
+      "decorator.feedback.json": "c2fa43989e8888b31a2617d356ec1ce13410af98",
       "drawing.svg": "6f1ba34ff62fd6c09cec0ddc9913a900aeb29a41",
       "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
       "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
       "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
-      "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+      "trim.json": "8c1185b26acabfb54c37cda683139fd6277632d8",
       "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
      }
     }

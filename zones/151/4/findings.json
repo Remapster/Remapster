@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "151/4",
  "next_id": 6,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:51Z",
    "reviewed": {
     "decor.svg": "fec37801173eb0ee939fc0f9688d419d22edcd86",
@@ -28,7 +28,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T10:53Z",
    "reviewed": {
     "decor.svg": "fec37801173eb0ee939fc0f9688d419d22edcd86",
@@ -48,7 +48,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:02Z",
    "reviewed": {
     "decor.svg": "492b01e7dc8c9e30f79b4e4647879dca298bef77",
@@ -69,7 +69,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-5/a4",
    "box": [
     980,
@@ -81,24 +81,24 @@
     "ledge-tec48e",
     "ledge-tab373"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The terrace edge is open above door _479, so the north bridge seems to lead onto the terrace",
    "text": "ledge-tec48e and ledge-tab373 stop at x 986 and x 998 at y 697, and the floor runs on between them. It reads as a level way from the middle platform onto the north terrace and its ramps. The terrace is at 72 yalm, the bridge below it at about 59.7: in the 3D view a wall about 12 yalm high stands there, with door _479 at its foot. The way goes under the terrace. Right: carry the terrace edge on across x 986 to 998 at about y 697 as one curve, solid, as the arena wall already crosses the same passage at y 656. Keep the passage below open and dashed (wall-ta9850, wall-4), and the bridge's sides as they are. The line is the edge of the upper floor, not a shut door; a door report on _479 is then expected.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The terrace edge is one solid curve from ramp to ramp, across x 986 to 998 at y 697. The bridge's sides are lines of their own and end at it; the passage below stays open and dashed.",
@@ -110,7 +110,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "ledge-tec48e is one solid curve across x 986 to 998 at y 697, the passage under it stays dashed and the bridge's sides end at it"
@@ -119,7 +119,7 @@
   },
   {
    "id": "F002",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-5/d4",
    "box": [
     936,
@@ -135,20 +135,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The buttresses under the two long ramps are not drawn",
    "text": "Under each long ramp solid rock buttresses stand out about 6 yalm into the arena, with alcoves between them (3D view from 975,725 to the north-west; both texture layers). They rise steeply from the ground at 56 yalm to the ramp, and the map shows plain floor there. Right: a simple outline of each, joined to ledge-tb7ff7 on the west side and to ledge-t8f785 on the east, a few points each, with the floor between them open. Traced pieces to start from: wall-t4c67d, wall-tf628e, wall-ta96d5. Also in: H-5.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Three buttresses under each long ramp, each a simple outline joined to the ramp's ledge, the one nearest the terrace also to the terrace edge. Shapes follow the lower height map, the east mirrors the west; the bays between are open floor.",
@@ -163,7 +163,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "three buttresses under each long ramp, joined to its ledge; on the west they lie on the rock in the lower heights and texture, the east mirrors them, and the bays are open"
@@ -172,7 +172,7 @@
   },
   {
    "id": "F003",
-   "agent": "compose",
+   "role": "compose",
    "cell": "H-5/a1",
    "box": [
     980,
@@ -187,27 +187,27 @@
    "category": "design",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The north corridor's open end has no thin fading sides",
    "text": "At the east end of the entrance corridor (H-9) the walls run on as thin lines that fade. At the north end, over floor-2 (y 576 to 588), there are none: both walls stop square at y 588 and the floor beyond is one pale patch. Right: the same thin fading sides as at the east end.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "compose has not changed it: both walls still stop square at y 588 and no thin sides run over floor-2"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "the corridor now ends at a ledge, but the floor beyond it (floor-2, y 576 to 588) is still a pale patch with no thin fading sides; compose has not changed it"
@@ -218,22 +218,22 @@
    "id": "F004",
    "zone_finding": "F001",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "cartographer",
      "reply": "fixed",
      "text": "A ledge line now crosses the north corridor from (986,588) to (998,588), joined to both walls. The lower height map shows the drop there. The floor beyond is unchanged.",
@@ -243,13 +243,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "ledge-4 runs from 986,588 to 998,588, joined to both walls, right on the step in the lower height map; the floor beyond is kept"
     }
    ],
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-5/b1",
    "box": [
     984,
@@ -263,7 +263,7 @@
     "wall-t44d77",
     "wall-t8023c"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "title": "The ledge down to map 2 has no line",
    "text": "The north corridor looks open and level into map 2, but it ends in a drop of about 6 yalms. The floor is at 61.8 at (992,590) and at 55.8 at (992,582). Map 2 draws the foot of this ledge as a wall across the same corridor, at y 782 there, which is y 590 here. So a player on map 2 sees a dead end, while map 4 shows an open way. People can only drop from map 4 to map 2. Right: a ledge line across the corridor from (986,588) to (998,588), with the floor beyond it left as it is. Map 15 draws its own 6-yalm drop at (1120,1100) this way, as ledge-t4cca5. Map 2 is right and stays.",
@@ -273,22 +273,22 @@
    "id": "F005",
    "zone_finding": "F002",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "decorator",
      "reply": "fixed",
      "text": "A red line now lies on the ledge at y 588, with a red triangle north of it pointing north, down the drop to map 2.",
@@ -299,13 +299,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "drop-line lies on the ledge and drop-arrow stands north of it, pointing north down the drop; both are clear to read"
     }
    ],
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-5/b1",
    "box": [
     984,

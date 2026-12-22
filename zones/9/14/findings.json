@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "9/14",
  "next_id": 4,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:16Z",
    "reviewed": {
     "decor.svg": "bbf11e87372d321dc1f24297f58fc35c7bba6fe1",
@@ -37,7 +37,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T11:17Z",
    "reviewed": {
     "decor.svg": "2f2970bf5a6ad70bfd4528a80e97ac88e417d3f9",
@@ -62,7 +62,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:28Z",
    "reviewed": {
     "decor.svg": "2f2970bf5a6ad70bfd4528a80e97ac88e417d3f9",
@@ -96,7 +96,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "F-6/d2",
    "box": [
     795,
@@ -122,24 +122,24 @@
     "drop-ee-line",
     "drop-ee-tip"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The drop marks read as one-way signs through the south doors",
    "text": "Each red arrow stands apart from its floor opening, south of it, and points away from it. At drop-x the tip ends at (800, 755), 7 px before the narrow door at (795 to 805, 762) and in line with it, so it says 'this door is one way, south' and not 'drop down this hole'. drop-z and drop-aa point at the doors at (992, 774) and (1056, 774) the same way, and drop-cc into the open corridor at (1248, 826). Those ways can be walked both ways. drop-y, drop-dd, drop-bb and drop-ee point at a plain wall, which says nothing. Right: the arrow leads into the opening. Put the line and tip on the north side of each square, pointing south, with the tip ending just short of the square's edge (for drop-x about y 716 to 729), and nothing between the square and the door. Keep the squares as they are, and do all eight alike. Also in: G-6, H-6, I-6, J-6.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "All eight marks now stand north of their opening and point south into it, the tip ending just short of the square's edge (drop-x: y 717 to 729). Nothing is left between the squares and the doors. The squares are unchanged.",
@@ -164,7 +164,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "all eight arrows stand north of their squares with the tip just short of the edge, clear of the walls, and nothing is left between the squares and the south doors"
@@ -173,7 +173,7 @@
   },
   {
    "id": "F002",
-   "agent": "compose",
+   "role": "compose",
    "cell": "J-9/c3",
    "box": [
     1280,
@@ -188,27 +188,27 @@
    "category": "design",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The corridor's end past the data is a hard-edged pale block",
    "text": "The context piece floor-9 is drawn at one even opacity: it steps in tone at x 1280, stops on a straight edge at x 1296 and has no thin sides, so it looks like a separate patch. The game's map lets the corridor and its walls fade out over this stretch. Right: thin sides going on from the two walls, and the floor fading to nothing towards x 1296.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "floor-9 is drawn as before: one even opacity, a straight edge at x 1296 and no thin sides"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "floor-9 is drawn as before, at one even opacity with a straight end and no thin sides. The new context pieces at the hall's stairs show the same: floor-11 (G-8) and floor-12 (I-8) end on a straight edge at y 1015, with no thin side towards the open middle"
@@ -219,22 +219,22 @@
    "id": "F003",
    "zone_finding": "F014",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The hall's floor is now only the north terrace (floor-5) and the south terrace with its stairs and corner landings (floor-10). The middle has no floor. Where the stairs go on down to 9/15, short context pieces run north from y 1037 to 1015 (floor-11, floor-12). They are 26 px wide, x 902 to 928 and 1120 to 1146, not out to 934 and 1114: they stop at the drawn parapet, whose inner face is at 928 and 1120. The parapet lines and the hall's walls are unchanged; the landings stay open to the north because the stairs are there.",
@@ -247,13 +247,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "floor-5 is now only the north terrace and floor-10 the south terrace with its stairs and landings; the middle has no floor. floor-11 and floor-12 lead north at the two stairs. Stopping them at the parapet (x 928 and 1120) is right: floor beyond that line would lie outside the drawn edge"
     }
    ],
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-8",
    "box": [
     902,
@@ -266,7 +266,7 @@
     "ledge-t57e9f",
     "ledge-tc724c"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "title": "The open middle of the hall is drawn as floor of this level",
    "text": "On this level the hall has two terraces at -32: the north one, and the south one, whose two ends lead down stairs to -38 and on down to 9/15. Between them the hall is open, down to 9/15's floor at -48. floor-5 fills all of it in the terraces' tone, and the south ledge is open at both ends (x 902 to 928 and 1120 to 1146, y 1037), so a player reads one flat floor and walks from the south terrace to the middle. 9/15 shows the same hall with its levels apart. Right: floor in this level's tone only on the two terraces and the stairs, going on a short way north in context at the two stairs (x 902 to 934 and 1114 to 1146, from y 1037 to about 1015), and the middle left without floor, as 9/5 does with its open halls, or as a clearly lower level.",

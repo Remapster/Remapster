@@ -1,16 +1,16 @@
 """Measure and trace the height maps of the layers, and the water (SPEC 22: tracing is allowed; tooling plan F.2).
 
-    python measure.py outline <u0> <v0> <u1> <v1> [--layer L] [--tol 0.5] [--climb C] [--at U V] [--min-area 4] [--json]
+    python measure.py outline <u0> <v0> <u1> <v1> [--trim L] [--tol 0.5] [--climb C] [--at U V] [--min-area 4] [--json]
                       [--into out/drawing.svg --area A [--data-layer floor-L0] [--id auto] [--class rm-f-floor_built]]
-    python measure.py room    SUB-AREA [--layer L] [--open-doors] [--box U0 V0 U1 V1] [--h LO HI] [--pad 0.5] [--json]
+    python measure.py room    SUB-AREA [--trim L] [--open-doors] [--box U0 V0 U1 V1] [--h LO HI] [--pad 0.5] [--json]
                       [--into out/drawing.svg --area A [--id auto]]
-    python measure.py contour <u0> <v0> <u1> <v1> --level H [--below] [--layer L] [--smooth 2] [--tol 0.5]
+    python measure.py contour <u0> <v0> <u1> <v1> --level H [--below] [--trim L] [--smooth 2] [--tol 0.5]
                       [--min-area 20] [--at U V] [--json] [--into out/drawing.svg --area A [--as line|floor] [--id auto]]
-    python measure.py line    <u0> <v0> <u1> <v1> [--layer L] [--climb C]
-    python measure.py profile <u0> <v0> <u1> <v1> [--layer L[,L...]|all] [--n N] [--json]
-    python measure.py at      U V [U V ...] [--layer L[,L...]|all] [--json]
-    python measure.py grid    <u0> <v0> <u1> <v1> [--step 8] [--layer L[,L...]|all] [--json]
-    python measure.py drops   <u0> <v0> <u1> <v1> [--layer L[,L...]|all] [--tall 0] [--min 1] [--drawing [FILE]]
+    python measure.py line    <u0> <v0> <u1> <v1> [--trim L] [--climb C]
+    python measure.py profile <u0> <v0> <u1> <v1> [--trim L[,L...]|all] [--n N] [--json]
+    python measure.py at      U V [U V ...] [--trim L[,L...]|all] [--json]
+    python measure.py grid    <u0> <v0> <u1> <v1> [--step 8] [--trim L[,L...]|all] [--json]
+    python measure.py drops   <u0> <v0> <u1> <v1> [--trim L[,L...]|all] [--tall 0] [--min 1] [--drawing [FILE]]
                       [--near 2] [--top 0] [--json]
     python measure.py water   <u0> <v0> <u1> <v1> [--minus-floor] [--simplify 1] [--json]
                       [--into out/decor.svg --area A [--id ID]]
@@ -50,7 +50,7 @@ contour  where the ground passes the height --level (yalm): the foot of a shore 
          shapes as floor pieces.
 line     the heights along a line, as stretches of floor (neighbouring samples within --climb) with where each starts
          and ends, its height range, and the steps between them.
-profile  the height of each layer at N + 1 points evenly along a line (default 20 steps; `--layer all` or several
+profile  the height of each layer at N + 1 points evenly along a line (default 20 steps; `--trim all` or several
          layers, comma-separated): the place along the line, how far along it is in yalm, and each layer's height
          (- where the layer shows nothing).
 at       the height of each layer (default all) at each point, or none.
@@ -373,13 +373,13 @@ def outline(a):
     s = px_per_yalm()
     climb = climb_of(a)
     u0, v0, u1, v1 = a.box
-    f, k, origin, off = floor_heights(a.layer, u0, v0, u1, v1)
+    f, k, origin, off = floor_heights(a.trim, u0, v0, u1, v1)
     lab = floors(f, climb)
     want = None
     if a.at:
         c, r = int((a.at[0] - origin[0]) * k), int((a.at[1] - origin[1]) * k)
         if not (0 <= r < f.shape[0] and 0 <= c < f.shape[1]) or lab[r, c] < 0:
-            raise Wrong(f'--at {a.at[0]:g} {a.at[1]:g}: no floor there in layer {a.layer}')
+            raise Wrong(f'--at {a.at[0]:g} {a.at[1]:g}: no floor there in layer {a.trim}')
         want = lab[r, c]
     ids, counts = np.unique(lab[lab >= 0], return_counts=True)
     order = [i for _, i in sorted(zip(-counts, ids)) if want is None or i == want]
@@ -396,13 +396,13 @@ def outline(a):
             continue
         rep, _ = floor_report(m, f[w], k, here, s, eps, a.min_area, a.box)
         out.append({'n': n + 1, **rep})
-    data = {'layer': a.layer, 'box': list(a.box), 'climb': climb, 'tol': a.tol, 'px_per_yalm': s, 'floors': out,
+    data = {'layer': a.trim, 'box': list(a.box), 'climb': climb, 'tol': a.tol, 'px_per_yalm': s, 'floors': out,
             'left_out': small, 'not_floor': off}
     if a.into:
         cls = a.cls or 'rm-f-floor_built'
         data['into'] = write_into(a, [('path', {'data-layer': a.data_layer, 'class': cls, 'fill-rule': 'evenodd',
                                                 'd': fl['d']}, 'floor') for fl in out if fl['d']])
-    lines = [f'layer {a.layer}, box {u0:g} {v0:g} {u1:g} {v1:g}, climb {climb} yalm, runs simplified at {a.tol} yalm '
+    lines = [f'layer {a.trim}, box {u0:g} {v0:g} {u1:g} {v1:g}, climb {climb} yalm, runs simplified at {a.tol} yalm '
              f'({s:g} px per yalm)']
     for fl in out:
         b = fl['box']
@@ -429,7 +429,7 @@ def contour(a):
     s = px_per_yalm()
     r = a.smooth * s / 2
     pad = 3 * r + 2                               # smoothed with what lies round the box, then cut to it
-    f, k, origin = heights(a.layer, a.box[0] - pad, a.box[1] - pad, a.box[2] + pad, a.box[3] + pad)
+    f, k, origin = heights(a.trim, a.box[0] - pad, a.box[1] - pad, a.box[2] + pad, a.box[3] + pad)
     with np.errstate(invalid='ignore'):
         m = f > a.level
     if a.below:
@@ -454,9 +454,9 @@ def contour(a):
                      'holes': len(rings) - 1, 'length_yalm': round(sum(q.length for q in parts) / s, 1),
                      'd': ' '.join('M' + pts(shapely.LineString(q.coords[:-1])) + ' Z' for q in rings),
                      'line': ' '.join('M' + pts(q) for q in parts)})
-    data = {'layer': a.layer, 'level': a.level, 'side': 'below' if a.below else 'above', 'box': list(a.box), 'pieces': rows}
+    data = {'layer': a.trim, 'level': a.level, 'side': 'below' if a.below else 'above', 'box': list(a.box), 'pieces': rows}
     side = 'under' if a.below else 'over'
-    lines = [f'layer {a.layer}: {len(rows)} pieces {side} {a.level:g} yalm, smoothed at {a.smooth:g} yalm, simplified at '
+    lines = [f'layer {a.trim}: {len(rows)} pieces {side} {a.level:g} yalm, smoothed at {a.smooth:g} yalm, simplified at '
              f'{a.tol:g} yalm']
     for i, x in enumerate(rows, 1):
         lines += [f'piece {i}: {x["area_yalm2"]:g} yalm², box {" ".join(map(str, x["box"]))}, contour {x["length_yalm"]:g} '
@@ -695,10 +695,10 @@ def room(a):
     pad = a.pad * s
     u0, v0, u1, v1 = bx[0] - pad, bx[1] - pad, bx[2] + pad, bx[3] + pad
     layers = all_layers()
-    cand = [a.layer] if a.layer else [x for x in rec.get('layers', []) if x in layers] + \
+    cand = [a.trim] if a.trim else [x for x in rec.get('layers', []) if x in layers] + \
         [x for x in layers if x not in rec.get('layers', [])]
-    if a.layer and a.layer not in layers:
-        raise Wrong(f'--layer {a.layer}: no such layer here (the layers: {", ".join(layers)})')
+    if a.trim and a.trim not in layers:
+        raise Wrong(f'--trim {a.trim}: no such layer here (the layers: {", ".join(layers)})')
     near = shapely.union_all(triggers).buffer(s) if triggers else None
     reach = a.door_reach * s
     listed = rec.get('doors')
@@ -748,7 +748,7 @@ def room(a):
         shown[L] = room_mask(L)
     area = {L: float(v[0].sum() / (v[2] ** 2) / (s * s)) for L, v in shown.items()}
     # by the area before the doors are cut: after it, layers that show the room alike differ by what the cut left
-    layer = a.layer or max(cand, key=lambda L: (area[L], -cand.index(L)))
+    layer = a.trim or max(cand, key=lambda L: (area[L], -cand.index(L)))
     m, f, k, origin = shown[layer]
     m, mine, leaks = cut_mask(m, k, origin)
     data = {'sub_area': sa, 'layer': layer, 'h': hr, 'box': [round(x, 1) for x in (u0, v0, u1, v1)],
@@ -763,7 +763,7 @@ def room(a):
     if not m.any():
         data.update(area_yalm2=0, d='', doors=[], under_upper=None, stacked=[])
         lines.append(f'  layer {layer} shows no floor of room {sa} at its height: look in the other layers '
-                     '(--layer), or give --h and --box')
+                     '(--trim), or give --h and --box')
         emit(a, data, lines)
         return
     rep, poly = floor_report(m, f, k, origin, s, a.tol * s, a.min_area)
@@ -919,7 +919,7 @@ def at(a):
     if len(a.points) % 2:
         raise Wrong('at: give the points as U V pairs')
     us, vs = a.points[0::2], a.points[1::2]
-    layers = layer_list(a.layer)
+    layers = layer_list(a.trim)
     cols = {L: lookup(L, us, vs) for L in layers}
     rows = [{'u': u, 'v': v, **{L: _h(cols[L][i]) for L in layers}} for i, (u, v) in enumerate(zip(us, vs))]
     lines = ['       u       v  ' + '  '.join(f'{L:>7}' for L in layers)]
@@ -946,7 +946,7 @@ def grid(a):
         grown = step
     us = np.arange(u0, u1 + 1e-9, step)
     vs = np.arange(v0, v1 + 1e-9, step)
-    layers = layer_list(a.layer, default_all=False)
+    layers = layer_list(a.trim, default_all=False)
     uu, vv = np.meshgrid(us, vs)
     data = {'box': list(a.box), 'step': step, 'u': [round(float(x), 1) for x in us],
             'v': [round(float(x), 1) for x in vs], 'layers': {}}
@@ -1119,7 +1119,7 @@ def drops(a):
     import shapely
     s = px_per_yalm()
     climb = climb_of(a)
-    layers = layer_list(a.layer, default_all=False)
+    layers = layer_list(a.trim, default_all=False)
     geo, drawn_name = drawn_lines(a.drawing or None) if a.drawing is not None else (None, None)
     floor = walked_floor(BESIDE * s)
     traces = trace_lines(a.drawing or None)
@@ -1338,18 +1338,18 @@ def line(a):
     s = px_per_yalm()
     climb = climb_of(a)
     u0, v0, u1, v1 = a.box
-    name = f'heightmap.{a.layer}'
+    name = f'heightmap.{a.trim}'
     side = sidecar(name)
     k = side['size'][0] / ximap.SIZE
     n = max(2, int(math.hypot(u1 - u0, v1 - v0) * k) + 1)
     t = np.linspace(0, 1, n)
     us, vs = u0 + t * (u1 - u0), v0 + t * (v1 - v0)
     lo_u, lo_v = min(u0, u1) - 4, min(v0, v1) - 4
-    f, kk, origin = heights(a.layer, lo_u, lo_v, max(u0, u1) + 4, max(v0, v1) + 4)
+    f, kk, origin = heights(a.trim, lo_u, lo_v, max(u0, u1) + 4, max(v0, v1) + 4)
     c = np.clip(((us - origin[0]) * kk).astype(int), 0, f.shape[1] - 1)
     r = np.clip(((vs - origin[1]) * kk).astype(int), 0, f.shape[0] - 1)
     h = f[r, c]
-    print(f'layer {a.layer}, line ({u0:g}, {v0:g}) -> ({u1:g}, {v1:g}), {n} samples, climb {climb} yalm')
+    print(f'layer {a.trim}, line ({u0:g}, {v0:g}) -> ({u1:g}, {v1:g}), {n} samples, climb {climb} yalm')
     i = 0
     while i < n:
         j = i
@@ -1370,7 +1370,7 @@ def line(a):
 
 def profile(a):
     s = px_per_yalm()
-    layers = layer_list(a.layer)
+    layers = layer_list(a.trim)
     u0, v0, u1, v1 = a.box
     t = np.linspace(0, 1, a.n + 1)
     us, vs = u0 + t * (u1 - u0), v0 + t * (v1 - v0)
@@ -1397,7 +1397,7 @@ def parser():
     boxed = argparse.ArgumentParser(add_help=False)
     boxed.add_argument('box', type=float, nargs=4, metavar='N', help='u0 v0 u1 v1 in px of the 2048 px map')
     layer = argparse.ArgumentParser(add_help=False)
-    layer.add_argument('--layer', help='the layer (default the one that shows the most floor, as in ximap)')
+    layer.add_argument('--trim', help='the layer (default the one that shows the most floor, as in ximap)')
     climb = argparse.ArgumentParser(add_help=False)
     climb.add_argument('--climb', type=float, help='the largest step within one floor in yalm (default the frame\'s)')
     into = argparse.ArgumentParser(add_help=False)
@@ -1434,17 +1434,17 @@ def parser():
     s.add_argument('--as', dest='as_', choices=['line', 'floor'], default='line', help='--into: what to write (line)')
     s = sub.add_parser('line', parents=[boxed, layer, climb], help='heights along a line as stretches and steps')
     s = sub.add_parser('profile', parents=[boxed, common], help='each layer\'s height at points along a line')
-    s.add_argument('--layer', help='several, comma-separated, or all (default all)')
+    s.add_argument('--trim', help='several, comma-separated, or all (default all)')
     s.add_argument('--n', type=int, default=20, help='steps along the line (20)')
     s = sub.add_parser('at', parents=[common], help='each layer\'s height at points')
     s.add_argument('points', type=float, nargs='+', metavar='U V')
-    s.add_argument('--layer', help='several, comma-separated, or all (default all)')
+    s.add_argument('--trim', help='several, comma-separated, or all (default all)')
     s = sub.add_parser('grid', parents=[boxed, common], help='a table of heights over a box')
     s.add_argument('--step', type=float, default=8.0, help='px between samples (8)')
-    s.add_argument('--layer', help='several, comma-separated, or all (default the first)')
+    s.add_argument('--trim', help='several, comma-separated, or all (default the first)')
     s = sub.add_parser('drops', parents=[boxed, climb, common], help='where the floor drops, with no drawn line: beside '
                        'walked floor first, the tallest first')
-    s.add_argument('--layer', help='several, comma-separated, or all (default the first)')
+    s.add_argument('--trim', help='several, comma-separated, or all (default the first)')
     s.add_argument('--tall', type=float, default=0.0, help='list drops of this many yalm down or more (default all)')
     s.add_argument('--top', type=int, default=0, help='print only this many of each group (default all)')
     s.add_argument('--min', type=float, default=1.0, help='list drops this many yalm long or longer (1)')
@@ -1471,7 +1471,7 @@ def main(argv=None):
     a = parser().parse_args(argv)
     try:
         if a.what in ('outline', 'contour', 'line', 'drops'):
-            a.layer = a.layer or (None if a.what == 'drops' else all_layers()[0])
+            a.trim = a.trim or (None if a.what == 'drops' else all_layers()[0])
             if a.box[2] <= a.box[0] or a.box[3] <= a.box[1]:
                 if a.what != 'line':
                     raise Wrong(f'{a.what}: the box is u0 v0 u1 v1 with u1 > u0 and v1 > v0')

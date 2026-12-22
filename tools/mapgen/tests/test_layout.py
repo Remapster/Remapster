@@ -328,12 +328,12 @@ class TextTests(unittest.TestCase):
                   'applies_to': {'box': [165.0, 412.0, 230.0, 428.0]}} for i, t in enumerate(self.NOTES_230)]
         notes.append({'id': 'mu', 'by': 'Akaden', 'kind': 'draw', 'text': 'the bend at (228, 417) map units',
                       'why': 'x'})
-        doc = json.loads(sandbox._px_text('decorator.notes.json', json.dumps(
-            {'format': 'remapster-notes/1', 'role': 'decorator', 'notes': notes + [fix]}), '', '.'))
-        self.assertEqual([n['text'] for n in doc['notes']],
+        doc = json.loads(sandbox._px_text('decorator.feedback.json', json.dumps(
+            {'format': 'remapster-feedback/1', 'role': 'decorator', 'remarks': notes + [fix]}), '', '.'))
+        self.assertEqual([n['text'] for n in doc['remarks']],
                          list(self.NOTES_230) + ['the bend at (228, 417) map units (912, 1668 px)', fix['text']])
-        self.assertEqual([n['applies_to']['box'] for n in doc['notes'][:3]], [[660, 1648, 920, 1712]] * 3)
-        self.assertEqual(doc['notes'][-1], {k: v for k, v in fix.items() if k != 'units'})
+        self.assertEqual([n['applies_to']['box'] for n in doc['remarks'][:3]], [[660, 1648, 920, 1712]] * 3)
+        self.assertEqual(doc['remarks'][-1], {k: v for k, v in fix.items() if k != 'units'})
         status = json.loads(sandbox._px_text('surveyor.status.json', json.dumps(
             {'findings': [{'id': 'f', 'by': 'surveyor', 'text': 'the deck at (100, 50)'}]}), '', '.'))
         self.assertEqual(status['findings'][0]['text'], 'the deck at (400, 200)')
@@ -433,9 +433,9 @@ class AgentFiles(TS.Sandbox):
 class DecoratorFiles(FX.Decorator):
     def test_inputs(self):
         names = set(os.listdir(self.folder))
-        self.assertLessEqual({'skill', 'decorator.notes.json', 'drawing.svg', 'brief.md',
+        self.assertLessEqual({'skill', 'decorator.feedback.json', 'drawing.svg', 'brief.md',
                               'exits.json', 'gamemap.webp', 'rooms.geojson'}, names)
-        self.assertFalse({'cartographer.notes.json', 'edges.geojson', 'unwalked.json'} & names)
+        self.assertFalse({'cartographer.feedback.json', 'edges.geojson', 'unwalked.json'} & names)
         self.assertIn('labels.md', os.listdir(self.path('skill')))
         self.assertFalse(os.access(self.path('drawing.svg'), os.W_OK))
         self.assertEqual(sandbox.role_of(self.folder).name, 'decorator')

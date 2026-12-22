@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "9/16",
  "next_id": 5,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:17Z",
    "reviewed": {
     "decor.svg": "5fa28a0d0e7c76a4aa57cd8de0a34739ad2117fd",
@@ -22,7 +22,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:28Z",
    "reviewed": {
     "decor.svg": "5fa28a0d0e7c76a4aa57cd8de0a34739ad2117fd",
@@ -42,7 +42,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "data",
+   "role": "data",
    "cell": "H-8",
    "box": [
     832,
@@ -57,20 +57,20 @@
    "category": "missing",
    "status": "accepted",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Three of the four groups of rooms, and the way to Beaucedine Glacier, are not in this map's data",
    "text": "The game's map draws four groups of rooms and corridors round the hall. Only the north one is drawn here. Missing are the west group (about x 836-960, y 850-1085), the east group (about x 1080-1212, y 965-1205), and the south group (about x 885-1084, y 1085-1215) with the road that runs south from it to about (894, 1380), where an arrow points to Beaucedine Glacier. The view of this map's own geometry has nothing at those places. The view of the whole zone shows similar groups round other towers to the north, west, east and south, so the game seems to use this one map for several towers. The roles cannot mend this from their inputs. The owner should decide whether the geometry of those towers belongs to map 16 and is to be laid over this hall, or whether the map stays with the north group only. Until then the name Beaucedine Glacier stands alone at (904, 1542) with no road or arrow: if the groups come in, it needs its arrow from the road's end; if they stay out, the name should go, as no way there is drawn. Also in: G-7, G-8, I-8, G-9, H-9, I-9, G-10, G-11.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "accepted",
      "text": "The zone review (F003) found that the game prints one picture for 9/8, 9/9, 9/10, 9/11 and this map. That agrees with the zone view, where the other groups stand round other towers. This map rightly shows only its own north group and hall, and the name Beaucedine Glacier is gone."
@@ -79,7 +79,7 @@
   },
   {
    "id": "F002",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-8/c3",
    "box": [
     1010,
@@ -94,20 +94,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The dot of the Lift leader makes a target of the lift's circle",
    "text": "The leader of the label lift ends in a dot at (1024, 1024), in the middle of lift-platform (radius 8), which itself sits inside the two round edges of the ring. At normal size the dot, the circle and the edges run together into one target sign, and the lift's own shape is hard to make out. Right would be the lift's circle empty and clear: end the leader without a dot, at the west side of the circle near (1016, 1024). Keep lift-platform and the leader's way along the bridge, which crosses only the hall's wall.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The leader has no dot now and ends at the west side of the circle, at (1015, 1024). The circle is empty; lift-platform and the leader's way along the bridge are as they were.",
@@ -117,7 +117,7 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "The dot is gone, the leader stops at the west side of the circle, and the circle is empty and easy to make out."
@@ -128,22 +128,22 @@
    "id": "F003",
    "zone_finding": "F003",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Took the label exit.beaucedine out.",
@@ -153,13 +153,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "The label exit.beaucedine is out; its place is plain paper and no other name points to a way that is not there."
     }
    ],
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "G-12",
    "box": [
     800,
@@ -180,22 +180,22 @@
    "id": "F004",
    "zone_finding": "F011",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Lift is now of type door, at the same place.",
@@ -205,13 +205,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "Lift is now in light italics, type door, at the same place, clear of walls and grid lines."
     }
    ],
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-8",
    "box": [
     885,

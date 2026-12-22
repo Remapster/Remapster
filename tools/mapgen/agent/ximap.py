@@ -727,6 +727,7 @@ def log_use(run, sandbox, tool, zone_map, filt, **fields):
         if role:
             with open(os.path.join(run, 'run.json'), encoding='utf-8') as fh:
                 rnd = json.load(fh)['roles'][role]['runs'][-1]['round']
+            rnd = f'r{rnd}'
     except (OSError, ValueError, KeyError, IndexError, TypeError, Wrong):
         rnd = None
     line = {'at': time.strftime('%Y-%m-%dT%H:%M:%S'), 'map': zone_map, 'role': role, 'round': rnd, 'tool': tool,
@@ -1190,7 +1191,7 @@ class View:
             spans.append((side.get('range') or {}).get('floor') or (side['height']['min'], side['height']['max']))
         return min(s[0] for s in spans), max(s[1] for s in spans)
 
-    def original(self):
+    def gamemap(self):
         """(the game's own map lined up with the data, what to know about its place)."""
         sh = self.place.side('gamemap').get('shift')
         shift = tuple(sh['px_2048']) if sh else (0, 0)
@@ -1458,17 +1459,17 @@ def draw_water(v, _):
     return Picture(img, note)
 
 
-def draw_original(v, _):
-    return Picture(*v.original())
+def draw_gamemap(v, _):
+    return Picture(*v.gamemap())
 
 
-def draw_original_overlay(v, _):
-    img, note = v.original()
+def draw_gamemap_overlay(v, _):
+    img, note = v.gamemap()
     return Picture(v.over(img, 'drawing.svg', RED, LINES), 'red: the floorplan; ' + note)
 
 
-def draw_original_decor(v, _):
-    img, note = v.original()
+def draw_gamemap_decor(v, _):
+    img, note = v.gamemap()
     img = v.over(v.over(img, 'drawing.svg', RED, LINES), 'decor.svg', BLUE)
     return Picture(img, 'red: the floorplan, blue: the decor; ' + note)
 
@@ -1591,11 +1592,11 @@ TYPES = {t.key: t for t in (
     Type('steps', 'the texture map, blue where the height ends or steps by over 1 yalm', ('texturemap', 'heightmap'),
          draw_steps, merge=False),
     Type('water', 'the water seen from above, with the floorplan\'s lines', ('water',), draw_water),
-    Type('original', 'the game\'s own map, lined up with the data', ('gamemap',), draw_original),
-    Type('original-overlay', 'the game\'s own map with the floorplan\'s walls, rooms and ledges as red lines',
-         ('gamemap', 'drawing.svg'), draw_original_overlay),
-    Type('original-decor', 'original-overlay with the decor\'s outlines in blue', ('gamemap', 'drawing.svg', 'decor.svg'),
-         draw_original_decor),
+    Type('gamemap', 'the game\'s own map, lined up with the data', ('gamemap',), draw_gamemap),
+    Type('gamemap-overlay', 'the game\'s own map with the floorplan\'s walls, rooms and ledges as red lines',
+         ('gamemap', 'drawing.svg'), draw_gamemap_overlay),
+    Type('gamemap-decor', 'gamemap-overlay with the decor\'s outlines in blue', ('gamemap', 'drawing.svg', 'decor.svg'),
+         draw_gamemap_decor),
     Type('walls', 'the texture map with the wall lines traced from that layer\'s geometry (walls.svg) in magenta; '
          'the cartographer starts from them', ('texturemap', 'walls.svg'), draw_walls, merge=False),
     Type('walkable', 'the texture map with the walkable floor of every level (walkable.geojson) on top, each level '

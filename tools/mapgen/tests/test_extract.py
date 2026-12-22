@@ -181,7 +181,7 @@ class SurveyTests(unittest.TestCase):
             b.write_features([bundle.feature('walkable.0.a', 'walkable', street, level=0, piece=0, h=[0.0, 0.0])],
                              'geometry', 'walkable.geojson')
             b.write_features([], 'geometry', 'features.geojson')
-            trim = {'layers': [{'name': 'ground', 'target': [{}]}]}
+            trim = {'trims': [{'name': 'ground', 'target': [{}]}]}
             per = {'ground': (None, None, np.ones(len(h), bool), None)}
             out = X.survey(b, sp, per, trim)
             self.assertEqual(len(out), 1)
@@ -192,12 +192,12 @@ class SurveyTests(unittest.TestCase):
             self.assertTrue(f['properties']['reason'].startswith('not reached'))
             self.assertFalse(os.path.exists(b.extract))   # survey writes nothing itself
             boat = {'op': 'scenery', 'box': [14, 486, 26, 498], 'h': [0, 1], 'why': 'a boat'}
-            trim['layers'][0]['ops'] = [boat]
+            trim['trims'][0]['ops'] = [boat]
             self.assertEqual(X.vehicles(trim), [boat])
             sp['vehicle'] = X.in_box(sp['u'], sp['v'], boat['box'])            # SPEC 23: a deck is not floor
             self.assertEqual(X.survey(b, sp, per, trim), [])
             sp['vehicle'] = np.zeros(len(h), bool)
-            trim['layers'][0]['ops'] = []
+            trim['trims'][0]['ops'] = []
             for role, reason in (('departure', 'past an exit'), ('residential', 'past a residential exit')):
                 with self.subTest(role=role):          # the island, past an exit: the way on, or the Mog House's
                     b.write_features([bundle.feature('zone_line.z1', 'zone_line', box(58, 440, 60, 455), rid='z1',

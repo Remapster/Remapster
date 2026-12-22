@@ -2,7 +2,7 @@
 
 The zone is decoded once. Its cache folder, <work root>/cache/<zone>/, gets
 - geometry.json: every object with its map, the step that placed it and why, its hash, and the list for a person;
-- connections.json: where maps meet;
+- passages.json: where maps meet;
 - collision.npz, scene.pkl: the whole zone's collision (`map_id` is the cut's) and its textured geometry;
 - <id>/cut.json for each map, 0 included: the map's own objects.
 Losing any of it only costs the time to make it again (`ensure`).
@@ -602,7 +602,7 @@ def doubtful(z, c):
 
 # ---- where maps meet ---------------------------------------------------------------------------------------------------
 
-def connections(z, records, boxes):
+def passages_of(z, records, boxes):
     """Where the walkable floor of two maps meets: [{maps, kind, at (world x, n, h), px (per map), width}]. Links between
     neighbouring cells of the bake, the lifts (`@` boxes) that touch several maps, and the doors of sub-areas (`m` boxes)."""
     out = []
@@ -709,10 +709,25 @@ def patch_hash(patch):
     return _sha(repr(what).encode()) if any(what) else None
 
 
+PASSAGES = 'passages.json'
+
+
+def passages(at):
+    """Where the maps of a cut zone meet, as {format, zone, passages: [...]}; None when it is not cut. A cut of before
+    2026-12-22 has the same list in connections.json."""
+    doc = _read_json(os.path.join(at, PASSAGES))
+    old = None if doc else _read_json(os.path.join(at, 'connections.json'))
+    return doc or old and {'format': 'remapster-passages/1', 'zone': old['zone'], 'passages': old['connections']}
+
+
+def passages_text(doc):
+    return _lines({k: v for k, v in doc.items() if k != 'passages'}, 'passages', doc['passages'])
+
+
 def _fresh(at, key):
     doc = _read_json(os.path.join(at, 'geometry.json'))
     if doc and doc.get('key') == key and all(os.path.exists(os.path.join(at, n)) for n in (
-            'collision.npz', 'scene.pkl', 'connections.json', *(f'{m}/cut.json' for m in doc['maps']))):
+            'collision.npz', 'scene.pkl', *(f'{m}/cut.json' for m in doc['maps']))) and passages(at) is not None:
         return doc
     return None
 
@@ -783,8 +798,8 @@ def _make(zone, client, records, subs, patch, shown, key, at):
     _replace(os.path.join(at, 'collision.npz'), lambda tmp: C.save(tmp, z.tris))
     _replace(os.path.join(at, 'scene.pkl'), lambda tmp: _dump(tmp, (placed, lookup)))
     boxes = [R.Box.from_rid(b) for b in client.rid_boxes(zone)]
-    met = connections(z, records, boxes) if whole is None else []
-    atomic_write(os.path.join(at, 'connections.json'), _lines({'format': 'remapster-connections/1', 'zone': zone}, 'connections', met))
+    met = passages_of(z, records, boxes) if whole is None else []
+    atomic_write(os.path.join(at, PASSAGES), passages_text({'format': 'remapster-passages/1', 'zone': zone, 'passages': met}))
     person = [{'why': why, 'id': ids[i], 'mesh': z.vobj[i]['name'], 'map': name(c.vmap[i]), 'step': STEPS[int(c.vstep[i])],
                'at': centre(z.vlo[i], z.vhi[i]), 'hash': z.vobj[i]['hash']} for why, i in listed]
     head = {'format': 'remapster-geometry/1', 'zone': zone, 'key': key, 'seconds': round(time.time() - t0, 1),

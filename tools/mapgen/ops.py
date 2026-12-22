@@ -3,8 +3,8 @@
 `doctor` says whether this checkout can run the pipeline: one line per thing a run needs, and how to put right what is
 missing. It changes nothing.
 
-`fresh` makes a map ready to be drawn from nothing: its run is archived, the roles' outputs, notes/<role>.md and status
-files go, and what people made stays: every <role>.notes.json, findings.json, whose open findings are withdrawn
+`fresh` makes a map ready to be drawn from nothing: its run is archived, the roles' outputs, reports/<role>.md and status
+files go, and what people made stays: every <role>.feedback.json, findings.json, whose open findings are withdrawn
 (`fresh run`), so a note that cites F012 still finds it and no id is used again, and a map.svg with hand work in it, which
 the next compose carries over. The next run gets nothing of the old agents' work: no handoffs or notes of
 theirs, and not what they answered to a finding (findings.for_agents). The map's history (history.py) stays in git, with a
@@ -27,6 +27,7 @@ from . import sandbox as S
 from .bundle import SETTINGS, WORK_KEY, local_settings, work_root
 
 NEED_GB = 10                                # free memory a heavy stage may take (its cap on the shared machine)
+OLD_KEYS = {'owner': 'editor', 'ownerName': 'editorName', 'ownerEmail': 'editorEmail'}     # of before 2026-12-22
 OK, WARN, MISSING = 'ok', 'warning', 'missing'
 SMOKE = ['claude', '-p', '--model', 'haiku', '--output-format', 'json', 'Reply with the word ok.']
 
@@ -47,10 +48,13 @@ def _settings(repo):
         return MISSING, f'{SETTINGS} cannot be read as JSON: {e}'
     if not isinstance(st, dict):
         return MISSING, f'{SETTINGS} is not an object'
-    bad = [k for k in (WORK_KEY, 'ffxi_dir', 'ownerName', 'ownerEmail') if not isinstance(st.get(k) or '', str)]
+    bad = [k for k in (WORK_KEY, 'ffxi_dir', 'editorName', 'editorEmail') if not isinstance(st.get(k) or '', str)]
     if bad:
         return MISSING, f'{SETTINGS}: {", ".join(bad)} must be text'
     root = os.path.abspath(work_root(repo))
+    old = [f'"{k}" is "{v}" now' for k, v in OLD_KEYS.items() if k in st]
+    if old:
+        return WARN, f'work root {root}; {SETTINGS} has keys mg no longer reads: {", ".join(old)}'
     return (OK, f'work root {root}') if st.get(WORK_KEY) else (WARN, f'no "{WORK_KEY}": runs go to {root}')
 
 
@@ -66,11 +70,11 @@ def _config(repo):
 def _history(repo):
     """Whose name the history and the debriefs in git get."""
     try:
-        who, bot = C.name(repo, 'owner'), C.name(repo, 'bot')
+        who, bot = C.name(repo, 'editor'), C.name(repo, 'bot')
     except C.Bad as e:
         return MISSING, str(e)
     if not who:
-        return WARN, f'no "owner" in {SETTINGS}: the history of the maps in git says null for who ran them'
+        return WARN, f'no "editor" in {SETTINGS}: the history of the maps in git says null for who ran them'
     return OK, f'runs go into the history as {who}\'s' + (f', by {bot}' if bot else ' (no "bot" named)')
 
 
@@ -167,7 +171,7 @@ def doctor(repo='.', smoke=False):
     claude for one answer."""
     rows = [('settings', *_settings(repo))]
     if rows[0][1] != MISSING or not os.path.exists(os.path.join(repo, SETTINGS)):      # broken: the rest reads it too
-        rows += [('config', *_config(repo)), ('FFXI', *_ffxi(repo)), ('owner', *_owner(repo)), ('history', *_history(repo)),
+        rows += [('config', *_config(repo)), ('FFXI', *_ffxi(repo)), ('commits', *_owner(repo)), ('history', *_history(repo)),
                  ('git', *_git_user(repo))]
     return rows + [('claude', *_claude(smoke)), ('rsvg-convert', *_rsvg()), ('Recast', *_recast(repo)),
                    ('memory', *_memory())]
@@ -177,7 +181,7 @@ def doctor(repo='.', smoke=False):
 
 def made(bundle, hand=()):
     """Patterns in the map's folder of the files its runs make, not people: the roles' outputs, the composed map and its picture (unless
-    people drew in it: `hand`), notes/<role>.md and the status files."""
+    people drew in it: `hand`), reports/<role>.md and the status files."""
     files = [S.checked_in(bundle, r) for r in N.NOTE_ROLES] + [N.status_path(bundle, r) for r in N.NOTE_ROLES]
     return [n for r in N.ROLES for n in S.ROLES[r].made] + ([] if hand else ['map.svg', picture.FILE]) + \
         [os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in files]

@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "860226cfe423257dc070fc8d01d023d68dd33906",
@@ -23,21 +23,21 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "H-7/b1",
        "severity": "low",
        "category": "design",
        "title": "The round walls of the lift rooms look angular"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-22",
     "how": "review 1: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
@@ -48,7 +48,7 @@
       "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
       "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
       "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
-      "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976",
+      "trim.json": "388213b586506bbcca9034433f6f4fbe78fca58f",
       "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
      },
      "decorator": {
@@ -56,7 +56,7 @@
       "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
       "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
       "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
-      "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976",
+      "trim.json": "388213b586506bbcca9034433f6f4fbe78fca58f",
       "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
      }
     }
@@ -67,10 +67,10 @@
    "by": "zone-reviewer",
    "at": "2026-12-22",
    "why": "zone review 1.1",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "34a8db04eb90ca57655395fdb99bdec30f168b33",
@@ -82,7 +82,7 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "H-7/b1",
        "severity": "low",
        "category": "design",
@@ -90,20 +90,20 @@
       },
       {
        "id": "F003",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "G-7/c2",
        "severity": "low",
        "category": "readability",
        "title": "The Lift names press against the round walls"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "reviews": 1,
    "zone": [
     1,
-    1
+    0
    ],
    "redo": [
     "decorator",
@@ -117,7 +117,7 @@
     "at": "2026-12-22",
     "how": "review 1: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
@@ -128,7 +128,7 @@
       "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
       "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
       "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
-      "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976",
+      "trim.json": "388213b586506bbcca9034433f6f4fbe78fca58f",
       "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
      },
      "decorator": {
@@ -136,7 +136,7 @@
       "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
       "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
       "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
-      "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976",
+      "trim.json": "388213b586506bbcca9034433f6f4fbe78fca58f",
       "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
      }
     }

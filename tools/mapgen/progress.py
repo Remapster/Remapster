@@ -162,7 +162,7 @@ def svg_changes(old, new):
     return out + [('-', x[0], x[1]) for k, x in went.items() if k not in pairs.values()]
 
 
-LISTS = {'labels': 'label', 'layers': 'layer', 'new': 'new finding', 'changes': 'ruling on a finding'}
+LISTS = {'labels': 'label', 'trims': 'trim', 'layers': 'layer', 'new': 'new finding', 'changes': 'ruling on a finding'}
 
 
 def json_changes(old, new):
@@ -210,7 +210,7 @@ Change = collections.namedtuple('Change', 'path sign shapes diff size', defaults
 # shapes: svg_changes or json_changes; diff: its lines otherwise; size: the shapes an SVG has now
 
 
-SIDE = ('out/notes.md', 'out/handoff.json')         # what the role writes for others: its own words, no work on the map
+SIDE = ('out/report.md', 'out/handoff.json')         # what the role writes for others: its own words, no work on the map
 SHORT = ('Testing with a script of its own', 'Writing its notes and the handoff')
 WHOLE = 40                                  # shapes an SVG gains, being most of it: the first drawing of the whole map
 
@@ -484,7 +484,7 @@ class Timer:
     def write(self, kind, at, **fields):
         """A line in progress.jsonl. It never makes the run folder: gone, it stays so."""
         j = self.job
-        line = json.dumps({'kind': kind, 'at': round(at, 1), 'role': j['role'], 'round': j['round'], 'part': j['part'],
+        line = json.dumps({'kind': kind, 'at': round(at, 1), 'role': j['role'], 'round': f'r{j["round"]}', 'part': j['part'],
                            **fields}, ensure_ascii=False) + '\n'
         with open(os.path.join(j['root'], FILE), 'a', encoding='utf-8') as fh:
             fh.write(line)
@@ -572,7 +572,7 @@ def say(bundle, role, e, note, doing):
     """A line of mg's own among the notes of the role's run `e`. Never a reason to stop."""
     with contextlib.suppress(OSError):
         with open(os.path.join(bundle.root, FILE), 'a', encoding='utf-8') as fh:
-            fh.write(json.dumps({'kind': 'note', 'at': round(time.time(), 1), 'role': role, 'round': e.get('round', 1),
+            fh.write(json.dumps({'kind': 'note', 'at': round(time.time(), 1), 'role': role, 'round': f'r{e.get("round", 0)}',
                                  'part': e.get('part', 1), 'note': note, 'doing': doing, 'by': 'mg'}) + '\n')
 
 
@@ -587,7 +587,7 @@ def start(bundle, role, base, repo='.'):
         if not every or not base or not e.get('pid') or not e.get('pid_start') or os.name != 'posix':
             return None
         job = {'root': os.path.abspath(bundle.root), 'folder': os.path.abspath(S.folder_of(bundle, role)), 'role': role,
-               'session': SN.role_doc(SN.load(bundle), role).get('session'), 'round': e.get('round', 1), 'part': e.get('part', 1), 'stem': SN.stem(role, e), 'base': base,
+               'session': SN.role_doc(SN.load(bundle), role).get('session'), 'round': e.get('round', 0), 'part': e.get('part', 1), 'stem': SN.stem(role, e), 'base': base,
                'repo': os.path.abspath(repo), 'seen': len(read(bundle.root)), 'model': model, 'every': every, 'pid': e['pid'], 'pid_start': e['pid_start'],
                'done': os.path.abspath(SN.done_path(bundle, role))}
         code = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -632,9 +632,14 @@ def read(root):
     return out
 
 
+def round_of(x):
+    """A line's round from 0: `r1`, or the number of before 2026-12-22, which counted from 1. None without one."""
+    return int(x[1:]) if isinstance(x, str) else x - 1 if isinstance(x, int) else None
+
+
 def notes(root):
     """The run's ui notes, oldest first: [{at, role, round, text}]."""
-    return [{'at': x['at'], 'role': x.get('role'), 'round': x.get('round'), 'text': x['doing']} for x in read(root)
+    return [{'at': x['at'], 'role': x.get('role'), 'round': round_of(x.get('round')), 'text': x['doing']} for x in read(root)
             if x.get('kind') == 'note' and isinstance(x.get('doing'), str)]
 
 

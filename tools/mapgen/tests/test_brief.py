@@ -60,7 +60,7 @@ class DoorsTests(unittest.TestCase):
 
 
 class OtherMapsTests(unittest.TestCase):
-    DOC = {'format': 'remapster-connections/1', 'zone': 900, 'connections': [
+    DOC = {'format': 'remapster-passages/1', 'zone': 900, 'passages': [
         {'maps': [1, 2], 'kind': 'floor', 'at': [-39.9, 39.6, -0.5], 'px': {'1': [256, 1217], '2': [1792, 961]}, 'width': 23.5},
         {'maps': [2, 3], 'kind': 'stairs', 'at': [0.1, 99.8, 5.5], 'px': {'2': [384, 1024], '3': [1472, 1024]}, 'width': 9.5},
         {'maps': [1, None], 'kind': 'door', 'at': [5.0, 9.0, 1.0], 'px': {'1': [700, 710]}, 'width': 4.0, 'box': '_4t1'}]}
@@ -78,7 +78,7 @@ class OtherMapsTests(unittest.TestCase):
             with open(os.path.join(root, 'zones', '900', 'zone.json'), 'w') as fh:
                 json.dump({'maps': [{'id': 1, 'name': None}, {'id': 2, 'name': 'Lower Floor'}, {'id': 3, 'name': None}]}, fh)
             if doc:
-                with open(os.path.join(root, 'cache', '900', 'connections.json'), 'w') as fh:
+                with open(os.path.join(root, 'cache', '900', 'passages.json'), 'w') as fh:
                     json.dump(doc, fh)
             return B.other_maps(b, root)
 
@@ -91,7 +91,7 @@ class OtherMapsTests(unittest.TestCase):
 
     def test_no_word_of_it_without_a_way(self):
         self.assertEqual(self.section('900/4', self.DOC), [])                                 # it meets no other
-        self.assertEqual(self.section('900/1', {**self.DOC, 'connections': []}), [])          # all of it is one map's
+        self.assertEqual(self.section('900/1', {**self.DOC, 'passages': []}), [])          # all of it is one map's
         self.assertEqual(self.section('900/1', None), [])                                     # not cut
         self.assertEqual(self.section('900', self.DOC), [])
 
@@ -128,7 +128,7 @@ class RoomsTests(unittest.TestCase):
             b.write_features(ff + [feature('marker.hand.shop.0', 'marker', Point(45, 45), marker='weaponshop')],
                              'geometry', 'features.geojson')
             with open(os.path.join(b.zone, 'trim.json'), 'w') as fh:
-                json.dump({'format': 'remapster-trim/1', 'layers': [
+                json.dump({'format': 'remapster-trim/2', 'trims': [
                     {'name': 'ground', 'why': 'the street', 'target': [{}], 'ops': [
                         {'op': 'scenery', 'ids': ['3:0'], 'why': 'an airship cabin'}]},
                     {'name': 'upper', 'why': 'upstairs', 'target': [{'source': 'sa2'}]}]}, fh)

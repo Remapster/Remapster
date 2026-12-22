@@ -124,7 +124,7 @@ class ReportTests(unittest.TestCase):
         reached = join(slab(0, 0, 9, 9, 0, reached=True))
         per = {'L0': (np.full(len(reached['u']), 'visible'), None, np.ones(len(reached['u']), bool), None)}
         for le in (left, None):
-            text, rep = X.cover_report(None, None, reached, per, {'layers': []}, [summ], rooms=False, left=le)
+            text, rep = X.cover_report(None, None, reached, per, {'trims': []}, [summ], rooms=False, left=le)
             self.assertTrue(rep['passed'])
             self.assertTrue(text.endswith('passed (each layer and all floor at least 0.98): True'))
             self.assertEqual((LO.TITLE in text, 'left_out' in rep), (le is not None,) * 2)

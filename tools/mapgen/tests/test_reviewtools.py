@@ -629,7 +629,7 @@ for i in range(8):                                                       # text 
     d.rectangle([64 + 4 * 128 + 10 + 12 * i, 64 + 2 * 128 + 40, 64 + 4 * 128 + 18 + 12 * i, 64 + 2 * 128 + 60], fill=(90, 70, 40))
 d.line([(64 + 3 * 128, 64), (64 + 3 * 128, 2000)], fill=(90, 70, 40), width=2)        # a grid line
 ours = Image.new('RGB', (2048, 2048), (230, 210, 160))
-X.View.original = lambda self: (game, '')
+X.View.gamemap = lambda self: (game, '')
 X.draw_map = lambda v, _: X.Picture(ours)
 print(json.dumps([cells.name(*c) for c in cells.game_only(None, {(3, 5), (2, 2)})]))
 """

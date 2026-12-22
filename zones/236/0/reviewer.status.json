@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "68049c33b34ba1a368eb45e3c6e5076a42fd4990",
@@ -23,15 +23,15 @@
      "findings": [
       {
        "id": "F009",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "F-7/d1",
-       "severity": "med",
+       "severity": "medium",
        "category": "wrong",
        "title": "The four porches shut the Air Travel Agency's doors"
       },
       {
        "id": "F010",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "M-7/a2",
        "severity": "low",
        "category": "readability",
@@ -39,7 +39,7 @@
       },
       {
        "id": "F011",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "I-7/b3",
        "severity": "low",
        "category": "design",
@@ -47,14 +47,14 @@
       },
       {
        "id": "F012",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "D-11/a2",
        "severity": "low",
        "category": "correctness",
        "title": "Rye Bridge's floor changes tone before the bridge ends"
       }
      ],
-     "notes": {},
+     "remarks": {},
      "redo": [
       "cartographer",
       "decorator",
@@ -67,7 +67,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "4269acdda6d02af0ce96ef2cd4fbd48cdffaa66a",
@@ -79,21 +79,21 @@
      "findings": [
       {
        "id": "F013",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "E-5/d1",
        "severity": "low",
        "category": "correctness",
        "title": "The line west of the yard stops just short of the land edge"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-22",
     "how": "review 2: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
@@ -104,7 +104,7 @@
       "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
       "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
       "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
-      "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+      "trim.json": "d0b49cc5c38494db5e95d4fb2eedc4a2191da32a",
       "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
      },
      "decorator": {
@@ -112,7 +112,7 @@
       "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
       "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
       "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
-      "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+      "trim.json": "d0b49cc5c38494db5e95d4fb2eedc4a2191da32a",
       "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
      }
     }

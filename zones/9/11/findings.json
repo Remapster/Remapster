@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "9/11",
  "next_id": 2,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:13Z",
    "reviewed": {
     "decor.svg": "1e13a875d76453081022a2f7221f39ef02c0bbfc",
@@ -30,7 +30,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T13:29Z",
    "reviewed": {
     "decor.svg": "cd0a1528fdc88052a8862fd24beea43df0ae53dd",
@@ -42,7 +42,7 @@
     "H-7": "both north rooms are whole, the three measured 10 px doorways are open, walls join; the south corridor ends open at the warp at (992, 928), as the note asks",
     "I-7": "both east corridors end open at the warps at x 1136; the loop's far end past them is left out, which fits the note"
    },
-   "notes": {
+   "remarks": {
     "surveyor:north-rooms-only": "followed",
     "cartographer:north-rooms-only": "followed",
     "decorator:north-rooms-only": "followed",
@@ -54,7 +54,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "data",
+   "role": "data",
    "cell": "G-11",
    "box": [
     800,
@@ -69,20 +69,20 @@
    "category": "missing",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the exit to Beaucedine Glacier is not in the exit data",
    "text": "The game's map has an arrow and the name Beaucedine Glacier at the south end of the passage, but exits.json is empty and the brief lists no such exit. The decorator added the label by hand, so it has no link to the zone. The drawing is right. What is wanted: the exit in the data, or the zone's link set on this label.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "withdrawn",
      "text": "Note north-rooms-only takes the glacier passage and its label off this map. Both are gone from the drawing and labels.json, so no exit or link is needed here."

@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,7 +8,7 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [
+   "new_remarks": [
     "cartographer:tanners-one-room",
     "decorator:auction-label-side",
     "decorator:no-auction-block",
@@ -16,7 +16,7 @@
    ],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "f28ebafd55e406c08948ff690f2e3c5599339c4d",
@@ -28,22 +28,22 @@
      "findings": [
       {
        "id": "F034",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "D-6/b4",
-       "severity": "med",
+       "severity": "medium",
        "category": "correctness",
        "title": "planter-pikeman-w is drawn outside the street wall"
       },
       {
        "id": "F035",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "F-9/c2",
        "severity": "low",
        "category": "correctness",
        "title": "The gate lawns' edges stop short of the square's wall"
       }
      ],
-     "notes": {
+     "remarks": {
       "cartographer:tanners-one-room": "7ebbbfedd1f0",
       "decorator:auction-label-side": "ece35dcd5a3f",
       "decorator:no-auction-block": "8c2dd7f5f2ad",
@@ -59,7 +59,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "8c17c77182c977e8e2497850993c1923c1d0c87c",
@@ -69,7 +69,7 @@
      },
      "sent_back": false,
      "findings": [],
-     "notes": {
+     "remarks": {
       "cartographer:tanners-one-room": "7ebbbfedd1f0",
       "decorator:auction-label-side": "ece35dcd5a3f",
       "decorator:no-auction-block": "8c2dd7f5f2ad",
@@ -86,7 +86,7 @@
      "decorator:no-auction-block",
      "decorator:raimbroy-on-room-333"
     ],
-    "notes": {
+    "remarks": {
      "cartographer:tanners-one-room": "7ebbbfedd1f0",
      "decorator:auction-label-side": "ece35dcd5a3f",
      "decorator:no-auction-block": "8c2dd7f5f2ad",
@@ -99,20 +99,20 @@
       "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
      },
      "cartographer": {
-      "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
+      "cartographer.feedback.json": "c5dbb40e70d95f31b225b43942a9d89fe9474bef",
       "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
       "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
       "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-      "trim.json": "f80e5ac6758e502eb152904440de53c9860478e8",
+      "trim.json": "f40ae6bd917862c961eb03a62256b27d7fabf48a",
       "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
      },
      "decorator": {
-      "decorator.notes.json": "b6b39cb21a9071be6543a66632990bf7c629616d",
+      "decorator.feedback.json": "a5dd97639f9948409d880db4b6e13d7db493c0f2",
       "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
       "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
       "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
       "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-      "trim.json": "f80e5ac6758e502eb152904440de53c9860478e8",
+      "trim.json": "f40ae6bd917862c961eb03a62256b27d7fabf48a",
       "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
      }
     }

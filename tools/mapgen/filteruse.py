@@ -14,6 +14,7 @@ import json
 import os
 
 from .agent.ximap import USES
+from . import progress as P
 from . import zonefile
 from .bundle import work_root
 
@@ -70,7 +71,7 @@ def table(found):
     """The uses, one line each, and how often each role used each preset."""
     out, count = [], collections.Counter()
     for u in found:
-        who = f'{u.get("role") or "by hand"}' + (f' r{u["round"]}' if u.get('round') else '')
+        who = f'{u.get("role") or "by hand"}' + (f' r{P.round_of(u["round"])}' if u.get('round') else '')
         where = (f'({", ".join(map(str, u["box"]))}) x{u.get("zoom")}' if u.get('box') else
                  f'at {", ".join(f"{v:g}" for v in u.get("at_px") or [])} yaw {u.get("yaw")} pitch {u.get("pitch")}')
         out.append(f'{u.get("at")}  {u.get("map"):<6} {who:<16} {",".join(u.get("types") or []):<24} {where}  '

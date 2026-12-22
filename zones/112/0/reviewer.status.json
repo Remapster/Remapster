@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-21",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-21",
      "reviewed": {
       "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
@@ -23,7 +23,7 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "G-8/a4",
        "severity": "low",
        "category": "correctness",
@@ -31,7 +31,7 @@
       },
       {
        "id": "F002",
-       "agent": "compose",
+       "role": "compose",
        "cell": "G-8/c1",
        "severity": "low",
        "category": "readability",
@@ -39,7 +39,7 @@
       },
       {
        "id": "F003",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "H-7/b3",
        "severity": "low",
        "category": "missing",
@@ -47,7 +47,7 @@
       },
       {
        "id": "F004",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "J-8/d1",
        "severity": "low",
        "category": "missing",
@@ -55,14 +55,14 @@
       },
       {
        "id": "F005",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "K-9/d3",
-       "severity": "med",
+       "severity": "medium",
        "category": "correctness",
        "title": "The Beaucedine arrow does not lead on from its road"
       }
      ],
-     "notes": {},
+     "remarks": {},
      "redo": [
       "cartographer",
       "decorator",
@@ -75,7 +75,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-21",
      "reviewed": {
       "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
@@ -87,21 +87,21 @@
      "findings": [
       {
        "id": "F002",
-       "agent": "compose",
+       "role": "compose",
        "cell": "G-8/c1",
        "severity": "low",
        "category": "readability",
        "title": "Pale streaks lie on the open snow"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-21",
     "how": "review 2: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
@@ -112,7 +112,7 @@
       "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
       "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
       "frame.json": "961f567239996126ada65f161b61f03c596d28ac",
-      "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+      "trim.json": "d0da3ebbe303f6b7b65dcb9a825f601776f9759b",
       "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
      },
      "decorator": {
@@ -120,7 +120,7 @@
       "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
       "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
       "frame.json": "961f567239996126ada65f161b61f03c596d28ac",
-      "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+      "trim.json": "d0da3ebbe303f6b7b65dcb9a825f601776f9759b",
       "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
      }
     }

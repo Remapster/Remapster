@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "240/0",
  "next_id": 10,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T01:05Z",
    "reviewed": {
     "decor.svg": "7510672a55d121f9ac95c80d4b26730a2a78abb3",
@@ -136,7 +136,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T01:09Z",
    "reviewed": {
     "decor.svg": "8dc06feff0dacc94d4371bae43f8d74f3478565c",
@@ -203,7 +203,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:28Z",
    "reviewed": {
     "decor.svg": "ebc94590832929c978036dce03485ebeb9897c65",
@@ -332,7 +332,7 @@
     "M-15": "the shore follows the rock down to the frame, the sea fades beside it",
     "N-15": "the shore follows the rock down to the frame, the sea fades beside it"
    },
-   "notes": {
+   "remarks": {
     "cartographer:rock-passages": "followed: both passages are in land colour with thin side lines and open mouths; the reach check's cut-off exits and middle harbour come only from this",
     "reviewer:rock-passages": "followed: both passages are in land colour with thin side lines and open mouths; the reach check's cut-off exits and middle harbour come only from this",
     "cartographer:islets": "followed: all five islets of the game's map are drawn in land colour, clear of the shores",
@@ -342,7 +342,7 @@
   },
   {
    "loop": 2,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T11:31Z",
    "reviewed": {
     "decor.svg": "c58447d18f02f133c137e12044d97e6a1175c332",
@@ -411,7 +411,7 @@
   },
   {
    "loop": 3,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T14:20Z",
    "reviewed": {
     "decor.svg": "c58447d18f02f133c137e12044d97e6a1175c332",
@@ -540,7 +540,7 @@
     "M-15": "shore is whole, the sea fades to the south",
     "N-15": "shore runs down to the frame; its free end there is right"
    },
-   "notes": {
+   "remarks": {
     "surveyor:upper-river-bridge": "followed: the upper bridge is drawn at x 1114 to 1190, y 579 to 598, a plain bar with two side lines and open ends, as on the game's map and where texture and heights show the deck; the river runs on above and below it",
     "cartographer:upper-river-bridge": "followed: the upper bridge is drawn at x 1114 to 1190, y 579 to 598, a plain bar with two side lines and open ends, as on the game's map and where texture and heights show the deck; the river runs on above and below it",
     "reviewer:upper-river-bridge": "followed: the upper bridge is drawn at x 1114 to 1190, y 579 to 598, a plain bar with two side lines and open ends, as on the game's map and where texture and heights show the deck; the river runs on above and below it",
@@ -552,7 +552,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "D-7/d2",
    "box": [
     546,
@@ -565,24 +565,24 @@
     "wall-t22952",
     "wall-12"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the Orastery's fill hides the inner sides of both outside stairs",
    "text": "orastery.fill lies over wall-t22952 (x 560) and wall-12 (x 643) from y 859 to y 904, so each line breaks off at y 859 and nothing shows between the stair and the hall. These are the two ways up to the terrace, and they read as a plain part of the building. The game's map draws both lines on top of the gold, down to about y 890, with a short line across to the outer wall at the foot. Right: both inner sides visible down to y 904, for example as building lines in the landmarks layer above the fill, or with the fill cut clear of the lines. Keep both strips open at the north. Also in: E-7.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The fill is cut clear of wall-t22952 and wall-12, so both inner sides show down to y 904. The strips stay open at the north. The short line across the foot on the game map is left out: it would close the way onto the terrace.",
@@ -592,7 +592,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "both inner sides of the outside stairs show down to y 904, the strips are open at the north, and the terrace stays open at the top; leaving out the short cross line is right"
@@ -607,7 +607,7 @@
   },
   {
    "id": "F002",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "C-6/c2",
    "box": [
     390,
@@ -624,20 +624,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the strip of ground behind the third warehouse is not drawn",
    "text": "The texture and the heights show street-level ground, up to about 12 px wide, between the warehouse and the cliff on its north and west sides, and the game's map draws it with the cliff line curving round the back. Here the cliff line stops at the warehouse's north-east corner and starts again at its south-west corner. Right: the cliff line runs round behind the warehouse, about (456,748), (436,743), (422,737), (408,743), (398,758), (396,780), (400,815), (402,838), with floor between it and the building.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The cliff line now runs round behind the warehouse, from the bend at (470,753) over (423,736) and (394,780) to (400,838), at the foot of the cliff in the height map. The strip between it and the building is floor. The warehouse's west and north walls moved 1 px in, so the narrow strip stays visible.",
@@ -650,7 +650,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the cliff line runs round behind the warehouse as in the heights, with floor between it and the building"
@@ -665,7 +665,7 @@
   },
   {
    "id": "F003",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "I-7/a2",
    "box": [
     1084,
@@ -680,20 +680,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Kususu's Hoodoos is lettered unlike the other shops",
    "text": "shop.kususu has the type region: pale italic, like Blacktea River beside it. The other three ships and all buildings are dark upright letters, and the game's map prints all four shops alike. On water the pale italic reads as the name of the bay. The smaller type is allowed where a name does not fit, but here there seems to be room: the letters now end at about x 1188 and the shore is at about x 1220 or more beside them. Right: type building at its place if it clears the shore by 3 px, else keep the size and give it the building's upright dark lettering.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "shop.kususu has the type building at full size, moved 20 px west so that it clears the shore. Its leader follows.",
@@ -703,7 +703,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the name is in the same dark upright letters as the other shops, clear of the shore, the quay and the ship; its leader still ends on its own ship"
@@ -718,7 +718,7 @@
   },
   {
    "id": "F004",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "E-11/a2",
    "box": [
     580,
@@ -735,20 +735,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the ringed jetties show water where a stone pillar stands",
    "text": "Inside each ring stands a tall mossy stone pillar: the 3D view from (720,1409) looking west shows both, and the heights rise to about 20 yalm at the inner edge. Here the inside of the ring has the bay's water, so it reads as a hole. The game's map gives it the land tone. Right: no water inside the inner octagons wall-t2b44e and wall-td5b58; the paper tone the rocks have will do, the outlines stay as they are. Also in: C-11, D-11, C-12, D-12.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The water is taken out of both inner octagons, which now show the paper tone. The outlines are unchanged.",
@@ -758,7 +758,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the inside of both rings has the paper tone of the rocks, the outlines are unchanged"
@@ -773,7 +773,7 @@
   },
   {
    "id": "F005",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "E-5/c3",
    "box": [
     640,
@@ -789,20 +789,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "the way behind the consulate looks shut at its north-west corner",
    "text": "The garden wall wall-t383f3 and the cliff wall-t2a616 run into one thick line near (650,644). The walkable floor passes there, a gap of about 2 px between wall and cliff, and the game's map shows a clear gap. Drawn like this the ground behind the consulate reads as closed off. Right: a visible strip of floor between the two lines, for example by moving the corner of wall-t383f3 at about (651,641) a few px south-east; the cliff stays. The south-east pinch near (731,716) is shut in the walkable floor too and may stay as it is.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The garden wall's north-west corner is moved up to about 9 px south-east, so a strip of floor shows between it and the cliff all the way round. The cliff is unchanged, and so is the pinch near (731,716).",
@@ -812,7 +812,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "a clear strip of floor now runs between the garden wall and the cliff at the north-west corner"
@@ -821,7 +821,7 @@
   },
   {
    "id": "F006",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-6/b2",
    "box": [
     1106,
@@ -837,20 +837,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "the quay sides above the river bridge are drawn as wavy rock",
    "text": "From y 730 to y 758 both bank lines (x 1114 and x 1190) run beside the quay, whose edge is a straight stone kerb in the texture and a straight line on the game's map. They still have the uneven natural line of the cliffs above, so they wobble against the straight bridge and end ragged at its corners. Right: from (1114,730) and (1190,730) down to the bridge at y 758 a straight wall line in the built class, meeting wall-tb2575 at both corners; the cliffs above y 730 stay uneven.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Both quay sides from y 730 to y 758 are now straight built lines, drawn in one piece with the bridge's north edge, so the corners meet. The natural lines wall-t0a018 and wall-17, which held these two pieces, now end at y 730. The river's bank lines already ended there and are unchanged.",
@@ -862,7 +862,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "both quay sides are straight from y 730 and meet the bridge edge in clean corners"
@@ -871,7 +871,7 @@
   },
   {
    "id": "F007",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "E-7/a4",
    "box": [
     546,
@@ -884,24 +884,24 @@
     "wall-t3dbee",
     "floor-2"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "the Orastery's fill hides the only way to the half ring in the south",
    "text": "The half ring south of the Orastery is reached only through the hall and its south door _6o2 at (602,949), under the terrace; the 3D view from (602,975) looking north shows the door. The cartographer drew this: the hall floor-2 open at the door, and the hall's outer wall wall-t3dbee dashed with a gap at x 598 to 605. orastery.fill lies over both, so the finished map shows an unbroken terrace edge and the ring looks walled off on every side. Only a scrap of floor-2 shows, at y 821 inside the oval. Right: keep the gold, but let the dashed wall with its gap and the hall's south passage show on it, for example as thin building or detail lines in the landmarks layer above the fill, as was done for the stairs' inner sides. The terrace edge wall-t1d7fe stays whole. The leader runs through x 602 from (602,928): start it beside the door, still on the hall's floor, so that it does not cover the gap. Also in: D-7, E-8.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The gold stays. Above it now show the hall's outer wall, dashed as in the drawing with its gap at x 598 to 605, and the hall's south passage down to door _6o2. Both are thin lines in the landmarks layer. The terrace edge is unchanged. The leader starts at (592,900) on the hall's floor and leaves to the south-west, clear of the gap and of the bridge between the basins.",
@@ -913,7 +913,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the dashed hall wall with its gap and the passage to the south door show on the gold; the terrace edge is whole and the leader is clear of the gap"
@@ -922,7 +922,7 @@
   },
   {
    "id": "F008",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-9/c1",
    "box": [
     1012,
@@ -937,20 +937,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "the leader of Hohbiba-Mubiba's runs along the gangway's edge",
    "text": "From its dot at (1022,1091) the leader goes down so steeply that it runs on the gangway's side wall-19 at x 1025, then stays beside the raft's lines; its dot lies 2 px off room 413's floor, at the room's edge. It reads as part of the gangway. Right: start it on the room's floor, about (1015,1086), and leave the ship at a clear slant to the south-east, so that it crosses the hull and the raft instead of following them. The label may stay east of the cape: there is no room for it west of it.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The leader starts at (1021,1086) on room 413's floor; (1015,1086) measured 4 px off it. It leaves at a clear slant to the south-east to (1110,1153), across the hull and the raft, and no longer touches the gangway. The label stays east of the cape.",
@@ -960,7 +960,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the leader leaves the ship at a clear slant and no longer touches the gangway"
@@ -969,7 +969,7 @@
   },
   {
    "id": "F009",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-10/d4",
    "box": [
     1184,
@@ -984,20 +984,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "the east cape's tip disappears under a grid line",
    "text": "The southern end of wall-27, from about (1190,1344) to (1216,1344), is level and lies exactly on the map's grid line at y 1344, which is drawn over it. On the whole map the shore seems to stop at both corners and the cape looks cut off flat. The game's map ends the cape in a small rounded tip a few px south of the grid line. Right: let the tip bulge about 4 px south, for example through (1194,1346) and (1204,1348), so that the dark line shows below the grid. Also in: I-11.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The cape now ends in a rounded tip that reaches y 1350, about 6 px below the grid line, a little more than asked so that the uneven line stays clear of the grid.",
@@ -1007,7 +1007,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the cape ends in a rounded tip whose dark line shows below the grid line"

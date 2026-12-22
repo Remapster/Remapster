@@ -290,7 +290,7 @@ def failures(bundle, maps=(), run=None):
                 f' {k.capitalize()}: {_stop(quoted(i[k], 100))}' for k in ('where', 'cost') if i.get(k)))
         most = max(MOST_OF_ZONE if maps else MOST_OF_MAP, sum(i['severity'] == SEVERITIES[0] for i in found))
         rest = [i['severity'] for i in found[most:]]
-        asked, silent = (sum(x.get(k) or 0 for x in its) for k in ('sessions', 'from_notes'))
+        asked, silent = (sum(x.get(k) or 0 for x in its) for k in ('sessions', 'from_reports'))
     except (KeyError, TypeError, ValueError, AttributeError) as e:
         return [f'- `{name}` cannot be read ({type(e).__name__}).']
     out = [bad] * bool(bad) + lines[:most]
@@ -306,7 +306,7 @@ def failures(bundle, maps=(), run=None):
 
 def _from_notes(x):
     """What stands for the summary of an entry mg made from the role's notes and handoff."""
-    note = [s.strip().lstrip('-* ') for s in (x.get('notes') or '').splitlines() if s.strip() and not s.lstrip().startswith('#')]
+    note = [s.strip().lstrip('-* ') for s in (x.get('report') or '').splitlines() if s.strip() and not s.lstrip().startswith('#')]
     return next((quoted(t, 200) for t in [*note, *(x.get('handoff') or [])] if t), 'it left none')
 
 
@@ -321,11 +321,11 @@ def history(bundle):
             if x['run'] != run:
                 continue
             marks = ['until the run stopped'] * (x.get('outcome') == 'failed')
-            if x.get('from') == 'notes':
-                marks.append('from its notes, as its session could not be asked'
+            if x.get('from') == 'report':
+                marks.append('from its report, as its session could not be asked'
                              + (f': {quoted(x["why"], 100)}' if x.get('why') else ''))
             out.append(f'- {PHASES[role]}{f" ({"; ".join(marks)})" if marks else ""}: '
-                       + (_from_notes(x) if x.get('from') == 'notes' else quoted(x.get('summary') or 'nothing', 300)))
+                       + (_from_notes(x) if x.get('from') == 'report' else quoted(x.get('summary') or 'nothing', 300)))
     return out
 
 
@@ -340,7 +340,7 @@ def decided(bundle):
 
 def remarks(bundle):
     """What the roles say to the owner, as lines."""
-    return [f'- {r}: {flat(e["text"])}' for r in N.ROLES for e in N.handoff(bundle, r) if N.OWNER in e.get('for', [])]
+    return [f'- {r}: {flat(e["text"])}' for r in N.ROLES for e in N.handoff(bundle, r) if N.EDITOR in e.get('for', [])]
 
 
 def sections(bundle, head, alone=True):
@@ -407,7 +407,7 @@ def write_zone(z, maps, state):
     if found['rounds']:
         last = found['rounds'][-1]
         said, worse, low = F.pr_open(found)
-        parts += [Part(KEEP, f'### Zone review\n\nReview {last["loop"]}.{last["round"]} of at most {Z.ROUNDS}: '
+        parts += [Part(KEEP, f'### Zone review\n\nReview {R.name(last["loop"], last["round"])} (at most {Z.ROUNDS} in a loop): '
                              f'{flat(last.get("summary", ""), 1000)} It ended: '
                              f'{flat(last.get("end") or state.get("why") or "not yet", 500)}.\n\n{said}'),
                   Part('open', '\n'.join(worse)), Part('low', '\n'.join(low))]

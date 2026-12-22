@@ -4,7 +4,6 @@ import contextlib
 import io
 import json
 import os
-import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -14,9 +13,9 @@ from tools.mapgen.bundle import Bundle
 from tools.mapgen.sandbox import TRACES
 
 
-def new(agent='cartographer', severity='med', cell='H-9/b3', category='missing', text='The wall is left out.',
+def new(role='cartographer', severity='medium', cell='H-9/b3', category='missing', text='The wall is left out.',
         **kw):
-    return {'agent': agent, 'cell': cell, 'severity': severity, 'category': category, 'text': text, **kw}
+    return {'role': role, 'cell': cell, 'severity': severity, 'category': category, 'text': text, **kw}
 
 
 def delta(new_=(), changes=(), **kw):
@@ -43,10 +42,10 @@ class Schema(unittest.TestCase):
     def test_round_trip(self):
         doc = F.new('900')
         F.merge_delta(doc, delta([new(ids=['wall-t3f9a.2'], title='West wall missing'),
-                                  new(agent='data', cell=None, severity='low', category='wrong',
+                                  new(role='data', cell=None, severity='low', category='wrong',
                                       text='The game map is shifted.')],
                                  reviewed={'drawing.svg': 'abc'}, coverage={'drawn': 46, 'opened': ['H-9']},
-                                 notes={'cartographer:westgate': 'followed'}),
+                                 remarks={'cartographer:westgate': 'followed'}),
                       loop=1, rnd=1, at='2026-12-19T20:41Z')
         F.add_replies(doc, 'cartographer', [{'id': 'F001', 'reply': 'fixed', 'text': 'drew it', 'changed': ['w1']}],
                       1, 1)
@@ -58,7 +57,7 @@ class Schema(unittest.TestCase):
         back = F.load(self.b)
         self.assertEqual(back, doc)
         self.assertEqual(F.text(back), raw)                                   # byte-stable
-        self.assertEqual(json.loads(raw)['format'], 'remapster-findings/1')
+        self.assertEqual(json.loads(raw)['format'], 'remapster-findings/2')
         f1 = back['findings'][0]
         self.assertEqual((f1['id'], f1['box'], f1['ids'], f1['title'], f1['loop'], f1['raised']),
                          ('F001', [992, 1152, 1024, 1184], ['wall-t3f9a.2'], 'West wall missing', 1, 1))
@@ -74,7 +73,7 @@ class Schema(unittest.TestCase):
                        lambda d: d['findings'].append(dict(d['findings'][0])),         # twice
                        lambda d: d['findings'][0].update(id='X1'),
                        lambda d: d['findings'][0].update(status='closed'),
-                       lambda d: d['findings'][0].update(severity='medium'),
+                       lambda d: d['findings'][0].update(severity='med'),
                        lambda d: d['findings'][0].update(title=''),
                        lambda d: d['findings'][0].update(history=[]),
                        lambda d: d['findings'][0]['history'].append({'by': 'decorator', 'reply': 'done'})):
@@ -93,24 +92,24 @@ class Schema(unittest.TestCase):
 class Merge(unittest.TestCase):
     def test_new_findings_and_changes(self):
         doc = F.new('900')
-        rep = merge(doc, delta([new(severity='low'), new(agent='decorator', cell='G-5/d3', severity='high',
+        rep = merge(doc, delta([new(severity='low'), new(role='decorator', cell='G-5/d3', severity='high',
                                                                  box=[1100, 610, 1180, 650])]), 1, 1)
         self.assertEqual(rep, [])
         self.assertEqual([f['id'] for f in doc['findings']], ['F001', 'F002'])
         self.assertEqual(doc['findings'][1]['box'], [1100, 610, 1180, 650])          # its own box kept
         self.assertEqual(doc['next_id'], 3)
-        self.assertEqual(doc['rounds'][0]['summary'], '2 new (1 high, 1 low); open med+: 1')
+        self.assertEqual(doc['rounds'][0]['summary'], '2 new (1 high, 1 low); open medium+: 1')
         rep = merge(doc, delta(changes=[
             {'id': 'F002', 'status': 'fixed', 'why': 'the label moved'},
-            {'id': 'F001', 'severity': 'med', 'text': 'The west wall is left out.', 'why': 'worse than I thought'},
+            {'id': 'F001', 'severity': 'medium', 'text': 'The west wall is left out.', 'why': 'worse than I thought'},
         ], summary='one fixed'), 1, 2)
         self.assertEqual(rep, [])
         f1, f2 = doc['findings']
         self.assertEqual((f2['status'], f2['history'][-1]),
                          ('fixed', {'loop': 1, 'round': 2, 'by': 'reviewer', 'status': 'fixed',
                                     'text': 'the label moved'}))
-        self.assertEqual((f1['severity'], f1['text'], f1['status']), ('med', 'The west wall is left out.', 'open'))
-        self.assertEqual(f1['history'][-1]['set'], {'severity': ['low', 'med'],
+        self.assertEqual((f1['severity'], f1['text'], f1['status']), ('medium', 'The west wall is left out.', 'open'))
+        self.assertEqual(f1['history'][-1]['set'], {'severity': ['low', 'medium'],
                                                     'text': ['The wall is left out.', 'The west wall is left out.']})
         self.assertEqual(doc['rounds'][1]['summary'], 'one fixed')
         self.assertEqual(len(f1['history']), 2)                                       # raised + one change
@@ -126,7 +125,7 @@ class Merge(unittest.TestCase):
         doc = F.new('900')
         F.merge_delta(doc, delta([new()]), 1, 1)
         rep = merge(doc, delta(
-            [new(cell='Z-1'), new(severity='medium'), new(agent='reviewer'), new(text=''),
+            [new(cell='Z-1'), new(severity='med'), new(role='reviewer'), new(text=''),
              new(text="As on Spalose's map."), new(box=[0, 0, 3000, 10]), 'x', new()],
             [{'id': 'F099', 'why': 'x'}, {'id': 'F001', 'status': 'fixed'}, {'id': 'F001', 'status': 'closed',
                                                                              'why': 'x'}]), 1, 2)
@@ -140,18 +139,18 @@ class Merge(unittest.TestCase):
     def test_a_change_is_checked_as_it_would_leave_the_finding(self):
         """A data finding has no cell; moving it to a role without one would break the file, so it is skipped."""
         doc = F.new('900')
-        F.merge_delta(doc, delta([new(agent='data', cell=None)]), 1, 1)
-        rep = merge(doc, delta(changes=[{'id': 'F001', 'agent': 'cartographer', 'why': 'it is the drawing'}]),
+        F.merge_delta(doc, delta([new(role='data', cell=None)]), 1, 1)
+        rep = merge(doc, delta(changes=[{'id': 'F001', 'role': 'cartographer', 'why': 'it is the drawing'}]),
                             1, 2)
         self.assertEqual(len(rep), 1, rep)
         self.assertIn('change 1 (F001)', rep[0])
-        self.assertEqual((doc['findings'][0]['agent'], len(doc['findings'][0]['history'])), ('data', 1))
+        self.assertEqual((doc['findings'][0]['role'], len(doc['findings'][0]['history'])), ('data', 1))
         self.assertEqual(F.problems(doc), [])
-        rep = merge(doc, delta(changes=[{'id': 'F001', 'agent': 'cartographer', 'cell': 'H-9',
+        rep = merge(doc, delta(changes=[{'id': 'F001', 'role': 'cartographer', 'cell': 'H-9',
                                                  'why': 'it is the drawing'}]), 1, 3)
         self.assertEqual(rep, [])
         f = doc['findings'][0]
-        self.assertEqual((f['agent'], f['cell'], f['box']), ('cartographer', 'H-9', [960, 1088, 1088, 1216]))
+        self.assertEqual((f['role'], f['cell'], f['box']), ('cartographer', 'H-9', [960, 1088, 1088, 1216]))
         self.assertEqual(F.problems(doc), [])
 
     def test_the_leak_check_is_only_for_new_text(self):
@@ -176,7 +175,7 @@ class Merge(unittest.TestCase):
 
     def test_reports_open_findings_not_revisited(self):
         doc = F.new('900')
-        F.merge_delta(doc, delta([new(), new(cell='A-1'), new(agent='data', cell=None)]), 1, 1)
+        F.merge_delta(doc, delta([new(), new(cell='A-1'), new(role='data', cell=None)]), 1, 1)
         rep = merge(doc, delta(changes=[{'id': 'F001', 'why': 'still there'}]), 1, 2)
         self.assertEqual(rep, ['open findings you gave no word on this round: F002'])  # data ones not asked
 
@@ -230,13 +229,13 @@ class Ids(unittest.TestCase):
 
 
 class LoopEnd(unittest.TestCase):
-    """A review with no open med+ finding for a role ends the loop; role replies never close a finding."""
+    """A review with no open medium+ finding for a role ends the loop; role replies never close a finding."""
     def setUp(self):
         self.doc = F.new('900')
-        F.merge_delta(self.doc, delta([new(agent='decorator', severity='med'),
-                                       new(agent='cartographer', severity='low', cell='B-2'),
-                                       new(agent='data', cell=None, severity='critical'),
-                                       new(agent='compose', cell='C-3', severity='high')]), 1, 1)
+        F.merge_delta(self.doc, delta([new(role='decorator', severity='medium'),
+                                       new(role='cartographer', severity='low', cell='B-2'),
+                                       new(role='data', cell=None, severity='critical'),
+                                       new(role='compose', cell='C-3', severity='high')]), 1, 1)
 
     def test_data_and_compose_never_hold_the_loop(self):
         self.assertEqual([f['id'] for f in F.open_medplus(self.doc)], ['F001'])
@@ -259,7 +258,7 @@ class LoopEnd(unittest.TestCase):
         self.assertEqual([f['id'] for f in F.open_for(self.doc, 'cartographer')], ['F002'])  # the low stays open
 
     def test_new_medplus_keeps_it_going_and_accepted_ends_it(self):
-        F.merge_delta(self.doc, delta([new(agent='surveyor', severity='high', cell='D-4')],
+        F.merge_delta(self.doc, delta([new(role='surveyor', severity='high', cell='D-4')],
                                       [{'id': 'F001', 'status': 'accepted', 'why': 'it is fine'}]), 1, 2)
         self.assertEqual(F.route(self.doc), ['surveyor', 'cartographer', 'decorator'])
         F.person(self.doc, 'F005', 'Akaden', 'Not worth it.', severity='low')
@@ -269,7 +268,7 @@ class LoopEnd(unittest.TestCase):
     def test_a_person_settles_it(self):
         F.person(self.doc, 'F001', 'Akaden', 'Fine as it is.', status='accepted')
         self.assertTrue(F.loop_done(self.doc))
-        for bad in (dict(fid='F404'), dict(status='closed'), dict(severity='medium'), dict(text=' ')):
+        for bad in (dict(fid='F404'), dict(status='closed'), dict(severity='med'), dict(text=' ')):
             args = {'fid': 'F001', 'by': 'Akaden', 'text': 'x', **bad}
             with self.assertRaises(SystemExit, msg=str(bad)):
                 F.person(self.doc, **args)
@@ -284,9 +283,7 @@ class LoopEnd(unittest.TestCase):
 
 
 class Commands(unittest.TestCase):
-    """`mapgen findings`, and the migration of the reviews of before 2026-12-19 on 246 as it was committed."""
-    OLD = 'b5aecf4'
-
+    """`mapgen findings`."""
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.b = Bundle('246', repo=self.tmp.name)
@@ -306,12 +303,12 @@ class Commands(unittest.TestCase):
 
     def test_list_reply_render(self):
         doc = F.new('246')
-        F.merge_delta(doc, delta([new(), new(agent='decorator', cell='B-2')]), 1, 1)
+        F.merge_delta(doc, delta([new(), new(role='decorator', cell='B-2')]), 1, 1)
         F.save(self.b, doc)
-        self.assertEqual(json.loads(self.mg('list', '246', '--agent', 'decorator', '--open'))['id'], 'F002')
+        self.assertEqual(json.loads(self.mg('list', '246', '--role', 'decorator', '--open'))['id'], 'F002')
         self.assertEqual(json.loads(self.mg('list', '246', '--cell', 'B-2'))['id'], 'F002')
         said = self.mg('reply', '246', 'F002', '--by', 'Akaden', '--text', 'Fine as it is.', '--status', 'accepted')
-        self.assertIn("F002 (med, for the decorator, accepted): Akaden's word added", said)
+        self.assertIn("F002 (medium, for the decorator, accepted): Akaden's word added", said)
         f = F.load(self.b)['findings'][1]
         self.assertEqual((f['status'], f['history'][-1]['by']), ('accepted', 'Akaden'))
         self.assertEqual(F.replies_since(F.load(self.b)), ['F002'])
@@ -323,89 +320,19 @@ class Commands(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     cli.main(['findings', *bad])
 
-    def old_map(self):
-        root = os.path.join(os.path.dirname(__file__), '..', '..', '..')
-        git = lambda *a: subprocess.run(['git', '-C', root, *a], capture_output=True, text=True, encoding='utf-8')
-        names = git('ls-tree', '--name-only', self.OLD, 'zones/246/map1/').stdout.split()
-        if not names:
-            self.skipTest(f'{self.OLD} is not in this clone')
-        os.makedirs(self.b.zone)
-        for n in names:
-            if n.endswith(('.json', '.geojson')) and 'heightmap' not in n:
-                with open(os.path.join(self.b.zone, os.path.basename(n)), 'w', encoding='utf-8') as fh:
-                    fh.write(git('show', f'{self.OLD}:{n}').stdout)
-
-    def test_migrate(self):
-        """Every old id has a new one; repeats share one; the machine's notes are gone; nothing else moved, and what
-        comes next on the map is the same."""
-        self.old_map()
-        old = {f['id']: f for lp in R.record(self.b)['loops'] for x in lp['rounds'] for f in x['findings']}
-        fixes = [n['id'] for n in N.notes(self.b) if n['kind'] == 'fix']
-        left = {r: [f for f in N.handoff(self.b, r) if not f['id'].startswith('review-')] for r in N.ROLES}
-        state = lambda: ([R.role_done(self.b, r) for r in R.AGENTS], N.stale(self.b), R.notes_only(self.b),
-                         R.summary(self.b).split(',')[0])
-        before = state()
-        self.assertTrue(N.problems(self.b))                                # says to migrate
-        self.assertIn('18 old ids are now 15 findings', self.mg('migrate', '246'))
-        doc = F.load(self.b)
-        table = doc['migrated']
-        self.assertEqual(set(table), set(old))
-        self.assertLessEqual(set(fixes), set(table))
-        self.assertEqual(table['review-1-3-02'], table['review-1-1-07'])   # "This repeats review-1-2-05 and review-1-1-07"
-        for i, f in old.items():
-            self.assertEqual(F.find(doc, table[i])['agent'], f['agent'])
-        for f in R.record(self.b)['loops'][0]['rounds'][-1]['findings']:
-            self.assertEqual(F.find(doc, f['id'])['status'], 'open')       # nobody reviewed their fixes
-            self.assertEqual(F.find(doc, f['id'])['text'], next(
-                old[i]['description'] for i in reversed(list(table)) if table[i] == f['id']))
-        said = F.find(doc, table['review-1-3-03'])['history'][-1]
-        self.assertEqual((said['by'], said['round'], 'reply' in said), ('cartographer', 3, False))
-        self.assertEqual([n for n in N.notes(self.b) if n['kind'] == 'fix'], [])
-        self.assertEqual({r: N.handoff(self.b, r) for r in N.ROLES}, left)
-        self.assertEqual(state(), before)
-        self.assertEqual(N.problems(self.b), [])
-        self.assertIn('nothing to migrate', self.mg('migrate', '246'))
-
-    def test_migrate_reopens_every_finding_a_text_repeats(self):
-        from tools.mapgen import findings_migrate as M
-        doc = F.new('246')
-        new = {'agent': 'decorator', 'severity': 'med', 'category': 'missing', 'text': 'x'}
-        F.merge_delta(doc, {'new': [{**new, 'cell': c} for c in ('H-9', 'I-9', 'J-9')]}, 1, 1)
-        table = {'review-1-1-01': 'F001', 'review-1-1-02': 'F002', 'review-1-1-03': 'F003'}
-        listed = [{'agent': 'decorator', 'cell': 'H-9', 'severity': 'med', 'category': 'missing',
-                   'description': 'This repeats review-1-1-01 and review-1-1-02, still not done.'}]
-        delta, goes_on = M._delta(doc, table, listed)
-        self.assertEqual(goes_on, ['F001'])
-        F.merge_delta(doc, delta, 1, 2)
-        self.assertEqual([f['status'] for f in doc['findings']], ['open', 'open', 'fixed'])
-        self.assertIn('still not done', doc['findings'][1]['history'][-1]['text'])
-
-    def test_migrate_loses_no_note(self):
-        """A `fix` note of no recorded review has no new id: nothing is written."""
-        self.old_map()
-        p = N.notes_path(self.b, 'decorator')
-        with open(p, encoding='utf-8') as fh:
-            raw = fh.read().replace('"id": "review-1-1-07"', '"id": "review-9-1-07"')
-        with open(p, 'w', encoding='utf-8') as fh:
-            fh.write(raw)
-        with self.assertRaises(SystemExit) as e:
-            self.mg('migrate', '246')
-        self.assertIn('review-9-1-07: in no review', str(e.exception))
-        self.assertFalse(os.path.exists(F.path(self.b)))
-
 
 class Reading(unittest.TestCase):
     def setUp(self):
         self.doc = F.new('900')
         F.merge_delta(self.doc, delta([new(cell='H-9/b3', severity='low'), new(cell='H-9', severity='high'),
-                                       new(agent='decorator', cell='A-1', box=[950, 1100, 970, 1120]),
-                                       new(agent='decorator', cell='O-15')]), 1, 1)
+                                       new(role='decorator', cell='A-1', box=[950, 1100, 970, 1120]),
+                                       new(role='decorator', cell='O-15')]), 1, 1)
         F.merge_delta(self.doc, delta(changes=[{'id': 'F004', 'status': 'fixed', 'why': 'ok'}]), 1, 2)
 
     def test_select(self):
         ids = lambda fs: [f['id'] for f in fs]
         self.assertEqual(ids(F.select(self.doc)), ['F002', 'F003', 'F004', 'F001'])     # worst first
-        self.assertEqual(ids(F.select(self.doc, agent='decorator', open_only=True)), ['F003'])
+        self.assertEqual(ids(F.select(self.doc, role='decorator', open_only=True)), ['F003'])
         self.assertEqual(ids(F.select(self.doc, cell='H-9')), ['F002', 'F003', 'F001'])  # sub-cell and box
         self.assertEqual(ids(F.select(self.doc, cell='H-9/b3')), ['F002', 'F001'])
         self.assertEqual(ids(F.select(self.doc, status='fixed')), ['F004'])
@@ -420,11 +347,11 @@ class Reading(unittest.TestCase):
     def test_render(self):
         md = F.render(self.doc)
         self.assertTrue(md.startswith('# Review of map 900\n'))
-        self.assertIn('## Open (1 high, 1 med, 1 low)', md)
-        self.assertIn('## Fixed (1 med)', md)
+        self.assertIn('## Open (1 high, 1 medium, 1 low)', md)
+        self.assertIn('## Fixed (1 medium)', md)
         self.assertIn('### F004: The wall is left out.', md)
-        self.assertIn('- loop 1 review 2, reviewer (fixed): ok', md)
-        self.assertIn('Open med+ for the roles: 2.', md)
+        self.assertIn('- loop 1 r2, reviewer (fixed): ok', md)
+        self.assertIn('Open medium+ for the roles: 2.', md)
         said, worse, low = F.pr_open(self.doc)
         self.assertEqual(said, 'Of 4 findings in this run: 3 open, 1 fixed.')
         self.assertEqual((len(worse), len(low)), (2, 1))
@@ -442,7 +369,7 @@ class Reading(unittest.TestCase):
         F.merge_delta(doc, delta(changes=[{'id': 'F003', 'status': 'open', 'why': 'still there'}]), 2, 2)
         self.assertEqual(F.pr_open(doc)[0], 'Of 2 findings in this run: 2 open.')  # reopened in this run: this run's
         md = F.render(doc)                                                        # review.md splits them the same
-        self.assertIn('## Open (2 med)', md)
+        self.assertIn('## Open (2 medium)', md)
         self.assertNotIn('## Fixed', md)
         self.assertIn('## Earlier runs, before the last `mg fresh` (2 fixed)', md)
         self.assertNotIn('Earlier runs', F.render(self.doc))
@@ -459,7 +386,7 @@ ODD_DELTAS = [
     ({'changes': 5}, 'changes: want a list'), ({'changes': True}, 'changes: want a list'),
     ({'changes': {'id': 'F001'}}, 'changes: want a list'), ({'new': [None, 3, []]}, 'new finding 3: not an object'),
     ({'new': [new(cell=['H-9', 'I-5'])]}, 'is no cell'), ({'new': [new(cell={'a': 1})]}, 'is no cell'),
-    ({'new': [new(cell=7)]}, 'is no cell'), ({'new': [new(agent=['decorator'])]}, 'agent'),
+    ({'new': [new(cell=7)]}, 'is no cell'), ({'new': [new(role=['decorator'])]}, 'role'),
     ({'new': [new(severity={})]}, 'severity'), ({'new': [new(text=5)]}, 'text'),
     ({'new': [new(title=['a'])]}, 'title'), ({'new': [new(ids='wall')]}, 'ids'), ({'new': [new(ids=[1])]}, 'ids'),
     ({'new': [new(box=[NAN, 0, 5, 5])]}, 'box'), ({'new': [new(box=[False, False, True, True])]}, 'box'),
@@ -474,17 +401,17 @@ ODD_DELTAS = [
     ({'changes': [{'id': 'F001', 'why': LEAKY}]}, 'change 1 (F001): why'),
     ({'changes': [{'id': LEAKY, 'why': 'x'}]}, 'no finding'),
     ({'summary': 5}, 'summary'), ({'summary': ['a']}, 'summary'), ({'summary': BROKEN}, 'broken'),
-    ({'summary': LEAKY}, 'summary: '), ({'notes': {'cartographer:a': LEAKY}}, 'notes.cartographer:a'),
-    ({'notes': {LEAKY: 'x'}}, 'notes: a key'), ({'notes': ['x']}, 'notes: want an object'),
+    ({'summary': LEAKY}, 'summary: '), ({'remarks': {'cartographer:a': LEAKY}}, 'remarks.cartographer:a'),
+    ({'remarks': {LEAKY: 'x'}}, 'remarks: a key'), ({'remarks': ['x']}, 'remarks: want an object'),
     ({'coverage': {'opened': ['H-9', LEAKY], 'by': LEAKY}}, 'coverage.opened[2]'), ({'coverage': 5}, 'coverage'),
     ({'coverage': {'drawn': NAN, 'deep': DEEP}}, 'coverage.drawn'), ({'reviewed': {'drawing.svg': LEAKY}}, 'reviewed'),
     ({'findings': [new()]}, "unknown (known: "), ({'comment': 'x'}, "field 'comment'"), ({LEAKY: 'x'}, 'field'),
     ({'new': [new(note='x', Text='y')]}, "unknown field 'note', 'Text'"),
-    ({'new': [new(severity=' Critical ', agent='Decorator')]}, None), ({'new': [new(box=[0, 0, 3000, 9])]}, 'box'),
+    ({'new': [new(severity=' Critical ', role='Decorator')]}, None), ({'new': [new(box=[0, 0, 3000, 9])]}, 'box'),
     ({'changes': [{'id': 'F001', 'why': 'x', 'stauts': 'fixed'}]}, "unknown field 'stauts'"),
     ({'changes': [{'id': 'F001', 'why': 'x', 'box': [5, 5, 1, 1]}]}, 'taken without it'),
     ({'changes': [{'id': 'F001', 'why': 'x', LEAKY: 'y'}]}, 'unknown field'),
-    ({'reviewed': 'all', 'notes': None}, 'reviewed'), ({'notes': {BROKEN: BROKEN}}, 'broken'),
+    ({'reviewed': 'all', 'remarks': None}, 'reviewed'), ({'remarks': {BROKEN: BROKEN}}, 'broken'),
 ]
 # the same for a role's replies, with the `changed` the entry must have (no entry: False)
 ODD_REPLIES = [
@@ -566,15 +493,15 @@ class OddOutput(unittest.TestCase):
         ch = lambda **kw: {'new': [], 'changes': [{'id': 'F001', 'why': 'x', **kw}]}
         for odd, held in (
                 ({'new': [new(severity='severe')]}, True), ({'new': [new(cell='Z-1')]}, True),
-                ({'new': [new(text=LEAKY)]}, True), ({'new': [new(agent='Cartografer')]}, True), ({'new': ['x']}, True),
+                ({'new': [new(text=LEAKY)]}, True), ({'new': [new(role='Cartografer')]}, True), ({'new': ['x']}, True),
                 ({'new': new()}, True), ({'new': 5}, True), ({'changes': {'id': 'F001'}}, True),
                 ({'summary': 'x', 'findings': [new()]}, True), ({'summary': 'x', 'New': [5]}, True),
                 (ch(stauts='open'), True), (ch(status='reopen'), True), (ch(status='open', why=None), True),
                 (ch(status='open', cell='Z-1'), True), ({'changes': [{'id': 'F099', 'why': 'x'}]}, True),
-                ({'new': [new(severity='low', cell='Z-1')]}, False), ({'new': [new(agent='data', text='')]}, False),
+                ({'new': [new(severity='low', cell='Z-1')]}, False), ({'new': [new(role='data', text='')]}, False),
                 ({'new': new(severity='low')}, True), ({'new': {}}, True), ({'new': None, 'summary': 'x'}, True),
                 ({'summary': 'x'}, True), (ch(status='fixed', new=1), False),
-                ({'new': [], 'round': 3}, False), ({'new': [], 'comment': 'the gate is missing'}, True),
+                ({'new': [], 'round': 2}, False), ({'new': [], 'comment': 'the gate is missing'}, True),
                 ({'new': [], 'comment': ' '}, False), ({'new': [], 'findings': [new(severity='low')]}, False),
                 (ch(status='fixed', note='x'), False), (ch(why=None), False),
                 ({'new': [], 'changes': [{'id': 'F099', 'why': 'x', 'status': 'fixed'}]}, False)):
@@ -587,7 +514,7 @@ class OddOutput(unittest.TestCase):
                 self.assertEqual((got.medplus, F.loop_done(F.load(self.b))), (held, not held))
                 self.assertEqual(F.route(doc), [])                                # no role has anything to do
                 self.assertEqual('so the loop is not done' in F.render(doc), held)
-                self.assertEqual('possibly med+' in ''.join(F.pr_open(doc)[1]), held)
+                self.assertEqual('possibly medium+' in ''.join(F.pr_open(doc)[1]), held)
                 F.merge_delta(doc, delta(), 1, 4)                                 # the reviewer went again
                 self.assertTrue(F.loop_done(doc))
 
@@ -620,7 +547,7 @@ class OddOutput(unittest.TestCase):
 
     def test_a_bad_box_or_case_keeps_the_finding(self):
         F.merge_delta(self.doc, delta([new(box=[0, 0, 3000, 9], severity='Critical'),
-                                       new(agent='data', cell=None, box=[1])]), 1, 2)
+                                       new(role='data', cell=None, box=[1])]), 1, 2)
         f2, f3 = self.doc['findings'][1:]
         self.assertEqual((f2['severity'], f2['box']), ('critical', F.cell_box('H-9/b3')))
         self.assertNotIn('box', f3)
@@ -681,9 +608,9 @@ class OddOutput(unittest.TestCase):
         self.assertTrue(F.loop_done(self.doc))                                    # settled, so it holds nothing
         doc = F.new('900')
         F.merge_delta(doc, delta([new(), new()]), 1, 1)
-        F.person(doc, 'F001', 'Akaden', 'Med is right.', severity='med')          # confirming it settles it too
+        F.person(doc, 'F001', 'Akaden', 'Med is right.', severity='medium')          # confirming it settles it too
         F.merge_delta(doc, delta(changes=[{'id': 'F001', 'severity': 'low', 'why': 'x'}]), 1, 2)
-        self.assertEqual(doc['findings'][0]['severity'], 'med')
+        self.assertEqual(doc['findings'][0]['severity'], 'medium')
         F.withdraw_open(doc, 'owner', 'fresh run')                                # no one's ruling on the finding
         F.merge_delta(doc, delta(changes=[{'id': 'F002', 'status': 'open', 'why': 'still there'}]), 2, 1)
         self.assertEqual(doc['findings'][1]['status'], 'open')

@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "9/12",
  "next_id": 4,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:14Z",
    "reviewed": {
     "decor.svg": "860226cfe423257dc070fc8d01d023d68dd33906",
@@ -33,7 +33,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:27Z",
    "reviewed": {
     "decor.svg": "34a8db04eb90ca57655395fdb99bdec30f168b33",
@@ -57,7 +57,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-7/b1",
    "box": [
     903,
@@ -73,20 +73,20 @@
    "category": "design",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The round walls of the lift rooms look angular",
    "text": "wall-1 and wall-2 are drawn as straight pieces of 11 to 15 px, so both big circles show corners all the way round. The game's map draws them as smooth circles. Right: a smooth arc of radius about 57 px round (960, 896) and round (1088, 896) in place of the short pieces, still meeting the landing at (1000, 937) and (1048, 937) and the walkway's foot at (952, 952) and (1096, 952). Leave the walls of the landing as they are. Also in: G-7, I-7.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "The cartographer has not run since: wall-1 and wall-2 are the same straight pieces and still show corners all the way round."
@@ -97,22 +97,22 @@
    "id": "F002",
    "zone_finding": "F006",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "A platform circle of radius 9 is drawn in each ring, at (960, 896) and (1088, 896), as an ink outline. Each lift is named Lift (type door), just outside its round room at the height of the platform: west of the west one, east of the east one. Inside the room the letters touch the ring. No leader: the name stands against the room's wall. 9/13's drawing is not in this sandbox, so only the radius was matched, not the line class.",
@@ -125,13 +125,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "A platform circle of radius 9 stands centred in each ring, and each lift is named Lift beside its round room, on the ground level with the platform. Without a leader it still reads as that room's name."
     }
    ],
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-7",
    "box": [
     939,
@@ -139,7 +139,7 @@
     1109,
     917
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "title": "The two lifts are neither drawn nor named",
    "text": "Lifts @096 at (960, 896) and @095 at (1088, 896) go down to 9/13 and 9/15. Both of those maps draw the platforms and name them Lift; here the two rings are empty and have no name. Draw a platform circle in each, in the same style as 9/13's (radius 9). Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
@@ -147,7 +147,7 @@
   },
   {
    "id": "F003",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "G-7/c2",
    "box": [
     852,
@@ -163,13 +163,13 @@
    "category": "readability",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The Lift names press against the round walls",
    "text": "The t of lift.west and the L of lift.east stand only about 3 to 4 px from the lines of wall-1 and wall-2. Right: the same height and size, each about 6 px further out (offset -91 and 91 in place of -85 and 85); the ground there is empty. Also in: I-7.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
