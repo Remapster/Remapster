@@ -339,6 +339,75 @@
     "reviewer:islets": "followed: all five islets of the game's map are drawn in land colour, clear of the shores"
    },
    "summary": "The map reads well and matches the data: all four exits and ten doors are open, streets, piers and ships are whole, and every name and landmark of the game's map is there. One thing needs work: the Orastery's gold fill hides the hall's south door, the only way to the half ring behind it. Four blemishes are left besides: a pinched gap behind the consulate, wavy quay sides at the river bridge, one leader along a gangway, and a cape tip under a grid line."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-22T11:31Z",
+   "reviewed": {
+    "decor.svg": "c58447d18f02f133c137e12044d97e6a1175c332",
+    "drawing.svg": "1957cbf2568bc20a131cb058907774bab7cd2c8f",
+    "labels.json": "4dfc26ffaaf74e9697c69c91dab8e9d83dcd3871",
+    "map.svg": "7a69ab327f4a1f51899a933d54743a85acd34bd3"
+   },
+   "coverage": {
+    "D-4": "as before, cliffs and street are whole and open",
+    "D-5": "as before, cliffs and street are whole and open",
+    "E-4": "as before, the way north joins the street",
+    "E-5": "the garden wall now leaves an open strip along the cliff (F005), gold follows it",
+    "F-5": "as before; the leader crosses only the cliff and the building's own lines",
+    "I-4": "as before, river, name and waterfall are clear",
+    "I-5": "as before, river, name and waterfall are clear",
+    "J-5": "as before, the east rock passage is open and in land colour",
+    "G-5": "only the unevenness of the cliff line differs; warehouses, passage mouth and quay are as before",
+    "H-5": "only the unevenness of the cliff line differs; warehouses, passage mouth and quay are as before",
+    "G-6": "only the unevenness of the cliff line differs; warehouses, passage mouth and quay are as before",
+    "H-6": "only the unevenness of the cliff line differs; warehouses, passage mouth and quay are as before",
+    "K-5": "as before, streets open, shore on the rock's foot",
+    "L-5": "as before, streets open, shore on the rock's foot",
+    "L-6": "as before, streets open, shore on the rock's foot",
+    "K-6": "as before; the redrawn cape line still meets cliff and shore at (1424,806)",
+    "C-6": "as before, warehouse, landing and quay are clean",
+    "D-6": "as before, warehouse, landing and quay are clean",
+    "C-7": "as before, warehouse, landing and quay are clean",
+    "D-7": "the hall's dashed wall now shows on the gold beside the open west stair (F007)",
+    "E-6": "as before, no side effects of the consulate's new corner",
+    "F-6": "as before, no side effects of the consulate's new corner",
+    "F-7": "as before, no side effects of the consulate's new corner",
+    "E-7": "passage, gap and dashed wall read well on the gold (F007); the leader crosses them once, clear of the gap",
+    "I-6": "the quay sides are straight and meet the bridge and both cliffs (F006)",
+    "J-6": "as before, passage mouth, quay and cape shore join; the shop's name is clear",
+    "I-7": "as before, passage mouth, quay and cape shore join; the shop's name is clear",
+    "J-7": "as before, passage mouth, quay and cape shore join; the shop's name is clear",
+    "G-7": "as before, pier, quay and Kususu's ship are clean",
+    "H-7": "as before, pier, quay and Kususu's ship are clean",
+    "G-8": "as before, pier, quay and Kususu's ship are clean",
+    "H-8": "Hohbiba's leader now starts on the shop's floor (F008); piers and rafts as before",
+    "K-7": "as before, only the cape line's unevenness differs a little",
+    "L-7": "as before, only the cape line's unevenness differs a little",
+    "K-8": "as before, only the cape line's unevenness differs a little",
+    "C-8": "as before, guild ship, pier and half ring are clean",
+    "D-8": "as before, guild ship, pier and half ring are clean",
+    "E-8": "the Orastery's leader crosses the basin at a slant, some px beside its edge wall-tf1273 and not on it: readable, fine",
+    "F-8": "as before, name, islet and cape shore are clear of each other",
+    "E-9": "as before, name, islet and cape shore are clear of each other",
+    "F-9": "as before, name, islet and cape shore are clear of each other",
+    "I-8": "as before, spars and cape shore are right",
+    "J-8": "as before, spars and cape shore are right",
+    "I-9": "Hohbiba's leader bends on open water and crosses the cape level; it only crosses the shore, it does not follow it",
+    "J-9": "Hohbiba's leader bends on open water and crosses the cape level; it only crosses the shore, it does not follow it",
+    "G-9": "as before, cape, islet and Guruna's ship are clean",
+    "G-10": "as before, cape, islet and Guruna's ship are clean",
+    "H-10": "as before, cape, islet and Guruna's ship are clean",
+    "H-9": "the leader crosses hull and raft at a slant, clear of the gangway (F008); it only cuts the raft's tip",
+    "K-9": "leader and name stand as before, clear of the cape",
+    "K-10": "leader and name stand as before, clear of the cape",
+    "I-10": "the rounded tip shows below the grid line, water follows it (F009)",
+    "I-11": "the rounded tip shows below the grid line, water follows it (F009)",
+    "J-10": "as before, shore and Guruna's name are clear of each other",
+    "J-11": "as before, shore and Guruna's name are clear of each other"
+   },
+   "summary": "All five findings of the first review are fixed, and the changes brought no new fault. The way through the Orastery to the half ring now shows on the gold. The exits and ten doors are open, and every name and landmark of the game's map is there. Nothing is left open."
   }
  ],
  "findings": [
@@ -579,7 +648,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "the way behind the consulate looks shut at its north-west corner",
@@ -601,6 +670,13 @@
      "changed": [
       "wall-t383f3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a clear strip of floor now runs between the garden wall and the cliff at the north-west corner"
     }
    ]
   },
@@ -620,7 +696,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "the quay sides above the river bridge are drawn as wavy rock",
@@ -644,6 +720,13 @@
       "wall-t0a018",
       "wall-17"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both quay sides are straight from y 730 and meet the bridge edge in clean corners"
     }
    ]
   },
@@ -664,7 +747,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "the Orastery's fill hides the only way to the half ring in the south",
@@ -688,6 +771,13 @@
       "orastery.hall-passage",
       "building.orastery"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the dashed hall wall with its gap and the passage to the south door show on the gold; the terrace edge is whole and the leader is clear of the gap"
     }
    ]
   },
@@ -706,7 +796,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "the leader of Hohbiba-Mubiba's runs along the gangway's edge",
@@ -728,6 +818,13 @@
      "changed": [
       "shop.hohbiba"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader leaves the ship at a clear slant and no longer touches the gangway"
     }
    ]
   },
@@ -746,7 +843,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "the east cape's tip disappears under a grid line",
@@ -768,6 +865,13 @@
      "changed": [
       "wall-27"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the cape ends in a rounded tip whose dark line shows below the grid line"
     }
    ]
   }
