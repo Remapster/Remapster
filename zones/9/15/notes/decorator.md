@@ -9,3 +9,8 @@
 Unsure of:
 - Whether "Lift" should also say where it goes. Both go to maps 9/12 and 9/13 in the data, but I have no names for those maps that a player would know.
 - The open ends of the west and east corridors and of the stair corridor have no label, for the same reason.
+
+## Round 2
+
+- The drawing changed only at the hall's side stairs and south corners. Nothing of the decor or the labels touches that, so both stay as they were.
+- Looked at the whole preview again. No decoration was added at the two south corners: the cartographer's answer on F001 is with the reviewer.
