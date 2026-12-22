@@ -1,0 +1,96 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "tunnel",
+   "why": "the whole cave as one walks it, with the rock bridge that carries the tunnel over the cavern",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      260,
+      293,
+      268.5,
+      315.5
+     ],
+     "h": [
+      -2,
+      2.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over the tunnels, the caverns and the bridge"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_co_w12_h"
+     ],
+     "why": "shelf fungi on the cavern walls, up to 14 yalms up: nobody walks there"
+    }
+   ]
+  },
+  {
+   "name": "cavern",
+   "why": "the floor of the cavern, which goes on under the rock bridge",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      198,
+      284,
+      300,
+      322
+     ],
+     "h": [
+      -2,
+      2.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof, and the rock bridge about 5 yalms over the cavern floor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      90,
+      80,
+      380,
+      280
+     ],
+     "h": [
+      -10,
+      60
+     ],
+     "why": "scraps of the higher tunnels north of the cavern: the tunnel layer shows them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      200,
+      330,
+      310,
+      380
+     ],
+     "h": [
+      -10,
+      60
+     ],
+     "why": "scraps of the south chamber and its pools: the tunnel layer shows them"
+    }
+   ]
+  }
+ ]
+}
