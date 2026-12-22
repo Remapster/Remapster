@@ -18,7 +18,7 @@
     "align": "right",
     "offset": [
      -192,
-     0
+     30
     ],
     "text": "Al Zahbi",
     "valign": "middle",
@@ -48,7 +48,7 @@
     "align": "right",
     "offset": [
      -192,
-     0
+     51
     ],
     "text": {
      "key": "exit.residential"
@@ -249,15 +249,15 @@
    "type": "place",
    "anchor": {
     "map": [
-     1140,
-     1034
+     1148,
+     1052
     ]
    },
    "label": {
     "text": "Serpentking\nSquare",
     "offset": [
-     135,
-     -254
+     127,
+     -272
     ],
     "align": "center",
     "valign": "middle"
@@ -265,8 +265,8 @@
    "leader": {
     "points": [
      [
-      135,
-      -114
+      84,
+      -42
      ]
     ],
     "shape": "straight",
@@ -393,15 +393,15 @@
    "type": "building",
    "anchor": {
     "map": [
-     1437,
-     1344
+     1430,
+     1343
     ]
    },
    "label": {
     "text": "The Colosseum",
     "offset": [
-     243,
-     58
+     250,
+     59
     ],
     "align": "left",
     "valign": "middle"
@@ -409,8 +409,8 @@
    "leader": {
     "points": [
      [
-      125,
-      54.59999999999991
+      132,
+      55.59999999999991
      ]
     ],
     "shape": "straight",
@@ -443,15 +443,15 @@
    "type": "building",
    "anchor": {
     "map": [
-     1345,
-     1425
+     1350,
+     1424
     ]
    },
    "label": {
     "text": "The Pit",
     "offset": [
-     267,
-     143
+     262,
+     144
     ],
     "align": "left",
     "valign": "middle"
@@ -460,7 +460,7 @@
     "points": [
      [
       180,
-      139.5999999999999
+      140.5999999999999
      ]
     ],
     "shape": "straight",
@@ -546,6 +546,102 @@
     "length": 122
    },
    "note": "notes: ferry-labels; features.geojson marker marker.hand.ferry.1 leads to zone 249"
+  },
+  {
+   "id": "exit.low-gate:north",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     949,
+     908
+    ]
+   },
+   "label": {
+    "text": {
+     "key": "zone.name",
+     "args": {
+      "zone": 52
+     }
+    },
+    "offset": [
+     -249,
+     26
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      -8,
+      36
+     ],
+     [
+      -204,
+      36
+     ]
+    ],
+    "shape": "straight",
+    "start": "none"
+   },
+   "link": {
+    "zone": 52
+   },
+   "style": "label.exit.field",
+   "arrow": {
+    "angle": 180,
+    "gap": 2,
+    "length": 13
+   },
+   "note": "zone: the name of zone 52, filled in by compose; features.geojson marker.hand.zone.18 at the gate (F002)"
+  },
+  {
+   "id": "exit.low-gate:south",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     949,
+     1268
+    ]
+   },
+   "label": {
+    "text": {
+     "key": "zone.name",
+     "args": {
+      "zone": 51
+     }
+    },
+    "offset": [
+     -249,
+     -28
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      -8,
+      -33
+     ],
+     [
+      -204,
+      -33
+     ]
+    ],
+    "shape": "straight",
+    "start": "none"
+   },
+   "link": {
+    "zone": 51
+   },
+   "style": "label.exit.field",
+   "arrow": {
+    "angle": 180,
+    "gap": 2,
+    "length": 13
+   },
+   "note": "zone: the name of zone 51, filled in by compose; features.geojson marker.hand.zone.19 at the gate (F002)"
   }
  ]
 }

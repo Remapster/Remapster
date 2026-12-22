@@ -212,6 +212,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both gates now have an exit sign in the field-exit style: a short arrow west from the gate at (949,908) for zone 52 and (949,1268) for zone 51. The names do not fit between the blocks, so they stand in the empty ground to the west with a leader. compose fills in the names from the zone numbers: Bhaflau Thickets and Wajaom Woodlands. I found no proof against the exits, only that the data has no zone line there.",
+     "changed": [
+      "exit.low-gate:north",
+      "exit.low-gate:south"
+     ]
     }
    ]
   },
@@ -243,6 +254,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "You are right, I had the lines at the wrong ends. Each lane now has its low rail in two short pieces with the gate open between them, at the places you measured. The sign arches at the other ends are two small posts each, with the lane open.",
+     "changed": [
+      "fence.ephramad",
+      "fence.al-zahbi",
+      "arch.ephramad.post-1",
+      "arch.ephramad.post-2",
+      "arch.ephramad.post-3",
+      "arch.ephramad.post-4",
+      "arch.al-zahbi.post-1",
+      "arch.al-zahbi.post-2",
+      "arch.al-zahbi.post-3",
+      "arch.al-zahbi.post-4"
+     ]
     }
    ]
   },
@@ -274,6 +304,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both signs moved down and now lie wholly below their grid lines. The arrows stay at the road ends. Residential Area is about 20 px left of Stoneserpent Square; svgq reports the two as overlapping, but the drawn texts are apart in the preview.",
+     "changed": [
+      "exit.zone_line:z1e0",
+      "exit.residential:zmry"
+     ]
     }
    ]
   },
@@ -304,6 +345,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader now ends lower on the open floor at (1148,1052), with its bend at (1232,1010). It crosses the two walls more than 25 px from their corners.",
+     "changed": [
+      "square.serpentking"
+     ]
     }
    ]
   },
