@@ -69,7 +69,9 @@ def rooms_bundle(root):
 
 class TrimSchemaTests(unittest.TestCase):
     def test_committed_trims_check(self):
-        for p in glob.glob(os.path.join(REPO, 'zones', '*', 'map*', 'trim.json')):
+        trims = glob.glob(os.path.join(REPO, 'zones', '*', '*', 'trim.json'))
+        self.assertTrue(trims)
+        for p in trims:
             with open(p, encoding='utf-8') as fh:
                 self.assertEqual(XT.check_trim(json.load(fh)), [], p)
 
@@ -593,37 +595,45 @@ class FilterTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(d, 'filters.jsonl')))
 
 
-def cache_230():
-    """A bundle of the 230 map whose cache is the work machine's real one (read only; the run folder stays the test
-    work root), or None. None too when its scene.pkl would be rebuilt (written) on load."""
-    import pickle
-    from tools.mapgen import tests
-    try:
-        b = Bundle('230', repo=REPO)
-        cache = os.path.join(tests.real_work_root(REPO), 'cache', '230', '0')
-        frame = b.frame()
-    except Exception:                                     # noqa: BLE001 - no zones/230 or settings: not this machine
-        return None
-    if not all(os.path.exists(os.path.join(cache, *p)) for p in (('scene.pkl',), ('nav', 'main.spans.npz'))):
-        return None
-    key = (frame['client'].get('zone_dat'), sorted(frame['client'].get('sub_area_dats', {})))
-    with open(os.path.join(cache, 'scene.pkl'), 'rb') as fh:
-        if pickle.load(fh)['key'] != key:
-            return None
-    b.cache, b.extract = cache, os.path.join(cache, 'extract')
-    return b
+# The trim 230 had on 2026-12-20 (58dbb5c5): it stays here, whatever the finished map's trim is now.
+TRIM_230 = {'format': 'remapster-trim/1', 'layers': [
+    {'name': 'L0', 'why': 'the streets and the ground floors',
+     'target': [{'source': 'main', 'level': 0}, {'source': 'sub', 'level': 0}],
+     'ops': [{'op': 'cut', 'above': 2, 'why': 'roofs, upper storeys and arcade tops'}]},
+    {'name': 'L1', 'why': 'the upper storeys, and the ground floors that lie under other floor',
+     'target': [{'source': 'main', 'level': 1}, {'source': 'sub', 'level': 1},
+                {'source': 'sa329', 'level': 0, 'box': [356, 177, 371, 192]}, {'source': 'sa326', 'box': [132, 254, 141, 264]}],
+     'ops': [{'op': 'cut', 'above': 2, 'why': 'roofs, attics and porch roofs'}]},
+    {'name': 'L2', 'why': 'the stairs and top storeys over the upper storeys',
+     'target': [{'source': s, 'level': k} for k in (2, 3) for s in ('main', 'sub')],
+     'ops': [{'op': 'cut', 'above': 3, 'why': 'roofs over the top storeys'}]}]}
 
 
-@unittest.skipUnless(HAVE_GL, 'needs a GL context')
+def _have_client():
+    from tools.gatherers.dat import DEFAULT_ROOT
+    return os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll'))
+
+
+@unittest.skipUnless(HAVE_GL and _have_client() and soup.HAVE_RECAST, 'needs a GL context, the FFXI install and Recast')
 class On230Tests(unittest.TestCase):
-    """Read-only on the cache: probe and rooms read zones' trim; the preview traces into a temp folder."""
+    """On zone 230 as the game has it, with a trim of the tests' own (TRIM_230), all in a temporary repository: neither the
+    finished map's files nor the machine's cache are read."""
 
     @classmethod
     def setUpClass(cls):
-        cls.b = cache_230()
-        if cls.b is None:
-            raise unittest.SkipTest('needs 230\'s cache: run on the work machine')
+        from tools.gatherers.dat import Client
+        from tools.mapgen import bake, features, frame, reach, walkable
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        client, cls.b = Client(), Bundle('230', repo=tmp.name)
+        frame.build(cls.b, client)
+        walkable.decode(cls.b, client)
+        bake.build(cls.b)
+        reach.build(cls.b, client, {})
+        features.build(cls.b, client, write_repo=False)
+        walkable.build(cls.b)
         cls.trim = os.path.join(cls.b.zone, 'trim.json')
+        XT.write_file(cls.trim, TRIM_230)
 
     def test_probe_names_the_cut_and_the_top(self):
         text = XT.probe(self.b, 'L0', 359, 224, 0.5, trim_path=self.trim)
@@ -658,14 +668,16 @@ class On230Tests(unittest.TestCase):
         self.assertTrue(all(r.get('over_floor') for r in full if r['reached_u2']))
 
     def test_walls_preview_stays_out_of_the_cache(self):
-        before = os.path.getmtime(os.path.join(self.b.extract, 'walls.svg'))
+        kept = os.path.join(self.b.extract, 'walls.svg')                           # as the replay of the trim left it
+        XT.write_file(kept, {'the': 'replay'})
+        before = os.stat(kept).st_mtime_ns
         with tempfile.TemporaryDirectory() as d:
             text, svg, pngs = XT.walls_preview(self.b, X.read_trim(self.b, self.trim), 'L0', [340, 210, 365, 250], d)
             self.assertTrue(svg.startswith(d) and all(p.startswith(d) for p in pngs))
             self.assertIn("'crossings': 0", text)
             _, res = XT.walls_diff(svg, svg)
             self.assertEqual(res['L0']['removed'], [])
-        self.assertEqual(before, os.path.getmtime(os.path.join(self.b.extract, 'walls.svg')))
+        self.assertEqual((before, ['walls.svg']), (os.stat(kept).st_mtime_ns, os.listdir(self.b.extract)))
 
 
 class TrimArgTests(unittest.TestCase):

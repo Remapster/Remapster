@@ -2,6 +2,7 @@
 map; the claude -p launcher's command and its handling of sessions, with a stand-in for claude; the timings and the PR's
 text."""
 import contextlib
+import datetime
 import glob
 import hashlib
 import io
@@ -10,6 +11,7 @@ import os
 import re
 import shlex
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -19,8 +21,8 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import advance as A
-from tools.mapgen import (cli, compose, extract, findings as F, notes as N, review as R, run as U, sandbox, session as SN,
-                          zonerun)
+from tools.mapgen import (cli, compose, extract, findings as F, notes as N, progress as P, review as R, run as U, sandbox,
+                          session as SN, zonerun)
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import test_review as TR
@@ -51,7 +53,9 @@ class Base(unittest.TestCase):
         self.git('commit', '-q', '-m', 'start', env={**os.environ, **ME})
         with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
             json.dump({'ownerName': 'The Owner', 'ownerEmail': 'owner@example.org',
-                       'agentPlaces': os.path.join(self.root, 'agents')}, fh)       # not the machine's
+                       'agentPlaces': os.path.join(self.root, 'agents'),            # not the machine's
+                       'progressEvery': 0}, fh)     # no timer: it outlives its session, and would write while tearDown
+                                                    # removes the folder. A test of Claude may set it
         self.canned = tempfile.TemporaryDirectory()
         self.composed, self.cover = [], [PASSES]
         self.read_trim = extract.read_trim
@@ -1029,6 +1033,24 @@ class Claude(Base):
             st = json.load(fh)
         with open(path, 'w') as fh:
             json.dump({**st, 'agentRetries': 0}, fh)                           # test_places has the retries
+        self.timers, start = [], P.start                                       # of the tests that set progressEvery
+
+        def started(*a, **kw):
+            self.timers.append(start(*a, **kw))
+            return self.timers[-1]
+        p = mock.patch.object(P, 'start', side_effect=started)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def tearDown(self):
+        """The progress timers end first: one that still commits would write into the folder while it is removed."""
+        for t in filter(None, self.timers):
+            try:
+                t.wait(20)
+            except subprocess.TimeoutExpired:
+                os.killpg(t.pid, signal.SIGKILL)
+                t.wait()
+        super().tearDown()
 
     def flag(self, name):
         d = os.path.join(self.home.name, 'projects', 'x')
@@ -1107,7 +1129,8 @@ class Claude(Base):
                 break
             time.sleep(0.02)
         with open(log, 'a') as fh:
-            fh.write(json.dumps({'type': 'assistant', 'timestamp': time.strftime('%Y-%m-%dT%H:%M:%S.900Z', time.gmtime()),
+            now = datetime.datetime.now(datetime.timezone.utc)                 # to the ms: a line before the launch is not counted
+            fh.write(json.dumps({'type': 'assistant', 'timestamp': now.strftime('%Y-%m-%dT%H:%M:%S.') + f'{now.microsecond // 1000:03}Z',
                                  'message': {'id': 'm1', 'model': 'claude-opus-5-6', 'usage': {
                                      'input_tokens': 10, 'output_tokens': 50_000}}}) + '\n')
         old = time.time() - 60                    # it thinks: no line in its transcript for a while

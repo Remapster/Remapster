@@ -11,6 +11,7 @@ import shapely
 from shapely.geometry import LineString, box
 
 from tools.mapgen import layout
+from tools.mapgen.tests.test_compose import committed
 from tools.mapgen.tests.test_svgq import CSS, REPO, Folder, Q
 
 E = Q.helper('svgedit')
@@ -518,11 +519,16 @@ class AloneTests(EditFolder):
 
 
 class CommittedDrawingTests(unittest.TestCase):
-    """The helpers on the finished maps, dry."""
+    """The helpers on finished maps, dry: their drawings as one commit has them, not as they are now."""
+    AT = 'e51c58e2'
 
     def test_every_line_reads_and_writes_the_same(self):
         for z in (230, 235, 245, 246):
-            d = Q.Doc(os.path.join(REPO, 'zones', str(z), '0', 'drawing.svg'))
+            folder = committed(self.AT, f'zones/{z}/0', ['drawing.svg'])
+            if folder is None:
+                self.skipTest(f'commit {self.AT} is not in this clone')
+            self.addCleanup(shutil.rmtree, folder)
+            d = Q.Doc(os.path.join(folder, 'drawing.svg'))
             for it in list(d.items):
                 was = it.geom
                 E.write(it.el, E.subpaths(it.el))
