@@ -87,7 +87,7 @@ class ArchiveTests(Base):
             with self.assertLogs('mapgen', 'WARNING') as got:
                 A.seed_scratch(b, 'decor-in', dst)
             self.assertIn('not all scratch files', got.output[0])
-            self.assertEqual(A.seed_unread(b), '2026-12-16-245-map1.tar.xz')
+            self.assertEqual(A.seed_unread(b), '2026-12-16-245-0.tar.xz')
             self.assertEqual(sorted(os.listdir(dst)) if os.path.exists(dst) else None, left)
 
     def test_the_filter_uses_are_kept_beside_the_archive(self):
@@ -97,22 +97,22 @@ class ArchiveTests(Base):
         self.put(os.path.join(b.root, filteruse.USES), use + '\n')
         A.archive(b, today='2026-12-16')
         self.assertFalse(os.path.exists(b.root))
-        self.assertEqual([u['role'] for u in filteruse.uses(self.work, ['245'])], ['decorator'])
+        self.assertEqual([u['role'] for u in filteruse.uses(self.work, ['245/0'])], ['decorator'])
 
     def test_round_trip(self):
         b = self.run_folder()
         p = A.archive(b, today='2026-12-16')
-        self.assertEqual(p, os.path.join(self.work, 'archive', '2026-12-16-245-map1.tar.xz'))
+        self.assertEqual(p, os.path.join(self.work, 'archive', '2026-12-16-245-0.tar.xz'))
         self.assertFalse(os.path.exists(b.root))
         out = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, out)
         with tarfile.open(p, 'r:xz') as tf:
             tf.extractall(out, filter='data')
-        with open(os.path.join(out, '245', 'map1', 'decor-in', 'out', 'decor.svg'), encoding='utf-8') as fh:
+        with open(os.path.join(out, '245', '0', 'decor-in', 'out', 'decor.svg'), encoding='utf-8') as fh:
             self.assertEqual(fh.read(), '<svg/>\n')
-        self.assertTrue(os.path.isdir(os.path.join(out, '245', 'map1', 'decor-in', 'scratch')))
+        self.assertTrue(os.path.isdir(os.path.join(out, '245', '0', 'decor-in', 'scratch')))
         with open(os.path.join(self.work, 'archive', 'archive.log'), encoding='utf-8') as fh:
-            self.assertIn('2026-12-16-245-map1.tar.xz', fh.read())
+            self.assertIn('2026-12-16-245-0.tar.xz', fh.read())
 
     def test_the_run_stays_unless_its_archive_holds_the_same(self):
         """Damaged on disk, also where only the checksum at its end tells, cut short, or another file's text."""
@@ -156,11 +156,11 @@ class ArchiveTests(Base):
         self.assertFalse(os.path.exists(b.root))
 
     def test_same_day_gets_a_number(self):
-        self.run_folder('151_2')
-        A.archive(Bundle('151_2', self.repo), today='2026-12-16')
-        self.run_folder('151_2')
-        p = A.archive(Bundle('151_2', self.repo), today='2026-12-16')
-        self.assertTrue(p.endswith('2026-12-16-151-map2-2.tar.xz'))
+        self.run_folder('151/2')
+        A.archive(Bundle('151/2', self.repo), today='2026-12-16')
+        self.run_folder('151/2')
+        p = A.archive(Bundle('151/2', self.repo), today='2026-12-16')
+        self.assertTrue(p.endswith('2026-12-16-151-2-2.tar.xz'))
 
     def test_no_run(self):
         with self.assertRaises(SystemExit):
@@ -234,7 +234,7 @@ class SweepTests(Base):
             with self.assertLogs('mapgen', 'WARNING') as logs:
                 self.assertEqual(A.sweep(self.repo), [])
             self.assertIn(f'the {role} has its sandbox and has not finished', '\n'.join(logs.output))
-            with self.assertRaisesRegex(SystemExit, 'archive 245 --force'):
+            with self.assertRaisesRegex(SystemExit, 'archive 245/0 --force'):
                 A.archive(b)
         with unittest.mock.patch.object(U, 'working', return_value='decorator'), self.assertRaises(SystemExit):
             A.archive(b, force=True)                                               # it is not dead
@@ -301,7 +301,7 @@ class SweepTests(Base):
             A.archive(b)
             self.run_folder()
             for _ in range(2):
-                with self.assertRaisesRegex(SystemExit, r'\.map1\.deleting.*remove it by hand'):
+                with self.assertRaisesRegex(SystemExit, r'\.0\.deleting.*remove it by hand'):
                     A.archive(b)
                 self.assertEqual(A.sweep(self.repo), [])
             A.put_back(b)                         # no reason to stop the other commands
@@ -358,7 +358,7 @@ class SweepTests(Base):
                         A.sweep(self.repo)
                     self.assertFalse(os.path.exists(b.root))
                     deleting = name in ('_delete', 'rmtree') or fake is sync
-                    self.put(os.path.join(where, '2026-12-16-9-map1.tar.xz.tmp999999999'))
+                    self.put(os.path.join(where, '2026-12-16-9-1.tar.xz.tmp999999999'))
                     self.put(A._mark(b) + '.tmp999999999')
                     with self.assertLogs('mapgen', 'WARNING'):
                         if command == 'sweep':

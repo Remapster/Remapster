@@ -13,6 +13,7 @@ The art crop is taken at the art's measured offset (check's best edge shift), so
 """
 import json
 import os
+import re
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -34,7 +35,7 @@ def load(repo='.'):
 
 
 def zone_of(map_key):
-    return int(str(map_key).split('_')[0])
+    return int(re.match(r'\d+', str(map_key)).group())
 
 
 def textures_dir(repo='.'):

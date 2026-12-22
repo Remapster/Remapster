@@ -118,7 +118,7 @@ class Base(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir)
         shutil.copy(XIMAP, self.dir)
         with open(os.path.join(self.dir, 'frame.json'), 'w') as fh:
-            json.dump({'map': '900', 'zone': 900, 'units': 'px', 'size': 2048}, fh)
+            json.dump({'map': '900/0', 'zone': 900, 'map_id': 0, 'remapster_map': 1, 'units': 'px', 'size': 2048}, fh)
         for layer, colour, area in (('L0', RED, 5000), ('L1', GREEN, 100)):
             write_image(self.dir, f'texturemap.{layer}', marked(1024, colour, (90, 90, 90)))
             h = marked(512, (200, 200, 200), (40, 40, 40, 255))
@@ -227,20 +227,20 @@ class Sizes(Base):
     def test_zoom_and_box(self):
         for zoom in (1, 2, 4, 8, 16):
             with self.subTest(zoom=zoom):
-                out = self.run_x('crop', '900', '1', '992,992', '1024,1040', '--zoom', str(zoom), '--maps',
+                out = self.run_x('crop', '900', '0', '992,992', '1024,1040', '--zoom', str(zoom), '--maps',
                                  'texture,height,original,floorplan')
                 for label in ('texture:L0', 'height:L0', 'original', 'floorplan'):
                     self.assertEqual(self.image(out[label]).shape[:2], (48 * zoom, 32 * zoom))
 
     def test_any_whole_zoom_and_map_as_map1(self):
-        """SPEC 29: --zoom takes any whole number from 1 to 16, and the map `1` or `map1`."""
+        """SPEC 29: --zoom takes any whole number from 1 to 16, and the map `0`, the game's number, or `map1`, Remapster's."""
         out = self.run_x('crop', '900', 'map1', '992,992', '1024,1040', '--zoom', '3', '--maps', 'texture')
         self.assertEqual(self.image(out['texture:L0']).shape[:2], (48 * 3, 32 * 3))
         for zoom in ('0', '17'):
             with self.assertRaises(SystemExit):
                 with contextlib.redirect_stderr(io.StringIO()):
-                    self.x.main(['crop', '900', '1', 'H-8', 'H-8', '--zoom', zoom, '--maps', 'texture'])
-        self.assertEqual(self.x.map_number('Map2'), 2)
+                    self.x.main(['crop', '900', '0', 'H-8', 'H-8', '--zoom', zoom, '--maps', 'texture'])
+        self.assertEqual(self.x.map_number('Map2'), 'map2')
 
     def test_map_runs_the_preview_when_there_is_none(self):
         """SPEC 29: in a drawing role's sandbox, `map` with no preview yet runs `mg compose --preview` for it (through
@@ -253,18 +253,18 @@ class Sizes(Base):
                      '"%s/preview/map.svg"\necho geometry check: 0 errors\n' % ((self.dir,) * 4))
         os.chmod(os.path.join(repo, 'mg'), 0o755)
         self.put(os.path.join('out', 'drawing.svg'), PX_DRAWING)
-        self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'map', code=X.ALL_MISSING)   # no repository named
+        self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'map', code=X.ALL_MISSING)   # no repository named
         self.assertIn('through the sandbox', self.err)
         os.environ['REMAPSTER_REPO'] = repo
         self.addCleanup(os.environ.pop, 'REMAPSTER_REPO')
-        out = self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'map')
+        out = self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'map')
         self.assertIn('map', out)
         with open(os.path.join(self.dir, 'args.txt')) as fh:
-            self.assertEqual(fh.read().split(), ['compose', '900', '--preview', '--role', 'decorator'])
+            self.assertEqual(fh.read().split(), ['compose', '900/0', '--preview', '--role', 'decorator'])
         self.assertIn('compose --preview: geometry check: 0 errors', self.err)
 
     def test_too_large(self):
-        self.run_x('crop', '900', '1', '0,0', '2048,2048', '--zoom', '4', '--maps', 'texture', code=X.WRONG)
+        self.run_x('crop', '900', '0', '0,0', '2048,2048', '--zoom', '4', '--maps', 'texture', code=X.WRONG)
         self.assertIn('--zoom 2', self.err)
 
 
@@ -272,7 +272,7 @@ class Alignment(Base):
     def test_one_place_in_every_type(self):
         """MARK lies at the same pixels in the texture, height, steps, game map (moved back by its shift), water and
         the overlays; the drawing's wall at x = 1008 runs through its middle."""
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '4', '--maps',
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '4', '--maps',
                          'texture,texture:L1,height,original,water' + (',original-overlay,floorplan' if RSVG else ''))
         want = ((1008 - 960) * 4, (1008 - 960) * 4)
         for label, colour in (('texture:L0', RED), ('texture:L1', GREEN), ('original', RED)):
@@ -293,13 +293,13 @@ class Alignment(Base):
             self.assertAlmostEqual(cols.mean(), want[0], delta=1.5)
 
     def test_off_the_map(self):
-        out = self.run_x('crop', '900', '1', '-64,-64', 'A-1', '--maps', 'texture')
+        out = self.run_x('crop', '900', '0', '-64,-64', 'A-1', '--maps', 'texture')
         a = self.image(out['texture:L0'])
         self.assertEqual(tuple(a[10, 10]), X.OFF_MAP)
         self.assertEqual(tuple(a[100, 100]), (90, 90, 90))
 
     def test_steps(self):
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'steps')
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps', 'steps')
         a = self.image(out['steps:L0'])
         blue = np.all(a == X.STEP_BLUE, -1)
         self.assertTrue(blue[(1008 - 960) * 2, (1000 - 960) * 2 - 1:(1000 - 960) * 2 + 1].all())   # the square's edge
@@ -308,8 +308,8 @@ class Alignment(Base):
 
 class Grid(Base):
     def test_lines_and_names(self):
-        plain = self.run_x('crop', '900', '1', 'H-8', 'H-8', '--zoom', '4', '--maps', 'texture')
-        grid = self.run_x('crop', '900', '1', 'H-8', 'H-8', '--zoom', '4', '--gridlines', '--maps', 'texture')
+        plain = self.run_x('crop', '900', '0', 'H-8', 'H-8', '--zoom', '4', '--maps', 'texture')
+        grid = self.run_x('crop', '900', '0', 'H-8', 'H-8', '--zoom', '4', '--gridlines', '--maps', 'texture')
         a, b = self.image(plain['texture:L0']), self.image(grid['texture:L0'])
         self.assertEqual(a.shape, b.shape)
         purple = (np.abs(b - X.PURPLE).sum(-1) < 40)
@@ -322,7 +322,7 @@ class Grid(Base):
 
     def test_names_of_a_cut_cell(self):
         """A box that starts inside a cell names the cell where it cuts in."""
-        b = self.image(self.run_x('crop', '900', '1', '1000,1000', '1088,1088', '--zoom', '4', '--gridlines', '--maps',
+        b = self.image(self.run_x('crop', '900', '0', '1000,1000', '1088,1088', '--zoom', '4', '--gridlines', '--maps',
                                   'texture')['texture:L0'])
         self.assertTrue((np.abs(b[:40, :60] - X.PURPLE).sum(-1) < 40).sum() > 50)
 
@@ -331,13 +331,13 @@ class Grid(Base):
 class Types(Base):
     def test_each_type(self):
         keys = [k for k, t in X.TYPES.items() if not t.repo and k not in ('map', 'roles')]   # no preview, no reviewer
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--ruler', '--maps', ','.join(keys))
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--ruler', '--maps', ','.join(keys))
         sizes = {self.image(p).shape for label, p in out.items() if label != 'sheet'}
         self.assertEqual(len(sizes), 1, sizes)                 # with --ruler too: every picture one size
         self.assertEqual(len(out), len(keys) + 1)
 
     def test_floorplan_and_decor_colours(self):
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'floorplan,decor,'
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps', 'floorplan,decor,'
                          'texture-decor')
         plan = self.image(out['floorplan'])
         self.assertLess(plan[20, 96].sum(), 200)               # the wall in ink
@@ -347,7 +347,7 @@ class Types(Base):
         self.assertIn('decor: from decor.svg (', self.err)
 
     def test_walls_of_each_layer(self):
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'walls:all')
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps', 'walls:all')
         self.assertEqual(set(out), {'walls:L0', 'walls:L1', 'sheet'})
         for layer, (x, y) in (('L0', (96, 20)), ('L1', (20, 160))):      # wall-1 at x 1008, wall-2 at y 1040
             a = self.image(out[f'walls:{layer}'])
@@ -356,23 +356,23 @@ class Types(Base):
                 self.assertTrue(magenta[y - 4:y + 5, x - 4:x + 5].any())
                 self.assertLess(magenta.mean(), 0.05)                    # only that layer's line
         self.put('walls.svg', WALLS.replace('walls-L1', 'walls-L7'))
-        self.run_x('crop', '900', '1', '960,960', '1056,1056', '--maps', 'walls:L1', code=X.ALL_MISSING)
+        self.run_x('crop', '900', '0', '960,960', '1056,1056', '--maps', 'walls:L1', code=X.ALL_MISSING)
         self.assertIn('walls.svg has no lines for layer L1', self.err)
 
     def test_out_first(self):
         self.put(os.path.join('out', 'drawing.svg'), PX_DRAWING.replace('x1="1008" y1="900" x2="1008"',
                                                                          'x1="1040" y1="900" x2="1040"'))
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'floorplan')
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps', 'floorplan')
         self.assertIn("floorplan: from out/drawing.svg (the agent's own, ", self.err)
         self.assertLess(self.image(out['floorplan'])[20, 160].sum(), 200)
 
     def test_old_layout(self):
         """A drawing in the 512 viewBox and map units draws in the same place, though the sandbox's tokens.css has
         only the px classes."""
-        new = self.image(self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'floorplan')
+        new = self.image(self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps', 'floorplan')
                          ['floorplan'])
         self.put('drawing.svg', OLD_DRAWING)
-        old = self.image(self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'floorplan')
+        old = self.image(self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps', 'floorplan')
                          ['floorplan'])
         dark = lambda a: np.nonzero(a[20].sum(-1) < 300)[0]
         self.assertAlmostEqual(dark(old).mean(), dark(new).mean(), delta=1)
@@ -384,14 +384,14 @@ class Types(Base):
         os.makedirs(os.path.join(self.dir, 'preview'))
         self.put(os.path.join('preview', 'map.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="2048" '
                  'height="2048" viewBox="0 0 512 512"><rect x="250" y="250" width="0.25" height="10" fill="#000"/></svg>')
-        a = self.image(self.run_x('crop', '900', '1', '992,992', '1024,1024', '--zoom', '16', '--maps', 'map')['map'])
+        a = self.image(self.run_x('crop', '900', '0', '992,992', '1024,1024', '--zoom', '16', '--maps', 'map')['map'])
         cols = np.nonzero(a[200].sum(-1) < 100)[0]
         self.assertEqual((cols.min(), cols.max()), ((1000 - 992) * 16, (1001 - 992) * 16 - 1))
 
 
 class Filters(Base):
     """--filter and the single values: nothing changes without them; pictures only, before the overlays; the use log."""
-    BOX = ('crop', '900', '1', '940,940', '1080,1080', '--zoom', '2')
+    BOX = ('crop', '900', '0', '940,940', '1080,1080', '--zoom', '2')
 
     def setUp(self):
         super().setUp()
@@ -530,7 +530,7 @@ class Filters(Base):
         with open(log) as fh:
             line, = map(json.loads, fh)
         self.assertTrue(line.pop('at'))
-        self.assertEqual(line, {'map': '900', 'role': 'cartographer', 'round': 2, 'tool': 'crop',
+        self.assertEqual(line, {'map': '900/0', 'role': 'cartographer', 'round': 2, 'tool': 'crop',
                                 'types': ['texture:L0', 'original'], 'box': [940, 940, 1080, 1080], 'zoom': 2,
                                 'preset': 'dark', 'values': {**X.PRESETS['dark'][0], 'gamma': 3.0}})
 
@@ -538,41 +538,41 @@ class Filters(Base):
 class MissingData(Base):
     def test_some_missing(self):
         os.remove(os.path.join(self.dir, 'water.json'))
-        out = self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'texture,water,map,roles,height:merged',
+        out = self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'texture,water,map,roles,height:merged',
                          code=X.SOME_MISSING)
         self.assertEqual(set(out), {'texture:L0', 'sheet'})
         lines = [x for x in self.err.splitlines() if 'not available' in x]
         self.assertEqual(len(lines), 4)
         self.assertIn('water: not available: no water.webp', self.err)
-        self.assertIn('map: not available: no preview/map.svg; made by `mapgen compose 900 --preview`', self.err)
+        self.assertIn('map: not available: no preview/map.svg; made by `mapgen compose 900/0 --preview`', self.err)
         a = self.image(out['sheet'])
         self.assertTrue((np.abs(a - (150, 0, 0)).sum(-1) < 30).any())          # the panels say so in red
 
     def test_none_available(self):
-        out = self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'map', code=X.ALL_MISSING)
+        out = self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'map', code=X.ALL_MISSING)
         self.assertEqual(out, {})
 
     def test_nothing_drawn_yet_and_broken_files(self):
         self.put('drawing.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048"><g id="a"/></svg>')
-        self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'floorplan', code=X.ALL_MISSING)
+        self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'floorplan', code=X.ALL_MISSING)
         self.assertIn('nothing is drawn in drawing.svg yet', self.err)
         self.put(os.path.join('out', 'drawing.svg'), '<svg')
-        self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'floorplan,texture', code=X.SOME_MISSING)
+        self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'floorplan,texture', code=X.SOME_MISSING)
         self.assertIn('out/drawing.svg does not parse', self.err)
 
     def test_wrong_arguments(self):
-        for args in (('crop', '900', '1', 'H-8', 'H-8', '--maps', 'textures'),
-                     ('crop', '900', '1', 'H-8', 'H-8', '--maps', 'texture:L7'),
-                     ('crop', '900', '1', 'H-8', 'H-8', '--maps', 'original:L0'),
-                     ('crop', '901', '1', 'H-8', 'H-8', '--maps', 'texture'),
-                     ('crop', '900', '1', 'H-8', 'G-8', '--maps', 'texture')):
+        for args in (('crop', '900', '0', 'H-8', 'H-8', '--maps', 'textures'),
+                     ('crop', '900', '0', 'H-8', 'H-8', '--maps', 'texture:L7'),
+                     ('crop', '900', '0', 'H-8', 'H-8', '--maps', 'original:L0'),
+                     ('crop', '901', '0', 'H-8', 'H-8', '--maps', 'texture'),
+                     ('crop', '900', '0', 'H-8', 'G-8', '--maps', 'texture')):
             with self.subTest(args=args):
                 self.run_x(*args, code=X.WRONG)
 
     def test_exit_codes_from_the_shell(self):
         """No traceback for expected cases; the codes reach the shell."""
         for maps, code in (('texture', 0), ('texture,map', 3), ('map', 4), ('nope', 2)):
-            r = subprocess.run([sys.executable, os.path.join(self.dir, 'ximap.py'), 'crop', '900', '1', 'H-8', 'H-8',
+            r = subprocess.run([sys.executable, os.path.join(self.dir, 'ximap.py'), 'crop', '900', '0', 'H-8', 'H-8',
                                 '--maps', maps], capture_output=True, text=True)
             self.assertEqual(r.returncode, code, r.stderr)
             self.assertNotIn('Traceback', r.stderr)
@@ -596,13 +596,13 @@ class Limits(Base):
         with open(os.path.join(outside, 'drawing.svg'), 'w') as fh:
             fh.write(PX_DRAWING)
         os.symlink(os.path.join(outside, 'drawing.svg'), os.path.join(self.dir, 'out', 'drawing.svg'))
-        self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'floorplan', code=X.WRONG)
+        self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'floorplan', code=X.WRONG)
         self.assertIn('leads out of this folder', self.err)
 
     def test_out_stays_in_views_or_scratch(self):
-        self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'texture', '--out', os.path.join(self.dir, 'scratch', 'a'))
+        self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'texture', '--out', os.path.join(self.dir, 'scratch', 'a'))
         for bad in (os.path.join(self.dir, 'out'), tempfile.gettempdir()):
-            self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'texture', '--out', bad, code=X.WRONG)
+            self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'texture', '--out', bad, code=X.WRONG)
 
     def test_reads_only_its_folder(self):
         """Every file a crop opens is in the sandbox, and none of the floor the checks keep back."""
@@ -620,7 +620,7 @@ class Limits(Base):
         import builtins
         builtins.open, Image.open = spy, spy_image
         try:
-            self.run_x('crop', '900', '1', 'H-8', 'I-9', '--maps', ','.join(k for k, t in X.TYPES.items() if not t.repo),
+            self.run_x('crop', '900', '0', 'H-8', 'I-9', '--maps', ','.join(k for k, t in X.TYPES.items() if not t.repo),
                        code=X.SOME_MISSING)
         finally:
             builtins.open, Image.open = real, image_open
@@ -670,7 +670,7 @@ class RepoMode(unittest.TestCase):
         return {line.split()[-1]: line.split()[0] for line in r.stdout.splitlines()}
 
     def test_writes_to_the_run(self):
-        out = self.ximap('crop', '900', '1', '0,0', '256,256', '--maps', 'texture')
+        out = self.ximap('crop', '900', '0', '0,0', '256,256', '--maps', 'texture')
         self.assertTrue(out['texture:L0'].startswith(os.path.join(self.b.root, 'views')), out)
         self.assertIn('texture:L0: from ', self.err)
 
@@ -684,19 +684,19 @@ class RepoMode(unittest.TestCase):
                 shutil.move(os.path.join(folder, n), self.b.extract)
         with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
             fh.write('{}')
-        self.ximap('crop', '900', '1', '0,0', '256,256', '--maps', 'texture:L0')
+        self.ximap('crop', '900', '0', '0,0', '256,256', '--maps', 'texture:L0')
         self.assertIn('texturemap.L0.json (', self.err)
 
     @unittest.skipUnless(RSVG, 'needs rsvg-convert')
     def test_run_first_or_zones(self):
         """The run's out/ drawing by default (half the street: no floor at x = 800), zones/ with --from zones."""
-        args = ('crop', '900', '1', '0,0', '1024,512', '--maps', 'floorplan')
+        args = ('crop', '900', '0', '0,0', '1024,512', '--maps', 'floorplan')
         out = self.ximap(*args)
-        self.assertIn('floorplan: from build/runs/900/map1/agent-in/out/drawing.svg (run, ', self.err)
+        self.assertIn('floorplan: from build/runs/900/0/agent-in/out/drawing.svg (run, ', self.err)
         with Image.open(out['floorplan']) as im:
             run = np.asarray(im.convert('RGB'))
         out = self.ximap(*args, '--from', 'zones')
-        self.assertIn('floorplan: from zones/900/map1/drawing.svg', self.err)
+        self.assertIn('floorplan: from zones/900/0/drawing.svg', self.err)
         with Image.open(out['floorplan']) as im:
             zones = np.asarray(im.convert('RGB'))
         floor = (0xf1, 0xda, 0xa4)
@@ -708,18 +708,18 @@ class RepoMode(unittest.TestCase):
     def test_map_roles_and_out_of_date(self):
         from tools.mapgen import compose
         compose.build(self.b, self.repo.root)
-        out = self.ximap('crop', '900', '1', '0,0', '1024,1024', '--maps', 'map,roles', '--from', 'zones')
+        out = self.ximap('crop', '900', '0', '0,0', '1024,1024', '--maps', 'map,roles', '--from', 'zones')
         self.assertEqual(set(out), {'map', 'roles', 'sheet'})
-        self.assertNotIn('out of date: zones/900/map1/map.svg: composed from another', self.err)
+        self.assertNotIn('out of date: zones/900/0/map.svg: composed from another', self.err)
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'a') as fh:
             fh.write('<!-- changed -->')
-        self.ximap('crop', '900', '1', '0,0', '1024,1024', '--maps', 'map', '--from', 'zones')
-        self.assertIn('out of date: zones/900/map1/map.svg: composed from another zones/900/map1/drawing.svg', self.err)
-        self.assertIn('run `mapgen compose 900`', self.err)
+        self.ximap('crop', '900', '0', '0,0', '1024,1024', '--maps', 'map', '--from', 'zones')
+        self.assertIn('out of date: zones/900/0/map.svg: composed from another zones/900/0/drawing.svg', self.err)
+        self.assertIn('run `mapgen compose 900/0`', self.err)
 
     def test_merged_needs_the_survey(self):
-        self.ximap('crop', '900', '1', '0,0', '256,256', '--maps', 'texture,texture:merged', code=3)
-        self.assertIn('texture:merged: not available: no zones/900/map1/trim.json; made by the surveyor', self.err)
+        self.ximap('crop', '900', '0', '0,0', '256,256', '--maps', 'texture,texture:merged', code=3)
+        self.assertIn('texture:merged: not available: no zones/900/0/trim.json; made by the surveyor', self.err)
 
     def test_types_lists_the_repository_types(self):
         r = subprocess.run([sys.executable, os.path.join(self.repo.root, 'tools/mapgen/agent/ximap.py'), 'types', '900'],
@@ -728,14 +728,14 @@ class RepoMode(unittest.TestCase):
         self.assertIn('yes: L0, merged', r.stdout)
 
     def test_unknown_map(self):
-        self.ximap('crop', '901', '1', 'H-8', 'H-8', '--maps', 'texture', code=2)
-        self.assertIn('nothing here for zone 901', self.err)
+        self.ximap('crop', '901', '0', 'H-8', 'H-8', '--maps', 'texture', code=2)
+        self.assertIn('nothing here for map 901/0', self.err)
 
 
 @unittest.skipUnless(shutil.which('git') and os.path.isdir(os.path.join(REPO, 'zones', '245')), 'needs the repository')
 class OutFolder(unittest.TestCase):
     def test_only_where_git_ignores_it(self):
-        place = X.Repository(245, 1)
+        place = X.Repository(245, 0)
         place.check_out(os.path.join(REPO, 'build', 'ximap-test-never-written'))
         with self.assertRaises(X.Wrong):
             place.check_out(os.path.join(REPO, 'tools', 'ximap-test-never-written'))
@@ -788,7 +788,7 @@ class Ids(Base):
     def test_statuses_by_traced_id(self):
         self.put('walls.svg', T_WALLS)
         self.put('drawing.svg', T_DRAWING)
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'texture:all',
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps', 'texture:all',
                          '--ids')
         self.assertIn('-ids', out['texture:L0'])
         self.assertIn('note: --ids traced: from walls.svg', self.err)
@@ -806,7 +806,7 @@ class Ids(Base):
     def test_traced_alone_still_knows_what_is_drawn(self):
         self.put('walls.svg', T_WALLS)
         self.put('drawing.svg', T_DRAWING)
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'walls:L0', '--ids',
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps', 'walls:L0', '--ids',
                          'traced')
         a = self.image(out['walls:L0'])
         self.assertTrue(exact(a[100:180, 94:99], X.ID_COLOURS['kept']).any())
@@ -814,7 +814,7 @@ class Ids(Base):
 
     def test_old_ids_never_count_as_traced(self):
         """Before the tracer's t-ids, traced wall-1 and drawn wall-1 are different lines: magenta and red."""
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps', 'texture:L0', '--ids')
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps', 'texture:L0', '--ids')
         a = self.image(out['texture:L0'])
         self.assertTrue(exact(a, X.ID_COLOURS['hand']).any())
         self.assertTrue(exact(a, X.ID_COLOURS['unused']).any())
@@ -824,36 +824,36 @@ class Ids(Base):
         os.remove(os.path.join(self.dir, 'svgtraced.py'))
         X.svgq.cache_clear()
         self.addCleanup(X.svgq.cache_clear)
-        self.run_x('crop', '900', '1', '960,960', '1056,1056', '--maps', 'texture:L0', '--ids')
+        self.run_x('crop', '900', '0', '960,960', '1056,1056', '--maps', 'texture:L0', '--ids')
         self.assertIn('note: --ids: svgtraced.py is not beside svgq.py', self.err)
 
     def test_missing_walls_is_a_note(self):
         os.remove(os.path.join(self.dir, 'walls.svg'))
-        self.run_x('crop', '900', '1', '960,960', '1056,1056', '--maps', 'texture:L0', '--ids')
+        self.run_x('crop', '900', '0', '960,960', '1056,1056', '--maps', 'texture:L0', '--ids')
         self.assertIn('note: --ids traced: no walls.svg', self.err)
-        self.run_x('crop', '900', '1', '960,960', '1056,1056', '--maps', 'texture:L0', '--ids', 'walls', code=X.WRONG)
+        self.run_x('crop', '900', '0', '960,960', '1056,1056', '--maps', 'texture:L0', '--ids', 'walls', code=X.WRONG)
 
     def test_finding(self):
         self.put('findings.json', json.dumps(FINDINGS))
-        out = self.run_x('crop', '900', '1', '--finding', 'F7', '--maps', 'texture:L0')
+        out = self.run_x('crop', '900', '0', '--finding', 'F7', '--maps', 'texture:L0')
         path = out['texture:L0']
         self.assertIn('F007-944-944-1072-1072-x8', path)                   # the box, 32 px round it, 128 a side, zoom 8
         a = self.image(path)
         self.assertTrue(exact(a[440:456, 470:560], X.PURPLE).any())          # the outline at y 1000
         self.assertTrue(exact(a, X.ID_COLOURS['hand']).any())               # its wall-1
         self.assertFalse(exact(a, X.ID_COLOURS['floor']).any())             # and nothing else
-        out = self.run_x('crop', '900', '1', '--finding', 'F008', '--zoom', '1', '--maps', 'texture:L0')
+        out = self.run_x('crop', '900', '0', '--finding', 'F008', '--zoom', '1', '--maps', 'texture:L0')
         self.assertIn('F008-', out['texture:L0'])                            # no box: its sub-cell's
-        self.run_x('crop', '900', '1', '--finding', 'F099', '--maps', 'texture:L0', code=X.WRONG)
+        self.run_x('crop', '900', '0', '--finding', 'F099', '--maps', 'texture:L0', code=X.WRONG)
         self.assertIn('its ids: F007, F008', self.err)
         os.remove(os.path.join(self.dir, 'findings.json'))
-        self.run_x('crop', '900', '1', '--finding', 'F007', '--maps', 'texture:L0', code=X.WRONG)
+        self.run_x('crop', '900', '0', '--finding', 'F007', '--maps', 'texture:L0', code=X.WRONG)
         self.assertIn('--finding F007: no findings.json', self.err)
 
     def test_bold(self):
-        thin = self.image(self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps',
+        thin = self.image(self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps',
                                      'floorplan')['floorplan'])
-        bold = self.image(self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--maps',
+        bold = self.image(self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--maps',
                                      'floorplan', '--bold')['floorplan'])
         self.assertLess(thin[20, 96].sum(), 200)                             # the style's wall, in ink
         self.assertTrue((bold[10:30, 94:99].sum(-1) < 60).all())             # the same wall, near black, as wide
@@ -893,7 +893,7 @@ class Coordinates(Base):
     """Image pixel to map px from each picture's sidecar, and cells to px (plan F.3 #23)."""
 
     def test_sidecar_round_trip(self):
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--zoom', '2', '--ruler', '--maps',
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--ruler', '--maps',
                          'texture:L0,original')
         self.assertIn('x = 960 + (ix - 38) / 2, y = 960 + (iy - 58) / 2', self.err)
         for label in ('texture:L0', 'sheet'):
@@ -937,7 +937,7 @@ class Coordinates(Base):
     def test_walls_in_the_reviewers_sandbox(self):
         """#24: walls.svg works wherever agent-in places it, the reviewer's sandbox too."""
         self.put('MANIFEST.txt', '# role: reviewer\n')
-        out = self.run_x('crop', '900', '1', '960,960', '1056,1056', '--maps', 'walls:L0')
+        out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--maps', 'walls:L0')
         self.assertIn('walls:L0', out)
 
 
@@ -965,7 +965,7 @@ class Windows(Base):
         """commonpath raises ValueError for paths on two drives: the sandbox says the file leads out of it."""
         from unittest import mock
         with mock.patch.object(self.x.os.path, 'commonpath', side_effect=ValueError("Paths don't have the same drive")):
-            self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'floorplan', code=2)
+            self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'floorplan', code=2)
             self.assertIn('leads out of this folder', self.err)
             with self.assertRaisesRegex(self.x.Wrong, 'views/ or scratch/'):
                 self.x.Sandbox(self.dir).check_out(os.path.join(self.dir, 'views'))
@@ -976,7 +976,7 @@ class Windows(Base):
         side['tiles'] = [{'file': os.path.join('..', 'elsewhere.webp'), 'x': 0, 'y': 0, 'w': 1024, 'h': 1024}]
         with open(os.path.join(self.dir, 'texturemap.L0.json'), 'w', encoding='utf-8') as fh:
             json.dump(side, fh)
-        self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'texture:L0', code=2)
+        self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'texture:L0', code=2)
         self.assertIn('leads out of this folder', self.err)
 
     def test_a_texture_in_tiles(self):
@@ -988,7 +988,7 @@ class Windows(Base):
             for name in ('texturemap.L0', 'texturemap.L1'):
                 write_image(self.dir, name, marked(1024, RED, (90, 90, 90)))
             zoom = ('--zoom', '1')
-            args = ('crop', '900', '1', *corners, *zoom, '--maps', ','.join(types))
+            args = ('crop', '900', '0', *corners, *zoom, '--maps', ','.join(types))
             whole = {k: self.pixels(p) for k, p in self.run_x(*args).items()}
             for empty in (None, (90, 90, 90)):
                 write_image(self.dir, 'texturemap.L0', marked(1024, RED, (90, 90, 90)))
@@ -1011,7 +1011,7 @@ class Windows(Base):
         tile(self.dir, 'texturemap.L0')
         self.put('MANIFEST.txt', '# role: cartographer\n' + ''.join(
             f'0 0 {n}\n' for n in sorted(os.listdir(self.dir)) if n.startswith('texturemap.')))
-        self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'texture:L0', '--filter', 'detail')
+        self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'texture:L0', '--filter', 'detail')
         self.assertIn('texturemap.L0.json (placed by agent-in', self.err)
 
     def test_a_cp1252_console_never_crashes(self):
@@ -1019,7 +1019,7 @@ class Windows(Base):
         for enc in ('cp1252', 'cp437'):
             with self.subTest(enc):
                 where = os.path.join(self.dir, 'scratch', 'ジュノ→')
-                r = subprocess.run([sys.executable, os.path.join(self.dir, 'ximap.py'), 'crop', '900', '1', 'H-8', 'H-8',
+                r = subprocess.run([sys.executable, os.path.join(self.dir, 'ximap.py'), 'crop', '900', '0', 'H-8', 'H-8',
                                     '--maps', 'texture', '--out', where], capture_output=True,
                                    env={**os.environ, 'PYTHONIOENCODING': enc, 'PYTHONUTF8': '0'})
                 self.assertEqual(r.returncode, 0, r.stderr.decode(enc, 'replace'))
@@ -1039,7 +1039,7 @@ class Windows(Base):
                 X.two_corners(words)
         with self.assertRaises(X.Wrong):                          # a number left alone is no corner
             X.parse_box(*X.two_corners(['1200', '640', '1456']))
-        got = self.run_x('crop', '900', '1', '960', '960', '1088', '1088', '--maps', 'texture:L0', 'original')
+        got = self.run_x('crop', '900', '0', '960', '960', '1088', '1088', '--maps', 'texture:L0', 'original')
         self.assertEqual(set(got), {'texture:L0', 'original', 'sheet'})
         self.assertIn('960-960-1088-1088', got['original'])
 
@@ -1077,7 +1077,7 @@ class Windows(Base):
         self.addCleanup(self.x.font.cache_clear)
         with mock.patch.object(self.x.ImageFont, 'load_default', side_effect=old):
             self.assertIs(self.x.font(20), plain)
-            self.run_x('crop', '900', '1', 'H-8', 'H-8', '--gridlines', '--maps', 'texture,original')
+            self.run_x('crop', '900', '0', 'H-8', 'H-8', '--gridlines', '--maps', 'texture,original')
 
     @unittest.skipUnless(RSVG, 'needs rsvg-convert')
     def test_rsvg_gets_full_paths_and_closed_files(self):

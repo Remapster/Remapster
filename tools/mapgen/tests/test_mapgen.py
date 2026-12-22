@@ -28,12 +28,6 @@ def fake_frame(scale=4, off_x=-288, off_y=-208, map_id=0, **params):
 
 
 class FrameTests(unittest.TestCase):
-    def test_parse_key(self):
-        self.assertEqual(frame.parse_key('245'), (245, 1))
-        self.assertEqual(frame.parse_key('151_7'), (151, 7))
-        with self.assertRaises(ValueError):
-            frame.parse_key('245_a')
-
     def test_bounds_are_the_frame(self):
         (x0, x1), (n0, n1) = frame.world_bounds(4, -288, -208, 0)
         f = fake_frame()
@@ -262,11 +256,11 @@ class ClientTests(unittest.TestCase):
         cls.client = Client()
 
     def test_records(self):
-        r, how = frame.find_record(self.client, 151, 1, frame.zone_doc(151), {})
+        r = frame.find_record(self.client, 151, 1)
         self.assertEqual((r.map_id, r.scale, r.off_x, r.off_y), (1, 2, -288, -256))
-        r, how = frame.find_record(self.client, 151, 7, frame.zone_doc(151), {})
-        self.assertEqual(r.map_id, 15)
-        r, _ = frame.find_record(self.client, 245, 1, frame.zone_doc(245), {})
+        with self.assertRaisesRegex(ValueError, 'the game has no map 151/7'):
+            frame.find_record(self.client, 151, 7)
+        r = frame.find_record(self.client, 245, 0)
         self.assertEqual((r.scale, r.off_x, r.off_y, r.file_id), (4, -288, -208, 5494))
 
     def test_lower_jeuno_collision(self):
@@ -410,7 +404,7 @@ class ReachOffTests(unittest.TestCase):
         from tools.mapgen import bake, reach
         client = Client()
         with tempfile.TemporaryDirectory() as tmp:
-            b = bundle.Bundle('151_1', repo=tmp)
+            b = bundle.Bundle('151/1', repo=tmp)
             frame.build(b, client)
             walkable.decode(b, client)
             bake.build(b)

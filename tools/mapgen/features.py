@@ -24,9 +24,9 @@ from shapely.geometry import Point, Polygon
 
 from tools.gatherers.gatherers import RidLinks
 
-from . import collision
+from . import collision, zonefile
 from .bundle import feature
-from .frame import project, zone_doc
+from .frame import project, remapster_entry, zone_doc
 from .params import TOWNS, settings_path
 
 KINDS = {'_': 'door', 'z': 'zone_line', 'm': 'sub_area', '@': 'lift', 'e': 'event'}
@@ -40,6 +40,11 @@ FRAME_MARGIN = 1.0          # map units (4 px) a label's text keeps inside the f
 TEXT_EM, TEXT_PAD = 0.6, 0.5    # font sizes a glyph, on the safe side (svgq has each letter), and a margin (map units)
 MARKER_PAIR_PX = 250      # 2048 px: a generated marker this close to a hand-placed one of its family is the same one
 ORNAMENTS_DIR = 'metadata/ornaments'
+
+
+def ornaments_path(bundle, repo='.'):
+    """The map's committed ornament file, for the maps that have one."""
+    return os.path.join(repo, ORNAMENTS_DIR, f'{zonefile.data_name(bundle.map, repo)}.json')
 
 _links = weakref.WeakKeyDictionary()
 
@@ -182,9 +187,8 @@ def merge_markers(hand, gen):
 
 
 def load_markers(frame, repo='.'):
-    try:
-        entry = zone_doc(frame['zone'], repo)['maps'][frame['remapster_map'] - 1]
-    except (FileNotFoundError, IndexError, KeyError):
+    entry = remapster_entry(frame, repo)
+    if not entry:
         return [], 2048
     hand = [m for m in entry.get('markers') or () if 'x' in m and 'y' in m]
     gp = os.path.join(repo, 'metadata', 'generated', 'markers', f'{frame["zone"]}.json')
@@ -426,7 +430,7 @@ def save_ornaments(bundle, frame, gen, client_date, repo='.', write_repo=True):
     ids the run no longer makes in `generator.orphans`. The committed file, metadata/ornaments/<map>.json, is written
     only for maps with a settings file (maps being generated, 245 today) or an ornament file already; every map gets
     the bundle copy ornaments.json, so regress never writes into the repo for the other maps."""
-    path = os.path.join(repo, ORNAMENTS_DIR, f'{bundle.map}.json')
+    path = ornaments_path(bundle, repo)
     committed = write_repo and (os.path.exists(path) or os.path.exists(settings_path(bundle.map, repo)))
     if os.path.exists(path):
         with open(path, encoding='utf-8') as fh:

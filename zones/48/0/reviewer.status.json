@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-21",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "3ab9d342db858914da7577f5cd7cf92c2b2752c2",
+      "drawing.svg": "ef0b62fa14fda590ea65a6f57fff52ac38326eed",
+      "labels.json": "076e05e147a96175c8e208cc0c6b40a1b9d7d459",
+      "map.svg": "8d3080bebfec47af563e1a27fc4a824575836278"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "L-5/b3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Hall of Binding's north wall has two gaps"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "F-8/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the plaza's west edge over the moat sits 16 px too far west"
+      },
+      {
+       "id": "F003",
+       "agent": "cartographer",
+       "cell": "J-7/b2",
+       "severity": "med",
+       "category": "missing",
+       "title": "Ulthalam's north walkway open over a 5.5 yalm drop"
+      },
+      {
+       "id": "F004",
+       "agent": "cartographer",
+       "cell": "G-10/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "deck edge drawn solid down the middle of the walkway"
+      },
+      {
+       "id": "F005",
+       "agent": "cartographer",
+       "cell": "J-10/c2",
+       "severity": "med",
+       "category": "missing",
+       "title": "Galeserpent's east walkway open over a 5 yalm drop"
+      },
+      {
+       "id": "F006",
+       "agent": "decorator",
+       "cell": "I-9/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "no shop names where the game map marks shops"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "3ab9d342db858914da7577f5cd7cf92c2b2752c2",
+      "drawing.svg": "4dd62d01a9dc78e99d5fd90db90d9e105c4562b8",
+      "labels.json": "9d870f07f4a0a08448bd05e3b9655da3b0bacc40",
+      "map.svg": "414caa869fbd2bbfc1355cc9c4f406cc009edc30"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "agent": "decorator",
+       "cell": "G-11/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Boneworker leader runs alongside the wall"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-21",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+      "frame.json": "46591cf1c65c21cd488917d62877cd30af2f9cf0",
+      "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+     },
+     "cartographer": {
+      "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+      "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+      "frame.json": "46591cf1c65c21cd488917d62877cd30af2f9cf0",
+      "trim.json": "41a398f842a9cc6821a7305328ab3a6607d78f9c",
+      "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+     },
+     "decorator": {
+      "drawing.svg": "4dd62d01a9dc78e99d5fd90db90d9e105c4562b8",
+      "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+      "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+      "frame.json": "46591cf1c65c21cd488917d62877cd30af2f9cf0",
+      "trim.json": "41a398f842a9cc6821a7305328ab3a6607d78f9c",
+      "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 1: open for the roles: 2 med, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 2: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 completed: review 2: no open med+"
+  }
+ ]
+}

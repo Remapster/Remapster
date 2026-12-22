@@ -1,0 +1,207 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "08da87c97752037a5c89b39bb7e033d732b4f6c2",
+    "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "08da87c97752037a5c89b39bb7e033d732b4f6c2",
+    "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "psoxja-map-numbers",
+   "text": "The six Pso'Xja exits and the Fei'Yin exit all read (Map #1). That number is the default compose gave them: exits.json says for each that the arrival map is not resolved. No file here gives the right one, so it is kept, not checked.",
+   "applies_to": {
+    "box": [
+     740,
+     560,
+     1260,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "zone-name-spelling",
+   "text": "The game's map prints the title as BEAUCEDINE GLACIER; the brief and the drawing's group name have Beaucidine. The zone's title is not a label of mine: its source should be checked.",
+   "applies_to": {
+    "box": [
+     180,
+     200,
+     1230,
+     390
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "east-tower-label-on-sea",
+   "text": "The label of the east Pso'Xja tower lies over the sea and its leader crosses the wall and the coast line. svgq names both. There is no free place for it inside the floor or on near paper; the free paper to the south is about 300 px away, beside the south tower, where it would be taken for that tower's.",
+   "applies_to": {
+    "box": [
+     1200,
+     855,
+     1595,
+     1060
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "psoxja-leaders",
+   "text": "The leaders of the middle and the southwest tower are long and cross terrace lines or the canyon road on purpose: they lead to the labels on the nearest free paper. The short arrow at each stairway gives the exit's direction.",
+   "applies_to": {
+    "box": [
+     530,
+     700,
+     1075,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "sea-extent",
+   "text": "The sea is drawn as far out as the game's map draws it, not only near the shore, because its name is printed far out. compose fades it from every edge that has no floor beside it, so it is pale along the coast north of y 979 and south of y 1197. A thin line marks the coast there, as on the game's map.",
+   "applies_to": {
+    "box": [
+     1323,
+     520,
+     1976,
+     1456
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "tower-seen-from-the-side",
+   "text": "The six Pso'Xja towers are side views, as on the game's map, each on its centre. The short dashed pairs next to them are the drawing's stairways, not decor.",
+   "applies_to": {
+    "box": [
+     735,
+     880,
+     1250,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "gate-fangs",
+   "text": "The two small diamonds before the Fei'Yin gate are the feet of its two fangs, from the texture map. The game's map does not draw them; the cartographer asked for a landmark there.",
+   "applies_to": {
+    "box": [
+     1215,
+     590,
+     1281,
+     613
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "08da87c97752037a5c89b39bb7e033d732b4f6c2",
+    "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   },
+   "outputs": {
+    "decor.svg": "f635351a4f5cf2322e048746860382c813aab99a",
+    "labels.json": "0a2d096622ae4d16d2d80ac6000daa7f8233014f"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "08da87c97752037a5c89b39bb7e033d732b4f6c2",
+    "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   },
+   "outputs": {
+    "decor.svg": "a43f69d515e9b8364a40a81a7cc6a60bfcdb5324",
+    "labels.json": "8ceb31e61fcb6bc263fdc9c4a748d69609ea3bf3"
+   }
+  }
+ ]
+}
