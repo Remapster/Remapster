@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ecfe5df6a5b8db82d487b41b261c83880720609f",
+    "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
+    "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+    "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+    "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+    "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-name-spelling",
+   "text": "The exit label reads Beaucedine Glacier, as the game's map prints it. exits.json and the exit table of the brief spell it Beaucidine; that looks like a typing error in the zone's name data, which should be put right there.",
+   "applies_to": {
+    "feature": "exit.zone_line:z096"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "drop-hole-mark",
+   "text": "The red square and triangle at the hole in the south-east room mark a one-way drop. The game's map does not draw the hole; it is in the 3D model and the marker drop_l stands on it.",
+   "applies_to": {
+    "box": [
+     1044,
+     1172,
+     1068,
+     1207
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "no-water-or-landmarks",
+   "text": "The game's map shows no water, no landmark symbols and no room names here, so none are drawn. The lift shaft, the open drops and their far walls are already in the floorplan.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "ecfe5df6a5b8db82d487b41b261c83880720609f",
+    "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
+    "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+    "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+    "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+    "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+   },
+   "outputs": {
+    "decor.svg": "06d06924772d90ce3842fc995f9502f4ace0436d",
+    "labels.json": "ad3090a687103784c656b5218ee0b53f3c14bc3d"
+   }
+  }
+ ]
+}
