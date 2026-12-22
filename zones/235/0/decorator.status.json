@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
+    "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5",
+    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+    "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "firewater-label",
+   "text": "Firewater Circle is printed over the fountain and grid line y=960 on the game's map. The only clear strip in the plaza is above the fountain, 23 to 38 px high, so it is set in the smallest type there. Its text box, with room for descenders, overlaps the corner of the raised block at (945-963, 947-955); the letters have no descenders, and their feet stand just above that line, with almost no clearance.",
+   "applies_to": {
+    "box": [
+     786,
+     922,
+     966,
+     958
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "auction-hall-not-gold",
+   "text": "The game's map fills the auction house gold up to about x 662. Notes auction-hall and auction-counter ask for the hall behind the counter as floor and for the counter, so gold covers only the closed body and its two wings, and the counter is the curved gold bar at x 637 to 655.",
+   "applies_to": {
+    "box": [
+     556,
+     954,
+     668,
+     1144
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "two-residential-labels",
+   "text": "The game's map prints Residential Area once, at (1772, 838), for both streets. The two exits each keep a label here, by their arrows.",
+   "applies_to": {
+    "box": [
+     1240,
+     700,
+     1640,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "brunhilde-leader",
+   "text": "Brunhilde's leader drops from ground floor room 276 across the round upper room 286 of the same shop, because that room lies between the front room and the river; the game's map takes the same line down.",
+   "applies_to": {
+    "box": [
+     700,
+     1290,
+     730,
+     1370
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "port-bastok-road-long",
+   "text": "The context road to Port Bastok (floor-2) is drawn north to y 128 and does not fade in the preview. The data's floor ends at y 499 and the game's map fades the road out at about y 440. It should be cut there. The Port Bastok arrow stands at the game map's place, on this road.",
+   "applies_to": {
+    "box": [
+     915,
+     128,
+     980,
+     492
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-gate-court",
+   "text": "The game's map draws the outline of two courts outside the West Gate, at about (483-606, 1370-1552). The drawing has only the context road there. They are ground edges, not landmarks, so they are not in the decor.",
+   "applies_to": {
+    "box": [
+     480,
+     1365,
+     610,
+     1555
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "chimney-feet-floor",
+   "text": "The floor fill runs into the feet of the two south chimneys of the Metalworks, below y 922. They are solid; the decor covers them with the building's colour.",
+   "applies_to": {
+    "box": [
+     672,
+     918,
+     788,
+     946
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
+    "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5",
+    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+    "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+   },
+   "outputs": {
+    "decor.svg": "379428c9077e573f97cb37c29c8584ac2f7dd615",
+    "labels.json": "34bf029246601989f1980ec98ef7cdba92dbd0b9"
+   }
+  }
+ ]
+}
