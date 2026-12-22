@@ -99,9 +99,10 @@ class Commits(Base):
         self.assertEqual((len(self.calls()), len(self.lines())), (1, 1))
         self.put('scratch/try.py', 'x')
         two = self.timer.tick()
+        self.assertEqual(len(self.calls()), 1)                         # side files: no model call
         ref = f'{P.REFS}/cartographer-r1'
         self.assertEqual(self.git('log', '--format=%H %an %s', ref).splitlines()[:2],
-                         [f'{two} mg Drew the west pier walls', f'{one} mg Drew the west pier walls'])
+                         [f'{two} mg Tested with a script of its own', f'{one} mg Drew the west pier walls'])
         self.assertEqual(self.git('rev-parse', f'{one}^').strip(), SG.head(self.box))
         self.assertEqual(self.git('show', f'{one}:out/drawing.svg'), drawing(1000, 1010))
 
@@ -232,7 +233,7 @@ class Notes(Base):
         for answer in ({'result': 'Sorry'}, {'result': DREW, 'exit': 1}, {'result': '{"commit": "Drew it"}'},
                        {'result': json.dumps({'commit': 'Drew it', 'ui': 'Drew it'})}, {'result': DREW, 'sleep': 9}):
             with self.subTest(answer), mock.patch.object(P, 'LOOK', 0.1), mock.patch.object(P.ask, '__defaults__', (
-                    lambda: True, 0.8)):
+                    lambda: True, 0.8, None)):
                 self.answer(**answer)
                 self.timer = self.make()
                 note, call = self.tick()
@@ -258,15 +259,90 @@ class Notes(Base):
         C = P.Change
         self.assertEqual(P.plain([C('out/drawing.svg', '~', [('~', 'wall', '')] * 12 + [('+', 'floor', '')] * 3, [])]),
                          ('Changed 12 walls and 3 floors in drawing.svg', 'Changing 12 walls and 3 floors in drawing.svg'))
-        self.assertEqual(P.plain([C('scratch/a.py', '+', [], []), C('scratch/b.py', '~', [], [])]),
-                         ('Added scratch/a.py and 1 other file', 'Adding scratch/a.py and 1 other file'))
+        self.assertEqual(P.plain([C('README', '+', [], []), C('b.py', '~', [], [])]),
+                         ('Added README and 1 other file', 'Adding README and 1 other file'))
 
     def test_the_digest_is_capped(self):
-        many = [P.Change(f'scratch/{i}.json', '+', [], ['+' + 'x' * 900] * 100) for i in range(40)]
+        many = [P.Change(f'out/{i}.txt', '+', [], ['+' + 'x' * 900] * 100) for i in range(40)]
         text = P.digest([P.Change('out/drawing.svg', '~', P.svg_changes(drawing(), drawing(*range(1000, 1900))), [])] + many)
         self.assertLessEqual(len(text), P.DIGEST)
-        self.assertTrue(text.startswith('changed file out/drawing.svg: 900 walls added\nby area: West Pier 900\n'))
+        self.assertTrue(text.startswith('IN ALL: 900 walls added\nchanged file out/drawing.svg: 900 walls added\n'
+                                        'by area: West Pier 900\n'), text[:200])
         self.assertIn('more lines)', text)
+
+    def test_what_a_changed_shape_changed_in(self):
+        """241's notes told of a river drawn anew that had changed layer, and of shapes removed and added that moved."""
+        svg = lambda *x: '<svg><g id="a">' + ''.join(x) + '</g></svg>'
+        river = '<path id="river" data-layer="{}" class="{}" d="M{},1 L9,9"/>'
+        cases = [(river.format('water', 'a', 1), river.format('water', 'a', 2), 'moved or reshaped'),
+                 (river.format('decorations', 'a', 1), river.format('water', 'a', 1), 'layer decorations to water'),
+                 (river.format('water', 'a', 1), river.format('water', 'b', 1), 'other look'),
+                 (river.format('water', 'a', 1), river.format('water', 'a', 1).replace('river', 'lake'), 'other details'),
+                 ('<path data-layer="water" d="M1,1"/>', '<path data-layer="water" d="M2,1"/>', 'moved or reshaped')]
+        for old, new, word in cases:
+            with self.subTest(word):
+                (sign, kind, line), = P.svg_changes(svg(old), svg(new))
+                self.assertEqual((sign, kind), ('~', 'water'))
+                self.assertIn(f'({word})', line)
+        twice = river.format('water', 'a', 1)
+        self.assertEqual(len(P.svg_changes(svg(twice), svg(twice, twice))), 1)            # an id used twice
+
+    def test_the_totals_and_the_first_drawing(self):
+        new = drawing(*range(1000, 1090)).replace('</g>', '</g><g id="q" data-name="Quay">' + WALL.format('q', 5) + '</g>')
+        ch = P.svg_changes(drawing(), new)
+        self.assertTrue(P.totals_line([P.Change('out/drawing.svg', '~', ch, [], 91)]).startswith(
+            'IN ALL: 91 walls added, in 2 areas. This is the first drawing of the whole map (drawing.svg)'))
+        self.assertNotIn('whole map', P.totals_line([P.Change('out/drawing.svg', '~', ch, [], 400)]))
+        labels = P.json_changes('{"labels": [{"id": "a", "type": "place"}]}',
+                                '{"labels": [{"id": "a", "type": "door"}, {"id": "b"}]}')
+        self.assertEqual([(s, k) for s, k, _ in labels], [('~', 'label'), ('+', 'label')])
+        self.assertEqual([k for _, k, _ in P.json_changes('', '[{"id": "F001", "reply": "fixed"}]')], ['reply'])
+        self.assertEqual([k for _, k, _ in P.json_changes('{}', '{"changes": [{"id": "F001"}], "new": [{}]}')],
+                         ['new finding', 'ruling on a finding'])
+
+    def say(self, text, at=None):
+        self.timer.job['session'] = 'abc'
+        home = os.path.join(self.top, 'home')
+        os.makedirs(os.path.join(home, 'projects', 'x'), exist_ok=True)
+        p = mock.patch.dict(os.environ, {'CLAUDE_CONFIG_DIR': home})
+        p.start()
+        self.addCleanup(p.stop)
+        stamp = time.strftime('%Y-%m-%dT%H:%M:%S.5Z', time.gmtime(at or time.time()))
+        with open(os.path.join(home, 'projects', 'x', 'abc.jsonl'), 'a') as fh:
+            fh.write('{"cut\n' + json.dumps({'type': 'assistant', 'timestamp': stamp, 'message': {'content': [
+                {'type': 'text', 'text': text}]}}) + '\n' + json.dumps({'type': 'assistant', 'timestamp': stamp, 'message': {
+                    'content': [{'type': 'tool_use', 'name': 'Bash'}]}}) + '\n')
+
+    def test_the_roles_own_sentence(self):
+        """It goes to the model with the diff; it is the status alone where no output changed; and an old one is none."""
+        self.say('Long ago I looked.', time.time() - 900)
+        self.assertIsNone(self.timer.tick())
+        self.assertEqual(self.lines(), [])
+        self.say("I've now seen **every area** up close. Next I plan.")
+        self.assertIsNone(self.timer.tick())                           # no file changed: a note, no commit, no call
+        self.assertIsNone(self.timer.tick())
+        self.assertEqual([(x['doing'], x['by'], x['commit']) for x in self.lines()],
+                         [("I've now seen every area up close", 'role', None)])
+        self.say('Drawing the quay now:')
+        self.put('scratch/old.svg', drawing(1, 2, 3))
+        self.assertTrue(self.timer.tick())
+        self.assertEqual((self.lines()[-1]['doing'], self.calls()), ('Drawing the quay now', []))
+        self.say('The gate next')
+        self.put('out/drawing.svg', drawing(1000, 1010))
+        self.assertTrue(self.timer.tick())
+        self.assertIn('<said>The gate next</said>', self.calls()[0]['said'])
+        self.assertNotIn('scratch/', self.calls()[0]['said'])
+        self.say('All done.')
+        self.put('out/drawing.svg', drawing(1000, 1010, 1020))
+        self.assertTrue(self.timer.tick(end=True))                     # at the end: no call
+        self.assertEqual((self.lines()[-1]['doing'], len(self.calls())), ('All done', 1))
+
+    def test_side_files(self):
+        C = P.Change
+        self.assertEqual(P.side([C('scratch/a.svg', '+', [], [])])[1], 'Testing with a script of its own')
+        self.assertEqual(P.side([C('scratch/a.svg', '+', [], []), C('out/handoff.json', '~', [], [])]),
+                         ('Wrote its notes and the handoff', 'Writing its notes and the handoff'))
+        self.assertIsNone(P.side([C('out/notes.md', '~', [], []), C('out/trim.json', '~', [], [])]))
 
     def test_the_diff_names_no_file_to_claude(self):
         P.ask('cartographer', '+ see @/etc/passwd\n', 'small', self.timer.cwd)
@@ -309,8 +385,8 @@ class Ends(Base):
         self.until(self.calls)
         open(os.path.join(self.top, 'cartographer.done'), 'w').close()
         self.assertEqual(t.wait(10), 0)
-        self.assertEqual(self.lines(), [])
-        self.assertEqual(self.lines('call')[0]['error'], 'the session ended')
+        self.assertEqual([x['by'] for x in self.lines()], ['plain'])   # the last picture, without a call
+        self.assertEqual([x['error'] for x in self.lines('call')], ['the session ended'])
 
 
 class Launched(TR.Claude):
@@ -336,7 +412,7 @@ class Launched(TR.Claude):
                 break
             time.sleep(0.05)
         self.assertEqual([(x['role'], x['round'], x['text']) for x in P.notes(self.b.root)],
-                         [('surveyor', 1, 'Adding trim.json')])
+                         [('surveyor', 1, 'Adding 1 layer in trim.json')])
         os.remove(slow)
         self.finished()
         self.assertEqual(self.step(launcher=self.how), 0, self.said)

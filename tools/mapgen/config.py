@@ -120,8 +120,7 @@ def _who(x):
 def show(repo='.'):
     """`mapgen config`: the values in use, the file each comes from, and who has the places now."""
     from . import places
-    from .run import heavy_paths
-    from .ui import lock_held
+    from .run import heavy_paths, lock_holder
     got = values(repo)
     wide = max(len(json.dumps(v)) for v, _ in got.values())
     out = [f'{k:<14} {json.dumps(v):<{wide}}  {SETTINGS[k][2]}  ({os.path.relpath(p, CODE) if p.startswith(CODE + os.sep) else p})'
@@ -131,7 +130,8 @@ def show(repo='.'):
     if at['waiting']:
         out += [f'waiting for a place, the next first: {len(at["waiting"])}', *map(_who, at['waiting'])]
     paths = heavy_paths(repo)
-    return out + [f'heavy jobs at work: {sum(map(lock_held, paths))} of {len(paths)} ({paths[0]})']
+    held = [x for x in map(lock_holder, paths) if x]
+    return out + [f'heavy jobs at work: {len(held)} of {len(paths)} ({paths[0]})', *(f'  {x}' for x in held)]
 
 
 def main(argv=None):

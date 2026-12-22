@@ -37,7 +37,7 @@ ARROW_GAP, ARROW_LEN = 23.0, 21.0
 LABEL_WRAP = 80.0
 GRID_FRAME = (16.0, 496.0)  # map units: the grid's frame (64 to 1984 px), draw.grid_lines; a label's text stays inside
 FRAME_MARGIN = 1.0          # map units (4 px) a label's text keeps inside the frame (2026-12-21; svgq's FRAME_MARGIN)
-TEXT_EM, TEXT_PAD = 0.6, 0.5    # the text's real width in font sizes a glyph, and a margin (map units): svgq's
+TEXT_EM, TEXT_PAD = 0.6, 0.5    # font sizes a glyph, on the safe side (svgq has each letter), and a margin (map units)
 MARKER_PAIR_PX = 250      # 2048 px: a generated marker this close to a hand-placed one of its family is the same one
 ORNAMENTS_DIR = 'metadata/ornaments'
 

@@ -404,7 +404,7 @@ class LabelTests(Folder):
 
     def test_verdict_first_and_the_new_rules(self):
         """2026-12-21: the first line says OK or NOT OK and names each label's problems; a label 3 px or less from a wall,
-        within 4 px of the frame, or over water (but a water name) is NOT OK; the text is measured 0.6 em a glyph."""
+        within 4 px of the frame, or over water (but a water name) is NOT OK; the text is measured letter by letter."""
         first = self.run_q('labels').splitlines()[0]
         self.assertTrue(first.startswith('labels: NOT OK, 2 of 3: '), first)
         self.assertIn('place.across grid line y=320', first)
@@ -414,8 +414,10 @@ class LabelTests(Folder):
         wall = Q.Doc(self.path('drawing.svg'))
         r = Q.label_rows([lab(300, 278)], [wall])[0]                          # its text 1.6 px above the wall at y 300
         lay = Q.label_layout(lab(300, 278))
-        self.assertGreater(Q.text_shape(lay).bounds[2] - Q.text_shape(lay).bounds[0],
-                           lay['box'][2] - lay['box'][0])                      # wider than compose's average
+        self.assertAlmostEqual(Q.text_shape(lay).bounds[2] - Q.text_shape(lay).bounds[0],
+                               (0.636 + 0.486 + 0.308 + 0.388) * 34 + 2 * Q.TEXT_PAD)        # G, a, t, e in the italic
+        self.assertAlmostEqual(Q.text_width('Ill', 'building', 100), 88.2)                    # not three wide letters
+        self.assertAlmostEqual(Q.text_width('ab', 'sea', 100), 355.3)                        # capitals, spaced
         self.assertEqual(r['walls'], [])
         self.assertFalse(r['ok'])
         self.assertLess(r['close'][0]['px'], Q.LABEL_CLEAR)
@@ -661,6 +663,27 @@ class TracedTests(Folder):
         self.assertIn('dropped 4 (680 px, 100%)', text)
         self.assertIn('drawn by hand: ', text)
         self.run_q('diff', '--traced', 'walls.svg', code=2)
+
+    def test_diff_traced_by_place(self):
+        """2026-12-21: 239 called 198 of 264 lines dropped, 49 of them drawn under another id; 26 pieces carried the id
+        of a line they do not lie on."""
+        self.run_q('traced', 'copy', self.a, self.b, self.c, '--area', 'market')
+        out = self.json_q('diff', '--traced')
+        self.assertEqual((out['left_out'], out['by_place']['strays']), ([self.d], []))
+        self.assertAlmostEqual(out['by_place']['traced_drawn'], 600 / 680, delta=0.02)
+        self.run_q('set', self.a, 'id=wall-99')                                       # drawn, under an id of its own
+        self.run_q('set', self.b, 'd=M500,100 L500,120 L700,120')                    # its id, mostly elsewhere
+        self.run_q('set', self.c, 'd=' + self.json_q('show', self.c)[0]['attributes']['d'] + ' L300,1500')
+        out = self.json_q('diff', '--traced')
+        by = {r['id']: r for r in out['lines']}
+        self.assertEqual((by[self.a]['status'], by[self.a]['on_map'], by[self.a]['as']), ('dropped', 1.0, ['wall-99']))
+        self.assertNotIn(self.a, out['left_out'])
+        self.assertIn(self.d, out['left_out'])
+        self.assertEqual([x['id'] for x in out['by_place']['strays']], [self.b])
+        self.assertTrue(by[self.c]['extended'])
+        text = self.run_q('diff', '--traced')
+        self.assertIn('dropped, but 100% of it is drawn, by wall-99', text)
+        self.assertIn('(extended)', text)
 
     def test_a_joined_piece_on_both_its_lines_is_as_traced(self):
         self.run_q('traced', 'copy', self.a, '--area', 'market')

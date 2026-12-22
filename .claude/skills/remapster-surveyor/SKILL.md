@@ -41,7 +41,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 | see a layer beside the game map | `./mg extract view 246 --layer street --kind compare` |
 | see what still hides floor, in red | `./mg extract view 246 --layer street --kind cover --box 235 205 315 230` |
 | list what hides it, ready to paste | `./mg extract hidden 246 --layer street --as-selectors` |
-| ask what lies over a point | `./mg extract probe 246 --layer street --at 256 256` |
+| ask what lies over a point, or over many in one run | `./mg extract probe 246 --layer street --at 256 256 260 248` |
 | list the rooms, with carts, crates and canopy tops | `./mg extract rooms 246 --small` |
 | add an operation | `./mg trim 246 add-op street '{"op": "cut", "above": 3, "why": "roofs over the street"}'` |
 | check the cover | `./mg extract cover 246`, once per trim: it keeps its text in a file and says where; grep that |
@@ -70,12 +70,12 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 | `drop` | remove objects, by `ids`, `names`, or `box` with `h` |
 | `keep` | save objects from a cut or drop |
 | `scenery` | things that are not part of the place, and the decks of ships: give a tight `box` and `h` |
-| `notfloor` | things one could stand on that are no floor: carts, crates, canopy tops, roof ornaments. It holds on every layer and removes nothing; add a `drop` to remove the object. By `ids` or `names` it takes the floor on the object's flatter faces only, not the street its sides reach down to |
+| `notfloor` | things one could stand on that are no floor: carts, crates, canopy tops, roof ornaments, and hilltops nobody can reach (by `box`; a lower slope limit would take real slopes too). It holds on every layer and removes nothing; add a `drop` to remove the object. By `ids` or `names` it takes the floor on the object's flatter faces only, not the street its sides reach down to |
 
-**Wall lines, optional.** The defaults do for most maps; nobody asks you to change them. When a preview shows walls traced badly, a layer may say otherwise in `tracing`. Try a value first, `./mg extract walls 246 --preview --layer street --try waist_yalm=0.6`, which prints what it changed; save it with `./mg trim 246 set street.tracing.waist_yalm 0.6`. `./mg trim -h` lists all of them.
+**Wall lines.** The defaults do for most maps. Look along the natural edges in the preview: where a bank, shore or cliff has no line, or there are too many, a layer may say otherwise in `tracing`. Try a value first, `./mg extract walls 246 --preview --layer street --try waist_yalm=0.6`, which prints what it changed; save it with `./mg trim 246 set street.tracing.waist_yalm 0.6`. `./mg trim -h` lists all of them.
 
-- `shortest_line_yalm` 12 to 16 (default 8): many short strokes on open ground. It costs a few short real edges.
-- `waist_yalm` lower (1): low natural walls are missing. Higher: lines along banks one steps over.
+- `shortest_line_yalm` 12 to 16 (default 8): many short strokes on open ground (14 took a snow field from 523 lines to 241). It costs a few short real edges.
+- `waist_yalm` 0.4 to 0.6 (1): low banks are missing, for a line starts where the ground is this high over the floor. It does little for high cliffs. Higher: lines along banks one steps over.
 - `cliff_drop_yalm` (1) and `reach_yalm` (2): small drops traced that should not be, or a wall that stands back from the floor missed.
 - `tracers` `"city-wall-tracer"`: natural lines where everything is built.
 - `city_shortest_line_yalm` 6 to 8 (4): built places crowded with door jambs, stalls and steps. It costs some short real walls.
