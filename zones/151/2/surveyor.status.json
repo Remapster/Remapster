@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (castle 0.994; all floor 0.994); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "1501d6fe9e7eecf539a4f97ad86c4ebce3512a66",
+    "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "open-drop",
+   "text": "The two large openings inside the ring are drops to the floor of a hall that belongs to another map of the zone, not solid rock and not missing floor. The ring's inner edge is a ledge. The game's map draws both edges.",
+   "applies_to": {
+    "box": [
+     226,
+     242,
+     271,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The four round bumps on the ring, at about (229, 258), (229, 269), (251, 274) and (258, 245), are the feet of rock pillars that rise to the ceiling, cut open by the trim. They hide a little floor at their feet, which the cover counts as hidden. The game's map does not draw them.",
+   "applies_to": {
+    "box": [
+     226,
+     242,
+     271,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ring-banks",
+   "text": "The darker strip along the ring's outer side is a sloping rock bank with small ledges at the foot of the wall. The room's edge is its outer side; the preview's wall lines have gaps there.",
+   "applies_to": {
+    "box": [
+     225,
+     241,
+     271,
+     288
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "wall-across-south-hall",
+   "text": "The line across the south hall at u 272 is real: a stone wall that is a door (_47n in the brief). Behind it is a closed end with two braziers and a small stand at the east wall, by doors _47q to _47t. The game's map draws the hall without this wall.",
+   "applies_to": {
+    "box": [
+     270,
+     308,
+     284,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "north-stairs",
+   "text": "The long north corridor climbs by stairs (the dark bands), and its side walls have few wall lines in the preview. Both sides are walled all the way: take them from the floor's edge. The same holds for the ends of the west corridor, about (184-208, 280), and the east one, about (320-329, 248).",
+   "applies_to": {
+    "box": [
+     245,
+     181,
+     284,
+     231
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-ends",
+   "text": "Five corridors stop where the floor of this map ends and go on in another map of the zone: (248, 192), (224, 216), (320, 248), (208, 280) and (288, 296). Leave them open. The brief lists no exits because these are not zone lines.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "idol-room",
+   "text": "The keyhole shape in this room is a ramp up to a raised platform with a dark metal idol on it (trap6_zou_b, the dark spot). The trim leaves the idol standing up to about 5 yalm over the room.",
+   "applies_to": {
+    "box": [
+     276,
+     244,
+     285,
+     252
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "1501d6fe9e7eecf539a4f97ad86c4ebce3512a66",
+    "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
+   },
+   "outputs": {
+    "trim.json": "bb8a292294ad21d176c6aeb249818365e3e730a1"
+   }
+  }
+ ]
+}
