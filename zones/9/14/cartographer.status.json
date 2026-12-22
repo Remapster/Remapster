@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-square",
+   "text": "The great hall is drawn as one full square, as on the game's map. This map's data holds only the north and south balconies; the floor between them is the lower deck and pit of map 9/15. The hall's west and east walls are drawn by hand, on the thin wall slices in the picture.",
+   "applies_to": {
+    "box": [
+     902,
+     838,
+     1146,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "balcony-edges",
+   "text": "The two bent lines in the hall are the parapets of the balconies, with a drop behind them. The south one ends free at (928, 1037) and (1120, 1037) on purpose: there the stairs of map 9/15 go down north from the corner landings, between the parapet and the hall's side walls. The north balcony has no way down into the hall.",
+   "applies_to": {
+    "box": [
+     902,
+     838,
+     1146,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "floor-openings",
+   "text": "The eight small squares in the rooms are openings in the floor with a raised rim, where people drop to the map below. The game's map leaves them out. The floor is drawn on under them so that the drop markers lie on floor.",
+   "applies_to": {
+    "box": [
+     774,
+     710,
+     1274,
+     826
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "warp-platform",
+   "text": "The shape in the southwest room is a raised platform, 2.5 yalm high, with steps on its east side. The line is open at the steps and its two short ends run along their sides, as far as the drop is over 1 yalm. The game's map leaves it out; it needs its landmark to make sense.",
+   "applies_to": {
+    "box": [
+     812,
+     1138,
+     846,
+     1166
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rubble",
+   "text": "A heap of fallen blocks lies across the southeast corridor. It has no wall lines, and its small slab of level 1 floor is left out: the game's map draws the corridor through. It wants a landmark.",
+   "applies_to": {
+    "box": [
+     1184,
+     1138,
+     1236,
+     1166
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-end",
+   "text": "The southeast corridor is open at its east end on purpose. The data stops at x 1280 with an open end and nothing beyond it in the zone; the game's map also draws it open, a little farther. The short context piece past it follows the game's map.",
+   "applies_to": {
+    "box": [
+     1264,
+     1139,
+     1296,
+     1165
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1"
+   }
+  }
+ ]
+}
