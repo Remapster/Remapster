@@ -51,7 +51,7 @@ HOLD = A.hold
 ZONE = 'Rehearsal Halls'
 PLACES = 4
 COMPOSE = 6.0                                   # seconds compose is held: the page's arrow into the reviewer lights up
-with open(os.path.join(T.REPO, 'docs', 'style', 'tokens.css'), encoding='utf-8') as fh:
+with open(os.path.join(T.REPO, 'assets', 'style', 'tokens.css'), encoding='utf-8') as fh:
     STYLE = f'<defs><style id="rm-tokens">{fh.read()}</style></defs>'       # as real outputs carry it, to show alone
 ROOM = '<rect id="floor-2" class="rm-f-floor_built" x="880" y="200" width="500" height="600"/>\n' \
        '<path id="wall-2" class="rm-s-wall_built" d="M880,200 L1380,200 L1380,800 L880,800"/>'
@@ -190,10 +190,6 @@ def one(k=None):
     U.LAUNCHERS[U.Fake.name] = Slow
     if k is not None:
         TC.KEY = f'900/{k}'
-        stem = zonefile.data_name(TC.KEY)           # 900-3: the test checkout names its files by the plain key
-        for sub, name in (('mapgen', 'settings'), ('ornaments', 'ornaments')):
-            setattr(TC.TempRepo, name, lambda self, doc=None, _s=sub, **parts: atomic_write(
-                os.path.join(self.root, 'metadata', _s, f'{stem}.json'), json.dumps(parts if doc is None else doc)))
     t = T.Base('setUp')
     t.compose = lambda bundle: (time.sleep(COMPOSE), t.final_compose(bundle))[1]   # the real compose, held a while
     t.setUp()

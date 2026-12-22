@@ -14,9 +14,9 @@ from .dat import DEFAULT_ROOT, Client
 log = logging.getLogger('gatherers')
 
 GATHERERS = {'zonelines': gatherers.ZONELINE_KEYS, 'travel': gatherers.TRAVEL_KEYS}
-DEFAULT_OUT = 'metadata/generated'
+DEFAULT_OUT = 'addons/remapster/metadata/generated'
 LSB_OUT = 'build/gatherers-lsb'
-DEFAULT_CAPTURES = 'metadata/captures'
+DEFAULT_CAPTURES = 'addons/remapster/metadata/captures'
 
 
 def parse_zones(text):
@@ -34,7 +34,7 @@ def parse_zones(text):
 def build_parser():
     p = argparse.ArgumentParser(prog='python -m tools.gatherers', description=__doc__.split('\n\n')[0])
     p.add_argument('--zones', type=parse_zones, help='zone ids and ranges, e.g. 230,235,100-110 (default: every '
-                   'zone with metadata/zones/<zone>.json)')
+                   'zone with addons/remapster/metadata/zones/<zone>.json)')
     p.add_argument('--icons', nargs='*', default=[], help='icon keys or globs from entity-rules.yaml '
                    '(default: every key a gatherer handles)')
     p.add_argument('--gatherers', default=','.join(GATHERERS), help=f'comma list of {", ".join(GATHERERS)}')

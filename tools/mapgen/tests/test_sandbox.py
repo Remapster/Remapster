@@ -1,4 +1,5 @@
 """Build step 6: brief, agent-in (manifest, pins, the grep), agent-out and the viewer, on a synthetic map."""
+import glob
 import json
 import os
 import re
@@ -451,8 +452,8 @@ class AgentInTests(Sandbox):
         """exits.json gives each zone name as its text, as compose names it, so svgq reads exits like any label."""
         repo = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, repo)
-        os.makedirs(os.path.join(repo, 'metadata', 'zones'))
-        with open(os.path.join(repo, 'metadata', 'zones', '100.json'), 'w') as fh:
+        os.makedirs(os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones'))
+        with open(os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones', '100.json'), 'w') as fh:
             fh.write('{ // West Ronfaure\n}\n')
         doc = {'exits': [{'id': 'exit.zone_line:a', 'label': {'text': {'key': 'zone.name', 'args': {'zone': 100}}}},
                          {'id': 'exit.zone_line:b', 'label': {'text': {'key': 'zone.name', 'args': {'zone': 7}}}},
@@ -524,9 +525,41 @@ class AgentInTests(Sandbox):
         self.assertTrue(any('changed since' in p for p in problems))
         self.assertTrue(any('"art"' in p for p in problems))
 
+    def test_the_hand_drawn_maps_where_they_stand_now(self):
+        """The guards know the folders the maps and their crops are in (refs.ART_DIR), not only the img/maps of before."""
+        from tools.mapgen import refs
+        self.assertGreater(len(glob.glob(os.path.join(TC.REPO, refs.ART_DIR, '*.png'))), 400)
+        self.assertFalse(os.path.exists(os.path.join(TC.REPO, 'img')))
+        crops = ['assets/examples/style/map-sandoria.jpg', 'assets/examples/ornaments/compass.jpg']
+        for rel in crops:
+            self.assertTrue(os.path.exists(os.path.join(TC.REPO, rel)), rel)
+        for rel in (f'{refs.ART_DIR}/245.png', *crops):
+            self.assertIsNotNone(sandbox.TRACES.search(f'see {rel}'), rel)
+            at = self.path('scratch', *rel.split('/'))
+            os.makedirs(os.path.dirname(at))
+            with open(at, 'wb') as fh:
+                fh.write(b'x')
+            self.assertEqual([p for p in sandbox.verify(self.folder, self.repo.root, pin=False) if 'art file' in p],
+                             [f'scratch/{rel}: an art file in the sandbox'])
+            self.assertEqual(sandbox._bad_names([f'scratch/{rel}'], 900), [(f'scratch/{rel}', 'an art file')])
+            shutil.rmtree(self.path('scratch', rel.split('/')[0]))
+
+    def test_no_role_is_given_a_hand_drawn_map(self):
+        """No document of a role comes from their folders, and no file of its sandbox is one of them."""
+        from tools.mapgen import refs
+        drawn = {sandbox.git_blob(p) for at in (refs.ART_DIR, 'assets/examples/style',
+                 'assets/examples/ornaments') for p in glob.glob(os.path.join(TC.REPO, at, '*.*'))}
+        self.assertGreater(len(drawn), 400)
+        for role, R in sandbox.ROLES.items():
+            self.assertFalse([s for _, s in R.docs(TC.REPO) if refs.ART_DIR in s or any(d in s for d in sandbox.DRAWN)], role)
+        for d, _, files in os.walk(self.folder):
+            for n in files:
+                self.assertNotIn(sandbox.git_blob(os.path.join(d, n)), drawn, n)
+
     def test_traces(self):
         hit = sandbox.TRACES.search
-        for s in ('the art', 'ART.', 'see img/maps/245.png', 'ref/art.png', 'rule mapgen.agent', 'Spalose'):
+        for s in ('the art', 'ART.', 'see img/maps/245.png', 'see addons/remapster/img/maps/245.png',
+                  'assets/examples/style/map-sandoria.jpg', 'ref/art.png', 'rule mapgen.agent', 'Spalose'):
             self.assertIsNotNone(hit(s), s)
         for s in ('art_style', 'start', 'party', 'artisan', 'cartography', 'heart'):
             self.assertIsNone(hit(s), s)
@@ -1571,13 +1604,13 @@ class GalleryTests(Sandbox):
 
     def setUp(self):
         super().setUp()
-        docs = os.path.join(self.repo.root, 'docs')            # the temp repo links the real docs/: unlink mapgen
-        os.unlink(docs)
-        os.makedirs(os.path.join(docs, 'mapgen'))
-        for part in os.listdir(os.path.join(TC.REPO, 'docs')):
-            if part != 'mapgen':
-                TC.link(os.path.join(TC.REPO, 'docs', part), os.path.join(docs, part))
-        g = os.path.join(docs, 'mapgen', 'gallery')
+        assets = os.path.join(self.repo.root, 'assets')        # the temp repo links the real assets/: unlink examples
+        os.unlink(assets)
+        os.makedirs(os.path.join(assets, 'examples'))
+        for part in os.listdir(os.path.join(TC.REPO, 'assets')):
+            if part != 'examples':
+                TC.link(os.path.join(TC.REPO, 'assets', part), os.path.join(assets, part))
+        g = os.path.join(assets, 'examples', 'gallery')
         os.makedirs(g)
         spots = [{'id': 'own', 'map': '1', 'at': [0, 0], 'size': 8, 'caption': 'x'},
                  {'id': 'street', 'map': '230', 'at': [0, 0], 'size': 8, 'caption': 'y'}]
@@ -1600,7 +1633,7 @@ class GalleryTests(Sandbox):
 
     def test_target_zone_crop_fails_verify(self):
         os.chmod(self.path('gallery'), 0o755)
-        shutil.copyfile(os.path.join(self.repo.root, 'docs', 'mapgen', 'gallery', '1-own.webp'),
+        shutil.copyfile(os.path.join(self.repo.root, 'assets', 'examples', 'gallery', '1-own.webp'),
                         self.path('gallery', '1-own.webp'))
         problems = sandbox.verify(self.folder, self.repo.root, pin=False)
         self.assertTrue(any('zone being drawn' in p for p in problems), problems)

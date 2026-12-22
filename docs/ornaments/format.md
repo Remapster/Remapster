@@ -5,7 +5,7 @@ This is the format for the labels and ornaments that sit on top of a generated m
 - Schema: [`ornament.schema.json`](ornament.schema.json) (JSON Schema 2020-12, covers map files and theme files).
 - Example: [`examples/151_1.json`](examples/151_1.json) reproduces the ornaments of the hand-drawn Castle Oztroja map 1, with [`examples/theme-default.json`](examples/theme-default.json) and a variant [`examples/theme-shadowreign.json`](examples/theme-shadowreign.json).
 - Generator rules: [`ornament-rules.yaml`](ornament-rules.yaml).
-- Check files with `uv run --with jsonschema python3 -I docs/ornaments/validate.py <map files> <theme files>`. It runs the schema, then checks what a schema can't: override ids that point at nothing, overrides that break an ornament, duplicate ids and style keys missing from the theme.
+- Check files with `uv run --with jsonschema python3 -I tools/ornaments/validate.py <map files> <theme files>`. It runs the schema, then checks what a schema can't: override ids that point at nothing, overrides that break an ornament, duplicate ids and style keys missing from the theme.
 
 Nothing here is read by the addon yet.
 
@@ -13,7 +13,7 @@ Nothing here is read by the addon yet.
 
 The owner settled three points on 2026-12-14. The rest of this page follows them.
 
-- **File layout.** One ornament file per zone map, with three sections: `generated`, `manual` and `overrides`. The files live under `metadata/ornaments/`. There is no second file per map.
+- **File layout.** One ornament file per zone map, with three sections: `generated`, `manual` and `overrides`. The files live with the map, as `zones/<zone>/<id>/ornaments.json` (until 2026-12-22 `metadata/ornaments/<map>.json`). There is no second file per map.
 - **Data sources.** The generator aims to need nothing from LandSandBoat or GordianXI. It reads the owner's own client data with Remapster's own code, plus live captures from the game. When that is not enough yet, fallback 1 is running or porting their tools, and fallback 2 is reading their data at build time without publishing anything derived from it. [`ornament-rules.yaml`](ornament-rules.yaml) lists the sources of every rule in that order, says which rules need a fallback today, and what would remove it.
 - **Exit labels replace the zone marker.** On generated maps the exit label is the click target for a zone line and the runtime does not draw the `zone` marker icon for it. See [Exits and the zone marker](#exits-and-the-zone-marker).
 
@@ -21,12 +21,12 @@ The owner settled three points on 2026-12-14. The rest of this page follows them
 
 | file | owner | content |
 |---|---|---|
-| `metadata/ornaments/<zone>[_<map>].json` | generator and people | one zone map: `generated`, `manual`, `overrides` |
-| `metadata/ornaments/themes/<id>.json` | artist | palette, fonts, symbols, styles |
-| `metadata/ornaments/strings/<lang>.json` | generator and translators | string table for text keys |
-| `img/ornaments/symbols/*.svg` | artist | compass, banner ribbon, crests, stamps, arrows |
+| `zones/<zone>/<id>/ornaments.json` | generator and people | one zone map: `generated`, `manual`, `overrides` |
+| `addons/remapster/metadata/ornaments/themes/<id>.json` | artist | palette, fonts, symbols, styles |
+| `addons/remapster/metadata/ornaments/strings/<lang>.json` | generator and translators | string table for text keys |
+| `addons/remapster/img/ornaments/symbols/*.svg` | artist | compass, banner ribbon, crests, stamps, arrows |
 
-The file name follows the map image (`151_1.png` becomes `151_1.json`), so `map` is the Remapster map number: the 1-based index into `metadata/zones/<zone>.json` `maps[]`. `map_id` is the client's map record id, which can differ (Oztroja map 1 is map_id 1, but its map_id 15 is Remapster map 7).
+`<id>` is the number the game gives the map. `map` in the file is the Remapster map number: the 1-based index into `addons/remapster/metadata/zones/<zone>.json` `maps[]`. `map_id` is the client's map record id, which can differ (Oztroja map 1 is map_id 1, but its map_id 15 is Remapster map 7).
 
 ## Map file
 
@@ -61,7 +61,7 @@ An override is a JSON merge patch (RFC 7386): objects merge key by key, arrays a
 
 Overrides survive regeneration because generated ids are stable: `<rule id>:<data key>`, where the data key comes from the client data, not from list order. A zone line is keyed by its RID box id (`exit.zone_line:z470`), a floor seam by the two mapIds and a run index (`floor_link.seam:1-2#0`), an entity by its entity id. When a run no longer produces an id that has an override, the generator keeps the override and lists the id in `generator.orphans`, so a person can delete or re-key it. Nothing is lost silently.
 
-**Exit labels placed on a generated map.** On a map mapgen made, the decorator places the exit labels in `zones/<zone>/<id>/labels.json`, and `compose` draws those in `map.svg`. This file still has the generator's entry for each exit. A reader of `metadata/ornaments/` applies `labels.json` by id: an entry there (px of the 2048 map when the file says `"units": "px"`, else map units) replaces the `generated` entry with the same id.
+**Exit labels placed on a generated map.** On a map mapgen made, the decorator places the exit labels in `zones/<zone>/<id>/labels.json`, and `compose` draws those in `map.svg`. This file still has the generator's entry for each exit. A reader of `ornaments.json` applies `labels.json` by id: an entry there (px of the 2048 map when the file says `"units": "px"`, else map units) replaces the `generated` entry with the same id.
 
 Manual ornaments use ids starting with `m:`.
 
@@ -172,7 +172,7 @@ Upper case and letter spacing are style, not text: the banner stores "Castle Ozt
 - `palette` names colours; styles refer to them as `@name`. A theme variant changes the palette and every style follows.
 - `extends` works on themes (shadowreign extends default and swaps the paper and ink) and on styles (`label.exit.field` extends `label.exit`).
 - A style holds one block per part: `text`, `sub`, `pre` (font, size in map units, weight, italic, case, letter spacing, line height, fill, halo, opacity), `leader`, `arrow`, `stroke` (colour, width, dash, arrow head), `dot` (shape, size, fill), and defaults for `layer`, `min_zoom`, `priority`, `collide`, `symbol`.
-- A map picks its theme with `theme`. The default is the zone's existing margin style (`metadata/zones/<zone>.json` `style`: abyssea, dynamis, escha, shadowreign, woe), so themed parchment and themed runtime margins stay in step.
+- A map picks its theme with `theme`. The default is the zone's existing margin style (`addons/remapster/metadata/zones/<zone>.json` `style`: abyssea, dynamis, escha, shadowreign, woe), so themed parchment and themed runtime margins stay in step.
 
 The style keys in [`examples/theme-default.json`](examples/theme-default.json) cover every type in the survey. The naming is `<family>.<variant>`: `label.exit`, `label.exit.field`, `label.exit.residential`, `callout.password`, `callout.building`, `label.water.sea`, `note.handwritten`. Spalose can restyle all password callouts by editing `callout.password` once.
 
@@ -201,9 +201,9 @@ Decided by the owner on 2026-12-14: on a generated map the exit label is the cli
 
 ## Layers
 
-`layer` groups ornaments for Remapster's toggle column: `furniture`, `exits`, `callouts`, `labels`, `terrain`, `notes`, `routes`. These are new layer names; the toggle buttons need images in `metadata/ui/layers` before they show (the addon hides toggles without metadata).
+`layer` groups ornaments for Remapster's toggle column: `furniture`, `exits`, `callouts`, `labels`, `terrain`, `notes`, `routes`. These are new layer names; the toggle buttons need images in `addons/remapster/metadata/ui/layers` before they show (the addon hides toggles without metadata).
 
 ## What this does not cover
 
 - The map geometry itself (floor fill, walls, water, building fills, terrain colours). That is the SVG generator's job; ornaments draw on top.
-- Runtime markers (`metadata/zones/*.json` markers, `metadata/markers`). Ornaments complement them. The rules file says, per type, what the runtime already draws and how a rule avoids drawing it twice: zone-line exit labels replace the `zone` icon, floor-link labels are generated hidden where `map_*` markers exist.
+- Runtime markers (`addons/remapster/metadata/zones/*.json` markers, `addons/remapster/metadata/markers`). Ornaments complement them. The rules file says, per type, what the runtime already draws and how a rule avoids drawing it twice: zone-line exit labels replace the `zone` icon, floor-link labels are generated hidden where `map_*` markers exist.

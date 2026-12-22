@@ -1,0 +1,8 @@
+# Assets
+
+| folder | what it is |
+|---|---|
+| `stencils/` | One SVG per stencil, `patterns.svg`, and `stencils.svg` with everything (generated). |
+| `style/` | The map style as data: `tokens.json` is the one to edit; `tokens.css` and the preview sheet are built from it with `python3 -I tools/style/build.py --png`. `measured.json` is what `tools/style/measure.py` read off the art. The rules in words: [`docs/style/`](../docs/style/README.md). |
+| `examples/style/`, `examples/ornaments/` | Crops of the hand-drawn maps, for people. mapgen's agents never get them: its guards name `assets/examples`. |
+| `examples/gallery/` | Pairs of measured heights and hand-drawn map (`mg gallery`). An agent gets those of other zones than its own. |

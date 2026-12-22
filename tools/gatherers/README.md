@@ -1,6 +1,6 @@
 # Icon gatherers
 
-Scripts that place Remapster map markers from game data, following the rules in [`docs/icons/entity-rules.yaml`](../../docs/icons/entity-rules.yaml). Re-running them picks up new entities and moved positions without hand placement. They write to a separate folder and never touch the hand-placed markers in `metadata/zones/`.
+Scripts that place Remapster map markers from game data, following the rules in [`docs/icons/entity-rules.yaml`](../../docs/icons/entity-rules.yaml). Re-running them picks up new entities and moved positions without hand placement. They write to a separate folder and never touch the hand-placed markers in `addons/remapster/metadata/zones/`.
 
 Two gatherers exist so far:
 
@@ -16,7 +16,7 @@ The `verdical_conflux` keys are spelled that way on purpose. Don't rename them.
 From the repo root:
 
 ```sh
-python3 -m tools.gatherers                         # every zone with metadata/zones/<zone>.json, client data only
+python3 -m tools.gatherers                         # every zone with addons/remapster/metadata/zones/<zone>.json, client data only
 python3 -m tools.gatherers --zones 230,100-110 --icons 'homepoint_*' zone --dry-run
 python3 -m tools.gatherers --allow-lsb ~/src/lsb   # adds LSB positions; writes to build/gatherers-lsb/
 python3 -m unittest discover -s tools/gatherers/tests -t .
@@ -27,10 +27,10 @@ python3 -m unittest discover -s tools/gatherers/tests -t .
 | `--zones` | zone ids and ranges (`230,235,100-110`). Default: every zone that has a Remapster zone file. |
 | `--icons` | icon keys or globs. Default: every key the chosen gatherers handle. |
 | `--gatherers` | `zonelines,travel` (default both). |
-| `--out` | output folder. Default `metadata/generated`, or `build/gatherers-lsb` with `--allow-lsb`. |
+| `--out` | output folder. Default `addons/remapster/metadata/generated`, or `build/gatherers-lsb` with `--allow-lsb`. |
 | `--dry-run` | print the totals, write nothing. |
 | `--client` | the FFXI install folder (read-only). Default: the owner's Steam/Proton path. |
-| `--captures` | live capture files or folders. Default `metadata/captures/` if it exists. |
+| `--captures` | live capture files or folders. Default `addons/remapster/metadata/captures/` if it exists. |
 | `--allow-lsb` | path to a LandSandBoat checkout you cloned yourself. Adds `npcs.yaml` positions as the last source. |
 | `--tolerance`, `--pair-radius` | validation thresholds in map px (40 and 250). |
 | `-v` | log what each source loads. |
@@ -62,7 +62,7 @@ LSB-derived output must never be committed. `--allow-lsb` refuses an `--out` ins
 
 ## Live capture format
 
-A future Windower addon writes these files to `metadata/captures/`. They are tier `own`. A capture joins its DAT entity by `(zone, id)`. When several captures hold the same entity, the newest `captured_at` wins.
+A future Windower addon writes these files to `addons/remapster/metadata/captures/`. They are tier `own`. A capture joins its DAT entity by `(zone, id)`. When several captures hold the same entity, the newest `captured_at` wins.
 
 ```json
 {
@@ -90,16 +90,16 @@ Every field is required. [`tests/data/sample_capture.json`](tests/data/sample_ca
 
 ## Floor and pixel conversion
 
-Mirrors the runtime ([`mapping/map.lua`](../../mapping/map.lua)):
+Mirrors the runtime ([`addons/remapster/mapping/map.lua`](../../addons/remapster/mapping/map.lua)):
 
-1. Floor: the capture's `map_id` matched to a zone map's `id`, then the zone file's `bounds` boxes, then a single-map zone's only map, then `metadata/bounds.json` boxes by list order (community data and a guess). Otherwise the marker is left unplaced with the reason.
+1. Floor: the capture's `map_id` matched to a zone map's `id`, then the zone file's `bounds` boxes, then a single-map zone's only map, then `addons/remapster/metadata/bounds.json` boxes by list order (community data and a guess). Otherwise the marker is left unplaced with the reason.
 2. Pixels: a zone `bounds` box transform if the point is inside one, else the client map record (`px = scale/5 * x - off_x`, `py = -scale/5 * north - off_y`, times 4 for 2048 art), else a `bounds.json` transform.
 
 Markers that project off the map image or have no known floor go to `unplaced` with the reason.
 
 ## Output format
 
-`metadata/generated/markers/<zone>.json` (client-only runs, committed) or `build/gatherers-lsb/markers/<zone>.json` (LSB runs, never committed):
+`addons/remapster/metadata/generated/markers/<zone>.json` (client-only runs, committed) or `build/gatherers-lsb/markers/<zone>.json` (LSB runs, never committed):
 
 ```json
 {
@@ -121,7 +121,7 @@ Markers that project off the map image or have no known floor go to `unplaced` w
 }
 ```
 
-`maps[]` has the same order and length as the zone file's `maps[]`. A marker entry starts with the fields the runtime reads from `metadata/zones` (`marker`, `x`, `y`, and `click`/`zone`/`map` for transitions). The provenance fields after them are ignored by the runtime. `map` is the destination floor, set when the destination zone has several maps and the landing box picks one. `inputs.client_tables` is the date of the client's `VTABLE.DAT` and stands in for the client version. Each entry sits on its own line, so a re-run diffs per marker.
+`maps[]` has the same order and length as the zone file's `maps[]`. A marker entry starts with the fields the runtime reads from `addons/remapster/metadata/zones` (`marker`, `x`, `y`, and `click`/`zone`/`map` for transitions). The provenance fields after them are ignored by the runtime. `map` is the destination floor, set when the destination zone has several maps and the landing box picks one. `inputs.client_tables` is the date of the client's `VTABLE.DAT` and stands in for the client version. Each entry sits on its own line, so a re-run diffs per marker.
 
 Remapster does not read these files yet. Merging them is a later step, and it follows the owner's rule (2026-12-14): a hand-placed marker keeps its position and key. A generated marker only adds what has no hand-placed partner (the report's `new`). The report's pairing is how a merge tells the two apart.
 

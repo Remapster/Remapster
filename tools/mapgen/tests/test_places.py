@@ -153,7 +153,7 @@ class Config(unittest.TestCase):
         self.assertEqual(C.values(self.repo)['maxAgents'], (2, os.path.join(self.repo, 'local.settings.json')))
         text = '\n'.join(C.show(self.repo))
         self.assertRegex(text, r'maxAgents +2 .*local\.settings\.json\)')
-        self.assertRegex(text, r'maxHeavyJobs +1 .*\(pipeline\.settings\.json\)')
+        self.assertRegex(text, r'maxHeavyJobs +1 .*\(mapgen\.settings\.json\)')
         self.assertIn('role agents at work: 0 of 2', text)
 
     def test_a_bad_value_is_named(self):

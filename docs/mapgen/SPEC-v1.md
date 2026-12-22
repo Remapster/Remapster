@@ -9,7 +9,7 @@ The first target is **Lower Jeuno (zone 245, map_id 0)**. It was picked because 
 Related documents:
 
 - POC and survey (read-only, sibling workspace): `remapster-svg-poc/poc/svg/151_1/REPORT.md` and `poc/svg/survey/SUMMARY.md`.
-- Style: [`../style/style-sheet.md`](../style/style-sheet.md), [`../style/tokens.json`](../style/tokens.json), [`../../assets/stencils/`](../../assets/stencils/).
+- Style: [`../style/style-sheet.md`](../style/style-sheet.md), [`../style/tokens.json`](../../assets/style/tokens.json), [`../../assets/stencils/`](../../assets/stencils/).
 - Labels and ornaments: [`../ornaments/format.md`](../ornaments/format.md), [`../ornaments/ornament-rules.yaml`](../ornaments/ornament-rules.yaml).
 - Markers: [`../../tools/gatherers/README.md`](../../tools/gatherers/README.md), `metadata/generated/markers/`.
 

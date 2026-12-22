@@ -49,7 +49,7 @@ class Base(unittest.TestCase):
         self.root = self.repo.root
         self.b = TS.make_map(self.repo)
         self.git('init', '-q')
-        self.git('add', '-A', '--', 'zones', 'metadata')
+        self.git('add', '-A', '--', 'zones', 'addons')
         self.git('commit', '-q', '-m', 'start', env={**os.environ, **ME})
         with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
             json.dump({'ownerName': 'The Owner', 'ownerEmail': 'owner@example.org',

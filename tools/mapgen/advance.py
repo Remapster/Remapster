@@ -111,13 +111,8 @@ def owner(repo='.'):
 
 
 def stage_paths(bundle, repo='.'):
-    """The map's files a stage changes: its zones/ folder and its ornament file."""
-    from .features import ornaments_path
-    paths = [os.path.relpath(bundle.zone, repo)]
-    orn = ornaments_path(bundle, repo)
-    if os.path.exists(orn):
-        paths.append(os.path.relpath(orn, repo))
-    return [p.replace(os.sep, '/') for p in paths]
+    """The map's files a stage changes: its zones/ folder."""
+    return [os.path.relpath(bundle.zone, repo).replace(os.sep, '/')]
 
 
 def commit(bundle, what, repo='.', extra=()):

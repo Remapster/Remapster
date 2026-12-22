@@ -389,8 +389,8 @@ class OrnamentFileTests(unittest.TestCase):
         if shutil.which('uv') is None:
             self.skipTest('needs uv for jsonschema')
         import subprocess
-        r = subprocess.run(['uv', 'run', '-q', '--with', 'jsonschema', 'python3', '-I', 'docs/ornaments/validate.py',
-                            'metadata/ornaments/245.json', 'docs/ornaments/examples/theme-default.json'],
+        r = subprocess.run(['uv', 'run', '-q', '--with', 'jsonschema', 'python3', '-I', 'tools/ornaments/validate.py',
+                            'zones/245/0/ornaments.json', 'docs/ornaments/examples/theme-default.json'],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 

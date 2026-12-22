@@ -1,4 +1,4 @@
-"""Compare generated markers with the hand-placed ones in metadata/zones and write a markdown report.
+"""Compare generated markers with the hand-placed ones in addons/remapster/metadata/zones and write a markdown report.
 
 Per zone and map, markers of one family pair up greedily by distance (closest first, up to `pair_radius`):
 

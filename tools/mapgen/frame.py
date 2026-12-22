@@ -9,7 +9,7 @@ from . import geopatch
 from . import params as P
 from . import zonefile
 
-ZONES_DIR = 'metadata/zones'
+ZONES_DIR = 'addons/remapster/metadata/zones'
 
 
 def zone_doc(zone, repo='.'):
@@ -59,7 +59,7 @@ def build(bundle, client, repo='.'):
     frame = {
         'format': 'remapster-mapframe/1',
         'map': bundle.map, 'zone': zone, 'map_id': rec.map_id,
-        'remapster_map': entry.get('remapster'),  # its place in metadata/zones, or None (zone.json)
+        'remapster_map': entry.get('remapster'),  # its place in the addon's metadata/zones, or None (zone.json)
         'record': {'scale': rec.scale, 'off_x': rec.off_x, 'off_y': rec.off_y, 'file_id': rec.file_id},
         'record_found_by': entry.get('linked_by') or 'map id',
         's': rec.scale / 5,
@@ -78,7 +78,7 @@ def build(bundle, client, repo='.'):
 
 
 def remapster_entry(frame, repo='.'):
-    """What metadata/zones/<zone>.json has on the map: its entry in `maps`, {} when Remapster has no such map."""
+    """What the addon's metadata/zones/<zone>.json has on the map: its entry in `maps`, {} when Remapster has no such map."""
     n = frame['remapster_map']
     try:
         maps = zone_doc(frame['zone'], repo).get('maps') or []

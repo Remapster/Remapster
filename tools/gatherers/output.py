@@ -1,4 +1,4 @@
-"""Generated-marker files: one per zone, shaped like metadata/zones/<zone>.json so Remapster can read them.
+"""Generated-marker files: one per zone, shaped like the addon's metadata/zones/<zone>.json so Remapster can read them.
 
     {
       "zone": 230,

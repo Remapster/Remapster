@@ -1,6 +1,6 @@
 """Remapster zone metadata, floor (map) assignment and world -> map pixel conversion.
 
-Mirrors the runtime (mapping/map.lua): a zone's maps[] come from metadata/zones/<zone>.json; a map's
+Mirrors the runtime (addons/remapster/mapping/map.lua): a zone's maps[] come from metadata/zones/<zone>.json there; a map's
 `id` is the client map id (int or list); its optional `bounds` boxes pick the floor and may carry their
 own transform. Without one the runtime asks the game (get_map_data), which uses the client map record:
 
@@ -14,8 +14,8 @@ import os
 import re
 from dataclasses import dataclass
 
-ZONES_DIR = 'metadata/zones'
-BOUNDS_JSON = 'metadata/bounds.json'
+ZONES_DIR = 'addons/remapster/metadata/zones'
+BOUNDS_JSON = 'addons/remapster/metadata/bounds.json'
 
 
 def load_lenient(path):

@@ -31,7 +31,7 @@ the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
 run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps people's notes and the findings,
 `stop <map>` ends a run's agent on purpose, `doctor` says what this machine lacks for a run, and `config` shows the pipeline's settings and who has the places. Writes under the work root,
-zones/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
+zones/, plus the generated section of zones/<zone>/<id>/ornaments.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
 """
 import argparse

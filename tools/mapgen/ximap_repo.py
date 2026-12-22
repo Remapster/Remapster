@@ -175,7 +175,8 @@ def roles(view):
 
 # ---- where a file came from, and whether it is out of date ----------------------------------------------------------------
 
-COMPOSE_CODE = ('tools/mapgen/compose.py', 'tools/mapgen/draw.py', 'docs/style/tokens.json', 'docs/style/tokens.css')
+COMPOSE_CODE = ('tools/mapgen/compose.py', 'tools/mapgen/draw.py', 'assets/style/tokens.json', 'assets/style/tokens.css',
+                'docs/style/tokens.json', 'docs/style/tokens.css')     # where the tokens were until 2026-12-22
 REFS_CODE = ('tools/mapgen/refs.py',)
 ROLE_OF = {'drawing.svg': 'cartographer', 'decor.svg': 'decorator', 'labels.json': 'decorator', 'trim.json': 'surveyor'}
 
@@ -249,8 +250,8 @@ def built_at(place, path, stage):
 
 
 def code_time(place, paths):
-    """The newest commit time of the code that makes a file."""
-    got = _git(place.base, 'log', '-1', '--format=%ct', '--', *paths)
+    """The newest commit time of the code that makes a file, but for commits that say it makes the same (MADE.SAME)."""
+    got = _git(place.base, 'log', '-1', '--format=%ct', *MADE.CHANGES, '--', *paths)
     return int(got) if got else 0
 
 
