@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/6",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -140,6 +140,78 @@
      "text": "exits.json still says Beaucidine Glacier; the label on the map is right. For the owner of the data."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "H-8",
+   "box": [
+    966,
+    966,
+    1082,
+    1094
+   ],
+   "ids": [
+    "floor-7",
+    "wall-tc009b"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "title": "The lift shaft is drawn as a round floor",
+   "text": "This is the shaft of lift @093, which passes between 9/5 and 9/7. At this level (-16) only a balcony stands in it: a strip along the south wall from about (984, 1064) to (1064, 1066), reached from the south rooms, with a parapet on its north side. The rest is open shaft, 16 yalms deep. The map fills the whole circle with floor and draws no edge, so it reads as a hall one can cross, while 9/5 draws the same shaft open with the ledge's edge. Right: floor only on the balcony, a line along its north edge as the height map shows it, the circle's wall kept, and the shaft left without floor as on 9/5.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-9",
+   "box": [
+    1045,
+    1173,
+    1067,
+    1206
+   ],
+   "ids": [
+    "drop-hole-edge",
+    "drop-hole-mark"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The drop is marked in another way than on 9/5",
+   "text": "9/5 above it, 9/12 and 9/14 mark a drop hole with a red arrow that points into the hole. Here it is a red square round the hole and a loose triangle. Use the arrow: a short line and a tip that ends at the hole's edge.",
+   "status": "open"
   }
  ]
 }
