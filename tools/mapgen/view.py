@@ -440,7 +440,7 @@ def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=N
     img = Image.fromarray(rgb)
     if filt:
         img = X.sourced(Image.fromarray(filt.apply(rgb)), f'{filt.text}, not the real colours')
-    img.save(path)
+    img.save(path, compress_level=1)
     side = {'map': bundle.map, 'at_px': [x, y], 'at_cell': cell_name(x, y), 'yaw': yaw, 'pitch': pitch, 'fov': fov, 'size': list(size),
             'eye_world_xnh': [round(v, 3) for v in eye], 'stands_on': stand,
             'floor_h': None if floor_h is None else round(floor_h, 3), 'floors_here': here, 'height_given': height is not None,

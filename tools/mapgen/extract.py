@@ -49,17 +49,19 @@ The scene cache goes to the map's cache folder, views and overlays to the run's 
 and the review sheet to the run's review/extract/.
 """
 import argparse
+import contextlib
 import dataclasses
 import glob
+import hashlib
 import json
 import logging
 import os
 import pickle
+import tempfile
 import time
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy import ndimage
 
 from . import bake as B, imgio, reach as R
 from . import made as MADE
@@ -83,6 +85,7 @@ NO_CUT = 1e6
 PAD_BELOW, PAD_ABOVE = 8.0, 16.0
 SMOOTH_YALM = 2.0
 VIEW_PX = 1200
+CUTS = 4                    # layer cuts kept for the next picture (kept_cut)
 TRIM = 'trim.json'
 OUT_DIR = 'extract'
 FLOOR = 'floor.geojson'     # the surveyor's floor that is not walkable (SPEC 18), next to the layer maps
@@ -148,25 +151,31 @@ def floor_spans(bundle, trim=None, sc=None):
     boxes) is not reached: it is not the place's floor. Nor is what a `notfloor` op or an `exclude` note marks
     (notfloor.mark; only with a trim, {'layers': []} for the notes alone). `sc` saves loading the scene for ops by mesh."""
     frame = bundle.frame()
-    rz = R.load(bundle)
+    rz = R.load(bundle, ('level', 'reached'))
     names = ['main'] + [f'sa{k}' for k in sorted(int(k) for k in frame['client'].get('sub_area_dats', {}))]
     parts = {k: [] for k in ('u', 'v', 'h', 'source', 'level', 'reached', 'water', 'i', 'j')}
     for nm in names:
-        s = B.load_spans(bundle.path('nav', f'{nm}.spans.npz'))
+        s = B.load_spans(bundle.path('nav', f'{nm}.spans.npz'), ('i', 'j', 'y', 'area'))
         dry = (s['area'] == B.AREA_FLOOR) | (s['area'] == B.AREA_WATER)
-        x, n = R.centres(s)
-        u, v = project(frame, x[dry], n[dry])
+        # a big map has 14 million spans: only the dry ones go on, and each array goes once it is used
+        s = {k: a[dry] if isinstance(a, np.ndarray) and a.shape == dry.shape else a for k, a in s.items()}
+        u, v = project(frame, *R.centres(s))
         parts['u'].append(u)
         parts['v'].append(v)
-        parts['h'].append(R.floor_h(s)[dry])
-        parts['source'].append(np.full(dry.sum(), nm))
-        parts['level'].append(rz[f'{nm}_level'][dry])
-        parts['reached'].append(rz[f'{nm}_reached'][dry] & (s['area'][dry] == B.AREA_FLOOR))
-        parts['water'].append(s['area'][dry] == B.AREA_WATER)
-        parts['i'].append(s['i'][dry])
-        parts['j'].append(s['j'][dry])
-    out = {k: np.concatenate(v) for k, v in parts.items()}
-    out['cell_u2'] = (float(s['cs']) * frame['s']) ** 2
+        parts['h'].append(R.floor_h(s))
+        parts['source'].append(np.full(len(u), nm))
+        parts['level'].append(rz.pop(f'{nm}_level')[dry])
+        parts['reached'].append(rz.pop(f'{nm}_reached')[dry] & (s['area'] == B.AREA_FLOOR))
+        parts['water'].append(s['area'] == B.AREA_WATER)
+        parts['i'].append(s['i'])
+        parts['j'].append(s['j'])
+        cs = s['cs']
+        del s, u, v, dry
+    out = {}
+    for k in list(parts):
+        a = parts.pop(k)
+        out[k] = a[0] if len(a) == 1 else np.concatenate(a)
+    out['cell_u2'] = (float(cs) * frame['s']) ** 2
     out['vehicle'] = np.zeros(len(out['u']), bool)
     for op in vehicles(trim or {'layers': []}):
         out['vehicle'] |= in_box(out['u'], out['v'], op['box']) & (
@@ -240,6 +249,7 @@ def targets(layer, sp):
 
 def floor_surface(sp, mask, frame, g):
     """Highest target floor per pixel of a g grid, filled from the nearest floor and smoothed over 2 yalm."""
+    from scipy import ndimage
     k = g / 512
     c = np.clip((sp['u'][mask] * k).astype(int), 0, g - 1)
     r = np.clip((sp['v'][mask] * k).astype(int), 0, g - 1)
@@ -252,13 +262,13 @@ def floor_surface(sp, mask, frame, g):
     return ndimage.uniform_filter(fill_nearest(a), size).astype(np.float32)
 
 
-def cut_raster(layer, sp, frame, g=2048):
-    """The layer's cut on a g grid (NO_CUT where nothing is cut), or None when the layer has no cut."""
+def cut_raster(layer, sp, frame, g=2048, surf=None):
+    """The layer's cut on a g grid (NO_CUT where nothing is cut), or None when the layer has no cut. `surf`: the layer's
+    floor_surface on that grid, when the caller has it."""
     cuts = [op for op in layer.get('ops', []) if op['op'] == 'cut']
     if not cuts:
         return None
     out = np.full((g, g), NO_CUT, np.float32)
-    surf = None
     centres = (np.arange(g) + 0.5) * 512 / g
     for op in cuts:
         if 'above' in op:
@@ -272,6 +282,65 @@ def cut_raster(layer, sp, frame, g=2048):
             s = np.where(region, s, NO_CUT)
         out = np.minimum(out, s)
     return out
+
+
+def stamp(paths):
+    """What says a file is the same one as before: its size and date, None where there is none."""
+    return [[s.st_size, s.st_mtime_ns] if s else None for s in (os.stat(p) if os.path.exists(p) else None for p in paths)]
+
+
+def kept_cut(bundle, trim, layer):
+    """cut_raster of a layer for a picture, without the floor spans when it was worked out before: a round of views
+    between two edits, or after a new drop or keep, has the same cut. Kept in the cache's geometry/cuts/ (16 MB each, the
+    CUTS newest) by all it is made from: the layer's floor and cuts, what is not floor, the bakes, the scene, this code."""
+    if not any(op['op'] == 'cut' for op in layer.get('ops', [])):
+        return None
+    nav = sorted(glob.glob(os.path.join(glob.escape(os.path.dirname(bundle.path('nav', '-'))), '*.npz')))
+    if not nav:                                       # nothing to tell a changed bake by
+        return cut_raster(layer, floor_spans(bundle, trim), bundle.frame())
+    # any module of the pipeline: which ones the floor goes through is easy to get wrong, and a new cut takes a second
+    code = sorted(glob.glob(os.path.join(glob.escape(os.path.dirname(os.path.abspath(__file__))), '*.py')))
+    of = [layer.get('target'), layer.get('exclude'), [op for op in layer['ops'] if op['op'] == 'cut'], vehicles(trim),
+          [{k: v for k, v in op.items() if k not in ('by', 'why')} for op in NF.ops(bundle, trim)], bundle.frame(),
+          [os.path.basename(p) for p in nav], stamp(nav + [bundle.path('scene.pkl')] + code)]
+    name = hashlib.sha256(json.dumps(of, sort_keys=True).encode()).hexdigest()[:20]
+    path = os.path.join(os.path.dirname(bundle.path('geometry', '-')), 'cuts', f'{name}.npz')
+    try:
+        with open(path, 'rb') as fh, np.load(fh) as z:        # a zip: its checksum finds a damaged file
+            cut = z['cut']
+        with contextlib.suppress(OSError):
+            os.utime(path)
+        return cut
+    except Exception:                                 # none yet, or damaged in whatever way: made again
+        pass
+    cut = cut_raster(layer, floor_spans(bundle, trim), bundle.frame())
+    with contextlib.suppress(OSError):                # a cut that cannot be kept is made again
+        keep_cut(path, cut)
+    return cut
+
+
+def keep_cut(path, cut):
+    """Writes a cut under a name of its own, then renames it, so views at once never read or leave half a file; removes
+    all but the CUTS newest, and what a stopped view left."""
+    folder = os.path.dirname(path)
+    os.makedirs(folder, exist_ok=True)
+    fd, tmp = tempfile.mkstemp('.tmp', dir=folder)
+    try:
+        with os.fdopen(fd, 'wb') as fh:
+            np.savez(fh, cut=cut)
+        os.replace(tmp, path)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.remove(tmp)
+        raise
+    kept = []
+    for p in os.scandir(folder):
+        with contextlib.suppress(OSError):            # another view may have removed it
+            kept.append((p.stat().st_mtime, p.path))
+    cuts = sorted((x for x in kept if x[1].endswith('.npz')), reverse=True)
+    for _, p in cuts[CUTS:] + [x for x in kept if x[1].endswith('.tmp') and x[0] < time.time() - 3600]:
+        with contextlib.suppress(OSError):
+            os.remove(p)
 
 
 def tri_match(op, sc, k):
@@ -335,7 +404,7 @@ def render_layer(sc, layer, sp, frame, size, view=(0.0, 0.0, 512.0), ctx=None, c
     """(rgb, height, top instance index) of a layer over a square view; layer None renders everything."""
     from .texture import render
     placed, meta = trimmed(sc, layer)
-    if cut is None and layer is not None:
+    if cut is None and layer is not None and sp is not None:       # no spans: the caller knows there is no cut
         cut = cut_raster(layer, sp, frame)
     rgb, h, _, top = render(placed, sc.lookup, frame, size, view, window_cut(cut, view), ctx, meta=meta)
     return rgb, h, top
@@ -378,20 +447,23 @@ def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID, h_all=None):
     for dc, dr in ((0, 0), (d, 0), (-d, 0), (0, d), (0, -d)):
         hs = h[np.clip(rr + dr, 0, g - 1), np.clip(cc + dc, 0, g - 1)]
         near |= np.abs(hs - sp['h']) <= TOL
-    status = np.full(len(sp['u']), '', dtype='<U7')
-    status[tmask & ~inside] = 'outside'
+    code = np.zeros(len(sp['u']), np.int8)              # as numbers, and the names at the end: text is slow to compare
+    names = np.array(['', 'outside', 'empty', 'hidden', 'visible', 'bare'], dtype='<U7')
+    code[tmask & ~inside] = 1
     on = tmask & inside
-    status[on & np.isnan(surf)] = 'empty'
-    status[on & (surf > sp['h'] + TOL)] = 'hidden'
+    code[on & np.isnan(surf)] = 2
+    code[on & (surf > sp['h'] + TOL)] = 3
     vis = inside & ((surf <= sp['h'] + TOL) | near)
-    status[on & vis] = 'visible'
-    status[on & np.isnan(h_all[rr, cc])] = 'bare'
-    hider = np.where(status == 'hidden', hid, -1)
+    code[on & vis] = 4
+    code[on & np.isnan(h_all[rr, cc])] = 5
+    status = names[code]
+    count = dict(zip(names.tolist(), np.bincount(code, minlength=len(names)).tolist()))
+    hider = np.where(code == 3, hid, -1)
     a = sp['cell_u2']
-    n = max(int((tmask & (status != 'bare')).sum()), 1)
+    n = max(int(tmask.sum()) - count['bare'], 1)
     summ = {'layer': layer['name'], 'target_u2': round(tmask.sum() * a, 1),
-            'bare_u2': round(float((status == 'bare').sum() * a), 1),
-            **{f'{s}_share': round(float((status == s).sum() / n), 4) for s in ('visible', 'hidden', 'empty', 'outside')},
+            'bare_u2': round(float(count['bare'] * a), 1),
+            **{f'{s}_share': round(float(count[s] / n), 4) for s in ('visible', 'hidden', 'empty', 'outside')},
             'unreached_floor_visible_u2': round(float((vis & ~sp['reached']).sum() * a), 1),
             'hiders': hiders(sc, sp, status, hider, surf)}
     return summ, status, hider, vis, (rgb, h, top)
@@ -400,11 +472,12 @@ def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID, h_all=None):
 def hiders(sc, sp, status, hider, surf, top_n=15):
     """The meshes over hidden target floor, largest hidden area first."""
     out = []
-    hidden = status == 'hidden'
-    for k in np.unique(hider[hidden]):
-        m = hidden & (hider == k)
+    at = np.flatnonzero(status == 'hidden')
+    at = at[np.argsort(hider[at], kind='stable')]
+    ks, first = np.unique(hider[at], return_index=True)
+    for k, m in zip(ks, np.split(at, first[1:])):          # each mesh's own spans, not a scan of all of them per mesh
         p = sc.placed[k]
-        out.append({'id': sc.ids[k], 'mesh': p.mesh, 'hidden_u2': round(float(m.sum() * sp['cell_u2']), 1),
+        out.append({'id': sc.ids[k], 'mesh': p.mesh, 'hidden_u2': round(float(len(m) * sp['cell_u2']), 1),
                     'box': [round(float(f(x)), 1) for f, x in ((np.min, sp['u'][m]), (np.min, sp['v'][m]),
                                                                (np.max, sp['u'][m]), (np.max, sp['v'][m]))],
                     'floor_h': [round(float(sp['h'][m].min()), 1), round(float(sp['h'][m].max()), 1)],
@@ -570,6 +643,7 @@ def write_water(bundle, tops):
     for h in tops.values():
         shows |= np.isfinite(w) & ~(h > w + WATER_TOL)
         open_ &= np.isnan(h)
+    from scipy import ndimage
     lab, _ = ndimage.label(shows | open_)
     shows = np.isin(lab, np.unique(lab[shows]))
     if not shows.any():
@@ -709,11 +783,11 @@ def filtered(filt, rgb, at, whole, paper=True):
     return np.where(nothing(rgb)[..., None], rgb, out) if paper else out
 
 
-def filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx):
+def filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx, cut=None):
     """`filtered` for a render_layer picture of the square view v."""
     n = len(rgb)
     return filtered(filt, rgb, (tiles_at(v[1], v[2], n), tiles_at(v[0], v[2], n)),
-                    lambda: render_layer(sc, layer, sp, frame, XI.SIZE, ctx=ctx)[0])
+                    lambda: render_layer(sc, layer, sp, frame, XI.SIZE, ctx=ctx, cut=cut)[0])
 
 
 def filter_line(img, filt):
@@ -728,8 +802,9 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
     frame = bundle.frame()
     sc = scene(bundle, client)
     trim = read_trim(bundle, trim_path)
-    sp = floor_spans(bundle, trim)
     layer = None if layer_name in (None, 'none') else layer_named(trim, layer_name)
+    sp = floor_spans(bundle, trim) if kind == 'cover' else None
+    cut = kept_cut(bundle, trim, layer) if sp is None and layer else None
     v = parse_view(box)
     ctx = context()
     text = ''
@@ -743,13 +818,13 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
             img = cover_picture(rgb, v, sp, status, hider, sc, vis)
             text = summary_text([summ])
         else:
-            rgb, h, _ = render_layer(sc, layer, sp, frame, px, v, ctx)
+            rgb, h, _ = render_layer(sc, layer, sp, frame, px, v, ctx, cut)
             if kind == 'depth':
                 d, lo, hi = depth_picture(h)
                 img = Image.fromarray(d)
                 text = f'height {lo:.1f} (dark) to {hi:.1f} (pale) yalm'
             else:
-                img = Image.fromarray(filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx))
+                img = Image.fromarray(filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx, cut))
     finally:
         ctx.release()
     tag = '-'.join(f'{x:g}' for x in v)
@@ -758,7 +833,7 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
                 '--kind compare and gamemap keep its aspect)\n' + text).rstrip()
     name = f'{layer_name or "none"}-{kind}-{tag}{"-" + filt.tag if filt else ""}.png'
     path = os.path.join(views, name) if views else bundle.path(OUT_DIR, 'views', name)
-    ruled(filter_line(img, filt), v).save(path)
+    ruled(filter_line(img, filt), v).save(path, compress_level=1)
     return path, text
 
 
@@ -773,8 +848,7 @@ def meshes(bundle, layer_name=None, box=None, at=None, client=None, trim_path=No
     box = box or [0, 0, 512, 512]
     cut = None
     if layer is not None:
-        sp = floor_spans(bundle, trim)
-        cut = cut_raster(layer, sp, frame)
+        cut = kept_cut(bundle, trim, layer)
     _, meta = trimmed(sc, layer)
     alive = {}
     for m in meta:
@@ -850,9 +924,9 @@ def summary_text(summs, tot=None, rooms=None):
     return '\n'.join(lines)
 
 
-def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=None):
+def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=None, rooms=True):
     """Coverage of every layer of `trim` (default zones' trim.json) and overall: (text, report dict, per-layer
-    (status, hider, render)). `keep`, a dict, gets all of it, for a `build` of the same trim."""
+    (status, hider, render)). `rooms`: with the room table. `keep`, a dict, gets all of it, for a `build` of the same trim."""
     from .texture import context
     frame = bundle.frame()
     sc = sc or scene(bundle, client)
@@ -876,7 +950,7 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=N
     tot['unreached_floor_visible_share'] = round(float((seen & un).sum() / max(un.sum(), 1)), 4)
     report = {'layers': summs, 'overall': tot, 'tol_yalm': TOL, 'goal': GOAL,
               'passed': all(s['visible_share'] >= GOAL for s in summs) and tot['visible_share'] >= GOAL}
-    if bundle.exists('geometry', 'walkable.geojson'):
+    if rooms and bundle.exists('geometry', 'walkable.geojson'):
         from .extract_tools import room_report
         report['rooms'] = room_report(bundle, sc, sp, per, trim)
     report['notfloor'] = NF.rows(sp)
@@ -1260,7 +1334,7 @@ def main(argv=None):
         trim = read_trim(b, work)
         sc = scene(b)
         sp = floor_spans(b, trim, sc)
-        _, _, per = cover_all(b, sc=sc, sp=sp, trim=trim)
+        _, _, per = cover_all(b, sc=sc, sp=sp, trim=trim, rooms=False)
         rooms = XT.room_report(b, sc, sp, per, trim, ceilings=True)
         small = NF.candidates(b, sp, XT.small_pieces(b), sc) if a.small else None
         if a.json:
