@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -76,7 +76,38 @@
    "at": "2026-12-22",
    "why": "zone review 1.1",
    "new_notes": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "91b68b6bd6bf3b1e8d04fc66f750e7c3098b2d98",
+      "drawing.svg": "62d9588869161e46339a55549a339f0758e3ead4",
+      "labels.json": "83c67f7e7cf2ce5ae499ef3cfa7d811030139fbf",
+      "map.svg": "5f9c5f71368c3801b1568c6a2d51bfc854c7226c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "H-8/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "Sharp wall tips and one line end poke out at the hall's ledges"
+      },
+      {
+       "id": "F002",
+       "agent": "data",
+       "cell": "K-7/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "exits.json spells the zone Beaucidine"
+      }
+     ],
+     "notes": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -89,7 +120,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "921e79801acd0e8f71373449dbc9070560a2a338",
+      "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+      "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+     },
+     "cartographer": {
+      "edges.geojson": "53db6757baa0f7a7897fb34fde57abead53d9394",
+      "features.geojson": "921e79801acd0e8f71373449dbc9070560a2a338",
+      "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+      "trim.json": "e321c9752f7672c29ca51ffd2a2d22c3fdd27f18",
+      "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+     },
+     "decorator": {
+      "drawing.svg": "62d9588869161e46339a55549a339f0758e3ead4",
+      "edges.geojson": "53db6757baa0f7a7897fb34fde57abead53d9394",
+      "features.geojson": "921e79801acd0e8f71373449dbc9070560a2a338",
+      "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+      "trim.json": "e321c9752f7672c29ca51ffd2a2d22c3fdd27f18",
+      "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -112,6 +171,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-22",
    "what": "loop 2 started: zone review 1.1; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }
