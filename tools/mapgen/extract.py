@@ -955,6 +955,14 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=N
     finally:
         if own:
             ctx.release()
+    text, report = cover_report(bundle, sc, sp, per, trim, summs, rooms)
+    if keep is not None:
+        keep.update(trim=trim, sc=sc, sp=sp, text=text, report=report, per=per)
+    return text, report, per
+
+
+def cover_report(bundle, sc, sp, per, trim, summs, rooms=True):
+    """cover_all's (text, report) from its per-layer runs and summaries. The rooms are walkable.geojson's."""
     tot = overall(sp, [v[0] for v in per.values()])
     un = ~sp['reached']
     seen = np.any([v[2] for v in per.values()], axis=0) if per else np.zeros(len(un), bool)
@@ -968,9 +976,7 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=N
     report['notfloor_u2'] = round(sp.get('notfloor_reached', 0) * sp['cell_u2'], 1)
     text = summary_text(summs, tot, report.get('rooms')) + NF.text(report['notfloor']) + \
         f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}'
-    if keep is not None:
-        keep.update(trim=trim, sc=sc, sp=sp, text=text, report=report, per=per)
-    return text, report, per
+    return text, report
 
 
 # ---- build ---------------------------------------------------------------------------------------------------------
@@ -987,7 +993,7 @@ def build(bundle, client=None, measured=None):
     if not trim['layers']:
         raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no layers')
     redone = NF.refresh(bundle, trim)          # the data's floor without what is not floor, before anything reads it
-    if redone or not measured or measured['trim'] != trim:
+    if not measured or measured['trim'] != trim:
         measured = None
     sc = measured['sc'] if measured else scene(bundle, client)
     sp = measured['sp'] if measured else floor_spans(bundle, trim, sc)
@@ -1002,6 +1008,8 @@ def build(bundle, client=None, measured=None):
     try:
         text, report, per = [measured[k] for k in ('text', 'report', 'per')] if measured else \
             cover_all(bundle, sc=sc, sp=sp, ctx=ctx)
+        if measured and redone:     # the spans and renders do not read walkable.geojson; only the rooms do
+            text, report = cover_report(bundle, sc, sp, per, trim, report['layers'])
         by_name = {s['layer']: s for s in report['layers']}
         with imgio.Encoders() as encoders:                       # one layer's maps encode while the next is drawn
             finish = []
