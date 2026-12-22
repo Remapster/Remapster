@@ -1,0 +1,182 @@
+{
+ "format": "remapster-findings/1",
+ "map": "173/2",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T10:01Z",
+   "reviewed": {
+    "decor.svg": "bc68a702b9911acd9b9abdcbabf443ffb71233ff",
+    "drawing.svg": "6268346e5d818343094f0541691e27082db88d59",
+    "labels.json": "9d52dbeb3eedcce7ca2857de38a929bf6ba438c5",
+    "map.svg": "127129076f76e597d1eda5c5f2206db8ebb8d758"
+   },
+   "coverage": {
+    "K-6": "no floor here, only paper; the tunnel at K-7/d1 is cut at the cell's lower edge as meant",
+    "L-6": "no floor here; both tunnel cuts end at the map edge, open",
+    "K-7": "hall's north wall follows the rock and joins the shelf's wall; clean",
+    "L-7": "two tunnels, the pillar between them and the shelf's front ledge match heights and the game's map; the island report is the shelf, reached from another map",
+    "M-6": "no floor here; the second tunnel is cut at the cell's lower edge as meant",
+    "M-7": "north wall and the west bank of the north stream opening follow the data and the game's map; the stream's tunnel mouth is rightly left out",
+    "C-7": "the closed alcove at the north end has the shape of the data and the game's map",
+    "D-7": "the alcove's small east nook and the wall down from it follow the rock",
+    "C-8": "west wall of the passage is right; the rock bulge at d3 the game's map hints at is only some 6 px, fine to leave out; the faded bend begins at a4",
+    "D-8": "fork is open to all three sides; the arch of the inner wall fits",
+    "G-7": "no floor here; the side tunnel is cut at the lower edge as meant",
+    "H-7": "no floor here, only paper",
+    "G-8": "side tunnel open at the top; its wall meets the gallery ledge at d3; the 3D view shows a real rock face there, not a slope",
+    "H-8": "north gallery: wall behind and ledge in front fit heights and the game's map; the rock columns are rightly left out; ledge turns onto the bridge at d4",
+    "I-7": "no floor here, only paper",
+    "J-7": "no floor here; the side tunnel is cut at the lower edge as meant",
+    "I-8": "north gallery, its ledge and the bridge's east edge at a4 fit heights and the game's map; the side tunnel opens into it at d2",
+    "J-8": "gallery ledge meets the hall's north wall at b3, as on the game's map; wall east of it follows the rock",
+    "N-7": "stream opening's east bank and north wall are right; floor ends in a hard straight edge at x 1792, see the finding for compose",
+    "M-8": "south wall and the south stream opening's west bank fit; the land bridge between the openings is clear",
+    "N-8": "south opening closed and well placed; the hall's cut at x 1792 has the same hard edge as in N-7",
+    "B-8": "the faded bend runs west while the exit arrow stands beside it pointing north, see the finding; otherwise as the data",
+    "B-9": "outer wall of the way to the zone line fits; the loop beyond is rightly left out",
+    "C-9": "both walls of the bend follow the rock and the game's map; clean",
+    "E-8": "outer wall of the bend is right; the drop report here is rock at the wall's foot",
+    "D-9": "both walls right, nothing between them",
+    "E-9": "the passage widens as in the data; the ground's hollow slopes gently and needs no line; the way south at d4 is open",
+    "K-8": "hall is open and its east wall fits; the four rock humps in it are not on the game's map and people walk round them, fine to leave out",
+    "L-8": "south wall follows the rock with its notch at b2; clean",
+    "K-9": "wall and the side tunnel's east wall fit; the sharp corner at d2 is in the data",
+    "F-9": "both walls fit and the side passage at a4 is open to the main way; the ground slopes evenly down to the hall",
+    "E-10": "west wall of the southern passage fits",
+    "F-10": "southern passage fits the data; the game's map leaves it out, but it is walked floor",
+    "G-9": "south wall and gallery ledge meet at d2, as in the data; the passage south is open",
+    "H-9": "south gallery's ledge and wall fit heights and the game's map; the bridge joins it at d1 with its dashed edge beneath",
+    "G-10": "passage walls fit; the west pool lies where the texture shows it",
+    "H-10": "junction, two pools and the cave mouth fit the texture; the wall ends meet with a notch at d4, see the finding",
+    "I-9": "the south gallery's end, the hall's wall and the bridge's edge meet at b2, as on the game's map",
+    "J-9": "south wall fits; the hall pool lies where the texture shows it; the side tunnel's west wall is right and its cut is open",
+    "I-10": "shell cave: walls, three pools and the shell stand where the data has them; the burrow is rightly left out; _4t2 is the shell, no doorway",
+    "J-10": "no floor here, only paper",
+    "K-10": "no floor here; the side tunnel is cut at K-9's lower edge as meant"
+   },
+   "summary": "The map is sound: walls, galleries, rock bridge, stream openings, pools and the shell cave agree with the heights, the texture and the game's map, and every way is open. Only small blemishes are left: the exit arrow beside its road, a notch in the shell cave's wall, hard cut ends, and the rock bridge missing from the surveyor's layer."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "B-8/d3",
+   "box": [
+    226,
+    1003,
+    341,
+    1080
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "the faded road bends west, away from the exit arrow",
+   "text": "floor-2, the context floor past the zone line to Eastern Altepa Desert, runs on round the bend to x 230. The arrow at x 310 points north, as on the game's map, so it starts beside the road (at 310, 1013) and seems to leave it through its side. The game's map ends the road at the zone line, below the arrow. Right would be a short stub: end floor-2 at about y 1040, before it turns west, so that the fade runs out under the arrow.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "cartographer",
+   "cell": "H-10/d4",
+   "box": [
+    1058,
+    1306,
+    1080,
+    1330
+   ],
+   "ids": [
+    "wall-ta16de"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "notch where two walls meet at the shell cave's south side",
+   "text": "At about (1068, 1315) wall-ta16de ends on the cave's wall, and the two strokes show as blunt ends with a thin gap and a burr between them. The rock runs on there without a break. Right looks like one unbroken line round the corner: join the two lines into one path, or let them run through the corner on the same direction.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "surveyor",
+   "cell": "H-9/d1",
+   "box": [
+    1066,
+    1048,
+    1112,
+    1132
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "the rock bridge is cut out of the layer",
+   "text": "The layer tunnel shows the hall floor (-1.5 yalm) at x 1081 to 1095, y 1060 to 1120, and not the rock bridge over it at 4.8 yalm, which mg view shows and the game's map draws. The cartographer drew it all the same, so the map is right, but the pictures and the walkable floor the later roles work from lack it. Right would be a layer, or an op, that shows the bridge as well as the floor below. Also in: H-8, I-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "compose",
+   "cell": "N-8/b1",
+   "box": [
+    1770,
+    905,
+    1794,
+    1014
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "floor that goes on into other maps ends in a hard straight edge",
+   "text": "At x 1792 the hall's floor tone and both walls stop on a ruler-straight line, and the side tunnels are cut the same way at y 832, 960 and 1216. The game's map lets the hall fade out here. Right would be a short fade at these cuts, as at the zone line in B-8, so that they read as a way that goes on. Also in: N-7, K-7, L-7, M-7, G-8, H-8, I-8, J-8, J-9, K-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
