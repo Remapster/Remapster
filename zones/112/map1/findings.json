@@ -55,6 +55,49 @@
     "K-10": "free end of a high-ground cliff line, as on the game's map; clean"
    },
    "summary": "The map is close to finished: the walls, crevasses, mesas, ramps and tunnels sit on the data and on the game's own lines, all three exits are reachable, and every name of the game's map is there. One thing stands out: the Beaucedine arrow floats beside its road instead of leading on from it. The rest are blemishes: two short cliff lines missing, one cliff bend lost, and pale streaks in the snow's tone."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T01:04Z",
+   "reviewed": {
+    "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
+    "drawing.svg": "45f9491aa004de6b869a3a1e2f41b1aeb4923208",
+    "labels.json": "081449fe06f4fbee3be62fbba91decf6ed55df0c",
+    "map.svg": "6665cf6255f36ed748e6a0b9af13f15fb2d1f112"
+   },
+   "coverage": {
+    "G-8": "wall-33 now leaves the field's edge once, at (857, 1079); the pale beam streak at (911, 976) is still in the tone",
+    "G-9": "the cliff's bend at (848, 1098) is back and clear of the field's edge; both ways south open",
+    "H-8": "unchanged and right but for the pale beam streak at (1058, 1040)",
+    "H-9": "unchanged; field edge, barricade and high-ground ring right",
+    "E-7": "unchanged; crevasses and drop lines on the height steps, their ends can be passed",
+    "F-7": "unchanged; Uleguerand tunnel mouth, ledge edge and field step right",
+    "E-8": "unchanged; south edge and crevasses right",
+    "F-8": "the west end of the cliff behind the field is now part of wall-33 and joins the field's edge cleanly at (857, 1079)",
+    "F-9": "only the free end of wall-33, as on the game's map",
+    "F-10": "unchanged; free end of a high-ground cliff line",
+    "G-10": "unchanged; south-west tunnel crossing and loop open all round",
+    "E-9": "unchanged; south tip of the field and the high-ground cliff line right",
+    "G-6": "unchanged; north ledge edge and the cliff behind it right",
+    "H-6": "unchanged; double ring and cliff line right",
+    "G-7": "unchanged; ramp open at both ends, ledge and mesa edges right",
+    "H-7": "wall-45 now marks the step on the ledge, on its rock, with room to walk round its west end",
+    "I-6": "unchanged; north tunnel opens into the basin, conifers clear of the lines",
+    "I-7": "unchanged; mesa with its inner ring, ways round it open",
+    "I-8": "unchanged and right but for the pale beam streaks at (1102, 1064) and (1177, 1075)",
+    "J-7": "unchanged; both tunnel mouths open to the field",
+    "J-8": "wall-46 carries the cliff on from the tunnel's end, on its rock",
+    "K-7": "unchanged; cliff line of wall-23 and conifer right",
+    "K-8": "only the free tip of wall-46 on its west border, where the data ends",
+    "I-9": "unchanged; field's south edge right, south tunnel open to it",
+    "H-10": "unchanged; free ends of the high-ground ring, as on the game's map",
+    "J-9": "unchanged; glacier road and its basin right",
+    "K-9": "the arrow now starts just past the road's open end at y 1200 and leads on from it",
+    "J-10": "unchanged; high-ground cliff lines right",
+    "K-10": "unchanged; free end of a high-ground cliff line"
+   },
+   "summary": "The map is finished but for one blemish: thin pale streaks in the snow's tone, which are compose's. The four other findings are fixed as asked, and the fixes broke nothing. All three exits are reachable and all labels are clear."
   }
  ],
  "findings": [
@@ -74,7 +117,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The upper cliff line loses its bend at (848, 1098)",
@@ -97,6 +140,13 @@
       "wall-33",
       "wall-34"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-33 runs as one line round the bend at (848, 1098), on the rock in the texture map, and touches the field's edge only at (857, 1079)"
     }
    ]
   },
@@ -127,6 +177,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed it: the pale streaks still show at (911, 976), (1058, 1040), (1102, 1064) and (1177, 1075)"
     }
    ]
   },
@@ -145,7 +202,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "A short step on the north ledge has no line",
@@ -167,6 +224,13 @@
      "changed": [
       "wall-45"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-45 follows the step's rock from the ledge's edge to a free end at (1002, 911), and people can walk round it"
     }
    ]
   },
@@ -186,7 +250,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The cliff line does not go on past the east tunnel's end",
@@ -208,6 +272,13 @@
      "changed": [
       "wall-46"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-46 carries the cliff on from the tunnel's end to (1344, 983), on its rock"
     }
    ]
   },
@@ -226,7 +297,7 @@
    ],
    "severity": "med",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The Beaucedine arrow does not lead on from its road",
@@ -248,6 +319,13 @@
      "changed": [
       "exit.zone_line:z340"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow runs at y 1200 from just past the road's open end, and the words stand clear of it and of the grid line at y 1216"
     }
    ]
   }

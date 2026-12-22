@@ -1,18 +1,15 @@
-# Review 1, map 112
+# Review 2, map 112
 
-What I am unsure of:
+- F001, F003, F004 and F005 are fixed; I checked each against the texture map or the road. F002 (pale streaks in the snow's tone) is unchanged and is for compose.
+- lint lists 50 loose ends, two more than before: the free outer ends of wall-45 and wall-46, free on purpose.
+- drops lists 2418 places. Review 1 looked at the longer ones beside walked floor, not at every short one; nothing new is raised.
+- reach, doors and labels are clean.
 
-- The castle (keep, towers, bridges), the nine barricades and the conifers are not on the game's map. I left them: the handoffs explain them, the castle and barricades stand at measured places, and they hide nothing. A person may prefer the plainer look of the game's map.
-- The crevasses in the west field are not on the game's map either, but the heights show them clearly, so I took them as right.
-- Severity of the Beaucedine arrow: I chose med because it is clearly out of line with the road. The road can still be found.
+What I am still unsure of:
 
-What the checks said:
-
-- lint, 48 loose ends: none raised. They are free ends of high-ground cliffs, drop lines, ramp sides and exit openings, free on purpose.
-- drops, 2421 places: I looked at the longer ones beside walked floor. Nearly all are cliffs whose line lies a px or two off, or rocks, trees and barricades. One real step is raised (H-7). I did not check every short one.
-- reach, doors, labels, leaders and decor-check are clean.
+- The castle, the barricades and the conifers are not on the game's map. I left them as the handoffs explain them; a person may prefer the plainer look.
 
 Tools:
 
-- `xi` and `cells.py` stop with FileNotFoundError on every picture that needs the texture, because the texture map comes in tiles and they look for `texturemap.field.webp`.
-- My run of `cells.py blocks` crashed on this and cleared the ready-made pictures in `views/blocks/`, so `cells.py pictures` lists none. I cut the same 11 blocks with `xi crop --zoom 4 --maps map` and read those, and read the texture from the tiles with `scratch/tex.py`. If the count of pictures read looks short, this is why.
+- `cells.py pictures` still lists no pictures. The ready-made ones were in `views/blocks/`, and I read the ten that show this review's cells.
+- `xi` could not draw texture pictures in review 1, because the texture map is in tiles. I did not try again, and read the texture with `scratch/tex.py`.
