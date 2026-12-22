@@ -1,13 +1,15 @@
-# Korroloka Tunnel, round 1
+# Korroloka Tunnel, round 2
 
-No person's notes and no findings this round.
+No person's notes.
 
-- Water: the three shallow pools of the spring cave, filled up to the drawn water edges and the cave wall.
-- Landmarks: the two dark pits in the west, as the game's map draws them.
-- Decorations: a ring for the giant clam and five rocks for the larger boulder plates.
-- Labels: the exit to Zeruhn Mines, the only name the game's map prints beside the title. The label is centred where the game prints it. The arrow starts just below the faded end of the road.
+- F004: a rock on each of the two tall outcrops in the west hall.
+- F007: the giant clam is a small ribbed shell instead of a ring.
+- F008: the five rocks on the low mounds are out.
+- The floorplan changed at the south pit in the west: its fill still fits the new rim.
+- Kept from round 1: the three pools, the two dark pits, the exit label to Zeruhn Mines.
 
 Unsure of:
+- F004 wants rock-1 kept, F008 wants it out. It is out; the reviewer may decide otherwise.
+- The shell was drawn without seeing map 173/2's, so the two may differ.
 - The pools: the game's map shows no water there; the data and the 3D view do.
-- The rocks: the game's map has none. They can go if the cavern should stay as plain as there.
-- The west pits lie outside this map's texture and height pictures, so their shape rests on the cartographer's outline and the game's map.
+- The west pits lie outside this map's texture and height pictures.
