@@ -1,0 +1,220 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-floor",
+   "text": "The darker floor in the hall is a pit at -64, 16 yalms under the platforms at -48. No way down was found. The game's map draws the hall as one plain square; here the platform edges are drawn as drops, and the heights of the tone are set so that the pit reads darker. The piers and lift bases that stand in the pit are left out.",
+   "applies_to": {
+    "box": [
+     902,
+     838,
+     1146,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stair-heads",
+   "text": "The two side stairs climb south from the hall's platforms and lead to a walk along the whole south wall, over the pit; the line at y 1050 is its parapet. This map's data stops at y 1037, and the game's map does not show the walk: it is drawn past the data on purpose, as floor of the upper level, from the whole-zone view. Two passages leave it to the south for map 9/14, at (992, 1082) and (1057, 1081). The south wall is open there, and a short way beyond each fades out.",
+   "applies_to": {
+    "box": [
+     902,
+     1005,
+     1146,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stair-corridor",
+   "text": "The corridor that goes down from the hall's west door to -64 is not on the game's map. It ends open at (704, 960), where the data stops; nothing was found beyond, in this map or in the whole zone. It lies 6 px beside the upper west corridor: two corridors with a wall each, not a doubled line.",
+   "applies_to": {
+    "box": [
+     691,
+     851,
+     902,
+     1037
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-crossing",
+   "text": "The upper west corridor (-16) crosses over the stair corridor (-50) without meeting it. The lower walls are dashed there. The upper floor is drawn 13 px past its data, to x 845, to clear the lower corridor. It fades out east of that, towards map 9/12, as the east one does west of x 1216.",
+   "applies_to": {
+    "box": [
+     819,
+     979,
+     886,
+     1005
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Three doorways, at x 1082, 1158 and 1274 near y 736, are about 3 yalms wide in the data. The game's map draws them as wide as the corridor; the narrow opening is meant.",
+   "applies_to": {
+    "box": [
+     1078,
+     723,
+     1280,
+     749
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lifts",
+   "text": "The two round platforms, centres (960, 896) and (1088, 896), are the lifts to maps 9/12 and 9/13. Nothing in the drawing says so: they need a landmark.",
+   "applies_to": {
+    "box": [
+     940,
+     876,
+     1108,
+     916
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "drawing.svg": "8fd6c8abb1f2ef31fc4e4e9e1345c64e45df570b"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "drawing.svg": "6746522cb6027cc2f7c2a01c8382b512fc44b683"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "drawing.svg": "f3d575a6c7b39aef197a309cff4b50b24ac09c1a"
+   }
+  }
+ ]
+}

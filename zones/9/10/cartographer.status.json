@@ -1,0 +1,134 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "71266c5ef43c2f80c4bbcf02582d7f25ff4a73ab",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-rooms-only-drawn",
+   "text": "As note north-rooms-only asks, only the two north rooms and their corridors up to the warps are drawn. The round hall, the other wings, the south rooms and the glacier passage of the game's map are left out on purpose; so is the label Beaucedine Glacier.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1212,
+     1376
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-ends-at-warps",
+   "text": "Three corridors end open at a warp, with no wall and no floor beyond: south at (992, 928), east at (1136, 864) and (1136, 928). They look cut off without a mark for the warp. exits.json lists no exit, so any label or marker must be added by hand.",
+   "applies_to": {
+    "box": [
+     976,
+     848,
+     1140,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "doorways-full-width",
+   "text": "The passages into the north rooms (at 992,891, 1083,864 and 1083,928) go through framed doorways about 3 yalm wide in an 8 yalm passage. They are drawn as wide as the passage, as the game's map does; the wall stubs beside the frames are left out.",
+   "applies_to": {
+    "box": [
+     976,
+     848,
+     1090,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "drawing.svg": "9e487598215af6903c9564f81581c5a75531da21"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "71266c5ef43c2f80c4bbcf02582d7f25ff4a73ab",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "drawing.svg": "9c95025f88f68336e4c013b6fea254944ba2a8bd"
+   }
+  }
+ ]
+}

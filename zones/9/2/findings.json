@@ -1,0 +1,213 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/2",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:16Z",
+   "reviewed": {
+    "decor.svg": "855e1797896cde843568b8af4b9ac079c3530fda",
+    "drawing.svg": "1e6f0101e5ec14689282941fac94744e6585ca07",
+    "labels.json": "6b480e28a09dcf3b19942622ba4965bfcd9d0c2d",
+    "map.svg": "629a2fcfcd908c3e74f593120116f28d9a20b891"
+   },
+   "coverage": {
+    "G-7": "both corridors and their corners match the heights and the game's map; the small tone step lies on the climbing stairs at about -1, not on flat floor, so it is fine",
+    "H-7": "four rooms at -16, every doorway open as in the texture, walls join",
+    "J-6": "exit open and faded, arrow in line with the corridor, name beside it as the game's map has it",
+    "I-7": "corridor joins at its corner, the Lift label stands clear of the walls; the small tone step lies on the climbing stairs at about -1, not on flat floor, so it is fine",
+    "J-7": "entrance corridor straight and open, both walls whole",
+    "G-8": "four rooms at 0 open at their doors; the dashed lower room and the hole match the lower layer; its south wall and the upper wall stand close but read apart",
+    "H-8": "rings, balconies, platform, bridge and dashed lower edges match both height layers; the solid ring over the north and south balconies is the edge of the stair above; the two gaps lint names are the platform's rim beside the lift door, which is open; the leader of Lift crosses the north-east stairhead (finding)",
+    "G-9": "corridor and corner match the heights; the small tone step lies on the climbing stairs at about -1, not on flat floor, so it is fine",
+    "H-9": "four rooms at -16, all doorways open as in the texture",
+    "I-8": "four rooms at 0 open at their doors; the dashed lower room, its south door and the hole match the lower layer",
+    "J-8": "the entrance corridor turns and joins the north-east room, open at the room as in the texture",
+    "I-9": "outer corridor and the bent lower passage match the heights, the upper room is rightly shut to the passage; the small tone step lies on the climbing stairs at about -1, not on flat floor, so it is fine"
+   },
+   "summary": "The map is complete and matches the heights, the texture and the composition of the game's map: every room, corridor, balcony and stair is there, every doorway is open, and the exit is named. The round shaft carries three storeys and is dense, but its lines are right. One blemish: the leader of Lift crosses the open head of the north-east stair."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:28Z",
+   "reviewed": {
+    "decor.svg": "076cd3a189416273c7b00a30d5667db6b06e5702",
+    "drawing.svg": "1e6f0101e5ec14689282941fac94744e6585ca07",
+    "labels.json": "3989d3147c4f324cd465034a45aeed5e77c85c21",
+    "map.svg": "e32c3558e7b936f080cc2cd22838abc0b5290d54"
+   },
+   "coverage": {
+    "G-8": "four rooms open at their doors; the red arrow drop-west points into the hole and touches neither the dashed room nor a wall",
+    "H-8": "walls and floors as before; the leader starts with a dot in the lift's circle and the triangle is gone; the two gaps lint names are the platform's rim beside the open lift door",
+    "G-9": "corridor and corner whole, unchanged; the tone step lies on the climbing stairs",
+    "H-9": "four rooms, all doorways open, unchanged",
+    "J-6": "exit open and faded, arrow in line with it, unchanged",
+    "I-7": "Lift is now in light italics, clear of the walls, and its leader ends just below the word; the corridor is whole, its tone step lies on the climbing stairs",
+    "J-7": "entrance corridor open, both walls whole, unchanged",
+    "I-8": "rooms open at their doors; the red arrow drop-east points into the hole, clear of the dashed room and the west door",
+    "J-8": "entrance corridor turns and opens into the room, unchanged",
+    "I-9": "outer corridor and the bent lower passage whole, unchanged; the tone step lies on the climbing stairs",
+    "G-7": "both corridors and their corners whole, unchanged; the tone step lies on the climbing stairs",
+    "H-7": "four rooms, every doorway open, walls join, unchanged"
+   },
+   "summary": "The map is complete and guides a player: every room, corridor and doorway is right, and the exit is named. The two drop holes now have their red one-way arrows, and Lift is lettered in light italics with a leader that starts on the lift. Nothing new was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "decorator",
+   "cell": "H-8/d1",
+   "box": [
+    1026,
+    948,
+    1100,
+    1022
+   ],
+   "ids": [
+    "shaft.lift"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "accepted",
+   "loop": 1,
+   "raised": 1,
+   "title": "the leader of Lift looks like an edge across the north-east stairhead",
+   "text": "The leader crosses six lines on its way out of the shaft. Between the two rings, from about (1056, 992) to (1065, 983), it runs across the place where the stair meets the north-east balcony at 0. That place is open: the heights are level there, about 0 on both sides. At the north-west and south-east balconies wall-46 and wall-49 cross the ring at the same kind of place and are real drops, so the leader can be taken for a third one. The label itself is well placed, and any way out of the shaft crosses the rings. Right would be a line that is plainly a leader: for example with a dot at its start on the lift, which the label format allows ('start': 'dot'), or a route that leaves the stairhead free if one is found. Leave the walls and the lift's shapes as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "The leader now starts with a dot in the middle of the lift, and the label's lighter type sets it apart from the walls. It still passes the north-east stairhead. A steeper line that leaves it free was tried: it cut through the north-east balcony's walls and the room north of it, which read worse.",
+     "changed": [
+      "shaft.lift"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "the line still passes the north-east stairhead, but the dot on the lift, the lighter colour and the unbroken run to the word now make it plainly a leader; every way out of the shaft crosses the rings, and a steeper one would cut the balcony and a room"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "A red one-way arrow (line and tip) now points into each hole from the north-west, inside the dashed square of the lower room.",
+     "changed": [
+      "drop-west",
+      "drop-west-tip",
+      "drop-east",
+      "drop-east-tip"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a red one-way arrow points into each hole, at (928, 992) and (1120, 1056), clear of the dashed outlines and the doorways"
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    903,
+    967,
+    1145,
+    1081
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "The two drop holes have no one-way mark",
+   "text": "The holes at (928, 992) and (1120, 1056) drop from the upper rooms (0) to the lower ones (-16). They are the same small square holes as on 9/5, 9/6, 9/12, 9/13 and 9/14, and all of those mark them as one-way drops in red. Here they are plain squares and look like a post. Right: a red one-way arrow beside each hole, as 9/5 and 9/12 draw it (rm-s-decoration rm-c-one_way line and rm-f-one_way tip, pointing into the hole).",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Lift is now type door. The triangle lift-down is taken out; the circle stays as it was.",
+     "changed": [
+      "shaft.lift",
+      "lift-down"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Lift is type door in light italics, and the triangle lift-down is gone; the plain circle stays"
+    }
+   ],
+   "agent": "decorator",
+   "cell": "I-7",
+   "box": [
+    1090,
+    900,
+    1160,
+    945
+   ],
+   "ids": [
+    "shaft.lift"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Lift is lettered in another style than on the other maps",
+   "text": "Here the name is bold and dark (type callout). 9/4, 9/13 and 9/15 set Lift in light italics (type door). Use type door, so that the same thing has one style in the zone. Also: the small filled triangle lift-down is on no other map's lift; take it out or leave the circle alone.",
+   "status": "fixed"
+  }
+ ]
+}

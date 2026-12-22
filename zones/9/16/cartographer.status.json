@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+    "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+    "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+    "trim.json": "322add761be49a84236e444b99dab2930955dc5e",
+    "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "three-arms-missing",
+   "text": "The game's map draws three more groups of rooms and corridors (west, east and south of the round hall) and a way south to Beaucedine Glacier. This map's data has no floor or geometry there, and in the view of the whole zone the matching pieces stand round other towers far from this hall, not here. They are left out on purpose. If the map should show them, the surveyor has to bring in that geometry first.",
+   "applies_to": {
+    "box": [
+     832,
+     832,
+     1216,
+     1400
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "round-hall-storeys",
+   "text": "The round hall has two storeys. The disc is the deep floor at height -16 (floor-L0). Over it at height 0 lie the walkway along the west wall, the bridge and the ring (one piece on floor-L1), and a separate balcony at the north-east corridor. The balcony has no way to the walkway. The lines round them are drop edges. The game's map draws only the plain circle.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-mouths",
+   "text": "The two dashed arcs are the deep hall's wall, which runs on under the corridor floor. People walk over them: neither corridor is shut.",
+   "applies_to": {
+    "box": [
+     980,
+     962,
+     1068,
+     986
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-opening",
+   "text": "The round hole in the ring is the shaft of lift @094, with its door _i9i on the west side. The opening is 10 px, as wide as the lane that runs through the ring (3 yalm in the brief); svgq doors calls it narrow because the door's box is 25.6 px, wider than the bridge that leads to it. The deep floor is drawn on through the hole. The place needs a lift landmark to make sense.",
+   "applies_to": {
+    "box": [
+     1008,
+     1008,
+     1040,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "loop-zone-lines",
+   "text": "The zone lines z09s and z09w cross the two long sides of the loop corridor at x 1136. The corridor's floor runs on past them in the data and in the game's map, so the loop is drawn whole as plain floor, with no context piece and no open end.",
+   "applies_to": {
+    "box": [
+     1083,
+     851,
+     1197,
+     941
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Four room walls have a doorway of 10 px where the game's map draws the corridor open at full width. The data shows the wall there, so it is drawn. The gap between the two eastern rooms is real too, and the game's map leaves it out: there is no way from one to the other except the loop.",
+   "applies_to": {
+    "box": [
+     966,
+     838,
+     1084,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+    "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+    "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+    "trim.json": "322add761be49a84236e444b99dab2930955dc5e",
+    "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+   },
+   "outputs": {
+    "drawing.svg": "bfc34ac322135055fd3c417fefb49f2bc178db81"
+   }
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "tower",
+   "why": "the entrance corridor, the round hall and the rooms round it",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      238,
+      238,
+      274,
+      274
+     ],
+     "h": [
+      -1.2,
+      -0.5
+     ],
+     "why": "unseen collision plate at -0.8 over the open shaft of the round hall; the shaft goes down to the map below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209.5,
+      209,
+      303,
+      303
+     ],
+     "h": [
+      3,
+      20.5
+     ],
+     "why": "cornices, door lintels and wall and ceiling tops in the rooms and the round hall; their floor is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      188,
+      244,
+      209.6,
+      272
+     ],
+     "h": [
+      3,
+      6
+     ],
+     "why": "cornice of the level part of the entrance corridor; its floor is at 0"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and wall tops over the rooms, the hall and the corridor"
+    }
+   ]
+  }
+ ]
+}

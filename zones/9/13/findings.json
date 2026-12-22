@@ -1,0 +1,29 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/13",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:15Z",
+   "reviewed": {
+    "decor.svg": "d5119b62183b4092f3e04010d5b578448066dcc7",
+    "drawing.svg": "882480fa4422afe7e1f26068c549306a895e9a42",
+    "labels.json": "2842eb70a053b770402b33c7e7461be189e6741f",
+    "map.svg": "62b53a252ba3054ae1b0ce36359fd4c5e80d9d09"
+   },
+   "coverage": {
+    "F-7": "room and neck follow the floor; the hole at drop_u is open in the data and marked as a drop",
+    "G-7": "both rooms, the necks and the hall's west side follow the floor; door frames as narrow as in the height map",
+    "G-8": "corridor and south room follow the floor; the wall ends at 923,1030 and 933,1030 are the door frame",
+    "H-7": "the two halls are apart, as in the data and the game's map; the lift rings sit on the shafts; the label Lift is clear of the walls, only the grid's vertical line passes behind its i",
+    "I-7": "mirror of the west side: rooms, necks and hall follow the floor; hole at drop_w marked as a drop",
+    "I-8": "corridor and south room follow the floor; the wall ends at 1115,1030 and 1125,1030 are the door frame",
+    "J-7": "room and neck follow the floor; the hole at drop_v is open in the data and marked as a drop"
+   },
+   "summary": "Two mirrored lift halls with their side rooms and corridors on one floor. Walls, floor and door openings match the heights, the texture and the 3D views, and the composition is that of the game's map. The lifts and the four one-way drops it leaves out are added and readable. No fault found."
+  }
+ ],
+ "findings": []
+}

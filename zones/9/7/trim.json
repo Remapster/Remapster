@@ -1,0 +1,11 @@
+{"format": "remapster-trim/1", "layers": [
+ {"name": "halls", "why": "the one storey of this map: rooms, corridors, the stairs in the north-west and the round lift hall",
+  "target": [{"source": "main"}],
+  "ops": [
+   {"op": "cut", "above": 3, "why": "the ceilings of the rooms, corridors and round hall, and the lift's frame above its kerb"},
+   {"op": "notfloor", "box": [241, 241, 271, 271], "h": [-40, -33], "why": "beams and vault ledges under the floor of the round hall, in the ceiling of the storey below"},
+   {"op": "notfloor", "box": [251.5, 251.5, 260.5, 260.5], "h": [-30.5, 1], "why": "the stone frame round the lift: its rings at -24 and -16 and the ledges of its pillars"},
+   {"op": "notfloor", "box": [241, 209, 284, 303], "h": [-29.5, 19], "why": "tops of wall mouldings, capitals and walls; the floor of these rooms is at -32, the dais in the north at -30"},
+   {"op": "notfloor", "box": [209, 241, 241, 271], "h": [-29.5, 19], "why": "tops of wall mouldings and walls in the two west rooms and their hall; the floor is at -32"},
+   {"op": "notfloor", "box": [212.6, 212.6, 225.8, 226], "h": [-20.2, -18.4], "why": "the moulding along the walls at the corridor's bend; the floor there is at -24"}
+  ]}]}

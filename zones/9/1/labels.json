@@ -1,0 +1,61 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1359.76,
+          896.04
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 72,
+        "length": 84
+      },
+      "id": "exit.zone_line:z090",
+      "label": {
+        "align": "left",
+        "offset": [
+          184,
+          0
+        ],
+        "text": "Beaucedine Glacier",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 111
+      },
+      "note": "gamemap: printed at (1680, 896), with this spelling; exits.json has \"Beaucidine Glacier\"",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "id": "door.lift-090",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1024,
+          1024
+        ]
+      },
+      "label": {
+        "text": "Lift",
+        "offset": [
+          98,
+          95.2
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "note": "brief: lift @090 to map 9/0 (Ways to the other maps); the game map prints no name. No room for it in the hall, upright or turned, so it stands outside with a leader. F003",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "attach": "left",
+        "start": "dot"
+      }
+    }
+  ],
+  "units": "px"
+}

@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (hall 0.998, shaft 1.000; all floor 0.998); marked not floor, in none of these shares: 515.9 m.u.² of reached floor: hall.ops[0] 484.7 (wall mouldings, lamp stands, ceiling slabs (14) and the beams and rim of the dome (16 to 20): the rooms and the hall have their only floor at 0); shaft.ops[0] 31.2 (the wall moulding at -12 and the rings of the lift's frame at -8, no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "921e79801acd0e8f71373449dbc9070560a2a338",
+    "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+    "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-gap",
+   "applies_to": {
+    "box": [
+     241.5,
+     241.5,
+     270.5,
+     270.5
+    ]
+   },
+   "text": "The round hall is a well. At height 0 stand ledges at the mouths of the wings, a bridge from the north (u 254 to 258) and a ring round the lift. Between them nothing is drawn, so the hall pictures show the shaft floor 16 yalms below. The walkable data still has floor at -0.6 to -0.8 all across this gap, on a surface that is not drawn. The game's map draws one plain disc. It is not known whether people can cross the gap in play.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-rim",
+   "applies_to": {
+    "box": [
+     241.5,
+     241.5,
+     270.5,
+     270.5
+    ]
+   },
+   "text": "The hall's rim is traced from the shaft wall at -16 (city_deepest_line_yalm 20), as one near-closed circle that also runs under the ledges and across the mouths of the wings. It fits the circle on the game's map. Leave the wing mouths open where the floor goes through.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-hole",
+   "applies_to": {
+    "box": [
+     251,
+     251,
+     261,
+     261
+    ]
+   },
+   "text": "The white hole in the middle of both layers is the lift @090 to map 9/0. The platform is not in the drawn geometry, so no trim can show it. It is a lift, not a wall or a pit.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "passage-walls",
+   "applies_to": {
+    "box": [
+     304,
+     207,
+     356,
+     228
+    ]
+   },
+   "text": "The passage to Beaucedine climbs from 0 to 16. The tracer gives no wall lines for u 307 to 332 and 338 to 349, nor for most of the leg that turns north at u 349 to 355, and no setting tried brought them. Both sides are walled: take them from the floor's edge (v 221 and 227, then u 349 and 355). The floor's straight end at v 208 is the way out.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "passage-turn",
+   "applies_to": {
+    "box": [
+     340,
+     205,
+     356,
+     228
+    ]
+   },
+   "text": "The data has the passage turning north at u 349 to 355; the game's map fades it out straight to the east instead. The trim keeps the turn, since it is walkable floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shaft-layer",
+   "applies_to": {
+    "box": [
+     241.5,
+     241.5,
+     270.5,
+     270.5
+    ]
+   },
+   "text": "The shaft layer is the round floor at -16 right under the hall. The game's map of this place does not draw it apart, and the floor goes on into map 9/0. It is a layer because it is walkable floor under other floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trim removes no shape that the game's map draws: only ceilings, the dome with its beams, and walls more than 3 yalms over the floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "921e79801acd0e8f71373449dbc9070560a2a338",
+    "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+    "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+   },
+   "outputs": {
+    "trim.json": "e321c9752f7672c29ca51ffd2a2d22c3fdd27f18"
+   }
+  }
+ ]
+}

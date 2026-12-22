@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e5f36d38647fccbe288fc9d1f5ba4426797c48c3",
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "ededabe4ce4300b23b10398e93a11aa2996c0de9",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "35fa94308cbc55c753b0610798e7be9a125ffd58",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e5f36d38647fccbe288fc9d1f5ba4426797c48c3",
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "ededabe4ce4300b23b10398e93a11aa2996c0de9",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "35fa94308cbc55c753b0610798e7be9a125ffd58",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-spelling",
+   "text": "The exit label reads 'Beaucedine Glacier', as the game's own map prints it. exits.json and the brief spell it 'Beaucidine'; that generated name looks like a typo at its source.",
+   "applies_to": {
+    "box": [
+     656,
+     1360,
+     928,
+     1530
+    ]
+   },
+   "for": [
+    "reviewer",
+    "owner"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-circle",
+   "text": "Known difference: the game's map draws the round hall as a full circle. The drawing shows the real ledges and the open shaft instead. No line is added across the passages, since it would read as a wall.",
+   "applies_to": {
+    "box": [
+     954,
+     954,
+     1094,
+     1094
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-sign",
+   "text": "The two squares, one in the other, and the name Lift mark the lifts @097, @098, @099 and @09a, as on 9/4. The game's map draws and names none of them. The three open pits keep only their own walls.",
+   "applies_to": {
+    "box": [
+     838,
+     838,
+     1210,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "e5f36d38647fccbe288fc9d1f5ba4426797c48c3",
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "ededabe4ce4300b23b10398e93a11aa2996c0de9",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "35fa94308cbc55c753b0610798e7be9a125ffd58",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   },
+   "outputs": {
+    "decor.svg": "3d68ba2d88c650f39df92c794eb1d69bd416c38d",
+    "labels.json": "778d64a7556d972c81533d26a3291559bd583230"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "e5f36d38647fccbe288fc9d1f5ba4426797c48c3",
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "ededabe4ce4300b23b10398e93a11aa2996c0de9",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "35fa94308cbc55c753b0610798e7be9a125ffd58",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   },
+   "outputs": {
+    "decor.svg": "7fff43b338721ec674b0ea895a25338ff70ed7df",
+    "labels.json": "9583ad631aa9083dd671b26e3a1c9e5f78cb13a1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "hall",
+   "why": "the boss hall at -48 with its platforms, and the rooms and corridors around it, as the game's map draws them; also the stair corridor going down to -64 in the west",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -64.2,
+      -12.0
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      224,
+      208,
+      288,
+      272
+     ],
+     "h": [
+      -64.2,
+      -50.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      204.4,
+      244.6,
+      208.1,
+      251.4
+     ],
+     "h": [
+      -64.2,
+      -40
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the hall, rooms and corridors"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "rift_waku"
+     ],
+     "why": "the open arch rings of the two lift shafts, stacked over the lift platforms; they hide the platforms' edge"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "rift_waku"
+     ],
+     "why": "the arch rings of the lift shafts are ornament, nobody stands on them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223.9,
+      207.9,
+      288.1,
+      272.1
+     ],
+     "h": [
+      -36.5,
+      -12
+     ],
+     "why": "ledges, beams and wall tops high on the hall's walls; the highest real floor here is the head of the side stairs at -37"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223.9,
+      207.9,
+      288.1,
+      272.1
+     ],
+     "h": [
+      -50.2,
+      -49.8
+     ],
+     "why": "wall mouldings and the underside rim of the stage; the lowest real platform is at -49.6"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      193,
+      177,
+      319,
+      208
+     ],
+     "h": [
+      -34.7,
+      -33.8
+     ],
+     "why": "ceiling beams of the small rooms, whose floor is at -48"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      193,
+      177,
+      319,
+      220
+     ],
+     "h": [
+      -44.2,
+      -42.1
+     ],
+     "why": "tops of the corridors' wall columns, floor at -48"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180.5,
+      180,
+      194,
+      191.6
+     ],
+     "h": [
+      -44.2,
+      -42.1
+     ],
+     "why": "tops of the wall columns in the north-west corner, floor at -48"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      318,
+      180,
+      331.5,
+      191.6
+     ],
+     "h": [
+      -44.2,
+      -42.1
+     ],
+     "why": "tops of the wall columns in the north-east corner, floor at -48"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180.5,
+      240,
+      194,
+      251.5
+     ],
+     "h": [
+      -20.2,
+      -18.1
+     ],
+     "why": "tops of the wall columns in the south-west corner, floor at -24"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      318,
+      240,
+      331.5,
+      251.5
+     ],
+     "h": [
+      -20.2,
+      -18.1
+     ],
+     "why": "tops of the wall columns in the south-east corner, floor at -24"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "bos_ten01"
+     ],
+     "why": "the hall ceiling at -18; the cut alone leaves slivers of it on the north wall"
+    }
+   ]
+  },
+  {
+   "name": "pit",
+   "why": "the paved floor at -64 under the hall's platforms, and the stair corridor that goes down west of it, where it passes under the upper west corridor",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      224,
+      208,
+      288,
+      272
+     ],
+     "h": [
+      -64.2,
+      -60
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      172,
+      212,
+      224,
+      260
+     ],
+     "h": [
+      -64.2,
+      -47.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the platforms, towers and ceiling over the pit, and the vault and upper corridor over the stair corridor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      178,
+      176,
+      208,
+      206
+     ],
+     "h": [
+      -50,
+      -10
+     ],
+     "why": "the north-west room and its corridor: they belong to the hall layer"
+    }
+   ]
+  }
+ ]
+}

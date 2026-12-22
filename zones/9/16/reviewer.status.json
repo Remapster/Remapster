@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "5fa28a0d0e7c76a4aa57cd8de0a34739ad2117fd",
+      "drawing.svg": "bfc34ac322135055fd3c417fefb49f2bc178db81",
+      "labels.json": "e26b08ff6f498d04eb78afc6d2dbdce59c794355",
+      "map.svg": "3358409da21e1c3ba1ab79e6cfad603a5a2a7038"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "data",
+       "cell": "H-8",
+       "severity": "high",
+       "category": "missing",
+       "title": "Three of the four groups of rooms, and the way to Beaucedine Glacier, are not in this map's data"
+      },
+      {
+       "id": "F002",
+       "agent": "decorator",
+       "cell": "H-8/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The dot of the Lift leader makes a target of the lift's circle"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+      "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+      "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+     },
+     "cartographer": {
+      "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+      "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+      "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+      "trim.json": "322add761be49a84236e444b99dab2930955dc5e",
+      "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+     },
+     "decorator": {
+      "drawing.svg": "bfc34ac322135055fd3c417fefb49f2bc178db81",
+      "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+      "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+      "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+      "trim.json": "322add761be49a84236e444b99dab2930955dc5e",
+      "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-22",
+   "why": "zone review 1.1",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "5fa28a0d0e7c76a4aa57cd8de0a34739ad2117fd",
+      "drawing.svg": "bfc34ac322135055fd3c417fefb49f2bc178db81",
+      "labels.json": "9cf5a6fa9b800a9717242d89beff88e44d1da225",
+      "map.svg": "a7ad5dbe9835378b18e9f6b9e6b5770b3a825434"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    1
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+      "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+      "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+     },
+     "cartographer": {
+      "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+      "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+      "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+      "trim.json": "322add761be49a84236e444b99dab2930955dc5e",
+      "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+     },
+     "decorator": {
+      "drawing.svg": "bfc34ac322135055fd3c417fefb49f2bc178db81",
+      "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+      "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+      "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+      "trim.json": "322add761be49a84236e444b99dab2930955dc5e",
+      "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 completed: review 1: no open med+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 started: zone review 1.1; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
+  }
+ ]
+}

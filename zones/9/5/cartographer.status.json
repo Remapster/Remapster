@@ -1,0 +1,283 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-hall-shaft",
+   "text": "The game's map fills the round hall as one plain floor. Here only the landing, the bridge, the ring and the lift disc are floor; the rest of the circle is an open shaft, left without floor like the pits. Their edges are drops.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-disc",
+   "text": "The disc inside the ring is the lift (its floor is not in the pictures). The line round it is the drop when the lift is away; it is open to the north at gate _i9g, where people board.",
+   "applies_to": {
+    "box": [
+     1008,
+     1008,
+     1040,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-pits",
+   "text": "The outlined areas without floor beside the three galleries are pits open to the storey below, darker on the game's map. The outer line is the far wall, the inner line the parapet of the walkway. Marker map_j lies in the east pit; no floor is drawn under it.",
+   "applies_to": {
+    "box": [
+     1095,
+     966,
+     1133,
+     1083
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-pit-south",
+   "text": "Open pit, as open-pits.",
+   "applies_to": {
+    "box": [
+     966,
+     1095,
+     1083,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-pit-west",
+   "text": "Open pit, as open-pits; people walk round it on the west side.",
+   "applies_to": {
+    "box": [
+     853,
+     1030,
+     890,
+     1083
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "drop-hole",
+   "text": "The small square is a real hole where people drop to the storey below (marker drop_k). The game's map does not draw it. The floor fill runs on under it so that the marker stands on floor.",
+   "applies_to": {
+    "box": [
+     985,
+     1177,
+     999,
+     1191
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stair-stand-west",
+   "text": "The lines are the sides of a stair and of a stand about 2 yalm high, with a tall device against the north wall. People go up from the south, where the lines are open. The game's map leaves it out.",
+   "applies_to": {
+    "box": [
+     849,
+     963,
+     879,
+     994
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stair-stand-east",
+   "text": "As stair-stand-west: a stand with a low drum-shaped device against the east wall, the stair open to the west.",
+   "applies_to": {
+    "box": [
+     1181,
+     977,
+     1213,
+     1007
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-cut",
+   "text": "The corridor goes on west into map 9/6 at the foot of a stair, so its end is open and fades.",
+   "applies_to": {
+    "box": [
+     866,
+     848,
+     900,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gallery-stair",
+   "text": "The stairs from map 9/6 climb along the north wall of the east pit and arrive on the gallery at (1133, 973). The parapet is open there, and the short piece of floor west of it, with a line on its south side, is the head of these stairs. The rest of the pit has no floor. The game's map does not show this way.",
+   "applies_to": {
+    "box": [
+     1105,
+     964,
+     1136,
+     983
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "one-line-walls",
+   "text": "Walls about 1 yalm thick at the doors, and the parapets, are one line each, so some lines lie 1 to 3 px off the edge of the data's floor. The half pillars along the corridors are left out, as on the game's map.",
+   "applies_to": {
+    "box": [
+     838,
+     851,
+     1210,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   },
+   "outputs": {
+    "drawing.svg": "2eb22327706bf6bb449ef3d22da9605b2d0f0dac"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   },
+   "outputs": {
+    "drawing.svg": "6c6ce18f5df467fcc799efb309318c2caf4b47ed"
+   }
+  }
+ ]
+}

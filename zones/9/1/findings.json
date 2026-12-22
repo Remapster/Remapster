@@ -1,0 +1,182 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/1",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:14Z",
+   "reviewed": {
+    "decor.svg": "91b68b6bd6bf3b1e8d04fc66f750e7c3098b2d98",
+    "drawing.svg": "62d9588869161e46339a55549a339f0758e3ead4",
+    "labels.json": "fe311bfec7f81c1d425b8367d3fa5a657ab4b860",
+    "map.svg": "3f120bc62584b87a33e4331409cd6e7bde4c526d"
+   },
+   "coverage": {
+    "H-7": "north wing: four rooms, their doors and alcoves fit the heights; both lower rooms open to the hall; clean",
+    "I-7": "the passage and its corner fit the floor; pilasters left out as they should be; clean",
+    "J-7": "the passage runs straight, both walls whole; the climb is under one step or so of tone, so its even colour is fine",
+    "K-7": "open at z090 and fades to the east as on the game's map; arrow and label clear and spelled as printed there; the turn north past the zone line is left out, accepted",
+    "G-8": "west wing: four rooms, doors and both ways to the hall open; clean",
+    "H-8": "ledges, bridge, ring, pit and lift fit the heights; the 3D view shows parapets and a real pit; the dashed arcs are the shaft wall under the ledges, as the rules have it; two wall ends poke out, see the finding",
+    "I-8": "east wing: four rooms, passage door open; the north-west room has no way to the hall in the data either; clean",
+    "H-9": "south wing: four rooms, doors and both ways to the hall open; clean"
+   },
+   "summary": "The map is right and usable. From the Beaucedine passage a player goes through the east, south, west and north wings in turn, by the ledges in the round hall, and over the bridge to the lift; I traced that way on the drawing and nothing shuts it. Walls, openings, passage and exit label fit the data and the game's map. Only two blemishes are left."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:28Z",
+   "reviewed": {
+    "decor.svg": "91b68b6bd6bf3b1e8d04fc66f750e7c3098b2d98",
+    "drawing.svg": "62d9588869161e46339a55549a339f0758e3ead4",
+    "labels.json": "83c67f7e7cf2ce5ae499ef3cfa7d811030139fbf",
+    "map.svg": "5f9c5f71368c3801b1568c6a2d51bfc854c7226c"
+   },
+   "coverage": {
+    "H-7": "four rooms of the north wing, doors open; as before, clean",
+    "I-7": "the passage and its corner; as before, clean",
+    "J-7": "the passage straight, both walls whole; clean",
+    "K-7": "open at z090, fades to the east, arrow clear; F002 is about the data only",
+    "G-8": "four rooms of the west wing, doors open; as before, clean",
+    "H-8": "the lift is named by a leader from its middle; the leader's four crossed lines are fine, since no nearer place is free and it reads at once; the sharp wall tips of F001 are still there",
+    "I-8": "four rooms of the east wing, doors open; the leader passes clear of the south-west room; clean",
+    "H-9": "four rooms of the south wing, doors open; the leader passes clear of the north-east room; clean"
+   },
+   "summary": "The map is right and usable, and the lift now has its name. The drawing is as it was at the last review: the way from the passage through the four wings to the lift is open, and walls and exit label fit the data and the game's map. Two low blemishes stay open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "H-8/a1",
+   "box": [
+    980,
+    980,
+    1070,
+    1068
+   ],
+   "ids": [
+    "wall-tf40b9",
+    "wall-tf060a",
+    "wall-tf4a2a",
+    "ledge-t75f54"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Sharp wall tips and one line end poke out at the hall's ledges",
+   "text": "Where two wings meet at the hall, wall-tf40b9 (984, 984), wall-tf060a (984, 1064) and wall-tf4a2a (1064, 1064) end in one very sharp point, whose drawn tip runs about 2 px past the rim as a black spike on the ledge. In the height map the wall between the wings is blunt there and its sides are curved. A short flat end of 2 to 3 px in place of the single point would do. At (1066, 986) the end of ledge-t75f54 pokes about 1 px through wall-t675ca to the outside: end it on the middle of that wall's line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer has not run since; the three sharp tips and the end of ledge-t75f54 at (1066, 986) are as they were."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "data",
+   "cell": "K-7/a3",
+   "box": [
+    1541,
+    856,
+    1747,
+    945
+   ],
+   "ids": [
+    "exit.zone_line:z090"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "exits.json spells the zone Beaucidine",
+   "text": "exits.json and the brief have \"Beaucidine Glacier\" for zone 111; the game's map prints \"Beaucedine Glacier\". The label on this map is already right, since the decorator took the printed name. The zone name in the data should be put right, so that other maps do not take the wrong spelling.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json and the brief still have Beaucidine; the label on the map is right."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The lift is now named \"Lift\" (type door). There is no room for the name in the hall: turned on its side in the widest part of the well it touched the ledge and the rim. It stands on the open paper south-east of the hall, with a leader to the lift. The leader crosses the lift's ring, one ledge and the wall point at (1064, 1064), more lines than the rule allows; it then runs clear between the east and south wings.",
+     "changed": [
+      "door.lift-090"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "\"Lift\" stands on open paper south-east of the hall, with a leader that starts in the lift. The leader crosses more lines than the rule allows, but the pit beside the ring is too narrow for the name, and the spots nearer the hall lie on rooms. It touches no room of the wings and cannot be taken for a wall."
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    1003,
+    1003,
+    1045,
+    1045
+   ],
+   "ids": [
+    "lift-090"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "The lift has no name",
+   "text": "Lift @090 in the round hall is the way down from this map, but only a thin circle marks it. The same kind of lift is named on 9/2, 9/7 and 9/16. Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
+   "status": "fixed"
+  }
+ ]
+}

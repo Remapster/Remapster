@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (halls 0.997; all floor 0.997); marked not floor, in none of these shares: 602.2 m.u.² of reached floor: halls.ops[4] 357.5 (wall ledges, door heads, pillar and machine tops; the highest real floor is the stair tops at 2.1); halls.ops[5] 92.1 (invisible collision over the open lift shaft; the stone ring itself is at 0.2 to 0.4); halls.ops[6] 55.3 (invisible collision over the open shaft east of the bridge); halls.ops[7] 47.7 (invisible collision at -0.8 over the open shaft west of the bridge); halls.ops[8] 23.5 (beams and feet of the lift frame under the ring); halls.ops[9] 8.5 (floor inside the solid stair base, under the stair top); halls.ops[10] 8.1 (floor inside the solid stair base, under the stair top); halls.ops[11] 9.5 (invisible collision over the open shaft between landing, bridge and ring); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-hall-circle",
+   "text": "The game's map draws the round hall as a full plain circle. In the data most of it is an open lift shaft: people walk only on the landing, the bridge and the stone ring. The hall's round wall shows in the picture as a thin circle, about 14.3 map units in radius around (256, 256), but gets no traced wall line; draw it by hand. The walkable data also has an invisible floor over the shaft (h -0.9 to 0), which the trim marks as not floor.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-pits",
+   "text": "The blank parts beside the walkways are open pits down to the storey below, which is on another map. Their far walls are kept. The game's map draws them as darker areas. The walkway edges there are drops, not walls.",
+   "applies_to": {
+    "box": [
+     273,
+     241,
+     286,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-pits-south",
+   "text": "Open pit north of the walkway, as open-pits.",
+   "applies_to": {
+    "box": [
+     241,
+     273,
+     271,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-pits-west",
+   "text": "Open pit in the middle and east of this room, as open-pits; people walk round it on the west side.",
+   "applies_to": {
+    "box": [
+     213,
+     257,
+     223,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "drop-hole",
+   "text": "The small square opening in this room's floor is a real hole with a low carved rim, where one drops down (marker drop_k is near it). The game's map does not draw it.",
+   "applies_to": {
+    "box": [
+     245,
+     293,
+     251,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-cut",
+   "text": "The corridor's west end at x 224 is where this map's data stops, at h -8 at the foot of a flight of stairs. It goes on into map 9/6: leave the end open, although the preview traces a line across it.",
+   "applies_to": {
+    "box": [
+     223,
+     212,
+     239,
+     220
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stair-daises",
+   "text": "In the north-west and north-east rooms a short stair climbs about 2 yalm to a raised stand against the wall, with a tall device in the first and a low drum-shaped one in the second. The traced lines inside these rooms are the sides of the stairs.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape that the game's map draws. It removes ceilings, upper walls, the arch over the way into the round hall, and the ceilings of two rooms of the storey below at (232, 248) and (248, 232), which the game's map does not draw here.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   },
+   "outputs": {
+    "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de"
+   }
+  }
+ ]
+}

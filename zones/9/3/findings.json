@@ -1,0 +1,122 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:17Z",
+   "reviewed": {
+    "decor.svg": "3d68ba2d88c650f39df92c794eb1d69bd416c38d",
+    "drawing.svg": "e5f36d38647fccbe288fc9d1f5ba4426797c48c3",
+    "labels.json": "778d64a7556d972c81533d26a3291559bd583230",
+    "map.svg": "6c4b84ce902b4c0e531fa1684ad3696ca2685c63"
+   },
+   "coverage": {
+    "I-8": "four rooms, passages and doors match the texture; pit without floor, lift emblem clear; door _i9v is a flat slab at the pit, so no opening is needed",
+    "H-9": "four rooms, passages and doors match the texture; pit without floor, lift emblem clear; door _i9w is a flat slab at the pit, so no opening is needed",
+    "F-8": "corridor and its corner follow the texture, open into G-8; the small pillars are left out on purpose",
+    "F-9": "straight climbing corridor, both walls closed and on the floor's edge",
+    "H-7": "four rooms, passages and doors sit on the texture; pit without floor, lift emblem clear; door _i9u is a flat slab at the pit, so no opening is needed",
+    "G-8": "rooms, wide north passage, doors and the solid wall between the two east rooms match texture and game map",
+    "H-8": "both ledges, the shaft without floor and all passages follow the texture; walls join",
+    "F-10": "walls end at the zone line, the way beyond fades as on the game map, the arrow starts under it; label is clear and spelled as the game map prints it"
+   },
+   "summary": "The map reads well: the corridor from Beaucedine Glacier, four blocks of four rooms, and the round hall with its ledges round the open shaft all sit on the texture and heights. Every room is open at its doors and the exit is clear. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:28Z",
+   "reviewed": {
+    "decor.svg": "7fff43b338721ec674b0ea895a25338ff70ed7df",
+    "drawing.svg": "e5f36d38647fccbe288fc9d1f5ba4426797c48c3",
+    "labels.json": "9583ad631aa9083dd671b26e3a1c9e5f78cb13a1",
+    "map.svg": "5b568a8c32a3bdf4fceb8c46bf1569fb90ca4435"
+   },
+   "coverage": {
+    "H-7": "lift is two squares and named Lift beside its room; the pit keeps only its own wall, so the two no longer look alike; door _i9u is a flat slab at the pit",
+    "G-8": "lift is two squares, clear of its walls and doors; its name stands just below the room; rooms unchanged",
+    "H-8": "round hall, ledges and shaft unchanged and right",
+    "F-8": "corridor and its corner unchanged and right, open into G-8",
+    "F-9": "straight corridor, both walls closed; unchanged",
+    "I-8": "lift is two squares, its name just east of the room; the pit keeps only its own wall; door _i9v is a flat slab at the pit",
+    "H-9": "lift is two squares, its name just west of the room; the pit keeps only its own wall; door _i9w is a flat slab at the pit",
+    "F-10": "exit open at the zone line, the way beyond fades, arrow starts under it; unchanged"
+   },
+   "summary": "The four lifts are now drawn as two squares and named Lift, and the three pits keep only their own walls, so the two cannot be mixed up. Walls, floors, doors and the exit are unchanged and right. Nothing is left open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The four lifts are now two squares, 30 and 14 px, without hub and arms. Each has the label Lift (type door) beside its room, without a leader. The three pit-rim squares are gone; the pits keep their own walls.",
+     "changed": [
+      "lift-north",
+      "lift-north-inner",
+      "lift-east",
+      "lift-east-inner",
+      "lift-south",
+      "lift-south-inner",
+      "lift-west",
+      "lift-west-inner",
+      "lift.north",
+      "lift.east",
+      "lift.south",
+      "lift.west",
+      "pit-rim-north",
+      "pit-rim-east",
+      "pit-rim-south"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four lifts are squares of 30 and 14 px centred in their rooms, without hub and arms. Each has a clear Lift label just outside its room, near enough to need no leader. The three inner pit squares are gone and the pits' own walls stay."
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    838,
+    838,
+    1210,
+    1210
+   ],
+   "ids": [
+    "lift-west",
+    "lift-north",
+    "lift-east",
+    "lift-south"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "Four lifts have no name and another sign than on 9/4",
+   "text": "Lifts @099 (864, 1056), @097 (1056, 864), @098 (1184, 1056) and @09a (992, 1184) go down to 9/4. 9/4 draws them as two squares, one in the other, and names each Lift. Here they are a wheel with four arms and no name, while the three open pits (992, 928), (1120, 992) and (1056, 1120) are drawn as squares in squares, which is 9/4's sign for a lift. A player coming from 9/4 takes the pits for the lifts. The platforms are square and fill their rooms. Right: draw the four lifts as 9/4 does (squares of 30 and 14 px), without hub and arms. Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off). With that, the thin inner squares pit-rim-north, pit-rim-east and pit-rim-south should go, so that a pit does not look like a lift; the pits' own walls stay.",
+   "status": "fixed"
+  }
+ ]
+}

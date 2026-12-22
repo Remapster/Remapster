@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "581bae5b69235fded5d1826fc0e3d6fb8af1e8a0",
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "27ab0ef9458bccca7f4dcb0777380a19a823ad7b",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-ring-across-arms",
+   "text": "The game's map draws the round hall as a closed circle, across the mouths of its four arms too. Those four arcs are decor (hall-ring-n, -e, -s, -w), in the thinner brown decoration line so that they do not read as walls: the hall is open to each arm.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "beaucedine-exit-no-link",
+   "text": "exits.json lists no exits, so the label and arrow to Beaucedine Glacier were made from the game's map. The label has no link: no file here gives the zone id to put in it.",
+   "applies_to": {
+    "box": [
+     800,
+     1376,
+     1080,
+     1596
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "581bae5b69235fded5d1826fc0e3d6fb8af1e8a0",
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "27ab0ef9458bccca7f4dcb0777380a19a823ad7b",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   },
+   "outputs": {
+    "decor.svg": "cb7de359412b14db98562d36ee2bdae50504cf54",
+    "labels.json": "bc7ea0d3251bffd4caea24b3838f60d781d4f059"
+   }
+  }
+ ]
+}

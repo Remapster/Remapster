@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "56837c3b579feaa8659b60481329c8e2441497f5",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "eb5ae5853c9c7fc8a63b5df8628e60ccc1750ab6",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "scope-north-rooms",
+   "text": "Following note north-rooms-only, the map holds only the two north rooms and their corridors up to the warps. The round hall, its arms, both wings, the south rooms and the glacier passage of round 1 are gone, though the game's map draws them. Any decor or label placed on them goes too, with the label Beaucedine Glacier.",
+   "applies_to": {
+    "box": [
+     832,
+     836,
+     1216,
+     1380
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-corridor-ends",
+   "text": "Three corridors end open on purpose, at the warps: south at (992, 928), east at (1136, 864) and east at (1136, 928). No floor is drawn past a warp, as note north-rooms-only asks.",
+   "applies_to": {
+    "box": [
+     976,
+     848,
+     1140,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "loop-end-left-out",
+   "text": "In 3D the two east corridors join east of x 1136. A player meets a warp first from either side, so that end is left out, as in the surveyor's cut loop-end-cut.",
+   "applies_to": {
+    "box": [
+     1136,
+     848,
+     1200,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "narrow-doors",
+   "text": "Three doorways 10 px wide, at (992, 890), (1082, 864) and (1082, 928), are measured. The game's map draws them as wide as the corridor.",
+   "applies_to": {
+    "box": [
+     960,
+     834,
+     1090,
+     958
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "56837c3b579feaa8659b60481329c8e2441497f5",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   },
+   "outputs": {
+    "drawing.svg": "02fb68c5b32a60566dcc4c1f0567d5c9887cc5b5"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "eb5ae5853c9c7fc8a63b5df8628e60ccc1750ab6",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   },
+   "outputs": {
+    "drawing.svg": "6b6440581347e1d207a7ae1728684c8bb70c3e48"
+   }
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "27ab0ef9458bccca7f4dcb0777380a19a823ad7b",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "southwest-wing-from-game-map",
+   "text": "The double room and the corridor to Beaucedine Glacier are not in this map's geometry or walkable floor. They are drawn from the game's map, with sizes taken from the matching measured rooms and corridors of the other wings; a copy of the same wing stands elsewhere in the zone data. The corridor's last part, y 1344 to 1392, is context and fades out. The game's map has the arrow and the name Beaucedine Glacier below it, although exits.json lists no exit.",
+   "applies_to": {
+    "box": [
+     878,
+     1090,
+     1024,
+     1396
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "arch-west-open",
+   "text": "The traced line across the archway at x 1024 (wall-t3cce4) is left out on purpose: in 3D it is an open arch, and the game's map runs on through it.",
+   "applies_to": {
+    "box": [
+     1014,
+     1168,
+     1034,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "openings-full-width",
+   "text": "Where a corridor meets a square room the geometry narrows to a doorway about 10 px wide. The corridors are drawn open at their full width there, as on the game's map. The thin gap between room and corridor walls is closed to one line.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-ring-open",
+   "text": "The game's map draws the round hall as a closed circle, across the mouths of its four arms. People walk through there, so the circle is open at each arm.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-warps",
+   "text": "The zone lines z09* and zi9* lie across the middle of corridors and lead to other places in Pso'Xja. The corridor runs on past each, as on the game's map, so no wall or end is drawn there.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "27ab0ef9458bccca7f4dcb0777380a19a823ad7b",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   },
+   "outputs": {
+    "drawing.svg": "581bae5b69235fded5d1826fc0e3d6fb8af1e8a0"
+   }
+  }
+ ]
+}

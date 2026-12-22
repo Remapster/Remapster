@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
+    "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
+    "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
+    "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sheet-walls",
+   "text": "Three doorways, at (966, 992), (1056, 965) and (1082, 992), are drawn open. In the 3D view a plain brick wall face stands in each of them, seen from both sides, and the traced lines run across. The walkable floor runs through all three without a break, and the game's map opens the west one, so all three are treated as ways through. Whether a player can pass the two east ones (1056, 965) and (1082, 992) is not proved: the game's map draws them closed. If they are shut, close the east room's wall there.",
+   "applies_to": {
+    "box": [
+     960,
+     960,
+     1088,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "east-side",
+   "text": "The stairs east of the east room and the passage from that room to the east lift room are not on the game's map. They are in the floor data and are drawn on purpose.",
+   "applies_to": {
+    "box": [
+     1028,
+     928,
+     1244,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-shafts",
+   "text": "The empty space between the round wall and the ring in each lift room is the open shaft, not missing floor. The game's map fills the whole circle. The disc inside the ring is the lift: it is drawn as floor, and the ring is open to the walkway.",
+   "applies_to": {
+    "box": [
+     900,
+     836,
+     1148,
+     956
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-door-width",
+   "text": "The doors check calls _i9k and _i9m narrow. The opening is 16 px, as wide as the walkway that leads to it; the door boxes of 25.6 px are wider than the walkway.",
+   "applies_to": {
+    "box": [
+     944,
+     900,
+     1104,
+     916
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "floor-holes",
+   "text": "The small square in the middle of each side room is a hole down to a room about 16 yalms below, so it has no floor. The markers drop_p and drop_q stand at the holes.",
+   "applies_to": {
+    "box": [
+     920,
+     1048,
+     1128,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-end",
+   "text": "The walls end at the zone line (v 1360) and the corridor fades out straight on, as on the game's map. The data turns east at v 1395 to 1421, past the exit: left out on purpose.",
+   "applies_to": {
+    "box": [
+     1072,
+     1356,
+     1156,
+     1424
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stairs-ends",
+   "text": "Both stairs are cut by the data at u 832 and u 1216. They go on in the next map; the 28 px past each cut are a faded stub, not measured on this map.",
+   "applies_to": {
+    "box": [
+     804,
+     976,
+     1244,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
+    "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
+    "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
+    "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   },
+   "outputs": {
+    "drawing.svg": "1efa7afc49554a15279dd199772b7924fa559dcc"
+   }
+  }
+ ]
+}

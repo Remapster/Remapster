@@ -1,0 +1,183 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "1e13a875d76453081022a2f7221f39ef02c0bbfc",
+      "drawing.svg": "02fb68c5b32a60566dcc4c1f0567d5c9887cc5b5",
+      "labels.json": "bd2f70dd2d88b57f9adab0e811d015ae9589da1f",
+      "map.svg": "8983779c89c1dee82b5602ff277b081d853d0c05"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "data",
+       "cell": "G-11",
+       "severity": "low",
+       "category": "missing",
+       "title": "the exit to Beaucedine Glacier is not in the exit data"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     },
+     "cartographer": {
+      "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "trim.json": "56837c3b579feaa8659b60481329c8e2441497f5",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     },
+     "decorator": {
+      "drawing.svg": "02fb68c5b32a60566dcc4c1f0567d5c9887cc5b5",
+      "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "trim.json": "56837c3b579feaa8659b60481329c8e2441497f5",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "Bev",
+   "at": "2026-12-22",
+   "why": "Akaden's note: north rooms only (relayed by Bev)",
+   "new_notes": [
+    "surveyor:north-rooms-only",
+    "cartographer:north-rooms-only",
+    "decorator:north-rooms-only",
+    "reviewer:north-rooms-only"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "cd0a1528fdc88052a8862fd24beea43df0ae53dd",
+      "drawing.svg": "6b6440581347e1d207a7ae1728684c8bb70c3e48",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "69be8fd1220c855b151682cbad799ee3520450a8"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {
+      "cartographer:north-rooms-only": "556f580587ba",
+      "decorator:north-rooms-only": "04732433f677",
+      "reviewer:north-rooms-only": "28b339037e72",
+      "surveyor:north-rooms-only": "69409e81e3b9"
+     }
+    }
+   ],
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [
+     "surveyor:north-rooms-only",
+     "cartographer:north-rooms-only",
+     "decorator:north-rooms-only",
+     "reviewer:north-rooms-only"
+    ],
+    "notes": {
+     "surveyor:north-rooms-only": "69409e81e3b9",
+     "cartographer:north-rooms-only": "556f580587ba",
+     "decorator:north-rooms-only": "04732433f677",
+     "reviewer:north-rooms-only": "28b339037e72"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "surveyor.notes.json": "493165e463a12bd40e203c9e6d6460c767f700e6",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "eb5ae5853c9c7fc8a63b5df8628e60ccc1750ab6",
+      "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     },
+     "decorator": {
+      "decorator.notes.json": "1c678fedb803ee8b26acdcf1cdda7b3b0def4f3d",
+      "drawing.svg": "6b6440581347e1d207a7ae1728684c8bb70c3e48",
+      "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 completed: review 1: no open med+"
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-22",
+   "what": "loop 2 started: Akaden's note: north rooms only (relayed by Bev); first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
+  }
+ ]
+}

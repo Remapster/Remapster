@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b947c9ff1efebc1f2f8b0213b3d1701a8a514708",
+    "edges.geojson": "59be7d0f08814bd0a2be53d64bdae171df792041",
+    "features.geojson": "9681eb834955857b7d5875681ad12f7f3c4c547b",
+    "frame.json": "713566c3c59d9548c402ae2cfe01ee64a754c95f",
+    "trim.json": "f66b1ac3b41d3110664ed70d0978358132b686cd",
+    "walkable.geojson": "f762791bb3dce55b7d2d6858545e98a66b2a5c1a"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-mark",
+   "text": "The small circle inside the shaft ring and the label Lift are additions: the game's map leaves the round hall empty. They explain the ring, which is the edge of the open lift shaft (lift @093 in brief.md).",
+   "applies_to": {
+    "box": [
+     1000,
+     1006,
+     1048,
+     1076
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "dais-relief",
+   "text": "The small half round at the north wall of the dais is the carved stone relief that stands there. The game's map shows neither it nor the dais.",
+   "applies_to": {
+    "box": [
+     1048,
+     836,
+     1064,
+     850
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "no-names-no-water",
+   "text": "The game's map prints no names on this floor, only the zone title and the compass, and brief.md lists no water and no exits. One label and two small shapes are all the decor on purpose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "b947c9ff1efebc1f2f8b0213b3d1701a8a514708",
+    "edges.geojson": "59be7d0f08814bd0a2be53d64bdae171df792041",
+    "features.geojson": "9681eb834955857b7d5875681ad12f7f3c4c547b",
+    "frame.json": "713566c3c59d9548c402ae2cfe01ee64a754c95f",
+    "trim.json": "f66b1ac3b41d3110664ed70d0978358132b686cd",
+    "walkable.geojson": "f762791bb3dce55b7d2d6858545e98a66b2a5c1a"
+   },
+   "outputs": {
+    "decor.svg": "248040f97972161f7baa87275d767f06400ba52a",
+    "labels.json": "2b63959a22ed78e25a784fe330d5051422181646"
+   }
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{"format": "remapster-trim/1", "layers": [
+  {"name": "halls", "why": "the one floor of the map: the round hall, its four arms, the square rooms and the looping corridors",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "the ceilings of the rooms and corridors and the dome of the round hall"},
+           {"op": "notfloor", "box": [209, 209, 303, 303], "h": [3.7, 20], "why": "ledges of the wall mouldings (4 to 6 yalms), tops of the door columns (14) and the cornice of the dome (18 to 19.5): narrow strips high on the walls, no way up"}]}]}

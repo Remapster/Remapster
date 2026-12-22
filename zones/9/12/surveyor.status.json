@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (halls 0.994; all floor 0.994); marked not floor, in none of these shares: 783.1 m.u.² of reached floor: halls.ops[1] 264.2 (cornices and wall ledges high in the two lift domes, 4 to 20 yalms over the walkways: no way up); halls.ops[2] 108 (wall mouldings and pilaster tops of the halls and the corridor, 4 and 14 yalms up); halls.ops[3] 212.2 (invisible collision under the lift walkways: nothing is drawn there, it is the open shaft); halls.ops[4] 176.7 (invisible collision disc around the lift rings (their floor is at 0.24 and 0.4): open shaft); halls.ops[5] 5.6 (the same disc, west of the west walkway); halls.ops[6] 11.2 (the same discs, between the two walkways); halls.ops[7] 5.5 (the same disc, east of the east walkway); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
+    "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-room-walls",
+   "text": "The round walls of the two lift rooms have no traced wall line, and no tracing setting tried gives one: they stand across an open shaft, far from the floor. The picture shows them as a thin circle with six pilasters. Centres in map units (240, 224) and (272, 224), radius about 14.2 (px: (960, 896) and (1088, 896), radius about 57). The game's map draws both circles.",
+   "applies_to": {
+    "box": [
+     225,
+     209,
+     287,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-shafts",
+   "text": "Inside each circle only the ring round the lift, its straight walkway and the landing at the door are floor. The white around them is the open shaft. The data has invisible collision there at -0.9 to 0.0 yalm with nothing drawn on it; the trim marks it notfloor, but walkable.geojson and floor-L0 still show it as floor: do not draw it as floor. The white disc inside the ring is where the lift runs.",
+   "applies_to": {
+    "box": [
+     225,
+     209,
+     287,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "high-ledges",
+   "text": "All pieces of levels 1 and 2 are wall cornices, mouldings and pilaster tops 4 to 20 yalms up, not walkways, also those the brief says cross the street (P6 to P9). The trim marks them notfloor. The thin outer rings in floor-L0 are the same kind of ledge. There is no upper floor to draw.",
+   "applies_to": {
+    "box": [
+     224,
+     208,
+     288,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "floor-holes",
+   "text": "The small white square in the middle of each side room, at (232, 264) and (280, 264), is a real hole in the floor through to a room about 16 yalms below. The markers drop_p and drop_q stand there.",
+   "applies_to": {
+    "box": [
+     226,
+     258,
+     286,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "east-side-not-on-game-map",
+   "text": "The game's map leaves out the stairs going east at v 245 to 251, the passage from the east lift room to the room below it at (264, 239), and that room's east door. The data has them as walkable floor and the trim shows them. Both stairs go down from 0 to -16 yalms and are cut straight at u 208 and u 304, where the next map begins.",
+   "applies_to": {
+    "box": [
+     257,
+     232,
+     305,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-end",
+   "text": "The corridor climbs from 0 to about 15 yalms and turns east at v 349 to 355, ending at u 288. The zone line to Beaucidine Glacier is at (272, 340), before the turn, and the game's map ends the corridor there with an arrow. The turn is in the floor data and shows in the picture, but probably lies past the exit. Its walls have few traced lines.",
+   "applies_to": {
+    "box": [
+     268,
+     308,
+     289,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Shapes of the game's map that the trim removes: none. Only ceilings, the two domes and the walls more than 3 yalms over the floor are cut.",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     305,
+     356
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
+    "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   },
+   "outputs": {
+    "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976"
+   }
+  }
+ ]
+}

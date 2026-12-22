@@ -1,0 +1,157 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "halls",
+   "why": "the corridors, the three square rooms and the walkway and lift platform of the round hall, all near height 0",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -3,
+      3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 3,
+     "why": "ceilings and upper walls of the rooms, corridors and round hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      208,
+      301,
+      272
+     ],
+     "h": [
+      3.5,
+      20
+     ],
+     "why": "tops of the wall mouldings (4 to 6), ceiling ledges (14) and the ledge under the dome of the round hall (18): no stair or ramp leads up to any of them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      240,
+      240,
+      272,
+      272
+     ],
+     "h": [
+      -17,
+      -3
+     ],
+     "why": "the round hall floor 16 yalms down and its lower walls: same paving as the walkway, so the walkway edge would not show; the layer shaft-floor shows it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241,
+      241,
+      272,
+      272
+     ],
+     "h": [
+      -0.95,
+      -0.6
+     ],
+     "why": "invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.6,
+      247.6,
+      264.2,
+      250.8
+     ],
+     "h": [
+      -0.05,
+      0.25
+     ],
+     "why": "invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.6,
+      261.2,
+      264.2,
+      264.2
+     ],
+     "h": [
+      -0.05,
+      0.25
+     ],
+     "why": "invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261.2,
+      250.8,
+      264.2,
+      261.2
+     ],
+     "h": [
+      -0.05,
+      0.25
+     ],
+     "why": "invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247.8,
+      258.1,
+      251.2,
+      261.2
+     ],
+     "h": [
+      -0.05,
+      0.25
+     ],
+     "why": "invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247.8,
+      250.8,
+      251.2,
+      253.9
+     ],
+     "h": [
+      -0.05,
+      0.25
+     ],
+     "why": "invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below"
+    }
+   ]
+  },
+  {
+   "name": "shaft-floor",
+   "why": "the floor of the round hall 16 yalms down, under the walkway",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -17,
+      -5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -10,
+     "why": "the walkway, lift platform and everything of the storey above"
+    }
+   ]
+  }
+ ]
+}

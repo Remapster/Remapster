@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9e487598215af6903c9564f81581c5a75531da21",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "5333a0cae70313e8ec4897b037c9abe43e32ceab",
+    "drawing.svg": "9c95025f88f68336e4c013b6fea254944ba2a8bd",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-or-labels",
+   "text": "decor.svg and labels.json are empty on purpose. Note north-rooms-only leaves two north rooms and their corridors; the game's map draws no water, landmark or name in them, and the note wants no label or mark saying which map a passage leads to. The three open corridor ends at (992, 928), (1136, 864) and (1136, 928) are warps and carry no mark for that reason.",
+   "applies_to": {
+    "box": [
+     964,
+     836,
+     1140,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "9e487598215af6903c9564f81581c5a75531da21",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "decor.svg": "25f68bf65e575b9a1d24a9259d220c9fd0e747da",
+    "labels.json": "01d12e26f92618294c10fc7e9e8c0ea328d64155"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "5333a0cae70313e8ec4897b037c9abe43e32ceab",
+    "drawing.svg": "9c95025f88f68336e4c013b6fea254944ba2a8bd",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "decor.svg": "8d30514b37e557b246221b4396e3979b86ff46e4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

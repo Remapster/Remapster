@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "456c9b7c2c7f945b88c476b18d471c30a97b9417",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "0c8e35cd3fa447b8b89b3fa724c93907210e760f",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stacked-rooms",
+   "text": "Two rooms at 0 lie exactly over rooms at -16. The dashed square is the lower room, drawn 4 px inside its true walls on purpose: at true size it would vanish under the upper room's wall. Its gap is the door to the bent passage. The upper room's wall is solid there: the passage does not reach the upper room.",
+   "applies_to": {
+    "box": [
+     900,
+     962,
+     956,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stacked-rooms-southeast",
+   "text": "The same as stacked-rooms: a lower room at -16, dashed 4 px inside, joined to the bent passage to its south.",
+   "applies_to": {
+    "box": [
+     1092,
+     1028,
+     1148,
+     1086
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "floor-holes",
+   "text": "The small square in the middle of each of these two rooms, (924,988) to (932,996) and (1116,1052) to (1124,1060), is a hole in the floor, open to the room below. It is not a pillar.",
+   "applies_to": {
+    "box": [
+     920,
+     984,
+     1128,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shaft-storeys",
+   "text": "The game's map draws the round shaft as an empty circle. Here it has its storeys: the outer ring is two curved stairs that climb from -16 to 0, the darker ring inside is the shaft floor at -32, and the middle is a platform at -16 with a bridge to the south-east balcony. The four north and south balconies are at -16 and pass under the stairs, so the ring's outer line runs unbroken across them: it is the edge of the stair above, not a wall that shuts them. The dashed lines are walls and edges under the stairs and upper balconies.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shaft-balcony-edges",
+   "text": "The short lines across the stair ring are drops between a balcony at 0 and the stair below it. The south-west and north-east balconies are the tops of the stairs and are open on the stair's side. The north-west and south-east balconies at 0 only look out over the stairs: nobody steps from them to a stair.",
+   "applies_to": {
+    "box": [
+     964,
+     980,
+     1084,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift",
+   "text": "The inner circle is the lift @091 down to map 9/0, open to the south at door _i9c. The two gaps lint names there are the platform's narrow rim beside the opening. It needs a landmark to be read as a lift.",
+   "applies_to": {
+    "box": [
+     1008,
+     1008,
+     1040,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "456c9b7c2c7f945b88c476b18d471c30a97b9417",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "0c8e35cd3fa447b8b89b3fa724c93907210e760f",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   },
+   "outputs": {
+    "drawing.svg": "1e6f0101e5ec14689282941fac94744e6585ca07"
+   }
+  }
+ ]
+}

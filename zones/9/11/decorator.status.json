@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "02fb68c5b32a60566dcc4c1f0567d5c9887cc5b5",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "56837c3b579feaa8659b60481329c8e2441497f5",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "1c678fedb803ee8b26acdcf1cdda7b3b0def4f3d",
+    "drawing.svg": "6b6440581347e1d207a7ae1728684c8bb70c3e48",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-no-labels",
+   "text": "decor.svg and labels.json are empty on purpose. Note north-rooms-only takes away the round hall and the label Beaucedine Glacier, and asks for no label or mark saying which map a passage leads to. What is left has no water, landmark or printed name.",
+   "applies_to": {
+    "box": [
+     964,
+     836,
+     1140,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "02fb68c5b32a60566dcc4c1f0567d5c9887cc5b5",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "56837c3b579feaa8659b60481329c8e2441497f5",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   },
+   "outputs": {
+    "decor.svg": "1e13a875d76453081022a2f7221f39ef02c0bbfc",
+    "labels.json": "bd2f70dd2d88b57f9adab0e811d015ae9589da1f"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "1c678fedb803ee8b26acdcf1cdda7b3b0def4f3d",
+    "drawing.svg": "6b6440581347e1d207a7ae1728684c8bb70c3e48",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   },
+   "outputs": {
+    "decor.svg": "cd0a1528fdc88052a8862fd24beea43df0ae53dd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

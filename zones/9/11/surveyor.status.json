@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (tower-floor 1.000; all floor 1.000); marked not floor, in none of these shares: 274.6 m.u.² of reached floor: tower-floor.ops[1] 274.6 (cornices, mouldings and pilaster tops on the walls, 4 yalms and more over the only floor, with no way up; the hall ring at 18 to 20 is the moulding under its dome); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (tower-floor 1.000; all floor 1.000); marked not floor, in none of these shares: 69.4 m.u.² of reached floor: tower-floor.ops[1] 69.4 (cornices, mouldings and pilaster tops on the walls, 4 yalms and more over the only floor, with no way up; the hall ring at 18 to 20 is the moulding under its dome); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "surveyor.notes.json": "493165e463a12bd40e203c9e6d6460c767f700e6",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-rooms-scope",
+   "text": "Following note north-rooms-only, the picture and the wall lines hold only the two north rooms and their corridors up to the warps. This replaces the first run: anything drawn from it past the warps goes, with its label Beaucedine Glacier.",
+   "applies_to": {
+    "box": [
+     241,
+     209,
+     285,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "trimmed-away",
+   "text": "Shapes the game's map draws that the trim removes, by note north-rooms-only: the round hall, its west, east and south arms, the south room, the passage south of the warp at (248, 232), and the far end of the north-east loop east of u 284. The game's map also draws a west wing, a south-east wing, a second south room and the passage to Beaucedine Glacier; this map's 3D data has nothing there, and the note leaves them out too.",
+   "applies_to": {
+    "box": [
+     208,
+     209,
+     304,
+     345
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "loop-end-cut",
+   "text": "The far end of the north-east loop, east of the warps at (284, 216) and (284, 232), is a reading of note north-rooms-only: the note says corridors up to the warps, but does not name this piece. A player coming from the rooms meets a warp first on both sides. In 3D the floor goes on and joins the two corridors. To bring it back, remove the scenery and the cut with box [284, 212, 300, 237] from the trim.",
+   "applies_to": {
+    "box": [
+     284,
+     212,
+     300,
+     237
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-ends-open",
+   "text": "Three corridors end at a warp and stay open there, with no wall across: south at (248, 232), east at (284, 216) and east at (284, 232). The straight end of the floor in the picture is the cut of the trim, not an edge in the place. The two east ends fall in the middle of a pair of pilasters, so half a pilaster shows there.",
+   "applies_to": {
+    "box": [
+     244,
+     212,
+     286,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "one-floor",
+   "text": "The rooms and corridors are one floor at height 0. Anything higher is a cornice or moulding on the walls, marked as not floor. Draw no bridge or bar.",
+   "applies_to": {
+    "box": [
+     241,
+     209,
+     285,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Three narrow doorways, about 2.5 map units wide, are real openings between a room and a corridor: at (248, 222.5), (271, 216) and (271, 232). The small half-round bites along the corridors are pilasters.",
+   "applies_to": {
+    "box": [
+     242,
+     209,
+     285,
+     239
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   },
+   "outputs": {
+    "trim.json": "56837c3b579feaa8659b60481329c8e2441497f5"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "surveyor.notes.json": "493165e463a12bd40e203c9e6d6460c767f700e6",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   },
+   "outputs": {
+    "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5"
+   }
+  }
+ ]
+}

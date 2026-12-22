@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "882480fa4422afe7e1f26068c549306a895e9a42",
+    "edges.geojson": "0b79bcd025764734ede4585a62e79597192b2b6e",
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "trim.json": "dc943e1f47a66d46fa3c249bd5bd27435b9f6e26",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drops-added",
+   "text": "The red square and triangle round each of the four floor holes mark one-way drops. The game's map does not draw the holes; they are in the data and in 3D (markers drop_t to drop_w). The triangle means down through the hole, not a way south.",
+   "applies_to": {
+    "box": [
+     774,
+     838,
+     1274,
+     954
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lifts-added",
+   "text": "The game's map draws no lift and prints no name on this map but its title. The platform and the label Lift in each round hall are added from the brief (lifts @096 and @095). The ring round each platform is a wall line of the drawing.",
+   "applies_to": {
+    "box": [
+     902,
+     838,
+     1146,
+     954
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "882480fa4422afe7e1f26068c549306a895e9a42",
+    "edges.geojson": "0b79bcd025764734ede4585a62e79597192b2b6e",
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "trim.json": "dc943e1f47a66d46fa3c249bd5bd27435b9f6e26",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   },
+   "outputs": {
+    "decor.svg": "d5119b62183b4092f3e04010d5b578448066dcc7",
+    "labels.json": "2842eb70a053b770402b33c7e7461be189e6741f"
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{"format": "remapster-trim/1", "layers": [
+  {"name": "cross", "why": "the four arms of square rooms and the round hall between them, at -16 yalms, as the game's map draws them",
+   "target": [{"source": "main", "h": [-18.9, 1]}],
+   "ops": [{"op": "cut", "h": -14, "why": "ceilings, roofs of the four lift cages, and the walls from 2 yalms over the -16 floor up, with their mouldings that overhang the floor"}]},
+  {"name": "pit", "why": "the floor at the foot of the round hall, 16 yalms under the ring and the bridge, and the bottoms of the four lift shafts",
+   "target": [{"source": "main", "h": [-33, -18.9]}],
+   "ops": [{"op": "cut", "h": -20, "why": "everything over the foot of the round hall and the shaft bottoms: ring, bridge, round platform, lift cages, square rooms"}]}]}

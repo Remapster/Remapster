@@ -1,0 +1,123 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (lower-halls 1.000; all floor 1.000); marked not floor, in none of these shares: 283.3 m.u.² of reached floor: lower-halls.ops[1] 283.3 (no floor: tops of the arched stone cage around each lift (-8, 0.4), door lintels and pillars (-12 to -10), wall tops by the ceilings (-2) and a few slivers at 2 and 18 on the shaft walls; the one floor is at -16); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map has one floor, at about -16 yalms. The level 1 and 2 pieces in the brief are not walkways, bridges or bars: P2, P3, P100 and P107 are tops of the arched stone cage round each lift, the others are door lintels, corridor pillars and wall tops. They are marked notfloor; draw none of them as floor and no hidden walls under them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-lift",
+   "text": "The white disc in the middle of the west hall is the lift shaft (lift @096), open in the data, not missing floor. A low stone kerb runs round it and carries the feet of the cage; the four short arcs in the wall lines are that kerb and the feet. The game's map draws neither shaft nor cage.",
+   "applies_to": {
+    "box": [
+     235,
+     219,
+     245,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "east-lift",
+   "text": "The same shaft, kerb and cage as in the west hall (lift @095).",
+   "applies_to": {
+    "box": [
+     267,
+     219,
+     277,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "floor-holes",
+   "text": "Small square white holes with a low carved kerb, at map units (200, 216), (216, 232), (296, 216) and (312, 232), are real openings in the floor. They are at the markers drop_u, drop_t, drop_w and drop_v. They are not pillars. The game's map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ceiling-hatches",
+   "text": "The two south rooms have a carved square hatch in the ceiling at (232, 264) and (280, 264), over the markers land_p and land_q. It is removed with the ceiling; the floor under it is plain.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "door-necks",
+   "text": "In the wall line preview the short necks between rooms lack some side lines: both sides at box 212.9 223 219.1 225.6, the east side at box 292.9 222.4 299.1 224.9. The walls are there; take them from the floor's edge.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape that the game's map draws: only ceilings, lintels, wall tops and the upper part of the lift cages, all over the floor at -16.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   },
+   "outputs": {
+    "trim.json": "dc943e1f47a66d46fa3c249bd5bd27435b9f6e26"
+   }
+  }
+ ]
+}

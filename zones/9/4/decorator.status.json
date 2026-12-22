@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bf871820efa545af0b872361c489f42a1b1c0471",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "ecdbb8330d41f38cc577ec1170796d6d10301ab9",
+    "walkable.geojson": "b81e7b099420e7909ce9e5e57851191c596b7105"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bf871820efa545af0b872361c489f42a1b1c0471",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "ecdbb8330d41f38cc577ec1170796d6d10301ab9",
+    "walkable.geojson": "b81e7b099420e7909ce9e5e57851191c596b7105"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-marks",
+   "text": "The game's map draws no lift marks and prints no names. The inset squares and the small circle are added so a player can tell the five lifts from plain rooms; the word Lift comes from the brief. The leader of lift.hall crosses three lines: the shaft's wall and the platform's edge, both the lift's own, and the hall's wall. The leaders report flags it.",
+   "applies_to": {
+    "box": [
+     830,
+     830,
+     1218,
+     1218
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-not-plain-circle",
+   "text": "The game's map draws the round hall as one plain closed circle. The drawing shows the ledges, bridge and platform that are there, as the cartographer handed on. No second circle is laid over it: it would close the seven passages.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "bf871820efa545af0b872361c489f42a1b1c0471",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "ecdbb8330d41f38cc577ec1170796d6d10301ab9",
+    "walkable.geojson": "b81e7b099420e7909ce9e5e57851191c596b7105"
+   },
+   "outputs": {
+    "decor.svg": "01b2e137502c00973fc1be3e73ad0485296d9669",
+    "labels.json": "f89a7bb5ff08ebbfc9861a63aabc863d8e18af91"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "bf871820efa545af0b872361c489f42a1b1c0471",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "ecdbb8330d41f38cc577ec1170796d6d10301ab9",
+    "walkable.geojson": "b81e7b099420e7909ce9e5e57851191c596b7105"
+   },
+   "outputs": {
+    "decor.svg": "01b2e137502c00973fc1be3e73ad0485296d9669",
+    "labels.json": "ede5583140f8c73e35b9409e63fd77d381478a41"
+   }
+  }
+ ]
+}

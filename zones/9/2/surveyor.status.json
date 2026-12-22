@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (upper 0.993, lower 0.997, bottom 0.995; all floor 0.989); marked not floor, in none of these shares: 1037.4 m.u.² of reached floor: upper.ops[1] 158.6 (rafters, ledges and parapet tops high in the round shaft; nobody gets up there); upper.ops[2] 344.5 (an invisible slab across the open shaft: nothing is drawn there and both stairs pass through it); upper.ops[3] 197.4 (an invisible slab across the open shaft beside the platform: nothing is drawn there); upper.ops[4] 102.8 (tops and roof rims of the walls of the side rooms); upper.ops[5] 51 (door lintels of the side rooms); upper.ops[6] 75.3 (door lintels, wall tops and roof rims of the north rooms); upper.ops[7] 74.2 (door lintels, wall tops and roof rims of the south rooms); upper.ops[8] 9.6 (arch and pillar tops in the entrance corridor); upper.ops[9] 9.7 (arch and pillar tops at the corridor corner); upper.ops[10] 9.8 (arch and pillar tops at the corridor corner); upper.ops[11] 11.8 (arch and pillar tops at the corridor corner); upper.ops[12] 11.5 (arch and pillar tops at the corridor corner); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "456c9b7c2c7f945b88c476b18d471c30a97b9417",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sloped-corridors-no-side-lines",
+   "text": "The corridors with stairs have no wall line along most of their sloping sides: the entrance corridor (x 317 to 336, y 188 to 240) and the four corner corridors between corner and room. No tracing setting that was tried brought them. The walls are there: they are the straight edges of the picture, and run between the traced ends.",
+   "applies_to": {
+    "box": [
+     205,
+     180,
+     340,
+     305
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "round-shaft-storeys",
+   "text": "The round shaft is open from 0 down to -32. Balconies at 0 lead to the west and east rooms, balconies at -16 to the north and south rooms. Two curved stairs along the wall join them: one climbs from the north-east balcony at -16 over the east side to the south-west balcony at 0, the other from the south-west balcony at -16 over the west side to the north-east balcony at 0. A round platform at -15.8 stands in the middle, with a hole (radius 3.4) and a bridge to the south. The upper layer shows the whole stairs except where they run under the balconies at 0; the lower layer shows those parts and is cut at about -7.5, so the ends of the stairs there are cuts, not walls.",
+   "applies_to": {
+    "box": [
+     240,
+     240,
+     272,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shaft-floor-seen-through",
+   "text": "In upper and lower the ring between the platform and the stairs is open air: what shows there is the shaft floor at -32, with a dark circle on it. It has the same colour as the floor near it; the height picture tells them apart. The bottom layer has that floor.",
+   "applies_to": {
+    "box": [
+     245,
+     245,
+     267,
+     267
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shaft-invisible-slabs",
+   "text": "The walkable data has flat discs across the shaft at -0.8 and -16.8. Nothing is drawn there and the stairs pass through them, so the trim marks them as no floor. A similar disc at -16.0 beside the platform could not be marked without taking the real balconies too, and stays in the data: the platform's real edge is a circle of radius 5 around (256, 256).",
+   "applies_to": {
+    "box": [
+     240,
+     240,
+     272,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rooms-over-rooms",
+   "text": "Two side rooms at 0 lie over rooms at -16: the one around (232, 248) and the one around (280, 264). The small square in the middle of each (1.5 map units wide) is a hole in the floor, open to the room below, not a pillar. The rooms below show in the lower layer and join the short bent corridors, which do not join the rooms at 0.",
+   "applies_to": {
+    "box": [
+     226,
+     241,
+     287,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-ends-in-lower",
+   "text": "In the lower layer the four corner corridors end in a straight edge at about y 233 and y 278. That is where the trim cuts the climbing stairs, not a wall: they go on to the rooms at 0 in the upper layer.",
+   "applies_to": {
+    "box": [
+     212,
+     225,
+     300,
+     286
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only ceilings, the dome and its rafters, and in the lower and bottom layers the storeys above. It removes no shape that the game's map draws. The game's map draws the shaft as a plain circle and leaves out its stairs, balconies and platform.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "456c9b7c2c7f945b88c476b18d471c30a97b9417",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   },
+   "outputs": {
+    "trim.json": "0c8e35cd3fa447b8b89b3fa724c93907210e760f"
+   }
+  }
+ ]
+}

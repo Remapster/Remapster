@@ -1,0 +1,145 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (tower 1.000; all floor 1.000); marked not floor, in none of these shares: 357.9 m.u.² of reached floor: tower.ops[1] 334.7 (no floor above 2 yalms here: the back of the dome over the hub, wall cornices at 4, pillar tops and ceiling edges at 14 to 16; the floor of hub, rooms and halls is all at 0, and the ramp starts south of this box); tower.ops[2] 2.7 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: floor up to 2 here); tower.ops[3] 1.6 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 1.5 to 4.8 here); tower.ops[4] 1.8 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 4.5 to 7.6 here); tower.ops[5] 6.6 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 7.3 to 10.1 here); tower.ops[6] 2.7 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 9.6 to 12 here); tower.ops[7] 3.4 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: landing and steps 11.2 to 13.7 here); tower.ops[8] 4.4 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 13.2 to 16 here); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "loops-not-in-data",
+   "text": "The game's map draws three corridor loops and three wider or longer rooms that have no geometry and no walkable floor, neither in this map nor anywhere at this place in the whole zone. Loops: north-west (map units about 212-236, 212-240), north-east (271-300, 212-235), south-east (276-300, 271-300). Rooms: the upper west room reaches east to about 238 (data: 222), the second north room south to about 238 (data: 222), the lower east room west to about 273 (data: 290). The trim did not remove them: nothing is there to show. The pictures and wall lines end at the doors.",
+   "applies_to": {
+    "box": [
+     209,
+     209,
+     303,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "three-open-doors",
+   "text": "Three doorways open on nothing, each with a small strip of floor behind it: east of the second north room (271, 216), north of the upper west room (216, 240), south of the lower east room (296, 272). They are the ways to the loops the game's map draws. Leave the wall open there.",
+   "applies_to": {
+    "box": [
+     209,
+     209,
+     303,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stair-walls-missing",
+   "text": "The staircase to Beaucedine Glacier climbs from 0 to 16 yalms and has real walls on both sides all the way, but the wall lines show only pieces of them (y 332-338 and the outer corner). No tracing setting tried brings the rest. In map units: straight walls at x 221 and x 227 from y 307 south to the corner, then along y 349 and y 355 east to x 240, where the geometry ends open. The outer corner is round.",
+   "applies_to": {
+    "box": [
+     220,
+     304,
+     241,
+     356
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "upper-pieces-are-no-floor",
+   "text": "The level 1 and 2 pieces in brief.md (P1, P2, P12, P49, P50 and the small ones) are no walkways or bridges, though the brief says some cross the street: they are the back of the dome over the hub, wall cornices, pillar tops and ceiling edges. The map has one storey. Draw no bars and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     205,
+     205,
+     305,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "exit-before-stair-end",
+   "text": "brief.md puts the zone line to Beaucedine Glacier at (224, 340), on the staircase, and the game's map ends the way about there with an arrow south. The geometry goes on round the corner to (240, 352). It is kept in the picture.",
+   "applies_to": {
+    "box": [
+     220,
+     336,
+     241,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hub-ring",
+   "text": "The ring in the hub floor (radius about 10 map units round 256, 256) and the frame along the walls of the square rooms are steps of about 0.25 yalm, walked over, no walls.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   },
+   "outputs": {
+    "trim.json": "ef920e12e95354422f87fd7303e95ff6b25fc986"
+   }
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "tower-floor",
+   "why": "the two north rooms and their corridors, up to the warps",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the round hall, the rooms and the passages, and the tops of their walls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223.5,
+      209,
+      300,
+      303
+     ],
+     "h": [
+      3.5,
+      20
+     ],
+     "why": "cornices, mouldings and pilaster tops on the walls, 4 yalms and more over the only floor, with no way up; the hall ring at 18 to 20 is the moulding under its dome"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      223,
+      232,
+      254.5,
+      303
+     ],
+     "h": [
+      -9,
+      30
+     ],
+     "why": "note north-rooms-only:  past the warp at (248, 232): the round hall, its west arm"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      254.5,
+      238.8,
+      304,
+      303
+     ],
+     "h": [
+      -9,
+      30
+     ],
+     "why": "note north-rooms-only:  past the warp at (248, 232): the rest of the round hall, its east and south arms, the south room"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      284,
+      212,
+      300,
+      237
+     ],
+     "h": [
+      -9,
+      30
+     ],
+     "why": "note north-rooms-only:  past the warps at (284, 216) and (284, 232): the far end of the loop, which a player meets a warp before from either side"
+    },
+    {
+     "op": "cut",
+     "box": [
+      223,
+      232,
+      254.5,
+      303
+     ],
+     "h": -9,
+     "why": "note north-rooms-only: takes the hall and its west arm out of the picture, past the warps"
+    },
+    {
+     "op": "cut",
+     "box": [
+      254.5,
+      238.8,
+      304,
+      303
+     ],
+     "h": -9,
+     "why": "note north-rooms-only: takes the rest of the hall, its east and south arms, the south room out of the picture, past the warps"
+    },
+    {
+     "op": "cut",
+     "box": [
+      284,
+      212,
+      300,
+      237
+     ],
+     "h": -9,
+     "why": "note north-rooms-only: takes the far end of the loop out of the picture, past the warps"
+    }
+   ]
+  }
+ ]
+}
