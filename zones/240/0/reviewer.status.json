@@ -1,0 +1,98 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [
+    "cartographer:rock-passages",
+    "cartographer:islets",
+    "reviewer:rock-passages",
+    "reviewer:islets"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "ebc94590832929c978036dce03485ebeb9897c65",
+      "drawing.svg": "832107223c3a2597c4bbfefc888b9199acd9ba7e",
+      "labels.json": "46a345a77bf3c1d99d28ecab4a8954edf2d9fbd3",
+      "map.svg": "fe7cf144e4aacc1837f622e98d28e542aa91ac58"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "agent": "cartographer",
+       "cell": "E-5/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "the way behind the consulate looks shut at its north-west corner"
+      },
+      {
+       "id": "F006",
+       "agent": "cartographer",
+       "cell": "I-6/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "the quay sides above the river bridge are drawn as wavy rock"
+      },
+      {
+       "id": "F007",
+       "agent": "decorator",
+       "cell": "E-7/a4",
+       "severity": "med",
+       "category": "readability",
+       "title": "the Orastery's fill hides the only way to the half ring in the south"
+      },
+      {
+       "id": "F008",
+       "agent": "decorator",
+       "cell": "H-9/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "the leader of Hohbiba-Mubiba's runs along the gangway's edge"
+      },
+      {
+       "id": "F009",
+       "agent": "cartographer",
+       "cell": "I-10/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "the east cape's tip disappears under a grid line"
+      }
+     ],
+     "notes": {
+      "cartographer:islets": "58d4771d056c",
+      "cartographer:rock-passages": "b77d8dd66f24",
+      "reviewer:islets": "58d4771d056c",
+      "reviewer:rock-passages": "b77d8dd66f24"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 1 med, 4 low, sent back from the cartographer"
+  }
+ ]
+}
