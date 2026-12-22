@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -87,8 +87,69 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "a64be78ac5118d66acae7071b313fe76b55b8dc1",
+      "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b",
+      "labels.json": "61ab228dd3368c9d0adea686adbf4064af915403",
+      "map.svg": "6db58668a7d0bcdc4dd3b7cfa7e817f0e256ae82"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F049",
+       "agent": "decorator",
+       "cell": "H-7/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Firewater Circle reads as the name of the street to the Residential Area"
+      }
+     ],
+     "notes": {
+      "cartographer:auction-hall": "a26d63183df6",
+      "decorator:auction-counter": "6165a5dd6512"
+     }
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 2: no open med+",
+    "seen": [
+     "cartographer:auction-hall",
+     "decorator:auction-counter"
+    ],
+    "notes": {
+     "cartographer:auction-hall": "a26d63183df6",
+     "decorator:auction-counter": "6165a5dd6512"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+      "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+      "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+      "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+      "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+     },
+     "decorator": {
+      "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
+      "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b",
+      "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+      "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+      "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -101,6 +162,16 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 3 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 review 2: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 completed: review 2: no open med+"
   }
  ]
 }

@@ -1,14 +1,16 @@
-# Review 1, map 235/0
+# Review 2, map 235/0
+
+All six findings of review 1 are fixed. One new low finding, on the Firewater Circle label.
 
 Unsure of:
 
-- West Gate cliff (med): the outline is taken from the game's map. The data shows only a thin line there, because the cliff is trimmed over the road. How exact the shape can be is for the cartographer to judge.
-- The game's map draws a latticed bar between the two southern truss feet. The texture and height maps have only water there, so I did not ask for it.
-- Port Bastok road: handoff port-bastok-road-long asks to cut it at y 440. I did not raise it: the brief asks for the whole length as the texture shows it, and it fades at its end.
+- Firewater Circle: the decorator is right that my south strip was too low (about 22 px). The new place is clear of lines but on another street. I asked only for a longer leader, not for another move.
+- West Gate cliff: its shape follows the game's map. The data shows the cliff only as a thin line, so it cannot confirm each bend.
+- Port Bastok road: handoff port-bastok-road-long still asks to cut it at y 440. I leave it: the brief asks for the whole length, and it fades at its end.
 
 Reports looked at and found fine:
 
-- reach: the islands are the fountain, the closed ends of shops, the chimney feet, the raised block, the auction house body and an upper shop room whose door is open.
-- lint: the loose ends are stair sides and the free-standing parapets of Gold Street. The two gaps are the doors _6j9 and _6jb.
-- drops: the tallest are awnings, trees and roofs in the layer upper-shops, not floor.
-- leaders: Brunhilde's crosses the upper room of its own shop, as its handoff says. Those of the Goldsmiths and Carmelide touch a wall's corner only.
+- reach: the same islands as in review 1 (fountain, closed shop ends, chimney feet, raised block, auction house body, an upper shop room whose door is open).
+- lint: the three new loose ends (wall-23, wall-25, wall-26) stop at the South Gustaberg road on purpose. The rest are stair sides and parapets; the two gaps are the doors _6j9 and _6jb.
+- drops: awnings, trees and roofs in the layer upper-shops, not floor.
+- leaders: Brunhilde's crosses the upper room of its own shop, as its handoff says; those of the Goldsmiths and Carmelide touch a wall's corner only.
