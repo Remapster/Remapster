@@ -49,9 +49,7 @@ import glob
 import json
 import os
 import re
-import shlex
 import shutil
-import signal
 import subprocess
 import sys
 import time
@@ -61,6 +59,7 @@ from . import advance as A
 from . import config as C
 from . import cost
 from . import limits as L
+from . import osys
 from . import places as PL
 from . import progress as P
 from . import sandbox as S
@@ -68,7 +67,7 @@ from . import session as SN
 from .bundle import local_settings
 from .imgio import atomic_write, json_text
 
-HEAVY_LOCK = '/tmp/remapster-heavy.lock'
+HEAVY_LOCK = os.path.join(osys.machine_dir(), 'remapster-heavy.lock')
 POLL = 1                                    # seconds between two looks at a working session (5 until 2026-12-21:
                                             # 243 and 245 lost 22 to 24 s a run noticing a finished one late)
 AGENTS_JSON, ROLE_SETTINGS = 'agents.json', 'role-settings.json'
@@ -79,7 +78,7 @@ PERSON = re.compile(r'credit balance|not logged in|/login|invalid api key|oauth 
 HURRY = 'hurry'                             # <run>/hurry: an editor's `mapgen run` while the run waits for a usage limit
 STOPPED = 'stopped'                         # <run>/stopped: `mapgen stop` was here
 TOOLS = ('Bash', 'Read', 'Write', 'Edit')
-MAX_ARG = 100_000                           # bytes of a message given as an argument (Linux allows 128 KiB)
+MAX_ARG = osys.MAX_ARG                      # bytes of a message given as an argument
 # claude's auto-compact window per role, where it is not claude's default. On a model with a 1M context the default
 # window is 400K: the session compacts near 367K tokens (https://code.claude.com/docs/en/model-config#set-the-auto-compact-window).
 # The reviewer of 230 and 235 compacted there in the middle of its picture pass (2026-12-20); the editor set it to 800K.
@@ -95,17 +94,10 @@ AUTOCOMPACT = {'reviewer': 800_000, 'cartographer': 800_000, S.ZONE_REVIEWER: 80
 def _flock(path, wait=True):
     """An exclusive lock on a file, as `flock <path>` takes it. Stop when `wait` is off and it is held."""
     try:
-        import fcntl
-    except ImportError:                           # Windows: no such lock
-        yield
-        return
-    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
-    with open(path, 'a') as fh:                   # closed, and so unlocked, whatever happens
-        try:
-            fcntl.flock(fh, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
-        except BlockingIOError:
-            raise A.Stop(f'another `mapgen run` is at work on this map ({path})') from None
-        yield
+        with osys.lock(path, wait):
+            yield
+    except osys.Held:
+        raise A.Stop(f'another `mapgen run` is at work on this map ({path})') from None
 
 
 LOCK_WAIT = 1.0                             # seconds: a shorter wait for the heavy lock is not logged
@@ -151,24 +143,18 @@ def _any_lock(paths):
 def lock_holder(path):
     """Who holds the flock on a file, in words: what the holder wrote in it (heavy_lock), else its process's command
     line (`flock <path> <command>`); None when nobody holds it or the system does not say."""
+    pid = osys.holder(path)
+    if pid is None:
+        return None
     try:
-        st = os.stat(path)
-        with open('/proc/locks', encoding='utf-8') as fh:
-            rows = [x.split() for x in fh]
-        # "1: FLOCK ADVISORY WRITE <pid> <major>:<minor>:<inode> 0 EOF"; a waiter's row has "->" after its number
-        pid = next((int(x[4]) for x in rows if len(x) > 5 and x[1] == 'FLOCK'
-                    and x[5] == f'{os.major(st.st_dev):02x}:{os.minor(st.st_dev):02x}:{st.st_ino}'), None)
-        if pid is None:
-            return None
         with open(path, encoding='utf-8', errors='replace') as fh:
             said = ' '.join(fh.read(400).split())
-        if said.startswith(f'{pid} '):
-            return said[len(str(pid)) + 1:]
-        with open(f'/proc/{pid}/cmdline', encoding='utf-8', errors='replace') as fh:
-            argv = [x for x in fh.read().split('\0') if x]
-        return ' '.join(argv)[:160] or f'process {pid}'
-    except (OSError, ValueError, IndexError):
+    except OSError:
         return None
+    if said.startswith(f'{pid} '):
+        return said[len(str(pid)) + 1:]
+    said = osys.command_line(pid)
+    return None if said is None else said[:160] or f'process {pid}'
 
 
 def heavy_lock(repo='.', bundle=None):
@@ -255,24 +241,7 @@ def agent_transcript(agent_id):
     return found[0] if found else transcript(agent_id)
 
 
-def _process(pid):
-    """When the process started (Linux: /proc), to tell it from a later one with its number; None when it is gone."""
-    with contextlib.suppress(ChildProcessError, OSError):
-        if os.waitpid(pid, os.WNOHANG)[0] == pid:  # our own child, ended
-            return None
-    try:
-        with open(f'/proc/{pid}/stat', encoding='utf-8') as fh:
-            rest = fh.read().rsplit(')', 1)[1].split()
-        return None if rest[0] == 'Z' else rest[19]
-    except OSError:
-        pass
-    if os.path.isdir('/proc/self'):
-        return None
-    try:
-        os.kill(pid, 0)
-        return 'unknown'
-    except OSError:
-        return None
+_process = osys.started                     # as the tests call it
 
 
 def read_result(bundle, role):
@@ -297,7 +266,7 @@ def left_pid(bundle, role, e):
     try:
         with open(os.path.join(bundle.root, SN.SESSIONS, f'{SN.stem(role, e)}.pid'), encoding='utf-8') as fh:
             pid, _, start = fh.read().strip().partition(' ')
-        return int(pid), start or 'unknown', _process(int(pid)) in (start or 'unknown', 'unknown')
+        return int(pid), start or 'unknown', osys.started(int(pid)) in (start or 'unknown', 'unknown')
     except (OSError, ValueError):
         return None, None, False
 
@@ -342,13 +311,7 @@ def stop(bundle):
     if role:
         e = SN.last_run(bundle, role)
         pid = e['pid'] if e.get('launched') else left_pid(bundle, role, e)[0]
-        start = _process(pid)
-        for sig in (signal.SIGTERM, signal.SIGKILL):
-            with contextlib.suppress(OSError):
-                os.killpg(pid, sig)
-            t0 = time.time()
-            while time.time() - t0 < 5 and start and _process(pid) == start:
-                time.sleep(0.05)
+        osys.kill_tree(pid, osys.started(pid))
     PL.let_go(bundle.repo, os.path.abspath(bundle.root))
     return f'{bundle.map}: stopped' + (f' the {role}' if role else ', no session was at work') + \
         f'; `mapgen run {bundle.map}` goes on'
@@ -410,7 +373,7 @@ class Session:
             return self.adopt(bundle, role)
         if e['launched'] == A.ByHand.name:
             return A.ByHand().running(bundle, role)
-        if e.get('pid') and _process(e['pid']) == e.get('pid_start'):
+        if e.get('pid') and osys.alive(e['pid'], e.get('pid_start')):
             return True
         if SN.is_done(bundle, role):              # it ended between the two looks
             return True
@@ -645,23 +608,15 @@ class ClaudeP(Session):
         done = os.path.abspath(SN.done_path(bundle, role))
         os.makedirs(os.path.dirname(done), exist_ok=True)
         SN.clear_done(bundle, role)
-        pid = base + '.pid'
-        if os.path.exists(pid):
-            os.remove(pid)
-        cmd = shlex.join(self.command(bundle, role, text, r['session'], new, repo))
-        ticket = f'[ $c = 0 ] && rm -f {shlex.quote(self.place.fh.name)}; ' if self.place else ''
-        sh = (f'echo $$ $(cut -d" " -f22 /proc/$$/stat 2>/dev/null) > {shlex.quote(pid)}; '
-              # stdin is the place's ticket: the shell alone holds it, and lets go before it says the session is done
-              # one that ended well takes the ticket away; another leaves it for its retry (places.py)
-              f'{cmd} < /dev/null > {shlex.quote(base + ".json")} 2> {shlex.quote(base + ".err")}; '
-              f'c=$?; {ticket}echo $c > {shlex.quote(done + ".tmp")}; exec < /dev/null; mv {shlex.quote(done + ".tmp")} {shlex.quote(done)}')
-        p = subprocess.Popen(['sh', '-c', sh], cwd=os.path.abspath(S.folder_of(bundle, role)), start_new_session=True,
-                             stdin=self.place.fh if self.place else subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                             stderr=subprocess.DEVNULL, env=C.child_env())
-        if self.place:
-            self.place.owner(p.pid)
+        if os.path.exists(base + '.pid'):
+            os.remove(base + '.pid')
+        place = self.place
+        pid = osys.launch_session(self.command(bundle, role, text, r['session'], new, repo), os.path.abspath(S.folder_of(bundle, role)),
+                                  base, done, place and place.fh, place and place.guard, C.child_env())
+        if place:
+            place.owner(pid)
         self.leave_place()
-        SN.update_run(bundle, role, launched=self.name, pid=p.pid, pid_start=_process(p.pid), account=L.account())
+        SN.update_run(bundle, role, launched=self.name, pid=pid, pid_start=osys.started(pid), account=L.account())
         out.append(f'launched: the {role}, r{k}, {"new session" if new else "session"} {r["session"]}; '
                    f'`mapgen wait {bundle.map}` goes on when it has finished')
 
@@ -752,7 +707,7 @@ def launcher_of(bundle, name=None, fake=None, repo='.'):
     had = os.path.exists(SN.path(bundle))
     doc = SN.ensure(bundle, repo)
     name = name or ('fake' if fake else None) or (doc.get('launcher') if had and doc.get('launched_by_run') else None) or \
-        (ClaudeP.name if os.name == 'posix' and shutil.which('claude') else A.ByHand.name)
+        (ClaudeP.name if osys.detaches() and shutil.which('claude') else A.ByHand.name)
     if name == Fake.name and not (fake or doc.get('fake')):
         raise SystemExit('--launcher fake needs --fake DIR')
     doc.update({'launcher': name, 'launched_by_run': True, **({'fake': os.path.abspath(fake)} if fake else {})})
@@ -857,7 +812,7 @@ def working(bundle):
         e = SN.last_run(bundle, role) or {}
         if e.get('end') or SN.is_done(bundle, role) or e.get('launched') == A.ByHand.name:
             continue
-        if _process(e['pid']) == e.get('pid_start') if e.get('launched') and e.get('pid') else \
+        if osys.alive(e['pid'], e.get('pid_start')) if e.get('launched') and e.get('pid') else \
                 not e.get('launched') and left_pid(bundle, role, e)[2]:
             return role
     return None

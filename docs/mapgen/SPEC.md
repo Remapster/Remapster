@@ -1525,6 +1525,26 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 - The share of walls along the main directions (L12) is asked of a city only.
 - The decorator's classes leave out `edge_glow` and `mountain_wash`, which are the stencils', unless the map's decor has them from before.
 
+## 38. What differs between systems: `osys.py`
+
+Added 2026-12-22. mapgen is to run on Windows itself. What Linux and Windows do in different ways is in one module, and everything else calls it:
+
+| function | what it does |
+|---|---|
+| `lock`, `grab`, `let_go` | the exclusive lock on a file, by path or on an open file |
+| `holder`, `command_line` | who has a lock, without taking it, and that process's command line |
+| `started`, `alive` | when a process started, and whether it is still that one |
+| `launch_session`, `kill_tree` | a role's session, which goes on when mg ends; the end of it and all it started |
+| `spawn` | a Python of ours that goes on when mg ends: the watch page, the progress notes |
+| `spawn_group`, `kill_group` | a child mg waits for, and the end of it and all it started: a debrief's copy, a progress note |
+| `lower_priority`, `replace`, `machine_dir`, `free_gb`, `detaches`, `MAX_ARG` | what their names say |
+
+**The Windows half is not written yet.** A function without one ends the command and says which it is. Before, the locks did nothing there and nobody was told. `agent/svgq.py` and `agent/svglabels.py` run alone in a sandbox and keep their own `os.replace`.
+
+**On Linux nothing changed**, and these must stay, because checkouts of other versions on the same computer rely on them: the flock on the file itself, so that `flock /tmp/remapster-heavy.lock` by hand is the same lock; the paths in /tmp; the names and the text of the tickets; the session's `sh -c` line, word for word (`test_osys.py`); `.pid`, `.done` and run.json; `run.lock` in the run folder.
+
+**A session's ticket.** On Linux the session's shell inherits the lock on it. A Windows process cannot: mg has to let go and the session's process take it. So `launch_session` promises only that nobody finds the ticket free in between, and is given the lock file of the tickets' folder (`guard`), under which a handover can happen.
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.

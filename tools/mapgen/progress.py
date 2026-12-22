@@ -40,7 +40,6 @@ import logging
 import os
 import re
 import shutil
-import signal
 import subprocess
 import sys
 import tempfile
@@ -49,6 +48,7 @@ import time
 from . import sandgit as SG
 from . import config as C
 from . import limits as L
+from . import osys
 from . import places as PL
 
 log = logging.getLogger('mapgen.progress')
@@ -364,9 +364,8 @@ def ask(role, text, model, cwd, alive=lambda: True, timeout=TIMEOUT, own=None):
     said = f'Role: {role}\n{own}<diff>\n{text}</diff>\nWrite the two notes as JSON.'.replace('@', '(at)')
     env = C.child_env(CLAUDE_CODE_DISABLE_AUTO_MEMORY='1', MAX_THINKING_TOKENS='0')
     try:
-        p = subprocess.Popen(command(model), cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                             stderr=subprocess.PIPE, text=True, encoding='utf-8', errors='replace',
-                             start_new_session=True)
+        p = osys.spawn_group(command(model), cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, text=True, encoding='utf-8', errors='replace')
         try:
             while True:
                 try:
@@ -380,8 +379,7 @@ def ask(role, text, model, cwd, alive=lambda: True, timeout=TIMEOUT, own=None):
                         raise ValueError(f'no answer in {timeout} s') from None
         finally:
             if p.poll() is None:
-                with contextlib.suppress(OSError):
-                    os.killpg(p.pid, signal.SIGKILL)
+                osys.kill_group(p)
                 p.communicate()
         with contextlib.suppress(ValueError):
             got = json.loads(out)
@@ -584,28 +582,24 @@ def start(bundle, role, base, repo='.'):
     try:
         every, model = settings(repo)
         e = SN.last_run(bundle, role) or {}
-        if not every or not base or not e.get('pid') or not e.get('pid_start') or os.name != 'posix':
+        if not every or not base or not e.get('pid') or not e.get('pid_start') or not osys.detaches():
             return None
         job = {'root': os.path.abspath(bundle.root), 'folder': os.path.abspath(S.folder_of(bundle, role)), 'role': role,
                'session': SN.role_doc(SN.load(bundle), role).get('session'), 'round': e.get('round', 0), 'part': e.get('part', 1), 'stem': SN.stem(role, e), 'base': base,
                'repo': os.path.abspath(repo), 'seen': len(read(bundle.root)), 'model': model, 'every': every, 'pid': e['pid'], 'pid_start': e['pid_start'],
                'done': os.path.abspath(SN.done_path(bundle, role))}
         code = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        with open(os.path.join(bundle.root, SN.SESSIONS, 'progress.log'), 'a', encoding='utf-8') as fh:
-            return subprocess.Popen([sys.executable, '-m', 'tools.mapgen.progress', json.dumps(job)], cwd=code,
-                                    start_new_session=True, stdin=subprocess.DEVNULL, stdout=fh, stderr=fh)
+        return osys.spawn(['-m', 'tools.mapgen.progress', json.dumps(job)], code, os.path.join(bundle.root, SN.SESSIONS, 'progress.log'))
     except Exception as e:
         log.warning('no progress notes for the %s: %s', role, e)
         return None
 
 
 def main(argv):
-    from .run import _process
     job = json.loads(argv[0])
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s')
-    with contextlib.suppress(OSError):
-        os.nice(10)
-    alive = lambda: _process(job['pid']) == job['pid_start'] and not os.path.exists(job['done']) and \
+    osys.lower_priority()
+    alive = lambda: osys.alive(job['pid'], job['pid_start']) and not os.path.exists(job['done']) and \
         os.path.isdir(job['folder'])
     tmp = tempfile.mkdtemp(prefix='mapgen-progress-')
     try:

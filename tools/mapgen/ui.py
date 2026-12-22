@@ -42,7 +42,6 @@ import os
 import re
 import shutil
 import socket
-import subprocess
 import sys
 import tarfile
 import threading
@@ -53,6 +52,7 @@ from . import advance as A
 from . import archive as AR
 from . import config as C
 from . import findings as F
+from . import osys
 from . import places as PL
 from . import progress as P
 from . import review as RV
@@ -66,7 +66,7 @@ from .bundle import Bundle, local_settings, map_parts, work_root, zone_dir
 
 log = logging.getLogger('mapgen.ui')
 
-LOCK, BIND, PORT = '/tmp/remapster-ui.lock', '127.0.0.1', 8790
+LOCK, BIND, PORT = os.path.join(osys.machine_dir(), 'remapster-ui.lock'), '127.0.0.1', 8790
 IDLE = 15 * 60                              # seconds with no run at work before the server stops
 WAITS = ('lock wait', 'agent wait', 'limit wait')         # the steps of run.json that are waits
 WATCH = 30                                  # seconds between two looks for a run at work
@@ -140,32 +140,27 @@ def checkouts(listed):
 def url(lock):
     """The URL of the server holding `lock`, or None when none does."""
     try:
-        import fcntl
         with open(lock, 'a+', encoding='utf-8') as fh:
-            try:
-                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
+            if not osys.grab(fh, wait=False):
                 fh.seek(0)
                 return fh.read().strip() or None
-            fcntl.flock(fh, fcntl.LOCK_UN)
+            osys.let_go(fh)
             return None
-    except (ImportError, OSError):
+    except OSError:
         return None
 
 
 def ensure(repo='.', wait=10.0):
     """The server's URL, started in the background when it is not up, with this checkout on its list. Returns (URL or
     None, whether it was started). Linux and macOS only: on Windows, `mapgen ui --serve` serves in the foreground."""
-    if os.name != 'posix':
+    if not osys.detaches():
         return None, False
     lock, _, logfile = paths(repo)
     register(repo)
     got = url(lock)
     if got:
         return got, False
-    with open(logfile, 'a', encoding='utf-8') as fh:
-        subprocess.Popen([sys.executable, '-m', 'tools.mapgen', 'ui', '--serve'], cwd=os.path.abspath(repo),
-                         start_new_session=True, stdin=subprocess.DEVNULL, stdout=fh, stderr=fh)
+    osys.spawn(['-m', 'tools.mapgen', 'ui', '--serve'], os.path.abspath(repo), logfile)
     t0 = time.time()
     while time.time() - t0 < wait:
         got = url(lock)
@@ -198,22 +193,8 @@ def checkout_of(listed, w):
 
 
 def lock_held(path):
-    """Whether some process holds a lock on `path`, read from /proc/locks so as never to take it (a `mapgen run` that
-    found it taken would stop); False where there is no /proc/locks."""
-    try:
-        st = os.stat(path)
-        with open('/proc/locks', encoding='utf-8') as fh:
-            text = fh.read()
-    except OSError:
-        return False
-    want = (os.major(st.st_dev), os.minor(st.st_dev), st.st_ino)
-    for line in text.splitlines():
-        if '->' in line:                          # a process waiting for it
-            continue
-        m = re.search(r'\s([0-9a-f]+):([0-9a-f]+):(\d+)\s', line)
-        if m and (int(m[1], 16), int(m[2], 16), int(m[3])) == want:
-            return True
-    return False
+    """Whether some process holds the lock on `path`; False where the system does not say."""
+    return osys.holder(path) is not None
 
 
 def session_of(b):
@@ -1001,7 +982,7 @@ def extract(repo, name):
         if inside != {n}:                         # archived under the map's old name
             from .movenames import _at, fix_run
             fix_run(_at(of, tmp, repo), os.path.join(os.path.dirname(b.root), min(inside, default=n)), b.root)
-        os.replace(tmp, b.root)
+        osys.replace(tmp, b.root)
     AR._note(repo, f'extracted {name} back to {b.root} (mapgen ui)')
     return b.root
 
@@ -1132,12 +1113,7 @@ def serve(repo='.', say=print):
     """Serve until no run has been at work for IDLE seconds, holding the machine's lock. Returns an exit code."""
     lock, listed, _ = paths(repo)
     with open(lock, 'a+', encoding='utf-8') as fh:
-        try:
-            import fcntl
-            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except ImportError:
-            pass
-        except BlockingIOError:
+        if not osys.grab(fh, wait=False):
             fh.seek(0)
             say(f'already serving: {fh.read().strip()}')
             return 0
@@ -1173,7 +1149,7 @@ def main(argv):
     p = argparse.ArgumentParser(prog='mapgen ui', description=main.__doc__)
     p.add_argument('--serve', action='store_true', help='serve in this process (on Windows, the only way)')
     a = p.parse_args(argv)
-    if a.serve or os.name != 'posix':
+    if a.serve or not osys.detaches():
         return serve()
     got, _ = ensure()
     if not got:

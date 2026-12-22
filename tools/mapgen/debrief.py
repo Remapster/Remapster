@@ -36,7 +36,6 @@ import json
 import logging
 import os
 import re
-import signal
 import subprocess
 import tempfile
 import threading
@@ -49,6 +48,7 @@ from . import cost
 from . import history as H
 from . import limits as L
 from . import notes as N
+from . import osys
 from . import places as PL
 from . import review as R
 from . import sandbox as S
@@ -328,8 +328,8 @@ def fork(how, b, role, text, look=lambda waited=0: None):
     with contextlib.closing(place) if place else contextlib.nullcontext(), \
             tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
         try:
-            p = subprocess.Popen(cmd, cwd=os.path.abspath(S.folder_of(b, role)), stdin=subprocess.DEVNULL, stdout=out,
-                                 stderr=err, start_new_session=True, env=C.child_env())
+            p = osys.spawn_group(cmd, cwd=os.path.abspath(S.folder_of(b, role)), stdin=subprocess.DEVNULL, stdout=out, stderr=err,
+                                 env=C.child_env())
         except OSError as e:
             raise Lost(f'claude could not be started: {e.strerror}') from None
         try:
@@ -338,8 +338,7 @@ def fork(how, b, role, text, look=lambda waited=0: None):
             code = None
         finally:                                  # also when mg is stopped here: no copy stays at work
             if p.poll() is None:
-                with contextlib.suppress(OSError):
-                    os.killpg(p.pid, signal.SIGKILL)
+                osys.kill_group(p)
                 p.wait()
         if code is None:
             raise Bad(f'it gave no answer in {TIMEOUT} s')

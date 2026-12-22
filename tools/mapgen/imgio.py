@@ -20,6 +20,8 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
 
+from . import osys
+
 FORMAT = 'remapster-raster/1'
 MAX_SIDE = 16383          # the WebP limit; larger images are tiled
 TILE = 8192               # tile side
@@ -50,7 +52,7 @@ def atomic_write(path, data):
     tmp = f'{path}.tmp{os.getpid()}'
     with open(tmp, 'wb') as fh:                   # bytes, so text is UTF-8 with LF line ends on every platform
         fh.write(data if isinstance(data, bytes) else data.encode('utf-8'))
-    os.replace(tmp, path)
+    osys.replace(tmp, path)
 
 
 def json_text(data):
