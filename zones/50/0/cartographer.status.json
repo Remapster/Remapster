@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "405c02b59b510303f6eddf5191772ebdb16f60be",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -43,8 +61,8 @@
    "at": "2026-12-22"
   },
   {
-   "id": "arch-tops-left-off",
-   "text": "The game's map bows the outer wall a little at each gate and at the middle of some walls. The walls run straight there and the arch tops stay off (note cartographer:arch-tops).",
+   "id": "arch-tops-drawn",
+   "text": "The small inward bow in each block's outer wall at the middle of a side is the arch top the game's map draws there (note cartographer:arch-tops, F007). At a street gate its flat part is the edge of the bar over the open street; the street's walls meet it. The arches themselves, and those over the inner bars, stay off, as on the game's map.",
    "applies_to": {
     "box": [
      736,
@@ -63,7 +81,7 @@
   },
   {
    "id": "blind-gates",
-   "text": "The small dashed boxes under the walk at (832,745), (745,832), (1172,832) and (832,1428) are blind gate niches: they lead nowhere.",
+   "text": "The short dashed lines under the walk at (832,745), (745,832), (1172,832) and (832,1428) are the sides of blind gate niches, closed by the bow in the outer wall: they lead nowhere.",
    "applies_to": {
     "box": [
      822,
@@ -100,8 +118,8 @@
    "at": "2026-12-22"
   },
   {
-   "id": "low-passage-dead-ends",
-   "text": "The passages below the west walk of both ports go down a few steps to a closed end at (949,908) and (949,1268). They are in the data; no exit is there.",
+   "id": "low-passage-gates",
+   "text": "The low passages under the west walk of both ports go down a few steps to a pair of big closed gates at (949,908) and (949,1268). Their west ends are open on purpose (F006): the gates are taken as ways out, with zone markers beside them. The data has no zone line and no floor past them, so nothing is drawn beyond.",
    "applies_to": {
     "box": [
      949,
@@ -266,6 +284,22 @@
    },
    "outputs": {
     "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "405c02b59b510303f6eddf5191772ebdb16f60be",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+   },
+   "outputs": {
+    "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda"
    }
   }
  ]

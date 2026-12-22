@@ -335,6 +335,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both west ends are open between their side walls (y 900-917 and y 1259-1276). wall-t81d2b and wall-ta3e0a became two side walls each. Checked in the 3D view of both passages: a pair of big closed gates stands at each end. The data has no floor or zone line past them, so nothing is drawn beyond. If F002 is refused with proof, the two ends should be closed again.",
+     "changed": [
+      "wall-171",
+      "wall-172",
+      "wall-175",
+      "wall-176"
+     ]
     }
    ]
   },
@@ -365,6 +378,42 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: the game's map draws the bow, clearly at most gates and faintly at a few (the ports' west gates, some gates of the south blocks). It is drawn at all 27 places, 28 px wide and 4 px deep with a flat middle as wide as the street. It reads well over the covered streets: the flat part is the edge of the bar and the street's walls meet it. At (1440,1344) and (1344,1440) it is 3 px deep, to stay clear of the doors _1e7 and _1e9. The bars and dashed walls behind the bows moved with them, and the blind niches are closed by the bow now.",
+     "changed": [
+      "wall-89",
+      "wall-t3f578",
+      "wall-88",
+      "wall-90",
+      "wall-2",
+      "wall-9",
+      "wall-4",
+      "wall-7",
+      "wall-58",
+      "wall-60",
+      "wall-tc4b95",
+      "wall-32",
+      "wall-27",
+      "wall-30",
+      "wall-29",
+      "wall-tf2f3f",
+      "wall-73",
+      "wall-75",
+      "wall-112",
+      "wall-105",
+      "wall-111",
+      "wall-108",
+      "wall-78",
+      "wall-80",
+      "wall-81",
+      "wall-100",
+      "wall-103"
+     ]
     }
    ]
   }
