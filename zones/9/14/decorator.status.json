@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "drop-marks",
-   "text": "The eight floor openings are filled dark, each with a small red one-way mark south of it: people drop through them. The game's map leaves them out; they are added to help the player. The mark means down, not south.",
+   "text": "The eight floor openings are filled dark, each with a small red one-way mark on its north side that points into it: people drop through them. The game's map leaves them out; they are added to help the player.",
    "applies_to": {
     "box": [
      774,
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "bbf11e87372d321dc1f24297f58fc35c7bba6fe1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "decor.svg": "2f2970bf5a6ad70bfd4528a80e97ac88e417d3f9",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
