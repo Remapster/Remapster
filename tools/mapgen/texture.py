@@ -414,36 +414,41 @@ def build(bundle, client):
     drawing = None
     try:
         drawing = Drawing(placed, lookup, frame, ctx)            # the same meshes for every level: only the cut differs
-        for lev in levels + [None]:
-            name = 'texturemap.full' if lev is None else f'texturemap.L{lev}'
-            cut = None if lev is None else np.load(bundle.path('render', f'cut_L{lev}.npy'))
-            fg = None if cut is None else cut.shape[0]
-            drawn = None if cut is None else np.zeros((fg, fg), bool)     # drawn at all, on the cut's grid
+        with imgio.Encoders() as encoders:                       # one level's maps encode while the next is drawn
+            finish = []
+            for lev in levels + [None]:
+                name = 'texturemap.full' if lev is None else f'texturemap.L{lev}'
+                cut = None if lev is None else np.load(bundle.path('render', f'cut_L{lev}.npy'))
+                fg = None if cut is None else cut.shape[0]
+                drawn = None if cut is None else np.zeros((fg, fg), bool)     # drawn at all, on the cut's grid
 
-            def part(x, y, w, h, cut=cut, drawn=drawn):
-                nonlocal t_render
-                t1 = time.time()
-                view = (512 * x / g, 512 * y / g, 512 * w / g)
-                if drawing.empty(view, w):
-                    return None
-                rgb, covered = drawing.picture(w, view, None if cut is None else tile_cut(cut, g, x, y, w, h))
-                t_render += time.time() - t1
-                if drawn is not None:
-                    step = g // fg
-                    oy, ox = -y % step, -x % step
-                    seen = covered[oy::step, ox::step]
-                    r0, c0 = (y + oy) // step, (x + ox) // step
-                    drawn[r0:r0 + seen.shape[0], c0:c0 + seen.shape[1]] = seen
-                return rgb if covered.any() else None
+                def part(x, y, w, h, cut=cut, drawn=drawn):
+                    nonlocal t_render
+                    t1 = time.time()
+                    view = (512 * x / g, 512 * y / g, 512 * w / g)
+                    if drawing.empty(view, w):
+                        return None
+                    rgb, covered = drawing.picture(w, view, None if cut is None else tile_cut(cut, g, x, y, w, h))
+                    t_render += time.time() - t1
+                    if drawn is not None:
+                        step = g // fg
+                        oy, ox = -y % step, -x % step
+                        seen = covered[oy::step, ox::step]
+                        r0, c0 = (y + oy) // step, (x + ox) // step
+                        drawn[r0:r0 + seen.shape[0], c0:c0 + seen.shape[1]] = seen
+                    return rgb if covered.any() else None
 
-            imgio.write_parts(bundle.cache, name, (g, g), 3, part, {
-                'frame': 'frame.json', 'grid': g, 'px_per_yalm': round(ppy, 4), 'level': lev,
-                'cut': None if lev is None else {'above': frame['params']['cut_above'], 'smooth_yalm': 2.0},
-                'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen texture'}}, BACKGROUND, imgio.TEXTURE)
-            if drawn is None:
-                continue
-            floor = fill_mask(union([f for f in walk if f['properties']['level'] == lev], {'walkable'}), fg)
-            out[f'L{lev}_walkable_drawn'] = round(float((drawn & floor).sum() / max(floor.sum(), 1)), 4)
+                finish.append(imgio.start_parts(bundle.cache, name, (g, g), 3, part, {
+                    'frame': 'frame.json', 'grid': g, 'px_per_yalm': round(ppy, 4), 'level': lev,
+                    'cut': None if lev is None else {'above': frame['params']['cut_above'], 'smooth_yalm': 2.0},
+                    'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen texture'}},
+                    encoders, BACKGROUND, imgio.TEXTURE))
+                if drawn is None:
+                    continue
+                floor = fill_mask(union([f for f in walk if f['properties']['level'] == lev], {'walkable'}), fg)
+                out[f'L{lev}_walkable_drawn'] = round(float((drawn & floor).sum() / max(floor.sum(), 1)), 4)
+            for f in finish:
+                f()
     finally:
         if drawing is not None:
             drawing.release()

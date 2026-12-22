@@ -346,7 +346,7 @@ class StandsTests(unittest.TestCase):
         self.assertTrue(self.builds())
         with open(self.dat, 'wb') as fh:
             fh.write(b'other')
-        with mock.patch.object(texture.imgio, 'write_parts', side_effect=OSError('disk full')), self.assertRaises(OSError):
+        with mock.patch.object(texture.imgio, 'start_parts', side_effect=OSError('disk full')), self.assertRaises(OSError):
             self.builds()
         self.assertTrue(self.builds())
 

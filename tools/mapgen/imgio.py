@@ -82,6 +82,29 @@ def windows(rows, cols):
     return [(f'{r}_{c}', x, y, w, h) for r, c, x, y, w, h in layout]
 
 
+class Encoders:
+    """Parts being encoded and written, at most WRITERS at once, for one image or several in a row: so many pictures
+    in memory and no more, while the caller draws the next part (Pillow lets go of the GIL to encode). Shared by the
+    images of a stage (start_parts), one image's parts encode while the next image is drawn; a town's three 8192 px
+    texture maps, one part each, encode side by side instead of one after the other."""
+
+    def __init__(self, n=WRITERS):
+        self.n, self.pool, self.flying = n, ThreadPoolExecutor(n), collections.deque()
+
+    def submit(self, fn, *args):
+        while len(self.flying) >= self.n:
+            self.flying.popleft().result()
+        f = self.pool.submit(fn, *args)
+        self.flying.append(f)
+        return f
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.pool.shutdown(wait=True)
+
+
 def write_parts(folder, name, shape, channels, part, meta, empty=None, webp=WEBP):
     """As write_image, for an image made one part at a time: part(x, y, w, h) returns the (h, w, channels) uint8
     pixels of one window of `windows(*shape)`. The parts are asked for in order, on the caller's thread, and encoded
@@ -89,9 +112,16 @@ def write_parts(folder, name, shape, channels, part, meta, empty=None, webp=WEBP
     is all `empty` is not written, and part may return None for one it knows to be so without drawing it; the
     sidecar's `empty` lists them, so they read as they would have. `webp`: the encoder's settings (TEXTURE for texture
     maps)."""
+    with Encoders() as encoders:
+        return start_parts(folder, name, shape, channels, part, meta, encoders, empty, webp)()
+
+
+def start_parts(folder, name, shape, channels, part, meta, encoders, empty=None, webp=WEBP):
+    """write_parts with the Encoders of several images: draws every part now, and returns a function that waits for
+    this image's files and writes its sidecar (the sidecar, as write_parts)."""
     rows, cols = shape
     tiled = tile_layout(rows, cols) is not None
-    files, tiles, blank, changed = [], [] if tiled else None, [], False
+    files, tiles, blank, writing = [], [] if tiled else None, [], []
 
     def store(px, p):
         """Encode a part and write it; False when the file is that already."""
@@ -102,43 +132,42 @@ def write_parts(folder, name, shape, channels, part, meta, empty=None, webp=WEBP
                     return False
         atomic_write(p, data)
         return True
-    with ThreadPoolExecutor(WRITERS) as pool:
-        writing = collections.deque()
-        for suffix, x, y, w, h in windows(rows, cols):
-            px = part(x, y, w, h)
-            if px is None:
-                if empty is None:
-                    raise ValueError(f'{name}: no part at {x},{y}, and no colour for an empty one')
-                if tiled:
-                    blank.append([x, y, w, h])
-                    continue
-                px = np.full((h, w, channels), empty, np.uint8)
-            px = np.ascontiguousarray(px, dtype=np.uint8)
-            if px.shape != (h, w, channels):
-                raise ValueError(f'{name}: part at {x},{y} is {px.shape}, want {(h, w, channels)}')
-            if tiled and channels == 4 and not px[..., 3].any():
-                continue                        # a tile with no content is not written
-            if tiled and empty is not None and (px == np.asarray(empty, np.uint8)).all():
+    for suffix, x, y, w, h in windows(rows, cols):
+        px = part(x, y, w, h)
+        if px is None:
+            if empty is None:
+                raise ValueError(f'{name}: no part at {x},{y}, and no colour for an empty one')
+            if tiled:
                 blank.append([x, y, w, h])
                 continue
-            fn = f'{name}.webp' if suffix is None else f'{name}.{suffix}.webp'
-            files.append(fn)
-            if tiled:
-                tiles.append({'file': fn, 'x': x, 'y': y, 'w': w, 'h': h})
-            while len(writing) >= WRITERS:          # so many pictures in memory and no more
-                changed |= writing.popleft().result()
-            writing.append(pool.submit(store, px, os.path.join(folder, fn)))
-        changed |= any([f.result() for f in writing])
-    side = {**meta, 'format': FORMAT, 'size': [cols, rows], 'channels': int(channels), 'tiles': tiles}
-    if blank:
-        side['empty'] = {'colour': [int(v) for v in empty], 'tiles': blank}
-    side['source'] = {**side.get('source', {}), 'date': time.strftime('%Y-%m-%d')}
-    old = sidecar(folder, name)
-    remove_image(folder, name, keep=set(files) | {f'{name}.json'})   # stale tiles
-    if old is not None and not changed and _same_side(old, side):
-        return old
-    atomic_write(os.path.join(folder, f'{name}.json'), json_text(side))
-    return side
+            px = np.full((h, w, channels), empty, np.uint8)
+        px = np.ascontiguousarray(px, dtype=np.uint8)
+        if px.shape != (h, w, channels):
+            raise ValueError(f'{name}: part at {x},{y} is {px.shape}, want {(h, w, channels)}')
+        if tiled and channels == 4 and not px[..., 3].any():
+            continue                        # a tile with no content is not written
+        if tiled and empty is not None and (px == np.asarray(empty, np.uint8)).all():
+            blank.append([x, y, w, h])
+            continue
+        fn = f'{name}.webp' if suffix is None else f'{name}.{suffix}.webp'
+        files.append(fn)
+        if tiled:
+            tiles.append({'file': fn, 'x': x, 'y': y, 'w': w, 'h': h})
+        writing.append(encoders.submit(store, px, os.path.join(folder, fn)))
+
+    def finish():
+        changed = any([f.result() for f in writing])
+        side = {**meta, 'format': FORMAT, 'size': [cols, rows], 'channels': int(channels), 'tiles': tiles}
+        if blank:
+            side['empty'] = {'colour': [int(v) for v in empty], 'tiles': blank}
+        side['source'] = {**side.get('source', {}), 'date': time.strftime('%Y-%m-%d')}
+        old = sidecar(folder, name)
+        remove_image(folder, name, keep=set(files) | {f'{name}.json'})   # stale tiles
+        if old is not None and not changed and _same_side(old, side):
+            return old
+        atomic_write(os.path.join(folder, f'{name}.json'), json_text(side))
+        return side
+    return finish
 
 
 def _same_side(old, new):

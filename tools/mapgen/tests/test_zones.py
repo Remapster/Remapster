@@ -173,6 +173,28 @@ class TileTests(TempDir):
         self.assertNotIn('empty', side)
         self.assertEqual(len(side['tiles']), 6)
 
+    def test_images_sharing_encoders(self):
+        """Images started on one Encoders are drawn now and finished later: a sidecar comes with its finish, and each
+        image reads back as drawn."""
+        a = rgba(32, 48)[..., :3].copy()
+        b = a[::-1].copy()
+        with imgio.Encoders() as encoders:
+            done = [imgio.start_parts(self.d, n, p.shape[:2], 3, lambda x, y, w, h, p=p: p[y:y + h, x:x + w], META,
+                                      encoders, (1, 2, 3)) for n, p in (('a', a), ('b', b))]
+            self.assertNotIn('a.json', self.files())
+            for f in done:
+                f()
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'a')[0], a)
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'b')[0], b)
+
+    def test_a_failed_encode_of_shared_encoders_is_told(self):
+        a = rgba(32, 48)[..., :3].copy()
+        with mock.patch.object(imgio, 'encode', side_effect=MemoryError), self.assertRaises(MemoryError):
+            with imgio.Encoders() as encoders:
+                imgio.start_parts(self.d, 'a', a.shape[:2], 3, lambda x, y, w, h: a[y:y + h, x:x + w], META,
+                                  encoders, (1, 2, 3))()
+        self.assertNotIn('a.json', self.files())
+
     def test_all_empty(self):
         side = imgio.write_parts(self.d, 'pic', (32, 48), 3, lambda *a: None, META, (9, 8, 7))
         self.assertEqual((side['tiles'], self.files()), ([], ['pic.json']))
