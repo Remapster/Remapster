@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "53db6757baa0f7a7897fb34fde57abead53d9394",
+    "features.geojson": "921e79801acd0e8f71373449dbc9070560a2a338",
+    "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+    "trim.json": "e321c9752f7672c29ca51ffd2a2d22c3fdd27f18",
+    "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-well",
+   "text": "The round hall is a well, not the plain disc of the game's map. Parapet ledges at height 0 stand at the wing mouths, a bridge runs from the north-east ledge to a ring round the lift, and the darker floor between them is the shaft floor 16 yalms below (map 9/0 continues it). The dashed arcs are the shaft wall running on under the ledges, not doors or walls across the way. The walkable data has an undrawn surface at about -0.8 across the gap, so whether people can cross it in play is not known.",
+   "applies_to": {
+    "box": [
+     966,
+     966,
+     1082,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-lift",
+   "text": "The lift @090 to map 9/0 stands in the middle of the ring at (1024, 1024). It is drawn as plain floor with no outline; without a lift landmark there the ring and bridge make no sense.",
+   "applies_to": {
+    "box": [
+     1004,
+     1004,
+     1044,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "wings-not-joined",
+   "text": "On purpose: only the north wing's east room opens on the ledge with the bridge. The other ledges do not touch the bridge or each other in the geometry (parapets and a slot of about 2 yalms west of the bridge), and the east wing's north-west room has no way to the hall. It has the passage door instead.",
+   "applies_to": {
+    "box": [
+     838,
+     838,
+     1210,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "door-openings",
+   "text": "The game's map shows wide openings between the rooms. The drawing has the true shape: an alcove 8 yalms wide that ends in a door 3 yalms wide.",
+   "applies_to": {
+    "box": [
+     838,
+     838,
+     1210,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "passage-end",
+   "text": "The passage ends at the zone line z090 (x 1360) and fades out straight to the east, as on the game's map. The data's turn to the north at x 1396 to 1420 lies past the zone line and is left out on purpose. The half-round pilasters along the passage are left out too.",
+   "applies_to": {
+    "box": [
+     1216,
+     828,
+     1424,
+     912
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "53db6757baa0f7a7897fb34fde57abead53d9394",
+    "features.geojson": "921e79801acd0e8f71373449dbc9070560a2a338",
+    "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+    "trim.json": "e321c9752f7672c29ca51ffd2a2d22c3fdd27f18",
+    "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+   },
+   "outputs": {
+    "drawing.svg": "62d9588869161e46339a55549a339f0758e3ead4"
+   }
+  }
+ ]
+}
