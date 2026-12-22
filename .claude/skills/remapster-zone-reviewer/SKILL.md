@@ -28,7 +28,7 @@ Positions are px of each map's own 2048 by 2048 px. Write only in `out/` and `sc
 |---|---|
 | see a whole map beside the game's | `./xi crop 9 3 A-1 O-15 --zoom 1 --maps map,original` |
 | see a place closer | `./xi crop 9 3 H-8 I-9 --zoom 2 --maps map,original,walkable` |
-| look at a place in 3D | `./mg view 9 3 --at H-8 --yaw 90 --pitch -20` |
+| look at a place in 3D, with the other maps' geometry | `./mg view 9 3 --at H-8 --yaw 90 --pitch -20 --of zone` |
 
 ## What to look for
 

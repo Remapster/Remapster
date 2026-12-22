@@ -21,6 +21,7 @@ import collections
 import contextlib
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -102,7 +103,9 @@ def cut(zone, repo='.', heavy=contextlib.nullcontext):
         return f'zone {zone}: no `cut` in this checkout, each map uses the whole zone\'s geometry'
     if r.returncode:
         raise A.Stop(f'the cut of zone {zone} failed:\n  ' + '\n  '.join((r.stderr or r.stdout).strip().splitlines()[-12:]))
-    return f'zone {zone}: cut in {time.time() - t0:.0f} s'
+    look = re.search(r'^for a person to look at \((\d+)\)', r.stdout, re.M)
+    return f'zone {zone}: cut in {time.time() - t0:.0f} s' + (
+        f'; {look[1]} objects for a person to look at, `mapgen cut {zone}` lists them' if look else '')
 
 
 # ---- the run ------------------------------------------------------------------------------------------------------------
