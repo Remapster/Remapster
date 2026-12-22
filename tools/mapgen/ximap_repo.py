@@ -89,7 +89,7 @@ def merged(view):
         trim = json.load(fh)
     names = [lay['name'] for lay in trim['layers']]
     for n in names:
-        view.use(os.path.join(place.raster(f'heightmap.{n}'), f'heightmap.{n}.webp'))
+        view.use(place.file_of(f'heightmap.{n}'))
     whole = [imgio.read_height(place.raster(f'heightmap.{n}'), f'heightmap.{n}')[0] for n in names]
     size = whole[0].shape[0]
     pick = choose(target_heights(place.bundle, trim, size), [np.isfinite(h) for h in whole])
@@ -294,7 +294,7 @@ def warnings(place, paths):
                 out.append((path, f'older than {place.show(frame)}; run `mapgen refs {key}`'))
         elif in_extract:
             trim = os.path.join(b.zone, 'trim.json')
-            side = path[:-len('.webp')] + '.json'
+            side = os.path.splitext(path)[0] + '.json'      # a picture in tiles is named by its sidecar already
             held = MADE.holds(b, 'extract')
             if held is None:
                 held = os.path.exists(trim) and built_at(place, side, 'extract') < made_at(place, trim)

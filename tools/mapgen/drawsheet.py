@@ -21,6 +21,18 @@ from .notes import review_spots
 STREET = (112, 100, 450, 475)                 # map units: the street area, as in earlier reports' side-by-side
 
 
+class Raster:
+    """A picture of the map's folders, tiled or not, as shifted_crop reads it: its width, and a crop that decodes only
+    the tiles it touches."""
+
+    def __init__(self, folder, name):
+        self.folder, self.name = folder, name
+        self.width, self.height = imgio.sidecar(folder, name)['size']
+
+    def crop(self, box):
+        return imgio.crop(self.folder, self.name, box)
+
+
 def shifted_crop(img, box, dx=0.0, dy=0.0):
     """Map-unit box of a 512-frame image, sampled at (u + dx, v + dy) in map units."""
     k = img.width / 512.0
@@ -69,9 +81,9 @@ def build(bundle, name, against=(), repo='.'):
         img.save(p)
         paths.append(p)
     ex = bundle.extract
-    layers = sorted(n[len('texturemap.'):-len('.webp')] for n in os.listdir(ex)
-                    if n.startswith('texturemap.') and n.endswith('.webp')) if os.path.isdir(ex) else []
-    tex = {lay: Image.open(os.path.join(ex, f'texturemap.{lay}.webp')) for lay in layers}
+    layers = sorted(n[len('texturemap.'):-len('.json')] for n in os.listdir(ex)
+                    if n.startswith('texturemap.') and n.endswith('.json')) if os.path.isdir(ex) else []
+    tex = {lay: Raster(ex, f'texturemap.{lay}') for lay in layers}
     hts = {lay: imgio.read_height(ex, f'heightmap.{lay}')[0] for lay in layers}
     for spot in review_spots(bundle):
         box = spot['box']

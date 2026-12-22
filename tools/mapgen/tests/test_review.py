@@ -762,6 +762,21 @@ class Sandbox(unittest.TestCase):
         self.assertEqual(os.listdir(self.path('previous', f'r{k}', 'views', 'cells', drawn[0])), ['mine.md'])
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    def test_the_data_sheets_with_a_texture_in_tiles(self):
+        """111 and 112, 2026-12-21: with the texture stored in tiles the larger pictures had no sheet and no index."""
+        from tools.mapgen.tests.test_ximap import tile
+        tile(self.folder, 'texturemap.L0', 1024, None)
+        line, _ = sandbox.cut_cells(self.b, self.folder, workers=1)
+        self.assertNotIn('not all', line)
+        with open(self.path('views', 'blocks', 'index.json')) as fh:
+            blocks = json.load(fh)['blocks']
+        self.assertTrue(blocks)
+        for b in blocks:
+            got = os.listdir(self.path('views', 'blocks', b['name']))
+            for name in ('map.webp', 'texture.L0.webp', 'height.L0.webp', 'sheet.webp'):
+                self.assertIn(name, got)
+
+    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
     @mock.patch.object(sandbox, 'EACH_CELL', True)
     def test_agent_in_cuts_the_cells_and_reuses_what_did_not_change(self):
         """SPEC 29, tooling plan B.2: mg cuts every drawn cell for the first review; after a refresh only the cells

@@ -273,6 +273,11 @@ class Place:
                 return d
         raise Missing(f'no {self.show(os.path.join(self.folders(name)[0], name))}.webp', self.step(name.split('.')[0]))
 
+    def file_of(self, name):
+        """The file that stands for a picture: `<name>.webp`, or its sidecar when it is stored in tiles, which has no
+        file of that name (a texture map over 16383 px, on the largest outdoor maps)."""
+        return os.path.join(self.raster(name), f'{name}.{"webp" if self.side(name).get("tiles") is None else "json"}')
+
     def layers(self, kind):
         """The layers `kind` (texturemap, heightmap) has, the one that shows the most floor first; Missing for none."""
         for d in self.folders(f'{kind}.'):
@@ -349,9 +354,10 @@ class Sandbox(Place):
         d = super().raster(name)
         side = self.inside(os.path.join(d, f'{name}.json'))
         with open(side, encoding='utf-8') as fh:
-            tiles = json.load(fh).get('tiles') or [{'file': f'{name}.webp'}]
-        for t in tiles:
-            self.inside(os.path.join(d, t['file']))
+            doc = json.load(fh)
+        for t in tiles_of(doc, name):
+            if t['file']:
+                self.inside(os.path.join(d, t['file']))
         return d
 
     def stamp(self, path):
@@ -467,6 +473,17 @@ class Repository(Place):
 
 # ---- pictures ------------------------------------------------------------------------------------------------------
 
+def tiles_of(side, name):
+    """[{file, x, y, w, h}] of a picture, from its sidecar: one file, or its tiles. A tile that holds nothing was not
+    written: its `file` is None and `colour` is what it shows."""
+    cols, rows = side.get('size', (0, 0))
+    if side.get('tiles') is None:
+        return [{'file': f'{name}.webp', 'x': 0, 'y': 0, 'w': cols, 'h': rows}]
+    empty = side.get('empty') or {'tiles': []}
+    return side['tiles'] + [{'file': None, 'colour': tuple(empty['colour']), 'x': x, 'y': y, 'w': w, 'h': h}
+                            for x, y, w, h in empty['tiles']]
+
+
 def read_window(folder, name, x, y, w, h, side=None):
     """Pixels [y:y+h, x:x+w] of a picture (tiled or not), RGBA; outside it they are transparent."""
     out = np.zeros((h, w, 4), np.uint8)
@@ -480,11 +497,13 @@ def _parts(folder, name, x, y, w, h, side=None):
     if side is None:
         with open(os.path.join(folder, f'{name}.json'), encoding='utf-8') as fh:
             side = json.load(fh)
-    cols, rows = side['size']
-    for t in side['tiles'] or [{'file': f'{name}.webp', 'x': 0, 'y': 0, 'w': cols, 'h': rows}]:
+    for t in tiles_of(side, name):
         x0, y0 = max(x, t['x']), max(y, t['y'])
         x1, y1 = min(x + w, t['x'] + t['w']), min(y + h, t['y'] + t['h'])
         if x0 < x1 and y0 < y1:
+            if t['file'] is None:
+                yield Image.new('RGBA', (x1 - x0, y1 - y0), t['colour'] + (255,)), x0, y0
+                continue
             with Image.open(os.path.join(folder, t['file'])) as im:
                 yield im.crop((x0 - t['x'], y0 - t['y'], x1 - t['x'], y1 - t['y'])).convert('RGBA'), x0, y0
 
@@ -495,7 +514,7 @@ def sample(folder, name, side, box, size, shift=(0, 0), nearest=False, smooth=Fa
     k = side['size'][0] / SIZE
     x0, y0, x1, y1 = ((v + shift[i % 2]) * k for i, v in enumerate(box))
     r = (x1 - x0) / size[0]                                       # source pixels per image pixel
-    if r >= 1 and r == int(r) and x0 % r == 0 == y0 % r and all(t['x'] % r == 0 == t['y'] % r for t in side['tiles'] or []):
+    if r >= 1 and r == int(r) and x0 % r == 0 == y0 % r and all(t['x'] % r == 0 == t['y'] % r for t in tiles_of(side, name)):
         r, x0, y0 = int(r), int(x0), int(y0)                      # whole blocks: file by file, so any size of map fits
         out = Image.new('RGBA', size)
         for part, px, py in _parts(folder, name, x0, y0, size[0] * r, size[1] * r, side):
@@ -1063,7 +1082,7 @@ class View:
     def picture(self, name, shift=(0, 0), nearest=False, smooth=False):
         """A raster over the box, RGBA."""
         folder = self.place.raster(name)
-        self.use(os.path.join(folder, f'{name}.webp'))
+        self.use(self.place.file_of(name))
         return self.once((name, shift, nearest, smooth), lambda: sample(folder, name, self.place.side(name), self.box,
                                                                         self.size, shift, nearest, smooth))
 
@@ -1375,7 +1394,7 @@ def draw_steps(v, layer):
     side = v.place.side(name)
     fine = max(1, int(round(side['size'][0] / SIZE / v.zoom)))     # the height map's pixels per image pixel
     size = (v.size[0] * fine, v.size[1] * fine)
-    v.use(os.path.join(v.place.raster(name), f'{name}.webp'))
+    v.use(v.place.file_of(name))
     h = yalms(np.asarray(sample(v.place.raster(name), name, side, v.box, size, nearest=True)), side)
     line = np.zeros(h.shape, bool)
     for a, b in ((np.s_[:, :-1], np.s_[:, 1:]), (np.s_[:-1], np.s_[1:])):

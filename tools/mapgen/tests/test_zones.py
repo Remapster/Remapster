@@ -141,6 +141,56 @@ class TileTests(TempDir):
         self.assertNotIn('pic.0_1.webp', self.files())
         np.testing.assert_array_equal(imgio.read_image(self.d, 'pic')[0], a)
 
+    def test_empty_tiles_of_a_picture_without_alpha(self):
+        """A texture map's tile that is all background, drawn or not (None), is not written and reads as it would."""
+        paper = (250, 248, 240)
+        a = rgba(32, 48)[..., :3].copy()
+        a[:16, 16:32] = paper                                       # drawn, and nothing in it
+        a[16:, 32:] = paper                                         # known to be empty: not drawn
+        asked = []
+
+        def part(x, y, w, h):
+            asked.append((x, y))
+            return None if (x, y) == (32, 16) else a[y:y + h, x:x + w]
+        side = imgio.write_parts(self.d, 'pic', a.shape[:2], 3, part, META, paper)
+        self.assertEqual(asked, [(0, 0), (16, 0), (32, 0), (0, 16), (16, 16), (32, 16)])
+        self.assertEqual(self.files(), ['pic.0_0.webp', 'pic.0_2.webp', 'pic.1_0.webp', 'pic.1_1.webp', 'pic.json'])
+        self.assertEqual(side['empty'], {'colour': [250, 248, 240], 'tiles': [[16, 0, 16, 16], [32, 16, 16, 16]]})
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'pic')[0], a)
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'pic', (10, 3, 30, 20))[0], a[3:23, 10:40])
+        self.assertEqual(imgio.write_parts(self.d, 'pic', a.shape[:2], 3, part, META, paper), side)
+
+    def test_a_picture_with_no_empty_tile_has_the_sidecar_it_had(self):
+        a = rgba(32, 48)[..., :3]
+        side = imgio.write_parts(self.d, 'pic', a.shape[:2], 3, lambda x, y, w, h: a[y:y + h, x:x + w], META, (1, 2, 3))
+        self.assertNotIn('empty', side)
+        self.assertEqual(len(side['tiles']), 6)
+
+    def test_all_empty(self):
+        side = imgio.write_parts(self.d, 'pic', (32, 48), 3, lambda *a: None, META, (9, 8, 7))
+        self.assertEqual((side['tiles'], self.files()), ([], ['pic.json']))
+        self.assertTrue((imgio.read_image(self.d, 'pic')[0] == (9, 8, 7)).all())
+        imgio.write_parts(self.d, 'small', (8, 8), 3, lambda *a: None, META, (9, 8, 7))        # one file: written
+        self.assertTrue((imgio.read_image(self.d, 'small')[0] == (9, 8, 7)).all())
+
+    def test_a_part_that_fails_is_told(self):
+        a = rgba(32, 48)
+        with mock.patch.object(imgio, 'encode', side_effect=MemoryError), self.assertRaises(MemoryError):
+            imgio.write_image(self.d, 'pic', a, META)
+        self.assertNotIn('pic.json', self.files())
+
+    def test_reduced_and_crop(self):
+        """A look at a tiled picture without its whole in memory, and a box of it as Image.crop gives it."""
+        paper = (250, 248, 240)
+        a = np.zeros((32, 48, 3), np.uint8) + np.uint8([200, 100, 50])
+        a[:16, 16:32] = paper
+        imgio.write_parts(self.d, 'pic', a.shape[:2], 3, lambda x, y, w, h: a[y:y + h, x:x + w], META, paper)
+        small = np.asarray(imgio.reduced(self.d, 'pic', 12))
+        np.testing.assert_array_equal(small, a[::4, ::4])
+        for box in ((10, 3, 40, 20), (-5, -5, 20, 20), (40, 20, 60, 40), (100, 100, 110, 110)):
+            np.testing.assert_array_equal(np.asarray(imgio.crop(self.d, 'pic', box)),
+                                          np.asarray(imgio.Image.fromarray(a).crop(box)), str(box))
+
     def test_window_reads_only_the_tiles_it_touches(self):
         a = rgba(48, 48)
         imgio.write_image(self.d, 'pic', a, META)

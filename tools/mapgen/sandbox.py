@@ -1090,7 +1090,7 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     SN.update_run(bundle, REVIEWER, cells_needed=need, cells_game_only=[c for c in game if c in (need or [])])
     if need:
         good, said = _cells_py(bundle, folder, workers, 'blocks', *need)
-        line += f'; {said}' if good else f'; the larger pictures failed: {said}'
+        line += f'; {said}' if good else f'; not all larger pictures are there: {said}'
         ok = ok and good
     bundle.log('cells', t0, ok=ok)                # the reviewer starts after it
     SN.step(bundle, 'cells', t0, role=REVIEWER)

@@ -227,6 +227,36 @@ class RenderTests(unittest.TestCase):
         rows, cols = np.nonzero(~np.isnan(h))
         self.assertEqual((cols.min(), cols.max(), rows.min(), rows.max()), (0, 49, 0, 49))
 
+    def test_windows_of_one_drawing_are_what_render_gives(self):
+        """A Drawing draws many windows from buffers it uploads once: each is render's, with and without a cut, also
+        where only a blended surface lies (nothing, to a texture map)."""
+        placed = [quad(0, 0, 200, 512, 0.0, tex='g'), quad(100, 300, 200, 400, 10.0, tex='r'),
+                  quad(150, 100, 300, 200, 0.5, tex='d', blend=True, rgba=(128, 128, 128, 64))]
+        tx = {'g': solid((0, 0, 200)), 'r': solid((200, 0, 0)), 'd': solid((0, 200, 0), a=128)}
+        cut = np.full((64, 64), 3.0, np.float32)
+        ctx = texture.context()
+        self.addCleanup(ctx.release)
+        d = texture.Drawing(placed, tx, FRAME, ctx)
+        self.addCleanup(d.release)
+        for view in ((0.0, 0.0, 512.0), (128.0, 256.0, 128.0), (0.0, 0.0, 512.0), (256.0, 0.0, 256.0)):
+            for c in (None, cut):
+                want, h, _ = texture.render(placed, tx, FRAME, 256, view, c, ctx)     # one context at a time
+                rgb, covered = d.picture(256, view, c)
+                np.testing.assert_array_equal(rgb, want)
+                np.testing.assert_array_equal(covered, np.isfinite(h))
+                np.testing.assert_array_equal(d.window(256, view, c)[1], h)
+
+    def test_empty_windows(self):
+        """`empty` is true only where render draws nothing."""
+        ctx = texture.context()
+        self.addCleanup(ctx.release)
+        d = texture.Drawing([quad(100, 300, 200, 400, 5.0)], {}, FRAME, ctx)         # map v 112 to 212
+        self.addCleanup(d.release)
+        for view, want in (((0.0, 0.0, 64.0), True), ((256.0, 0.0, 256.0), True), ((0.0, 256.0, 256.0), True),
+                           ((0.0, 0.0, 256.0), False), ((120.0, 130.0, 8.0), False), ((200.0, 112.0, 64.0), False)):
+            self.assertEqual(d.empty(view, 64), want, view)
+        self.assertTrue(texture.Drawing([], {}, FRAME, ctx).empty((0.0, 0.0, 512.0), 64))
+
 
 if __name__ == '__main__':
     unittest.main()
@@ -281,11 +311,12 @@ class StandsTests(unittest.TestCase):
         self.client = mock.Mock(path=lambda fid: self.dat)
         self.drawn = 0
 
-        def render(placed, lookup, frame, w, view, cut, ctx):
+        def picture(w, view, cut):
             self.drawn += 1
-            return np.zeros((w, w, 3), np.uint8), np.zeros((w, w), np.float32), None
+            return np.zeros((w, w, 3), np.uint8), np.ones((w, w), bool)
+        drawing = mock.Mock(picture=picture, empty=lambda view, w: False)
         for p in (mock.patch.object(texture.mmb, 'load_zone'), mock.patch.object(texture, 'gather', return_value=([], {}, {})),
-                  mock.patch.object(texture, 'context'), mock.patch.object(texture, 'render', side_effect=render),
+                  mock.patch.object(texture, 'context'), mock.patch.object(texture, 'Drawing', return_value=drawing),
                   mock.patch.object(texture, 'grids', return_value={'texture': 2048, 'height': 2048})):
             p.start()
             self.addCleanup(p.stop)

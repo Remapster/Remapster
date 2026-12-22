@@ -393,6 +393,111 @@ class TestCells(unittest.TestCase):
         self.put('round.json', {'loop': 1, 'review': 2})
         self.assertIn('no larger pictures were cut for this review', self.cells('pictures'))
 
+        out = self.cells('pictures')
+        for say in ('`cells.py blocks H-9', '`cells.py --cells H-9`'):       # mg cuts no picture per cell any more
+            self.assertIn(say, out)
+        self.assertNotIn('has each', out)
+
+    CUT = """
+import json, os, sys, cells
+import numpy as np
+from PIL import Image
+bad = json.loads(sys.argv[1])           # {folder: label, 'all', 'dies' or 'dies once'}
+
+def crop(place, box, zoom, maps, out=None, **k):
+    os.makedirs(out, exist_ok=True)
+    at = os.path.basename(os.path.dirname(out))[1:-4]
+    what, written = bad.get(at), []
+    if what == 'dies' or (what == 'dies once' and not os.path.exists('died')):
+        open('died', 'w').close()
+        os._exit(9)
+    for label in maps.split(','):
+        if what in (label, 'all'):
+            raise FileNotFoundError(f'no {label} here')
+        p = os.path.join(out, label.replace(':', '.') + '.png')
+        Image.fromarray(np.full((40, 40, 3), int(sys.argv[2]), np.uint8)).save(p)
+        with open(p[:-4] + '.json', 'w') as fh:
+            json.dump({'panels': []}, fh)
+        written.append((p, (40, 40), label))
+    return 0, written, [], None
+cells.X.crop = crop
+cells.labels = lambda place: [('map', 'map'), ('roles', 'roles'), ('height:L0', 'height'), ('texture:L0', 'texture')]
+cells._init = lambda: None
+sys.exit(cells.picker(['blocks', *sys.argv[3:]]))
+"""
+
+    def cut(self, bad, shade, *args):
+        """`cells.py blocks` with ximap's crop made up: grey pictures of `shade`, and what `bad` says goes wrong."""
+        return subprocess.run([sys.executable, '-c', self.CUT, json.dumps(bad), str(shade), *args], capture_output=True,
+                              text=True, cwd=os.path.join(self.box, 'skill'))
+
+    def shade(self, rel):
+        from PIL import Image
+        with Image.open(os.path.join(self.box, 'views', 'blocks', rel)) as im:
+            return round(im.convert('RGB').getpixel((9, 9))[0], -1)
+
+    def there(self):
+        root = os.path.join(self.box, 'views', 'blocks')
+        return {n: sorted(f for f in os.listdir(os.path.join(root, n)) if f.endswith('.webp'))
+                for n in sorted(os.listdir(root)) if os.path.isdir(os.path.join(root, n))}
+
+    FULL = ['height.L0.webp', 'map.webp', 'sheet.webp', 'texture.L0.webp']
+
+    def test_one_failed_picture_leaves_the_others(self):
+        """112, 2026-12-21: `blocks D-7` deleted mg's 11 pictures and then crashed on a texture."""
+        self.put('views/blocks/index.json', {})
+        for workers in ('1', '3'):
+            with self.subTest(workers=workers):
+                r = self.cut({'C-1_D-2': 'texture:L0', 'F-1_G-2': 'all'}, 100, 'A-1', 'D-1', 'G-1', '--workers', workers)
+                self.assertEqual(r.returncode, 1, r.stderr)
+                self.assertNotIn('Traceback', r.stderr)
+                self.assertIn('C-1_D-2: texture:L0: FileNotFoundError: no texture:L0 here', r.stdout)
+                self.assertIn('F-1_G-2: map: FileNotFoundError', r.stdout)
+                self.assertEqual(self.there(), {'A-1_B-2': self.FULL, 'C-1_D-2': ['height.L0.webp', 'map.webp', 'sheet.webp']})
+                out = self.cells('pictures').splitlines()
+                self.assertEqual(out[0], 'A-1: views/blocks/A-1_B-2/map.webp, beside it sheet.webp')
+                self.assertIn('(FAILED: texture:L0: FileNotFoundError', out[1])
+                self.assertIn('G-1: no picture, it FAILED: map: ', out[2])
+                self.assertIn('`cells.py blocks G-1` tries it again', out[2])
+        # The reviewer cuts one again: the others stay, whole or not, and the review still needs all its cells.
+        r = self.cut({}, 200, 'D-1')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.there(), {'A-1_B-2': self.FULL, 'C-1_D-2': self.FULL})
+        self.assertEqual((self.shade('A-1_B-2/map.webp'), self.shade('C-1_D-2/map.webp')), (100, 200))
+        out = self.cells('pictures')
+        self.assertIn('G-1: no picture, it FAILED', out)
+        self.assertIn('3 of 3 cells', out)
+        r = self.cut({'A-1_B-2': 'all'}, 50, 'A-1')                    # it fails now: the one that is there still shows this map
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual(self.shade('A-1_B-2/map.webp'), 100)
+        self.assertIn('A-1: views/blocks/A-1_B-2/map.webp', self.cells('pictures'))
+
+    def test_pictures_of_the_last_map_go(self):
+        self.put('views/blocks/index.json', {})
+        self.cut({}, 100, 'A-1', 'D-1')
+        with open(os.path.join(self.box, 'views', 'blocks', 'C-1_D-2', 'mine.md'), 'w') as fh:
+            fh.write('mine')
+        with open(os.path.join(self.box, 'map.svg'), 'w') as fh:       # another map
+            fh.write('<svg/>')
+        r = self.cut({'A-1_B-2': 'map', 'F-1_G-2': 'texture:L0'}, 200, 'A-1', 'G-1')
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertEqual(self.there(), {'A-1_B-2': ['height.L0.webp', 'sheet.webp', 'texture.L0.webp'], 'C-1_D-2': [],
+                                        'F-1_G-2': ['height.L0.webp', 'map.webp', 'sheet.webp']})
+        self.assertEqual(self.shade('A-1_B-2/height.L0.webp'), 200)
+        self.assertTrue(os.path.exists(os.path.join(self.box, 'views', 'blocks', 'C-1_D-2', 'mine.md')))
+
+    def test_a_process_that_dies_takes_no_other_picture_along(self):
+        self.put('views/blocks/index.json', {})
+        for how, want in (('dies', 1), ('dies once', 0)):
+            r = self.cut({'C-1_D-2': how}, 100, 'A-1', 'D-1', 'G-1', 'J-1', '--workers', '2')
+            self.assertEqual(r.returncode, want, r.stderr)
+            self.assertEqual([n for n in self.there() if n != 'C-1_D-2'], ['A-1_B-2', 'F-1_G-2', 'I-1_J-2'])
+            self.assertEqual('C-1_D-2' in self.there(), not want)
+            self.assertFalse([n for n in os.listdir(os.path.join(self.box, 'views', 'blocks')) if n.endswith('.new')])
+            if os.path.exists(os.path.join(self.box, 'skill', 'died')):
+                os.remove(os.path.join(self.box, 'skill', 'died'))
+        self.assertIn('C-1_D-2: all of it: BrokenProcessPool', self.cut({'C-1_D-2': 'dies'}, 9, 'D-1', 'G-1').stdout)
+
     def test_windows(self):
         """Few 2 by 2 windows, each in the grid, that show every cell."""
         rnd = random.Random(5)
