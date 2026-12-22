@@ -33,31 +33,36 @@
   {
    "anchor": {
     "map": [
-     1180.76,
-     1279.96
+     1181,
+     1273
     ]
-   },
-   "arrow": {
-    "angle": 90.0,
-    "gap": 6,
-    "length": 40
    },
    "id": "exit.residential:zmrm",
    "label": {
-    "align": "center",
+    "align": "left",
     "offset": [
-     20,
-     67
+     346,
+     135
     ],
     "text": {
      "key": "exit.residential"
     },
-    "valign": "top",
-    "wrap": 320
+    "valign": "middle",
+    "wrap": 260
    },
-   "note": "exits.json; gamemap: printed at (1656, 1450) with a leader. Kept close under the lifts, as F008 asked; ring lines run behind it",
+   "note": "exits.json; gamemap: printed at (1656, 1450) with a leader to the lifts; moved up into the row above the grid line y 1472",
    "style": "label.exit.residential",
-   "type": "exit"
+   "type": "exit",
+   "leader": {
+    "points": [
+     [
+      309,
+      135
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
   },
   {
    "id": "palace",
