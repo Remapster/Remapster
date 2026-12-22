@@ -1,0 +1,231 @@
+{
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     1024,
+     1375.08
+    ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": -35,
+    "length": 70
+   },
+   "id": "exit.zone_line:z6r0",
+   "label": {
+    "align": "center",
+    "offset": [
+     0,
+     55
+    ],
+    "text": "Upper Jeuno",
+    "valign": "top",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 244
+   },
+   "note": "exits.json; gamemap: printed at (1024, 1450), arrow in the exit passage",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1180.76,
+     1279.96
+    ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 6,
+    "length": 40
+   },
+   "id": "exit.residential:zmrm",
+   "label": {
+    "align": "center",
+    "offset": [
+     20,
+     67
+    ],
+    "text": {
+     "key": "exit.residential"
+    },
+    "valign": "top",
+    "wrap": 320
+   },
+   "note": "exits.json; gamemap: printed at (1656, 1450) with a leader. Kept close under the lifts, as F008 asked; ring lines run behind it",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "palace",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1024,
+     585
+    ]
+   },
+   "label": {
+    "text": "Grand Duke Palace",
+    "offset": [
+     0,
+     -167
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1022, 452); moved up off the grid line y 448"
+  },
+  {
+   "id": "quadrangle",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1020,
+     1042
+    ]
+   },
+   "label": {
+    "text": "Quadrangle",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1018, 1087), across walls and the grid line y 1088; moved up to the open paving just north"
+  },
+  {
+   "id": "auction-house",
+   "type": "building",
+   "anchor": {
+    "map": [
+     800,
+     1055
+    ]
+   },
+   "label": {
+    "text": "Upper\nAuction House",
+    "offset": [
+     -345,
+     -159
+    ],
+    "align": "right",
+    "wrap": 260,
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (427, 888); moved west so that it stays off the great ring",
+   "leader": {
+    "points": [
+     [
+      -210,
+      -159
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "embassy.sandoria",
+   "type": "building",
+   "anchor": {
+    "map": [
+     930.4,
+     1183.9
+    ]
+   },
+   "label": {
+    "text": "Embassy of\nSan d'Oria",
+    "offset": [
+     -413.4,
+     224.1
+    ],
+    "align": "right",
+    "wrap": 260,
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (392, 1413)",
+   "room": 433,
+   "leader": {
+    "points": [
+     [
+      -365.4,
+      224.1
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "embassy.bastok",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1018,
+     1256
+    ]
+   },
+   "label": {
+    "text": "Embassy of Bastok",
+    "offset": [
+     -446,
+     280
+    ],
+    "align": "right",
+    "wrap": 260,
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (487, 1608), across the grid line y 1600; moved up into its row",
+   "room": 431,
+   "leader": {
+    "points": [
+     [
+      -403,
+      280
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "embassy.windurst",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1120.9,
+     1139.2
+    ]
+   },
+   "label": {
+    "text": "Embassy of Windurst",
+    "offset": [
+     461.1,
+     140.8
+    ],
+    "align": "left",
+    "wrap": 260,
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1707, 1270)",
+   "room": 435,
+   "leader": {
+    "points": [
+     [
+      424.1,
+      140.8
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  }
+ ],
+ "units": "px"
+}

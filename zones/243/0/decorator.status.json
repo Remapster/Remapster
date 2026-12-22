@@ -1,0 +1,126 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+    "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+    "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "residential-label-over-ring",
+   "text": "The Residential Area label stays close under the lifts, as F008 settled, so the two arc lines run behind it. The game's map prints it at (1656, 1450) with a leader; that place is free if this reads badly.",
+   "applies_to": {
+    "feature": "exit.residential:zmrm"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "upper-jeuno-on-grid-line",
+   "text": "Upper Jeuno (48 px) is taller than the space between the south frame (y 1427) and the grid line at y 1472, so the line runs through its foot. It is where the game's map prints it.",
+   "applies_to": {
+    "feature": "exit.zone_line:z6r0"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "basin-without-water",
+   "text": "The basin of the Quadrangle holds a dark stone block and no measured water, so it is drawn as an outline with the block, without a wash.",
+   "applies_to": {
+    "box": [
+     1008,
+     1149,
+     1040,
+     1181
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "beds-over-sunk-rooms",
+   "text": "The planted beds lie on the plaza, 9 yalms above rooms 431 to 435. Their shapes cross the outlines of those rooms on purpose.",
+   "applies_to": {
+    "box": [
+     874,
+     1052,
+     1164,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "palace-hall-straight",
+   "text": "The game's map bows the sides of the palace's middle block. The measured walls are straight, so the gold fills follow the drawn walls and leave the room outlines and door gaps clear.",
+   "applies_to": {
+    "box": [
+     949,
+     552,
+     1099,
+     624
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+    "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+    "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
+   },
+   "outputs": {
+    "decor.svg": "aadb989fca4529c1fb78e3fb09fbc78c5778af0f",
+    "labels.json": "ff404c30cb763899b5f454393a18e3c79cf67de4"
+   }
+  }
+ ]
+}
