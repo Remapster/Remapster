@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (halls 0.997; all floor 0.997); marked not floor, in none of these shares: 353.6 m.u.² of reached floor: halls.ops[1] 114.9 (beams and vault ledges under the floor of the round hall, in the ceiling of the storey below); halls.ops[2] 41.6 (the stone frame round the lift: its rings at -24 and -16 and the ledges of its pillars); halls.ops[3] 176.3 (tops of wall mouldings, capitals and walls; the floor of these rooms is at -32, the dais in the north at -30); halls.ops[4] 51.1 (tops of wall mouldings and walls in the two west rooms and their hall; the floor is at -32); halls.ops[5] 9.2 (the moulding along the walls at the corridor's bend; the floor there is at -24); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9681eb834955857b7d5875681ad12f7f3c4c547b",
+    "frame.json": "713566c3c59d9548c402ae2cfe01ee64a754c95f",
+    "walkable.geojson": "f762791bb3dce55b7d2d6858545e98a66b2a5c1a"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-without-walls",
+   "text": "The traced lines have no side walls along the two flights of stairs of the north-west corridor, because the floor slopes there; no tracing setting brings them. The walls are straight, in line with the traced ones at the bend: u 212.8 and 219.2 for the south flight (v 226 to 241), v 212.8 and 219.2 for the east flight (u 225.6 to 240). The lines at the ends of the flights are the arches over the stairs, not walls across the way.",
+   "applies_to": {
+    "box": [
+     212,
+     212,
+     241,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-goes-on",
+   "text": "The north-west corridor climbs from -32 to -16 and goes on into map 9/6 at its east end (u 240). The straight end is where the data was cut, so leave it open; the game's map fades the corridor out there. It does not join the room east of it, whose floor is at -32.",
+   "applies_to": {
+    "box": [
+     226,
+     212,
+     242,
+     220
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-spokes",
+   "text": "The six pairs of short lines round the lift shaft are beams under this floor, in the ceiling of the storey below. They are not on this floor: cut them. The ring itself is the edge of the open shaft.",
+   "applies_to": {
+    "box": [
+     250,
+     250,
+     262,
+     262
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-shaft",
+   "text": "The white round hole in the middle of the hall is the open lift shaft, with a low stone kerb. The lift itself is not in the pictures. The stone frame that stood on the kerb (pillars, and rings at -24 and -16) is cut away: it hides the hall's floor, and the game's map does not draw it.",
+   "applies_to": {
+    "box": [
+     251,
+     251,
+     261,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "dais",
+   "text": "In the north-east room, steps lead up to a dais at -30 against the north wall, 2 yalms over the room's floor. It is walkable. The floor counted as hidden there lies inside the solid dais.",
+   "applies_to": {
+    "box": [
+     260,
+     209,
+     269,
+     217
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ways-at-wall-tops",
+   "text": "From the heights, most ways to other maps in brief.md are not ways: those at 0, -13 and -37 lie on wall tops and ledges, and those at -16 are over rooms whose floor is at -32. The real ones are the lift in the round hall and the north-west corridor at px (960, 864) to 9/6.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "nothing-drawn-removed",
+   "text": "The trim removes no shape that the game's map draws: only ceilings, the tops of walls and the lift's frame.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "9681eb834955857b7d5875681ad12f7f3c4c547b",
+    "frame.json": "713566c3c59d9548c402ae2cfe01ee64a754c95f",
+    "walkable.geojson": "f762791bb3dce55b7d2d6858545e98a66b2a5c1a"
+   },
+   "outputs": {
+    "trim.json": "f66b1ac3b41d3110664ed70d0978358132b686cd"
+   }
+  }
+ ]
+}
