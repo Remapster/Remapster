@@ -93,13 +93,13 @@ def lines(layer, frame, want=Tracing()):
     if not len(parts):
         return [], st
     merged = shapely.line_merge(shapely.multilinestrings(shapely.linestrings(parts)))
-    out = []
+    out, middle = [], np.nanmedian(water)
     for g in shapely.get_parts(merged):
         P = np.array(g.coords)
         closed = len(P) > 3 and np.allclose(P[0], P[-1])
         P = P[:-1] if closed else P
         h = level(P)
-        out.append(C.Line(np.c_[P, np.where(np.isfinite(h), h, np.nanmedian(water))], closed))
+        out.append(C.Line(np.c_[P, np.where(np.isfinite(h), h, middle)], closed))
     out, st['joined'] = link(out, JOIN * ppy)
     least = want.ignore_objects_sq_yalm * ppy ** 2
     kept = []

@@ -76,6 +76,75 @@ class Link(unittest.TestCase):
         self.assertEqual(SM.link([line((0, 0), (20, 0)), line((40, 0), (60, 0))], 12)[1], 0)
 
 
+def plain_despike(P, closed):
+    """despike as its rule reads: the first spike goes, then look again from the start."""
+    changed = True
+    while changed and len(P) > (3 if closed else 2):
+        changed = False
+        n = len(P)
+        for k in range(n) if closed else range(1, n - 1):
+            u, v = P[k, :2] - P[k - 1, :2], P[(k + 1) % n, :2] - P[k, :2]
+            lu, lv = np.hypot(*u), np.hypot(*v)
+            if lu < SM.SPIKE and lv < SM.SPIKE and np.dot(u, v) < np.cos(np.radians(SM.SPIKE_DEG)) * lu * lv:
+                P, changed = np.delete(P, k, 0), True
+                break
+    return P
+
+
+def plain_windows(s, pinned, total, width):
+    """{point: its window} as the rule reads: every point against all the others of its line."""
+    out, piv = {}, np.flatnonzero(pinned)
+    for k in np.flatnonzero(~pinned):
+        ds = s - s[k]
+        if total is not None:
+            ds = (ds + total / 2) % total - total / 2
+        dp = ds[piv]
+        out[int(k)] = np.flatnonzero((np.abs(ds) <= width) & (ds >= dp[dp < 0].max(initial=-np.inf)) &
+                                     (ds <= dp[dp > 0].min(initial=np.inf))).tolist()
+    return out
+
+
+class SmoothFast(unittest.TestCase):
+    """despike and the averaging windows answer as the plain rules do, on lines of every shape."""
+
+    def setUp(self):
+        self.r = np.random.default_rng(1)
+
+    def shapes(self, count):
+        r = self.r
+        for i in range(count):
+            n = int(r.integers(4, 60))
+            P = [lambda: np.cumsum(r.normal(0, 2, (n, 2)), 0),
+                 lambda: np.cumsum(r.integers(-2, 3, (n, 2)), 0).astype(float),            # repeated points, exact turns
+                 lambda: np.c_[np.arange(n) * 1.0, np.zeros(n)],
+                 lambda: np.c_[np.linspace(0, 60, n), 4 * (np.arange(n) % 2) * r.random(n)]][i % 4]()
+            yield np.c_[P + r.integers(0, 2000, 2), r.normal(0, 1, n)], bool(i // 4 % 2)
+
+    def test_despike(self):
+        out = 0
+        for P, closed in self.shapes(240):
+            want = plain_despike(P, closed)
+            np.testing.assert_array_equal(SM.despike(P, closed), want)
+            out += len(P) - len(want)
+        self.assertGreater(out, 500)
+
+    def test_windows(self):
+        for P, closed in self.shapes(120):
+            at = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.vstack([P, P[:1]]) if closed else P, axis=0)[:, :2], axis=1))]
+            s, total = at[:len(P)], at[-1] if closed else None
+            if closed and not total:
+                continue
+            pinned = self.r.random(len(P)) < 0.1
+            for width in (0.0, 3.0, 20.0):
+                k, w, m = SM._windows(s, pinned, total, width)
+                self.assertEqual(m.tolist(), sorted(m.tolist(), reverse=True))
+                self.assertEqual({int(a): b[:c].tolist() for a, b, c in zip(k, w, m)},
+                                 plain_windows(s, pinned, total, width))
+
+    def test_a_loop_on_one_spot_is_nothing(self):
+        self.assertIsNone(SM.smooth(C.Line(np.full((5, 3), 7.0), True)))
+
+
 class Take(unittest.TestCase):
     def test_city_fragments_along_a_ray_line_go(self):
         ray = [line((0, 0), (100, 0))]
@@ -125,6 +194,11 @@ class Take(unittest.TestCase):
         city = [line((0, 8), (200, 8))]
         self.assertEqual(len(K.take(ray, city, PPY, [True])[1]), 1)
         self.assertEqual(K.take(ray, city, PPY, [True])[2]['city_cut'], 0)
+
+    def test_beside_with_no_lines(self):
+        a = line((0, 0), (50, 0))
+        self.assertEqual(K.beside([], [a]).tolist(), [])
+        self.assertEqual(K.beside([a], []).tolist(), [False])
 
 
 class NaturalSizes(unittest.TestCase):

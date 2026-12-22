@@ -81,6 +81,7 @@ class TrimTests(unittest.TestCase):
         self.assertAlmostEqual(float(cut[32, 10]), 4.0, places=3)
         self.assertAlmostEqual(float(cut[32, 50]), 5.0, places=3)
         self.assertIsNone(X.cut_raster({'ops': []}, sp, FRAME))
+        np.testing.assert_array_equal(X.cut_raster(lay, sp, FRAME, 64, mask=X.targets(lay, sp)), cut)
 
 
 class StartTests(unittest.TestCase):

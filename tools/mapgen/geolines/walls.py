@@ -23,6 +23,7 @@ map's cache (`geometry/traces/`, trace_digest): the surveyor's last preview and 
 city wall tracer's part is kept on its own too (city_lines), and previews near a box in a folder of their own.
 """
 import concurrent.futures
+import dataclasses
 import glob
 import hashlib
 import logging
@@ -246,14 +247,38 @@ def once(groups, layers, frame):
 
 
 _LAYERS = None          # the layers a forked worker traces (set in the parent before the fork; never pickled)
+_BUILT = {}             # ... and the Built of each, by index
+
+
+def _built_one(k, path=None):
+    """CW.built of layer k; with `path` kept there, after the sha256 of what is kept."""
+    got = CW.built(_LAYERS[k])
+    if path:
+        data = pickle.dumps([getattr(got, f.name) for f in dataclasses.fields(got)], pickle.HIGHEST_PROTOCOL)
+        try:
+            atomic_write(path, hashlib.sha256(data).digest() + data)
+        except OSError as e:                      # a full disk: the next trace makes it again
+            log.warning('walls: %s was not kept: %s', path, e)
+    return got
+
+
+def _kept_built(path):
+    """The Built kept at `path`; None when there is none, or the file is not whole."""
+    try:
+        with open(path, 'rb') as fh:
+            sha, data = fh.read(32), fh.read()
+        if hashlib.sha256(data).digest() != sha:
+            return None
+        os.utime(path)
+        return CW.Built(*pickle.loads(data))
+    except OSError:
+        return None
 
 
 def _trace_one(ks, frame, cache=None):
     """The layers ks, which share one geometry and the city wall tracer's settings, and differ in the ray tracer's at
     most: the city wall tracer, the slow part, runs once for them, or not at all when `cache` has its lines."""
-    if len(ks) == 1 and not cache:
-        return [layer_lines(_LAYERS[ks[0]], frame)]
-    city = city_lines(_LAYERS[ks[0]], frame, cache)
+    city = city_lines(_LAYERS[ks[0]], frame, cache, _BUILT.get(ks[0]))
     return [layer_lines(_LAYERS[k], frame, city) for k in ks]
 
 
@@ -265,13 +290,17 @@ def _alike(layers):
     return list(by.values())
 
 
-def city_lines(layer, frame, cache=None):
+def _city_path(layer, frame, cache):
+    return os.path.join(cache, f'{_digest(layer, frame, _want(layer).city, CITY_ARRAYS)}{CITY}')
+
+
+def city_lines(layer, frame, cache=None, have=None):
     """CW.lines of a layer. With `cache` what it found is kept there and read back for the same triangles, cut, water,
     frame, Tracing.city and code: a preview that only tries the ray tracer's settings does not repeat the slow part."""
     want = _want(layer)
     if not cache:
-        return CW.lines(layer, frame, want)
-    path = os.path.join(cache, f'{_digest(layer, frame, want.city, CITY_ARRAYS)}{CITY}')
+        return CW.lines(layer, frame, want, have)
+    path = _city_path(layer, frame, cache)
     try:
         with open(path, 'rb') as fh:
             lines, st, nat, pts, slope = pickle.load(fh)
@@ -279,15 +308,18 @@ def city_lines(layer, frame, cache=None):
         return [C.Line(*x) for x in lines], {**st, 't': {}}, CW.floors(layer), None, nat, CW.Lean(pts, slope)
     except (OSError, ValueError, TypeError, EOFError, pickle.UnpicklingError):
         pass
-    got = lines, st, _, _, nat, lean = CW.lines(layer, frame, want)
+    got = lines, st, _, _, nat, lean = CW.lines(layer, frame, want, have)
     atomic_write(path, pickle.dumps(([(ln.pts, ln.closed, ln.h, ln.kind) for ln in lines], st, nat, lean.pts,
                                      lean.slope)))
     return got
 
 
 KEPT = 12               # traces kept per map: two or three layers, a few trims back
-CITY = '.city'          # ... and as many of the city wall tracer's part alone, under this ending
+CITY = '.city'          # ... and as many of the city wall tracer's part alone, under this ending ...
+BUILT = '.built'        # ... and of what it says of the triangles alone (CW.Built, 10 to 40 MB): KEPT_BUILT of these
+KEPT_BUILT = 3
 ARRAYS = ('tri', 'alpha', 'scenery', 'cut', 'walk', 'floor', 'water')
+BUILT_ARRAYS = ('tri', 'alpha', 'scenery')
 CITY_ARRAYS = ('tri', 'alpha', 'scenery', 'cut', 'water')     # it never looks at the walkable floor
 
 
@@ -298,8 +330,9 @@ def trace_digest(layer, frame):
 
 
 def _digest(layer, frame, settings, arrays):
-    r = frame['record']
-    h = hashlib.sha256(repr((frame['s'], r['off_x'], r['off_y'], settings)).encode())
+    """The digest of a layer's arrays, the settings, the frame's place and scale (frame None: of neither) and the code."""
+    r = frame and frame['record']
+    h = hashlib.sha256(repr((frame['s'], r['off_x'], r['off_y'], settings) if frame else ()).encode())
     for a in (getattr(layer, k, None) for k in arrays):
         a = np.zeros(0) if a is None else np.ascontiguousarray(a)
         h.update(f'{a.dtype}{a.shape}'.encode() + a.tobytes())
@@ -335,8 +368,8 @@ def trace(layers, frame, workers=None, cache=None):
             return os.path.getmtime(p)
         except OSError:                           # another trace of the map removed it
             return 0.0
-    for ending in ('.pkl', CITY):
-        old = sorted(glob.glob(os.path.join(glob.escape(cache), '*' + ending)), key=mtime)[:-KEPT]
+    for ending, most in (('.pkl', KEPT), (CITY, KEPT), (BUILT, KEPT_BUILT)):
+        old = sorted(glob.glob(os.path.join(glob.escape(cache), '*' + ending)), key=mtime)[:-most]
         for p in set(old) - set(paths):
             try:
                 os.remove(p)
@@ -346,19 +379,33 @@ def trace(layers, frame, workers=None, cache=None):
 
 
 def _trace(layers, frame, workers=None, cache=None):
-    """[(lines, stats)] per layer, in order: one process a layer where the platform forks, else one after another."""
-    global _LAYERS
+    """[(lines, stats)] per layer, in order. Two rounds, each of one process a job where the platform forks, else one
+    after another: the Built of each set of triangles (layers often share one), then the layers."""
+    global _LAYERS, _BUILT
     jobs = _alike(layers)
     n = min(len(jobs), workers or os.cpu_count() or 1)
+    fork = n > 1 and 'fork' in multiprocessing.get_all_start_methods()
+
+    def run(f, *args):
+        if not fork or len(args[0]) < 2:
+            return [f(*a) for a in zip(*args)]
+        with concurrent.futures.ProcessPoolExecutor(n, mp_context=multiprocessing.get_context('fork')) as ex:
+            return list(ex.map(f, *args))
     _LAYERS = layers
     try:
-        if n < 2 or 'fork' not in multiprocessing.get_all_start_methods():
-            done = [_trace_one(ks, frame, cache) for ks in jobs]
-        else:
-            with concurrent.futures.ProcessPoolExecutor(n, mp_context=multiprocessing.get_context('fork')) as ex:
-                done = list(ex.map(_trace_one, jobs, [frame] * len(jobs), [cache] * len(jobs)))
+        sets = {}                                                # digest of the triangles -> the jobs' first layers
+        for k in [ks[0] for ks in jobs]:
+            if not (cache and os.path.exists(_city_path(layers[k], frame, cache))):
+                sets.setdefault(_digest(layers[k], None, None, BUILT_ARRAYS), []).append(k)
+        paths = {d: cache and os.path.join(cache, d + BUILT) for d in sets}
+        got = {d: _kept_built(p) if p else None for d, p in paths.items()}
+        todo = [d for d in sets if got[d] is None]
+        if todo:
+            got.update(zip(todo, run(_built_one, [sets[d][0] for d in todo], [paths[d] for d in todo])))
+        _BUILT = {k: got[d] for d, ks in sets.items() for k in ks}
+        done = run(_trace_one, jobs, [frame] * len(jobs), [cache] * len(jobs))
     finally:
-        _LAYERS = None
+        _LAYERS, _BUILT = None, {}
     got = {k: g for ks, res in zip(jobs, done) for k, g in zip(ks, res)}
     return [got[k] for k in range(len(layers))]
 
