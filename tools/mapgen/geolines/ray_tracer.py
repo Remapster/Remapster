@@ -251,13 +251,16 @@ def lines(layer, frame, walk, want=Tracing()):
     st = {}
     ppy = frame['s'] * 4
     tri = layer.tri
-    _, area = D.normals(tri)
-    ok = ~layer.alpha & ~layer.scenery & (area > 1e-6) & D.below_cut(layer, frame, tri.mean(1))
-    floor, _ = D.classify(tri)
+    normal, area = D.normals(tri)
+    slopes = np.degrees(np.arccos(np.clip(np.abs(normal[:, 2]), 0, 1)))
+    mid = tri.mean(1)
+    under = D.cut_at(layer, frame, mid)
+    ok = ~layer.alpha & ~layer.scenery & (area > 1e-6) & (mid[:, 2] <= under)
+    floor = slopes <= D.FLOOR_MAX_DEG
     hmap = height_map(tri, floor & ok, frame)
     # what rays and probes meet: every solid triangle that reaches under the cut (a mountain's big faces have their
     # middles over it); the probes' own ceiling (waist height, under the cut) does the rest
-    reach = ~layer.alpha & ~layer.scenery & (area > 1e-6) & (tri[:, :, 2].min(1) <= D.cut_at(layer, frame, tri.mean(1)))
+    reach = ~layer.alpha & ~layer.scenery & (area > 1e-6) & (tri[:, :, 2].min(1) <= under)
     solid = tri[reach]
     ground = D.Surfaces(tri, reach)
     loops = [resample(*lp, ppy, want.ray_spacing_yalm) for lp in outline(slit(walk, ppy))
@@ -277,8 +280,8 @@ def lines(layer, frame, walk, want=Tracing()):
     reach_y = want.reach_yalm
     t_wall, wall_tri = _cast(O, np.c_[dw, np.zeros(len(dw))], BACK + reach_y, solid, index=True)
     t_wall = t_wall - BACK                                                           # from the outline
-    sn, _ = D.normals(solid)
-    plumb = np.degrees(np.arccos(np.clip(np.abs(sn[:, 2]), 0, 1))) >= D.PLUMB_DEG     # built: the city wall tracer's
+    sdeg = slopes[reach]
+    plumb = sdeg >= D.PLUMB_DEG                                                      # built: the city wall tracer's
     st['t_rays'] = round(time.time() - t0, 1)
     # 3. cliff probes
     ks = np.arange(1, int(round((reach_y + HOLE) / STEP)) + 1)
@@ -298,32 +301,14 @@ def lines(layer, frame, walk, want=Tracing()):
     t_cliff = np.full(len(P), np.inf)
     t_probe = np.full(len(P), np.inf)
     weak = np.zeros(len(P), bool)                          # a gentler drop: only ever part of a cliff's line
-    n_hint = n_disagree = 0
-    shift = []
-    for i in np.flatnonzero((down & in_reach).any(1)):
-        k = int(np.flatnonzero(down[i] & in_reach)[0])
-        if at_floor[i, k:k + int(round(HOLE / STEP)) + 1].any():
-            continue                                         # it comes back up: a crack or a hole
-        last = np.flatnonzero(at_floor[i, :k])
-        s0 = s[last[-1]] if len(last) else 0.0
-        if s[k] - s0 > want.cliff_ease_yalm:
-            continue                                         # a hillside going down, not a cliff
-        void[i] = empty[i, k]
-        weak[i] = s[k] - s0 > want.cliff_run_yalm
-        t_probe[i] = (s0 + s[k]) / 2
-        # the height map between the two probes, every px
-        u = np.arange(s0, s[k] + 1e-9, 1 / ppy)
-        q = P[i] + (u * ppy)[:, None] * N[i]
-        r_, c_ = np.clip(q[:, 1].astype(int), 0, 2047), np.clip(q[:, 0].astype(int), 0, 2047)
-        hz = hmap[r_, c_]
-        gone = ~(hz >= H[i] - EDGE)
-        if gone.any():
-            t_cliff[i] = u[np.argmax(gone)]
-            n_hint += 1
-            shift.append(abs(t_cliff[i] - t_probe[i]))
-        else:
-            t_cliff[i] = t_probe[i]
-            n_disagree += 1
+    i, s0, sk = _drops(down & in_reach, at_floor, s, want)
+    void[i] = empty[i, np.argmax((down & in_reach)[i], 1)]
+    weak[i] = sk - s0 > want.cliff_run_yalm
+    t_probe[i] = (s0 + sk) / 2
+    t_cliff[i], placed = _edge(hmap, P[i], N[i], H[i] - EDGE, s0, sk, ppy)
+    t_cliff[i] = np.where(placed, t_cliff[i], t_probe[i])
+    shift = np.abs(t_cliff[i] - t_probe[i])[placed]
+    n_hint, n_disagree = int(placed.sum()), int((~placed).sum())
     st['t_probes'] = round(time.time() - t0, 1)
     wall = np.isfinite(t_wall) & (t_wall <= np.where(np.isfinite(t_cliff), t_cliff, np.inf))
     cliff = np.isfinite(t_cliff) & ~wall
@@ -342,7 +327,6 @@ def lines(layer, frame, walk, want=Tracing()):
     upright[wall] = plumb[wall_tri[wall]]
     upright[ci] = (cliff_tri >= 0) & plumb[np.maximum(cliff_tri, 0)]
     slope = np.full(len(P), np.nan)                       # the slope of the face each sample's point is on
-    sdeg = np.degrees(np.arccos(np.clip(np.abs(sn[:, 2]), 0, 1)))
     slope[wall] = sdeg[wall_tri[wall]]
     slope[ci] = np.where(cliff_tri >= 0, sdeg[np.maximum(cliff_tri, 0)], np.nan)
     built = np.zeros(len(P), bool)
@@ -357,7 +341,7 @@ def lines(layer, frame, walk, want=Tracing()):
     weak &= cliff
     st['wall_samples'], st['cliff_samples'] = int(wall.sum()), int(cliff.sum())
     st['hint_placed'], st['hint_disagreed'] = n_hint, n_disagree
-    st['hint_shift_px'] = round(float(np.mean(shift)) * ppy, 2) if shift else 0.0
+    st['hint_shift_px'] = round(float(np.mean(shift)) * ppy, 2) if len(shift) else 0.0
     kind = np.where(wall, 1, np.where(cliff, 2, 0))
     t = np.where(wall, t_wall, np.where(cliff, t_cliff, 0.0))
     pts = np.c_[P + (t * ppy)[:, None] * N, H]
@@ -381,6 +365,36 @@ def lines(layer, frame, walk, want=Tracing()):
     st['ray_walls'], st['ray_cliffs'] = len(out[1]), len(out[2])
     st['seconds'] = round(time.time() - t0, 1)
     return out[1], out[2], st
+
+
+def _drops(down, at_floor, s, want):
+    """(samples, s0, sk): the samples whose floor ends at a cliff, the last probe still at the floor (0 for none) and
+    the first one down (module notes, 3). down, at_floor: per sample and probe; s: the probes' distances."""
+    i = np.flatnonzero(down.any(1))
+    k = np.argmax(down[i], 1)
+    at, n = at_floor[i], np.arange(len(s))
+    back = (at & (n >= k[:, None]) & (n <= k[:, None] + int(round(HOLE / STEP)))).any(1)   # a crack or a hole
+    before = at & (n < k[:, None])
+    last = len(s) - 1 - np.argmax(before[:, ::-1], 1)
+    s0, sk = np.where(before.any(1), s[last], 0.0), s[k]
+    ok = ~back & ~(sk - s0 > want.cliff_ease_yalm)           # further apart: a hillside going down, not a cliff
+    return i[ok], s0[ok], sk[ok]
+
+
+def _edge(hmap, P, N, least, s0, sk, ppy):
+    """(t, found): per sample the distance from its outline point of the first px of the height map between s0 and sk
+    that is not at least as high as `least`, asked every px."""
+    if not len(P):
+        return np.zeros(0), np.zeros(0, bool)
+    n = np.ceil((sk + 1e-9 - s0) * ppy + 1).astype(int)
+    j = np.arange(n.max())
+    u = s0[:, None] + j * ((s0 + 1 / ppy) - s0)[:, None]     # as np.arange(s0, sk + 1e-9, 1 / ppy) has them
+    asked = j < np.ceil((sk + 1e-9 - s0) / (1 / ppy))[:, None]
+    q = P[:, None] + (u * ppy)[:, :, None] * N[:, None]
+    r, c = np.clip(q[..., 1].astype(int), 0, 2047), np.clip(q[..., 0].astype(int), 0, 2047)
+    gone = asked & ~(hmap[r, c] >= least[:, None])
+    k = np.argmax(gone, 1)
+    return u[np.arange(len(P)), k], gone.any(1)
 
 
 def _under(walls, cliffs, ppy, held=frozenset(), min_run=Tracing().min_run):
