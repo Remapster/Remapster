@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -153,7 +153,30 @@
     "cartographer:upper-river-bridge",
     "reviewer:upper-river-bridge"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "c58447d18f02f133c137e12044d97e6a1175c332",
+      "drawing.svg": "880fdb25ff618377fbef01e7a33551baeb4bb409",
+      "labels.json": "4dfc26ffaaf74e9697c69c91dab8e9d83dcd3871",
+      "map.svg": "090f1d1342ec139c793cdaa8a2c778461e01b3b4"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {
+      "cartographer:islets": "58d4771d056c",
+      "cartographer:rock-passages": "b77d8dd66f24",
+      "cartographer:upper-river-bridge": "38407c95c69a",
+      "decorator:upper-river-bridge": "cbb02581f8ef",
+      "reviewer:islets": "58d4771d056c",
+      "reviewer:rock-passages": "b77d8dd66f24",
+      "reviewer:upper-river-bridge": "38407c95c69a",
+      "surveyor:upper-river-bridge": "656c92f02207"
+     }
+    }
+   ],
    "redo": [
     "surveyor",
     "cartographer",
@@ -165,7 +188,56 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [
+     "surveyor:upper-river-bridge",
+     "cartographer:rock-passages",
+     "cartographer:islets",
+     "cartographer:upper-river-bridge",
+     "decorator:upper-river-bridge",
+     "reviewer:rock-passages",
+     "reviewer:islets",
+     "reviewer:upper-river-bridge"
+    ],
+    "notes": {
+     "surveyor:upper-river-bridge": "656c92f02207",
+     "cartographer:rock-passages": "b77d8dd66f24",
+     "cartographer:islets": "58d4771d056c",
+     "cartographer:upper-river-bridge": "38407c95c69a",
+     "decorator:upper-river-bridge": "cbb02581f8ef",
+     "reviewer:rock-passages": "b77d8dd66f24",
+     "reviewer:islets": "58d4771d056c",
+     "reviewer:upper-river-bridge": "38407c95c69a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+      "surveyor.notes.json": "752669cf5312c311129abf0089ab3859132b2313",
+      "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "e9c40d07cf4ffc473bf19ae8aa8b1ce5a09cfd0f",
+      "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+      "trim.json": "0373316674718a84a29a6e769affb0d27580ce57",
+      "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+     },
+     "decorator": {
+      "decorator.notes.json": "5a3cb696b7cd1b58970de62213b3a0f84360ab9d",
+      "drawing.svg": "880fdb25ff618377fbef01e7a33551baeb4bb409",
+      "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+      "trim.json": "0373316674718a84a29a6e769affb0d27580ce57",
+      "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -193,6 +265,16 @@
    "by": "Akaden",
    "at": "2026-12-22",
    "what": "loop 3 started: the upper bridge over the Blacktea River comes back (pull request #150); first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 completed: review 1: no open med+"
   }
  ]
 }
