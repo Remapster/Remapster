@@ -1,6 +1,7 @@
 """The cut of a zone into its maps (zonecut.py): the rules on small made-up zones, and the files `ensure` keeps."""
 import json
 import os
+import shutil
 import tempfile
 import threading
 import unittest
@@ -9,10 +10,15 @@ from unittest import mock
 
 import numpy as np
 
+from tools.gatherers.dat import DEFAULT_ROOT
 from tools.mapgen import frame as F, geopatch as G, made, notes, zonecut as Z, zonefile
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.mmb import Placed
 from tools.mapgen.tests.soup import HAVE_RECAST
+
+
+HAVE_CLIENT = os.path.exists(os.path.join(DEFAULT_ROOT, 'VTABLE.DAT'))
+PINNED = {'0': 'd9e1596d350804f7', '1': '4616e5f29e5db9eb', '2': '3221b695660a1bdb'}
 
 
 def quad(x, n, h, w=2.0, d=None, down=False):
@@ -35,6 +41,13 @@ class Made:
                                              'm': self.at(x, n, h), 'hash': f'c{len(self.c)}'}))
         return len(self.c) - 1
 
+    def post(self, number, x, n, h, top, w=2.0, room=0):
+        """An object with a flat top of w by w yalms at height `top` and a foot at h: a prop, a pier, a tree."""
+        i = self.floor(number, x, n, top, w, room)
+        wall = np.array([(x - .1, n, h), (x + .1, n, h), (x + .1, n, top), (x - .1, n, top)], float)[[[0, 1, 2], [0, 2, 3]]]
+        self.c[i] = np.concatenate([self.c[i][0], wall]), self.c[i][1]
+        return i
+
     def mesh(self, x, n, h=0.0, w=2.0, room=0, down=False, as_=None):
         self.v.append((quad(x, n, h, w, down=not down), {'src': 0, 'index': len(self.v), 'name': f'mesh{len(self.v)}', 'room': room,
                                                      'm': self.at(x, n, h) if as_ is None else self.c[as_][1]['m'],
@@ -50,7 +63,7 @@ class Made:
     def zone(self, ours=(), partial=()):
         t = np.concatenate([c[0] for c in self.c])
         k = len(t)
-        own = np.repeat(np.arange(len(self.c)), 2)
+        own = np.repeat(np.arange(len(self.c)), [len(c[0]) for c in self.c])
         tris = {'a': t[:, 0], 'b': t[:, 1], 'c': t[:, 2], 'normal': np.tile([0., 0., 1.], (k, 1)), 'wall': np.zeros(k, bool),
                 'terrain': np.zeros(k, np.int8), 'map_id': np.array([self.c[i][1]['number'] for i in own], np.int8),
                 'roofed': np.zeros(k, bool), 'source': np.zeros(k, np.int32), 'pairs': len(self.c)}
@@ -60,12 +73,12 @@ class Made:
 
 
 def grid(z):
-    """The walkable floor without Recast: a cell every half yalm on each floor object, no links."""
+    """The walkable floor without Recast: a cell every half yalm on the top of each object, no links."""
     x, num = [], []
     for i in range(z.M):
         g = np.stack(np.meshgrid(np.arange(z.clo[i, 0] + .25, z.chi[i, 0], .5), np.arange(z.clo[i, 1] + .25, z.chi[i, 1], .5)),
                      -1).reshape(-1, 2)
-        x.append(np.c_[g, np.full(len(g), z.clo[i, 2])])
+        x.append(np.c_[g, np.full(len(g), z.chi[i, 2])])
         num.append(np.full(len(g), z.num[i]))
     z.wx, z.wnum = np.concatenate(x).astype(np.float32), np.concatenate(num)
 
@@ -100,7 +113,7 @@ class Rules(unittest.TestCase):
         m = Made([1, 2])
         m.floor(1, 0, 0, 0, 20)
         m.floor(2, 0, 0, 10, 20)
-        low, high, far = m.mesh(0, 0, 1), m.mesh(3, 0, 8), m.mesh(60, 0, 0)
+        low, high, far = m.mesh(0, 0, 1), m.mesh(3, 0, 8), m.mesh(60, 0, 0)      # both floors end as far from the last
         z, c = cut(m)
         self.assertEqual([int(c.vmap[i]) for i in (low, high, far)], [1, 2, 0])
         self.assertEqual(c.vstep[far], 0)
@@ -127,6 +140,99 @@ class Rules(unittest.TestCase):
         _, c = cut(m)
         self.assertEqual((c.vmap[by_lift], c.vstep[by_lift]), (0, 4))
         self.assertEqual((c.vmap[by_stray], c.vstep[by_stray]), (1, 4))
+
+    def test_a_crowd_of_props_on_a_maps_floor_is_that_maps(self):
+        m = Made([1, 2])                                                     # the mushrooms of 197
+        m.floor(1, 0, 0, 0, 40)
+        m.floor(2, 90, 0, 0, 10)
+        props = [m.post(0, 3 * k - 10, 0, 0, 1) for k in range(8)]
+        twins = [m.mesh(3 * k - 10, 0, 1, as_=i) for k, i in enumerate(props)]
+        z, c = cut(m)
+        self.assertEqual({(int(c.cmap[i]), int(c.cstep[i])) for i in props}, {(1, Z.STANDS)})
+        self.assertEqual({(int(c.vmap[i]), int(c.vstep[i])) for i in twins}, {(1, 2)})
+        self.assertEqual({int(Z.numbers(z, c)[i]) for i in props}, {0})      # it blocks the way, its top is nobody's floor
+        self.assertEqual(set(z.wnum[z.wx[:, 2] > .5].tolist()), {Z.LOST})
+        self.assertEqual(int((z.wnum == 1).sum()), 80 * 80)
+
+    def test_two_maps_together_are_not_one_with_more_than_half(self):
+        m = Made([1, 2])                                                     # the two rocks on the border in 173
+        m.floor(1, -20, 0, 0, 40)
+        m.floor(2, 20, 0, 0, 40)
+        rocks = [m.post(0, -.2, n, 0, 1, 4) for n in (-10, 10)]              # 45% map 1, 41% map 2, the rest its own top
+        lies = m.mesh(-.2, 10, 1, as_=rocks[1])
+        _, c = cut(m)
+        self.assertEqual([int(c.cmap[i]) for i in rocks], [0, 0])
+        self.assertEqual((c.vmap[lies], c.vstep[lies]), (0, 2))
+
+    def test_a_second_look_along_the_whole_height(self):
+        m = Made([4, 5])                                                     # 259: a room of no map 18 yalms over map 5
+        m.floor(5, 0, 17, 0, 60, d=4)
+        m.floor(5, 0, -5, 0, 60, d=2)
+        m.floor(4, 90, 0, 0, 10)
+        for k in range(5):
+            m.floor(0, 0, 4 * k, 18, 12, d=4)
+        wall, bridge = m.post(0, 0, 17, 0, 18), m.post(0, 0, -3, 0, 18)
+        lamp = m.post(0, 25, 17, 0, 18, 12)                                  # as high, but only its own crown is up there
+        _, c = cut(m)
+        self.assertEqual([int(c.cmap[i]) for i in (wall, bridge, lamp)], [0, 0, 5])
+
+    def test_an_objects_own_floor_is_that_on_its_surface(self):
+        m = Made([1, 2])
+        m.floor(1, 0, 0, 0, 40)
+        m.floor(2, 90, 0, 0, 10)
+        tree = m.post(0, 0, 0, 0, 10, 20)
+        ledge = [m.floor(0, 2 * k - 4, 4, 6) for k in range(5)]              # real ground of no map in the tree's box
+        z, c = cut(m)
+        self.assertEqual((c.cmap[tree], {int(c.cmap[i]) for i in ledge}), (1, {0}))
+        self.assertEqual({h: set(z.wnum[z.wx[:, 2] == h].tolist()) for h in (6, 10)}, {6: {0}, 10: {Z.LOST}})
+
+    def test_near_surface(self):
+        t = np.array([[(0, 0, 0), (4, 0, 0), (0, 4, 0)], [(9, 9, 9), (9, 9, 9), (9, 9, 9)]], float)
+        p = np.array([(1, 1, .5), (1, 1, .51), (-.4, 0, .3), (-.4, 0, .4), (2.3, 2.3, 0), (2.5, 2.5, 0), (9, 9, 9.4)])
+        self.assertEqual(Z.near_surface(p, t, .5).tolist(), [True, False, True, False, True, False, True])
+
+    def test_cells_in_a_box(self):
+        x = np.random.default_rng(1).uniform(-40, 40, (3000, 3)).astype(np.float32)
+        cells = Z.Cells(x)
+        for lo, hi in (((-9, -9, -9), (9, 7, 30)), ((-99, -99, -99), (99, 99, 99)), ((50, 0, 0), (60, 9, 9)), ((3, 3, 3), (3, 3, 3))):
+            want = np.flatnonzero(((x >= lo) & (x <= hi)).all(1)).tolist()
+            self.assertEqual(sorted(cells.box(np.array(lo), np.array(hi)).tolist()), want)
+        self.assertEqual(len(Z.Cells(x[:0]).box(np.zeros(3), np.ones(3))), 0)
+
+    def far_away(self, short=False):
+        m = Made([1, 2])
+        m.floor(1, 0, 0, 0, 10)
+        m.floor(2, 100, 0, 0, 10)
+        for k in range(5):
+            m.floor(0, 2 * k, 200)
+        at = {'sea': (-30, 0), 'between': (45, 0), 'arena': (4, 170)}
+        ids = {k: m.mesh(*v) for k, v in at.items()}
+        z = m.zone()
+
+        def bake():
+            grid(z)
+            z.short = short
+        c = Z.cut(z, bake)
+        return {k: (int(c.vmap[i]), int(c.vstep[i])) for k, i in ids.items()}, c.why[ids['sea']]
+
+    def test_far_scenery_goes_to_a_map_much_nearer_than_any_other_floor(self):
+        got, why = self.far_away()
+        self.assertEqual(got, {'sea': (1, 7), 'between': (0, 0), 'arena': (0, 0)})
+        self.assertEqual(why, '23 yalms from map 1, 123 from the next')
+
+    def test_not_where_the_floor_is_not_all_known(self):
+        self.assertEqual(self.far_away(short=True)[0]['sea'], (0, 0))        # 276
+
+    @unittest.skipUnless(HAVE_RECAST, 'Recast not built')
+    def test_the_bake_says_when_the_zone_is_too_high(self):
+        for top, short in ((20, False), (900, True)):
+            m = Made([1])
+            m.floor(1, 0, 0)
+            m.floor(1, 0, 0, top)
+            z, said = m.zone(), []
+            with tempfile.TemporaryDirectory() as d:
+                Z.walk(z, d, warn=said.append)
+            self.assertEqual((z.short, len(said)), (short, int(short)))
 
     def test_one_map_has_everything(self):
         m = Made([0])
@@ -268,7 +374,6 @@ class Files(unittest.TestCase):
         self.assertEqual(ids(), [0, 1])
 
     def test_a_map_is_stale_by_its_input_alone(self):
-        import shutil
         b = self.bundle()
         self.assertEqual(notes.stale_data(b, self.client), 'up to date')
         shutil.rmtree(Z.folder(9, self.repo))
@@ -289,6 +394,39 @@ class Files(unittest.TestCase):
         self.assertEqual(made._inputs(b, 'extract')['cut'], frame.pop('cut')['input'])
         b.write_json(frame, 'frame.json')
         self.assertEqual(notes.blobs(b, ['frame.json']), with_cut)
+
+    def finished(self):
+        """A zone like 151, 173 and 238 together: levers of no map standing on the maps, rocks on a border, a town's edge."""
+        self.m = m = Made([1, 2])
+        m.floor(1, -20, 0, 0, 40)
+        m.floor(2, 20, 0, 0, 40)
+        blocks = [m.post(0, 5 * k - 30, 12, 0, 1) for k in range(6)]         # invisible: no twin
+        rock = m.post(0, -.2, -10, 0, 1, 4)
+        m.mesh(-.2, -10, 1, as_=rock)
+        for k in range(8):
+            m.mesh(9 * k - 32, 3, 1)
+        return blocks
+
+    def test_what_stands_on_a_map_changes_no_finished_map(self):
+        """The hashes are those of the rules before (version 1). A finished map whose hash changes is out of date: find out
+        which finished maps change before you write other ones here."""
+        blocks = self.finished()
+        doc = Z.ensure(9, self.client, self.repo)
+        self.assertEqual([doc['objects'][i]['map'] for i in blocks], [1] * 6)
+        self.assertEqual({m: x['input'] for m, x in doc['maps'].items()}, PINNED)
+        self.assertEqual([x['collision'] for x in doc['maps'].values()], [7, 1, 1])
+        ids = Z.collision(self.bundle(), self.client)['map_id']
+        self.assertEqual([int((ids == k).sum()) for k in (0, 1, 2)], [28, 2, 2])
+
+    def test_a_person_can_make_floor_of_what_stands_there(self):
+        self.finished()
+        for k, (_, o) in enumerate(self.m.c + self.m.v):
+            o['hash'] = f'{k:016x}'
+        b = self.bundle()
+        self.cut_cmd('move', f'{2:016x}', '--to', '1', '--by', 'me', '--why', 'one can walk on it')
+        ids = Z.collision(b, self.client)['map_id']
+        self.assertEqual([int((ids == k).sum()) for k in (0, 1, 2)], [24, 6, 2])
+        self.assertTrue(notes.stale_data(b, self.client).startswith('stale'))
 
     def cut_cmd(self, *argv):
         import contextlib, io
@@ -343,6 +481,42 @@ class Files(unittest.TestCase):
         self.assertEqual([m['id'] for m in zonefile.load(9, self.repo)['maps']], [1, 2])
         with self.assertRaises(SystemExit):
             self.cut_cmd('map', '40', '--scale', '5', '--off', '0', '0')
+
+
+@unittest.skipUnless(HAVE_CLIENT and HAVE_RECAST, 'needs the FFXI install and Recast (build-recast)')
+class FinishedMaps(unittest.TestCase):
+    """The rules must not change a map that is drawn: zones cut from the game's files, against the hash of each map's input
+    in its frame.json. 173 has two rocks 5% short of a map, 151 has levers standing on two of them. About 20 s."""
+
+    def zone(self, zone):
+        from tools.gatherers.dat import Client as Game
+        here = os.path.dirname(os.path.abspath(Z.__file__))
+        zones = os.path.join(here, '..', '..', 'zones', str(zone))
+        game = Game()
+        with tempfile.TemporaryDirectory() as repo:
+            os.makedirs(os.path.join(repo, 'zones', str(zone)))
+            for n in ('zone.json', G.FILE):
+                if os.path.exists(os.path.join(zones, n)):
+                    shutil.copy(os.path.join(zones, n), os.path.join(repo, 'zones', str(zone), n))
+            got = Z.ensure(zone, game, repo)['maps']
+        tested = 0
+        for m in sorted(got):
+            p = os.path.join(zones, m, 'frame.json')
+            if os.path.exists(p):
+                with open(p, encoding='utf-8') as fh:
+                    frame = json.load(fh)
+                if frame.get('cut') and frame['client']['tables_date'] == game.tables_date:
+                    tested += 1
+                    with self.subTest(map=f'{zone}/{m}'):
+                        self.assertEqual(got[m]['input'], frame['cut']['input'])
+        if not tested:
+            self.skipTest('this game version is not the one the maps were made from')
+
+    def test_korroloka(self):
+        self.zone(173)
+
+    def test_oztroja(self):
+        self.zone(151)
 
 
 if __name__ == '__main__':

@@ -12,13 +12,20 @@ The rules. An object is one transform record of the collision, or one placement 
    MARGIN yalms of each other, one after another. A group of at most FEW is stray. A larger one is floor of no map; it
    counts as one of the maps in every step below.
 1. Number. A collision object belongs to the map whose number it carries. A stray in a room where everything else belongs
-   to one map goes to that map. The other strays belong to no map, and they and their floor count for nothing below.
+   to one map goes to that map.
+   Standing on a map. A collision object that still has no map, stray or not, goes to the map with more than half of the
+   walkable floor round its foot (AROUND), if along its whole height too there is less floor of no map than of that map;
+   the floor on the objects that pass the first look does not count in the second. It takes its visible twin along (2),
+   but keeps its number: it blocks the way, and its top is floor of no map's and counts for nothing below.
+   The other strays belong to no map, and they and their floor count for nothing below.
 2. Same place. A visible object with the position, turn and size of a collision object goes to the map of that object.
 3. Same room. Any other goes to the map of the collision objects in its room, if they all belong to one map.
 4. Nearest floor. For the rest, the maps that can have it: those its room names, or, if it has no room or its room names
    none, every map with walkable floor within MARGIN yalms of it from above. Of these the one whose walkable floor is
    nearest, with height, averaged over points all over the object. An object with more than DOWN of its surface facing
    down is a ceiling: only floor below it counts, if one of these maps has any there.
+   Far. What is left goes, seen from above, to the map with the nearest walkable floor, if the next floor, that of no map
+   included, is at least FARTHER times as far. Not in a zone too high for the bake (walk), whose floor is not all known.
 5. What no step placed belongs to no map. It is listed for a person, with the objects far from the rest of their map and
    those that stand on another map's floor only.
 6. The patch, zones/<zone>/geometry_patch.json (geopatch.py), comes last and wins.
@@ -55,17 +62,21 @@ from .frame import project
 from .imgio import atomic_write
 from .params import DEFAULTS, floor_cos
 
-VERSION = 1                  # of the rules and of what is written: raise it when a zone would be cut another way
+VERSION = 2                  # of the rules and of what is written: raise it when a zone would be cut another way
 NONE = -1                    # of no map, in a zone that has a map 0
 LOST = -2                    # the floor and the room of a stray that no map gets
 MARGIN, FAR = 8.0, 40.0      # yalms
 FEW = 4
+AROUND, UNDER, OVER = 3.0, 1.0, 2.0      # yalms: the floor round an object's box, from below its lowest point to above it
+SKIN = .5                    # yalms: floor this near an object's surface is the object's own
+FARTHER = 2.0
 DOWN = .7
 SMALL = .05                  # a group of a map's objects FAR from the rest is listed under this share of its triangles
 THREADS = 4                  # of the searches for the nearest floor
 WIDTH = 1.0                  # yalms: a narrower seam between the floors of two maps is no connection
 STEPS = {1: 'number', 11: 'stray, by its room', 2: 'same place', 3: 'same room', 4: 'nearest floor', 5: 'the only map',
-         6: 'patch', 0: 'no step'}
+         6: 'patch', 7: 'far, nearest floor', 12: 'stands on its floor', 0: 'no step'}
+STANDS = 12
 
 
 # ---- reading ----------------------------------------------------------------------------------------------------------
@@ -103,6 +114,7 @@ class Zone:
         a = np.linalg.norm(c, axis=1)
         self.down = (np.bincount(self.vown, a * (c[:, 2] < -.5 * a), self.N)
                      / np.maximum(np.bincount(self.vown, a, self.N), 1e-9))
+        self.short = False                                    # the bake could not hold the zone's height
         self.wx, self.wnum, self.links = np.zeros((0, 3), np.float32), np.zeros(0, int), np.zeros((0, 2), int)
 
     def rooms(self, cmap):
@@ -196,7 +208,13 @@ def read(client, zone, ids, subs, ours=(), partial=()):
 
 def walk(z, folder, params=DEFAULTS, warn=print):
     """Fill in the zone's walkable floor: one Recast bake of the zone's file and one per sub-area, each cell tagged with
-    the number of the floor under it, and the links between neighbouring cells."""
+    the number of the floor under it, and the links between neighbouring cells. `z.short`: a height warning came."""
+    z.short = False
+
+    def high(text):
+        z.short = True
+        warn(text)
+
     floor = (z.tris['normal'][:, 2] >= floor_cos(params)) & ~z.tris['wall']
     label = {m: k + 1 for k, m in enumerate(z.floors)}
     code = np.where(floor, np.array([label[m] for m in z.num.tolist()], int)[z.cown], 0).astype(np.uint8)
@@ -209,7 +227,7 @@ def walk(z, folder, params=DEFAULTS, warn=print):
         f = tri[c > 0]
         lo, hi = f[:, :, :2].min((0, 1)) - 4, f[:, :, :2].max((0, 1)) + 4
         near = B.in_box(tri, (lo[0], hi[0]), (lo[1], hi[1]))
-        h0, h1 = B.height_bounds(tri[near], params, warn)
+        h0, h1 = B.height_bounds(tri[near], params, high)
         sp = B.run_bake(tri[near], c[near], (lo[0], h0, lo[1]), (hi[0], h1, hi[1]), params, folder, f'cut.{sa}')
         ok = sp['area'] > 0
         row = np.where(ok, np.cumsum(ok) - 1 + n0, -1)
@@ -338,11 +356,125 @@ def by_number(z):
     return cmap, step, size
 
 
-def lose_strays(z, cmap, size):
-    """The floor on top of a stray goes with it: to its map, or out of the count."""
-    for i in np.flatnonzero((size > 0) & (size <= FEW)):
-        w = (z.wnum == z.none) & ((z.wx >= z.clo[i] - .5) & (z.wx <= z.chi[i] + .5)).all(1)
-        z.wnum[w] = LOST if cmap[i] == z.none else cmap[i]
+class Cells:
+    """The walkable cells by tile, to find those in a box."""
+    TILE = 8.0
+
+    def __init__(self, x):
+        self.x = x
+        t = self._tile(x)
+        self.lo = t.min(0) if len(t) else np.zeros(2, np.int64)
+        t -= self.lo
+        self.shape = t.max(0) + 1 if len(t) else np.zeros(2, np.int64)
+        key = t[:, 0] * self.shape[1] + t[:, 1]
+        self.order = np.argsort(key, kind='stable').astype(np.int32)
+        self.start = np.searchsorted(key[self.order], np.arange(self.shape.prod() + 1))
+
+    def _tile(self, x):
+        return np.floor(np.asarray(x)[..., :2] / self.TILE).astype(np.int64)
+
+    def box(self, lo, hi):
+        """The cells from lo to hi, both (x, n, h), edges included."""
+        a, b = np.maximum(self._tile(lo) - self.lo, 0), np.minimum(self._tile(hi) - self.lo, self.shape - 1)
+        if (a > b).any():
+            return np.zeros(0, np.int32)
+        w = self.shape[1]
+        q = np.concatenate([self.order[self.start[i * w + a[1]]:self.start[i * w + b[1] + 1]] for i in range(a[0], b[0] + 1)])
+        return q[((self.x[q] >= lo) & (self.x[q] <= hi)).all(1)]
+
+
+def near_surface(p, tri, reach):
+    """Which of the points lie within `reach` of one of the triangles."""
+    hit, east = np.zeros(len(p), bool), np.argsort(p[:, 0], kind='stable')
+    p, tri = p.astype(float), tri.astype(float)
+    lows, highs = tri.min(1) - reach, tri.max(1) + reach
+    for t, lo, hi, a, b in zip(tri, lows, highs, *(np.searchsorted(p[east, 0], x[:, 0], side)
+                                                   for x, side in ((lows, 'left'), (highs, 'right')))):
+        i = east[a:b]
+        i = i[~hit[i]]
+        i = i[((p[i] >= lo) & (p[i] <= hi)).all(1)]
+        if not len(i):
+            continue
+        q, n = p[i], np.cross(t[1] - t[0], t[2] - t[0])
+        edge, d2, inside = np.roll(t, -1, 0) - t, np.full(len(i), np.inf), np.full(len(i), n.any())
+        for a, e in zip(t, edge):
+            f = np.clip((q - a) @ e / max(e @ e, 1e-12), 0, 1)
+            d2 = np.minimum(d2, ((q - a - f[:, None] * e) ** 2).sum(1))
+            inside &= (np.cross(e, q - a) @ n) >= 0
+        d2[inside] = ((q[inside] - t[0]) @ n) ** 2 / max(n @ n, 1e-12)
+        hit[i] = d2 <= reach ** 2
+    return hit
+
+
+def own_floor(z, cells, objs):
+    """{collision object: the cells of no map's floor on its surface}. Its box holds other floor too, under a tree say."""
+    order = np.argsort(z.cown, kind='stable')
+    of, out = z.cown[order], {}
+    for i in objs:
+        q = cells.box(z.clo[i] - SKIN, z.chi[i] + SKIN)
+        q = q[z.wnum[q] == z.none]
+        out[i] = q[near_surface(z.wx[q], z.ctri[order[slice(*np.searchsorted(of, [i, i + 1]))]], SKIN)] if len(q) else q
+    return out
+
+
+def standing(z, cells, cmap):
+    """The collision objects of no map that stand on a map's floor: {object: map}."""
+    def floor(i, top, but=None):
+        q = cells.box(z.clo[i] - [AROUND, AROUND, UNDER], [*(z.chi[i, :2] + AROUND), top + OVER])
+        return z.wnum[q if but is None else q[~but[q]]]
+
+    foot = {}
+    for i in np.flatnonzero((cmap == z.none) & np.isfinite(z.clo).all(1)).tolist():
+        w = floor(i, z.clo[i, 2])
+        if len(w):
+            m, n = np.unique(w, return_counts=True)
+            if m[n.argmax()] != z.none and 2 * n.max() > len(w):
+                foot[i] = int(m[n.argmax()])
+    if not foot:
+        return foot
+    theirs = np.zeros(len(z.wx), bool)
+    for q in own_floor(z, cells, foot).values():
+        theirs[q] = True
+    out = {}
+    for i, m in foot.items():
+        w = floor(i, z.chi[i, 2], theirs)
+        if (w == m).sum() > (w == z.none).sum():
+            out[i] = m
+    return out
+
+
+def far(z, sel):
+    """The visible objects in `sel` much nearer to one map than to any other floor, seen from above: {object: (map, yalms,
+    yalms to the next)}."""
+    ms = [m for m in z.floors if (z.wnum == m).any()]
+    if not ms or not len(sel):
+        return {}
+    o, p = points(z, sel, 2.)                               # sorted by object, x, n and h: one of each column will do
+    if not len(o):
+        return {}
+    new = np.r_[True, (np.diff(o) != 0) | (np.diff(p[:, :2], axis=0) != 0).any(1)]
+    r, p = np.searchsorted(sel, o[new]), p[new, :2]
+    d = np.full((len(ms) + 1, len(sel)), np.inf)
+    for j, m in enumerate(ms):
+        np.minimum.at(d[j], r, cKDTree(_thin(z.wx[z.wnum == m], 1., 2)).query(p, workers=THREADS)[0])
+    first, a = d.argmin(0), np.sort(d, 0)
+    return {int(i): (ms[j], x, y) for i, j, x, y in zip(sel, first, a[0], a[1])
+            if np.isfinite(x) and ms[j] != z.none and y >= FARTHER * x and y > x}
+
+
+def lose_strays(z, cmap, size, step, cells=None):
+    """The floor on top of a stray goes with it: to its map, or out of the count. That on an object that stands on a map's
+    floor (STANDS) goes out of the count."""
+    stands = np.flatnonzero(step == STANDS).tolist()
+    strays = np.flatnonzero((size > 0) & (size <= FEW) & (step != STANDS) & np.isfinite(z.clo).all(1))
+    if not len(stands) and not len(strays):
+        return
+    cells = cells or Cells(z.wx)
+    for q in own_floor(z, cells, stands).values():
+        z.wnum[q] = LOST
+    for i in strays:
+        q = cells.box(z.clo[i] - .5, z.chi[i] + .5)
+        z.wnum[q[z.wnum[q] == z.none]] = LOST if cmap[i] == z.none else cmap[i]
 
 
 def cut(z, bake):
@@ -351,7 +483,11 @@ def cut(z, bake):
     if len(set(cmap.tolist())) == 1 and cmap[0] in z.ids:
         return Cut(cmap, cstep, np.full(z.N, cmap[0]), np.full(z.N, 5), {}, size)
     bake()
-    lose_strays(z, cmap, size)
+    cells = Cells(z.wx) if (z.num == z.none).any() else None
+    if cells:
+        for i, m in standing(z, cells, cmap).items():
+            cmap[i], cstep[i] = m, STANDS
+    lose_strays(z, cmap, size, cstep, cells)
     rooms = z.rooms(np.where((size > 0) & (size <= FEW) & (cmap == z.none), LOST, cmap))
     vmap, vstep, limit, why = np.full(z.N, z.none), np.zeros(z.N, int), {}, {}
     near = cKDTree(z.cm[:, 3, :3]).query_ball_point(z.vm[:, 3, :3], .018) if z.N else []
@@ -386,12 +522,20 @@ def cut(z, bake):
             why[i] = f'no walkable floor within {MARGIN:g} yalms'
             if z.only is not None:                         # the zone's far scenery: there is no other map to have it
                 vmap[i], vstep[i], why[i] = z.only, 5, why[i] + '; the zone has one map'
+    if not z.short:
+        for i, (m, a, b) in far(z, np.flatnonzero(vstep == 0)).items():
+            vmap[i], vstep[i], why[i] = m, 7, f'{a:.0f} yalms from {called(z, m)}' + (f', {b:.0f} from the next' if np.isfinite(b) else '')
     return Cut(cmap, cstep, vmap, vstep, why, size)
+
+
+def numbers(z, c):
+    """The map whose floor each collision object is: its map, but for one that only stands there."""
+    return np.where(c.cstep == STANDS, z.none, c.cmap)
 
 
 def patched(z, c, patch, bake):
     """Step 6: the boxes of the patch's maps, then its moves. Returns the moves that found no object or no map."""
-    before, left = c.cmap.copy(), []
+    before, stood, left = numbers(z, c), c.cstep == STANDS, []
     parts = ((z.cobj, z.clo, z.chi, c.cmap, c.cstep), (z.vobj, z.vlo, z.vhi, c.vmap, c.vstep))
     for m in sorted(patch['maps'], key=lambda m: m['id']):
         for b in m['boxes']:
@@ -410,10 +554,10 @@ def patched(z, c, patch, bake):
             left.append({**m, 'left': 'the game has no such object any more'})
         elif m['to'] not in z.floors:
             left.append({**m, 'left': f'the zone has no map {m["to"]}'})
-    if (c.cmap != before).any():                           # the floor changed hands: bake it again for what comes after
-        z.num = c.cmap.copy()
+    if ((numbers(z, c) != before) | (stood != (c.cstep == STANDS))).any():     # the floor changed hands: bake it again for what comes after
+        z.num = numbers(z, c)
         bake()
-        lose_strays(z, c.cmap, c.group)
+        lose_strays(z, c.cmap, c.group, c.cstep)
     return left
 
 
@@ -616,12 +760,12 @@ def _make(zone, client, records, subs, patch, shown, key, at):
               'room': o['room'], 'at': centre(lo, hi), 'triangles': int(n), **({'why': c.why[i]} if i in c.why else {})}
              for i, (o, m, s, n, lo, hi) in enumerate(zip(z.vobj, c.vmap, c.vstep.tolist(), z.vtris, z.vlo, z.vhi))]
     everything = sorted(o['hash'] for o in z.cobj)
-    maps = {}
+    maps, num = {}, numbers(z, c)                          # what only stands on a map's floor is not in its collision
     for m in sorted(set(records) | ({0} if z.none == 0 else set())):
         has = {m, *shown.get(m, [])}                       # its own objects, and those of the maps that are part of it
         mine = {'visible': [i for i, k in zip(ids, c.vmap) if k in has],
-                'sub_areas': sorted({int(s) for s, k in zip(z.csrc, c.cmap) if k in has and s})}
-        own = [sorted(o['hash'] for o, k in zip(objs, of) if k in has) for objs, of in ((z.cobj, c.cmap), (z.vobj, c.vmap))]
+                'sub_areas': sorted({int(s) for s, k in zip(z.csrc, num) if k in has and s})}
+        own = [sorted(o['hash'] for o, k in zip(objs, of) if k in has) for objs, of in ((z.cobj, num), (z.vobj, c.vmap))]
         mine = {'input': _sha(repr([own, everything]).encode()), 'whole': whole == m or len(has) > 1 and {
             *c.cmap.tolist(), *c.vmap.tolist()} <= has, 'collision': len(own[0]), **mine}
         os.makedirs(os.path.join(at, str(m)), exist_ok=True)
@@ -633,6 +777,7 @@ def _make(zone, client, records, subs, patch, shown, key, at):
     away = c.cmap[z.cown] == NONE                          # of no map: the game's own number stays on it, which is no map's
     if z.only is not None:                                 # nor is a stray's top floor in a zone with one map: it never was
         away |= c.cstep[z.cown] == 11
+    away |= c.cstep[z.cown] == STANDS
     if away.any():
         z.tris['map_id'][away] = np.array([o['number'] for o in z.cobj])[z.cown][away]
     _replace(os.path.join(at, 'collision.npz'), lambda tmp: C.save(tmp, z.tris))
