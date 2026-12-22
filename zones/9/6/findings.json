@@ -27,6 +27,31 @@
     "K-9": "the way out fades and the arrow starts at its end; the label below is clear of lines, only grid line x 1472 passes behind it as on the game's map. The straight end instead of the bend south follows the game's map"
    },
    "summary": "The map is clean and close to the game's own: every hall, doorway, pit and passage is in place, walls join, and the exit reads well. One place is hard to read: the staircase of the east hall has the same floor tone as the hall it stands over, so its upper flight looks like a corridor on the hall's level."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T11:17Z",
+   "reviewed": {
+    "decor.svg": "06d06924772d90ce3842fc995f9502f4ace0436d",
+    "drawing.svg": "d8c8b5fb4932b9f49ae37805199cab4dc2ca0e8a",
+    "labels.json": "ad3090a687103784c656b5218ee0b53f3c14bc3d",
+    "map.svg": "9d722d092735d8ad2c379591de8dcae6710c5b75"
+   },
+   "coverage": {
+    "G-7": "walls and floor as before, passages open, floor tone even",
+    "H-7": "halls and doorways as before, tone even",
+    "I-7": "passage as before, joins both halls",
+    "G-8": "rooms, doorways and pits as before, tone even",
+    "H-8": "lift circle as before and of one tone, no light patch",
+    "I-8": "the staircase is one tone lighter than the hall and ends visibly at x 1132 and at the landing; doors open",
+    "G-9": "both passages as before",
+    "H-9": "rooms, doorways and the drop mark as before",
+    "I-9": "passage to the glacier as before, tone even",
+    "J-9": "straight passage, tone even up to the zone line",
+    "K-9": "the way out fades into the arrow as before"
+   },
+   "summary": "The map is clean and close to the game's own: halls, doorways, pits, passages and the exit are right. The staircase of the east hall is now a tone lighter than the hall under it; the step is soft, but its ends show. Only the misspelled exit name in the zone's data is still open."
   }
  ],
  "findings": [
@@ -47,7 +72,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 1,
    "title": "the staircase of the east hall reads as a corridor on the hall's level",
@@ -69,6 +94,13 @@
      "changed": [
       "floor-6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The landing and upper flight are now #f3e0b2 against #f1daa4 in the hall, and the change of tone shows at the top (x 1132) and at the foot of the landing, so the piece can be told from the hall floor. The step is soft at normal size, but the reply shows that the tone heights give no second step without a false patch in the lift shaft. Shapes, edges and doors are right, so nothing more is asked."
     }
    ]
   },
@@ -99,6 +131,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json still says Beaucidine Glacier; the label on the map is right. For the owner of the data."
     }
    ]
   }

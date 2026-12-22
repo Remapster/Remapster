@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "06d06924772d90ce3842fc995f9502f4ace0436d",
+      "drawing.svg": "d8c8b5fb4932b9f49ae37805199cab4dc2ca0e8a",
+      "labels.json": "ad3090a687103784c656b5218ee0b53f3c14bc3d",
+      "map.svg": "9d722d092735d8ad2c379591de8dcae6710c5b75"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "agent": "data",
+       "cell": "K-9/a2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "exit z096 is spelled Beaucidine in the zone's name data"
+      }
+     ],
+     "notes": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+      "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+      "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+     },
+     "cartographer": {
+      "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
+      "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+      "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+      "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+      "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+     },
+     "decorator": {
+      "drawing.svg": "d8c8b5fb4932b9f49ae37805199cab4dc2ca0e8a",
+      "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
+      "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+      "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+      "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+      "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +113,16 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 1 review 1: open for the roles: 1 med, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 completed: review 2: no open med+"
   }
  ]
 }
