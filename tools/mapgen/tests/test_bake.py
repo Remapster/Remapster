@@ -323,5 +323,22 @@ class PureTests(unittest.TestCase):
         self.assertEqual(got.tolist(), want.tolist())
 
 
+    def test_components_numbered_in_label_order(self):
+        rng = np.random.default_rng(5)
+        n = 3000
+        nbr = np.where(rng.random((n, 4)) < 0.3, rng.integers(0, n, (n, 4)), -1)
+        s, sel = {'y': np.zeros(n), 'nbr': nbr}, rng.random(n) < 0.6
+        lab, size = reach.components(s, sel)
+        from scipy.sparse import csr_matrix
+        from scipy.sparse.csgraph import connected_components
+        src, dst = np.repeat(np.arange(n), 4), nbr.ravel()
+        e = (dst >= 0) & sel[src] & sel[np.maximum(dst, 0)]
+        _, raw = connected_components(csr_matrix((np.ones(e.sum()), (src[e], dst[e])), shape=(n, n)), directed=False)
+        uniq, inv = np.unique(raw[sel], return_inverse=True)  # the numbering before: np.unique's inverse
+        self.assertEqual(lab[sel].tolist(), inv.tolist())
+        self.assertTrue(np.all(lab[~sel] == -1))
+        self.assertEqual(size.tolist(), np.bincount(inv, minlength=len(uniq)).tolist())
+
+
 if __name__ == '__main__':
     unittest.main()

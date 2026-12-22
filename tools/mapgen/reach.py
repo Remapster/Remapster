@@ -242,12 +242,14 @@ def components(s, sel, same=None):
     from scipy.sparse import csr_matrix
     from scipy.sparse.csgraph import connected_components
     g = csr_matrix((np.ones(len(src), np.int8), (src, dst)), shape=(n, n))
-    _, lab = connected_components(g, directed=False)
-    lab = np.where(sel, lab, -1)
-    uniq, inv = np.unique(lab[sel], return_inverse=True)
+    k, lab = connected_components(g, directed=False)
+    lab = lab[sel]
+    present = np.zeros(k, bool)
+    present[lab] = True
+    inv = (np.cumsum(present) - 1)[lab]          # np.unique's inverse, without its sort of every span
     out = np.full(n, -1, np.int64)
     out[sel] = inv
-    return out, np.bincount(inv, minlength=len(uniq))
+    return out, np.bincount(inv, minlength=int(present.sum()))
 
 
 def relabel_small(s, sel, level, min_cells):
