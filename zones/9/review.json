@@ -1,0 +1,642 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9",
+ "next_id": 20,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:26Z",
+   "reviewed": {
+    "9/1": "3f120bc62584b87a33e4331409cd6e7bde4c526d",
+    "9/10": "00a73739c12f795e9783505910f5dea3202d2a00",
+    "9/11": "8983779c89c1dee82b5602ff277b081d853d0c05",
+    "9/12": "3ed051a9bb0c53116026732dd145dbaa0df4fd3a",
+    "9/13": "62b53a252ba3054ae1b0ce36359fd4c5e80d9d09",
+    "9/14": "fd937c44f460db88f90577d65568d78cac1776f3",
+    "9/15": "0a23d4ea9772a8fa0505faa141d105208e6e909f",
+    "9/16": "3358409da21e1c3ba1ab79e6cfad603a5a2a7038",
+    "9/2": "629a2fcfcd908c3e74f593120116f28d9a20b891",
+    "9/3": "6c4b84ce902b4c0e531fa1684ad3696ca2685c63",
+    "9/4": "a4479c5c4dc56f0380bd3fe6c7525d20d20a2ad8",
+    "9/5": "7e12f9eb35249c7f407a05326e3dcab512bae578",
+    "9/6": "9d722d092735d8ad2c379591de8dcae6710c5b75",
+    "9/7": "658dcd81d499c64cadcd56245548f844da9e846c",
+    "9/8": "841f617e7a3e3cb07505f4ebeebd0da5c0aaef6a",
+    "9/9": "3ab2568de5e6ab947b6b9b2163a4021abe9e9de7"
+   },
+   "summary": "Sixteen maps that mostly join well: exits, passages and drop holes land where the next map says, and Beaucedine Glacier is spelled one way. One staircase between 9/5 and 9/6 is walled shut on 9/5, 9/16 names an exit it does not have, and 9/6 and 9/14 fill open shafts with floor. Lifts and drops are named and drawn in several ways, and on four maps some lifts have no name. Whether the wings that 9/8 to 9/11 share are reached by warps is a question for the owner.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "9/5",
+   "agent": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1095,
+    964,
+    1146,
+    982
+   ],
+   "ids": [
+    "wall-te849f"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "wall-te849f closes the head of the stairs from 9/6",
+   "text": "The stairs of 9/6's east room climb along its north wall to (1132, 972) and arrive on this gallery at height 0; 9/6 draws them and leaves their head open. Here wall-te849f runs up the gallery's edge from y 1005 to 966 with no gap, so the way between the two maps is shut. In 3D the parapet begins only at y 980; north of it the gallery is open to the stairs. Right: end the parapet line at y 980, leave y 966 to 980 open at x 1133, and draw a short piece of the stairs' floor west of it in context, about x 1108 to 1133, with its south edge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "9/6",
+   "agent": "cartographer",
+   "cell": "H-8",
+   "box": [
+    966,
+    966,
+    1082,
+    1094
+   ],
+   "ids": [
+    "floor-7",
+    "wall-tc009b"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The lift shaft is drawn as a round floor",
+   "text": "This is the shaft of lift @093, which passes between 9/5 and 9/7. At this level (-16) only a balcony stands in it: a strip along the south wall from about (984, 1064) to (1064, 1066), reached from the south rooms, with a parapet on its north side. The rest is open shaft, 16 yalms deep. The map fills the whole circle with floor and draws no edge, so it reads as a hall one can cross, while 9/5 draws the same shaft open with the ledge's edge. Right: floor only on the balcony, a line along its north edge as the height map shows it, the circle's wall kept, and the shaft left without floor as on 9/5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "9/16",
+   "agent": "decorator",
+   "cell": "G-12",
+   "box": [
+    800,
+    1490,
+    1050,
+    1585
+   ],
+   "ids": [
+    "exit.beaucedine"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Beaucedine Glacier is named where no way leads out",
+   "text": "The label stands alone at (925, 1537), 450 px from the nearest floor, with no passage and no arrow. This map has no exit: exits.json is empty, and its floor is the north rooms, the north-east loop and the round hall. The game prints one picture for 9/8, 9/9, 9/10, 9/11 and this map; the passage to the glacier stands on 9/8. A player here would look for a way out that is not there. Right: take the label exit.beaucedine out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "9/1",
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    1003,
+    1003,
+    1045,
+    1045
+   ],
+   "ids": [
+    "lift-090"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The lift has no name",
+   "text": "Lift @090 in the round hall is the way down from this map, but only a thin circle marks it. The same kind of lift is named on 9/2, 9/7 and 9/16. Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "9/5",
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    1003,
+    1003,
+    1045,
+    1045
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The lift is neither drawn nor named",
+   "text": "Lift @093 at (1024, 1024) goes down to 9/7, which draws its platform and names it Lift. Here the ring in the Lift Hall is empty and has no name, so the causeway seems to lead to nothing. Draw the platform as a circle of the same size and style as 9/7's lift-platform (radius 8, rm-s-decoration). Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "9/12",
+   "agent": "decorator",
+   "cell": "H-7",
+   "box": [
+    939,
+    875,
+    1109,
+    917
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The two lifts are neither drawn nor named",
+   "text": "Lifts @096 at (960, 896) and @095 at (1088, 896) go down to 9/13 and 9/15. Both of those maps draw the platforms and name them Lift; here the two rings are empty and have no name. Draw a platform circle in each, in the same style as 9/13's (radius 9). Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "9/3",
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    838,
+    838,
+    1210,
+    1210
+   ],
+   "ids": [
+    "lift-west",
+    "lift-north",
+    "lift-east",
+    "lift-south"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Four lifts have no name and another sign than on 9/4",
+   "text": "Lifts @099 (864, 1056), @097 (1056, 864), @098 (1184, 1056) and @09a (992, 1184) go down to 9/4. 9/4 draws them as two squares, one in the other, and names each Lift. Here they are a wheel with four arms and no name, while the three open pits (992, 928), (1120, 992) and (1056, 1120) are drawn as squares in squares, which is 9/4's sign for a lift. A player coming from 9/4 takes the pits for the lifts. The platforms are square and fill their rooms. Right: draw the four lifts as 9/4 does (squares of 30 and 14 px), without hub and arms. Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off). With that, the thin inner squares pit-rim-north, pit-rim-east and pit-rim-south should go, so that a pit does not look like a lift; the pits' own walls stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "9/4",
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    1003,
+    1003,
+    1045,
+    1045
+   ],
+   "ids": [
+    "lift-hall"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The lift in the round hall has no name",
+   "text": "The four side lifts are named, but lift @092 at (1024, 1024), the way down into the round hall, is a bare circle of radius 7. Beside four named lifts a player takes it for something else. Name it Lift in the same style; there is room outside the hall, with a leader, as 9/16 and 9/2 do it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "9/2",
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    903,
+    967,
+    1145,
+    1081
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The two drop holes have no one-way mark",
+   "text": "The holes at (928, 992) and (1120, 1056) drop from the upper rooms (0) to the lower ones (-16). They are the same small square holes as on 9/5, 9/6, 9/12, 9/13 and 9/14, and all of those mark them as one-way drops in red. Here they are plain squares and look like a post. Right: a red one-way arrow beside each hole, as 9/5 and 9/12 draw it (rm-s-decoration rm-c-one_way line and rm-f-one_way tip, pointing into the hole).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "9/2",
+   "agent": "decorator",
+   "cell": "I-7",
+   "box": [
+    1090,
+    900,
+    1160,
+    945
+   ],
+   "ids": [
+    "shaft.lift"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Lift is lettered in another style than on the other maps",
+   "text": "Here the name is bold and dark (type callout). 9/4, 9/13 and 9/15 set Lift in light italics (type door). Use type door, so that the same thing has one style in the zone. Also: the small filled triangle lift-down is on no other map's lift; take it out or leave the circle alone.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "9/16",
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    885,
+    1005,
+    1045,
+    1045
+   ],
+   "ids": [
+    "lift"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Lift is lettered in another style than on the other maps",
+   "text": "Bold and dark here (type callout); 9/4, 9/13 and 9/15 set it in light italics (type door). Use type door; the place and the leader are fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "9/6",
+   "agent": "decorator",
+   "cell": "H-9",
+   "box": [
+    1045,
+    1173,
+    1067,
+    1206
+   ],
+   "ids": [
+    "drop-hole-edge",
+    "drop-hole-mark"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The drop is marked in another way than on 9/5",
+   "text": "9/5 above it, 9/12 and 9/14 mark a drop hole with a red arrow that points into the hole. Here it is a red square round the hole and a loose triangle. Use the arrow: a short line and a tip that ends at the hole's edge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "9/13",
+   "agent": "decorator",
+   "cell": "H-7",
+   "box": [
+    790,
+    854,
+    1258,
+    949
+   ],
+   "ids": [
+    "drop-u-line",
+    "drop-u-arrow",
+    "drop-t-line",
+    "drop-t-arrow",
+    "drop-w-line",
+    "drop-w-arrow",
+    "drop-v-line",
+    "drop-v-arrow"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The four drops point away from their holes",
+   "text": "9/12 above and 9/14 below mark a drop hole with a red arrow that points into the hole. Here each hole has a red square and a triangle under it that points south, away from the hole, as if one left the room that way. Use the arrow of 9/12 and 9/14 at (800, 864), (864, 928), (1184, 864) and (1248, 928).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "9/14",
+   "agent": "cartographer",
+   "cell": "H-8",
+   "box": [
+    902,
+    838,
+    1146,
+    1082
+   ],
+   "ids": [
+    "floor-5",
+    "ledge-t57e9f",
+    "ledge-tc724c"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The open middle of the hall is drawn as floor of this level",
+   "text": "On this level the hall has two terraces at -32: the north one, and the south one, whose two ends lead down stairs to -38 and on down to 9/15. Between them the hall is open, down to 9/15's floor at -48. floor-5 fills all of it in the terraces' tone, and the south ledge is open at both ends (x 902 to 928 and 1120 to 1146, y 1037), so a player reads one flat floor and walks from the south terrace to the middle. 9/15 shows the same hall with its levels apart. Right: floor in this level's tone only on the two terraces and the stairs, going on a short way north in context at the two stairs (x 902 to 934 and 1114 to 1146, from y 1037 to about 1015), and the middle left without floor, as 9/5 does with its open halls, or as a clearly lower level.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "9/15",
+   "agent": "cartographer",
+   "cell": "F-7",
+   "box": [
+    691,
+    935,
+    717,
+    965
+   ],
+   "ids": [
+    "floor-1",
+    "wall-t09d01",
+    "wall-t063f7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The west passage ends without a fade",
+   "text": "The stairs at the far west run on past the map's edge at y 960, but the floor and both walls stop dead there. Every other passage that runs on, here and on 9/5, 9/6, 9/7 and 9/12, fades out. Add a short piece of its floor in context, about (691, 930) to (717, 960), with its far end open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "9/8",
+   "agent": "cartographer",
+   "cell": "H-8",
+   "box": [
+    838,
+    838,
+    1210,
+    1210
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Doors are open as wide as the passage",
+   "text": "Where a passage meets a room there is a narrow door, about 10 px, with wall on both sides. 9/11 and 9/16 draw it so in the same rooms, and so do 9/1 to 9/7. Here the openings are as wide as the passage. Places, from the walkable floor: (992, 890), (890, 1056), (1158, 992) and (1030, 1184). Draw the short wall ends beside each door as 9/11 does at (992, 890).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "9/9",
+   "agent": "cartographer",
+   "cell": "H-8",
+   "box": [
+    838,
+    838,
+    1210,
+    1210
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Doors are open as wide as the passage",
+   "text": "Where a passage meets a room there is a narrow door, about 10 px, with wall on both sides. 9/11 and 9/16 draw it so in the same rooms, and so do 9/1 to 9/7. Here the openings are as wide as the passage. Places, from the walkable floor: (992, 890), (1082, 864), (1082, 928), (890, 1056), (1158, 992), (864, 966), (928, 966), (1120, 1082) and (1184, 1082). Draw the short wall ends beside each door as 9/11 does at (992, 890).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "map": "9/10",
+   "agent": "cartographer",
+   "cell": "H-8",
+   "box": [
+    838,
+    838,
+    1210,
+    1210
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Doors are open as wide as the passage",
+   "text": "Where a passage meets a room there is a narrow door, about 10 px, with wall on both sides. 9/11 and 9/16 draw it so in the same rooms, and so do 9/1 to 9/7. Here the openings are as wide as the passage. Places, from the walkable floor: (992, 890), (1082, 864) and (1082, 928). Draw the short wall ends beside each door as 9/11 does at (992, 890).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "map": "9/9",
+   "agent": "data",
+   "cell": "G-10",
+   "box": [
+    883,
+    1094,
+    1024,
+    1392
+   ],
+   "ids": [
+    "floor-5",
+    "floor-6",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "9/8 to 9/11 each draw wings that stand only on another of them",
+   "text": "For the owner. The game has one picture for 9/8, 9/9, 9/10, 9/11 and 9/16, and 9/8 to 9/11 draw all of it, but none of them has all the floor. 9/8 has the passage to the glacier and no loops (cut at (1088, 864), (864, 960), (1184, 1088)). 9/9 has all three loops and no south-west room or passage (cut at (1024, 1184)). 9/10 and 9/11 have only the north-east loop (cut at (896, 1056), (1152, 992), (1024, 1184)). In 3D, with the whole zone shown, nothing stands past the cuts, and only 9/8 has an exit in exits.json. The copies lie so that each keeps the same px, and what one lacks another has, so the game may move the player from one to the next at the cuts. If it does, the full drawing guides a player on all four and can stay. If it does not, 9/9, 9/10 and 9/11 name an exit that is not there, and the wings past the cuts must go from all four, with the labels exit.beaucedine_glacier (9/9), exit.beaucedine-glacier (9/10, 9/11). Please settle which it is: whether there are warps at those places.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "9/1",
+  "9/2",
+  "9/3",
+  "9/4",
+  "9/5",
+  "9/6",
+  "9/7",
+  "9/8",
+  "9/9",
+  "9/10",
+  "9/11",
+  "9/12",
+  "9/13",
+  "9/14",
+  "9/15",
+  "9/16"
+ ]
+}
