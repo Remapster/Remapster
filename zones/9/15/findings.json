@@ -1,0 +1,73 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/15",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:16Z",
+   "reviewed": {
+    "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
+    "drawing.svg": "8fd6c8abb1f2ef31fc4e4e9e1345c64e45df570b",
+    "labels.json": "5e892d6550e5e7942d2434077144745b4ab240c2",
+    "map.svg": "3bfbe26f158751f56d9fb61ec9b53d0c01f45a51"
+   },
+   "coverage": {
+    "F-6": "north-west room and corridor join cleanly, as on the game's map",
+    "G-6": "two west rooms, walls closed, open to the east as on the game's map",
+    "F-7": "west corridor's two walls run straight and unbroken; clean",
+    "G-7": "way from the stair corridor to the west lift is open; the narrow door at (832, 926) is open; Lift label sits tight between two walls, 4 to 5 px clear of each, and reads well",
+    "H-6": "three rooms in a row and both ways down into the hall are open; walls join",
+    "I-6": "narrow doorways at x 1082 and 1158 match the data (handoff narrow-doorways); corridor south is open",
+    "H-7": "north platform, lifts and pit edges have their lines; inlay outline is explained by the handoff; the reported 1.9 yalm drops are pier bases in the pit, the 1.2 yalm ones at y 960 are posts: no line needed",
+    "I-7": "way from the north-east corridor to the east lift is open; Lift label stands close to the hall's wall",
+    "J-6": "two north-east rooms joined by a short neck, narrow doorway at x 1274 as the handoff says; walls join",
+    "J-7": "east corridor's two walls run straight and unbroken; clean",
+    "E-7": "no floor here; only the tips of the stair corridor's walls reach its south edge",
+    "E-8": "foot of the stair corridor: outer wall straight; its end at y 960 is open where the data is cut and nothing shows beyond in the whole zone, so lint's loose end is fine",
+    "F-8": "stair corridor and west corridor are two corridors with a wall each, so lint's gap at (717, 960) is fine; crossing is dashed correctly; the darker tone from x 774 follows the stair down",
+    "G-8": "upper corridor crosses the lower one rightly and fades out east; the west side stair ends bare over the pit and reads as a way down (finding)",
+    "H-8": "stage edge has its line, pit reads darker, hall's south wall closed as on the game's map; the 1.2 yalm drops at y 986 are posts",
+    "I-8": "the east side stair ends bare over the pit and reads as a way down (finding); walls join, corridor from the east fades out",
+    "J-8": "east corridor's corner and its open west end are right, fade starts at the cut at x 1216"
+   },
+   "summary": "The rooms, corridors and hall match the data and the game's map, all walls join and every way is open. One thing misleads: the two side stairs climb out of the hall to map 9/14, but read as ramps down into the pit. The Lift labels are tight but clear."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    902,
+    1005,
+    1146,
+    1082
+   ],
+   "ids": [
+    "floor-10",
+    "floor-13",
+    "ledge-te8450",
+    "ledge-t4c8bd"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The side stairs up to map 9/14 read as ramps down into the pit",
+   "text": "At y 1037 the light floor of both side stairs (x 902 to 933 and x 1115 to 1146) stops against the dark pit with no line and no fade. The stair corridor in F-8 uses the same bare change of tone for floor that slopes down, so a player reads these as ways down to the pit. In truth they climb: the floor is at -38 there, 26 yalms over the pit at -64, and the whole-zone view shows the stairs going on up to a landing along the south wall, which leads to map 9/14. Leaving the end without a wall is right; what is missing is the way beyond. The handoff stair-heads says compose leaves out context floor that lies on drawn floor. So take the pit out from under it: cut floor-10 back at the two south corners, from y 1037 down, as wide as each stair, and draw the stair's way on there as context floor with its far end open, so that it fades out like the west and east corridors do. Keep the hall's outer walls and the rest of the pit as they are. Also in: I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
