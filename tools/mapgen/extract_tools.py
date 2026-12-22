@@ -1517,8 +1517,9 @@ def trim_main(argv=None):
     p.add_argument('--dry-run', action='store_true', help='print the diff, write nothing')
     p.add_argument('--cover', action='store_true', help='run cover on the result (and keep it in the history)')
     a = p.parse_args(argv)
+    from . import zonefile
     from .bundle import Bundle
-    b = Bundle(a.map)
+    b = Bundle(zonefile.told(a.map))
     if a.action == 'history':
         print(history_text(history_dir(b)))
         return 0

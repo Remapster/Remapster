@@ -1,6 +1,6 @@
 """Notes and status files of the three map agents (SPEC.md section 18). Our own code.
 
-Each map's folder (zones/<zone>/map<N>/) holds, per role (surveyor, cartographer, decorator):
+Each map's folder (zones/<zone>/<id>/) holds, per role (surveyor, cartographer, decorator):
 - <role>.notes.json: instructions and things to look at for that role on this map, written by people only (SPEC 21);
   reviewer.notes.json holds people's notes for the reviewer. What the reviewer finds is in findings.json (findings.py);
 - <role>.status.json: the role's state, decisions, handoff, its runs and the revision history, for the next agent;

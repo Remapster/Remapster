@@ -67,14 +67,14 @@ class Advance(unittest.TestCase):
         msg = self.git('log', '-1', '--format=%B')
         self.assertTrue(msg.startswith('Map generation: '), msg)
         self.assertTrue(msg.endswith('Co-Authored-By: Test'), msg)
-        self.assertIn('zones/900/map1/drawing.svg', self.git('show', '--name-only', '--format=', 'HEAD'))
+        self.assertIn('zones/900/0/drawing.svg', self.git('show', '--name-only', '--format=', 'HEAD'))
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
         # next is the surveyor, never run here: its sandbox and the message to start it with, START.md's words
         self.assertIn('start (or resume) the remapster-surveyor agent with this message', text)
         self.assertIn(f'--done surveyor', text)
-        self.assertIn(f'Map key: 900 (', text)
+        self.assertIn(f'Map key: 900/0 (', text)
         self.assertIn(f'Your sandbox: {sandbox.folder_of(self.b, "surveyor")}{os.sep}.', text)
-        self.assertIn('Round 1 of map 900.', text)
+        self.assertIn('Round 1 of map 900/0.', text)
         self.assertIn('This is a first run (no send-back).', text)
         self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
         with open(os.path.join(self.b.root, 'sessions', 'surveyor-r1.msg')) as fh:
@@ -93,7 +93,7 @@ class Advance(unittest.TestCase):
         self.put(TS.PX_DRAWING)
         code, text = self.advance()
         self.assertEqual(code, 1)
-        self.assertIn('the cartographer is in flight: run `mapgen advance 900 --done cartographer`', text)
+        self.assertIn('the cartographer is in flight: run `mapgen advance 900/0 --done cartographer`', text)
         self.assertEqual(A.in_flight(self.b)[0], 'cartographer')
         os.makedirs(os.path.join(self.b.root, 'sessions'), exist_ok=True)
         with open(session.done_path(self.b, 'cartographer'), 'w') as fh:     # the launcher's done file
@@ -131,7 +131,7 @@ class Advance(unittest.TestCase):
                 break
             self.assertEqual(code, 0, text)
             self.assertIn('Failed stage, verbatim: extract cover failed on your last trim: cover: layer ground', text)
-            self.assertIn(f'Round {k + 1} of map 900.', text)
+            self.assertIn(f'Round {k + 1} of map 900/0.', text)
             self.assertEqual(session.last_run(self.b, 'surveyor')['why'], 'cover')
             self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')     # the failure is committed
             with open(os.path.join(folder, 'out', 'trim.json')) as fh:     # the same session's attempt, kept

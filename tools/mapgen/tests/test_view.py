@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image
 
 from tools.mapgen import frame as F, mmb, view
+from tools.mapgen.tests import REPO
 
 try:
     from tools.mapgen import texture
@@ -90,9 +91,10 @@ class PixelTests(unittest.TestCase):
         self.assertGreater(n_top, n_low)
 
     def test_map_key(self):
-        self.assertEqual(view.map_key('246', 'map1'), '246')
-        self.assertEqual(view.map_key('151', 'map2'), '151_2')
-        self.assertEqual(view.map_key('151', '2'), '151_2')
+        self.assertEqual(view.map_key('246', '0'), '246/0')
+        self.assertEqual(view.map_key('151', 'map2'), '151_2')      # Remapster's map 2
+        self.assertEqual(view.map_key('151', '2'), '151/2')
+        self.assertEqual((view.map_key('151/2'), view.map_key('246')), ('151/2', '246'))
         with self.assertRaises(ValueError):
             view.map_key('246', 'mapx')
 
@@ -115,7 +117,7 @@ class AtAndOutTests(unittest.TestCase):
         self.assertEqual(view.cell_name(1008, 1040), 'H-8/b3')
 
     def test_sandbox_out(self):
-        b = types.SimpleNamespace(map='246')
+        b = types.SimpleNamespace(map='246/0', repo=REPO)
         with tempfile.TemporaryDirectory() as d:
             with open(os.path.join(d, 'frame.json'), 'w') as fh:
                 json.dump({'map': '246'}, fh)
@@ -127,7 +129,7 @@ class AtAndOutTests(unittest.TestCase):
                 with self.assertRaises(ValueError, msg=bad):
                     view.sandbox_out(b, 'v.png', bad, folder=d)
             with self.assertRaises(ValueError):
-                view.sandbox_out(types.SimpleNamespace(map='245'), 'v.png', folder=d)
+                view.sandbox_out(types.SimpleNamespace(map='245/0', repo=REPO), 'v.png', folder=d)
             with unittest.mock.patch.dict(os.environ, {view.SANDBOX_ENV: d}):
                 self.assertEqual(view.sandbox_out(b, 'v.png'), os.path.join(d, 'views', 'v.png'))
         with unittest.mock.patch.dict(os.environ, {}, clear=False):

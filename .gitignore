@@ -53,10 +53,37 @@ __pycache__/
 # gatherer runs (--allow-lsb) go here and must never be committed.
 build/
 
-# zones/: renders and the trim.json replay that earlier layouts wrote here; the pipeline now writes them to the work
-# root's cache/ (tools/mapgen/README.md)
-zones/*/map*/texturemap*
-zones/*/map*/extract/
-zones/*/map*/gamemap*
-# zones/: the composed map's PNG, rebuilt from map.svg by compose
-zones/*/map*/map.png
+# zones/ (zones/<zone>/<game map id>/, tools/mapgen/README.md): nothing of the game's own data is ever committed. The
+# pipeline writes these to the work root's cache/ and runs/; the names are listed here so that a stray copy stays out of git.
+# Renders of the game's textures, the game's own maps, the trim.json replay
+zones/**/texturemap*
+zones/**/gamemap*
+zones/**/extract/
+zones/**/render/
+zones/**/renders/
+zones/**/texture/
+zones/**/views/
+zones/**/ref/
+zones/**/refs/
+# the game's geometry, and what is read or cut from it
+zones/**/geometry*
+zones/**/collision*
+zones/**/connections.json
+zones/**/bake/
+zones/**/nav/
+zones/**/heights/
+zones/**/made/
+zones/**/water.*
+zones/**/walls.svg
+zones/**/*.npy
+zones/**/*.npz
+zones/**/*.bin
+zones/**/*.pkl
+zones/**/*.[dD][aA][tT]
+# a whole cache or run copied into zones/
+zones/**/survey-in/
+zones/**/agent-in/
+zones/**/decor-in/
+zones/**/review-in/
+# the composed map's PNG, rebuilt from map.svg by compose, and every other PNG: committed images are WebP
+zones/**/*.png

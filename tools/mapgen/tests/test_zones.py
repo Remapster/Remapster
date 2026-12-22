@@ -278,19 +278,19 @@ class HeightTests(TempDir):
 
 class ZoneDirTests(unittest.TestCase):
     def test_paths(self):
-        self.assertEqual(bundle.zone_dir('245'), os.path.join('.', 'zones', '245', 'map1'))
-        self.assertEqual(bundle.zone_dir('151_2', '/r'), '/r/zones/151/map2')
+        self.assertEqual(bundle.zone_dir('245'), os.path.join('.', 'zones', '245', '0'))
+        self.assertEqual(bundle.zone_dir('151/2', '/r'), '/r/zones/151/2')
         with self.assertRaises(ValueError):
             bundle.zone_dir('x')
 
     def test_published_names_go_to_zones(self):
-        b = bundle.Bundle('151_2', '/r')
-        self.assertEqual(b._file(('geometry', 'walkable.geojson')), '/r/zones/151/map2/walkable.geojson')
-        self.assertEqual(b._file(('frame.json',)), '/r/zones/151/map2/frame.json')
-        self.assertEqual(b._file(('geometry', 'summary.json')), '/r/build/cache/151/map2/geometry/summary.json')
-        self.assertEqual(b._file(('heights', 'L0.npy')), '/r/build/cache/151/map2/heights/L0.npy')
-        self.assertEqual(b._file(('check', 'report.md')), '/r/build/runs/151/map2/check/report.md')
-        self.assertEqual(b.extract, '/r/build/cache/151/map2/extract')
+        b = bundle.Bundle('151/2', '/r')
+        self.assertEqual(b._file(('geometry', 'walkable.geojson')), '/r/zones/151/2/walkable.geojson')
+        self.assertEqual(b._file(('frame.json',)), '/r/zones/151/2/frame.json')
+        self.assertEqual(b._file(('geometry', 'summary.json')), '/r/build/cache/151/2/geometry/summary.json')
+        self.assertEqual(b._file(('heights', 'L0.npy')), '/r/build/cache/151/2/heights/L0.npy')
+        self.assertEqual(b._file(('check', 'report.md')), '/r/build/runs/151/2/check/report.md')
+        self.assertEqual(b.extract, '/r/build/cache/151/2/extract')
 
 
 class WorkRootTests(unittest.TestCase):
@@ -316,8 +316,8 @@ class WorkRootTests(unittest.TestCase):
         self.settings({'workDir': work})
         self.assertEqual(bundle.work_root(self.repo), work)
         b = bundle.Bundle('245', self.repo)
-        self.assertEqual(b.root, os.path.join(work, 'runs', '245', 'map1'))
-        self.assertEqual(b.cache, os.path.join(work, 'cache', '245', 'map1'))
+        self.assertEqual(b.root, os.path.join(work, 'runs', '245', '0'))
+        self.assertEqual(b.cache, os.path.join(work, 'cache', '245', '0'))
 
     def test_relative_key_is_from_the_repository(self):
         self.settings({'workDir': 'scratch-work'})
@@ -326,7 +326,7 @@ class WorkRootTests(unittest.TestCase):
     def test_suite_never_uses_the_configured_work_root(self):
         from tools.mapgen import tests
         self.assertEqual(bundle.work_root(), tests.TEMP_WORK)
-        self.assertEqual(bundle.Bundle('245').root, os.path.join(tests.TEMP_WORK, 'runs', '245', 'map1'))
+        self.assertEqual(bundle.Bundle('245').root, os.path.join(tests.TEMP_WORK, 'runs', '245', '0'))
         self.assertTrue(tests.TEMP_WORK.startswith(tempfile.gettempdir()))
 
     def test_readme_written_once(self):
@@ -352,7 +352,7 @@ class WriterTests(TempDir):
         b = bundle.Bundle('900', self.d)
         f = [bundle.feature('walkable.0.a', 'walkable', box(0, 0, 1.23456, 2), level=0, z=1.0004)]
         b.write_features(f, 'geometry', 'walkable.geojson')
-        p = os.path.join(self.d, 'zones', '900', 'map1', 'walkable.geojson')
+        p = os.path.join(self.d, 'zones', '900', '0', 'walkable.geojson')
         with open(p) as fh:
             first = fh.read()
         b.write_features(f, 'geometry', 'walkable.geojson')
@@ -365,7 +365,7 @@ class WriterTests(TempDir):
     def test_json_replaces_read_only_file(self):
         b = bundle.Bundle('900', self.d)
         b.write_json({'b': 1, 'a': 2}, 'frame.json')
-        p = os.path.join(self.d, 'zones', '900', 'map1', 'frame.json')
+        p = os.path.join(self.d, 'zones', '900', '0', 'frame.json')
         os.chmod(p, stat.S_IRUSR)
         b.write_json({'a': 3}, 'frame.json')
         self.assertEqual(b.frame(), {'a': 3})
