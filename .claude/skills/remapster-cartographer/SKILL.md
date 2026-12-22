@@ -96,7 +96,7 @@ Each piece sits in its area group and names its drawing layer:
 
 The decorator and the reviewer see your drawing, not your reasons. Put in `handoff.json` what would look like a mistake: a line moved on purpose, a known difference from the game map, an island nobody reaches, a spot that needs a landmark to make sense.
 `[{"id": "dock-edge", "for": ["decorator", "reviewer"], "text": "...", "applies_to": {"box": [880, 1010, 960, 1060]}}]`
-`applies_to` is a `box` in px, a `sub_area` or a `feature`. Without `for` it goes to every later role. If the surveyor's trims hide something, write it `for` the `surveyor`; the reviewer reads it and decides. The file is the whole list: keep what still holds. In everything you write, cite a remark by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
+`applies_to` is a `box` in px, a `sub_area` or a `feature`. Without `for` it goes to every later role. If the surveyor's trims hide something, write it `for` the `surveyor`; the reviewer reads it and decides. The file is the whole list: keep what still holds. In everything you write, cite a remark by its id, and avoid the word "art": mg refuses or skips the text otherwise.
 
 ## Later rounds
 

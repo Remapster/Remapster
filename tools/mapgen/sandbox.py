@@ -198,7 +198,9 @@ ORDER = tuple(ROLES)
 # The zone reviewer (zonereview.py) works on a zone, not on a map: it is in no map's order.
 ZONE_REVIEWER = 'zone-reviewer'
 ROLES[ZONE_REVIEWER] = Role(ZONE_REVIEWER, 'review-in', None, ('review-delta.json',), (), (), draws=False)
-TRACES = re.compile(r'mapgen\.agent|img/maps|assets/examples|art\.png|spalose|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
+# What a sandbox may not hold: the paths and files of the hand-drawn maps, and the word itself. An editor's name is no
+# trace (Spalose gives remarks and runs mapgen from a folder of that name).
+TRACES = re.compile(r'mapgen\.agent|img/maps|assets/examples|art\.png|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
 TEXT = ('.md', '.json', '.geojson', '.txt', '.svg')
 # The folders of the hand-drawn maps and of their crops, wherever they stand (addons/remapster/img/maps): refs.ART_DIR
 DRAWN = ('img/maps', 'assets/examples')

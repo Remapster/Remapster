@@ -102,7 +102,7 @@ The other settings seldom move a line.
 
 The cartographer draws from your pictures and starts from your wall lines. Tell it in `handoff.json` what they do not show: a sealed room, a room under 95% and why, what a strange object is.
 `[{"id": "sealed-room", "for": ["cartographer", "reviewer"], "text": "...", "applies_to": {"box": [250, 250, 270, 270]}}]`
-`applies_to` is a `box`, a `sub_area` or a `feature`. Without `for` it goes to every later role. The file is the whole list: keep what still holds. In everything you write, cite a remark by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
+`applies_to` is a `box`, a `sub_area` or a `feature`. Without `for` it goes to every later role. The file is the whole list: keep what still holds. In everything you write, cite a remark by its id, and avoid the word "art": mg refuses or skips the text otherwise.
 
 ## Later rounds
 

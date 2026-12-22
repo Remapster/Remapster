@@ -96,7 +96,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 - `role` is who must fix it: `surveyor` (hidden or wrong floor in the pictures), `cartographer` (walls, floors, rooms, openings), `decorator` (water, landmarks, labels, exit labels), or `data` and `compose`, which go to the editors.
 - `severity`: `critical` the map misleads or cannot be used there, `high` a player would go wrong, `medium` clearly wrong or hard to read, `low` a blemish. One `medium` or worse for a role sends the map back, with every open finding; those for `data` and `compose` do not. With only `low` left the loop ends. Do not raise a severity to get a thing fixed.
 - `category`: `missing` not drawn, or only in part; `wrong` the wrong thing is drawn, or one that is not there; `correctness` the right thing, but its position, shape or level is off; `readability` right, but hard to make out; `design` right and readable, but not as the style guide has it.
-- In everything you write, cite a remark by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
+- In everything you write, cite a remark by its id, and avoid the word "art": mg refuses or skips the text otherwise.
 - One fault, one finding. If it shows in more cells, name them in the text: "Also in: H-9, I-9."
 - Name the ids to change. Never ask to drop or change a whole class of shapes ("drop them", "every small wall"); the role takes it as leave to clear more. Never offer to move or cut a landmark's shape for a label: the label moves.
 - `coverage` has a few words on every cell this review needs.

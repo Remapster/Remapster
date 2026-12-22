@@ -169,13 +169,14 @@ class NotesTests(unittest.TestCase):
         self.assertEqual(sandbox.git_blob(a), sandbox.git_blob(b))
 
     def test_leaks_skip_by(self):
-        """SPEC 21: someone named Spalose may sign notes and status entries; anywhere else the name is a leak."""
+        """SPEC 21: whoever signs an entry is not checked, everything else is; an editor's name is no leak anywhere."""
         self.write('cartographer.feedback.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'remarks': [
             self.note('wall', 'note', {}, by='Spalose', text='a wall')]})
         self.write('decorator.status.json', {'format': N.STATUS_FORMAT, 'role': 'decorator',
                                              'history': [{'by': 'Spalose', 'at': '2026-12-15', 'what': 'a run'}]})
         self.assertEqual(N.problems(self.b), [])
-        self.assertEqual(N.leaks({'by': 'Spalose', 'text': 'as on Spalose map'}), [('.text', 'Spalose')])
+        self.assertEqual(N.leaks({'by': 'art', 'text': 'as Spalose said'}), [])
+        self.assertEqual(N.leaks({'by': 'Spalose', 'text': 'as on the art'}), [('.text', 'art')])
 
 
 class ApprovalTests(unittest.TestCase):

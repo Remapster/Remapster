@@ -126,7 +126,7 @@ class Merge(unittest.TestCase):
         F.merge_delta(doc, delta([new()]), 1, 1)
         rep = merge(doc, delta(
             [new(cell='Z-1'), new(severity='med'), new(role='reviewer'), new(text=''),
-             new(text="As on Spalose's map."), new(box=[0, 0, 3000, 10]), 'x', new()],
+             new(text="As the art shows."), new(box=[0, 0, 3000, 10]), 'x', new()],
             [{'id': 'F099', 'why': 'x'}, {'id': 'F001', 'status': 'fixed'}, {'id': 'F001', 'status': 'closed',
                                                                              'why': 'x'}]), 1, 2)
         self.assertEqual([f['id'] for f in doc['findings']], ['F001', 'F002', 'F003'])   # the good one and the bad box
@@ -157,11 +157,11 @@ class Merge(unittest.TestCase):
         """A committed file stays readable if the art check grows stricter; only what is written now is checked."""
         doc = F.new('900')
         F.merge_delta(doc, delta([new()]), 1, 1)
-        doc['findings'][0]['text'] = "As on Spalose's map."                       # as if the check grew later
+        doc['findings'][0]['text'] = "As the art shows."                       # as if the check grew later
         self.assertEqual(F.problems(doc), [])
         rep = merge(doc, delta(changes=[{'id': 'F001', 'why': 'still missing'}]), 1, 2)
         self.assertEqual(rep, [])
-        rep = merge(doc, delta(changes=[{'id': 'F001', 'title': "Spalose's wall", 'why': 'renamed'}]), 1, 3)
+        rep = merge(doc, delta(changes=[{'id': 'F001', 'title': 'the wall of the art', 'why': 'renamed'}]), 1, 3)
         self.assertTrue(rep and 'skipped' in rep[0], rep)
 
     def test_a_round_merges_once(self):
@@ -376,7 +376,7 @@ class Reading(unittest.TestCase):
 
 
 BROKEN = 'half \ud83d a face'
-LEAKY = "As on Spalose's map."
+LEAKY = "As the art shows."
 NAN, DEEP = float('nan'), json.loads('[' * 300 + ']' * 300)
 
 # what a reviewer may write instead of a delta's fields, and a word of the report line it must get (None: no line)

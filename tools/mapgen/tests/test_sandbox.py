@@ -565,10 +565,28 @@ class AgentInTests(Sandbox):
     def test_traces(self):
         hit = sandbox.TRACES.search
         for s in ('the art', 'ART.', 'see img/maps/245.png', 'see addons/remapster/img/maps/245.png',
-                  'assets/examples/style/map-sandoria.jpg', 'ref/art.png', 'rule mapgen.agent', 'Spalose'):
+                  'assets/examples/style/map-sandoria.jpg', 'ref/art.png', 'rule mapgen.agent',
+                  "Spalose's art", '/home/Spalose/addons/remapster/img/maps/245.png'):
             self.assertIsNotNone(hit(s), s)
-        for s in ('art_style', 'start', 'party', 'artisan', 'cartography', 'heart'):
+        for s in ('art_style', 'start', 'party', 'artisan', 'cartography', 'heart', 'Spalose', 'as Spalose said',
+                  '/home/Spalose/mapgen/runs/900/0/agent-in'):
             self.assertIsNone(hit(s), s)
+
+    def test_an_editors_name_in_the_path(self):
+        """Spalose runs mapgen from a folder of that name: the sandbox builds, verifies and is taken out; an art file in it
+        is still refused."""
+        with tempfile.TemporaryDirectory() as home:
+            os.makedirs(os.path.join(home, 'Spalose'))
+            with mock.patch.object(tempfile, 'tempdir', os.path.join(home, 'Spalose')), TC.TempRepo() as repo:
+                repo.code()
+                b = make_map(repo)
+                folder = sandbox.build(b, repo.root, pin=False)
+                self.assertIn('/Spalose/', os.path.abspath(folder))
+                self.assertEqual(sandbox.verify(folder, repo.root, pin=False), [])
+                with open(os.path.join(folder, 'scratch', 'art.png'), 'wb') as fh:
+                    fh.write(b'x')
+                self.assertEqual(sandbox.verify(folder, repo.root, pin=False), ['scratch/art.png: an art file in the sandbox'])
+                sandbox._unlock(repo.root)
 
     @unittest.skipUnless(HAVE_GIT, 'needs git')
     def test_pins(self):
@@ -633,7 +651,7 @@ class AgentOutTests(Sandbox):
             self.assertIn(want, str(e.exception))
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
         with open(self.path('out', 'handoff.json'), 'w') as fh:
-            json.dump([{'id': 'x', 'text': 'a wall I was unsure of', 'by': 'Spalose'}], fh)   # `by` is not grepped
+            json.dump([{'id': 'x', 'text': 'the wall Spalose asked for', 'by': 'Spalose'}], fh)   # an editor's name is no leak
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
         with open(self.path('out', 'handoff.json'), 'w') as fh:
             json.dump([{'id': 'x', 'text': 'a wall', 'for': 'artist'}], fh)
@@ -704,11 +722,11 @@ class HandedTests(Sandbox):
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
         self.assertIn('is in findings.json. Answer each in out/replies.json', self.start())
         doc = self.F.load(self.b)
-        doc['findings'][0]['history'][1]['text'] = 'as Spalose drew it'
+        doc['findings'][0]['history'][1]['text'] = 'as the art shows'
         self.F.save(self.b, doc)
         with self.assertRaises(SystemExit) as e:
             sandbox.build(self.b, self.repo.root, pin=False)
-        self.assertIn('findings.json: findings[0].history[1].text: "Spalose"', str(e.exception))
+        self.assertIn('findings.json: findings[0].history[1].text: "art"', str(e.exception))
 
     def test_answers_go_into_the_history_once(self):
         self.put('out/replies.json', [{'id': 'F001', 'reply': 'fixed', 'text': 'drew it', 'changed': ['wall-1']},
