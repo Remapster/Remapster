@@ -1,0 +1,201 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c210e9b22af39c4bfe091671e32f9d444e6a94e2",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+    "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31",
+    "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-bridge",
+   "applies_to": {
+    "box": [
+     1066,
+     1048,
+     1112,
+     1132
+    ]
+   },
+   "text": "A natural rock bridge crosses the hall here at about 4.8 yalms, from the north gallery to the south one, with the hall floor at -1.5 below it. It is floor-L1. The surveyor's pictures and level table leave it out (one floor, nowhere over itself), but mg view shows it and the game's map draws it.",
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "bridge-missing-in-layer",
+   "applies_to": {
+    "box": [
+     1066,
+     1048,
+     1112,
+     1132
+    ]
+   },
+   "text": "The layer tunnel cuts away the rock bridge between the galleries (floor 4.8 yalms over the hall floor at -1.5, x about 1081 to 1095). It needs a level of its own in the pictures and in the walkable floor.",
+   "for": [
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "north-shelf",
+   "applies_to": {
+    "box": [
+     1456,
+     832,
+     1616,
+     936
+    ]
+   },
+   "text": "The two north tunnels end on a shelf about 4 yalms over the hall. The line across its front is a drop, as on the game's map. The checks call the shelf an island: it is reached through the tunnels, from another map of the zone.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-ends",
+   "text": "The floor is cut straight, with no wall, where it goes on into other maps of the zone: x 1792; y 960 at x 960 and 1216; y 832 at x 1472 and 1600; y 1216 at x 1344. The loose wall ends there are meant.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stream-openings",
+   "applies_to": {
+    "box": [
+     1694,
+     898,
+     1750,
+     1008
+    ]
+   },
+   "text": "Two holes in the floor over a stream 5 to 11 yalms below, with a land bridge between them. They need water or a dark fill to make sense. The stream's tunnel mouths north and south are left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pools",
+   "applies_to": {
+    "box": [
+     904,
+     1104,
+     1336,
+     1328
+    ]
+   },
+   "text": "Seven small pools are cut out of the floor and have a thin water edge: four in the passages and the hall, three along the shell cave's east wall. The game's map does not draw them. Each needs water, or it shows as a hole.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shell",
+   "applies_to": {
+    "box": [
+     1098,
+     1250,
+     1118,
+     1270
+    ]
+   },
+   "text": "Door _4t2 is the giant shell on the cave floor, not a doorway, so there is no wall or opening at it. It needs a landmark.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "altepa-loop",
+   "applies_to": {
+    "box": [
+     172,
+     1000,
+     340,
+     1172
+    ]
+   },
+   "text": "Past the zone line to Eastern Altepa Desert only the first bend is drawn, as context. The rest of the loop, to its closed end at (224, 1160), is left out on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "side-passages",
+   "applies_to": {
+    "box": [
+     680,
+     1140,
+     1140,
+     1335
+    ]
+   },
+   "text": "The southern passage with the shell cave, and the lengths of the side tunnels up to the cuts, are not on the game's map. They are walkable floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "c210e9b22af39c4bfe091671e32f9d444e6a94e2",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+    "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31",
+    "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+   },
+   "outputs": {
+    "drawing.svg": "6268346e5d818343094f0541691e27082db88d59"
+   }
+  }
+ ]
+}
