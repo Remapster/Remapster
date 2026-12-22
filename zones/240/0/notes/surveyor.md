@@ -13,9 +13,12 @@ Tree crowns and palms, roofs over streets and rooms, ship cabin roofs and ceilin
 The west hilltop, the roofs of the third warehouse and the air travel agency, the roof and mast of the guild's ship, a palm crown, ornaments on the consulate and the rim of the airship cabin's roof. I saw no way up to any of them.
 
 ## Notes and findings
-No notes for the surveyor and no open findings. The cartographer's notes `rock-passages` and `islets` are helped by the trim: the passages are open from above and the islets in the data all show.
+- `upper-river-bridge`: followed. Mesh 0:177 (wi_bri08h) is kept in both layers, so the cut no longer takes the upper bridge over the Blacktea River. No walkable floor lies under it, and the cover did not change.
+
+No open findings. The cartographer's notes `rock-passages` and `islets` are helped by the trim: the passages are open from above and the islets in the data all show.
 
 ## Unsure
 - The west hilltop is a large area (about 7060 square map units) left out of the count. It is its own piece of floor in the data and the cliffs round it are 15 to 20 yalm high.
 - The third warehouse counts as walkable in the data, but its door may never open.
 - Land north of the harbour has no top in the pictures where the cut went through; it was left so, since it lies over or against the streets.
+- The game's map draws the upper river bridge about 1 map unit further south than the model has it.

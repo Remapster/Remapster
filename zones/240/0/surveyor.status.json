@@ -17,6 +17,22 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (street 0.999, orastery 0.998; all floor 0.998); marked not floor, in none of these shares: 7800.8 m.u.² of reached floor: street.ops[8] 7064.3 (the wooded hilltop and shore west of the harbour, 15 to 20 yalm over the street: no way up); street.ops[9] 324.6 (the roof and roof edges of the third warehouse: no way up); street.ops[10] 528.6 (the grass roof and wall tops of the air travel agency: no way up); street.ops[11] 188.5 (the cabin roof, mast and bowsprit of the guild's ship: no way up); street.ops[12] 16.2 (palm crown over the street); street.ops[13] 4.7 (ornaments on the consulate's front wall); street.ops[14] 11.8 (rim of the airship cabin's roof: not a storey); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+    "surveyor.notes.json": "752669cf5312c311129abf0089ab3859132b2313",
+    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -198,6 +214,24 @@
    ],
    "by": "surveyor",
    "at": "2026-12-22"
+  },
+  {
+   "id": "upper-river-bridge",
+   "text": "Note upper-river-bridge: the upper bridge over the Blacktea River (mesh 0:177 wi_bri08h, deck at 12 yalm) is now kept in both layers and has wall lines along both sides. An earlier hand-on that the data has only water here is out of date: draw the bridge from bank to bank. It is no walkable floor, since nobody reaches it, so the floor data and the reach check do not have it. The game's map draws it about 1 map unit further south than the model. The land at both its ends is cut away in the pictures: white there is land, not water.",
+   "applies_to": {
+    "box": [
+     278,
+     144,
+     298,
+     151
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
   }
  ],
  "pending": [
@@ -212,6 +246,20 @@
    },
    "outputs": {
     "trim.json": "0e90ef689f7ce5ae42ee89bcddd8f90336ab5732"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+    "surveyor.notes.json": "752669cf5312c311129abf0089ab3859132b2313",
+    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+   },
+   "outputs": {
+    "trim.json": "0373316674718a84a29a6e769affb0d27580ce57"
    }
   }
  ]
