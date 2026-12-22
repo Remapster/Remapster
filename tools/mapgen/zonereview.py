@@ -149,6 +149,7 @@ def _fill(z, maps, left, at, folder, repo):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         shutil.copyfile(src, p) if src else atomic_write(p, text)
         placed[rel] = pin
+    from .extract import WALLS
     skills = lambda role: os.path.join(repo, S.SKILLS, f'remapster-{role}')
     for n in sorted(os.listdir(skills(ROLE))):
         put(f'skill/{n}', os.path.join(skills(ROLE), n), pin=f'{S.SKILLS}/remapster-{ROLE}/{n}')
@@ -170,15 +171,19 @@ def _fill(z, maps, left, at, folder, repo):
         put(f'{here}/frame.json', text=json_text(S._px_frame(frame)))
         put(f'{here}/map.svg', text=S.without_hand_work(os.path.join(b.zone, 'map.svg'))[0])
         put(f'{here}/exits.json', text=json_text(S._px_exits(S.exits_doc(b, repo), b.frame(), repo)))
-        for n in ('labels.json', *S.REVIEW_NOTES):
+        for n in (*S.REVIEWED, *S.REVIEW_NOTES):
             if os.path.exists(os.path.join(b.zone, n)):
                 with open(os.path.join(b.zone, n), encoding='utf-8') as fh:
                     put(f'{here}/{n}', text=S._px_text(n, fh.read(), css, repo))
         if os.path.exists(os.path.join(b.zone, S.WALKABLE)):
             with open(os.path.join(b.zone, S.WALKABLE), encoding='utf-8') as fh:
                 put(f'{here}/{S.WALKABLE}', text=json_text(S.walkable_doc(json.load(fh))))
-        for n in sorted(os.listdir(b.cache)) if os.path.isdir(b.cache) else []:
-            if n.startswith('gamemap.'):
+        names_in = lambda d: sorted(os.listdir(d)) if os.path.isdir(d) else []
+        layers = [n for n in names_in(b.extract) if n.startswith(S.IMAGES) or n == WALLS]     # as its own reviewer's
+        for n in layers:
+            put(f'{here}/{n}', os.path.join(b.extract, n))
+        for n in names_in(b.cache):               # not here for a map another computer drew: `mapgen all` makes them
+            if n.startswith('gamemap.') or not layers and n.startswith('texturemap.'):
                 put(f'{here}/{n}', os.path.join(b.cache, n))
     if os.path.exists(os.path.join(z.cache, 'connections.json')):       # where the maps meet, in the game's coordinates
         put('connections.json', os.path.join(z.cache, 'connections.json'))

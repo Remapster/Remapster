@@ -15,7 +15,7 @@ from unittest import mock
 
 from tools.mapgen import advance as A
 from tools.mapgen import cli, findings as F, places as PL, review as R, run as U, sandbox as S, session as SN
-from tools.mapgen import zonereview as Z, zonerun as ZR
+from tools.mapgen import view as V, zonereview as Z, zonerun as ZR
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.tests import test_review as TV
 from tools.mapgen.tests import test_run as TR
@@ -261,6 +261,12 @@ class Runs(Zone):
 
     def test_the_sandbox_of_the_zone_reviewer(self):
         self.zone_says(1)
+        layers = ('heightmap.street.webp', 'heightmap.street.json', 'texturemap.street.webp', 'texturemap.street.json')
+        for i in self.IDS:
+            os.makedirs(self.map(i).extract)
+            for n in (*layers, 'walls.svg'):
+                with open(os.path.join(self.map(i).extract, n), 'w') as fh:
+                    fh.write('<svg xmlns="http://www.w3.org/2000/svg"/>' if n == 'walls.svg' else '{}')
         self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
         box = S.folder_of(self.z, Z.ROLE)
         for rel in ('skill/SKILL.md', 'rules/reviewer/SKILL.md', 'zone.webp', 'findings.json', 'maps/1/map.svg',
@@ -271,6 +277,16 @@ class Runs(Zone):
         self.assertEqual((m['map'], m['name'], m['world_to_px']), ('900/1', 'Floor 1', {'x': [4.0, 0.0], 'y': [-4.0, 2048.0]}))
         with open(os.path.join(box, 'maps', '1', 'map.svg')) as fh:
             self.assertNotRegex(fh.read(), S.TRACES)
+        for i in self.IDS:                        # what its own reviewer sees of the place
+            self.assertLessEqual({*layers, 'walls.svg', 'drawing.svg', 'decor.svg'},
+                                 set(os.listdir(os.path.join(box, 'maps', str(i)))))
+        views = os.path.join(box, 'maps', '3', 'views')
+        self.assertEqual(V.sandbox_out(self.map(3), 'v.png', folder=box), os.path.join(views, 'v.png'))
+        self.assertEqual(V.sandbox_out(self.map(3), 'v.png', 'scratch/a.png', folder=box), os.path.join(box, 'scratch', 'a.png'))
+        with self.assertRaises(ValueError):
+            V.sandbox_out(self.map(3), 'v.png', 'out/a.png', folder=box)
+        with self.assertRaises(ValueError):
+            V.sandbox_out(Bundle('901/3', self.root), 'v.png', folder=box)
 
 
 class Texts(Zone):
