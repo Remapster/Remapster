@@ -1,0 +1,344 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4554d1e23733aba6110a6ae4db72cc34cc77d1b6",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
+    "trim.json": "5c744aa6a6261d2db47ff01067e7a33c082fc751",
+    "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "grove-ground",
+   "text": "The low ground round the grove decks (1.5 to 2 yalm) is drawn as floor, as nobody-walks ground under the decks. It has no way in from the street on purpose: the valley is shut beside the deck's south-east end at (1099,1040) and (1118,1017), where the ground drops.",
+   "applies_to": {
+    "box": [
+     1086,
+     340,
+     1455,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "grove-houses",
+   "text": "The long houses and round huts of the four groves, and the hut by the Dhalmel Farm at (1064,728), are left out of the drawing: the decks run on under them. Each round platform needs its hut, and each deck its long house, to read as on the game's map.",
+   "applies_to": {
+    "box": [
+     1050,
+     365,
+     1427,
+     1043
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "deck-holes",
+   "text": "Two holes in the decks, at (1338 to 1357, 563 to 573) and (1219 to 1229, 954 to 973), are drops of 2.5 to 4 yalm. They are outlined and cut out of the deck on purpose.",
+   "applies_to": {
+    "box": [
+     1219,
+     563,
+     1357,
+     973
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "farm-stub",
+   "text": "The short deck at (1075 to 1101, 755 to 781) slopes down to the farm, so its south end is open on purpose.",
+   "applies_to": {
+    "box": [
+     1070,
+     750,
+     1106,
+     786
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "farm-mound",
+   "text": "The closed shape east of the lake is a raised mound about 4 yalm high that the game's map leaves out.",
+   "applies_to": {
+    "box": [
+     1038,
+     812,
+     1082,
+     886
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gate-towers",
+   "text": "Residential gate: the two ovals are the towers. No floor is drawn in them, behind the gate wall, or past the zone line at x 561.",
+   "applies_to": {
+    "box": [
+     555,
+     945,
+     700,
+     1115
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "leviathan-towers",
+   "text": "The two bays at x 1370 to 1408 are the towers of Leviathan's Gate. The ground the data has behind them is inside or behind the towers and is not drawn.",
+   "applies_to": {
+    "box": [
+     1366,
+     1212,
+     1435,
+     1348
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "manustery-storeys",
+   "text": "Rooms 422 and 423 lie under the terrace (8.3 yalm) that the building's outline bounds; the passage between the two halves is a bridge at terrace height. The yard east of it and the narrow strip west of it are shut in on purpose; door _6pa opens below the bridge.",
+   "applies_to": {
+    "box": [
+     944,
+     1080,
+     1075,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "manustery-bank",
+   "text": "The strip between the two lines south-east of the Manustery is a grassy bank up to 4.6 yalm high, and it joins the outcrop at (1071,1200). Nobody walks it.",
+   "applies_to": {
+    "box": [
+     995,
+     1175,
+     1085,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "canal",
+   "text": "Bomingo Round: the three cut-out shapes are canal water with plank bridges between them at (974 to 997, 1294 to 1310) and (948 to 972, 1412 to 1432). The round fountain at (972,1356) is floor, because the brief lists no water there; the game's map shows a green disc of about 18 px radius. Water placed under the floor would not show.",
+   "applies_to": {
+    "box": [
+     945,
+     1265,
+     1000,
+     1435
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "consulate-block",
+   "text": "The Consulate's outer wall is wider than its room 420: the rest of the block is solid building, as on the game's map.",
+   "applies_to": {
+    "box": [
+     778,
+     1212,
+     890,
+     1330
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shop-ends",
+   "text": "The rounded ends of the four guild shops lie outside the room outlines: they are ground nobody reaches.",
+   "applies_to": {
+    "box": [
+     745,
+     1490,
+     1105,
+     1715
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stables-north",
+   "text": "The block at (1449 to 1515, 1458 to 1510) north of the stables' room is the roofed stalls; the single line at x 1407 is a fence, open at its south end. The passage east out of room 421 is closed at x 1491.",
+   "applies_to": {
+    "box": [
+     1400,
+     1452,
+     1528,
+     1520
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stables-tower",
+   "text": "The straight-sided bay at (1378 to 1411, 1600 to 1617) is the front of a small stone tower set in the cliff. The game's map leaves it out.",
+   "applies_to": {
+    "box": [
+     1370,
+     1595,
+     1415,
+     1620
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rock-arches",
+   "text": "Two rock arches cross roads near (1066,1442) and (888,1650). The roads are drawn open under them.",
+   "applies_to": {
+    "box": [
+     856,
+     1408,
+     1104,
+     1680
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "door-opo",
+   "text": "The brief's door _opo at (1094,1038) shows no door in the pictures: it is the foot of the hill beside the end of the walkway. No opening is cut there.",
+   "applies_to": {
+    "box": [
+     1084,
+     1028,
+     1104,
+     1048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "4554d1e23733aba6110a6ae4db72cc34cc77d1b6",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
+    "trim.json": "5c744aa6a6261d2db47ff01067e7a33c082fc751",
+    "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
+   },
+   "outputs": {
+    "drawing.svg": "7318c78f14e92278b7ca68712bd6717e18fef34b"
+   }
+  }
+ ]
+}
