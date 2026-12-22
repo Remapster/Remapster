@@ -2,8 +2,8 @@
 
 A line is where a floor-ish triangle meets a wall-ish one (detect.meetings), kept where a wall stands WALL_UP over the
 floor or the floor ends over a drop (a ledge), or where the floor's rim runs out over nothing (detect.open_edges); with
-floor FLOOR_DEPTH in on one side, not deeper than Tracing.city_deepest_line_yalm under the top surface (under the cut):
-such lines are hidden under the floor above. The kept meetings are chained (clean.chain),
+floor FLOOR_DEPTH in on one side, not deeper than Tracing.city_deepest_line_yalm under the top surface (under the cut),
+or with that floor in the open (a cliff over its own foot): deeper lines are hidden under the floor above. The kept meetings are chained (clean.chain),
 straightened (clean.collinear), columns flattened (clean.columns), and lines too small to be walls dropped (sized).
 
 It keeps straight walls straight and corners sharp. On natural ground (a bank, a cliff, roots) its meetings come and
@@ -72,6 +72,11 @@ def sized(lines, ppy, natural=None, scale=1.0):
     return (out, flags) if natural is not None else out
 
 
+def buried(layer, frame, solids, pts, want):
+    """Mask: the points (x, n, h) lie deeper than Tracing.city_deepest_line_yalm under the layer's top surface there."""
+    return pts[:, 2] < solids.top(pts[:, :2], D.cut_at(layer, frame, pts)) - want.city_deepest_line_yalm
+
+
 def lines(layer, frame, want=Tracing()):
     """(lines, stats, floors, solids, natural, lean) of one layer: the tracer's lines before the clean-up
     rounds, the detect.Surfaces of its floor and of all its surfaces, whether each line is natural, and the Lean of
@@ -117,7 +122,12 @@ def lines(layer, frame, want=Tracing()):
     p0, p1, lean = p0[ok], p1[ok], lean[ok]
     st['bounds_floor'] = int(ok.sum())
     mid = (p0 + p1) / 2
-    ok = mid[:, 2] >= solids.top(mid[:, :2], D.cut_at(layer, frame, mid)) - want.city_deepest_line_yalm
+    ok = ~buried(layer, frame, solids, mid, want)
+    # a cliff that leans over its own foot covers the line at the foot, but not the ground the line bounds
+    for q in D._sides(p0, p1, FLOOR_DEPTH)[1]:
+        k = np.flatnonzero(~ok)
+        side = np.c_[q[k], mid[k, 2]]
+        ok[k] = floors.near(q[k], mid[k, 2], FLOOR_BAND, FLOOR_BAND) & ~buried(layer, frame, solids, side, want)
     p0, p1, lean = p0[ok], p1[ok], lean[ok]
     st['not_buried'] = int(ok.sum())
     lap('tests')

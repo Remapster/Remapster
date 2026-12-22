@@ -226,6 +226,18 @@ class CitySettings(unittest.TestCase):
             self.assertEqual(len([ln for ln in middle(got) if ln.height() < 1 and ln.length() < 100 * 4]), want, (deck, yalm))
 
 
+class CoveredFoot(unittest.TestCase):
+    def test_a_line_under_a_leaning_cliff_stays_one_under_a_deck_goes(self):
+        # a face up from its foot at x 20 to 12 yalm, with a top that stands 1 yalm out over the ground before it
+        lean = np.concatenate([grid(lambda x, y: 0 * x), grid(lambda x, y: 0 * x + 12) * [0.5, 1, 1] + [1, 0, 0]])
+        face = np.array([[(20, 0.5, 0), (20, 39.5, 0), (20, 39.5, 12)], [(20, 0.5, 0), (20, 39.5, 12), (20, 0.5, 12)]], float)
+        foot = lambda tri: [ln for ln in middle(CW.lines(layer(tri), FRAME)[0])
+                            if abs(np.median(world_x(ln)) - 20) < 0.5 and ln.height() < 1]
+        self.assertEqual(len(foot(np.concatenate([lean, face]))), 1)
+        deck = grid(lambda x, y: 0 * x + 12.5)
+        self.assertEqual(foot(np.concatenate([lean, face, deck])), [])
+
+
 class Outline(unittest.TestCase):
     def test_loops_go_round_the_floor_with_it_on_the_left(self):
         w = np.full((2048, 2048), np.nan, np.float32)
