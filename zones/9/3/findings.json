@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/3",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -26,5 +26,44 @@
    "summary": "The map reads well: the corridor from Beaucedine Glacier, four blocks of four rooms, and the round hall with its ledges round the open shaft all sit on the texture and heights. Every room is open at its doors and the exit is clear. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    838,
+    838,
+    1210,
+    1210
+   ],
+   "ids": [
+    "lift-west",
+    "lift-north",
+    "lift-east",
+    "lift-south"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "Four lifts have no name and another sign than on 9/4",
+   "text": "Lifts @099 (864, 1056), @097 (1056, 864), @098 (1184, 1056) and @09a (992, 1184) go down to 9/4. 9/4 draws them as two squares, one in the other, and names each Lift. Here they are a wheel with four arms and no name, while the three open pits (992, 928), (1120, 992) and (1056, 1120) are drawn as squares in squares, which is 9/4's sign for a lift. A player coming from 9/4 takes the pits for the lifts. The platforms are square and fill their rooms. Right: draw the four lifts as 9/4 does (squares of 30 and 14 px), without hub and arms. Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off). With that, the thin inner squares pit-rim-north, pit-rim-east and pit-rim-south should go, so that a pit does not look like a lift; the pits' own walls stay.",
+   "status": "open"
+  }
+ ]
 }
