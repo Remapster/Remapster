@@ -3,6 +3,7 @@ squaring moves a corner at most 1 px, tidy leaves whole pixels without sub-pixel
 written, its ids from each line's content; layers traced in parallel as serially. Made-up lines only, in px with heights
 in yalm."""
 import hashlib
+import multiprocessing
 import os
 import random
 import re
@@ -396,14 +397,11 @@ class Parallel(unittest.TestCase):
     """Plan B.7: one process a layer; the file is byte for byte the serial one's."""
 
     def test_parallel_is_serial(self):
-        real = W.layer_lines
-        W.layer_lines = fake_lines
-        try:
-            layers = [Lay(f'L{k}') for k in range(5)]
+        layers = [Lay(f'L{k}') for k in range(5)]
+        with mock.patch.object(W, 'layer_lines', fake_lines), mock.patch.object(W.CW, 'built', lambda lay: None), \
+                mock.patch.object(W.CW, 'lines', lambda lay, fr, want, have: None):
             ser = W.trace(layers, {'s': 1.5}, workers=1)
             par = W.trace(layers, {'s': 1.5}, workers=3)
-        finally:
-            W.layer_lines = real
         groups = lambda res: [(lay.name, lines) for lay, (lines, _) in zip(layers, res)]
         self.assertEqual(W.svg(groups(ser)), W.svg(groups(par)))
         self.assertIsNone(W._LAYERS)
@@ -415,9 +413,19 @@ class Alike(unittest.TestCase):
         layers = [SimpleNamespace(name='L0', tri=tri, k=0), SimpleNamespace(name='L1', tri=tri + 1, k=1),
                   SimpleNamespace(name='L0', tri=tri, k=2)]
         with mock.patch.object(W.CW, 'lines', return_value='city') as city, \
+                mock.patch.object(W.CW, 'built', return_value='built') as built, \
                 mock.patch.object(W, 'layer_lines', side_effect=lambda lay, fr, city=None: (lay.k, city)):
             got = W.trace(layers, {'s': 1}, workers=1)
-        self.assertEqual((got, city.call_count), ([(0, 'city'), (1, None), (2, 'city')], 1))
+        self.assertEqual((got, city.call_count, built.call_count), ([(0, 'city'), (1, 'city'), (2, 'city')], 2, 2))
+
+    def test_layers_that_differ_in_the_cut_share_what_the_triangles_say(self):
+        layers = [D.Layer(f'L{k}', np.zeros((2, 3, 3)), np.zeros(2, bool), np.zeros(2, bool), np.full((4, 4), float(k)))
+                  for k in range(3)]
+        with mock.patch.object(W.CW, 'lines', side_effect=lambda lay, fr, want, have: have), \
+                mock.patch.object(W.CW, 'built', return_value='built') as built, \
+                mock.patch.object(W, 'layer_lines', side_effect=lambda lay, fr, city=None: (lay.name, city)):
+            got = W.trace(layers, {'s': 1}, workers=1)
+        self.assertEqual((got, built.call_count), ([(f'L{k}', 'built') for k in range(3)], 1))
 
     def test_other_settings_of_the_city_wall_tracer_run_it_again(self):
         tri = np.zeros((2, 3, 3))
@@ -437,8 +445,8 @@ class Kept(unittest.TestCase):
         p = mock.patch.object(W, 'layer_lines', side_effect=fake_lines)
         self.traced = p.start()
         self.addCleanup(p.stop)
-        q = mock.patch.object(W.CW, 'lines', side_effect=lambda lay, fr, want: ([line((0, 0), (9, 0))], {'t': {'x': 1}}, None,
-                                                                                None, [True], W.CW.Lean([(1, 2)], [80.0])))
+        q = mock.patch.object(W.CW, 'lines', side_effect=lambda lay, fr, want, have: ([line((0, 0), (9, 0))], {'t': {'x': 1}},
+                                                                                      None, None, [True], W.CW.Lean([(1, 2)], [80.0])))
         self.city = q.start()
         self.addCleanup(q.stop)
 
@@ -479,7 +487,8 @@ class Kept(unittest.TestCase):
         for k in range(W.KEPT + 3):
             self.trace([self.lay(tri=np.full((2, 3, 3), float(k + 5)))])
         kept = [os.path.splitext(f)[1] for f in os.listdir(self.tmp.name)]
-        self.assertEqual((kept.count('.pkl'), kept.count(W.CITY), len(kept)), (W.KEPT, W.KEPT, 2 * W.KEPT))
+        self.assertEqual((kept.count('.pkl'), kept.count(W.CITY), kept.count(W.BUILT), len(kept)),
+                         (W.KEPT, W.KEPT, W.KEPT_BUILT, 2 * W.KEPT + W.KEPT_BUILT))
 
     def test_a_try_of_the_ray_tracer_reads_back_the_city_wall_tracers_part(self):
         self.trace([self.lay()])
@@ -493,6 +502,128 @@ class Kept(unittest.TestCase):
                                 {'tracing': Tracing(city_shortest_line_yalm=6.0)}), 2):
             self.trace([self.lay(**kw)])
             self.assertEqual(self.city.call_count, n, kw)
+
+
+def write_built(path, seed, times):
+    """What two layers traced at once do to one kept file: write it again and again (a process of its own)."""
+    W._LAYERS = [seed]
+    with mock.patch.object(W.CW, 'built', lambda k: W.CW.Built(*[np.full(20_000, float(k))] * 10)):
+        for _ in range(times):
+            W._built_one(0, path)
+
+
+class KeptBuilt(unittest.TestCase):
+    """What the city wall tracer finds from the triangles alone is kept: only the same triangles and code read it back,
+    and whatever happens to the file costs time only."""
+
+    FRAME = Kept.FRAME
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        p = mock.patch.object(W.CW, 'built', side_effect=W.CW.built)
+        self.built = p.start()
+        self.addCleanup(p.stop)
+        #: a floor with a wall 5 yalm high along one side
+        x = np.array([[(0, 0, 0), (40, 0, 0), (40, 30, 0)], [(0, 0, 0), (40, 30, 0), (0, 30, 0)],
+                      [(0, 30, 0), (40, 30, 0), (40, 30, 5)], [(0, 30, 0), (40, 30, 5), (0, 30, 5)]], float)
+        self.tri = x * [1, -1, 1] + [10, 0, 0]
+
+    def trace(self, tri=None, cut=None, **kw):
+        """(walls.svg, how often the part was made)"""
+        n, tri = self.built.call_count, self.tri if tri is None else tri
+        lay = D.Layer('L0', tri, np.zeros(len(tri), bool), np.zeros(len(tri), bool),
+                      None if cut is None else np.full((64, 64), cut), **kw)
+        got = W.trace([lay], self.FRAME, workers=1, cache=self.tmp.name)
+        return W.svg([('L0', got[0][0])]), self.built.call_count - n
+
+    def file(self):
+        name, = [f for f in os.listdir(self.tmp.name) if f.endswith(W.BUILT)]
+        return os.path.join(self.tmp.name, name)
+
+    def drop_lines(self):
+        """The finished lines go, so the next trace asks for the part."""
+        for f in os.listdir(self.tmp.name):
+            if not f.endswith(W.BUILT):
+                os.remove(os.path.join(self.tmp.name, f))
+
+    def test_the_same_triangles_read_it_back(self):
+        first, n = self.trace()
+        self.assertIn('<path', first)
+        self.assertEqual(n, 1)
+        self.drop_lines()
+        self.assertEqual(self.trace(), (first, 0))
+        self.assertEqual(self.trace(cut=4.0)[1], 0)
+        self.assertEqual(self.trace(tracing=Tracing(city_shortest_line_yalm=6.0))[1], 0)
+
+    def test_other_triangles_make_another(self):
+        self.trace()
+        moved = self.tri.copy()
+        moved[2, 0, 0] += 1e-9
+        self.assertEqual(self.trace(moved)[1], 1)
+        self.assertEqual(self.trace(self.tri[:3])[1], 1)
+
+    def test_other_code_makes_another(self):
+        self.trace()
+        self.drop_lines()
+        code = os.path.join(self.tmp.name, 'detect.py')
+        with open(D.__file__, 'rb') as a, open(code, 'wb') as b:
+            b.write(a.read() + b'\n# changed')
+        with mock.patch.object(D, '__file__', code):
+            self.assertEqual(self.trace()[1], 1)
+
+    def test_a_damaged_file_is_made_again(self):
+        first, _ = self.trace()
+        path = self.file()
+        with open(path, 'rb') as fh:
+            whole = fh.read()
+        flipped = bytearray(whole)
+        flipped[len(whole) // 2] ^= 1                                    # one bit, in the middle of an array
+        for bad in (b'', b'x', whole[:20], whole[:len(whole) // 2], whole[:-1], bytes(flipped), whole + b'x'):
+            with open(path, 'wb') as fh:
+                fh.write(bad)
+            self.drop_lines()
+            self.assertEqual(self.trace(), (first, 1), len(bad))
+            with open(path, 'rb') as fh:
+                self.assertEqual(fh.read(), whole)
+
+    def test_without_the_cache_or_a_disk_to_keep_it_the_lines_are_the_same(self):
+        first, _ = self.trace()
+        os.remove(self.file())
+        self.drop_lines()
+        self.assertEqual(self.trace(), (first, 1))
+        os.remove(self.file())
+        self.drop_lines()
+        real = W.atomic_write
+
+        def full(path, data):
+            if path.endswith(W.BUILT):
+                raise OSError(28, 'No space left on device')
+            real(path, data)
+        with mock.patch.object(W, 'atomic_write', full), self.assertLogs('mapgen', 'WARNING'):
+            self.assertEqual(self.trace(), (first, 1))
+
+    @unittest.skipUnless('fork' in multiprocessing.get_all_start_methods(), 'needs fork')
+    def test_two_at_once_leave_a_whole_file(self):
+        path = os.path.join(self.tmp.name, 'x' + W.BUILT)
+        ctx = multiprocessing.get_context('fork')
+        at_work = [ctx.Process(target=write_built, args=(path, k, 60)) for k in (1, 2)]
+        for p in at_work:
+            p.start()
+        seen = set()
+        while any(p.is_alive() for p in at_work):
+            if os.path.exists(path):
+                got = W._kept_built(path)
+                self.assertIsNotNone(got)                                # never half of one, or of both
+                values = set(np.concatenate([got.m0, got.e_floor]).tolist())
+                self.assertEqual(len(values), 1)
+                seen |= values
+        for p in at_work:
+            p.join()
+            self.assertEqual(p.exitcode, 0)
+        self.assertTrue(seen)
+        self.assertIsNotNone(W._kept_built(path))
+        self.assertEqual(os.listdir(self.tmp.name), [os.path.basename(path)])
 
 
 class CutOverKept(unittest.TestCase):
