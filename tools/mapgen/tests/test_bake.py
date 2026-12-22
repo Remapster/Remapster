@@ -310,5 +310,18 @@ class PureTests(unittest.TestCase):
         self.assertTrue(np.array_equal(walkable.along(np.asarray(line.coords), dist), want))
 
 
+    def test_level_of_piece_takes_each_piece_majority(self):
+        rng = np.random.default_rng(4)
+        piece, level = rng.integers(0, 40, 5000), rng.integers(0, 6, 5000).astype(np.int16)
+        sel = rng.random(5000) < 0.8
+        pairs, cnt = np.unique(np.stack([piece[sel], level[sel]], axis=1), axis=0, return_counts=True)
+        pairs = pairs[np.lexsort((-cnt, pairs[:, 0]))]
+        want = np.zeros(int(piece[sel].max()) + 1, np.int64)
+        first = np.r_[True, pairs[1:, 0] != pairs[:-1, 0]]
+        want[pairs[first, 0]] = pairs[first, 1]                 # np.unique over rows, as before the int64 keys
+        got = walkable.level_of_piece({'main_piece': piece, 'main_level': level}, sel)
+        self.assertEqual(got.tolist(), want.tolist())
+
+
 if __name__ == '__main__':
     unittest.main()

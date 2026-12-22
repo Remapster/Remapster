@@ -159,7 +159,11 @@ def assign(s, tri3d, label, target, climb, min_share=0.1, cols=None):
     out = np.full(len(tri3d), -1, np.int64)
     pairs = np.zeros((0, 2), np.int64)
     if hit.any():
-        uniq, cnt = np.unique(np.stack([t[hit], label[sp[hit]]], axis=1), axis=0, return_counts=True)
+        lab = label[sp[hit]].astype(np.int64)
+        l0 = int(lab.min())
+        n = int(lab.max()) - l0 + 1                 # one int64 key per (triangle, label), sorted as the pairs
+        keys, cnt = np.unique(t[hit].astype(np.int64) * n + (lab - l0), return_counts=True)
+        uniq = np.stack([keys // n, keys % n + l0], axis=1)
         order = np.lexsort((-cnt, uniq[:, 0]))
         uniq, cnt = uniq[order], cnt[order]
         first = np.r_[True, uniq[1:, 0] != uniq[:-1, 0]]
@@ -514,7 +518,10 @@ def level_of_piece(rc, sel):
     p, lev = rc['main_piece'][sel], rc['main_level'][sel]
     out = np.zeros(int(p.max(initial=-1)) + 1, np.int64)
     if len(p):
-        pairs, cnt = np.unique(np.stack([p, lev], axis=1), axis=0, return_counts=True)
+        p0, l0 = int(p.min()), int(lev.min())
+        n = int(lev.max()) - l0 + 1                 # one int64 key per (piece, level), sorted as the pairs
+        keys, cnt = np.unique((p.astype(np.int64) - p0) * n + (lev - l0), return_counts=True)
+        pairs = np.stack([keys // n + p0, keys % n + l0], axis=1)
         order = np.lexsort((-cnt, pairs[:, 0]))
         pairs = pairs[order]
         first = np.r_[True, pairs[1:, 0] != pairs[:-1, 0]]
@@ -635,12 +642,12 @@ def build(bundle):
     summary['triangles'] = {'floor': int(len(zsel)), 'kept': int((piece_of >= 0).sum()),
                             'dropped': int((piece_of < 0).sum()), 'off_frame': off_frame}
     kept = piece_of >= 0
+    piece_levels = level_of_piece(rc, reached_dry)
     np.savez_compressed(bundle.path('geometry', 'kept.npz'), tri=idx[zsel][kept], piece=piece_of[kept],
-                        level=level_of_piece(rc, reached_dry)[piece_of[kept]])
+                        level=piece_levels[piece_of[kept]])
     edge_recs, (wi, wj) = inner_edges(main, reached_dry, rc['main_level'], params, cols)
     walls = wall_polygon(cf, wi, wj, params['min_wall'])
     pieces = np.where(off_main, -1, rc['main_piece'])
-    piece_levels = level_of_piece(rc, reached_dry)
     by_level = {}
     for p, sel, cells, poly in piece_polygons(pairs, piece_of, pieces, tri2d[zsel], reach_off, params):
         if not reach_off:       # with reach off every floor triangle counts (the POC polygon, SPEC 6.4 tests)
