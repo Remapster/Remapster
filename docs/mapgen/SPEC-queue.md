@@ -33,10 +33,10 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
 | `python -m tools.mapgen notes <map>` | check the format and leak rule of starter notes and of the status files; list the outputs that wait for the merge |
 | `.claude/skills/remapster-surveyor`, `-cartographer`, `-decorator`, `-reviewer` | give each role its instructions. `agent-in` pins a copy in the sandbox, and the role agent reads that copy. |
 | `.claude/agents/remapster-<role>.md` (SPEC 22.5) | define each role agent: tools `Bash, Read, Write, Edit`, Opus at medium effort, and a short body that points at the pinned skill |
-| `run <map>`, `wait <map>` (SPEC 29) | run the map: the data stages, the roles, the review loop, the commits, the review sheets and the PR's text. `wait` goes on until the run ends or stops |
+| `run <map>`, `wait <map>` (SPEC 29) | run the map: the data stages, the roles, the review loop, the commits, the map's picture and the PR's text. `wait` goes on until the run ends or stops |
 | `next <map>`, `accept`, `reruns`, `review`, `decide` (SPEC 27, 29) | say why a run stopped; let it go on; open a new review loop after a change request; log a decision |
 | the files on `origin/master` (SPEC 21) | know what the owner approved: outputs identical there are approved, others are pending |
-| the sheets command, writing `docs/mapgen/sheets/<zone>/<id>/` | give the PR its review sheets |
+| `picture <map>`, writing `zones/<zone>/<id>/renders/map.webp` | give the PR its picture |
 | the surveyor's local settings (FFXI install path, Recast fetch) | let the surveyor run on each runner's machine (section 8) |
 | `metadata/zones/<zone>.json` | find a zone's name (the comment on its first line, `{ // Lower Jeuno`) and its number of maps |
 | `bundle.zone_dir` map keys (`245/0`, `9/3`; `9-3` in branch names) | name maps in issues, branches and PRs |
@@ -51,7 +51,7 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
                                        │  per map: stale ──► surveyor? ──► cartographer? ──► decorator?
                                        │           then the reviewer, until no medium finding is open (`mg run`, `mg wait`)
                                        ▼
-                                     one PR per map: Closes #n, review sheets, notes table
+                                     one PR per map: Closes #n, the map's picture, notes table
                                        │
  person merges ──► what is on master is approved, issue closes
 ```
@@ -72,7 +72,7 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
 | `queue.md` | Pickup in both modes, claiming, counting maps toward N, starter notes for new maps, and the exact `gh` commands. |
 | `run.md` | One map: `stale`, `mg run` and `mg wait`, checking the issue between roles, and what to do at a stop. The rest is the skill `remapster-coordinator`. |
 | `review.md` | Change requests on the PR (6.5) and the give-up comment. |
-| `pr.md` | Branch name, commits, sheets, the PR body template, the issue's labels after the PR, and change requests on the PR (6.5). |
+| `pr.md` | Branch name, commits, the picture, the PR body template, the issue's labels after the PR, and change requests on the PR (6.5). |
 | `setup.md` | A new runner's setup (section 8). |
 
 The skill uses only `git`, `gh`, and `python -m tools.mapgen`. It uses no shell pipes, no shell globs and no shell-specific variables, so it runs the same on Windows, Linux and macOS. It filters `gh` output with `--json` and `--jq`. It writes comment and PR bodies to files under `build/pipeline/` and passes them with `--body-file`.
@@ -207,7 +207,7 @@ For each claimed issue, with zone `z`:
 3. `mg stale <map>` for each map.
    - **Nothing stale on every map**: comment "Nothing is stale at `<base>`; closing.", unassign, and close the issue.
    - A map with nothing stale gets no PR, and the zone's PRs say so.
-4. For each map with stale roles, on branch `pipeline/<zone>-<id>-<n>` from the base: `mg run <map>`, then `mg wait <map>`, until the run ends. mg decides what runs: the roles whose inputs changed and every later one, or, on a finished map where only notes changed, a review loop. It also makes the commits and the review sheets. Meanwhile the orchestrator:
+4. For each map with stale roles, on branch `pipeline/<zone>-<id>-<n>` from the base: `mg run <map>`, then `mg wait <map>`, until the run ends. mg decides what runs: the roles whose inputs changed and every later one, or, on a finished map where only notes changed, a review loop. It also makes the commits and the map's picture. Meanwhile the orchestrator:
    - reads the issue's state now and then, and stops if it was closed (6.3);
    - answers a stop (6.2).
 5. When every map has run, open the zone's PRs (6.4), one per map that finished.
@@ -243,7 +243,6 @@ Pipeline run for <zone name> (<zone>), map `<map key>`, from master at <base>.
 Merging approves every role run here. To ask for changes, comment on this PR: <runner> goes on with this run
 (`<run>` on their machine), records your request as a note and pushes the fixes here.
 
-Review sheets: docs/mapgen/sheets/<zone>/<id>/
 ```
 
 **Multi-map zones.** The PRs open only after every map of the zone has run (step 5), so the orchestrator knows the outcome when it writes them. If every map finished, each PR says `Closes #<n>`. The first merge closes the issue; the other PRs stand on their own and still block pickup of their maps (5.1.2). If it gave up on any map, the PRs say `Refs #<n>`, the issue stays open with `needs-human`, and the resumed run's PR says `Closes #<n>`.

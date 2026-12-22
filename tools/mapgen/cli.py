@@ -7,8 +7,8 @@ drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/previe
 owner, made only when asked for; nothing in a run waits on it. `texprobe <map>` runs the texture map
 probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and
 `agent-out <map>` takes its outputs into zones/ (the surveyor's once its cover check passes). `drawsheet <map> <name> [--against map.png ...]` writes the owner's local review sheet
-for the composed map into the run's review/<name>/, and `sheets <map>` the committed one for the map's pull request
-into docs/mapgen/sheets/ (SPEC 21). `notes <map>` checks the map's notes and status files (SPEC 18), `stale <map>` lists
+for the composed map into the run's review/<name>/, and `picture <map>` the committed picture for the map's pull request,
+zones/<zone>/<id>/renders/map.webp (SPEC 21). `notes <map>` checks the map's notes and status files (SPEC 18), `stale <map>` lists
 the roles whose inputs changed since they ran, `notes approve <map> --role R --by WHO (--what ANSWER | --pr URL)` records
 the owner's approval by hand (merging the pull request needs none), `notes pending <map> --role R --by WHO --what WHY` a
 role's inputs and outputs (SPEC 21) and `notes add
@@ -17,7 +17,7 @@ next on the map, review loop included, and `review <map> --by WHO` starts a new 
 27); `agent-in`/`agent-out --role reviewer` place and take back the reviewer. `findings list <map> [--agent R] [--open]
 [--status S] [--cell C]` prints the map's findings as the round messages quote them, `findings reply <map> F012 --by WHO
 --text T [--status S] [--severity V]` adds a person's word to one, which settles it, `findings render <map>` writes
-review.md and the pull request's section into the run's review/, and `findings migrate <map>` moves the reviews of before
+review.md into the run's review/, and `findings migrate <map>` moves the reviews of before
 2026-12-19 into findings.json. `run <map>` takes the run one step on (the
 data stages, the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
 stops; on a zone with several maps `run <zone>` runs them all, then the zone review (SPEC 33); `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
@@ -30,7 +30,7 @@ the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
 run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps people's notes and the findings,
 `stop <map>` ends a run's agent on purpose, `doctor` says what this machine lacks for a run, and `config` shows the pipeline's settings and who has the places. Writes under the work root,
-zones/ and docs/mapgen/sheets/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
+zones/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
 """
 import argparse
@@ -213,9 +213,8 @@ def findings_main(a, p):
             b = Bundle(m)
             doc = F.load(b)
             os.makedirs(b.review, exist_ok=True)
-            for name, text in (('review.md', F.render(doc)), ('pr-findings.md', F.render_pr(doc))):
-                atomic_write(os.path.join(b.review, name), text)
-                print(os.path.join(b.review, name))
+            atomic_write(os.path.join(b.review, 'review.md'), F.render(doc))
+            print(os.path.join(b.review, 'review.md'))
         return 0
     from . import zonerun
     b = zonerun.ZoneBundle(rest[0]) if zonerun.is_zone(rest[0]) else Bundle(rest[0])       # the zone review's
@@ -310,7 +309,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
-                                                'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
+                                                'gallery', 'extract', 'drawsheet', 'picture', 'notes', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
                                                 'trim', 'zones', 'cut', 'move-names'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; trim: see `trim -h` (the '
@@ -577,11 +576,11 @@ def main(argv=None):
         print(f'{b.map}: {a.cap} extra runs per failed stage per review loop')
         print_next(b)
         return 0
-    if a.stage == 'sheets':
-        from . import sheets
+    if a.stage == 'picture':
+        from . import picture
         for m in a.maps:
-            for path in sheets.build(Bundle(m)):
-                print(f'{path}  {os.path.getsize(path) // 1024} KiB')
+            path = picture.build(Bundle(m))
+            print(f'{path}  {os.path.getsize(path) // 1024} KiB')
         return 0
     if a.stage == 'drawsheet':
         from . import drawsheet

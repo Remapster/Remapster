@@ -28,7 +28,7 @@ class Advance(unittest.TestCase):
         self.git('commit', '-q', '-m', 'start', env={**os.environ, **ME})
         self.settings(ownerName='The Owner', ownerEmail='owner@example.org', commitTrailer='Co-Authored-By: Test')
         p = mock.patch('tools.mapgen.advance.report', return_value=mock.Mock(returncode=0, stdout='ok\n'))
-        p.start()                                                        # check and sheets
+        p.start()                                                        # check and picture
         self.addCleanup(p.stop)
         self.folder = sandbox.build(self.b, self.root, pin=False)        # the cartographer in flight
 

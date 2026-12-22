@@ -40,7 +40,7 @@ SETTINGS = {
     'maxAgents': (_whole, 'a whole number, 1 or more', 'role agents at once on this PC'),
     'agentRetries': (_count, 'a whole number, 0 for none', 'retries of a role agent that crashed'),
     'maxHeavyJobs': (_whole, 'a whole number, 1 or more', 'heavy steps of mg at once on this PC'),
-    'maxLightJobs': (_whole, 'a whole number, 1 or more', 'light steps of mg (compose, cells, sheets) at once on this PC'),
+    'maxLightJobs': (_whole, 'a whole number, 1 or more', 'light steps of mg (compose, cells, pictures) at once on this PC'),
     'progressEvery': (_seconds, 'a number of seconds, 0 for no notes', 'seconds between two progress notes'),
     'progressModel': (_model, 'the name of a model, or false for none', 'the model that writes them'),
 }

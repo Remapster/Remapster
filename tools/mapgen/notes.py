@@ -29,7 +29,7 @@ kinds that tools act on:
   as a `notfloor` op of the trim (notfloor.py): the next `extract build` takes the floor out of walkable.geojson and
   the level height maps;
 - `floor`: floor there is not walkable, for the reason in `reason`; the brief lists it with that reason;
-- `review`: a spot (`name`, `box`) the review sheets crop.
+- `review`: a spot (`name`, `box`) that `drawsheet` and `extract sheet` show close up.
 Other kinds (`draw`, `confirm`, `note`, ...) are read by the agent and by people.
 
 `refs` names findings of findings.json the note is about (`notes add --finding F012`).

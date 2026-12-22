@@ -28,7 +28,7 @@ What a person tunes for a PC has its defaults in `pipeline.settings.json`, which
 | `maxAgents` | 4 | the most role agents at once on this PC, over all runs in all workspaces. A run over it waits its turn (SPEC 29). At a usage limit of the claude account all runs wait for its reset and go on by themselves |
 | `agentRetries` | 3 | how often a role agent that crashed is started again before its run stops; `0`: never (SPEC 29) |
 | `maxHeavyJobs` | 1 | the most heavy steps of `mg run` and `wait` at once. What an agent runs itself is not counted |
-| `maxLightJobs` | 2 | the most light steps of `mg run` and `wait` at once: compose, the reviewer's cells, a zone's sheets. They do not wait for a heavy one (SPEC 29) |
+| `maxLightJobs` | 2 | the most light steps of `mg run` and `wait` at once: compose, the reviewer's cells, the pictures of a zone's maps. They do not wait for a heavy one (SPEC 29) |
 | `progressEvery` | 60 | the progress notes (SPEC 29): seconds between two looks at the role's sandbox; `0`: none |
 | `progressModel` | `claude-haiku-5-5` | the model that writes them; `false`: no model calls, notes counted from the diff |
 
@@ -56,7 +56,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg notes approve 246 --role R --by WHO --what ANSWER` | the owner's approval by hand; a merged PR needs none (SPEC 21) |
 | `./mg timings 246` | times and costs |
 | `./mg ui` | start the page that shows the runs (below) and print its URL; `run` and `wait` start it too |
-| `./mg sheets 246` | the PR's review sheets, in `docs/mapgen/sheets/` |
+| `./mg picture 246` | the PR's picture of the map, `renders/map.webp` in its folder |
 | `./mg fresh 246 --by WHO` | start the map over, keeping people's notes and the findings (`--force`, here and for `archive`: its agent is dead) |
 | `./mg archive 246`, `./mg archive --sweep` | archive a run; every ended run whose map PR has merged, then prune old archives |
 | `./mg stop 246` | stop a run on purpose: its agent is ended and not retried. `./mg run 246` goes on. `./mg stop 9` stops a zone run |
@@ -135,7 +135,7 @@ A layer of `trim.json` may change how, in its optional `tracing` object; the def
 
 ## Where things go
 
-- **Committed**, in `zones/<zone>/<id>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `<role>.notes.json` (people's), `<role>.status.json`, `findings.json`, `notes/<role>.md`. Also the review sheets, the `generated` section of `metadata/ornaments/<map>.json`, and per-map settings in `metadata/mapgen/<map>.json` (`params`, and `hidden`: ids `compose` hides).
+- **Committed**, in `zones/<zone>/<id>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `renders/map.webp`, `<role>.notes.json` (people's), `<role>.status.json`, `findings.json`, `notes/<role>.md`. Also the `generated` section of `metadata/ornaments/<map>.json`, and per-map settings in `metadata/mapgen/<map>.json` (`params`, and `hidden`: ids `compose` hides).
 - **`<cache>`**, rebuilt from the DATs: texture maps, game map, collision, bake, heights, renders and the replay of `trim.json` (`extract/`).
 - **`<run>`**: the sandboxes, `run.json`, `sessions/`, `brief.md`, `check/`, `review/`, `pr/`, `maps/`.
 
