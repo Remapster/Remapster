@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "halls",
+   "why": "the one floor of this map, at height 0: the round hall, the square rooms and the passages",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, the dome and upper walls over the halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223,
+      208,
+      300,
+      303
+     ],
+     "h": [
+      3,
+      21
+     ],
+     "why": "tops of wall mouldings, pillars and door frames at 4, 14 and 18 yalm or more, under one map unit deep, and the cornice ring of the dome: no stair or ramp goes up to any of them, the only floor is at 0"
+    }
+   ]
+  }
+ ]
+}

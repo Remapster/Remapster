@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (halls 1.000; all floor 1.000); marked not floor, in none of these shares: 277.3 m.u.² of reached floor: halls.ops[1] 277.3 (tops of wall mouldings, pillars and door frames at 4, 14 and 18 yalm or more, under one map unit deep, and the cornice ring of the dome: no stair or ramp goes up to any of them, the only floor is at 0); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rooms-only-on-game-map",
+   "text": "The game's map draws much more than the data holds here: a square room pair with a loop passage in the west, the same in the south-east, and a west room of the south hall with a long passage down to the Beaucedine Glacier arrow. No geometry and no walkable floor of this map or of the whole zone lies there, so the trim did not remove them: they were never in the data. Whether to draw them from the game's map is not the trim's to decide.",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     304,
+     365
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-end-west",
+   "text": "The west passage stops in the data at an open arch with nothing behind it (seen in 3D). The wall preview closes it with a line at x 224; there is no wall. The game's map goes on into a room here.",
+   "applies_to": {
+    "box": [
+     223,
+     261,
+     226,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-end-east",
+   "text": "The east passage stops in the data at an open arch with nothing behind it (seen in 3D). The wall preview closes it with a line at x 288; there is no wall. The game's map goes on into a room here.",
+   "applies_to": {
+    "box": [
+     286,
+     244,
+     289,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-end-south-room",
+   "text": "The short stub on the west side of the south room is an open arch with nothing behind it (seen in 3D). The wall preview closes it with a line at x 256; there is no wall. The game's map goes on into a room here.",
+   "applies_to": {
+    "box": [
+     255,
+     292,
+     259,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "zone-lines-in-passages",
+   "text": "The data puts zone lines z09e and z09g inside the two arms of the north-east loop, and zi9e inside the north passage, not at their ends. Floor and walls go on past them in the geometry, and all of it is shown.",
+   "applies_to": {
+    "box": [
+     245,
+     212,
+     288,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ledges-not-floor",
+   "text": "The level 1 and level 2 pieces in the brief, also P1 which it says crosses the street, are tops of wall mouldings, pillars and door frames, and the cornice ring under the dome. Nobody walks there: draw no walkway or bar for them.",
+   "applies_to": {
+    "box": [
+     223,
+     208,
+     300,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ring-in-round-hall",
+   "text": "The dark ring on the floor of the round hall is a shallow step of about 0.25 yalm, walked over, not a wall. The square rooms have the same low step near their edges.",
+   "applies_to": {
+    "box": [
+     242,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812"
+   }
+  }
+ ]
+}
