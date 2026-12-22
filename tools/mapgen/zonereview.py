@@ -104,7 +104,7 @@ def _world(frame):
 
 def picture(maps, size=2048):
     """The walkable floor of the maps in one picture, each in its colour, where they lie in the zone."""
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageDraw, ImageFont
 
     from .bundle import polygons
     rings = []
@@ -116,15 +116,16 @@ def picture(maps, size=2048):
                 continue
             rings += [(i, [place(*p[:2]) for p in poly.exterior.coords],
                        [[place(*p[:2]) for p in r.coords] for r in poly.interiors]) for poly in polygons(f['geometry'])]
-    img = Image.new('RGB', (size, size), (255, 255, 255))
     if not rings:
-        return img
+        return Image.new('RGB', (size, size), (255, 255, 255))
     xs, zs = zip(*(p for _, ext, _ in rings for p in ext))
     west, north = min(xs), max(zs)
     k = (size - 80) / max(max(xs) - west, north - min(zs), 1e-6)
-    at = lambda ring: [(40 + (x - west) * k, 40 + (north - z) * k) for x, z in ring]
+    top, font = 60 + 44 * len(maps), ImageFont.load_default(36)              # the names, over the picture
+    at = lambda ring: [(40 + (x - west) * k, top + (north - z) * k) for x, z in ring]
+    img = Image.new('RGB', (size, round(top + (north - min(zs)) * k) + 40), (255, 255, 255))
     for i, b in enumerate(maps):
-        mask = Image.new('L', (size, size), 0)
+        mask = Image.new('L', img.size, 0)
         dr = ImageDraw.Draw(mask)
         for j, ext, holes in rings:
             if j == i:
@@ -136,7 +137,7 @@ def picture(maps, size=2048):
         for j, ext, _ in rings:
             if j == i:
                 dr.line(at(ext), fill=COLOURS[i % len(COLOURS)], width=2)
-        dr.text((6, 6 + 12 * i), b.map, fill=COLOURS[i % len(COLOURS)])
+        dr.text((40, 30 + 44 * i), b.map, fill=COLOURS[i % len(COLOURS)], font=font)
     return img
 
 
@@ -185,6 +186,8 @@ def _fill(z, maps, left, at, folder, repo):
         for n in names_in(b.cache):               # not here for a map another computer drew: `mapgen all` makes them
             if n.startswith('gamemap.') or not layers and n.startswith('texturemap.'):
                 put(f'{here}/{n}', os.path.join(b.cache, n))
+        own = ''.join(f'- - {rel.removeprefix(here + "/")}\n' for rel in placed if rel.startswith(here + '/'))
+        put(f'{here}/MANIFEST.txt', text=own)     # for its xi: what mg placed, and what the reviewer wrote
     if os.path.exists(os.path.join(z.cache, 'connections.json')):       # where the maps meet, in the game's coordinates
         put('connections.json', os.path.join(z.cache, 'connections.json'))
     picture(maps).save(os.path.join(folder, 'zone.webp'), lossless=True)
