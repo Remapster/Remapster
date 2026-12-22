@@ -16,7 +16,7 @@ Each map has had its own reviewer. You look at them together, as a player who wa
 
 - `START.md`: the message for this review. After a break in your context, read it and this file again.
 - `round.json`: the finished maps with their names, those that changed since your last review, and `world_to_px`: a place in the game (x east, z north, in yalms) is at px `a * place + b` of that map.
-- `connections.json`, where there is one: where the maps meet, in the game's coordinates.
+- `connections.json`, where there is one: where the maps meet, each place in the game (`at`: x, z, height) and in `px` of each map. It is worked out from the floor and can miss one: a warp, say.
 - `zone.webp`: the walkable floor of every map in its colour, where it lies in the zone. Maps on top of each other overlap here; that alone is no fault.
 - `maps/<id>/`: `map.svg` (the finished map), `gamemap.webp` (the game's own), `labels.json`, `exits.json`, `walkable.geojson` (the floor people walk on, by level) and people's notes (`<role>.notes.json`).
 - `findings.json`: your findings with their history. `on_the_map` is what the map's roles, its reviewer and people said on one.
