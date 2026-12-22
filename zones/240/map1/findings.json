@@ -133,6 +133,73 @@
     "N-15": "shore runs down to the frame as in the data"
    },
    "summary": "The map reads well: all four exits and ten doors are open, every street, pier and bridge is whole, and every name of the game's map is there and points at the right thing. One thing needs work: the Orastery's gold fill hides the sides of its two outside stairs. Three blemishes are left besides: the ground behind the third warehouse, the lettering of Kususu's Hoodoos, and water where two stone pillars stand."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T01:09Z",
+   "reviewed": {
+    "decor.svg": "8dc06feff0dacc94d4371bae43f8d74f3478565c",
+    "drawing.svg": "7b23a47051dc92e6a83192edeac5af0c23fe11a3",
+    "labels.json": "6fe04da4efdd8a49b73a38ddbe5f252788d0ec59",
+    "map.svg": "413315ca07eda34d90bef4ffb13ba53a0a5b2c5a"
+   },
+   "coverage": {
+    "A-4": "exit to West Sarutabaruta open, unchanged",
+    "B-4": "gate nook and street wall as before, right",
+    "A-5": "way beyond the exit faint and open, unchanged",
+    "B-5": "wall-t7468c drawn anew with a new wobble, same course, whole",
+    "C-4": "street wall as before, right",
+    "C-5": "pass open; south wall has only a new wobble; the lighter band is its real hump",
+    "D-4": "way to the Waters exit unchanged, right",
+    "D-5": "both street walls whole",
+    "E-4": "Windurst Waters exit open, unchanged",
+    "E-5": "consulate and the ground round it unchanged, right",
+    "C-6": "cliff line now runs round behind the warehouse with floor between them; no water shows on land",
+    "D-6": "cliff line meets the old course at the north-east; landing's name clear",
+    "C-7": "cliff and shore join in one line at the warehouse's south-west corner",
+    "D-7": "west stair's inner side shows down to its foot, strip open at the north",
+    "E-6": "Orastery's front and the landing's name unchanged, clear of each other",
+    "F-6": "way east open, unchanged",
+    "E-7": "east stair's inner side shows down to its foot, strip open at the north; tower rings whole",
+    "F-7": "quay wall and headland shore whole",
+    "G-6": "rock between the two ways and the loading docks unchanged, right",
+    "H-6": "street and basin unchanged; the water's slightly paler corner is compose's fade, hardly visible",
+    "G-7": "quay, pier and shore join as before",
+    "H-7": "Kususu's leader bends once and ends on its own ship, clear of the quay",
+    "I-6": "lower bridge open between its two edges, unchanged",
+    "J-6": "passage, basin and shore unchanged, right",
+    "I-7": "Kususu's Hoodoos in the shops' dark letters at full size, clear of quay, ship and shore",
+    "J-7": "headland shore unchanged, well clear of the name",
+    "B-7": "west shore unchanged, land stays paper",
+    "B-8": "shore and bay unchanged",
+    "C-8": "guild ship, gangway and pier unchanged, right",
+    "D-8": "round quay and basin unchanged, right",
+    "E-8": "causeway open, name clear below the quay",
+    "F-8": "quay edge and headland shore unchanged, water between them",
+    "G-8": "pier and shore unchanged",
+    "H-8": "side pier and small hull open; Kususu's leader ends inside the ship above",
+    "G-9": "pier's end and shore unchanged",
+    "H-9": "side pier, gangways and both ships unchanged, right",
+    "I-8": "open water and a ship's spar, unchanged",
+    "J-8": "headland shore unchanged",
+    "I-9": "Hohbiba-Mubiba's leader and the shore unchanged, well apart",
+    "B-10": "shore and bay unchanged",
+    "C-10": "raft and boom unchanged, right",
+    "B-11": "shore unchanged, bay fades to the south on purpose",
+    "C-11": "second raft unchanged; the ring at the corner has the land tone inside",
+    "E-10": "bay and headland shore unchanged",
+    "F-10": "headland's south end unchanged",
+    "E-11": "ringed jetty shows the land tone where the pillar stands",
+    "F-11": "headland tip and open bay unchanged",
+    "D-11": "west ring and its arm whole, land tone inside",
+    "C-12": "bay fades toward the compass corner; the ring's foot whole",
+    "D-12": "open bay fading out, nothing missing",
+    "B-12": "plain land beyond the shore's end, on purpose; only the compass's needle on the game map",
+    "B-13": "the game map has only its compass here; right to leave out",
+    "C-13": "compass only on the game map; nothing of the zone is missing"
+   },
+   "summary": "All four findings of the first review are fixed, and the changes brought no new fault. The four exits and ten doors are open, every place people walk to is whole, and every name of the game's map is there. Nothing is left open."
   }
  ],
  "findings": [
@@ -153,7 +220,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "the Orastery's fill hides the inner sides of both outside stairs",
@@ -175,6 +242,13 @@
      "changed": [
       "orastery.fill"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both inner sides of the outside stairs show down to y 904, the strips are open at the north, and the terrace stays open at the top; leaving out the short cross line is right"
     }
    ]
   },
@@ -195,7 +269,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "the strip of ground behind the third warehouse is not drawn",
@@ -220,6 +294,13 @@
       "wall-taea34",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the cliff line runs round behind the warehouse as in the heights, with floor between it and the building"
     }
    ]
   },
@@ -238,7 +319,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Kususu's Hoodoos is lettered unlike the other shops",
@@ -260,6 +341,13 @@
      "changed": [
       "shop.kususu"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the name is in the same dark upright letters as the other shops, clear of the shore, the quay and the ship; its leader still ends on its own ship"
     }
    ]
   },
@@ -280,7 +368,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "the ringed jetties show water where a stone pillar stands",
@@ -302,6 +390,13 @@
      "changed": [
       "water.bay"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the inside of both rings has the paper tone of the rocks, the outlines are unchanged"
     }
    ]
   }
