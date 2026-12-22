@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,38 @@
    "at": "2026-12-22",
    "why": "zone review 1.1",
    "new_notes": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "34a8db04eb90ca57655395fdb99bdec30f168b33",
+      "drawing.svg": "1efa7afc49554a15279dd199772b7924fa559dcc",
+      "labels.json": "f1ba6118850d9b968d2bb690061cb5c014b908e7",
+      "map.svg": "a4ef50e3ca63a6572f8d50f401330eb9fa67dd19"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "H-7/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The round walls of the lift rooms look angular"
+      },
+      {
+       "id": "F003",
+       "agent": "decorator",
+       "cell": "G-7/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The Lift names press against the round walls"
+      }
+     ],
+     "notes": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -81,7 +112,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
+      "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
+      "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+     },
+     "cartographer": {
+      "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
+      "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
+      "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
+      "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976",
+      "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+     },
+     "decorator": {
+      "drawing.svg": "1efa7afc49554a15279dd199772b7924fa559dcc",
+      "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
+      "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
+      "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
+      "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976",
+      "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -104,6 +163,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-22",
    "what": "loop 2 started: zone review 1.1; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }

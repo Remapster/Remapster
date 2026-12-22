@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/12",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -30,6 +30,28 @@
     "I-11": "east side of the exit, fades like the west side; the turn past the zone line is rightly left out"
    },
    "summary": "The map is complete and reads well: lift rooms, halls, side rooms, both stairs and the corridor match the floor data, and the one exit is open and named. Walls join and no wall closes a way. Only a blemish is left: the round walls of the lift rooms look angular."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:27Z",
+   "reviewed": {
+    "decor.svg": "34a8db04eb90ca57655395fdb99bdec30f168b33",
+    "drawing.svg": "1efa7afc49554a15279dd199772b7924fa559dcc",
+    "labels.json": "f1ba6118850d9b968d2bb690061cb5c014b908e7",
+    "map.svg": "a4ef50e3ca63a6572f8d50f401330eb9fa67dd19"
+   },
+   "coverage": {
+    "F-8": "unchanged: faded stub of the west stairs, clean",
+    "G-7": "west lift platform drawn in its ring; the name Lift stands close to the round wall, about 3 px off",
+    "G-8": "unchanged: west stairs and west side room, clean",
+    "H-7": "both platforms sit centred in their rings and clear of the ring walls; round walls still angular (F001). Door _i9m flagged narrow is fine, as wide as the walkway",
+    "H-8": "unchanged: rooms and hall join, openings as before, clean",
+    "I-7": "east lift platform drawn in its ring; the name Lift stands close to the round wall, about 3 to 4 px off. Door _i9k flagged narrow is fine, as wide as the walkway",
+    "I-8": "unchanged: east stairs and east side room, clean",
+    "J-8": "unchanged: faded stub of the east stairs, clean"
+   },
+   "summary": "The two lifts now have their platforms and names, and nothing else changed. The map is complete and every way and the exit can be reached. Two blemishes are left: the angular round walls of the lift rooms, and the Lift names standing a little too close to them."
   }
  ],
  "findings": [
@@ -61,6 +83,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer has not run since: wall-1 and wall-2 are the same straight pieces and still show corners all the way round."
     }
    ]
   },
@@ -93,6 +122,13 @@
       "lift.west",
       "lift.east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A platform circle of radius 9 stands centred in each ring, and each lift is named Lift beside its round room, on the ground level with the platform. Without a leader it still reads as that room's name."
     }
    ],
    "agent": "decorator",
@@ -107,7 +143,38 @@
    "category": "missing",
    "title": "The two lifts are neither drawn nor named",
    "text": "Lifts @096 at (960, 896) and @095 at (1088, 896) go down to 9/13 and 9/15. Both of those maps draw the platforms and name them Lift; here the two rings are empty and have no name. Draw a platform circle in each, in the same style as 9/13's (radius 9). Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "agent": "decorator",
+   "cell": "G-7/c2",
+   "box": [
+    852,
+    882,
+    1196,
+    914
+   ],
+   "ids": [
+    "lift.west",
+    "lift.east"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The Lift names press against the round walls",
+   "text": "The t of lift.west and the L of lift.east stand only about 3 to 4 px from the lines of wall-1 and wall-2. Right: the same height and size, each about 6 px further out (offset -91 and 91 in place of -85 and 85); the ground there is empty. Also in: I-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
