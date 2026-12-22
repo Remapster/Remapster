@@ -11,6 +11,7 @@
   --on: #f5f1e8; --on2: #ddd7ca; --card: #33383f; --retry: #ff9a7a;
   --surveyor: #7a9cc6; --cartographer: #c9a55a; --decorator: #8fb07a; --reviewer: #c98a9a; --mg: #9aa0a8;
   --surveyor-d: #2f4d73; --cartographer-d: #6b4f16; --decorator-d: #3c5a2c; --reviewer-d: #73394a;
+  --zone-reviewer: var(--reviewer); --zone-reviewer-d: var(--reviewer-d);
   --add: #4fe08a; --del: #ff5a4f; --grid: #a77fe0;
 }
 * { box-sizing: border-box; }
@@ -61,7 +62,7 @@ section { margin-bottom: 22px; }
 .row.sel { background: #24282e; border-color: var(--link); }
 .row.still { cursor: default; padding: 0; margin-bottom: 12px; }
 .row.still:hover { border-color: transparent; }
-.nm { white-space: nowrap; flex: 0 0 64px; font-weight: 600; font-size: 15px; align-self: center; padding-left: 4px; overflow: hidden; text-overflow: ellipsis; }
+.nm { white-space: nowrap; flex: 0 0 76px; font-weight: 600; font-size: 15px; align-self: center; padding-left: 4px; overflow: hidden; text-overflow: ellipsis; }
 .a { flex: 0 0 66px; height: 50px; border-radius: 6px; background: color-mix(in srgb, var(--d) 72%, var(--bg)); color: var(--on);
      display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 12px; box-shadow: 2px 2px 5px #0008; transition: flex .4s; }
 .a small { color: var(--on2); }
@@ -156,7 +157,8 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 </div>
 <script>
 'use strict';
-const ROLES = ['surveyor', 'cartographer', 'decorator', 'reviewer'];
+const ROLES = ['surveyor', 'cartographer', 'decorator', 'reviewer'];   // a map's
+const ZR = 'zone-reviewer', ALL = [...ROLES, ZR];                       // a zone run's zone review has its reviewer alone
 const SLOTS = { walls: ['walls.svg', 'surveyor'], drawing: ['drawing.svg', 'cartographer'], 'decor-drawing': ['drawing.svg', 'decorator'],
                 decor: ['decor.svg', 'decorator'], map: ['map.svg', 'mg'] };
 const GROUP = { walls: ['walls'], drawing: ['drawing'], 'decor-drawing': ['decor-drawing', 'decor'], decor: ['decor-drawing', 'decor'], map: ['map'] };
@@ -192,7 +194,10 @@ function goesOn(t) {          // when a usage limit ends: the time, with the wee
 const kib = (n) => n < 1024 * 1024 ? `${Math.ceil(n / 1024)} KiB` : `${(n / 1048576).toFixed(1)} MiB`;
 const cost = (v) => v == null || v === '' ? '' : `$${Number(v).toFixed(2)}`;
 const roleColor = (r) => `var(--${r})`;
-const colors = (r) => ROLES.includes(r) ? `--c:var(--${r});--d:var(--${r}-d)` : '';
+const colors = (r) => ALL.includes(r) ? `--c:var(--${r});--d:var(--${r}-d)` : '';
+const label = (r) => String(r ?? '').replace('-', ' ');
+const zoned = (r) => r.kind === 'zone';
+const plural = (n, what) => `${n} ${what}${n === 1 ? '' : 's'}`;
 const rev = (x) => x && x.r != null ? `r${x.r}` : '';
 const once = (key, value, draw) => { if (drawn[key] !== value) { drawn[key] = value; draw(); } };
 const idOf = (r) => `${r.w}/${r.map}`;
@@ -205,10 +210,12 @@ async function api(path, body) {
 }
 
 function where(r) {
-  if (r.waiting && r.waiting.usage) return `${r.role} r${r.rev ?? ''}: ${r.waiting.usage}`;
-  if (r.waiting) return `${r.role} r${r.rev ?? ''} waits for a place${r.retry ? ` for ${r.retry}` : ''} (at work: ${r.waiting.working} of ${r.waiting.limit})`;
-  if (r.session) return `${r.session} r${r.rev ?? ''}${r.retry ? ', ' + r.retry : ''}`;
-  if (r.queue) return `waits for the ${r.queue.role}${r.queue.retry ? `, retry ${r.queue.retry.n} of ${r.queue.retry.of}` : ''}`;
+  if (r.waiting && r.waiting.usage) return `${label(r.role)} r${r.rev ?? ''}: ${r.waiting.usage}`;
+  if (r.waiting) return `${label(r.role)} r${r.rev ?? ''} waits for a place${r.retry ? ` for ${r.retry}` : ''} (at work: ${r.waiting.working} of ${r.waiting.limit})`;
+  if (r.session) return `${label(r.session)} r${r.rev ?? ''}${r.retry ? ', ' + r.retry : ''}`;
+  if (r.queue && r.queue.behind) return 'waits for the zone\'s maps to finish';
+  if (r.queue) return `waits for the ${label(r.queue.role)}${r.queue.retry ? `, retry ${r.queue.retry.n} of ${r.queue.retry.of}` : ''}`;
+  if (zoned(r) && r.lane === 'idle') return `zone run ${r.state === 'stopped' || r.state === 'failed' ? r.state : 'not at work'}`;
   if (r.role === 'data') return 'data stages';
   return r.end ? `ended: ${r.end.how}` : (r.lane === 'idle' && r.state !== 'no run.json' ? 'not at work' : (r.state || ''));
 }
@@ -233,12 +240,13 @@ function cardOf(r) {          // [class, style, top right, second line, title] o
   const name = [r.name, r.zone_name].filter(Boolean).join(', ');
   if (r.lane === 'queue') {
     const q = r.queue, retry = q.retry ? `, retry ${q.retry.n}/${q.retry.of ?? '?'}` : '';
-    const line = q.until ? `goes on ${goesOn(q.until)}` : q.usage ? 'usage limit' : q.role + retry;
+    const line = q.behind ? 'after its maps' : q.until ? `goes on ${goesOn(q.until)}` : q.usage ? 'usage limit' : label(q.role) + retry;
     return [q.retry ? 'retry' : '', colors(q.role), q.rev != null ? `r${q.rev}` : '', line,
-      [r.map, name, `waits for the ${q.role}${retry}`, q.usage].filter(Boolean).join('\n')];
+      [r.map, name, q.behind ? where(r) : `waits for the ${label(q.role)}${retry}`, q.usage].filter(Boolean).join('\n')];
   }
   const total = r.roles ? Object.values(r.roles).reduce((a, x) => a + x.s, 0) : null;
-  const line = r.lane === 'idle' ? where(r) : r.reviews != null ? `${r.reviews} review${r.reviews === 1 ? '' : 's'}` : '';
+  const line = r.lane === 'idle' ? where(r) : zoned(r) ? (r.reviews ? plural(r.reviews, 'zone review') : 'no zone review')
+    : r.reviews != null ? plural(r.reviews, 'review') : '';
   return [r.lane === 'idle' ? 'idle' : '', '', total ? dur(total) : '', line,
     [r.map, name, r.end ? `ended ${r.end.at.replace('T', ' ')}: ${r.end.how}` : where(r), r.root].filter(Boolean).join('\n')];
 }
@@ -260,7 +268,7 @@ function newCard() { const e = document.createElement('button'); e.className = '
 function newRow(tag = 'button') {
   const e = document.createElement(tag);
   e.className = 'row';
-  e.innerHTML = '<span class="nm"></span>' + ROLES.map((r) => `<span class="a" style="${colors(r)}"></span>`).join('');
+  e.innerHTML = '<span class="nm"></span>' + ALL.map((r) => `<span class="a" style="${colors(r)}"></span>`).join('');
   e.addEventListener('mouseenter', () => motion(e, 'pause'));
   e.addEventListener('mouseleave', () => motion(e, 'play'));
   return e;
@@ -276,9 +284,9 @@ function paintRow(e, r) {
     e.classList.toggle('sel', on);
     e.setAttribute('aria-pressed', on);
   }
-  ROLES.forEach((role, i) => {          // the roles its run has: all four for a map, the reviewer alone for a zone's review
+  ALL.forEach((role, i) => {            // the roles its run has: all four for a map, the zone reviewer alone for a zone's review
     const el = e.children[i + 1];
-    el.hidden = !!r.roles && !(role in r.roles);
+    el.hidden = r.roles ? !(role in r.roles) : !ROLES.includes(role);
     if (!el.hidden) paintRect(el, r, role);
   });
 }
@@ -293,7 +301,7 @@ function paintRect(el, r, role) {
       el.dataset.sig = 'on' + say;
       el.className = 'a on';
       el.title = '';
-      el.innerHTML = `<span class="top"><b>${role}</b><span class="t num"></span><span class="t"></span></span><span class="say" title="${esc(say)}"><span>${esc(say)}</span></span>`;
+      el.innerHTML = `<span class="top"><b>${label(role)}</b><span class="t num"></span><span class="t"></span></span><span class="say" title="${esc(say)}"><span>${esc(say)}</span></span>`;
       slide(el.querySelector('.say > span'));
     }
     const [t, v] = el.querySelectorAll('.t');
@@ -305,7 +313,7 @@ function paintRect(el, r, role) {
   if (el.dataset.sig === sig) return;
   el.dataset.sig = sig;
   el.className = `a${ran.length ? '' : ' no'}`;
-  el.title = ran.length ? `${role}: ` + ran.map((y) => [rev(y), y.why, dur(y.s), y.turns ? y.turns + ' turns' : '', cost(y.cost)].filter(Boolean).join(', ')).join('; ') : `${role}: not yet`;
+  el.title = ran.length ? `${label(role)}: ` + ran.map((y) => [rev(y), y.why, dur(y.s), y.turns ? y.turns + ' turns' : '', cost(y.cost)].filter(Boolean).join(', ')).join('; ') : `${label(role)}: not yet`;
   el.innerHTML = ran.length ? `<span class="num">${esc(dur(x.s))}</span><small>${esc(rev(last))}</small>` : '&ndash;';
 }
 
@@ -333,7 +341,7 @@ function lanes() {
 function drawBoard() {
   if (!runs) return;
   const { done, work, next } = lanes(), zones = new Map();
-  for (const r of runs.runs) zones.set(r.zone, [r.zone_name || `Zone ${r.zone}`, (zones.get(r.zone)?.[1] || 0) + 1]);
+  for (const r of runs.runs) zones.set(r.zone, [r.zone_name || `Zone ${r.zone}`, (zones.get(r.zone)?.[1] || 0) + (zoned(r) ? 0 : 1)]);
   const title = [...zones.values()].map(([n, k]) => `${n} (${k})`).join(', ') || 'Remapster runs';
   $('title').textContent = title;
   document.title = title;
@@ -342,9 +350,12 @@ function drawBoard() {
   once('legend', 'x', () => {
     $('leg').innerHTML = ROLES.map((r) => `<span style="${colors(r)}"><i></i>${r}</span>`).join('') + '<span class="retry"><i></i>a crashed agent\'s retry</span>';
   });
-  const ended = done.filter((r) => r.lane === 'done').length, idle = done.length - ended;
-  $('dh').textContent = `Completed maps: ${ended || 'none'}${ended > 1 ? ', the latest in front' : ''}${idle ? `; not at work: ${idle}` : ''}`;
-  $('qh').textContent = `Queued maps: ${next.length ? next.length + (next.length > 1 ? ', the next in front' : '') : 'none'}`;
+  const maps = (list) => list.filter((r) => !zoned(r)), reviews = (list) => list.length - maps(list).length;
+  const ended = maps(done).filter((r) => r.lane === 'done').length, idle = maps(done).length - ended, queued = maps(next).length;
+  $('dh').textContent = `Completed maps: ${ended || 'none'}${ended > 1 ? ', the latest in front' : ''}${idle ? `; not at work: ${idle}` : ''}` +
+    (reviews(done) ? `; ${plural(reviews(done), 'zone review')}` : '');
+  $('qh').textContent = `Queued maps: ${queued ? queued + (queued > 1 ? ', the next in front' : '') : 'none'}` +
+    (reviews(next) ? `; ${reviews(next) > 1 ? 'zone reviews' : 'the zone review'} after ${queued ? 'them' : 'its maps'}` : '');
   for (const [box, list] of [[$('done'), done], [$('next'), next]]) {
     box.classList.toggle('empty', !list.length);
     sync(box, list, newCard, paintCard);
@@ -364,7 +375,7 @@ function drawBoard() {
 
 // ---- what the roles said: a note a minute ----
 
-const who = (n) => `<span class="who" style="color:${ROLES.includes(n.role) ? roleColor(n.role) : 'inherit'}">${esc(n.role)} r${esc(n.rev ?? '')}</span>`;
+const who = (n) => `<span class="who" style="color:${ALL.includes(n.role) ? roleColor(n.role) : 'inherit'}">${esc(label(n.role))} r${esc(n.rev ?? '')}</span>`;
 
 function drawNotes() {
   const { status, earlier } = run.notes;
@@ -634,14 +645,15 @@ function galleryHtml(g) {
       title="${esc(x.role + ': ' + x.path + ', ' + clock(x.mtime))}"><img alt="" loading="lazy" src="${esc(x.url)}"></button>`).join('')}</div>`;
 }
 
-function findingsHtml(f) {
-  if (!f) return '<p class="muted">No findings.json for this map.</p>';
+function findingsHtml(f, zone = false) {   // zone: a zone review's, with each finding's map and the maps each review sent back
+  if (!f) return `<p class="muted">${zone ? 'No zone review yet: review.json is written by the first.' : 'No findings.json for this map.'}</p>`;
   const counts = Object.entries(f.counts).map(([k, v]) => `${v} ${k}`).join(', ') || 'none';
   const ids = (xs) => xs.length ? esc(xs.join(' ')) : '<span class="muted">none</span>';
-  const rounds = f.rounds.length ? `<table class="num"><tr><th>Review</th><th>Raised</th><th>Closed</th><th>Reopened</th><th class="r">Open after</th></tr>` +
-    f.rounds.map((x) => `<tr title="${esc(x.summary || '')}"><td>${x.loop > 1 ? 'loop ' + x.loop + ', ' : ''}${x.round}</td><td>${ids(x.raised)}</td><td>${ids(x.closed)}</td><td>${ids(x.reopened)}</td><td class="r">${x.open}</td></tr>`).join('') + '</table>' : '';
-  const cell = (c) => c ? `<span class="cell" data-cell="${esc(String(c).split(/\s/)[0])}" title="Show this cell on the map">${esc(c)}</span>` : '';
-  const row = (x) => `<tr><td class="sev-${esc(x.severity)}">${esc(x.severity)}</td><td>${esc(x.id)}</td><td>${esc(x.agent)}</td><td>${cell(x.cell)}</td><td>${esc(x.title || '')}</td></tr>`;
+  const then = (x) => x.sent.length ? `sent back ${esc(x.sent.join(' '))}` : x.end ? `ended: ${esc(x.end)}` : '';
+  const rounds = f.rounds.length ? `<table class="num"><tr><th>Review</th><th>Raised</th><th>Closed</th><th>Reopened</th><th class="r">Open after</th>${zone ? '<th>Then</th>' : ''}</tr>` +
+    f.rounds.map((x) => `<tr title="${esc(x.summary || '')}"><td>${x.loop > 1 ? 'loop ' + x.loop + ', ' : ''}${x.round}</td><td>${ids(x.raised)}</td><td>${ids(x.closed)}</td><td>${ids(x.reopened)}</td><td class="r">${x.open}</td>${zone ? `<td>${then(x)}</td>` : ''}</tr>`).join('') + '</table>' : '';
+  const cell = (c) => !c ? '' : zone ? esc(c) : `<span class="cell" data-cell="${esc(String(c).split(/\s/)[0])}" title="Show this cell on the map">${esc(c)}</span>`;
+  const row = (x) => `<tr><td class="sev-${esc(x.severity)}">${esc(x.severity)}</td><td>${esc(x.id)}</td>${zone ? `<td>${esc(x.map)}</td>` : ''}<td>${esc(label(x.agent))}</td><td>${cell(x.cell)}</td><td>${esc(x.title || '')}</td></tr>`;
   const open = f.items.filter((x) => x.status === 'open'), closed = f.items.filter((x) => x.status !== 'open');
   return `<p>${esc(counts)}</p>${rounds}` +
     (open.length ? `<h2 style="margin-top:12px">Open</h2><table>${open.map(row).join('')}</table>` : '') +
@@ -661,6 +673,7 @@ function cellBox(c) {
 function drawRun() {
   const m = $('main');
   if (!run) return;
+  if (zoned(run.summary)) return drawZone();
   const s = run.summary, names = [s.name, s.zone_name].filter(Boolean).join(', ');
   if (!run.lock_waits) {
     m.innerHTML = `<header><h1>${esc(s.key)}</h1><span class="muted">${esc(names)}</span><span class="state">${esc(s.state)}</span></header><p class="muted">This run folder has no run.json: it is older than mapgen run.</p>`;
@@ -716,12 +729,7 @@ function drawRun() {
     <span class="muted">${waits.length ? `waits for the lock, a place or a usage limit: ${waits.length}, ${esc(dur(waited))}` : 'no waits'}</span>
     ${status ? `<span class="muted">status: ${esc(status)}</span>` : ''}
     ${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
-  const box = $('selrow');             // the map's four roles, when the board above has no row of it
-  if (s.lane === 'work') box.replaceChildren();
-  else {
-    if (!box.firstChild) { const e = newRow('div'); e.classList.add('still'); box.append(e); }
-    paintRow(box.firstChild, s);
-  }
+  stillRow(s);
   drawNotes();
   once('gallery', JSON.stringify(run.gallery) + pinned, () => { $('gallery').innerHTML = galleryHtml(run.gallery); });
   once('findings', JSON.stringify(run.findings), () => { $('findings').innerHTML = findingsHtml(run.findings); });
@@ -730,6 +738,43 @@ function drawRun() {
   if (pos != null && pos >= run.history.length) pos = null;
   drawTicks();
   showMap();
+}
+
+function stillRow(s) {          // the run's roles, when the board above has no row of it
+  const box = $('selrow');
+  if (s.lane === 'work') return box.replaceChildren();
+  if (!box.firstChild) { const e = newRow('div'); e.classList.add('still'); box.append(e); }
+  paintRow(box.firstChild, s);
+}
+
+function drawZone() {           // a zone run's zone review: its reviewer, its reviews and findings, the zone run's maps
+  const m = $('main'), s = run.summary, rv = s.review || {};
+  if (!$('zmaps')) {
+    drawn = {};
+    m.innerHTML = `<header id="ui-head"></header><div id="ui-selrow"></div>
+      <details id="ui-told" hidden><summary id="ui-told-n"></summary><div class="told" id="ui-told-list"></div></details>
+      <div class="cols"><section><h2>Findings of the zone review</h2><div id="ui-findings"></div></section>
+        <section><h2>The zone's maps</h2><div id="ui-zmaps"></div></section></div><section id="ui-log"></section>`;
+  }
+  const live = s.session && s.roles[s.session].runs.find((y) => y.live);
+  const at = s.session ? `<span class="now-role">${esc(where(s))}</span>${live ? ` for ${esc(dur(live.s))}` : ''}`
+    : s.lane === 'queue' || s.lane === 'idle' ? `<span class="now-role">${esc(where(s))}</span>` : '';
+  $('head').innerHTML = `<h1>${esc(s.key)}</h1><span class="muted">${esc(['zone review', s.zone_name].filter(Boolean).join(', '))}</span>
+    <span class="state">zone run: ${esc(s.state || 'not started')}${s.working ? ', at work' : ''}</span>${at}
+    ${rv.loop ? `<span class="muted">review ${esc(rv.loop > 1 ? rv.loop + '.' : '')}${esc(rv.round)} of at most ${esc(rv.of ?? run.of)}</span>` : ''}
+    ${s.left ? `<span class="muted">${esc(s.left)}</span>` : ''}
+    ${s.end ? `<span class="muted">ended ${esc(s.end.at.replace('T', ' '))}</span>` : ''}
+    ${run.why ? `<span class="err">${esc(run.why)}</span>` : ''}${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
+  stillRow(s);
+  drawNotes();
+  once('findings', JSON.stringify(run.findings), () => { $('findings').innerHTML = findingsHtml(run.findings, true); });
+  once('zmaps', JSON.stringify(run.maps), () => {
+    const rows = Object.entries(run.maps);
+    $('zmaps').innerHTML = rows.length ? `<table><tr><th>Map</th><th>State</th><th>Since</th><th></th></tr>${rows.map(([k, x]) =>
+      `<tr><td>${esc(k)}</td><td>${esc(x.state)}</td><td class="num muted">${esc((x.since || '').replace('T', ' '))}</td><td>${esc(x.why || '')}</td></tr>`).join('')}</table>`
+      : '<p class="muted">No maps in zone-run.json yet.</p>';
+  });
+  $('log').innerHTML = run.warnings.length ? `<h2>Warnings</h2><ul>${run.warnings.map((w) => `<li>${esc(`${w.at}: ${w.what}`)}</li>`).join('')}</ul>` : '';
 }
 
 async function tick() {
@@ -813,7 +858,7 @@ document.addEventListener('keydown', (e) => {
 still.addEventListener('change', slideAll);
 new ResizeObserver(() => { drawBoard(); slideAll(); }).observe($('leg'));
 
-const h = location.hash.slice(1), cut = h.indexOf('/');   // #<work root's id>/<zone>/<map id>
+const h = location.hash.slice(1), cut = h.indexOf('/');   // #<work root's id>/<zone>/<map id>, or /<zone>/zone
 if (cut > 0 && h.slice(cut + 1)) { sel = { w: h.slice(0, cut), map: h.slice(cut + 1) }; chosen = true; }
 tick();
 setInterval(tick, POLL);

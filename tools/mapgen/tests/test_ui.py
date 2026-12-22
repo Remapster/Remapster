@@ -1,5 +1,5 @@
-"""`mapgen ui` (ui.py): the guard on what it serves, its JSON, the board's lanes, times and queue, the gallery, the findings per
-review round, the extract of an archived run, and the history of the map's SVGs."""
+"""`mapgen ui` (ui.py): the guard on what it serves, its JSON, the board's lanes, times and queue, a zone run's zone review on
+the board, the gallery, the findings per review round, the extract of an archived run, and the history of the map's SVGs."""
 import http.client
 import io
 import json
@@ -12,7 +12,7 @@ import time
 import unittest
 import unittest.mock
 
-from tools.mapgen import archive as AR, places as PL, session as SN, ui
+from tools.mapgen import archive as AR, places as PL, session as SN, ui, zonerun as ZR
 from tools.mapgen.bundle import Bundle
 
 MAP = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="10" height="10"/></svg>\n'
@@ -395,6 +395,119 @@ class Board(Base):
         self.addCleanup(place.close)
         place.turn(4)                                                     # it takes the place
         self.assertEqual(ui.runs_json(self.listed)['places'], {'working': 1, 'limit': 4})
+
+
+class ZoneReview(Base):
+    """A zone run's zone review on the board (SPEC.md section 33's table): behind the zone's maps, at work with its
+    reviewer alone, then done; the zone's maps in line while the zone run is at work."""
+    def setUp(self):
+        super().setUp()
+        self.z = os.path.join(os.path.dirname(self.b.root), 'zone')
+        self.zone_run(state='maps')
+
+    def zone_run(self, **kw):
+        put(os.path.join(self.z, 'zone-run.json'), json.dumps({
+            'format': ZR.FORMAT, 'zone': 900, 'repo': self.repo, 'state': 'maps', 'started': '2026-12-22T09:00:00',
+            'ended': None, 'maps': {'900/0': {'state': 'waiting', 'since': '2026-12-22T09:00:00', 'why': None}},
+            'review': None, **kw}))
+
+    def held(self):
+        """The zone run at work: it holds its run.lock while the test runs."""
+        import fcntl
+        if not os.path.exists('/proc/locks'):
+            self.skipTest('no /proc/locks')
+        fh = open(os.path.join(self.z, 'run.lock'), 'a')
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        self.addCleanup(fh.close)
+
+    def reviewed(self):
+        put(os.path.join(self.repo, 'zones', '900', 'review.json'), json.dumps({'findings': [
+            {'id': 'F001', 'map': '900/0', 'agent': 'cartographer', 'severity': 'med', 'status': 'fixed', 'title': 'stairs',
+             'history': [{'loop': 1, 'round': 1, 'by': 'zone-reviewer', 'status': 'open', 'text': '.'},
+                         {'loop': 1, 'round': 2, 'by': 'zone-reviewer', 'status': 'fixed', 'text': '.'}]}],
+            'rounds': [{'loop': 1, 'round': 1, 'sent': {'900/0': 2}}, {'loop': 1, 'round': 2, 'end': 'no open med+'}]}))
+
+    def entry(self):
+        got = [r for r in ui.runs_json(self.listed)['runs'] if r.get('kind') == 'zone']
+        self.assertEqual(len(got), 1)
+        return got[0]
+
+    def test_behind_its_maps(self):
+        self.held()
+        doc = SN.load(self.b)
+        SN.save(self.b, {**doc, 'roles': {}, 'state': None, 'queued': 5})
+        os.utime(SN.path(self.b), (1, 1))                 # not a moment ago: in the queue only by the zone run
+        runs = {r['map']: r for r in ui.runs_json(self.listed)['runs']}
+        z, m = runs['900/zone'], runs['900/0']
+        self.assertEqual((z['lane'], z['queue']['behind'], z['queue']['role'], z['roles']), (
+            'queue', True, 'zone-reviewer', {'zone-reviewer': {'runs': [], 's': 0.0}}))
+        self.assertEqual((m['lane'], m['queue']['role'], m['queue']['order']), ('queue', 'surveyor', f'1-{5:020d}'))
+        self.assertLess(m['queue']['order'], z['queue']['order'])
+
+    def test_a_map_of_a_zone_run_not_at_work_is_not_in_line(self):
+        os.utime(SN.path(self.b), (1, 1))
+        runs = {r['map']: r for r in ui.runs_json(self.listed)['runs']}
+        self.assertEqual((runs['900/0']['lane'], runs['900/zone']['lane']), ('idle', 'idle'))   # killed
+
+    def test_at_work_with_its_reviewer_alone(self):
+        self.held()
+        self.zone_run(state='review', review={'loop': 1, 'round': 1, 'of': 8})
+        z = ui.ZR.ZoneBundle('900', self.repo)
+        SN.save(z, {'roles': {'zone-reviewer': {'runs': [
+            {'round': 1, 'start': '2026-12-22T09:30:00', 'launched_at': '2026-12-22T09:30:00', 'launched': 'claude-p'}]}}})
+        with unittest.mock.patch.object(ui, 'session_of', lambda b: 'zone-reviewer' if b.root.endswith('zone') else None):
+            got = self.entry()
+        self.assertEqual((got['lane'], got['session'], list(got['roles']), got['review']['round'], got['queue']),
+                         ('work', 'zone-reviewer', ['zone-reviewer'], 1, None))
+        self.assertTrue(got['roles']['zone-reviewer']['runs'][0]['live'])
+
+    def test_waits_for_a_place_between_two_reviews(self):
+        self.held()
+        self.zone_run(state='review', review={'loop': 1, 'round': 2, 'of': 8})
+        got = self.entry()
+        self.assertEqual((got['lane'], got['queue']['behind']), ('queue', False))
+        self.assertTrue(got['queue']['order'].startswith('2-'))
+
+    def test_done(self):
+        self.zone_run(state='ended', ended='2026-12-22T10:00:00', review={'loop': 1, 'round': 2, 'of': 8, 'end': 'no open med+'})
+        self.reviewed()
+        got = self.entry()
+        self.assertEqual((got['lane'], got['reviews'], got['left'], got['end']),
+                         ('done', 2, 'no open med+', {'at': '2026-12-22T10:00:00', 'how': 'no open med+'}))
+        page = ui.zone_run_json(self.listed, self.w, '900')
+        self.assertEqual([(r['round'], r['raised'], r['closed'], r['sent'], r['end']) for r in page['findings']['rounds']],
+                         [(1, ['F001'], [], ['900/0'], None), (2, [], ['F001'], [], 'no open med+')])
+        self.assertEqual(page['findings']['items'][0]['map'], '900/0')
+        self.assertEqual(page['maps']['900/0']['state'], 'waiting')
+
+    def test_stopped(self):
+        self.zone_run(state='stopped', ended='2026-12-22T10:00:00')
+        got = self.entry()
+        self.assertEqual((got['lane'], got['end']['how']), ('idle', 'stopped'))
+
+    def test_a_zone_run_at_work_keeps_the_server_up(self):
+        with unittest.mock.patch.object(ui, 'at_work', side_effect=lambda b: isinstance(b, ZR.ZoneBundle)):
+            server = unittest.mock.Mock()
+            t = threading.Thread(target=ui.watch, args=(server, self.listed), kwargs={'idle': 0.05, 'every': 0.01},
+                                 daemon=True)
+            t.start()
+            t.join(0.3)
+        self.assertFalse(server.shutdown.called)
+
+    def test_its_page(self):
+        server = ui.Server(('127.0.0.1', 0), self.listed)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        for key, code in (('900/zone', 200), ('901/zone', 404), ('900', 200)):
+            c = http.client.HTTPConnection('127.0.0.1', server.server_address[1], timeout=10)
+            c.request('GET', f'/api/run?w={self.w}&map={key}')
+            r = c.getresponse()
+            data = json.loads(r.read())
+            c.close()
+            self.assertEqual(r.status, code, key)
+            if code == 200:
+                self.assertEqual(data['summary'].get('kind'), 'zone' if key.endswith('zone') else None)
 
 
 class Gallery(Base):
