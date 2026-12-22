@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "ecdbb8330d41f38cc577ec1170796d6d10301ab9",
+    "walkable.geojson": "b81e7b099420e7909ce9e5e57851191c596b7105"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-true-shape",
+   "text": "The game's map draws the round hall as one plain closed circle. The drawing shows what is there: four ledges at -16 yalms, the bridge from the west ledge to the round lift platform, and between them the foot of the hall at -32 (floor-L0, darker). The circle is open where the seven passages come in, on purpose.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pit-wall-under-ledges",
+   "text": "The round wall of the pit runs on under the ledges. It is left out of walls-hidden on purpose: dashes there would lie across the mouths of the seven passages and look like a closed way.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-lift",
+   "text": "The inner circle on the platform is the shaft of lift @092, the way to map 9/0. Its opening is as wide as the bridge (16 px). The data gives gate _i9e as 25.6 px wide, the breadth of the shaft, so the door check calls it narrow. The shaft is drawn as floor so that map_g has ground under it. It needs a lift landmark to make sense.",
+   "applies_to": {
+    "box": [
+     1003,
+     1003,
+     1045,
+     1045
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-rooms",
+   "text": "Four squares are lift cages to map 9/3, centres (1056,864), (1184,1056), (992,1184), (864,1056). Their walls are drawn on the shaft, 52 px square like the other rooms and as on the game's map, not on the slightly smaller cage with its small recesses. Each has two doorways. A lift landmark would tell them from plain rooms.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "north-west-rooms",
+   "text": "The two rooms at the north-west of the north arm have no doorway to the hall: they are reached through the lift room beside them, by door _i9p.",
+   "applies_to": {
+    "box": [
+     964,
+     836,
+     1032,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "nine-three-ways",
+   "text": "Most ways to 9/3 in the brief are floor at height 0, 16 yalms over these rooms, not openings in the walls here. Only the four lifts lead there from the floor this map draws.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "ecdbb8330d41f38cc577ec1170796d6d10301ab9",
+    "walkable.geojson": "b81e7b099420e7909ce9e5e57851191c596b7105"
+   },
+   "outputs": {
+    "drawing.svg": "bf871820efa545af0b872361c489f42a1b1c0471"
+   }
+  }
+ ]
+}
