@@ -1,0 +1,367 @@
+{
+ "units": "px",
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     1036.92,
+     1267.28
+    ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 92,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6i0",
+   "label": {
+    "align": "center",
+    "offset": [
+     0,
+     212
+    ],
+    "text": "South Gustaberg",
+    "valign": "top",
+    "wrap": 360
+   },
+   "link": {
+    "zone": 107
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6i0>z2z1)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     460.72,
+     925
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 56,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6i4",
+   "label": {
+    "align": "center",
+    "offset": [
+     -205.7,
+     -47
+    ],
+    "text": "Zeruhn Mines",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 172
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6i4>z4s1)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     754.96,
+     561.36
+    ]
+   },
+   "arrow": {
+    "angle": 270.0,
+    "gap": 66,
+    "length": 74
+   },
+   "id": "exit.zone_line:z6i2",
+   "label": {
+    "align": "center",
+    "offset": [
+     40,
+     -170.4
+    ],
+    "text": "Bastok Markets",
+    "valign": "middle",
+    "wrap": 460
+   },
+   "link": {
+    "zone": 235
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6i2>z6j1)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1477.84,
+     1062.24
+    ]
+   },
+   "arrow": {
+    "angle": 0.0,
+    "gap": 12,
+    "length": 130
+   },
+   "id": "exit.residential:zmrg",
+   "label": {
+    "align": "left",
+    "offset": [
+     166,
+     -25
+    ],
+    "text": {
+     "key": "exit.residential"
+    },
+    "valign": "middle",
+    "wrap": 320
+   },
+   "note": "exits.json: the exit label compose generates (rid:zmrg)",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "shop.inn",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1016,
+     684
+    ]
+   },
+   "label": {
+    "text": "Bat's Lair Inn",
+    "offset": [
+     318,
+     -257
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1475, 427)",
+   "room": 271,
+   "leader": {
+    "points": [
+     [
+      257,
+      -257
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.armour",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1026,
+     794
+    ]
+   },
+   "label": {
+    "text": "Deegis's Armour",
+    "offset": [
+     308,
+     -254
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1510, 540)",
+   "room": 262,
+   "leader": {
+    "points": [
+     [
+      254,
+      -254
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.knickknacks",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1028,
+     868
+    ]
+   },
+   "label": {
+    "text": "Boytz's Knickknacks",
+    "offset": [
+     306,
+     -264
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1550, 604)",
+   "room": 263,
+   "leader": {
+    "points": [
+     [
+      264,
+      -264
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.alchemists",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1430,
+     873
+    ]
+   },
+   "label": {
+    "text": "Alchemists' Guild",
+    "offset": [
+     196,
+     0
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 240
+   },
+   "note": "gamemap: printed at (1745, 864)",
+   "room": 260,
+   "leader": {
+    "points": [
+     [
+      130,
+      0
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "building.auction",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1088,
+     1015
+    ]
+   },
+   "label": {
+    "text": "South Auction House",
+    "offset": [
+     -30,
+     112
+    ],
+    "align": "center",
+    "valign": "middle",
+    "wrap": 200
+   },
+   "note": "gamemap: printed at (535, 1212). Moved to the square just south of the building and made two sizes smaller, to keep clear of the walls on both sides: the leader from the printed place crosses four walls",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "top"
+   }
+  },
+  {
+   "id": "shop.chocobo",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1254,
+     1254
+    ]
+   },
+   "label": {
+    "text": "Chocobo Stables",
+    "offset": [
+     158,
+     30
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1592, 1284)",
+   "room": 261,
+   "leader": {
+    "points": [
+     [
+      30,
+      30
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "place.ore",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1400,
+     741
+    ]
+   },
+   "label": {
+    "text": "Ore Street",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1400, 741)"
+  },
+  {
+   "id": "place.depot",
+   "type": "place",
+   "anchor": {
+    "map": [
+     807,
+     981
+    ]
+   },
+   "label": {
+    "text": "Depot",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (807, 981)"
+  },
+  {
+   "id": "place.southgate",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1045,
+     1323.5
+    ]
+   },
+   "label": {
+    "text": "South Gate",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1042, 1325)"
+  }
+ ]
+}
