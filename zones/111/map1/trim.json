@@ -1,0 +1,473 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "glacier",
+   "why": "the open glacier, its canyons, tunnels and tower floors",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      251.1,
+      260.1,
+      252.9,
+      267.9
+     ],
+     "h": [
+      48.7,
+      59.1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      267.1,
+      324.1,
+      268.9,
+      331.9
+     ],
+     "h": [
+      -11.3,
+      -0.9
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      300.1,
+      259.1,
+      307.9,
+      260.9
+     ],
+     "h": [
+      -11.3,
+      -0.9
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      212.1,
+      299.1,
+      219.9,
+      300.9
+     ],
+     "h": [
+      28.7,
+      39.1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      275.1,
+      220.1,
+      276.9,
+      227.9
+     ],
+     "h": [
+      8.7,
+      19.1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      187.1,
+      220.1,
+      188.9,
+      227.9
+     ],
+     "h": [
+      88.7,
+      99.1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_gar_w13_h",
+      "_gar_w14_h"
+     ],
+     "why": "the fir trees: their crowns hide snow people walk on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      309,
+      127.9,
+      315,
+      144
+     ],
+     "why": "the roof of the Fei'Yin gate's tunnel"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      293,
+      144,
+      330.4,
+      152.5
+     ],
+     "why": "the front wall and arches of the Fei'Yin gate, which lean over the floor"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      304,
+      152.5,
+      321,
+      158
+     ],
+     "why": "the two fangs in front of the Fei'Yin gate"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      138,
+      330.2,
+      167,
+      342
+     ],
+     "why": "the rock over the tunnel to Ranguemont Pass"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      167,
+      337,
+      173,
+      342
+     ],
+     "why": "the rock over the tunnel to Ranguemont Pass, its mouth"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      265.5,
+      352,
+      272,
+      368
+     ],
+     "why": "the rock over the tunnel to Batallia Downs, its mouth"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      257,
+      368,
+      272,
+      398
+     ],
+     "why": "the roof of the tunnel to Batallia Downs"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      248.1,
+      264.0,
+      255.9,
+      272.0
+     ],
+     "why": "upper part of the Pso'Xja tower with its floor at 60: its foot and inner floor stay"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      264.1,
+      320.0,
+      271.9,
+      328.0
+     ],
+     "why": "upper part of the Pso'Xja tower with its floor at 0: its foot and inner floor stay"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      304.0,
+      256.1,
+      312.0,
+      263.9
+     ],
+     "why": "upper part of the Pso'Xja tower with its floor at 0: its foot and inner floor stay"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      216.0,
+      296.1,
+      224.0,
+      303.9
+     ],
+     "why": "upper part of the Pso'Xja tower with its floor at 40: its foot and inner floor stay"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      272.1,
+      224.0,
+      279.9,
+      232.0
+     ],
+     "why": "upper part of the Pso'Xja tower with its floor at 20: its foot and inner floor stay"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      184.1,
+      224.0,
+      191.9,
+      232.0
+     ],
+     "why": "upper part of the Pso'Xja tower with its floor at 100: its foot and inner floor stay"
+    }
+   ]
+  },
+  {
+   "name": "tower-stairs",
+   "why": "the six stairways that go down under the snow from the Pso'Xja towers",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      251.1,
+      260.1,
+      252.9,
+      267.9
+     ],
+     "h": [
+      48.7,
+      59.1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      267.1,
+      324.1,
+      268.9,
+      331.9
+     ],
+     "h": [
+      -11.3,
+      -0.9
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      300.1,
+      259.1,
+      307.9,
+      260.9
+     ],
+     "h": [
+      -11.3,
+      -0.9
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      212.1,
+      299.1,
+      219.9,
+      300.9
+     ],
+     "h": [
+      28.7,
+      39.1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      275.1,
+      220.1,
+      276.9,
+      227.9
+     ],
+     "h": [
+      8.7,
+      19.1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      187.1,
+      220.1,
+      188.9,
+      227.9
+     ],
+     "h": [
+      88.7,
+      99.1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_gar_w13_h",
+      "_gar_w14_h"
+     ],
+     "why": "the fir trees: their crowns hide snow people walk on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      251.1,
+      260.1,
+      252.9,
+      267.9
+     ],
+     "why": "snow and tower over the stairs down from the Pso'Xja tower at height 60"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      267.1,
+      324.1,
+      268.9,
+      331.9
+     ],
+     "why": "snow and tower over the stairs down from the Pso'Xja tower at height 0"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      300.1,
+      259.1,
+      307.9,
+      260.9
+     ],
+     "why": "snow and tower over the stairs down from the Pso'Xja tower at height 0"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      212.1,
+      299.1,
+      219.9,
+      300.9
+     ],
+     "why": "snow and tower over the stairs down from the Pso'Xja tower at height 40"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      275.1,
+      220.1,
+      276.9,
+      227.9
+     ],
+     "why": "snow and tower over the stairs down from the Pso'Xja tower at height 20"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      187.1,
+      220.1,
+      188.9,
+      227.9
+     ],
+     "why": "snow and tower over the stairs down from the Pso'Xja tower at height 100"
+    },
+    {
+     "op": "cut",
+     "h": 58.5,
+     "box": [
+      251.1,
+      260.1,
+      252.9,
+      264.6
+     ],
+     "why": "the snow over the lower half of the stairs at height 60"
+    },
+    {
+     "op": "cut",
+     "h": -1.5,
+     "box": [
+      267.1,
+      327.4,
+      268.9,
+      331.9
+     ],
+     "why": "the snow over the lower half of the stairs at height 0"
+    },
+    {
+     "op": "cut",
+     "h": -1.5,
+     "box": [
+      300.1,
+      259.1,
+      304.6,
+      260.9
+     ],
+     "why": "the snow over the lower half of the stairs at height 0"
+    },
+    {
+     "op": "cut",
+     "h": 38.5,
+     "box": [
+      212.1,
+      299.1,
+      216.6,
+      300.9
+     ],
+     "why": "the snow over the lower half of the stairs at height 40"
+    },
+    {
+     "op": "cut",
+     "h": 18.5,
+     "box": [
+      275.1,
+      220.1,
+      276.9,
+      224.6
+     ],
+     "why": "the snow over the lower half of the stairs at height 20"
+    },
+    {
+     "op": "cut",
+     "h": 98.5,
+     "box": [
+      187.1,
+      220.1,
+      188.9,
+      224.6
+     ],
+     "why": "the snow over the lower half of the stairs at height 100"
+    }
+   ]
+  }
+ ]
+}
