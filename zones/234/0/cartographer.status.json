@@ -5,49 +5,32 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
     "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "304838ce760ed24179b99cf0ba1c9f47b225ce57",
-    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
-    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+    "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
+    "trim.json": "1163b6b92d34ae032285cd80060cae051a751942",
+    "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-20",
-   "what": "sandbox clean; agent-out took drawing.svg into zones/",
-   "inputs": {
-    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
-    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "304838ce760ed24179b99cf0ba1c9f47b225ce57",
-    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
-    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "ore-street-trench",
-   "text": "Ore Street is a trench at -7 yalms (the shaded floor) with a street-level walkway along its north side. The trench is reached down the plank ramp at [976,723,1037,755], which is open to the street at x 976, and by the stairwell at [1179,742,1214,818]. Four floor-L1 pieces lie over it: the stair crossing at the ramp foot [1037,723,1050,749], the bridge over the west arm [1082,794,1107,806], the walkway and deck over the stairwell passage [1179,757,1214,818], and the bridge over the main trench [1267,819,1293,865]. Their own edges are solid; the trench walls under them are dashed in walls-hidden. svgq reach takes all levels as one plane, so it reports the trench pieces between these edges as islands. The roofs and raised deck around the trench are not floor: they stay paper, as the game map's filled blocks.",
+   "id": "ore-street-levels",
+   "text": "Ore Street has two storeys. The sunken street at -7 runs under the walkways at 0. The bars at x 1037-1050, y 794-806, x 1107-1126, x 1179-1214 and x 1267-1293 are bridges over it, and the dashed lines are the sunken street's walls under them. svgq reach stops at the bridge edges, so its islands there are not real.",
    "applies_to": {
     "box": [
-     960,
-     620,
-     1480,
-     980
+     966,
+     694,
+     1400,
+     955
     ]
    },
    "for": [
@@ -56,17 +39,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "scaffold-decks",
-   "text": "Three wooden scaffold decks, walkable and about 3 to 5 yalms up (pieces P8, P9, P10), are drawn as plain floor-L1 boxes outlined as walls: [939,763,965,802], [554,822,579,876] and [686,1050,724,1076]. The yard and street run on under them. They look like small buildings, but they are platforms; a crate or scaffold landmark would help.",
+   "id": "ore-street-ways-down",
+   "text": "Two ways lead down: the plank ramp from the square at x 966-1024, y 723-749, and the stair in the box at x 1179-1214, y 742-794. People enter the box at x 1196-1212, turn west at its north end and go down between x 1179 and 1195 under the walkway.",
    "applies_to": {
     "box": [
-     550,
-     760,
-     970,
-     1080
+     966,
+     720,
+     1216,
+     822
     ]
    },
    "for": [
@@ -75,17 +58,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "zeruhn-yard-natural",
-   "text": "The Zeruhn Mines yard is bare rock and dirt, so its edges and its raised mounds are natural walls (rm-s-wall, uneven). The game map's filled shapes at [575,920,665,1060] are these mounds.",
+   "id": "cellar-doors",
+   "text": "Doors _6i1, _6i4 and _6i8 open at -7 under a walkway. Only the cellar outlines are open there; the walkway edge above each door stays whole on purpose.",
    "applies_to": {
     "box": [
-     400,
-     700,
-     735,
-     1150
+     1010,
+     638,
+     1332,
+     872
     ]
    },
    "for": [
@@ -94,17 +77,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "depot-passage",
-   "text": "The Depot building is two roof blocks (left as paper) with a raised passage at about 5 yalms between them at y 1008 to 1035. The game map draws this passage as dashed lines through a filled building; here it is open floor. Its east edge has two lines on purpose: the depot floor edge and the street-side face of a thick wall.",
+   "id": "ore-heaps",
+   "text": "The two pens in the miners' yard are fenced heaps of ore, up to about 8 yalm high, and the block at x 694-737, y 794-835 is a smaller one. The game's map fills them as blocks. They are closed on purpose, and they need a landmark or a fill to make sense.",
    "applies_to": {
     "box": [
-     727,
-     870,
-     950,
-     1150
+     564,
+     794,
+     738,
+     1097
     ]
    },
    "for": [
@@ -113,13 +96,18 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "stable-outline",
-   "text": "The chocobo stable (room 261) is drawn as an arched outline from its door _6ib down to y 1268, the dark interior the texture map shows. The data's sub-area box is only the top strip. The plank floor south of it, inside the outer rectangle, is stable floor nobody reaches.",
+   "id": "depot-block",
+   "text": "The Depot is one building: the two blank areas are its block, as on the game's map. The passage at y 1011-1037, 8 yalm up, runs through it and is walked. The game's map dashes this passage; here it is open floor.",
    "applies_to": {
-    "sub_area": "261"
+    "box": [
+     755,
+     874,
+     947,
+     1114
+    ]
    },
    "for": [
     "decorator",
@@ -127,30 +115,169 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "room-259-shape",
-   "text": "Room 259 (east part of the Alchemists' Guild) is drawn as its whole hall [1456,812,1503,877], which the brief lists as floor nobody walks in room 259. The data floor is only a 3.8 yalm² scrap. No door is listed for it, so its outline is closed.",
+   "id": "depot-corridor",
+   "text": "The strip at x 842-909, y 883-993 is raised way behind a gate that nobody reaches. The data shows floor only south of y 947; the rest follows the game's map.",
    "applies_to": {
-    "sub_area": "259"
+    "box": [
+     842,
+     883,
+     909,
+     993
+    ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
+  },
+  {
+   "id": "overhead-trestle",
+   "text": "The game's map draws a trestle at x 810-842 from the oval tower to the Depot. It is overhead: the street runs through under an arch at height 0, so no wall is drawn across. The oval tower at [794,666,857,765] is a landmark still to be drawn.",
+   "applies_to": {
+    "box": [
+     794,
+     666,
+     857,
+     875
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "depot-channel",
+   "text": "The narrow bent strip round the Depot is a dry channel at -4 with pipes, not water. Nobody reaches it.",
+   "applies_to": {
+    "box": [
+     781,
+     874,
+     918,
+     963
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "wooden-decks",
+   "text": "Three wooden decks 3.5 yalm up, each open at its ramp. The game's map leaves them out.",
+   "applies_to": {
+    "box": [
+     552,
+     763,
+     966,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "auction-block",
+   "text": "The auction house block follows the closed building in the data, not the larger slanted block of the game's map: people walk on the platform all round it.",
+   "applies_to": {
+    "box": [
+     991,
+     917,
+     1185,
+     1065
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stable-room",
+   "text": "Room 261 runs on south of the town wall at y 1229, as its floor does in the data. The cliff line is moved south to clear it. The round tower beside it is closed.",
+   "applies_to": {
+    "box": [
+     1120,
+     1147,
+     1313,
+     1305
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "inn-wall",
+   "text": "The town wall north of the inn stands at y 634, 16 px north of the game's map, so that room 271 clears it. Cellar 264 lies under the inn.",
+   "applies_to": {
+    "box": [
+     972,
+     634,
+     1190,
+     720
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "guild-back",
+   "text": "Room 259 is drawn as a full rectangle: its slanting edge in the pictures is only where the cut ran.",
+   "applies_to": {
+    "box": [
+     1452,
+     812,
+     1503,
+     890
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
   },
   {
    "id": "mog-exit",
-   "text": "The Mog Court's east wall is open from y 1039 to 1086 for the residential exit zmrg. The three short passages and the hall past it are left out on purpose.",
+   "text": "The east side of the Mog Court is open over the three doorways of the residential exit. Nothing is drawn beyond it.",
    "applies_to": {
     "box": [
-     1460,
-     1020,
-     1510,
-     1110
+     1470,
+     1030,
+     1486,
+     1095
     ]
    },
    "for": [
@@ -159,56 +286,23 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "context-cuts",
-   "text": "Walls stop at the zone lines: the north tunnel past y 561, the Zeruhn path past x 461 and the South Gate road past y 1267 are context floor only. The bar across the end of the South Gate road is context too.",
-   "applies_to": {
-    "box": [
-     380,
-     400,
-     1110,
-     1360
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
     "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "304838ce760ed24179b99cf0ba1c9f47b225ce57",
-    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
-    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+    "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
+    "trim.json": "1163b6b92d34ae032285cd80060cae051a751942",
+    "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
    },
    "outputs": {
-    "drawing.svg": "e7b94db011c1098eebb86ec6d748671a05fb28b9"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-20",
-   "what": "pipeline run",
-   "inputs": {
-    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
-    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "304838ce760ed24179b99cf0ba1c9f47b225ce57",
-    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
-    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
-   },
-   "outputs": {
-    "drawing.svg": "01fa37b49069fc2d18b8e2e1e442a4d60fa3c038"
+    "drawing.svg": "01cc251b909e42efdfcf632b395a8a46d3257c10"
    }
   }
  ]

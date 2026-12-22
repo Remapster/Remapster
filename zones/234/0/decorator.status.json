@@ -5,51 +5,33 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "e7b94db011c1098eebb86ec6d748671a05fb28b9",
-    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+    "drawing.svg": "01cc251b909e42efdfcf632b395a8a46d3257c10",
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
     "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "304838ce760ed24179b99cf0ba1c9f47b225ce57",
-    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
-    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+    "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
+    "trim.json": "1163b6b92d34ae032285cd80060cae051a751942",
+    "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-20",
-   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
-   "inputs": {
-    "drawing.svg": "01fa37b49069fc2d18b8e2e1e442a4d60fa3c038",
-    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
-    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "304838ce760ed24179b99cf0ba1c9f47b225ce57",
-    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
-    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "gate-pillars-on-wall",
-   "text": "The two South Gate pillars (gate-pillar-w, gate-pillar-e) are gold circles that sit across the gate wall's small caps, as the game map draws them. decor-check reports their fill on walls wall-t4a6cb and wall-t45f2d; this is on purpose.",
+   "id": "auction-label-moved",
+   "text": "The game's map prints South Auction House far to the south-west with a leader over four walls. The label stands on the square just south of the building instead, with a short leader up the middle stair.",
    "applies_to": {
     "box": [
-     990,
-     1230,
-     1085,
-     1265
+     947,
+     1010,
+     1165,
+     1160
     ]
    },
    "for": [
@@ -57,17 +39,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "depot-not-water",
-   "text": "water.webp and the brief mark the north Depot block (about 755-920, 870-1010) as water, but the game map fills it gold as a building with the Depot name. I followed the game map: depot-north is a building fill and no water is drawn on this map.",
+   "id": "auction-roof-lines",
+   "text": "The gold fill is the closed building only. The thin lines round it are the roof outline and its two seams as the game's map draws them; people walk under that roof, so it is not filled.",
    "applies_to": {
     "box": [
-     755,
-     870,
-     922,
-     1010
+     991,
+     917,
+     1185,
+     1030
     ]
    },
    "for": [
@@ -75,17 +57,89 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "shop-leaders-cross-wall",
-   "text": "Deegis's Armour (room 262), Boytz's Knickknacks (263) and Chocobo Stables (261) are closed behind a second line (the shop block's wall wall-te1553, the stable's outer wall wall-t915e2), so each leader crosses that line as well as the room outline. No label spot nearby reaches those rooms across only one line. Deegis's Armour is turned on its side to fit the narrow street west of the shops.",
+   "id": "ore-street-leaders",
+   "text": "The leaders of Deegis's Armour and Boytz's Knickknacks cross Ore Street and the building row north of it, as on the game's map. Both shops are shut in by streets on every side, and the open ground near them is too narrow for the names.",
    "applies_to": {
     "box": [
-     640,
+     1010,
+     530,
+     1340,
+     880
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ore-street-label",
+   "text": "The Ore Street label stands where the game's map prints it. The outlines of rooms 265 and 266 that the label check names lie under the gold fill and do not show.",
+   "applies_to": {
+    "box": [
+     1290,
+     704,
+     1480,
+     794
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "building-row-ends",
+   "text": "The game's map lets the gold building rows fade out to the east. Here they stop at x 1478 with no line. The guild is closed at x 1506, the back of room 259.",
+   "applies_to": {
+    "box": [
+     1370,
+     704,
+     1506,
+     990
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stable-leader",
+   "text": "The Chocobo Stables leader starts low in the stable, off the data floor but inside the drawn outline, so that it does not split the fill (F008).",
+   "applies_to": {
+    "box": [
+     1165,
+     1149,
+     1420,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "game-map-lines-left-out",
+   "text": "Left out on purpose: the stair lines at the South Gate, west of the Depot, on the Ore Street ramp and before the auction house; the pen flourish by the Zeruhn Mines exit; and the small step in the Depot's east side at [884,1061,896,1101], where the data has floor people walk on. The Depot channel is dry, so no water is drawn.",
+   "applies_to": {
+    "box": [
+     400,
      700,
-     1070,
-     1335
+     1200,
+     1260
     ]
    },
    "for": [
@@ -93,60 +147,25 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "gold-on-rooms",
-   "text": "The game map fills the Ore Street shops, the inn, the Alchemists' Guild and the stable gold, so rooms 260, 261, 262, 263, 265, 266, 267 and 271 carry a gold fill set 4 px inside their outlines. The lower rooms 264, 268, 269 and 270 have none. The auction house fill covers only the U-shaped building block inside wall-tcb21a, not the walled terrace around it.",
-   "applies_to": {
-    "box": [
-     980,
-     640,
-     1460,
-     1270
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "drawing.svg": "e7b94db011c1098eebb86ec6d748671a05fb28b9",
-    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
+    "drawing.svg": "01cc251b909e42efdfcf632b395a8a46d3257c10",
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
     "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "304838ce760ed24179b99cf0ba1c9f47b225ce57",
-    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
-    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
+    "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
+    "trim.json": "1163b6b92d34ae032285cd80060cae051a751942",
+    "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
    },
    "outputs": {
-    "decor.svg": "8a5ccefe288a3c9742d3264f65ee675d4c27bfe6",
-    "labels.json": "874e7f1cb59f527e372973433b94476c2770456e"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-20",
-   "what": "pipeline run",
-   "inputs": {
-    "drawing.svg": "01fa37b49069fc2d18b8e2e1e442a4d60fa3c038",
-    "edges.geojson": "e77ff404f2bb59a500abbed046ee75ec1608fe48",
-    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "304838ce760ed24179b99cf0ba1c9f47b225ce57",
-    "trim.json": "85da9c436da3f1d18b925208bc4239abcf370e80",
-    "walkable.geojson": "7443d6a00ecd9e8d37a3835e77a28204762b9506"
-   },
-   "outputs": {
-    "decor.svg": "7299907bdef8b84f8c28b2f7a1ba80877f74a655",
-    "labels.json": "a55e59219400e6b8d8126e19a19ba0191fbea51c"
+    "decor.svg": "1499fa1e4ac79f7a983f342700bcce144a5a1e83",
+    "labels.json": "cd22e2403124cdf010a50091a6e40a664041b9b7"
    }
   }
  ]

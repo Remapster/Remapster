@@ -1,11 +1,11 @@
-# Review 2, map 234 (Bastok Mines)
+# Review 1, Bastok Mines (234/0)
 
-All eight findings from review 1 are fixed. There is one new low finding (a 7 px gap in the walkway edge above cellar door _6i1).
+Five findings, all low. Nothing sends the map back.
 
-What I am unsure of:
+Unsure of:
 
-- **Reach still reports the Ore Street trench as islands.** It splits the trench at every bridge's solid side edges (the stair bar floor-107, floor-14, floor-15, floor-108). The cartographer says reach treats all levels as one plane. On the map the trench reads as one street running on under the bars, and the ramp at x 976 is open, so I closed F002. If reach is meant to understand floor-L1 bars, this needs a look by the owner, not the cartographer.
-- **The stairwell at [1179,742,1214,818].** The new deck, landing and stairs are plausible, but I could not tell from above exactly where the stair top is. I took the cartographer's account (walkway to deck to landing, then down south under the deck).
-- **The cellar door gap (new, low).** I read _6i1 as a door at -7 under the walkway, so the walkway edge above it should be continuous. If the cellar is in fact entered from the walkway down a stair, the gap is right.
-- **Chocobo leader anchor.** It is now off the small data floor of room 261 but inside the drawn stable outline. I accepted that, given the stable-outline handoff.
-- Still open from review 1: the doubled lines round the Zeruhn mound, and the South Auction House label sitting about 80 px from the building. I left both as remarks.
+- **Tone of Ore Street.** The sunken street (-7) and the walkways (0) have one tone. The game's map does the same, so I kept it low. I did not try the tone values I propose; the cartographer should look at the preview.
+- **South Auction House.** The game's map fills the whole roof gold. Here only the closed building is gold and the roof is thin lines, because people walk under the eaves. I accepted the decorator's reason; a person may prefer the game map's look.
+- **Leaders of Deegis's Armour and Boytz's Knickknacks** cross 6 and 8 lines by the report. They run as on the game's map, and I found no clear ground nearer for the names, so I raised nothing.
+- **Reach, lint and drops.** Reach's 24 islands are bridge edges, closed blocks and ways behind gates. Lint's loose ends are stair cheeks, open yard walls, cliff ends and deck openings. The drops beside walked floor that I looked at are roofs, goods, parapets and edges inside the guild.
+- **Depot stairway.** The line across it at y 1092 is a wooden gate in the 3D view.

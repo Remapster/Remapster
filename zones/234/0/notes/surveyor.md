@@ -1,15 +1,22 @@
-# Bastok Mines (234), map 1: survey, round 1
-
-No notes and no findings this round.
+# Bastok Mines, 234/0: survey
 
 ## Layers
-- **L0**: the town streets at about 0 and the ground-floor shops and rooms. Cut 3 yalms over the floor, which takes away roofs, the ring of rock walls, and the raised Ore Street deck over the shops. The -7 passages and the 5.7 deck are excluded from its target.
-- **L1**: the passages and cellar rooms at -7 under Ore Street (sa264, sa268, sa269, sa270, and the cellar of sa260). Cut 3 yalms over that floor.
-- **L2**: the raised Ore Street deck and walkways at about 5.7 (main zone, box [240,160,352,226]). This is the filled Ore Street block on the game's map.
+- **street**: the whole town at street height, with the Ore Street walkways and the shops at 0. Roofs are cut 3 yalm over the floor.
+- **lower**: only the sunken part of Ore Street at -7, its ramp and stairs, and the shops that open onto it. It needs its own layer because walkways, plank bridges and three upper rooms lie over it.
 
-Cover passes: L0 98.8%, L1 98.7%, L2 100%, all floor 98.8%.
+## Cover
+Passes: street 98.9%, lower 98.5%, all floor 98.9%. Rooms under 95%: 270 (93%) and 264 (94%), both only a rim under their own walls.
+The largest part still hidden is the ground under three wooden platforms (about 100 square map units).
+
+## Choices
+- The shop roofs beside Ore Street are marked as no floor (671 square map units). Without this the street layer fails.
+- The oval tower in the north is kept, since the game map draws it and it hides no walked floor.
+- The auction house roof is removed: with it kept, the cover fell to 97.7%.
+- Tracing settings are the defaults.
+
+## Notes and findings
+None for this round.
 
 ## Unsure
-- The wooden scaffolds in the Depot and Zeruhn yards are kept as floor, so the yard under them stays hidden (about 0.6% of L0). If the reviewer prefers, they could be marked `notfloor` and dropped.
-- The L1 and L2 pictures show more than their targets (see handoff `three-storeys-ore-street`).
-- Eight rooms are at 92 to 95%. Only wall-rim strips are hidden.
+- That nobody can get onto the shop roofs: judged from the 3D view and from finding no stair, not tested in the game.
+- Whether the auction house reads better with its roof, as on the game map. That would hide the platform under the eaves.
