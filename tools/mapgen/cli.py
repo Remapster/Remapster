@@ -280,6 +280,7 @@ def main(argv=None):
     p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator', 'reviewer'],
                    help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21); '
                    'notes add: whose notes (reviewer: for the reviewer to check, SPEC 27)')
+    p.add_argument('--step', action='store_true', help=argparse.SUPPRESS)       # `run` as a step of `wait`
     p.add_argument('--by', help='notes approve, notes pending, notes add, review, fresh, accept, reruns, decide, findings reply: who records it')
     p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why; '
                    'decide: the decision')
@@ -475,11 +476,12 @@ def main(argv=None):
         if page and (page[1] or a.stage == 'wait'):
             print(f'ui: {page[0]}', flush=True)
         if a.stage == 'run':
-            code, lines = run.run(b, launcher=how, done=a.done, by=a.by or 'runner', heavy=run.heavy_lock(bundle=b))
+            code, lines = run.run(b, launcher=how, done=a.done, by=a.by or 'runner', heavy=run.heavy_lock(bundle=b),
+                                  person=not a.step)
             print('\n'.join(lines), flush=True)
             return code
         import subprocess                         # each step in its own process: what it loaded goes with it
-        step = [sys.executable, '-m', 'tools.mapgen', 'run', b.map, *(['--by', a.by] if a.by else [])]
+        step = [sys.executable, '-m', 'tools.mapgen', 'run', b.map, '--step', *(['--by', a.by] if a.by else [])]
         return run.wait(b, lambda: subprocess.run(step, stdin=subprocess.DEVNULL).returncode)
     if a.stage == 'timings':
         from . import run

@@ -35,6 +35,8 @@ At most `maxAgents` role agents work at once on this PC, over all runs. A run ov
 
 An agent that crashes is retried by itself, up to `agentRetries` times and ahead of the runs that wait, as long as `./mg wait` runs: after a reboot start it again. To stop a run on purpose, use `./mg stop <map>`; a killed agent counts as crashed.
 
+At a usage limit all runs of the account wait and go on by themselves after the reset; `./mg wait` and `./mg config` say when. Leave `./mg wait` running. To go on sooner, for example after a change of the account, use `./mg run <map>`.
+
 Both commands can be stopped and run again at any time. Never wrap them in the machine's heavy lock: they take it themselves.
 
 **Agents started by hand** (Windows, Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Note the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When an agent has finished: `./mg advance <map> --done <role>`, which prints the next one.
@@ -45,7 +47,7 @@ Both commands can be stopped and run again at any time. Never wrap them in the m
 
 | stop | do |
 |---|---|
-| a session failed (a usage limit, a login, or its last retry) | fix the cause or wait, then `./mg run <map>`: the session goes on |
+| a session failed (a login, or its last retry) | fix the cause, then `./mg run <map>`: the session goes on |
 | the data stages failed | read the error; often a missing install or too little memory (`./mg doctor`). Then `./mg run <map>` |
 | no owner to commit as, or git refuses the commit | fix git or `local.settings.json`, then `./mg run <map>` |
 | a stage used its 3 extra runs, or a review was sent too often | you decide: send the role back for more runs (`./mg reruns <map> --cap N --by YOU`; N is the new total per stage and review loop, not an addition: 3 at first, so 5 allows two more), or accept a surveyor's trim as it is, with your reason (`./mg accept <map> surveyor --by YOU --why W`). The pull request says which, and that it was you |

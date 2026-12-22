@@ -48,6 +48,8 @@ import time
 
 from . import sandgit as SG
 from . import config as C
+from . import limits as L
+from . import places as PL
 
 log = logging.getLogger('mapgen.progress')
 
@@ -389,8 +391,9 @@ def ask(role, text, model, cwd, alive=lambda: True, timeout=TIMEOUT, own=None):
         notes = read_notes(got.get('result'))
     except (OSError, ValueError) as e:
         err = str(e)[:300]
+    hit = L.found(got, err) if err else None
     return notes, {'model': model, 'ms': round((time.time() - t0) * 1000), 'cost_usd': got.get('total_cost_usd'),
-                   'ok': notes is not None, **({'error': err} if err else {})}
+                   'ok': notes is not None, **({'error': err} if err else {}), **({'hit': hit} if hit else {})}
 
 
 # ---- the timer ------------------------------------------------------------------------------------------------------------
@@ -411,6 +414,7 @@ class Timer:
         os.makedirs(self.cwd, exist_ok=True)
         self.last = job['base']                   # the commit the next change is seen against
         self.heard, self.own = time.time(), None  # up to when the role's sentences were used, and the last one
+        self.seen = job.get('seen', 0)            # the lines of progress.jsonl when the session began
         self.torn = self.noted = None             # the tree left out as half written; (tree, notes, by) not committed yet
 
     def git(self, *args):
@@ -485,6 +489,11 @@ class Timer:
         with open(os.path.join(j['root'], FILE), 'a', encoding='utf-8') as fh:
             fh.write(line)
 
+    def overtaken(self):
+        """mg has said something of the role since this session began (it crashed, it waits for a usage limit): that is
+        the status then, and the last picture's note is not shown after it."""
+        return any(x.get('by') == 'mg' and x.get('role') == self.job['role'] for x in read(self.job['root'])[self.seen:])
+
     def said(self):
         """The role's own newest sentence since the last note, or None."""
         from .run import transcript
@@ -498,7 +507,7 @@ class Timer:
         tree = self.tree()
         if tree == self.git('rev-parse', f'{self.last}^{{tree}}').strip():
             own = self.said()
-            if own:
+            if own and not self.overtaken():
                 self.heard, self.own = at, own
                 self.write('note', at, note=own, doing=own, by='role', commit=None)
             return None
@@ -510,8 +519,11 @@ class Timer:
             notes, model, own, aside = None, self.job.get('model'), self.said(), side(files)
             if own and (aside or end):
                 notes = (own, own)
-            elif model and not aside and not end:
+            elif model and not aside and not end and not PL.limited(self.job.get('repo', '.'), model=model):
                 notes, call = ask(self.job['role'], digest(told(files)), model, self.cwd, self.alive, own=own)
+                hit = call.pop('hit', None)
+                if hit:                           # no more calls till it is over, and no run starts into it
+                    PL.limit_hit(self.job.get('repo', '.'), L.account(), hit)
                 self.write('call', at, **call)
                 if not self.alive():
                     raise Skip('the session ended')
@@ -524,7 +536,7 @@ class Timer:
         new = self.git('commit-tree', tree, *(x for p in parents for x in ('-p', p)), '-m', note).strip()
         self.git('update-ref', self.ref, new, had or '0' * len(new))
         self.last, self.noted, self.heard = new, None, at
-        self.write('note', at, note=note, doing=doing, by=by, commit=new)
+        self.write('note', at, note=note, doing=None if self.overtaken() else doing, by=by, commit=new)
         return new
 
 
@@ -576,7 +588,7 @@ def start(bundle, role, base, repo='.'):
             return None
         job = {'root': os.path.abspath(bundle.root), 'folder': os.path.abspath(S.folder_of(bundle, role)), 'role': role,
                'session': SN.role_doc(SN.load(bundle), role).get('session'), 'round': e.get('round', 1), 'part': e.get('part', 1), 'stem': SN.stem(role, e), 'base': base,
-               'model': model, 'every': every, 'pid': e['pid'], 'pid_start': e['pid_start'],
+               'repo': os.path.abspath(repo), 'seen': len(read(bundle.root)), 'model': model, 'every': every, 'pid': e['pid'], 'pid_start': e['pid_start'],
                'done': os.path.abspath(SN.done_path(bundle, role))}
         code = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         with open(os.path.join(bundle.root, SN.SESSIONS, 'progress.log'), 'a', encoding='utf-8') as fh:

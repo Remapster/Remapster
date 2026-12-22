@@ -13,7 +13,8 @@ The tickets of retries come before all others, in the order of the crashes.
 
 A run may start when fewer sessions than its own limit are at work, in the order of the tickets. Workspaces may have
 different limits: each counts all sessions and keeps to its own, and one held back only by its own lower limit holds up
-nobody behind it.
+nobody behind it. A run whose account is at a usage limit (limits.py) waits with its ticket and holds up nobody either;
+after the reset the tickets go in their order.
 """
 import contextlib
 import json
@@ -21,6 +22,7 @@ import os
 import time
 
 from . import config as C
+from . import limits as L
 
 FOLDER = '/tmp/remapster-agents'
 POLL = 1.0                                  # seconds between two looks for a place
@@ -91,6 +93,28 @@ def _drop(top, root):
     return None
 
 
+def limit_hit(repo, who, hit):
+    """Note the usage limit `hit` (limits.found) of the account for every run of the machine. Returns its entry."""
+    top = folder(repo)
+    with _mutex(top):
+        entries, x = L.add(L.load(top), who, hit)
+        L.save(top, entries)
+    return x
+
+
+def limit_over(repo, who, model, since):
+    """A session of the account that started at `since` completed."""
+    top = folder(repo)
+    if os.path.exists(os.path.join(top, L.FILE)):
+        with _mutex(top):
+            L.save(top, L.without(L.load(top), who, model, since))
+
+
+def limited(repo='.', who=None, model=None):
+    """The entry of the usage limit that holds up the account (and model) now, or None."""
+    return L.active(L.load(folder(repo)), who or L.account(), model)
+
+
 def look(repo='.'):
     """{working: [ticket], waiting: [ticket, the next first]} of the machine now."""
     try:
@@ -124,17 +148,27 @@ class Place:
         self.fh.write(json.dumps(self.about))
         self.fh.flush()
 
-    def turn(self, limit):
-        """Take the place if it is this ticket's turn. Returns (whether it did, sessions at work, runs ahead)."""
+    def turn(self, limit, hurry=False):
+        """Take the place if it is this ticket's turn. Returns (whether it did, sessions at work, runs ahead, the usage limit
+        that holds it up or None). `hurry`: a person wants it to try in spite of one."""
         with _mutex(self.top):
-            found = _scan(self.top)
+            found, known, now = _scan(self.top), L.load(self.top), self.about
+            held = lambda x: None if x.get('hurry') else L.active(known, x.get('account'), x.get('model'))
+            if 'account' in now:
+                now['account'] = L.account()      # another login since the last look
+            now['hurry'] = hurry
+            usage = held(now)
             n = sum(x['state'] == WORKING for x in found)
-            ahead = sum(x['name'] < self.name and (x['state'] == KEPT or x['state'] == WAITING and
-                                                   x.get('limit', limit) > min(n, limit - 1)) for x in found)    # not those that only a lower limit of their own holds back
-            go = n + ahead < limit
-            if go or self.about.get('limit') != limit:
-                self._put(limit=limit, **({'state': WORKING, 'since': time.time()} if go else {}))
-            return go, n, ahead
+            ahead = [x for x in found if x['name'] < self.name and (
+                x['state'] == KEPT or x['state'] == WAITING and x.get('limit', limit) > min(n, limit - 1) and not held(x))]
+            # (not those that only a limit of their own holds back)
+            tries = L.untried(known, now.get('account'), now.get('model'))        # one tries whether it is over: the first
+            go = not usage and n + len(ahead) < limit and (hurry or not tries or not any(
+                x['state'] == WAITING and x.get('account') == now['account'] for x in ahead))
+            if go and known:
+                L.save(self.top, L.probed(known, now.get('account'), now.get('model')))
+            self._put(limit=limit, usage=usage and L.text(usage), **({'state': WORKING, 'since': time.time()} if go else {}))
+            return go, n, len(ahead), usage
 
     def owner(self, pid):
         """The session's process has the ticket now."""
@@ -146,27 +180,30 @@ class Place:
         self.fh.close()
 
 
-def take(repo, about, waits=lambda n, limit, ahead: None, first=None, look=lambda: None):
+def take(repo, about, waits=lambda n, limit, ahead: None, first=None, look=lambda: None, usage=lambda x: None,
+         hurry=lambda: False):
     """A Place for a session, once it is its turn; None where there are no locks (Windows). `about`: what the ticket says
-    ({map, role, round, root, repo}). `first`: for a retry, when its session crashed (time_ns); it goes before all who wait.
-    `waits` is called once if there is none free, and `look` before every look: what it raises ends the wait. The limit is read again at every
-    look: a change of it holds at once."""
+    ({map, role, round, root, repo}, and account and model where a usage limit counts). `first`: for a retry, when its session crashed (time_ns); it goes before all who wait.
+    `waits` is called when it begins to wait for a place, `usage` with the entry when it begins to wait for a usage limit,
+    and `look` before every look: what it raises ends the wait. `hurry()`: try in spite of a usage limit. `maxAgents` is
+    read again at every look: a change of it holds at once."""
     try:
         import fcntl                              # noqa: F401
     except ImportError:
         return None
-    limit, told = C.value(repo, 'maxAgents'), False
+    limit, told = C.value(repo, 'maxAgents'), None
     look()
     place = Place(folder(repo), dict(about), first)
     try:
         while True:
             look()
-            go, n, ahead = place.turn(limit)
+            go, n, ahead, x = place.turn(limit, hurry())
             if go:
                 return place
-            if not told:
-                waits(n, limit, ahead)
-                told = True
+            why = ('usage', x['until']) if x else 'place'
+            if why != told:
+                usage(x) if x else waits(n, limit, ahead)
+                told = why
             time.sleep(POLL)
             with contextlib.suppress(C.Bad):      # a file being edited: the limit it had
                 limit = C.value(repo, 'maxAgents')
