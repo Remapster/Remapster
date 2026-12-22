@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "232/0",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -51,6 +51,52 @@
     "I-11": "No floor; the top edge holds the end of the auction square's south wall. Clean."
    },
    "summary": "A faithful, readable drawing of Port San d'Oria. The docks, pier, agency square, cargo deck with its two rooms, the ramps and the auction square all follow the floor and the game map, and every door and both exits are open. Labels sit where the game map prints them. Only one low blemish is left, for compose: uneven tone on flat floor."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T10:11Z",
+   "reviewed": {
+    "decor.svg": "60ee2a1b0cf2e44c7144b57b296fac5592695690",
+    "drawing.svg": "b53479ceff5ae5d2dc044e4466b571a87a68692f",
+    "labels.json": "644e0aed20ae863d1c6e492acc7e0a4c7cef945e",
+    "map.svg": "6881525c1b19514e38038d5bdbdafbbae664255c"
+   },
+   "coverage": {
+    "G-3": "pier end and the west landing stage closed and clean, water fades out west and north",
+    "H-3": "pier end and east landing stage right; the stage's south wall lies on the grid line at y 448",
+    "G-4": "west side of the pier straight and whole, water fades to the west",
+    "H-4": "east side of the pier whole, water even; top edge shares the grid line with the landing stage's wall",
+    "J-4": "the dock's east wall ends free where its ledge ends, the water fades beside it: fine",
+    "I-5": "even water; the low pier's end is open for the gangway door _6gs, as handed on",
+    "J-5": "east wall straight; Airship Docks stands beside it, clear of all lines, and still reads as the dock's name",
+    "G-5": "pier's west side and its jog follow the floor, water fades out; the agency leader crosses cleanly",
+    "H-5": "low pier, ramp lines and water agree with heights and the game's map",
+    "G-6": "west bulge of the square right; only crates there, no line needed",
+    "H-6": "agency gold, open at its four doors, rope marked in the south; the blocked strip north of it looks open",
+    "J-6": "one straight line for the dock's east wall, water even up to it",
+    "J-7": "east wall straight; its small buttresses rightly left out",
+    "G-7": "quay wall right, pub in place and open at _6g0, but drawn thinner than the game's map draws it",
+    "H-7": "dock corner by the square joins, water even",
+    "G-8": "quay wall whole below the pub; both cargo leaders cross it as on the game's map",
+    "H-8": "small jetty closed and right; the Cargo Room A leader passes 4 px under the dock wall for 13 px, close but within the rule",
+    "G-9": "west passage joins the quay and the small hall, both sides whole",
+    "H-9": "gallery edges solid over Cargo Room B, quay wall dashed under it, room outline clear; the line reach names at (1017,1178) is the deck's edge over the room, not a shut way",
+    "I-8": "quay's east end, dock wall and passage mouth right and joined",
+    "J-8": "north-east corner of the quay closed, passage smooth, Magicmart square with its room in place and leader on its floor",
+    "I-9": "curved passage from quay to landing to gallery is open all the way; the line at (1102,1178) that reach names is the landing's edge over Cargo Room A",
+    "J-9": "passages, the branch to the Magicmart and its door _6g5 all open; the 6 px gap lint names is that door",
+    "F-9": "small hall and the neck to the gate closed and joined, as on the game's map",
+    "F-10": "gate hall right, exit to Northern San d'Oria open with a fading way beyond",
+    "G-10": "passage to the auction square smooth and joined on both sides",
+    "J-10": "residential gate hall closed and joined, neck open",
+    "K-10": "gate open to the Residential Area, no way drawn beyond as the rule asks, arrow starts clear of it",
+    "H-10": "square, both cargo doors and the terrace front right, its free ends are the stairs; the south wall hides under the grid line at y 1344",
+    "I-10": "east side of the square and the terrace mirror the west; same south wall under the grid line",
+    "H-11": "empty but for the auction house leader, which ends on the terrace",
+    "I-11": "empty paper, right; the wall at its top edge lies under the grid line"
+   },
+   "summary": "A clear and faithful map of Port San d'Oria: every place can be reached, all 11 doors and both exits are open, and floors, levels, water and names agree with the data and the game's map. Three low blemishes are left: the blocked strip north of the agency is not marked, the pub and the cargo rooms are drawn weaker than on the game's map, and two walls hide under grid lines."
   }
  ],
  "findings": [
@@ -85,6 +131,103 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "decorator",
+   "cell": "H-6/b1",
+   "box": [
+    960,
+    717,
+    1062,
+    729
+   ],
+   "ids": [
+    "agency-rope"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "Nothing shows that the strip north of the agency is blocked",
+   "text": "The strip between the agency's north wall and wall-t634a1 (y 717 to 729) looks like an open way from the square to the yard and the airship pier. The walkable floor stops at both ends of it: a pillar and barrels stand at x 960 to 974, a pillar, a crate and barrels at x 1043 to 1062. The south side has the same case and is marked by agency-rope. Right would be a small plain mark of the same kind at the strip's west end, such as the pillar and barrels as simple outlines, so that a player goes through the agency. No wall is needed.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "decorator",
+   "cell": "G-7/c4",
+   "box": [
+    854,
+    922,
+    907,
+    973
+   ],
+   "ids": [
+    "floor-14",
+    "floor-16",
+    "floor-17"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The pub and the cargo rooms lack the ink outline of the game's map",
+   "text": "The game's map draws the Rusty Anchor Pub as a square in the same ink line as Regine's Magicmart and the agency, and the walls of Cargo Rooms A and B in ink where they lie south of the gallery (y 1178 and on). Here only the thin room outlines floor-14, floor-16 and floor-17 stand on plain paper, much weaker than the two shops that have the landmark outlines magicmart and agency-outline. Right would be landmark outlines with rm-s-building and no gold fill: along floor-14, open at door _6g0 (907, 943 to 951), and along the cargo rooms' side walls and south ends below the gallery, open at doors _6g3 and _6g4. Under the gallery the thin lines are fine. Also in: G-8, H-9, H-10, I-9, I-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "cartographer",
+   "cell": "H-10/b4",
+   "box": [
+    960,
+    1340,
+    1178,
+    1348
+   ],
+   "ids": [
+    "wall-t6282b",
+    "wall-tbe520",
+    "wall-tddd2b",
+    "floor-10",
+    "wall-t7b14d",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The auction square's south wall lies exactly under a grid line",
+   "text": "The level runs of wall-t6282b (x 962 to 1030) and wall-tbe520 (x 1107 to 1176) are at y 1344, where the grid has a line, and the grid is drawn over the walls: only a thin dark fringe is left, and the square seems to have no south wall there. Right would be these runs 3 or 4 px off the grid line, with the ends of wall-tddd2b and the edge of floor-10 moved with them so that all still meet. Also in: I-10, and H-3, where the south side of the landing stage (wall-t7b14d and floor-1, x 976 to 1039) is at y 448 on a grid line in the same way.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
