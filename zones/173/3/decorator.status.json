@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5b4906f70577f7704b0688abc9d602dfded1e0f4",
+    "edges.geojson": "c92ff2aa6f0fc5cd53e9155a88a7ac41370cc6c8",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "458efd0fba235411b210d1f2de91f7e20ee2a2d3",
+    "trim.json": "1b24953c293e9713204b0f4fa77e7babb9b3b9de",
+    "walkable.geojson": "47496cc1ce509c34315064bbb0246c3f0e0b8c44"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pools-beyond-game-map",
+   "text": "The game's map draws one pool only, on the north side of the north-east chamber. The other twelve are in the texture map and the water data and are drawn on purpose, filled up to the floorplan's shore lines.",
+   "applies_to": {
+    "box": [
+     660,
+     718,
+     1456,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pits-dark-fill",
+   "text": "The four dark shapes near x 1280 are deep pits, not water and not rocks. The game's map draws them as grey shapes; the solid dark fill is on purpose.",
+   "applies_to": {
+    "box": [
+     1252,
+     855,
+     1308,
+     1064
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game's map prints no name but the title, and the brief lists no exits or named places. The four open ends lead to other maps of the same zone, and no file here says which.",
+   "applies_to": {
+    "box": [
+     640,
+     700,
+     1520,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "5b4906f70577f7704b0688abc9d602dfded1e0f4",
+    "edges.geojson": "c92ff2aa6f0fc5cd53e9155a88a7ac41370cc6c8",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "458efd0fba235411b210d1f2de91f7e20ee2a2d3",
+    "trim.json": "1b24953c293e9713204b0f4fa77e7babb9b3b9de",
+    "walkable.geojson": "47496cc1ce509c34315064bbb0246c3f0e0b8c44"
+   },
+   "outputs": {
+    "decor.svg": "78eeac8610e853b2318c92bfdba236644887720e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
