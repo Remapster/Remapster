@@ -114,7 +114,8 @@ class Ignored(unittest.TestCase):
             'extract/texturemap.street.webp', 'extract/walls.svg', 'extract/floor.geojson', 'extract/water.webp',
             'geometry.json', 'geometry/kept.npz', 'collision.npz', 'scene.pkl', 'connections.json', 'nav/main.spans.npz',
             'nav/reach.json', 'render/R0_L0.png', 'render/cut_L0.npy', 'heights/L0.npy', 'ref/art.png', 'ref/game.png',
-            'water.webp', 'walls.svg', 'views/a.webp', 'agent-in/texturemap.L0.webp', 'made/refs.json', '1.DAT', '1.dat')
+            'water.webp', 'walls.svg', 'views/a.webp', 'agent-in/texturemap.L0.webp', 'made/refs.json', '1.DAT', '1.dat',
+            'renders/texturemap.webp', 'renders/a.webp', 'renders/map.png', 'renders/sub/map.webp', 'extract/renders/map.webp')
 
     def ignored(self, paths):
         r = subprocess.run(['git', 'check-ignore', '--no-index', '--stdin'], cwd=REPO, input='\n'.join(paths),
@@ -131,5 +132,5 @@ class Ignored(unittest.TestCase):
         self.assertGreater(len(paths), 200)
         self.assertEqual(self.ignored(paths), set())
         own = [f'zones/9/3/{n}' for n in ('frame.json', 'heightmap.L0.webp', 'heightmap.L0.json', 'walkable.geojson',
-                                          'drawing.svg', 'decor.svg', 'map.svg', 'trim.json', 'notes/surveyor.md')]
+                                          'drawing.svg', 'decor.svg', 'map.svg', 'trim.json', 'notes/surveyor.md', 'renders/map.webp')]
         self.assertEqual(self.ignored([*own, 'zones/9/zone.json']), set())

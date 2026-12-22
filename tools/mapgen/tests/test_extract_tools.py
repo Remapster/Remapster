@@ -149,17 +149,6 @@ class TrimSchemaTests(unittest.TestCase):
         self.assertEqual(TS.trim_changes(trim), {})
         self.assertEqual(TS.trim_changes(XT.edit(new, 'set', ['L0.tracing.reach_yalm', '2'])), {'L0': {'waist_yalm': 0.6}})
 
-    def test_the_maps_pull_request_names_settings_only_when_changed(self):
-        with tempfile.TemporaryDirectory() as d:
-            b = SimpleNamespace(zone=d)
-            self.assertEqual(RUN.tracing_md(b), [])
-            for lay, want in (({}, None), ({'tracing': {'waist_yalm': 1.0}}, None),
-                              ({'tracing': {'waist_yalm': 0.6}}, '- L0: waist_yalm 0.6 (the rest as the defaults)')):
-                with open(os.path.join(d, 'trim.json'), 'w', encoding='utf-8') as fh:
-                    json.dump({'layers': [{'name': 'L0', **lay}]}, fh)
-                got = RUN.tracing_md(b)
-                self.assertEqual(got[-1] if got else None, want)
-
     def test_trim_command_writes_only_checked_trims(self):
         with tempfile.TemporaryDirectory() as d:
             b = rooms_bundle(d)

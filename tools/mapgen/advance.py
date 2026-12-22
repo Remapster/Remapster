@@ -18,7 +18,7 @@ same step for a coordinator that starts the agents by hand (the fallback, the on
 Nothing waits for a decision: an attempt agent-out refuses (a missing or broken output, a trim that fails its cover)
 goes back to the same session with the refusal verbatim, and a compose that fails goes to the role whose file it could
 not read, then through every later role again. After review.RERUNS extra runs it stops for the coordinator. When the review
-loop ends, the review sheets and the PR's text are made (`wrap_up`); `mapgen check <map>`, a report for the owner, runs
+loop ends, the map's picture and the PR's text are made (`wrap_up`); `mapgen check <map>`, a report for the owner, runs
 only when asked for. Every step's time goes into
 run.json.
 """
@@ -614,27 +614,26 @@ def settle(bundle, what, out, repo='.', by='runner'):
 
 
 def report(bundle, name, repo='.'):
-    """`mapgen check` or `sheets` on the map, in a process of its own."""
+    """`mapgen check` or `picture` on the map, in a process of its own."""
     return subprocess.run([sys.executable, '-m', 'tools.mapgen', name, bundle.map], cwd=repo, capture_output=True,
                           text=True, stdin=subprocess.DEVNULL)
 
 
 def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
-    """The end of a run (B.4): the review sheets, whose failure stops nothing, the PR's text in <run>/pr/, and run.json's
-    end. Opening the pull request is the coordinator's."""
+    """The end of a run (B.4): the map's picture, whose failure stops nothing, the PR's text in <run>/pr/, and run.json's
+    end (`ends`: when, each time). Opening the pull request is the coordinator's."""
     from . import session as SN
-    from . import sheets
     from .run import write_pr
-    for name in ('sheets',):                      # not under the heavy lock: 0.4 GB for a town, 1.7 GB for 112, the largest
-        with light(heavy)() if _several(bundle, repo) else contextlib.nullcontext():      # but where many maps may end together
-            t0 = time.time()
-            r = report(bundle, name, repo)        # a process of its own: its memory goes with it
-        SN.step(bundle, name, t0, ok=r.returncode == 0)
-        said = (r.stdout if r.returncode == 0 else r.stderr).strip().splitlines()[-1:] or ['']
-        out.append(f'{name}{"" if r.returncode == 0 else " failed"}: {said[0]}')
-    folder = os.path.relpath(sheets.folder(bundle, repo), repo)
-    h = commit(bundle, 'review sheets', repo, [folder] if os.path.isdir(os.path.join(repo, folder)) else [])
+    with light(heavy)() if _several(bundle, repo) else contextlib.nullcontext():        # where many maps may end together
+        t0 = time.time()
+        r = report(bundle, 'picture', repo)       # a process of its own: its memory goes with it
+    SN.step(bundle, 'picture', t0, ok=r.returncode == 0)
+    said = (r.stdout if r.returncode == 0 else r.stderr).strip().splitlines()[-1:] or ['']
+    out.append(f'picture{"" if r.returncode == 0 else " failed"}: {said[0]}')
+    h = commit(bundle, 'picture', repo)
     if h:
-        out.append(f'committed {h} as the owner: review sheets')
-    SN.set_state(bundle, 'ended', end={'at': SN.now(), 'how': R.record(bundle)['loops'][-1]['end']['how']})
+        out.append(f'committed {h} as the owner: picture')
+    at = SN.now()
+    SN.set_state(bundle, 'ended', end={'at': at, 'how': R.record(bundle)['loops'][-1]['end']['how']},
+                 ends=[*SN.load(bundle).get('ends', []), at])
     out.append(f'the PR\'s text: {write_pr(bundle)}')

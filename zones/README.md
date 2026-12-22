@@ -26,6 +26,8 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   labels.json                the decorator's labels (ornament entries; in px when it says "units": "px")
   map.svg                    the composed map, committed after review
   map.png                    map.svg rendered by compose                not in git (rebuilt)
+  renders/map.webp           the composed map cropped to the drawing with its labels, 2048 px: the picture the pull requests
+                             show (`mg picture`). Nothing else goes in this folder (SPEC 21)
 ```
 
 Rebuilt from the DATs, so never here: they go to the map's cache folder in the work root, `<work root>/cache/<zone>/<id>/`
@@ -43,9 +45,9 @@ Rebuilt from the DATs, so never here: they go to the map's cache folder in the w
 Rules:
 
 - **Map directories.** Every per-map file goes in `<id>/`, even for a zone with one map. Until 2026-12-22 the folders were `map<n>/`, with Remapster's number.
-- **Images.** Every image here is lossless WebP. Any image over 16383 px a side (in practice the texture maps at scale 3 and below) is tiled as `<name>.<row>_<col>.webp`, for example `texturemap.L0.0_1.webp`, and its sidecar lists the tiles. Every image has a sidecar `<name>.json` with its frame and resolution, and for a height map that level's min and max height in yalm.
+- **Images.** Every image here is lossless WebP. Any image over 16383 px a side (in practice the texture maps at scale 3 and below) is tiled as `<name>.<row>_<col>.webp`, for example `texturemap.L0.0_1.webp`, and its sidecar lists the tiles. Every image but `renders/map.webp` has a sidecar `<name>.json` with its frame and resolution, and for a height map that level's min and max height in yalm.
 - **Levels.** A level with no floor gets no file of any kind.
-- **Committed**: `zone.json`, `frame.json`, the geojsons, `trim.json`, the notes, status and findings files, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg`. Stages write them deterministically (sorted keys, floats rounded to 3 places, the same WebP settings), so a rerun leaves no diff. Nothing here shows Spalose's art.
+- **Committed**: `zone.json`, `frame.json`, the geojsons, `trim.json`, the notes, status and findings files, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg` and its picture `renders/map.webp`. Stages write them deterministically (sorted keys, floats rounded to 3 places, the same WebP settings), so a rerun leaves no diff. Nothing here shows Spalose's art.
 - **Writes** go through a temporary file and a rename, so a file made read-only through a hardlink (the agent's sandbox) can still be replaced. `tools/mapgen/imgio.py` reads and writes the images; `zone_dir()` in `tools/mapgen/bundle.py` is the one place that maps a map key to its folder.
 - **Caches and runs.** Collision triangles, Recast spans, renders and the extraction go to the work root's `cache/<zone>/<id>/`; the agents' sandboxes, check output and run reports to its `runs/<zone>/<id>/`. Not here.
 - **Existing files stay where they are for now:** `metadata/zones`, `metadata/ornaments`, `metadata/mapgen` and `img/maps`.
