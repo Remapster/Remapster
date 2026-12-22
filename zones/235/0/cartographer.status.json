@@ -1,0 +1,215 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+    "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "upper-shops",
+   "text": "The three West Gate shops have two storeys. The floor-L1 piece of each is its upper storey: the open terrace with the round upper room (285, 286, 287). Its rounded front edge is a solid line; the ground floor's front wall runs under it in walls-hidden, open at _6j8, _6ja and _6jc. So the upper and lower room outlines cross on purpose.",
+   "applies_to": {
+    "box": [
+     620,
+     1220,
+     816,
+     1416
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shop-stairs",
+   "text": "Between the West Gate shops a stair climbs from the street to a landing at 15.9 yalm at the upper doors. The two narrow slots beside each stair are open drops to the river, so they are holes in the floor.",
+   "applies_to": {
+    "box": [
+     650,
+     1255,
+     780,
+     1380
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "oval-shops",
+   "text": "Each round shop is its outer wall (open only at the door) with the room the game lets you enter as a thin outline inside. The ends of a shop outside that outline are closed parts of the building, floored but not reached. Shops 274, 281, 282 and 283 stand against a terrace edge, and there the edge and the shop's back wall are one line.",
+   "applies_to": {
+    "box": [
+     936,
+     540,
+     1650,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "auction-hall",
+   "text": "The hall behind the counter (note auction-hall) is floor and runs into the auction house platform with no line between. The counter, about x 645 from y 986 to 1114, is left for the decorator. West of x 606 is the closed body of the building: the data has no floor there, but it is filled as the game map fills it.",
+   "applies_to": {
+    "box": [
+     550,
+     947,
+     704,
+     1152
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "metalworks-body",
+   "text": "The Metalworks, its tanks, chimneys, timber trusses and the wall round it are not drawn: landmarks. Only the edges of the streets beside them are walls. The two half rounds in the plaza's north wall are the feet of two chimneys (centres about 698,918 and 762,918).",
+   "applies_to": {
+    "box": [
+     330,
+     530,
+     1520,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "bridge-towers",
+   "text": "The two closed blocks at the Port Bastok bridge are its gate towers, solid masonry. The gate posts at the West Gate and the two market tents are not drawn: the paving runs on under them.",
+   "applies_to": {
+    "box": [
+     905,
+     490,
+     990,
+     566
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "raised-block",
+   "text": "The closed block at the head of the stairs is solid masonry about 4 yalm over the plaza. Nobody gets up there.",
+   "applies_to": {
+    "box": [
+     940,
+     946,
+     993,
+     974
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stair-sides",
+   "text": "Loose wall ends at stairs are meant: each is the side of a stair and stops at its foot or head. The four hooks in Gold Street (ledge-t...) are free-standing low parapets that the game map draws too.",
+   "applies_to": {
+    "box": [
+     910,
+     560,
+     1640,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "coast",
+   "text": "The cliff and bank lines are where the ground meets the Blackash River and the harbour; the water lies inside them. The west and south lines end where the game map's do or a little past.",
+   "applies_to": {
+    "box": [
+     320,
+     380,
+     1880,
+     1695
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+    "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+   },
+   "outputs": {
+    "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5"
+   }
+  }
+ ]
+}
