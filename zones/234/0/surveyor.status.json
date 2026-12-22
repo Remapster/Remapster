@@ -1,0 +1,235 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (street 0.989, lower 0.985; all floor 0.989); marked not floor, in none of these shares: 671.2 m.u.² of reached floor: street.ops[1] 671.2 (the green roofs of the Ore Street shops, 4.4 to 6.7 over the walkway: no stair leads up, the data counts them as floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
+    "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-layers",
+   "text": "Layer street shows everything at street height and up, with the shops and walkways of Ore Street at 0. Layer lower shows only what is sunk at -7: the Ore Street trench, the ramp down to it, the stairwell and the shops on it. The walkways and plank bridges of street cross over the trench floor of lower, which runs on under them without a wall.",
+   "applies_to": {
+    "box": [
+     243,
+     158,
+     376,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ore-street-ways-down",
+   "text": "Two ways lead down into the sunken street: the plank ramp, 0 at its west end (u 244) to -7 at u 256, open to the street; and the stairs at [295,186,304,204], entered from the walkway in street and coming out in the trench in lower.",
+   "applies_to": {
+    "box": [
+     243,
+     180,
+     304,
+     204
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stacked-rooms",
+   "text": "Upper rooms 271, 263 and 265 are in street; the rooms under them, 264, 268 and 270, are in lower. Room 269 is at -7 and is in lower only: in street its place at [278,216,288,226] is black, which is the outside of the cellar and no floor. The black patch at [259,208,265,212] in street is cellar 268 in the same way, and the one at [252,160,262,163] is cellar 264.",
+   "applies_to": {
+    "box": [
+     244,
+     158,
+     346,
+     227
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rooms-under-95",
+   "text": "Room 270 shows 93% and room 264 94%, both in lower. What is missing is a thin rim under their own leaning walls and door heads; the outline can be read whole.",
+   "applies_to": {
+    "box": [
+     252,
+     159,
+     333,
+     204
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shop-roofs-no-floor",
+   "text": "The data counts 671 square map units of the green shop roofs beside Ore Street, 4.4 to 6.7 yalm up, as floor. The 3D view shows sloping tiled roofs, and I found no stair to them. The trim marks them as no floor. brief.md lists them as 'floor behind a door' at heights 4.41 to 6.71: do not draw those pieces.",
+   "applies_to": {
+    "box": [
+     243,
+     158,
+     350,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "platforms-over-yard",
+   "text": "Three wooden platforms about 3.5 yalm up hide the ground under them in both layers, about 100 square map units in all: [235,191,241,200], [171,262,181,269] and [138,205,145,219]. The ground at 0 runs on under each.",
+   "applies_to": {
+    "box": [
+     138,
+     191,
+     241,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "guild-stair",
+   "text": "The Alchemists' Guild, room 260, is entered at -7 from the sunken street at (347,211). The stair hall on its south side, [350,219,375,223], is cleaner in lower; street has a piece of wall over it. The slanting edge of the back room at u 365 to 375 is only where the cut ran, not a wall.",
+   "applies_to": {
+    "box": [
+     347,
+     203,
+     376,
+     223
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "auction-house-roof",
+   "text": "The game map draws the South Auction House as one filled block. The trim removes its roof, because the platform at 3.0 under the eaves is walked on and the roof hides it (cover falls to 97.7% with it). The white area inside, [253,235,291,251], is the closed building: the game has nothing to show there.",
+   "applies_to": {
+    "box": [
+     248,
+     230,
+     296,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "game-map-shapes-removed",
+   "text": "Shapes the game map draws that the trim removes: the roofs over the shops north and south of Ore Street and over the guild (rooms and walkways under them); the roof of the Chocobo Stables (room 261 under it); the roof over the east side of the Mog Court; and the cliffs round the town, whose west part covers the north spur of the yard at [157,177,179,195]. The oval tower at [198,167,214,191] is kept.",
+   "applies_to": {
+    "box": [
+     100,
+     70,
+     512,
+     390
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "depot-empty",
+   "text": "The game map draws the Depot as a filled block at about [188,222,226,285]. The game has no roof or floor for it, so the pictures are white there even untrimmed. Only the passage across it at [189,253,220,261], 8 yalm up, is real floor, and people walk on it. Take the outline of the block from the game map.",
+   "applies_to": {
+    "box": [
+     188,
+     220,
+     226,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "south-gate-strip",
+   "text": "The white strip at [243,332,272,337] past the South Gate, and the short line traced along it, belong to no wall of the town. The dotted line far to the east, from (388,281) to (492,170), is the foot of the cut cliff.",
+   "applies_to": {
+    "box": [
+     243,
+     330,
+     272,
+     338
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
+    "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
+   },
+   "outputs": {
+    "trim.json": "1163b6b92d34ae032285cd80060cae051a751942"
+   }
+  }
+ ]
+}

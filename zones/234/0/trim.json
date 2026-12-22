@@ -1,0 +1,194 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "street",
+   "why": "the town from above: streets, bridges, the walkways of Ore Street and the shops at street height",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sa259"
+    },
+    {
+     "source": "sa260"
+    },
+    {
+     "source": "sa261"
+    },
+    {
+     "source": "sa262"
+    },
+    {
+     "source": "sa263"
+    },
+    {
+     "source": "sa265"
+    },
+    {
+     "source": "sa266"
+    },
+    {
+     "source": "sa267"
+    },
+    {
+     "source": "sa271"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      243,
+      158,
+      365,
+      242
+     ],
+     "h": [
+      -7.5,
+      -0.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs over the streets, walkways and shops"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243.5,
+      158,
+      350,
+      242
+     ],
+     "h": [
+      4.3,
+      7.8
+     ],
+     "why": "the green roofs of the Ore Street shops, 4.4 to 6.7 over the walkway: no stair leads up, the data counts them as floor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      243.5,
+      158,
+      350,
+      228
+     ],
+     "h": [
+      5.1,
+      30
+     ],
+     "why": "scraps of the green shop roofs that the cut leaves between the rooms"
+    },
+    {
+     "op": "drop",
+     "box": [
+      298,
+      228,
+      350,
+      258
+     ],
+     "h": [
+      5.1,
+      30
+     ],
+     "why": "scraps of the green shop roofs that the cut leaves between the rooms"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:41",
+      "0:42",
+      "0:43",
+      "0:1122"
+     ],
+     "box": [
+      194,
+      163,
+      216,
+      197
+     ],
+     "h": [
+      -15,
+      40
+     ],
+     "why": "the oval tower between the two north streets, drawn by the game map"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the sunken part of Ore Street at -7, under the walkways, and the shops that open onto it",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      243,
+      158,
+      365,
+      242
+     ],
+     "h": [
+      -7.5,
+      -0.05
+     ]
+    },
+    {
+     "source": "sa264"
+    },
+    {
+     "source": "sa268"
+    },
+    {
+     "source": "sa269"
+    },
+    {
+     "source": "sa270"
+    },
+    {
+     "source": "sa260"
+    },
+    {
+     "source": "sa259"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "walkways, upper shops and roofs over the sunken street"
+    },
+    {
+     "op": "cut",
+     "h": -0.05,
+     "why": "walkways and streets at 0 and all above them: this layer is only what lies under them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      0,
+      0,
+      243,
+      512
+     ],
+     "why": "the north gate, the canal and the west yard: not part of sunken Ore Street, shown whole in street"
+    },
+    {
+     "op": "drop",
+     "box": [
+      362,
+      244,
+      390,
+      290
+     ],
+     "why": "two scraps of the Mog Court, shown whole in street"
+    }
+   ]
+  }
+ ]
+}
