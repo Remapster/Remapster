@@ -1188,7 +1188,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 | launcher | how |
 |---|---|
 | `claude-p` (default where `claude` is) | `claude -p`, in the role's sandbox, with the role's agent definition, model and effort; the reviewer and the cartographer with an 800K auto-compact window (section 27) |
-| `agent-tool` | the coordinator starts the agent itself with the message printed, then `advance <map> --done ROLE` (Windows, Codex) |
+| `agent-tool` | the coordinator starts the agent itself with the message printed, then `advance <map> --done ROLE` (Codex) |
 | `fake` | canned outputs, for tests (`--fake DIR`) |
 
 **The round message** says only what changed and what is open: inputs, findings word for word, feedback, what `agent-out` refused. START.md in the sandbox says the same. Standing instructions are in the skill and the agent definition.
@@ -1527,23 +1527,36 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 
 ## 38. What differs between systems: `osys.py`
 
-Added 2026-12-22. mapgen is to run on Windows itself. What Linux and Windows do in different ways is in one module, and everything else calls it:
+Added 2026-12-22. mapgen is to run on Windows itself. What Linux and Windows do in different ways is in one place, and everything else calls it. `osys.py` has the functions and what Linux and macOS do; where Windows does it otherwise, the function of the same name in `oswin.py` runs. Nothing else imports `oswin.py`.
 
 | function | what it does |
 |---|---|
 | `lock`, `grab`, `let_go` | the exclusive lock on a file, by path or on an open file |
 | `holder`, `command_line` | who has a lock, without taking it, and that process's command line |
+| `run_lock`, `drop_run_lock` | the lock file of a run folder; its end when the folder is archived |
 | `started`, `alive` | when a process started, and whether it is still that one |
 | `launch_session`, `kill_tree` | a role's session, which goes on when mg ends; the end of it and all it started |
+| `settle` | after an mg that was killed in the middle of a launch: the session is there, or never comes |
 | `spawn` | a Python of ours that goes on when mg ends: the watch page, the progress notes |
 | `spawn_group`, `kill_group` | a child mg waits for, and the end of it and all it started: a debrief's copy, a progress note |
-| `lower_priority`, `replace`, `machine_dir`, `free_gb`, `detaches`, `MAX_ARG` | what their names say |
+| `replace`, `remove`, `rename`, `rmtree`, `reading` | files that others may have open, or that are read-only |
+| `lower_priority`, `machine_dir`, `free_gb`, `MAX_ARG` | what their names say |
 
-**The Windows half is not written yet.** A function without one ends the command and says which it is. Before, the locks did nothing there and nobody was told. `agent/svgq.py` and `agent/svglabels.py` run alone in a sandbox and keep their own `os.replace`.
+`agent/svgq.py` and `agent/svglabels.py` run alone in a sandbox and keep their own `os.replace`.
 
 **On Linux nothing changed**, and these must stay, because checkouts of other versions on the same computer rely on them: the flock on the file itself, so that `flock /tmp/remapster-heavy.lock` by hand is the same lock; the paths in /tmp; the names and the text of the tickets; the session's `sh -c` line, word for word (`test_osys.py`); `.pid`, `.done` and run.json; `run.lock` in the run folder.
 
-**A session's ticket.** On Linux the session's shell inherits the lock on it. A Windows process cannot: mg has to let go and the session's process take it. So `launch_session` promises only that nobody finds the ticket free in between, and is given the lock file of the tickets' folder (`guard`), under which a handover can happen.
+**Windows.** Tried on Windows 11 (2026-12-22):
+
+- **Locks.** One byte at 2^30, far past the end of the file, so that others can still read what the file says. Whether somebody has the lock shows when that byte is read. Who it is Windows does not say; `holder` gives the number at the head of the file, or 0.
+- **`run.lock` is beside the run folder**, `runs/<zone>/.<id>.run.lock`: a folder with an open file in it cannot be renamed, and archiving renames it.
+- **What goes on when mg ends.** A middleman on the base Python starts it outside of our job and ends at once. Where our job ends its processes and lets none go, Windows' own service (WMI) starts the middleman; that takes 3 to 17 s. Signing out and a restart end every session. The next `mg run` or `mg wait` then goes on as after a crash.
+- **A role's session** is watched over by a runner, `oswin.py` itself on the base Python: uv throws mg's own environment away when mg ends. The runner takes the ticket, writes `.pid`, starts the command in a job, and writes `.done` last. When it is killed, Windows ends the session and all it started, and there is no `.done`. A session that ends well leaves nothing running either.
+- **A launch in the middle of which mg is killed.** `<base>.start` has the launch's own word. The runner begins only while that word stands there; the next mg takes it away (`settle`). So there are never two sessions of one role.
+- **What needs our packages** (`spawn`) gets its own environment through `uv run`.
+- **Files.** One that somebody has open cannot be replaced, removed or renamed. The functions try for up to 5 s. `reading` opens a file so that it is in nobody's way; use it for what others replace while a run is at work (run.json, zone-run.json, the usage limits). A read-only file is replaced and removed as on Linux, and its other hardlinks stay as they are.
+
+**A session's ticket.** On Linux the session's shell inherits the lock on it. A Windows process cannot: mg lets go and the runner takes it, while the runner holds the lock file of the tickets' folder (`guard`). So nobody finds the ticket free in between, and when mg dies there, the runner still gets it. A runner that finds its ticket gone does not begin.
 
 ## Review responses
 

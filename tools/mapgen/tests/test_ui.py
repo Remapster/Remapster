@@ -12,7 +12,7 @@ import time
 import unittest
 import unittest.mock
 
-from tools.mapgen import archive as AR, places as PL, session as SN, ui, zonerun as ZR
+from tools.mapgen import archive as AR, osys, places as PL, session as SN, ui, zonerun as ZR
 from tools.mapgen.bundle import Bundle
 
 MAP = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="10" height="10"/></svg>\n'
@@ -20,7 +20,7 @@ MAP = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width
 
 def put(path, text='x'):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'w', encoding='utf-8') as fh:
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(text)
 
 
@@ -241,7 +241,7 @@ class Extract(Base):
 
     def test_an_archive_comes_back_without_the_art(self):
         name = self.archive()
-        shutil.rmtree(self.b.root)
+        osys.rmtree(self.b.root)
         self.assertEqual(ui.runs_json(self.listed)['archived'][0]['restorable'], True)
         root = ui.extract(self.repo, name)
         self.assertEqual(root, self.b.root)
@@ -263,20 +263,18 @@ class Extract(Base):
 
 class Locks(Base):
     def test_a_lock_held_and_let_go(self):
-        import fcntl
-        path = os.path.join(self.b.root, 'run.lock')
+        path = osys.run_lock(self.b.root)
         with open(path, 'a') as fh:
-            fcntl.flock(fh, fcntl.LOCK_EX)
-            self.assertTrue(ui.lock_held(path) or not os.path.exists('/proc/locks'))
-            fcntl.flock(fh, fcntl.LOCK_UN)
+            osys.grab(fh)
+            self.assertTrue(ui.lock_held(path) or not (osys.WINDOWS or os.path.exists('/proc/locks')))
+            osys.let_go(fh)
         self.assertFalse(ui.lock_held(path))
 
     def test_the_url_of_the_server_holding_the_lock(self):
-        import fcntl
         lock = os.path.join(self.repo, 'ui.lock')
         self.assertIsNone(ui.url(lock))
         with open(lock, 'a+') as fh:
-            fcntl.flock(fh, fcntl.LOCK_EX)
+            osys.grab(fh)
             fh.write('http://127.0.0.1:1/\n')
             fh.flush()
             self.assertEqual(ui.url(lock), 'http://127.0.0.1:1/')
@@ -515,7 +513,7 @@ class Phases(Base):
 
     def test_a_map_waits_for_its_setup(self):
         for role in ('agent-in', 'survey-in'):
-            shutil.rmtree(os.path.join(self.b.root, role))
+            osys.rmtree(os.path.join(self.b.root, role))
         got = self.summary(True, state=None, steps=[], roles={}, queued=5)
         self.assertEqual((got['queue']['role'], got['queue']['order']), ('setup', f'1-{5:020d}'))
 
@@ -540,11 +538,10 @@ class ZoneReview(Base):
 
     def held(self):
         """The zone run at work: it holds its run.lock while the test runs."""
-        import fcntl
-        if not os.path.exists('/proc/locks'):
+        if not (osys.WINDOWS or os.path.exists('/proc/locks')):
             self.skipTest('no /proc/locks')
-        fh = open(os.path.join(self.z, 'run.lock'), 'a')
-        fcntl.flock(fh, fcntl.LOCK_EX)
+        fh = open(osys.run_lock(self.z), 'a')
+        osys.grab(fh)
         self.addCleanup(fh.close)
 
     def reviewed(self):

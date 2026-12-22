@@ -43,7 +43,7 @@ import time
 
 from tools.gatherers.dat import Client
 
-from . import bake, check, frame, reach, refs, walkable, zonefile
+from . import bake, check, frame, osys, reach, refs, walkable, zonefile
 from .params import load_settings
 from .bundle import Bundle, work_root, write_readme
 
@@ -640,7 +640,7 @@ def main(argv=None):
                     if said:
                         print(said)
                     # not beside a `mapgen run`, nor while the run is archived
-                    with run._flock(os.path.join(Bundle(m).root, 'run.lock'), wait=False):
+                    with run._flock(osys.run_lock(Bundle(m).root), wait=False):
                         folder = sandbox.build(Bundle(m), force=a.force, role=a.role, by=a.by)
                         print(f'{m}: {folder}')
                         if session.load(Bundle(m)).get('state') == 'ended':         # the sweep takes ended runs

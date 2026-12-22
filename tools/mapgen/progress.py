@@ -439,7 +439,7 @@ class Timer:
         except Skip:
             for p in (self.index, self.index + '.lock'):    # start clean the next time
                 with contextlib.suppress(OSError):
-                    os.remove(p)
+                    osys.remove(p)
             raise
 
     def text(self, at, path):
@@ -582,7 +582,7 @@ def start(bundle, role, base, repo='.'):
     try:
         every, model = settings(repo)
         e = SN.last_run(bundle, role) or {}
-        if not every or not base or not e.get('pid') or not e.get('pid_start') or not osys.detaches():
+        if not every or not base or not e.get('pid') or not e.get('pid_start'):
             return None
         job = {'root': os.path.abspath(bundle.root), 'folder': os.path.abspath(S.folder_of(bundle, role)), 'role': role,
                'session': SN.role_doc(SN.load(bundle), role).get('session'), 'round': e.get('round', 0), 'part': e.get('part', 1), 'stem': SN.stem(role, e), 'base': base,

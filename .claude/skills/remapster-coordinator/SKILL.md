@@ -57,7 +57,7 @@ Leave the checkout alone while its run goes on: no pull, merge or change of bran
 
 Both commands can be stopped and run again at any time. Never wrap them in the machine's heavy lock: they take it themselves.
 
-**Sessions started by hand** (Windows, Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Record the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When a session has finished: `./mg advance <map> --done <role>`, which prints the next one.
+**Sessions started by hand** (Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Record the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When a session has finished: `./mg advance <map> --done <role>`, which prints the next one.
 
 ## Watch a run
 

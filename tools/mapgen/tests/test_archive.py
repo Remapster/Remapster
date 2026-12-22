@@ -7,6 +7,7 @@ import lzma
 import os
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import threading
@@ -14,7 +15,7 @@ import time
 import unittest
 import unittest.mock
 
-from tools.mapgen import advance as AD, archive as A, cli, run as U, session as SN
+from tools.mapgen import advance as AD, archive as A, cli, osys, run as U, session as SN
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.sandbox import _unlock
 
@@ -174,7 +175,7 @@ class SweepTests(Base):
                 self.assertEqual(A.sweep(self.repo), [])
             self.assertIn(f"its state is '{state}', not ended", '\n'.join(logs.output))
         SN.set_state(b, 'ended')
-        with U._flock(os.path.join(b.root, 'run.lock')), self.assertLogs('mapgen', 'WARNING'):
+        with U._flock(osys.run_lock(b.root)), self.assertLogs('mapgen', 'WARNING'):
             self.assertEqual(A.sweep(self.repo), [])
             with self.assertRaises(SystemExit):
                 A.archive(b)
@@ -244,7 +245,7 @@ class SweepTests(Base):
         """`mapgen run` was stopped between its launch and run.json: only its shell's pid file is there."""
         b = self.run_folder()
         SN.start_run(b, 'decorator', None)
-        p = subprocess.Popen(['sleep', '60'])
+        p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])
         self.addCleanup(p.wait)
         self.addCleanup(p.kill)
         self.put(os.path.join(b.root, 'sessions', 'decorator-r0.pid'), f'{p.pid} {U._process(p.pid)}\n')
@@ -260,7 +261,7 @@ class SweepTests(Base):
         b = self.run_folder()
         SN.start_run(b, 'decorator', None)
         b.log('agent-in', 0, role='decorator')
-        p = subprocess.Popen(['sleep', '60'], start_new_session=True)
+        p = osys.spawn_group([sys.executable, '-c', 'import time; time.sleep(60)'])
         self.addCleanup(p.wait)
         self.addCleanup(p.kill)
         threading.Thread(target=p.wait, daemon=True).start()                       # no zombie: it is gone once killed
@@ -332,16 +333,17 @@ class SweepTests(Base):
             for command in ('sweep', 'next'):
                 with self.subTest(name, then=command):
                     shutil.rmtree(where, ignore_errors=True)
+                    osys.rmtree(os.path.join(self.work, 'runs'), ignore_errors=True)      # what the last one left
                     b = self.run_folder()
                     self.put(os.path.join(b.root, 'decor-in', 'out', 'labels.json'), '{}\n')
-                    rename, remove = os.rename, os.remove
+                    rename, remove = osys.rename, osys.remove
 
                     def once(a, to):                  # a kill -9 runs no `finally`: nothing is put back or removed
                         if to == b.root:
                             raise Killed
                         rename(a, to)
-                    with unittest.mock.patch.object(mod, name, fake), unittest.mock.patch.object(A.os, 'rename', once), \
-                            unittest.mock.patch.object(A.os, 'remove', lambda p: remove(p) if fake is kill else kill()), \
+                    with unittest.mock.patch.object(mod, name, fake), unittest.mock.patch.object(A.osys, 'rename', once), \
+                            unittest.mock.patch.object(A.osys, 'remove', lambda p: remove(p) if fake is kill else kill()), \
                             self.assertRaises(Killed):
                         A.sweep(self.repo)
                     self.assertFalse(os.path.exists(b.root))

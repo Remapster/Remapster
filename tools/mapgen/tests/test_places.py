@@ -4,7 +4,6 @@ import contextlib
 import io
 import json
 import os
-import signal
 import subprocess
 import sys
 import tempfile
@@ -14,6 +13,7 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import config as C, limits as L, places as PL, progress as P, run as U, session as SN, ui
+from tools.mapgen.tests import standin
 from tools.mapgen.tests import test_run as TR
 
 HOLD = """import sys, time
@@ -55,7 +55,6 @@ def put(repo, **kw):
     os.replace(path + '.new', path)
 
 
-@unittest.skipUnless(os.name == 'posix', 'the places are flocks')
 class Places(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
@@ -203,7 +202,7 @@ class Runs(TR.Claude):
         for x in PL.look(self.root)['working']:
             if x.get('session'):                            # the other tickets are of this process
                 with contextlib.suppress(ProcessLookupError):
-                    os.killpg(x['pid'], signal.SIGKILL)
+                    standin.kill(x['pid'])
         super().tearDown()
 
     def mg(self, root=None):
@@ -221,7 +220,7 @@ class Runs(TR.Claude):
         self.step(launcher=self.how)
         e = SN.last_run(self.b, 'surveyor')
         self.assertEqual([x['pid'] for x in PL.look(self.root)['working']], [e['pid']])
-        os.killpg(e['pid'], signal.SIGKILL)
+        standin.kill(e['pid'])
         until(lambda: self.at() == ([], []))
         os.remove(slow)
         self.step(launcher=self.how)                        # says it failed: no retries here
@@ -235,7 +234,7 @@ class Runs(TR.Claude):
         with open(exe) as fh:
             text = fh.read()
         with open(exe, 'w') as fh:
-            fh.write(text.replace('print(', "import subprocess; subprocess.Popen(['sleep', '20'], stdout=subprocess.DEVNULL)"
+            fh.write(text.replace('print(', "import subprocess; subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(20)'], stdout=subprocess.DEVNULL)"
                                   '\nprint(', 1))
         self.step(launcher=self.how)
         self.finished()
@@ -305,7 +304,7 @@ class Runs(TR.Claude):
         self.assertEqual([len(x) for x in self.at()], [2, 1])
         third, first = self.at()[1][0], PL.look(self.root)['working'][0]
         os.remove(slow)
-        os.killpg(first['pid'], signal.SIGKILL)
+        standin.kill(first['pid'])
         until(lambda: U._process(first['pid']) is None)
         PL.let_go(self.root, first['root'])                 # no `mapgen wait` there that would retry it
         self.assertEqual([p.wait(20) for p in ps], [0, 0, 0])
@@ -328,7 +327,7 @@ class Retries(Runs):
         """The session at work is killed, once it has its transcript."""
         until(lambda: U.transcript(SN.load(self.b)['roles']['surveyor']['session']))
         pid = self.e()['pid']
-        os.killpg(pid, signal.SIGKILL)
+        standin.kill(pid)
         until(lambda: U._process(pid) is None)
 
     def go_wait(self, repo=None):

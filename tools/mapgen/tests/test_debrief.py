@@ -10,9 +10,10 @@ import time
 import unittest
 from unittest import mock
 
-from tools.mapgen import advance as A, archive, cli, config, debrief as D, history as H, notes as N, ops, places as PL
+from tools.mapgen import advance as A, archive, cli, config, debrief as D, history as H, notes as N, ops, osys, places as PL
 from tools.mapgen import review as R, run as U
 from tools.mapgen import sandbox as S, session as SN, zonereview as Z, zonerun as ZR
+from tools.mapgen.tests import standin
 from tools.mapgen.tests import test_review as TV
 from tools.mapgen.tests import test_run as TR
 from tools.mapgen.tests import test_zonerun as TZ
@@ -656,7 +657,7 @@ class Zone(TZ.Zone):
 
         def free():                               # the debrief has the map's lock for moments only
             try:
-                with U._flock(os.path.join(b.root, 'run.lock'), wait=False):
+                with U._flock(osys.run_lock(b.root), wait=False):
                     if len(seen) == 1:
                         SN.start_run(b, 'cartographer', None)
                     return True
@@ -756,7 +757,6 @@ print(json.dumps(dict(result=json.dumps(dict(summary='Done.', issues=[])), is_er
 '''
 
 
-@unittest.skipUnless(os.name == 'posix', 'claude-p is launched through sh')
 class Fork(Base):
     def setUp(self):
         super().setUp()
@@ -764,9 +764,7 @@ class Fork(Base):
         os.makedirs(os.path.join(self.home, 'bin'))
         os.makedirs(os.path.join(self.home, 'projects', 'x'))
         exe = os.path.join(self.home, 'bin', 'claude')
-        with open(exe, 'w') as fh:
-            fh.write(FORK.replace('{python}', sys.executable).replace('{{', '{').replace('}}', '}'))
-        os.chmod(exe, 0o755)
+        standin.program(exe, FORK.replace('{python}', sys.executable).replace('{{', '{').replace('}}', '}'))
         p = mock.patch.dict(os.environ, {'PATH': os.path.join(self.home, 'bin') + os.pathsep + os.environ['PATH'],
                                          'CLAUDE_CONFIG_DIR': self.home})
         p.start()

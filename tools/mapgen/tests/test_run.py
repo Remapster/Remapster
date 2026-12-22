@@ -11,7 +11,6 @@ import os
 import re
 import shlex
 import shutil
-import signal
 import subprocess
 import sys
 import tempfile
@@ -21,9 +20,10 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import advance as A
-from tools.mapgen import (cli, compose, extract, findings as F, notes as N, progress as P, review as R, run as U, sandbox,
+from tools.mapgen import (cli, compose, extract, findings as F, notes as N, osys, progress as P, review as R, run as U, sandbox,
                           session as SN, zonerun)
 from tools.mapgen.bundle import Bundle
+from tools.mapgen.tests import standin
 from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import test_review as TR
 from tools.mapgen.tests import test_sandbox as TS
@@ -207,7 +207,7 @@ class Loops(Base):
         self.assertNotIn('a wall crosses the gate', self.message('cartographer', 2))
         self.assertEqual([(h['by'], h.get('reply'), h.get('status')) for h in F.load(self.b)['findings'][0]['history']],
                          [('reviewer', None, 'open'), ('cartographer', 'fixed', None), ('reviewer', None, 'fixed')])
-        self.assertEqual(self.git('show', f'HEAD:{os.path.relpath(self.b.zone, self.root)}/reports/decorator.md'), 'mine')
+        self.assertEqual(self.git('show', f'HEAD:{os.path.relpath(self.b.zone, self.root)}/reports/decorator.md'.replace(os.sep, '/')), 'mine')
 
     def test_a_role_with_no_findings_reruns_with_none(self):
         self.review(1, [TR.finding('surveyor', 'high', 'B-2')])
@@ -330,7 +330,7 @@ class Loops(Base):
         self.review(1)
         self.assertEqual(self.go()[0], 0)
         sandbox._unlock(self.b.root)
-        shutil.rmtree(self.b.root)
+        osys.rmtree(self.b.root)
         self.assertTrue(sandbox.first_review(self.b))
         R.start(self.b, 'Akaden', 'people added notes')
         self.review(1, [MED])
@@ -377,7 +377,7 @@ class Loops(Base):
 
     def test_one_run_at_a_time(self):
         self.said = []
-        with U._flock(os.path.join(self.b.root, 'run.lock')):
+        with U._flock(osys.run_lock(self.b.root)):
             self.assertEqual(self.step(launcher=U.Fake()), 1)
         self.assertIn('another `mapgen run` is at work', self.said[-1])
         self.assertIsNone(A.in_flight(self.b))
@@ -605,7 +605,7 @@ class Loops(Base):
         self.assertEqual([h.get('set') for h in f['history']], [None, {'severity': ['low', 'medium']}, None])
 
     def test_a_torn_file_in_zones_is_not_committed(self):
-        dead = subprocess.Popen(['true'])
+        dead = subprocess.Popen([sys.executable, '-c', ''])
         dead.wait()
         names = [f'drawing.svg.tmp{dead.pid}', f'labels.json.tmp{os.getppid()}']       # the second one's mg is alive
         for name in names:
@@ -1018,7 +1018,6 @@ print(json.dumps(dict(result='done', is_error=os.path.exists(os.path.join(home, 
 '''
 
 
-@unittest.skipUnless(os.name == 'posix', 'claude-p is launched through sh')
 class Claude(Base):
     """The claude -p launcher against a stand-in for claude that keeps transcripts."""
     def setUp(self):
@@ -1027,9 +1026,7 @@ class Claude(Base):
         self.addCleanup(self.home.cleanup)
         exe = os.path.join(self.home.name, 'bin', 'claude')
         os.makedirs(os.path.dirname(exe))
-        with open(exe, 'w') as fh:
-            fh.write(CLAUDE.replace('{python}', sys.executable))
-        os.chmod(exe, 0o755)
+        standin.program(exe, CLAUDE.replace('{python}', sys.executable))
         p = mock.patch.dict(os.environ, {'PATH': os.path.dirname(exe) + os.pathsep + os.environ['PATH'],
                                          'CLAUDE_CONFIG_DIR': self.home.name})
         p.start()
@@ -1052,11 +1049,11 @@ class Claude(Base):
     def tearDown(self):
         """The progress timers end first: one that still commits would write into the folder while it is removed."""
         for t in filter(None, self.timers):
-            try:
-                t.wait(20)
-            except subprocess.TimeoutExpired:
-                os.killpg(t.pid, signal.SIGKILL)
-                t.wait()
+            t0 = time.time()
+            while osys.started(t.pid) is not None:
+                if time.time() - t0 > 20:
+                    standin.kill(t.pid)
+                time.sleep(0.02)
         super().tearDown()
 
     def flag(self, name):
@@ -1117,7 +1114,7 @@ class Claude(Base):
         self.assertIn('the surveyor is working', self.said[-1])
         self.assertEqual(SN.last_run(self.b, 'surveyor')['pid'], pid)      # no second session
         os.remove(slow)
-        os.killpg(pid, 9)                                                  # the machine went down
+        standin.kill(pid)                                                  # the machine went down
         time.sleep(0.1)
         self.assertEqual(self.step(launcher=self.how), 1)
         self.assertIn('it ended without a result', '\n'.join(self.said))
@@ -1148,7 +1145,7 @@ class Claude(Base):
         with open(base + '.err', 'w') as fh:
             fh.write('its last words')
         time.sleep(1)
-        os.killpg(SN.last_run(self.b, 'surveyor')['pid'], 9)
+        standin.kill(SN.last_run(self.b, 'surveyor')['pid'])
         t.join(20)
         self.assertEqual(got, [1])
         f = SN.last_run(self.b, 'surveyor')['failed_launches'][0]
@@ -1237,7 +1234,7 @@ class Claude(Base):
         self.assertEqual((e['launched'], e['pid_start']), ('claude-p', U._process(e['pid'])))
         self.assertEqual(len(self.calls()), 1)
         os.remove(slow)
-        os.killpg(e['pid'], 9)
+        standin.kill(e['pid'])
 
     def test_the_reviewer_and_cartographer_compact_late(self):
         """The reviewer's and the cartographer's auto-compact window is 800K tokens, new or resumed; the other roles keep

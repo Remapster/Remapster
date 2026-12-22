@@ -216,7 +216,7 @@ def remove_image(folder, name, keep=()):
     for pat in (f'{name}.webp', f'{name}.*_*.webp', f'{name}.json'):
         for p in glob.glob(os.path.join(glob.escape(folder), pat)):
             if os.path.basename(p) not in keep:
-                os.remove(p)
+                osys.remove(p)
 
 
 def read_image(folder, name, window=None):

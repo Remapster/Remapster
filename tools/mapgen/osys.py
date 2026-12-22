@@ -1,22 +1,22 @@
 """What differs between Linux (and macOS) and Windows, in one place (SPEC 38). Our own code; it imports nothing of mapgen.
 
 Everything else of mapgen calls these and never looks at the system itself for them: locks, whether a process lives, starting
-and ending processes, replacing a file, the folder one computer's checkouts share, free memory. The Windows half is not
-written yet: there a function marked `_no_windows` ends the command and says which one is missing, instead of doing nothing.
+and ending processes, replacing a file, the folder one computer's checkouts share, free memory. Here is what Linux and macOS
+do; on Windows a function marked `_both` is the one of the same name in oswin.py.
 
 What checkouts of other versions on the same computer rely on, and so stays as it is on Linux: the lock is an flock on the file
 itself (`flock <path>` by hand is the same one), the paths in /tmp, a ticket's name and text (places.py), the `sh -c` line of a
 session and the files it leaves (.pid, .json, .err, .done).
 
-For the Windows half (tried on Windows 11, 2026-12-22): a lock is one byte far past the end of the file, as others may not read
-a locked byte. A child does not inherit a lock. A process that is to outlive us is started by a middleman that ends at once, so
-only its number comes back, and the number it writes itself is the one that counts; one that needs our packages goes through uv
-again. os.replace is refused while anyone reads the target, which short retries mend, and always when the target is read-only.
+What to know of Windows when calling these: a child does not inherit a lock. The number of a process we start for good is told
+by it, not by Popen. A file somebody has open cannot be replaced, removed or renamed, nor its folder, unless he opened it with
+`reading`; the functions here wait for him, for 5 s at most. The folder a process works in cannot be removed either.
 """
 import contextlib
 import functools
 import os
 import shlex
+import shutil
 import signal
 import subprocess
 import sys
@@ -26,27 +26,23 @@ WINDOWS = os.name == 'nt'
 MAX_ARG = 24_000 if WINDOWS else 100_000    # bytes of one argument (Linux allows 128 KiB, Windows 32,767 characters in all)
 
 
-class Missing(SystemExit):
-    """The Windows half of a function is not written."""
-
-
 class Held(Exception):
     """Another process has the lock."""
 
 
-def _no_windows(f):
+def _both(f):
     @functools.wraps(f)
-    def checked(*args, **kw):
+    def chosen(*args, **kw):
         if WINDOWS:
-            raise Missing(f'mapgen cannot do this on Windows yet: osys.{f.__name__} is missing there '
-                          f'({f.__doc__.split(". ")[0].rstrip(".")})')
+            from . import oswin
+            return getattr(oswin, f.__name__)(*args, **kw)
         return f(*args, **kw)
-    return checked
+    return chosen
 
 
 # ---- locks --------------------------------------------------------------------------------------------------------------
 
-@_no_windows
+@_both
 def grab(fh, wait=True):
     """Take the exclusive lock on an open file. It holds until `let_go`, or until the file is closed by all who have it. False
     when `wait` is off and another has it. Its text and position stay as they are."""
@@ -58,7 +54,7 @@ def grab(fh, wait=True):
     return True
 
 
-@_no_windows
+@_both
 def let_go(fh):
     """Give up the lock on an open file."""
     import fcntl
@@ -72,13 +68,17 @@ def lock(path, wait=True):
     with open(path, 'a') as fh:                   # closed, and so unlocked, whatever happens
         if not grab(fh, wait):
             raise Held(path)
-        yield
+        try:
+            yield
+        finally:
+            if WINDOWS:                           # closing it frees the lock too, but only some time later
+                let_go(fh)
 
 
-@_no_windows
+@_both
 def holder(path):
-    """The number of the process that has the lock on a file. None when nobody has it or the system does not say. It never takes
-    the lock to find out: a `mapgen run` that found it taken would stop."""
+    """The number of the process that has the lock on a file. None when nobody has it or the system does not say; 0 when somebody
+    has it and the system does not say who. It never takes the lock to find out: a `mapgen run` that found it taken would stop."""
     try:
         st = os.stat(path)
         with open('/proc/locks', encoding='utf-8') as fh:
@@ -92,12 +92,7 @@ def holder(path):
 
 # ---- processes ----------------------------------------------------------------------------------------------------------
 
-def detaches():
-    """Whether mg can start a process here that goes on when mg has ended: a session, the watch page, the progress notes."""
-    return not WINDOWS
-
-
-@_no_windows
+@_both
 def started(pid):
     """When a process started, as text, to tell it from a later one with its number. None when it is gone; 'unknown' when it
     lives and the system does not say since when."""
@@ -124,7 +119,7 @@ def alive(pid, start):
     return started(pid) == start
 
 
-@_no_windows
+@_both
 def command_line(pid):
     """The command line of a process. None when the system does not say."""
     try:
@@ -134,7 +129,7 @@ def command_line(pid):
         return None
 
 
-@_no_windows
+@_both
 def spawn(args, cwd, log):
     """Start Python with these arguments as a process that goes on when mg has ended. What it prints goes to the end of the file
     `log`. Returns it, with its `pid`; nothing else of it is promised on every system."""
@@ -143,27 +138,27 @@ def spawn(args, cwd, log):
                                 stderr=fh)
 
 
-@_no_windows
+@_both
 def spawn_group(cmd, **kw):
     """Start a child that mg waits for and that `kill_group` can end with all it started. Returns its Popen; `kw` are Popen's."""
     return subprocess.Popen(cmd, start_new_session=True, **kw)
 
 
-@_no_windows
+@_both
 def kill_group(p):
     """End a child of `spawn_group` and all it started, at once."""
     with contextlib.suppress(OSError):
         os.killpg(p.pid, signal.SIGKILL)
 
 
-@_no_windows
+@_both
 def lower_priority():
     """Let everything else on the computer go before this process."""
     with contextlib.suppress(OSError):
         os.nice(10)
 
 
-@_no_windows
+@_both
 def launch_session(cmd, cwd, base, done, ticket=None, guard=None, env=None):
     """Start a role's session, the command `cmd`, so that it goes on when mg has ended. Returns the number of the process that
     watches over it: what `started` and `kill_tree` take. That process writes its number and start into <base>.pid, sends the
@@ -184,7 +179,7 @@ def launch_session(cmd, cwd, base, done, ticket=None, guard=None, env=None):
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env).pid
 
 
-@_no_windows
+@_both
 def kill_tree(pid, start):
     """End the process of `launch_session` and the session with it. It is asked first, and killed when it still runs after 5 s.
     `start`: what `started` says of it."""
@@ -196,11 +191,58 @@ def kill_tree(pid, start):
             time.sleep(0.05)
 
 
+@_both
+def settle(base):
+    """After an mg that was killed while it launched the session of <base>: when this returns, the session has begun and
+    <base>.pid is there, or it never will. Here its shell says so as the first thing it does."""
+
+
 # ---- files and the computer ---------------------------------------------------------------------------------------------
 
+@_both
 def replace(src, dst):
-    """os.replace: `dst` is the old file or the whole new one. (On Windows it still fails while anyone has `dst` open.)"""
+    """os.replace: `dst` is the old file or the whole new one. It may be read-only; its other hardlinks stay as they are."""
     os.replace(src, dst)
+
+
+@_both
+def remove(path):
+    """os.remove, also of a read-only file."""
+    os.remove(path)
+
+
+@_both
+def rename(src, dst):
+    """os.rename, of a folder too."""
+    os.rename(src, dst)
+
+
+@_both
+def rmtree(folder, ignore_errors=False):
+    """shutil.rmtree, also of a folder with read-only files in it."""
+    shutil.rmtree(folder, ignore_errors=ignore_errors)
+
+
+@_both
+def reading(path, encoding='utf-8', errors=None):
+    """open() to read a text that others may replace meanwhile: neither is in the other's way."""
+    return open(path, encoding=encoding, errors=errors)
+
+
+def run_lock(root):
+    """The lock file of the run folder `root`: one `mapgen run` at a time, and no archiving meanwhile. On Windows it is beside the
+    folder, which could not be set aside with an open file in it."""
+    if WINDOWS:
+        top, name = os.path.split(os.path.abspath(root))
+        return os.path.join(top, f'.{name}.run.lock')
+    return os.path.join(root, 'run.lock')
+
+
+def drop_run_lock(root):
+    """The run folder `root` is archived: its lock file goes too, where it is beside it. Not one that somebody has open."""
+    if WINDOWS and not os.path.exists(root):
+        with contextlib.suppress(OSError):
+            os.remove(run_lock(root))
 
 
 def machine_dir():

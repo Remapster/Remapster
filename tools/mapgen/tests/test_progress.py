@@ -12,6 +12,7 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import progress as P, run as U, sandgit as SG, session as SN, ui
+from tools.mapgen.tests import standin
 from tools.mapgen.tests import test_run as TR
 from tools.mapgen.tests import test_ui as TU
 
@@ -36,7 +37,6 @@ def drawing(*xs):
         ''.join(WALL.format(i, x) for i, x in enumerate(xs)) + '</g>\n</svg>\n'
 
 
-@unittest.skipUnless(os.name == 'posix', 'the timer runs beside claude-p, on Linux and macOS')
 class Base(unittest.TestCase):
     """A sandbox's repository with one wall drawn, a timer on it, and a stand-in for claude."""
     def setUp(self):
@@ -49,9 +49,7 @@ class Base(unittest.TestCase):
         SG.init(self.box, 'the sandbox as the role gets it', ['/views/**/*.png'])
         self.bin = os.path.join(self.top, 'bin')
         os.makedirs(self.bin)
-        with open(os.path.join(self.bin, 'claude'), 'w') as fh:
-            fh.write(CLAUDE.replace('{python}', sys.executable))
-        os.chmod(os.path.join(self.bin, 'claude'), 0o755)
+        standin.program(os.path.join(self.bin, 'claude'), CLAUDE.replace('{python}', sys.executable))
         self.answer(DREW)
         p = mock.patch.dict(os.environ, {'PATH': self.bin + os.pathsep + os.environ['PATH']})
         p.start()
@@ -354,7 +352,7 @@ class Notes(Base):
 class Ends(Base):
     """The timer's own process, on a session of its own."""
     def begin(self, **kw):
-        s = subprocess.Popen(['sleep', '60'])
+        s = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])
         self.addCleanup(s.wait)
         self.addCleanup(s.kill)
         job = {**self.timer.job, 'every': 0.1, 'pid': s.pid, 'pid_start': U._process(s.pid),

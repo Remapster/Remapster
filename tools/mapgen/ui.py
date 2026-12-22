@@ -152,9 +152,7 @@ def url(lock):
 
 def ensure(repo='.', wait=10.0):
     """The server's URL, started in the background when it is not up, with this checkout on its list. Returns (URL or
-    None, whether it was started). Linux and macOS only: on Windows, `mapgen ui --serve` serves in the foreground."""
-    if not osys.detaches():
-        return None, False
+    None, whether it was started)."""
     lock, _, logfile = paths(repo)
     register(repo)
     got = url(lock)
@@ -207,7 +205,7 @@ def session_of(b):
 
 def at_work(b):
     """Whether the run is at work: a role session of it runs, or a `mapgen run` holds its lock."""
-    return session_of(b) is not None or lock_held(os.path.join(b.root, 'run.lock'))
+    return session_of(b) is not None or lock_held(osys.run_lock(b.root))
 
 
 def _load(b):
@@ -403,9 +401,9 @@ def lined(b, seen=None):
     top = os.path.join(os.path.dirname(b.root), ZR.FOLDER)
     if top not in seen:
         seen[top] = {}
-        if lock_held(os.path.join(top, 'run.lock')):
+        if lock_held(osys.run_lock(top)):
             with contextlib.suppress(OSError, ValueError):
-                with open(os.path.join(top, ZR.FILE), encoding='utf-8') as fh:
+                with osys.reading(os.path.join(top, ZR.FILE)) as fh:
                     seen[top] = json.load(fh).get('maps') or {}
     return (seen[top].get(b.map) or {}).get('state') in (ZR.WAITING, ZR.RUNNING)
 
@@ -422,7 +420,7 @@ def summary(w, b, doc, seen=None):
     zone, mid = b.map.split('/')
     names = zone_doc((doc or {}).get('repo') or b.repo, zone, seen['zones'])
     out = {'w': w, 'map': b.map, 'key': b.map, 'root': b.root,
-           'working': session is not None or lock_held(os.path.join(b.root, 'run.lock')), 'changed': changed(b),
+           'working': session is not None or lock_held(osys.run_lock(b.root)), 'changed': changed(b),
            'zone': zone, 'zone_name': names.get('name'),
            'name': next((x.get('name') for x in names.get('maps', []) if str(x.get('id')) == mid), None)}
     out['session'] = session
@@ -689,7 +687,7 @@ def zone_runs(repo):
         if not zone.isdigit() or not os.path.isfile(p):
             continue
         with contextlib.suppress(OSError, ValueError):
-            with open(p, encoding='utf-8') as fh:
+            with osys.reading(p) as fh:
                 zr = ZR.from_r0(json.load(fh))
             z = ZR.ZoneBundle(zone, zr['repo'] if os.path.isdir(zr.get('repo') or '') else repo)
             z.root = os.path.dirname(p)
@@ -731,7 +729,7 @@ def zone_summary(w, z, zr, seen=None):
     seen = seen or _seen()
     doc = _load(z) or {}
     session = session_of(z)
-    running = lock_held(os.path.join(z.root, 'run.lock'))
+    running = lock_held(osys.run_lock(z.root))
     stamp = os.path.getmtime(os.path.join(z.root, ZR.FILE)) if os.path.exists(os.path.join(z.root, ZR.FILE)) else 0
     found = findings_json(z.zone, z.findings, ZV.ROLE) or {'rounds': []}
     last = found['rounds'][-1] if found['rounds'] else {}
@@ -1147,9 +1145,9 @@ def main(argv):
     foreground."""
     import argparse
     p = argparse.ArgumentParser(prog='mapgen ui', description=main.__doc__)
-    p.add_argument('--serve', action='store_true', help='serve in this process (on Windows, the only way)')
+    p.add_argument('--serve', action='store_true', help='serve in this process')
     a = p.parse_args(argv)
-    if a.serve or not osys.detaches():
+    if a.serve:
         return serve()
     got, _ = ensure()
     if not got:

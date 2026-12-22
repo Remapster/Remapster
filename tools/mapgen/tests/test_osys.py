@@ -1,4 +1,4 @@
-"""What differs between systems (osys.py): the locks, a session's process and its ticket, and what is missing on Windows."""
+"""What differs between systems (osys.py, oswin.py): the locks, a session's process and its ticket, and files others have open."""
 import contextlib
 import json
 import os
@@ -8,6 +8,8 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from unittest import mock
 
@@ -18,12 +20,12 @@ from tools.mapgen.tests.test_run import REPO
 # a stand-in session: it says its number and that of a child, then does as its first argument says
 SESSION = """import json, os, signal, subprocess, sys, time
 how, out = sys.argv[1:3]
-kid = subprocess.Popen(['sleep', '60'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) if how in ('long', 'deaf') else None
+kid = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) if how in ('long', 'deaf') else None
 if how == 'deaf':
     signal.signal(signal.SIGTERM, signal.SIG_IGN)
 with open(out + '.new', 'w') as fh:
     json.dump([os.getpid(), kid and kid.pid], fh)
-os.rename(out + '.new', out)
+os.replace(out + '.new', out)
 print('{"result": "ok"}', flush=True)
 if how in ('long', 'deaf'):
     time.sleep(60)
@@ -40,14 +42,14 @@ osys.grab(fh)
 pid = osys.launch_session([sys.executable, d + '/session.py', how, d + '/up'], d, d + '/s', d + '/s.done', fh, d + '/lock')
 with open(d + '/pid', 'w') as out:
     json.dump([pid, osys.started(pid)], out)
-os.rename(d + '/pid', d + '/started')
+os.replace(d + '/pid', d + '/started')
 time.sleep(float(stay))
 """
 
 
 class Folder(unittest.TestCase):
     def setUp(self):
-        t = tempfile.TemporaryDirectory(prefix='osys \' "')       # a folder's name needs quoting
+        t = tempfile.TemporaryDirectory(prefix='osys \' ' if osys.WINDOWS else 'osys \' "')       # a folder's name needs quoting
         self.addCleanup(t.cleanup)
         self.dir = t.name
 
@@ -60,27 +62,6 @@ class Folder(unittest.TestCase):
                 return fh.read()
 
 
-class Windows(unittest.TestCase):
-    def test_what_is_missing_there_says_so(self):
-        """No function without a Windows half does nothing in silence."""
-        fh = mock.Mock()
-        calls = {'grab': (fh,), 'let_go': (fh,), 'holder': ('x',), 'started': (1,), 'command_line': (1,), 'spawn': ([], '.', 'x'),
-                 'spawn_group': ([],), 'kill_group': (fh,), 'lower_priority': (), 'launch_session': ([], '.', 'x', 'y'),
-                 'kill_tree': (1, None)}
-        with mock.patch.object(osys, 'WINDOWS', True), mock.patch('subprocess.Popen') as popen:
-            for name, args in calls.items():
-                with self.assertRaisesRegex(SystemExit, rf'on Windows yet: osys\.{name} is missing there'):
-                    getattr(osys, name)(*args)
-            with tempfile.TemporaryDirectory() as d, self.assertRaisesRegex(SystemExit, 'osys.grab is missing'), \
-                    osys.lock(os.path.join(d, 'lock')):
-                self.fail('it went on without the lock')
-            self.assertFalse(osys.detaches())
-            with mock.patch.dict(os.environ, {'LOCALAPPDATA': 'C:\\Users\\x\\AppData\\Local'}):
-                self.assertTrue(osys.machine_dir().startswith('C:\\Users\\x\\AppData\\Local'))
-        popen.assert_not_called()
-
-
-@unittest.skipIf(osys.WINDOWS, 'the Windows half is not written')
 class Locks(Folder):
     @unittest.skipUnless(shutil.which('flock'), 'needs flock')
     def test_it_is_the_lock_flock_takes(self):
@@ -92,14 +73,33 @@ class Locks(Folder):
                 self.fail('taken twice')
         self.assertEqual(by_hand(), 0)
 
-    @unittest.skipUnless(os.path.exists('/proc/locks'), 'the system tells no lock holder')
+    @unittest.skipUnless(osys.WINDOWS or os.path.exists('/proc/locks'), 'the system tells no lock holder')
     def test_who_has_it(self):
         p = self.path('lock')
         self.assertIsNone(osys.holder(p))
         with osys.lock(p):
+            if osys.WINDOWS:                                                  # it knows only what the holder wrote there
+                self.assertEqual(osys.holder(p), 0)
+                with open(p, 'w') as fh:
+                    fh.write(f'{os.getpid()} mapgen')
             self.assertEqual(osys.holder(p), os.getpid())
         self.assertIsNone(osys.holder(p))
         self.assertIn('unittest', osys.command_line(os.getpid()))
+
+    def test_the_text_and_the_place_in_the_file_stay(self):
+        p = self.path('lock')
+        with open(p, 'w+') as fh:
+            fh.write('who')
+            fh.flush()
+            self.assertTrue(osys.grab(fh, wait=False))
+            fh.write(' it is')
+            fh.flush()
+            with open(p, 'r+') as other:
+                self.assertEqual(other.read(), 'who it is')                   # one that is held can be read
+                self.assertFalse(osys.grab(other, wait=False))
+                osys.let_go(fh)
+                self.assertTrue(osys.grab(other, wait=False))
+        self.assertEqual(os.path.getsize(p), 9)
 
     def test_no_addition_is_lost(self):
         with open(self.path('n'), 'w') as fh:
@@ -111,7 +111,6 @@ class Locks(Folder):
         self.assertEqual(self.read('n'), '800')
 
 
-@unittest.skipIf(osys.WINDOWS, 'the Windows half is not written')
 class Sessions(Folder):
     def setUp(self):
         super().setUp()
@@ -131,13 +130,17 @@ class Sessions(Folder):
 
     def sweep(self, pid):
         with contextlib.suppress(OSError):
-            os.killpg(pid, signal.SIGKILL)
+            if osys.WINDOWS:
+                osys.kill_tree(pid, osys.started(pid))
+            else:
+                os.killpg(pid, signal.SIGKILL)
 
     def free(self):
         """Whether nobody has the ticket's lock."""
         with open(self.path('ticket')) as fh:
             return osys.grab(fh, wait=False)
 
+    @unittest.skipIf(osys.WINDOWS, 'the Windows half has no shell')
     def test_the_line_for_sh_is_the_one_it_always_was(self):
         """Its order was hard won, and other checkouts rely on what it leaves."""
         with open(self.path('t'), 'w') as fh, mock.patch('subprocess.Popen', return_value=mock.Mock(pid=7)) as popen:
@@ -192,16 +195,180 @@ class Sessions(Folder):
         p = osys.spawn_group([sys.executable, self.path('session.py'), 'long', self.path('up')], stdout=subprocess.DEVNULL)
         kids = json.loads(until(lambda: self.read('up')))
         osys.kill_group(p)
-        self.assertEqual(p.wait(10), -signal.SIGKILL)
+        self.assertEqual(p.wait(10), 1 if osys.WINDOWS else -signal.SIGKILL)
         until(lambda: osys.started(kids[1]) is None)
         osys.kill_group(p)                                                    # again: nothing to do
 
     def test_what_is_detached_writes_to_its_log(self):
         with open(self.path('log'), 'w') as fh:
             fh.write('before\n')
-        p = osys.spawn(['-c', 'import os; print(os.getsid(0) == os.getpid(), os.getcwd())'], self.dir, self.path('log'))
-        self.assertEqual(p.wait(20), 0)
-        self.assertEqual(self.read('log'), f'before\nTrue {os.path.realpath(self.dir)}\n')
+        code = 'import os, numpy; print(os.getsid(0) == os.getpid() if hasattr(os, "getsid") else True, os.getcwd())'
+        p = osys.spawn(['-c', code], self.dir, self.path('log'))
+        said = f'before\nTrue {os.path.realpath(self.dir)}\n'
+        until(lambda: self.read('log') == said or None, 60)
+        until(lambda: osys.started(p.pid) is None)
+
+
+class Files(Folder):
+    def put(self, name, text):
+        with open(self.path(name), 'w') as fh:
+            fh.write(text)
+
+    def test_one_that_is_read_only_is_replaced_and_its_other_name_stays(self):
+        self.put('new', 'new')
+        self.put('old', 'old')
+        os.link(self.path('old'), self.path('other'))
+        os.chmod(self.path('old'), 0o444)
+        osys.replace(self.path('new'), self.path('old'))
+        self.assertEqual((self.read('old'), self.read('other')), ('new', 'old'))
+        self.assertFalse(os.access(self.path('other'), os.W_OK) and os.name == 'nt')
+        osys.remove(self.path('other'))
+        self.assertEqual(os.listdir(self.dir), ['old'])
+        with self.assertRaises(FileNotFoundError):
+            osys.remove(self.path('other'))
+
+    def test_a_folder_with_read_only_files_goes(self):
+        os.makedirs(self.path('a/b'))
+        self.put('a/b/x', '')
+        os.chmod(self.path('a/b/x'), 0o444)
+        osys.rmtree(self.path('a'))
+        self.assertFalse(os.path.exists(self.path('a')))
+        with self.assertRaises(FileNotFoundError):
+            osys.rmtree(self.path('a'))
+        osys.rmtree(self.path('a'), ignore_errors=True)
+
+    def test_who_reads_and_who_replaces_are_not_in_each_others_way(self):
+        self.put('x', 'a' * 5000)
+        code = ('import sys, time\nfrom tools.mapgen import osys\nt = time.time()\nn = 0\nwhile time.time() - t < 4:\n'
+                ' with osys.reading(sys.argv[1]) as fh:\n  s = fh.read()\n assert len(s) == 5000 and len(set(s)) == 1, s\n n += 1\nprint(n)\n')
+        ps = [subprocess.Popen([sys.executable, '-c', code, self.path('x')], cwd=REPO, stdout=subprocess.PIPE, text=True) for _ in range(3)]
+        n = 0
+        while any(p.poll() is None for p in ps):
+            self.put('x.new', 'abcdefgh'[n % 8] * 5000)
+            osys.replace(self.path('x.new'), self.path('x'))
+            n += 1
+        for p in ps:
+            self.assertGreater(int(p.communicate()[0]), 50)
+            self.assertEqual(p.returncode, 0)
+        self.assertGreater(n, 50)
+
+
+@unittest.skipUnless(osys.WINDOWS, 'of the Windows half')
+class Windows(Folder):
+    def test_it_waits_for_one_who_has_the_file_open(self):
+        with open(self.path('x'), 'w') as fh:
+            fh.write('old')
+        with open(self.path('y'), 'w') as fh:
+            fh.write('new')
+        fh = open(self.path('x'))
+        threading.Timer(.7, fh.close).start()
+        t0 = time.time()
+        osys.replace(self.path('y'), self.path('x'))
+        self.assertGreater(time.time() - t0, .5)
+        self.assertEqual(self.read('x'), 'new')
+        with open(self.path('x')), mock.patch('tools.mapgen.oswin.PATIENCE', .3), self.assertRaises(PermissionError):
+            osys.remove(self.path('x'))
+
+    def launch(self, ticket=True, **kw):
+        with open(self.path('session.py'), 'w') as fh:
+            fh.write(SESSION)
+        fh = open(self.path('ticket'), 'w+') if ticket else None
+        if fh:
+            self.addCleanup(fh.close)
+            osys.grab(fh)
+        return osys.launch_session([sys.executable, self.path('session.py'), kw.get('how', 'end'), self.path('up')], self.dir,
+                                   self.path('s'), self.path('s.done'), fh, ticket and self.path('lock'))
+
+    def test_a_launch_that_was_settled_never_begins(self):
+        """mg was killed when the runner was under way; the next mg settles it, and starts another."""
+        from tools.mapgen import oswin
+        real = oswin.detached
+
+        def late(cmd, *args, **kw):                                           # as mg would find it, just before the runner is up
+            osys.settle(self.path('s'))
+            return real(cmd, *args, **kw)
+        with mock.patch.object(oswin, 'detached', late), self.assertRaisesRegex(OSError, 'did not start'):
+            self.launch(ticket=False)
+        self.assertFalse([n for n in ('up', 's.pid', 's.done') if os.path.exists(self.path(n))])
+        self.launch(ticket=False)
+        until(lambda: self.read('s.done'))
+        self.assertTrue(self.read('s.pid') and self.read('up'))
+
+    def test_mg_killed_at_each_step_of_a_launch(self):
+        """The next mg finds the session at work, or starts it: it runs once, whichever of the two."""
+        with open(self.path('session.py'), 'w') as fh:
+            fh.write('import sys, time\nopen(sys.argv[1], "a").write("began\\n")\ntime.sleep(.5)\n')
+        code = """import contextlib, os, sys
+from tools.mapgen import osys, oswin
+d, name, when, n = sys.argv[1:]
+base, left = d + '/s', [int(n)]
+if name:
+    real = getattr(oswin, name)
+    def stub(*args, **kw):
+        left[0] -= 1
+        if not left[0] and when == 'before':
+            os.kill(os.getpid(), 9)
+        try:
+            return real(*args, **kw)
+        finally:
+            if not left[0]:
+                os.kill(os.getpid(), 9)
+    setattr(oswin, name, stub)
+osys.settle(base)
+if not os.path.exists(base + '.pid'):
+    with contextlib.suppress(FileNotFoundError):
+        osys.remove(d + '/ticket')                                            # the one of the dead mg
+    fh = open(d + '/ticket', 'w+')
+    osys.grab(fh)
+    osys.launch_session([sys.executable, d + '/session.py', d + '/log'], d, base, base + '.done', fh, d + '/lock')
+"""
+        run = lambda *a: subprocess.run([sys.executable, '-c', code, self.dir, *a], cwd=REPO, timeout=60, capture_output=True, text=True)
+        for name, when, n in (('launch_session', 'before', 1), ('_settling', 'after', 1), ('detached', 'before', 1), ('detached', 'after', 1),
+                              ('_says', 'after', 1), ('let_go', 'before', 2), ('let_go', 'after', 2), ('_number', 'after', 1),
+                              ('launch_session', 'after', 1)):
+            with self.subTest(f'{when} {name}'):
+                for x in os.listdir(self.dir):
+                    if x != 'session.py':
+                        osys.remove(self.path(x))
+                self.assertEqual(run(name, when, str(n)).returncode, 9)
+                got = run('', '', '0')
+                self.assertEqual(got.returncode, 0, got.stderr)
+                until(lambda: self.read('s.done'))
+                pid = int(self.read('s.pid').split()[0])
+                until(lambda: osys.started(pid) is None)
+                time.sleep(.3)                                                # one more would be up by now
+                self.assertEqual((self.read('log'), self.read('s.done')), ('began\n', '0\n'))
+                self.assertFalse(os.path.exists(self.path('ticket')))
+
+    def test_a_command_that_is_not_there_is_said_as_the_shell_says_it(self):
+        osys.launch_session(['no-such-program'], self.dir, self.path('s'), self.path('s.done'))
+        until(lambda: self.read('s.done'))
+        self.assertEqual(self.read('s.done'), '127\n')
+        self.assertIn('no-such-program', self.read('s.err'))
+
+    def test_all_of_it_ends_when_the_runner_is_killed(self):
+        pid = self.launch(how='long')
+        kids = json.loads(until(lambda: self.read('up')))
+        subprocess.run(['taskkill', '/F', '/PID', str(pid)], check=True, capture_output=True)      # it alone, not its tree
+        until(lambda: [osys.started(x) for x in kids] == [None] * 2)
+        self.assertIsNone(self.read('s.done'))
+        with open(self.path('ticket'), 'r+') as fh:
+            self.assertTrue(osys.grab(fh, wait=False))
+
+    def test_from_a_job_that_ends_all_in_it(self):
+        """A job that lets no process go: Windows' own service starts the session, with our environment and our words."""
+        from tools.mapgen import oswin
+        with open(self.path('session.py'), 'w') as fh:
+            fh.write('import os, sys, time\ntime.sleep(3)\nprint(sys.argv[1:], os.environ["MAPGEN_WORD"], flush=True)\n')
+        code = ('import sys\nfrom tools.mapgen import osys\nd = sys.argv[1]\nosys.launch_session([sys.executable, d + "/session.py", '
+                '"a \'b\' \\"c\\" ü", "$x %PATH%\\n"], d, d + "/s", d + "/s.done")\n')
+        job = oswin._job()
+        p = oswin._in_job([sys.executable, '-c', code, self.dir], job, cwd=REPO, env={**os.environ, 'MAPGEN_WORD': 'wörd ;='})
+        self.assertEqual(p.wait(120), 0)
+        oswin._end_job(job)
+        until(lambda: self.read('s.done'), 60)
+        self.assertEqual((self.read('s.done'), self.read('s.json')),
+                         ('0\n', repr(['a \'b\' "c" ü', '$x %PATH%\n']) + ' wörd ;=\n'))
 
 
 if __name__ == '__main__':
