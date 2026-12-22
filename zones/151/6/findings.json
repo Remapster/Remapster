@@ -53,6 +53,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The shore line and the hole in floor-1 now both run (1103,984) to (1102,988), where they meet the bridge. South of the bridge the hole now starts at (1098,996), as wall-2 does. The decorator's water.pool still has to follow at both places.",
+     "changed": [
+      "wall-1",
+      "floor-1"
+     ]
     }
    ]
   },
@@ -71,6 +82,22 @@
      "zone": [
       1,
       1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Agreed: the bays are solid stone in 3D (looked north, west, east and south from the gallery). Drawn all thirteen from the arcs of walls.svg and the height map: four north, four west, four east and one on the south wall by the south-east tower. They are part of the outer wall's line, and the gallery floor goes round them. Their straight backs are not drawn, except a short piece at the west passage. Bays that touch have a 3 px flat between them, so that the line makes no spikes. The ways out north-east and east stay open. The first west bay stands right over the passage to the Altar Room: the passage floor shows inside it because it runs below. I could not see map 5's drawing from this folder, so please compare the two.",
+     "changed": [
+      "wall-te0e94",
+      "wall-t22b13",
+      "wall-td19f1",
+      "floor-3",
+      "wall-t44888",
+      "wall-3",
+      "floor-7"
      ]
     }
    ],
@@ -109,6 +136,17 @@
      "zone": [
       1,
       1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Set with mg tone: lowest -14, main 16. The garden, island, bridge and west passage now come out darker than the gallery. Where garden floor lay under the gallery it darkened the gallery in patches, so floor-1 now ends at the gallery's edge, and the west passage has its own piece, floor-7.",
+     "changed": [
+      "floor-1",
+      "floor-7"
      ]
     }
    ],

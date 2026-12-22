@@ -19,12 +19,29 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
    "id": "two-storeys-drawn",
-   "text": "Two storeys on one map. The scalloped line is the open edge of the gallery (about 16 yalms), a drop to the garden (about 0 yalms). The ground floor runs on under the gallery; its far walls there are left out, as on the game's map. The gallery floor is on floor-L1 although the brief counts one level: on floor-L0 the preview shaded it in patches where the storeys overlap. On floor-L1 it is one plain tone.",
+   "text": "Two storeys on one map. The inner scalloped line is the open edge of the gallery (about 16 yalms, light), a drop to the garden (about 0 yalms, dark). The ground floor runs on a little way under the gallery; that part has no floor piece, because it would darken the gallery above it. The gallery floor is on floor-L1 although the brief counts one level, for the same reason.",
    "applies_to": {
     "box": [
      960,
@@ -42,13 +59,32 @@
    "at": "2026-12-22"
   },
   {
+   "id": "gallery-bays",
+   "text": "The thirteen round bays along the gallery's outer wall are solid stone, not rooms or alcoves: no floor inside them. The brief calls their tops alcoves.",
+   "applies_to": {
+    "box": [
+     966,
+     902,
+     1146,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
    "id": "west-passage",
-   "text": "The passage to the Altar Room is on the garden storey and runs under the gallery. The gallery's west wall is drawn across it on purpose; the dashed lines show the passage going on below into the garden. The game's map leaves this passage out.",
+   "text": "The passage to the Altar Room is on the garden storey and runs under the gallery and its first west bay. The bay's front is drawn across it on purpose, so svgq reach calls the garden and gallery cut off from this exit. The passage's dark floor shows inside the bay, and dashed lines show its mouth below the gallery. The game's map leaves this passage out.",
    "applies_to": {
     "box": [
      832,
      856,
-     984,
+     990,
      946
     ]
    },
@@ -119,7 +155,7 @@
   },
   {
    "id": "pool",
-   "text": "The pool, its south-west pond and the channel are left open in the floor. The channel ends at the south wall, at a grate. The bridge at y 988 to 996 crosses the water.",
+   "text": "The pool, its south-west pond and the channel are left open in the floor. The channel ends at the south wall, at a grate. The bridge at y 988 to 996 crosses the water. The shore corners at the bridge moved: now (1102,988) on its north side and (1098,996) on its south side; water.pool should follow.",
    "applies_to": {
     "box": [
      988,
@@ -150,6 +186,21 @@
    },
    "outputs": {
     "drawing.svg": "f285627e804ea3d73371f0e7f824edd4845deb86"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   },
+   "outputs": {
+    "drawing.svg": "653f9a05d496f9b64bcf22964c73af898e474b20"
    }
   }
  ]
