@@ -1,0 +1,65 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:16Z",
+   "reviewed": {
+    "decor.svg": "855e1797896cde843568b8af4b9ac079c3530fda",
+    "drawing.svg": "1e6f0101e5ec14689282941fac94744e6585ca07",
+    "labels.json": "6b480e28a09dcf3b19942622ba4965bfcd9d0c2d",
+    "map.svg": "629a2fcfcd908c3e74f593120116f28d9a20b891"
+   },
+   "coverage": {
+    "G-7": "both corridors and their corners match the heights and the game's map; the small tone step lies on the climbing stairs at about -1, not on flat floor, so it is fine",
+    "H-7": "four rooms at -16, every doorway open as in the texture, walls join",
+    "J-6": "exit open and faded, arrow in line with the corridor, name beside it as the game's map has it",
+    "I-7": "corridor joins at its corner, the Lift label stands clear of the walls; the small tone step lies on the climbing stairs at about -1, not on flat floor, so it is fine",
+    "J-7": "entrance corridor straight and open, both walls whole",
+    "G-8": "four rooms at 0 open at their doors; the dashed lower room and the hole match the lower layer; its south wall and the upper wall stand close but read apart",
+    "H-8": "rings, balconies, platform, bridge and dashed lower edges match both height layers; the solid ring over the north and south balconies is the edge of the stair above; the two gaps lint names are the platform's rim beside the lift door, which is open; the leader of Lift crosses the north-east stairhead (finding)",
+    "G-9": "corridor and corner match the heights; the small tone step lies on the climbing stairs at about -1, not on flat floor, so it is fine",
+    "H-9": "four rooms at -16, all doorways open as in the texture",
+    "I-8": "four rooms at 0 open at their doors; the dashed lower room, its south door and the hole match the lower layer",
+    "J-8": "the entrance corridor turns and joins the north-east room, open at the room as in the texture",
+    "I-9": "outer corridor and the bent lower passage match the heights, the upper room is rightly shut to the passage; the small tone step lies on the climbing stairs at about -1, not on flat floor, so it is fine"
+   },
+   "summary": "The map is complete and matches the heights, the texture and the composition of the game's map: every room, corridor, balcony and stair is there, every doorway is open, and the exit is named. The round shaft carries three storeys and is dense, but its lines are right. One blemish: the leader of Lift crosses the open head of the north-east stair."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "decorator",
+   "cell": "H-8/d1",
+   "box": [
+    1026,
+    948,
+    1100,
+    1022
+   ],
+   "ids": [
+    "shaft.lift"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "the leader of Lift looks like an edge across the north-east stairhead",
+   "text": "The leader crosses six lines on its way out of the shaft. Between the two rings, from about (1056, 992) to (1065, 983), it runs across the place where the stair meets the north-east balcony at 0. That place is open: the heights are level there, about 0 on both sides. At the north-west and south-east balconies wall-46 and wall-49 cross the ring at the same kind of place and are real drops, so the leader can be taken for a third one. The label itself is well placed, and any way out of the shaft crosses the rings. Right would be a line that is plainly a leader: for example with a dot at its start on the lift, which the label format allows ('start': 'dot'), or a route that leaves the stairhead free if one is found. Leave the walls and the lift's shapes as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
