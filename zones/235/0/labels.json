@@ -16,7 +16,7 @@
    "label": {
     "align": "center",
     "offset": [
-     -150,
+     -208,
      124
     ],
     "text": "South Gustaberg",
@@ -350,10 +350,10 @@
    "label": {
     "text": "Mjoll's\nGeneral Goods",
     "offset": [
-     -543,
+     -318,
      -79
     ],
-    "align": "left",
+    "align": "right",
     "valign": "middle",
     "wrap": 235
    },
@@ -382,10 +382,10 @@
    "label": {
     "text": "Brunhilde the Armourer",
     "offset": [
-     -396,
+     -186,
      492
     ],
-    "align": "left",
+    "align": "right",
     "valign": "middle",
     "wrap": 300
    },
@@ -451,22 +451,18 @@
     "text": "West\nAuction House",
     "offset": [
      -518,
-     -279
+     -309
     ],
     "align": "left",
     "valign": "middle",
     "wrap": 260
    },
-   "note": "gamemap: printed at (272, 770), over the cliff line, so moved left of it",
+   "note": "gamemap: printed at (272, 770), over the cliff line, so moved left of it and a little up, for a clean leader",
    "leader": {
-    "points": [
-     [
-      -279,
-      -279
-     ]
-    ],
+    "points": [],
     "shape": "straight",
-    "start": "dot"
+    "start": "dot",
+    "attach": "bottom"
    }
   },
   {
@@ -474,20 +470,25 @@
    "type": "door",
    "anchor": {
     "map": [
-     813,
-     1050
+     870,
+     927
     ]
    },
    "label": {
     "text": "Firewater Circle",
     "offset": [
-     -25,
-     -115
+     92,
+     0.20000000000004547
     ],
     "align": "left",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (810, 995), over the fountain and a grid line, so smaller and moved above the ring"
+   "note": "gamemap: printed at (810, 995), over the fountain and a grid line, where no clear floor is large enough; so smaller, east along the street, with a leader into the plaza",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot"
+   }
   },
   {
    "id": "place.gold-street",

@@ -7,7 +7,13 @@
 - Labels: every name of the game's map. Each note in labels.json says where it is printed and why it moved.
 
 Unsure of:
-- Firewater Circle has very little room (see handoff firewater-label).
+- Firewater Circle stands east of the plaza with a leader, as no strip of the plaza has room for it (see handoff firewater-label).
 - Tanks the pictures show by the plaza's east side, such as (1317, 648), are left out: the game's map does not draw them.
 - The Metalworks' inner lines are drawn thinner than on the game's map, so that its outline stands out.
 - Gold covers the shops' rooms too, with the room outline left visible, as the game's map fills the whole shop.
+
+## Round 2
+
+- F043, F044, F045: answered in replies.json.
+- The river's west edge follows the new bank lines and ends at the new cliff by the West Gate.
+- South Gustaberg moved west, clear of the new cliff outline.
