@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9",
- "next_id": 20,
+ "next_id": 22,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,31 @@
     "9/14": 2,
     "9/16": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T11:30Z",
+   "reviewed": {
+    "9/1": "5f9c5f71368c3801b1568c6a2d51bfc854c7226c",
+    "9/10": "00a73739c12f795e9783505910f5dea3202d2a00",
+    "9/11": "8983779c89c1dee82b5602ff277b081d853d0c05",
+    "9/12": "a4ef50e3ca63a6572f8d50f401330eb9fa67dd19",
+    "9/13": "62b53a252ba3054ae1b0ce36359fd4c5e80d9d09",
+    "9/14": "4cc33c7a610bab087c962fa7421fce056d6ff426",
+    "9/15": "0a23d4ea9772a8fa0505faa141d105208e6e909f",
+    "9/16": "a7ad5dbe9835378b18e9f6b9e6b5770b3a825434",
+    "9/2": "e32c3558e7b936f080cc2cd22838abc0b5290d54",
+    "9/3": "5b568a8c32a3bdf4fceb8c46bf1569fb90ca4435",
+    "9/4": "740245e69a05d43d6035079967b2553666f49c1e",
+    "9/5": "c8b8fa83be9f8efeaf5c17c4d66336575535da4a",
+    "9/6": "35fbd41eb3756d47f5374cee77c875bc575b4cad",
+    "9/7": "658dcd81d499c64cadcd56245548f844da9e846c",
+    "9/8": "841f617e7a3e3cb07505f4ebeebd0da5c0aaef6a",
+    "9/9": "3ab2568de5e6ab947b6b9b2163a4021abe9e9de7"
+   },
+   "summary": "The nine changed maps now fit their neighbours: the stairs between 9/5 and 9/6 are open on both, the shafts and the great hall are open where there is no floor, and every lift and drop is marked. Thirteen findings are fixed. Only blemishes are left for the roles, two of them new, and the question to the owner about the wings that 9/8 to 9/11 share.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -57,7 +82,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "wall-te849f closes the head of the stairs from 9/6",
@@ -69,6 +94,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the parapet ends at y 980; the gallery is open from y 966 to 980 where 9/6's stairs arrive, and a piece of the stairs lies west of it"
     }
    ]
   },
@@ -89,7 +121,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The lift shaft is drawn as a round floor",
@@ -101,6 +133,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "only the balcony on the south wall has floor, with a line along its north edge; the shaft is open, as on 9/5"
     }
    ]
   },
@@ -120,7 +159,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Beaucedine Glacier is named where no way leads out",
@@ -132,6 +171,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the label is gone, and no name on the map points to a way out it does not have"
     }
    ]
   },
@@ -151,7 +197,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The lift has no name",
@@ -163,6 +209,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Lift stands south-east of the hall in the zone's style, with a leader that ends in the lift; it crosses a few lines but reads clearly"
     }
    ]
   },
@@ -179,7 +232,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The lift is neither drawn nor named",
@@ -191,6 +244,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the platform is drawn as on 9/7, and Lift stands just above the hall"
     }
    ]
   },
@@ -207,7 +267,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The two lifts are neither drawn nor named",
@@ -219,6 +279,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "both platforms are drawn and both lifts are named; their line is heavier than on the other maps, which is a new low finding"
     }
    ]
   },
@@ -241,7 +308,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Four lifts have no name and another sign than on 9/4",
@@ -253,6 +320,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the four lifts are 9/4's two squares and each is named; the pits are single squares and no longer look like lifts"
     }
    ]
   },
@@ -272,7 +346,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The lift in the round hall has no name",
@@ -284,6 +358,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the lift in the hall is named like the other four, with a leader that ends on it"
     }
    ]
   },
@@ -300,7 +381,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The two drop holes have no one-way mark",
@@ -312,6 +393,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "a red arrow points into each of the two holes, as on 9/5 and 9/12"
     }
    ]
   },
@@ -331,7 +419,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Lift is lettered in another style than on the other maps",
@@ -343,6 +431,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Lift is in light italics like the others and the triangle is gone"
     }
    ]
   },
@@ -362,7 +457,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Lift is lettered in another style than on the other maps",
@@ -374,6 +469,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Lift is in light italics like the others"
     }
    ]
   },
@@ -394,7 +496,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The drop is marked in another way than on 9/5",
@@ -406,6 +508,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the drop is a red arrow that ends at the hole, as on 9/5, 9/12 and 9/14"
     }
    ]
   },
@@ -444,6 +553,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "9/13 has not changed: the triangles still point away from the holes, and it is now the only map that marks a drop so"
     }
    ]
   },
@@ -465,7 +581,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The open middle of the hall is drawn as floor of this level",
@@ -477,6 +593,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "only the two terraces and the stairs have floor, the middle is open, and the stairs run on a little to the north, towards 9/15"
     }
    ]
   },
@@ -510,6 +633,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "9/15 has not changed: the west passage still stops dead at y 960"
     }
    ]
   },
@@ -538,6 +668,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "9/8 has not changed: its doors are still as wide as the passages"
     }
    ]
   },
@@ -566,6 +703,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "9/9 has not changed: its doors are still as wide as the passages"
     }
    ]
   },
@@ -594,6 +738,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "9/10 has not changed: its doors are still as wide as the passages"
     }
    ]
   },
@@ -625,6 +776,76 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "no answer from the owner yet, and none of the four maps has changed"
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "map": "9/6",
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    990,
+    995,
+    1058,
+    1040
+   ],
+   "ids": [
+    "lift.shaft"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "Lift is lettered in another style than on the other maps",
+   "text": "The new label lift.shaft is larger and dark (type place). Every other round lift in the zone is named in small light italics, type door (type region on 9/7, which looks nearly the same). The shaft only passes this level, behind the balcony's parapet, so the name should not be the loudest on the map. Use type door at the same place.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F021",
+   "map": "9/12",
+   "agent": "decorator",
+   "cell": "H-7",
+   "box": [
+    950,
+    886,
+    1098,
+    906
+   ],
+   "ids": [
+    "lift-west",
+    "lift-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "The lift platforms are drawn in wall ink",
+   "text": "lift-west and lift-east have the class rm-s-building, a thick dark line that runs into the two rings round it and reads as a third wall. 9/13 below draws the same two platforms, and 9/1, 9/2, 9/4, 9/5, 9/7 and 9/16 theirs, in thin brown (rm-s-decoration or rm-s-detail). Use rm-s-decoration, with the same radius of 9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
