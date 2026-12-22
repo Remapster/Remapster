@@ -19,12 +19,29 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "hall-square",
-   "text": "The great hall is drawn as one full square, as on the game's map. This map's data holds only the north and south balconies; the floor between them is the lower deck and pit of map 9/15. The hall's west and east walls are drawn by hand, on the thin wall slices in the picture.",
+   "id": "hall-open-middle",
+   "text": "The great hall keeps its full square of walls, as on the game's map, but only the two terraces have floor. The middle is left without floor on purpose: it is open down to the deck and pit of map 9/15. The game's map fills the whole square. The hall's west and east walls are drawn by hand, on the thin wall slices in the picture.",
    "applies_to": {
     "box": [
      902,
@@ -42,8 +59,8 @@
    "at": "2026-12-22"
   },
   {
-   "id": "balcony-edges",
-   "text": "The two bent lines in the hall are the parapets of the balconies, with a drop behind them. The south one ends free at (928, 1037) and (1120, 1037) on purpose: there the stairs of map 9/15 go down north from the corner landings, between the parapet and the hall's side walls. The north balcony has no way down into the hall.",
+   "id": "terrace-edges",
+   "text": "The two bent lines in the hall are the parapets of the terraces, with a drop behind them. The south one ends at (928, 1037) and (1120, 1037) on purpose: there stairs go down north to map 9/15, between the parapet and the hall's side walls. The short context pieces north of both landings are those stairs. The north terrace has no way down into the hall.",
    "applies_to": {
     "box": [
      902,
@@ -54,6 +71,24 @@
    },
    "for": [
     "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "way-9-13-hall-wall",
+   "text": "svgq reach reports no drawn floor at the way to 9/13 at (902, 928). That way is a door on map 9/13 at -16, far above this level; here the hall's west wall is solid, seen in 3D. No floor or opening belongs there.",
+   "applies_to": {
+    "box": [
+     894,
+     914,
+     910,
+     942
+    ]
+   },
+   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -151,6 +186,21 @@
    },
    "outputs": {
     "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "drawing.svg": "ac3f79393ad19a19ce91e108513f12f998dd2cf7"
    }
   }
  ]
