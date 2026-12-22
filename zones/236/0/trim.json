@@ -2,8 +2,8 @@
  "format": "remapster-trim/1",
  "layers": [
   {
-   "name": "L0",
-   "why": "the harbor streets, squares, bridges, decks and the top floor of every room",
+   "name": "street",
+   "why": "the port's streets, bridges and shops, with the upper storeys of the warehouses and the agency",
    "target": [
     {
      "source": "main"
@@ -15,110 +15,100 @@
    "exclude": [
     {
      "source": "sa317",
+     "box": [
+      186,
+      182,
+      198.5,
+      193
+     ],
      "h": [
-      -5.5,
+      -5,
       -4
      ]
     },
     {
      "source": "sa320",
+     "box": [
+      201.5,
+      182,
+      214.5,
+      193
+     ],
+     "h": [
+      -5,
+      -4
+     ]
+    },
+    {
+     "source": "sa316",
+     "box": [
+      202.5,
+      211,
+      215,
+      217
+     ],
+     "h": [
+      -2.5,
+      -1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      247,
+      182,
+      252,
+      208
+     ],
      "h": [
       -5.5,
       -4
      ]
     },
     {
-     "source": "sa316",
-     "h": [
-      -2.5,
-      -1.5
-     ]
-    },
-    {
      "source": "main",
      "box": [
-      246,
-      181,
-      253,
-      209
-     ],
-     "h": [
-      -5.5,
-      -4.5
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      266,
-      162,
-      279,
-      171
-     ],
-     "h": [
-      -5.5,
-      -3.5
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      325,
-      222,
+      326,
+      223,
       337,
-      233
+      232
      ],
      "h": [
-      -8,
+      -9,
       -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      267.6,
+      163.3,
+      277.6,
+      170
+     ],
+     "h": [
+      -5.5,
+      -3
      ]
     }
    ],
    "ops": [
     {
-     "op": "cut",
-     "above": 3,
-     "why": "roofs and ceilings over the streets and rooms"
-    },
-    {
      "op": "notfloor",
-     "ids": [
-      "0:115",
-      "0:120",
-      "0:121"
-     ],
-     "h": [
-      4.5,
-      6
-     ],
-     "why": "canopy tops of the market tents in the square by the drawbridge"
-    },
-    {
-     "op": "notfloor",
-     "ids": [
-      "0:136",
-      "0:137"
-     ],
-     "h": [
-      0,
-      1.5
-     ],
-     "why": "canopy tops of the two market tents on Harbor Way"
-    },
-    {
-     "op": "notfloor",
-     "ids": [
-      "0:112",
-      "0:113"
+     "box": [
+      184,
+      187,
+      216,
+      194
      ],
      "h": [
       6,
-      8.5
+      8.3
      ],
-     "why": "the pitched roofs over the south ends of the two warehouses"
+     "why": "the front roofs of the two warehouses"
     },
     {
-     "op": "drop",
+     "op": "notfloor",
      "ids": [
       "0:115",
       "0:120",
@@ -126,114 +116,377 @@
       "0:136",
       "0:137"
      ],
-     "why": "the market tents hide the street under them"
+     "why": "tops of the five market tents"
     },
     {
-     "op": "drop",
+     "op": "notfloor",
      "ids": [
-      "0:112",
-      "0:113"
+      "0:114"
      ],
-     "why": "the warehouse roofs hide the lofts under them"
+     "h": [
+      4.5,
+      15
+     ],
+     "why": "porch roofs of the agency, north and west doors"
     },
     {
-     "op": "drop",
+     "op": "notfloor",
      "ids": [
-      "315:11",
-      "315:12",
-      "315:13",
-      "315:14"
+      "0:114"
      ],
-     "why": "the roof of the small room south of Harbor Way (sa315): its rim hides the floor along the walls"
+     "box": [
+      215,
+      203,
+      227,
+      217.5
+     ],
+     "h": [
+      0,
+      4.6
+     ],
+     "why": "porch roof of the agency's east door"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:114"
+     ],
+     "box": [
+      198,
+      217.5,
+      226,
+      229
+     ],
+     "h": [
+      0,
+      4.6
+     ],
+     "why": "porch roof of the agency's south door"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:111",
+      "0:153",
+      "0:149"
+     ],
+     "h": [
+      4,
+      6.5
+     ],
+     "why": "porch roof and awning of the shop at (163, 222)"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:117",
+      "0:151"
+     ],
+     "h": [
+      7,
+      11.5
+     ],
+     "why": "porch roof and awning of the shop at (314, 182)"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:116",
+      "0:152"
+     ],
+     "h": [
+      9,
+      11.6
+     ],
+     "why": "porch roof and awning of the shop at (306, 156)"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:123",
+      "0:150",
+      "0:146"
+     ],
+     "h": [
+      11,
+      13.6
+     ],
+     "why": "porch roof and awning of the shop at (340, 187)"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:106"
+     ],
+     "h": [
+      8.5,
+      13.5
+     ],
+     "why": "roof ledges of the restaurant"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "roofs, porches and tent tops over the floors"
     },
     {
      "op": "keep",
-     "names": [
-      "b_heap",
-      "s_heap"
+     "ids": [
+      "0:192",
+      "0:193"
      ],
-     "why": "the ore heaps behind Harbor Way: the game map draws them and no floor lies under them"
+     "why": "the two ore heaps the game's map draws; no floor under them"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:170",
+      "0:173",
+      "0:174",
+      "0:175",
+      "0:178",
+      "0:179",
+      "0:180",
+      "0:181",
+      "0:184",
+      "0:185",
+      "0:199",
+      "0:177",
+      "0:183"
+     ],
+     "why": "the cliffs round the town, whose foot the game map draws"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:35",
+      "0:36",
+      "0:37"
+     ],
+     "why": "the high ground east of Beligen Square, whose edge the game's map draws; no floor under it"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:118",
+      "0:119",
+      "0:102",
+      "0:103",
+      "0:104",
+      "0:105",
+      "0:203",
+      "0:204",
+      "0:205",
+      "0:206",
+      "0:207",
+      "0:208",
+      "0:209",
+      "0:210",
+      "0:211",
+      "0:212",
+      "0:213",
+      "0:214",
+      "0:215",
+      "0:216",
+      "0:217",
+      "0:218",
+      "0:219",
+      "0:220",
+      "0:221",
+      "0:222",
+      "0:245",
+      "0:246",
+      "0:247",
+      "0:200",
+      "0:292",
+      "0:293",
+      "0:294",
+      "0:295",
+      "0:296",
+      "0:297",
+      "0:298",
+      "0:299",
+      "0:300",
+      "0:350",
+      "0:351",
+      "0:352",
+      "0:353",
+      "0:354",
+      "0:355",
+      "0:356",
+      "0:357"
+     ],
+     "why": "towers, works and huts across the river and the far south-east cliffs: never reached, and not on the game map"
     }
    ]
   },
   {
-   "name": "L1",
-   "why": "the lower floors under upper storeys, bridges and decks: the warehouses' and the air agency's ground floors, the passage under the bridge, under the wooden loading platform and under the deck by the drawbridge",
+   "name": "lower",
+   "why": "the lower storeys of the warehouses and the agency, and the ways under Harbor Way, the Beligen stair landing and the loading platform",
    "target": [
     {
      "source": "sa317",
      "h": [
-      -5.5,
-      -4
+      -5,
+      2
      ]
     },
     {
      "source": "sa320",
      "h": [
-      -5.5,
-      -4
+      -5,
+      2
      ]
     },
     {
      "source": "sa316",
      "h": [
       -2.5,
-      -1.5
+      2
      ]
     },
     {
      "source": "main",
      "box": [
-      246,
-      181,
-      253,
-      209
+      247,
+      182,
+      252,
+      208
      ],
      "h": [
       -5.5,
-      -4.5
+      -4
      ]
     },
     {
      "source": "main",
      "box": [
-      266,
-      162,
-      279,
-      171
-     ],
-     "h": [
-      -5.5,
-      -3.5
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      325,
-      222,
+      326,
+      223,
       337,
-      233
+      232
      ],
      "h": [
-      -8,
+      -9,
       -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      267.6,
+      163.3,
+      277.6,
+      170
+     ],
+     "h": [
+      -5.5,
+      -3
      ]
     }
    ],
    "ops": [
     {
      "op": "cut",
+     "h": 1.3,
+     "why": "everything from the upper storeys and Harbor Way up"
+    },
+    {
+     "op": "cut",
      "above": 2,
-     "why": "the lofts, the air agency's upper floor, the bridge, the platform and the deck over these floors"
+     "box": [
+      247,
+      182,
+      252,
+      208
+     ],
+     "why": "the vault of the passage under Harbor Way"
+    },
+    {
+     "op": "cut",
+     "above": 2,
+     "box": [
+      326,
+      223,
+      337,
+      232
+     ],
+     "why": "the stair landing over the way to Beligen Square"
+    },
+    {
+     "op": "drop",
+     "box": [
+      267.6,
+      163.3,
+      277.6,
+      171.3
+     ],
+     "h": [
+      -3.4,
+      1.3
+     ],
+     "why": "the wooden loading platform and its load, over the yard's floor"
     },
     {
      "op": "keep",
-     "names": [
-      "b_heap",
-      "s_heap"
+     "ids": [
+      "0:192",
+      "0:193"
      ],
-     "why": "the ore heaps behind Harbor Way: the game map draws them and no floor lies under them"
+     "why": "the two ore heaps the game's map draws; no floor under them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:118",
+      "0:119",
+      "0:102",
+      "0:103",
+      "0:104",
+      "0:105",
+      "0:203",
+      "0:204",
+      "0:205",
+      "0:206",
+      "0:207",
+      "0:208",
+      "0:209",
+      "0:210",
+      "0:211",
+      "0:212",
+      "0:213",
+      "0:214",
+      "0:215",
+      "0:216",
+      "0:217",
+      "0:218",
+      "0:219",
+      "0:220",
+      "0:221",
+      "0:222",
+      "0:245",
+      "0:246",
+      "0:247",
+      "0:200",
+      "0:292",
+      "0:293",
+      "0:294",
+      "0:295",
+      "0:296",
+      "0:297",
+      "0:298",
+      "0:299",
+      "0:300",
+      "0:350",
+      "0:351",
+      "0:352",
+      "0:353",
+      "0:354",
+      "0:355",
+      "0:356",
+      "0:357"
+     ],
+     "why": "towers, works and huts across the river and the far south-east cliffs: never reached, and not on the game map"
     }
    ]
   }

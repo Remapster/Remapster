@@ -4,86 +4,54 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "why": "after the decorator",
    "new_notes": [],
    "rounds": [
     {
      "round": 1,
-     "at": "2026-12-20",
+     "at": "2026-12-22",
      "reviewed": {
-      "decor.svg": "9c5dcff3c1c7488d335e9ea589e33e22107c4739",
-      "drawing.svg": "e53754be26bcb86500848fc717bafc05f831afe4",
-      "labels.json": "e282a54ea800237e306ff5cf5f3dbf52f500b659",
-      "map.svg": "ffb3e95f36cd16b648cb4e73abb5e33307e32a85"
+      "decor.svg": "68049c33b34ba1a368eb45e3c6e5076a42fd4990",
+      "drawing.svg": "39c8868ef0b0bd8321e9de87e221b6969da5b986",
+      "labels.json": "f75e0720f76f89499403d79d77828cf2acce689c",
+      "map.svg": "63fa024aef2e16a98ea2f221c850b52322fc539e"
      },
      "sent_back": true,
      "findings": [
       {
-       "id": "F001",
-       "agent": "cartographer",
-       "cell": "G-5/b3",
-       "severity": "low",
-       "category": "missing",
-       "title": "no line along the raised band at the ore heaps' foot"
-      },
-      {
-       "id": "F002",
+       "id": "F009",
        "agent": "decorator",
-       "cell": "N-5",
-       "severity": "med",
-       "category": "readability",
-       "title": "North Gustaberg exit label cut off at the map's east edge"
-      },
-      {
-       "id": "F003",
-       "agent": "decorator",
-       "cell": "M-6/a3",
-       "severity": "low",
-       "category": "readability",
-       "title": "North Gate label presses on the passage wall"
-      },
-      {
-       "id": "F004",
-       "agent": "decorator",
-       "cell": "G-8/a4",
-       "severity": "med",
-       "category": "readability",
-       "title": "Air Travel Agency label sits in the river, its leader runs along the walkway wall"
-      },
-      {
-       "id": "F005",
-       "agent": "cartographer",
-       "cell": "J-9/a1",
+       "cell": "F-7/d1",
        "severity": "med",
        "category": "wrong",
-       "title": "side square west of the drawbridge is walled off from it"
+       "title": "The four porches shut the Air Travel Agency's doors"
       },
       {
-       "id": "F006",
+       "id": "F010",
        "agent": "decorator",
-       "cell": "M-8/c3",
-       "severity": "low",
-       "category": "missing",
-       "title": "edge of the high ground east of Beligen Square not drawn"
-      },
-      {
-       "id": "F007",
-       "agent": "decorator",
-       "cell": "D-10/a2",
+       "cell": "M-7/a2",
        "severity": "low",
        "category": "readability",
-       "title": "Bastok Markets arrow is far from its label"
+       "title": "North Gate stands on the high ground, not at the gate"
       },
       {
-       "id": "F008",
+       "id": "F011",
        "agent": "decorator",
-       "cell": "K-11/c2",
+       "cell": "I-7/b3",
        "severity": "low",
-       "category": "missing",
-       "title": "the river's south bank has no line"
+       "category": "design",
+       "title": "The crane on the quay is gold, the game's map only outlines it"
+      },
+      {
+       "id": "F012",
+       "agent": "cartographer",
+       "cell": "D-11/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Rye Bridge's floor changes tone before the bridge ends"
       }
      ],
      "notes": {},
@@ -100,52 +68,52 @@
     },
     {
      "round": 2,
-     "at": "2026-12-20",
+     "at": "2026-12-22",
      "reviewed": {
-      "decor.svg": "46647b53d8972c34d32258a16e960450fa9f79d7",
-      "drawing.svg": "e436a2042da99bceedadabb94d66af756fae0369",
-      "labels.json": "5801734dec317743aecb0386ef931aadc43910b0",
-      "map.svg": "c6a54a594320d54bfa37e7ba59373eeee519b0a0"
+      "decor.svg": "4269acdda6d02af0ce96ef2cd4fbd48cdffaa66a",
+      "drawing.svg": "25785e5be052f554a605a37f3db2c1454771f66c",
+      "labels.json": "547f76ed188b2ac33f159e37e5d3889d88b26fa7",
+      "map.svg": "56e62785161c84c3bc553b5228dec0b13e3c40ea"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F003",
+       "id": "F013",
        "agent": "decorator",
-       "cell": "M-6/a3",
+       "cell": "E-5/d1",
        "severity": "low",
-       "category": "readability",
-       "title": "North Gate label presses on the passage wall"
+       "category": "correctness",
+       "title": "The line west of the yard stops just short of the land edge"
       }
      ],
      "notes": {}
     }
    ],
    "end": {
-    "at": "2026-12-20",
+    "at": "2026-12-22",
     "how": "review 2: no open med+",
     "seen": [],
     "notes": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
-      "frame.json": "cdcc451c3bc7849c1556c0f589b64fea50e4ad3d",
-      "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+      "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+      "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
      },
      "cartographer": {
-      "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+      "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
       "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
-      "frame.json": "cdcc451c3bc7849c1556c0f589b64fea50e4ad3d",
-      "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
-      "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+      "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+      "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+      "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
      },
      "decorator": {
-      "drawing.svg": "e436a2042da99bceedadabb94d66af756fae0369",
-      "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+      "drawing.svg": "25785e5be052f554a605a37f3db2c1454771f66c",
+      "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
       "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
-      "frame.json": "cdcc451c3bc7849c1556c0f589b64fea50e4ad3d",
-      "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
-      "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+      "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+      "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+      "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
      }
     }
    }
@@ -154,23 +122,23 @@
  "history": [
   {
    "by": "runner",
-   "at": "2026-12-20",
-   "what": "loop 1 started: after the decorator"
+   "at": "2026-12-22",
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 1 review 1: open for the roles: 3 med, 5 low, sent back from the cartographer"
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 1 med, 3 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 1 review 2: open for the roles: 1 low"
+   "at": "2026-12-22",
+   "what": "loop 2 review 2: open for the roles: 1 low"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 1 completed: review 2: no open med+"
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 2: no open med+"
   }
  ]
 }

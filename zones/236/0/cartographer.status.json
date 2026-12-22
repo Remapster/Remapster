@@ -5,68 +5,49 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+    "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
     "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
-    "frame.json": "cdcc451c3bc7849c1556c0f589b64fea50e4ad3d",
-    "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
-    "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+    "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+    "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+    "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   },
   {
    "by": "cartographer",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+    "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
     "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
-    "frame.json": "cdcc451c3bc7849c1556c0f589b64fea50e4ad3d",
-    "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
-    "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+    "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+    "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+    "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "room-315-island",
-   "text": "Room 315 (the small wooden cabin south of the airship walkway) stands alone with no door and no floor around it. Its outline is closed on purpose. The game map does not draw it.",
-   "applies_to": {
-    "box": [
-     996,
-     1058,
-     1052,
-     1100
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
    "id": "ore-heaps",
-   "text": "The ore heaps behind Harbor Way have no floor under them, as the brief says. The floor stops at the heaps' foot line (y 640). The raised band between that line and the yard (y 664-672) is floor nobody walks, walled off from the yard by one line (F001). The heaps need a landmark there, as the game map draws them.",
+   "text": "The two ore heaps are left for the decorator: heap 1 about (853,640) (883,608) (909,608) (909,633) (927,655) (916,666) (876,666); heap 2 about (909,608) (934,582) (1037,582) (1088,634) (1062,646) (1036,672) (944,672) (927,655) (909,633). The line along their south foot (ledge-t97fd0) is the raised band's edge and stays. The band's floor ends plainly at y 630 because the heaps cover it. Nobody reaches the band, so reach lists it as an island.",
    "applies_to": {
     "box": [
-     845,
+     850,
      580,
      1090,
-     675
+     674
     ]
    },
    "for": [
@@ -75,16 +56,16 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "harbor-way-bridge",
-   "text": "The central bay of Harbor Way spans a passage under the street (x 992-1005). The bay is drawn as a floor-L1 bar, and the passage walls under it are in walls-hidden (dashed).",
+   "id": "harbor-way-passage",
+   "text": "The dashed lines at x 992 and 1005 are the passage under Harbor Way from the back yard to the quay. The bastion edges at y 735 and y 826 cross its mouths on the upper level and shut nothing.",
    "applies_to": {
     "box": [
-     985,
+     986,
      730,
-     1012,
+     1010,
      830
     ]
    },
@@ -94,53 +75,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "upper-pieces",
-   "text": "Upper pieces drawn in floor-L1: the loading platform (1071-1110, 654-680), the deck tip by the drawbridge (1300-1344, 896-926), the air agency's west balcony (766-781, 842-873) and north porch (821-843, 804-818). P28, P33 (the air agency's upper floor) and P36 (over the restaurant door) lie inside rooms or over a door nook, so they are not drawn.",
+   "id": "beligen-underway",
+   "text": "The rounded tip at (1306-1344, 895-926) is the upper street. The stair from the landing goes down under it and comes out to the south-west: the tip's edge does not shut that way.",
    "applies_to": {
     "box": [
-     760,
-     640,
-     1350,
-     930
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "market-tents",
-   "text": "The traced lines round the five market tents are removed (their canopy tops are not floor). The street runs on under them, ready for stall stencils at (916-938, 813-878) and (1206-1286, 818-878).",
-   "applies_to": {
-    "box": [
-     900,
-     800,
-     1300,
-     890
-    ]
-   },
-   "for": [
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "drawbridge",
-   "text": "The drawbridge (x 1261-1299, y 1088-1344) is one big door in the data, and the game map draws it as street. It is drawn open, with walls along both sides only. The lines that crossed it at y 1088, 1139, 1293 and 1344 were texture seams on flat floor, so they are removed.",
-   "applies_to": {
-    "box": [
-     1250,
-     1080,
-     1310,
-     1350
+     1304,
+     868,
+     1370,
+     928
     ]
    },
    "for": [
@@ -149,17 +94,93 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "water-channels",
-   "text": "The two slots west of the drawbridge (1230-1269, 880-964 and 1230-1241, 982-1100), and the one at 1230-1241, 1395-1431, are water channels with no floor. They are walled round, ready for the decorator's water. The strip along the south of Beligen Square (1394-1562, 1049-1114) is drawn as floor, as the brief asks: the water goes over it.",
+   "id": "side-square",
+   "text": "The low square west of the drawbridge joins it only by the short stair, at the gap in the wall at x 1254, y 1114-1126. The wall north of the gap is right. The game map draws the square joined to the quay in the north, but the geometry has a gate pillar there.",
    "applies_to": {
     "box": [
-     1220,
-     870,
-     1570,
-     1440
+     1216,
+     1060,
+     1262,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gate-pillars",
+   "text": "The gate pillars and the lifting machinery of the drawbridge stand over water at (1200-1254, 1010-1080), (1306-1318, 1014-1078) and (1200-1254, 1350-1410), and are not drawn as floor. The game map simplifies the quay's south-west corner into steps; the drawing follows the real floor.",
+   "applies_to": {
+    "box": [
+     1190,
+     1010,
+     1320,
+     1430
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "airship",
+   "text": "Room 315 is the cabin of the airship and stands in the water with no door, so reach lists it as an island. The gap in the walkway's south edge at x 957-985 is the boarding door _6ku. The airship's deck is in the walkable data but in no picture, and is not drawn.",
+   "applies_to": {
+    "box": [
+     955,
+     1000,
+     1052,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rye-bridge-exit",
+   "text": "The exit line to Bastok Markets lies at y 1101, but the game map draws all of Rye Bridge as floor. The floor is therefore floor-L0 down to y 1395, the bridgehead included, and context from there, and the walls run on along the bridge. The arrow and label belong below the bridge's south end, near y 1450 and further down.",
+   "applies_to": {
+    "box": [
+     430,
+     1095,
+     505,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "land-lines",
+   "text": "Not drawn here, no walkable floor beside them: the cliffs round the town, the river banks, the pylon, and the edge of the high ground east of Beligen Square, about (1580,832) (1672,832) (1672,1060) (1640,1086). The game map draws them.",
+   "applies_to": {
+    "box": [
+     1560,
+     700,
+     1740,
+     1090
     ]
    },
    "for": [
@@ -167,36 +188,35 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "markets-pier",
-   "text": "The zone line to Bastok Markets crosses the west pier at y 1101. The pier south of it is drawn as context, down to its square end at y 1549.",
+   "id": "landmarks",
+   "text": "Floor runs on under things the game map shows and this drawing leaves out: the two fountains at (544,883) and (1459,960), the market stalls at (1218,828), (1246,842), (1272,868), (929,826) and (931,866), two covered carts at (1370,1038) and (1412,1058), crates at (1110,756), the post at (1146,900) and the counter at (1242-1318, 1522-1537).",
    "applies_to": {
     "box": [
-     420,
-     1100,
      530,
-     1550
+     740,
+     1480,
+     1540
     ]
    },
    "for": [
-    "decorator",
-    "reviewer"
+    "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "stray-l7",
-   "text": "wall-t99434 at (1546-1574, 848-877) is removed: it walled off a pocket of flat square floor with nothing in it.",
+   "id": "restaurant-canopy",
+   "text": "Upper piece P36 (3 square yalm, 12.8 high) is the canopy over the restaurant's steps, not a floor. It is left out.",
    "applies_to": {
     "box": [
-     1540,
-     840,
-     1580,
-     880
+     596,
+     814,
+     614,
+     832
     ]
    },
    "for": [
@@ -204,38 +224,38 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+    "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
     "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
-    "frame.json": "cdcc451c3bc7849c1556c0f589b64fea50e4ad3d",
-    "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
-    "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+    "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+    "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+    "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
    },
    "outputs": {
-    "drawing.svg": "e53754be26bcb86500848fc717bafc05f831afe4"
+    "drawing.svg": "39c8868ef0b0bd8321e9de87e221b6969da5b986"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "edges.geojson": "665ab2f9a23a4f37255287e41cfcf0f55f951d89",
+    "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
     "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
-    "frame.json": "cdcc451c3bc7849c1556c0f589b64fea50e4ad3d",
-    "trim.json": "fab0baca6d9fc0c7f27a547e735302396ace6eaa",
-    "walkable.geojson": "82b0f384bede969b51f1cf725ff49dae3a4120e8"
+    "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+    "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+    "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
    },
    "outputs": {
-    "drawing.svg": "e436a2042da99bceedadabb94d66af756fae0369"
+    "drawing.svg": "25785e5be052f554a605a37f3db2c1454771f66c"
    }
   }
  ]
