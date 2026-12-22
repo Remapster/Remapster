@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7c3867f0b43ceb407a44425f167a08a3e92a3748",
+    "features.geojson": "e3539ea33dbdfeb315740fd5d6633922c4904c29",
+    "frame.json": "c20a33226099efe904c24c0c524ddeeae670bf3a",
+    "trim.json": "596ac2aa7ace067b791ea39f23b1e221e843c9f1",
+    "walkable.geojson": "7bec3a6d10521b6e648741f66169a8d587b1e127"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-pits",
+   "text": "The two closed outlines across the big chamber are the pits of the deep cleft (floor about 7 yalm down). They are holes in the floor on purpose; the game's map fills them as two dark bars. They need a dark or water fill. The ground between them is the rock bridge people walk over. The cleft running on under the rock to the north and south is not drawn.",
+   "applies_to": {
+    "box": [
+     1000,
+     910,
+     1046,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pools",
+   "text": "The 23 thin outlines are the shallow dark pools, cut out of the floor on purpose. Fill each whole outline with water; where a coral shelf hangs over a pool the outline is simplified. Four at the east end, each beside a shelf (near (1379,920), (1402,906), (1396,1019) and (1316,1019)), follow the dark patch in the texture and are larger than the water in the data. The game's map shows only the one at the south end.",
+   "applies_to": {
+    "box": [
+     660,
+     890,
+     1410,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-ends",
+   "text": "Both passages end in a straight cut at the edge of this map's data, and are left open. The pieces beyond, up to y 910 and y 800, are context taken from the game's map; no geometry stands behind them. The brief lists no exits, so the reach check calls the whole cave an island.",
+   "applies_to": {
+    "box": [
+     620,
+     795,
+     1175,
+     962
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "coral-shelves",
+   "text": "Coral shelves have no outline. At (1424,956) and (1316,880) the wall runs under the shelf and leaves its outer part off the floor, as the game's map does. The drops the drops check lists are shelves, corals and plants standing on the floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "7c3867f0b43ceb407a44425f167a08a3e92a3748",
+    "features.geojson": "e3539ea33dbdfeb315740fd5d6633922c4904c29",
+    "frame.json": "c20a33226099efe904c24c0c524ddeeae670bf3a",
+    "trim.json": "596ac2aa7ace067b791ea39f23b1e221e843c9f1",
+    "walkable.geojson": "7bec3a6d10521b6e648741f66169a8d587b1e127"
+   },
+   "outputs": {
+    "drawing.svg": "51d784507a39d8e2cf6961f8205ba8cdb6d88c24"
+   }
+  }
+ ]
+}
