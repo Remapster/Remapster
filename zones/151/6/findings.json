@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "151/6",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -55,6 +55,80 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    966,
+    902,
+    1146,
+    1082
+   ],
+   "ids": [
+    "wall-te0e94",
+    "wall-t22b13",
+    "wall-td19f1",
+    "floor-3"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "The solid bays along the gallery are missing",
+   "text": "Maps 5 and 6 are twin gardens with the same gallery. Map 5 draws the round bays that stand out from its outer wall; map 6 draws a plain straight wall and shows the gallery floor running through them. In 3D the bays are solid stone from floor level up on both maps: look north from (1030,920) on level L1. The arcs are also in this map's walls.svg on the gallery layer, along the north wall (y 902 to 915), the west wall, the east wall and the south-east piece near (1106,1070). Right: draw the bays as map 5 does, with no gallery floor inside them, and keep the ways out open. Also in: G-7, G-8, H-8, I-7, I-8.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "H-7/c4",
+   "box": [
+    966,
+    902,
+    1146,
+    1082
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Garden and gallery have one tone, on map 5 they have two",
+   "text": "The garden is at about 0 yalms and the gallery at 16, on this map as on its twin, map 5. Map 5 sets its tone heights (lowest -14, main 16), so the garden is darker than the gallery. Map 6 sets none, and both come out the same. Right: set the same heights here with mg tone, so that the two gardens look alike and the levels can be told apart.",
+   "status": "open"
   }
  ]
 }
