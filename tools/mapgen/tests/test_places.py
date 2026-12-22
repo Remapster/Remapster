@@ -13,12 +13,12 @@ import time
 import unittest
 from unittest import mock
 
-from tools.mapgen import config as C, places as PL, progress as P, run as U, session as SN, ui
+from tools.mapgen import config as C, limits as L, places as PL, progress as P, run as U, session as SN, ui
 from tools.mapgen.tests import test_run as TR
 
 HOLD = """import sys, time
 from tools.mapgen import places as PL
-p = PL.take(sys.argv[1], {'map': sys.argv[2]}, lambda *a: print('waits', *a, flush=True))
+p = PL.take(sys.argv[1], {'map': sys.argv[2], 'account': None}, lambda *a: print('waits', *a, flush=True))
 print('has', flush=True)
 sys.stdin.read()                                # until the test lets go
 """
@@ -245,7 +245,7 @@ class Runs(TR.Claude):
             log = fh.read()
         self.assertRegex(log, r'agent-queue .*role=surveyor working=1 limit=1')
         self.assertRegex(log, r'agent-wait [2-9]')
-        self.assertEqual([x['text'][:8] for x in P.notes(self.b.root)], ['Waiting ', 'Starting'])
+        self.assertEqual([x['text'][:8] for x in P.notes(self.b.root)][:2], ['Waiting ', 'Going on'])
         wait = next(x for x in SN.load(self.b)['steps'] if x['step'] == 'agent wait')
         e = SN.runs(self.b, 'surveyor')[0]
         self.assertGreaterEqual(wait['s'], 2)
@@ -450,10 +450,13 @@ class Retries(Runs):
         busy.close()
 
     def test_what_a_person_must_put_right_is_not_retried(self):
-        for said in ("You've hit your session limit \u00b7 resets 3pm", 'Not logged in \u00b7 Please run /login',
+        for said in ('Not logged in \u00b7 Please run /login', 'Failed to authenticate. API Error: 401 Invalid bearer token',
+                     'Credit balance is too low',
                      "There's an issue with the selected model (x). It may not exist or you may not have access to it."):
             self.assertRegex(said, U.PERSON)
-        self.assertNotRegex('API Error: 529 overloaded_error', U.PERSON)
+        for said in ('API Error: 529 Overloaded.', 'API Error: Server is temporarily limiting requests (not your usage limit)'):
+            self.assertNotRegex(said, U.PERSON)
+            self.assertIsNone(L.found({'api_error_status': 429}, said))
         for script, says in (("echo 'Not logged in' >&2; exit 1", 'exit 1: Not logged in'), ('exit 127', 'exit 127')):
             with open(os.path.join(self.home.name, 'bin', 'claude'), 'w') as fh:
                 fh.write(f'#!/bin/sh\n{script}\n')
@@ -491,6 +494,239 @@ class Retries(Runs):
         other.kill()
 
 
+class Limits(Retries):
+    """A usage limit of the account: every run waits for its end, and goes on by itself. Times are shortened."""
+    def setUp(self):
+        super().setUp()
+        put(self.root, maxAgents=2)
+        for k, v in (('MARGIN', 0.3), ('SOON', 0.5), ('STEPS', (1.5, 3)), ('PROBE', 4)):
+            p = mock.patch.object(L, k, v)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def limit(self, s, told=True):
+        t = time.time() + s
+        with open(self.flag('limit'), 'w') as fh:
+            json.dump({'lifts': t, 'told': told}, fh)
+        return t
+
+    def met(self):
+        with contextlib.suppress(OSError), open(os.path.join(self.home.name, 'projects', 'x', 'met')) as fh:
+            return len(fh.readlines())
+        return 0
+
+    def others(self, n):
+        out = []
+        for _ in range(n):
+            o = TR.Base('setUp')
+            o.setUp()
+            self.addCleanup(o.doCleanups)
+            self.addCleanup(o.tearDown)
+            put(o.root, maxAgents=2, agentPlaces=PL.folder(self.root))
+            out.append(o)
+        return out
+
+    def start(self, o, **kw):
+        t = threading.Thread(target=lambda: U.run(o.b, o.root, launcher=U.ClaudeP(), pin=False, **kw), daemon=True)
+        t.start()
+        return t
+
+    def begun(self, o):
+        with open(os.path.join(o.b.root, 'sessions', 'surveyor-r1.pid')) as fh:
+            return os.fstat(fh.fileno()).st_mtime
+
+    def test_a_run_goes_on_after_the_reset(self):
+        lifts = self.limit(12)
+        self.step(launcher=self.how)
+        self.finished()
+        t = threading.Thread(target=lambda: self.step(launcher=self.how))
+        t.start()
+        until(lambda: self.at()[1])
+        until(lambda: (ui.waiting_for(self.b) or {}).get('usage'))
+        self.assertEqual(self.at()[0], [])                  # it holds no place
+        p = subprocess.Popen([sys.executable, '-c', HOLD, self.root, 'you'], cwd=TR.REPO, stdin=subprocess.PIPE,
+                             stdout=subprocess.PIPE, text=True, env={**os.environ, 'CLAUDE_CODE_OAUTH_TOKEN': 'x'})
+        self.assertEqual(p.communicate('')[0], 'has\n')     # another account is not held up
+        shown = '\n'.join(C.show(self.root))
+        self.assertRegex(shown, r'(?m)^usage limit \(5-hour\), goes on at \d\d:\d\d$')
+        self.assertRegex(shown, r'the surveyor, round 1.*usage limit \(5-hour\), goes on at')
+        until(lambda: any(x.get('commit') for x in P.read(self.b.root)))     # the cut off session's last picture, late
+        self.assertRegex([x['text'] for x in P.notes(self.b.root)][-1], r'^Waiting: usage limit')
+        t.join(30)
+        self.finished()
+        self.assertGreaterEqual(self.begun(self), lifts)
+        e = self.e()
+        self.assertEqual((self.met(), e.get('retry'), e['limit']), (1, None, None))
+        self.assertEqual([x['args'][1] for x in self.calls()], ['--session-id', '--resume'])
+        self.assertIn('You were cut off before you had finished', self.message('surveyor', 1))
+        self.step(launcher=self.how)
+        self.finished()
+        e = SN.runs(self.b, 'surveyor')[0]
+        self.assertLess(e['wall_s'], 2)
+        self.assertGreater(next(x['s'] for x in SN.load(self.b)['steps'] if x['step'] == 'limit wait'), 2)
+        with open(os.path.join(self.b.root, 'log.txt')) as fh:
+            self.assertRegex(fh.read(), r'(?s)agent-limit .*until=.*agent-queue .*until=.*agent-wait .*what=limit')
+
+    def test_all_runs_wait_for_the_same_reset(self):
+        """One meets the limit; two more never start into it. After it the one that was cut off goes first."""
+        put(self.root, maxAgents=1)
+        a, b = self.others(2)
+        for o in (a, b):
+            put(o.root, maxAgents=1)
+        lifts = self.limit(6)
+        self.step(launcher=self.how)
+        self.finished()
+        PL.limit_hit(self.root, L.account(), {'kind': '5-hour', 'model': None, 'reset': lifts})      # as its step will
+        ts = [self.start(a)]
+        until(lambda: len(self.at()[1]) == 1)
+        ts.append(self.start(b))
+        until(lambda: len(self.at()[1]) == 2)
+        ts.append(threading.Thread(target=lambda: self.step(launcher=self.how)))       # it comes last, and was first
+        ts[-1].start()
+        until(lambda: len(self.at()[1]) == 3)
+        self.assertEqual(self.at()[1][0], os.path.abspath(self.b.root))
+        for t in ts:
+            t.join(30)
+        for o in (self, a, b):
+            until(lambda o=o: SN.is_done(o.b, 'surveyor'))
+        self.assertEqual(self.met(), 1)
+        at = [self.begun(o) for o in (self, a, b)]
+        self.assertGreaterEqual(at[0], lifts)
+        self.assertEqual(at, sorted(at))
+
+    def test_no_time_given(self):
+        """It tries at growing intervals, one run at a time; the others start once it works."""
+        a, = self.others(1)
+        slow = self.flag('slow')
+        self.limit(600, told=False)
+        got, t = self.go_wait()
+        until(lambda: PL.limited(self.root))
+        self.assertRegex(L.text(PL.limited(self.root)), r'no reset time given\), tries again at')
+        self.start(a)
+        until(lambda: len(self.at()[1]) == 2)
+        until(lambda: len(self.at()[0]) == 1)
+        until(lambda: self.met() == 2)                      # after 1.5 s: still there, then 3 s
+        os.remove(self.flag('limit'))
+        until(lambda: self.at()[0] == [os.path.abspath(self.b.root)] and len(self.calls()) == 3)
+        self.assertEqual(len(self.at()[1]), 1)              # the other waits for the outcome
+        until(lambda: len(self.at()[0]) == 2)
+        self.assertEqual((self.met(), self.e().get('retry')), (2, None))
+        self.assertIsNone(PL.limited(self.root))
+        os.remove(slow)
+        U.stop(self.b)
+        U.stop(a.b)
+        t.join(20)
+        until(lambda: self.at() == ([], []))
+        time.sleep(1.5)                                     # the timers' last pictures
+
+    def test_a_stop_while_it_waits(self):
+        self.limit(60)
+        got, t = self.go_wait()
+        until(lambda: self.at()[1])
+        U.stop(self.b)
+        t.join(20)
+        self.assertEqual((got, self.at(), self.met()), ([1], ([], []), 1))
+
+    def test_a_person_goes_on_sooner(self):
+        self.limit(60)
+        got, t = self.go_wait()
+        until(lambda: any(x.get('usage') for x in PL.look(self.root)[PL.WAITING]))
+        os.remove(self.flag('limit'))                       # another account, say
+        code, said = U.run(self.b, self.root, launcher=U.ClaudeP(), pin=False, person=True)
+        self.assertEqual((code, said), (0, ['the run waited for a usage limit; it tries now']))
+        until(lambda: len(self.calls()) == 2)
+        until(lambda: PL.limited(self.root) is None)        # it completed: over for all
+        U.stop(self.b)
+        t.join(20)
+
+    def test_mg_restarted_while_it_waits(self):
+        self.limit(60)
+        self.step(launcher=self.how)
+        self.finished()
+        run = lambda: subprocess.Popen([sys.executable, '-c', STEP, self.root], cwd=TR.REPO, stdout=subprocess.PIPE, text=True)
+        p = run()
+        until(lambda: self.at()[1])
+        p.kill()
+        p.communicate()
+        self.assertEqual(self.at()[1], [])
+        p = run()                                           # a step of `mapgen wait`: it waits for the same reset
+        until(lambda: self.at()[1])
+        time.sleep(1.2)
+        self.assertEqual((p.poll(), self.met(), len(self.e()['failed_launches'])), (None, 1, 1))
+        p.kill()
+        p.communicate()
+        os.remove(self.flag('limit'))
+        self.assertEqual(self.step(launcher=self.how, person=True), 0)       # a person's `run`: at once
+        self.finished()
+        self.assertEqual(len(self.calls()), 2)
+
+    def test_the_progress_notes_pause(self):
+        with mock.patch.object(P, 'command', return_value=['sh', '-c', 'cat > /dev/null; echo \'' + json.dumps(
+                {'is_error': True, 'api_error': 'usage_limit_reached', 'result': "You\u2019ve hit it"}) + '\'; exit 1']):
+            _, call = P.ask('surveyor', 'x', 'claude-haiku-5-5', self.root)
+        self.assertEqual(call['hit'], {'kind': 'usage', 'model': None, 'reset': None})
+        PL.limit_hit(self.root, L.account(), {'kind': 'Opus', 'model': 'Opus', 'reset': time.time() + 60})
+        self.assertIsNone(PL.limited(self.root, model='claude-haiku-5-5'))
+        self.assertTrue(PL.limited(self.root, model='opus'))
+        PL.limit_hit(self.root, L.account(), {'kind': 'weekly', 'model': None, 'reset': time.time() + 60})
+        self.assertTrue(PL.limited(self.root, model='claude-haiku-5-5'))
+
+
+class Told(unittest.TestCase):
+    """What claude 2.1.354 says of a usage limit, word for word."""
+    ZONE = ' (America/Chicago)'
+
+    def at(self, text, now):
+        import datetime
+        import zoneinfo
+        z = zoneinfo.ZoneInfo('America/Chicago')
+        t = L.reset_in(text, datetime.datetime(*now, tzinfo=z).timestamp())
+        return t and datetime.datetime.fromtimestamp(t, z).strftime('%Y-%m-%d %H:%M')
+
+    def test_the_reset_in_the_text(self):
+        for text, now, want in (
+                ('hit your 5-hour limit \u00b7 resets 1:21am' + self.ZONE, (2026, 12, 21, 23, 21), '2026-12-22 01:22'),
+                ('hit your 5-hour limit \u00b7 resets 2am' + self.ZONE, (2026, 12, 22, 1, 0), '2026-12-22 02:01'),
+                ('hit your 5-hour limit \u00b7 resets 2am' + self.ZONE, (2026, 12, 22, 2, 0, 40), '2026-12-22 02:01'),
+                ('hit your weekly limit \u00b7 resets Dec 24, 6:55am' + self.ZONE, (2026, 12, 21, 23, 0), '2026-12-24 06:56'),
+                ('hit your weekly limit \u00b7 resets Jan 2, 12pm' + self.ZONE, (2026, 12, 30, 9, 0), '2027-01-02 12:01'),
+                ('hit your 5-hour limit', (2026, 12, 21, 23, 0), None), ('resets 99am (Nowhere)', (2026, 12, 21, 23, 0), None)):
+            with self.subTest(text=text):
+                self.assertEqual(self.at(text, now), want)
+
+    def test_the_kinds(self):
+        got = {'api_error': 'usage_limit_reached', 'api_error_status': 429}
+        for said, kind, model in (("You've hit your 5-hour limit", '5-hour', None), ("You've hit your weekly limit", 'weekly', None),
+                                  ("You've hit your Opus limit", 'Opus', 'Opus'),
+                                  ("You're out of usage credits", 'usage credits', None)):
+            self.assertEqual(L.found(got, said), {'kind': kind, 'model': model, 'reset': None})
+        for said in ('API Error: 529 Overloaded.', 'Credit balance is too low', 'Not logged in',
+                     'API Error: Server is temporarily limiting requests (not your usage limit)'):
+            self.assertIsNone(L.found({}, said))
+
+    def test_the_wait(self):
+        now = 1_000_000_000
+        hit = lambda reset=None: {'kind': 'weekly', 'model': None, 'reset': reset}
+        es, x = L.add([], 'me', hit(now + 7200), now)
+        self.assertEqual(x['until'], now + 7200 + L.MARGIN)
+        self.assertEqual(L.add([], 'me', hit(now - 5), now)[1]['until'], now + L.SOON)     # never at once
+        self.assertRegex(L.when(now + 200_000, now), r'^\w{3} \d\d \w{3} at \d\d:\d\d, in 2 d 7 h$')
+        es, t = [], now
+        for wait in (*L.STEPS, L.STEPS[-1]):
+            es, x = L.add(es, 'me', hit(), t)
+            self.assertEqual(x['until'] - t, wait)
+            self.assertIs(L.add(es, 'me', hit(), t + 1)[1], x)       # another session at the same time: no longer wait
+            t = x['until'] + 5
+        self.assertIsNone(L.active(es, 'me', None, t))
+        es = L.probed(es, 'me', None, t)
+        self.assertTrue(L.active(es, 'me', None, t + 1))
+        self.assertIsNone(L.active(es, 'me', None, t + L.PROBE + 1))
+        self.assertIsNone(L.active(es, 'you', None, t + 1))
+        self.assertEqual(L.without(es, 'me', 'opus', t + 1), [])
+
+
+for _name in [n for n in vars(Retries) if n.startswith('test_')]:
+    setattr(Limits, _name, None)
 for _name in [n for n in vars(Runs) if n.startswith('test_')]:
     setattr(Retries, _name, None)
 for _name in [n for n in dir(TR.Claude) if n.startswith('test_')]:       # test_run has run those

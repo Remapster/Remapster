@@ -22,8 +22,12 @@ found); DIR/reviewer-r<k>-2/ is for the reviewer sent back; with no such folder 
 `agentRetries` times (config.py) until it completes; its place is kept for it, and its retry goes before every run that
 waits. It is the same session where its transcript is there, and the message says that it was cut off. The count is in
 run.json with the role's run (`retry`), the tries that failed in its `failed_launches`, with their own time and cost. After
-the last retry, on what only a person can put right (PERSON: a usage limit, a login, a model's name) and after `mapgen
-stop`, the run stops with what the session said; `mapgen run` goes on with it and counts from the start.
+the last retry, on what only a person can put right (PERSON: a login, a model's name) and after `mapgen stop`, the run stops
+with what the session said; `mapgen run` goes on with it and counts from the start.
+
+**A usage limit** (limits.py) is no crash: the step waits, with no place, until the limit is over and goes on with the same
+session. The limit holds for every run of the account on the machine. `mapgen run` by a person on a run that waits for one
+goes on at once.
 
 **The heavy lock.** What loads a zone's geometry (the data stages, cover and the trim's replay, the cell pictures,
 compose, check) runs under one lock shared by the machine: `heavyLock` in local.settings.json, default
@@ -48,6 +52,7 @@ import uuid
 
 from . import advance as A
 from . import config as C
+from . import limits as L
 from . import notes as N
 from . import places as PL
 from . import progress as P
@@ -62,10 +67,10 @@ POLL = 1                                    # seconds between two looks at a wor
                                             # 243 and 245 lost 22 to 24 s a run noticing a finished one late)
 AGENTS_JSON, ROLE_SETTINGS = 'agents.json', 'role-settings.json'
 EFFORT = 'medium'                           # for an agent definition that names none
-# what a session says when only a person can help: a retry at once would end the same way
-PERSON = re.compile(r"usage limit|hit your [^.]{0,40}limit|(?:session|weekly|spend|spending) limit|usage credits|extra usage|"
-                    r'credit balance|not logged in|/login|invalid api key|oauth token|authentication_error|'
+# what a session says when only a person can help: a retry would end the same way
+PERSON = re.compile(r'credit balance|not logged in|/login|invalid api key|oauth token|authentication_error|failed to authenticate|'
                     r'issue with the selected model|access to the model', re.I)
+HURRY = 'hurry'                             # <run>/hurry: a person's `mapgen run` while the run waits for a usage limit
 STOPPED = 'stopped'                         # <run>/stopped: `mapgen stop` was here
 TOOLS = ('Bash', 'Read', 'Write', 'Edit')
 MAX_ARG = 100_000                           # bytes of a message given as an argument (Linux allows 128 KiB)
@@ -316,6 +321,9 @@ class Session:
     def take_place(self, bundle, role, out, repo='.'):
         """Wait for a place for the session about to start, where the launcher's sessions count."""
 
+    def usage_limit(self, bundle, role, got, said):
+        """The usage limit the failed session ended on (limits.found), or None."""
+
     def adopt(self, bundle, role):
         """Take up a session that mg started but was stopped before it wrote that down: its shell left its pid. Returns
         whether there is one."""
@@ -343,9 +351,10 @@ class Session:
             return True
         return self._failed(bundle, role, 'it ended without a result (stopped, or the machine went down)')
 
-    def _failed(self, bundle, role, why, person=False, got=None):
+    def _failed(self, bundle, role, why, person=False, got=None, hit=None):
         """Record the session's failed try, with its time and cost. Crashed while a retry is left, Stop after the last, or
-        at once when a `person` has to act (PERSON, or it was stopped on purpose)."""
+        at once when a `person` has to act (PERSON, or it was stopped on purpose). On the usage limit `hit` it is noted for
+        every run, and the session goes on after it (Crashed) without using up a retry."""
         doc = SN.load(bundle)
         r = SN.role_doc(doc, role)
         e, got = r['runs'][-1], got or {}
@@ -356,6 +365,13 @@ class Session:
         tried = {'at': SN.now(), 'why': why, 'start': SN.stamp(began), 'wall_s': round(max(0, ended - began), 1),
                  'duration_api_ms': api, 'cost_usd': usd, **({'session_total': total} if usd is not None else {})}
         SN.clear_done(bundle, role)
+        if hit:
+            x = PL.limit_hit(bundle.repo, L.account(), hit)
+            SN.update_run(bundle, role, launched=None, cut=why, failed_launches=e.get('failed_launches', []) + [tried],
+                          limit={'ns': time.time_ns(), 'until': x['until']})
+            bundle.log('agent-limit', began, role=role, until=SN.stamp(x['until']))
+            PL.let_go(bundle.repo, os.path.abspath(bundle.root))
+            raise A.Crashed(f'the {role} met a {L.text(x)}')
         n, of = (e.get('retry') or {}).get('n', 0), C.value(bundle.repo, 'agentRetries')
         again = not person and n < of
         now = SN.update_run(bundle, role, launched=None, cut=why, failed_launches=e.get('failed_launches', []) + [tried],
@@ -385,7 +401,10 @@ class Session:
                 with open(log, encoding='utf-8', errors='replace') as fh:
                     err = fh.read()
             said = str(got.get('result') or got.get('subtype') or err.strip() or 'no result')
-            self._failed(bundle, role, f'exit {code}: {said[-600:]}', code in (126, 127) or bool(PERSON.search(said)), got)
+            hit = self.usage_limit(bundle, role, got, said)
+            self._failed(bundle, role, f'exit {code}: {said[-600:]}', not hit and (
+                code in (126, 127) or got.get('api_error_status') == 401 or bool(PERSON.search(said))), got, hit)
+        self.completed(bundle, role, e)
         SN.update_run(bundle, role, cut=None, retry=None)       # it completed: the next crash counts from the start
         doc = SN.load(bundle)
         r = SN.role_doc(doc, role)
@@ -398,6 +417,9 @@ class Session:
                                                                  if isinstance(v, int)},
                 'permission_denials': len(got.get('permission_denials') or [])}
 
+
+    def completed(self, bundle, role, e):
+        """The session of the role's run `e` ended well."""
 
     @staticmethod
     def own(doc, role, session, got):
@@ -425,30 +447,63 @@ class Session:
 class ClaudeP(Session):
     """`claude -p`, one session per role, detached."""
     name = 'claude-p'
+    hurry = False                                 # a person wants it to start in spite of a usage limit
     place = None                                  # of the session about to start (places.Place)
 
     def take_place(self, bundle, role, out, repo='.'):
         """Wait until the session may start. A wait is in the run log (`agent-queue` when it begins, `agent-wait` when it
         ends), run.json's steps (`agent wait`), the progress notes and what is printed."""
         self.leave_place()
-        t0, e, waited = time.time(), SN.last_run(bundle, role) or {}, []
+        e, hurry = SN.last_run(bundle, role) or {}, os.path.join(bundle.root, HURRY)
+        waited = []                               # [(for what, since when)]
+        with contextlib.suppress(FileNotFoundError):
+            os.remove(hurry)                      # of an earlier wait
+
+        def ends():
+            if waited:
+                what, t = waited[-1]
+                mins = f'{(time.time() - t) / 60:.1f} min'
+                bundle.log('agent-wait', t, role=role, what=what)       # its time starts here (advance.in_flight)
+                SN.step(bundle, 'limit wait' if what == 'limit' else 'agent wait', t, role=role)
+                said = f'after waiting {mins} for {"the usage limit" if what == "limit" else "a place"}'
+                P.say(bundle, role, e, f'Went on {said}', f'Going on {said}')
+                out.append(f'the {role} went on {said}')
+
+        def usage(x):
+            ends()
+            waited.append(('limit', time.time()))
+            print(f'the {role} waits: {L.text(x)} (`mapgen run {bundle.map}` tries at once)', flush=True)
+            bundle.log('agent-queue', time.time(), role=role, until=SN.stamp(x['until']))
+            SN.update_run(bundle, role, limit={**(e.get('limit') or {}), 'until': x['until']})
+            P.say(bundle, role, e, f'Waited: {L.text(x)}', f'Waiting: {L.text(x)}')
 
         def waits(n, limit, ahead):
-            waited.append(n)
+            ends()
+            waited.append(('place', time.time()))
             text = f'{n} role agent{"s are" if n != 1 else " is"} at work on this PC, {limit} may be' + (
                 f', and {ahead} waiting run{"s" * (ahead > 1)} go{"es" * (ahead == 1)} first' if ahead else '')
             print(f'the {role} waits for a place: {text} (`mapgen config` shows them)', flush=True)
-            bundle.log('agent-queue', t0, role=role, working=n, limit=limit, ahead=ahead)
+            bundle.log('agent-queue', time.time(), role=role, working=n, limit=limit, ahead=ahead)
             P.say(bundle, role, e, f'Waited for a place: {text}', f'Waiting for a place: {text}')
         self.place = PL.take(repo, {'map': bundle.map, 'role': role, 'round': e.get('round', 1), 'root':
-                                    os.path.abspath(bundle.root), 'repo': os.path.abspath(repo), 'retry': retry_text(e)},
-                             waits, (e.get('retry') or {}).get('ns'), lambda: _not_stopped(bundle))
-        if waited:
-            mins = f'{(time.time() - t0) / 60:.1f} min'
-            bundle.log('agent-wait', t0, role=role)     # its time starts here (advance.in_flight)
-            SN.step(bundle, 'agent wait', t0, role=role)
-            P.say(bundle, role, e, f'Started after waiting {mins} for a place', f'Starting after waiting {mins} for a place')
-            out.append(f'the {role} waited {mins} for a place')
+                                    os.path.abspath(bundle.root), 'repo': os.path.abspath(repo), 'retry': retry_text(e),
+                                    'account': L.account(), 'model': self.model(bundle, role, repo)}, waits,
+                             (e.get('limit') or {}).get('ns') or (e.get('retry') or {}).get('ns'),
+                             lambda: _not_stopped(bundle), usage, lambda: self.hurry or os.path.exists(hurry))
+        ends()
+        if e.get('limit') or waited:
+            SN.update_run(bundle, role, limit=None)
+
+    def model(self, bundle, role, repo='.'):
+        with open(self.files(bundle, repo)[0], encoding='utf-8') as fh:
+            return (json.load(fh).get(f'remapster-{role}') or {}).get('model')
+
+    def usage_limit(self, bundle, role, got, said):
+        e, r = SN.last_run(bundle, role), SN.role_doc(SN.load(bundle), role)
+        return L.found(got, said, transcript(got.get('session_id') or r['session']), e.get('try_s') or SN.began(e))
+
+    def completed(self, bundle, role, e):
+        PL.limit_over(bundle.repo, L.account(), self.model(bundle, role, bundle.repo), e.get('try_s') or SN.began(e))
 
     def leave_place(self):
         """Let go of the place here; a session that was started with it has it still."""
@@ -622,16 +677,24 @@ def run_data(bundle, out, repo='.', heavy=contextlib.nullcontext):
     out.append(f'data: frame to brief in {time.time() - t0:.0f} s')
 
 
-def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy=None):
-    """`mapgen run`: one step. Returns (exit code, [lines])."""
+def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy=None, person=False):
+    """`mapgen run`: one step. Returns (exit code, [lines]). `person`: not a step of `wait`; a run that waits for a usage
+    limit then goes on at once, whoever does its waiting."""
     out, heavy = [], heavy or contextlib.nullcontext
+    if person and any(x.get('usage') and x.get('root') == os.path.abspath(bundle.root) for x in PL.look(repo)[PL.WAITING]):
+        atomic_write(os.path.join(bundle.root, HURRY), SN.now() + '\n')
+        return 0, ['the run waited for a usage limit; it tries now']
     try:
         with _flock(os.path.join(bundle.root, 'run.lock'), wait=False):
             SN.ensure(bundle, repo)
             go_on(bundle)
             if data_due(bundle):
                 run_data(bundle, out, repo, heavy)
-            code, lines = A.advance(bundle, repo, launcher or launcher_of(bundle, repo=repo), by, pin, done, heavy)
+            launcher = launcher or launcher_of(bundle, repo=repo)
+            flight = A.in_flight(bundle)
+            e = flight and SN.last_run(bundle, flight[0]) or {}
+            launcher.hurry = bool(person and e.get('limit') and not e.get('launched'))
+            code, lines = A.advance(bundle, repo, launcher, by, pin, done, heavy)
             return code, out + lines
     except A.Stop as e:
         return e.code, out + [f'stop: {e}']

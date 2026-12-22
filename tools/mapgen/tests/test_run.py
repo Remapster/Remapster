@@ -263,10 +263,10 @@ class Loops(Base):
         self.assertIn("agent-out refused the reviewer's attempt 4 times running: the coordinator decides", text)
 
     def test_a_failed_session_stops_and_resumes(self):
-        self.can('cartographer', 1, exit='1', reply__txt='API Error: usage limit')
+        self.can('cartographer', 1, exit='1', reply__txt='Not logged in')
         code, text = self.go()
         self.assertEqual(code, 1, text)
-        self.assertIn("the cartographer's session failed: exit 1: API Error: usage limit. `mapgen run 900` resumes it",
+        self.assertIn("the cartographer's session failed: exit 1: Not logged in. `mapgen run 900` resumes it",
                       text)
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))    # nothing was taken
         os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))
@@ -824,6 +824,18 @@ if '--resume' in a and not os.path.exists(t):
 os.makedirs(home, exist_ok=True)
 with open(t, 'a') as fh:
     fh.write(json.dumps(dict(args=a, cwd=os.getcwd(), stdin=sys.stdin.read())) + '\n')
+limit = os.path.join(home, 'limit')                 # a usage limit, refused as claude 2.1.354 does (limits.py) until it lifts
+limit = json.load(open(limit)) if os.path.exists(limit) else dict(lifts=0)
+if time.time() < limit['lifts']:
+    with open(os.path.join(home, 'met'), 'a') as fh:
+        fh.write(sid + '\n')
+    quota = dict(status='rejected', rateLimitType='five_hour', **(dict(resetsAt=limit['lifts']) if limit['told'] else dict()))
+    with open(t, 'a') as fh:
+        fh.write(json.dumps(dict(type='assistant', isApiErrorMessage=True, apiError='usage_limit_reached', quotaLimits=quota,
+                                 timestamp=time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime()))) + '\n')
+    print(json.dumps(dict(result="You've hit your 5-hour limit", is_error=True, api_error='usage_limit_reached',
+                          api_error_status=429, session_id=sid, total_cost_usd=0, duration_api_ms=0)))
+    sys.exit(1)
 if os.path.exists(os.path.join(home, 'slow')):
     time.sleep(60)
 print(json.dumps(dict(result='done', is_error=os.path.exists(os.path.join(home, 'fail')), session_id=sid, num_turns=3,
@@ -870,7 +882,7 @@ class Claude(Base):
 
     def calls(self):
         with open(U.transcript(SN.load(self.b)['roles']['surveyor']['session'])) as fh:
-            return [json.loads(x) for x in fh]
+            return [x for x in map(json.loads, fh) if 'args' in x]
 
     def test_one_session_for_the_run(self):
         """A uuid mg made, the sandbox as cwd, no stdin, the agent definition's effort, and the same flags on a resume."""

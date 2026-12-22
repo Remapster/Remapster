@@ -119,7 +119,7 @@ def _ago(s):
 def _who(x):
     return (f'  {x.get("map", "?")}, the {x.get("role", "agent")}, round {x.get("round", "?")}: '
             f'{_ago(max(0, time.time() - x.get("since", time.time())))}, process {x.get("pid", "?")}, '
-            f'from {x.get("repo", "?")}' + (f', {x["retry"]}' if x.get('retry') else ''))
+            f'from {x.get("repo", "?")}' + ''.join(f', {x[k]}' for k in ('retry', 'usage') if x.get(k)))
 
 
 def show(repo='.'):
@@ -133,7 +133,12 @@ def show(repo='.'):
     at = places.look(repo)
     out += ['', f'role agents at work: {len(at["working"])} of {got["maxAgents"][0]}', *map(_who, at['working'])]
     if at['waiting']:
-        out += [f'waiting for a place, the next first: {len(at["waiting"])}', *map(_who, at['waiting'])]
+        out += [f'waiting, the next first: {len(at["waiting"])}', *map(_who, at['waiting'])]
+    from . import limits as L
+    me = L.account()
+    for x in L.load(places.folder(repo)):
+        if L.active([x], x['account']):
+            out.append(L.text(x) + ('' if x['account'] == me else ' (another account than this shell\'s)'))
     paths = heavy_paths(repo)
     held = [x for x in map(lock_holder, paths) if x]
     return out + [f'heavy jobs at work: {len(held)} of {len(paths)} ({paths[0]})', *(f'  {x}' for x in held)]

@@ -186,6 +186,7 @@ async function api(path, body) {
 }
 
 function where(r) {
+  if (r.waiting && r.waiting.usage) return `${r.role} r${r.rev ?? ''}: ${r.waiting.usage}`;
   if (r.waiting) return `${r.role} r${r.rev ?? ''} waits for a place${r.retry ? ` for ${r.retry}` : ''} (at work: ${r.waiting.working} of ${r.waiting.limit})`;
   if (r.role && r.role !== 'data') return `${r.role} r${r.rev ?? ''}${r.retry ? ', ' + r.retry : ''}`;
   if (r.role === 'data') return 'data stages';
@@ -216,7 +217,7 @@ function stagesHtml(st) {
   const arrow = (role, first) => {
     const a = st.arrows[role];
     const tip = `mg's time on the way into the ${role}${first ? ' (the data stages)' : ' (compose, commits, sandboxes)'}` +
-      (a.waits ? `, of it waiting for the heavy lock or a place ${dur(a.waits)}` : '');
+      (a.waits ? `, of it waiting for the heavy lock, a place or a usage limit ${dur(a.waits)}` : '');
     return `<div class="arrow${a.live ? ' lit' : ''}" title="${esc(tip)}"><div class="line"></div>
       <div class="lbl num">${first ? 'data ' : ''}${a.s ? esc(dur(a.s)) : (first ? '' : '–')}${a.waits ? `, waits ${esc(dur(a.waits))}` : ''}</div></div>`;
   };
@@ -584,7 +585,7 @@ function drawRun() {
     : into ? `<span class="now-role">mg</span> on the way into the ${esc(into)}` : '';
   $('head').innerHTML = `<h1>${esc(s.key)}</h1><span class="state">${esc(s.state)}${s.working ? ', at work' : ''}</span>${at}
     ${s.end ? `<span class="muted">ended ${esc(s.end.at.replace('T', ' '))}: ${esc(s.end.how)}</span>` : ''}
-    <span class="muted">${waits.length ? `waits for the lock or a place: ${waits.length}, ${esc(dur(waited))}` : 'no waits'}</span>
+    <span class="muted">${waits.length ? `waits for the lock, a place or a usage limit: ${waits.length}, ${esc(dur(waited))}` : 'no waits'}</span>
     ${status ? `<span class="muted">status: ${esc(status)}</span>` : ''}
     ${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
   $('stages').innerHTML = stagesHtml(run.stages);

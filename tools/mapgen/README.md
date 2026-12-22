@@ -25,7 +25,7 @@ What a person tunes for a PC has its defaults in `pipeline.settings.json`, which
 
 | key | default | what |
 |---|---|---|
-| `maxAgents` | 4 | the most role agents at once on this PC, over all runs in all workspaces. A run over it waits its turn (SPEC 29) |
+| `maxAgents` | 4 | the most role agents at once on this PC, over all runs in all workspaces. A run over it waits its turn (SPEC 29). At a usage limit of the claude account all runs wait for its reset and go on by themselves |
 | `agentRetries` | 3 | how often a role agent that crashed is started again before its run stops; `0`: never (SPEC 29) |
 | `maxHeavyJobs` | 1 | the most heavy steps of `mg run` and `wait` at once. What an agent runs itself is not counted |
 | `progressEvery` | 60 | the progress notes (SPEC 29): seconds between two looks at the role's sandbox; `0`: none |

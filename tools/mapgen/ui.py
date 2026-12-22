@@ -60,7 +60,7 @@ log = logging.getLogger('mapgen.ui')
 
 LOCK, BIND, PORT = '/tmp/remapster-ui.lock', '127.0.0.1', 8790
 IDLE = 15 * 60                              # seconds with no run at work before the server stops
-WAITS = ('lock wait', 'agent wait')         # the steps of run.json that are waits
+WAITS = ('lock wait', 'agent wait', 'limit wait')         # the steps of run.json that are waits
 WATCH = 30                                  # seconds between two looks for a run at work
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ui.html')
 TYPES = {'.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json',
@@ -240,13 +240,14 @@ def current(b, doc):
 
 
 def waiting_for(b):
-    """{since, working, limit} of the run when it waits for a place for its next session, or None."""
+    """{since, working, limit, usage} of the run when it waits for a place for its next session, or for a usage limit
+    (`usage`: which and until when, in words); else None."""
     try:
         at = PL.look(b.repo)
     except (OSError, ValueError):
         return None
     x = next((x for x in at['waiting'] if x.get('root') == os.path.abspath(b.root)), None)
-    return x and {'since': x.get('since'), 'working': len(at['working']), 'limit': x.get('limit')}
+    return x and {'since': x.get('since'), 'working': len(at['working']), 'limit': x.get('limit'), 'usage': x.get('usage')}
 
 
 def summary(w, b, doc):
@@ -316,7 +317,7 @@ def stages(doc, role, since, working, findings=None, waiting=None):
         last = max(last, t + s)
         if x['step'] == 'data':
             to = 'surveyor'
-        elif x['step'] in ('agent-in', 'refresh', 'cells', 'agent wait') and x.get('role') in arrows:
+        elif x['step'] in ('agent-in', 'refresh', 'cells', 'agent wait', 'limit wait') and x.get('role') in arrows:
             to = x['role']
         else:
             to = next((r for st, r in starts if st >= t), None)
