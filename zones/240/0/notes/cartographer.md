@@ -17,3 +17,8 @@
 - The end of the airship pier is open for door _6os; the game's map closes it.
 - The inner sides of the Orastery's stairs end at y 888, where the heights become level; the earlier drawing ran them to y 904.
 - `reach` reports the east exits as cut off. That comes from the passages having no floor.
+
+## Round 2
+- F005: garden wall corner moved in, the way behind the consulate shows.
+- F006: quay sides above the river bridge are straight built lines.
+- F009: the east cape has a rounded tip below the grid line.
