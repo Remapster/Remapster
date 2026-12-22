@@ -42,6 +42,26 @@
     "I-9": "the south-east tower room closes well beside the new south bay, the east way fades out"
    },
    "summary": "The solid bays, the darker garden and the shore at the bridge are all put right, and the two storeys are now easy to tell apart. One thing got harder to read: the passage to the Altar Room now looks like it ends in a closed niche in the gallery wall."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-22T11:09Z",
+   "reviewed": {
+    "decor.svg": "ad77bca116078cb696e45bf1cf93cd42103e728d",
+    "drawing.svg": "b9c1b9b6e0971273ade2ef2f9ca6cba4b52177be",
+    "labels.json": "82742df0caba27b982780cbfc4b0c100ab1a4d75",
+    "map.svg": "e78551f4504ec6149e637f22dabc540ac5ae7f65"
+   },
+   "coverage": {
+    "G-7": "the west passage follows the traced walls, its far end fades, label and arrow are clear",
+    "H-7": "two dashed lines lead from the passage to the gallery's edge; the straight north wall runs behind the bays",
+    "I-7": "tower room, east bay and north-east opening are right, the garden's opening is dashed below",
+    "H-8": "straight west wall behind the bays, the tower is filled inside its outline, garden and pool are clean",
+    "I-8": "straight east and south walls behind the bays, the east opening is open; the bridge ends on the bank as it should",
+    "I-9": "the south-east tower room joins the straight south wall, the east way fades out"
+   },
+   "summary": "The map is right and reads well. The way to the Altar Room can now be followed from the passage under the gallery to the garden, the gallery has its straight outer wall with the bays in front of it, and the tower on the island is filled. Nothing new was found."
   }
  ],
  "findings": [
@@ -227,7 +247,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The passage to the Altar Room looks closed at the garden",
@@ -251,6 +271,13 @@
       "wall-4",
       "wall-9"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 and wall-4 now run as clear dashed lines from the bay's front to the gallery's edge, so the way into the garden can be followed. It was not the same point as F002 (missing bays) or F003 (tone), so it is no duplicate of either; both stay fixed. F005 makes the same point as this one"
     }
    ]
   },
@@ -282,6 +309,13 @@
       "wall-4",
       "wall-9"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the dashed walls end at the gallery's edge at (1005,929) and (992,943), as asked; the bay's front stays solid across the way because it stands on the gallery above"
     }
    ],
    "agent": "cartographer",
@@ -302,7 +336,7 @@
    "category": "readability",
    "title": "The way to the Altar Room looks shut by the first west bay",
    "text": "The passage from the Altar Room runs under the gallery and comes out in the garden: the garden's height map and the 3D view from (1000,935) show it open. On the map its floor ends inside the solid line of the bay at (979,932), like a closed pocket, and only two scraps of dashed line show past it. A player would take it for a dead end. The bay itself is right, it stands on the gallery above. Right: let the passage's dashed walls run on under the gallery to its edge over the garden, wall-3 to about (1005,929) and wall-4 to about (991,943). Map 5 does this with its passage from map 1, at (991,1041) and (1008,1058).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -347,6 +381,13 @@
       "wall-t8c0a3",
       "wall-t8d1a8"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the outer wall is straight on all sides with all thirteen bays kept in front of it, no gallery floor inside them, and the wall is open at the passage (x 966, y 922 to 934) and at the north-east and east ways"
     }
    ],
    "agent": "cartographer",
@@ -366,7 +407,7 @@
    "category": "design",
    "title": "The bays have no straight wall behind them, on map 5 they do",
    "text": "Map 5 draws the gallery's outer wall as one straight line with the bays standing in front of it, so its garden reads as a square building. Map 6 leaves out the straight pieces behind the bays, and its outline is scalloped. The two are twins, and this map's walls.svg has the straight line too, for example along y 902. Right: the straight wall behind each bay, as on map 5, with the bays kept as they are and the passage to the Altar Room left open at (966,928). Also in: G-7, G-8, H-8, I-7, I-8, I-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -394,6 +435,13 @@
      "changed": [
       "island.tower"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "island.tower fills the ring with the rock colour (rm-f-rock) up to the inner edge of wall-td199f, and the outline keeps its width"
     }
    ],
    "agent": "decorator",
@@ -408,7 +456,7 @@
    "category": "design",
    "title": "The tower on the island has no fill, on map 5 it has",
    "text": "The same tower stands in the middle of the island on maps 5 and 6. Map 5 fills it with the rock colour (its island-tower, rm-f-rock); here only its outline is drawn, with bare paper inside. Right: the same fill here, inside wall-td199f.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

@@ -1,7 +1,7 @@
-# Review after the zone review, map 151/6
+# Review after the second zone review, map 151/6
 
 Unsure of:
-- The passage to the Altar Room: the bay over it is real, but it makes the way look closed. How far the dashed lines should run on under the gallery is a matter of drawing; the real side walls end at about x 980 to 988.
-- Whether the bays look the same as on map 5: that drawing is not in this folder.
+- F004, F002 and F003 share a place but not a point: F004 is about the passage to the Altar Room. It is marked fixed, not withdrawn. Its real twin is F005.
+- The dashed lines from the passage run on to the gallery's edge to show the way; the real side walls end at about x 980 to 988, and the mouth widens to the south there.
+- Map 5's drawing is not in this folder, so bays, straight wall and tower fill were checked against the findings' words, not against map 5.
 - The north-east and east ways past their openings have no data here; their bends could only be compared with the game's map.
-- The ring on the island is the solid foot of a tower; it could be read as a pit. The game's map does not draw it.
