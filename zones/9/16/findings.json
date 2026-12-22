@@ -1,0 +1,86 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/16",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:17Z",
+   "reviewed": {
+    "decor.svg": "5fa28a0d0e7c76a4aa57cd8de0a34739ad2117fd",
+    "drawing.svg": "bfc34ac322135055fd3c417fefb49f2bc178db81",
+    "labels.json": "e26b08ff6f498d04eb78afc6d2dbdce59c794355",
+    "map.svg": "3358409da21e1c3ba1ab79e6cfad603a5a2a7038"
+   },
+   "coverage": {
+    "H-7": "Three rooms, the joining passage and the corridor match heights and texture. The 10 px doorways and the gap between the two eastern rooms are real in the data, though the game's map leaves them out. Walls join. Clean.",
+    "I-7": "The loop corridor is right in size and place, inner and outer wall closed at the corners, floor even. The small wall pillars are left out, as they should be. The zone lines at x 1136 are not shut. Clean.",
+    "H-8": "Walkway, bridge, ring and the separate balcony match the data, and the deep floor is darker. The dashed arcs under the two corridor mouths are the hall's wall below, not a barrier. Door _i9i, flagged narrow, is fine: its 10 px opening is the 3 yalm way the brief measures, and the bridge leads straight to it. The dot of the Lift leader crowds the lift's circle. The game's west, east and south corridors are missing here (data)."
+   },
+   "summary": "The north rooms, the loop corridor and the round hall are drawn cleanly and agree with the heights and the texture: walls join, every doorway is open, and the two storeys of the hall can be told apart. The west, east and south groups of the game's map and its way to Beaucedine Glacier are missing, because this map's data has no geometry for them; that is for the owner. Otherwise only a blemish at the lift is left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "data",
+   "cell": "H-8",
+   "box": [
+    832,
+    832,
+    1216,
+    1400
+   ],
+   "ids": [
+    "exit.beaucedine"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Three of the four groups of rooms, and the way to Beaucedine Glacier, are not in this map's data",
+   "text": "The game's map draws four groups of rooms and corridors round the hall. Only the north one is drawn here. Missing are the west group (about x 836-960, y 850-1085), the east group (about x 1080-1212, y 965-1205), and the south group (about x 885-1084, y 1085-1215) with the road that runs south from it to about (894, 1380), where an arrow points to Beaucedine Glacier. The view of this map's own geometry has nothing at those places. The view of the whole zone shows similar groups round other towers to the north, west, east and south, so the game seems to use this one map for several towers. The roles cannot mend this from their inputs. The owner should decide whether the geometry of those towers belongs to map 16 and is to be laid over this hall, or whether the map stays with the north group only. Until then the name Beaucedine Glacier stands alone at (904, 1542) with no road or arrow: if the groups come in, it needs its arrow from the road's end; if they stay out, the name should go, as no way there is drawn. Also in: G-7, G-8, I-8, G-9, H-9, I-9, G-10, G-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "decorator",
+   "cell": "H-8/c3",
+   "box": [
+    1010,
+    1010,
+    1038,
+    1038
+   ],
+   "ids": [
+    "lift"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The dot of the Lift leader makes a target of the lift's circle",
+   "text": "The leader of the label lift ends in a dot at (1024, 1024), in the middle of lift-platform (radius 8), which itself sits inside the two round edges of the ring. At normal size the dot, the circle and the edges run together into one target sign, and the lift's own shape is hard to make out. Right would be the lift's circle empty and clear: end the leader without a dot, at the west side of the circle near (1016, 1024). Keep lift-platform and the leader's way along the bridge, which crosses only the hall's wall.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
