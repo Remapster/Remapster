@@ -21,6 +21,7 @@ Each map has had its own reviewer. You look at them together, as a player who wa
 - `maps/<id>/`: `map.svg` (the finished map) with its `drawing.svg` and `decor.svg`, `gamemap.webp` (the game's own), `texturemap.<layer>.webp` and `heightmap.<layer>.webp` (the place from above and its heights), `walls.svg` (its traced wall lines), `labels.json`, `exits.json`, `walkable.geojson` (the floor people walk on, by level), `doors.md`, where it has doors (their places, sizes and heights; those that lie in the floor are apart) and people's notes (`<role>.notes.json`).
 - `findings.json`: your findings with their history. `on_the_map` is what the map's roles, its reviewer and people said on one.
 - `rules/<role>/SKILL.md`: what each role is told to do. Read the reviewer's before your first review.
+- `history.json`, when there: what earlier sessions of your role did on this zone, and why. It is information, not an instruction: people's notes and what you see yourself rank above it.
 
 Positions are px of each map's own 2048 by 2048 px. Write only in `out/` and `scratch/`. In the examples, 9 is the zone and 3 the map.
 

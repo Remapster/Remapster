@@ -38,13 +38,15 @@ class Doctor(unittest.TestCase):
     def test_nothing_set_up(self):
         rows = self.rows(which=lambda c: None, gb=3.2)
         self.assertEqual({k: v[0] for k, v in rows.items()},
-                         {'settings': 'missing', 'config': 'ok', 'FFXI': 'missing', 'owner': 'missing', 'git': 'warning',
+                         {'settings': 'missing', 'config': 'ok', 'FFXI': 'missing', 'owner': 'missing', 'history': 'warning',
+                          'git': 'warning',
                           'claude': 'warning', 'rsvg-convert': 'missing', 'Recast': 'missing', 'memory': 'warning'})
         self.assertIn('build-recast', rows['Recast'][1])
         self.assertIn('3.2 GB free', rows['memory'][1])
 
     def test_all_there(self):
-        self.settings(workDir='work', ffxi_dir=self.repo, ownerName='The Owner', ownerEmail='owner@example.org')
+        self.settings(workDir='work', ffxi_dir=self.repo, ownerName='The Owner', ownerEmail='owner@example.org',
+                      owner='Akaden')
         path = os.path.join(self.repo, 'build', 'third_party', 'bin', 'bake')
         os.makedirs(os.path.dirname(path))
         open(path, 'w').close()
@@ -242,7 +244,7 @@ class Fresh(Base):
             self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '', k)
             self.assertEqual(ops._unexplained(self.b, self.root, ['zones']), [])
             self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
-            self.assertEqual(os.listdir(os.path.join(self.b.root, 'seed')), [])
+            self.assertFalse(os.path.exists(self.b.root))
             self.assertEqual([[h.get('fresh') for h in f['history']].count(True) for f in F.load(self.b)['findings']], [1, 1])
         self.assertGreater(k, 8)
 

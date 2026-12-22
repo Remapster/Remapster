@@ -362,7 +362,7 @@ class LowerJeunoTextureMapTests(unittest.TestCase):
         from tools.mapgen.bundle import Bundle
         cls.bundle = Bundle('245')
         if not cls.bundle.exists('render', 'cut_L0.npy'):
-            raise unittest.SkipTest('no 245 data stages in the work root: run `mapgen all 245` first')
+            raise unittest.SkipTest('no 245 setup in the work root: run `mapgen setup 245` first')
         cls.out = texture.build(cls.bundle, Client())
 
     def test_sizes_and_levels(self):

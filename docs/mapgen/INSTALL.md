@@ -115,8 +115,12 @@ Everything the pipeline writes outside git (the runs, the caches rebuilt from th
 ```json
 {"ffxi_dir": "C:/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI",
  "workDir": "D:/remapster-work",
- "workDirCapacity": 75}
+ "workDirCapacity": 75,
+ "owner": "Akaden",
+ "bot": "Bev"}
 ```
+
+`owner` is the name under which this computer's runs go into the maps' history in git, and `bot`, optional, the agent that runs the pipeline for you. Names only, no email address. `mapgen doctor` says when `owner` is missing.
 
 `python -m tools.mapgen workdir` prints the work root. Renders and decoded images are Square Enix data, so they stay there and are never committed.
 

@@ -39,7 +39,7 @@ import subprocess
 import tarfile
 
 from . import filteruse, zonefile
-from .bundle import Bundle, local_settings, map_parts, work_root
+from .bundle import Bundle, local_settings, work_root
 from .imgio import atomic_write
 
 log = logging.getLogger('mapgen')
@@ -51,8 +51,9 @@ PRUNE_AT = 0.9
 PRUNE_TO = 0.5
 DATED = re.compile(r'\d{4}-\d{2}-\d{2}')     # an archive name's leading date; names without one count as oldest
 # (date, zone, `map` before 2026-12-22, number, suffix) of an archived run's name. The number is the game's; after `map` it is
-# Remapster's, and so is the one in TOP, the folder at the top of the tar: a renamed archive (movenames.py) keeps its inside.
+# Remapster's, and so is the folder at the top of its tar: a renamed archive (movenames.py) keeps its inside.
 ARCHIVED = re.compile(r'(\d{4}-\d{2}-\d{2})-(\d+)-(map)?(\d+)(?:-([\w.-]+))?\.tar\.xz')
+
 TOP = r'\d+/(?:map)?\d+/'
 
 
@@ -158,7 +159,10 @@ def live(bundle, ended=True, force=False, command='archive'):
         if out and not force:
             return f'the {" and the ".join(out)} {"have their sandboxes and have" if out[1:] else "has its sandbox and has"} ' \
                    f'not finished{hint}'
-        state = SN.load(bundle).get('state') if ended and os.path.exists(SN.path(bundle)) else 'ended'
+        doc = SN.load(bundle) if ended and os.path.exists(SN.path(bundle)) else {'state': 'ended'}
+        state = doc.get('state')
+        if state == 'ended' and (doc.get('debrief') or {}).get('state') in ('due', 'running'):
+            return 'its debrief is still to come (`mapgen debrief` does it)'
     except (ValueError, TypeError, AttributeError, LookupError, OSError) as e:
         return None if force else f'its run.json or log.txt cannot be read ({e}){hint}'
     return None if state == 'ended' else f'its state is {state!r}, not ended'
@@ -324,7 +328,7 @@ def _finish(bundle, src, today=None):
     if os.path.isdir(going):                         # else each try would write one more archive, and end here
         raise SystemExit(f'{bundle.root}: not archived: {going}, what is left of an earlier run that is archived, cannot be '
                          'deleted: remove it by hand')
-    zone, n = map_parts(bundle.map)
+    zone, n = bundle.map.split('/')[0], os.path.basename(bundle.root)       # n is `zone` for a zone run's own folder
     folder = archive_dir(bundle.repo)
     os.makedirs(folder, exist_ok=True)
     base = f'{today or datetime.date.today().isoformat()}-{zone}-{n}'
@@ -369,10 +373,6 @@ def _delete(folder):
         log.warning(f'{folder}: archived, but not deleted: {e}')
 
 
-UNREAD = 'unread.txt'                       # in <run>/seed/: the archive that could not be read whole
-SEED_MAX = 5_000_000                        # bytes: a bigger scratch file is a picture or a dump, not a script
-
-
 def last_archive(bundle):
     """The map's newest archived run, or None."""
     folder, best = archive_dir(bundle.repo), []
@@ -381,54 +381,6 @@ def last_archive(bundle):
         if m and map_of(name, bundle.repo) == bundle.map and (m[5] or '2').isdigit():       # else a copy set aside by hand
             best.append((m[1], int(m[5] or 1), name))
     return os.path.join(folder, max(best)[2]) if best else None
-
-
-def seed_scratch(bundle, sandbox, dst):
-    """Copy the scratch files a role's sandbox had in the map's last archived run into `dst` (tooling plan C.5). The
-    archive is read once per run, for every role: <run>/seed/<sandbox>/. Left out: what a sandbox may not hold
-    (sandbox.verify), links, and files over SEED_MAX. An archive that does not read back whole gives what can be read
-    (seed_unread names it). Returns how many files were copied."""
-    from .sandbox import WITHHELD
-    seeds = os.path.join(bundle.root, 'seed')
-    if not os.path.isdir(seeds):
-        src, tmp = last_archive(bundle), seeds + '.tmp'
-        shutil.rmtree(tmp, ignore_errors=True)
-        os.makedirs(tmp)
-        p = None
-        try:
-            with _reading(src) if src else contextlib.nullcontext(()) as tf:
-                for m in tf:
-                    got = re.fullmatch(TOP + r'([\w-]+)/scratch/(.+)', m.name)
-                    name = os.path.basename(m.name)
-                    if not got or not m.isfile() or m.size > SEED_MAX or '..' in m.name.split('/') \
-                            or name.startswith('art.') or name in WITHHELD or 'img/maps' in m.name \
-                            or '__pycache__' in m.name:
-                        continue
-                    p = os.path.join(tmp, got.group(1), *got.group(2).split('/'))
-                    os.makedirs(os.path.dirname(p), exist_ok=True)
-                    with tf.extractfile(m) as fh, open(p, 'wb') as to:
-                        shutil.copyfileobj(fh, to)
-                    p = None
-        except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:      # a convenience: the run goes on
-            log.warning(f'{src}: not all scratch files of the last run could be read: {e}')
-            if p and os.path.exists(p):           # half a file
-                os.remove(p)
-            atomic_write(os.path.join(tmp, UNREAD), os.path.basename(src) + '\n')
-        os.replace(tmp, seeds)
-    mine = os.path.join(seeds, sandbox)
-    if not os.path.isdir(mine):
-        return 0
-    shutil.copytree(mine, dst, dirs_exist_ok=True)
-    return len(_entries(mine))
-
-
-def seed_unread(bundle):
-    """The name of the map's last archive when seed_scratch could not read it whole, or None."""
-    p = os.path.join(bundle.root, 'seed', UNREAD)
-    if not os.path.exists(p):
-        return None
-    with open(p, encoding='utf-8') as fh:
-        return fh.read().strip()
 
 
 def runs(repo='.', asides=False):
