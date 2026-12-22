@@ -62,6 +62,12 @@ def to_draw(doc):
     return [m for m in doc['maps'] if not any(m.get(k) for k in MARKS)]
 
 
+def several(zone, repo='.'):
+    """Whether the zone has more than one map to draw: `mapgen run <zone>` is then a zone run (zonerun.py)."""
+    doc = load(zone, repo)
+    return doc is not None and len(to_draw(doc)) > 1
+
+
 def _list(zone, maps):
     return ', '.join(f'{zone}/{m["id"]}' + (f' ({m["name"]})' if m.get('name') else '') +
                      (f' (Remapster\'s map {m["remapster"]})' if m.get('remapster') else '') for m in maps)

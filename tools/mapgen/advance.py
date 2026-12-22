@@ -38,6 +38,7 @@ from .bundle import local_settings
 
 LOG_LINE = re.compile(r'^(\S+) (\S+) [\d.]+s(.*)$')
 DONE_EVENTS = ('agent-out', 'accept', 'agent')
+AGAIN = 75                                  # exit code of a lean step: nothing failed, the next step goes on
 
 
 class Stop(Exception):
@@ -159,16 +160,27 @@ def _clear_torn(bundle):
                 os.remove(os.path.join(d, name))
 
 
+def _several(bundle, repo):
+    from . import zonefile
+    return zonefile.several(bundle.map.split('/')[0], repo)
+
+
 def _commit(bundle, what, repo, paths):
     _clear_torn(bundle)
+    from .brief import zone_title
+    which = f' {bundle.map}' if _several(bundle, repo) and '/' in bundle.map else ''      # one branch has them all
+    return commit_paths(repo, paths, f'Map generation: {zone_title(bundle.frame(), repo)}{which} {what}')
+
+
+def commit_paths(repo, paths, msg):
+    """Commit these paths and nothing else of the checkout, whatever else is staged or half written in it, as the owner.
+    Under _committing. Returns the short hash, or None when none changed."""
     _git_write(repo, 'add', '-A', '--', *paths)
     if not _git(repo, 'diff', '--cached', '--name-only', '--', *paths).stdout.strip():
         return None
     name, email = owner(repo)
     env = {**os.environ, 'GIT_AUTHOR_NAME': name, 'GIT_AUTHOR_EMAIL': email, 'GIT_COMMITTER_NAME': name,
            'GIT_COMMITTER_EMAIL': email}
-    from .brief import zone_title
-    msg = f'Map generation: {zone_title(bundle.frame(), repo)} {what}'
     trailer = local_settings(repo).get('commitTrailer')
     if trailer:
         msg += f'\n\n{trailer}'
@@ -244,11 +256,12 @@ def _verbatim(n):
     return S.TRACES.sub('[...]', head + '; '.join(n['errors']))
 
 
-def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contextlib.nullcontext, built=False):
+def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contextlib.nullcontext, built=False,
+                lean=False):
     """agent-in for the role `n` (review.next_step's, or a refusal's) names: its sandbox made, or refreshed (never
     discarded), the reviewer's cells, and its agent started or resumed with the round message. run.json's `starting`
     holds `n` until the agent is started: stopped anywhere on the way, the next step goes on from here (`built`: the
-    sandbox stands) with the same words for the role."""
+    sandbox stands) with the same words for the role. `lean`: all but the start, which is the next step's; returns AGAIN."""
     from . import session as SN
     folder = S.folder_of(bundle, role)
     if not built:
@@ -271,7 +284,11 @@ def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contex
     SN.update_run(bundle, role, why=why, feedback=_verbatim(n), failed=bool(n.get('errors')), new_session=new,
                   finding_ids=[f['id'] for f in found if f.get('id')])
     S.set_start(bundle, role, folder, repo, cells)
+    if lean:
+        SN.put(bundle, starting={**SN.load(bundle)['starting'], 'ready': True})
+        return AGAIN
     launch(bundle, role, launcher, out, repo)
+    return 0
 
 
 def launch(bundle, role, launcher, out, repo='.'):
@@ -506,7 +523,10 @@ def _flight(bundle, flight, launcher, out, repo, by, pin, done, heavy):
     if done != role and not SN.is_done(bundle, role):
         begun = SN.load(bundle).get('starting') or {}
         if begun.get('role') == role and not launcher.adopt(bundle, role):      # stopped before the launch
-            start_agent(bundle, role, begun['n'], launcher, out, repo, pin, heavy, built=True)
+            if begun.get('ready'):
+                relaunch(bundle, role, launcher, out, repo)
+            else:
+                start_agent(bundle, role, begun['n'], launcher, out, repo, pin, heavy, built=True)
         elif launcher.running(bundle, role):
             out.append(f'the {role} is working; `mapgen wait {bundle.map}` goes on when it has finished')
         else:                             # its sandbox is ready, but its session was never started, or failed
@@ -519,9 +539,10 @@ def _flight(bundle, flight, launcher, out, repo, by, pin, done, heavy):
     return False
 
 
-def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, heavy=contextlib.nullcontext):
+def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, heavy=contextlib.nullcontext,
+            lean=False):
     """One step of the map's run (the module's docstring), until an agent is started (or still works) or the run stops.
-    `done` names the role whose agent has finished; `heavy` is the lock around what loads a zone's geometry. Returns
+    `done` names the role whose agent has finished; `heavy` is the lock around what loads a zone's geometry, `lean` as run.run's. Returns
     (exit code, [lines to print])."""
     from . import session as SN
     launcher, out = launcher or ByHand(), []
@@ -551,22 +572,24 @@ def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, h
             if n['step'] == 'done':
                 out.append(f'stop: {n["why"]}')
                 if SN.load(bundle).get('state') != 'ended':
-                    wrap_up(bundle, n, out, repo)
+                    wrap_up(bundle, n, out, repo, heavy)
                 out += [f'  {c}' for c in n['left'] + n['commands']]
                 return 0, out
             if n.get('cause'):
                 out.append(n['why'])
             if n['step'] == 'compose':
                 settle(bundle, run_compose(bundle, out, heavy), out, repo, by)
+                if lean:
+                    return AGAIN, out
                 continue
             role = S.REVIEWER if n['step'] == 'review' else n['step']
             begun = SN.load(bundle).get('starting') or {}
             if begun.get('role') == role and not n.get('errors'):     # stopped in agent-in: for the reason it had then
                 n = begun['n']
             loop = R.active(R.record(bundle))
-            SN.set_state(bundle, 'review' if role == S.REVIEWER else 'fix' if loop and loop['rounds'] else 'build')
-            start_agent(bundle, role, n, launcher, out, repo, pin, heavy)
-            return 0, out
+            SN.set_state(bundle, 'review' if role == S.REVIEWER else
+                         'fix' if loop and (loop['rounds'] or loop.get('zone')) else 'build')
+            return start_agent(bundle, role, n, launcher, out, repo, pin, heavy, lean=lean), out
     except Stop as e:
         out.append(f'stop: {e}')
         return e.code, out
@@ -591,15 +614,16 @@ def report(bundle, name, repo='.'):
                           text=True, stdin=subprocess.DEVNULL)
 
 
-def wrap_up(bundle, n, out, repo='.'):
+def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
     """The end of a run (B.4): the review sheets, whose failure stops nothing, the PR's text in <run>/pr/, and run.json's
     end. Opening the pull request is the coordinator's."""
     from . import session as SN
     from . import sheets
     from .run import write_pr
     for name in ('sheets',):                      # not under the heavy lock: 0.4 GB for a town, 1.7 GB for 112, the largest
-        t0 = time.time()
-        r = report(bundle, name, repo)            # a process of its own: its memory goes with it
+        with heavy() if _several(bundle, repo) else contextlib.nullcontext():      # but where many maps may end together
+            t0 = time.time()
+            r = report(bundle, name, repo)        # a process of its own: its memory goes with it
         SN.step(bundle, name, t0, ok=r.returncode == 0)
         said = (r.stdout if r.returncode == 0 else r.stderr).strip().splitlines()[-1:] or ['']
         out.append(f'{name}{"" if r.returncode == 0 else " failed"}: {said[0]}')

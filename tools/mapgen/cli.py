@@ -51,6 +51,7 @@ REGRESS = ['151/1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
 STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'refs',
           'brief', 'compose', 'check']
+CUT = None                                  # the stage that cuts a zone into its maps, `cut`, once it is there
 DATA_STAGES = STAGES[:STAGES.index('brief') + 1]          # `all`: the data, before any agent (no compose, no check)
 
 
@@ -213,7 +214,8 @@ def findings_main(a, p):
                 atomic_write(os.path.join(b.review, name), text)
                 print(os.path.join(b.review, name))
         return 0
-    b = Bundle(rest[0])
+    from . import zonerun
+    b = zonerun.ZoneBundle(rest[0]) if zonerun.is_zone(rest[0]) else Bundle(rest[0])       # the zone review's
     doc = F.load(b)
     if how == 'reply':
         F.person(doc, rest[1], a.by, a.text, status=a.status, severity=a.severity)
@@ -228,6 +230,33 @@ def findings_main(a, p):
     if found:
         print(F.entries(found))
     return 0
+
+
+def zone_main(a, p):
+    """`run`, `wait`, `stop`, `next` and `findings` on a zone with several maps (SPEC 33)."""
+    from . import config, zonerun
+    zone = a.maps[-1] if a.stage != 'findings' else a.maps[1]
+    if a.stage == 'findings':
+        return findings_main(a, p)
+    if a.stage in ('stop', 'next'):
+        print('\n'.join((zonerun.stop if a.stage == 'stop' else zonerun.status)(zone)))
+        return 0
+    try:
+        config.values()
+    except config.Bad as e:
+        raise SystemExit(str(e)) from None
+    if a.launcher or a.fake:
+        from . import run
+        for b in [*zonerun.maps_of(zone), zonerun.ZoneBundle(zone)]:
+            run.launcher_of(b, a.launcher, a.fake and os.path.join(a.fake, os.path.basename(b.root)))
+    if a.done:                                    # the zone reviewer, started by hand
+        from . import session
+        from .imgio import atomic_write
+        atomic_write(session.done_path(zonerun.ZoneBundle(zone), a.done), '0\n')
+    page = start_ui()
+    if page:
+        print(f'ui: {page[0]}', flush=True)
+    return zonerun.run(zone, by=a.by, person=a.stage == 'run')
 
 
 def start_ui():
@@ -286,6 +315,7 @@ def main(argv=None):
                    help='agent-in, agent-out, compose --preview, approve: whose sandbox or approval (SPEC 18, 21); '
                    'notes add: whose notes (reviewer: for the reviewer to check, SPEC 27)')
     p.add_argument('--step', action='store_true', help=argparse.SUPPRESS)       # `run` as a step of `wait`
+    p.add_argument('--lean', action='store_true', help=argparse.SUPPRESS)       # `--step` of a zone's map
     p.add_argument('--by', help='notes approve, notes pending, notes add, review, fresh, accept, reruns, decide, findings reply: who records it')
     p.add_argument('--what', help='notes approve: the owner\'s answer, when approved by hand; notes pending: why; '
                    'decide: the decision')
@@ -338,6 +368,10 @@ def main(argv=None):
         for path in zonefile.write(Client(a.client), [int(z) for z in a.maps]) or ['every zone.json is up to date']:
             print(path)
         return 0
+    if a.stage in ('run', 'wait', 'stop', 'next', 'advance') and len(a.maps) == 1 or a.stage == 'findings' and len(a.maps) > 1:
+        from . import zonerun
+        if zonerun.is_zone(a.maps[0] if a.stage != 'findings' else a.maps[1]):
+            return zone_main(a, p)
     if a.stage != 'gallery':                      # each map by its one name; what is no key (`add`, F012) stays
         named = a.maps[:1] if a.stage in ('drawsheet', 'accept') else a.maps
         a.maps = [zonefile.told(m) if zonefile.is_key(m) else m for m in named] + a.maps[len(named):]
@@ -493,7 +527,7 @@ def main(argv=None):
             print(f'ui: {page[0]}', flush=True)
         if a.stage == 'run':
             code, lines = run.run(b, launcher=how, done=a.done, by=a.by or 'runner', heavy=run.heavy_lock(bundle=b),
-                                  person=not a.step)
+                                  person=not a.step, lean=a.lean)
             print('\n'.join(lines), flush=True)
             return code
         import subprocess                         # each step in its own process: what it loaded goes with it
