@@ -88,11 +88,19 @@ def on_meshes(op, sp, cand, sc, frame):
     if not len(surf):
         return out
     cc, rr = ((u - org[0]) / step).astype(int), ((v - org[1]) / step).astype(int)
+    held = np.zeros(shape, bool)                        # the cells with a surface in them or beside them: few
+    held[r, c] = True
+    held = np.pad(held, 1)
+    held = held[:-2] | held[1:-1] | held[2:]
+    held = held[:, :-2] | held[:, 1:-1] | held[:, 2:]
+    some = np.flatnonzero(held[rr, cc])
+    cc, rr, h, got = cc[some], rr[some], h[some], np.zeros(len(some), bool)
     for dr in (-1, 0, 1):
         for dc in (-1, 0, 1):
             q = ((rr + dr) * shape[1] + cc + dc) * big + h + big / 2
             i = np.searchsorted(surf, q - TOL)
-            out |= (i < len(surf)) & (surf[np.minimum(i, len(surf) - 1)] <= q + TOL)
+            got |= (i < len(surf)) & (surf[np.minimum(i, len(surf) - 1)] <= q + TOL)
+    out[some] = got
     return out
 
 

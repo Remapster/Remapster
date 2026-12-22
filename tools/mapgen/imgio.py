@@ -238,9 +238,22 @@ def write_height(folder, name, h, meta, rng=None):
 
 
 def read_height(folder, name, window=None):
-    """(float32 heights in yalm with NaN for nodata, sidecar)."""
-    rgba, side = read_image(folder, name, window)
+    """(float32 heights in yalm with NaN for nodata, sidecar). A picture in one file read whole is read by its red and
+    alpha channels alone, so no RGBA copy of it is made."""
+    side = sidecar(folder, name)
+    if side is None:
+        raise FileNotFoundError(os.path.join(folder, f'{name}.json'))
     lo, hi = side['height']['min'], side['height']['max']
-    h = (lo + rgba[..., 0].astype(np.float32) / 255 * (hi - lo)).astype(np.float32)
-    h[rgba[..., 3] == 0] = np.nan
+    lut = (lo + np.arange(256, dtype=np.float32) / 255 * (hi - lo)).astype(np.float32)    # the height of each grey
+    if side['tiles'] is None and window is None:
+        with Image.open(os.path.join(folder, f'{name}.webp')) as im:
+            im.load()
+            v = np.asarray(im.getchannel('R'))
+            alpha = np.asarray(im.getchannel('A')) if 'A' in im.getbands() else None
+    else:
+        rgba = read_image(folder, name, window)[0]
+        v, alpha = rgba[..., 0], rgba[..., 3]
+    h = lut[v]
+    if alpha is not None:
+        h[alpha == 0] = np.nan
     return h, side

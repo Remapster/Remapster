@@ -468,7 +468,7 @@ class Page(TU.Base):
     def test_the_page_escapes_them(self):
         with open(ui.PAGE, encoding='utf-8') as fh:
             page = fh.read()
-        self.assertIn('${esc(status.text)}', page)
+        self.assertIn('${esc(say)}', page)                            # the status on the board, said from status.text
         self.assertIn('${esc(n.text)}', page)
 
 
