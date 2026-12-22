@@ -19,16 +19,34 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "eb5ae5853c9c7fc8a63b5df8628e60ccc1750ab6",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "wings-from-game-map",
-   "text": "The west wing, the south-east wing, the west room of the south rooms and the passage to Beaucedine Glacier are drawn from the game's map, not from data: this map's 3D data has nothing there. The measured passages end open where these wings start (at x 896, x 1152 and x 1024). Their shapes are the measured north rooms and north-east loop turned by quarter turns round (1024, 1024), which lie within about 2 px of the game's map. No water, heights or objects are known for them.",
+   "id": "scope-north-rooms",
+   "text": "Following note north-rooms-only, the map holds only the two north rooms and their corridors up to the warps. The round hall, its arms, both wings, the south rooms and the glacier passage of round 1 are gone, though the game's map draws them. Any decor or label placed on them goes too, with the label Beaucedine Glacier.",
    "applies_to": {
     "box": [
      832,
-     840,
+     836,
      1216,
      1380
     ]
@@ -42,14 +60,14 @@
    "at": "2026-12-22"
   },
   {
-   "id": "west-wing-unmeasured",
-   "text": "West wing: drawn from the game's map, no 3D data.",
+   "id": "open-corridor-ends",
+   "text": "Three corridors end open on purpose, at the warps: south at (992, 928), east at (1136, 864) and east at (1136, 928). No floor is drawn past a warp, as note north-rooms-only asks.",
    "applies_to": {
     "box": [
-     834,
-     847,
-     958,
-     1086
+     976,
+     848,
+     1140,
+     944
     ]
    },
    "for": [
@@ -61,33 +79,14 @@
    "at": "2026-12-22"
   },
   {
-   "id": "south-east-wing-unmeasured",
-   "text": "South-east wing: drawn from the game's map, no 3D data.",
+   "id": "loop-end-left-out",
+   "text": "In 3D the two east corridors join east of x 1136. A player meets a warp first from either side, so that end is left out, as in the surveyor's cut loop-end-cut.",
    "applies_to": {
     "box": [
-     1090,
-     962,
-     1214,
-     1201
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "glacier-exit",
-   "text": "The passage leaves the map to the south at about (895, 1374); its far end is open on purpose. The game's map has an arrow down and the label Beaucedine Glacier there. The brief and exits.json do not list this exit, so its label has to be added by hand.",
-   "applies_to": {
-    "box": [
-     878,
-     1296,
-     912,
-     1378
+     1136,
+     848,
+     1200,
+     944
     ]
    },
    "for": [
@@ -100,7 +99,7 @@
   },
   {
    "id": "narrow-doors",
-   "text": "Three doorways 10 px wide, at (992, 890), (1082, 864) and (1082, 928), are measured. The game's map draws them as wide as the passage. The wings without data keep the wide openings of the game's map, as no door is known there.",
+   "text": "Three doorways 10 px wide, at (992, 890), (1082, 864) and (1082, 928), are measured. The game's map draws them as wide as the corridor.",
    "applies_to": {
     "box": [
      960,
@@ -111,43 +110,6 @@
    },
    "for": [
     "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "exits-inside-loop",
-   "text": "The exits z09u, z09y and zi9c stand inside passages. Floor and walls go on past them, so there is no gap in a wall.",
-   "applies_to": {
-    "box": [
-     976,
-     847,
-     1201,
-     945
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "hall-open",
-   "text": "The game's map runs the circle of the hall on across its four passages as a thin line. The floor is level there, so the circle is open at each passage.",
-   "applies_to": {
-    "box": [
-     962,
-     962,
-     1086,
-     1086
-    ]
-   },
-   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -169,6 +131,22 @@
    },
    "outputs": {
     "drawing.svg": "02fb68c5b32a60566dcc4c1f0567d5c9887cc5b5"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "eb5ae5853c9c7fc8a63b5df8628e60ccc1750ab6",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   },
+   "outputs": {
+    "drawing.svg": "6b6440581347e1d207a7ae1728684c8bb70c3e48"
    }
   }
  ]

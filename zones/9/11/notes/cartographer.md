@@ -1,14 +1,15 @@
-# Notes, map 9/11, round 1
+# Notes, map 9/11, round 2
 
-No notes or findings to answer.
+## Notes answered
 
-- Measured and drawn on the traced lines: the round hall, its four passages, the two north rooms, the north-east loop and the east room of the south rooms.
-- Drawn from the game's map, with no 3D data: the west wing, the south-east wing, the west room of the south rooms and the passage to Beaucedine Glacier. The shapes are the measured rooms turned by quarter turns round (1024, 1024).
-- Left out: the pilasters along the passages, the cornices, and the three traced lines that close the open passage ends (wall-t2a7d0, wall-t6b687, wall-t8342c).
-- The walls 2 px thick at the narrow doorways are one line each. The hall is a true circle; the geometry has 24 sides.
+- north-rooms-only: done. The map holds the two north rooms, the corridor south to the warp at (992, 928) and the two east corridors to the warps at (1136, 864) and (1136, 928). Everything past the warps is removed: the round hall, its arms, the west and south-east wings, the south rooms and the glacier passage.
 
-Unsure:
+## Choices
 
-- Whether a player can reach the wings without data on this floor. The game's map may join several similar halls in one drawing. If they should go, remove the groups west-wing, south-east-wing and glacier-passage, and in south-rooms wall-1, wall-2 and the part of floor-4 west of x 1024.
-- Whether those wings have narrow doorways like the measured ones.
-- The brief lists no exit to Beaucedine Glacier.
+- All walls are on the new traced lines. The traced lines stop up to 6 px short of the warps; the walls run on to them.
+- The corridor ends are open, with no wall and no floor past them.
+- The walls 2 px thick at the narrow doorways are one line each. Pilasters are left out.
+
+## Unsure
+
+- The note does not name the far end of the north-east loop, east of x 1136. It is left out, since "up to the warps" reads that way and the surveyor cut it too. Round 1 in git has it.
