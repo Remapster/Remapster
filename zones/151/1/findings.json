@@ -1,0 +1,106 @@
+{
+ "format": "remapster-findings/1",
+ "map": "151/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T10:35Z",
+   "reviewed": {
+    "decor.svg": "1de0980491a6de10d30d0e18fc5d579dedd2d1b5",
+    "drawing.svg": "4beb6dc644bfc49eaf5b017fcc7212f2a60c0596",
+    "labels.json": "5514c754272bc5f507869cfd657269ce073ef1f7",
+    "map.svg": "7de32015e65d327acb5cb2446c9a5ad70550e8f4"
+   },
+   "coverage": {
+    "E-8": "the road beyond the exit bends south and fades as the geometry does; exit arrow level as on the game map, clear of the road",
+    "F-8": "entrance corridor open at the zone line, thin sides beyond it, both walls join at the widening",
+    "G-7": "north-west ring corner and the corridor end left open at (896,864) match the data and the game map; all corners join",
+    "H-7": "north corridor, its chamfered corner and the narrow bend into the hall match the data; no gaps",
+    "G-8": "west arches all open; statue in the middle arch leaves room on both sides and is confirmed in 3D; the lower rock at (944,1018) reads hollow, see the finding",
+    "H-8": "hall walls follow the rock, openings north, east and south are clear; doors _47j, _47k and _472 stand in the open way south; three pillars read hollow, see the finding",
+    "G-9": "south-west ring corner and the lower arches are open and joined; mirrors G-7 as in the data; the low rock at (958,1098) reads hollow, see the finding",
+    "I-8": "both corridors, the wide passage and the north round room match the data; doors _470, _47a, _47b, _47c and _47e stand in the open passage at (1184,1043), so no line is needed at them",
+    "J-8": "stair corridor runs straight and ends open at (1280,992) where the data stops",
+    "I-9": "south round room is open to the north and west, its outline follows the rock corners as rounded on the game map",
+    "H-9": "hall south side, statue room and the way to the south corridor are open and joined; statue sits on its raised stone",
+    "H-10": "south corridor and its chamfered corner match the data and the game map",
+    "I-10": "corridor narrows and ends open at (1152,1312) where the data stops; the end is cut hard, see the finding"
+   },
+   "summary": "The map is complete and matches the data and the game's map: the way in, the great hall, the ring and all corridors are open and joined, and the exit is named. Only two blemishes are left: the rocks in the hall read as hollow rings, and three corridors that lead on stop with a hard edge."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "decorator",
+   "cell": "H-8/a2",
+   "box": [
+    938,
+    1003,
+    1041,
+    1104
+   ],
+   "ids": [
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-td1cc6",
+    "wall-teba81"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The rocks in the great hall read as hollow rings",
+   "text": "The six closed outlines in the hall show plain floor colour inside, so they look like small rings or pits. The height map and the 3D view show solid rock pillars and two lower rocks. Right would be a flat rm-f-rock shape inside each of the six outlines, kept within the wall line; the outlines stay as they are. Also in: G-8, G-9, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "compose",
+   "cell": "I-10/c3",
+   "box": [
+    1130,
+    1304,
+    1154,
+    1320
+   ],
+   "ids": [
+    "wall-t0edff",
+    "wall-tf47f5",
+    "wall-t80e03",
+    "wall-tb0b4b",
+    "wall-tb7faf",
+    "wall-t06b44"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Corridors that lead on end with a hard edge",
+   "text": "The three corridors that go on to other maps of the castle, ending at (1152,1312), (896,864) and (1280,992), stop at full wall strength with the floor cut straight. The game's map fades all three, as this map does at the zone exit. Right would be the same fade over the last stretch; the ends stay open. Also in: G-7, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
