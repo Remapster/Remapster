@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-21",
+   "what": "extract cover passed (town 0.990, interiors 0.991; all floor 0.993); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "e93224f9cf84f13acc508742cfbd744f2bd57915",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "heavens-tower-crown",
+   "text": "The town layer's cut removes the great tree crown of Heavens Tower, which the game's map draws as the tower. Under it is the walkable ring round the tower's base and the entry spur to its door; the white disc inside the ring has no floor (the tower's inside is another zone). Draw the tower as the game's map does, on that ring.",
+   "applies_to": {
+    "box": [
+     208,
+     140,
+     304,
+     236
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "forest-crowns",
+   "text": "The town layer's cut also removes the forest crowns over the outer walk round the ring and over the south and residential paths: walkable floor runs under them all the way round.",
+   "applies_to": {
+    "box": [
+     24,
+     24,
+     420,
+     512
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "manor-rooms",
+   "text": "The six rooms (sa401-sa406: Koru-Moru's, Yoran-Oran's, the House of the Hero, Zonpa-Zippa's, Shantotto's, the Consulate of Jeuno) lie under their houses' walkable terraces. The town layer keeps the house shells and shows the terraces; the interiors layer drops the shells (wi_h_cho00h, wi_h_ryoji00h) to show the rooms. Find the rooms in the interiors layer. All six show at 98% or more.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "hero-back-passage",
+   "text": "Behind door _6n8 at the House of the Hero, a raised walkway (wi_ha_fl36, level-1 piece P3, 8.4-14.6 yalm) runs over the low back passage (-0.1-7 yalm). The town layer shows the walkway; the interiors layer drops it and shows the passage under it.",
+   "applies_to": {
+    "box": [
+     237,
+     82,
+     288,
+     125
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "bridge-p4",
+   "text": "The bridge east of Koru-Moru's manor (wi_bri03h/wi_bri03a, level-1 piece P4) crosses a street. The town layer shows the bridge; the interiors layer drops it and shows the street under it.",
+   "applies_to": {
+    "box": [
+     197,
+     222,
+     206,
+     231
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "rock-tops",
+   "text": "Small level-1 pieces P5 (167,393), P6 (166,188) and one at (173,147) sit on rocks or the house shell (wi_k_iwa00, wi_h_cho00h). I left them as they are, not marked notfloor. They are under 12 yalm² each, so they barely move the cover.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "e93224f9cf84f13acc508742cfbd744f2bd57915",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   },
+   "outputs": {
+    "trim.json": "562462fb6fe36ce646c381106c961bea8fd7d5f1"
+   }
+  }
+ ]
+}

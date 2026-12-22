@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "333118cbd7e9862e52629b15c29e5512918fea23",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "e93224f9cf84f13acc508742cfbd744f2bd57915",
+    "trim.json": "562462fb6fe36ce646c381106c961bea8fd7d5f1",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9c5a3e058f98eaa471c5a7b124e240bd98fd2f9e",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "e93224f9cf84f13acc508742cfbd744f2bd57915",
+    "trim.json": "562462fb6fe36ce646c381106c961bea8fd7d5f1",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "manor-fills-on-shells",
+   "text": "The six manors are filled gold (rm-f-building) as the game map fills them. Each fill follows the house shell the cartographer drew (wall-104, wall-85, and the shell parts of wall-29), so decor-check lists each fill as lying on a wall: that is on purpose. The Consulate of Jeuno fill covers only the roofed top of its building (no floor), not room 406, to keep the room outline readable.",
+   "applies_to": {
+    "box": [
+     600,
+     330,
+     1480,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "manor-leaders-cross-moat",
+   "text": "The game map prints the six manor names outside the moat with leaders. No box on the islands fits a label, so the names stay where the game map prints them, and each leader must cross the moat's outer shore, the island shore (both wall-29, or wall-91/99 for Koru-Moru's) and the room outline or shell. The 16 px 'runs along wall-29' that svgq leaders reports on manor.hero and manor.shantotto is the leader crossing the shore almost straight on. Zonpa-Zippa's leader reports 25 px along wall-29 where it crosses the slanting outer shore. No anchor on room 404 avoids that while the label stays off the belt edge (F003).",
+   "applies_to": {
+    "box": [
+     250,
+     340,
+     1870,
+     1170
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "tower-label-on-tower",
+   "text": "The Heavens Tower label lies over the tower's gold disc on purpose, as the game map prints it.",
+   "applies_to": {
+    "box": [
+     950,
+     680,
+     1100,
+     810
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "water-star-holes",
+   "text": "The traced water had about 250 small star-shaped holes (floating star decorations in the moat). I removed the holes under 700 px² to keep the water plain. The rock and hex islets in the moat are drawn as rocks.",
+   "applies_to": {
+    "box": [
+     450,
+     190,
+     1610,
+     1780
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "toraimarai-label-west",
+   "text": "The Toraimarai Canal exit label (z6n6) needs a box 407 x 88 px (one line) or 256 x 132 px (two lines, taller than a grid row). No box is clear beside its arrow. It now sits in the outer belt west of the Hero's island, in the row the House of the Hero label had; that label moved up one row. A leader runs from the exit to the label and bends to miss islet.nw.",
+   "applies_to": {
+    "box": [
+     100,
+     240,
+     970,
+     470
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "333118cbd7e9862e52629b15c29e5512918fea23",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "e93224f9cf84f13acc508742cfbd744f2bd57915",
+    "trim.json": "562462fb6fe36ce646c381106c961bea8fd7d5f1",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   },
+   "outputs": {
+    "decor.svg": "d17a740ee2fa3ca04a058e0fed012660bba96445",
+    "labels.json": "c3ecc51c6eb5a42c0f9662188f5f5b79c7a88e1f"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "9c5a3e058f98eaa471c5a7b124e240bd98fd2f9e",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "e93224f9cf84f13acc508742cfbd744f2bd57915",
+    "trim.json": "562462fb6fe36ce646c381106c961bea8fd7d5f1",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   },
+   "outputs": {
+    "decor.svg": "720fd59568f20d54fe36edc884a6d82afc9fc381",
+    "labels.json": "5e2bffd6c7532e6662aa52d3875746f9751ae2d6"
+   }
+  }
+ ]
+}

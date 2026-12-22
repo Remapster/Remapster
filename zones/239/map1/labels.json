@@ -1,0 +1,357 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          965.32,
+          468.24
+        ]
+      },
+      "arrow": {
+        "angle": 135.0,
+        "gap": 92,
+        "length": 84
+      },
+      "comment": "Arrival map number not resolved yet: check sub.args.n.",
+      "id": "exit.zone_line:z6n6",
+      "label": {
+        "align": "right",
+        "offset": [
+          -448.4,
+          -126
+        ],
+        "sub": {
+          "args": {
+            "n": 1
+          },
+          "key": "map.link.sub"
+        },
+        "text": "Toraimarai Canal",
+        "valign": "top",
+        "wrap": 420
+      },
+      "link": {
+        "zone": 169
+      },
+      "note": "exits.json: the exit label compose generates (rid:z6n6>z4p3). No clear box beside its arrow; in the outer belt west of the Hero's island (where the House of the Hero label was, now moved up a row), with a leader to the exit that bends to miss islet.nw; one line (wrap 420)",
+      "style": "label.exit.field",
+      "type": "exit",
+      "leader": {
+        "points": [
+          [
+            -120,
+            -40
+          ]
+        ],
+        "shape": "straight",
+        "start": "none"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          368.08,
+          833.44
+        ]
+      },
+      "arrow": {
+        "angle": 180.0,
+        "gap": 92,
+        "length": 84
+      },
+      "comment": "Arrival map number not resolved yet: check sub.args.n.",
+      "id": "exit.zone_line:z6n0",
+      "label": {
+        "align": "right",
+        "offset": [
+          137,
+          -205.2
+        ],
+        "sub": {
+          "args": {
+            "n": 1
+          },
+          "key": "map.link.sub"
+        },
+        "text": "Windurst Waters",
+        "valign": "middle",
+        "wrap": 440
+      },
+      "link": {
+        "zone": 238
+      },
+      "note": "exits.json: the exit label compose generates (rid:z6n0>z6m5). The game map prints it below the road; no clear box there, so above the road; one line",
+      "style": "label.exit.city",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1345.6,
+          1812.76
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 92,
+        "length": 84
+      },
+      "id": "exit.zone_line:z6n2",
+      "label": {
+        "align": "center",
+        "offset": [
+          -265.6,
+          44
+        ],
+        "text": "Windurst Woods",
+        "valign": "top",
+        "wrap": 440
+      },
+      "link": {
+        "zone": 241
+      },
+      "note": "exits.json: the exit label compose generates (rid:z6n2>z6p5). gamemap: printed at (1080, 1860), left of the arrow; one line",
+      "style": "label.exit.city",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          192.48,
+          1664.16
+        ]
+      },
+      "arrow": {
+        "angle": 180.0,
+        "gap": 92,
+        "length": 84
+      },
+      "id": "exit.residential:zmr8",
+      "label": {
+        "align": "right",
+        "offset": [
+          156.1,
+          -248.4
+        ],
+        "text": {
+          "key": "exit.residential"
+        },
+        "valign": "middle",
+        "wrap": 300
+      },
+      "note": "exits.json: the exit label compose generates (rid:zmr8). gamemap: printed at (210, 1420), above the Mog House icon",
+      "style": "label.exit.residential",
+      "type": "exit"
+    },
+    {
+      "id": "manor.hero",
+      "type": "building",
+      "anchor": {
+        "map": [
+          920,
+          392
+        ]
+      },
+      "label": {
+        "text": "House of the Hero",
+        "offset": [
+          -412,
+          -111.4
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 260
+      },
+      "note": "gamemap: printed at (456, 384); moved up one row (box 384-632 x 248-320) to free the row for the Toraimarai Canal exit label (F001). The leader to room 403 crosses the moat's shores (wall-29) and the room outline",
+      "room": 403,
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "manor.yoran-oran",
+      "type": "building",
+      "anchor": {
+        "map": [
+          685,
+          614
+        ]
+      },
+      "label": {
+        "text": "Yoran-Oran's Manor",
+        "offset": [
+          -305,
+          -82
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 260
+      },
+      "note": "gamemap: printed at (350, 512), moved 30 px right and 20 px down to clear the shore; the leader ends on room 402 under the manor's shell, crossing the moat shores and the shell",
+      "room": 402,
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "manor.koru-moru",
+      "type": "building",
+      "anchor": {
+        "map": [
+          664,
+          907
+        ]
+      },
+      "label": {
+        "text": "Koru-Moru's Manor",
+        "offset": [
+          -389,
+          223
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 260
+      },
+      "note": "gamemap: printed at (365, 1150); moved 30 px right and 20 px up; the leader crosses the moat's shores (wall-91, wall-99) and room 401's outline",
+      "room": 401,
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "manor.zonpa-zippa",
+      "type": "building",
+      "anchor": {
+        "map": [
+          1392,
+          645
+        ]
+      },
+      "label": {
+        "text": "Zonpa-Zippa's Manor",
+        "offset": [
+          404,
+          -137
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 260
+      },
+      "note": "gamemap: printed at (1690, 500); moved 30 px left; leader crosses the moat shores and the manor shell to room 404",
+      "room": 404,
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "consulate.jeuno",
+      "type": "building",
+      "anchor": {
+        "map": [
+          1438,
+          801
+        ]
+      },
+      "label": {
+        "text": "Consulate of Jeuno",
+        "offset": [
+          347,
+          -141
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 260
+      },
+      "note": "gamemap: printed at (1745, 640), moved 20 px down to sit between grid lines; leader to room 406",
+      "room": 406,
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "manor.shantotto",
+      "type": "building",
+      "anchor": {
+        "map": [
+          1400,
+          944
+        ]
+      },
+      "label": {
+        "text": "Shantotto's Manor",
+        "offset": [
+          372,
+          77
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 260
+      },
+      "note": "gamemap: printed at (1740, 1040), moved 20 px up; leader to room 405",
+      "room": 405,
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "auction.north",
+      "type": "building",
+      "anchor": {
+        "map": [
+          1195,
+          1405
+        ]
+      },
+      "label": {
+        "text": "North Auction House",
+        "offset": [
+          469,
+          -20
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 260
+      },
+      "note": "gamemap: printed at (1520, 1385), moved left to clear the frame; anchor on the auctionhouse marker (brief)",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "tower.heavens",
+      "type": "building",
+      "anchor": {
+        "map": [
+          1024,
+          745
+        ]
+      },
+      "label": {
+        "text": "Heavens Tower",
+        "offset": [
+          0,
+          -3
+        ],
+        "align": "center",
+        "valign": "middle",
+        "wrap": 140
+      },
+      "note": "gamemap: printed at (1024, 745), on the tower as the game map prints it"
+    }
+  ],
+  "units": "px"
+}
