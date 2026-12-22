@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "tunnel",
+   "why": "the whole cave: one floor, nowhere over itself",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over the tunnels and halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273.5,
+      300,
+      293,
+      341
+     ],
+     "h": [
+      8,
+      18
+     ],
+     "why": "five burrow holes high in the wall of the shell cave, 4 to 10 yalms over its floor: nobody can climb into them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      425,
+      218,
+      432.5,
+      225
+     ],
+     "h": [
+      1,
+      5
+     ],
+     "why": "ledge and rock over the mouth of the stream tunnel in the north wall, cut off from the hall floor"
+    }
+   ]
+  }
+ ]
+}
