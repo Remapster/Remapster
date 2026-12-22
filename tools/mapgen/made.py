@@ -22,6 +22,10 @@ DATA = ['frame.json', 'walkable.geojson', 'edges.geojson', 'features.geojson']  
 # The code of the data stages (`data`) that decides what is in those files.
 CODE = ['frame.py', 'params.py', 'zonefile.py', 'geopatch.py', 'zonecut.py', 'collision.py', 'bake.py', 'recast/bake.cpp',
         'raster.py', 'reach.py', 'features.py', 'notfloor.py', 'walkable.py']
+# A commit whose message has this line changes no output of the code it touches (files that moved, say, SPEC 35): what was
+# made before it is not out of date for it. Only for a change whose output was compared with the one before.
+SAME = 'Mapgen-Output: unchanged'
+CHANGES = ('--invert-grep', f'--grep=^{SAME}$')         # git log's options for the other commits
 
 
 def path(bundle, stage):
@@ -90,14 +94,25 @@ def data_files(bundle):
 def data_late(bundle):
     """The code of the data stages that changed since they made the map's data (['changed walkable.py']). Without a record
     that holds: since the commit that last changed walkable.geojson, by the code in it; [] when git cannot say."""
-    held = holds(bundle, 'data', data_files(bundle))
-    if held is not None:
-        return held
+    here = os.path.dirname(os.path.abspath(__file__))
 
     def git(cwd, *args):
         p = subprocess.run(['git', '-C', cwd, *args], capture_output=True, text=True, encoding='utf-8',
                            stdin=subprocess.DEVNULL)
         return p.stdout.split() if not p.returncode else []
+
+    def same(name, was):
+        """Whether only commits marked SAME changed the code file since its blob was `was`."""
+        last = git(here, 'log', '-1', *CHANGES, '--format=%H', '--', name)
+        if not was or not last or git(here, 'diff', '--name-only', 'HEAD', '--', name):
+            return False
+        since = git(here, 'log', '--format=%H', f'{last[0]}..HEAD', '--', name)
+        return [was] in [git(here, 'rev-parse', f'{c}:./{name}') for c in last + since]
+    held = holds(bundle, 'data', data_files(bundle))
+    if held is not None:
+        with open(path(bundle, 'data'), encoding='utf-8') as fh:
+            was = json.load(fh).get('inputs', {})
+        return [d for d in held if not same(d.split(' ', 1)[1], was.get(d.split(' ', 1)[1]))]
     at = git(bundle.zone, 'log', '-1', '--follow', '--diff-filter=AM', '--format=%H', '--', 'walkable.geojson')
-    here = os.path.dirname(os.path.abspath(__file__))
-    return [f'changed {n}' for n in git(here, 'diff', '--name-only', '--relative', at[0], '--', *CODE)] if at else []
+    return [f'changed {n}' for n in git(here, 'diff', '--name-only', '--relative', at[0], '--', *CODE)
+            if not same(n, next(iter(git(here, 'rev-parse', '-q', '--verify', f'{at[0]}:./{n}')), None))] if at else []

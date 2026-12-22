@@ -79,6 +79,54 @@ class Data(Base):
         self.assertEqual(MADE.data_late(self.b), [])
 
 
+class Unchanged(Base):
+    """A commit marked MADE.SAME (moved files, SPEC 35) makes nothing out of date; any other commit still does."""
+    def setUp(self):
+        super().setUp()
+        self.code = os.path.join(self.root, 'code')
+        for n in (*MADE.CODE, 'compose.py'):
+            self.write(n, 'x = 1\n', self.code)
+        for n in MADE.DATA:
+            self.write(n, '{}\n')
+        self.git('add', '-A')
+        self.git('commit', '-q', '-m', 'the map and its code')
+
+    def change(self, text, message, later):
+        for n in ('frame.py', 'compose.py'):
+            self.write(n, text, self.code)
+        self.git('add', '-A')
+        self.git('commit', '-q', '-m', message, later=later)
+
+    def late(self):
+        with mock.patch.object(MADE, '__file__', os.path.join(self.code, 'made.py')):
+            return MADE.data_late(self.b)
+
+    def test_the_data(self):
+        for recorded in (False, True):
+            with self.subTest(recorded=recorded):
+                if recorded:
+                    with mock.patch.object(MADE, '__file__', os.path.join(self.code, 'made.py')):
+                        MADE.record(self.b, 'data', MADE.data_files(self.b))
+                self.assertEqual(self.late(), [])
+                self.change(f'moved = {recorded}\n', f'Files move\n\n{MADE.SAME}\n\nCo-Authored-By: x <x@x>', 60)
+                self.assertEqual(self.late(), [])
+        self.write('frame.py', 'not = "committed"\n', self.code)
+        self.assertEqual(self.late(), ['changed frame.py'])
+        self.change('y = 2\n', 'a real change', 120)
+        self.assertEqual(self.late(), ['changed frame.py'])
+        self.change('z = 3\n', f'Files move again\n\n{MADE.SAME}', 180)
+        self.assertEqual(self.late(), ['changed frame.py'])                # the real change is still there
+
+    def test_the_composed_map(self):
+        place = types.SimpleNamespace(base=self.root)
+        was = XR.code_time(place, ['code/compose.py'])
+        self.assertTrue(was)
+        self.change('moved = 1\n', f'Files move\n\n{MADE.SAME}', 3600)
+        self.assertEqual(XR.code_time(place, ['code/compose.py']), was)
+        self.change('y = 2\n', 'a real change', 7200)
+        self.assertGreater(XR.code_time(place, ['code/compose.py']), was)
+
+
 class Checked(Base):
     """check is a report, no step of the loop (2026-12-19); its record still says whether it holds the map."""
     def test_commit_after_check_still_holds(self):
