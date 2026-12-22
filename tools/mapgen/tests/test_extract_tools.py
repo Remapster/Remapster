@@ -60,7 +60,7 @@ def rooms_bundle(root):
                       feature('interior.0.2', 'interior', box(12, 12, 28, 30), level=0, sub_area=2, h=[6.0, 6.5]),
                       feature('interior.0.3', 'interior', box(60, 60, 70, 70), level=0, sub_area=3, h=[1.0, 1.0])],
                      'geometry', 'walkable.geojson')
-    b.write_features([feature('door._1', 'door', box(29, 15, 31, 17), rid='_1'),
+    b.write_features([feature('door._1', 'door', box(29, 15, 31, 17), rid='_1', size=[2.0, 3.0, 2.0], world=[0.0, 0.0, 1.5]),
                       feature('marker.hand.shop.0', 'marker', Point(20, 20), marker='weaponshop'),
                       feature('marker.hand.inn.1', 'marker', Point(80, 80), marker='inn')],
                      'geometry', 'features.geojson')
@@ -666,6 +666,18 @@ class On230Tests(unittest.TestCase):
             _, res = XT.walls_diff(svg, svg)
             self.assertEqual(res['L0']['removed'], [])
         self.assertEqual(before, os.path.getmtime(os.path.join(self.b.extract, 'walls.svg')))
+
+
+class TrimArgTests(unittest.TestCase):
+    def test_a_missing_file_stops_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = SimpleNamespace(zone=d)
+            for which in ('scratch/t3.json', 'zones', os.path.join(d, 'none.json'), d):
+                with self.assertRaisesRegex(SystemExit, '--trim: no file'):
+                    X.trim_arg(b, which)
+            p = os.path.join(d, X.TRIM)
+            open(p, 'w').close()
+            self.assertEqual((X.trim_arg(b, 'zones'), X.trim_arg(b, p)), (p, p))
 
 
 if __name__ == '__main__':

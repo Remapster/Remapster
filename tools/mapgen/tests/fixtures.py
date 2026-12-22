@@ -47,7 +47,8 @@ def make_map(root):
                       bundle.feature('walkable.1.a', 'walkable', box(*CROSS_BOX), level=1, piece=0)],
                      'geometry', 'walkable.geojson')
     b.write_features([bundle.feature('zone_line.z1', 'zone_line', box(108, 25, 112, 35), dest_zone=2, rid='z1', dir=[1, 0]),
-                      bundle.feature('door.d1', 'door', box(29, 49.8, 31, 50.2), rid='d1'),
+                      bundle.feature('door.d1', 'door', box(29, 49.8, 31, 50.2), rid='d1',
+                                     size=[2.0, 3.0, 0.4], world=[0.0, 0.0, 1.5]),
                       bundle.feature('marker.hand.homepoint_1.0', 'marker', Point(20, 20), marker='homepoint_1')],
                      'geometry', 'features.geojson')
     heights(b, 0, (STREET_BOX, 0.0))

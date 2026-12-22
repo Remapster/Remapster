@@ -1192,7 +1192,10 @@ def trim_arg(bundle, which):
             raise SystemExit(f'no {p}')
         return p
     if which == 'zones':
-        return os.path.join(bundle.zone, TRIM)
+        which = os.path.join(bundle.zone, TRIM)
+    if not os.path.isfile(which):                 # without a trim every floor would count as in no layer: 0% visible
+        raise SystemExit(f'--trim: no file {which}' + ('' if os.path.isabs(which) else
+                         f' in {os.getcwd()}: give the full path, or `out` for the surveyor\'s out/{TRIM}'))
     return which
 
 

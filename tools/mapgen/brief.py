@@ -150,6 +150,47 @@ def near_ids(geom, feats, Y):
     return sorted(f['properties']['rid'] for f in feats if f['geometry'].intersects(g))
 
 
+FLAT_TALL, FLAT_WIDE = 1.0, 1.0         # yalm: a plate in the floor is no taller than a step, and wider than this both ways
+
+
+def lies_flat(door):
+    """Whether a door's box lies in the floor (a trap door, a lid, a lift's plate) instead of standing in a wall: no
+    taller than a step, over a yalm wide both ways, and less than half as tall as its shorter side. The levers and lamps
+    among the doors are small on every side; a door in a wall is thin one way and tall."""
+    x, tall, n = door['properties']['size']
+    side = min(x, n)
+    return tall <= FLAT_TALL and side > FLAT_WIDE and tall < side / 2
+
+
+def doors_section(ff):
+    """The brief's Doors, from the features: each door's size and height, and the flat ones in a table of their own. The
+    zone reviewer gets the same text for each map (zonereview)."""
+    doors = sorted((f for f in ff if f['properties']['kind'] == 'door'), key=lambda f: f['id'])
+    flat = [f for f in doors if lies_flat(f)]
+    upright = [f for f in doors if not lies_flat(f)]
+
+    def row(f):
+        p = f['properties']
+        x, tall, n = p['size']
+        return (f'| {p["rid"]} | {_at(f["geometry"])} | {max(x, n):.1f} x {min(x, n):.1f} | {tall:.1f} | '
+                f'{round(p["world"][2] - tall / 2, 1) + 0.0:.1f} |')           # + 0.0: no -0.0
+    sizes = ('Sizes are those of the game\'s box for it, in yalm: `size` is its longer by its shorter side seen from '
+             'above, `tall` its height, `foot at` the height it starts at.')
+    table = ['', '| id | at (px) | size | tall | foot at |', '|---|---|---|---|---|']
+    lines = []
+    if doors:                                     # a field has none: no word of them
+        lines += ['', '## Doors', '']
+    if upright:
+        lines += [f'{len(upright)} door{"" if len(upright) == 1 else "s"}. Each needs an opening in the wall or the room\'s outline, as wide '
+                  'as the door (the cartographer\'s; a room outline is open at its doors and nowhere else). The map draws '
+                  f'no door symbols. {sizes}', *table, *map(row, upright)]
+    if flat:
+        lines += ([''] if upright else []) + [
+            f'{len(flat)} {"lies" if len(flat) == 1 else "lie"} in the floor: a trap door, a lid or a lift, not an opening '
+            'in a wall.' + ('' if upright else f' {sizes}'), *table, *map(row, flat)]
+    return lines
+
+
 def trim_doc(bundle):
     p = os.path.join(bundle.zone, 'trim.json')
     if not os.path.exists(p):
@@ -585,12 +626,7 @@ def text(bundle, repo='.'):
             dest = 'the Mog House (residential)'
         lines.append(f'| {pr["rid"]} | {dest} | {pr.get("angle", "-")} | {_at(f["geometry"])} |')
     lines += other_maps(bundle, repo)
-    doors = sorted((f for f in ff if f['properties']['kind'] == 'door'), key=lambda f: f['id'])
-    if doors:                                     # a field has none: no word of them
-        lines += ['', '## Doors', '', f'{len(doors)} doors. Each needs an opening in the wall or the room\'s outline, as wide '
-              'as the door (the cartographer\'s; a room outline is open at its doors and nowhere else). The map draws '
-              'no door symbols.', '', '| id | at (px) |', '|---|---|']
-        lines += [f'| {f["properties"]["rid"]} | {_at(f["geometry"])} |' for f in doors]
+    lines += doors_section(ff)
     has_rooms = any(f['properties']['kind'] == 'interior' for f in feats)
     markers = sorted((f for f in ff if f['properties']['kind'] == 'marker'), key=lambda f: f['id'])
     if markers:
@@ -608,7 +644,7 @@ def text(bundle, repo='.'):
     from . import notes as N
     from .svgread import unwalked
     ex_sa, ex_boxes, ex_feats = N.excluded(bundle)
-    door_feats = [f for f in ff if f['properties']['kind'] == 'door']
+    door_feats = [f for f in ff if f['properties']['kind'] == 'door' and not lies_flat(f)]      # what a room or a passage opens at
     exit_feats = [f for f in ff if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
     homes = [f for f in exit_feats if f['properties'].get('role') == 'residential']      # to the Mog House: no road
     exit_feats = [f for f in exit_feats if f not in homes]
