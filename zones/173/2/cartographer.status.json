@@ -19,6 +19,23 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c210e9b22af39c4bfe091671e32f9d444e6a94e2",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+    "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31",
+    "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -76,7 +93,7 @@
   },
   {
    "id": "open-ends",
-   "text": "The floor is cut straight, with no wall, where it goes on into other maps of the zone: x 1792; y 960 at x 960 and 1216; y 832 at x 1472 and 1600; y 1216 at x 1344. The loose wall ends there are meant.",
+   "text": "The floor goes on into other maps of the zone at six openings: x 1792; y 960 at x 960 and 1216; y 832 at x 1472 and 1600; y 1216 at x 1344. No wall stands across them. A context piece of 32 px (floor-4 to floor-9) goes on from each and fades. These stubs are plain and straight; they do not follow the true bends on the other maps.",
    "for": [
     "decorator",
     "reviewer"
@@ -95,7 +112,7 @@
      1008
     ]
    },
-   "text": "Two holes in the floor over a stream 5 to 11 yalms below, with a land bridge between them. They need water or a dark fill to make sense. The stream's tunnel mouths north and south are left out.",
+   "text": "Two holes in the floor, 5 to 11 yalms deep, with a land bridge between them. Finding F005 reads them as dry pits, to be filled as on map 173/1; the brief calls them a stream. The outlines hold for both. The tunnel mouths north and south are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -152,7 +169,7 @@
      1172
     ]
    },
-   "text": "Past the zone line to Eastern Altepa Desert only the first bend is drawn, as context. The rest of the loop, to its closed end at (224, 1160), is left out on purpose.",
+   "text": "Past the zone line to Eastern Altepa Desert only a short straight stub is drawn, as context, under the arrow. The real tunnel bends west to a closed end at (224, 1160); that is left out on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -195,6 +212,21 @@
    },
    "outputs": {
     "drawing.svg": "6268346e5d818343094f0541691e27082db88d59"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "c210e9b22af39c4bfe091671e32f9d444e6a94e2",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+    "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31",
+    "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+   },
+   "outputs": {
+    "drawing.svg": "7f9a0b62238777335e76c4507565ecd752ea96b4"
    }
   }
  ]
