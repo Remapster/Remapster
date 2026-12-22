@@ -43,6 +43,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 |---|---|
 | `./mg run 246` | take the run one step on, starting the next agent |
 | `./mg wait 246` | go on until the run ends or stops; in the background |
+| `./mg run 9` | a zone with several maps: run all that need drawing, then the zone review; in the background (SPEC 33) |
 | `./mg advance 246 --done ROLE` | the same step for agents started by hand |
 | `./mg next 246` | what comes next, and why |
 | `./mg accept 246 surveyor --by WHO --why W`, `./mg reruns 246 --cap N --by WHO` | the coordinator's: accept a failed trim (`reviewer`: a review of too few cells); set how many extra runs a stage has in all |
@@ -57,7 +58,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg sheets 246` | the PR's review sheets, in `docs/mapgen/sheets/` |
 | `./mg fresh 246 --by WHO` | start the map over, keeping people's notes and the findings (`--force`, here and for `archive`: its agent is dead) |
 | `./mg archive 246`, `./mg archive --sweep` | archive a run; every ended run whose map PR has merged, then prune old archives |
-| `./mg stop 246` | stop a run on purpose: its agent is ended and not retried. `./mg run 246` goes on |
+| `./mg stop 246` | stop a run on purpose: its agent is ended and not retried. `./mg run 246` goes on. `./mg stop 9` stops a zone run |
 | `./mg config` | the settings in use on this PC, where each comes from, and who has the places for agents now |
 | `./mg doctor [--smoke]` | what this machine lacks; `--smoke` also asks claude for an answer |
 | `./mg agent-in\|agent-out 246 --role R` | one role's sandbox by hand (`run` does this) |
@@ -74,6 +75,8 @@ Data and tools:
 | `./mg regress` | data stages and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |
 | `./mg extract -h`, `./mg trim -h` | the surveyor's tools (SPEC 16) |
 | `./mg zones [<zone> ...]` | writes `zones/<zone>/zone.json` again from the client and `metadata/`; keeps the names and marks people gave |
+| `./mg cut <zone>` | gives each object of a zone to one of its maps, finds where the maps meet, and lists what a person should look at (SPEC 32). A map's stages do it themselves when it is missing |
+| `./mg cut <zone> move <hash or id> ... --to 3 --by WHO --why ...` | gives objects to another map in `zones/<zone>/geometry_patch.json`; `unmove`, and `map` / `unmap` for a map the game does not have (from 101) |
 | `./mg move-names [--go]` | gives this computer's runs, caches and archives the map names of 2026-12-22 (below) |
 | `./mg view -h` | a perspective picture (below) |
 | `./mg drawsheet 246 NAME`, `./mg gallery`, `./mg texprobe 246` | a local side-by-side sheet; the gallery of SPEC 9.5; the texture probe of SPEC 7 |
@@ -152,7 +155,7 @@ Until then `mg` does not see the old folders, and says so when a map has some. A
 
 ## view: a perspective picture from a place on a map
 
-`./mg view <zone> <map> --at X,Y --yaw DEG [--pitch DEG] [--fov DEG] [--size WxH] [--level Ln | --height YALMS] [--out PATH]` renders the zone's FULL textured geometry (every placed zone and sub-area mesh, roofs and overhangs included, not the trimmed layers of `extract`; sky meshes left out) through a perspective camera, with `texture`'s render state (vertex colour x 2 x texture, alpha test, blended submeshes drawn last), the depth test and no cut. Use it to see what the maps flatten: a wall against a low edge, what is under an overhang, a ledge against a ramp, which way stairs run, stacked levels.
+`./mg view <zone> <map> --at X,Y --yaw DEG [--pitch DEG] [--fov DEG] [--size WxH] [--level Ln | --height YALMS] [--out PATH]` renders the map's FULL textured geometry (every placed mesh of it, roofs and overhangs included, not the trimmed layers of `extract`; sky meshes left out) through a perspective camera, with `texture`'s render state (vertex colour x 2 x texture, alpha test, blended submeshes drawn last), the depth test and no cut. In a zone with several maps it shows the map's own geometry; `--of zone` shows the whole zone's, `--of 3` map 3's. Use it to see what the maps flatten: a wall against a low edge, what is under an overhang, a ledge against a ramp, which way stairs run, stacked levels.
 
 - `<zone> <map>`: `246 0` (or `246/0`); the map's `frame.json` turns its pixels into world coordinates.
 - `--at X,Y`: pixels of the map's 2048 x 2048 drawing (x right, y down; map units x 4), as in `drawing.svg`.

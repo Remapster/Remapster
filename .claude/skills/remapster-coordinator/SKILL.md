@@ -1,6 +1,6 @@
 ---
 name: remapster-coordinator
-description: How to take a map through the Remapster map pipeline, from its data to an open pull request, with `mg run` and `mg wait`. Use when asked to generate, run, rerun, review again or restart a map (a map key such as 246 or 9/3), to answer a stopped run, or to open a map's pull request. Not for the agents that draw or review a map.
+description: How to take a map through the Remapster map pipeline, from its data to an open pull request, with `mg run` and `mg wait`. Use when asked to generate, run, rerun, review again or restart a map or a whole zone (a key such as 246, 9/3 or 9), to answer a stopped run, or to open a map's pull request. Not for the agents that draw or review a map.
 ---
 
 # Coordinator
@@ -25,7 +25,7 @@ After a review with a medium or worse finding for a role, the earliest role with
 
 ## Run a map
 
-1. `git fetch`, then a branch of its own from `origin/master`: `pipeline/<zone>-<id>-<n>` (`pipeline/9-3-1`). One map per branch. Notes people have for this run go in now (below).
+1. `git fetch`, then a branch of its own from `origin/master`: `pipeline/<zone>-<id>-<n>` (`pipeline/9-3-1`). One map per branch, but a zone run has one for the zone. Notes people have for this run go in now (below).
 2. `./mg doctor`. Put right every `missing` line. `warning` lines do not stop a run.
 3. `./mg run <map>`. It runs the data stages and starts the surveyor.
 4. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops and needs you (exit 1). A full run takes hours; you are free meanwhile.
@@ -40,6 +40,16 @@ At a usage limit all runs of the account wait and go on by themselves after the 
 Both commands can be stopped and run again at any time. Never wrap them in the machine's heavy lock: they take it themselves.
 
 **Agents started by hand** (Windows, Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Note the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When an agent has finished: `./mg advance <map> --done <role>`, which prints the next one.
+
+## Run a zone with several maps
+
+1. A branch for the zone, `pipeline/<zone>-<n>` (`pipeline/9-1`), and people's notes, as for a map. `./mg doctor`.
+2. `./mg run 9`, in the background. It cuts the zone, runs every map that needs drawing side by side, then the zone review, and returns when all is done (exit 0) or something needs you (exit 1). Finished maps are not drawn again.
+3. `./mg next 9` says how each map stands and why one failed. A failed map holds up no other. Put it right as below, with its own key (`9/3`), then `./mg run 9/3` while the zone runs, or `./mg run 9` after it has ended: it goes on with what is left.
+4. `./mg stop 9` stops the zone, `./mg stop 9/3` one map. `./mg run 9` goes on.
+5. One pull request for the zone, below. The text is `$(./mg workdir)/runs/9/zone/pr/body.md`, the title `Map generation: <zone name> (9)`. It names the maps that are not finished; their files on the branch are drafts. Ask the owner whether to open it with a map missing.
+
+The zone reviewer looks at all finished maps together and can send some back, for one round of fixes and one review each, at most 8 times. Its findings are in `zones/9/review.json`: `./mg findings list 9 --open`, and `./mg findings reply 9 F003 --by WHO --text T` for a person's word. What stays open is in the pull request and does not hold it up.
 
 ## When it stops
 

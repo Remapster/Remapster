@@ -30,6 +30,7 @@ FORMAT = 'remapster-run/1'
 SESSIONS = 'sessions'
 START = 'START.md'
 MAX_REVIEWS = 8
+ZONE_REVIEWER = 'zone-reviewer'             # sees all maps of a zone (zonereview.py); its run folder is the zone's
 AGENT_DEFS = '.claude/agents'
 
 
@@ -366,7 +367,7 @@ def reopened(f):
     for h in f.get('history', []):
         if 'status' not in h:
             continue
-        if h['status'] == 'open' and h.get('by') == 'reviewer' and h.get('text') and \
+        if h['status'] == 'open' and h.get('by') in ('reviewer', ZONE_REVIEWER) and h.get('text') and \
                 (out is not None and prev == 'open' or prev is not None and prev != 'open'):
             out = {k: h[k] for k in ('loop', 'round', 'text') if k in h}
         prev = h['status']
@@ -403,7 +404,7 @@ def _list(xs):
 
 def header(bundle, role, folder, repo='.'):
     from .brief import zone_title
-    return (f"Map key: {bundle.map} ({zone_title(bundle.frame(), repo)}). Your sandbox: {folder}{os.sep}. Run every "
+    return (f"{'Zone' if role == ZONE_REVIEWER else 'Map key'}: {bundle.map} ({zone_title(bundle.frame(), repo)}). Your sandbox: {folder}{os.sep}. Run every "
             'command through the wrappers in it (mg, xi, mgpy; .cmd on Windows), from any folder.')
 
 
@@ -526,6 +527,9 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
     changed and what is open, verbatim."""
     from .sandbox import REVIEWER
     e = entry or last_run(bundle, role) or {'round': 1}
+    if role == ZONE_REVIEWER:
+        from .zonereview import round_text as of_zone
+        return of_zone(bundle, e, repo)
     k = e['round']
     if role == REVIEWER:
         from . import review as R
@@ -537,7 +541,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
         cells_text = ('all drawn cells' if cells == 'all' else 'not known yet' if cells is None else
                       _list(cells) + (' (`cells.py before CELL` shows one as the last review saw it)' if cells else ''))
         return '\n'.join([
-            f'Review {n} of {MAX_REVIEWS} for map {bundle.map}{again}. {_session(e)}, same folder; START.md repeats this.',
+            f'Review {n} of {R.most(loop)} for map {bundle.map}{again}. {_session(e)}, same folder; START.md repeats this.',
             *_cut(e),
             *_prior(e),
             *_told(bundle),

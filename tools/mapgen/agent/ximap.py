@@ -501,6 +501,24 @@ def read_window(folder, name, x, y, w, h, side=None):
     return out
 
 
+KEEP = 0                          # decoded files a process keeps for its next crops (cells.py: many boxes of one map)
+_kept, _keeping = {}, threading.Lock()
+
+
+def _decoded(path):
+    """The picture of a file, decoded, from the newest KEEP files this process decoded or anew."""
+    key = (path, os.stat(path).st_mtime_ns)
+    with _keeping:
+        im = _kept.pop(key, None)
+        if im is None:
+            with Image.open(path) as f:
+                im = f.copy()                             # the pixels alone: no file, no decoder's buffers
+        _kept[key] = im
+        while len(_kept) > KEEP:
+            del _kept[next(iter(_kept))]
+    return im
+
+
 def _parts(folder, name, x, y, w, h, side=None):
     """(RGBA picture, its x, its y) of each file's share of a window; one file is decoded at a time."""
     if side is None:
@@ -512,6 +530,10 @@ def _parts(folder, name, x, y, w, h, side=None):
         if x0 < x1 and y0 < y1:
             if t['file'] is None:
                 yield Image.new('RGBA', (x1 - x0, y1 - y0), t['colour'] + (255,)), x0, y0
+                continue
+            if KEEP:
+                im = _decoded(os.path.join(folder, t['file']))
+                yield im.crop((x0 - t['x'], y0 - t['y'], x1 - t['x'], y1 - t['y'])).convert('RGBA'), x0, y0
                 continue
             with Image.open(os.path.join(folder, t['file'])) as im:
                 yield im.crop((x0 - t['x'], y0 - t['y'], x1 - t['x'], y1 - t['y'])).convert('RGBA'), x0, y0

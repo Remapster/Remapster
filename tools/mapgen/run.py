@@ -80,7 +80,7 @@ MAX_ARG = 100_000                           # bytes of a message given as an arg
 # 231's cartographer compacted at 367K in round 2 and slipped after it (2026-12-20); it gets the 800K window too
 # (Akaden, 2026-12-21). Cost: each turn past 367K reads its whole context from cache, $0.20 a million tokens on Opus
 # 5.5, so about $0.07 a turn more than a compacted session would, against the summary's own cost.
-AUTOCOMPACT = {'reviewer': 800_000, 'cartographer': 800_000}
+AUTOCOMPACT = {'reviewer': 800_000, 'cartographer': 800_000, S.ZONE_REVIEWER: 800_000}
 
 
 # ---- locks ------------------------------------------------------------------------------------------------------------
@@ -184,11 +184,16 @@ def _name_lock(path, text):
 
 # ---- claude -p ----------------------------------------------------------------------------------------------------------
 
-def agent_definitions(repo='.'):
+def roles_of(bundle):
+    """The roles that work in the bundle's run folder: a map's four, or the zone reviewer (zonerun.ZoneBundle)."""
+    return getattr(bundle, 'roles', S.ORDER)
+
+
+def agent_definitions(repo='.', roles=S.ORDER):
     """{name: definition} for `claude --agents`, from .claude/agents/remapster-*.md."""
     import yaml
     out = {}
-    for role in S.ORDER:
+    for role in roles:
         p = os.path.join(repo, SN.AGENT_DEFS, f'remapster-{role}.md')
         if not os.path.exists(p):
             continue
@@ -280,6 +285,16 @@ def _not_stopped(bundle):
         raise A.Stop(f'the run was stopped on purpose; `mapgen run {bundle.map}` goes on')
 
 
+def unless_stopped(bundle, heavy):
+    """`heavy`, but with A.Stop for a run that was stopped while it waited for the lock."""
+    @contextlib.contextmanager
+    def lock(role=None):
+        with heavy(role):
+            _not_stopped(bundle)
+            yield
+    return lock
+
+
 def stop(bundle):
     """`mapgen stop <map>`: stop the run on purpose. Its session is ended and not retried, its place is free, and a `run`
     that waits for a place or a `wait` ends; what mg itself is doing now (compose, say) it finishes first. `mapgen run`
@@ -304,7 +319,7 @@ def stop(bundle):
 
 
 def go_on(bundle):
-    """A person's `run` after `stop`: the session that was stopped is no crash, and starts again."""
+    """A person's `run`, or the start of a `wait`, after `stop`: the session that was stopped is no crash, and starts again."""
     if not os.path.exists(_stopped(bundle)):
         return
     flight = A.in_flight(bundle)
@@ -489,7 +504,9 @@ class ClaudeP(Session):
                                     os.path.abspath(bundle.root), 'repo': os.path.abspath(repo), 'retry': retry_text(e),
                                     'account': L.account(), 'model': self.model(bundle, role, repo)}, waits,
                              (e.get('limit') or {}).get('ns') or (e.get('retry') or {}).get('ns'),
-                             lambda: _not_stopped(bundle), usage, lambda: self.hurry or os.path.exists(hurry))
+                             lambda: _not_stopped(bundle), usage, lambda: self.hurry or os.path.exists(hurry),
+                             SN.load(bundle).get('queued'))
+        SN.put(bundle, queued=None)               # the next one goes to the back of the line
         ends()
         if e.get('limit') or waited:
             SN.update_run(bundle, role, limit=None)
@@ -522,7 +539,7 @@ class ClaudeP(Session):
         """agents.json and role-settings.json, written once per run: a resumed session gets the same ones."""
         agents, settings = (os.path.join(bundle.root, n) for n in (AGENTS_JSON, ROLE_SETTINGS))
         if not os.path.exists(agents):
-            atomic_write(agents, json_text(agent_definitions(repo)))
+            atomic_write(agents, json_text(agent_definitions(repo, roles_of(bundle))))
         if not os.path.exists(settings):
             atomic_write(settings, json_text({'permissions': {'defaultMode': 'dontAsk', 'allow': list(TOOLS)}}))
         return os.path.abspath(agents), os.path.abspath(settings)
@@ -591,8 +608,10 @@ class Fake(Session):
                 data = fh.read()
             if name == 'reply.txt':
                 reply = data.decode()
-            elif name == 'exit':
-                code = int(data)
+            elif name == 'exit':                  # one code per try: `1 0` crashes once
+                codes = data.split()
+                tried = len((SN.last_run(bundle, role) or {}).get('failed_launches', []))
+                code = int(codes[min(tried, len(codes) - 1)])
             elif name == 'opened.txt':
                 cells = data.decode().split()
             else:
@@ -665,7 +684,11 @@ def data_due(bundle):
 
 def run_data(bundle, out, repo='.', heavy=contextlib.nullcontext):
     """The data stages, frame to brief, in a process of their own (its memory goes with it)."""
+    from . import zonefile, zonerun
     SN.set_state(bundle, 'data')
+    zone = bundle.map.split('/')[0]
+    if zonefile.several(zone, repo) and not os.path.exists(os.path.join(os.path.dirname(bundle.cache), 'geometry.json')):
+        out.append(zonerun.cut(zone, repo, heavy))              # `mapgen run 9/3` on a zone nobody has cut here
     with heavy():
         t0 = time.time()
         r = subprocess.run([sys.executable, '-c', 'import sys; from tools.gatherers.dat import Client; from tools.mapgen.cli '
@@ -677,24 +700,27 @@ def run_data(bundle, out, repo='.', heavy=contextlib.nullcontext):
     out.append(f'data: frame to brief in {time.time() - t0:.0f} s')
 
 
-def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy=None, person=False):
+def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy=None, person=False, lean=False):
     """`mapgen run`: one step. Returns (exit code, [lines]). `person`: not a step of `wait`; a run that waits for a usage
-    limit then goes on at once, whoever does its waiting."""
-    out, heavy = [], heavy or contextlib.nullcontext
+    limit then goes on at once, whoever does its waiting. `lean` (a zone's maps): the step ends with advance.AGAIN after what
+    fills its memory, so that the process that then waits for a place is a small one."""
+    out, heavy = [], unless_stopped(bundle, heavy or contextlib.nullcontext)
     if person and any(x.get('usage') and x.get('root') == os.path.abspath(bundle.root) for x in PL.look(repo)[PL.WAITING]):
         atomic_write(os.path.join(bundle.root, HURRY), SN.now() + '\n')
         return 0, ['the run waited for a usage limit; it tries now']
     try:
         with _flock(os.path.join(bundle.root, 'run.lock'), wait=False):
             SN.ensure(bundle, repo)
-            go_on(bundle)
+            go_on(bundle) if person else _not_stopped(bundle)       # a step never undoes a stop
             if data_due(bundle):
                 run_data(bundle, out, repo, heavy)
+                if lean:
+                    return A.AGAIN, out
             launcher = launcher or launcher_of(bundle, repo=repo)
             flight = A.in_flight(bundle)
             e = flight and SN.last_run(bundle, flight[0]) or {}
             launcher.hurry = bool(person and e.get('limit') and not e.get('launched'))
-            code, lines = A.advance(bundle, repo, launcher, by, pin, done, heavy)
+            code, lines = A.advance(bundle, repo, launcher, by, pin, done, heavy, lean)
             return code, out + lines
     except A.Stop as e:
         return e.code, out + [f'stop: {e}']
@@ -717,7 +743,7 @@ def working(bundle):
     """The role whose session, started by mg, is at work now, or None; the one in flight first. One that mg was stopped
     before it wrote down counts too."""
     flight = A.in_flight(bundle)
-    for role in sorted(S.ORDER, key=lambda r: not flight or r != flight[0]):
+    for role in sorted(roles_of(bundle), key=lambda r: not flight or r != flight[0]):
         e = SN.last_run(bundle, role) or {}
         if e.get('end') or SN.is_done(bundle, role) or e.get('launched') == A.ByHand.name:
             continue
@@ -730,9 +756,9 @@ def working(bundle):
 def wait(bundle, step, poll=POLL, say=print):
     """`mapgen wait`: `step()` (a `run`, returning its exit code) each time the role session in flight has ended, until
     the run ends or stops. Returns the last exit code."""
-    before = None
-    with contextlib.suppress(FileNotFoundError):
-        before = os.path.getmtime(_stopped(bundle))         # of a stop before this `wait`: it goes on from there
+    if os.path.exists(_stopped(bundle)):          # of a stop before this `wait`: it goes on from there
+        with _flock(os.path.join(bundle.root, 'run.lock')):
+            go_on(bundle)
     while True:
         flight = A.in_flight(bundle)
         if flight:
@@ -742,10 +768,12 @@ def wait(bundle, step, poll=POLL, say=print):
                 if time.time() - told > QUIET:
                     told = time.time()
                     say(at_work(bundle, role), flush=True)
-        if os.path.exists(_stopped(bundle)) and os.path.getmtime(_stopped(bundle)) != before:
+        if os.path.exists(_stopped(bundle)):
             say(f'stop: the run was stopped on purpose; `mapgen run {bundle.map}` goes on', flush=True)
             return 1
         code = step()
+        if code == A.AGAIN:
+            continue
         if code or not A.in_flight(bundle):
             return code
         e = SN.last_run(bundle, A.in_flight(bundle)[0]) or {}

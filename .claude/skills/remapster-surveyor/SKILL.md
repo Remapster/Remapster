@@ -50,6 +50,8 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 
 `mg view` takes px and shows the place untrimmed. Use it when the top view does not tell you what a thing is: a cart, a roof or a raised floor.
 
+In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` and `mg extract view` shows the whole zone, `--of 3` map 3.
+
 `--filter dark` on `mg extract view` (not on `--kind depth`) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./mg extract -h`). Use them where they help; the colours are then not the real ones.
 
 ## The trim
