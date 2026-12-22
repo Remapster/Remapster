@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8fd6c8abb1f2ef31fc4e4e9e1345c64e45df570b",
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lifts-labelled",
+   "text": "The game's map draws and names nothing on the two round platforms. The ring with a star and the label Lift are added on purpose: they are the lifts to maps 9/12 and 9/13, and the floor there has a carved round emblem.",
+   "applies_to": {
+    "box": [
+     850,
+     876,
+     1198,
+     916
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stage-inlay",
+   "text": "The thin brown outline on the hall's middle platform is the edge of its dark patterned tiles, a decoration on level floor. It is no wall, ledge or stair. The game's map does not draw it.",
+   "applies_to": {
+    "box": [
+     990,
+     875,
+     1058,
+     1007
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "8fd6c8abb1f2ef31fc4e4e9e1345c64e45df570b",
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
+    "labels.json": "5e892d6550e5e7942d2434077144745b4ab240c2"
+   }
+  }
+ ]
+}
