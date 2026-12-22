@@ -11,6 +11,8 @@ import sys
 import tempfile
 import unittest
 
+from shapely.geometry import shape
+
 from tools.mapgen.tests.test_svgq import Q      # the one svgq copy the tests share (svglabels binds to sys.modules')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -115,6 +117,44 @@ class TestReachByLevel(unittest.TestCase):
         r = R.reach(self.drawing(body), [], start=(250, 300), walkable=rooms)
         self.assertEqual(r['set_aside'], [])
         self.assertEqual(len(r['islands']), 1)
+
+
+class TestReachWays(unittest.TestCase):
+    """In a zone with several maps a way to another map is a way in, as an exit is."""
+    TWO = ('<path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" d="M200,200 L400,200 L400,400 L200,400 Z"/>'
+           '<path id="floor-2" data-layer="floor-L0" class="rm-f-floor_built" d="M600,200 L800,200 L800,400 L600,400 Z"/>')
+    WEST, EAST = ('9/2', 201.0, 300.0, 10.0), ('9/3', 801.0, 300.0, 10.0)
+    EXITS = [(feature('zone_line', 'z1', [[196, 280], [200, 280], [200, 320], [196, 320]]),
+              shape({'type': 'Polygon', 'coordinates': [[[196, 280], [200, 280], [200, 320], [196, 320], [196, 280]]]}))]
+
+    setUp, drawing = TestReachByLevel.setUp, TestReachByLevel.drawing
+
+    def test_floor_with_a_way_is_no_island(self):
+        d = self.drawing(self.TWO)
+        self.assertEqual(len(R.reach(d, [])['islands']), 2)
+        r = R.reach(d, [], others=[self.WEST])
+        self.assertEqual([i['cell'][:3] for i in r['islands']], ['F-3'])
+        r = R.reach(d, [], others=[self.WEST, self.EAST])
+        self.assertEqual(r['islands'], [])
+        self.assertEqual(R.reach_text(r)[0], 'reach: OK: all 0 exits reachable, floor at all 2 ways to other maps, no island')
+
+    def test_a_way_with_no_floor_is_named(self):
+        r = R.reach(self.drawing(self.TWO), [], others=[self.WEST, self.EAST, ('9/4', 500.0, 300.0, 10.0)])
+        self.assertTrue(R.reach_text(r)[0].startswith('reach: NOT OK, 1 problem: no drawn floor at the way to 9/4 at D-2'),
+                        R.reach_text(r)[0])
+
+    def test_an_exit_reached_through_another_map(self):
+        east = feature('zone_line', 'z2', [[800, 280], [804, 280], [804, 320], [800, 320]])
+        ex = self.EXITS + [(east, shape(east['geometry']))]
+        d = self.drawing(self.TWO)
+        self.assertEqual([e['reachable'] for e in R.reach(d, ex)['exits']].count(False), 1)
+        r = R.reach(d, ex, others=[self.WEST, self.EAST])
+        self.assertEqual([e['reachable'] for e in r['exits']], [True, True])
+
+    def test_without_ways_nothing_changes(self):
+        r = R.reach(self.drawing(self.TWO), self.EXITS)
+        self.assertNotIn('ways', r)
+        self.assertNotIn('other maps', '\n'.join(R.reach_text(r)))
 
 
 class TestReachPortJeuno(unittest.TestCase):

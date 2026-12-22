@@ -30,6 +30,54 @@ class BehindDoorsTests(unittest.TestCase):
         self.assertEqual(B.behind_doors(self.FEATS[:1], self.DOORS, 1.0), [])
 
 
+class OtherMapsTests(unittest.TestCase):
+    DOC = {'format': 'remapster-connections/1', 'zone': 900, 'connections': [
+        {'maps': [1, 2], 'kind': 'floor', 'at': [-39.9, 39.6, -0.5], 'px': {'1': [256, 1217], '2': [1792, 961]}, 'width': 23.5},
+        {'maps': [2, 3], 'kind': 'stairs', 'at': [0.1, 99.8, 5.5], 'px': {'2': [384, 1024], '3': [1472, 1024]}, 'width': 9.5},
+        {'maps': [1, None], 'kind': 'door', 'at': [5.0, 9.0, 1.0], 'px': {'1': [700, 710]}, 'width': 4.0, 'box': '_4t1'}]}
+
+    def section(self, key, doc):
+        import json
+        import os
+        import tempfile
+        from tools.mapgen.bundle import Bundle
+        with tempfile.TemporaryDirectory() as root:
+            b = Bundle(key, root)
+            b.cache = os.path.join(root, 'cache', *key.split('/'))
+            os.makedirs(os.path.join(root, 'cache', '900'))
+            os.makedirs(os.path.join(root, 'zones', '900'))
+            with open(os.path.join(root, 'zones', '900', 'zone.json'), 'w') as fh:
+                json.dump({'maps': [{'id': 1, 'name': None}, {'id': 2, 'name': 'Lower Floor'}, {'id': 3, 'name': None}]}, fh)
+            if doc:
+                with open(os.path.join(root, 'cache', '900', 'connections.json'), 'w') as fh:
+                    json.dump(doc, fh)
+            return B.other_maps(b, root)
+
+    def test_each_map_gets_its_own_ways_in_its_own_pixels(self):
+        self.assertEqual(self.section('900/1', self.DOC)[-2:], [
+            '| 900/2 (Lower Floor) | floor | (256, 1217) | 23.5 | -0.5 |',
+            '| a place on no map | door _4t1 | (700, 710) | 4.0 | 1.0 |'])
+        self.assertEqual(self.section('900/2', self.DOC)[-2:], [
+            '| 900/1 | floor | (1792, 961) | 23.5 | -0.5 |', '| 900/3 | stairs | (384, 1024) | 9.5 | 5.5 |'])
+
+    def test_no_word_of_it_without_a_way(self):
+        self.assertEqual(self.section('900/4', self.DOC), [])                                 # it meets no other
+        self.assertEqual(self.section('900/1', {**self.DOC, 'connections': []}), [])          # all of it is one map's
+        self.assertEqual(self.section('900/1', None), [])                                     # not cut
+        self.assertEqual(self.section('900', self.DOC), [])
+
+    def test_reach_reads_the_table(self):
+        import os
+        import tempfile
+        from tools.mapgen.tests.test_reviewtools import R
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'brief.md'), 'w') as fh:
+                fh.write('\n'.join(['# A map', *self.section('900/1', self.DOC), '', '## Doors', '',
+                                    '| x | floor | (1, 2) | 3 | 4 |']))
+            self.assertEqual(R.ways(os.path.join(d, 'drawing.svg')), [
+                ('900/2 (Lower Floor)', 256.0, 1217.0, 23.5), ('a place on no map', 700.0, 710.0, 4.0)])
+
+
 class RoomsTests(unittest.TestCase):
     def test_rooms_table_layers_stacking_markers_and_scenery(self):
         """The Rooms table takes each room's layers from the surveyor's cover (cover.json), says which stacked room
