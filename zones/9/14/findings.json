@@ -1,0 +1,116 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/14",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:16Z",
+   "reviewed": {
+    "decor.svg": "bbf11e87372d321dc1f24297f58fc35c7bba6fe1",
+    "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "70469ca544557fd4dcd59f9e50affaac19e72b38"
+   },
+   "coverage": {
+    "F-6": "room, corridor and narrow south door match; drop-x's arrow points into that door, raised as a finding",
+    "F-7": "south room and its open corridor mouth match the data and the game's map",
+    "G-6": "three rooms, narrow doors and bent corridor match; two drop marks with the same fault as in F-6",
+    "G-7": "corridor and end room match; the hall's west wall lies on the thin wall slice in the picture",
+    "H-6": "four rooms and their narrow doors match; drop-z and drop-aa point at the south doors, raised under F-6",
+    "H-7": "both doorways into the hall open; north balcony edge follows the parapet and closes on the hall wall",
+    "I-6": "rooms, west door and bent corridor match; two drop marks as in F-6",
+    "I-7": "end room matches; the hall's east wall lies on the thin wall slice",
+    "J-6": "both rooms and their doors match; drop-cc points into the south corridor, raised under F-6",
+    "J-7": "corridor and end room match the data and the game's map",
+    "F-9": "warp room matches the data; the raised platform's outline follows its height edge",
+    "G-9": "platform steps open to the east, so the two loose ends lint names are right; corridor walls match",
+    "G-8": "hall corner and landing match; the parapet's loose end at (928, 1037) is right, stairs go down beside it in 3D",
+    "H-8": "south balcony edge follows the parapet; both corridors open into the hall",
+    "I-8": "mirror of G-8: loose end at (1120, 1037) is right, stairs go down beside it",
+    "H-9": "both corridors turn and join cleanly, pillars rightly left out",
+    "I-9": "corridor walls match; the two drops with no line are the rubble heap, which its landmark shows",
+    "J-9": "corridor open at its east end as in the game's map; the context piece past it has a hard edge, raised for compose"
+   },
+   "summary": "The plan is sound: every room, door, corridor and the great hall sit on the data and follow the game's map, and every place can be reached. The one thing to put right is the red marks at the eight floor openings, which read as one-way signs through the doors south of them. The faded end of the southeast corridor is a small blemish for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "decorator",
+   "cell": "F-6/d2",
+   "box": [
+    795,
+    743,
+    805,
+    763
+   ],
+   "ids": [
+    "drop-x-line",
+    "drop-x-tip",
+    "drop-y-line",
+    "drop-y-tip",
+    "drop-z-line",
+    "drop-z-tip",
+    "drop-aa-line",
+    "drop-aa-tip",
+    "drop-bb-line",
+    "drop-bb-tip",
+    "drop-cc-line",
+    "drop-cc-tip",
+    "drop-dd-line",
+    "drop-dd-tip",
+    "drop-ee-line",
+    "drop-ee-tip"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The drop marks read as one-way signs through the south doors",
+   "text": "Each red arrow stands apart from its floor opening, south of it, and points away from it. At drop-x the tip ends at (800, 755), 7 px before the narrow door at (795 to 805, 762) and in line with it, so it says 'this door is one way, south' and not 'drop down this hole'. drop-z and drop-aa point at the doors at (992, 774) and (1056, 774) the same way, and drop-cc into the open corridor at (1248, 826). Those ways can be walked both ways. drop-y, drop-dd, drop-bb and drop-ee point at a plain wall, which says nothing. Right: the arrow leads into the opening. Put the line and tip on the north side of each square, pointing south, with the tip ending just short of the square's edge (for drop-x about y 716 to 729), and nothing between the square and the door. Keep the squares as they are, and do all eight alike. Also in: G-6, H-6, I-6, J-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "compose",
+   "cell": "J-9/c3",
+   "box": [
+    1280,
+    1139,
+    1296,
+    1165
+   ],
+   "ids": [
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The corridor's end past the data is a hard-edged pale block",
+   "text": "The context piece floor-9 is drawn at one even opacity: it steps in tone at x 1280, stops on a straight edge at x 1296 and has no thin sides, so it looks like a separate patch. The game's map lets the corridor and its walls fade out over this stretch. Right: thin sides going on from the two walls, and the floor fading to nothing towards x 1296.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

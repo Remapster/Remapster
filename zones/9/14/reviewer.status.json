@@ -1,0 +1,63 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "bbf11e87372d321dc1f24297f58fc35c7bba6fe1",
+      "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "70469ca544557fd4dcd59f9e50affaac19e72b38"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "decorator",
+       "cell": "F-6/d2",
+       "severity": "med",
+       "category": "readability",
+       "title": "The drop marks read as one-way signs through the south doors"
+      },
+      {
+       "id": "F002",
+       "agent": "compose",
+       "cell": "J-9/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The corridor's end past the data is a hard-edged pale block"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: 1 med, sent back from the decorator"
+  }
+ ]
+}
