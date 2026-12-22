@@ -25,6 +25,10 @@ MAX_SIDE = 16383          # the WebP limit; larger images are tiled
 TILE = 8192               # tile side
 WRITERS = 2               # tiles encoded at once while the next is drawn (Pillow lets go of the GIL for it)
 WEBP = {'format': 'WEBP', 'lossless': True, 'exact': True, 'method': 1}
+# The texture maps (cached, never committed): lossless WebP's `quality` is its effort, 80 unless given. At 0 an 8192 px
+# texture map encodes 2 to 5 times faster with 0.5 GB less memory, the same pixels and under 1% more bytes. The
+# committed height maps keep WEBP: for them it saves a third of a few seconds and costs a third more bytes.
+TEXTURE = {**WEBP, 'quality': 0}
 
 
 def atomic_write(path, data):
@@ -40,9 +44,9 @@ def json_text(data):
     return json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + '\n'
 
 
-def encode(arr):
+def encode(arr, webp=WEBP):
     buf = io.BytesIO()
-    Image.fromarray(arr).save(buf, **WEBP)
+    Image.fromarray(arr).save(buf, **webp)
     return buf.getvalue()
 
 
@@ -78,19 +82,20 @@ def windows(rows, cols):
     return [(f'{r}_{c}', x, y, w, h) for r, c, x, y, w, h in layout]
 
 
-def write_parts(folder, name, shape, channels, part, meta, empty=None):
+def write_parts(folder, name, shape, channels, part, meta, empty=None, webp=WEBP):
     """As write_image, for an image made one part at a time: part(x, y, w, h) returns the (h, w, channels) uint8
     pixels of one window of `windows(*shape)`. The parts are asked for in order, on the caller's thread, and encoded
     beside it, at most WRITERS at a time. `empty`: the colour of a 3-channel image where it shows nothing. A tile that
     is all `empty` is not written, and part may return None for one it knows to be so without drawing it; the
-    sidecar's `empty` lists them, so they read as they would have."""
+    sidecar's `empty` lists them, so they read as they would have. `webp`: the encoder's settings (TEXTURE for texture
+    maps)."""
     rows, cols = shape
     tiled = tile_layout(rows, cols) is not None
     files, tiles, blank, changed = [], [] if tiled else None, [], False
 
     def store(px, p):
         """Encode a part and write it; False when the file is that already."""
-        data = encode(px)
+        data = encode(px, webp)
         if os.path.exists(p):
             with open(p, 'rb') as fh:
                 if fh.read() == data:

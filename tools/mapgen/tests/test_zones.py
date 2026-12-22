@@ -90,6 +90,13 @@ class ImageTests(TempDir):
         a = rgba(64, 64)
         self.assertEqual(imgio.encode(a), imgio.encode(a.copy()))
 
+    def test_texture_setting_keeps_the_pixels(self):
+        """The texture maps' faster setting changes the bytes only."""
+        a = rgba(64, 64)[..., :3].copy()
+        imgio.write_parts(self.d, 'pic', a.shape[:2], 3, lambda x, y, w, h: a[y:y + h, x:x + w], META,
+                          webp=imgio.TEXTURE)
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'pic')[0], a)
+
     def test_sidecar_is_sorted_json(self):
         imgio.write_image(self.d, 'pic', rgba(4, 4), META)
         with open(os.path.join(self.d, 'pic.json')) as fh:
