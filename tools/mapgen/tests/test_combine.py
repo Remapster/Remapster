@@ -106,10 +106,18 @@ class Take(unittest.TestCase):
         self.assertGreater(keep[0].pts[:, 0].min(), 80)
 
     def test_a_ray_line_mostly_along_built_walls_goes_whole(self):
-        ray = [line((0, 0), (200, 0))]
+        ray = [line((0, 0), (130, 0))]                             # what the wall leaves of it: 7 yalm
         city = [line((0, 3), (100, 3))]
         keep, out, st = K.take(ray, city, PPY, [False])
         self.assertEqual((len(keep), len(out)), (0, 1))
+
+    def test_a_long_stretch_no_city_line_has_stays(self):
+        # 241's banks: half along a parapet, then on by itself
+        ray = [line((0, 0), (260, 0))]
+        city = [line((0, 3), (100, 3))]
+        keep, out, st = K.take(ray, city, PPY, [False])
+        self.assertEqual((len(keep), len(out), st['given_back']), (1, 1, 1))
+        self.assertGreater(keep[0].pts[:, 0].min(), 99)
 
     def test_a_long_natural_city_line_further_off_stays(self):
         # a curb: the ray tracer has its outer edge, the city wall tracer its inner edge 8 px in, all along
@@ -223,7 +231,7 @@ class Joins(unittest.TestCase):
         # 246's harbour parapet: its foot slopes, so its long city line counts as natural
         parapet, ray = line((0, 0), (200, 0)), line((120, 3), (190, 3))
         self.assertEqual(len(K.take([ray, line((0, 90), (90, 90))], [parapet], 4.0, [True])[0]), 1)
-        wavy = line((60, 3), (120, 3), (150, 20), (200, 20))
+        wavy = line((60, 3), (120, 3), (135, 20), (150, 20))
         self.assertEqual(len(K.take([wavy], [parapet], 4.0, [True])[0]), 1)
         got, city, _ = K.take([wavy], [parapet], 4.0, [True], town=True)
         self.assertEqual((got, city), ([], [parapet]))

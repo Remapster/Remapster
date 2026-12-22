@@ -4,7 +4,8 @@
    few pieces) goes: built places keep their lines as they were. Any other ray line stays, and the pieces of city
    lines beside it (within clean.BESIDE, parallel; NEAR yalm for a city line along leaning faces shorter than PIECE
    yalm: a long one is a wall of its own, as a curb's other edge) go; but beside a built city line (not along leaning
-   faces) PIECE yalm or longer, the ray line gives way instead (all of it when BUILT of it runs beside such lines).
+   faces) PIECE yalm or longer, the ray line gives way instead (when BUILT of it runs beside such lines, all but what goes
+   on for PIECE yalm or more with no city line within NEAR: a bank that starts at a house is still a bank).
    In a town (TOWN times as much long built line as natural) every city line that long counts as built: a parapet with
    a sloped foot.
 2. clutter: on a natural layer (more natural line than long built line) a small group of touching city lines that is no
@@ -84,8 +85,11 @@ def take(rays, city, ppy, natural=None, shortest=Tracing().min_kept, town=False)
             if hit is None or not hit.any():
                 rest.append(ln)
                 continue
-            if hit.mean() >= BUILT:
-                st['ray_dropped'] += 1                  # it runs along a built place: its city lines have it
+            if hit.mean() >= BUILT:                     # it runs along a built place: its city lines have it ...
+                alone = _alone(ln, city, ppy)           # ... but for a long stretch they have no line for
+                st['ray_dropped'] += not alone
+                st['given_back'] = st.get('given_back', 0) + len(alone)
+                rest += alone
                 continue
             st['ray_cut'] = st.get('ray_cut', 0) + 1
             rest += [q for q in C._pieces(ln, [(max(0.0, a - C.GAP / 2), min(s[-1], b + C.GAP / 2))
@@ -106,6 +110,12 @@ def take(rays, city, ppy, natural=None, shortest=Tracing().min_kept, town=False)
         st['city_cut'] += 1
         out += C._pieces(ln, [(max(0.0, a - C.GAP / 2), min(s[-1], b + C.GAP / 2)) for a, b in C._runs(hit, s)], s[-1])
     return keep, out, st
+
+
+def _alone(ln, city, ppy):
+    """The pieces of a ray line, PIECE yalm or longer, with no city line beside them within NEAR yalm."""
+    (_, s, hit, _), = _beside([ln], city, NEAR * ppy)
+    return [q for q in C._pieces(ln, C._runs(hit, s), s[-1]) if q.length() >= PIECE * ppy]
 
 
 def _free(lines, tol=1.0):
