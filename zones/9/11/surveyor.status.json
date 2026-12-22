@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (tower-floor 1.000; all floor 1.000); marked not floor, in none of these shares: 274.6 m.u.² of reached floor: tower-floor.ops[1] 274.6 (cornices, mouldings and pilaster tops on the walls, 4 yalms and more over the only floor, with no way up; the hall ring at 18 to 20 is the moulding under its dome); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map has one floor, at height 0. The upper pieces P1, P2, P3, P7, P13 and P30 in the brief are cornices and mouldings on the walls, marked as not floor. P1, which the brief says crosses the street, is the moulding ring under the dome of the round hall. Draw no bridge or bar for any of them.",
+   "applies_to": {
+    "box": [
+     223,
+     209,
+     300,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-end-west",
+   "text": "The 3D passage stops here with an open end, no wall and no door. The wall lines preview closes it with a line across. The brief lists no exit here. The game's map goes on into a west wing.",
+   "applies_to": {
+    "box": [
+     222,
+     260,
+     226,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-end-east",
+   "text": "The 3D passage stops here with an open end, no wall and no door. The wall lines preview closes it with a line across. The brief lists no exit here. The game's map goes on into a south-east wing.",
+   "applies_to": {
+    "box": [
+     286,
+     244,
+     290,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-end-south-room",
+   "text": "The archway in the west wall of the south room is open in 3D and nothing is built behind it. The wall lines preview closes it with a line across. The brief lists no exit here. The game's map goes on into a second room and the way to Beaucedine Glacier.",
+   "applies_to": {
+    "box": [
+     254,
+     292,
+     259,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "game-map-draws-more",
+   "text": "The trim removes none of these: the game's map draws them, but this map's 3D data has nothing there. West wing, about [208, 212, 240, 272]. South-east wing, about [272, 242, 303, 301]. Second south room and the passage to Beaucedine Glacier, about [220, 274, 256, 345]. Other parts of the zone hold similar round halls with other wings, so the game's map may join several of them in one drawing; this is a guess from the picture of the whole zone.",
+   "applies_to": {
+    "box": [
+     208,
+     209,
+     304,
+     345
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "exits-in-passages",
+   "text": "The exits of the brief stand inside passages, not at their ends: at (281.5 to 284, 216), at (281.5 to 284, 232) and at (248, 230 to 232). The floor and walls go on past each one, so there is no gap in the wall there.",
+   "applies_to": {
+    "box": [
+     245,
+     212,
+     300,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Three narrow doorways, about 2.5 map units wide, are real openings between a room and a passage: at (248, 222.5), (271, 216) and (271, 232). The small half-round bites along the passages are pilasters.",
+   "applies_to": {
+    "box": [
+     242,
+     209,
+     300,
+     240
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   },
+   "outputs": {
+    "trim.json": "56837c3b579feaa8659b60481329c8e2441497f5"
+   }
+  }
+ ]
+}

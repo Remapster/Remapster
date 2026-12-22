@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "tower-floor",
+   "why": "the round hall, its passages and rooms, all at height 0",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the round hall, the rooms and the passages, and the tops of their walls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223.5,
+      209,
+      300,
+      303
+     ],
+     "h": [
+      3.5,
+      20
+     ],
+     "why": "cornices, mouldings and pilaster tops on the walls, 4 yalms and more over the only floor, with no way up; the hall ring at 18 to 20 is the moulding under its dome"
+    }
+   ]
+  }
+ ]
+}
