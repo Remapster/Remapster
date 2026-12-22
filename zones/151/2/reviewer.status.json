@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "19af8afd34a30075435eaaf0c164668de9630a14",
+      "drawing.svg": "5f1d54dc29e5cb2bdf801ff914da3ed51fb87976",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "2e1f8ffb17be2cdaacf9e44be323f4f237c65b44"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "H-6/b3",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The north corridor is drawn open at its south end, where a high wall closes it"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "H-10/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The stone door's two stubs lie half under the grid line"
+      },
+      {
+       "id": "F003",
+       "agent": "cartographer",
+       "cell": "H-6/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The long climb in the north corridor has no height tone"
+      },
+      {
+       "id": "F004",
+       "agent": "compose",
+       "cell": "G-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The rough wall's end juts past the corner at the west hall"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: 1 high, 2 low, sent back from the cartographer"
+  }
+ ]
+}
