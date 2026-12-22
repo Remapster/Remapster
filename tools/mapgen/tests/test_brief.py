@@ -1,5 +1,6 @@
 """brief.py's attempt-4 helpers: floor behind doors."""
 import unittest
+from unittest import mock
 
 from shapely.geometry import box
 
@@ -168,15 +169,24 @@ class VisibleWaterTests(unittest.TestCase):
         from tools.mapgen.tests import test_compose as TC, test_sandbox as TS
         with TC.TempRepo() as repo:
             b = TS.make_map(repo, ornaments=False)
-            self.assertIsNone(B.visible_water(b))
+            self.assertEqual(B.visible_water(b), (None, 0))
             h = np.full((1024, 1024), np.nan, np.float32)
             h[600:900, 200:800] = -10.0
             h[600:900, 500:501] = np.nan                                     # a bridge
             h[300:599, 480:520] = 4.0
             h[100, 100] = 0.0                                                 # a crumb
             imgio.write_height(b.extract, 'water', h, {'layer': 'water'})
-            got = B.visible_water(b)
+            got, empty = B.visible_water(b)
             table = '\n'.join(B.water_section(b, [], {}, []))
+            open(b.path('collision.npz'), 'wb').close()
+            real = np.where(np.arange(1024) < 700, h, np.nan)                 # the rest is empty space beside it (111)
+            with mock.patch('tools.mapgen.extract.water_surface', return_value=real):
+                part, space = B.visible_water(b)
+                said = '\n'.join(B.water_section(b, [], {}, []))
+        self.assertEqual((empty, part[0]['box'][2]), (0, 350))
+        self.assertGreater(space, 100)
+        self.assertNotIn('empty space', table)
+        self.assertIn(f'opens {space:.0f} yalm² of empty space', said)
         self.assertEqual([w['h'] for w in got], [[-10.0, -10.0], [4.0, 4.0]])
         self.assertEqual(got[0]['box'], (100, 300, 400, 450))
         self.assertIn('(400, 1200) to (1600, 1800)', table)

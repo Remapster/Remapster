@@ -379,18 +379,22 @@ PART_WATER = 0.2      # of a piece in the water colour: the game map is unsure t
 SEEN_YALM2 = 4.0      # the smallest patch of visible water the brief lists
 SEEN_GAP = 2.0        # yalm: patches of visible water this near (a bridge between them) are one
 SEEN_STEP = 2.0       # yalm: water that lies this much higher than the rest is a water of its own (240's river)
+SEEN_SMALL = 15        # yalm²: more than three patches smaller than this are one line
+SEEN_EMPTY = 100      # yalm²: empty space beside the water, from which the brief names it
 SEEN_FRAME = (16, 496)          # map units: the grid frame; water past it is not listed
 
 
 def visible_water(bundle):
     """The water that shows from above (extract/water.webp), as patches [{area (yalm²), h, box (map units), xy}], the
-    largest first; None when the map has no such picture."""
+    largest first, and the area (yalm²) of the empty space that picture opens beside them; (None, 0) when the map has no
+    such picture. The picture gives empty space the height of the nearest water (111: 87% of the frame, up to 56 yalms
+    high), so the patches keep to the water surface of the data."""
     import numpy as np
     from scipy import ndimage
     try:
         h = imgio.read_height(bundle.extract, 'water')[0]
     except FileNotFoundError:
-        return None
+        return None, 0
     step = max(h.shape[0] // 1024, 1)
     h = h[step // 2::step, step // 2::step]
     u, wet = 512 / h.shape[0], np.isfinite(h)                         # map units a cell
@@ -399,6 +403,12 @@ def visible_water(bundle):
     at = (np.arange(h.shape[0]) + 0.5) * u
     out_ = (at < SEEN_FRAME[0]) | (at > SEEN_FRAME[1])
     wet[out_], wet[:, out_] = False, False
+    empty = 0
+    if os.path.exists(bundle.path('collision.npz')):
+        from .extract import water_surface
+        real = np.isfinite(water_surface(bundle, h.shape[0]))
+        empty = int((wet & ~real).sum()) * u * u / (s * s)
+        wet &= real
     k = np.unique(np.round(h[wet], 1), return_counts=True)
     v = k[0][k[1] >= 0.0005 * wet.sum()]                              # not the few cells of a fall between two waters
     cuts = (v[1:] + v[:-1])[np.diff(v) > SEEN_STEP] / 2               # between two heights of water
@@ -417,7 +427,7 @@ def visible_water(bundle):
             out.append({'area': len(r) * u * u / (s * s), 'h': [round(float(v.min()), 2), round(float(v.max()), 2)],
                         'box': b, 'xy': ((c + 0.5) * u, (r + 0.5) * u),
                         'edge': min(b) <= SEEN_FRAME[0] + 1 or max(b) >= SEEN_FRAME[1] - 1})
-    return sorted(out, key=lambda w: -w['area'])
+    return sorted(out, key=lambda w: -w['area']), empty
 
 
 def water_section(bundle, feats, summary, free):
@@ -442,7 +452,7 @@ def water_section(bundle, feats, summary, free):
         rows.append((w['area_u2'] / (s * s), w['h'], _bbox(w['bbox']), game_water(gm, g) if g is not None else '-'))
     near = shapely.union_all(seen) if seen else shapely.Polygon()
     shapely.prepare(near)
-    shown = visible_water(bundle)
+    shown, empty = visible_water(bundle)
     for w in shown or []:
         if shapely.contains_xy(near, *w['xy']).mean() <= 0.5:
             word = game_water(gm, w['xy'])
@@ -456,12 +466,21 @@ def water_section(bundle, feats, summary, free):
         rows.append((x['area'], x['h'], _bbox(x['geom'].bounds), game_water(gm, x['geom'])))
     if not rows:
         return []
+    rows.sort(key=lambda r: -r[0])
+    small = [r for r in rows if r[0] < SEEN_SMALL]
+    small = small if len(small) > 3 else []
+    after = []
+    if small:
+        after += ['', f'And {len(small)} pieces under {SEEN_SMALL} yalm² each, such as {small[0][2]}.']
+    if empty > SEEN_EMPTY:
+        after += ['', f'`water.webp` also opens {empty:.0f} yalm² of empty space beside this water, where the data has neither '
+                  'ground nor water. Its heights there mean nothing; the game map says whether that is sea.']
     return ['', '## Water', '', 'All the water that shows from above, the largest first. Water is cut out of the floor: draw the floor and walls round '
             'it, no floor over it. Compose draws the decorator\'s water under the floor, so floor drawn over water '
             'hides it. The data\'s water flag can be wrong (a building filled on the game map, a dry strip): the last '
             'column says what the game map shows there. Where it shows no water, the flag is unsure: look at both.',
             '', '| yalm² | height | box (px) | on the game map |', '|---|---|---|---|'] + \
-        [f'| {round(a, 1)} | {h} | {b} | {gm_} |' for a, h, b, gm_ in sorted(rows, key=lambda r: -r[0])]
+        [f'| {round(a, 1)} | {h} | {b} | {gm_} |' for a, h, b, gm_ in rows[:len(rows) - len(small)]] + after
 
 
 def zone_title(frame, repo):
