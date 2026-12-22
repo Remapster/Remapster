@@ -1,0 +1,94 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:14Z",
+   "reviewed": {
+    "decor.svg": "91b68b6bd6bf3b1e8d04fc66f750e7c3098b2d98",
+    "drawing.svg": "62d9588869161e46339a55549a339f0758e3ead4",
+    "labels.json": "fe311bfec7f81c1d425b8367d3fa5a657ab4b860",
+    "map.svg": "3f120bc62584b87a33e4331409cd6e7bde4c526d"
+   },
+   "coverage": {
+    "H-7": "north wing: four rooms, their doors and alcoves fit the heights; both lower rooms open to the hall; clean",
+    "I-7": "the passage and its corner fit the floor; pilasters left out as they should be; clean",
+    "J-7": "the passage runs straight, both walls whole; the climb is under one step or so of tone, so its even colour is fine",
+    "K-7": "open at z090 and fades to the east as on the game's map; arrow and label clear and spelled as printed there; the turn north past the zone line is left out, accepted",
+    "G-8": "west wing: four rooms, doors and both ways to the hall open; clean",
+    "H-8": "ledges, bridge, ring, pit and lift fit the heights; the 3D view shows parapets and a real pit; the dashed arcs are the shaft wall under the ledges, as the rules have it; two wall ends poke out, see the finding",
+    "I-8": "east wing: four rooms, passage door open; the north-west room has no way to the hall in the data either; clean",
+    "H-9": "south wing: four rooms, doors and both ways to the hall open; clean"
+   },
+   "summary": "The map is right and usable. From the Beaucedine passage a player goes through the east, south, west and north wings in turn, by the ledges in the round hall, and over the bridge to the lift; I traced that way on the drawing and nothing shuts it. Walls, openings, passage and exit label fit the data and the game's map. Only two blemishes are left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "H-8/a1",
+   "box": [
+    980,
+    980,
+    1070,
+    1068
+   ],
+   "ids": [
+    "wall-tf40b9",
+    "wall-tf060a",
+    "wall-tf4a2a",
+    "ledge-t75f54"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Sharp wall tips and one line end poke out at the hall's ledges",
+   "text": "Where two wings meet at the hall, wall-tf40b9 (984, 984), wall-tf060a (984, 1064) and wall-tf4a2a (1064, 1064) end in one very sharp point, whose drawn tip runs about 2 px past the rim as a black spike on the ledge. In the height map the wall between the wings is blunt there and its sides are curved. A short flat end of 2 to 3 px in place of the single point would do. At (1066, 986) the end of ledge-t75f54 pokes about 1 px through wall-t675ca to the outside: end it on the middle of that wall's line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "data",
+   "cell": "K-7/a3",
+   "box": [
+    1541,
+    856,
+    1747,
+    945
+   ],
+   "ids": [
+    "exit.zone_line:z090"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "exits.json spells the zone Beaucidine",
+   "text": "exits.json and the brief have \"Beaucidine Glacier\" for zone 111; the game's map prints \"Beaucedine Glacier\". The label on this map is already right, since the decorator took the printed name. The zone name in the data should be put right, so that other maps do not take the wrong spelling.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
