@@ -1,0 +1,229 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "37808a46f089f56f578de016bc2e3a58c9e68ab3",
+    "edges.geojson": "b094761b8581f43dbe8ffee6bc614886b00e375c",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
+    "trim.json": "a131b40139c31fabf556fb1a4498e52f71b41229",
+    "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "airships-out",
+   "text": "Note airship-decks: the cabins and decks of the four airships are left out. Each gangway platform is open towards the pit on its whole face (doors _6us, _6ut, _6uu, _6uv and _ou4): that is where the ship docks, not a missing wall.",
+   "applies_to": {
+    "box": [
+     896,
+     520,
+     1300,
+     1528
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "dock-ledges",
+   "text": "The narrow strip round each pit is the bare ledge at the foot of the dock wall, drawn as floor out to y 524 and y 1523. The broad paved quay on one side is the way players use. The line between quay and ledge starts where the quay has risen over 1 yalm above the ledge, so its outer end is free on purpose. The ledge on the far side of each pit is an island nobody reaches.",
+   "applies_to": {
+    "box": [
+     908,
+     524,
+     1288,
+     1524
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "dock-rectangles",
+   "text": "The game's map draws a large rectangle round each dock (about x 898 to 1093 and 1103 to 1297). It is the top of the brick wall, which the brief lists as not floor, so it is not in the drawing.",
+   "applies_to": {
+    "box": [
+     896,
+     520,
+     1300,
+     1528
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "bridge-storeys",
+   "text": "The passage, the Duty-Free Shop (469) and the Chocobo Stables (468) lie 8 yalms under Harbor Bridge: dashed walls and thin outlines. The two long U shapes in the street are the railings of the stairs down to the passage, open at the end where one steps in. The gaps in the dashed walls at x 1050 to 1069 (north) and x 1126 to 1146 (south) are the feet of these stairs.",
+   "applies_to": {
+    "box": [
+     990,
+     986,
+     1276,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shared-edges",
+   "text": "Each shared wall is one line: between the two terminal rooms of a pair, between rooms and hall, and where the passage meets the two shops (there the room outline alone, x 1033 and x 1163).",
+   "applies_to": {
+    "box": [
+     944,
+     838,
+     1252,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lower-jeuno-road",
+   "text": "The road past exit z6u2 follows the floor the brief lists, to y 1284. The pictures show it only to y 1160; the rest repeats the arc of the way to Qufim Island turned over, whose edges it matches where both show. F013 asked for a road down to y 1440: what the texture shows there is now marked as the great ring wall (surveyor's ring-walls), so the road does not follow it.",
+   "applies_to": {
+    "box": [
+     650,
+     1097,
+     746,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ring-arcs",
+   "text": "The game's map draws the great ring walls of Jeuno west of the bridge as arcs. They are no floor and are not in the drawing.",
+   "applies_to": {
+    "box": [
+     320,
+     680,
+     896,
+     1504
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "tower-landmarks",
+   "text": "The middle of the tower (735, 1024) has a low ornament the game's map marks with a small square. The outlined block in the eight-sided court (782 to 793) is a wall with no floor in it.",
+   "applies_to": {
+    "box": [
+     711,
+     986,
+     813,
+     1062
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "street-blocks",
+   "text": "The closed boxes at both ends of the street (x 829 to 867, and beside the gate at x 1357) are railed-off strips nobody walks. The brown beams south of the bridge (y 1062 to 1072) are not walked either; the game's map draws them as a second line.",
+   "applies_to": {
+    "box": [
+     829,
+     984,
+     1392,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gatehouse-doors",
+   "text": "The four _ou5 doors stand in the pillars of the two beams across the gatehouse, seen in the 3D view: no way through the side walls, so they stay shut there.",
+   "applies_to": {
+    "box": [
+     633,
+     706,
+     710,
+     773
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "37808a46f089f56f578de016bc2e3a58c9e68ab3",
+    "edges.geojson": "b094761b8581f43dbe8ffee6bc614886b00e375c",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
+    "trim.json": "a131b40139c31fabf556fb1a4498e52f71b41229",
+    "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
+   },
+   "outputs": {
+    "drawing.svg": "8fa2e0160357879be2376a8b7718f6d6f959c21c"
+   }
+  }
+ ]
+}
