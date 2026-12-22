@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "173/1",
- "next_id": 5,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -183,6 +183,152 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "B-9",
+   "box": [
+    118,
+    1048,
+    1226,
+    1280
+   ],
+   "ids": [
+    "floor-1",
+    "floor-5"
+   ],
+   "severity": "med",
+   "category": "design",
+   "title": "The main hall is darker here than where it goes on in map 2",
+   "text": "The great hall has a dark floor on this map and the plain floor colour on map 173/2, though it is one level hall at height 0 across the seam at (256, 1217), 173/2 (1792, 961). Walking over, it looks like a change of level. This map is the odd one: its tone heights were set by hand, main floor 9.7, while the floor with most area is at 2.83, and maps 173/2 to 173/5 use the ones worked out from their heights. Right is the hall in the same plain tone as on 173/2: clear the points (mg tone 173/1 --clear). That also ends the dark patches that show on the rock bridges at (320, 1190) and (832, 1060), and the tone edge with no line at (1222, 1040).",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "C-9",
+   "box": [
+    300,
+    1175,
+    345,
+    1262
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "No dashed hall walls under the two rock bridges",
+   "text": "Maps 173/2 (1088, 1090) and 173/5 (1055, 1215) carry the hall's walls on under the rock bridge as dashes, so the crossing reads as a bridge over the hall. On this map the hall's walls just stop at both sides of the two bridges, at (320, 1220) and (832, 1088), and the hall reads as closed off. Add the short missing pieces on the walls-hidden layer: between (306, 1183) and (334, 1183), (304, 1258) and (340, 1257), (818, 1054) and (848, 1053), (818, 1121) and (848, 1118). Also in: F-8, G-8, G-9.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "F-10",
+   "box": [
+    715,
+    1291,
+    729,
+    1305
+   ],
+   "ids": [
+    "giant-clam"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "title": "The clam is a bare ring; map 2 draws it as a shell",
+   "text": "The giant clam in the pool cave is a plain small circle, which tells a player nothing. Map 173/2 draws the same thing at its (1107, 1261) as a small ribbed shell. Use that shape and size here.",
+   "status": "open"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "E-8",
+   "box": [
+    483,
+    1038,
+    1038,
+    1212
+   ],
+   "ids": [
+    "rock-1",
+    "rock-2",
+    "rock-3",
+    "rock-4",
+    "rock-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Only this map has boulders in its hall",
+   "text": "Five boulder symbols stand in the great hall. The same low rock mounds lie on the other maps, as on 173/2 at (1510, 1015) and 173/4 at (1385, 985), and none of those draws them; nor does the game's map. Take these five out, so the hall looks the same on both sides of the seam. Also in: D-9, F-9, G-8, H-8.",
+   "status": "open"
   }
  ]
 }
