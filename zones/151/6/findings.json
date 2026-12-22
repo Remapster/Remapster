@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "151/6",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -22,6 +22,26 @@
     "I-9": "the south-east tower room closes well, the east way fades out"
    },
    "summary": "The map reads well: gallery, garden, pool, island and all three ways out follow the data and the composition of the game's map. The two storeys are told apart by solid and dashed lines. One small blemish at the shore by the bridge."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:05Z",
+   "reviewed": {
+    "decor.svg": "f1de496bb317acbc719101975c4efbf354f8fda0",
+    "drawing.svg": "653f9a05d496f9b64bcf22964c73af898e474b20",
+    "labels.json": "82742df0caba27b982780cbfc4b0c100ab1a4d75",
+    "map.svg": "ade57b2bc6a332d3e17be54d188159d1144e2f59"
+   },
+   "coverage": {
+    "G-7": "the west passage follows the traced walls, its far end fades, label and arrow are clear",
+    "H-7": "four north bays and the first west bay match the arcs in the data; the west passage under that bay looks closed, see the new finding",
+    "I-7": "tower room and north-east opening stay open beside the new east bay, the garden's opening is dashed below",
+    "H-8": "garden, island and pool are darker than the gallery in one even tone; west bays match the data and the gallery floor runs on past them",
+    "I-8": "east bays and the south bay match the data, the shore meets the bridge on both sides, the east opening is open. The bridge ends on the bank as it should",
+    "I-9": "the south-east tower room closes well beside the new south bay, the east way fades out"
+   },
+   "summary": "The solid bays, the darker garden and the shore at the bridge are all put right, and the two storeys are now easy to tell apart. One thing got harder to read: the passage to the Altar Room now looks like it ends in a closed niche in the gallery wall."
   }
  ],
  "findings": [
@@ -41,7 +61,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The shore line leaves the water's edge at the bridge",
@@ -64,6 +84,13 @@
       "wall-1",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the shore line, the hole in the floor and the water now share one edge and meet the bridge at (1102,988) and (1098,996); no wedge is left"
     }
    ]
   },
@@ -99,6 +126,13 @@
       "wall-3",
       "floor-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all thirteen bays are drawn, their fronts lie on the arcs of the gallery's height map, no gallery floor is inside them, and the north-east and east ways stay open. Map 5's drawing is not in this folder, so the two were not compared"
     }
    ],
    "agent": "cartographer",
@@ -119,7 +153,7 @@
    "category": "missing",
    "title": "The solid bays along the gallery are missing",
    "text": "Maps 5 and 6 are twin gardens with the same gallery. Map 5 draws the round bays that stand out from its outer wall; map 6 draws a plain straight wall and shows the gallery floor running through them. In 3D the bays are solid stone from floor level up on both maps: look north from (1030,920) on level L1. The arcs are also in this map's walls.svg on the gallery layer, along the north wall (y 902 to 915), the west wall, the east wall and the south-east piece near (1106,1070). Right: draw the bays as map 5 does, with no gallery floor inside them, and keep the ways out open. Also in: G-7, G-8, H-8, I-7, I-8.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -148,6 +182,13 @@
       "floor-1",
       "floor-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "garden, island, bridge and west passage are darker than the gallery, each in one even tone with no patches; the heights are set to -14 and 16 as the finding asks"
     }
    ],
    "agent": "cartographer",
@@ -166,7 +207,40 @@
    "category": "design",
    "title": "Garden and gallery have one tone, on map 5 they have two",
    "text": "The garden is at about 0 yalms and the gallery at 16, on this map as on its twin, map 5. Map 5 sets its tone heights (lowest -14, main 16), so the garden is darker than the gallery. Map 6 sets none, and both come out the same. Right: set the same heights here with mg tone, so that the two gardens look alike and the levels can be told apart.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "agent": "cartographer",
+   "cell": "H-7/a4",
+   "box": [
+    964,
+    918,
+    1002,
+    950
+   ],
+   "ids": [
+    "wall-3",
+    "wall-4",
+    "wall-te0e94",
+    "floor-7"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The passage to the Altar Room looks closed at the garden",
+   "text": "The only way out with a name now reads as a dead end. The first west bay (part of wall-te0e94) closes round the end of the passage, floor-7 stops inside it, and of the dashed walls only small bits are left: one dash of wall-3 past the bay, and wall-4 broken up under the bay's front at about (976,936). In the last review both dashed lines still showed the way going on; now a player in the garden cannot see that it leads out. In 3D, from (1000,935) at garden height looking west, the passage is open to the garden. The bay is real at the gallery's height, so keep it. Right is a way one can follow by eye from the passage to the garden: for example, run wall-3 and wall-4 on as two clear dashed lines from the bay's front, under the gallery, to its scalloped edge ledge-tfb2bf, each long enough to show several dashes, and keep wall-4 from running along or across the bay's front at a slant.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
