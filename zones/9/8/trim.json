@@ -1,0 +1,133 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "tower",
+   "why": "the one storey of this tower: hub, rooms, halls and the staircase to Beaucedine Glacier",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and dome over the halls, rooms and hub"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      205,
+      305,
+      304
+     ],
+     "h": [
+      2,
+      21
+     ],
+     "why": "no floor above 2 yalms here: the back of the dome over the hub, wall cornices at 4, pillar tops and ceiling edges at 14 to 16; the floor of hub, rooms and halls is all at 0, and the ramp starts south of this box"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220,
+      304,
+      228.5,
+      312
+     ],
+     "h": [
+      3.2,
+      23
+     ],
+     "why": "wall cornice and pillar tops about 4 yalms over the staircase, no floor: floor up to 2 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220,
+      312,
+      228.5,
+      321
+     ],
+     "h": [
+      5.2,
+      23
+     ],
+     "why": "wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 1.5 to 4.8 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220,
+      321,
+      228.5,
+      330
+     ],
+     "h": [
+      8.2,
+      23
+     ],
+     "why": "wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 4.5 to 7.6 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220,
+      330,
+      228.5,
+      342
+     ],
+     "h": [
+      10.9,
+      23
+     ],
+     "why": "wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 7.3 to 10.1 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220,
+      342,
+      228.5,
+      348
+     ],
+     "h": [
+      12.7,
+      23
+     ],
+     "why": "wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 9.6 to 12 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220,
+      348,
+      231,
+      355.5
+     ],
+     "h": [
+      14.2,
+      23
+     ],
+     "why": "wall cornice and pillar tops about 4 yalms over the staircase, no floor: landing and steps 11.2 to 13.7 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      231,
+      348,
+      241,
+      355.5
+     ],
+     "h": [
+      17,
+      23
+     ],
+     "why": "wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 13.2 to 16 here"
+    }
+   ]
+  }
+ ]
+}
