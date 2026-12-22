@@ -20,6 +20,7 @@ import os
 import re
 import tempfile
 
+import numpy as np
 import shapely
 import shapely.ops
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box, shape
@@ -670,20 +671,51 @@ def _with(lab, changes):
     return new
 
 
+def _grown(geoms, clear):
+    """The shapes grown by `clear`, prepared for many tests, as an array."""
+    out = np.array(geoms, dtype=object)
+    if clear > 0 and len(out):
+        out = shapely.buffer(out, clear, quad_segs=16)            # as Geometry.buffer does
+    shapely.prepare(out)
+    return out
+
+
+def _obstacles(scene, soft, clear):
+    """(the hard obstacles, their grown shapes, the soft ones, their shapes and tree, the drawn lines
+    that are not soft and their tree), made once for a scene: a search
+    ranks every label and its variants against the same ones."""
+    kept = scene.__dict__.setdefault('_grown', {})
+    key = (tuple(soft), clear)
+    if key not in kept:
+        hard = [o for o in scene.obs if o[0] not in soft]
+        softs = [o for o in scene.obs if o[0] in soft]
+        sg = _grown([g for _, _, g in softs], 0)
+        lines = [(n, g) for n, (lay_, g) in scene.lines.items() if lay_ not in soft]
+        kept[key] = (hard, _grown([g for _, _, g in hard], clear), softs, sg, shapely.STRtree(sg) if len(sg) else None,
+                     lines, shapely.STRtree([g for _, g in lines]))
+    return kept[key]
+
+
+def _hits(tree, shapes, boxes):
+    """How many of the tree's shapes each box meets. The shapes are prepared, which a query with a predicate, that
+    prepares the boxes, does not use."""
+    b, g = tree.query(boxes)
+    return np.bincount(b[shapely.intersects(shapes[g], boxes[b])], minlength=len(boxes))
+
+
 def rank(lab, anchor, target, scene, area, radius, step, clear, soft, avoid, keep, with_leader=True):
     """Every box of the label near `target`, best first: [(score, spot)]. The score is (penalty, leader length in 8 px
     steps, distance), the penalty PENALTY's weights times the box's crossings, the grid lines through it, the leader's
     crossings and runs along lines, and the soft crossings of both."""
-    import numpy as np
     lay0 = Q.label_layout(_with(lab, {'anchor.map': list(anchor), 'label.offset': [0, 0]}))
     if lay0 is None:
         return []
     b0, up = Q.text_shape(lay0).bounds, Q.turned(lay0)       # as `labels` measures it
     w, h = b0[2] - b0[0], b0[3] - b0[1]
-    hard = [(lay_, n, g) for lay_, n, g in scene.obs if lay_ not in soft] + [('label', n, g) for n, g in avoid]
-    softs = [(lay_, n, g) for lay_, n, g in scene.obs if lay_ in soft]
-    htree = shapely.STRtree([g.buffer(clear) if clear > 0 else g for _, _, g in hard]) if hard else None
-    stree = shapely.STRtree([g for _, _, g in softs]) if softs else None
+    hard, hgrown, softs, sgeoms, stree, lines, ltree = _obstacles(scene, soft, clear)
+    hard = hard + [('label', n, g) for n, g in avoid]
+    hgrown = np.concatenate([hgrown, _grown([g for _, g in avoid], clear)])
+    htree = shapely.STRtree(hgrown) if hard else None
     tx, ty = target
     r = int(radius / step)
     offs = np.arange(-r, r + 1) * step
@@ -702,12 +734,10 @@ def rank(lab, anchor, target, scene, area, radius, step, clear, soft, avoid, kee
         return []
     nh = np.zeros(len(idx), int)
     if htree is not None:
-        pairs = htree.query(boxes, predicate='intersects')
-        nh = np.bincount(pairs[0], minlength=len(idx))
+        nh = _hits(htree, hgrown, boxes)
     ns = np.zeros(len(idx), int)
     if stree is not None:
-        pairs = stree.query(boxes, predicate='intersects')
-        ns = np.bincount(pairs[0], minlength=len(idx))
+        ns = _hits(stree, sgeoms, boxes)
     top, bot = (x0[idx], x0[idx] + w) if up else (y0[idx], y0[idx] + h)
     grid = np.zeros(len(idx), int)
     for k in range(Q.CELLS + 1):
@@ -747,8 +777,8 @@ def rank(lab, anchor, target, scene, area, radius, step, clear, soft, avoid, kee
                 hc = sorted({n for lay_, n, g in hits if not start.covers(line.intersection(g))})
                 sc = sorted({softs[i][1] for i in (stree.query(line, predicate='intersects') if stree is not None
                                                    else [])})
-                runs = [n for n, (lay_, g) in scene.lines.items() if lay_ not in soft
-                        and g.intersects(line.buffer(ALONG_PX)) and along(line, g) > ALONG_LEN]
+                near = ltree.query(line.buffer(ALONG_PX), predicate='intersects')
+                runs = [lines[i][0] for i in sorted(near) if along(line, lines[i][1]) > ALONG_LEN]
                 cand = ((len(hc) + len(runs), len(sc), round(line.length / 8)), shape_, line, hc + [
                     f'{n} (along)' for n in runs], sc)
                 if best is None or cand[0] < best[0]:
