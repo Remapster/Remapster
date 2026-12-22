@@ -30,7 +30,8 @@ them, and the zones/ files of a branch, the terms of 2026-12-22 (`new-terms -h`)
 the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
 run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps the editors' feedback and the findings,
-`stop <map>` ends a run's session on purpose, `doctor` says what this machine lacks for a run, and `config` shows mapgen's settings and who has the slots. Writes under the work root,
+`stop <map>` ends a run's session on purpose, `doctor` says what this machine lacks for a run, `install [fonts] [rsvg] [recast]`
+downloads and installs what needs no administrator (docs/mapgen/INSTALL.md), and `config` shows mapgen's settings and who has the slots. Writes under the work root,
 zones/, plus the generated section of zones/<zone>/<id>/ornaments.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
 """
@@ -282,6 +283,10 @@ def start_ui():
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
+    from . import downloads
+    downloads.use()                               # the downloaded rsvg-convert first, for mg and what it starts
+    if argv[:1] == ['install']:
+        return downloads.main(argv[1:])
     if argv[:1] == ['config']:
         from . import config
         return config.main(argv[1:])

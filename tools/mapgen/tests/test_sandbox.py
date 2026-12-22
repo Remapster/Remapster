@@ -327,6 +327,13 @@ class BriefTests(Sandbox):
         self.assertNotIn('Measured against the data', text)
 
 
+def skip_without_hand_drawn_maps(test):
+    """A checkout made as docs/mapgen/INSTALL.md says leaves the hand-drawn maps out (only their names are looked at)."""
+    from tools.mapgen import refs
+    if not glob.glob(os.path.join(TC.REPO, refs.ART_DIR, '*.png')):
+        test.skipTest(f'no hand-drawn maps in {refs.ART_DIR}: a sparse checkout')
+
+
 class AgentInTests(Sandbox):
     def test_files(self):
         man = sandbox.read_manifest(self.folder)
@@ -550,6 +557,7 @@ class AgentInTests(Sandbox):
     def test_the_hand_drawn_maps_where_they_stand_now(self):
         """The guards know the folders the maps and their crops are in (refs.ART_DIR), not only the img/maps of before."""
         from tools.mapgen import refs
+        skip_without_hand_drawn_maps(self)
         self.assertGreater(len(glob.glob(os.path.join(TC.REPO, refs.ART_DIR, '*.png'))), 400)
         self.assertFalse(os.path.exists(os.path.join(TC.REPO, 'img')))
         crops = ['assets/examples/style/map-sandoria.jpg', 'assets/examples/ornaments/compass.jpg']
@@ -569,6 +577,7 @@ class AgentInTests(Sandbox):
     def test_no_role_is_given_a_hand_drawn_map(self):
         """No document of a role comes from their folders, and no file of its sandbox is one of them."""
         from tools.mapgen import refs
+        skip_without_hand_drawn_maps(self)
         drawn = {sandbox.git_blob(p) for at in (refs.ART_DIR, 'assets/examples/style',
                  'assets/examples/ornaments') for p in glob.glob(os.path.join(TC.REPO, at, '*.*'))}
         self.assertGreater(len(drawn), 400)

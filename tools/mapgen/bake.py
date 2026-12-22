@@ -1,11 +1,10 @@
 """The `bake` stage (SPEC.md 6.3): Recast compact heightfields of the main area and of each sub-area.
 
-Recast is fetched at build time into build/third_party/ (`build-recast`) and never vendored or shipped. bake.cpp
-(tools/mapgen/recast) rasterizes a triangle soup with our area ids and writes the compact spans with their neighbour
-links, plus the obstacle spans. Python writes the soup and reads the spans; the flood, levels and pieces are in
-reach.py.
+Recast is fetched at build time into build/third_party/ (`build-recast`) and never vendored or shipped; zig c++
+compiles it, or $CXX. bake.cpp (tools/mapgen/recast) rasterizes a triangle soup with our area ids and writes the
+compact spans with their neighbour links, plus the obstacle spans. Python writes the soup and reads the spans; the
+flood, levels and pieces are in reach.py.
 """
-import hashlib
 import os
 import shutil
 import struct
@@ -15,7 +14,8 @@ import time
 
 import numpy as np
 
-from . import collision
+from . import collision, osys
+from .downloads import THIRD_PARTY, get, zig_cxx
 from .imgio import write_npz
 from .params import floor_cos
 from .raster import cover
@@ -23,9 +23,8 @@ from .raster import cover
 RECAST_TAG = 'v1.6.0'
 RECAST_URL = f'https://github.com/recastnavigation/recastnavigation/archive/refs/tags/{RECAST_TAG}.tar.gz'
 RECAST_SHA256 = 'd48ca0121962fa0639502c0f56c4e3ae72f98e55d88727225444f500775c0074'
-THIRD_PARTY = os.path.join('build', 'third_party')     # a build tool, in the repository's gitignored build/
 RECAST_DIR = os.path.join(THIRD_PARTY, 'recastnavigation')
-BAKE_BIN = os.path.join(THIRD_PARTY, 'bin', 'bake.exe' if os.name == 'nt' else 'bake')
+BAKE_BIN = os.path.join(THIRD_PARTY, 'bin', 'bake.exe' if osys.WINDOWS else 'bake')
 BAKE_SRC = os.path.join(os.path.dirname(__file__), 'recast', 'bake.cpp')
 
 AREA_BLOCK, AREA_FLOOR, AREA_WATER = 0, 1, 3
@@ -34,35 +33,31 @@ MAX_SPAN_HEIGHT = 8191   # Recast's 13-bit span heights
 
 # ---- Recast fetch and build -------------------------------------------------------------------------------------
 
-def build_recast(force=False):
-    """Fetch the pinned Recast release (checksum checked) and compile bake.cpp against it with $CXX, else g++ or
-    clang++ (on Windows a MinGW or LLVM build; MSVC's cl takes other flags). Idempotent."""
+def build_recast(force=False, fetch=False):
+    """Fetch the pinned Recast release (checksum checked) and compile bake.cpp against it with $CXX, else with zig c++
+    (the PyPI package ziglang, pinned by hash), so that no compiler needs installing. zig builds for any x86-64
+    (`-mcpu=baseline`), and neither compiler fuses multiplies and adds, so every computer bakes the same spans.
+    Idempotent; `force` builds again, `fetch` also downloads Recast and zig again."""
     src = os.path.join(RECAST_DIR, 'Recast')
-    if not os.path.isdir(src):
-        os.makedirs(THIRD_PARTY, exist_ok=True)
-        tgz = os.path.join(THIRD_PARTY, f'recastnavigation-{RECAST_TAG}.tar.gz')
-        if not os.path.exists(tgz):
-            import urllib.request
-            urllib.request.urlretrieve(RECAST_URL, tgz)
-        with open(tgz, 'rb') as fh:
-            digest = hashlib.sha256(fh.read()).hexdigest()
-        if digest != RECAST_SHA256:
-            raise RuntimeError(f'Recast archive checksum mismatch: {digest}')
+    if fetch or not os.path.isdir(src):
+        tgz = get(RECAST_URL, RECAST_SHA256, os.path.join(THIRD_PARTY, f'recastnavigation-{RECAST_TAG}.tar.gz'), fetch)
+        side = RECAST_DIR + '.new'                       # the sources there stay until these are unpacked
+        shutil.rmtree(side, ignore_errors=True)
         with tarfile.open(tgz) as tar:
             top = tar.getnames()[0].split('/')[0]
             members = [m for m in tar.getmembers() if m.name.startswith(f'{top}/Recast/') or m.name == f'{top}/License.txt']
-            tar.extractall(THIRD_PARTY, members=members, filter='data')
-        os.rename(os.path.join(THIRD_PARTY, top), RECAST_DIR)
+            tar.extractall(side, members=members, filter='data')
+        shutil.rmtree(RECAST_DIR, ignore_errors=True)
+        os.rename(os.path.join(side, top), RECAST_DIR)
+        os.rmdir(side)
     stale = not os.path.exists(BAKE_BIN) or os.path.getmtime(BAKE_BIN) < os.path.getmtime(BAKE_SRC)
     if stale or force:
         os.makedirs(os.path.dirname(BAKE_BIN), exist_ok=True)
         sources = sorted(os.path.join(src, 'Source', f) for f in os.listdir(os.path.join(src, 'Source'))
                          if f.endswith('.cpp'))
-        cxx = os.environ.get('CXX') or shutil.which('g++') or shutil.which('clang++')
-        if not cxx:
-            raise RuntimeError('build-recast needs a C++ compiler: g++ or clang++ on PATH, or $CXX')
-        subprocess.run([cxx, '-O2', '-std=c++14', '-DNDEBUG', '-I', os.path.join(src, 'Include'), BAKE_SRC,
-                        *sources, '-o', BAKE_BIN], check=True)
+        cxx = [os.environ['CXX']] if os.environ.get('CXX') else [*zig_cxx(fetch), '-mcpu=baseline']
+        subprocess.run([*cxx, '-O2', '-std=c++14', '-DNDEBUG', '-ffp-contract=off', '-I', os.path.join(src, 'Include'),
+                        BAKE_SRC, *sources, '-o', BAKE_BIN], check=True)
     return BAKE_BIN
 
 
