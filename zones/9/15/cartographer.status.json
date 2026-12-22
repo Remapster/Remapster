@@ -36,6 +36,23 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -60,13 +77,13 @@
   },
   {
    "id": "stair-heads",
-   "text": "The two side stairs climb south from the hall's platforms to a landing in each south corner, then turn along the south wall, up to map 9/14. This map's data stops at y 1037. The landings (to y 1082) are drawn past it as floor of the upper level, on purpose, from the whole-zone view, and the paler floor from x 933 to 961 and from x 1087 to 1115 is the way beyond. The line at y 1050 is the parapet over the pit. The way beyond ends flat against the pit, without a fade: a fade there would also fade the hall's corner walls. In truth the walk goes on along the whole south wall, over the pit.",
+   "text": "The two side stairs climb south from the hall's platforms and lead to a walk along the whole south wall, over the pit; the line at y 1050 is its parapet. This map's data stops at y 1037, and the game's map does not show the walk: it is drawn past the data on purpose, as floor of the upper level, from the whole-zone view. Two passages leave it to the south for map 9/14, at (992, 1082) and (1057, 1081). The south wall is open there, and a short way beyond each fades out.",
    "applies_to": {
     "box": [
      902,
      1005,
      1146,
-     1082
+     1112
     ]
    },
    "for": [
@@ -182,6 +199,21 @@
    },
    "outputs": {
     "drawing.svg": "6746522cb6027cc2f7c2a01c8382b512fc44b683"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "drawing.svg": "f3d575a6c7b39aef197a309cff4b50b24ac09c1a"
    }
   }
  ]

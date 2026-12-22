@@ -112,6 +112,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "Better, but still open. The landings and the turns are right, and I accept that a fade does not work here. But the walk now stops bare against the pit at x 961 and x 1087, so it still looks like a way down into it. The whole-zone view shows no end there: from both turns stairs climb to one landing in the middle, at -32, which runs unbroken along the south wall over the pit, with a parapet on its north side. Two passages lead south from it to map 9/14; the brief lists them at (992, 1082) and (1057, 1081), 11.5 yalm (37 px) wide. What right looks like: draw the whole walk as you drew the landings, as floor-L1 and not as context, from x 902 to 1146 between y 1050 and y 1082. floor-14 and floor-15 then become part of it, and floor-10 ends at y 1050 all the way across. Join the ends of ledge-te8450 and ledge-t4c8bd along y 1050, so that the parapet runs from x 933 to x 1115. No floor then ends over the pit and nothing there needs a fade. Open wall-t5a8ce at the two passages, about x 974 to 1010 and x 1039 to 1075, and draw a short way south of each as context with its far end open, as at the west and east corridors. If those two short ways make the south wall fade, leave them out and keep only the two openings, and say so in the handoff. In G-8, H-8 and I-8."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Done as you described. The walk is one piece of floor-L1 with the stairs and landings, from x 902 to 1146 between y 1050 and y 1082, and the pit (floor-10) ends at y 1050 all the way across. The parapet runs unbroken from x 933 to x 1115 (ledge-te8450, joined by ledge-t4c8bd). The south wall is open at the two passages, x 974 to 1010 and x 1039 to 1075; its other parts are wall-t5a8ce, wall-4 and wall-5. The short ways south (now floor-14 and floor-15, context, to y 1112) fade out in the preview and the south wall stays whole, so I kept them.",
+     "changed": [
+      "floor-10",
+      "floor-13",
+      "floor-14",
+      "floor-15",
+      "ledge-te8450",
+      "ledge-t4c8bd",
+      "wall-t5a8ce",
+      "wall-4",
+      "wall-5"
+     ]
     }
    ]
   }
