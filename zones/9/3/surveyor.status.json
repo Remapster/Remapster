@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (tower 0.997; all floor 0.997); marked not floor, in none of these shares: 843.2 m.u.² of reached floor: tower.ops[0] 399.2 (unseen collision plate at -0.8 over the open shaft of the round hall; the shaft goes down to the map below); tower.ops[1] 422.7 (cornices, door lintels and wall and ceiling tops in the rooms and the round hall; their floor is at 0); tower.ops[2] 21.4 (cornice of the level part of the entrance corridor; its floor is at 0); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ededabe4ce4300b23b10398e93a11aa2996c0de9",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-shaft",
+   "text": "The middle of the round hall is an open shaft down to map 9/4. The data has an unseen plate there at -0.8 yalm, which walkable.floor-L0 shows as floor: it is marked notfloor. The real floor is a ledge at 0 along the north and east wall, from the northwest passage to the southeast one, and a separate ledge joining the two southwest passages. There is no ledge along the west wall (about y 253 to 259) or the south to southeast wall (about x 253 to 265). The game's map draws the hall as a plain full circle and does not show the shaft.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-rooms",
+   "text": "Four square rooms look empty in the picture: they are the shafts of the lifts @097, @098, @099 and @09a. This map's data has no lift floor to show, only walls and a ceiling at about 19 to 20 yalm. They are rooms of this map and the game's map draws them. Their boxes: 209.6 257.6 222.4 270.4; 257.6 209.6 270.4 222.4; 289.6 257.6 302.4 270.4; 241.6 289.6 254.4 302.4. The wall preview gives them no lines: take the outline from the thin wall line in the picture.",
+   "applies_to": {
+    "box": [
+     209,
+     209,
+     303,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pit-rooms",
+   "text": "Three rooms have a square pit with a low rim in the middle, open to the map below: centres (248, 232), (280, 248) and (264, 280). The four corners of these rooms have drawn floor at 0, though the walkable data leaves them out. The game's map does not draw the pits.",
+   "applies_to": {
+    "box": [
+     241,
+     225,
+     287,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-walls",
+   "text": "The entrance corridor climbs from 0 at about y 274 to 16 yalm at its end. The wall preview has gaps along the climb (about y 275 to 300) and round the last leg (y 316 to 323), and no setting tried closed them. The corridor is walled on both sides: follow the edge of the floor in the picture.",
+   "applies_to": {
+    "box": [
+     188,
+     272,
+     209,
+     324
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-end",
+   "text": "The zone line to Beaucidine Glacier is at (192, 308), but the floor goes on to a bend at y 316 to 323 and east to x 208. The game's map fades the corridor out at about y 313. The trim keeps the whole floor; how far to draw it is open.",
+   "applies_to": {
+    "box": [
+     188,
+     304,
+     209,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed: the ceilings, the dome of the hall, and the upper walls with their cornices. All of them are over the floor. No shape that the game's map draws was removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "ededabe4ce4300b23b10398e93a11aa2996c0de9",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   },
+   "outputs": {
+    "trim.json": "35fa94308cbc55c753b0610798e7be9a125ffd58"
+   }
+  }
+ ]
+}
