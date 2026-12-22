@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,6 +38,19 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ac3f79393ad19a19ce91e108513f12f998dd2cf7",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
   }
  ],
  "handoff": [
@@ -61,7 +74,7 @@
   },
   {
    "id": "hall-middle-empty",
-   "text": "The middle of the great hall is left plain, as on the game's map. The lower deck, pit and stairs seen there in 3D belong to map 9/15.",
+   "text": "No decor in the middle of the great hall on purpose. It has no floor on this map: it is open down to the deck and pit of map 9/15, which draws them. The game's map fills the whole square.",
    "applies_to": {
     "box": [
      902,

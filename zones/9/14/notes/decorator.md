@@ -1,10 +1,10 @@
-# Decorator, map 9/14, round 2
+# Decorator, map 9/14, round 3
 
-No notes from people. Finding F001 is fixed: the one-way marks moved to the north side of the openings and point into them.
+No notes from people and no findings to answer. The floorplan changed in the great hall only (its middle has no floor now); no decor lies there, so decor.svg is as in round 2.
 
 - The game's map has no names, water or landmarks here, so there are no labels.
 - Added from the 3D view: the eight floor openings with one-way marks, the kerb of the platform in the southwest room, and the fallen blocks in the southeast corridor.
-- The middle of the great hall stays plain. What lies there belongs to map 9/15.
+- The open middle of the great hall has no decor. The deck and pit seen below it belong to map 9/15.
 
 Unsure:
 
