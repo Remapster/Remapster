@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c337c4491ce8dfbe2f631d78bda2dc567cf96bf9",
+    "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
+    "trim.json": "33acc6245e328b65c1104acaf15ca7616ef07e6c",
+    "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cathedral-gold-over-hall",
+   "text": "The game's map fills the whole cathedral cross gold, the walked hall too, and so does the decor. The fill covers the floorplan's walls and the outlines of rooms 359 to 361, so the decor repeats those same lines on top; the entrance stays open. If the cathedral's lines move, these repeats must move with them. decor-check lists the fills on walls for this reason.",
+   "applies_to": {
+    "box": [
+     1467,
+     720,
+     1738,
+     995
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "chateau-no-zone-line",
+   "text": "The Chateau d'Oraguille label and its arrow come from the game's map. exits.json has no zone line there; the link to zone 233 comes from the zone marker at (1218, 728) in features.geojson.",
+   "applies_to": {
+    "box": [
+     1100,
+     460,
+     1332,
+     725
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "landing-leader",
+   "text": "Carpenter's Landing has a leader and no arrow, as on the game's map, because the door is under the stair. The spelling is the zone's name; the game's map prints Carpenters' Landing. The generated '(Map #1)' line is left out: exits.json says its number is not resolved.",
+   "applies_to": {
+    "box": [
+     818,
+     340,
+     1412,
+     602
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "preview-font-wider",
+   "text": "The preview's letters are wider than the boxes svgq labels measures. In the preview Parade Ground reaches the wall and the kerb beside it; by the measured box it is clear of both.",
+   "applies_to": {
+    "box": [
+     1000,
+     970,
+     1192,
+     1010
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "archway-dashed",
+   "text": "The two dashed lines across the garden path stand for the wall the game's map draws over it. The path runs through under it, so they are dashed, not solid.",
+   "applies_to": {
+    "box": [
+     970,
+     1009,
+     989,
+     1064
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "guild-side-wings",
+   "text": "The thin open outlines north of both guild halls are building parts the game's map draws. The data has no floor in them.",
+   "applies_to": {
+    "box": [
+     590,
+     268,
+     724,
+     670
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "c337c4491ce8dfbe2f631d78bda2dc567cf96bf9",
+    "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
+    "trim.json": "33acc6245e328b65c1104acaf15ca7616ef07e6c",
+    "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+   },
+   "outputs": {
+    "decor.svg": "6b273ada032416dcdbab2f8cf99944a07880f812",
+    "labels.json": "1b08885b0f4859752473b196967f08160a65f043"
+   }
+  }
+ ]
+}
