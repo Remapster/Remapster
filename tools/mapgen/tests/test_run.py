@@ -5,6 +5,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -931,6 +932,56 @@ class Claude(Base):
         self.finished()
         self.assertEqual(self.calls()[-1]['args'][1], '--resume')
         self.assertEqual(len(SN.runs(self.b, 'surveyor')), 1)
+
+    def test_a_killed_try_keeps_its_cost_its_time_and_its_files(self):
+        """claude says nothing of a killed session: its transcript has the tokens. The next try writes over nothing of it."""
+        slow, got = self.flag('slow'), []
+        t = threading.Thread(target=lambda: got.append(U.wait(self.b, lambda: self.step(launcher=self.how), poll=0.05,
+                                                              say=lambda x, **k: self.said.append(x))), daemon=True)
+        t.start()
+        for _ in range(500):
+            log = U.transcript((SN.load(self.b).get('roles', {}).get('surveyor') or {}).get('session'))
+            if log and SN.last_run(self.b, 'surveyor').get('launched'):
+                break
+            time.sleep(0.02)
+        with open(log, 'a') as fh:
+            fh.write(json.dumps({'type': 'assistant', 'timestamp': time.strftime('%Y-%m-%dT%H:%M:%S.900Z', time.gmtime()),
+                                 'message': {'id': 'm1', 'model': 'claude-opus-5-6', 'usage': {
+                                     'input_tokens': 10, 'output_tokens': 50_000}}}) + '\n')
+        old = time.time() - 60                    # it thinks: no line in its transcript for a while
+        os.utime(log, (old, old))
+        base = os.path.join(self.b.root, SN.SESSIONS, 'surveyor-r1')
+        with open(base + '.err', 'w') as fh:
+            fh.write('its last words')
+        time.sleep(1)
+        os.killpg(SN.last_run(self.b, 'surveyor')['pid'], 9)
+        t.join(20)
+        self.assertEqual(got, [1])
+        f = SN.last_run(self.b, 'surveyor')['failed_launches'][0]
+        self.assertEqual((f['cost_usd'], f['cost_estimated'], f['usage']['output_tokens']), (1.00004, True, 50_000))
+        self.assertGreaterEqual(f['wall_s'], 1)                            # to its death, not to its last line
+        with open(os.path.join(self.b.root, 'log.txt')) as fh:
+            logged = float(re.search(r'agent-crash ([\d.]+)s', fh.read())[1])
+        self.assertAlmostEqual(logged, f['wall_s'], delta=0.11)            # one length in both
+        self.assertIn('$1.00 of the cost is an estimate', U.timings_md(self.b))
+        self.assertRegex(U.timings_md(self.b), r'\| surveyor \(cut off\) \| 1 \| .* 1\.00 \|')
+        os.remove(slow)
+        self.assertEqual(self.step(launcher=self.how), 0)
+        self.finished()
+        self.assertEqual(f['files'], 'sessions/surveyor-r1.try1')
+        with open(base + '.try1.err') as one, open(base + '.err') as two:
+            self.assertEqual((one.read(), two.read()), ('its last words', ''))
+        self.assertTrue(os.path.exists(base + '.try1.json') and os.path.exists(base + '.try1.msg'))
+
+    def test_the_text_says_what_loop_1_was(self):
+        self.step(launcher=self.how)
+        self.finished()
+        row = {'n': 1, 'review': {'counts': {}}}
+        for loops, said in (((1, 2), None), ((2, 3), 'This run begins with loop 2. Loop 1 was the earlier run.'),
+                            ((4,), 'This run begins with loop 4. Loops 1 to 3 were the earlier runs.')):
+            SN.put(self.b, rounds=[{**row, 'loop': n} for n in loops])
+            text = U.timings_md(self.b)
+            self.assertIn(said, text) if said else self.assertNotIn('This run begins', text)
 
     def test_an_error_is_no_result(self):
         fail = self.flag('fail')

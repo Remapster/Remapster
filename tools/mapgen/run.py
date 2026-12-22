@@ -52,6 +52,7 @@ import uuid
 
 from . import advance as A
 from . import config as C
+from . import cost
 from . import limits as L
 from . import notes as N
 from . import places as PL
@@ -375,10 +376,18 @@ class Session:
         e, got = r['runs'][-1], got or {}
         done, log = SN.done_path(bundle, role), transcript(r['session'])
         began = e.get('try_s') or SN.began(e)
-        ended = next((os.path.getmtime(p) for p in (done, log) if p and os.path.exists(p)), time.time())
+        base = os.path.join(bundle.root, SN.SESSIONS, SN.stem(role, e))
+        # its shell's end; else when `wait` saw it gone, or it last wrote (a role at work is silent for minutes)
+        ended = os.path.getmtime(done) if os.path.exists(done) else max(
+            (os.path.getmtime(p) for p in (log, base + '.pid') if p and os.path.exists(p)), default=time.time())
+        wall = max(0, ended - began)
         api, usd, total = self.own(doc, role, got.get('session_id') or r['session'], got)
-        tried = {'at': SN.now(), 'why': why, 'start': SN.stamp(began), 'wall_s': round(max(0, ended - began), 1),
-                 'duration_api_ms': api, 'cost_usd': usd, **({'session_total': total} if usd is not None else {})}
+        tried = {'at': SN.now(), 'why': why, 'start': SN.stamp(began), 'wall_s': round(wall, 1),
+                 'duration_api_ms': api, 'cost_usd': usd, **({'session_total': total} if usd is not None else {}),
+                 'files': self.keep(base, len(e.get('failed_launches', [])) + 1)}
+        if usd is None:                           # killed: claude said nothing
+            tokens, usd = cost.of_transcript(log, began)
+            tried.update({'usage': tokens, 'cost_usd': usd, 'cost_estimated': True} if tokens else {})
         SN.clear_done(bundle, role)
         if hit:
             x = PL.limit_hit(bundle.repo, L.account(), hit)
@@ -391,7 +400,7 @@ class Session:
         again = not person and n < of
         now = SN.update_run(bundle, role, launched=None, cut=why, failed_launches=e.get('failed_launches', []) + [tried],
                             retry={'n': n + 1, 'of': of, 'ns': time.time_ns()} if again else None)
-        bundle.log('agent-crash', began, role=role, retry=n + 1 if again else 'none', of=of)
+        bundle.log('agent-crash', time.time() - wall, role=role, retry=n + 1 if again else 'none', of=of)
         said = f'the {role}\'s session failed: {why}'
         short = ' '.join(why.split())[:80]
         if again:
@@ -402,6 +411,16 @@ class Session:
         P.say(bundle, role, now, f'Stopped: {short}', f'Stopping: {short}')
         raise A.Stop(said + (f' ({n} of {of} retries used)' if n and not person else '') +
                      f'. `mapgen run {bundle.map}` resumes it')
+
+    @staticmethod
+    def keep(base, n):
+        """The failed try's message and what claude printed, as <role>-r<k>.try<n>.*: the next try writes over the plain
+        names. Returns the names' start."""
+        with contextlib.suppress(OSError):
+            for x in ('.json', '.err', '.msg'):
+                if os.path.exists(base + x):
+                    shutil.copy2(base + x, f'{base}.try{n}{x}')
+        return f'{SN.SESSIONS}/{os.path.basename(base)}.try{n}'
 
     def result(self, bundle, role):
         code, got, path = read_result(bundle, role)
@@ -763,11 +782,16 @@ def wait(bundle, step, poll=POLL, say=print):
         flight = A.in_flight(bundle)
         if flight:
             role, told = flight[0], time.time()
+            seen = False
             while working(bundle) == role:
+                seen = True
                 time.sleep(poll)
                 if time.time() - told > QUIET:
                     told = time.time()
                     say(at_work(bundle, role), flush=True)
+            if seen:                              # it was alive until now: a dead one's time ends here (_failed)
+                with contextlib.suppress(OSError):
+                    os.utime(os.path.join(bundle.root, SN.SESSIONS, f'{SN.stem(role, SN.last_run(bundle, role))}.pid'))
         if os.path.exists(_stopped(bundle)):
             say(f'stop: the run was stopped on purpose; `mapgen run {bundle.map}` goes on', flush=True)
             return 1
@@ -846,6 +870,15 @@ def timings_md(bundle):
                                                           else ' | | |'))
     total = [sum(groups[k][i] for k in groups) for i in range(5)]
     out.append(f'| all | | {total[1] / 60:.1f} | {total[2] / 60:.1f} | {total[3]} | {total[4]:.2f} |')
+    dead = [f for x in doc.get('roles', {}).values() for e in x.get('runs', []) for f in e.get('failed_launches', [])
+            if f.get('cost_estimated')]
+    known = [f['cost_usd'] for f in dead if f.get('cost_usd') is not None]
+    unknown = [sum(f['usage'].values()) for f in dead if f.get('cost_usd') is None]
+    if known:
+        out += ['', f'${sum(known):.2f} of the cost is an estimate, for sessions that were cut off before claude gave a figure: '
+                'the tokens in their transcripts at list prices.']
+    if unknown:
+        out += ['', f'Not in the cost: {sum(unknown):,} tokens of sessions that were cut off, at a price mg does not know.']
     p = P.totals(bundle.root)
     if p:
         out += ['', f'Progress notes, not in the table: {p["calls"]} model calls ({p["failed"]} failed), '
@@ -860,6 +893,10 @@ def timings_md(bundle):
                 if seen else ''
             out.append(f'| {x.get("loop", 1)} | {x["n"]}{" (sent again)" if x.get("sends", 1) > 1 else ""} | {seen} | {c} | '
                        f'{(x.get("route") or {}).get("first", "")} | {x.get("cells_s", "")} | {x.get("compose_s", "")} |')
+        first = min(x.get('loop', 1) for x in doc['rounds'])
+        if first > 1:
+            out += ['', f'This run begins with loop {first}. ' + ('Loop 1 was the earlier run.' if first == 2 else
+                                                                  f'Loops 1 to {first - 1} were the earlier runs.')]
     return '\n'.join(out) + '\n'
 
 
