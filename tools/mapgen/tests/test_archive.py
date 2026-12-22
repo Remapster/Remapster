@@ -90,6 +90,15 @@ class ArchiveTests(Base):
             self.assertEqual(A.seed_unread(b), '2026-12-16-245-map1.tar.xz')
             self.assertEqual(sorted(os.listdir(dst)) if os.path.exists(dst) else None, left)
 
+    def test_the_filter_uses_are_kept_beside_the_archive(self):
+        from tools.mapgen import filteruse
+        b = self.run_folder()
+        use = '{"at": "2026-12-16T10:00:00", "map": "245", "role": "decorator", "preset": "dark"}'
+        self.put(os.path.join(b.root, filteruse.USES), use + '\n')
+        A.archive(b, today='2026-12-16')
+        self.assertFalse(os.path.exists(b.root))
+        self.assertEqual([u['role'] for u in filteruse.uses(self.work, ['245'])], ['decorator'])
+
     def test_round_trip(self):
         b = self.run_folder()
         p = A.archive(b, today='2026-12-16')

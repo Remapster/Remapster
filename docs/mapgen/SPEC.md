@@ -706,7 +706,7 @@ Q1 changes (Q3 above). Q2 and Q9 fall away with the drawing path.
 Added 2026-12-15 after the owner's review of attempt 4. Missing shops, the broken Tenshodo chain, the missing fountain, the missing tower and residential arcs and the cut-short stairs come from the pictures, not the drawing agent. Part of the walkable floor is hidden from above (roofs, ceilings, box rooms, upper shops over lower shops, bridges), or cut away by the fixed cut of section 7. The pipeline becomes, in the owner's order: (1) an agent extracts the texture and height maps, (2) human review, (3) an agent draws the walkable areas, (4) review, (5) an agent adds landmarks, labels and lines, (6) review. This section is step 1 only. The drawing step is unchanged for now.
 
 **The agent trims; tools measure.** An agent starts from a top-down view of all the visual geometry (zone and sub-area meshes, as section 7 renders them) and removes geometry until every walkable floor is visible from above. It gets tools, not an algorithm:
-- `extract view <map> --layer L --kind tex|depth|cover [--box u0 v0 u1 v1]`: a render of the whole map or a crop with the current trim, with a map-unit ruler. `cover` marks the layer's target floor visible (green), hidden (red, with the hiding mesh's id) or empty (orange), bare (grey: nothing drawn over it even untrimmed, left out of every share and reported as `bare_u2`), other reached floor blue, unreached floor left visible cyan.
+- `extract view <map> --layer L --kind tex|depth|cover [--box u0 v0 u1 v1]`: a render of the whole map or a crop with the current trim, with a map-unit ruler. `cover` marks the layer's target floor visible (green), hidden (red, with the hiding mesh's id) or empty (orange), bare (grey: nothing drawn over it even untrimmed, left out of every share and reported as `bare_u2`), other reached floor blue, unreached floor left visible cyan. The filters of section 26 work on the texture (`tex`, under the marks of `cover`, both halves of `compare`) and, as in `xi crop`, on the game map (`compare`, `gamemap`), never on `depth`; the name and a line at the bottom say so, and each use is logged with its box in px.
 - `extract meshes <map> [--layer L] (--box ... | --at u v)`: the meshes over a spot, highest first, with ids, names, heights, and what the trim does to them.
 - `extract cover <map>`: coverage per layer and overall, and the largest hiders.
 
@@ -1063,6 +1063,21 @@ Amended 2026-12-18: **content, not times.** Committing a file changed its time, 
 
 **Output.** One PNG per type, all of one box and size, so a pixel is the same place in each; `--gridlines` draws the cells (heavy) and the 4 x 4 sub-cells (thin) with their names, `--ruler` a ruler in px round each picture. With several types a sheet sets them side by side, each panel ruled and titled with what its colours mean, a hatched NOT AVAILABLE panel for a missing one, at most 4096 px a side. stdout has one line per picture, its path, size and type.
 
+**Filters** (Akaden, 2026-12-21: agents should be able to look at things with a different filter, and we watch how they use it and build presets from that). `xi crop`, `mg view` (section 31) and the surveyor's `mg extract view` (section 16) take optional values, applied in this order:
+
+| option | from, to | neutral | does |
+|---|---|---|---|
+| `--local-contrast` | 0, 4 | 0 | evens out the tones of each map cell on its own (a histogram whose steps are at most 1 + N times as steep), blended between cells |
+| `--gamma` | 0.25, 4 | 1 | over 1 lifts the dark parts, as in picture editors |
+| `--brightness`, `--contrast` | 0.25, 4 | 1 | times the light; away from middle grey |
+| `--saturation` | 0, 4 | 1 | the strength of the colours |
+
+`--filter` names a preset, and single values given with it win. `dark`: local contrast 1, gamma 2, brightness 0.9, saturation 1.3; the first and third keep snow (112) apart from the paper, which gamma alone washed out. `detail`: local contrast 1.5. Presets are `PRESETS` in `ximap.py`, one entry each. A value outside its limits is refused (exit 2). Values that change nothing are no filter: same picture, name and sidecar as without.
+
+A filter works on the texture map and the game map as they are read, before lines, ids, gridlines and rulers, which keep their colours; the empty paper of a texture map stays as it is. It leaves the height map alone (its colours are yalms, read off the key), the blue of `steps`, the flat `water`, and the vector maps with the composed map and `roles` (their colours are the drawing's own, to be judged as they are); a note says which types took none. Local contrast reads whole cells of the map, so a place looks the same in any box; in a 3D view it goes by 128 px parts of the picture. A filtered picture says so in its name (`-filter-dark-gamma1.5`), its bottom line ("not the real colours"), its sidecar (`filter`: preset and values) and its sheet panel's title.
+
+**The use log.** Each command that drew a filtered picture adds a line to `<run>/filters.jsonl`: time, map, role and round (none for a person), tool, types, box and zoom (or the camera), preset and values. That line is the one thing `ximap` writes outside its sandbox, and `run.json` beside it, for the round, the one thing it reads there. It lies beside the sandboxes, so no refresh or `--force` touches it; archiving a run also adds its lines to `<work root>/archive/filters.jsonl`, which outlives pruned archives. `mg filters [<map> ...] [--json]` lists the uses over all runs, archived ones too, with a count per role and preset. The skills offer the filters; nothing requires, checks or blocks them.
+
 **Missing data and exit codes.** A type whose data is not there is left out, with one line naming the type, the missing file and the step that makes it. 0: every type drawn. 2: wrong arguments, nothing drawn. 3: some types not available, the others drawn. 4: none available. A crash (1, with its traceback) is a bug.
 
 **Not moved onto it.** The surveyor's `extract view` renders the 3D scene with a candidate trim, not files, so it stays. ~~`drawcheck`'s crops show the reference floor, which no `ximap` type may show in a sandbox, so they stay.~~ `sheets` makes the committed review sheets, which must stay byte-identical.
@@ -1172,7 +1187,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 **The end.** `sheets` runs, the sheets are committed, and `<run>/pr/body.md` has the PR's text: how the run ended, the findings, failures let through, decisions, times and session ids. The findings are counted for this run only, those raised since the last `mg fresh` and older ones the reviewer or a person ruled on again since; the earlier runs' get one short line of their own (2026-12-20).
 
-**Files of a run** (`<run>/`): `run.json` (mg's record), `run.lock`, `progress.jsonl`, `sessions/<role>-r<k>.msg`, `.json` and `.err`, `agents.json` and `role-settings.json`, the sandboxes, `timings.tsv`, `pr/`.
+**Files of a run** (`<run>/`): `run.json` (mg's record), `run.lock`, `progress.jsonl`, `filters.jsonl` (section 26), `sessions/<role>-r<k>.msg`, `.json` and `.err`, `agents.json` and `role-settings.json`, the sandboxes, `timings.tsv`, `pr/`.
 
 **Small records** (2026-12-21). `mg wait` looks at a working session every second (`run.POLL`; it was 5 s, and 243 and 245 lost 22 to 24 s a run noticing a finished one late). A review's line in `run.json`'s `rounds` holds the time of the compose it reviewed (`compose_s`; it went to the review before, 234). A compose that fails, a role's preview too, has its line in the map's `log.txt` (`compose ... failed="..."`; 236's left none).
 
@@ -1228,6 +1243,8 @@ Added 2026-12-19, asked by the owner: a picture of the textured geometry from a 
 **What it draws.** The full scene: every placed zone and sub-area mesh, roofs and overhangs included, never a trim (the untrimmed scene of section 16, `<cache>/scene.pkl`). Render state as the texture map (section 7) with a perspective camera, the depth test and no cut.
 
 **Conventions.** X, Y are drawing pixels (2048 a side, y down). Yaw is clockwise from the map's top (north); pitch 0 is level and negative looks down; the field of view is horizontal. The camera stands 1.5 yalms over the lowest walkable floor at the pixel (the level rasters and the bake's reached floor spans), over level n's floor with `--level Ln` (in a room, which the level rasters leave out, the bake's floor of a room of that level), or at `--height` yalms. In a sandbox a relative `--out` is the sandbox's.
+
+**Filters.** The options of section 26, on the whole picture, sky included.
 
 **Where.** `<work root>/runs/<zone>/map<N>/views/`, with a JSON sidecar; never the repository (Q1).
 

@@ -325,6 +325,141 @@ class Types(Base):
         self.assertEqual((cols.min(), cols.max()), ((1000 - 992) * 16, (1001 - 992) * 16 - 1))
 
 
+class Filters(Base):
+    """--filter and the single values: nothing changes without them; pictures only, before the overlays; the use log."""
+    BOX = ('crop', '900', '1', '940,940', '1080,1080', '--zoom', '2')
+
+    def setUp(self):
+        super().setUp()
+        rng = np.random.default_rng(1)            # a texture with tones to stretch, empty paper along its left
+        a = np.repeat(rng.integers(20, 70, (1024, 1024, 1), np.uint8), 3, axis=2) + np.uint8([0, 25, 5])
+        a[:, :480] = self.x.EMPTY
+        write_image(self.dir, 'texturemap.L0', a)
+
+    def bytes_of(self, folder):
+        out = {}
+        for n in sorted(os.listdir(folder)):
+            with open(os.path.join(folder, n), 'rb') as fh:
+                out[n] = fh.read()
+        return out
+
+    def draw(self, sub, maps, *args, code=0):
+        folder = os.path.join(self.dir, 'scratch', sub)
+        return folder, self.run_x(*self.BOX, '--maps', maps, *args, '--out', folder, code=code)
+
+    def test_neutral_values_change_nothing(self):
+        maps = 'texture,original,height,water'
+        a, _ = self.draw('a', maps, '--gridlines')
+        b, _ = self.draw('b', maps, '--gridlines', '--gamma', '1', '--local-contrast', '0', '--saturation', '1.0')
+        self.assertEqual(self.bytes_of(a), self.bytes_of(b))
+        self.assertFalse([n for n in os.listdir(a) if 'filter' in n])
+
+    def test_limits(self):
+        for args, said in ((('--gamma', '9'), '--gamma 9: give a number from 0.25 to 4 (1 changes nothing)'),
+                           (('--brightness', '-1'), 'from 0.25 to 4'), (('--contrast', 'nan'), 'from 0.25 to 4'),
+                           (('--local-contrast', '5'), 'from 0 to 4 (0 changes nothing)'),
+                           (('--saturation', 'much'), 'from 0 to 4'),
+                           (('--filter', 'night'), 'no such preset; the presets: dark, detail')):
+            self.draw('a', 'texture', *args, code=X.WRONG)
+            self.assertIn(said, self.err)
+
+    def test_preset_and_value(self):
+        _, got = self.draw('a', 'texture', '--filter', 'dark', '--gamma', '1.5')
+        path = got['texture:L0']
+        self.assertTrue(path.endswith('-filter-dark-gamma1.5.png'), path)
+        with open(path[:-4] + '.json') as fh:
+            side = json.load(fh)
+        want = {**X.PRESETS['dark'][0], 'gamma': 1.5}
+        self.assertEqual(side['panels'][0]['filter'], {'preset': 'dark', 'values': want})
+        plain, _ = self.draw('b', 'texture', *[w for k, v in want.items() for w in (X.option(k), str(v))])
+        same, = [n for n in os.listdir(plain) if n.endswith('.png')]
+        a, b = self.image(path), self.image(os.path.join(plain, same))
+        self.assertTrue((a[:-20] == b[:-20]).all())            # but for the line at the bottom
+        own = self.x.filter_of(self.args('--filter', 'dark', '--local-contrast', '0', '--gamma', '1', '--brightness',
+                                         '1', '--saturation', '1'))
+        self.assertIsNone(own)
+
+    def args(self, *words):
+        import argparse
+        p = argparse.ArgumentParser()
+        self.x.add_filters(p)
+        return p.parse_args(words)
+
+    def test_presets_are_within_limits(self):
+        for values, why in X.PRESETS.values():
+            self.assertTrue(why)
+            for k, v in values.items():
+                self.assertTrue(X.FILTERS[k][1] <= v <= X.FILTERS[k][2], k)
+
+    def test_dark_lifts_the_dark_and_leaves_the_paper(self):
+        a, b = (self.image(self.draw(s, 'texture', *w)[1]['texture:L0'])[:-20]
+                for s, w in (('a', ()), ('b', ('--filter', 'dark'))))
+        paper = (a == X.EMPTY).all(-1)
+        self.assertTrue(paper.any() and not paper.all())
+        self.assertTrue((b[paper] == X.EMPTY).all())
+        self.assertGreater(b[~paper].mean(), a[~paper].mean() + 30)
+
+    def test_types_whose_colours_mean_something(self):
+        a, _ = self.draw('a', 'height,water')
+        b, _ = self.draw('b', 'height,water', '--filter', 'dark')
+        self.assertEqual(self.bytes_of(a), self.bytes_of(b))
+        self.assertIn('no filter on height:L0, water', self.err)
+        self.assertFalse(os.path.exists(os.path.join(os.path.dirname(self.dir), X.USES)))
+
+    @unittest.skipUnless(RSVG, 'needs rsvg-convert')
+    def test_overlays_keep_their_colours(self):
+        for maps, colour in (('texture-overlay', (224, 0, 0)), ('steps', X.STEP_BLUE), ('walls', (224, 32, 192))):
+            seen = []
+            for s, w in (('a', ()), ('b', ('--brightness', '0.5', '--saturation', '0'))):
+                _, got = self.draw(s, maps, *w)
+                seen.append((self.image(got[f'{maps}:L0'])[:-20] == colour).all(-1))
+            self.assertTrue(seen[0].any(), maps)
+            self.assertTrue((seen[0] == seen[1]).all(), maps)
+        grid = [(self.image(self.draw(s, 'texture', '--gridlines', *w)[1]['texture:L0'])[:-20] == X.PURPLE).all(-1)
+                for s, w in (('c', ()), ('d', ('--saturation', '0')))]
+        self.assertTrue(grid[0].any() and (grid[0] == grid[1]).all())
+
+    def test_a_place_looks_the_same_in_any_box(self):
+        pics = []
+        for box in ((960, 960, 1100, 1100), (1000, 900, 1300, 1080)):
+            v = self.x.View(self.x.Sandbox(self.dir), box, 2, filter=self.x.filter_of(self.args('--filter', 'detail')))
+            pics.append((box, np.asarray(v.texture('L0')).astype(int)))
+        cut = [a[(960 - y0) * 2:(1080 - y0) * 2, (1000 - x0) * 2:(1100 - x0) * 2] for (x0, y0, _, _), a in pics]
+        self.assertEqual(cut[0].shape, (240, 200, 3))
+        self.assertLessEqual(np.abs(cut[0] - cut[1]).max(), 1)
+
+    def test_sheet_says_so_on_the_filtered_panels(self):
+        _, got = self.draw('a', 'texture,height', '--filter', 'detail')
+        self.assertIn('-filter-detail.png', got['sheet'])
+        self.assertNotIn('filter', os.path.basename(got['height:L0']))
+        with open(got['sheet'][:-4] + '.json') as fh:
+            panels = {p['type']: p for p in json.load(fh)['panels']}
+        self.assertEqual(panels['texture:L0']['filter']['preset'], 'detail')
+        self.assertNotIn('filter', panels['height:L0'])
+
+    def test_use_log(self):
+        """A line per command in the run folder, with the sandbox's role and its round."""
+        run = os.path.join(self.dir, 'run')
+        box = os.path.join(run, 'agent-in')
+        os.makedirs(run)
+        shutil.copytree(self.dir, box, ignore=shutil.ignore_patterns('run'))
+        with open(os.path.join(box, 'MANIFEST.txt'), 'w') as fh:
+            fh.write('# agent-in\n# role: cartographer\n')
+        with open(os.path.join(run, 'run.json'), 'w') as fh:
+            json.dump({'roles': {'cartographer': {'runs': [{'round': 1}, {'round': 2}]}}}, fh)
+        self.x = load(os.path.join(box, 'ximap.py'))
+        self.run_x(*self.BOX, '--maps', 'texture,height')
+        log = os.path.join(run, X.USES)
+        self.assertFalse(os.path.exists(log))
+        self.run_x(*self.BOX, '--maps', 'texture,original,height', '--filter', 'dark', '--gamma', '3')
+        with open(log) as fh:
+            line, = map(json.loads, fh)
+        self.assertTrue(line.pop('at'))
+        self.assertEqual(line, {'map': '900', 'role': 'cartographer', 'round': 2, 'tool': 'crop',
+                                'types': ['texture:L0', 'original'], 'box': [940, 940, 1080, 1080], 'zoom': 2,
+                                'preset': 'dark', 'values': {**X.PRESETS['dark'][0], 'gamma': 3.0}})
+
+
 class MissingData(Base):
     def test_some_missing(self):
         os.remove(os.path.join(self.dir, 'water.json'))

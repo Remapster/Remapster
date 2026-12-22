@@ -64,6 +64,7 @@ from scipy import ndimage
 from . import bake as B, imgio, reach as R
 from . import made as MADE
 from . import notfloor as NF
+from .agent import ximap as XI
 from .bundle import Bundle
 from .frame import grids, project
 from .heights import fill_nearest
@@ -679,8 +680,41 @@ def parse_view(box):
     return (u0 + (u1 - u0 - side) / 2, v0 + (v1 - v0 - side) / 2, side)
 
 
-def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=None, views=None):
-    """Writes a view PNG to `views` (default the run's extract/views/) and returns (path, text)."""
+def tiles_at(start, side, n):
+    """The places of n pixels along `side` map units from `start`, in local contrast's tiles of the map."""
+    return (start + (np.arange(n) + 0.5) * side / n) * (XI.SIZE / 512) / XI.TILE
+
+
+def filtered(filt, rgb, at, whole, paper=True):
+    """A picture of the map with the ximap.Filter on it (None: as it is). `at`: its pixels' tiles_at (ys, xs);
+    `whole()`: the whole map at XI.SIZE px, whose tones local contrast reads, so a place looks the same in any box.
+    `paper`: a texture picture, whose empty background stays as it is."""
+    if filt is None:
+        return rgb
+    nothing = lambda a: (a == XI.EMPTY).all(-1)
+    luts = None
+    if 'local_contrast' in filt.values:
+        w = whole()
+        luts = XI.tile_luts(w, ~nothing(w) if paper else None, filt.values['local_contrast'])
+    out = filt.apply(rgb, luts, at)
+    return np.where(nothing(rgb)[..., None], rgb, out) if paper else out
+
+
+def filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx):
+    """`filtered` for a render_layer picture of the square view v."""
+    n = len(rgb)
+    return filtered(filt, rgb, (tiles_at(v[1], v[2], n), tiles_at(v[0], v[2], n)),
+                    lambda: render_layer(sc, layer, sp, frame, XI.SIZE, ctx=ctx)[0])
+
+
+def filter_line(img, filt):
+    """The picture with the filter named in its bottom-left corner."""
+    return XI.sourced(img, f'{filt.text}, not the real colours') if filt else img
+
+
+def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=None, views=None, filt=None):
+    """Writes a view PNG to `views` (default the run's extract/views/) and returns (path, text). `filt`: the
+    ximap.Filter on the texture (kinds tex and cover), under cover's marks."""
     from .texture import context
     frame = bundle.frame()
     sc = scene(bundle, client)
@@ -696,6 +730,7 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
                 raise SystemExit('cover needs a layer')
             summ, status, hider, vis, _ = coverage(sc, layer, sp, frame, ctx)
             rgb, _, _ = render_layer(sc, layer, sp, frame, px, v, ctx)
+            rgb = filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx)
             img = cover_picture(rgb, v, sp, status, hider, sc, vis)
             text = summary_text([summ])
         else:
@@ -705,16 +740,16 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
                 img = Image.fromarray(d)
                 text = f'height {lo:.1f} (dark) to {hi:.1f} (pale) yalm'
             else:
-                img = Image.fromarray(rgb)
+                img = Image.fromarray(filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx))
     finally:
         ctx.release()
     tag = '-'.join(f'{x:g}' for x in v)
     if box is not None and box[2] - box[0] != box[3] - box[1]:
         text = (f'view: square u0 {v[0]:g} v0 {v[1]:g} side {v[2]:g} (from your box {" ".join(f"{x:g}" for x in box)}; '
                 '--kind compare and gamemap keep its aspect)\n' + text).rstrip()
-    name = f'{layer_name or "none"}-{kind}-{tag}.png'
+    name = f'{layer_name or "none"}-{kind}-{tag}{"-" + filt.tag if filt else ""}.png'
     path = os.path.join(views, name) if views else bundle.path(OUT_DIR, 'views', name)
-    ruled(img, v).save(path)
+    ruled(filter_line(img, filt), v).save(path)
     return path, text
 
 
@@ -1092,7 +1127,14 @@ def parse(argv):
     p.add_argument('--as-selectors', action='store_true', help='hidden: JSON selectors and drops to paste')
     p.add_argument('--name', help='meshes: a regex on the mesh name')
     p.add_argument('--ids', action='store_true', help='meshes --name: print only a JSON list of ids')
+    XI.add_filters(p, 'view, kinds tex, cover, compare and gamemap: ')
     a = p.parse_args(argv)
+    try:
+        a.filt = XI.filter_of(a)
+    except XI.Wrong as e:
+        p.error(str(e))
+    if a.action != 'view' and any(getattr(a, k) is not None for k in ('filter', *XI.FILTERS)):
+        p.error('--filter and its single values are for `extract view`')
     if a.diff is not None and not walls:
         if not a.map and a.diff != 'prev':
             a.map, a.diff = a.diff, 'prev'
@@ -1127,13 +1169,26 @@ def main(argv=None):
         print(f'trim: {work}')
     if a.action == 'view':
         views = views_folder(b)
+        filt = None if a.kind == 'depth' else a.filt
         if a.kind in ('compare', 'gamemap'):
-            path, text = XT.compare_view(b, a.layer, a.kind, a.box, min(a.px, 800), trim_path=work, views=views)
+            path, text = XT.compare_view(b, a.layer, a.kind, a.box, min(a.px, 800), trim_path=work, views=views,
+                                         filt=filt)
         else:
-            path, text = view(b, a.layer, a.kind, a.box, a.px, trim_path=work, views=views)
+            path, text = view(b, a.layer, a.kind, a.box, a.px, trim_path=work, views=views, filt=filt)
         print(path)
         if text:
             print(text)
+        if a.filt and not filt:
+            print('no filter on the height picture: its colours are heights')
+        if filt:
+            box = a.box or [0.0, 0.0, 512.0, 512.0]
+            if a.kind not in ('compare', 'gamemap'):
+                u, v, side = parse_view(a.box)
+                box = [u, v, u + side, v + side]
+            layer = '' if a.kind == 'gamemap' else f':{a.layer or "none"}'
+            XI.log_use_of(b, 'extract view', filt, types=[a.kind + layer], box=[round(4 * x) for x in box],
+                          zoom=round((min(a.px, 800) if a.kind in ('compare', 'gamemap') else a.px)
+                                     / max(box[2] - box[0], box[3] - box[1]) / 4, 2))
     elif a.action == 'meshes':
         if a.name:
             rows = XT.mesh_ids(scene(b), a.name, a.box)

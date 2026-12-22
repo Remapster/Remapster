@@ -22,7 +22,7 @@ review.md and the pull request's section into the run's review/, and `findings m
 data stages, the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
 stops; `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the owner. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
-geometry (`view -h`). `workdir` prints the work root
+geometry (`view -h`). `filters [<map> ...]` lists the picture filters the agents used. `workdir` prints the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
 run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps people's notes and the findings,
 and `doctor` says what this machine lacks for a run. Writes under the work root,
@@ -253,6 +253,9 @@ def main(argv=None):
     if argv[:1] == ['view']:
         from . import view
         return view.main(argv[1:])
+    if argv[:1] == ['filters']:
+        from . import filteruse
+        return filteruse.main(argv[1:])
     if argv[:1] == ['ui']:
         from . import ui
         return ui.main(argv[1:])
@@ -260,9 +263,9 @@ def main(argv=None):
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'doctor', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'ui',
+                                                'archive', 'doctor', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'filters', 'ui',
                                                 'trim'],
-                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; ui: see `ui -h`; trim: see `trim -h` (the '
+                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; filters: see `filters -h`; ui: see `ui -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
                    f'default {",".join(REGRESS)})')
