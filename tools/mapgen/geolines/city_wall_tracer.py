@@ -2,7 +2,8 @@
 
 A line is where a floor-ish triangle meets a wall-ish one (detect.meetings), kept where a wall stands WALL_UP over the
 floor or the floor ends over a drop (a ledge), or where the floor's rim runs out over nothing (detect.open_edges); with
-floor FLOOR_DEPTH in on one side, not BURIED under the floor above. The kept meetings are chained (clean.chain),
+floor FLOOR_DEPTH in on one side, not deeper than Tracing.city_deepest_line_yalm under the top surface (under the cut):
+such lines are hidden under the floor above. The kept meetings are chained (clean.chain),
 straightened (clean.collinear), columns flattened (clean.columns), and lines too small to be walls dropped (sized).
 
 It keeps straight walls straight and corners sharp. On natural ground (a bank, a cliff, roots) its meetings come and
@@ -15,6 +16,7 @@ import numpy as np
 import shapely
 
 from . import clean as C, detect as D
+from .settings import Tracing
 
 log = logging.getLogger('mapgen')
 
@@ -22,10 +24,10 @@ log = logging.getLogger('mapgen')
 WALL_UP = 1.5         # yalm: a wall must stand this high over the floor it meets (stairs, kerbs, planters are lower)
 WALL_DOWN = 1.5       # yalm: a drop off a floor's edge this deep is a ledge or cliff; a step is not
 FLOOR_DEPTH = 1.5     # yalm: a line must have floor this far in on one side (a wall top or rail top has not)
-BURIED = 8.0          # yalm under the top surface (under the cut): deeper lines are hidden under the floor above
 FACE_PROBE = 1.0      # yalm off a line, away from its side-by-side partner, where the face test looks for floor
 FLOOR_BAND = 0.5      # yalm: ... at the line's height, give or take this
 SPUR = 1.0            # yalm: a dangling stub this short at a junction is a corner's tail or a bump's side
+# The four length limits; Tracing.city_shortest_line_yalm scales them together (its default is MIN_ALONE).
 MIN_LENGTH = 2.0      # yalm: shorter lines are posts, door jambs, furniture feet
 MIN_STUB = 3.0        # yalm: a line with one end on another line and one free: shorter is a jamb, a bench, a tick
 MIN_ALONE = 4.0       # yalm: a line touching no other: shorter is a crate side, a cart, a bench
@@ -37,41 +39,43 @@ VARY_NEAR = 10.0      # px: ... but the faces this near it (about 3 yalm) say wh
 NATURAL_SCALE = 2.0   # a natural line alone or with one free end must be this many times as long as a built one
 
 
-def sized(lines, ppy, natural=None):
+def sized(lines, ppy, natural=None, scale=1.0):
     """Drop lines too small to be walls, by length and by how they touch other lines. With `natural` (a flag per
     line: it runs along leaning ground), returns (lines, flags), and a natural line must be NATURAL_SCALE times as
-    long when it touches one line or none (a tuft, a boulder's foot, a bump in the ground)."""
+    long when it touches one line or none (a tuft, a boulder's foot, a bump in the ground). scale: of the length limits
+    (Tracing.city_scale), one for all or one per line."""
     if natural is not None and not lines:
         return lines, []
     if not lines:
         return lines
     geoms = [shapely.LineString(ln.ring()[:, :2]) for ln in lines]
     tree = shapely.STRtree(geoms)
+    scale = np.broadcast_to(scale, len(lines))
     out, flags = [], []
     for i, ln in enumerate(lines):
         L = ln.length() / ppy
         if ln.closed:
-            if L >= MIN_LOOP:
+            if L >= MIN_LOOP * scale[i]:
                 out.append(ln)
                 flags.append(natural[i] if natural is not None else False)
             continue
-        if L < MIN_LENGTH:
+        if L < MIN_LENGTH * scale[i]:
             continue
         touch = 0
         for e in (ln.pts[0, :2], ln.pts[-1, :2]):
             near = tree.query(shapely.Point(e), predicate='dwithin', distance=TOUCH)
             touch += any(j != i for j in near)
         k = NATURAL_SCALE if natural is not None and natural[i] and touch < 2 else 1.0
-        if L >= (MIN_ALONE, MIN_STUB, MIN_LENGTH)[touch] * k:
+        if L >= (MIN_ALONE, MIN_STUB, MIN_LENGTH)[touch] * k * scale[i]:
             out.append(ln)
             flags.append(natural[i] if natural is not None else False)
     return (out, flags) if natural is not None else out
 
 
-def lines(layer, frame):
+def lines(layer, frame, want=Tracing()):
     """(lines, stats, floors, solids, natural, lean) of one layer: the tracer's lines before the clean-up
     rounds, the detect.Surfaces of its floor and of all its surfaces, whether each line is natural, and the Lean of
-    its meetings."""
+    its meetings. want: the layer's settings (Tracing.city are those that count here)."""
     st = {}
     t0 = time.time()
 
@@ -113,7 +117,7 @@ def lines(layer, frame):
     p0, p1, lean = p0[ok], p1[ok], lean[ok]
     st['bounds_floor'] = int(ok.sum())
     mid = (p0 + p1) / 2
-    ok = mid[:, 2] >= solids.top(mid[:, :2], D.cut_at(layer, frame, mid)) - BURIED
+    ok = mid[:, 2] >= solids.top(mid[:, :2], D.cut_at(layer, frame, mid)) - want.city_deepest_line_yalm
     p0, p1, lean = p0[ok], p1[ok], lean[ok]
     st['not_buried'] = int(ok.sum())
     lap('tests')
@@ -135,7 +139,7 @@ def lines(layer, frame):
     lap('columns')
     lines = C.collinear(lines)
     ev = Lean(((a + b) / 2)[:, :2], lean)
-    lines, nat = sized(lines, ppy, ev.lines(lines))
+    lines, nat = sized(lines, ppy, ev.lines(lines), want.city_scale)
     st['sized'] = len(lines)
     st['natural'] = int(sum(nat))
     return lines, st, floors, solids, nat, ev

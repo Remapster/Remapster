@@ -70,12 +70,14 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 | `scenery` | things that are not part of the place, and the decks of ships: give a tight `box` and `h` |
 | `notfloor` | things one could stand on that are no floor: carts, crates, canopy tops, roof ornaments. It holds on every layer and removes nothing; add a `drop` to remove the object. By `ids` or `names` it takes the floor on the object's flatter faces only, not the street its sides reach down to |
 
-**Wall lines, optional.** The defaults do for most maps; nobody asks you to change them. When a preview shows natural walls (rock, banks, cliffs) traced badly, a layer may say otherwise in `tracing`. Try a value first, `./mg extract walls 246 --preview --layer street --try waist_yalm=0.6`, which prints what it changed; save it with `./mg trim 246 set street.tracing.waist_yalm 0.6`. `./mg trim -h` lists all of them.
+**Wall lines, optional.** The defaults do for most maps; nobody asks you to change them. When a preview shows walls traced badly, a layer may say otherwise in `tracing`. Try a value first, `./mg extract walls 246 --preview --layer street --try waist_yalm=0.6`, which prints what it changed; save it with `./mg trim 246 set street.tracing.waist_yalm 0.6`. `./mg trim -h` lists all of them.
 
 - `shortest_line_yalm` 12 to 16 (default 8): many short strokes on open ground. It costs a few short real edges.
 - `waist_yalm` lower (1): low natural walls are missing. Higher: lines along banks one steps over.
 - `cliff_drop_yalm` (1) and `reach_yalm` (2): small drops traced that should not be, or a wall that stands back from the floor missed.
 - `tracers` `"city-wall-tracer"`: natural lines where everything is built.
+- `city_shortest_line_yalm` 6 to 8 (4): built places crowded with door jambs, stalls and steps. It costs some short real walls.
+- `city_deepest_line_yalm` (8): lower when built walls of a floor below show, higher when those of a deep court or canal are missing.
 
 The other settings seldom move a line.
 

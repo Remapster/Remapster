@@ -136,6 +136,8 @@ class TrimSchemaTests(unittest.TestCase):
         self.assertIn('tracing waist_yalm 0.6', XT.show(new))
         self.assertEqual(XT.edit(new, 'unset', ['L0.tracing.waist_yalm']), trim)       # no empty object left behind
         for path, v, say in (('waist_yalm', '9', 'from 0.3 to 5 yalm (default 1), got 9'),
+                             ('city_shortest_line_yalm', '12', 'from 2 to 8 yalm (default 4), got 12'),
+                             ('city_deepest_line_yalm', '3', 'from 5 to 20 yalm (default 8), got 3'),
                              ('waist_yalm', 'true', 'a number'), ('waist', '1', "unknown setting 'waist'"),
                              ('tracers', 'none', '"both" or "city-wall-tracer", got "none"')):
             errs = XT.check_trim(XT.edit(trim, 'set', [f'L0.tracing.{path}', v]))

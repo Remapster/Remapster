@@ -126,6 +126,8 @@ class NaturalSizes(unittest.TestCase):
         self.assertEqual([k.pts[0, 1] for k in kept], [50])
         self.assertEqual(flags, [False])
         self.assertEqual(len(CW.sized(lines, PPY)), 2)                         # without flags: as before
+        self.assertEqual(len(CW.sized(lines, PPY, scale=2.0)), 0)
+        self.assertEqual([k.pts[0, 1] for k in CW.sized(lines, PPY, scale=[2.0, 1.0])], [50])
 
 
 class Specks(unittest.TestCase):
