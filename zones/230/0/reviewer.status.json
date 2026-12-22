@@ -1,0 +1,73 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 3,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [
+    "cartographer:tanners-one-room",
+    "decorator:auction-label-side",
+    "decorator:no-auction-block",
+    "decorator:raimbroy-on-room-333"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "f28ebafd55e406c08948ff690f2e3c5599339c4d",
+      "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
+      "labels.json": "6bd3a21435b8153947eb39e48a636575eafd8951",
+      "map.svg": "f12316252fb6c0cb6c5d0b401a82e7a6d8fad901"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F034",
+       "agent": "decorator",
+       "cell": "D-6/b4",
+       "severity": "med",
+       "category": "correctness",
+       "title": "planter-pikeman-w is drawn outside the street wall"
+      },
+      {
+       "id": "F035",
+       "agent": "decorator",
+       "cell": "F-9/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The gate lawns' edges stop short of the square's wall"
+      }
+     ],
+     "notes": {
+      "cartographer:tanners-one-room": "7ebbbfedd1f0",
+      "decorator:auction-label-side": "ece35dcd5a3f",
+      "decorator:no-auction-block": "8c2dd7f5f2ad",
+      "decorator:raimbroy-on-room-333": "3509bd7b2066"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 3 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 review 1: open for the roles: 1 med, 1 low, sent back from the decorator"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "230/0",
- "next_id": 34,
+ "next_id": 36,
  "rounds": [
   {
    "loop": 1,
@@ -190,6 +190,86 @@
     "I-12": "Chocobo Stables label and leader fine"
    },
    "summary": "This round closes the residential exit, the Tanners' walkway and the Watchdog Alley label. Taking the triangles out by size went too far: it opened two small corners (M-6, H-10) and still left one loop. The lawn by Raimbroy's was cut back to suit its leader instead of the leader moving. The context floor is still drawn at full strength."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-22T11:55Z",
+   "reviewed": {
+    "decor.svg": "f28ebafd55e406c08948ff690f2e3c5599339c4d",
+    "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
+    "labels.json": "6bd3a21435b8153947eb39e48a636575eafd8951",
+    "map.svg": "f12316252fb6c0cb6c5d0b401a82e7a6d8fad901"
+   },
+   "coverage": {
+    "A-6": "west half of the manor hall (335), clean",
+    "B-6": "manor hall open at its door, the two closed boxes beside it are raised planters nobody reaches (reach islands), courtyard walls join",
+    "B-7": "south wall of the manor courtyard, clean; label Pikeman's Way clear of lines",
+    "B-5": "Count Caffaule's Manor label where the game map prints it, clear of the courtyard's north wall",
+    "C-5": "corner of the manor courtyard, joins; clean",
+    "C-6": "way from the manor to Pikeman's Way open, walls join the courtyard",
+    "C-7": "courtyard corner joins; label Pikeman's Way clear",
+    "D-6": "house 337 open at its door, balcony edge joins the street wall; planter-pikeman-w lies outside the wall, see finding",
+    "D-7": "house 341 open under its balcony; balcony edge ends free at (551,870) where its stairs start, as handed on",
+    "E-6": "walled passage at balcony height joins the balcony, open at both ends; Raimbroy's leader passes over empty ground",
+    "F-6": "house 338 open under its balcony, balcony edge and street walls join",
+    "E-7": "garden open to Pikeman's Way and to the steps on the east; balcony and passage join; the leader's crossings of the garden walls are the ones handed on",
+    "F-7": "both bridges over the lane drawn as upper floor with the lane's walls dashed under them, loop passage joins",
+    "G-6": "house 342 open at its lower door under the balcony, clean",
+    "G-7": "house 343 open at its door, balcony edge returns to the street wall, Watchdog Alley's walls follow the floor",
+    "H-7": "label Watchdog Alley moved right of house 343, clear; the corner of the gate chamber joins",
+    "I-6": "the way to Northern San d'Oria fades out, its arrow starts past the end",
+    "I-7": "north gate open between the two closed chambers (reach islands, floor nobody reaches, as on the game's map)",
+    "J-7": "chamber wall joins; Rosel's leader passes over empty ground",
+    "K-5": "back of the Lion Springs Tavern (329), one outline; its leader crosses only that; reach island is the tavern's inner wing",
+    "L-5": "tavern corner meets the square's wall; terrace corner on the east joins; clean",
+    "K-6": "tavern (329) open at its ground door and at both balcony doors, balcony edge round the front, square's wall joins",
+    "L-6": "Lion Square open on every side, fountain as outline with inner diamond as handed on; steps rightly without lines",
+    "K-7": "shop 331 open at its door under the balcony, balcony edge joins the wall; Helbort's leader ends in the room",
+    "L-7": "octagonal block closed, its raised west walkway edged as handed on; street round it open",
+    "M-4": "residential gate open between its two posts, nothing drawn past it, arrow beyond",
+    "M-5": "alley walls follow the outer line, low garden walls left out as handed on; clean",
+    "M-6": "terrace walls join; Lion Square label beside its square, clear of lines",
+    "M-7": "houses 340 and 339 open under the balcony; balcony edge ends free at (1600,845) where its stairs start, as handed on",
+    "D-8": "Tanners' Guild as one outline open at its two doors, walkway one shape with one edge, stair and porch open to the street between the walkway's walls",
+    "E-8": "double stair up to the balcony open at the foot, divider end at (666,965) meant; both balconies closed on the street side; planter line on the east garden edge right",
+    "D-9": "south corner of the guild, its leader crosses only that outline",
+    "E-9": "house 330 outline closed, Taumila's leader ends inside",
+    "F-8": "house 336 open under its balcony, both balconies edged, raised passage opens to the street at its head",
+    "G-8": "street wall straight along the floor, open to the steps; stall 1 in gold as on the game's map",
+    "F-9": "Westgate square wall and lawn edge follow the texture, room corners closed",
+    "G-9": "arcade reads open at the three arches, block sides under the deck dashed, both stalls there",
+    "H-8": "Victory Square's west side, lawn edge as on the game's map, steps without lines; label tight above the lawn but no line touches it",
+    "I-8": "way down from the north gate open; ends of the ramp sides are meant (stair-ends); label Victory Square 3 px off the lawn line, legible",
+    "H-9": "gold stall 3 in place, arcade's end closed, street wall joins",
+    "I-9": "terrace edge north of the auction house follows the drop, ends where its side stairs start; front of the hall drawn",
+    "J-8": "east side of Victory Square mirrors the west, label ends clear of the wall",
+    "K-8": "shop 332 open at its door, balcony edge returns to the wall, Rosel's leader ends inside; steps open",
+    "J-9": "gold stall 4 in place, arcade's east end closed, walls join",
+    "K-9": "arcade mirrored, reads open at the arches with the block sides dashed; stalls 5 and 6 in place",
+    "L-8": "Cavalry Way open through to the steps, raised passage to the arcade opens to the street at its head; walls join",
+    "M-8": "house 344 open at its door under the balcony, balcony end joins the street wall",
+    "L-9": "Eastgate square walls and lawn edge follow the texture; label Cavalry Way clear",
+    "E-10": "road to West Ronfaure drawn faint and fading, arrow starts at its end",
+    "F-10": "west gate open between its two posts, road beyond faint; lawn edge stops short of the wall in F-9/c2, see finding",
+    "G-10": "Westgate square's south corner joins, lawn edge meets the wall; the turned label is clear of it",
+    "H-10": "west curved passage open to the stable square; the auction leader crosses its two sides as note auction-label-side has it",
+    "H-11": "stable square's west wall joins, clean",
+    "I-10": "auction hall left without fill as note no-auction-block has it, its outline closed on all sides",
+    "J-10": "east curved passage open to the stable square, mirrors the west",
+    "I-11": "stables in gold over the room, room 328 open at its door and running on south; reach islands are the room's back and the fenced strip",
+    "J-11": "garden edge meets the east wall, square's corner joins",
+    "K-10": "Eastgate square closed on the south, lawn edge meets the wall there, turned label clear",
+    "L-10": "east gate open between its posts, road beyond faint; walls run on to its start",
+    "M-10": "road to East Ronfaure fades out, arrow starts at its end, clean"
+   },
+   "notes": {
+    "cartographer:tanners-one-room": "followed: rooms 326 and 327 are one outline, open at the doors; the walkway is one shape with one edge line",
+    "decorator:auction-label-side": "followed: the leader leaves the hall's south-west corner, runs south-west, then down to a bend at (912,1680), with the text left of it and right-aligned",
+    "decorator:no-auction-block": "followed: no fill, the hall is only its outline with label and leader",
+    "decorator:raimbroy-on-room-333": "followed: the leader ends at (704,970), inside room 333"
+   },
+   "summary": "The map reads as a whole: all four exits are open, every street, bridge and arcade can be followed, rooms open at their doors, and every name of the game's map is there. Two small decor lines are off: the planter edge on Pikeman's Way lies outside the street wall, and the gate lawns' edges stop short of theirs. All four notes are followed."
   }
  ],
  "findings": [
@@ -1871,6 +1951,67 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F034",
+   "agent": "decorator",
+   "cell": "D-6/b4",
+   "box": [
+    448,
+    793,
+    500,
+    844
+   ],
+   "ids": [
+    "planter-pikeman-w"
+   ],
+   "severity": "med",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "planter-pikeman-w is drawn outside the street wall",
+   "text": "The planter line runs straight from (448,793) to (500,844). wall-t21d6d bends out to the east between those two points (461,806 / 474,806 / 487,819 / 487,832), so the line lies west of the wall, over ground with no floor, and closes off a sliver that does not exist. The planter is the green strip on the street side of the wall (texture street, D-6/a4 to D-7/b1; height about 0.5 to 1 yalm over the street), and the game's map draws its edge there. Right: the thin line runs along the strip's street edge, about (448,793), (478,793), (499,815), (499,844), so that the planter lies between it and the wall. Check the points on texture:street. planter-pikeman-e needs no change for this.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F035",
+   "agent": "decorator",
+   "cell": "F-9/c2",
+   "box": [
+    766,
+    1144,
+    784,
+    1160
+   ],
+   "ids": [
+    "lawn-gate-w",
+    "lawn-gate-e"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "The gate lawns' edges stop short of the square's wall",
+   "text": "lawn-gate-w ends at (773,1152), about 6 px before the Westgate square's north-west wall (wall-tc0f54), so the lawn's line hangs loose in the floor. On texture:street the lawn's border and its steps run on to the wall. Right: its first point lies on the wall, about (769,1148). The same on the mirrored side: lawn-gate-e starts at (1531,1152), its wall wall-tbc503 is met at about (1535,1148). Their other ends do meet the wall. Also in: L-9/b2.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
