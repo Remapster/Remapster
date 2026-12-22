@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/4",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -23,5 +23,41 @@
    "summary": "The four arms of square rooms, their necks and doorways follow the heights and the game's map, and every way is open. The round hall shows the ledges, bridge, platform and pit that the 3D view shows, where the game's map has a plain circle. No faults found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    1003,
+    1003,
+    1045,
+    1045
+   ],
+   "ids": [
+    "lift-hall"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "The lift in the round hall has no name",
+   "text": "The four side lifts are named, but lift @092 at (1024, 1024), the way down into the round hall, is a bare circle of radius 7. Beside four named lifts a player takes it for something else. Name it Lift in the same style; there is room outside the hall, with a leader, as 9/16 and 9/2 do it.",
+   "status": "open"
+  }
+ ]
 }
