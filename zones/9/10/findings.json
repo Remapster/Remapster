@@ -82,6 +82,28 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The end of each corridor is now a piece on the context layer and fades out with thin sides; floor-2 and the side walls end where it starts. The pieces are 27 px long, not 14: compose fades a piece and draws its sides only when it is longer than the corridor is wide (26 px), and at 14 to 26 px it showed a flat pale block with no sides. Nothing goes past y 928 or x 1136, and no label or mark is added.",
+     "changed": [
+      "floor-2",
+      "floor-3",
+      "floor-4",
+      "floor-5",
+      "wall-tdf0bf",
+      "wall-t60b46",
+      "wall-t72184",
+      "wall-tcdb25",
+      "wall-t6bbbf",
+      "wall-t9ac5f",
+      "wall-t9e014",
+      "wall-t306ff",
+      "wall-t1439c"
+     ]
     }
    ]
   }

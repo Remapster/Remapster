@@ -37,6 +37,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "ef5ff790fb4b5adcfbabab29ce526e1bb0ae03db",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "corridor-ends-at-warps",
-   "text": "Three corridors end open at a warp, with no wall and no floor beyond: south at (992, 928), east at (1136, 864) and (1136, 928). They look cut off without a mark for the warp. exits.json lists no exit, so any label or marker must be added by hand.",
+   "text": "Three corridors fade out up to their warps: south to (992, 928), east to (1136, 864) and (1136, 928). The fading part is walkable floor inside the warps, drawn on the context layer, 27 px long because compose fades nothing shorter than the corridor's width of 26 px. Nothing is drawn past the warps, and no label or mark is wanted there.",
    "applies_to": {
     "box": [
      976,
@@ -79,8 +97,8 @@
    "at": "2026-12-22"
   },
   {
-   "id": "doorways-full-width",
-   "text": "The passages into the north rooms (at 992,891, 1083,864 and 1083,928) go through framed doorways about 3 yalm wide in an 8 yalm passage. They are drawn as wide as the passage, as the game's map does; the wall stubs beside the frames are left out.",
+   "id": "doorways-measured",
+   "text": "As note narrow-doorways asks, the three doorways the data has are drawn at their measured 10 px: x 987 to 997 at y 890, and y 859 to 869 and y 923 to 933 at x 1082. The game's map draws them at full corridor width. The link between the two rooms at (1024, 864) is not narrowed in the data and stays 26 px wide.",
    "applies_to": {
     "box": [
      976,
@@ -128,6 +146,22 @@
    },
    "outputs": {
     "drawing.svg": "9c95025f88f68336e4c013b6fea254944ba2a8bd"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "ef5ff790fb4b5adcfbabab29ce526e1bb0ae03db",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "drawing.svg": "6f1ba34ff62fd6c09cec0ddc9913a900aeb29a41"
    }
   }
  ]

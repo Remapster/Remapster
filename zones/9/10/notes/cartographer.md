@@ -1,13 +1,16 @@
-# Map 9/10, round 2
+# Map 9/10, round 3
 
 ## Notes
-- north-rooms-only: done. Only the two north rooms and their corridors are left, up to the warps at (992, 928), (1136, 864) and (1136, 928). The round hall, the other wings, the south rooms and the glacier passage are gone.
+- north-rooms-only: still followed. Nothing is drawn past the warps at (992, 928), (1136, 864) and (1136, 928).
+- narrow-doorways: done. Walls now stand beside the three doorways, each 10 px wide as measured: x 987 to 997 at y 890, and y 859 to 869 and y 923 to 933 at x 1082. The link between the two rooms has no narrowing in the data and is unchanged.
+
+## Findings
+- F001: fixed. The last 27 px of each corridor fade out. The finding suggested about 14 px, but compose fades a piece only when it is longer than the corridor is wide (26 px).
 
 ## Left out or moved on purpose
-- No wall stands across the three corridor ends. The side walls run straight to the warp; the traced lines stop up to 6 px short or bend round a pillar cut in half.
-- The wall stubs beside the narrow doorways, the half-round pillars and the low floor step in the rooms.
-- The traced lines are joined into three lines: wall-tdf0bf (outer north and west), wall-t60b46 (between the two east arms), wall-t72184 (south and east).
+- The half-round pillars and the low floor step in the rooms.
+- The door frames are 2 px deep in the data; each is one line, on the room's side.
+- The walls are now nine lines, each with its own traced id, because the corridor walls branch off beside the doorways.
 
 ## Unsure
-- Whether the narrow doorways (3 yalm in an 8 yalm passage) should show as pinches.
-- The two east arms are one loop in the game; cut at the warps they read as two separate ways.
+- In the south corridor only 11 px stay solid between the doorway and the fade.
