@@ -399,19 +399,21 @@ class TestCells(unittest.TestCase):
         self.assertNotIn('has each', out)
 
     CUT = """
-import json, os, sys, cells
+import json, os, re, sys, cells
 import numpy as np
 from PIL import Image
 bad = json.loads(sys.argv[1])           # {folder: label, 'all', 'dies' or 'dies once'}
 
 def crop(place, box, zoom, maps, out=None, **k):
     os.makedirs(out, exist_ok=True)
-    at = os.path.basename(os.path.dirname(out))[1:-4]
+    at = re.search(r'[A-O]-\\d+_[A-O]-\\d+', out).group()          # the folder's, or the fill pass's
     what, written = bad.get(at), []
     if what == 'dies' or (what == 'dies once' and not os.path.exists('died')):
         open('died', 'w').close()
         os._exit(9)
     for label in maps.split(','):
+        with open('crops.log', 'a') as fh:
+            fh.write(json.dumps([label, list(box), cells.X.KEEP]) + '\\n')
         if what in (label, 'all'):
             raise FileNotFoundError(f'no {label} here')
         p = os.path.join(out, label.replace(':', '.') + '.png')
@@ -497,6 +499,49 @@ sys.exit(cells.picker(['blocks', *sys.argv[3:]]))
             if os.path.exists(os.path.join(self.box, 'skill', 'died')):
                 os.remove(os.path.join(self.box, 'skill', 'died'))
         self.assertIn('C-1_D-2: all of it: BrokenProcessPool', self.cut({'C-1_D-2': 'dies'}, 9, 'D-1', 'G-1').stdout)
+
+    def crops(self):
+        """[(label, box, ximap.KEEP)] of each crop since the last call."""
+        log = os.path.join(self.box, 'skill', 'crops.log')
+        if not os.path.exists(log):
+            return []
+        with open(log) as fh:
+            got = [(label, tuple(box), keep) for label, box, keep in map(json.loads, fh)]
+        os.remove(log)
+        return got
+
+    def test_the_cache_is_filled_ahead(self):
+        """With --cache the cached types are cut first, each process keeping its decoded files (ximap.KEEP), once a
+        larger picture; the larger pictures then copy them as on a warm cut, and the next cut crops none of them."""
+        self.put('views/blocks/index.json', {})
+        cache = os.path.join(self.box, 'cache')
+        r = self.cut({}, 100, 'A-1', 'D-1', 'G-1', '--workers', '1')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.crops()
+        plain = self.there()
+        for workers in ('1', '3'):
+            with self.subTest(workers=workers):
+                shutil.rmtree(cache, ignore_errors=True)
+                r = self.cut({}, 100, 'A-1', 'D-1', 'G-1', '--workers', workers, '--cache', cache)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                got = self.crops()
+                kept = sorted((label, box) for label, box, keep in got if label.startswith(('height', 'texture')))
+                self.assertEqual(len(kept), 6)                         # 2 types, 3 places
+                self.assertEqual(len(set(kept)), 6)
+                self.assertEqual({keep for label, _, keep in got if label.startswith(('height', 'texture'))}, {4})
+                self.assertEqual({keep for label, _, keep in got if label == 'map'}, {0})
+                self.assertEqual(self.there(), plain)
+                self.assertFalse([n for n in os.listdir(os.path.join(self.box, 'views', 'blocks')) if n.startswith('.')])
+                r = self.cut({}, 100, 'A-1', 'D-1', 'G-1', '--workers', workers, '--cache', cache)
+                self.assertEqual([label for label, _, _ in self.crops()], ['map'] * 3)
+
+    def test_a_fill_that_fails_leaves_it_to_the_pictures(self):
+        self.put('views/blocks/index.json', {})
+        cache = os.path.join(self.box, 'cache')
+        r = self.cut({'C-1_D-2': 'texture:L0'}, 100, 'A-1', 'D-1', '--workers', '2', '--cache', cache)
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn('C-1_D-2: texture:L0: FileNotFoundError', r.stdout)
+        self.assertEqual(self.there(), {'A-1_B-2': self.FULL, 'C-1_D-2': ['height.L0.webp', 'map.webp', 'sheet.webp']})
 
     def test_windows(self):
         """Few 2 by 2 windows, each in the grid, that show every cell."""

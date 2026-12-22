@@ -185,6 +185,44 @@ class Corners(unittest.TestCase):
         self.assertIn('1024 x 1024', str(e.exception))
 
 
+class Kept(unittest.TestCase):
+    """ximap.KEEP (cells.py's fill pass): the files a process keeps decoded give the pixels a fresh decode gives."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.dir)
+        self.addCleanup(X._kept.clear)
+        self.addCleanup(setattr, X, 'KEEP', 0)
+        self.arr = np.random.default_rng(3).integers(0, 255, (300, 400, 3), np.uint8)
+        write_image(self.dir, 'one', self.arr)
+        write_image(self.dir, 'tiled', self.arr)
+        tile(self.dir, 'tiled', 128, None)
+
+    def windows(self, name):
+        return [X.read_window(self.dir, name, *w) for w in ((0, 0, 400, 300), (100, 50, 200, 200), (390, 290, 30, 30))]
+
+    def test_the_same_pixels(self):
+        for name in ('one', 'tiled'):
+            X.KEEP = 0
+            X._kept.clear()
+            want = self.windows(name)
+            self.assertEqual(X._kept, {})
+            X.KEEP = 2
+            for got, w in zip(self.windows(name), want):
+                np.testing.assert_array_equal(got, w)
+            self.assertLessEqual(len(X._kept), 2)                    # of 12 tiles, the last two
+            np.testing.assert_array_equal(want[0][..., :3], self.arr)
+
+    def test_a_file_written_again_is_decoded_again(self):
+        X.KEEP = 2
+        self.windows('one')
+        write_image(self.dir, 'one', 255 - self.arr)
+        path = os.path.join(self.dir, 'one.webp')
+        st = os.stat(path)
+        os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns + 10 ** 9))   # a newer file even on a coarse clock
+        np.testing.assert_array_equal(self.windows('one')[0][..., :3], 255 - self.arr)
+
+
 class Sizes(Base):
     def test_zoom_and_box(self):
         for zoom in (1, 2, 4, 8, 16):
