@@ -27,6 +27,35 @@
     "G-11": "stairs stay open at the zone line, the way fades out and the arrow starts where it ends, as on the game's map; the landing past the zone line is left out, fine"
    },
    "summary": "The map follows the game's own map closely: round hub, four halls, eight rooms, three loops and the staircase, all open to each other, with walls that join. The loops and the long rooms are not in this map's data but are on the game's map, so they are right to draw. What is left is small and for the owner: a spelling in the exit data, and the empty ornaments layer (no banner, no compass)."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T13:45Z",
+   "reviewed": {
+    "decor.svg": "a6f5aab01f829183eff0aef8cc39a2663af2c286",
+    "drawing.svg": "b862d6b9d9fc9debc53882f2e47b048f4c796760",
+    "labels.json": "126393ba359f01f39017457097fcd634a9f6f980",
+    "map.svg": "fec234d6b73a9607e5a1564dee2e6289c96f1162"
+   },
+   "coverage": {
+    "G-7": "north-west loop unchanged but for wall-6, whose foot now reaches to the narrow doorway; the far leg stays wide, as the note asks",
+    "H-7": "doorways at (992,890) and (1082,864) now narrow, at the data's place; walls join, the way between the two rooms stays wide as in the data",
+    "G-8": "doorways at (864,966) and (890,1056) now narrow, at the data's place; all else as before",
+    "H-8": "unchanged: round hub, four halls open, thin arcs complete the circle",
+    "I-7": "north-east loop as before; its upper leg now meets the narrow doorway, the lower leg stays wide, as the note asks",
+    "I-8": "doorways at (1158,992) and (1184,1082) now narrow, at the data's place; walls join, the way between the rooms stays wide as in the data",
+    "H-9": "doorway at (1030,1184) now narrow, at the data's place; south hall and the way to the stairs stay wide, as measured; corners join",
+    "I-9": "south-east loop as before; its east leg meets the narrow doorway above, the west leg stays wide, as the note asks",
+    "G-9": "unchanged: the way turns the corner into the stairs, full width as measured",
+    "G-10": "unchanged: straight staircase, both walls whole; the traced strokes at y 1328 are pillars, not a doorway, rightly left out",
+    "G-11": "unchanged: stairs open at the zone line, the way fades out, the arrow starts where it ends"
+   },
+   "notes": {
+    "cartographer:narrow-doorways": "followed",
+    "reviewer:narrow-doorways": "followed"
+   },
+   "summary": "The map follows the game's own map closely, and now shows the seven measured doorways narrow, each centred where the data has it, as note narrow-doorways asks. Everything else is as it was, all ways are open and the walls join. Only two small things for the owner remain: the spelling in the exit data and the empty ornaments layer."
   }
  ],
  "findings": [
@@ -57,6 +86,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json still has 'Beaucidine Glacier'; the label on the map is right"
     }
    ]
   },
@@ -87,6 +123,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the layer ornaments.gen in map.svg is still empty: no banner, no compass"
     }
    ]
   }

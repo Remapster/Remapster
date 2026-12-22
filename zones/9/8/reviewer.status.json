@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -79,7 +79,41 @@
     "cartographer:narrow-doorways",
     "reviewer:narrow-doorways"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "a6f5aab01f829183eff0aef8cc39a2663af2c286",
+      "drawing.svg": "b862d6b9d9fc9debc53882f2e47b048f4c796760",
+      "labels.json": "126393ba359f01f39017457097fcd634a9f6f980",
+      "map.svg": "fec234d6b73a9607e5a1564dee2e6289c96f1162"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "data",
+       "cell": "G-11/c1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The exit data spells Beaucedine as Beaucidine"
+      },
+      {
+       "id": "F002",
+       "agent": "compose",
+       "cell": "G-7",
+       "severity": "low",
+       "category": "missing",
+       "title": "No title banner and no compass on the map"
+      }
+     ],
+     "notes": {
+      "cartographer:narrow-doorways": "98ab86b03f03",
+      "reviewer:narrow-doorways": "7bd9153eae19"
+     }
+    }
+   ],
    "redo": [
     "cartographer",
     "decorator",
@@ -89,7 +123,42 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [
+     "cartographer:narrow-doorways",
+     "reviewer:narrow-doorways"
+    ],
+    "notes": {
+     "cartographer:narrow-doorways": "98ab86b03f03",
+     "reviewer:narrow-doorways": "7bd9153eae19"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+      "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+      "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "b7ef3978e331485cb4c21fc3e1788d5d5dd01dde",
+      "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+      "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+      "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+      "trim.json": "ef920e12e95354422f87fd7303e95ff6b25fc986",
+      "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+     },
+     "decorator": {
+      "drawing.svg": "b862d6b9d9fc9debc53882f2e47b048f4c796760",
+      "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+      "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+      "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+      "trim.json": "ef920e12e95354422f87fd7303e95ff6b25fc986",
+      "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -112,6 +181,16 @@
    "by": "Bev",
    "at": "2026-12-22",
    "what": "loop 2 started: Akaden's note: narrow doorways (relayed by Bev); first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }

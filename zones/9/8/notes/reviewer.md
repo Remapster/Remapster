@@ -1,5 +1,7 @@
-# Notes, review 1 of 9/8
+# Notes, review of 9/8 after note narrow-doorways
 
 - **Loops and long rooms.** The three corridor loops and the long part of three rooms have no geometry in this map's data; a real wall closes each of those rooms there. They are drawn from the game's map. Views of the whole zone show other towers with the north-east and south-east loops and their long rooms. I did not see a copy of the north-west one. A player in this tower may meet a wall or a shut door where the map shows a way.
 - **Exit label.** In the review pictures the text shows wider than the label check measures (about 243 px against 205 px); it looks like another font than the Crimson Pro that map.svg asks for. It is clear of everything at both widths. In the game's map the name is about 268 px wide; 42 px is the style sheet's size for exits, so I raised nothing.
 - **Title and compass.** The ornaments layer of map.svg is empty. I raised it as low for compose, but it may be filled by a later step on purpose.
+- **Doorway width.** The seven narrow doorways measure about 9.4 px in the data. The wall lines end 10 px apart, but their thickness leaves about 7 px of clear floor. Every hall loses the same 2.5 px (25.4 measured, 22.9 clear), so this is how the map draws all widths, and I raised nothing. If the clear gap itself should be 10 px, each wall end must step back 1 to 2 px. I cannot see maps 9/11 and 9/16 from here to compare.
+- **Loops.** Each loop now has one narrow and one wide end. That follows the note: the wide ends have no measured geometry.
