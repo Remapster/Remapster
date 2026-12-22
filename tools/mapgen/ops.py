@@ -18,6 +18,7 @@ import subprocess
 import tempfile
 
 from . import advance as A
+from . import config as C
 from . import notes as N
 from . import sandbox as S
 from .bundle import SETTINGS, WORK_KEY, local_settings, work_root
@@ -48,6 +49,15 @@ def _settings(repo):
         return MISSING, f'{SETTINGS}: {", ".join(bad)} must be text'
     root = os.path.abspath(work_root(repo))
     return (OK, f'work root {root}') if st.get(WORK_KEY) else (WARN, f'no "{WORK_KEY}": runs go to {root}')
+
+
+def _config(repo):
+    try:
+        got = C.values(repo)
+    except C.Bad as e:
+        return MISSING, str(e)
+    n, jobs = got['maxAgents'][0], got['maxHeavyJobs'][0]
+    return OK, f'at most {n} role agent{"s" * (n > 1)} and {jobs} heavy job{"s" * (jobs > 1)} at once (`mapgen config`)'
 
 
 def _ffxi(repo):
@@ -143,7 +153,7 @@ def doctor(repo='.', smoke=False):
     claude for one answer."""
     rows = [('settings', *_settings(repo))]
     if rows[0][1] != MISSING or not os.path.exists(os.path.join(repo, SETTINGS)):      # broken: the rest reads it too
-        rows += [('FFXI', *_ffxi(repo)), ('owner', *_owner(repo)), ('git', *_git_user(repo))]
+        rows += [('config', *_config(repo)), ('FFXI', *_ffxi(repo)), ('owner', *_owner(repo)), ('git', *_git_user(repo))]
     return rows + [('claude', *_claude(smoke)), ('rsvg-convert', *_rsvg()), ('Recast', *_recast(repo)),
                    ('memory', *_memory())]
 

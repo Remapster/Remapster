@@ -459,6 +459,17 @@ def _session(e):
     return 'New session' if e.get('new_session') else 'Same session'
 
 
+def _cut(e):
+    """The line for a role whose session was cut off in this round (run.Session._failed)."""
+    if not e.get('cut'):
+        return []
+    from .sandbox import TRACES
+    t = e.get('retry')
+    return [f'You were cut off before you had finished ({TRACES.sub("[...]", e["cut"][-300:])})'
+            f'{f"; this is retry {t["n"]} of {t["of"]}" if t else ""}. Your files are as you left them: look at what is '
+            'already in out/ and scratch/ (`git status` and `git log` show your work) and go on from there.']
+
+
 def _failed(e):
     return [f'{"Failed stage, verbatim" if e.get("failed") else "Sent back"}: {e["feedback"]}'] if e.get('feedback') else []
 
@@ -527,6 +538,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
                       _list(cells) + (' (`cells.py before CELL` shows one as the last review saw it)' if cells else ''))
         return '\n'.join([
             f'Review {n} of {MAX_REVIEWS} for map {bundle.map}{again}. {_session(e)}, same folder; START.md repeats this.',
+            *_cut(e),
             *_prior(e),
             *_told(bundle),
             *([e['feedback']] if e.get('part', 1) > 1 else _failed(e)),
@@ -539,7 +551,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
             + _removed(e, reviewer=True)
             + (['The inputs changed before this review was taken: your out/ is as you left it, bring it up to date.']
                if e.get('out_kept') else []) + _saved(e))
-    lines = [f'Round {k} of map {bundle.map}. {_session(e)}, same folder; START.md repeats this.']
+    lines = [f'Round {k} of map {bundle.map}. {_session(e)}, same folder; START.md repeats this.', *_cut(e)]
     if k == 1 and not e.get('changed_inputs'):
         lines.append('This is a first run' + ('.' if e.get('findings') or e.get('feedback') else ' (no send-back).'))
     else:
@@ -585,7 +597,7 @@ def message(bundle, role, folder, repo='.', cells=None):
     text: the header (the sandbox and its wrappers) and the round's lines."""
     e = last_run(bundle, role) or {'round': 1}
     if e.get('part', 1) > 1 and not e.get('new_session'):         # the session has the rest of this round's message
-        text = f'{header(bundle, role, folder, repo)}\n{e["feedback"]}'
+        text = '\n'.join([header(bundle, role, folder, repo), *_cut(e), e['feedback']])
     else:
         text = f'{header(bundle, role, folder, repo)}\n{round_text(bundle, role, repo, cells)}'
     rel = f'{SESSIONS}/{stem(role, e)}.msg'

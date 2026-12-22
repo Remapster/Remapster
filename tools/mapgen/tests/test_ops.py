@@ -38,8 +38,8 @@ class Doctor(unittest.TestCase):
     def test_nothing_set_up(self):
         rows = self.rows(which=lambda c: None, gb=3.2)
         self.assertEqual({k: v[0] for k, v in rows.items()},
-                         {'settings': 'missing', 'FFXI': 'missing', 'owner': 'missing', 'git': 'warning', 'claude': 'warning',
-                          'rsvg-convert': 'missing', 'Recast': 'missing', 'memory': 'warning'})
+                         {'settings': 'missing', 'config': 'ok', 'FFXI': 'missing', 'owner': 'missing', 'git': 'warning',
+                          'claude': 'warning', 'rsvg-convert': 'missing', 'Recast': 'missing', 'memory': 'warning'})
         self.assertIn('build-recast', rows['Recast'][1])
         self.assertIn('3.2 GB free', rows['memory'][1])
 

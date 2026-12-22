@@ -47,6 +47,10 @@ class Stop(Exception):
         self.code = code
 
 
+class Crashed(Stop):
+    """A role's session crashed and has a retry left: the step goes on with it."""
+
+
 # ---- the run log ----------------------------------------------------------------------------------------------------
 
 def events(bundle):
@@ -71,12 +75,13 @@ def events(bundle):
 
 def in_flight(bundle):
     """(role, when its agent could start) of the agent in flight, or None: the last agent event in the run log is an
-    agent-in (the reviewer's starts once its cells are cut)."""
+    agent-in (the reviewer's starts once its cells are cut, and any once it has waited for its place, or was started
+    again)."""
     last = None
     for t, stage, kv in events(bundle):
         if stage == 'agent-in' and kv.get('role'):
             last = (kv['role'], t)
-        elif stage == 'cells' and last:
+        elif stage in ('cells', 'agent-wait', 'agent-retry') and last:
             last = (last[0], t)
         elif stage in DONE_EVENTS and kv.get('role'):
             last = None
@@ -195,6 +200,9 @@ class ByHand:
     says when it has finished (`mapgen advance <map> --done ROLE`). `mapgen run note` records the agent's id."""
     name = 'agent-tool'
 
+    def take_place(self, bundle, role, out, repo='.'):
+        """An agent started by hand has no place: mg cannot tell when it has gone."""
+
     def is_new(self, bundle, role):
         return False
 
@@ -268,10 +276,18 @@ def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contex
 
 def launch(bundle, role, launcher, out, repo='.'):
     from . import session as SN
+    launcher.take_place(bundle, role, out, repo)
     e = SN.last_run(bundle, role) or {}
-    if SN.part_due(e) and not e.get('part_start'):
+    if e.get('cut'):                              # its time starts again: the crashed try has its own
+        t = e.get('retry') or {'n': 0, 'of': 0}
+        bundle.log('agent-retry', time.time(), role=role, retry=t['n'], of=t['of'])
+        if t['n']:
+            P.say(bundle, role, e, f'Started retry {t["n"]} of {t["of"]}', f'Starting retry {t["n"]} of {t["of"]}')
+            out.append(f'the {role}: retry {t["n"]} of {t["of"]}')
+    SN.update_run(bundle, role, try_s=time.time())
+    if SN.part_due(e) and (e.get('cut') or not e.get('part_start')):
         SN.update_run(bundle, role, part_start=SN.now(), part_start_s=int(time.time()))
-    elif not e.get('launched_at'):                # its time starts here, not at agent-in: the cells come between
+    elif e.get('cut') or not e.get('launched_at'):     # its time starts here, not at agent-in: cells between
         SN.update_run(bundle, role, launched_at=SN.now())
     text = SN.message(bundle, role, os.path.abspath(S.folder_of(bundle, role)), repo)
     part = f', part {e["part"]}' if e.get('part', 1) > 1 else ''
@@ -290,10 +306,12 @@ def _lost(bundle, role, launcher):
 
 def relaunch(bundle, role, launcher, out, repo='.'):
     """Start the agent of a standing sandbox again: its session failed, or the machine went down. When the session is
-    gone with it, the message says so."""
+    gone with it, the message says so, and that it was cut off."""
     from . import session as SN
-    if _lost(bundle, role, launcher):
+    lost = _lost(bundle, role, launcher)
+    if lost:
         SN.update_run(bundle, role, new_session=True)
+    if lost or (SN.last_run(bundle, role) or {}).get('cut'):
         S.set_start(bundle, role, S.folder_of(bundle, role), repo)
     launch(bundle, role, launcher, out, repo)
 
@@ -477,6 +495,30 @@ def run_compose(bundle, out, heavy=contextlib.nullcontext):
     return 'compose' + ('' if ok else ' failed')
 
 
+def _flight(bundle, flight, launcher, out, repo, by, pin, done, heavy):
+    """The step for the agent in flight. Returns whether it goes on (at work, or started again); False once its outputs
+    are taken."""
+    from . import session as SN
+    role = flight[0]
+    if SN.part_due(SN.last_run(bundle, role) or {}) and not launcher.adopt(bundle, role):
+        go_back(bundle, launcher, out, repo)              # sent back, but stopped before its session went on
+        return True
+    if done != role and not SN.is_done(bundle, role):
+        begun = SN.load(bundle).get('starting') or {}
+        if begun.get('role') == role and not launcher.adopt(bundle, role):      # stopped before the launch
+            start_agent(bundle, role, begun['n'], launcher, out, repo, pin, heavy, built=True)
+        elif launcher.running(bundle, role):
+            out.append(f'the {role} is working; `mapgen wait {bundle.map}` goes on when it has finished')
+        else:                             # its sandbox is ready, but its session was never started, or failed
+            relaunch(bundle, role, launcher, out, repo)
+        return True
+    what = finish_agent(bundle, role, flight[1], launcher, out, repo, heavy)
+    if what is None:
+        return True
+    settle(bundle, what, out, repo, by)
+    return False
+
+
 def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, heavy=contextlib.nullcontext):
     """One step of the map's run (the module's docstring), until an agent is started (or still works) or the run stops.
     `done` names the role whose agent has finished; `heavy` is the lock around what loads a zone's geometry. Returns
@@ -487,25 +529,15 @@ def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, h
         SN.put(bundle, repo=os.path.abspath(repo))
     try:
         flight = in_flight(bundle)
-        if flight:
-            role = flight[0]
-            if SN.part_due(SN.last_run(bundle, role) or {}) and not launcher.adopt(bundle, role):
-                go_back(bundle, launcher, out, repo)              # sent back, but stopped before its session went on
-                return 0, out
-            if done != role and not SN.is_done(bundle, role):
-                begun = SN.load(bundle).get('starting') or {}
-                if begun.get('role') == role and not launcher.adopt(bundle, role):      # stopped before the launch
-                    start_agent(bundle, role, begun['n'], launcher, out, repo, pin, heavy, built=True)
-                elif launcher.running(bundle, role):
-                    out.append(f'the {role} is working; `mapgen wait {bundle.map}` goes on when it has finished')
-                else:                             # its sandbox is ready, but its session was never started, or failed
-                    relaunch(bundle, role, launcher, out, repo)
-                return 0, out
-            what = finish_agent(bundle, role, flight[1], launcher, out, repo, heavy)
-            if what is None:
-                return 0, out
-            settle(bundle, what, out, repo, by)
-        else:
+        try:
+            flown = flight and _flight(bundle, flight, launcher, out, repo, by, pin, done, heavy)
+        except Crashed as e:
+            out.append(str(e))
+            relaunch(bundle, flight[0], launcher, out, repo)
+            flown = True
+        if flown:
+            return 0, out
+        if not flight:
             settle(bundle, 'files', out, repo, by)
         while True:                               # compose, then an agent or a stop
             n = next_step(bundle)

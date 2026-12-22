@@ -207,7 +207,7 @@ class Harmless(Base):
         self.assertEqual(len(n), 3)
 
     def test_starting_it_never_raises(self):
-        with mock.patch.object(P, 'local_settings', side_effect=ValueError('no JSON')), \
+        with mock.patch.object(P.C, 'values', side_effect=ValueError('no JSON')), \
                 self.assertLogs('mapgen.progress', 'WARNING'):
             self.assertIsNone(P.start(mock.Mock(root='/nowhere'), 'cartographer', 'abc'))
 

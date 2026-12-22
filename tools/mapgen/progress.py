@@ -30,8 +30,8 @@ model call ({kind: call, at, role, round, part, model, ms, cost_usd, ok, error})
 (its own sentence; `commit` null when no file changed). The calls' cost is never part of the
 role's own. It is archived with the run.
 
-local.settings.json: `progressEvery` (seconds, default 60; 0: no timer) and `progressModel` (default claude-haiku-5-5;
-false: no model calls, only counted notes).
+Settings (config.py): `progressEvery` (seconds; 0: no timer) and `progressModel` (false: no model calls,
+only counted notes).
 """
 import collections
 import contextlib
@@ -47,12 +47,11 @@ import tempfile
 import time
 
 from . import sandgit as SG
-from .bundle import local_settings
+from . import config as C
 
 log = logging.getLogger('mapgen.progress')
 
 FILE = 'progress.jsonl'
-EVERY, MODEL = 60, 'claude-haiku-5-5'
 REFS = SG.PROGRESS
 TIMEOUT = 30                                # seconds a model call may take
 GIT_TIMEOUT = 60                            # seconds one git command of the timer may take
@@ -552,9 +551,17 @@ def watch(timer, every, look=LOOK):
 
 def settings(repo='.'):
     """(seconds between two looks, 0 for none; the notes' model, None for counted notes)."""
-    st = local_settings(repo)
-    every, model = st.get('progressEvery', EVERY), st.get('progressModel', MODEL)
-    return max(0.0, float(every or 0)), (MODEL if model is True else model or None)
+    got = C.values(repo)
+    every, model = (got[k][0] for k in ('progressEvery', 'progressModel'))
+    return float(every or 0), model or None
+
+
+def say(bundle, role, e, note, doing):
+    """A line of mg's own among the notes of the role's run `e`. Never a reason to stop."""
+    with contextlib.suppress(OSError):
+        with open(os.path.join(bundle.root, FILE), 'a', encoding='utf-8') as fh:
+            fh.write(json.dumps({'kind': 'note', 'at': round(time.time(), 1), 'role': role, 'round': e.get('round', 1),
+                                 'part': e.get('part', 1), 'note': note, 'doing': doing, 'by': 'mg'}) + '\n')
 
 
 def start(bundle, role, base, repo='.'):

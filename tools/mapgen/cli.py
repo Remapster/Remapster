@@ -26,7 +26,7 @@ geometry (`view -h`). `tone <map>` shows or sets the three heights its floor col
 the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
 run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps people's notes and the findings,
-and `doctor` says what this machine lacks for a run. Writes under the work root,
+`stop <map>` ends a run's agent on purpose, `doctor` says what this machine lacks for a run, and `config` shows the pipeline's settings and who has the places. Writes under the work root,
 zones/ and docs/mapgen/sheets/, plus the generated section of metadata/ornaments/<map>.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
 """
@@ -243,6 +243,9 @@ def start_ui():
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ['config']:
+        from . import config
+        return config.main(argv[1:])
     if 'doctor' not in argv:                      # it changes nothing, and says what is wrong with the settings
         write_readme()
     if argv[:1] == ['extract']:
@@ -267,7 +270,7 @@ def main(argv=None):
     p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
-                                                'archive', 'doctor', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
+                                                'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
                                                 'trim'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
@@ -436,6 +439,12 @@ def main(argv=None):
         for m in a.maps:
             print_next(Bundle(m))
         return 0
+    if a.stage in ('advance', 'run', 'wait'):
+        from . import config
+        try:
+            config.values()
+        except config.Bad as e:
+            raise SystemExit(str(e)) from None
     if a.stage == 'advance':
         from . import advance, run
         if len(a.maps) != 1:
@@ -449,6 +458,12 @@ def main(argv=None):
         if len(a.maps) != 2 or not a.agent_id:
             p.error('run note <map> --role R --agent-id ID')
         run.note_agent(Bundle(a.maps[1]), a.role, a.agent_id)
+        return 0
+    if a.stage == 'stop':
+        from . import run
+        if len(a.maps) != 1:
+            p.error('stop <map>: end its agent on purpose, with no retry')
+        print(run.stop(Bundle(a.maps[0])))
         return 0
     if a.stage in ('run', 'wait'):
         from . import run

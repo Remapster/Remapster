@@ -195,7 +195,7 @@ class GitTests(Sandbox):
         sandbox.build(self.b, self.repo.root, pin=False)                          # a refresh: new inputs
         sandbox.set_start(self.b, 'cartographer', self.folder, self.repo.root)
 
-        class Launcher:
+        class Launcher(advance.ByHand):
             def launch(self, *a):
                 pass
         advance.launch(self.b, 'cartographer', Launcher(), [], self.repo.root)
