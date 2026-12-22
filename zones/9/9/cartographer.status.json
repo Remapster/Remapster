@@ -19,6 +19,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "654dccba159bb49a17d9d5e35f83cb4f4a417760",
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "27ab0ef9458bccca7f4dcb0777380a19a823ad7b",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -60,8 +78,8 @@
    "at": "2026-12-22"
   },
   {
-   "id": "openings-full-width",
-   "text": "Where a corridor meets a square room the geometry narrows to a doorway about 10 px wide. The corridors are drawn open at their full width there, as on the game's map. The thin gap between room and corridor walls is closed to one line.",
+   "id": "doorways-measured",
+   "text": "By the note narrow-doorways, the nine doorways between corridors and rooms are drawn at their measured width of 10 px, with a short wall on each side, although the game's map draws them open at full width. The south square room has no such narrowing in the data (its corridor and its west arch are open at full width), and the southwest wing has no data here, so both stay open at full width.",
    "applies_to": {
     "box": [
      836,
@@ -130,6 +148,22 @@
    },
    "outputs": {
     "drawing.svg": "581bae5b69235fded5d1826fc0e3d6fb8af1e8a0"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "654dccba159bb49a17d9d5e35f83cb4f4a417760",
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "27ab0ef9458bccca7f4dcb0777380a19a823ad7b",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   },
+   "outputs": {
+    "drawing.svg": "73bd1c33c6a02eeb5f6338a0588df02f6b2995cb"
    }
   }
  ]
