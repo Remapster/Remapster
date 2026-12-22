@@ -339,5 +339,60 @@ class PureTests(unittest.TestCase):
         self.assertTrue(Point(1.1, 510.9).within(cf.mask_polygon(i, j)))
 
 
+    def test_along_is_line_interpolate_point_to_the_bit(self):
+        rng = np.random.default_rng(3)
+        ring = np.cumsum(rng.normal(0, 3, (400, 2)), axis=0)
+        ring = np.vstack([ring, ring[5:6], ring[:1]])          # a repeated vertex (a zero-length segment) and closed
+        line = LineString(ring)
+        dist = np.r_[0.0, rng.uniform(0, line.length, 3000), line.length, line.length + 1,
+                     np.linspace(0, line.length, 500)]
+        want = shapely.get_coordinates(shapely.line_interpolate_point(line, dist))
+        self.assertTrue(np.array_equal(walkable.along(np.asarray(line.coords), dist), want))
+
+
+    def test_level_of_piece_takes_each_piece_majority(self):
+        rng = np.random.default_rng(4)
+        piece, level = rng.integers(0, 40, 5000), rng.integers(0, 6, 5000).astype(np.int16)
+        sel = rng.random(5000) < 0.8
+        pairs, cnt = np.unique(np.stack([piece[sel], level[sel]], axis=1), axis=0, return_counts=True)
+        pairs = pairs[np.lexsort((-cnt, pairs[:, 0]))]
+        want = np.zeros(int(piece[sel].max()) + 1, np.int64)
+        first = np.r_[True, pairs[1:, 0] != pairs[:-1, 0]]
+        want[pairs[first, 0]] = pairs[first, 1]                 # np.unique over rows, as before the int64 keys
+        got = walkable.level_of_piece({'main_piece': piece, 'main_level': level}, sel)
+        self.assertEqual(got.tolist(), want.tolist())
+
+
+    def test_components_numbered_in_label_order(self):
+        rng = np.random.default_rng(5)
+        n = 3000
+        nbr = np.where(rng.random((n, 4)) < 0.3, rng.integers(0, n, (n, 4)), -1)
+        s, sel = {'y': np.zeros(n), 'nbr': nbr}, rng.random(n) < 0.6
+        lab, size = reach.components(s, sel)
+        from scipy.sparse import csr_matrix
+        from scipy.sparse.csgraph import connected_components
+        src, dst = np.repeat(np.arange(n), 4), nbr.ravel()
+        e = (dst >= 0) & sel[src] & sel[np.maximum(dst, 0)]
+        _, raw = connected_components(csr_matrix((np.ones(e.sum()), (src[e], dst[e])), shape=(n, n)), directed=False)
+        uniq, inv = np.unique(raw[sel], return_inverse=True)  # the numbering before: np.unique's inverse
+        self.assertEqual(lab[sel].tolist(), inv.tolist())
+        self.assertTrue(np.all(lab[~sel] == -1))
+        self.assertEqual(size.tolist(), np.bincount(inv, minlength=len(uniq)).tolist())
+
+
+    def test_span_cache_reads_back_as_numpy_wrote_it(self):
+        from tools.mapgen import bake
+        arrays = {'i': np.arange(7, dtype=np.int32), 'h': np.array([0.5, np.nan, -2.0]), 'ok': np.array([True, False]),
+                  'name': np.array(['main', 'sa408']), 'nbr': np.arange(12).reshape(3, 4), 'cs': np.float64(0.25)}
+        with tempfile.TemporaryDirectory() as d:
+            bake.save_spans(f'{d}/ours.npz', arrays)
+            np.savez_compressed(f'{d}/numpy.npz', **arrays)
+            with np.load(f'{d}/ours.npz') as a, np.load(f'{d}/numpy.npz') as b:
+                self.assertEqual(a.files, b.files)
+                for k in b.files:
+                    self.assertEqual(a[k].dtype, b[k].dtype)
+                    self.assertTrue(np.array_equal(a[k], b[k], equal_nan=a[k].dtype.kind == 'f'), k)
+
+
 if __name__ == '__main__':
     unittest.main()

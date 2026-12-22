@@ -32,6 +32,18 @@ WEBP = {'format': 'WEBP', 'lossless': True, 'exact': True, 'method': 1}
 TEXTURE = {**WEBP, 'quality': 0}
 
 
+NPZ_LEVEL = 1               # zlib level of the npz caches: 6, numpy's, takes 14 s on 111's spans for 10% less disk
+
+
+def write_npz(path, **arrays):
+    """np.savez_compressed at NPZ_LEVEL: the same arrays, read back by np.load."""
+    import zipfile
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=NPZ_LEVEL) as z:
+        for k, v in arrays.items():
+            with z.open(f'{k}.npy', 'w', force_zip64=True) as fh:
+                np.lib.format.write_array(fh, np.asanyarray(v), allow_pickle=False)
+
+
 def atomic_write(path, data):
     """Write bytes or text to path through a temporary file and a rename."""
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)

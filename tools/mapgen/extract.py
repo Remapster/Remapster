@@ -546,10 +546,15 @@ def survey(bundle, sp, per, trim):
     for src in np.unique(sp['source'][pick]):
         sel = pick & (sp['source'] == src)
         cf = CellFrame(B.load_spans(bundle.path('nav', f'{src}.spans.npz')), frame)
+        at = np.flatnonzero(sel)                    # the piece's spans are among these: test only them, in its box
+        su, sv = sp['u'][at], sp['v'][at]
         for poly in polygons(cf.mask_polygon(sp['i'][sel], sp['j'][sel])):
             if poly.area / (Y * Y) < FLOOR_MIN:
                 continue
-            inside = sel & shapely.contains_xy(poly.buffer(0.01 * Y), sp['u'], sp['v'])
+            grown = poly.buffer(0.01 * Y)
+            x0, y0, x1, y1 = grown.bounds
+            inbox = np.flatnonzero((su >= x0) & (su <= x1) & (sv >= y0) & (sv <= y1))
+            inside = at[inbox[shapely.contains_xy(grown, su[inbox], sv[inbox])]]
             h = sp['h'][inside]
             pieces.append({'geom': poly, 'src': str(src), 'h': [round(float(h.min()), 2), round(float(h.max()), 2)],
                            'mid': float(np.median(h)), 'water': bool(sp['water'][inside].mean() > 0.5),
@@ -559,11 +564,12 @@ def survey(bundle, sp, per, trim):
         p['sub_area'] = int(p['src'][2:]) if p['src'] != 'main' else next(
             (f['properties']['sub_area'] for f in rooms if f['geometry'].intersection(g).area > 0.5 * g.area
              and f['properties']['h'][0] - near <= mid <= f['properties']['h'][1] + near), None)
-        touch = {}
+        touch, grown = {}, None
         for f in levels:
             lo, hi = f['properties']['h']
             if lo - near <= mid <= hi + near:
-                a = f['geometry'].intersection(g.buffer(Y)).area
+                grown = g.buffer(Y) if grown is None else grown       # once a piece, not once a level piece
+                a = f['geometry'].intersection(grown).area
                 if a > 0:
                     touch[f['properties']['level']] = touch.get(f['properties']['level'], 0.0) + a
         p['level'] = max(touch, key=touch.get) if touch else 0
@@ -930,7 +936,8 @@ def summary_text(summs, tot=None, rooms=None):
 
 def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=None, rooms=True):
     """Coverage of every layer of `trim` (default zones' trim.json) and overall: (text, report dict, per-layer
-    (status, hider, render)). `rooms`: with the room table. `keep`, a dict, gets all of it, for a `build` of the same trim."""
+    (status, hider, visible, (render colour, None, None))). `rooms`: with the room table. `keep`, a dict, gets all
+    of it, for a `build` of the same trim."""
     from .texture import context
     frame = bundle.frame()
     sc = sc or scene(bundle, client)
@@ -942,12 +949,20 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=N
     try:
         h_all = bare_heights(sc, sp, frame, ctx) if trim['layers'] else None
         for lay in trim['layers']:
-            s, st, hd, vis, rend = coverage(sc, lay, sp, frame, ctx, h_all=h_all)
+            s, st, hd, vis, (rgb, _, _) = coverage(sc, lay, sp, frame, ctx, h_all=h_all)
             summs.append(s)
-            per[lay['name']] = (st, hd, vis, rend)
+            per[lay['name']] = (st, hd, vis, (rgb, None, None))      # build draws the colour; the rest is 134 MB
     finally:
         if own:
             ctx.release()
+    text, report = cover_report(bundle, sc, sp, per, trim, summs, rooms)
+    if keep is not None:
+        keep.update(trim=trim, sc=sc, sp=sp, text=text, report=report, per=per)
+    return text, report, per
+
+
+def cover_report(bundle, sc, sp, per, trim, summs, rooms=True):
+    """cover_all's (text, report) from its per-layer runs and summaries. The rooms are walkable.geojson's."""
     tot = overall(sp, [v[0] for v in per.values()])
     un = ~sp['reached']
     seen = np.any([v[2] for v in per.values()], axis=0) if per else np.zeros(len(un), bool)
@@ -961,9 +976,7 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=N
     report['notfloor_u2'] = round(sp.get('notfloor_reached', 0) * sp['cell_u2'], 1)
     text = summary_text(summs, tot, report.get('rooms')) + NF.text(report['notfloor']) + \
         f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}'
-    if keep is not None:
-        keep.update(trim=trim, sc=sc, sp=sp, text=text, report=report, per=per)
-    return text, report, per
+    return text, report
 
 
 # ---- build ---------------------------------------------------------------------------------------------------------
@@ -980,7 +993,7 @@ def build(bundle, client=None, measured=None):
     if not trim['layers']:
         raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no layers')
     redone = NF.refresh(bundle, trim)          # the data's floor without what is not floor, before anything reads it
-    if redone or not measured or measured['trim'] != trim:
+    if not measured or measured['trim'] != trim:
         measured = None
     sc = measured['sc'] if measured else scene(bundle, client)
     sp = measured['sp'] if measured else floor_spans(bundle, trim, sc)
@@ -995,6 +1008,8 @@ def build(bundle, client=None, measured=None):
     try:
         text, report, per = [measured[k] for k in ('text', 'report', 'per')] if measured else \
             cover_all(bundle, sc=sc, sp=sp, ctx=ctx)
+        if measured and redone:     # the spans and renders do not read walkable.geojson; only the rooms do
+            text, report = cover_report(bundle, sc, sp, per, trim, report['layers'])
         by_name = {s['layer']: s for s in report['layers']}
         with imgio.Encoders() as encoders:                       # one layer's maps encode while the next is drawn
             finish = []

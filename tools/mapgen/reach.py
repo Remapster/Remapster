@@ -4,6 +4,7 @@ water components. Pure functions over the span arrays from bake.py, plus the sta
 Span arrays (bake.read_spans): i, j (cell), y (floor, ch units above bmin[1]), h (headroom), area (1 floor,
 3 water), nbr (N, 4) linked neighbour per direction, bmin, cs, ch, width, height; obstacles oi, oj, obot, otop.
 """
+import functools
 import math
 import time
 from dataclasses import dataclass
@@ -11,6 +12,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from . import bake as B
+from .imgio import write_npz
 from .params import cell_u2
 
 DIRS = ((-1, 0), (0, 1), (1, 0), (0, -1))   # Recast directions: (di, dj) for 0 -x, 1 +n, 2 +x, 3 -n
@@ -74,6 +76,11 @@ class Columns:
         self.key = cell_key(s, s['i'], s['j'])
         assert np.all(np.diff(self.key) >= 0), 'spans not in cell order'
 
+    @functools.cached_property
+    def fh(self):
+        """floor_h of the spans, once for every lookup through these columns."""
+        return floor_h(self.s)
+
     def range(self, i, j):
         ok = (i >= 0) & (i < self.s['width']) & (j >= 0) & (j < self.s['height'])
         k = cell_key(self.s, np.where(ok, i, 0), np.where(ok, j, 0))
@@ -82,11 +89,11 @@ class Columns:
         return lo, hi
 
 
-def box_spans(s, box, grow=1.0, vwin=2.0, mask=None):
+def box_spans(s, box, grow=1.0, vwin=2.0, mask=None, geo=None):
     """Spans inside a box grown by `grow` horizontally, within its height window grown by `vwin`. In each column only
-    the span nearest the box centre's height is kept (SPEC 6.3 flood step 1)."""
-    x, n = centres(s)
-    fh = floor_h(s)
+    the span nearest the box centre's height is kept (SPEC 6.3 flood step 1). `geo`: (centres x, n, floor_h) of the
+    bake, when the caller asks for many boxes."""
+    x, n, fh = geo or (*centres(s), floor_h(s))
     pad = math.hypot(box.size[0], box.size[2]) / 2 + grow + s['cs']
     cand = np.flatnonzero((np.abs(x - box.x) <= pad) & (np.abs(n - box.n) <= pad))
     if mask is not None:
@@ -236,12 +243,14 @@ def components(s, sel, same=None):
     from scipy.sparse import csr_matrix
     from scipy.sparse.csgraph import connected_components
     g = csr_matrix((np.ones(len(src), np.int8), (src, dst)), shape=(n, n))
-    _, lab = connected_components(g, directed=False)
-    lab = np.where(sel, lab, -1)
-    uniq, inv = np.unique(lab[sel], return_inverse=True)
+    k, lab = connected_components(g, directed=False)
+    lab = lab[sel]
+    present = np.zeros(k, bool)
+    present[lab] = True
+    inv = (np.cumsum(present) - 1)[lab]          # np.unique's inverse, without its sort of every span
     out = np.full(n, -1, np.int64)
     out[sel] = inv
-    return out, np.bincount(inv, minlength=len(uniq))
+    return out, np.bincount(inv, minlength=int(present.sum()))
 
 
 def relabel_small(s, sel, level, min_cells):
@@ -314,28 +323,30 @@ def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True):
     dry = s['area'] == B.AREA_FLOOR
     seeds_info = []
     if reach_on:
+        geo = (*centres(s), floor_h(s))         # once for all the boxes; let go before the flood
         stop = np.zeros(n, bool)
         for b in boxes:
             if b.kind == 'z':
-                stop[box_spans(s, b, grow=0.0, mask=ok)] = True
+                stop[box_spans(s, b, grow=0.0, mask=ok, geo=geo)] = True
         seeds = []
         for b in boxes:
             if b.kind in '_m@es':
-                sp = box_spans(s, b, mask=ok)
+                sp = box_spans(s, b, mask=ok, geo=geo)
                 seeds.append(sp)
                 seeds_info.append({'id': b.id, 'kind': b.kind, 'spans': int(len(sp)),
-                                   'h': round(float(np.median(floor_h(s)[sp])), 2) if len(sp) else None,
+                                   'h': round(float(np.median(geo[2][sp])), 2) if len(sp) else None,
                                    'box_h': round(b.h, 2)})
         fallback = None
         if not any(len(sp) for sp in seeds):
             # No door, sub-area, lift, event or capture seed (fields with zone lines only): the player arrives
             # through the zone lines, so their spans seed and spread.
-            seeds = [box_spans(s, b, grow=0.0, mask=ok) for b in boxes if b.kind == 'z']
+            seeds = [box_spans(s, b, grow=0.0, mask=ok, geo=geo) for b in boxes if b.kind == 'z']
             seeds_info += [{'id': b.id, 'kind': 'z', 'spans': int(len(sp)), 'h': round(float(np.median(
-                floor_h(s)[sp])), 2) if len(sp) else None, 'box_h': round(b.h, 2)}
+                geo[2][sp])), 2) if len(sp) else None, 'box_h': round(b.h, 2)}
                 for b, sp in zip([b for b in boxes if b.kind == 'z'], seeds)]
             stop[:] = False
             fallback = 'zone lines seed'
+        del geo
         src, dst = graph_edges(s, params, ok, stop, [b for b in boxes if b.kind == '_'])
         reached, seed_of = flood(n, src, dst, np.concatenate(seeds) if seeds else [])
     else:
@@ -404,7 +415,9 @@ def build(bundle, client, settings):
         mine = [b for b in boxes if b.kind == 'm' and b.param == sa]
         # doors that touch its m boxes, and doors whose box holds its floor (inner doors between rooms, which
         # touch no m box: 245's _6td and _6te in shop 455)
-        doors = [d for d in boxes if d.kind == '_' and (any(d.touches(m) for m in mine) or len(box_spans(s, d)))]
+        geo = (*centres(s), floor_h(s))
+        doors = [d for d in boxes
+                 if d.kind == '_' and (any(d.touches(m) for m in mine) or len(box_spans(s, d, geo=geo)))]
         a, sm = flood_bake(s, params, mine + doors, area)
         if not a['reached'].any():
             # the m boxes straddle the doorway; fall back to every floor span of the bake (interiors are closed rooms)
@@ -412,7 +425,7 @@ def build(bundle, client, settings):
             sm['fallback'] = 'all floor'
         out.update({f'sa{sa}_{k}': v for k, v in a.items()})
         summaries[f'sa{sa}'] = sm
-    np.savez_compressed(bundle.path('nav', 'reach.npz'), **out)
+    write_npz(bundle.path('nav', 'reach.npz'), **out)
     bundle.write_json(summaries, 'nav', 'reach.json')
     bundle.log('reach', t0, reached=summary['reached'], spans=summary['spans'], pieces=summary['pieces'],
                relabelled=summary['relabelled'], unreached=summary['unreached_components'],

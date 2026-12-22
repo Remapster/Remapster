@@ -134,7 +134,7 @@ def default_line_class(theme_kind, side='void'):
 def nearest_in_columns(s, cols, i, j, h, target, limit=np.inf):
     """Per query: the `target` span in column (i, j) whose floor is nearest h, within limit; -1 if none."""
     lo, hi = cols.range(i, j)
-    fh = R.floor_h(s)
+    fh = cols.fh
     n = len(fh)
     best = np.full(len(lo), -1, np.int64)
     bestd = np.full(len(lo), np.inf)
@@ -147,21 +147,25 @@ def nearest_in_columns(s, cols, i, j, h, target, limit=np.inf):
     return best
 
 
-def assign(s, tri3d, label, target, climb, min_share=0.1):
+def assign(s, tri3d, label, target, climb, min_share=0.1, cols=None):
     """Triangles to labels through their cell samples (a `target` span within climb of the triangle in the sample's
     column). Returns (majority label per triangle, -1 when under half the samples hit; hit share; and the
     (triangle, label) pairs that hold at least min_share of a kept triangle's samples). A large triangle that spans
     several pieces belongs to each of them; each piece's fill is clipped to its own cells afterwards."""
     org = (s['bmin'][0], s['bmin'][2])
     t, r, c, z = cover(tri3d[:, :, :2], tri3d[:, :, 2], (s['height'], s['width']), org, s['cs'], centroids=True)
-    sp = nearest_in_columns(s, R.Columns(s), c, r, z, target, climb)
+    sp = nearest_in_columns(s, cols or R.Columns(s), c, r, z, target, climb)
     total = np.bincount(t, minlength=len(tri3d))
     hit = sp >= 0
     share = np.bincount(t[hit], minlength=len(tri3d)) / np.maximum(total, 1)
     out = np.full(len(tri3d), -1, np.int64)
     pairs = np.zeros((0, 2), np.int64)
     if hit.any():
-        uniq, cnt = np.unique(np.stack([t[hit], label[sp[hit]]], axis=1), axis=0, return_counts=True)
+        lab = label[sp[hit]].astype(np.int64)
+        l0 = int(lab.min())
+        n = int(lab.max()) - l0 + 1                 # one int64 key per (triangle, label), sorted as the pairs
+        keys, cnt = np.unique(t[hit].astype(np.int64) * n + (lab - l0), return_counts=True)
+        uniq = np.stack([keys // n, keys % n + l0], axis=1)
         order = np.lexsort((-cnt, uniq[:, 0]))
         uniq, cnt = uniq[order], cnt[order]
         first = np.r_[True, uniq[1:, 0] != uniq[:-1, 0]]
@@ -280,7 +284,7 @@ def low_floor(s, cols, i, j, f, climb, agent_height):
     """Per query: a span in column (i, j) whose floor lies between climb and the agent height above f: the top of
     something too high to step onto and too low to pass under (a fence or kerb wall with a flat top)."""
     lo, hi = cols.range(i, j)
-    fh = R.floor_h(s)
+    fh = cols.fh
     out = np.zeros(len(f), bool)
     for off in range(int((hi - lo).max(initial=0))):
         q = np.minimum(lo + off, len(fh) - 1)
@@ -292,7 +296,7 @@ def border_key(i, j, d):
     return {0: (i - 1, j, 'x'), 2: (i, j, 'x'), 3: (i, j - 1, 'n'), 1: (i, j, 'n')}[d]
 
 
-def inner_edges(s, sel, level, params):
+def inner_edges(s, sel, level, params, cols=None):
     """SPEC 6.4 step 5 inner edges over the selected (reached dry) spans.
 
     (a) step: the span has no link toward a neighbour column that holds a selected span more than climb away (the
@@ -302,8 +306,8 @@ def inner_edges(s, sel, level, params):
 
     Returns (edge records {i, j, d, level, side, h, type}, wall cells (i, j))."""
     climb, ah = params['climb'], params['agent_height']
-    fh = R.floor_h(s)
-    cols = R.Columns(s)
+    cols = cols or R.Columns(s)
+    fh = cols.fh
     obst = Obstacles(s)
     idx = np.flatnonzero(sel)
     found = {}
@@ -349,7 +353,7 @@ def inner_edges(s, sel, level, params):
 def nearest_far(s, cols, i, j, h, target, climb):
     """Per query: the target span in column (i, j) more than climb from h and nearest to it; -1 if none."""
     lo, hi = cols.range(i, j)
-    fh = R.floor_h(s)
+    fh = cols.fh
     n = len(fh)
     best = np.full(len(lo), -1, np.int64)
     bestd = np.full(len(lo), np.inf)
@@ -383,15 +387,16 @@ def classify_sides(ring, s, sel, cf, params, inside_h, obst=None, cols=None):
     step = cf.mu
     count = max(int(line.length / step), 4)
     dist = np.linspace(0, line.length, count, endpoint=False)
-    pts = shapely.get_coordinates(shapely.line_interpolate_point(line, dist))
-    nxt = shapely.get_coordinates(shapely.line_interpolate_point(line, np.minimum(dist + step / 2, line.length)))
+    coords = np.asarray(line.coords)
+    pts = along(coords, dist)
+    nxt = along(coords, np.minimum(dist + step / 2, line.length))
     tan = nxt - pts
     tan /= np.maximum(np.linalg.norm(tan, axis=1, keepdims=True), 1e-9)
     normal = np.stack([tan[:, 1], -tan[:, 0]], axis=1)
     poly = Polygon(ring)
     test = pts + normal * step * 0.5
     normal[shapely.contains_xy(poly, test[:, 0], test[:, 1])] *= -1
-    fh = R.floor_h(s)
+    fh = cols.fh
     ii, ij = cf.cell_of(*(pts - normal * step * 0.5).T)
     q = nearest_in_columns(s, cols, ii, ij, np.full(len(pts), inside_h), sel)
     f = np.where(q >= 0, fh[np.maximum(q, 0)], inside_h)
@@ -423,6 +428,24 @@ def classify_sides(ring, s, sel, cf, params, inside_h, obst=None, cols=None):
             if seg.geom_type == 'LineString' and seg.length > 0:
                 out.append((str(side[start]), seg))
             start = k
+    return out
+
+
+def along(coords, dist):
+    """The points at distances 0 <= dist <= length along a line: shapely.line_interpolate_point to the bit, but GEOS
+    walks the line from its start for every distance, which is quadratic on a long ring (111's glacier)."""
+    d = np.diff(coords, axis=0)
+    seg = np.sqrt(d[:, 0] * d[:, 0] + d[:, 1] * d[:, 1])
+    end = np.cumsum(seg)                            # summed in order, as GEOS sums them
+    k = np.searchsorted(end, dist, 'right')         # the first segment that ends past the distance
+    out = np.repeat(coords[-1:], len(dist), axis=0)  # past the last one: the line's end
+    on = (k < len(seg)) & (dist > 0)
+    k = k[on]
+    with np.errstate(divide='ignore', invalid='ignore'):
+        frac = (dist[on] - np.where(k > 0, end[k - 1], 0.0)) / seg[k]
+    p0, p1 = coords[k], coords[k + 1]
+    out[on] = np.where((frac <= 0)[:, None], p0, np.where((frac >= 1)[:, None], p1, (p1 - p0) * frac[:, None] + p0))
+    out[dist <= 0] = coords[0]
     return out
 
 
@@ -497,7 +520,10 @@ def level_of_piece(rc, sel):
     p, lev = rc['main_piece'][sel], rc['main_level'][sel]
     out = np.zeros(int(p.max(initial=-1)) + 1, np.int64)
     if len(p):
-        pairs, cnt = np.unique(np.stack([p, lev], axis=1), axis=0, return_counts=True)
+        p0, l0 = int(p.min()), int(lev.min())
+        n = int(lev.max()) - l0 + 1                 # one int64 key per (piece, level), sorted as the pairs
+        keys, cnt = np.unique((p.astype(np.int64) - p0) * n + (lev - l0), return_counts=True)
+        pairs = np.stack([keys // n + p0, keys % n + l0], axis=1)
         order = np.lexsort((-cnt, pairs[:, 0]))
         pairs = pairs[order]
         first = np.r_[True, pairs[1:, 0] != pairs[:-1, 0]]
@@ -608,10 +634,11 @@ def build(bundle):
     main = B.load_spans(bundle.path('nav', 'main.spans.npz'))
     rc = R.load(bundle)
     cf = CellFrame(main, frame)
+    cols = R.Columns(main)                          # the main bake's lookups, for every step below
     idx, tri2d, off_frame = map_floor(tris, frame)
     source, terrain = tris['source'][idx], tris['terrain'][idx]
     water = terrain == params['water_terrain']
-    fh = R.floor_h(main)
+    fh = cols.fh
     seen = set()
     feats, edges = [], []
     off, listed = NF.by_bake(bundle)                  # what the trim and the notes say is not floor (notfloor.py)
@@ -622,22 +649,22 @@ def build(bundle):
     zsel = np.flatnonzero((source == 0) & ~water)
     zt3 = tri3d_of(tris, idx[zsel])
     reached_dry = rc['main_reached'] & (main['area'] == B.AREA_FLOOR) & ~off_main
-    piece_of, _, pairs = assign(main, zt3, rc['main_piece'], reached_dry, climb)
+    piece_of, _, pairs = assign(main, zt3, rc['main_piece'], reached_dry, climb, cols=cols)
     reach_off = params['reach'] == 'off'
     if reach_off:
         piece_of = nearest_piece(tri2d[zsel], piece_of)
         if off_main.any():
-            piece_of[assign(main, zt3, np.zeros(len(fh), np.int64), off_main, climb)[0] >= 0] = -1
+            piece_of[assign(main, zt3, np.zeros(len(fh), np.int64), off_main, climb, cols=cols)[0] >= 0] = -1
         pairs = np.stack([np.arange(len(piece_of)), piece_of], axis=1)[piece_of >= 0]
     summary['triangles'] = {'floor': int(len(zsel)), 'kept': int((piece_of >= 0).sum()),
                             'dropped': int((piece_of < 0).sum()), 'off_frame': off_frame}
     kept = piece_of >= 0
+    piece_levels = level_of_piece(rc, reached_dry)
     np.savez_compressed(bundle.path('geometry', 'kept.npz'), tri=idx[zsel][kept], piece=piece_of[kept],
-                        level=level_of_piece(rc, reached_dry)[piece_of[kept]])
-    edge_recs, (wi, wj) = inner_edges(main, reached_dry, rc['main_level'], params)
+                        level=piece_levels[piece_of[kept]])
+    edge_recs, (wi, wj) = inner_edges(main, reached_dry, rc['main_level'], params, cols)
     walls = wall_polygon(cf, wi, wj, params['min_wall'])
     pieces = np.where(off_main, -1, rc['main_piece'])
-    piece_levels = level_of_piece(rc, reached_dry)
     by_level = {}
     for p, lev, sel, cells, poly in piece_polygons(pairs, piece_of, pieces, piece_levels, tri2d[zsel], reach_off,
                                                   params):
@@ -659,7 +686,7 @@ def build(bundle):
     wsel = np.flatnonzero((source == 0) & water)
     if len(wsel):
         wt3 = tri3d_of(tris, idx[wsel])
-        comp_of, _, _ = assign(main, wt3, rc['main_water'], main['area'] == B.AREA_WATER, climb)
+        comp_of, _, _ = assign(main, wt3, rc['main_water'], main['area'] == B.AREA_WATER, climb, cols=cols)
         touch_comp = {int(c) for c in np.unique(rc['main_water'][rc['main_water_touch']]) if c >= 0}
         for c in sorted(set(comp_of[comp_of >= 0].tolist())):
             sel = comp_of == c
@@ -692,7 +719,7 @@ def build(bundle):
         poly = union_polygon(tri2d[sel][keep], params)
         hs = h_range(t3[keep])
         # G6: interior floor that duplicates reached street floor (same place, within climb), not just 2D overlap
-        _, dup, _ = assign(main, t3[keep], np.zeros(len(main['y']), np.int64), reached_dry, climb)
+        _, dup, _ = assign(main, t3[keep], np.zeros(len(main['y']), np.int64), reached_dry, climb, cols=cols)
         summary['interiors'].append({'sub_area': int(sa), 'reached_spans': int(rd.sum()),
                                      'triangles': int(sel.sum()), 'kept': int(keep.sum()),
                                      'area_u2': round(poly.area, 1), 'h': hs,
@@ -724,7 +751,7 @@ def build(bundle):
                    for ln in merge_segments(segs, params['simplify'], params['min_inner_edge'])]
     near_inner = shapely.union_all([ln for *_, ln in inner_lines]).buffer(cf.mu + params['close']) \
         if inner_lines else Polygon()
-    obst, cols = Obstacles(main), R.Columns(main)
+    obst = Obstacles(main)
     outline_all = []
     for f in [f for f in feats if f['properties']['kind'] == 'walkable']:
         p = f['properties']
