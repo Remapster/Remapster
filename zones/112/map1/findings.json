@@ -238,6 +238,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow now runs at y 1200 from x 1452 to about 1538, starting 12 px east of the road's open end at (1440, 1200). The words start past its tip and sit between the grid lines y=1088 and y=1216. For this the label's anchor moved from the zone line at (1344, 1168) to the road's end.",
+     "changed": [
+      "exit.zone_line:z340"
+     ]
     }
    ]
   }

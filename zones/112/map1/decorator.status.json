@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-21",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "45f9491aa004de6b869a3a1e2f41b1aeb4923208",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -28,10 +46,10 @@
    "text": "exits.json spells the exit Beaucidine Glacier. The game's map prints Beaucedine Glacier, and the label follows it. The source name should be corrected.",
    "applies_to": {
     "box": [
-     1530,
-     1108,
-     1794,
-     1204
+     1552,
+     1122,
+     1816,
+     1216
     ]
    },
    "for": [
@@ -122,6 +140,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-21"
+  },
+  {
+   "id": "beaucedine-anchor",
+   "text": "The Beaucedine label is anchored on the open end of the drawn road, not on the zone line at (1344, 1168) as in exits.json, so that its arrow leads on from the road. The words stand higher than the game's map prints them, to stay off the grid line y=1216.",
+   "applies_to": {
+    "box": [
+     1436,
+     1122,
+     1816,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
   }
  ],
  "pending": [
@@ -140,6 +176,23 @@
    "outputs": {
     "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
     "labels.json": "5ef4567ec0299a8708c0453e7150c9f66febbb50"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "45f9491aa004de6b869a3a1e2f41b1aeb4923208",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
+    "labels.json": "081449fe06f4fbee3be62fbba91decf6ed55df0c"
    }
   }
  ]
