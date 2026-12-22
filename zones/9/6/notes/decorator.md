@@ -6,3 +6,7 @@
 - No water, landmarks or room names: the game's map has none. Open drops stay plain, as on the game's map.
 
 Unsure of: the red drop mark is an addition to the game's map. The staircase to 9/5 and the lift have no labels, because the game's map prints none.
+
+# Round 2
+
+- The drawing changed only in its floor tone: the staircase of the east hall is now a little lighter. No line moved, so the decor, the label and the handoff stay as they were. Preview looked at again; the checks are clear.
