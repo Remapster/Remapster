@@ -19,6 +19,23 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -43,7 +60,7 @@
   },
   {
    "id": "terrace-passage",
-   "text": "The north terrace (72 yalm) lies over the passage that runs from the north bridge to the north corridor. The passage is dashed (walls-hidden); the arena wall crosses above it at y 656. The way is open below, and the gap in the terrace edge at y 697 is door _479 under the terrace, not a way onto it.",
+   "text": "The north terrace (72 yalm) lies over the passage that runs from the north bridge to the north corridor. The passage is dashed (walls-hidden) and open. The terrace edge at y 697 and the arena wall at y 656 cross above it on purpose: they are edges of the upper floor, no shut door. A door report on _479 is expected.",
    "applies_to": {
     "box": [
      980,
@@ -138,11 +155,11 @@
   },
   {
    "id": "nests",
-   "text": "Left out: the six nests on the south half of the arena wall and the buttresses under the long ramps. The floor runs on under the nests. They could be landmarks or decoration.",
+   "text": "Left out: the six nests on the south half of the arena wall. The floor runs on under them. They could be landmarks or decoration.",
    "applies_to": {
     "box": [
      912,
-     680,
+     744,
      1072,
      816
     ]
@@ -192,6 +209,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-22"
+  },
+  {
+   "id": "buttresses",
+   "text": "The three pointed outlines under each long ramp are solid rock buttresses, steep from the ground up to the ramp. Nobody walks on them; the bays between them are open ground.",
+   "applies_to": {
+    "box": [
+     930,
+     670,
+     1054,
+     708
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
   }
  ],
  "pending": [
@@ -208,6 +244,21 @@
    },
    "outputs": {
     "drawing.svg": "23cce0f904fbbfb95bf448d7fb7452c4d62e5d03"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   },
+   "outputs": {
+    "drawing.svg": "73ad5766262c665fca1abde39446f950f561410e"
    }
   }
  ]
