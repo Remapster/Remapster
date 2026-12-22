@@ -9,7 +9,7 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 
 ## You make, in `out/`
 
-- `drawing.svg`: the floorplan. It is there from the start, with the canvas, the styles and a group per room, or as your last drawing. Edit it in place.
+- `drawing.svg`: the floorplan. It is there from the start, with the canvas, the styles and a group per room, or as the last drawing. Edit it in place.
 - `handoff.json`: what later roles must know.
 - `notes.md`: for people. What you did with each note, what you moved or left out on purpose, what you are unsure of.
 - `replies.json`: an answer to each finding, when you have any.
@@ -104,7 +104,7 @@ The decorator and the reviewer see your drawing, not your reasons. Put in `hando
 
 ## Later rounds
 
-You keep your session and folder. Read the new message and look at what changed: `previous/` has the old inputs. If the surveyor ran again, the message says which traced lines changed; check those places. You run even with no findings, so that the drawing fits its inputs. Change what the findings and inputs ask for and leave the rest.
+You keep your session and folder until the run is over. Read the new message and look at what changed: `previous/` has the old inputs. If the surveyor ran again, the message says which traced lines changed; check those places. You run even with no findings, so that the drawing fits its inputs. Change what the findings and inputs ask for and leave the rest.
 
 Answer each finding in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides. `./mgpy svgq.py diff` lists what you changed.
 

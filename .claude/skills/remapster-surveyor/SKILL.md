@@ -104,7 +104,7 @@ The cartographer draws from your pictures and starts from your wall lines. Tell 
 
 ## Later rounds
 
-You keep your session and folder. Read the new message, then fix each finding in `out/trim.json` with as small a change as does it: a changed trim moves the ground under every later role. Answer each in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides. `./mg extract cover 246 --diff` compares the cover with your run before.
+You keep your session and folder until the run is over. Read the new message, then fix each finding in `out/trim.json` with as small a change as does it: a changed trim moves the ground under every later role. Answer each in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides. `./mg extract cover 246 --diff` compares the cover with your run before.
 
 ## Done
 

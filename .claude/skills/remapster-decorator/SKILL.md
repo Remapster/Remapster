@@ -9,7 +9,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 
 ## You make, in `out/`
 
-- `decor.svg`: water, landmarks and decorations. It is there from the start, with the drawing's groups, or as your last decor. Edit it in place.
+- `decor.svg`: water, landmarks and decorations. It is there from the start, with the drawing's groups, or as the last decor. Edit it in place.
 - `labels.json`: every label, the exits too. The format is in `skill/labels.md`.
 - `handoff.json`: what other roles must know.
 - `notes.md`: for people. What you did with each note, what you are unsure of.
@@ -87,7 +87,7 @@ If the floorplan is wrong, do not draw over it. Write it in `handoff.json` `for`
 
 ## Later rounds
 
-You keep your session and folder. Read the new message. The floorplan under your work has often changed, so you run even with no findings. When it changed, `previous/drawing.svg` is the old one: `./mgpy svgq.py diff previous/drawing.svg drawing.svg` lists the changes, `./mgpy svgq.py decor-vs-drawing` what of yours they touch.
+You keep your session and folder until the run is over. Read the new message. The floorplan under your work has often changed, so you run even with no findings. When it changed, `previous/drawing.svg` is the old one: `./mgpy svgq.py diff previous/drawing.svg drawing.svg` lists the changes, `./mgpy svgq.py decor-vs-drawing` what of yours they touch.
 
 Change what the findings and the drawing ask for and leave the rest. Answer each finding in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides.
 

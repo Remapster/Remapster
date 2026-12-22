@@ -33,7 +33,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 
 1. Read `round.json`, the notes, the brief and the open findings.
 2. Look at the whole map once, as a player who wants to find a way.
-3. Go through the cells. In reviews 1 and 8, every drawn cell. In between, and in the one review after a zone review, the changed cells (their neighbours are in the list), the place of every open finding, and of every new note and handoff. `START.md` lists them.
+3. Go through the cells. In reviews 1 and 8, and in the first of your session, every drawn cell. In the others, also in the one after a zone review, the changed cells (their neighbours are in the list), the place of every open finding, and of every new note and handoff. `START.md` lists them.
    - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` of every one. When the map raises a question, open `sheet.webp` beside it (heights, texture, the game's map) before you judge; mg counts only the map. If it says a picture FAILED, `./mgpy skill/cells.py blocks H-8` tries that one again; the others stay.
    - Read one picture per turn, and write its cells' words in `out/review-delta.json` at once. A picture you read before your context was compacted no longer counts: mg sends you back for it.
    - `./mgpy skill/cells.py --cells H-8` cuts `views/cells/H-8/`, the cell with its 8 neighbours (judge the middle one), with `roles.webp`, who drew what. `./mgpy skill/cells.py before H-8` draws the map as the last review saw it.
@@ -104,7 +104,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 
 ## Later rounds
 
-You keep your session and folder. Read the new message: it names the roles that ran and the cells that changed. `previous/` has the old files. If it lists entries as NOT TAKEN, send only those again, put right. If it sends you back for cells you did not look at, that is still the same review: look at them, keep what is in `review-delta.json` and add to it.
+You keep your session and folder until the run is over. Read the new message: it names the roles that ran and the cells that changed. `previous/` has the old files. If it lists entries as NOT TAKEN, send only those again, put right. If it sends you back for cells you did not look at, that is still the same review: look at them, keep what is in `review-delta.json` and add to it.
 
 ## Done
 
