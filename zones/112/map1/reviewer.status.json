@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-21",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
+      "drawing.svg": "a7163833d115a627cee2709a06fe941f30689115",
+      "labels.json": "5ef4567ec0299a8708c0453e7150c9f66febbb50",
+      "map.svg": "f37e28d668d3c7a901ca4e95af960c36fcfcdaff"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "G-8/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The upper cliff line loses its bend at (848, 1098)"
+      },
+      {
+       "id": "F002",
+       "agent": "compose",
+       "cell": "G-8/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Pale streaks lie on the open snow"
+      },
+      {
+       "id": "F003",
+       "agent": "cartographer",
+       "cell": "H-7/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "A short step on the north ledge has no line"
+      },
+      {
+       "id": "F004",
+       "agent": "cartographer",
+       "cell": "J-8/d1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The cliff line does not go on past the east tunnel's end"
+      },
+      {
+       "id": "F005",
+       "agent": "decorator",
+       "cell": "K-9/d3",
+       "severity": "med",
+       "category": "correctness",
+       "title": "The Beaucedine arrow does not lead on from its road"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 1: open for the roles: 1 med, 3 low, sent back from the cartographer"
+  }
+ ]
+}
