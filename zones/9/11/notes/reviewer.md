@@ -1,9 +1,9 @@
-# Review 1, map 9/11
+# Review 1 after note north-rooms-only, map 9/11
 
-No fault for a role. One low finding for the data: the exit to Beaucedine Glacier has no link.
+No new finding. F001 (no link for the exit to Beaucedine Glacier) is withdrawn: the note takes that exit off the map.
 
 Unsure of:
 
-- The west wing, the south-east wing, the second south room and the glacier passage are drawn from the game's map alone. This map's 3D data has nothing there, so their shapes, heights and doors could not be checked, and their openings are drawn as wide as the game's map has them.
-- The exits z09u, z09y and zi9c lead inside Pso'Xja and stand in passages. exits.json lists no label for them and the game's map marks nothing there, so the map says nothing about them. Someone who knows the zone may want a mark.
-- The three narrow doorways of the north rooms follow the measured floor; the game's map draws them as wide as the passage.
+- The far end of the north-east loop, east of x 1136, is left out. The note says "up to the warps" but does not name this piece. In 3D the floor goes on there and joins the two corridors. I read the note as the surveyor and the cartographer did.
+- The three corridors stop with a straight, open end at the warps, with no fade and no mark. The fade is drawn only on floor past an exit, and the note wants none there. A player may read the ends as unfinished; that is for people to judge.
+- That a player never gets past the warps is a guess in the note itself. Nothing in this folder can check it.

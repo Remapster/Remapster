@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -73,7 +73,26 @@
     "decorator:north-rooms-only",
     "reviewer:north-rooms-only"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "cd0a1528fdc88052a8862fd24beea43df0ae53dd",
+      "drawing.svg": "6b6440581347e1d207a7ae1728684c8bb70c3e48",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "69be8fd1220c855b151682cbad799ee3520450a8"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {
+      "cartographer:north-rooms-only": "556f580587ba",
+      "decorator:north-rooms-only": "04732433f677",
+      "reviewer:north-rooms-only": "28b339037e72",
+      "surveyor:north-rooms-only": "69409e81e3b9"
+     }
+    }
+   ],
    "redo": [
     "surveyor",
     "cartographer",
@@ -85,7 +104,48 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [
+     "surveyor:north-rooms-only",
+     "cartographer:north-rooms-only",
+     "decorator:north-rooms-only",
+     "reviewer:north-rooms-only"
+    ],
+    "notes": {
+     "surveyor:north-rooms-only": "69409e81e3b9",
+     "cartographer:north-rooms-only": "556f580587ba",
+     "decorator:north-rooms-only": "04732433f677",
+     "reviewer:north-rooms-only": "28b339037e72"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "surveyor.notes.json": "493165e463a12bd40e203c9e6d6460c767f700e6",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "eb5ae5853c9c7fc8a63b5df8628e60ccc1750ab6",
+      "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     },
+     "decorator": {
+      "decorator.notes.json": "1c678fedb803ee8b26acdcf1cdda7b3b0def4f3d",
+      "drawing.svg": "6b6440581347e1d207a7ae1728684c8bb70c3e48",
+      "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "trim.json": "bbc7e31008060591f9fa3aa15fac71560d38fdc5",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -108,6 +168,16 @@
    "by": "Bev",
    "at": "2026-12-22",
    "what": "loop 2 started: Akaden's note: north rooms only (relayed by Bev); first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }
