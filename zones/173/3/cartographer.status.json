@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c92ff2aa6f0fc5cd53e9155a88a7ac41370cc6c8",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "458efd0fba235411b210d1f2de91f7e20ee2a2d3",
+    "trim.json": "1b24953c293e9713204b0f4fa77e7babb9b3b9de",
+    "walkable.geojson": "47496cc1ce509c34315064bbb0246c3f0e0b8c44"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "open-ends",
+   "text": "The tunnel goes on into other maps of the zone at four cut ends (768,1216), (1024,1088), (1152,1088) and (1472,1024). The ends are open on purpose. The floor past them (context) has no geometry here: its course is taken from the game's map.",
+   "applies_to": {
+    "box": [
+     740,
+     1000,
+     1520,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pits",
+   "text": "Four deep pits, about 6 yalm below the floor, pinch both tunnels near x 1280. They are holes in the floor with a ledge round them; the way runs between each pair. The brief lists their bottoms as water at -0.7; the game's map draws them as grey shapes. They need a dark fill to read as pits.",
+   "applies_to": {
+    "box": [
+     1252,
+     855,
+     1308,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pools",
+   "text": "The holes in the floor of the three chambers are shallow pools (surface at 4.5) with a water-edge line. They need water. The game's map draws only the one on the north side of the north-east chamber; the others are real and are drawn on purpose.",
+   "applies_to": {
+    "box": [
+     660,
+     718,
+     1456,
+     1130
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shelves",
+   "text": "Two short open lines in the lower tunnel are the front edges of raised coral shelves, 1.3 to 1.5 yalm over the floor. Their ends stay open on purpose: the rock slopes up beside them. The game's map leaves them out.",
+   "applies_to": {
+    "box": [
+     1318,
+     985,
+     1412,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "two-tunnels",
+   "text": "The upper and the lower tunnel do not meet on this map; they join through other maps of the zone. Reach reports them as two islands because the brief lists no exits.",
+   "applies_to": {
+    "box": [
+     650,
+     715,
+     1512,
+     1258
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "clam-door",
+   "text": "Door _4t1 is a small domed clam that stands free on the floor by the pool: no wall, no opening.",
+   "applies_to": {
+    "box": [
+     1384,
+     740,
+     1400,
+     756
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "c92ff2aa6f0fc5cd53e9155a88a7ac41370cc6c8",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "458efd0fba235411b210d1f2de91f7e20ee2a2d3",
+    "trim.json": "1b24953c293e9713204b0f4fa77e7babb9b3b9de",
+    "walkable.geojson": "47496cc1ce509c34315064bbb0246c3f0e0b8c44"
+   },
+   "outputs": {
+    "drawing.svg": "5b4906f70577f7704b0688abc9d602dfded1e0f4"
+   }
+  }
+ ]
+}
