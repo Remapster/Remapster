@@ -456,3 +456,27 @@ def open_edges(tri, floor, solids, drop, climb):
     for q in qs:
         open_ |= ~solids.near(q, m[:, 2], drop, climb)
     return p0[open_], p1[open_]
+
+
+BLOCK = 40.0              # yalm: a zone's ground is laid in square blocks of this size, on multiples of it in x and n
+ON_BLOCK = 0.1            # yalm: an edge this near a block line runs along it
+SKIRT = 1.0               # yalm under an edge where a face going down from it makes it a real one
+
+
+def block_edges(p0, p1, solids, walls):
+    """Mask: the edge p0-p1 is only where the modelled ground stops: it runs along a line between two terrain blocks,
+    there is nothing past it at any height, and no face goes down from it. A built rim or a cliff on such a line has a
+    face, or ground below."""
+    on = np.zeros(len(p0), bool)
+    for ax in (0, 1):
+        k = np.round(p0[:, ax] / BLOCK) * BLOCK
+        on |= (np.abs(p0[:, ax] - k) <= ON_BLOCK) & (np.abs(p1[:, ax] - k) <= ON_BLOCK)
+    i = np.flatnonzero(on)
+    if not len(i):
+        return on
+    mid, sides = _sides(p0[i], p1[i], BEYOND)
+    void = np.zeros(len(i), bool)
+    for q in sides:
+        void |= np.isneginf(solids.top(q, np.full(len(q), np.inf)))
+    on[i] = void & ~walls.reaches(mid[:, :2], mid[:, 2], -SKIRT)
+    return on

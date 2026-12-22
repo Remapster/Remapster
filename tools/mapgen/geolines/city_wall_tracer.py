@@ -1,11 +1,12 @@
 """city-wall-tracer: built walls, from exact meetings of floor and wall in the textured geometry.
 
 A line is where a floor-ish triangle meets a wall-ish one (detect.meetings), kept where a wall stands WALL_UP over the
-floor or the floor ends over a drop (a ledge), or where the floor's rim runs out over nothing (detect.open_edges); with
-floor FLOOR_DEPTH in on one side, not deeper than Tracing.city_deepest_line_yalm under the top surface (under the cut),
-or with that floor in the open (a cliff over its own foot): deeper lines are hidden under the floor above, and a bank's
-foot on the bed of a lake or the sea (shore.sunk). The kept meetings are chained (clean.chain), straightened
-(clean.collinear), columns flattened (clean.columns), and lines too small to be walls dropped (sized).
+floor or the floor ends over a drop (a ledge), or where the floor's rim runs out over nothing (detect.open_edges, but
+not where a terrain block just stops, detect.block_edges); with floor FLOOR_DEPTH in on one side, not deeper than
+Tracing.city_deepest_line_yalm under the top surface (under the cut), or with that floor in the open (a cliff over its
+own foot): deeper lines are hidden under the floor above, and a bank's foot on the bed of a lake or the sea
+(shore.sunk). The kept meetings are chained (clean.chain), straightened (clean.collinear), columns flattened
+(clean.columns), and lines too small to be walls dropped (sized).
 
 It keeps straight walls straight and corners sharp. On natural ground (a bank, a cliff, roots) its meetings come and
 go, and ray_tracer.py draws those walls instead; walls.layer_lines puts the two together.
@@ -115,6 +116,9 @@ def lines(layer, frame, want=Tracing()):
     e_keep = D.below_cut(layer, frame, e0) & D.below_cut(layer, frame, e1) & \
         ~D.standing(walls, e_mid[:, :2], e_mid[:, 2], WALL_UP)       # a rim running on under a wall is not seen
     e0, e1 = e0[e_keep], e1[e_keep]
+    block = D.block_edges(e0, e1, solids, walls)
+    st['block_edges'] = int(block.sum())
+    e0, e1 = e0[~block], e1[~block]
     st['open_edges'] = len(e0)
     p0, p1 = np.vstack([m.p0[keep], e0]), np.vstack([m.p1[keep], e1])
     n, _ = D.normals(layer.tri[m.wall[keep]])
