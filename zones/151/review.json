@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "151",
- "next_id": 10,
+ "next_id": 13,
  "rounds": [
   {
    "loop": 1,
@@ -22,6 +22,22 @@
     "151/4": 2,
     "151/6": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T11:06Z",
+   "reviewed": {
+    "151/1": "7de32015e65d327acb5cb2446c9a5ad70550e8f4",
+    "151/15": "9f531ed6eb90393a7e1786b7812152e40d56a812",
+    "151/2": "fe7eb011fad18d00a9a45d08423d2aa01a840846",
+    "151/3": "8674934a9691d7fc7c62ff39f8475713bfa6ae79",
+    "151/4": "27cca03b419230f41d8e83577b0fe216bb02f612",
+    "151/5": "33b60a306e5b9fcc5fdf0e5751fe8f470dfa2e25",
+    "151/6": "ade57b2bc6a332d3e17be54d188159d1144e2f59"
+   },
+   "summary": "The ledge from map 4 down to map 2 now has its line and its one-way marker, and the two maps agree. Map 6 has its gallery bays and the same two tones as map 5. The new first bay on map 6 now crosses the passage to the Altar Room, which looks shut there. The small findings on maps 1, 3 and 15 are still open; those maps have not changed.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -44,7 +60,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The ledge down to map 2 has no line",
@@ -56,6 +72,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "A ledge line crosses the corridor at y 588 and joins both walls. It lies where map 2 draws the foot of the ledge, so the two maps agree."
     }
    ]
   },
@@ -72,7 +95,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The one-way drop to map 2 has no red marker",
@@ -84,6 +107,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The red line lies on the ledge and the arrow points north, down to map 2, in the style of map 15's drop."
     }
    ]
   },
@@ -106,7 +136,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The solid bays along the gallery are missing",
@@ -118,6 +148,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The bays are drawn on all sides where walls.svg has their arcs, with no gallery floor inside them. The passage under the first west bay and the missing straight wall are new findings of their own."
     }
    ]
   },
@@ -138,7 +175,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Garden and gallery have one tone, on map 5 they have two",
@@ -150,6 +187,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The garden is now darker than the gallery, in the same two tones as on map 5."
     }
    ]
   },
@@ -185,6 +229,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Map 1 has not changed: its three small rooms still have uneven outlines."
     }
    ]
   },
@@ -217,6 +268,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Map 1 has not changed: the three ways to other maps still end flat."
     }
    ]
   },
@@ -249,6 +307,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Map 1 has not changed: the statue still stands on a round plinth."
     }
    ]
   },
@@ -280,6 +345,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Map 15 has not changed: its pool still has the other water colour."
     }
    ]
   },
@@ -305,6 +377,108 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Map 3 has not changed: the four posts round the pool are still missing."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "151/6",
+   "agent": "cartographer",
+   "cell": "H-7/a4",
+   "box": [
+    964,
+    918,
+    1008,
+    946
+   ],
+   "ids": [
+    "wall-3",
+    "wall-4",
+    "floor-7",
+    "wall-te0e94"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "The way to the Altar Room looks shut by the first west bay",
+   "text": "The passage from the Altar Room runs under the gallery and comes out in the garden: the garden's height map and the 3D view from (1000,935) show it open. On the map its floor ends inside the solid line of the bay at (979,932), like a closed pocket, and only two scraps of dashed line show past it. A player would take it for a dead end. The bay itself is right, it stands on the gallery above. Right: let the passage's dashed walls run on under the gallery to its edge over the garden, wall-3 to about (1005,929) and wall-4 to about (991,943). Map 5 does this with its passage from map 1, at (991,1041) and (1008,1058).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "151/6",
+   "agent": "cartographer",
+   "cell": "H-7/b3",
+   "box": [
+    964,
+    900,
+    1148,
+    1084
+   ],
+   "ids": [
+    "wall-te0e94",
+    "wall-t22b13",
+    "wall-td19f1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "The bays have no straight wall behind them, on map 5 they do",
+   "text": "Map 5 draws the gallery's outer wall as one straight line with the bays standing in front of it, so its garden reads as a square building. Map 6 leaves out the straight pieces behind the bays, and its outline is scalloped. The two are twins, and this map's walls.svg has the straight line too, for example along y 902. Right: the straight wall behind each bay, as on map 5, with the bays kept as they are and the passage to the Altar Room left open at (966,928). Also in: G-7, G-8, H-8, I-7, I-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "151/6",
+   "agent": "decorator",
+   "cell": "H-8/d2",
+   "box": [
+    1048,
+    984,
+    1064,
+    1000
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "The tower on the island has no fill, on map 5 it has",
+   "text": "The same tower stands in the middle of the island on maps 5 and 6. Map 5 fills it with the rock colour (its island-tower, rm-f-rock); here only its outline is drawn, with bare paper inside. Right: the same fill here, inside wall-td199f.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
