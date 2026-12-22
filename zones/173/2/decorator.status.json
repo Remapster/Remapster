@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6268346e5d818343094f0541691e27082db88d59",
+    "edges.geojson": "c210e9b22af39c4bfe091671e32f9d444e6a94e2",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+    "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31",
+    "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-pools",
+   "text": "The seven small pools are filled as water although the game's map does not draw them: the textures and the measured water show them, and the floorplan has holes there.",
+   "applies_to": {
+    "box": [
+     904,
+     1104,
+     1336,
+     1328
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "decor-stream",
+   "text": "The two openings in the floor are filled as water with a few ripple lines. The game's map draws them as filled dark shapes; the stream lies 5 to 11 yalms below. The land bridge between them stays open floor.",
+   "applies_to": {
+    "box": [
+     1694,
+     898,
+     1750,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "decor-shell",
+   "text": "The small fan shape is the giant shell (door _4t2). The game's map does not draw it. It is about 12 px wide, a little over its true size, so that it can be read. It has no label, as no name for it is printed.",
+   "applies_to": {
+    "box": [
+     1098,
+     1252,
+     1116,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "decor-exit-arrow",
+   "text": "The arrow to Eastern Altepa Desert points north from the zone line, as on the game's map, and not along the faded bend, which goes on west past the zone line.",
+   "applies_to": {
+    "box": [
+     170,
+     720,
+     510,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "6268346e5d818343094f0541691e27082db88d59",
+    "edges.geojson": "c210e9b22af39c4bfe091671e32f9d444e6a94e2",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+    "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31",
+    "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+   },
+   "outputs": {
+    "decor.svg": "bc68a702b9911acd9b9abdcbabf443ffb71233ff",
+    "labels.json": "9d52dbeb3eedcce7ca2857de38a929bf6ba438c5"
+   }
+  }
+ ]
+}
