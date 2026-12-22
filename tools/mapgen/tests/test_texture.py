@@ -315,7 +315,7 @@ class StandsTests(unittest.TestCase):
             self.drawn += 1
             return np.zeros((w, w, 3), np.uint8), np.ones((w, w), bool)
         drawing = mock.Mock(picture=picture, empty=lambda view, w: False)
-        for p in (mock.patch.object(texture.mmb, 'load_zone'), mock.patch.object(texture, 'gather', return_value=([], {}, {})),
+        for p in (mock.patch.object(texture.zonecut, 'scene', return_value=([], {})),
                   mock.patch.object(texture, 'context'), mock.patch.object(texture, 'Drawing', return_value=drawing),
                   mock.patch.object(texture, 'grids', return_value={'texture': 2048, 'height': 2048})):
             p.start()

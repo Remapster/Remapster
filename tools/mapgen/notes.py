@@ -61,6 +61,8 @@ import os
 import subprocess
 import time
 
+from .imgio import json_text
+
 ROLES = ('surveyor', 'cartographer', 'decorator')
 OWNER = 'owner'
 MAIN = 'origin/master'                      # where the map's pull request merges: what is there is approved
@@ -186,14 +188,55 @@ def findings(bundle):
 
 
 def blobs(bundle, patterns):
-    """{path relative to the map's folder: git blob} of the files there matching the patterns, as checked out."""
-    from .sandbox import git_blob
+    """{path relative to the map's folder: git blob} of the files there matching the patterns, as checked out. frame.json
+    counts without its `cut`, which says what the map was made from and is nothing a role reads: a finished map that only
+    gains it is not out of date (`stale_data` looks at it)."""
+    from .sandbox import blob_of, git_blob
     out = {}
     for pat in patterns:
         for p in glob.glob(os.path.join(bundle.zone, pat)):
             if os.path.isfile(p):
-                out[os.path.relpath(p, bundle.zone).replace(os.sep, '/')] = git_blob(p)
+                out[os.path.relpath(p, bundle.zone).replace(os.sep, '/')] = \
+                    git_blob(p) if os.path.basename(p) != 'frame.json' else blob_of(_without_cut(p))
     return dict(sorted(out.items()))
+
+
+def _without_cut(path):
+    with open(path, 'rb') as fh:
+        data = fh.read()
+    try:
+        doc = json.loads(data)
+    except ValueError:
+        return data
+    if not isinstance(doc, dict) or 'cut' not in doc:
+        return data
+    del doc['cut']
+    return json_text(doc).encode('utf-8')
+
+
+def stale_data(bundle, client=None):
+    """Whether the map's data is of the geometry the game and the rules of the cut give today (zonecut.py, SPEC 32), as a
+    line. frame.json says what it was made from, so this needs no cache; it cuts the zone again only when the game or the
+    rules or the patch are others than then."""
+    from . import geopatch, zonecut
+    if not bundle.exists('frame.json'):
+        return 'no data yet'
+    frame = bundle.frame()
+    cut = frame.get('cut')
+    if not cut:
+        return 'made before the cut of its zone, from the whole zone\'s geometry'
+    try:
+        if client is None:
+            from tools.gatherers.dat import Client
+            client = Client()
+    except FileNotFoundError as e:
+        return f'cannot tell: {e}'
+    patch = zonecut.patch_hash(geopatch.load(frame['zone'], bundle.repo))
+    if (cut['version'], cut.get('patch'), frame['client']['tables_date']) == (zonecut.VERSION, patch, client.tables_date):
+        return 'up to date'
+    if zonecut.part(bundle, client)['input'] == cut['input']:
+        return 'up to date (the game, the rules of the cut or its patch changed, its geometry did not)'
+    return f'stale (its geometry changed since the game files of {frame["client"]["tables_date"]}, cut version {cut["version"]})'
 
 
 def _diff(recorded, now):

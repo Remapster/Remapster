@@ -3,7 +3,7 @@
     python -m tools.mapgen view <zone> <map> --at (X,Y | H-8 | H-8/b3) --yaw DEG --pitch DEG [--fov DEG] [--size WxH]
                                 [--level Ln | --height YALMS] [--out PATH]
 
-It draws the FULL scene: every placed submesh of the zone DAT and of its sub-areas, roofs and overhangs included (the
+It draws the FULL scene: every placed submesh of the map (--of zone: of all the zone's maps), roofs and overhangs included (the
 untrimmed scene of extract.py, `scene.pkl` in the map's cache folder, decoded once and reused; sky meshes are left
 out as everywhere in the pipeline). Render state is texture.py's: vertex colour x 2 x texture, opaque, alpha-tested
 ('_' names) and blended (flag 0x8000) submeshes, the blended ones drawn last over the colour only, here with a
@@ -406,17 +406,18 @@ def inside(path, folder):
     return os.path.commonpath([path, folder]) == folder
 
 
-def default_name(x, y, yaw, pitch, level, height, filt=None):
+def default_name(x, y, yaw, pitch, level, height, filt=None, of=None):
     where = f'L{level}' if level is not None else (f'h{height:g}' if height is not None else 'low')
-    return f'view_{x:g}_{y:g}_yaw{yaw:g}_pitch{pitch:g}_{where}{"-" + filt.tag if filt else ""}.png'
+    return f'view_{x:g}_{y:g}_yaw{yaw:g}_pitch{pitch:g}_{where}{f"_of{of}" if of else ""}{"-" + filt.tag if filt else ""}.png'
 
 
 def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=None, out=None, client=None,
-        filt=None):
-    """Render one view, with the ximap.Filter `filt` on it; returns its sidecar (camera, timings, path)."""
+        filt=None, of=None):
+    """Render one view, with the ximap.Filter `filt` on it; returns its sidecar (camera, timings, path). `of`: extract.scene's,
+    another map's geometry or the whole zone's."""
     from .extract import scene
     t0 = time.time()
-    name = default_name(*at, yaw, pitch, level, height, filt)
+    name = default_name(*at, yaw, pitch, level, height, filt, of)
     path = sandbox_out(bundle, name, out) or out or os.path.join(bundle.root, 'views', name)
     if inside(path, bundle.repo) and not inside(path, work_root(bundle.repo)):
         raise ValueError(f'{path} is in the repository: renders are Square Enix data and stay in the work root')
@@ -430,7 +431,7 @@ def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=N
     wx, wn = pixel_to_world(frame, x, y)
     eye = (float(wx), float(wn), cam_h)
     t1 = time.time()
-    sc = scene(bundle, client)
+    sc = scene(bundle, client, of)
     t_scene = time.time() - t1
     t1 = time.time()
     mvp = camera(eye, yaw, pitch, fov, size)
@@ -446,7 +447,7 @@ def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=N
             'floor_h': None if floor_h is None else round(floor_h, 3), 'floors_here': here, 'height_given': height is not None,
             'instances': len(sc.placed), 'scene_s': round(t_scene, 2), 'render_s': round(t_render, 2),
             'total_s': round(time.time() - t0, 2), 'png': os.path.abspath(path),
-            **({'filter': filt.record} if filt else {})}
+            **({'of': of} if of else {}), **({'filter': filt.record} if filt else {})}
     with open(os.path.splitext(path)[0] + '.json', 'w', encoding='utf-8') as fh:
         json.dump(side, fh, indent=1)
     if filt:
@@ -468,8 +469,9 @@ output     <work root>/runs/<zone>/<id>/views/view_<X>_<Y>_yaw<..>_pitch<..>_<le
            them or attach them to GitHub.
 filters    --filter and the single values work on the whole picture, sky included; the name, the sidecar and a line
            at the bottom say so. Local contrast goes by 128 px parts of the picture, so a spot changes with the view
-geometry   every zone and sub-area mesh, roofs and overhangs included (the untrimmed scene, cached as scene.pkl
-           in the map's cache folder; the first view of a map decodes the DATs)'''
+geometry   every mesh of the map, roofs and overhangs included (the untrimmed scene, cached as scene.pkl in the
+           map's cache folder; the first view of a map decodes the DATs). In a zone with several maps the other maps'
+           meshes are left out: --of zone shows them all, --of 3 those of map 3, at the same place'''
 
 
 def main(argv=None):
@@ -491,6 +493,8 @@ def main(argv=None):
     g = p.add_mutually_exclusive_group()
     g.add_argument('--level', type=parse_level, metavar='Ln', help='stand on level n\'s floor (L0, L1, ...)')
     g.add_argument('--height', type=float, metavar='YALMS', help='the camera\'s height in yalms, outright')
+    p.add_argument('--of', metavar='MAP|zone', help='the geometry of another map of the zone, by its number, or of the whole '
+                   'zone (default: this map\'s own)')
     p.add_argument('--out', help='the PNG to write (outside the repository; default under the run\'s views/, or the '
                    'sandbox\'s views/ through its mg)')
     p.add_argument('--client', help='FFXI install folder, for the first view of a map (default as mapgen)')
@@ -517,7 +521,7 @@ def main(argv=None):
         from tools.gatherers.dat import Client
         client = Client(a.client)
     try:
-        side = run(bundle, a.at, a.yaw, a.pitch, a.fov, a.size, a.level, a.height, a.out, client, filt)
+        side = run(bundle, a.at, a.yaw, a.pitch, a.fov, a.size, a.level, a.height, a.out, client, filt, a.of)
     except ValueError as e:
         raise SystemExit(f'view: {e}') from None
     lev = 'given' if side['floor_h'] is None else f'{side["stands_on"]} floor {side["floor_h"]:g} + {EYE:g}'

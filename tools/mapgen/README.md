@@ -74,6 +74,8 @@ Data and tools:
 | `./mg regress` | data stages and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |
 | `./mg extract -h`, `./mg trim -h` | the surveyor's tools (SPEC 16) |
 | `./mg zones [<zone> ...]` | writes `zones/<zone>/zone.json` again from the client and `metadata/`; keeps the names and marks people gave |
+| `./mg cut <zone>` | gives each object of a zone to one of its maps, finds where the maps meet, and lists what a person should look at (SPEC 32). A map's stages do it themselves when it is missing |
+| `./mg cut <zone> move <hash or id> ... --to 3 --by WHO --why ...` | gives objects to another map in `zones/<zone>/geometry_patch.json`; `unmove`, and `map` / `unmap` for a map the game does not have (from 101) |
 | `./mg move-names [--go]` | gives this computer's runs, caches and archives the map names of 2026-12-22 (below) |
 | `./mg view -h` | a perspective picture (below) |
 | `./mg drawsheet 246 NAME`, `./mg gallery`, `./mg texprobe 246` | a local side-by-side sheet; the gallery of SPEC 9.5; the texture probe of SPEC 7 |
@@ -152,7 +154,7 @@ Until then `mg` does not see the old folders, and says so when a map has some. A
 
 ## view: a perspective picture from a place on a map
 
-`./mg view <zone> <map> --at X,Y --yaw DEG [--pitch DEG] [--fov DEG] [--size WxH] [--level Ln | --height YALMS] [--out PATH]` renders the zone's FULL textured geometry (every placed zone and sub-area mesh, roofs and overhangs included, not the trimmed layers of `extract`; sky meshes left out) through a perspective camera, with `texture`'s render state (vertex colour x 2 x texture, alpha test, blended submeshes drawn last), the depth test and no cut. Use it to see what the maps flatten: a wall against a low edge, what is under an overhang, a ledge against a ramp, which way stairs run, stacked levels.
+`./mg view <zone> <map> --at X,Y --yaw DEG [--pitch DEG] [--fov DEG] [--size WxH] [--level Ln | --height YALMS] [--out PATH]` renders the map's FULL textured geometry (every placed mesh of it, roofs and overhangs included, not the trimmed layers of `extract`; sky meshes left out) through a perspective camera, with `texture`'s render state (vertex colour x 2 x texture, alpha test, blended submeshes drawn last), the depth test and no cut. In a zone with several maps it shows the map's own geometry; `--of zone` shows the whole zone's, `--of 3` map 3's. Use it to see what the maps flatten: a wall against a low edge, what is under an overhang, a ledge against a ramp, which way stairs run, stacked levels.
 
 - `<zone> <map>`: `246 0` (or `246/0`); the map's `frame.json` turns its pixels into world coordinates.
 - `--at X,Y`: pixels of the map's 2048 x 2048 drawing (x right, y down; map units x 4), as in `drawing.svg`.

@@ -95,7 +95,7 @@ def build(bundle):
     tris = collision.load(bundle.path('collision.npz'))
     b = frame['bounds']
     cen = (tris['a'] + tris['b'] + tris['c']) / 3
-    sel = ((tris['source'] == 0) & (cen[:, 0] >= b['x'][0]) & (cen[:, 0] <= b['x'][1])
+    sel = (collision.own(tris, frame) & (tris['source'] == 0) & (cen[:, 0] >= b['x'][0]) & (cen[:, 0] <= b['x'][1])
            & (cen[:, 1] >= b['n'][0]) & (cen[:, 1] <= b['n'][1]))
     levels = [lv['level'] for lv in frame['levels']] or [0]
     hs = [lv['h'] for lv in frame['levels'] if lv.get('h')]
