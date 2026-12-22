@@ -2039,12 +2039,13 @@ def _take_replies(bundle, folder, R, handed):
     """The role's answers into findings.json, as answers to its latest review; what was not taken or not answered goes
     into run.json, for the role's next round message."""
     from . import findings as F
+    from . import review
     from . import session as SN
     doc = F.load(bundle)
     if not doc['findings'] and handed.replies is None:
         return
     before = F.text(doc)
-    report = F.add_replies(doc, R.name, handed.replies, *F.latest(doc))
+    report = F.add_replies(doc, R.name, handed.replies, *F.latest(doc), zone=review.zone_round(bundle))
     if F.text(doc) != before:
         F.save(bundle, doc)
     SN.update_run(bundle, R.name, report=report)

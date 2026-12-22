@@ -49,7 +49,7 @@ Both commands can be stopped and run again at any time. Never wrap them in the m
 4. `./mg stop 9` stops the zone, `./mg stop 9/3` one map. `./mg run 9` goes on.
 5. One pull request for the zone, below. The text is `$(./mg workdir)/runs/9/zone/pr/body.md`, the title `Map generation: <zone name> (9)`. It names the maps that are not finished; their files on the branch are drafts. Ask the owner whether to open it with a map missing.
 
-The zone reviewer looks at all finished maps together and can send some back, for one round of fixes and one review each, at most 8 times. Its findings are in `zones/9/review.json`: `./mg findings list 9 --open`, and `./mg findings reply 9 F003 --by WHO --text T` for a person's word. What stays open is in the pull request and does not hold it up.
+The zone reviewer looks at all finished maps together and can send some back, for one round of fixes and one review each, at most 8 times. A low finding goes back once, and only when a worse one sends maps back anyway. Its findings are in `zones/9/review.json`: `./mg findings list 9 --open`, and `./mg findings reply 9 F003 --by WHO --text T` for a person's word. What stays open is in the pull request and does not hold it up.
 
 ## When it stops
 

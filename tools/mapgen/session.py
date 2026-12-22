@@ -375,11 +375,13 @@ def reopened(f):
 
 
 def open_findings(bundle, role):
-    """The findings open for the role in the map's findings.json, worst first, verbatim but for their history; one
+    """The findings open for the role in the map's findings.json, worst first, verbatim but for their history (a low one
+    of the zone review only once); one
     that came back carries the words it was opened again with as `reopened`."""
     from . import findings as F
+    from . import review as R
     out = []
-    for f in F.open_for(F.load(bundle), role):
+    for f in F.open_for(F.load(bundle), role, R.zone_round(bundle)):
         g = {k: v for k, v in f.items() if k != 'history'}
         if reopened(f):
             g['reopened'] = reopened(f)
