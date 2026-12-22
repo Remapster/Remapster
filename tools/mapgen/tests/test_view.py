@@ -1,6 +1,8 @@
 """The `view` command (view.py): camera conventions, drawing pixels to world, the camera height pick, and a render on
 synthetic walls. No DATs; the render test needs moderngl and a headless EGL context and is skipped without them."""
 import argparse
+import contextlib
+import io
 import json
 import math
 import os
@@ -10,6 +12,7 @@ import unittest
 import unittest.mock
 
 import numpy as np
+from PIL import Image
 
 from tools.mapgen import frame as F, mmb, view
 
@@ -132,6 +135,49 @@ class AtAndOutTests(unittest.TestCase):
             self.assertIsNone(view.sandbox_out(b, 'v.png'))
         with tempfile.TemporaryDirectory() as d, self.assertRaises(ValueError):
             view.sandbox_out(b, 'v.png', folder=d)                       # no frame.json: no sandbox
+
+
+class FilterTests(unittest.TestCase):
+    """--filter on a view: its name, its sidecar, the use log; without one the picture as rendered."""
+
+    def test_filtered_and_not(self):
+        rgb = np.random.default_rng(1).integers(0, 80, (150, 200, 3), np.uint8)
+        args = ['246', '1', '--at', '10,10', '--yaw', '0', '--size', '200x150', '--height', '1']
+        with tempfile.TemporaryDirectory() as d:
+            for sub in ('zone', 'run'):
+                os.makedirs(os.path.join(d, sub))
+            with open(os.path.join(d, 'zone', 'frame.json'), 'w') as fh:
+                json.dump(FRAME, fh)
+            b = types.SimpleNamespace(map='246', root=os.path.join(d, 'run'), zone=os.path.join(d, 'zone'),
+                                      cache=os.path.join(d, 'cache'), repo=os.path.join(d, 'repo'), frame=lambda: FRAME)
+            log = os.path.join(b.root, 'filters.jsonl')
+            env = {k: v for k, v in os.environ.items() if k != view.SANDBOX_ENV}
+            with unittest.mock.patch.object(view, 'Bundle', lambda key: b), \
+                    unittest.mock.patch.object(view, 'render', lambda *a, **k: rgb), \
+                    unittest.mock.patch.object(view, 'work_root', lambda repo: d), \
+                    unittest.mock.patch('tools.mapgen.extract.scene',
+                                        lambda *a: types.SimpleNamespace(placed=[], lookup={})), \
+                    unittest.mock.patch.dict(os.environ, env, clear=True), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+                view.main(args)
+                self.assertFalse(os.path.exists(log))
+                view.main(args + ['--filter', 'dark', '--gamma', '3'])
+                with self.assertRaises(SystemExit):
+                    view.main(args + ['--gamma', '40'])
+            self.assertIn('--gamma 40: give a number from 0.25 to 4', err.getvalue())
+            views = os.path.join(b.root, 'views')
+            plain, filtered = 'view_10_10_yaw0_pitch0_h1.png', 'view_10_10_yaw0_pitch0_h1-filter-dark-gamma3.png'
+            self.assertEqual(sorted(n for n in os.listdir(views) if n.endswith('.png')), sorted([plain, filtered]))
+            Image.fromarray(rgb).save(os.path.join(d, 'as-before.png'))
+            with open(os.path.join(d, 'as-before.png'), 'rb') as x, open(os.path.join(views, plain), 'rb') as y:
+                self.assertEqual(x.read(), y.read())
+            with open(os.path.join(views, plain[:-4] + '.json')) as fh:
+                self.assertNotIn('filter', json.load(fh))
+            with open(os.path.join(views, filtered[:-4] + '.json')) as fh:
+                self.assertEqual(json.load(fh)['filter']['values']['gamma'], 3)
+            with open(log) as fh:
+                use, = map(json.loads, fh)
+            self.assertEqual((use['tool'], use['preset'], use['role'], use['at_px']), ('view', 'dark', None, [10, 10]))
 
 
 def rasters():

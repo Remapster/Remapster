@@ -1206,19 +1206,20 @@ def box_px(box, px):
     return max(int(round(w * s)), 1), max(int(round(h * s)), 1)
 
 
-def render_box(sc, layer, sp, frame, box, px, ctx):
-    """The texture of a layer (None: untrimmed) over a box of any aspect, its longer side px."""
+def render_box(sc, layer, sp, frame, box, px, ctx, filt=None):
+    """The texture of a layer (None: untrimmed) over a box of any aspect, its longer side px, with `filt` on it."""
     from PIL import Image
     v = X.parse_view(box)
     rgb, _, _ = X.render_layer(sc, layer, sp, frame, px, v, ctx)
+    rgb = X.filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx)
     k = px / v[2]
     x0, y0 = int(round((box[0] - v[0]) * k)), int(round((box[1] - v[1]) * k))
     w, h = box_px(box, px)
     return Image.fromarray(rgb).crop((x0, y0, x0 + w, y0 + h))
 
 
-def gamemap_box(bundle, box, px):
-    """The game map over a box, moved by its measured shift; None without one."""
+def gamemap_box(bundle, box, px, filt=None):
+    """The game map over a box, moved by its measured shift, with `filt` on it; None without one."""
     from PIL import Image
     from . import imgio
     p = os.path.join(bundle.cache, 'gamemap.webp')
@@ -1229,20 +1230,28 @@ def gamemap_box(bundle, box, px):
     img = Image.open(p).convert('RGB')
     k = img.width / 512
     crop = [(box[0] + sh[0]) * k, (box[1] + sh[1]) * k, (box[2] + sh[0]) * k, (box[3] + sh[1]) * k]
-    return img.crop(tuple(int(round(c)) for c in crop)).resize(box_px(box, px), Image.LANCZOS), \
+    crop = tuple(int(round(c)) for c in crop)
+    out = img.crop(crop).resize(box_px(box, px), Image.LANCZOS)
+    if filt:
+        at = [X.tiles_at(crop[i] / k, (crop[i + 2] - crop[i]) / k, n) for i, n in ((1, out.height), (0, out.width))]
+        whole = lambda: np.asarray(img.resize((X.XI.SIZE, X.XI.SIZE), Image.BICUBIC))
+        out = Image.fromarray(X.filtered(filt, np.asarray(out), at, whole, paper=False))
+    return out, \
         f'game map moved by ({0 - sh[0] + 0:g}, {0 - sh[1] + 0:g}) m.u. to fit the data'
 
 
-def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_path=None, views=None):
+def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_path=None, views=None,
+                 filt=None):
     """kind gamemap: the game map over the box; compare: game map | untrimmed | trimmed (the layer) side by side,
-    the same ruler on each. The box keeps its aspect. Returns (path, text)."""
+    the same ruler on each. The box keeps its aspect. `filt`: the ximap.Filter on every picture.
+    Returns (path, text)."""
     from .texture import context
     box = list(box or [0.0, 0.0, 512.0, 512.0])
     frame = bundle.frame()
-    gm, note = gamemap_box(bundle, box, px)
+    gm, note = gamemap_box(bundle, box, px, filt)
     tiles = []
     if gm is not None:
-        tiles.append(X.captioned(ruled_box(gm, box), 'game map'))
+        tiles.append(X.captioned(ruled_box(X.filter_line(gm, filt), box), 'game map'))
     if kind == 'compare':
         sc = X.scene(bundle, client)
         trim = X.read_trim(bundle, trim_path)
@@ -1250,16 +1259,16 @@ def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_p
         layer = X.layer_named(trim, layer_name or (trim['layers'][0]['name'] if trim['layers'] else 'none'))
         ctx = context()
         try:
-            tiles.append(X.captioned(ruled_box(render_box(sc, None, sp, frame, box, px, ctx), box), 'untrimmed'))
-            tiles.append(X.captioned(ruled_box(render_box(sc, layer, sp, frame, box, px, ctx), box),
-                                     f'trimmed: {layer["name"]}'))
+            for lay, said in ((None, 'untrimmed'), (layer, f'trimmed: {layer["name"]}')):
+                img = X.filter_line(render_box(sc, lay, sp, frame, box, px, ctx, filt), filt)
+                tiles.append(X.captioned(ruled_box(img, box), said))
         finally:
             ctx.release()
     if not tiles:
         raise SystemExit(note)
     img = X.row(tiles)
     tag = '-'.join(f'{x:g}' for x in box)
-    name = f'{layer_name or "none"}-{kind}-{tag}.png'
+    name = f'{layer_name or "none"}-{kind}-{tag}{"-" + filt.tag if filt else ""}.png'
     path = os.path.join(views, name) if views else bundle.path(X.OUT_DIR, 'views', name)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     img.save(path)

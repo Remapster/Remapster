@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-21",
+   "what": "extract cover passed (glacier 0.991, tower-stairs 0.993; all floor 0.991); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "72cf6f37ca676651ec9d66f7e0dee00a0c3741b9",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-stairs-layer",
+   "text": "The layer tower-stairs is only for the six stairways that go down about 10 yalms under the snow from the Pso'Xja towers to their zone lines. Its boxes run from the tower's middle outward: (251,260)-(253,268), (267,324)-(269,332), (300,259)-(308,261), (212,299)-(220,301), (275,220)-(277,228), (187,220)-(189,228). The rest of that picture repeats the glacier with its roofs on: take walls there from the layer glacier. Nearly all the short strokes on open snow in the tower-stairs wall lines are stray.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "pits",
+   "text": "The three dark shapes are pits with water about 15 yalms below the snow, not floor. The game's map draws them as small pools.",
+   "applies_to": {
+    "box": [
+     256.5,
+     272.5,
+     263.5,
+     279.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "pit-north",
+   "text": "A pit with water, as the one at (260, 275).",
+   "applies_to": {
+    "box": [
+     304,
+     207,
+     312,
+     215
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "pit-south",
+   "text": "A pit with water, as the one at (260, 275).",
+   "applies_to": {
+    "box": [
+     232,
+     327,
+     240,
+     335
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "towers-cut",
+   "text": "The game's map draws the six Pso'Xja towers as small pale figures. The trim cuts each tower 3 yalms over its floor, because the tower covers the floor inside; the foot with its buttresses stays. Centres: (252,268), (268,324), (308,260), (220,300), (276,228), (188,228).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "gate-cut",
+   "text": "The upper part of the Fei'Yin gate is removed: its front wall, two fangs and tunnel roof lean over walkable floor. The scalloped line at y 146-147 is the foot of its front wall. The white strips beside it are where the wall was, not floor.",
+   "applies_to": {
+    "box": [
+     293,
+     127.9,
+     330.4,
+     158
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "tunnels-cut",
+   "text": "The ways to Ranguemont Pass and Batallia Downs end in tunnels. The rock over them is removed in boxes: the straight edges of the white areas around them, at (160-173, 330-342) and (265-272, 352-368), are cuts and no walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "trees-cut",
+   "text": "All fir trees are removed: their crowns hid floor. The game's map does not draw them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "ledge-gaps",
+   "text": "The cliffs between the snow terraces show as thin brown lines in the picture. The wall lines follow them with gaps: close the gaps along the brown lines, except at real ramps. Trying other tracing values did not help.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "plateaus",
+   "text": "Much of the snow in the picture is plateau nobody reaches, with the same texture as the floor. Go by the walkable floor, not by the texture. The stepped outer edge is where the terrain model ends, not a wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "72cf6f37ca676651ec9d66f7e0dee00a0c3741b9",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   },
+   "outputs": {
+    "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b"
+   }
+  }
+ ]
+}

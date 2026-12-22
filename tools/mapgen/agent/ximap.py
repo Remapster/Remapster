@@ -29,6 +29,11 @@ magenta. --finding F012 crops the box of that finding in the map's findings.json
 draws its ids. The colours say what `svgq diff --traced` says (svgtraced.py beside svgq.py). --bold draws the floorplan
 in thick dark lines over its faded texture map and thickens every overlay.
 
+--filter dark or detail, and --brightness, --contrast, --saturation, --gamma and --local-contrast, show the texture map
+and the game map in other tones, before any line, id, grid or ruler is drawn. Height, water, steps' blue and the vector
+maps (map, floorplan, decor, roles) keep their colours, since those mean something. The filter is in the picture's name,
+its bottom line, its sidecar and its sheet panel. Local contrast works by map cell, so a place looks the same in any box.
+
 Each picture gets a sidecar <picture>.json with its box, zoom and the image pixel of the box's corner, so
 `ximap px <picture> IX IY` turns an image pixel into map px (and its cell), on a sheet too. `ximap cell J-9/d4` prints
 a cell's or sub-cell's px box; `ximap cell 1200,640` the cell and sub-cell of a point.
@@ -507,6 +512,182 @@ def sample(folder, name, side, box, size, shift=(0, 0), nearest=False, smooth=Fa
     return Image.fromarray(arr).resize(size, how, box=(x0 - a, y0 - b, x1 - a, y1 - b))
 
 
+# ---- filters: other tones for a picture, to look at (SPEC 26) ------------------------------------------------------------
+
+# The values a filter takes, in the order they are applied: (neutral, least, most, what it does).
+FILTERS = {
+    'local_contrast': (0, 0, 4, 'stretches the tones of each part of the picture on its own: ledges, banks, paving'),
+    'gamma': (1, 0.25, 4, 'over 1 lifts the dark parts and leaves black and white; under 1 darkens'),
+    'brightness': (1, 0.25, 4, 'times this much light'),
+    'contrast': (1, 0.25, 4, 'away from middle grey over 1, towards it under 1'),
+    'saturation': (1, 0, 4, 'stronger colours over 1, paler under 1, 0 for greys'),
+}
+# The presets. To add one, add a line: its values (the rest stay neutral) and when it helps.
+PRESETS = {
+    'dark': ({'local_contrast': 1.0, 'gamma': 2.0, 'brightness': 0.9, 'saturation': 1.3},
+             'dark water, banks and ground: what is in the dark parts'),
+    'detail': ({'local_contrast': 1.5}, 'ledges, terraces, banks and paving of one colour'),
+}
+TILE = CELL                       # px of the map (of the picture in a 3D view): the parts local contrast looks at
+EMPTY = (250, 248, 240)           # a texture map's colour where nothing is (texture.BACKGROUND): no filter touches it
+USES = 'filters.jsonl'            # in the run folder: a line per command that used a filter
+
+
+def option(name):
+    return '--' + name.replace('_', '-')
+
+
+@dataclass(frozen=True)
+class Filter:
+    """What --filter and the single values ask for; `values` holds only those that are not neutral."""
+    preset: str
+    values: dict
+    own: tuple = ()               # the values given one by one
+
+    @property
+    def tag(self):
+        """In file names: filter-dark, filter-dark-gamma1.5, filter-gamma1.5."""
+        return '-'.join(['filter'] + [self.preset] * bool(self.preset)
+                        + [f'{k.replace("_", "")}{self.values.get(k, FILTERS[k][0]):g}' for k in self.own])
+
+    @property
+    def text(self):
+        """On pictures and in messages."""
+        return ' '.join(['FILTERED'] + [self.preset] * bool(self.preset)
+                        + ['(' + ', '.join(f'{k.replace("_", " ")} {v:g}' for k, v in self.values.items()) + ')'])
+
+    @property
+    def record(self):
+        return {'preset': self.preset, 'values': dict(self.values)}
+
+    def apply(self, rgb, luts=None, at=None):
+        """An RGB picture (uint8, h x w x 3) with the filter on it. `luts`, `at`: tile_luts of what the picture is a part
+        of, and its pixels' places there in tiles (ys, xs); by default the picture's own."""
+        out = np.empty_like(rgb)
+        v = {k: self.values.get(k, d[0]) for k, d in FILTERS.items()}
+        if v['local_contrast'] and luts is None:
+            luts, at = tile_luts(rgb, None, v['local_contrast']), [(np.arange(n) + 0.5) / TILE for n in rgb.shape[:2]]
+        for y in range(0, len(rgb), 256):         # a few rows at a time: a picture may be 4096 px a side
+            a = rgb[y:y + 256].astype(np.float32)
+            if v['local_contrast']:
+                a = local_contrast(a, luts, at[0][y:y + 256], at[1])
+            a = np.clip(a, 0, 255)
+            if v['gamma'] != 1:
+                a = 255 * (a / 255) ** (1 / v['gamma'])
+            a = (a * v['brightness'] - 127.5) * v['contrast'] + 127.5
+            if v['saturation'] != 1:
+                grey = (a @ LUMA)[..., None]
+                a = grey + (a - grey) * v['saturation']
+            out[y:y + 256] = np.rint(np.clip(a, 0, 255))
+        return out
+
+
+LUMA = np.array([0.299, 0.587, 0.114], np.float32)
+
+
+def add_filters(parser, where=''):
+    """--filter and the single values, on a command's parser. `where`: what they work on, before the help."""
+    g = parser.add_argument_group('filters', where + 'Other tones for the picture, to see more in it. A filtered picture says so '
+                                  'and does not show the real colours. A preset and single values go together; the '
+                                  'single values win.')
+    g.add_argument('--filter', metavar='|'.join(PRESETS), help='a preset: ' + '; '.join(
+        f'{n} ({", ".join(f"{k} {x:g}" for k, x in v.items())}): {why}'.replace('_', ' ')
+        for n, (v, why) in PRESETS.items()))
+    for k, (neutral, lo, hi, what) in FILTERS.items():
+        g.add_argument(option(k), metavar='N', help=f'{lo:g} to {hi:g}, {neutral:g} changes nothing: {what}')
+
+
+def filter_of(a):
+    """The Filter of a command's arguments (add_filters), or None when they change nothing."""
+    if a.filter is not None and a.filter not in PRESETS:
+        raise Wrong(f'--filter {a.filter}: no such preset; the presets: {", ".join(PRESETS)}')
+    values, own = dict(PRESETS[a.filter][0]) if a.filter else {}, []
+    for k, (neutral, lo, hi, _) in FILTERS.items():
+        text = getattr(a, k)
+        if text is None:
+            continue
+        try:
+            v = float(text)
+        except ValueError:
+            v = math.nan
+        if not lo <= v <= hi:
+            raise Wrong(f'{option(k)} {text}: give a number from {lo:g} to {hi:g} ({neutral:g} changes nothing)')
+        values[k] = round(v, 3)
+        own.append(k)
+    values = {k: values[k] for k in FILTERS if values.get(k, FILTERS[k][0]) != FILTERS[k][0]}
+    return Filter(a.filter, values, tuple(own)) if values else None
+
+
+def tile_luts(rgb, shown, amount):
+    """(luts, weights) for local_contrast: for each TILE x TILE part of `rgb` the tone each of 256 tones becomes
+    (its histogram evened out, no step steeper than 1 + `amount` times), and its share of pixels in `shown`."""
+    tone = np.rint(rgb.astype(np.float32) @ LUMA).astype(np.uint8)
+    rows, cols = (-(-n // TILE) for n in tone.shape)
+    luts, share = np.zeros((rows, cols, 256), np.float32), np.zeros((rows, cols), np.float32)
+    for r in range(rows):
+        for c in range(cols):
+            part = np.s_[r * TILE:(r + 1) * TILE, c * TILE:(c + 1) * TILE]
+            t = tone[part].ravel() if shown is None else tone[part][shown[part]]
+            if not len(t):
+                continue
+            h = np.bincount(t, minlength=256) / len(t)
+            top = (1 + amount) / 256
+            h = np.minimum(h, top)
+            luts[r, c] = np.cumsum(h + (1 - h.sum()) / 256) * 255
+            share[r, c] = len(t) / TILE ** 2
+    return luts, share
+
+
+def local_contrast(a, tiles, ys, xs):
+    """Float RGB with each pixel's tone changed as the four tiles round it say (tile_luts), the nearer the more; its
+    hue stays. `ys`, `xs`: the pixels' places in tiles."""
+    luts, share = tiles
+    tone = a @ LUMA
+    i = np.rint(tone).astype(np.uint8)
+    near = []
+    for t, n in ((ys, len(luts)), (xs, luts.shape[1])):
+        k = np.floor(t - 0.5).astype(int)
+        f = (t - 0.5 - k).astype(np.float32)
+        near.append([(np.clip(k, 0, n - 1), 1 - f), (np.clip(k + 1, 0, n - 1), f)])
+    new, total = np.zeros_like(tone), np.zeros_like(tone)
+    for r, fr in near[0]:
+        for c, fc in near[1]:
+            w = fr[:, None] * fc[None] * share[r[:, None], c[None]]
+            new += w * luts[r[:, None], c[None], i]
+            total += w
+    new = np.where(total > 0, new / np.maximum(total, 1e-9), tone)
+    return a * ((new + 4) / (tone + 4))[..., None]          # + 4: near black, noise stays dark
+
+
+def log_use(run, sandbox, tool, zone_map, filt, **fields):
+    """A line in the run's USES for one command that used a filter: who (the sandbox's role and its round, None for a
+    person), what and when. A run folder that is not there is not made, a sandbox outside a run (no run.json beside it)
+    logs nothing, and nothing that fails here stops a picture."""
+    if not os.path.exists(os.path.join(run, 'run.json') if sandbox else run):
+        return
+    try:
+        role = Sandbox(sandbox).role() if sandbox else None
+        rnd = None
+        if role:
+            with open(os.path.join(run, 'run.json'), encoding='utf-8') as fh:
+                rnd = json.load(fh)['roles'][role]['runs'][-1]['round']
+    except (OSError, ValueError, KeyError, IndexError, TypeError, Wrong):
+        rnd = None
+    line = {'at': time.strftime('%Y-%m-%dT%H:%M:%S'), 'map': zone_map, 'role': role, 'round': rnd, 'tool': tool,
+            **fields, **filt.record}
+    try:
+        with open(os.path.join(run, USES), 'a', encoding='utf-8') as fh:
+            fh.write(json.dumps(line) + '\n')
+    except OSError:
+        pass
+
+
+def log_use_of(bundle, tool, filt, **fields):
+    """log_use for a command of mg: in the run of the sandbox it was started through, else in the map's."""
+    sandbox = os.environ.get('REMAPSTER_SANDBOX') or None
+    log_use(os.path.dirname(os.path.abspath(sandbox)) if sandbox else bundle.root, sandbox, tool, bundle.map, filt, **fields)
+
+
 def height_rgb(h, lo, hi):
     """Heights as colours: blue at lo to red at hi, white more than ABOVE_BY over hi, grey where there is none."""
     t = np.clip((np.nan_to_num(h, nan=lo) - lo) / max(hi - lo, 1e-6), 0, 1) * (len(TURBO) - 1)
@@ -848,6 +1029,8 @@ class View:
     ids: tuple = ()                               # the sets --ids names (ID_SETS)
     finding: dict = None                          # --finding: the finding, whose box and ids are drawn
     bold: bool = False                            # --bold: thick floorplan lines
+    filter: Filter = None                         # --filter and the single values
+    filtered: set = field(default_factory=set)    # the types it changed
     _here: threading.local = field(default_factory=threading.local)
     _made: dict = field(default_factory=dict)
     _lock: threading.Lock = field(default_factory=threading.Lock)
@@ -882,6 +1065,38 @@ class View:
         return self.once((name, shift, nearest, smooth), lambda: sample(folder, name, self.place.side(name), self.box,
                                                                         self.size, shift, nearest, smooth))
 
+    def shown(self, name, shift=(0, 0), smooth=False):
+        """picture(), with the filter on it. Local contrast reads the tones of whole tiles of the map, so a place looks
+        the same whatever the box."""
+        rgba = self.picture(name, shift, smooth=smooth)
+        if self.filter is None:
+            return rgba
+        self.filtered.add(getattr(self._here, 'label', ''))
+
+        def nothing(px):
+            return (px[..., 3] == 0) | (name.startswith('texturemap.') & (px[..., :3] == EMPTY).all(-1))
+
+        def make():
+            a = np.array(rgba)
+            luts = at = None
+            if 'local_contrast' in self.filter.values:
+                x0, y0, x1, y1 = self.box
+                tiles = [max(x0, 0) // TILE - 1, max(y0, 0) // TILE - 1, -(-min(x1, SIZE) // TILE) + 1,
+                         -(-min(y1, SIZE) // TILE) + 1]
+                tiles = [min(max(t, 0), SIZE // TILE) for t in tiles]
+                folder, side = self.place.raster(name), self.place.side(name)
+                if side['size'][0] < SIZE:        # a small picture: all of it
+                    tiles = [0, 0, SIZE // TILE, SIZE // TILE]
+                near = tuple(t * TILE for t in tiles)
+                src = np.asarray(sample(folder, name, side, near, (near[2] - near[0], near[3] - near[1]), shift,
+                                        smooth=smooth))
+                luts = tile_luts(src[..., :3], ~nothing(src), self.filter.values['local_contrast'])
+                at = [((o * self.zoom + np.arange(n)) + 0.5) / (self.zoom * TILE) - t
+                      for o, n, t in ((y0, self.size[1], tiles[1]), (x0, self.size[0], tiles[0]))]
+            a[..., :3] = np.where(nothing(a)[..., None], a[..., :3], self.filter.apply(a[..., :3], luts, at))
+            return Image.fromarray(a)
+        return self.once(('filter', name, shift, smooth), make)
+
     def paint(self, rgba, under=WHITE):
         out = Image.new('RGB', self.size, under)
         out.paste(rgba, mask=rgba.getchannel('A'))
@@ -899,7 +1114,7 @@ class View:
 
     def texture(self, layer):
         if layer != 'merged':
-            return self.paint(self.picture(f'texturemap.{layer}'))
+            return self.paint(self.shown(f'texturemap.{layer}'))
         out = None
         for name, mask in self.merged()[1].items():
             img = self.texture(name)
@@ -921,7 +1136,7 @@ class View:
         """(the game's own map lined up with the data, what to know about its place)."""
         sh = self.place.side('gamemap').get('shift')
         shift = tuple(sh['px_2048']) if sh else (0, 0)
-        img = self.paint(self.picture('gamemap', shift, smooth=True))     # 512 px: blurred, as the owner chose
+        img = self.paint(self.shown('gamemap', shift, smooth=True))     # 512 px: blurred, as the owner chose
         off_map(img, self.box, self.zoom, (-shift[0], -shift[1], SIZE - shift[0], SIZE - shift[1]))
         return img, (f'moved by ({-shift[0]:g}, {-shift[1]:g}) px to fit the data' if sh else
                      'no shift stands out: it may lie off the data')
@@ -1520,6 +1735,8 @@ def source_line(view, label):
     files = view.sources.get(label, [])
     late = any(p in view.late for p in files)
     text = '; '.join(f'{os.path.basename(p)} ({view.place.stamp(p)})' for p in files)
+    if label in view.filtered:
+        text = f'{view.filter.text}, not the real colours; {text}'
     return ('OUT OF DATE: ' if late else '') + text
 
 
@@ -1567,15 +1784,21 @@ def sheet(view, made, grid, head):
         missing = isinstance(p, Missing)
         img = blank(small, label, str(p)) if missing else finish(p, view, grid, scale, k if grid else 1.0,
                                                                   source_line(view, label))
-        panels.append(ruled(img, view.box, view.zoom * scale, (label, 'not available' if missing else p.note), k))
+        title = f'{label}  {view.filter.text}' if label in view.filtered and not missing else label
+        panels.append(ruled(img, view.box, view.zoom * scale, (title, 'not available' if missing else p.note), k))
     pw, ph = panels[0].size
     out = Image.new('RGB', (cols * pw, gap + rows * ph), WHITE)
     ImageDraw.Draw(out).text((6, 5), head, fill=(0, 0, 0), font=font(round(18 * k)))
     for i, p in enumerate(panels):
         out.paste(p, (i % cols * pw, gap + i // cols * ph))
         where.append({'type': made[i][0], 'origin': [i % cols * pw + left, gap + i // cols * ph + top],
-                      'scale': view.zoom * scale, 'size': list(small)})
+                      'scale': view.zoom * scale, 'size': list(small), **filter_side(view, made[i][0])})
     return out, where
+
+
+def filter_side(view, label):
+    """What a sidecar says of the filter on a type: {} when there is none."""
+    return {'filter': view.filter.record} if label in view.filtered else {}
 
 
 # ---- the commands ------------------------------------------------------------------------------------------------------
@@ -1597,16 +1820,17 @@ def render(view, items):
         return list(pool.map(one, items))
 
 
-def crop(place, box, zoom, maps, grid=False, ruler=False, out=None, sheet_too=True, ids=(), finding=None, bold=False):
+def crop(place, box, zoom, maps, grid=False, ruler=False, out=None, sheet_too=True, ids=(), finding=None, bold=False,
+         filt=None):
     """Draw and write the types (and, for several, their sheet unless not `sheet_too`), each with a sidecar. `ids`:
     the sets --ids draws (ID_SETS); `finding`: a finding (find_finding) whose box and ids are drawn; `bold`: thick
-    floorplan lines. Returns (exit code, [(path, size, label)], [(label, Missing)], View)."""
+    floorplan lines; `filt`: the Filter on the pictures. Returns (exit code, [(path, size, label)], [(label, Missing)], View)."""
     check_size(box, zoom)
     items = wanted(place, maps)
     if out:
         place.check_out(out)
     out = out or place.out
-    view = View(place, box, zoom, ids=tuple(ids), finding=finding, bold=bold)
+    view = View(place, box, zoom, ids=tuple(ids), finding=finding, bold=bold, filter=filt)
     if place.sandbox and any(t.key == 'map' for _, t, _ in items) and place.role() in ('cartographer', 'decorator'):
         try:
             place.svg('map.svg')
@@ -1622,6 +1846,7 @@ def crop(place, box, zoom, maps, grid=False, ruler=False, out=None, sheet_too=Tr
     os.makedirs(out, exist_ok=True)
     where = ((f'{finding["id"]}-' if finding else '') + '-'.join(map(str, box)) + f'-x{zoom}' + ('-grid' if grid else '')
              + ('-ids' if ids else '') + ('-bold' if bold else ''))
+    tag = lambda label: f'-{filt.tag}' if label in view.filtered else ''
     view.origin = margins(1.0, 1) if ruler else (0, 0)
     side = {'format': SIDECAR, 'map': place.key, 'box': list(box), 'zoom': zoom}
 
@@ -1637,16 +1862,26 @@ def crop(place, box, zoom, maps, grid=False, ruler=False, out=None, sheet_too=Tr
     def single(label, p):
         img = finish(p, view, grid, source=source_line(view, label))
         img = ruled(img, box, zoom, (p.note,)) if ruler else img      # one line, noted or not: all one size
-        return img, [{'type': label, 'origin': list(view.origin), 'scale': zoom, 'size': list(view.size)}]
-    jobs = [(f'{label.replace(":", ".")}-{where}{"-ruler" if ruler else ""}.png', label, functools.partial(single, label, p))
+        return img, [{'type': label, 'origin': list(view.origin), 'scale': zoom, 'size': list(view.size),
+                      **filter_side(view, label)}]
+    jobs = [(f'{label.replace(":", ".")}-{where}{"-ruler" if ruler else ""}{tag(label)}.png', label, functools.partial(single, label, p))
             for label, p in ok]
     if len(made) > 1 and sheet_too:
         names = '+'.join(label.replace(':', '.') for label, _ in made)
         names = names if len(names) <= 60 else f"{names[:50]}+{len(made)}types"
         head = f'zone {place.zone} map {place.n}: ({box[0]}, {box[1]}) to ({box[2]}, {box[3]}) px, zoom {zoom}'
-        jobs.append((f'sheet-{names}-{where}.png', 'sheet', lambda: sheet(view, made, grid, head)))
+        some = next((label for label, _ in ok if label in view.filtered), None)
+        jobs.append((f'sheet-{names}-{where}{tag(some)}.png', 'sheet', lambda: sheet(view, made, grid, head)))
     with ThreadPoolExecutor(WORKERS) as pool:
         written = list(pool.map(write, jobs))
+    if filt:
+        plain = [label for label, _ in ok if label not in view.filtered]
+        if plain:
+            view.notes.append(f'no filter on {", ".join(plain)}: only the texture map and the game map take one')
+        if view.filtered & {label for label, _ in ok}:
+            log_use(os.path.dirname(place.base) if place.sandbox else place.bundle.root,
+                    place.base if place.sandbox else None, 'crop', place.key, filt,
+                    types=[label for label, _ in ok if label in view.filtered], box=list(box), zoom=zoom)
     return (SOME_MISSING if missing else OK), written, missing, view
 
 
@@ -1807,6 +2042,7 @@ def main(argv=None):
                    'its box outlined and its ids drawn')
     c.add_argument('--bold', action='store_true', help='floorplan: thick dark lines over its faded texture map; '
                    'thicker lines on every overlay')
+    add_filters(c)
     x = sub.add_parser('px', help='the map px of image pixels of a picture ximap wrote (its sidecar)')
     x.add_argument('picture', help='a PNG ximap wrote, single or sheet')
     x.add_argument('pixels', nargs='+', metavar='IX IY', help='image pixels: IX IY or IX,IY, one or more')
@@ -1844,7 +2080,7 @@ def main(argv=None):
         else:
             box, zoom = finding_crop(finding, a.zoom)
         code, written, missing, view = crop(place, box, zoom, ','.join(a.maps), a.gridlines, a.ruler, a.out,
-                                            ids=ids, finding=finding, bold=a.bold)
+                                            ids=ids, finding=finding, bold=a.bold, filt=filter_of(a))
     except Wrong as e:
         print(f'ximap: {e}', file=sys.stderr)
         return WRONG

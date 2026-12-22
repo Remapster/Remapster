@@ -14,68 +14,108 @@
      "round": 1,
      "at": "2026-12-21",
      "reviewed": {
-      "decor.svg": "d17a740ee2fa3ca04a058e0fed012660bba96445",
-      "drawing.svg": "333118cbd7e9862e52629b15c29e5512918fea23",
-      "labels.json": "c3ecc51c6eb5a42c0f9662188f5f5b79c7a88e1f",
-      "map.svg": "ca31ee0e89a91d0445d56b4330d976d1ef184a7c"
+      "decor.svg": "72787d69d2f155b0239db295e4c30b5ded494e6b",
+      "drawing.svg": "86b4a865198dc568f8ac0364ae2553325872d28b",
+      "labels.json": "d367bb3837802bbeb9529808e3c50af102ae1783",
+      "map.svg": "32ec9e9c0e82b35fa6fafa2310754625881be034"
      },
      "sent_back": true,
      "findings": [
       {
        "id": "F001",
        "agent": "decorator",
-       "cell": "H-4/a1",
+       "cell": "G-4/c3",
        "severity": "med",
        "category": "readability",
-       "title": "Toraimarai Canal label is far from its exit"
+       "title": "the canal exit's arrow floats in the lake"
       },
       {
        "id": "F002",
-       "agent": "decorator",
-       "cell": "F-4/b1",
-       "severity": "low",
+       "agent": "cartographer",
+       "cell": "K-5/c2",
+       "severity": "med",
        "category": "correctness",
-       "title": "The two north moat islets are misplaced"
+       "title": "three manor rooms are drawn without their back corner"
       },
       {
        "id": "F003",
        "agent": "decorator",
-       "cell": "M-5/b3",
-       "severity": "low",
-       "category": "readability",
-       "title": "The outer belt's edge line runs through several labels"
+       "cell": "K-5/c2",
+       "severity": "med",
+       "category": "correctness",
+       "title": "the gold fill of three manors lacks a back corner"
       },
       {
        "id": "F004",
        "agent": "decorator",
-       "cell": "E-3/d2",
+       "cell": "G-3/d2",
        "severity": "low",
-       "category": "readability",
-       "title": "Two manor leaders run over tree stencils"
+       "category": "design",
+       "title": "the manors lack the inner line of the raised bay"
       },
       {
        "id": "F005",
-       "agent": "decorator",
-       "cell": "H-6/a1",
+       "agent": "compose",
+       "cell": "K-5/c2",
        "severity": "low",
-       "category": "design",
-       "title": "Heavens Tower disc leaves a gap inside the ring"
+       "category": "wrong",
+       "title": "a pale halo of height tone round the manors"
       },
       {
        "id": "F006",
        "agent": "cartographer",
-       "cell": "D-14/c1",
-       "severity": "low",
-       "category": "wrong",
-       "title": "wall-1 is a stray 4 px stub"
+       "cell": "E-5/c4",
+       "severity": "med",
+       "category": "missing",
+       "title": "wall-tbfd6f stops short of Yoran-Oran's manor"
       },
       {
        "id": "F007",
        "agent": "compose",
-       "cell": "E-11/b3",
+       "cell": "B-6/c3",
        "severity": "low",
        "category": "readability",
-       "title": "Light tone patch at the missing data block"
+       "title": "the roads past the exits can hardly be seen"
+      },
+      {
+       "id": "F008",
+       "agent": "decorator",
+       "cell": "K-6/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "the consulate's court lacks its south side"
+      },
+      {
+       "id": "F009",
+       "agent": "cartographer",
+       "cell": "K-7/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "wall-tdb4e6 ends 6 px short of Shantotto's house"
+      },
+      {
+       "id": "F010",
+       "agent": "decorator",
+       "cell": "B-7/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "the arrow to Windurst Waters lies on the grid line"
+      },
+      {
+       "id": "F011",
+       "agent": "cartographer",
+       "cell": "J-8/d2",
+       "severity": "med",
+       "category": "wrong",
+       "title": "wall-22 joins the mound to the south bank and closes a way"
+      },
+      {
+       "id": "F012",
+       "agent": "cartographer",
+       "cell": "H-13/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "the south islets look like land to walk on"
       }
      ],
      "notes": {},
@@ -94,20 +134,28 @@
      "round": 2,
      "at": "2026-12-21",
      "reviewed": {
-      "decor.svg": "720fd59568f20d54fe36edc884a6d82afc9fc381",
-      "drawing.svg": "9c5a3e058f98eaa471c5a7b124e240bd98fd2f9e",
-      "labels.json": "5e2bffd6c7532e6662aa52d3875746f9751ae2d6",
-      "map.svg": "c1e338b03c14a4903c137ea02998ad1081c9e5c1"
+      "decor.svg": "9deee312d8ad92823b62dc216be606c4a353366a",
+      "drawing.svg": "1865facd47199e8e4c1691c57cb0ebefc95c1c24",
+      "labels.json": "88d237b8f70c10a63fb8463d62ed41c7ed4bc3a3",
+      "map.svg": "aff245ab90a09604cdfc1e2d66ecce0b3f225b24"
      },
      "sent_back": false,
      "findings": [
       {
+       "id": "F005",
+       "agent": "compose",
+       "cell": "K-5/c2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "a pale halo of height tone round the manors"
+      },
+      {
        "id": "F007",
        "agent": "compose",
-       "cell": "E-11/b3",
+       "cell": "B-6/c3",
        "severity": "low",
        "category": "readability",
-       "title": "Light tone patch at the missing data block"
+       "title": "the roads past the exits can hardly be seen"
       }
      ],
      "notes": {}
@@ -121,23 +169,23 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
-      "frame.json": "e93224f9cf84f13acc508742cfbd744f2bd57915",
-      "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+      "frame.json": "4fa2508acdd18e94dbd540fe0f1d101997bf7cbb",
+      "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
      },
      "cartographer": {
-      "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+      "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
       "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
-      "frame.json": "e93224f9cf84f13acc508742cfbd744f2bd57915",
-      "trim.json": "562462fb6fe36ce646c381106c961bea8fd7d5f1",
-      "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+      "frame.json": "4fa2508acdd18e94dbd540fe0f1d101997bf7cbb",
+      "trim.json": "e50252a40a0d0ed58f6d3ec3891b5c74974293dc",
+      "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
      },
      "decorator": {
-      "drawing.svg": "9c5a3e058f98eaa471c5a7b124e240bd98fd2f9e",
-      "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+      "drawing.svg": "1865facd47199e8e4c1691c57cb0ebefc95c1c24",
+      "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
       "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
-      "frame.json": "e93224f9cf84f13acc508742cfbd744f2bd57915",
-      "trim.json": "562462fb6fe36ce646c381106c961bea8fd7d5f1",
-      "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+      "frame.json": "4fa2508acdd18e94dbd540fe0f1d101997bf7cbb",
+      "trim.json": "e50252a40a0d0ed58f6d3ec3891b5c74974293dc",
+      "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
      }
     }
    }
@@ -152,7 +200,7 @@
   {
    "by": "reviewer",
    "at": "2026-12-21",
-   "what": "loop 1 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
+   "what": "loop 1 review 1: open for the roles: 5 med, 5 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",

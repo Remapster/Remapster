@@ -65,6 +65,8 @@ Data and tools:
 | `./mg drawsheet 246 NAME`, `./mg gallery`, `./mg texprobe 246` | a local side-by-side sheet; the gallery of SPEC 9.5; the texture probe of SPEC 7 |
 | `./mg workdir` | print the work root |
 | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps texture,original-overlay` | pictures of any part (SPEC 26) |
+| `./xi crop ... --filter dark`, `--filter detail`, `--gamma 2` | the texture and game map in other tones, to see into dark water and banks, or ledges and paving; also on `./mg view` and `./mg extract view` (SPEC 26) |
+| `./mg filters [246 ...] [--json]` | which filters the agents used, on what and how often, over all runs and archived ones |
 | `./mgpy tools/mapgen/agent/svgq.py list -f FILE --box 800 900 900 1000` | the SVGs by element (SPEC 28) |
 | `./mgpy -m unittest discover -s tools/mapgen/tests -t .` | the tests |
 
@@ -128,6 +130,7 @@ The tests write into a temporary work root, so those that need a built 245 skip.
 - `--pitch`: degrees, 0 level, negative looks down (-90 straight down, the map's top at the picture's top, as the texture map), positive up. Default 0.
 - `--fov`: the horizontal field of view in degrees (default 90); the vertical one follows from `--size` (default 1024x768).
 - The camera stands 1.5 yalms over the lowest walkable floor at the pixel: the lowest of the level height rasters (`<cache>/heights/L<k>.npy`, else the committed `heightmap.L<k>.webp`) and the bake's reached floor spans there (`nav/`), which also hold a room under a walkway of the same level. `--level Ln` stands on level n's floor as its height map shows it (the level's top floor there; in a room, which the height maps leave out, the bake's floor of a room of that level); `--height` sets the camera's own height in yalms (world up, the height maps' units) and is needed where no walkable floor lies under the pixel (the error names the nearest floor). The command prints every floor at the pixel.
+- `--filter dark|detail`, `--gamma`, `--brightness`, `--contrast`, `--saturation`, `--local-contrast`: other tones for the picture (SPEC 26); its name, sidecar and bottom line say so.
 - Output: `<work root>/runs/<zone>/map<N>/views/view_<X>_<Y>_yaw<..>_pitch<..>_<low|Ln|h..>.png` and a `.json` sidecar with the camera, the floors at the pixel and the timings; `--out` may name another PNG outside the repository (inside it only under the work root); in a sandbox it must be in its `views/` or `scratch/`, and a relative one is the sandbox's. The renders are Square Enix data: never commit them or attach them to GitHub.
 - Speed: the first view of a map decodes the zone and sub-area DATs into `<cache>/scene.pkl` (the untrimmed scene `extract` caches too, keyed by the zone and sub-area DATs), about 1 s on 245 and 246; after that a view takes about half a second plus Python's start.
 - Limits: there is no sky, fog or lighting beyond the vertex colours: where no mesh is (the open dock pits of 246, past the zone's edge) the picture shows a flat sky colour; blended surfaces (water, decals) are drawn in texture order, not back to front; faces are not culled, so a camera inside a wall sees through it. A pixel at a room's edge can put the camera in its wall: move it a few pixels in.
