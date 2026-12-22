@@ -14,3 +14,7 @@ Unsure of:
 
 - The drawing changed only at the hall's side stairs and south corners. Nothing of the decor or the labels touches that, so both stay as they were.
 - Looked at the whole preview again. No decoration was added at the two south corners: the cartographer's answer on F001 is with the reviewer.
+
+## Round 3
+
+- The drawing changed only at the hall's south end: a walk along the south wall with two ways out to map 9/14. Nothing of the decor or the labels touches it, so both stay as they were.
