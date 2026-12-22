@@ -16,12 +16,10 @@ import time
 
 import numpy as np
 from PIL import Image
-from scipy import ndimage
 
 from . import collision, imgio
 from .frame import grids
 from .raster import cover, zbuffer
-from .walkable import projected
 
 AZIMUTH, ALTITUDE = 315.0, 45.0
 
@@ -39,6 +37,7 @@ def fill_nearest(a):
     bad = np.isnan(a)
     if not bad.any() or bad.all():
         return np.where(bad, 0.0, a).astype(np.float32)
+    from scipy import ndimage
     idx = ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True)
     return a[tuple(idx)].astype(np.float32)
 
@@ -99,6 +98,7 @@ def build(bundle):
     tris = collision.load(bundle.path('collision.npz'))
     with np.load(bundle.path('geometry', 'kept.npz')) as z:
         kept, level = z['tri'], z['level']
+    from .walkable import projected
     tri2d = projected(tris, frame, kept)
     h = np.stack([tris[k][kept, 2] for k in ('a', 'b', 'c')], axis=1)
     out = {}

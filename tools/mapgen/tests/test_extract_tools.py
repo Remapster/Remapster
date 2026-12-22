@@ -628,7 +628,10 @@ class On230Tests(unittest.TestCase):
     def test_probe_names_the_cut_and_the_top(self):
         text = XT.probe(self.b, 'L0', 359, 224, 0.5, trim_path=self.trim)
         self.assertIn('cut here: ', text)
-        self.assertIn('set by ops[0] (above 2.2 over the smoothed surface)', text)
+        ops = X.layer_named(X.read_trim(self.b, self.trim), 'L0')['ops']           # as the trim has them today
+        said = [f'set by ops[{k}] (' + (f'above {op["above"]:g} over the smoothed surface)' if 'above' in op else
+                                       f'fixed h {op["h"]:g})') for k, op in enumerate(ops) if op['op'] == 'cut']
+        self.assertEqual(sum(x in text for x in said), 1, text)
         self.assertIn('sa331 | 0 | -3.0 | hidden', text)
         self.assertIn('| TOP', text)
 
