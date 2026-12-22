@@ -13,6 +13,7 @@ from unittest import mock
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 from shapely.geometry import box
 
 from tools.mapgen import compose, draw as D, imgio, svgread as SR
@@ -169,7 +170,14 @@ def parent_id(root, i):
 
 def image_of(el):
     href = el.get('href')
-    return np.asarray(Image.open(io.BytesIO(base64.b64decode(href.split(',', 1)[1]))))
+    return np.asarray(Image.open(io.BytesIO(base64.b64decode(href.split(',', 1)[1]))).convert('RGBA'))
+
+
+def grey_at(el, u, v):
+    """The grey an <image> of the document holds at a map point; 255 outside it (the masks are white there)."""
+    a, (x, y, w, h) = image_of(el)[..., 0], (float(el.get(k)) for k in ('x', 'y', 'width', 'height'))
+    r, c = int((v - y) / h * a.shape[0]), int((u - x) / w * a.shape[1])
+    return int(a[r, c]) if x <= u < x + w and y <= v < y + h else 255
 
 
 def tone_fills(root):
@@ -211,11 +219,11 @@ class ComposeTests(unittest.TestCase):
         for el, group in (('floor.street', 'terrain.gen.walkable-L0'), ('floor.walkway', 'terrain.gen.walkable-L1'),
                           ('pond', 'water.gen.fill'), ('pond.edge', 'water.gen.edge'), ('house', 'buildings.gen.blocks'),
                           ('wall.out', 'walls.gen.L0'), ('wall.mid', 'walls.gen.L0'), ('wall.walkway', 'walls.gen.L1'),
-                          ('hidden.1', 'walls.gen.hidden'), ('context.0', 'terrain.gen.context'),
+                          ('hidden.1', 'walls.gen.hidden'), ('context.0', 'context.fills'),
                           ('decorations.0', 'decorations.gen.stencils'), ('grid.lines', 'grid.gen')):
             self.assertEqual(parent_id(root, el), group, el)
         self.assertEqual(by_id(root, 'walls.gen.hidden').get('stroke-dasharray'), '1 1.5')
-        self.assertEqual(by_id(root, 'terrain.gen.context').get('opacity'), str(TOKENS['fills']['context']['opacity']))
+        self.assertEqual(by_id(root, 'context.fills').get('opacity'), str(TOKENS['fills']['context']['opacity']))
         for el in ('door.1', 'door.2', 'flight.gate', 'tread.1'):                 # no door symbols, no stairs
             self.assertIsNone(by_id(root, el), el)
         for group in ('buildings.gen.doors', 'steps.gen.stairs'):                # their groups stay, empty
@@ -513,10 +521,71 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(layers.index('water'), layers.index('terrain') - 1)
         mask = by_id(root, 'water.gen').get('mask')
         self.assertEqual(mask, 'url(#rm-water-fade)')
-        a = image_of(by_id(root, 'rm-water-fade').find('{http://www.w3.org/2000/svg}image'))[..., 0]
-        k = SIZE / 512
-        self.assertEqual(a[int(70 * k), int(222 * k)], 255)                      # against the floor: clear
-        self.assertLess(a[int(70 * k), int(299.5 * k)], 30)                      # the open edge: faded out
+        fade = by_id(root, 'rm-water-fade').find('{http://www.w3.org/2000/svg}image')
+        self.assertEqual(grey_at(fade, 222, 70), 255)                            # against the floor: clear
+        self.assertLess(grey_at(fade, 299.5, 70), 30)                            # the open edge: faded out
+
+    def fade_of(self, drawing=PLAIN, water=None, heights=None, theme='town', landmarks=''):
+        """(the composed root, the grey of its water mask at a map point) with this water in decor.svg."""
+        dec = decor('', water).replace('<g id="landmarks"/>', f'<g id="landmarks">{landmarks}</g>') if water else None
+        b = self.repo.bundle(drawing, {0: street(lambda x, y: np.zeros(x.shape))}, decor=dec, theme=theme)
+        root = parse(compose.build(b, self.repo.root))
+        mask = by_id(root, 'rm-water-fade')
+        return root, lambda u, v: 255 if mask is None else grey_at(mask.find(f'{{{compose.NS["svg"]}}}image'), u, v)
+
+    def test_water_reaches_a_shore_with_a_line(self):
+        """239, 111: a shore drawn as a wall or as the decorator's own line is closed, also when the water ends a few px
+        short of it; the open side still fades, and a ripple is no shore."""
+        sea = '<path id="sea" class="rm-f-water" d="M220,20 L300,20 L300,120 L220,120 Z"/>'
+        shore = '<path id="shore" class="rm-m-detail" d="M{0},15 L{0},125"/>'
+        for at, clear in ((300, True), (301.5, True), (306, False)):
+            _, grey = self.fade_of(water=sea, landmarks=shore.format(at))
+            self.assertEqual(grey(299, 70) == 255, clear, at)
+            self.assertLess(grey(260, 20.5), 60)                                 # the north side has no line
+        _, grey = self.fade_of(water=sea, landmarks=shore.format(300).replace('detail', 'ripple'))
+        self.assertLess(grey(299, 70), 60)
+        wall = PLAIN.replace('</g>\n</svg>', '<path id="coast" class="rm-m-wall" d="M220,20 L300,20 L300,120 L220,120"/></g>\n</svg>')
+        root, grey = self.fade_of(wall, sea)
+        self.assertIsNone(by_id(root, 'rm-water-fade'))                          # a line all round: no fade at all
+
+    def test_a_way_past_an_exit_has_sides_and_fades_out(self):
+        """111, 239, 240: two thin side lines, none across the far end or where a wall is drawn; the fill, the lines and
+        the walls beside it fade out at the end, and the floor's own walls do not."""
+        way = '<g id="context"><path id="way" class="rm-f-floor_built" d="M220,60 L300,60 L300,80 L220,80 Z"/></g>'
+        draw = PLAIN.replace('<g id="walls">', way + '<g id="walls">')
+        for theme in ('town', 'field'):
+            root, _ = self.fade_of(draw, theme=theme)
+            sides = SR.lines_of(SR.element_rings(by_id(root, 'context.sides')))
+            self.assertEqual(parent_id(root, 'context.sides'), 'terrain.gen.context')
+            self.assertIn('rm-m-detail', by_id(root, 'context.sides').get('class'))
+            self.assertAlmostEqual(sum(ln.length for ln in sides), 180, delta=6)     # both sides and the end, which fades
+            for gid in ('terrain.gen.context', 'walls.gen'):
+                self.assertEqual(by_id(root, gid).get('mask'), 'url(#rm-way-fade)')
+            fade = by_id(root, 'rm-way-fade').find(f'{{{compose.NS["svg"]}}}image')
+            self.assertEqual([grey_at(fade, u, 70) for u in (221, 240, 260)], [255] * 3)
+            self.assertTrue(30 < grey_at(fade, 285, 60) < 200)
+            self.assertLess(grey_at(fade, 299, 70), 5)
+            self.assertLess(grey_at(fade, 299, 59), 5)                           # the wall or line beside it
+            self.assertEqual(grey_at(fade, 219.5, 59), 255)                      # the street's own wall
+        walled = draw.replace('</g>\n</svg>', '<path id="side" class="rm-m-wall_built" d="M220,60 L300,60"/></g>\n</svg>')
+        root, _ = self.fade_of(walled)
+        ends = [x for ln in SR.lines_of(SR.element_rings(by_id(root, 'context.sides'))) for x, y in ln.coords if y < 61]
+        self.assertGreater(min(ends), 298)                                       # the walled side gets no second line
+
+    def test_a_scrap_of_context_is_no_way(self):
+        root, _ = self.fade_of(PLAIN.replace('<g id="walls">', '<g id="context"><path class="rm-f-floor_built" '
+                                             'd="M220,60 L224,60 L224,80 L220,80 Z"/></g><g id="walls">'))
+        self.assertIsNone(by_id(root, 'context.sides'))
+        self.assertIsNone(by_id(root, 'rm-way-fade'))
+
+    def test_a_covered_passage_in_the_land_s_colour(self):
+        """240: walkable floor drawn as the game's map draws a passage under rock, with the classes there are."""
+        root, _ = self.fade_of(HEAD + '<g id="floor-L0">' + FLOOR + '<path id="passage" class="rm-f-paper" '
+                               'd="M220,60 L260,60 L260,80 L220,80 Z"/></g><g id="walls"><path id="rim" '
+                               'class="rm-m-detail" d="M220,60 L260,60 M220,80 L260,80"/></g></svg>')
+        self.assertEqual((parent_id(root, 'passage'), by_id(root, 'passage').get('class')),
+                         ('terrain.gen.walkable-L0', 'rm-f-paper'))
+        self.assertEqual((parent_id(root, 'rim'), by_id(root, 'rim').get('class')), ('walls.gen.L0', 'rm-m-detail'))
 
     def test_hide_hook(self):
         self.repo.settings(hidden=['wall.mid', 'house', 'nothing.here'])
@@ -774,6 +843,94 @@ class SideTests(unittest.TestCase):
         got = compose.level_low_raises(bands, h, mask, 40, self.wall)
         self.assertTrue((got[:15, :10] == 0).all())
         self.assertTrue((got[:15, 11:] == 3).all())
+
+
+class BareTests(unittest.TestCase):
+    """What stands on the floor and is none stays out of the heights: roofs past a room's outline, loose things."""
+    Y = 1.0                                                                      # yalm per map unit; 2 px each at SIZE
+
+    def bare(self, h, drawing=PLAIN):
+        with tempfile.TemporaryDirectory() as d:
+            imgio.write_height(d, 'heightmap.L0', h, {'level': 0})
+            with open(os.path.join(d, 'drawing.svg'), 'w') as fh:
+                fh.write(drawing)
+            dr = compose.Drawing(os.path.join(d, 'drawing.svg'), REPO)
+            hs = compose.Heights(d, [0], 5)
+        lines = [ln for ls in compose.walls_index(dr, self.Y).values() if ls and not isinstance(ls[0], tuple) for ln in ls]
+        return hs.bare(dr, lines, 1.0, self.Y), hs
+
+    def test_a_loose_beam_goes_and_a_ledge_with_a_line_stays(self):
+        def beam(x, y):
+            return np.where((abs(x - 100) < 12) & (abs(y - 70) < 1), 4.0, 0.0)
+        n, hs = self.bare(street(beam))
+        self.assertGreater(n['loose'], 100)
+        self.assertLess(abs(hs.at(0, 100, 70)), 0.1)
+        self.assertLess(np.nanmax(hs.h[0]), 0.1)
+        lined = PLAIN.replace('</g>\n</svg>', '<path id="kerb" class="rm-m-wall_built" d="M88,71 L112,71"/></g>\n</svg>')
+        n, hs = self.bare(street(beam), lined)
+        self.assertEqual((n['loose'], round(hs.at(0, 100, 70))), (0, 4))
+
+    def test_large_or_wide_heights_stay(self):
+        for half, reach in ((8, 8), (60, 1)):                                    # a mound, a long wall top
+            h = street(lambda x, y: np.where((abs(x - 100) < half) & (abs(y - 70) < reach), 4.0, 0.0))
+            self.assertEqual(self.bare(h)[0]['loose'], 0)
+        slope = self.bare(street(lambda x, y: x * 0.8))[0]
+        self.assertEqual(slope, {'roof': 0, 'loose': 0})
+
+    def test_a_roof_past_its_room_takes_the_ground_beside(self):
+        """239's manors: the terrace over a room reaches 2 yalm past its outline."""
+        room = PLAIN.replace('<g id="walls">', '<g id="interiors"><path id="r" class="rm-m-detail" data-sub-area="401" '
+                             'd="M90,60 L120,60 L120,80 L90,80 Z"/></g><g id="walls">')
+        h = street(lambda x, y: np.where((abs(x - 105) < 17) & (abs(y - 70) < 12), 5.0, 0.0))
+        n, hs = self.bare(h, room)
+        self.assertGreater(n['roof'], 100)
+        self.assertEqual([round(hs.at(0, *p), 1) for p in ((88.8, 70), (121.5, 70), (105, 81.5))], [0.0] * 3)
+        self.assertEqual(round(hs.at(0, 105, 70), 1), 5.0)                       # the room's own heights stay
+        terrace = self.bare(street(lambda x, y: np.where(x > 60, 5.0, 0.0)), room)
+        self.assertEqual(terrace[0]['roof'], 0)                                  # a room that stands on high ground
+
+
+class SpeedTests(unittest.TestCase):
+    """The parts a large raster is worked in give what the whole gives."""
+
+    def setUp(self):
+        r = np.random.default_rng(1)
+        self.known = ndimage.gaussian_filter(r.random((700, 900)), 6) > 0.505
+        self.a = r.random(self.known.shape)
+
+    def test_nearest_in_parts(self):
+        need = ~self.known & (np.arange(900) % 7 > 2)
+        got = compose.nearest(self.a, self.known, need)
+        whole = compose.nearest(self.a, self.known)
+        self.assertTrue((got[need] == whole[need]).all())
+        self.assertTrue((got[~need] == self.a[~need]).all())
+        far = np.zeros(self.known.shape, bool)
+        far[3, 4] = True                                                         # one known pixel, far from most
+        self.assertTrue((compose.nearest(self.a, far, ~far) == self.a[3, 4]).all())
+
+    def test_distance_in_parts(self):
+        edge = np.zeros(self.known.shape, bool)
+        edge[100, 50:800] = edge[650, 20] = True
+        want = np.clip(ndimage.distance_transform_edt(~edge) / 90, 0, 1)
+        self.assertTrue(np.array_equal(compose.distance_to(edge, 90), want))
+
+    def test_grow(self):
+        for r in (1, 2.4, 6):
+            want = ndimage.distance_transform_edt(~self.known) <= r
+            self.assertTrue(np.array_equal(compose.grow(self.known, r), want))
+
+    def test_a_mask_in_its_window(self):
+        g = box(10.3, 20.7, 200.2, 90.1).difference(box(50, 30, 60.4, 80)).union(box(300, -5, 340, 40))
+        win, part = compose.poly_part(g, SIZE)
+        whole = compose.poly_mask(g, SIZE)
+        self.assertTrue(np.array_equal(whole[win], part))
+        self.assertEqual(whole.sum(), part.sum())
+
+    def test_holds_core(self):
+        for g in (box(0, 0, 9, 9), box(0, 0, 50, 0.9), box(0, 0, 10, 10).difference(box(1, 1, 9, 9))):
+            self.assertEqual(compose.holds_core([g], 0.5), g.buffer(-0.5).area > 0)
+        halves = [box(0, 0, 9, 0.8), box(0, 0.8, 9, 1.6)]                        # only together wide enough
+        self.assertTrue(compose.holds_core(halves, 0.5))
 
 
 class CommittedMapTests(unittest.TestCase):

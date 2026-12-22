@@ -1,5 +1,6 @@
 """brief.py's attempt-4 helpers: floor behind doors."""
 import unittest
+from unittest import mock
 
 from shapely.geometry import box
 
@@ -83,6 +84,28 @@ class RoomsTests(unittest.TestCase):
         self.assertEqual(text.count('Floor no path reaches'), 1)
         self.assertIn('Floor no path reaches (2): ', text)
 
+    def test_field_words(self):
+        """A map with no doors and rooms: no word of shops, doors or rooms in its brief (111 and 112)."""
+        import json
+        import os
+        from tools.mapgen.tests import test_compose as TC, test_sandbox as TS
+        with TC.TempRepo() as repo:
+            b = TS.make_map(repo, ornaments=False)
+            keep = [f for f in b.read_features('geometry', 'walkable.geojson') if f['properties']['kind'] != 'interior']
+            b.write_features(keep, 'geometry', 'walkable.geojson')
+            ff = b.read_features('geometry', 'features.geojson')
+            b.write_features([f for f in ff if f['properties']['kind'] not in ('door', 'sub_area')], 'geometry',
+                             'features.geojson')
+            p = os.path.join(b.zone, 'frame.json')
+            with open(p) as fh:
+                doc = json.load(fh)
+            doc['params']['theme_kind'] = 'field'
+            with open(p, 'w') as fh:
+                json.dump(doc, fh)
+            text = B.text(b, repo.root)
+        self.assertNotRegex(text.lower(), r'\bshop|\bdoor|\bcounter\b|street edge')
+        self.assertIn('## Exits', text)
+
     def test_near_ids(self):
         doors = [feature('door.1', 'door', box(4, 40, 6, 45), rid='_1'), feature('door.2', 'door', box(80, 40, 82, 45),
                                                                                  rid='_2')]
@@ -123,6 +146,53 @@ class NotFloorTests(unittest.TestCase):
                                 '(400, 400) to (404, 404) |'])
 
 
+class WaysOnTests(unittest.TestCase):
+    """111 and 112: plateaus beside an exit were called the road past it."""
+
+    def test_by_height_place_and_size(self):
+        ex = feature('zl.1', 'zone_line', box(100, 100, 102, 110), rid='z1', world=[0, 0, 5.0], size=[2.0, 10.0, 10.0])
+        un = lambda c, g, h: feature(f'unreached.0.{c}', 'unreached', g, component=c, h=h)
+        feats = [un(1, box(102, 100, 150, 110), [0.5, 4.0]),                  # the road on, at the exit's floor (0)
+                 un(2, box(102, 110, 200, 200), [14.0, 25.0]),                # a plateau over it
+                 un(3, box(0, 0, 100, 100), [-1.0, 30.0]),                    # a hillside down to it
+                 un(4, box(300, 300, 310, 310), [0.0, 0.0])]                  # far off
+        got = B.ways_on(feats, [ex], 1.0)
+        self.assertEqual({c: [f['properties']['rid'] for f in fs] for c, fs in got.items()}, {1: ['z1']})
+
+
+class VisibleWaterTests(unittest.TestCase):
+    def test_sea_and_river_no_floor_touches(self):
+        """240's sea and river were in no table: no floor touches them. A bridge does not part the sea; the river, higher,
+        is a water of its own."""
+        import numpy as np
+        from tools.mapgen import imgio
+        from tools.mapgen.tests import test_compose as TC, test_sandbox as TS
+        with TC.TempRepo() as repo:
+            b = TS.make_map(repo, ornaments=False)
+            self.assertEqual(B.visible_water(b), (None, 0))
+            h = np.full((1024, 1024), np.nan, np.float32)
+            h[600:900, 200:800] = -10.0
+            h[600:900, 500:501] = np.nan                                     # a bridge
+            h[300:599, 480:520] = 4.0
+            h[100, 100] = 0.0                                                 # a crumb
+            imgio.write_height(b.extract, 'water', h, {'layer': 'water'})
+            got, empty = B.visible_water(b)
+            table = '\n'.join(B.water_section(b, [], {}, []))
+            open(b.path('collision.npz'), 'wb').close()
+            real = np.where(np.arange(1024) < 700, h, np.nan)                 # the rest is empty space beside it (111)
+            with mock.patch('tools.mapgen.extract.water_surface', return_value=real):
+                part, space = B.visible_water(b)
+                said = '\n'.join(B.water_section(b, [], {}, []))
+        self.assertEqual((empty, part[0]['box'][2]), (0, 350))
+        self.assertGreater(space, 100)
+        self.assertNotIn('empty space', table)
+        self.assertIn(f'opens {space:.0f} yalm² of empty space', said)
+        self.assertEqual([w['h'] for w in got], [[-10.0, -10.0], [4.0, 4.0]])
+        self.assertEqual(got[0]['box'], (100, 300, 400, 450))
+        self.assertIn('(400, 1200) to (1600, 1800)', table)
+        self.assertIn('(960, 600) to (1040, 1198)', table)
+
+
 class GameWaterTests(unittest.TestCase):
     """The water table's last column: what the game map shows under a piece the data calls water (2026-12-21)."""
 
@@ -139,6 +209,14 @@ class GameWaterTests(unittest.TestCase):
         self.assertEqual(B.game_water(self.gm((225, 205, 165)), piece), 'no water: plain ground')
         self.assertEqual(B.game_water(self.gm((150, 160, 150)), box(100, 100, 102, 102)), 'too small to tell')
         self.assertEqual(B.game_water(None, piece), '-')
+
+    def test_a_part_in_the_water_colour_is_unsure(self):
+        """241's middle canal: 6 of 14 px in the water colour was called no water."""
+        import numpy as np
+        gm = self.gm((150, 160, 150))
+        self.assertEqual(B.game_water(gm, box(170, 100, 270, 200)), 'unsure: water on 30% of it')
+        at = np.arange(100, 200) + 0.5
+        self.assertEqual(B.game_water(gm, (at, at)), 'water')                # points instead of a shape
 
 
 if __name__ == '__main__':

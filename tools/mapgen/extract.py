@@ -1113,7 +1113,8 @@ def parse(argv):
     p.add_argument('--kind', default='tex', choices=['tex', 'depth', 'cover', 'compare', 'gamemap'],
                    help='view: texture, height, coverage, the game map, or game map | untrimmed | trimmed')
     p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='map units (default: whole map)')
-    p.add_argument('--at', type=float, nargs=2, metavar=('U', 'V'), help='meshes, probe: this point')
+    p.add_argument('--at', type=float, nargs='+', metavar='U V', help='meshes, probe: this point; probe takes many '
+                   '(U V U V ...): a line for each, and the whole text of all in a file')
     p.add_argument('--r', type=float, default=1.0, help='probe: floor spans within this many map units')
     p.add_argument('--px', type=int, default=VIEW_PX, help='view: picture size in pixels')
     p.add_argument('--trim', help='the trim to read: out (the surveyor\'s out/trim.json), zones, or a path '
@@ -1151,6 +1152,8 @@ def parse(argv):
             a.map, a.diff = a.diff, 'prev'
         if a.diff != 'prev' and not a.diff.isdigit():
             p.error(f'--diff takes a cover run number or prev, not {a.diff!r}')
+    if a.at and (len(a.at) % 2 or (len(a.at) > 2 and a.action != 'probe')):
+        p.error('--at takes U V' + (' pairs' if a.action == 'probe' else ''))
     if not a.map and not (walls and a.diff):
         p.error('the map key is required')
     return a
@@ -1240,7 +1243,15 @@ def main(argv=None):
     elif a.action == 'probe':
         if not (a.layer and a.at):
             raise SystemExit('probe needs --layer and --at U V')
-        print(XT.probe(b, a.layer, a.at[0], a.at[1], a.r, trim_path=work))
+        if len(a.at) == 2:
+            print(XT.probe(b, a.layer, a.at[0], a.at[1], a.r, trim_path=work))
+            return 0
+        rows, texts = XT.probes(b, a.layer, list(zip(a.at[::2], a.at[1::2])), a.r, trim_path=work)
+        path = os.path.join(os.path.dirname(XT.history_dir(b)), 'probe.txt')      # scratch/ in the surveyor's sandbox
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write('\n\n'.join(texts) + '\n')
+        print('\n'.join(rows) + f'\nevery surface over each point: {path}')
     elif a.action == 'rooms':
         trim = read_trim(b, work)
         sc = scene(b)

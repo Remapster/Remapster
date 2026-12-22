@@ -43,6 +43,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from xml.sax.saxutils import escape, quoteattr
 
 import numpy as np
@@ -103,7 +104,16 @@ MIN_PATCH = 40.0          # square yalm: nor does a smaller patch inside a regio
                           # 245 the scraps reach 31, the one real patch (230's sunken street) is 1,095
 LEVEL_FLAT = 0.5          # yalm: a patch whose heights lie within this (10th to 90th percentile) and within a third of
                           # a tone step is a level, not a slope
+ROOF_EDGE = 3.0           # yalm: how far past its room's outline a roof may reach (239's manors: 1.6 to 2.8)
+PROP_WIDE = 5.0           # yalm: a raised thing narrower than this, no larger than PROP_AREA, that no drawn line touches
+PROP_AREA = 80.0          # square yalm: lies loose on the floor (112's beams: 39 to 46)
+LINE_NEAR = 3 / 4         # map units (3 px of the 2048 map): a line this near an edge is drawn along it
+SHORE_NEAR = 2.0          # map units (8 px): water that ends this near a drawn line ends at that shore (238: 3 to 8 px)
+NO_SHORE = {'rm-m-ripple', 'rm-m-trail', 'rm-m-highlight', 'rm-m-grid', 'rm-m-leader'}      # lines that bound nothing
+WAY_LEAST = 6.0           # map units: a shorter way past an exit has no room to fade out
+WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
+PREVIEW_PX = 4096         # px: a preview's picture, and the most its shading is worked out at (a large field's is 8192)
 HIDDEN_DASH = {'stroke-dasharray': '1 1.5', 'stroke-opacity': '0.8'}   # square caps add 0.75 to each dash
 
 
@@ -340,13 +350,14 @@ class Drawing:
         return names
 
 
-def wall_level(lines, floors, Y=1.0):
+def wall_level(lines, floors, Y=1.0, grown=None):
     """The level whose drawn floor the wall bounds: among the levels whose floor (grown by half a yalm) holds most of
-    the wall, the one whose edge is nearest; the lowest level when none holds it."""
+    the wall, the one whose edge is nearest; the lowest level when none holds it. `grown`: the floors so grown, for many walls."""
     pts = [ln.interpolate(t, normalized=True) for ln in lines for t in (0.1, 0.3, 0.5, 0.7, 0.9)]
     if not pts or len(floors) < 2:
         return min(floors) if floors else 0
-    holds = [k for k, g in floors.items() if np.mean([g.buffer(0.5 * Y).contains(p) for p in pts]) >= 0.6]
+    grown = grown or {k: g.buffer(0.5 * Y) for k, g in floors.items()}
+    holds = [k for k, g in grown.items() if np.mean([g.contains(p) for p in pts]) >= 0.6]
     if not holds:
         return min(floors)
     return min(holds, key=lambda k: (np.mean([floors[k].boundary.distance(p) for p in pts]), k))
@@ -358,16 +369,56 @@ def cls_of(el):
 
 # ---- rasters --------------------------------------------------------------------------------------------------------
 
-def poly_mask(geom, size):
-    """Boolean (size, size) mask of a polygon geometry in map units."""
+WORKERS = min(4, os.cpu_count() or 1)       # threads for the parts of a large raster (scipy and shapely let go of the GIL)
+BLOCK = 512                                 # px: the side of such a part
+
+
+def each(fn, items):
+    """[fn(item)], the slow ones side by side."""
+    items = list(items)
+    if len(items) < 2 or WORKERS < 2:
+        return [fn(i) for i in items]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        return list(pool.map(fn, items))
+
+
+def geom_window(geom, size, pad=2):
+    """The slices of a (size, size) raster round a geometry in map units, `pad` pixels wider."""
     k = size / 512.0
-    img = Image.new('1', (size, size), 0)
+    x0, y0, x1, y1 = geom.bounds
+    lo = lambda v: min(max(int(math.floor(v * k)) - pad, 0), size)
+    hi = lambda v: min(max(int(math.ceil(v * k)) + pad, 0), size)
+    return slice(lo(y0), hi(y1)), slice(lo(x0), hi(x1))
+
+
+def poly_part(geom, size, win=None):
+    """(window, mask): poly_mask inside a window only, by default the geometry's own."""
+    if geom.is_empty:
+        win = win or (slice(0, 0), slice(0, 0))
+        return win, np.zeros([w.stop - w.start for w in win], bool)
+    own = geom_window(geom, size)
+    r0, c0, k = own[0].start, own[1].start, size / 512.0
+    img = Image.new('1', (max(own[1].stop - c0, 1), max(own[0].stop - r0, 1)), 0)
     dr = ImageDraw.Draw(img)
     for p in polygons(geom):
-        dr.polygon([(x * k, y * k) for x, y in p.exterior.coords], fill=1)
+        dr.polygon([(x * k - c0, y * k - r0) for x, y in p.exterior.coords], fill=1)
         for r in p.interiors:
-            dr.polygon([(x * k, y * k) for x, y in r.coords], fill=0)
-    return np.array(img, bool)
+            dr.polygon([(x * k - c0, y * k - r0) for x, y in r.coords], fill=0)
+    mask = np.array(img, bool)[:own[0].stop - r0, :own[1].stop - c0]
+    if win is None:
+        return own, mask
+    out = np.zeros([w.stop - w.start for w in win], bool)
+    r = slice(max(own[0].start, win[0].start), min(own[0].stop, win[0].stop))
+    c = slice(max(own[1].start, win[1].start), min(own[1].stop, win[1].stop))
+    if r.start < r.stop and c.start < c.stop:
+        out[r.start - win[0].start:r.stop - win[0].start, c.start - win[1].start:c.stop - win[1].start] = \
+            mask[r.start - r0:r.stop - r0, c.start - c0:c.stop - c0]
+    return win, out
+
+
+def poly_mask(geom, size):
+    """Boolean (size, size) mask of a polygon geometry in map units."""
+    return poly_part(geom, size, (slice(0, size), slice(0, size)))[1]
 
 
 def line_mask(lines, size, width_px=1):
@@ -379,20 +430,21 @@ def line_mask(lines, size, width_px=1):
     return np.array(img, bool)
 
 
-def mask_polygons(mask, size):
-    """The pixels of a mask as polygons in map units (row runs merged)."""
+def mask_polygons(mask, size, at=(0, 0)):
+    """The pixels of a mask as polygons in map units (row runs merged). `at`: the row and column its corner has in the
+    (size, size) raster."""
     k = 512.0 / size
-    boxes = []
-    for r in np.flatnonzero(mask.any(axis=1)):
-        row = np.concatenate([[False], mask[r], [False]])
-        edges = np.flatnonzero(row[1:] != row[:-1])
-        boxes += [box(a * k, r * k, b * k, (r + 1) * k) for a, b in zip(edges[0::2], edges[1::2])]
-    return shapely.union_all(boxes) if boxes else Polygon()
+    rows, cols = np.nonzero(np.diff(np.pad(mask, ((0, 0), (1, 1))).astype(np.int8), axis=1))
+    if not rows.size:
+        return Polygon()
+    r, a, b = rows[::2] + at[0], cols[::2] + at[1], cols[1::2] + at[1]      # each run's row, start and end
+    return shapely.union_all(shapely.box(a * k, r * k, b * k, (r + 1) * k))
 
 
-def png_uri(rgba):
+def png_uri(grey):
+    """A PNG of 8-bit greys as a data URI."""
     buf = io.BytesIO()
-    Image.fromarray(rgba).save(buf, 'PNG', optimize=True)
+    Image.fromarray(grey).save(buf, 'PNG', optimize=True)
     return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 
@@ -415,13 +467,13 @@ UPPER_RING = 4.0        # yalm: how far round such a patch the floor of its tone
 class Heights:
     """The height raster per drawn level, its grid, the map's heights (`lo`, `hi`: the 5th to 95th percentile of all
     levels; `all`: the lowest and highest) and the tone scale, its three `points` (`set_main`; until it is called the
-    main floor is the map's top)."""
+    main floor is the map's top). `most`: a larger raster is read at every second pixel, or fourth, down to this."""
 
-    def __init__(self, folder, levels, bands):
-        self.h = {}
+    def __init__(self, folder, levels, bands, most=None):
+        self.h, self.most = {}, most
         for k in levels:
             try:
-                self.h[k], side = imgio.read_height(folder, f'heightmap.L{k}')
+                self.h[k] = self.read(folder, k)
             except FileNotFoundError:
                 continue
         self.size = next(iter(self.h.values())).shape[0] if self.h else 512
@@ -431,6 +483,12 @@ class Heights:
         self.all = (float(vals.min()), float(vals.max()))
         self.bands = bands
         self.fit(self.hi)
+
+    def read(self, folder, k):
+        h = imgio.read_height(folder, f'heightmap.L{k}')[0]
+        while self.most and h.shape[0] > self.most and h.shape[0] % 2 == 0:
+            h = h[::2, ::2]
+        return h.copy() if h.base is not None else h
 
     def fit(self, median, **how):
         """The tone scale from a main floor's height and tone.fit's `points`, `min_range`, `min_side`."""
@@ -452,7 +510,7 @@ class Heights:
             m = re.fullmatch(r'heightmap\.L(\d+)\.json', os.path.basename(p))
             if m and int(m.group(1)) not in data:
                 try:
-                    data[int(m.group(1))] = imgio.read_height(folder, f'heightmap.L{m.group(1)}')[0]
+                    data[int(m.group(1))] = self.read(folder, int(m.group(1)))
                 except FileNotFoundError:
                     continue
         if not self.h or len(data) < 2:
@@ -476,21 +534,22 @@ class Heights:
                 continue
             raster = self.h[k].copy()
             for reg in regions.get(k, []):
-                m = poly_mask(reg, self.size)
-                if not (m & under).any():
+                win, m = poly_part(reg, self.size)
+                if not (m & under[win]).any():
                     continue
-                rest = m & ~under & np.isfinite(self.h[k])
-                lab, n = ndimage.label(m & under, np.ones((3, 3), bool))
+                rest = m & ~under[win] & np.isfinite(self.h[k][win])
+                own, mine = self.h[k][win], raster[win]
+                lab, n = ndimage.label(m & under[win], np.ones((3, 3), bool))
                 for i, sl in enumerate(ndimage.find_objects(lab), 1):
                     sl = tuple(slice(max(s.start - ring_px, 0), s.stop + ring_px) for s in sl)
                     part = lab[sl] == i
                     ring = ndimage.binary_dilation(part, iterations=ring_px) & rest[sl]
                     if not ring.any():
                         continue
-                    ref = float(np.median(self.h[k][sl][ring]))
+                    ref = float(np.median(own[sl][ring]))
                     meds = {}
                     for j in [k] + upper:
-                        v = data[j][sl][part]
+                        v = data[j][win][sl][part]
                         v = v[np.isfinite(v)]
                         if v.size:
                             meds[j] = float(np.median(v))
@@ -498,8 +557,8 @@ class Heights:
                         continue                         # its own heights join its region: a ramp, a step
                     best = min(meds, key=lambda j: (abs(meds[j] - ref), j != k), default=k)
                     if best != k and abs(meds[best] - ref) <= UPPER_DH:
-                        sub = raster[sl]
-                        sub[part] = data[best][sl][part]   # no floor of that level there: filled from beside
+                        sub = mine[sl]
+                        sub[part] = data[best][win][sl][part]   # no floor of that level there: filled from beside
                         changed += int(part.sum())
             self.h[k] = raster
         return changed
@@ -509,6 +568,40 @@ class Heights:
         stretch of floor with the most area at one height (the streets) keeps the plain floor colour. `how`: as fit."""
         v = self.values(level, floor)
         self.fit(float(np.clip(np.median(v), self.lo, self.hi)) if v.size else self.median, **how)
+
+    def bare(self, drawing, lines, climb, Y):
+        """Take out of the heights what stands on the floor and is none: a roof that reaches past the outline of its
+        room (239's manors, a pale halo in the tone) and small things that lie loose on it (112's beams, streaks in the
+        tone and the hillshade). `lines`: every drawn wall. Returns how many pixels of each: they take the height of
+        the floor beside them."""
+        k_px = self.size / 512.0
+        rooms = shapely.union_all([shapely.make_valid(Polygon(r)) for el in drawing.groups.get('interiors', [])
+                                   if el.get('data-sub-area') for r, _ in SR.element_rings(el) if len(r) > 3])
+        out = {'roof': 0, 'loose': 0}
+        drawn = line_mask(lines, self.size)
+        for k, floor in drawing.floors.items():
+            if floor.is_empty or k not in self.h:
+                continue
+            win = geom_window(floor, self.size, int(math.ceil(2 * PROP_WIDE * Y * k_px)))
+            h, walls = self.h[k][win].copy(), drawn[win]
+            known, inside = np.isfinite(h), poly_part(floor, self.size, win)[1]
+            if not rooms.is_empty:
+                near = poly_part(rooms.buffer(ROOF_EDGE * Y), self.size, win)[1] & inside
+                room = poly_part(rooms.buffer(-TONE_SIMPLIFY * Y), self.size, win)[1]      # to under its outline
+                if (near & ~room).any():
+                    beside = nearest_side(h, known & ~near, inside & ~room, walls)
+                    roof = near & ~room & known & (h > beside + climb)
+                    h[roof] = beside[roof]
+                    out['roof'] += int(roof.sum())
+            loose = loose_things(h, inside, walls, climb, Y * k_px)
+            if loose.any():
+                h = level_over(h, loose, Y * k_px)
+                out['loose'] += int(loose.sum())
+            if out['roof'] or out['loose']:
+                raster = self.h[k].copy()
+                raster[win] = h
+                self.h[k] = raster
+        return out
 
     def band(self, v):
         """The tone step: 0 on the main floor, bands-1 steps down to the lowest point and as many up to the highest,
@@ -531,8 +624,8 @@ class Heights:
         h = self.h.get(level)
         if h is None or geom.is_empty:
             return np.zeros(0)
-        m = poly_mask(geom, self.size) & np.isfinite(h)
-        return h[m]
+        win, m = poly_part(geom, self.size)
+        return h[win][m & np.isfinite(h[win])]
 
     def samples(self, level, geom):
         """(heights, (n, 2) map-unit centres) of the finite pixels inside geom."""
@@ -553,12 +646,12 @@ class Heights:
         return float(h[r, c]) if 0 <= r < self.size and 0 <= c < self.size else float('nan')
 
 
-def heights_of(bundle, drawing, walls, frame, tokens):
+def heights_of(bundle, drawing, walls, frame, tokens, most=None):
     """(the Heights compose tones `drawing` by, the pixels under_upper changed), on the scale of the drawing's own tone
-    points and the tokens' minimum. `walls`: walls_index."""
+    points and the tokens' minimum. `walls`: walls_index; `most`: as for Heights."""
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
     sh, levels = tokens['shading']['height'], drawing.levels
-    h = Heights(bundle.zone, levels, sh['bands_town'] if town else sh['bands_field'])
+    h = Heights(bundle.zone, levels, sh['bands_town'] if town else sh['bands_field'], most)
     upper_px = h.under_upper(bundle.zone, drawing, {
         k: (tone_regions(g, walls.get(k, []), frame['s']) if town else polygons(g))
         for k, g in drawing.floors.items() if not g.is_empty}, frame['s'])
@@ -566,6 +659,7 @@ def heights_of(bundle, drawing, walls, frame, tokens):
     h.set_main(levels[0], drawing.floors.get(levels[0], Polygon()), points=points,
                min_range=sh.get('min_range', 0), min_side=sh.get('min_side', 0))
     h.notes = bad + h.notes
+    h.bared = h.bare(drawing, [ln for k in levels for ln in walls.get(k, [])], frame['params'].get('climb', 1.0), frame['s'])
     return h, upper_px
 
 
@@ -616,10 +710,11 @@ def light_grey(band, bands):
 
 def bridges(lines, edge, gap):
     """Short segments joining each wall end to the nearest other wall or the floor edge within `gap`."""
-    out = []
+    out, every = [], np.array([*lines, edge], dtype=object)
+    tree = shapely.STRtree(every)
     for i, ln in enumerate(lines):
-        others = shapely.union_all([o for j, o in enumerate(lines) if j != i] + [edge])
         for end in (Point(ln.coords[0]), Point(ln.coords[-1])):
+            others = shapely.union_all(every[[j for j in np.sort(tree.query(end, 'dwithin', gap)) if j != i]])
             if others.is_empty:
                 continue
             near = nearest_points(end, others)[1]
@@ -658,8 +753,8 @@ def level_low_raises(bands, h, mask, small=0, apart=None):
         n += k
     med = np.concatenate([[0.0], ndimage.median(h, lab, np.arange(1, n + 1))])
     area = np.bincount(lab.ravel(), minlength=n + 1)
-    near = lab[tuple(ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True))]
-    near = np.where(mask if apart is None else mask & ~apart, near, 0)
+    seen = mask if apart is None else mask & ~apart
+    near = np.where(seen, nearest(lab, solid, seen), 0)
     pairs = [np.stack([a.ravel(), b.ravel()]) for a, b in ((near[:, 1:], near[:, :-1]), (near[1:], near[:-1]))]
     pairs = np.concatenate([p[:, (p[0] != p[1]) & (p > 0).all(axis=0)] for p in pairs], axis=1)
     touch = {i: set() for i in range(1, n + 1)}
@@ -694,7 +789,44 @@ def level_low_raises(bands, h, mask, small=0, apart=None):
     out[solid] = band_of[into[lab[solid]]]
     if apart is not None:
         rest = mask & ~solid
-        out[rest] = nearest(out, solid)[rest]
+        out[rest] = nearest(out, solid, rest)[rest]
+    return out
+
+
+def loose_things(h, inside, walls, climb, yalm):
+    """The pixels of `inside` where something small stands more than `climb` over the floor round it: narrower than
+    PROP_WIDE, up to PROP_AREA in size, and with no drawn line (`walls`) within 1.5 yalm of it, which would say that the
+    height is meant. `yalm`: its pixels."""
+    known = np.isfinite(h)
+    if not (known & inside).any():
+        return np.zeros(h.shape, bool)
+    n = int(round(PROP_WIDE * yalm)) | 1
+    solid = np.where(known, h, np.float32(1e6))                    # no floor there: not a dip
+    up = known & inside & (solid - ndimage.grey_opening(solid, size=(n, n)) > climb)
+    part, count = ndimage.label(up, np.ones((3, 3), bool))
+    if not count:
+        return up
+    keep = np.bincount(part.ravel(), minlength=count + 1) <= PROP_AREA * yalm ** 2
+    keep[np.unique(part[grow(walls, 1.5 * yalm)])] = False
+    keep[0] = False
+    return keep[part]
+
+
+def level_over(h, gone, yalm):
+    """The heights with the pixels of `gone`, and the one beside each, filled in evenly from the floor round them."""
+    out, spread = h.copy(), max(yalm, 1.0)
+    gone = ndimage.binary_dilation(gone, np.ones((3, 3), bool)) & np.isfinite(h)
+    part, _ = ndimage.label(gone, np.ones((3, 3), bool))
+    pad = int(math.ceil(PROP_WIDE * yalm))
+    for i, sl in enumerate(ndimage.find_objects(part), 1):
+        sl = tuple(slice(max(s.start - pad, 0), s.stop + pad) for s in sl)
+        mine, floor = part[sl] == i, np.isfinite(h[sl]) & ~gone[sl]
+        if not floor.any():
+            continue
+        blur = lambda a: ndimage.gaussian_filter(a.astype(float), spread, truncate=2 * PROP_WIDE)
+        weight = blur(floor)
+        at = mine & (weight > 1e-12)
+        out[sl][at] = (blur(np.where(floor, h[sl], 0)) / np.maximum(weight, 1e-300))[at]
     return out
 
 
@@ -731,46 +863,97 @@ def level_bands(bands, h, inside, cliff, small, flat):
     return out
 
 
-def nearest(a, known):
-    """The array with the pixels outside `known` taking the value of the nearest one inside it."""
-    return a[tuple(ndimage.distance_transform_edt(~known, return_distances=False, return_indices=True))]
+def nearest(a, known, need=None):
+    """The array with the pixels outside `known` taking the value of the nearest one inside it. With `need`, only its
+    pixels do and the rest stay as they are."""
+    if need is None:
+        return a[tuple(ndimage.distance_transform_edt(~known, return_distances=False, return_indices=True))]
+    out = a.copy()
+    r, c, r1, c1 = nearest_at(known, need & ~known)
+    out[r, c] = a[r1, c1]
+    return out
 
 
+def blocks(mask):
+    """The slices of the BLOCK-sized parts of a raster that hold a pixel of `mask`."""
+    rows, cols = mask.shape
+    return [b for b in ((slice(r, min(r + BLOCK, rows)), slice(c, min(c + BLOCK, cols)))
+                        for r in range(0, rows, BLOCK) for c in range(0, cols, BLOCK)) if mask[b].any()]
+
+
+def nearest_at(known, need):
+    """(rows, columns, rows, columns): the pixels of `need` and, for each, the nearest one of `known`. A part of the
+    raster at a time, each with as much round it as its farthest pixel looks."""
+    if not known.any() or not need.any():
+        return (np.zeros(0, int),) * 4
+
+    def part(b):
+        pad = 16
+        while True:
+            win = tuple(slice(max(s.start - pad, 0), min(s.stop + pad, n)) for s, n in zip(b, known.shape))
+            whole = all(s.start == 0 and s.stop == n for s, n in zip(win, known.shape))
+            if whole or known[win].any():
+                r, c = np.nonzero(need[b])
+                r, c = r + b[0].start - win[0].start, c + b[1].start - win[1].start
+                at = ndimage.distance_transform_edt(~known[win], return_distances=False, return_indices=True)[:, r, c]
+                if whole or ((at[0] - r) ** 2 + (at[1] - c) ** 2).max() < pad * pad:
+                    return (r + win[0].start, c + win[1].start, at[0] + win[0].start, at[1] + win[1].start)
+            pad *= 4
+    return tuple(np.concatenate(x) for x in zip(*each(part, blocks(need))))
+
+
+def grow(mask, r):
+    """The mask and every pixel within `r` pixels of it."""
+    n = int(r)
+    y, x = np.ogrid[-n:n + 1, -n:n + 1]
+    return ndimage.binary_dilation(mask, y * y + x * x <= r * r)
+
+
+RIM = 8                                      # px an image reaches past what shows of it, so no edge of it shows
 SIDE_PX = 2                                  # px from its middle to its edge: a side of a wall, not a sliver beside it
 
 
 def nearest_side(a, known, within, apart):
-    """As `nearest`, but a pixel of `within` takes the value of the nearest known one it reaches without crossing
-    `apart`, the pixels of drawn walls. A side with no known pixel starts from its own finite values in `a` when it is
-    more than a sliver (SIDE_PX across): a sliver between a region's edge and a wall line holds the heights of the
-    wall's other side. Anything left is `nearest` again."""
+    """As `nearest`, for the pixels of `within`, but each takes the value of the nearest known one it reaches without
+    crossing `apart`, the pixels of drawn walls. A side with no known pixel starts from its own finite values in `a`
+    when it is more than a sliver (SIDE_PX across): a sliver between a region's edge and a wall line holds the heights
+    of the wall's other side. Anything left is `nearest` again."""
     have = known & ~apart
     if not have.any():
         return nearest(a, known)
-    free = within & ~apart
-    out, tried = np.where(have, a, 0), np.zeros(have.shape, bool)
+    shape = tuple(n + 2 for n in have.shape)                      # a rim of pixels nothing grows into
+    rim = lambda m: np.pad(m, 1).ravel()
+    have, todo, tried = rim(have), rim(within & ~apart & ~have), np.zeros(shape, bool).ravel()
+    own = np.pad(a, 1).ravel()
+    out = np.where(have, own, 0)
+    steps = (shape[1], -shape[1], 1, -1)
+    from_ = np.flatnonzero(have)
     while True:
-        todo = free & ~have
-        got = np.zeros(have.shape, bool)
-        for sh, ax in ((1, 0), (-1, 0), (1, 1), (-1, 1)):
-            from_ = np.roll(have, sh, ax)
-            edge = [slice(None)] * 2
-            edge[ax] = 0 if sh > 0 else -1
-            from_[tuple(edge)] = False
-            new = todo & from_ & ~got
-            out[new] = np.roll(out, sh, ax)[new]
-            got |= new
-        if not got.any():
-            pocket, n = ndimage.label(free & ~have)
-            wide = np.flatnonzero(ndimage.maximum(ndimage.distance_transform_edt(pocket > 0), pocket,
-                                                  np.arange(1, n + 1)) >= SIDE_PX) + 1
-            got = np.isin(pocket, wide) & np.isfinite(a) & ~tried
-            if not got.any():
-                break
-            tried |= got
-            out[got] = a[got]
-        have |= got
-    return np.where(have, out, nearest(out, have))
+        while from_.size:                                         # the pixels that got a value last, one pixel on
+            new = []
+            for d in steps:
+                to = from_ + d
+                ok = todo[to]
+                to = to[ok]
+                out[to] = out[from_[ok]]
+                todo[to] = False
+                new.append(to)
+            from_ = np.concatenate(new)
+            have[from_] = True
+        if not todo.any():
+            break
+        left = todo.reshape(shape)
+        pocket, n = ndimage.label(left)
+        wide = np.flatnonzero(ndimage.maximum(ndimage.distance_transform_edt(left), pocket,
+                                              np.arange(1, n + 1)) >= SIDE_PX) + 1
+        from_ = np.flatnonzero(np.isin(pocket, wide).ravel() & np.isfinite(own) & ~tried)
+        if not from_.size:
+            break
+        tried[from_] = True
+        out[from_] = own[from_]
+        have[from_], todo[from_] = True, False
+    inner = lambda m: m.reshape(shape)[1:-1, 1:-1]
+    return nearest(inner(out), inner(have), within)
 
 
 def window(mask, pad):
@@ -779,16 +962,25 @@ def window(mask, pad):
     return slice(max(r[0] - pad, 0), r[-1] + 1 + pad), slice(max(c[0] - pad, 0), c[-1] + 1 + pad)
 
 
-def traced(patch, mask, region, Y):
-    """The part of `region` (its pixels `mask`) where the raster `patch` is true, as a polygon with straight edges:
-    the patch is run on past the region's edge before it is simplified, so there it ends on the edge itself."""
-    size = mask.shape[0]
-    pad = int(math.ceil(2 * Y * size / 512))
-    win = window(mask, pad)
-    out = np.zeros(mask.shape, bool)
-    out[win] = nearest(patch[win], mask[win]) & ndimage.binary_dilation(mask[win], iterations=pad)
-    g = mask_polygons(out, size).simplify(TONE_SIMPLIFY * Y)
-    return shapely.union_all([p for p in polygons(shapely.make_valid(g).intersection(region)) if p.area > Y * Y])
+class Tracer:
+    """Traces the part of `region` where a raster is true as a polygon with straight edges: the raster is run on past
+    the region's edge before it is simplified, so there it ends on the edge itself. `mask`: the region's pixels, in a
+    raster whose corner lies at row and column `at` of the (size, size) one. One tracer serves every step of a region."""
+
+    def __init__(self, mask, region, Y, size, at=(0, 0)):
+        pad = int(math.ceil(2 * Y * size / 512))
+        self.win = window(mask, pad)
+        self.at = tuple(o + w.start for o, w in zip(at, self.win))
+        self.region, self.Y, self.size, self.mask = region, Y, size, mask[self.win]
+        self.beyond = nearest_at(self.mask, ndimage.binary_dilation(self.mask, iterations=pad) & ~self.mask)
+
+    def trace(self, patch):
+        out = patch[self.win] & self.mask
+        r, c, r1, c1 = self.beyond
+        out[r, c] = out[r1, c1]
+        g = mask_polygons(out, self.size, self.at).simplify(TONE_SIMPLIFY * self.Y)
+        return shapely.union_all([p for p in polygons(shapely.make_valid(g).intersection(self.region))
+                                  if p.area > self.Y * self.Y])
 
 
 def tone(drawing, walls_by_level, heights, frame, tokens):
@@ -808,11 +1000,13 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
         if floor is None or floor.is_empty or raster is None:
             continue
         walls = walls_by_level.get(k, [])
+        frm = geom_window(floor, size, int(math.ceil(2 * Y * size / 512)) + 2)       # all the work is in and round the floor
+        at, raster = (frm[0].start, frm[1].start), raster[frm]
         known = np.isfinite(raster)
+        lines = line_mask(every, size)[frm]
         clear = known                            # heights on and beside a wall are noise: the tone changes on its line
-        if every:
-            clear = known & (ndimage.distance_transform_edt(~line_mask(every, size)) > WALL_CLEAR * Y * size / 512)
-        lines = line_mask(every, size)
+        if lines.any():
+            clear = known & ~grow(lines, WALL_CLEAR * Y * size / 512)
         regions, h = [], np.full(raster.shape, np.nan)
         raw, mask = np.zeros(raster.shape, int), np.zeros(raster.shape, bool)
         for reg in tone_regions(floor, walls, Y) if town else [floor]:
@@ -822,7 +1016,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             if not v.size:
                 continue
             grown = reg.buffer(WALL_STRIP * Y + 0.01).intersection(floor)
-            m = poly_mask(grown, size)
+            m = poly_part(grown, size, frm)[1]
             win = window(m, 0)
             inside = m[win]
             use = next((u for u in (clear[win] & inside, known[win] & inside) if u.any()), None)
@@ -855,8 +1049,11 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                 b = b if town and not levels else int(steps.max())
                 info['isoband_regions'] += 1
                 info['level_regions'] += levels
-                for b2 in steps[steps < b]:
-                    shapes.setdefault(int(b2), []).append(traced(raw <= b2, m, grown, Y))
+                below = [int(b2) for b2 in steps[steps < b]]
+                if below:
+                    tracer = Tracer(m, grown, Y, size, at)
+                    for b2, g in zip(below, each(lambda b2: tracer.trace(raw <= b2), below)):
+                        shapes.setdefault(b2, []).append(g)
             else:
                 b = int(np.median(raw[m]))
             shapes.setdefault(b, []).append(grown)
@@ -874,13 +1071,31 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
     return paths, light, info
 
 
-def hillshade(drawing, heights, frame):
-    from .heights import fill_nearest, hillshade as hs
+def hillshade(floor, heights, frame):
+    """(window, greys): the hillshade of the lowest level's heights over the drawn floor and a rim round it, which is
+    all that shows of it."""
+    from .heights import hillshade as hs
     k = min(heights.h) if heights.h else None
-    if k is None:
+    if k is None or floor.is_empty:
         return None
-    g = hs(fill_nearest(heights.h[k]), heights.size / 512.0 * frame['s'])
-    return np.stack([g, g, g, np.full(g.shape, 255, np.uint8)], axis=-1)
+    win = geom_window(floor, heights.size, 2 * RIM)
+    if win[0].start >= win[0].stop or win[1].start >= win[1].stop:
+        return None
+    h = heights.h[k]
+    known = np.isfinite(h)
+    need = np.zeros(h.shape, bool)
+    need[win] = True
+    r, c, r1, c1 = nearest_at(known, need & ~known)
+    part = np.where(known[win], h[win], 0).astype(np.float32)
+    part[r - win[0].start, c - win[1].start] = h[r1, c1]
+    return win, hs(part, heights.size / 512.0 * frame['s'])
+
+
+def image_at(win, size):
+    """The x, y, width and height, in map units, of an image that fills a window of a (size, size) raster."""
+    k = 512.0 / size
+    (y0, y1), (x0, x1) = ((w.start * k, w.stop * k) for w in win)
+    return f'x="{x0:.10g}" y="{y0:.10g}" width="{x1 - x0:.10g}" height="{y1 - y0:.10g}" preserveAspectRatio="none"'
 
 
 # ---- the document ---------------------------------------------------------------------------------------------------
@@ -1025,8 +1240,11 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level):
                 continue
             place_wall(root, el, lns, k, frame, tokens, field, drawing.px)
     by_id(root, 'walls.gen.hidden').attrib.update(HIDDEN_DASH)
-    if drawing.groups.get('context'):          # the way on past the exits, faint (fills.context)
-        by_id(root, 'terrain.gen.context').set('opacity', str(tokens['fills'].get('context', {}).get('opacity', 1)))
+    ctx = by_id(root, 'terrain.gen.context')
+    if len(ctx):                               # the way on past the exits, faint (fills.context); its sides are not
+        fills = etree.Element(f'{SVG}g', id='context.fills', opacity=str(tokens['fills'].get('context', {}).get('opacity', 1)))
+        fills.extend(list(ctx))
+        ctx.append(fills)
 
 
 def read_decor(path, repo='.', skipped=None):
@@ -1109,24 +1327,117 @@ def place_decor(root, decor):
             by_id(root, 'water.gen.edge' if edge else DECOR_MAP[gid]).append(twin)
 
 
-def water_fade(decor, floor, frame, tokens, size):
-    """SPEC 23: the mask that fades the decorator's water out from its open edges (those not against the drawn floor)
-    over `fills.water.fade_px` (px of the 2048 map), as a PNG data URI; None when no edge is open."""
+def strokes_of(elements):
+    """The lines a list of elements draws that may bound something: its shapes of a stroke class (rm-m-...)."""
+    return [ln for el in elements for sub in el.iter() if isinstance(sub.tag, str)
+            and etree.QName(sub).localname in SR.SHAPES and any(c.startswith('rm-m-') and c not in NO_SHORE for c in cls_of(sub))
+            for ln in SR.lines_of(SR.element_rings(sub))]
+
+
+def water_fade(decor, floor, frame, tokens, size, lines=()):
+    """SPEC 23: (window, greys), the mask that fades the decorator's water out from its open edges (those not against
+    the drawn floor, nor along one of the drawn `lines`: a shore somebody drew is no open water) over `fills.water.fade_px` (px of the 2048 map), white outside the window; None when no edge is
+    open."""
     shapes = [SR.area_of([r for r in SR.element_rings(sub) if r[1]], True) for el in decor.get('water', [])
               for sub in el.iter() if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES]
     water = shapely.union_all(shapes) if shapes else Polygon()
     if water.is_empty:
         return None
-    w = poly_mask(water, size)
     near = max(int(round(frame['s'] * size / 512)), 1)              # a yalm in pixels
-    dry = ndimage.binary_dilation(poly_mask(floor, size), iterations=near) if not floor.is_empty else np.zeros_like(w)
+    fade = tokens['fills']['water']['fade_px'] * size / 2048
+    win = geom_window(water, size, int(math.ceil(fade)) + near + RIM)
+    w = poly_part(water, size, win)[1]
+    dry = ndimage.binary_dilation(poly_part(floor, size, win)[1], iterations=near)
+    if lines:
+        dry |= grow(line_mask(lines, size)[win], max(near, SHORE_NEAR * size / 512))
     edge = w & ~ndimage.binary_erosion(w) & ~dry
     if not edge.any():
         return None
-    fade = tokens['fills']['water']['fade_px'] * size / 2048
-    a = np.clip(ndimage.distance_transform_edt(~edge) / fade, 0, 1)
-    v = np.rint(a * 255).astype(np.uint8)
-    return png_uri(np.stack([v, v, v, np.full(v.shape, 255, np.uint8)], axis=-1))
+    return win, np.rint(distance_to(edge, fade) * 255).astype(np.uint8)
+
+
+WAY_GRID = 2048              # px: the grid the ways past the exits are measured on, whatever the height maps' is
+
+
+def ways(drawing, floor, walls, frame, tokens):
+    """The ways past the exits (the `context` shapes that go on from the floor): (their sides as lines, where no wall
+    is drawn along them; [(window, greys)] of the masks that fade each out at its far end). The far end is the farthest
+    from the floor along the way, so it may bend; the fade takes the last `fills.context.fade_px` px of the 2048 map,
+    or half of a shorter way."""
+    near = max(0.5 * frame['s'], LINE_NEAR)
+    drawn = shapely.union_all(walls).buffer(near) if walls else Polygon()
+    ground, sides, fades = floor.buffer(near), [], []
+    shapes = [SR.area_of([r for r in SR.element_rings(sub) if r[1]], True) for el in drawing.groups.get('context', [])
+              for sub in el.iter() if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES]
+    for way in polygons(shapely.union_all(shapes)) if shapes else ():
+        if way.disjoint(ground) or way.difference(ground).area < near * WAY_LEAST:
+            continue
+        win = geom_window(way, WAY_GRID, int(WAY_RIM * WAY_GRID / 512) + 1)
+        inside, at = poly_part(way, WAY_GRID, win)[1], poly_part(ground, WAY_GRID, win)[1]
+        far = way_lengths(inside, at)
+        if far is None:
+            continue
+        length = far[np.isfinite(far)].max()
+        if length < WAY_LEAST * WAY_GRID / 512:
+            continue
+        across = min(way.area / max(way.length / 2, 1e-6) * WAY_GRID / 512, length / 2)     # about its width
+        end = length - across / 2                                  # the end lies askew: all of it is faded out
+        over = min(tokens['fills']['context'].get('fade_px', 64) * WAY_GRID / 2048, end / 2)
+        ok = np.isfinite(far)
+        grey = np.where(ok, np.clip((end - np.where(ok, far, 0)) / over, 0, 1), 1)
+        rim = ndimage.distance_transform_edt(~ok) <= WAY_RIM * WAY_GRID / 512
+        grey = nearest(grey, ok, rim & ~at)                        # on the lines beside it, not on the floor's
+        grey[at] = 1
+        fades.append((win, np.rint(grey * 255).astype(np.uint8)))
+        line = way.boundary.difference(ground).difference(drawn)
+        line = shapely.line_merge(line) if line.geom_type == 'MultiLineString' else line
+        sides += [run_on(ln, near) for ln in getattr(line, 'geoms', [line])
+                  if ln.geom_type == 'LineString' and ln.length > 2 * near]
+    return sides, fades
+
+
+def run_on(line, by):
+    """The line made longer by `by` at both ends, straight on."""
+    pts = np.array(line.coords)
+    ends = []
+    for a, b in ((pts[0], pts[1]), (pts[-1], pts[-2])):
+        ends.append(a + (a - b) / max(np.hypot(*(a - b)), 1e-9) * by)
+    return LineString([ends[0], *pts, ends[1]])
+
+
+def way_lengths(inside, start):
+    """How far each pixel of `inside` lies from `start` without leaving `inside`, in pixels (diagonal steps count as
+    such); infinite off it. None when the two do not touch."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    n = np.full(inside.shape, -1)
+    n[inside] = np.arange(inside.sum())
+    rows, cols, cost = [], [], []
+    for (dr, dc), w in (((0, 1), 1.0), ((1, 0), 1.0), ((1, 1), math.sqrt(2)), ((1, -1), math.sqrt(2))):
+        a = n[:n.shape[0] - dr, max(-dc, 0):n.shape[1] - max(dc, 0)]
+        b = n[dr:, max(dc, 0):n.shape[1] + min(dc, 0)]
+        ok = (a >= 0) & (b >= 0)
+        rows.append(a[ok]), cols.append(b[ok]), cost.append(np.full(ok.sum(), w))
+    first = n[inside & start]
+    if not first.size:
+        return None
+    graph = coo_matrix((np.concatenate(cost), (np.concatenate(rows), np.concatenate(cols))), (inside.sum(),) * 2)
+    out = np.full(inside.shape, np.inf)
+    out[inside] = dijkstra(graph.tocsr(), directed=False, indices=first, min_only=True)
+    return out
+
+
+def distance_to(mask, far):
+    """How far each pixel lies from the mask, as a share of `far` pixels: 1 there and beyond."""
+    out, pad = np.ones(mask.shape), int(math.ceil(far)) + 1
+
+    def part(b):
+        win = tuple(slice(max(s.start - pad, 0), min(s.stop + pad, n)) for s, n in zip(b, mask.shape))
+        if mask[win].any():
+            d = ndimage.distance_transform_edt(~mask[win])
+            out[b] = np.clip(d[tuple(slice(s.start - w.start, s.stop - w.start) for s, w in zip(b, win))] / far, 0, 1)
+    each(part, blocks(np.ones(mask.shape, bool)))
+    return out
 
 
 def place_wall(root, el, lns, k, frame, tokens, field, px=False):
@@ -1148,10 +1459,11 @@ def walls_index(drawing, Y):
     """{'walls': [(el, lines)] of the `walls` group, k: [lines bounding level k, hidden walls on the lowest level],
     ('all', k): [(el, lines)]}. Shapes with no id get walls.<n>."""
     out = {'walls': drawing.lines('walls')}
+    grown = {k: g.buffer(0.5 * Y) for k, g in drawing.floors.items()} if len(drawing.floors) > 1 else None
     for n, (el, lns) in enumerate(out['walls']):
         if not el.get('id'):
             el.set('id', f'walls.{n}')
-        k = wall_level(lns, drawing.floors, Y)
+        k = wall_level(lns, drawing.floors, Y, grown)
         out.setdefault(k, []).extend(lns)
         out.setdefault(('all', k), []).append((el, lns))
     lo = min(drawing.levels)
@@ -1159,6 +1471,15 @@ def walls_index(drawing, Y):
         out.setdefault(lo, []).extend(lns)
         out.setdefault(('all', lo), []).append((el, lns))
     return out
+
+
+def holds_core(geoms, r):
+    """Whether the union of the shapes keeps any area after eroding it by `r`. A point inside one of them farther than
+    `r` from its edge says so at once; only without one is the whole eroded."""
+    for g in sorted((p for g in geoms for p in polygons(g)), key=lambda p: -p.area)[:20]:
+        if g.representative_point().distance(g.boundary) > r * 1.01:
+            return True
+    return shapely.union_all(geoms).buffer(-r).area > 0
 
 
 def contract_missing(root, bundle, levels, repo='.'):
@@ -1176,7 +1497,7 @@ def contract_missing(root, bundle, levels, repo='.'):
         for f in feats:
             if f['properties']['kind'] == 'walkable':
                 by.setdefault(f['properties']['level'], []).append(f['geometry'])
-        need = [k for k in sorted(by) if shapely.union_all(by[k]).buffer(-core * Y).area] or [0]
+        need = [k for k in sorted(by) if holds_core(by[k], core * Y)] or [0]
     ids = {el.get('id') for el in root.iter() if isinstance(el.tag, str)}
     return [i for i in gen_ids(need, repo) if i not in ids]
 
@@ -1228,7 +1549,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     levels = drawing.levels
     sh = tokens['shading']['height']
     walls = walls_index(drawing, frame['s'])
-    heights, upper_px = heights_of(bundle, drawing, walls, frame, tokens)
+    heights, upper_px = heights_of(bundle, drawing, walls, frame, tokens, PREVIEW_PX if preview else None)
     labels = read_labels(os.path.join(decor_folder, 'labels.json')) if with_labels else []
 
     tone_paths, light_paths, tone_info = tone(drawing, walls, heights, frame, tokens)
@@ -1239,10 +1560,18 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                     + ''.join(light_paths) + '</mask>')
     floor_all = shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
     defs.append(f'<clipPath id="rm-clip-floor"><path d="{D.poly_d(floor_all)}"/></clipPath>')
-    fade = water_fade(decor, floor_all, frame, tokens, heights.size)
+    way_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
+    shores = strokes_of([el for els in [*drawing.groups.values(), *decor.values()] for el in els]) + way_sides
+    fade = water_fade(decor, floor_all, frame, tokens, heights.size, shores)
     if fade:
         defs.append('<mask id="rm-water-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
-                    f'<image x="0" y="0" width="512" height="512" preserveAspectRatio="none" href="{fade}"/></mask>')
+                    f'<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
+                    f'<image {image_at(fade[0], heights.size)} href="{png_uri(fade[1])}"/></mask>')
+    if way_fade:
+        defs.append('<mask id="rm-way-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
+                    '<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
+                    + ''.join(f'<image {image_at(win, WAY_GRID)} href="{png_uri(grey)}"/>' for win, grey in way_fade)
+                    + '</mask>')
     defs += [D.symbol(s, repo) for s in sorted(drawing.stencils() | stencils_of(decor))]
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         css = fh.read()
@@ -1259,6 +1588,11 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     add('paper.gen.fill', '<rect id="paper.fill" class="rm-f-paper" x="0" y="0" width="512" height="512"/>')
     place_drawing(root, drawing, frame, tokens, walls)
     place_decor(root, decor)
+    if way_sides:
+        add('terrain.gen.context', D.path('context.sides', 'rm-m-detail', D.lines_d(way_sides)))
+    if way_fade:
+        for gid in ('terrain.gen.context', 'walls.gen'):
+            by_id(root, gid).set('mask', 'url(#rm-way-fade)')
     if tone_paths:
         add('shading.gen.tone', f'<g id="tone" opacity="{sh["opacity"]}" clip-path="url(#rm-clip-floor)">'
             + ''.join(tone_paths) + '</g>')
@@ -1269,12 +1603,11 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     if fade:
         by_id(root, 'water.gen').set('mask', 'url(#rm-water-fade)')
     if not town:
-        hs = hillshade(drawing, heights, frame)
+        hs = hillshade(floor_all, heights, frame)
         if hs is not None:
             t = tokens['shading']['hillshade']
-            add('shading.gen.hillshade', f'<image id="hillshade" x="0" y="0" width="512" height="512" '
-                f'preserveAspectRatio="none" opacity="{t["opacity"]}" clip-path="url(#rm-clip-floor)" '
-                f'href="{png_uri(hs)}"/>')
+            add('shading.gen.hillshade', f'<image id="hillshade" {image_at(hs[0], heights.size)} opacity="{t["opacity"]}" '
+                f'clip-path="url(#rm-clip-floor)" href="{png_uri(hs[1])}"/>')
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
     doc = ornaments(bundle, labels, repo, write=not preview) if with_labels else None
     if doc:
@@ -1290,7 +1623,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                                 {lid for lid, _ in layer_ids(repo)})
         missing = apply_hidden(root, hidden_ids(bundle.map, repo))
     contract = contract_missing(root, bundle, levels, repo)
-    size = png_size or (max(4096, heights.size) if preview else frame['grid'])
+    size = png_size or (PREVIEW_PX if preview else frame['grid'])
     if preview:
         os.makedirs(os.path.join(sandbox, 'preview'), exist_ok=True)
         png_path = os.path.join(sandbox, 'preview', 'map.png')
@@ -1312,7 +1645,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'contract_missing': contract, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
-            'tone_notes': heights.notes, 'tone_from_upper_px': upper_px}
+            'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
+            'ways': len(way_fade)}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:
         MADE.record(bundle, 'compose', [svg_path])
