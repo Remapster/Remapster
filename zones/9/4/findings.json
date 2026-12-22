@@ -21,6 +21,25 @@
     "H-9": "four rooms round the middle pillar match heights and the game's map; _09l and both ways to the hall open; lift mark and label clear"
    },
    "summary": "The four arms of square rooms, their necks and doorways follow the heights and the game's map, and every way is open. The round hall shows the ledges, bridge, platform and pit that the 3D view shows, where the game's map has a plain circle. No faults found."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:27Z",
+   "reviewed": {
+    "decor.svg": "01b2e137502c00973fc1be3e73ad0485296d9669",
+    "drawing.svg": "bf871820efa545af0b872361c489f42a1b1c0471",
+    "labels.json": "ede5583140f8c73e35b9409e63fd77d381478a41",
+    "map.svg": "740245e69a05d43d6035079967b2553666f49c1e"
+   },
+   "coverage": {
+    "H-7": "rooms and doorways unchanged and right; the new leader passes clear of the south-west room corner",
+    "G-8": "rooms and doorways unchanged and right; the new Lift label stands on the paper north of the rooms and touches nothing",
+    "H-8": "the lift is named by a leader that ends on its mark; it crosses three lines but reads as one clear line. The gaps by wall-t73300 and door _i9e are the open way from the bridge, as before",
+    "I-8": "unchanged: four rooms, doorways, lift mark and label right; _09k open",
+    "H-9": "unchanged: four rooms round the middle pillar, doorways, lift mark and label right; _09l open"
+   },
+   "summary": "All five lifts are named now. The rooms, doorways and the round hall are as they were, follow the data, and every way is open. Nothing is left open."
   }
  ],
  "findings": [
@@ -50,6 +69,13 @@
      "changed": [
       "lift.hall"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Lift stands north-west of the hall in the style of the other four, with a leader that ends on the lift's mark. The three lines it crosses are accepted: two are the lift's own rings and the third is the hall's wall, which any leader from outside must cross unless it runs along a passage. It covers no opening and runs along no line."
     }
    ],
    "agent": "decorator",
@@ -67,7 +93,7 @@
    "category": "missing",
    "title": "The lift in the round hall has no name",
    "text": "The four side lifts are named, but lift @092 at (1024, 1024), the way down into the round hall, is a bare circle of radius 7. Beside four named lifts a player takes it for something else. Name it Lift in the same style; there is room outside the hall, with a leader, as 9/16 and 9/2 do it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
