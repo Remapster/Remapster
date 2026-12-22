@@ -75,6 +75,17 @@ class SideBySide(unittest.TestCase):
             if ln is not short:
                 self.assertTrue(ln.pts[:, 0].max() <= 10 - C.GAP / 2 + 1e-9 or ln.pts[:, 0].min() >= 90 + C.GAP / 2 - 1e-9)
 
+    def test_of_lines_that_each_give_way_to_the_next_one_stays(self):
+        # 238's bridge: several rims side by side, and no line of them left
+        long_, mid, short = line((0, 0), (100, 0)), line((0, 3), (95, 3)), line((0, -3), (90, -3))
+        cut = lambda ln: (ln, 0.0, ln.length())
+        got = C._orphans([], [cut(short), cut(long_), cut(mid)], C.BESIDE)
+        self.assertEqual([ln.pts[:, :2].tolist() for ln in got], [[[0, 0], [100, 0]]])
+        self.assertEqual(C._orphans([long_], [cut(short), cut(mid)], C.BESIDE), [])
+        half = C._orphans([line((0, 3), (50, 3))], [cut(long_)], C.BESIDE)
+        self.assertEqual(len(half), 1)
+        self.assertGreater(half[0].pts[:, 0].min(), 50)
+
     def test_lines_further_apart_stay(self):
         lines = [line((0, 0), (100, 0)), line((0, C.BESIDE + 1), (100, C.BESIDE + 1))]
         self.assertEqual(C.duplicates(lines, no_floor, 3.0, 10.0)[1], 0)
@@ -368,7 +379,7 @@ class TracedIds(unittest.TestCase):
         self.assertEqual({p.get('data-trace') for p in root.iter(f'{SVG}path')}, {'L0', 'L1'})
 
 
-def fake_lines(lay, frame):
+def fake_lines(lay, frame, city=None):
     """A stand-in for layer_lines: lines made from the layer's name and the frame, in another process."""
     k = int(lay.name[1:])
     return [line((k, 0.25 * k), (100 + k, frame['s'] * k)), line((0, k), (k, k), (k, 2 * k))], {'lines': 2,
@@ -426,6 +437,10 @@ class Kept(unittest.TestCase):
         p = mock.patch.object(W, 'layer_lines', side_effect=fake_lines)
         self.traced = p.start()
         self.addCleanup(p.stop)
+        q = mock.patch.object(W.CW, 'lines', side_effect=lambda lay, fr, want: ([line((0, 0), (9, 0))], {'t': {'x': 1}}, None,
+                                                                                None, [True], W.CW.Lean([(1, 2)], [80.0])))
+        self.city = q.start()
+        self.addCleanup(q.stop)
 
     def lay(self, name='L1', **kw):
         a = {'tri': np.zeros((2, 3, 3)), 'alpha': np.zeros(2, bool), 'scenery': np.zeros(2, bool), 'cut': None, **kw}
@@ -457,12 +472,40 @@ class Kept(unittest.TestCase):
 
     def test_a_torn_file_is_traced_again_and_old_ones_go(self):
         self.trace([self.lay()])
-        with open(os.path.join(self.tmp.name, os.listdir(self.tmp.name)[0]), 'wb') as fh:
-            fh.write(b'x')
+        for f in os.listdir(self.tmp.name):
+            with open(os.path.join(self.tmp.name, f), 'wb') as fh:
+                fh.write(b'x')
         self.assertEqual(self.trace([self.lay()])[1], 1)
         for k in range(W.KEPT + 3):
             self.trace([self.lay(tri=np.full((2, 3, 3), float(k + 5)))])
-        self.assertEqual(len(os.listdir(self.tmp.name)), W.KEPT)
+        kept = [os.path.splitext(f)[1] for f in os.listdir(self.tmp.name)]
+        self.assertEqual((kept.count('.pkl'), kept.count(W.CITY), len(kept)), (W.KEPT, W.KEPT, 2 * W.KEPT))
+
+    def test_a_try_of_the_ray_tracer_reads_back_the_city_wall_tracers_part(self):
+        self.trace([self.lay()])
+        self.assertEqual(self.trace([self.lay(tracing=Tracing(waist_yalm=0.5))])[1], 1)
+        self.assertEqual(self.trace([self.lay(walk=np.zeros((4, 4)))])[1], 1)                # it never reads the floor
+        self.assertEqual(self.city.call_count, 1)
+        got = W.city_lines(self.lay(), self.FRAME, self.tmp.name)
+        self.assertEqual((got[0][0].pts.tolist(), got[1], got[4]), ([[0, 0, 0], [9, 0, 0]], {'t': {}}, [True]))
+        self.assertEqual((got[5].pts.tolist(), got[5].slope.tolist()), ([[1, 2]], [80.0]))
+        for n, kw in enumerate(({'tri': np.ones((2, 3, 3))}, {'cut': np.zeros((4, 4))}, {'water': np.zeros((4, 4))},
+                                {'tracing': Tracing(city_shortest_line_yalm=6.0)}), 2):
+            self.trace([self.lay(**kw)])
+            self.assertEqual(self.city.call_count, n, kw)
+
+
+class CutOverKept(unittest.TestCase):
+    def test_what_keep_spares_stands_over_the_cut(self):
+        frame = {'s': 1.0, 'record': {'off_x': 0.0, 'off_y': -512.0}}
+        x = np.array([(100, 100, 5), (140, 100, 5), (100, 140, 5)], float)
+        cut = np.full((512, 512), 2.0, np.float32)
+        for spared, foot, want in ((1, -3, 5.0 + D.KEPT_OVER), (0, -3, 2.0), (1, 3, 2.0)):      # a roof, its foot over the cut
+            low = SimpleNamespace(xnh=np.r_[x, [(140, 140, foot)]], tri=np.array([[0, 1, 2], [1, 3, 2]]), blend=False)
+            got = D.lifted(cut, [low], [np.array([[0, spared]] * 2)], frame)
+            self.assertAlmostEqual(float(got[512 - 110, 110]), want, places=4)
+            self.assertEqual(float(got[10, 10]), 2.0)
+        self.assertIsNone(D.lifted(None, [], [], frame))
 
 
 class SurfaceBlocks(unittest.TestCase):

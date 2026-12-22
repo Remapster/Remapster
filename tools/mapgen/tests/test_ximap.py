@@ -433,6 +433,17 @@ class Filters(Base):
         self.assertFalse(os.path.exists(os.path.join(os.path.dirname(self.dir), X.USES)))
 
     @unittest.skipUnless(RSVG, 'needs rsvg-convert')
+    def test_a_wall_two_layers_have_is_on_both_their_pictures(self):
+        count = lambda s: int((self.image(self.draw(s, 'walls:L0')[1]['walls:L0'])[:-20] == (224, 32, 192)).all(-1).sum())
+        alone = count('a')
+        p = os.path.join(self.dir, 'walls.svg')
+        with open(p) as fh:
+            text = fh.read()
+        with open(p, 'w') as fh:
+            fh.write(text.replace('data-h="5.00"', 'data-h="5.00" data-also="L0"'))
+        self.assertGreater(count('b'), 1.5 * alone)
+
+    @unittest.skipUnless(RSVG, 'needs rsvg-convert')
     def test_overlays_keep_their_colours(self):
         for maps, colour in (('texture-overlay', (224, 0, 0)), ('steps', X.STEP_BLUE), ('walls', (224, 32, 192))):
             seen = []

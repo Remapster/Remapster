@@ -15,7 +15,8 @@ Names in `code` are the layer's settings (settings.py), with their defaults.
 3. cliffs: from the sample outward every STEP yalm, the highest geometry under waist height. Where it falls
    `cliff_drop_yalm` (1) or more under the floor within `cliff_run_yalm` (1) of where it last was at the floor, and
    stays down for HOLE yalm (no crack), the floor ends at a cliff. The layer's height map places the top edge to the
-   px between those two probes; where it shows no drop there, the probes' middle stays. A nearer wall wins.
+   px between those two probes; where it shows no drop there, the probes' middle stays. A nearer wall wins. Where
+   a terrain block stops over nothing (detect.block_edges) there is no cliff.
 4. built or natural: a stretch of the outline whose faces are upright (detect.PLUMB_DEG), or all lean at one slope, is a
    built wall and the city wall tracer's; the rays leave it (_built).
 5. lines: along each loop the samples of one kind (wall or cliff) make a run, over gaps of up to `gap_yalm` (3),
@@ -36,6 +37,8 @@ from . import clean as C, combine as K, detect as D
 from .settings import Tracing
 from .smooth import link, smooth
 
+STEEP = 2.0          # yalm up per yalm across: steeper than any walkable ground (63 degrees; the bake walks up to 50) ...
+STEP_UP = 2.0        # yalm: ... and at least this high: a bank between two floors
 BACK = 0.5           # yalm: rays start this far inside the floor (the bake's floor stops short of a wall)
 OUTLINE_PX = 3       # outline points (px edges) averaged before resampling: the raster's staircase out (a px setting:
                      # the floor raster's own grain, not a distance in the world)
@@ -51,6 +54,8 @@ BUILT = 0.7          # ... this share of its faces there are upright ...
 EVEN = 40.0          # yalm each side of a sample: ... or when its faces' slopes there spread under detect.VARIED
 BUILT_RUN = 20.0     # yalm: a built stretch in natural ground (or the other way) shorter than this takes what is round it
 FACE_UNDER = 0.5     # yalm under the floor where the face under a cliff's edge is read
+ON_LINE = 0.5        # yalm (or a px): a cliff this near a line between terrain blocks, looking across it ...
+FACING = 0.5         # ... (cosine), may be a block's end (detect.block_edges)
 FACE = 3.0           # yalm: a wall line this near a cliff line, alongside it, is that cliff's face seen from below
 
 
@@ -73,6 +78,23 @@ def height_map(tri, mask, frame, grid=2048):
         return np.full((grid, grid), np.nan, np.float32)
     t2 = D.to_px(frame, T.reshape(-1, 3), 512).reshape(-1, 3, 2)
     return level_raster(t2, T[:, :, 2], grid)
+
+
+def slit(walk, ppy):
+    """walk without the px at the foot of a step: the lower of two neighbours whose heights are further apart than any
+    ground one walks up (STEEP a yalm across, and STEP_UP yalm). On a map of more than a yalm a px the floor over a bank
+    and the floor under it touch, and without this gap the bank would be no edge of the floor. A finer map shows the
+    bank itself: there walk stays as it is."""
+    if ppy >= 1:
+        return walk
+    out = walk.copy()
+    least = max(STEEP / ppy, STEP_UP)
+    for ax in (0, 1):
+        d = np.diff(walk, axis=ax)                           # NaN beside no floor: compares False
+        a, b = (out[:-1], out[1:]) if ax == 0 else (out[:, :-1], out[:, 1:])
+        a[d > least] = np.nan
+        b[d < -least] = np.nan
+    return out
 
 
 _OUT = ((1, 0), (-1, 0), (0, 1), (0, -1))
@@ -238,7 +260,7 @@ def lines(layer, frame, walk, want=Tracing()):
     reach = ~layer.alpha & ~layer.scenery & (area > 1e-6) & (tri[:, :, 2].min(1) <= D.cut_at(layer, frame, tri.mean(1)))
     solid = tri[reach]
     ground = D.Surfaces(tri, reach)
-    loops = [resample(*lp, ppy, want.ray_spacing_yalm) for lp in outline(walk)
+    loops = [resample(*lp, ppy, want.ray_spacing_yalm) for lp in outline(slit(walk, ppy))
              if len(lp[0]) >= 3 and _length(lp[0]) >= (want.min_hole if _hole(lp[0]) else want.min_loop) * ppy]
     st['loops'] = len(loops)
     if not loops:
@@ -271,6 +293,8 @@ def lines(layer, frame, walk, want=Tracing()):
     down = (g < (H - want.cliff_drop_yalm)[:, None]) & ~(np.isneginf(g) & above)      # nothing under waist, ground over it: rising
     at_floor = g >= (H - EDGE)[:, None]
     in_reach = s <= reach_y
+    empty = np.logical_and.accumulate((none & ~above)[:, ::-1], axis=1)[:, ::-1]        # nothing from here outward
+    void = np.zeros(len(P), bool)                          # ... where the drop was found
     t_cliff = np.full(len(P), np.inf)
     t_probe = np.full(len(P), np.inf)
     weak = np.zeros(len(P), bool)                          # a gentler drop: only ever part of a cliff's line
@@ -284,6 +308,7 @@ def lines(layer, frame, walk, want=Tracing()):
         s0 = s[last[-1]] if len(last) else 0.0
         if s[k] - s0 > want.cliff_ease_yalm:
             continue                                         # a hillside going down, not a cliff
+        void[i] = empty[i, k]
         weak[i] = s[k] - s0 > want.cliff_run_yalm
         t_probe[i] = (s0 + s[k]) / 2
         # the height map between the two probes, every px
@@ -306,6 +331,13 @@ def lines(layer, frame, walk, want=Tracing()):
     ci = np.flatnonzero(cliff)
     Oc = np.c_[w0[ci] + (t_cliff[ci] - FACE_UNDER)[:, None] * dw[ci], H[ci] - FACE_UNDER]
     _, cliff_tri = _cast(Oc, np.c_[dw[ci], np.zeros(len(ci))], 2 * FACE_UNDER + 1.0, solid, index=True)
+    # where a terrain block ends over nothing, with no face under it, the model stops and not the ground
+    edge = w0[ci] + t_cliff[ci][:, None] * dw[ci]
+    off = np.abs(edge - np.round(edge / D.BLOCK) * D.BLOCK)
+    block = void[ci] & (cliff_tri < 0) & ((off <= max(ON_LINE, 1 / ppy)) & (np.abs(dw[ci]) >= FACING)).any(1)
+    st['block_edges'] = int(block.sum())
+    cliff[ci[block]] = False
+    ci, cliff_tri = ci[~block], cliff_tri[~block]
     upright = np.zeros(len(P), bool)
     upright[wall] = plumb[wall_tri[wall]]
     upright[ci] = (cliff_tri >= 0) & plumb[np.maximum(cliff_tri, 0)]

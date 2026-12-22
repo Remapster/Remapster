@@ -106,10 +106,18 @@ class Take(unittest.TestCase):
         self.assertGreater(keep[0].pts[:, 0].min(), 80)
 
     def test_a_ray_line_mostly_along_built_walls_goes_whole(self):
-        ray = [line((0, 0), (200, 0))]
+        ray = [line((0, 0), (130, 0))]                             # what the wall leaves of it: 7 yalm
         city = [line((0, 3), (100, 3))]
         keep, out, st = K.take(ray, city, PPY, [False])
         self.assertEqual((len(keep), len(out)), (0, 1))
+
+    def test_a_long_stretch_no_city_line_has_stays(self):
+        # 241's banks: half along a parapet, then on by itself
+        ray = [line((0, 0), (260, 0))]
+        city = [line((0, 3), (100, 3))]
+        keep, out, st = K.take(ray, city, PPY, [False])
+        self.assertEqual((len(keep), len(out), st['given_back']), (1, 1, 1))
+        self.assertGreater(keep[0].pts[:, 0].min(), 99)
 
     def test_a_long_natural_city_line_further_off_stays(self):
         # a curb: the ray tracer has its outer edge, the city wall tracer its inner edge 8 px in, all along
@@ -223,10 +231,39 @@ class Joins(unittest.TestCase):
         # 246's harbour parapet: its foot slopes, so its long city line counts as natural
         parapet, ray = line((0, 0), (200, 0)), line((120, 3), (190, 3))
         self.assertEqual(len(K.take([ray, line((0, 90), (90, 90))], [parapet], 4.0, [True])[0]), 1)
-        wavy = line((60, 3), (120, 3), (150, 20), (200, 20))
+        wavy = line((60, 3), (120, 3), (135, 20), (150, 20))
         self.assertEqual(len(K.take([wavy], [parapet], 4.0, [True])[0]), 1)
         got, city, _ = K.take([wavy], [parapet], 4.0, [True], town=True)
         self.assertEqual((got, city), ([], [parapet]))
+
+
+class Once(unittest.TestCase):
+    """A wall two layers have is in walls.svg once, and each layer has it still."""
+
+    def once(self, *groups, walks=None):
+        out, n = K.once([(f'L{k}', g) for k, g in enumerate(groups)], walks or [None] * len(groups), PPY)
+        return [[(ln.pts[:, :2].tolist(), ln.also) for ln in lines] for _, lines in out], n
+
+    def test_a_copy_goes_and_its_layer_is_named(self):
+        got, n = self.once([line((0, 0), (100, 0))], [line((0, 1), (100, 1)), line((0, 50), (100, 50))])
+        self.assertEqual((n, got), (1, [[([[0, 0], [100, 0]], ('L1',))], [([[0, 50], [100, 50]], ())]]))
+
+    def test_another_height_a_part_or_the_same_layer_is_no_copy(self):
+        self.assertEqual(self.once([line((0, 0), (100, 0))], [line((0, 0), (100, 0), h=5.0)])[1], 0)
+        self.assertEqual(self.once([line((0, 0), (100, 0))], [line((50, 0), (200, 0))])[1], 0)
+        self.assertEqual(self.once([line((0, 0), (100, 0)), line((0, 1), (100, 1))], [])[1], 0)
+
+    def test_it_stays_with_the_layer_whose_floor_it_bounds(self):
+        floor, none = np.full((2048, 2048), np.nan, np.float32), np.full((2048, 2048), np.nan, np.float32)
+        floor[2:20, 0:120] = 0.0
+        got, n = self.once([line((0, 0), (100, 0))], [line((0, 1), (100, 1))], walks=[none, floor])
+        self.assertEqual((n, got[0], got[1][0][1]), (1, [], ('L0',)))
+
+    def test_every_layer_keeps_every_wall(self):
+        a = [line((0, 0), (60, 0)), line((60, 0), (160, 0))]
+        got, n = self.once(a, [line((0, 1), (160, 1))], [line((10, 0), (50, 0))])
+        self.assertEqual(n, 3)
+        self.assertEqual(got[1], [([[0, 1], [160, 1]], ('L0', 'L2'))])
 
 
 if __name__ == '__main__':

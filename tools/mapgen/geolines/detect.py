@@ -40,10 +40,11 @@ class Layer:
     tri: np.ndarray       # (N, 3, 3) world x, n, h
     alpha: np.ndarray     # (N,) alpha-tested submesh (foliage, lattices, railings)
     scenery: np.ndarray   # (N,) the trim's scenery: meshes that are context, not this place, and vehicle decks
-    cut: np.ndarray       # (2048, 2048) cut height over the map frame (512 units), or None
+    cut: np.ndarray       # (2048, 2048) cut height over the map frame (512 units), over what `keep` spares; or None
     walk: np.ndarray = None    # (2048, 2048) height of the layer's walkable floor per px, NaN off it (the ray tracer)
     floor: np.ndarray = None   # (2048, 2048) ... of every layer's: a line never crosses floor, whichever layer has it
     tracing: Tracing = Tracing()   # the trim's settings for its walls
+    water: np.ndarray = None   # (G, G) height of the zone's water over the map, NaN off it (watersurface.raster)
 
 
 def _triangles(placed, frame, layer, ids):
@@ -72,10 +73,40 @@ def _triangles(placed, frame, layer, ids):
     return np.concatenate(tri), np.concatenate(alpha), np.concatenate(scen)
 
 
-def load_layers(sc, sp, trim, frame, only=None):
+KEPT_OVER = 0.05          # yalm over kept geometry that the cut is lifted to
+THROUGH = 0.1             # share of a kept mesh's corners under the cut: land that rises through it (240: 0.16 to 0.94;
+#                           the roofs of 241's houses 0 to 0.06)
+
+
+def lifted(cut, placed, meta, frame):
+    """The layer's cut raised over what its `keep` ops spare: the texture map's cut leaves those triangles whole
+    (texture.FRAG), so a cliff kept over the cut must stand for the tracers too, not end in a false edge at the cut.
+    Only what comes up through the cut (THROUGH) counts: a kept roof lies over the walls it covers, and those are the
+    lines."""
+    if cut is None:
+        return None
+    g = cut.shape[0]
+
+    def through(t):
+        q = np.clip(to_px(frame, t.reshape(-1, 3), g).astype(int), 0, g - 1)
+        return (t[:, :, 2].ravel() <= cut[q[:, 1], q[:, 0]]).mean() >= THROUGH
+    spared = [p.xnh[p.tri[m[:, 1] > 0]] for p, m in zip(placed, meta) if not p.blend and (m[:, 1] > 0).any()]
+    spared = [t for t in spared if through(t)]
+    if not spared:
+        return cut
+    from scipy import ndimage
+    from ..heights import level_raster
+    T = np.concatenate(spared)
+    top = level_raster(to_px(frame, T.reshape(-1, 3), 512).reshape(-1, 3, 2), T[:, :, 2], g)
+    top = ndimage.maximum_filter(np.where(np.isfinite(top), top, -np.inf), 3)       # a face at a pixel's edge is on it too
+    return np.where(top > cut, top + KEPT_OVER, cut).astype(np.float32)
+
+
+def load_layers(sc, sp, trim, frame, only=None, water=None):
     """[Layer] of the map, one per trim layer (or the one named `only`). sc: extract.scene; sp: extract.floor_spans,
     read to rebuild the very cut the texture map was rendered with (the trim's cuts sit on its target floor surface),
-    and for where one walks: where the ray tracer's rays start, and what no joined line may cross. Never a line's place."""
+    and for where one walks: where the ray tracer's rays start, and what no joined line may cross. Never a line's place.
+    water: watersurface.raster, for the shores."""
     from .. import extract as X
     from .ray_tracer import walk_raster
     walks = {lay['name']: walk_raster(sp, X.targets(lay, sp)) for lay in trim['layers']}
@@ -86,8 +117,9 @@ def load_layers(sc, sp, trim, frame, only=None):
             continue
         placed, meta = X.trimmed(sc, lay)
         ids = [sc.ids[int(m[0, 0])] for m in meta]
-        out.append(Layer(lay['name'], *_triangles(placed, frame, lay, ids), X.cut_raster(lay, sp, frame),
-                         walks[lay['name']], every, settings_of(lay)))
+        out.append(Layer(lay['name'], *_triangles(placed, frame, lay, ids),
+                         lifted(X.cut_raster(lay, sp, frame), placed, meta, frame), walks[lay['name']], every,
+                         settings_of(lay), water))
     return out
 
 
@@ -424,3 +456,27 @@ def open_edges(tri, floor, solids, drop, climb):
     for q in qs:
         open_ |= ~solids.near(q, m[:, 2], drop, climb)
     return p0[open_], p1[open_]
+
+
+BLOCK = 40.0              # yalm: a zone's ground is laid in square blocks of this size, on multiples of it in x and n
+ON_BLOCK = 0.1            # yalm: an edge this near a block line runs along it
+SKIRT = 1.0               # yalm under an edge where a face going down from it makes it a real one
+
+
+def block_edges(p0, p1, solids, walls):
+    """Mask: the edge p0-p1 is only where the modelled ground stops: it runs along a line between two terrain blocks,
+    there is nothing past it at any height, and no face goes down from it. A built rim or a cliff on such a line has a
+    face, or ground below."""
+    on = np.zeros(len(p0), bool)
+    for ax in (0, 1):
+        k = np.round(p0[:, ax] / BLOCK) * BLOCK
+        on |= (np.abs(p0[:, ax] - k) <= ON_BLOCK) & (np.abs(p1[:, ax] - k) <= ON_BLOCK)
+    i = np.flatnonzero(on)
+    if not len(i):
+        return on
+    mid, sides = _sides(p0[i], p1[i], BEYOND)
+    void = np.zeros(len(i), bool)
+    for q in sides:
+        void |= np.isneginf(solids.top(q, np.full(len(q), np.inf)))
+    on[i] = void & ~walls.reaches(mid[:, :2], mid[:, 2], -SKIRT)
+    return on

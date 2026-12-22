@@ -1,11 +1,14 @@
 """One map's wall lines from its textured geometry: walls.svg beside the surveyor's layer maps (extract build, SPEC 30).
 
 walls.svg is on the 2048 px frame, one group `walls-<layer>` per trim layer, each line a <path> with its median height
-in yalm as data-h, its layer as data-trace and, where the ground falls away past it, data-kind="cliff". A layer's lines
-come from two tracers: city-wall-tracer (built walls, from exact meetings of floor and wall) and ray-tracer (natural
-walls and cliffs, from ray hits), put together by combine.py and cleaned by clean.py's rounds. A layer's `tracing` in the
-trim changes how (settings.py). The lines are where the geometry puts them (straightened and rounded to whole pixels
-by geolines.clean; a natural line smoothed along its curve); the cartographer copies, moves, cuts or adds them.
+in yalm as data-h, its layer as data-trace and data-kind="cliff" where the ground falls away past it, "shore" where it
+meets the zone's water. A layer's lines come from two tracers: city-wall-tracer (built walls, from exact meetings of
+floor and wall) and ray-tracer (natural walls and cliffs, from ray hits; the shores, shore.py), put together by
+combine.py and cleaned by clean.py's rounds. A wall that several layers show is there once, on the layer whose floor it
+bounds, and data-also names the others (combine.once): a layer's lines are its group and those that name it. A layer's
+`tracing` in the trim changes how (settings.py). The lines are where the geometry puts them (straightened and rounded
+to whole pixels by geolines.clean; a natural line smoothed along its curve); the cartographer copies, moves, cuts or
+adds them.
 
 Ids are made from each line's content, not its place in the file: `wall-t<h>`, where <h> is 5 hex digits of a hash of
 the layer, the line's two ends (in either order; a closed line: its bounds) and its length to the pixel. The same trim
@@ -16,7 +19,8 @@ data-trace-sha, the first 12 hex digits of the sha256 of the file after its firs
 
 The layers are traced in parallel, one process each (forked, where the platform forks); the file is the same as a
 serial trace's, byte for byte. A layer traced before from the very same triangles, cut, frame and code comes from the
-map's cache (`geometry/traces/`, trace_digest): the surveyor's last preview and agent-out's replay trace it once.
+map's cache (`geometry/traces/`, trace_digest): the surveyor's last preview and agent-out's replay trace it once. The
+city wall tracer's part is kept on its own too (city_lines), and previews near a box in a folder of their own.
 """
 import concurrent.futures
 import glob
@@ -30,7 +34,8 @@ import time
 import numpy as np
 import shapely
 
-from . import city_wall_tracer as CW, clean as C, combine as K, detect as D, ray_tracer as RT, settings as S, smooth
+from . import city_wall_tracer as CW, clean as C, combine as K, detect as D, ray_tracer as RT, settings as S, \
+    shore as SH, smooth
 from .settings import Tracing
 from ..imgio import atomic_write
 
@@ -63,14 +68,17 @@ def layer_lines(layer, frame, city=None):
         st['t'][name] = round(time.time() - t0, 1)
         log.info('  %s %s: %.1f s', layer.name, name, time.time() - t0)
     kept_rays = None                                         # where the ray tracer's lines run, once put together
-    natural, cliffs, built = [], [], []                      # what the rays found, as found: evidence for the steps below
+    natural, cliffs, built, shores = [], [], [], []          # what the rays found, as found: evidence for the steps below
     if want.rays and walk is not None:
         ray_walls, cliffs, rst = RT.lines(layer, frame, walk, want)
         st['rays'] = rst
-        rays = ray_walls + cliffs
+        shores, st['shore'] = SH.lines(layer, frame, want)
+        rays, st['shore']['banks_cut'] = SH.without_banks(ray_walls + cliffs, shores, ppy, want.min_kept)
+        rays = [C.Line(ln.pts.copy(), ln.closed) for ln in shores] + rays
         natural = [C.Line(ln.pts.copy(), ln.closed) for ln in rays]
+        dry = natural[len(shores):]                          # a town on a lake is still a town
         built = K.houses(lines, nat, ppy, want)
-        town = K.built_layer(lines, natural, ppy, want, K.TOWN)
+        town = K.built_layer(lines, dry, ppy, want, K.TOWN)
         bad = K.clutter(lines, natural, floor, ppy, want, built)
         st['clutter'] = int(sum(bad))
         lines, nat = [ln for ln, b in zip(lines, bad) if not b], [n for n, b in zip(nat, bad) if not b]
@@ -136,7 +144,9 @@ def layer_lines(layer, frame, city=None):
         if any(ck.get(k) for k in ('crossings', 'beside', 'loose_ends')):   # a join can bring two lines side by side
             lines = rounds(lines, CLEAN_ROUNDS, False)
     lap('clean')
-    _mark_cliffs(lines, cliffs)
+    _mark(lines, cliffs, 'cliff')
+    _mark(lines, shores, 'shore')
+    st['shores'] = sum(ln.kind == 'shore' for ln in lines)
     st['cliffs'] = sum(ln.kind == 'cliff' for ln in lines)
     st['lines'] = len(lines)
     st['length_px'] = round(sum(ln.length() for ln in lines), 1)
@@ -155,15 +165,15 @@ def _along(ln, near):
     return shapely.LineString(ln.ring()[:, :2]).intersection(near).length >= 0.5 * ln.length()
 
 
-def _mark_cliffs(lines, cliffs):
-    """kind 'cliff' on every line that half its length or more follows the ray tracer's cliffs: the ground falls away
-    past it, where a wall stands up."""
-    if not cliffs:
+def _mark(lines, found, kind):
+    """`kind` on every line that half its length or more follows the lines found: 'cliff', the ground falls away past
+    it, where a wall stands up; 'shore', the ground meets the water there."""
+    if not found:
         return
-    near = _near(cliffs)
+    near = _near(found)
     for ln in lines:
         if _along(ln, near):
-            ln.kind = 'cliff'
+            ln.kind = kind
 
 
 def num(v):
@@ -217,6 +227,7 @@ def svg(groups):
         for ln, ident in zip(lines, names):
             d = 'M' + ' L'.join(f'{num(x)},{num(y)}' for x, y in ln.pts[:, :2]) + (' Z' if ln.closed else '')
             out.append(f'<path id="{ident}" class="rm-s-wall_built" data-layer="walls" data-trace="{name}" '
+                       + (f'data-also="{" ".join(ln.also)}" ' if ln.also else '') +
                        f'data-h="{round(ln.height(), 2) + 0.0:.2f}"' + (f' data-kind="{ln.kind}"' if ln.kind else '')
                        + f' d="{d}"/>')
         out.append('</g>')
@@ -227,15 +238,22 @@ def svg(groups):
             f'data-trace-sha="{sha}">\n' + body)
 
 
+def once(groups, layers, frame):
+    """The layers' lines, each wall that several of them have only once (combine.once)."""
+    groups, n = K.once(groups, [lay.walk for lay in layers], frame['s'] * 4)
+    log.info('walls: %d lines another layer has too are left out', n)
+    return groups
+
+
 _LAYERS = None          # the layers a forked worker traces (set in the parent before the fork; never pickled)
 
 
-def _trace_one(ks, frame):
+def _trace_one(ks, frame, cache=None):
     """The layers ks, which share one geometry and the city wall tracer's settings, and differ in the ray tracer's at
-    most: the city wall tracer, the slow part, runs once for them."""
-    if len(ks) == 1:
+    most: the city wall tracer, the slow part, runs once for them, or not at all when `cache` has its lines."""
+    if len(ks) == 1 and not cache:
         return [layer_lines(_LAYERS[ks[0]], frame)]
-    city = CW.lines(_LAYERS[ks[0]], frame, _want(_LAYERS[ks[0]]))
+    city = city_lines(_LAYERS[ks[0]], frame, cache)
     return [layer_lines(_LAYERS[k], frame, city) for k in ks]
 
 
@@ -247,18 +265,45 @@ def _alike(layers):
     return list(by.values())
 
 
+def city_lines(layer, frame, cache=None):
+    """CW.lines of a layer. With `cache` what it found is kept there and read back for the same triangles, cut, water,
+    frame, Tracing.city and code: a preview that only tries the ray tracer's settings does not repeat the slow part."""
+    want = _want(layer)
+    if not cache:
+        return CW.lines(layer, frame, want)
+    path = os.path.join(cache, f'{_digest(layer, frame, want.city, CITY_ARRAYS)}{CITY}')
+    try:
+        with open(path, 'rb') as fh:
+            lines, st, nat, pts, slope = pickle.load(fh)
+        os.utime(path)
+        return [C.Line(*x) for x in lines], {**st, 't': {}}, CW.floors(layer), None, nat, CW.Lean(pts, slope)
+    except (OSError, ValueError, TypeError, EOFError, pickle.UnpicklingError):
+        pass
+    got = lines, st, _, _, nat, lean = CW.lines(layer, frame, want)
+    atomic_write(path, pickle.dumps(([(ln.pts, ln.closed, ln.h, ln.kind) for ln in lines], st, nat, lean.pts,
+                                     lean.slope)))
+    return got
+
+
 KEPT = 12               # traces kept per map: two or three layers, a few trims back
+CITY = '.city'          # ... and as many of the city wall tracer's part alone, under this ending
+ARRAYS = ('tri', 'alpha', 'scenery', 'cut', 'walk', 'floor', 'water')
+CITY_ARRAYS = ('tri', 'alpha', 'scenery', 'cut', 'water')     # it never looks at the walkable floor
 
 
 def trace_digest(layer, frame):
     """What layer_lines' result depends on, as a digest: the layer's arrays (its walkable floor and every
     layer's among them), its settings, the frame's place and scale, the code."""
+    return _digest(layer, frame, layer.tracing, ARRAYS)
+
+
+def _digest(layer, frame, settings, arrays):
     r = frame['record']
-    h = hashlib.sha256(repr((frame['s'], r['off_x'], r['off_y'], layer.tracing)).encode())
-    for a in (layer.tri, layer.alpha, layer.scenery, layer.cut, layer.walk, layer.floor):
+    h = hashlib.sha256(repr((frame['s'], r['off_x'], r['off_y'], settings)).encode())
+    for a in (getattr(layer, k, None) for k in arrays):
         a = np.zeros(0) if a is None else np.ascontiguousarray(a)
         h.update(f'{a.dtype}{a.shape}'.encode() + a.tobytes())
-    for p in (__file__, *(m.__file__ for m in (CW, C, K, D, RT, S, smooth))):
+    for p in (__file__, *(m.__file__ for m in (CW, C, K, D, RT, S, SH, smooth))):
         with open(p, 'rb') as fh:
             h.update(fh.read())
     return h.hexdigest()[:32]
@@ -282,7 +327,7 @@ def trace(layers, frame, workers=None, cache=None):
     paths = [os.path.join(cache, f'{trace_digest(lay, frame)}.pkl') for lay in layers]
     got = [_kept(p) for p in paths]
     todo = [k for k, g in enumerate(got) if g is None]
-    for k, (lines, st) in zip(todo, _trace([layers[k] for k in todo], frame, workers) if todo else ()):
+    for k, (lines, st) in zip(todo, _trace([layers[k] for k in todo], frame, workers, cache) if todo else ()):
         got[k] = (lines, st)
         atomic_write(paths[k], pickle.dumps(([(ln.pts, ln.closed, ln.h, ln.kind) for ln in lines], st)))
     def mtime(p):
@@ -290,16 +335,17 @@ def trace(layers, frame, workers=None, cache=None):
             return os.path.getmtime(p)
         except OSError:                           # another trace of the map removed it
             return 0.0
-    old = sorted(glob.glob(os.path.join(glob.escape(cache), '*.pkl')), key=mtime)[:-KEPT]
-    for p in set(old) - set(paths):
-        try:
-            os.remove(p)
-        except FileNotFoundError:
-            pass
+    for ending in ('.pkl', CITY):
+        old = sorted(glob.glob(os.path.join(glob.escape(cache), '*' + ending)), key=mtime)[:-KEPT]
+        for p in set(old) - set(paths):
+            try:
+                os.remove(p)
+            except FileNotFoundError:
+                pass
     return got
 
 
-def _trace(layers, frame, workers=None):
+def _trace(layers, frame, workers=None, cache=None):
     """[(lines, stats)] per layer, in order: one process a layer where the platform forks, else one after another."""
     global _LAYERS
     jobs = _alike(layers)
@@ -307,25 +353,29 @@ def _trace(layers, frame, workers=None):
     _LAYERS = layers
     try:
         if n < 2 or 'fork' not in multiprocessing.get_all_start_methods():
-            done = [_trace_one(ks, frame) for ks in jobs]
+            done = [_trace_one(ks, frame, cache) for ks in jobs]
         else:
             with concurrent.futures.ProcessPoolExecutor(n, mp_context=multiprocessing.get_context('fork')) as ex:
-                done = list(ex.map(_trace_one, jobs, [frame] * len(jobs)))
+                done = list(ex.map(_trace_one, jobs, [frame] * len(jobs), [cache] * len(jobs)))
     finally:
         _LAYERS = None
     got = {k: g for ks, res in zip(jobs, done) for k, g in zip(ks, res)}
     return [got[k] for k in range(len(layers))]
 
 
-def write(path, sc, sp, trim, frame, workers=None, cache=None):
+def write(path, sc, sp, trim, frame, workers=None, cache=None, water=None):
     """Trace every layer of the trim and write walls.svg at `path`. Returns {layer: stats} (counts per step, seconds,
     and the hard checks: crossings, beside, loose_ends all 0 when the clean-up converged). `workers`: most processes
-    (default one a layer, up to the CPUs; 1 traces in this process); `cache`: as trace's."""
-    layers = D.load_layers(sc, sp, trim, frame)
+    (default one a layer, up to the CPUs; 1 traces in this process); `cache`: as trace's; `water`: the zone's
+    (watersurface.raster)."""
+    layers = D.load_layers(sc, sp, trim, frame, water=water)
     groups, stats = [], {}
     for lay, (lines, st) in zip(layers, trace(layers, frame, workers, cache)):
         log.info('walls %s: %d lines, %.0f px, check %s', lay.name, st['lines'], st['length_px'], st['check'])
         groups.append((lay.name, lines))
         stats[lay.name] = st
+    groups = once(groups, layers, frame)
+    for name, lines in groups:
+        stats[name] = {**stats[name], 'copies': stats[name]['lines'] - len(lines)}
     atomic_write(path, svg(groups))
     return stats

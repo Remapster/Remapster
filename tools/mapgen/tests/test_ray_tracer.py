@@ -207,7 +207,7 @@ class CitySettings(unittest.TestCase):
             lay = layer(tri)
             lay.tracing = Tracing(city_shortest_line_yalm=yalm)
             got = sorted(round(ln.length() / 4) for ln in middle(W.layer_lines(lay, FRAME)[0]))
-            self.assertEqual(got, [*want, 160])                   # 160: the test mesh's rim
+            self.assertEqual(got, want)                           # not the mesh's rim: it lies on terrain block lines
 
     def test_the_shortest_built_line_leaves_the_ray_tracers_lines(self):
         def arm(x, y):                                            # 5 yalm, one end on the others
@@ -217,13 +217,67 @@ class CitySettings(unittest.TestCase):
         for yalm in (4, 8):
             lay.tracing = Tracing(city_shortest_line_yalm=yalm)
             with mock.patch.object(RT, 'lines', return_value=([arm(20, 0), arm(-10, 17), arm(-10, -17)], [], {})):
-                self.assertEqual(len(middle(W.layer_lines(lay, FRAME)[0])), 3, yalm)
+                self.assertEqual(len(middle(W.layer_lines(lay, FRAME)[0])), 2, yalm)       # two of them join
 
     def test_how_deep_lines_are_kept(self):
         for deck, yalm, want in ((6, 8, 1), (6, 5, 0), (12, 8, 0), (12, 20, 1)):
             tri = np.concatenate([grid(lambda x, y: 0 * x), box(15, 25, 15, 25, 3), grid(lambda x, y: 0 * x + deck)])
             got = CW.lines(layer(tri), FRAME, Tracing(city_deepest_line_yalm=yalm))[0]
             self.assertEqual(len([ln for ln in middle(got) if ln.height() < 1 and ln.length() < 100 * 4]), want, (deck, yalm))
+
+
+class CoveredFoot(unittest.TestCase):
+    def test_a_line_under_a_leaning_cliff_stays_one_under_a_deck_goes(self):
+        # a face up from its foot at x 20 to 12 yalm, with a top that stands 1 yalm out over the ground before it
+        lean = np.concatenate([grid(lambda x, y: 0 * x), grid(lambda x, y: 0 * x + 12) * [0.5, 1, 1] + [1, 0, 0]])
+        face = np.array([[(20, 0.5, 0), (20, 39.5, 0), (20, 39.5, 12)], [(20, 0.5, 0), (20, 39.5, 12), (20, 0.5, 12)]], float)
+        foot = lambda tri: [ln for ln in middle(CW.lines(layer(tri), FRAME)[0])
+                            if abs(np.median(world_x(ln)) - 20) < 0.5 and ln.height() < 1]
+        self.assertEqual(len(foot(np.concatenate([lean, face]))), 1)
+        deck = grid(lambda x, y: 0 * x + 12.5)
+        self.assertEqual(foot(np.concatenate([lean, face, deck])), [])
+
+
+class BlockEdges(unittest.TestCase):
+    """The ground of a zone is laid in 40 yalm blocks: where the last one stops is no cliff."""
+
+    def both(self, tri, x1):
+        lay = layer(tri)
+        walk = walk_where(lambda x, y: np.where(x < x1 - 0.3, 0.0, np.nan), 0.3, 39.7)
+        near = lambda ls: [ln for ln in ls if abs(np.median(world_x(ln)) - x1) < 1.5 and np.ptp(world_y(ln)) > 20]
+        w, c, _ = RT.lines(lay, FRAME, walk)
+        return len(near(CW.lines(lay, FRAME)[0])), len(near(w + c))
+
+    def test_a_blocks_end_is_no_line_a_rim_elsewhere_is(self):
+        ground = grid(lambda x, y: 0 * x)
+        self.assertEqual(self.both(ground, 40), (0, 0))
+        self.assertEqual(self.both(ground[ground[:, :, 0].max(1) <= 33], 33), (1, 1))      # a walkway over nothing
+
+    def test_a_cliff_or_a_built_face_on_a_block_line_stays(self):
+        ground = grid(lambda x, y: 0 * x)
+        face = np.array([[(40, 0, 0), (40, 40, 0), (40, 40, -6)], [(40, 0, 0), (40, 40, -6), (40, 0, -6)]], float)
+        self.assertEqual(self.both(np.concatenate([ground, face]), 40)[0], 1)
+        below = grid(lambda x, y: 0 * x - 6) + [40, 0, 0]
+        self.assertEqual(self.both(np.concatenate([ground, face, below]), 40)[0], 2)       # its edge and its foot
+
+
+class Slit(unittest.TestCase):
+    def test_a_bank_narrower_than_a_px_is_an_edge(self):
+        w = np.full((2048, 2048), np.nan, np.float32)
+        w[100:140, 100:120], w[100:140, 120:140] = 16.0, 0.0
+        got = RT.slit(w, 0.8)
+        self.assertTrue(np.isnan(got[100:140, 120]).all())                                 # the px at its foot
+        self.assertEqual((int(np.isnan(got[100:140, 100:140]).sum()), float(got[120, 119])), (40, 16.0))
+        self.assertEqual(len(RT.outline(got)), 2)
+
+    def test_a_map_that_shows_the_bank_stays_as_it_is(self):
+        w = np.zeros((2048, 2048), np.float32)
+        w[:, 100:] = 16.0
+        self.assertTrue(np.isfinite(RT.slit(w, 3.2)).all())
+
+    def test_ground_one_walks_up_is_whole(self):
+        hill = np.tile(np.tan(np.radians(50)) / 0.8 * np.arange(2048, dtype=np.float32), (2048, 1))
+        self.assertTrue(np.isfinite(RT.slit(hill, 0.8)).all())
 
 
 class Outline(unittest.TestCase):

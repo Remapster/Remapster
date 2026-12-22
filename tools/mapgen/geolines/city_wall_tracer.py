@@ -1,10 +1,12 @@
 """city-wall-tracer: built walls, from exact meetings of floor and wall in the textured geometry.
 
 A line is where a floor-ish triangle meets a wall-ish one (detect.meetings), kept where a wall stands WALL_UP over the
-floor or the floor ends over a drop (a ledge), or where the floor's rim runs out over nothing (detect.open_edges); with
-floor FLOOR_DEPTH in on one side, not deeper than Tracing.city_deepest_line_yalm under the top surface (under the cut):
-such lines are hidden under the floor above. The kept meetings are chained (clean.chain),
-straightened (clean.collinear), columns flattened (clean.columns), and lines too small to be walls dropped (sized).
+floor or the floor ends over a drop (a ledge), or where the floor's rim runs out over nothing (detect.open_edges, but
+not where a terrain block just stops, detect.block_edges); with floor FLOOR_DEPTH in on one side, not deeper than
+Tracing.city_deepest_line_yalm under the top surface (under the cut), or with that floor in the open (a cliff over its
+own foot): deeper lines are hidden under the floor above, and a bank's foot on the bed of a lake or the sea
+(shore.sunk). The kept meetings are chained (clean.chain), straightened (clean.collinear), columns flattened
+(clean.columns), and lines too small to be walls dropped (sized).
 
 It keeps straight walls straight and corners sharp. On natural ground (a bank, a cliff, roots) its meetings come and
 go, and ray_tracer.py draws those walls instead; walls.layer_lines puts the two together.
@@ -15,7 +17,7 @@ import time
 import numpy as np
 import shapely
 
-from . import clean as C, detect as D
+from . import clean as C, detect as D, shore
 from .settings import Tracing
 
 log = logging.getLogger('mapgen')
@@ -72,6 +74,23 @@ def sized(lines, ppy, natural=None, scale=1.0):
     return (out, flags) if natural is not None else out
 
 
+def buried(layer, frame, solids, pts, want):
+    """Mask: the points (x, n, h) lie deeper than Tracing.city_deepest_line_yalm under the layer's top surface there."""
+    return pts[:, 2] < solids.top(pts[:, :2], D.cut_at(layer, frame, pts)) - want.city_deepest_line_yalm
+
+
+def _faces(layer):
+    """(floor, wall) masks of the layer's triangles: what this tracer looks at."""
+    solid = ~layer.alpha & ~layer.scenery
+    floor, wall = D.classify(layer.tri)
+    return floor & solid, wall & solid
+
+
+def floors(layer):
+    """The floor's Surfaces, as lines returns them."""
+    return D.Surfaces(layer.tri, _faces(layer)[0])
+
+
 def lines(layer, frame, want=Tracing()):
     """(lines, stats, floors, solids, natural, lean) of one layer: the tracer's lines before the clean-up
     rounds, the detect.Surfaces of its floor and of all its surfaces, whether each line is natural, and the Lean of
@@ -82,9 +101,7 @@ def lines(layer, frame, want=Tracing()):
     def lap(name):
         st.setdefault('t', {})[name] = round(time.time() - t0, 1)
         log.info('  %s %s: %.1f s', layer.name, name, time.time() - t0)
-    floor, wall = D.classify(layer.tri)
-    floor &= ~layer.alpha & ~layer.scenery
-    wall &= ~layer.alpha & ~layer.scenery
+    floor, wall = _faces(layer)
     m = D.meetings(layer.tri, floor, wall)
     st['meetings'] = len(m.p0)
     lap('meetings')
@@ -109,6 +126,9 @@ def lines(layer, frame, want=Tracing()):
     e_keep = D.below_cut(layer, frame, e0) & D.below_cut(layer, frame, e1) & \
         ~D.standing(walls, e_mid[:, :2], e_mid[:, 2], WALL_UP)       # a rim running on under a wall is not seen
     e0, e1 = e0[e_keep], e1[e_keep]
+    block = D.block_edges(e0, e1, solids, walls)
+    st['block_edges'] = int(block.sum())
+    e0, e1 = e0[~block], e1[~block]
     st['open_edges'] = len(e0)
     p0, p1 = np.vstack([m.p0[keep], e0]), np.vstack([m.p1[keep], e1])
     n, _ = D.normals(layer.tri[m.wall[keep]])
@@ -117,7 +137,12 @@ def lines(layer, frame, want=Tracing()):
     p0, p1, lean = p0[ok], p1[ok], lean[ok]
     st['bounds_floor'] = int(ok.sum())
     mid = (p0 + p1) / 2
-    ok = mid[:, 2] >= solids.top(mid[:, :2], D.cut_at(layer, frame, mid)) - want.city_deepest_line_yalm
+    ok = ~buried(layer, frame, solids, mid, want)
+    # a cliff that leans over its own foot covers the line at the foot, but not the ground the line bounds
+    for q in D._sides(p0, p1, FLOOR_DEPTH)[1]:
+        k = np.flatnonzero(~ok)
+        side = np.c_[q[k], mid[k, 2]]
+        ok[k] = floors.near(q[k], mid[k, 2], FLOOR_BAND, FLOOR_BAND) & ~buried(layer, frame, solids, side, want)
     p0, p1, lean = p0[ok], p1[ok], lean[ok]
     st['not_buried'] = int(ok.sum())
     lap('tests')
@@ -126,6 +151,8 @@ def lines(layer, frame, want=Tracing()):
     b = np.c_[D.to_px(frame, p1), p1[:, 2]]
     inside = np.all((a[:, :2] >= 0) & (a[:, :2] <= 2048) & (b[:, :2] >= 0) & (b[:, :2] <= 2048), axis=1)
     a, b, lean = a[inside], b[inside], lean[inside]     # scenery past the map's frame
+    dry = ~shore.sunk(layer, (a + b) / 2) | (lean >= D.PLUMB_DEG)     # a quay's upright wall stands in the water
+    a, b, lean = a[dry], b[dry], lean[dry]
     lines = C.chain(a, b, ppy, SPUR * ppy)
     st['chained'] = len(lines)
     lap('chain')
