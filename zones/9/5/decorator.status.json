@@ -20,18 +20,36 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6c6ce18f5df467fcc799efb309318c2caf4b47ed",
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose. The game's map prints no name but the title Pso'Xja in its banner, and exits.json lists no exits.",
+   "id": "lift-label",
+   "text": "Lift stands just above the round hall, without a leader. Under the ring its box crosses the hall's wall by half a px, and a leader from above would run along the causeway and over the platform. It is the only label: the game's map prints no name but the title in its banner, and exits.json lists no exits.",
    "applies_to": {
     "box": [
-     838,
-     848,
-     1210,
-     1210
+     1003,
+     929,
+     1068,
+     1045
     ]
    },
    "for": [
@@ -112,6 +130,23 @@
    "outputs": {
     "decor.svg": "7cf8c4a240041b7b1fe9e33cd3ab4bafe6561667",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "6c6ce18f5df467fcc799efb309318c2caf4b47ed",
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   },
+   "outputs": {
+    "decor.svg": "43bc7b90da4d5f001ccf20555f768713b7ab8cb3",
+    "labels.json": "174cee7ca0c87719493f8799b038c979ac4dd5dc"
    }
   }
  ]
