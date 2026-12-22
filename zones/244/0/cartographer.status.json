@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4fa5ffc52280b773a7911d752bd5491bf1338fa7",
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "5bf50dd3a1cdad392c30ba0021ce46d69dc68fbd",
+    "trim.json": "8b515b8507ec5daca1cf7aa83a0d5c4e19ee328e",
+    "walkable.geojson": "c26d94cca93e33b197734361592bb512bafb2b76"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stables-under-street",
+   "text": "The chocobo stables (room 443, floor-1) lie about 8 yalms under the street deck. Their outline crosses the street on purpose: it is a stacked room, not a wall. The stables open at door _6s6 onto the sunken yard to their south-east (group stables-yard), and the ramp of steps from the street down into that yard is floor-12 (floor-L1, the piece the brief calls P4). The yard's rim (wall-35.1, wall-35.2) and the rail along the ramp (wall-36) are walls of an 8-yalm drop, not buildings. The stables label belongs inside floor-1.",
+   "applies_to": {
+    "box": [
+     840,
+     789,
+     990,
+     975
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "shop-rims",
+   "text": "Each shop is drawn as one ruled rectangle (rooms 444-452) inside the thick wall mass of its building. The street wall runs at the street's own edge, so a narrow band of paper between the street wall and the room outline is the building's wall, not a gap in the floor.",
+   "applies_to": {
+    "box": [
+     720,
+     750,
+     1115,
+     1262
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "voids-in-street",
+   "text": "Three closed walls inside the street are voids with nothing under them, not rooms: wall-37 is the pillar in the middle of the tower plaza (the game map draws a small square there), wall-38 is an open gap between the buildings of the north-east cross street, and wall-39 is a deep light well (about 12 yalms down) west of room 445.",
+   "applies_to": {
+    "box": [
+     910,
+     935,
+     1160,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "context-pieces",
+   "text": "beyond-exits holds the way on past three exits: the long road north-west to Batallia Downs (floor-13, with its sunken side channel folded in), the curved ramp and bridge south-west to Lower Jeuno (floor-14), and the short bridge east toward Ru'Lude Gardens (floor-17). Nothing is drawn past the Mog House exit zmro. The tower rings south-east are left to the decorator; the drawing has no floor under them.",
+   "applies_to": {
+    "box": [
+     368,
+     64,
+     1300,
+     1545
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "infirmary-two-wings",
+   "text": "Room 446 (the infirmary) has two wings with a door each. Door _6s8 opens the upper wing and _6sb the lower wing. They are drawn as one outline, open at both doors, with the corner between the wings drawn in. The height map shows no walkable floor straight in front of _6sb, so how players reach it is unsure.",
+   "applies_to": {
+    "sub_area": 446
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "4fa5ffc52280b773a7911d752bd5491bf1338fa7",
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "5bf50dd3a1cdad392c30ba0021ce46d69dc68fbd",
+    "trim.json": "8b515b8507ec5daca1cf7aa83a0d5c4e19ee328e",
+    "walkable.geojson": "c26d94cca93e33b197734361592bb512bafb2b76"
+   },
+   "outputs": {
+    "drawing.svg": "4d1312f36af6f96ea54830a9fea1dad62399e862"
+   }
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "86b4a865198dc568f8ac0364ae2553325872d28b",
+    "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "9970faed97dbbadcaced2b31e95f107e2c9b029b",
+    "trim.json": "e50252a40a0d0ed58f6d3ec3891b5c74974293dc",
+    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1865facd47199e8e4c1691c57cb0ebefc95c1c24",
+    "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "9970faed97dbbadcaced2b31e95f107e2c9b029b",
+    "trim.json": "e50252a40a0d0ed58f6d3ec3891b5c74974293dc",
+    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lake-islets",
+   "text": "The two islets in the north-east lake are on the game's map but not in the data, where the water is open. They are drawn as the game's map has them, as a thin outline with no water inside.",
+   "applies_to": {
+    "box": [
+     1170,
+     265,
+     1390,
+     505
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "canal-exit-label",
+   "text": "The game's map does not name the exit to Toraimarai Canal. Its label stands on the paper to the east with a long leader, because the exit lies under the middle of the hero isle. The last part of the leader runs along the middle of the passage on purpose. The short arrow starts at the end of the passage and stays on the isle.",
+   "applies_to": {
+    "box": [
+     870,
+     340,
+     1920,
+     570
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "manor-leaders",
+   "text": "The leaders cross the lake shore and the isle's edge besides the room's outline, as on the game's map: the manors stand on isles, and the names are printed outside the lake.",
+   "applies_to": {
+    "box": [
+     290,
+     335,
+     1900,
+     1195
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "waters-label-grid",
+   "text": "The label Windurst Waters is taller than one grid row with its map line. The grid line at y 960 passes through the gap between the name and the map line and touches no letters.",
+   "applies_to": {
+    "box": [
+     118,
+     850,
+     356,
+     1004
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "manor-fills",
+   "text": "Each manor's gold fill covers its room, roof terrace and outside stair, the building as the game's map fills it. The circle is the roof turret. The two thin lines beside it are the sides of the raised bay.",
+   "applies_to": {
+    "box": [
+     600,
+     335,
+     1470,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "86b4a865198dc568f8ac0364ae2553325872d28b",
+    "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "9970faed97dbbadcaced2b31e95f107e2c9b029b",
+    "trim.json": "e50252a40a0d0ed58f6d3ec3891b5c74974293dc",
+    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+   },
+   "outputs": {
+    "decor.svg": "72787d69d2f155b0239db295e4c30b5ded494e6b",
+    "labels.json": "d367bb3837802bbeb9529808e3c50af102ae1783"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "1865facd47199e8e4c1691c57cb0ebefc95c1c24",
+    "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "9970faed97dbbadcaced2b31e95f107e2c9b029b",
+    "trim.json": "e50252a40a0d0ed58f6d3ec3891b5c74974293dc",
+    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+   },
+   "outputs": {
+    "decor.svg": "9deee312d8ad92823b62dc216be606c4a353366a",
+    "labels.json": "88d237b8f70c10a63fb8463d62ed41c7ed4bc3a3"
+   }
+  }
+ ]
+}

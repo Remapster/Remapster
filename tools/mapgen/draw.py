@@ -43,6 +43,10 @@ def path(fid, cls, d, extra=''):
 # ---- wobble ---------------------------------------------------------------------------------------------------------
 
 def wobble_seed(frame, fid):
+    """The seed of a line's wobble. It keeps Remapster's number, as before the maps had the game's: another seed shifts
+    every line of a finished map. A map without one has its own id in a form no such number has."""
+    if frame['remapster_map'] is None:
+        return f'{frame["zone"]}/{frame["map_id"]}:{fid}'
     return f'{frame["zone"] * 100 + frame["remapster_map"]}:{fid}'
 
 
