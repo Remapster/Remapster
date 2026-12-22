@@ -322,6 +322,21 @@ def answers_section(bundle):
     return out
 
 
+def left_out(bundle, s):
+    """The floor no layer shows (leftout.py), as the replay of the surveyor's trim found it; [] when there is none."""
+    from . import leftout as LO
+    if not bundle.exists('extract', 'cover.json'):
+        return []
+    rows = LO.lines(bundle.read_json('extract', 'cover.json').get('left_out') or {}, s)
+    if not rows:
+        return []
+    return ['', f'## {LO.TITLE}', '', 'Floor the data has and the pictures do not: the surveyor\'s trim cut it away, no '
+            'layer aims at it, or something still lies over it. The texture and height maps show what is under or over '
+            'it instead, so "the data has only water there" may be wrong. Where the game map draws something at one of '
+            'these places, a bridge above all, look at it in 3D with `mg view` before you leave it out. What is not on '
+            'the game map may be a roof or a rock over a tunnel. Heights in yalm.', ''] + [f'- {x}' for x in rows]
+
+
 def not_floor(summary, notes=()):
     """What the surveyor's `notfloor` ops and the owner's `exclude` notes took out of the floor (notfloor.py; the
     `walkable` stage lists it in the geometry summary): [] when there is none. `notes`: the ids of the notes this brief
@@ -703,6 +718,7 @@ def text(bundle, repo='.'):
         lines += [f'| {x["id"]} | {x["level"]} | {x["sub_area"] or ""} | {x["area"]} | {_bbox(x["geom"].bounds)} | '
                   f'{px_text(x["reason"])} |' for x in sorted(free, key=lambda x: -x['area'])]
 
+    lines += left_out(bundle, s)
     lines += water_section(bundle, feats, summary, wet)
     lines += not_floor(summary, [n['id'] for n in N.notes(bundle, 'cartographer')])
 
