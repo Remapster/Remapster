@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "50/0",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -148,6 +148,75 @@
     "decorator:colosseum-own-map": "followed: the Colosseum is not drawn, only its name points at the way there"
    },
    "summary": "The floorplan is sound: the walled blocks, stairs, bars, bridges, halls and rooms agree with the heights and the game's map, and every place and door is open. Two things would mislead a player: fence lines are drawn across the open ways to both ferries, and the two low passages with gates to zones 52 and 51 have no exit sign. The rest is small."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-22T11:35Z",
+   "reviewed": {
+    "decor.svg": "fd50db8a7a007e6fc85c75385e272795c947a584",
+    "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
+    "labels.json": "66b4fbcabb2aadb82a8f97ee04e073d903c155c1",
+    "map.svg": "9197dd70059a05db823b1daff3800a41b4ae1654"
+   },
+   "coverage": {
+    "F-5": "guild hall unchanged and clean",
+    "G-5": "guild hall and sea wall end unchanged and clean",
+    "F-6": "arch-top bow at (832,740) joins the niche's dashed sides; the one at (740,832) starts clean",
+    "G-6": "walls join round the new bows, inner bar and stairs unchanged",
+    "H-5": "quay and walk ends unchanged and clean",
+    "I-5": "pier and gangway unchanged and open",
+    "H-6": "west lane now open: rail pieces leave the gate gap, posts at the sides",
+    "I-6": "east lane open the same way, posts clear of the office and wall",
+    "J-5": "unchanged and clean, Nashmau arrow clear of the sea wall",
+    "E-6": "auction hall unchanged and clean",
+    "E-7": "hall unchanged; Bhaflau Thickets stands clear below it, between grid lines",
+    "F-7": "bows at (740,832) and (832,924) join the bar and the street's walls",
+    "G-7": "low passage open at its gate; the exit arrow's head lies on the block wall",
+    "F-8": "bow at (832,996) joins, stalls and name unchanged",
+    "G-8": "bow at (924,1088) joins, bridge and stairs unchanged",
+    "H-7": "low passage open west, both side walls kept; bows join",
+    "I-7": "bow at (1088,924) and (1180,832) clean, corner house open",
+    "H-8": "bows at (1088,996) and (996,1088) clean, square unchanged",
+    "I-8": "leader now crosses both walls well off their corners and ends on open floor",
+    "J-7": "Serpentking leader passes in empty ground, clear of the corner house and temple",
+    "K-7": "temple and Chamber outlines unchanged",
+    "J-8": "bow at (1252,1088) joins the covered street",
+    "K-8": "gates and doors unchanged, open",
+    "B-8": "Al Zahbi moved below the grid line, clean; arrow stays at the road",
+    "L-8": "unchanged: terrace edge and gate pier right",
+    "L-9": "unchanged: terrace edge and gate wall right",
+    "D-8": "unchanged, way out open",
+    "E-8": "unchanged, exit open through door _1e0",
+    "D-9": "unchanged and clean",
+    "E-9": "unchanged, ledge and pier right",
+    "F-9": "bow at (832,1180) joins the covered street",
+    "G-9": "bow and stairs clean",
+    "F-10": "bow at (832,1252) joins; the sign's leader crosses bridge and street without hiding a wall",
+    "G-10": "low passage open at its gate; the exit arrow's head lies on the block wall",
+    "H-9": "bows at (996,1088) and (1088,1180) clean, bridge open",
+    "I-9": "bow at (1180,1088) joins, stairs unchanged",
+    "H-10": "low passage's side walls kept and its way open; bow at (1088,1252) clean",
+    "I-10": "bow at (1180,1344) joins, corner house open, stall in place",
+    "J-9": "bows at (1252,1088) and (1344,1180) join the streets",
+    "K-9": "agency gate and door unchanged, open",
+    "J-10": "bows at (1344,1252) and (1252,1344) join, inner bar unchanged",
+    "K-10": "stairs and porch right, the small bow at (1437,1344) keeps door _1e7 clear",
+    "L-10": "east hall and agency unchanged",
+    "L-11": "The Colosseum's leader crosses the hall's walls at a clear angle and misses the street name",
+    "F-11": "bows at (740,1344) and (832,1436) join, residential way open",
+    "G-11": "bow at (924,1344) joins the covered street",
+    "G-12": "sea wall and Mhaura arrow unchanged",
+    "H-11": "west lane past the office open, rail gap and posts right",
+    "I-11": "east lane open the same way, quay ledges unchanged",
+    "H-12": "pier and ferry gangway open, unchanged",
+    "I-12": "walk ends and quay unchanged",
+    "J-11": "bow at (1344,1437) joins the south way, stairs unchanged",
+    "K-11": "The Pit's dot moved onto the covered way's floor, clear of the walls; bar and stairs right",
+    "J-12": "teahouse hall unchanged",
+    "K-12": "teahouse hall unchanged, The Pit's leader clear"
+   },
+   "summary": "All six findings of the last review are fixed: the lanes to both ferries are open, the two gates to zones 52 and 51 are signed and open, and the arch tops stand at the gates as on the game's map. The new bows join the bars and streets everywhere. Only one low blemish is left, the arrowheads of the two gate signs that touch the wall beside them."
   }
  ],
  "findings": [
@@ -200,7 +269,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "No exit signs at the two gates of the low passages (zones 52 and 51)",
@@ -223,6 +292,13 @@
       "exit.low-gate:north",
       "exit.low-gate:south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both gates are signed, Bhaflau Thickets north and Wajaom Woodlands south, each with an arrow and a leader; the names stand clear of walls. What is left about the arrows is a new low finding"
     }
    ]
   },
@@ -242,7 +318,7 @@
    ],
    "severity": "med",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Fence lines close the open ways past both port offices",
@@ -273,6 +349,13 @@
       "arch.al-zahbi.post-3",
       "arch.al-zahbi.post-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "rails stand at the measured places with their gate gaps, and the arches are open lanes between two posts"
     }
    ]
   },
@@ -292,7 +375,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Grid lines run through the Al Zahbi and Residential Area signs",
@@ -315,6 +398,13 @@
       "exit.zone_line:z1e0",
       "exit.residential:zmry"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both signs lie wholly below their grid lines and stay apart from Stoneserpent Square"
     }
    ]
   },
@@ -333,7 +423,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Serpentking Square's leader runs through two wall corners",
@@ -355,6 +445,13 @@
      "changed": [
       "square.serpentking"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader crosses both walls well away from their corners and ends on open floor at (1148,1052)"
     }
    ]
   },
@@ -374,7 +471,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The low passages are walled shut at their gates",
@@ -399,6 +496,13 @@
       "wall-175",
       "wall-176"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both west ends are open between their two side walls"
     }
    ]
   },
@@ -417,7 +521,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The game's map draws the arch tops at the gates; the walls run straight",
@@ -465,6 +569,44 @@
       "wall-100",
       "wall-103"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the bows stand at the gates in the size of the game's map and join the bars and the street walls"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "agent": "decorator",
+   "cell": "G-7/d3",
+   "box": [
+    924,
+    900,
+    950,
+    1276
+   ],
+   "ids": [
+    "exit.low-gate:north",
+    "exit.low-gate:south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 2,
+   "title": "The arrows of the two gate signs run into the block wall",
+   "text": "The arrows of exit.low-gate:north and exit.low-gate:south start at x 947 and their heads end at x 926, on the outer wall of the block to the west (x 928), so they seem to point into that block. The gap between gate and wall is only 21 px. Right: shorten the arrow so its head ends at least 6 px before the wall, near x 936, or leave the arrow out and let the leader mark the gate. The southern leader also starts at its text with a slightly slanting piece near (710,1235); make that piece level. Also in: G-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -91,8 +91,75 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "fd50db8a7a007e6fc85c75385e272795c947a584",
+      "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
+      "labels.json": "66b4fbcabb2aadb82a8f97ee04e073d903c155c1",
+      "map.svg": "9197dd70059a05db823b1daff3800a41b4ae1654"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "agent": "decorator",
+       "cell": "G-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The arrows of the two gate signs run into the block wall"
+      }
+     ],
+     "notes": {
+      "cartographer:arch-tops": "0e34b9e71184",
+      "cartographer:colosseum-own-map": "864184a04f27",
+      "decorator:colosseum-own-map": "864184a04f27",
+      "decorator:ferry-labels": "6917d0d5b7f4"
+     }
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 2: no open med+",
+    "seen": [
+     "cartographer:arch-tops",
+     "cartographer:colosseum-own-map",
+     "decorator:ferry-labels",
+     "decorator:colosseum-own-map"
+    ],
+    "notes": {
+     "cartographer:arch-tops": "0e34b9e71184",
+     "cartographer:colosseum-own-map": "864184a04f27",
+     "decorator:ferry-labels": "6917d0d5b7f4",
+     "decorator:colosseum-own-map": "864184a04f27"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+      "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+      "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "405c02b59b510303f6eddf5191772ebdb16f60be",
+      "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+      "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+      "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+      "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+      "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+     },
+     "decorator": {
+      "decorator.notes.json": "fd5edf0224431c4e679be296e9733f4247d5fe9b",
+      "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
+      "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+      "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+      "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+      "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+      "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -105,6 +172,16 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 2 review 1: open for the roles: 2 med, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 2: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 2: no open med+"
   }
  ]
 }
