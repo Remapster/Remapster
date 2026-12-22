@@ -1,6 +1,6 @@
-# Windurst Walls, round 1
+# Windurst Walls, round 2
 
-No notes and no findings to answer.
+No notes. The five findings of this round are answered in `replies.json`: arrows of two exits, the fills and inner lines of the manors, the consulate's court.
 
 - Water: both lakes, up to the drawn shore, isles and tower ring. Green, as on the game's map. None on the low ground under the north-east bridge.
 - Landmarks: Heavens Tower, the five manors with their turrets, and the Consulate of Jeuno, all filled as the game's map fills them.
