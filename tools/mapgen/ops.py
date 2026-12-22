@@ -65,7 +65,7 @@ def _config(repo):
 def _history(repo):
     """Whose name the history and the debriefs in git get."""
     try:
-        who, bot = C.value(repo, 'owner'), C.value(repo, 'bot')
+        who, bot = C.name(repo, 'owner'), C.name(repo, 'bot')
     except C.Bad as e:
         return MISSING, str(e)
     if not who:
@@ -261,12 +261,15 @@ def fresh(bundle, by, repo='.', force=False):
     n = H.mark_fresh(bundle, by)
     if n:
         out.append(f'history: kept, {n} roles start without it')
+    mine, empty = H.mark_zone_fresh(bundle, by)
+    if empty:
+        out.append('history: every map of the zone was made fresh, so the zone reviewer starts without its own too')
     shutil.rmtree(bundle.extract, ignore_errors=True)             # the replay of the trim that went
     kept = sum(len(N.notes(bundle, r)) for r in N.NOTE_ROLES)
     out.append(f'kept: {kept} notes of people and {len(doc["findings"])} findings'
                + (f', and map.svg for the hand work in it ({", ".join(hand)})' if hand else ''))
     try:
-        c = A.commit(bundle, 'fresh run: the outputs and status files removed', repo)
+        c = A.commit(bundle, 'fresh run: the outputs and status files removed', repo, [os.path.relpath(mine, repo)] if mine else [])
     except A.Stop as e:
         raise SystemExit('\n'.join([*out, str(e)])) from None
     return out + ([f'committed: {c}'] if c else []) + [f'next: `mapgen run {bundle.map}`']

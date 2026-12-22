@@ -2,12 +2,16 @@
 record, with fake agents; the copy of a claude session with a stand-in for claude."""
 import json
 import os
+import subprocess
 import sys
+import tempfile
+import threading
 import time
 import unittest
 from unittest import mock
 
-from tools.mapgen import archive, cli, config, debrief as D, history as H, notes as N, ops, review as R, run as U
+from tools.mapgen import advance as A, archive, cli, config, debrief as D, history as H, notes as N, ops, places as PL
+from tools.mapgen import review as R, run as U
 from tools.mapgen import sandbox as S, session as SN, zonereview as Z, zonerun as ZR
 from tools.mapgen.tests import test_review as TV
 from tools.mapgen.tests import test_run as TR
@@ -122,6 +126,79 @@ class Ended(Base):
         self.assertIn('debrief failed, the run goes on without it: ValueError: a bug', text)
         self.assertTrue(os.path.exists(os.path.join(self.b.root, 'pr', 'body.md')))
         self.assertTrue(D.closed(self.b))
+        self.assertIn('`mapgen debrief 900/0` tries again', text)
+        # and it does, with the answers that were there
+        out = []
+        D.close(self.b, out)
+        self.assertEqual(([x['outcome'] for x in self.issues()], self.asked('surveyor')), (['ended'], 1), out)
+        self.assertEqual([len(self.history(x)) for x in S.ORDER], [1] * 4)
+        doc = SN.load(self.b)
+        self.assertEqual((doc['state'], doc['end']['how'].startswith('closed before'), doc['debrief'].get('error')), ('ended', False, None))
+        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
+        out = []
+        D.close(self.b, out)
+        self.assertEqual(out, ['900/0: its run is over already'])
+
+    def test_a_file_that_was_broken_and_is_repaired(self):
+        self.review(1)
+        p = H.path(self.b, 'cartographer')
+        with open(p, 'w') as fh:
+            fh.write('<<<<<<< HEAD\n{}\n=======\n')
+        code, text = self.go()
+        self.assertEqual((code, len(self.issues())), (0, 0), text)
+        os.remove(p)
+        out = []
+        D.close(self.b, out)
+        self.assertEqual(([len(self.history(x)) for x in S.ORDER], len(self.issues()), self.asked('surveyor')), ([1] * 4, 1, 1), out)
+
+    def test_a_commit_that_failed_is_made_up_for(self):
+        for again in (self.go, lambda: D.close(self.b, [])):
+            with self.subTest(again):
+                self.review(1)
+                with mock.patch.object(D, '_commit', side_effect=A.Stop('git commit failed')):
+                    code, text = self.go()
+                self.assertEqual(code, 0, text)
+                self.assertIn('debrief.json', self.git('status', '--porcelain', '--', 'zones'))
+                again()
+                self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
+                self.assertNotIn('uncommitted', SN.load(self.b))
+                ops.fresh(self.b, 'Akaden', self.root)
+
+    def test_whose_name_and_words_stay_in_git(self):
+        self.settings(owner='Spalose', bot='art')
+        self.says('cartographer', {**SAID, 'summary': 'The game art shows a bridge.'})
+        self.review(1)
+        self.go()
+        e = self.history('cartographer')[0]
+        self.assertEqual((e['owner'], e['bot'], e['summary']), ('Spalose', 'art', 'The game art shows a bridge.'))
+        self.assertIn('The game [...] shows a bridge.', H.for_role(self.b, 'cartographer'))       # a sandbox may not have it
+        self.settings(owner='', bot=' ')
+        self.assertEqual(D._who(self.root), {'owner': None, 'bot': None})
+        self.assertIn('null', ops._history(self.root)[1])
+
+    def test_ids_of_its_sessions(self):
+        self.says('cartographer', {**SAID, 'summary': 'Session 01f58eb2 and agent a1b2c3d4e5f6a7b8c, at 2f80c0f2.'})
+        self.review(1)
+        SN.ensure(self.b, self.root)
+        doc = SN.load(self.b)
+        SN.role_doc(doc, 'cartographer').update(session='01f58eb2-b063-4589-8c33-201ee02025ed', agent_id='a1b2c3d4e5f6a7b8c')
+        SN.save(self.b, doc)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.history('cartographer')[0]['summary'], 'Session [session] and agent [session], at 2f80c0f2.')
+
+    def test_the_answers_are_counted_as_they_come(self):
+        self.settings(maxAgents=1)
+        self.review(1)
+        seen, real = [], U.Fake.fork
+
+        def fork(how, b, role, *a):
+            seen.append({k: SN.load(b)['debrief'].get(k) for k in ('state', 'asked', 'answered')})
+            return real(how, b, role, *a)
+        with mock.patch.object(U.Fake, 'fork', fork):
+            self.go()
+        self.assertEqual([(x['state'], x['asked']) for x in seen], [('running', 4)] * 4)
+        self.assertTrue(all(n - 1 <= x['answered'] <= n for n, x in enumerate(seen)), seen)       # it is told a moment later
 
     def test_what_only_mg_knows(self):
         self.can('surveyor', 1, exit='1 0', **{'trim.json': TR.TRIM})
@@ -183,7 +260,7 @@ class Back(Base):
     def test_a_run_from_before_the_debrief_is_over_too(self):
         self.review(1)
         self.assertEqual(self.go()[0], 0)
-        SN.put(self.b, debrief=None, debriefed=None, started=None)
+        SN.put(self.b, debrief=None, started=None)
         n = len(self.issues())
         self.assertEqual(self.go()[0], 0)                               # nothing to do: nothing is asked
         self.assertEqual((len(self.issues()), self.asked('surveyor')), (n, 1))
@@ -238,6 +315,57 @@ class Failed(Base):
         self.assertEqual([(x['part'], x['outcome'], x['rounds']) for x in self.history('decorator')], [(2, 'ended', 1)])
         self.assertEqual([x['part'] for x in self.history('surveyor')], [1])        # nothing new to tell
         self.assertTrue(D.closed(self.b))
+
+    def test_the_role_that_failed_tells_what_it_then_did(self):
+        self.settings(agentRetries=0)
+        self.can('cartographer', 1, exit='1', **{'drawing.svg': TR.TS.PX_DRAWING})
+        self.assertEqual(self.go()[0], 1)
+        self.assertIn('after your session was cut off in round 1', D.prompt(self.b, 'cartographer'))
+        os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))
+        self.says('cartographer', SAID)
+        self.review(1)
+        code, text = self.go()
+        self.assertEqual(code, 0, text)
+        self.assertEqual([(x['part'], x['rounds'], x['summary']) for x in self.history('cartographer')],
+                         [(1, 1, 'The cartographer did as it was told.'), (2, 1, 'Drew the floor.')])
+        self.assertIsNotNone(self.history('cartographer')[1]['minutes'])
+        self.assertIn('walls.svg had no south wall', [x['what'] for x in self.issues()[1]['issues']])
+
+    def test_a_kill_between_writing_and_noting_loses_nothing(self):
+        for name in ('_commit', 'add_issues', 'step'):
+            with self.subTest(name):
+                self.settings(agentRetries=0)
+                n = len(self.issues())
+                self.can('cartographer', 1, exit='1', **{'drawing.svg': TR.TS.PX_DRAWING})
+                mod = {'_commit': D, 'add_issues': H, 'step': SN}[name]
+                real = getattr(mod, name)
+
+                def die(*a, **kw):
+                    got = real(*a, **kw)
+                    if name != 'step' or a[1] == 'debrief':
+                        raise KeyboardInterrupt
+                    return got
+                with mock.patch.object(mod, name, side_effect=die), self.assertRaises(KeyboardInterrupt):
+                    self.go()
+                os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))
+                self.review(1)
+                code, text = self.go()
+                self.assertEqual(code, 0, text)
+                self.assertEqual([(x['part'], x['outcome']) for x in self.issues()[n:]], [(1, 'failed'), (2, 'ended')])
+                self.assertEqual([x['part'] for x in SN.load(self.b)['steps'] if x['step'] == 'debrief'], [1, 2])
+                self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
+                ops.fresh(self.b, 'Akaden', self.root)
+                time.sleep(1.1)                                         # a run's name is the second it began
+
+    def test_an_ordinary_decision_is_not_critical(self):
+        SN.ensure(self.b, self.root)
+        for more, want in (({'decision': 'the reviewer did not look'}, 'medium'), ({'decision': 'an older one'}, 'critical'), ({}, 'critical')):
+            SN.put(self.b, **{'failed': 'the reviewer did not look', 'decision': None, **more})
+            got = [x['severity'] for x in D.known(self.b, SN.load(self.b))]
+            self.assertEqual(got, [want])
+        with mock.patch.object(A, 'next_step', return_value={'step': 'coordinator', 'why': 'sent 9 times', 'commands': []}):
+            A.advance(self.b, self.root)
+        self.assertEqual(SN.load(self.b)['decision'], SN.load(self.b)['failed'])
 
     def test_the_same_failure_is_told_once(self):
         self.can('cartographer', 1, **{'drawing.svg': 'no svg'})
@@ -301,8 +429,56 @@ class Reading(unittest.TestCase):
                            ('see /home/me/x.py, or C:\\Users\\me\\y', 'see [path], or [path]'),
                            ('session 01f58eb2-b063-4589-8c33-201ee02025ed', 'session [session]'),
                            ('a wall at (400, 200) / 3 of 4, out/a.svg', 'a wall at (400, 200) / 3 of 4, out/a.svg'),
-                           ('https://example.org/home/x', 'https://example.org/home/x'), ('me@example.org', '[email]')):
+                           ('https://example.org/home/x', 'https://example.org/home/x'), ('me@example.org', '[email]'),
+                           ('file:///home/me/x!', '[path]'), ('at /c/Users/Me/x now', 'at [path] now'), ('in /data/work/x', 'in [path]'),
+                           ('in /workspace/x', 'in [path]'), ('-home-me-orca-workspaces is', '[path] is'),
+                           ('C--Users-Me-x', '[path]'), ('by agent-a1b2c3d4e5f6a7b8c', 'by [session]'),
+                           ('C:\\Program Files (x86)\\PlayOnline\\FFXI\\ROM\\1.DAT is', '[path] is'),
+                           ('/mnt/c/Program Files (x86)/PlayOnline/x is', '[path] is'), ('C:\\Users\\Me Too\\x', '[path]'),
+                           ('C:/Users/Me Too/x is 3/4', '[path] is 3/4'), ('the top-home-end, well-data', 'the top-home-end, well-data'),
+                           ('F001: /svg/g[2]/path, 1/2 of out/data/x', 'F001: /svg/g[2]/path, 1/2 of out/data/x')):
             self.assertEqual(H.clean(said, ('/work/box',)), want)
+        self.assertIn('Do not quote the game', D.PROMPT)
+
+    def test_an_entry_is_a_line_and_two_branches_keep_both(self):
+        with tempfile.TemporaryDirectory() as d:
+            git = lambda *a, ok=True: subprocess.run(['git', '-C', d, '-c', 'user.name=x', '-c', 'user.email=x@example.org', *a],
+                                                     capture_output=True, text=True, check=ok).stdout
+            b = mock.Mock(zone=os.path.join(d, 'zones', '900', '0'), map='900/0')
+            for first in (True, False):           # the file is new on both branches; then it was there
+                git('init', '-q', '-b', f'main{first}') if first else git('checkout', '-q', '-b', 'mainFalse')
+                git('commit', '-q', '--allow-empty', '-m', 'x')
+                for side in 'ab':
+                    git('checkout', '-q', '-b', f'{side}{first}', f'main{first}')
+                    H.add(b, 'surveyor', {'run': f'{side}{first}', 'part': 1, 'summary': 'one\ntwo'})
+                    H.add_issues(900, {'run': f'{side}{first}', 'part': 1, 'maps': [f'900/{side}']}, d)
+                    git('add', '-A')
+                    git('commit', '-q', '-m', side)
+                git('merge', f'a{first}', ok=False)
+                for p in (H.path(b, 'surveyor'), H.issues_path(900, d)):
+                    with open(p) as fh:
+                        text = fh.read()
+                    self.assertIn('<<<<<<<', text)
+                    text = ''.join(x for x in text.splitlines(True) if x[:7] not in ('<<<<<<<', '=======', '>>>>>>>'))
+                    with open(p, 'w') as fh:
+                        fh.write(text)
+                    want = ['bTrue', 'aTrue'] + ([] if first else ['bFalse', 'aFalse'])
+                    self.assertEqual([x['run'] for x in H._entries(p) if x['run'] != 'later'], want)
+                    if not first:                 # with its commas in place, no repair is needed
+                        json.loads(text)
+                H.add(b, 'surveyor', {'run': 'later', 'part': 1})
+                read(H.path(b, 'surveyor'))       # written right again
+                H._append(H.path(b, 'surveyor'), {}, {}, lambda x: True)
+                with open(H.path(b, 'surveyor')) as fh:
+                    lines = fh.read().splitlines()
+                self.assertEqual(len(lines), 2 + len(H.entries(b, 'surveyor')))
+                git('checkout', '-q', '--', H.path(b, 'surveyor'), ok=False)
+                git('add', '-A')
+                git('commit', '-q', '-m', 'merged')
+
+    def test_a_file_of_the_first_layout_is_read(self):
+        doc = {'format': H.FORMAT, 'entries': [{'run': 'x', 'part': 1}]}
+        self.assertEqual(H.parse(N._text(doc)), doc)
 
 
 class Zone(TZ.Zone):
@@ -351,12 +527,107 @@ class Zone(TZ.Zone):
         self.assertEqual(self.zone(), 1)
         got = H.issues('900', self.root)
         self.assertEqual([(x['outcome'], x['maps']) for x in got], [('failed', ['900/1', '900/2'])])
-        self.assertEqual((D.closed(self.map(1)), D.closed(self.map(2)), D.closed(self.z)), (True, False, False))
+        self.assertEqual((D.closed(self.map(1)), D.closed(self.map(2)), D.closed(self.z)), (False, False, False))
+        self.assertEqual(SN.load(self.map(1))['debrief']['state'], 'due')
         self.assertTrue(D.zone_open(self.map(2)))
         self.assertEqual(self.zone(), 1)                                # the same failure with more tries: the next part
         out = ZR.close('900', self.root)
         self.assertTrue(all(D.closed(b) for b in (self.map(1), self.map(2), self.z)), out)
         self.assertFalse(D.zone_open(self.map(2)))
+
+    def sent_back(self, k):
+        """The zone reviewer's looks from its `k`th on: map 1 goes back once."""
+        self.zone_says(k, [TZ.on('900/1', TZ.MED)])
+        self.can('reviewer', 2, 1, **{'review-delta.json': json.dumps(TV.delta(changes=TR.FIXED))})
+        self.zone_says(k + 1, changes=[{'id': 'F001', 'status': 'fixed', 'why': 'they meet'}])
+
+    def went_on(self, launched):
+        run = SN.load(self.map(1))['started']
+        self.launched = []
+        self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
+        self.assertEqual(self.launched, launched)
+        self.assertEqual(SN.load(self.map(1))['started'], run)
+        self.assertFalse(os.path.isdir(archive.archive_dir(self.root)) and os.listdir(archive.archive_dir(self.root)))
+        self.assertTrue(all(D.closed(b) for b in (self.map(1), self.map(2), self.z)))
+
+    def test_a_finished_map_goes_on_in_its_sessions_after_another_failed(self):
+        self.can('decorator', 1, 2, exit='1')
+        self.zone_says(1)
+        self.assertEqual(self.zone(), 1)
+        os.remove(os.path.join(self.canned.name, '2', 'decorator-r1', 'exit'))
+        k = 1 + len(SN.runs(self.z, Z.ROLE))
+        self.sent_back(k)
+        self.went_on(['900/2:decorator1', '900/2:reviewer1', f'900:zone-reviewer{k}', '900/1:cartographer2', '900/1:decorator2',
+                      '900/1:reviewer2', f'900:zone-reviewer{k + 1}'])
+        self.assertEqual([(x['part'], x['rounds']) for x in H.entries(self.map(1), 'cartographer')], [(1, 1), (2, 1)])
+
+    def test_and_after_the_zone_reviewer_failed(self):
+        self.can(Z.ROLE, 1, 'zone', exit='1')
+        self.assertEqual(self.zone(), 1)
+        self.assertFalse(D.closed(self.map(1)))
+        os.remove(os.path.join(self.canned.name, 'zone', 'zone-reviewer-r1', 'exit'))
+        self.sent_back(1)
+        self.went_on(['900:zone-reviewer1', '900/1:cartographer2', '900/1:decorator2', '900/1:reviewer2', '900:zone-reviewer2'])
+        self.assertEqual([x['part'] for x in H.entries(self.map(2), 'cartographer')], [1])
+
+    def test_the_zone_reviewer_starts_with_nothing_once_every_map_does(self):
+        self.zone_says(1)
+        self.assertEqual(self.zone(), 0)
+        has = lambda: H.for_role(self.z, Z.ROLE) is not None
+        self.assertTrue(has())
+        ops.fresh(self.map(1), 'Akaden', self.root)
+        self.assertTrue(has())
+        H.mark_zone_fresh(self.map(1), 'Akaden')                        # again: nothing more
+        self.assertEqual(len(H.entries(self.z, Z.ROLE)), 2)
+        said = ops.fresh(self.map(2), 'Akaden', self.root)
+        self.assertFalse(has(), said)
+        self.assertIn('the zone reviewer starts without', '\n'.join(said))
+        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
+        H.add(self.z, Z.ROLE, {'run': 'later', 'part': 1, 'summary': 'After it.'})
+        ops.fresh(self.map(1), 'Akaden', self.root)
+        self.assertEqual([e['summary'] for e in json.loads(H.for_role(self.z, Z.ROLE))['entries']], ['After it.'])
+
+    def test_debrief_of_a_zone_that_will_not_go_on(self):
+        """The state and the count for the watch page; the maps' runs are free, and what one does meanwhile is untold."""
+        self.settings(maxAgents=1)
+        self.can('decorator', 1, 2, exit='1')
+        seen, real, b = [], U.Fake.fork, self.map(2)
+        with mock.patch.object(D, 'debrief', return_value=None):
+            self.assertEqual(self.zone(), 1)
+        self.assertEqual(H.issues('900', self.root), [])
+
+        def fork(how, bundle, role, *a):
+            doc = ZR.load(self.z)
+            seen.append((doc['state'], doc['debrief']['asked'], doc['debrief']['answered']))
+            with U._flock(os.path.join(b.root, 'run.lock'), wait=False):
+                if len(seen) == 1:
+                    SN.start_run(b, 'cartographer', None)
+            return real(how, bundle, role, *a)
+        with mock.patch.object(U.Fake, 'fork', fork):
+            out = ZR.close('900', self.root)
+        self.assertEqual([x[0] for x in seen], ['debrief'] * len(seen))
+        self.assertEqual({x[1] for x in seen}, {len(seen)})
+        self.assertTrue(all(n - 1 <= x[2] <= n for n, x in enumerate(seen)), seen)
+        doc = ZR.load(self.z)
+        self.assertEqual((doc['state'], doc['debrief']['asked'], doc['debrief']['answered']), ('ended', len(seen), len(seen)))
+        self.assertIn('900/2: its run went on meanwhile and stays open', out)
+        self.assertEqual((D.closed(self.map(1)), D.closed(b), D.to_ask(b)), (True, False, ['cartographer']))
+
+    def settings(self, **more):
+        p = os.path.join(self.root, 'local.settings.json')
+        own = read(p)
+        with open(p, 'w') as fh:
+            json.dump({**own, **more}, fh)
+
+    def test_a_zones_debrief_that_broke_is_tried_again(self):
+        self.zone_says(1)
+        with mock.patch.object(D, 'known', side_effect=ValueError('a bug')):
+            self.assertEqual(self.zone(), 0)
+        self.assertEqual((H.issues('900', self.root), ZR.load(self.z)['debrief']['error']), ([], 'ValueError: a bug'))
+        out = ZR.close('900', self.root)
+        self.assertEqual([(x['outcome'], x['maps'], x['sessions']) for x in H.issues('900', self.root)],
+                         [('ended', ['900/1', '900/2'], 9)], out)
+        self.assertEqual(max(U.Fake.asked.values()), 1)
 
     def test_early_answers_hold_while_the_map_stands(self):
         b = self.map(1)
@@ -368,7 +639,7 @@ class Zone(TZ.Zone):
         now = time.time()
         self.assertEqual([early.look(now + 60 * m) for m in (10, 61, 52, 53)], [[], [], [('900/1', 'surveyor')], []])
         self.assertIsNotNone(D.saved(b, 'surveyor'))
-        self.assertNotIn('debriefed', SN.load(b))
+        self.assertEqual(D.told(b), {})
         SN.set_state(b, 'review', end=None)                             # sent back
         self.assertNotIn('debrief', SN.load(b))
         SN.start_run(b, 'surveyor', None)
@@ -449,6 +720,42 @@ class Fork(Base):
         self.assertIn('exit 2', rules['hooks']['PreToolUse'][0]['hooks'][0]['command'])
         self.assertEqual(a['cwd'], os.path.realpath(S.folder_of(self.b, 'surveyor')))
 
+    def test_a_copy_waits_for_a_place_behind_every_role(self):
+        self.settings(maxAgents=1)
+        busy, order, poll = PL.take(self.root, {'map': '1', 'role': 'reviewer'}), [], mock.patch.object(PL, 'POLL', 0.02)
+        poll.start()
+        self.addCleanup(poll.stop)
+        copy = threading.Thread(target=lambda: order.append(D.ask(self.b, 'surveyor').get('answer') and 'copy'))
+        copy.start()
+        until = lambda ok: [time.sleep(0.02) for _ in range(500) if not ok()] and None
+        until(lambda: PL.look(self.root)['waiting'])
+
+        def role():                               # it comes later and goes first
+            p = PL.take(self.root, {'map': '2', 'role': 'reviewer'})
+            order.append('role')
+            time.sleep(0.2)
+            order.append(len(self.forks()))
+            p.close()
+        t = threading.Thread(target=role)
+        t.start()
+        until(lambda: len(PL.look(self.root)['waiting']) == 2)
+        self.assertEqual([x['map'] for x in PL.look(self.root)['waiting']], ['2', '900/0'])
+        self.assertEqual(self.forks(), [])
+        busy.close()
+        t.join(20), copy.join(20)
+        self.assertEqual(order, ['role', 0, 'copy'])
+        # no place in time: the notes; stopped on purpose: the run stops in its debrief, and goes on in it
+        busy = PL.take(self.root, {'map': '1', 'role': 'reviewer'})
+        self.addCleanup(busy.close)
+        with mock.patch.object(D, 'PLACE_WAIT', 0.1):
+            self.assertEqual(D.ask(self.b, 'surveyor', D._looker(self.b, time.time()))['why'], 'no place for an agent was free for 0 min')
+        os.remove(D._saved_path(self.b, 'surveyor'))
+        stop = threading.Timer(0.3, U.stop, (self.b,))
+        stop.start()
+        with mock.patch.object(D, 'PLACE_WAIT', 10), self.assertRaises(A.Stop):
+            D.debrief(self.b, [(self.b, D.ENDED)], [])
+        stop.join()
+
     def test_when_it_cannot_be_asked(self):
         def why():
             n = len(self.forks())
@@ -474,7 +781,7 @@ class Fork(Base):
 class Settings(unittest.TestCase):
     def test_a_name_is_no_address(self):
         ok = config.SETTINGS['owner'][0]
-        self.assertEqual([ok(v) for v in (None, 'Akaden', '', 'me@example.org', 3)], [True, True, False, False, False])
+        self.assertEqual([ok(v) for v in (None, 'Akaden', '', 'me@example.org', 3)], [True, True, True, False, False])
 
 
 if __name__ == '__main__':

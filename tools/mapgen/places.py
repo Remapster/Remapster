@@ -9,7 +9,8 @@ and has it until the session ends. A session that ends well removes its ticket. 
 keeps the place for that run's retry for GRACE seconds: longer than `mapgen wait` takes to start it, and not for ever when
 nobody does. Tickets are read and written under one short lock, the folder's `lock`.
 
-The tickets of retries come before all others, in the order of the crashes.
+The tickets of retries come before all others, in the order of the crashes; those of the debrief's copies (debrief.py) after
+all others.
 
 A run may start when fewer sessions than its own limit are at work, in the order of the tickets. Workspaces may have
 different limits: each counts all sessions and keeps to its own, and one held back only by its own lower limit holds up
@@ -72,8 +73,8 @@ def _scan(top):
     return out
 
 
-def _name(ns, first=False):
-    return f'{0 if first else 1}-{ns:020d}'
+def _name(ns, first=False, last=False):
+    return f'{0 if first else 2 if last else 1}-{ns:020d}'
 
 
 def let_go(repo, root):
@@ -131,12 +132,12 @@ def look(repo='.'):
 
 class Place:
     """A ticket of this process. `fh` is its open file: whoever has a copy of it holds the ticket."""
-    def __init__(self, top, about, first=None, queued=None):
+    def __init__(self, top, about, first=None, queued=None, last=False):
         import fcntl
         self.top, self.about = top, about
         with _mutex(top):
             ended = _drop(top, about.get('root')) if first else None
-            self.name = f'{_name(ended or first or queued or time.time_ns(), bool(first))}-{os.getpid()}.json'
+            self.name = f'{_name(ended or first or queued or time.time_ns(), bool(first), last)}-{os.getpid()}.json'
             self.fh = open(os.path.join(top, self.name), 'w+', encoding='utf-8')
             fcntl.flock(self.fh, fcntl.LOCK_EX)
             self._put(state=WAITING, since=time.time(), pid=os.getpid())
@@ -181,10 +182,11 @@ class Place:
 
 
 def take(repo, about, waits=lambda n, limit, ahead: None, first=None, look=lambda: None, usage=lambda x: None,
-         hurry=lambda: False, queued=None):
+         hurry=lambda: False, queued=None, last=False):
     """A Place for a session, once it is its turn; None where there are no locks (Windows). `about`: what the ticket says
     ({map, role, round, root, repo}, and account and model where a usage limit counts). `first`: for a retry, when its session crashed (time_ns); it goes before all who wait.
     `queued`: its place in the line (time_ns) when that is not now: a zone's maps are in line since their run began.
+    `last`: behind every role agent, also those that come later (the debrief's copies).
     `waits` is called when it begins to wait for a place, `usage` with the entry when it begins to wait for a usage limit,
     and `look` before every look: what it raises ends the wait. `hurry()`: try in spite of a usage limit. `maxAgents` is
     read again at every look: a change of it holds at once."""
@@ -194,7 +196,7 @@ def take(repo, about, waits=lambda n, limit, ahead: None, first=None, look=lambd
         return None
     limit, told = C.value(repo, 'maxAgents'), None
     look()
-    place = Place(folder(repo), dict(about), first, queued)
+    place = Place(folder(repo), dict(about), first, queued, last)
     try:
         while True:
             look()

@@ -53,12 +53,14 @@ The zone reviewer looks at all finished maps together and can send some back, fo
 
 ## The debrief
 
-At the end of a run, also one that failed, mg asks a copy of every role's session what it did and what got in its way. It takes under a minute, changes nothing on the map, and holds nothing up. `zones/<zone>/debrief.json` has the issues of each run, with what mg saw itself (crashes, waits, refused outputs); `<role>.history.json` in the map's folder is for the roles of the next run. mg commits both.
+At the end of a run, also one that failed, mg asks a copy of every role's session what it did and what got in its way. It takes under a minute, or longer while other agents have all places, changes nothing on the map, and holds nothing up. `zones/<zone>/debrief.json` has the issues of each run, with what mg saw itself (crashes, waits, refused outputs); `<role>.history.json` in the map's folder is for the roles of the next run. mg commits both.
 
 - When mg prints `CRITICAL`, tell the owner, and ask whether to open a GitHub issue. The text is ready in the file it names: the title is the first line. mg opens none, and neither do you without the owner's word.
 - Set `owner` (and `bot`, your own name) in `local.settings.json`, or the history says null for who ran it. No email address.
 - After its debrief a run that ended is over: nothing goes on in its sessions. `./mg run` on the map later, for a note, a review or changes asked for, archives its folder and begins a new run: setup, new sessions, a full first review.
 - A run that failed stays open, and your answers below go on in the same sessions. If it will not go on, `./mg debrief <map>` (or the zone) closes it.
+- When the output says that the debrief failed or was not committed, `./mg debrief <map>` (or the zone) does it again with the answers it has. Do it before you open the pull request.
+- A merge conflict in `debrief.json` or a `<role>.history.json`: keep both lines (SPEC 34).
 
 ## When it stops
 
