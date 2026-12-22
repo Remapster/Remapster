@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/14",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -175,6 +175,43 @@
      "text": "floor-9 is drawn as before: one even opacity, a straight edge at x 1296 and no thin sides"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "H-8",
+   "box": [
+    902,
+    838,
+    1146,
+    1082
+   ],
+   "ids": [
+    "floor-5",
+    "ledge-t57e9f",
+    "ledge-tc724c"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "title": "The open middle of the hall is drawn as floor of this level",
+   "text": "On this level the hall has two terraces at -32: the north one, and the south one, whose two ends lead down stairs to -38 and on down to 9/15. Between them the hall is open, down to 9/15's floor at -48. floor-5 fills all of it in the terraces' tone, and the south ledge is open at both ends (x 902 to 928 and 1120 to 1146, y 1037), so a player reads one flat floor and walks from the south terrace to the middle. 9/15 shows the same hall with its levels apart. Right: floor in this level's tone only on the two terraces and the stairs, going on a short way north in context at the two stairs (x 902 to 934 and 1114 to 1146, from y 1037 to about 1015), and the middle left without floor, as 9/5 does with its open halls, or as a clearly lower level.",
+   "status": "open"
   }
  ]
 }
