@@ -1,5 +1,8 @@
 #!/bin/sh
 # Python with every package the map pipeline uses, from any folder: ./mgpy script.py ... (tools/mapgen/README.md).
 # On Windows: mgpy.cmd.
+# one OpenBLAS thread: a thread per CPU costs each start about a CPU second, and thin products (N x 3 by 3 x 3)
+# lose by them
+OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1}; export OPENBLAS_NUM_THREADS
 DEPS=numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl
 exec uv run -q --with "$DEPS" python "$@"
