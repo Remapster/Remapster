@@ -316,7 +316,7 @@ The agent writes `drawing.svg` and `labels.json` into `agent-in/out/`. `agent-ou
 |---|---|
 | `floor-L0`, `floor-L1`, ... | the walkable floor per level, simplified: filled paths with `rm-f-floor_built` or `rm-f-floor_field` |
 | `water` | water the map shows (`rm-f-water`, `rm-f-water_city`) |
-| `context` | faint context outside the walkable area: neighbouring roads, the gate houses (`rm-f-*`; `compose` draws the group at `fills.context.opacity`, 0.45, 2026-12-20) |
+| `context` | faint context outside the walkable area: neighbouring roads, the gate houses (`rm-f-*`; `compose` draws the group at `fills.context.opacity`, 0.45, 2026-12-20, and gives the ways past the exits their sides and an end that fades, section 11) |
 | `interiors` | shop interiors as faint outlines (v1 Q5 stands) |
 | `buildings` | empty since 2026-12-17 (section 18) |
 | `walls` | the edges of the floor: `rm-m-wall_built` in towns and dungeons; `rm-m-wall` (natural edges, wobbled later by `compose`) and `rm-m-water_edge` in fields |
@@ -485,6 +485,11 @@ Each floor is tinted from dark to light as height rises, over the map's walkable
   - Section 23 ties the plain colour to the main floor instead of the highest.
 - **Under stacked rooms** (2026-12-21, after 243's plaza). A level's height map holds the highest floor at each place, so where a drawn floor runs under an upper floor that is not drawn on that level (a room or deck over a street, a sunk passage), its heights are the upper floor's and the tone shows a light patch. `compose` (`Heights.under_upper`) takes each such patch inside its tone region, reads the floor of the region within 4 yalm round it, and, when the patch's own heights are more than 2 yalm from that floor and another level's height map is within 2 yalm of it there, takes that level's heights for the patch. A drawn upper floor keeps its own heights, and a patch whose upper level is far from the floor round it (a street under a walkway) keeps its own. The pixels changed are in compose's log as `tone_from_upper_px`. On 243 it took away the plaza patches; on 231, 234 and 244 it changed a few hundred pixels and on 230, 235, 236, 245 and 246 none.
 
+- **What stands on the floor and is none** (2026-12-21; `Heights.bare`). Before the shading, two things leave the heights, and their pixels take the height of the floor beside them:
+  - a roof that reaches past its room's outline: within 3 yalm of an outline in `interiors`, more than the climb over the ground beside it on the same side of the drawn walls (239's manors had a pale halo; on the scale of section 23 it no longer shows, but a tall map would bring it back);
+  - loose things: narrower than 5 yalm, up to 80 yalm², more than the climb over the floor round them, and with no drawn line within 1.5 yalm. A line says that the height is meant. On 112 four beams lay as streaks in the hillshade.
+  `heights_taken_out_px` in `compose.json` counts both.
+
 ### 2. No drop shadow
 
 Removed on 2026-12-17, the owner's decision: the tone alone tells levels apart. It had been drawn under steep falls with no wall and natural edges in fields. A map composed with it loses it when it is composed again.
@@ -543,6 +548,7 @@ It writes the v1 layer contract (style sheet layers, each with `.gen` and, for o
 Then:
 - the shading of section 10 goes into `shading.gen`;
 - natural `rm-m-wall` lines get the token wobble in fields (v1's deterministic wobble, seeded by zone, map and element id);
+- a way past an exit (a `context` shape that goes on from the floor) gets a thin line (`detail`) along each side where no wall is drawn, and its fill, its sides and the walls beside it fade out over its last `fills.context.fade_px` (64 px, or half of a shorter way), as on the game's own maps (2026-12-21). The far end is the farthest from the floor along the way, so nobody marks it; a way under 24 px is left as it is;
 - labels are drawn with leaders and `\n` line breaks (attempt-1 problem 5);
 - the grid uses the ornament defaults.
 
@@ -559,7 +565,9 @@ The `.art` copy-through and the hide hook are kept from v1 9.4, unchanged, and s
 - A wall goes to the level whose drawn floor (grown by 0.5 yalm) holds most of it and whose edge is nearest. Stroke-only water shapes go to `water.gen.edge`. Hidden walls are dashed by their group. Shapes the agent left without an id get `<group>.<n>`, so the hide hook can name them.
 - ~~`compose` refuses a drawing with `drawcheck` structure errors. Geometry errors are `agent-out`'s gate.~~
 - A map with no `drawing.svg` is skipped, so `all` and `regress` still run on every map; `check` then reports no `map.svg` and passes its SVG gate.
-- `map.png` is rendered at the frame's grid beside `map.svg` and ignored by git. The preview is rendered at 4096 px, or the height grid if larger.
+- `map.png` is rendered at the frame's grid beside `map.svg` and ignored by git. The preview is rendered at 4096 px, and its shading is worked out on at most 4096 px too (2026-12-21); the final map uses the whole height grid, 8192 px on large fields.
+- **Speed** (2026-12-21). `compose` works inside the floor's window and in parts of 512 px side by side, and keeps grey images as grey PNGs of just that window. The picture is the same to the pixel on all 18 finished maps.
+- **A covered passage** (walkable, under rock, as 240's two): a floor piece on `floor-L<k>` with the class `rm-f-paper`, the land's colour, and its sides on `walls` as `rm-s-detail`. It is still floor to `reach`.
 - Labels: `\n` always breaks a line, then each line wraps at `wrap`. A leader runs from the anchor through its `points` to the side of the text block (`attach`, or the nearest side), straight, as an elbow (level into the text) or as a curve, with the `start` mark. The agent's labels go into the ornament file's `generated` section without their `note`; with no ornament file they are drawn only.
 - The run's facts (what was carried over, dangling hidden ids, tone regions, ramps, shapes) go to `compose/compose.json` in the map's run folder (`preview.json` for a preview).
 
@@ -969,7 +977,7 @@ Added 2026-12-16, the owner's decisions after the city runs of 230, 235 and 246.
 - Checked on 235, whose own visual water mesh (`water2`) covers 97% of the collision water that shows (726,239 of 751,000 pixels), and on 246, which has no water mesh: the collision water at -17 lies under the four docks, and the open view joins it. Replaying 235 and 246 left their height maps and `floor.geojson` byte-identical.
 - The cartographer draws no water. Water in `drawing.svg` is a structure error (an empty `water` group, which older drawings have, is dropped), and the brief says the decorator draws it. 245's approved drawing lost its two gutters mechanically and is recorded as pending; its decorator is stale (its new input).
 - The decorator draws `water` first in `decor.svg`: where the game map shows water, inside `water.webp`, never over the drawn floor, and not out to the map's edge where it is only endless water. ~~`decorcheck` errors on more than 1 yalm² of a water shape outside `water.webp` grown by 1 yalm, or over the drawn floor (floors and rooms) shrunk by 1 yalm, and on water drawn where no `water.webp` exists.~~ The `water` group may be left out.
-- `compose` puts the `water` layer under `terrain` (the floor), and fades it out along every edge that does not touch the floor, over `fills.water.fade_px` (64 px at 2048).
+- `compose` puts the `water` layer under `terrain` (the floor), and fades it out along every open edge, over `fills.water.fade_px` (64 px at 2048). An edge is closed when it touches the floor or, since 2026-12-21, ends within 8 px (or a yalm) of a drawn line: a wall, a room, a building, or a line of the decorator's such as a shore or an islet (239, 111). Ripples and trails are no shore.
 
 **Shading from the main floor.** Section 10.1's tone ran from dark at the lowest floor to white at the highest, so 230's street, near the bottom of its range, came out dark. Now the main floor keeps the plain floor colour, higher floors get lighter and lower floors darker:
 - The main floor is the area-weighted median height of the drawn lowest-level floor: the street a reader stands on. 230: -0.83 yalm (range -2.17 to 8.82); 245: -0.02 (range -6 to 6.03).

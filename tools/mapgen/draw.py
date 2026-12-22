@@ -30,6 +30,11 @@ def poly_d(poly):
                     for r in [p.exterior, *p.interiors])
 
 
+def lines_d(lines):
+    """Path data of open lines."""
+    return ' '.join('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in ln.coords) for ln in lines)
+
+
 def path(fid, cls, d, extra=''):
     ident = f'id={quoteattr(fid)} ' if fid else ''
     return f'<path {ident}class="{cls}" fill-rule="evenodd" d="{d}"{extra}/>'

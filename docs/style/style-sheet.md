@@ -144,7 +144,7 @@ Order, bottom to top, with the ids the generator writes:
 | id | owner | holds |
 |---|---|---|
 | `paper` | generated | parchment, torn or clean edge |
-| `water` | both | washes, water edges, ripples, waterfalls, under the floor; faded out where it is open |
+| `water` | both | washes, water edges, ripples, waterfalls, under the floor; faded out where it is open (no floor and no drawn line at its edge) |
 | `terrain` | both | walkable fill with glow, snow, sand, lava, vegetation; the light part of the height tone |
 | `shading` | generated | height tone, hillshade (multiply, over the fill) |
 | `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
