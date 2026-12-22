@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b5ae91886a3989b3899d3769c10d58f56cf70f6d",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
+    "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d",
+    "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arch-top-bridges",
+   "text": "The small level-1 squares at every gate arch and over the stairs inside the four corner blocks (P18-P48, P38, P54 in the brief) are drawn as plain floor-L1 bars. They are the walks over the arches that join the raised terraces on either side of each gate passage. The passage walls under them are in walls-hidden, so the street walls look dashed for a short stretch at each gate. This is on purpose.",
+   "applies_to": {
+    "box": [
+     730,
+     740,
+     1445,
+     1445
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "gate-house-tops",
+   "text": "The two closed squares over the south and east gate houses (1328-1360 x 1454-1477 and 1454-1477 x 1328-1360) are the walks on top of the gate houses, level 2 at 12.7 yalm. They are islands nobody reaches from the street. The gate walks under them (level 1, toward the teahouse and toward the east terrace) run on under them. The street passages below those walks are in walls-hidden.",
+   "applies_to": {
+    "box": [
+     1328,
+     1328,
+     1516,
+     1516
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "nw-gate-tops-left-out",
+   "text": "Pieces P10 and P11 (12.66 yalm, over the gate passages into the Alchemists' Guild and the Auction House) are left out. They are the roofs of the gate towers. Drawn with edges, they closed off the passages into both buildings.",
+   "applies_to": {
+    "box": [
+     699,
+     699,
+     848,
+     848
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "open-air-rooms",
+   "text": "Rooms 567 (Alchemists' Guild) and 568 (Auction House) have no door in the data. Each outline follows the building and is left open where its gate passage comes in from the block, at 816-848. Room 565 is the tented terrace in the Shararat Teahouse. It is a plain rectangle inside the terrace floor and has no door.",
+   "applies_to": {
+    "box": [
+     630,
+     630,
+     1395,
+     1510
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "ferry-gangways",
+   "text": "The two ferry houses (rooms 569 and 570) take in the short gangway from the pier end, where doors _1es and _1et are. Each outline is open across the pier end. The piers themselves are street floor.",
+   "applies_to": {
+    "box": [
+     980,
+     560,
+     1200,
+     1610
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "unreached-raised",
+   "text": "There is an island of raised floor at 1103-1137 x 753-783 in Port Ephramad, and another at the monument in the centre of Serpentking Square. Both are floor nobody walks: a raised plinth and a platform. They need a landmark from the decorator. The Serpentking monument has only corner brackets as walls.",
+   "applies_to": {
+    "box": [
+     1055,
+     750,
+     1140,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "colosseum-left-out",
+   "text": "The walls traced round the building east of Gladiator's Alley (1605-1712 x 1283-1405, the Colosseum) are left out. That building has no walkable floor, the game map does not draw it, and this includes the east-hall-edge strip from the surveyor's note.",
+   "applies_to": {
+    "box": [
+     1600,
+     1280,
+     1715,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "b5ae91886a3989b3899d3769c10d58f56cf70f6d",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
+    "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d",
+    "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+   },
+   "outputs": {
+    "drawing.svg": "15c99b2314b7e98df7808645c51eaacae31416ef"
+   }
+  }
+ ]
+}

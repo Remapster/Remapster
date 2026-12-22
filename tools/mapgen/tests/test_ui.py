@@ -104,7 +104,7 @@ class Guard(Base):
 class Json(Base):
     def test_the_runs(self):
         got = ui.runs_json(self.listed)
-        self.assertEqual([(r['map'], r['key'], r['state'], r['working']) for r in got['runs']], [('900_1', '900', 'build', False)])
+        self.assertEqual([(r['map'], r['key'], r['state'], r['working']) for r in got['runs']], [('900/0', '900/0', 'build', False)])
         self.assertEqual(got['roots'], {self.w: os.path.realpath(os.path.join(self.repo, 'work'))})
 
     def test_a_run(self):
@@ -152,9 +152,9 @@ class Server(Base):
     def test_the_page_and_the_json(self):
         self.assertEqual(self.get('/')[0], 200)
         code, data = self.get('/api/runs')
-        self.assertEqual((code, json.loads(data)['runs'][0]['key']), (200, '900'))
+        self.assertEqual((code, json.loads(data)['runs'][0]['key']), (200, '900/0'))
         code, data = self.get(f'/api/run?w={self.w}&map=900')
-        self.assertEqual((code, json.loads(data)['summary']['key']), (200, '900'))
+        self.assertEqual((code, json.loads(data)['summary']['key']), (200, '900/0'))
         self.assertEqual(self.get(f'/api/run?w={self.w}&map=901')[0], 404)
         self.assertEqual(self.get(f'/api/run?w={self.w}&map=..%2F900')[0], 404)
 
@@ -170,7 +170,7 @@ class Server(Base):
     def test_files(self):
         got = self.get(f'/file?w={self.w}&map=900&area=run&path=agent-in/out/drawing.svg')
         self.assertEqual(got, (200, MAP.encode()))
-        for path in ('ref/art.png', '..%2Fwork%2Fcache%2F900%2Fmap1%2Fref%2Fart.png', 'img/maps/900.png'):
+        for path in ('ref/art.png', '..%2Fwork%2Fcache%2F900%2F0%2Fref%2Fart.png', 'img/maps/900.png'):
             self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=cache&path={path}')[0], 404, path)
         self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=run&path=..%2F..%2F..%2F..%2Flocal.settings.json')[0], 404)
 
@@ -243,7 +243,7 @@ class Extract(Base):
             ui.extract(self.repo, name)
 
     def test_only_an_archive_by_its_name(self):
-        for name in ('../work/runs/900/map1/run.json', 'x.tar.xz', '2026-12-19-900-map1.tar.xz'):
+        for name in ('../work/runs/900/0/run.json', 'x.tar.xz', '2026-12-19-900-map1.tar.xz'):
             with self.assertRaises(LookupError):
                 ui.extract(self.repo, name)
 

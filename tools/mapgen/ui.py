@@ -73,7 +73,6 @@ VIEW = {'surveyor': ('walls',), 'cartographer': ('drawing',), 'decorator': ('dec
 GALLERY = 48                                # pictures shown, the newest
 PICTURES = ('.png', '.webp')
 CAMERA = 96                                 # px around a camera view's place, the box the map zooms to
-ARCHIVED = re.compile(r'(\d{4}-\d{2}-\d{2})-(\d+)-map(\d+)(?:-[\w.-]+)?\.tar\.xz')
 NEVER = re.compile(r'(^|/)(img/maps|ref)(/|$)|(^|/)art\.[^/]*$', re.I)
 HEADER = 'X-Remapster'                      # a POST needs it: a page of another site cannot send it without asking
 
@@ -252,7 +251,7 @@ def waiting_for(b):
 
 def summary(w, b, doc):
     """One run, as the list shows it."""
-    out = {'w': w, 'map': b.map, 'key': (doc or {}).get('map') or b.map, 'root': b.root, 'working': at_work(b),
+    out = {'w': w, 'map': b.map, 'key': b.map, 'root': b.root, 'working': at_work(b),
            'changed': max((os.path.getmtime(p) for p in (SN.path(b), os.path.join(b.root, 'log.txt'))
                            if os.path.exists(p)), default=os.path.getmtime(b.root))}
     if doc is None:
@@ -274,10 +273,10 @@ def runs_json(listed):
                 runs.append(summary(w, b, _load(b)))
         folder = AR.archive_dir(repo)
         for name in sorted(os.listdir(folder), reverse=True) if os.path.isdir(folder) else []:
-            m = ARCHIVED.fullmatch(name)
-            if m:
-                there = os.path.isdir(Bundle(f'{m[2]}_{int(m[3])}', repo).root)
-                archived.append({'w': w, 'name': name, 'date': m[1], 'map': f'{m[2]}_{int(m[3])}',
+            of = AR.map_of(name, repo)
+            if of:
+                there = os.path.isdir(Bundle(of, repo).root)
+                archived.append({'w': w, 'name': name, 'date': name[:10], 'map': of,
                                  'size': os.path.getsize(os.path.join(folder, name)), 'restorable': not there})
     runs.sort(key=lambda r: (not r['working'], -r['changed']))
     return {'now': time.time(), 'roots': {w: work for w, (work, _) in found.items()}, 'runs': runs, 'archived': archived}
@@ -698,23 +697,26 @@ def file_path(listed, w, key, area, rel):
 def extract(repo, name):
     """Extract the archived run `name` back into runs/, where it shows as a recent run. Refused while the map has a run
     folder. Returns the run folder."""
-    m = ARCHIVED.fullmatch(name or '')
+    of = AR.map_of(name or '', repo)
     src = os.path.join(AR.archive_dir(repo), name or '')
-    if not m or os.path.basename(name) != name or not os.path.isfile(src):
+    if not of or os.path.basename(name) != name or not os.path.isfile(src):
         raise LookupError(f'no archive {name!r}')
-    b = Bundle(f'{m[2]}_{int(m[3])}', repo)
-    zone, n = map_parts(b.map)
-    top = f'{zone}/{n}/'
+    b = Bundle(of, repo)
+    n = map_parts(b.map)[1]
     with AR._locked(repo):
         if os.path.exists(b.root):
             raise FileExistsError(f'{b.root} is there already: archive that run first (`mapgen archive {b.map}`)')
         tmp = os.path.join(os.path.dirname(b.root), f'.{n}.extracting')
         shutil.rmtree(tmp, ignore_errors=True)
         os.makedirs(tmp)
+        inside = set()                            # the run folder's name in the archive
         try:
             with AR._reading(src) as tf:
                 for mem in tf:
-                    rel = mem.name[len(top):] if mem.name.startswith(top) else ''
+                    top = re.match(AR.TOP, mem.name)
+                    rel = mem.name[top.end():] if top else ''
+                    if top:
+                        inside.add(top.group().split('/')[1])
                     if not (mem.isfile() or mem.isdir()) or blocked(rel):
                         continue
                     p = os.path.join(tmp, *rel.split('/'))
@@ -728,6 +730,9 @@ def extract(repo, name):
         except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:
             shutil.rmtree(tmp, ignore_errors=True)
             raise OSError(f'{name} could not be read: {e}') from None
+        if inside != {n}:                         # archived under the map's old name
+            from .movenames import _at, fix_run
+            fix_run(_at(of, tmp, repo), os.path.join(os.path.dirname(b.root), min(inside, default=n)), b.root)
         os.replace(tmp, b.root)
     AR._note(repo, f'extracted {name} back to {b.root} (mapgen ui)')
     return b.root

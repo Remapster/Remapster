@@ -1,6 +1,6 @@
 """A map's findings file (tooling plan 2026-12-19, section C). Our own code.
 
-zones/<zone>/map<N>/findings.json is committed with the map. It holds every finding the reviewer ever raised on the
+zones/<zone>/<id>/findings.json is committed with the map. It holds every finding the reviewer ever raised on the
 map, with its history, across review loops, runs and `mg fresh`:
 
     {"format": "remapster-findings/1", "map": "246", "next_id": 11,

@@ -251,7 +251,7 @@ class BeforeTheLoop(unittest.TestCase):
                                          'text': 'The Westgate label sits clear of the terrace line.'})
         nxt = R.next_step(self.b)                         # notes for a role after a loop: that role first, in a new loop
         self.assertEqual((nxt['step'], nxt.get('opens')), ('decorator', True))
-        self.assertEqual(nxt['commands'][0], 'mapgen run 900')
+        self.assertEqual(nxt['commands'][0], 'mapgen run 900/0')
         loop = R.start(self.b, 'Akaden', 'people added notes')
         self.assertEqual((loop['redo'], R.next_step(self.b)['step']), (['decorator', 'compose'], 'decorator'))
         N.record_run(self.b, 'decorator', 'agent-out')
@@ -343,7 +343,7 @@ class Failures(unittest.TestCase):
         nxt = R.next_step(self.b)
         self.assertEqual((nxt['step'], nxt['cause'], nxt['errors']),
                          ('surveyor', 'cover', ['cover: 2 floor islands show no texture']))
-        self.assertIn('mapgen accept 900 surveyor --by WHO', nxt['commands'][-1])
+        self.assertIn('mapgen accept 900/0 surveyor --by WHO', nxt['commands'][-1])
         N.record_run(self.b, 'surveyor', 'agent-out')                        # a rerun passed
         self.assertIsNone(R.open_failure(self.b, 'surveyor'))
         self.assertEqual(R.next_step(self.b)['step'], 'cartographer')
@@ -355,8 +355,8 @@ class Failures(unittest.TestCase):
         nxt = R.next_step(self.b)
         self.assertEqual((nxt['step'], nxt['errors']), ('coordinator', ['cover: error 4']))
         self.assertIn('has used its 3 extra runs', nxt['why'])
-        self.assertIn('mapgen accept 900 surveyor', nxt['commands'][0])
-        self.assertIn('mapgen reruns 900 --cap N --by WHO', nxt['commands'][-1])
+        self.assertIn('mapgen accept 900/0 surveyor', nxt['commands'][0])
+        self.assertIn('mapgen reruns 900/0 --cap N --by WHO', nxt['commands'][-1])
         with self.assertRaises(SystemExit) as e:
             R.may_rerun(self.b, 'surveyor')
         self.assertIn('accept it', str(e.exception))
@@ -692,7 +692,7 @@ class Sandbox(unittest.TestCase):
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
     def test_pictures(self):
         """ximap's `roles` and `map` work in the reviewer's sandbox, and cells.py cuts a folder per drawn cell."""
-        r = subprocess.run([sys.executable, self.path('ximap.py'), 'crop', '900', '1', 'A-1', 'B-2', '--maps',
+        r = subprocess.run([sys.executable, self.path('ximap.py'), 'crop', '900', '0', 'A-1', 'B-2', '--maps',
                             'map,roles'], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertFalse(os.path.exists(self.path('walls.svg')))           # this map's replay has none yet

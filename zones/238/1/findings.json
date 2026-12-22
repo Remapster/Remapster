@@ -1,0 +1,672 @@
+{
+ "format": "remapster-findings/1",
+ "map": "238/1",
+ "next_id": 10,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-21T10:14Z",
+   "reviewed": {
+    "decor.svg": "7fccffda041f9869b09e6b0b28b38acee6c58a82",
+    "drawing.svg": "67b4059a2d1279ed886e012d7fd405d7fe5e5d1f",
+    "labels.json": "c52390919e74b0ff1a808cbe8b118011d6d67555",
+    "map.svg": "a4ef941be3735c000df048ec2b79fad335f96b13"
+   },
+   "coverage": {
+    "I-1": "Empty on our map; the game map has only the title cartouche (WINDURST WATERS banner) here, no data at all: right to leave it out.",
+    "I-2": "Empty; the game map's shapes here are the title banner's scroll end, a page ornament with no floor under it: right to leave out.",
+    "N-2": "Empty; the game map draws the east end of the title banner scroll here, a page ornament over no data: right to leave out.",
+    "F-3": "Faint context road past Odin's Gate, as the data has it (bending north-west to y 392); the exit arrow's shaft crosses the road's edge at d4 (low finding).",
+    "G-3": "Only the West Sarutabaruta exit label and the arrow tip; label clear of lines.",
+    "F-4": "Context road and the gate's start at c4/d4: floor-1 begins at the zone line, gate posts wall-1120..1122 drawn; edge of the grass floor at a4/b4 is the data's bound. Clean.",
+    "G-4": "Odin's Gate east post wall-1123 and the Ensasa's side wall at b4; context road edge clean.",
+    "I-4": "Only the north edge of the grass floor in row 4 (data starts at y 512), drawn in plain tone, no lines needed. Clean.",
+    "J-4": "North wall of the hostel grounds wall-1164..1167 (loose ends at 1267/1344 are where the outcrop meets the high ground, open on purpose) and the hut walls at c4; the floor at a4-d4 is high ground (12 to 19 yalm) in a pale tone that follows it. Clean.",
+    "K-3": "Row 4 only: the high grass north of the hostel ridge, its straight north edge at y 416 is where the data stops (bake-edges). No lines needed.",
+    "L-3": "Same high grass strip as K-3, data bound at y 416. Clean.",
+    "K-4": "North ridge wall-1112..1118 drawn as the double band; the west ridge stops at wall-1119 (y ~510) and its run south to y 560 is missing (finding). Hut acolyte.hostel-west in its outline; label Acolyte Hostel clear.",
+    "L-4": "Hut acolyte.hostel-east fine; the east ridge between the north band's end (1510, 480) and the drawn east band at y 585 is missing (finding); stair strips beside the huts shown as tone only, acceptable.",
+    "M-4": "Only the high grass east of the hostel in row 4, straight edges at y 544 and x 1728 where the data stops (bake-edges); no line needed, paper on the game map. Clean.",
+    "E-5": "Odin's Gate label as on the game map, nothing presses on it; grass floor starts at y 670 (data bound), plain tone. Clean.",
+    "D-6": "Grass floor only, even tone, no lines needed (grass-is-floor). Clean.",
+    "E-6": "North-west pond shore wall-1031..1034 with water.pond-nw inside, follows the drop; grass outside in two soft tones following the slope. Clean.",
+    "F-5": "Odin's Gate road: east edge wall-1121/1125/1126 drawn; the road's west side runs into the grass slope with no line (right for the data, but the road cannot be told from the grass: design finding). Odin's Gate label clear.",
+    "G-5": "The road's east drop wall-1124..1126 follows the data; void east of it on paper. Ensasa's Catalyst Shop label clear of lines. Clean.",
+    "F-6": "Road's east wall-1127/1128 and the NW pond shore wall-1025..1030; the road reaches the boardwalk at d4. Same west-side trail note as F-5.",
+    "G-6": "North-east pond shore wall-1129, wall-1145/1146 with water.pond-ne; fine.",
+    "H-5": "Ensasa's Catalyst Shop label; the faint edge of floor-1 at y 672 runs through 'alyst Sh' (low finding). Otherwise only grass.",
+    "I-5": "West shore of the Aurastery pond wall-1147..1149 with water.aurastery-w; grass outside. Clean.",
+    "H-6": "NE pond shore wall-1143/1144, Ensasa's leader runs straight down at x 1000; grass between. Clean.",
+    "I-6": "Aurastery pond west shore wall-1150, follows the drop. Clean.",
+    "J-5": "The high outcrop west of the hostel (wall-1160..1163) in a pale tone that follows its height; the Aurastery square's west wall-1158 and the inner pool's north arm start. Clean. lint gap wall-1147/1148 at a2 (low finding).",
+    "K-5": "Acolyte Hostel label on the court floor, clear; the entry from the hostel court to the Aurastery square runs between the pool arms (gap x 1420-1446) as the data has it; inner pool walls wall-1098/1097 join. Clean.",
+    "J-6": "Aurastery outer walkway between the outer pond (wall-1157/1158) and the inner L pool (wall-1155, water.aurastery-inner); walls join. Clean.",
+    "K-6": "Aurastery west building (aurastery.west) with the bridge to the east building as on the game map; door _6mk checked with doors below.",
+    "L-5": "East ridge of the hostel court (wall-1057/1058 band) meets the pond's north shore wall-1056/1059/1060; inner pool's east arm and the rim beside it. Walls join.",
+    "M-5": "Grass east of the Aurastery pond in tones that follow the slope; the Aurastery leader's last run at y 650 is clear of the label text. Clean.",
+    "L-6": "Aurastery east building with its door _6ml open; the leader leaves it east along y 790 across the inner pool's two walls (leaders-cross-ponds, accepted). Clean.",
+    "M-6": "East shore of the Aurastery pond wall-1055; grass. Clean.",
+    "D-7": "Optistery label on the grass west of the pond as the game map prints it; pond shore wall-1035..1037 follows the drop. Clean.",
+    "E-7": "North-west pond and its north shore wall-1034/1035; the Optistery leader crosses the pond (leaders-cross-ponds). Clean.",
+    "D-8": "Pond west shore wall-1038; the Culinarians' Guild leader crosses it to the west hut (accepted by the handoff). Clean.",
+    "E-8": "Culinarians' Guild huts (guild.hut-west, guild.hut-east) in gold fill on their islands as on the game map; their shore walls wall-1039..1046 join. Clean.",
+    "F-7": "North court of Odin's road meets the Optistery plaza; pond shores wall-1021..1024, wall-1048 join; Optistery leader comes down at x 776 onto optistery.west. Clean.",
+    "G-7": "Optistery plaza north edge wall-1129..1131; the east building's top. wall-1900's loose end at (935, 926) is the top of the ramp down into the sunken strip at x 935-960 (5 down to 1.5 yalm), right to leave open.",
+    "F-8": "Optistery west building (gold fill, room 394 floor-10 open at _6m9) and the bridge, as on the game map; the small pond south (wall-1102/1105) walls join. Clean.",
+    "G-8": "Optistery east building (floor-9 open at _6m8); sunken strip wall-1900 at d1-d2; Huntsman's Court label on the court, clear. Clean.",
+    "H-7": "North-east pond, its north shore wall-1143; Ensasa's leader runs down at x 1000 over the water (leaders-cross-ponds). Clean.",
+    "I-7": "The grass ridge between the north-east pond (wall-1142) and the Aurastery pond (wall-1150) in pale tones that follow its height; no edges needed. Clean.",
+    "H-8": "NE pond east of the court (wall-1132/1133); Ensasa's leader bends to catalyst.hut, whose island wall-1134..1136 is drawn. Clean.",
+    "I-8": "Ridge between the ponds, east shore wall-1141 of the NE pond and the river pond's top wall-1091. Clean.",
+    "J-7": "Aurastery pond west part, its shore wall-1150 on the SW; water only. Clean.",
+    "K-7": "The causeway from the Aurastery square south-west across the pond (wall-1152, wall-1065) as on the game map; the square's south edge wall-1153 and inner pool corner join. Clean.",
+    "J-8": "Pond's south shore wall-1150/1151; the trail path.east-2 to the river crossing, traced from the texture (east-paths-as-trails). Clean.",
+    "K-8": "Causeway lands at a1 and the trail goes on; pond south shore wall-1049/1050. Clean.",
+    "L-7": "Aurastery pond south part; the square's south rim between the inner pool (wall-1064) and wall-1065 is thin as the data has it. Clean.",
+    "M-7": "East shore of the Aurastery pond wall-1054/1055; grass. Clean.",
+    "L-8": "Pond south shore wall-1049..1051; grass below in two soft tones. Clean.",
+    "M-8": "SE corner of the pond, wall-1052/1053; grass. Clean.",
+    "D-9": "West shore of the south-west pond wall-1001/1020; the west guild hut's south side; tavern leader crosses at y 1177 (leaders-cross-ponds). Clean.",
+    "E-9": "Boardwalk from the guild huts south-east to the tavern (wall-1018, wall-1093, wall-1110) and the guild huts' doors _6m0/_6m1 open; walls join. Clean.",
+    "D-10": "Pond west shore wall-1002..1004; grass. Clean.",
+    "E-10": "Pond; the boardwalk's south side wall-1017 reaches the hostelry island (hostelry.building). Clean.",
+    "F-9": "Boardwalk to the tavern and the court's west pools (wall-1093, wall-1103..1109); tavern top at a4-c4. doors reports _6m2 shut: the upper room 386's outline crosses it, which the rules allow for stacked rooms (stacked-doors); the ground outline is open. Accepted.",
+    "G-9": "Court's lawn pools (water.court-e, wall-1094/1095) between the ring paths, as the game map's green. Clean.",
+    "F-10": "Tavern (384/386) and hostelry (385/387) islands with gold fill and the walkway between; _6m4 narrow and _6m5/_6m6 'no line' are the stacked outlines the handoff explains, rule 88 allows it. Leaders from both anchors. Clean.",
+    "G-10": "South-west court pools and the path between (wall-1012..1014, wall-1101); walls join. Clean.",
+    "H-9": "The causeway east from the court between the NE pond (wall-1139) and the SE pond (wall-1074), and the catalyst hut's island; walls join. Clean.",
+    "I-9": "The causeway lands on the ridge at c3 (wall-1140, wall-1073) and opens onto the grass toward the river crossing; river bank wall-1084..1087. Clean.",
+    "H-10": "South-east court pond, shores wall-1071, wall-1075..1078. Clean.",
+    "I-10": "Pond shore wall-1069/1070; Blacktea River label in the vertical as placed by the decorator (river-south-not-drawn), clear of drawn lines. Clean.",
+    "J-9": "The river crossing: the bridge runs diagonally between the upper river pond (wall-1088..1091) and the lower one (wall-1083), its sides drawn as the drop to the water; the trail path.east-2 comes down to it. Clean.",
+    "K-9": "Trail crossroads east of the bridge (to Windurst Walls, to the Aurastery, to the gate plaza), dashed as the handoff says; grass. Clean.",
+    "J-10": "Lower river pond (water.river-s) between wall-1080 and wall-1081/1082. Clean.",
+    "K-10": "The trail down to the residential gate plaza; grass in soft tones. Clean.",
+    "L-9": "The trail to Windurst Walls and the dip wall-1169 beside it (dip-east: reach's island at L-9/d4 is this dip, 6 yalm down, nobody walks there: accepted). The exit arrow starts at x 1564 over the trail's north edge, minor.",
+    "M-9": "Windurst Walls exit arrow and label east of the trail's bend as on the game map; label clear. Clean.",
+    "L-10": "Trail down to the gate plaza; grass in soft tones. Clean.",
+    "M-10": "End of the trail path.east-1 south-east of the dip; grass. Clean.",
+    "D-11": "South-west pond's shore wall-1004/1005; the Rarab Tail Hostelry leader runs along y 1386 over grass, clear of other lines; the grass stops at y 1440 (data bound). Clean.",
+    "E-11": "Pond shore wall-1006/1007; the hostelry leader enters the pond at c2 (leaders-cross-ponds). Clean.",
+    "E-12": "Pond south shore wall-1008..1010, grass. Clean.",
+    "F-11": "South-west pond and the hostelry island's south tip (wall-1015/1016). Clean.",
+    "G-11": "The causeway from the court south-west between the ponds (wall-1012, wall-1078), as on the game map. Clean.",
+    "F-12": "Pond south shore wall-1010/1011; grass. The road south (traced wall-t2cbd3 etc. at d1-d4) is not shown: see the G-12 finding.",
+    "G-12": "Causeway lands at a2 (wall-1079, pond shore wall-1066/1067); the road on south to the other map of the zone (map_a at 852, 1610) has no trail and no arrow (low finding).",
+    "H-11": "South-east pond's south shore wall-1068; grass. Clean.",
+    "I-11": "Pond corner wall-1069; the grass stops at y 1440 where the data does; Blacktea River label end clear. The game map's river south of here has no water or floor in the data (river-south-not-drawn): right to leave out.",
+    "H-12": "Pond tip wall-1066/1067; grass to y 1580 (data bound). Clean.",
+    "J-11": "South end of the lower river pond (wall-1080); grass to the data bound at y 1437, pale where it rises. Clean.",
+    "K-11": "Gate plaza: trail path.east-2 comes in at b1-d2; gate wall-1901 ruled at y 1437 with the west and middle arch ovals over it (gate-arches). decor-check flags gate.arch-west's fill on wall-1901: the arches straddle the wall as on the game map, accepted. wall-1901's loose end at (1372, 1437) is where the data stops.",
+    "K-12": "The gate passage's west wall (wall-1901) runs down to the residential exit at y 1510; nothing past it, as the brief says. Clean.",
+    "L-11": "Gate wall-1902/wall-1168 east of the arches to x 1600 (loose end there is the data bound); gate.arch-east straddles it (decor-check, accepted as at K-11); the trail meets the plaza. Pale patch at c3-d3 follows the high ground. Clean.",
+    "L-12": "The gate passage's east wall down to the residential exit; nothing drawn past it. Clean.",
+    "M-11": "Nothing drawn: the data's floor stops at x 1600; the game map has only the Residential Area label's neighbourhood here. Clean.",
+    "B-13": "Empty on our map; the game map draws its compass rose here, a page ornament, not a place. The traced lines here are data outside this map's floor (the zone's other map): right to leave out.",
+    "C-13": "Empty; the game map's shapes are the compass rose's east arm; nothing of this map's floor is here. Right to leave out.",
+    "C-14": "Empty; the compass rose's lower part on the game map, an ornament with no floor of this map under it. Right to leave out."
+   },
+   "summary": "The map reads well as a player's map: the ponds, the Huntsman's Court ring, the Optistery, the Aurastery square and the tavern and hostelry islands match the game map, and all exits are reachable. One med fault: the Acolyte Hostel court's rock ridge has gaps on its east and west sides, so the court looks open there. The rest is low: the Odin's Gate road and the road south to the other half of the town do not stand out from the grass, a 6 px gap in a pond shore, and two labels or arrows that touch lines."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-21T10:22Z",
+   "reviewed": {
+    "decor.svg": "0daf4bc8b8180f5d9d0f8b7e943176cac882d8aa",
+    "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb",
+    "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
+    "map.svg": "0a7e71b52c31b4ba10f2ec6906882e9352b8bc99"
+   },
+   "coverage": {
+    "F-3": "The z6m0 arrow now runs from y 388 north, clear of the context road's end (F001 fixed); context road as before.",
+    "G-3": "West Sarutabaruta label clear of lines. Clean.",
+    "F-4": "Gate posts wall-1120..1122 and the start of the context road; the grass edge at a4/b4 is the data bound. Clean.",
+    "G-4": "Gate post wall-1123 and the Ensasa's-side wall at b4. Clean.",
+    "K-3": "High grass north of the ridge, data bound at y 416. Clean.",
+    "L-3": "Same high grass strip, data bound. Clean.",
+    "K-4": "The west ridge now runs down to y 560 over the rock (F002 fixed), but the whole ridge band is filled as floor and reach reports it as an island (new med finding). Hut acolyte.hostel-west fine.",
+    "L-4": "The east ridge band (wall-1115/wall-1903) closes the court (F002 fixed). It is filled as floor and sits about 6 px west of the rock, over the walkway beside the stairs (same new finding). Hut acolyte.hostel-east fine.",
+    "I-4": "North edge of the grass at y 512, plain tone. Clean.",
+    "J-4": "North wall of the hostel grounds wall-1164..1167 and the outcrop's walls wall-1159/1160; high ground in a pale tone. Clean.",
+    "I-5": "Aurastery pond west shore wall-1149 and its NW corner wall-1148; Ensasa's label end clear. Clean.",
+    "J-5": "wall-1148 now runs on to (1243, 625) and meets wall-1162; wall-1147 closes the slot to wall-1163 (F005 fixed). The pond's water fades to a pale tone toward this shore, as compose shades it. Clean.",
+    "M-4": "High grass east of the hostel, data bound at y 544; no lines needed. Clean.",
+    "L-5": "The east ridge band joins wall-1057/1058 and the pond's north shore; inner pool's east arm wall-1062. Walls join.",
+    "M-5": "Grass east of the pond; the Aurastery leader's last run at y 650 is clear of its label. Clean.",
+    "E-5": "Odin's Gate label clear; grass from y 670 (data bound). Clean.",
+    "F-5": "New dashed trail path.odin-west along the road's west edge from the gate down (F003 fixed); east edge wall-1121/1125/1126. Clean.",
+    "E-6": "NW pond shore wall-1031..1034; water inside. Clean.",
+    "F-6": "The trail path.odin-west reaches the boardwalk. The NW pond's east corner has its shore line on a small step (wall-1025..1028) 30 px north of the real bank at y 800-805, which has none (finding with G-6).",
+    "G-5": "Road's east drop wall-1124/1125; Ensasa's label now sits above the floor edge. Clean.",
+    "H-5": "Ensasa's Catalyst Shop label moved up to y 589-661, clear of the floor edge at y 672 (F004 fixed); its leader starts below it. Clean.",
+    "G-6": "North-east pond: its north-west bank from (842, 805) to (956, 743) has no shore line, and the pond's fill fades to the floor's tone there, so the pond corner reads as grass (findings). Road wall-1127..1129 fine.",
+    "H-6": "NE pond shore wall-1143/1144/1145; Ensasa's leader down x 1000. Clean.",
+    "I-6": "Aurastery pond west shore wall-1150. Clean.",
+    "J-6": "Aurastery square's west wall-1158 and the inner pool's north and west arms (wall-1098, wall-1155..1157); walls join. Clean.",
+    "K-5": "Acolyte Hostel label on the court, clear; the entry to the Aurastery square between the inner pool's arms (x 1418-1446) as the data has it. Clean.",
+    "K-6": "Aurastery west building and the bridge, door _6mk open (doors). Clean.",
+    "L-6": "Aurastery east building, door _6ml open; the leader leaves east along y 790 across the inner pool's two walls (leaders-cross-ponds). Clean.",
+    "M-6": "East shore of the Aurastery pond wall-1055; grass. Clean.",
+    "E-7": "NW pond and its north shore wall-1034; the Optistery leader crosses the water at y 857 (leaders-cross-ponds). Clean.",
+    "F-7": "Optistery plaza north edge wall-1021..1024; the west building's top in gold fill; walls join. Clean.",
+    "G-7": "Optistery plaza north edge wall-1129..1131 and the east building's top; wall-1900's free end is the ramp top. Clean.",
+    "F-8": "Optistery west building (floor-10 open at _6m9) and bridge in gold fill; small pond wall-1102/1105. Clean.",
+    "G-8": "Optistery east building (floor-9 open at _6m8); sunken strip wall-1900; Huntsman's Court label clear. Clean.",
+    "F-9": "Boardwalk to the tavern and the court's west pools; walls join. Door _6m2 'shut' is the upper room's outline crossing it (stacked-doors, rule 88). Clean.",
+    "G-9": "Court lawn pools (water.court-e, wall-1094/1095) between the ring paths. Clean.",
+    "F-10": "Tavern and hostelry islands in gold fill with the walkway between; _6m4/_6m5/_6m6 as the stacked-doors handoff explains. Clean.",
+    "G-10": "South-west court pools and the path between (wall-1012..1014, wall-1101). Clean.",
+    "E-11": "SW pond shore wall-1006/1007; the hostelry leader enters the pond at y 1386 (leaders-cross-ponds). Clean.",
+    "F-11": "SW pond and the hostelry island's south tip (wall-1015/1016). Clean.",
+    "E-12": "Pond south shore wall-1008/1009; grass. Clean.",
+    "F-12": "Pond south shore wall-1010..1012; the new trail path.south-west runs down the south road's west edge to the data bound at y 1566 (F006). Clean.",
+    "G-11": "The south causeway between the ponds (wall-1012, wall-1078). Clean.",
+    "H-11": "South-east pond's south shore wall-1068; grass. Clean.",
+    "G-12": "The south road's east edge is now a dashed trail (path.south-east) beside path.south-west, from the causeway's landing to y 1566, and the plain arrow arrow.south-shaft below it points on to the zone's other map (F006 fixed). Pond shore wall-1066/1079. Clean.",
+    "H-12": "Pond tip wall-1067; grass to the data bound. Clean."
+   },
+   "summary": "Five of the six findings are fixed: the exit arrow, the Odin's Gate and south road trails, the Ensasa's label and the pond-shore gap. The hostel ridge now closes the court, but it is drawn as a floored double band that reach reports as an island, and on the east it covers part of a walkway (med). New: two pond banks north of the Optistery have no shore line at the water's edge (med), and the pond fill fades almost to the grass tone near its edges (low, compose)."
+  },
+  {
+   "loop": 1,
+   "round": 3,
+   "at": "2026-12-21T10:26Z",
+   "reviewed": {
+    "decor.svg": "e09ceda1ac43eb1fc1b4f1287a43b081acc989b3",
+    "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
+    "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
+    "map.svg": "9850cab58039e8970767940905861c3da255367c"
+   },
+   "coverage": {
+    "K-3": "High grass north of the ridge, data bound at y 416. Clean.",
+    "J-4": "North wall of the hostel grounds wall-1164..1167 and the outcrop's walls; high ground in a pale tone. Clean.",
+    "K-4": "The ridge is now one line on the court's side, wall-1112..1114 on the north and wall-1904 on the west down to y 560, as the game map draws it; no band, no island. Hut acolyte.hostel-west. Clean.",
+    "L-3": "High grass, data bound at y 416. Clean.",
+    "L-4": "The east ridge is one line, wall-1903 at x 1534 east of the stairs and the walkway, meeting wall-1057/1058 below; the rock beyond stays grass (hostel-ridge). Hut acolyte.hostel-east fine. Clean.",
+    "M-4": "High grass east of the hostel, data bound at y 544. Clean.",
+    "E-5": "Odin's Gate label clear; grass from y 670. Clean.",
+    "D-6": "Grass only, even tone. Clean.",
+    "E-6": "NW pond shore wall-1031..1034 joins wall-1030 at d2. Clean.",
+    "F-5": "Trail path.odin-west down the road's west edge; east edge wall-1121/1125/1126. Clean.",
+    "G-5": "Road's east drop wall-1124/1125. Clean.",
+    "F-6": "wall-1025 now follows the water's edge from the road (822, 801) round to wall-1030 (F007 fixed); the bank floor-902 behind it is an unreached island (bank-islands), shown only by a faint outline. Clean.",
+    "G-6": "New shore wall-1905 along the NE pond's NW bank from the road to wall-1145 (F007 fixed); the water now reads as water up to it. Bank floor-901 as at F-6. Clean.",
+    "H-5": "Ensasa's Catalyst Shop label above the floor edge, its leader down at x 1000. Clean.",
+    "I-5": "Aurastery pond west shore wall-1148/1149. Clean.",
+    "H-6": "NE pond shore wall-1143/1144 meets wall-1145/1905 at a2. Clean.",
+    "I-6": "Aurastery pond west shore wall-1150. Clean.",
+    "J-5": "Outcrop walls wall-1160..1163, wall-1147/1148 joined; the Aurastery pond's NW corner still fades to almost the grass tone (F008 open).",
+    "K-5": "Acolyte Hostel label clear; entry between the inner pool's arms. Clean.",
+    "K-6": "Aurastery west building and bridge, door _6mk open. Clean.",
+    "L-5": "wall-1903 meets the ridge's south end (wall-1057/1058), which runs on to the pond's north shore wall-1056/1059/1060. Walls join. Clean.",
+    "M-5": "Grass east of the pond; the Aurastery leader's last run is clear of its label. Clean.",
+    "L-6": "Aurastery east building, door _6ml open; the leader crosses the inner pool's walls (leaders-cross-ponds). Clean.",
+    "M-6": "East shore of the Aurastery pond wall-1055. Clean.",
+    "D-7": "Optistery label as the game map prints it; pond shore wall-1035..1037. Clean.",
+    "E-7": "NW pond north shore wall-1034; Optistery leader across the water. Clean.",
+    "F-7": "Optistery plaza north edge wall-1021..1024; walls join. Clean.",
+    "G-7": "Plaza north edge wall-1129..1131; wall-1900's free end is the ramp top. Clean.",
+    "F-8": "Optistery west building and bridge, door _6m9 open. Clean.",
+    "G-8": "Optistery east building, door _6m8 open; Huntsman's Court label clear. Clean.",
+    "H-7": "NE pond north shore wall-1143; Ensasa's leader over the water. Clean.",
+    "I-7": "Grass ridge between the ponds in pale tones. Clean.",
+    "H-8": "NE pond east of the court, catalyst hut's island wall-1134..1136. Clean."
+   },
+   "summary": "The hostel ridge is now one line on the court's side, and the two pond banks north of the Optistery have shore lines at the water's edge. The map reads cleanly in every changed cell. Only the low compose finding on the pond fill fading toward its edges is open. reach's small islands are the steep banks the cartographer explains, and the dip east."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "decorator",
+   "cell": "F-3/d4",
+   "box": [
+    785,
+    330,
+    850,
+    470
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "West Sarutabaruta exit arrow runs across the context road edge",
+   "text": "The exit arrow for z6m0 stands at x 831 from y 424 up to y 332. The faint context road past the exit bends north-west there and ends at y 392 around x 789-812, so the arrow shaft starts inside the bend and crosses the road's diagonal east edge. Move the arrow off the road: start it at the road's north end (about x 800, y 388) and point it north, or start it north of y 392.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The z6m0 arrow now starts north of the context road's end: gap 128, length 66, so it runs from y 388 up to y 322 and no longer crosses the road's bend. The label stays right of it, as the game map prints it.",
+     "changed": [
+      "exit.zone_line:z6m0"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The z6m0 arrow now runs from y 388 up to y 322, north of the context road's end, and crosses nothing."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "cartographer",
+   "cell": "L-4/c2",
+   "box": [
+    1360,
+    480,
+    1550,
+    590
+   ],
+   "ids": [
+    "wall-1119",
+    "wall-1112",
+    "wall-1118"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Acolyte Hostel ridge has gaps on its east and west sides",
+   "text": "The rock ridge round the Acolyte Hostel court is drawn on the north (wall-1112/wall-1118 band) and on the east from y 585 down to y 645, but the walkable floor (walkable.geojson) and the texture show it running on without a break: on the east at x 1525-1545 from y 485 to y 585 (traced wall-t2e7bc, wall-t5322f, wall-t77525 there), and on the west at x 1368-1380 from the end of wall-1119 (about y 510) down to y 560 (traced wall-t48fe4, wall-t5659a, wall-t1ec05). As drawn, the court seems open to the grass outside on both sides; a player would look for a way out there. Carry the ridge band on along both sides so it meets the east band at y 585 and ends where the walkable outline turns at the west, about (1372, 560). Also in: K-4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Carried the ridge band on along both sides. East: the outer line wall-1115 now runs from the north band down to (1539,582) to meet wall-1057; the new inner line wall-1903 meets wall-1058 at (1529,584), and wall-1115's old end cap is gone. West: wall-1119 runs as the outer line down to (1372,560), and the new inner line wall-1904 closes on it there, so the band ends where the walkable outline turns. The north band's floor is now filled, as the east and west parts are.",
+     "changed": [
+      "wall-1115",
+      "wall-1903",
+      "wall-1058",
+      "wall-1119",
+      "wall-1904",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ridge now closes the court on both sides, as asked. How it is drawn (a floored band, and its east position) is a new finding."
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Carries F009's points: the ridge must close the court, be no floored band and no island, and sit east of the stairs. It is now one line on the court's side of the rock, as the game map draws it (wall-1112..1114, wall-1904, and wall-1903 at x 1534 east of the stairs), meeting wall-1057/1058. reach no longer lists an island there."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "decorator",
+   "cell": "F-5/c3",
+   "box": [
+    780,
+    580,
+    840,
+    830
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Odin's Gate road cannot be told from the grass on its west side",
+   "text": "From the gate (y 580) down to the boardwalk (y 830) the road has its east drop drawn (wall-1124..wall-1128) but nothing on its west side, where it runs into the walkable grass slope (traced wall-t015e0, wall-t176e0, wall-t608ce follow the road edge). The game map draws it as a corridor with two sides. As with east-paths-as-trails, a dashed trail (rm-s-trail) along the road's west edge as the texture shows it would let a player follow the road. Also in: F-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added a dashed trail along the Odin's Gate road's west edge, from the gate (815, 586) down to the boardwalk (819, 798), following the dirt road in the texture. The east side keeps the cartographer's drawn edge.",
+     "changed": [
+      "path.odin-west"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "path.odin-west, a dashed trail, now follows the road's west edge from the gate (815, 586) to the boardwalk (819, 798); the road reads as a road."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "decorator",
+   "cell": "H-5/b4",
+   "box": [
+    900,
+    640,
+    1240,
+    700
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Floor edge line runs through the Ensasa's Catalyst Shop label",
+   "text": "The thin outline at the north edge of floor-1 (y about 672, where the data stops) runs straight through the second line of the label, through the letters alyst Sh. Move the label so its lines sit wholly above y 664 or below y 680 (it can stay where the game map prints it, a few px up), or ask compose to leave that edge unstroked. Also in: I-5 (the label end).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved the Ensasa's Catalyst Shop label up into the same row, so both lines sit in y 589 to 661, wholly above the floor edge at y 672. Its leader is lengthened to match.",
+     "changed": [
+      "shop.catalyst"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label's two lines now sit at y 589 to 661, above the floor edge at y 672; nothing runs through them."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "cartographer",
+   "cell": "J-5/a2",
+   "box": [
+    1206,
+    604,
+    1230,
+    626
+   ],
+   "ids": [
+    "wall-1147",
+    "wall-1148"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Pond shore wall-1147 stops 6 px short of wall-1148",
+   "text": "lint: wall-1147 ends 6 px from wall-1148 at (1216, 614), on the north-west corner of the Aurastery pond. No door or path is there; the shore runs on. Join the two ends.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Removed the spike into the empty slot at (1216,614). The shore wall-1148 now runs straight on to (1243,625), where it meets wall-1162. wall-1147 is now the slot's east edge, from (1243,625) to (1235,608), joining wall-1163.",
+     "changed": [
+      "wall-1148",
+      "wall-1162",
+      "wall-1147",
+      "wall-1163"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1148 runs straight on to (1243, 625) and joins wall-1162; no gap is left at (1216, 614)."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "decorator",
+   "cell": "G-12/a3",
+   "box": [
+    815,
+    1485,
+    870,
+    1620
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Road south to the other half of Windurst Waters is not shown",
+   "text": "From where the south causeway lands (about 840, 1490) the road runs on south to the map's edge and the zone's other map (marker map_a at 852, 1610). The texture shows the road (traced wall-t2cbd3, wall-t994bc and the lines down x 830-860), and the game map draws it as a corridor with a down arrow below it at about (843, 1610 to 1700). Our map shows only grass there, so a player cannot see that the way goes on. Draw the road's edges as a dashed trail (rm-s-trail, as east-paths-as-trails) and, if your rules allow a plain arrow without a label, the game map's arrow below it. Also in: F-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Drew the south road's two edges as dashed trails from the causeway's landing to the floor's south edge (y 1566), as the texture shows it, and the game map's plain down arrow below it (836, 1590 to 1688) as decoration, with no label: no exit in exits.json names it.",
+     "changed": [
+      "path.south-west",
+      "path.south-east",
+      "arrow.south-shaft",
+      "arrow.south-head"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The south road has dashed trail edges (path.south-west, path.south-east) from the causeway's landing to y 1566, with the game map's plain down arrow below it."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "cartographer",
+   "cell": "G-6/c2",
+   "box": [
+    730,
+    740,
+    960,
+    812
+   ],
+   "ids": [
+    "wall-1145",
+    "wall-1129",
+    "wall-1025",
+    "wall-1026",
+    "wall-1027",
+    "wall-1028"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "Pond banks with no shore line at the water's edge north of the Optistery",
+   "text": "Two pond corners beside the Odin's road have no line where the land meets the water. (1) North-east pond: between the road's wall-1129 (842, 805) and wall-1145 (956, 743) the grass bank falls from 6 to 8 yalm to the water at -2.4 within about 3 yalm (profile at x 879: 6.3 at y 800, -2.1 at y 810). water.pond-ne is drawn out to it, along (842,805) (863,808) (901,799) (913,756) (932,749) (956,743), but no line marks the shore, while the pond's other shores have one. The game map draws the shore there, curving from (845, 750) to (960, 740). (2) North-west pond, east corner: wall-1025..wall-1028 follow a small step at y 768-775 (12.5 down to 9.8 yalm). The real bank is about 30 px further south, at y 800-805, where the ground falls from 8.8 to -2 yalm (profile at x 790), and it has no line. Both banks are too steep to walk and drop straight into water. Draw a shore wall along the water's edge in each place: from the end of wall-1129 to wall-1145, and from about (740, 800) along the pond's edge to the road's wall-1024 at (832, 805). In (2), keep wall-1028 only if the step matters. Also in: F-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "(1) North-east pond: new shore wall-1905 runs from the road's east wall at (842,805) through (863,808), (901,799), (913,756) and (932,749) to (961,741), where wall-1145 starts. The bank between it and the empty gap is floored (floor-901). (2) North-west pond: wall-1025 now follows the water's edge from the road at (822,801) through (786,801), (752,787) and (730,760) to (730,742), where it meets wall-1030. I removed the step lines wall-1026..wall-1029 and floored the bank down to the new shore (floor-902). I also took a spike out of wall-1030. The new bank pieces lie beyond the road's walls and are too steep to climb, so reach lists them as small islands.",
+     "changed": [
+      "wall-1905",
+      "floor-901",
+      "wall-1025",
+      "wall-1030",
+      "floor-902",
+      "wall-1026",
+      "wall-1027",
+      "wall-1028",
+      "wall-1029"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "New shore lines at the water's edge: wall-1905 from the road (842, 805) to wall-1145, and wall-1025 from (822, 801) round to wall-1030. The water now reads up to them. The bank pieces behind them are the small islands that reach lists (bank-islands handoff), accepted."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "agent": "compose",
+   "cell": "G-6/b3",
+   "box": [
+    840,
+    800,
+    910,
+    890
+   ],
+   "ids": [
+    "water.pond-ne"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "Pond fill fades almost to the floor's tone near its edges",
+   "text": "The pond fill is shaded lighter toward its edges: at (870, 840), inside water.pond-ne, it is about rgb(216,197,129), close to the grass at about rgb(237,208,141). Where the shore has a wall this only softens the edge, but in the north-west corner of the north-east pond, and at (1240, 660) in the Aurastery pond, the water cannot be told from the land. Keep the fill near the game map's even green up to the shore, or limit how far the shading lightens it. Also in: J-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "No reply. The Aurastery pond's north-west corner at (1225-1255, 660-690) is still about rgb(208,192,125), close to the grass tone."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "agent": "cartographer",
+   "cell": "K-4/a2",
+   "box": [
+    1365,
+    465,
+    1558,
+    600
+   ],
+   "ids": [
+    "wall-1112",
+    "wall-1118",
+    "wall-1119",
+    "wall-1904",
+    "wall-1115",
+    "wall-1903",
+    "wall-1057",
+    "wall-1058",
+    "floor-1"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "status": "withdrawn",
+   "loop": 1,
+   "raised": 2,
+   "title": "Hostel ridge drawn as a floored band that reach reports as an island",
+   "text": "The rock ridge round the Acolyte Hostel court is now drawn as a closed band of two lines with floor filled between them: wall-1118/wall-1112 on the north, wall-1119/wall-1904 on the west, wall-1115/wall-1903 on the east, joining wall-1057/wall-1058. reach reports the band as a walled-off island of 259.9 yalm² (box 1372 470 1551 596). The rock is not floor: walkable.geojson has it as holes, and nobody walks on it. As drawn, it reads as a raised walkway round the court. On the east the band is also about 6 px too far west: the rock is at x 1533 to 1555, and wall-1903 runs down the walkway at the foot of the east stairs (x 1520 to 1533, stairs at y 507 to 530). Take the band out of floor-1 so it is not floor. Better, draw the ridge the way the game map does, as one line along the court's side of the rock: the inner lines wall-1112, wall-1904 and wall-1903, with wall-1903 moved east to about x 1534 below y 530. The outer lines go, unless you need them for the drop outside.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The ridge is now one line on the court's side of the rock, as the game map draws it: wall-1112, wall-1113 and wall-1114 on the north, wall-1904 on the west, and wall-1903 on the east. I moved wall-1903 to x 1533-1534 from y 498 down, east of the stairs, to meet wall-1057/wall-1058 at (1537,582). The outer lines wall-1115..wall-1119 are gone, so there is no closed band and no island. The rock is left as floor, joined to the walkable grass outside the court: with one line there is nothing to cut it against, and a hole without an outer line would read as a gap in the map.",
+     "changed": [
+      "wall-1903",
+      "wall-1057",
+      "wall-1058",
+      "wall-1115",
+      "wall-1116",
+      "wall-1117",
+      "wall-1118",
+      "wall-1119"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "duplicate of F002"
+    }
+   ]
+  }
+ ]
+}

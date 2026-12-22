@@ -70,7 +70,7 @@ Files. -f FILE (repeatable) names the SVGs; a name that is not found from the cu
 file. Without -f the commands read the files beside this file the way ximap does: out/drawing.svg, else drawing.svg,
 and out/decor.svg, else decor.svg (whichever exist); `floor` and `lint` read only the drawing; `labels` and
 `labelspot` read out/labels.json, else labels.json (-l FILE for another). In the repository give the files:
-`svgq list -f zones/230/map1/drawing.svg --box 800 900 900 1000`.
+`svgq list -f zones/230/0/drawing.svg --box 800 900 900 1000`.
 
 `diff` without files compares each placed drawing.svg, decor.svg and labels.json with its copy in out/ (what this round
 changed), or, where out/ has none, the copy in previous/ with the placed file (in the reviewer's sandbox: what changed

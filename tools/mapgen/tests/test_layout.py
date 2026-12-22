@@ -419,7 +419,7 @@ class AgentFiles(TS.Sandbox):
                 with open(self.path('out', 'drawing.svg'), 'w') as fh:
                     fh.write(drawing(area(piece(name, 'wall-1', 'rm-s-wall_built'), aid='a1'),
                                      area(TS.PX_FLOOR, aid='a2')))
-                r = subprocess.run([sys.executable, self.path('ximap.py'), 'crop', '900', '1', '180,90', '380,290',
+                r = subprocess.run([sys.executable, self.path('ximap.py'), 'crop', '900', '0', '180,90', '380,290',
                                     '--zoom', '2', '--maps', 'floorplan'], capture_output=True, text=True)
                 self.assertEqual(r.returncode, 0, r.stderr)
                 with Image.open(r.stdout.split()[0]) as im:

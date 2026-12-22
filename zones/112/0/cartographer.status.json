@@ -1,0 +1,245 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "961f567239996126ada65f161b61f03c596d28ac",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "961f567239996126ada65f161b61f03c596d28ac",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crevasses",
+   "text": "The west field steps down eastward between open crevasses. The wide ones are holes in the floor with an outline. The ones under about 7 px wide (near x 597 south, 618, 630 north, 650, 661 north end, 662 south and 682) are one drop line each. People walk round their ends. The game's map leaves them out.",
+   "applies_to": {
+    "box": [
+     588,
+     850,
+     704,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "field-step",
+   "text": "The long line near x 728 is a drop of 1 to 20 yalms between the west field and the main field. The way through is at its north end, about y 870 to 883, where the floor is level.",
+   "applies_to": {
+    "box": [
+     720,
+     868,
+     736,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "ramps",
+   "text": "Two pairs of lines with free north ends, near x 881 and x 1040, are the sides of two ramps from the main field up to the north ledge. The ends are free on purpose: the cliffs run out there.",
+   "applies_to": {
+    "box": [
+     872,
+     850,
+     1050,
+     922
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "high-ground",
+   "text": "The lines past the edge of the floor and inside the mesas are the cliffs of ground nobody reaches, drawn as the game's map draws them. They have no floor, and their outer ends are free on purpose. The square steps where the model ends, the mountains in the far west and the cliff line north of the west field (550-690, 818) are left out, as on the game's map.",
+   "applies_to": {
+    "box": [
+     580,
+     640,
+     1376,
+     1350
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "tunnels",
+   "text": "Five ice tunnels are drawn for their whole length, where the game's map shows only stubs: north, north-east, east, south and south-west. They end blind, and no exit is listed there. Where a cliff line of the high ground meets a tunnel it stops at the tunnel's walls. Their walls stand 1 to 3 px wider apart than the rock at the narrowest places, on purpose, so that the way stays open under the line width.",
+   "applies_to": {
+    "box": [
+     840,
+     650,
+     1336,
+     1366
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "castle-gate",
+   "text": "The straight passage in the west is the gate hall of Castle Zvahl Baileys. The game's map draws nothing there. The castle itself needs a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     460,
+     910,
+     536,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "uleguerand-mouth",
+   "text": "The tunnel to Uleguerand Range opens to the south at about (752, 860). The line from (757, 853) to (761, 907) is the edge of the higher ledge east of it, and fades out where the two floors meet.",
+   "applies_to": {
+    "box": [
+     746,
+     842,
+     790,
+     910
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "barricades",
+   "text": "Ice pillars with iron barricades stand on the snow at (857,1038), (895,1070), (958,1056), (909,1119), (1050,1094) and (987,993), on the platform at (777,930), and on mesas at (868,955) and (969,1121). They are not in the floorplan: the snow is drawn as plain floor under them.",
+   "applies_to": {
+    "box": [
+     760,
+     912,
+     1072,
+     1144
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "ledge-step",
+   "text": "The short line from (1019, 919) to (1002, 911) is a step of 2 to 3 yalms on the north ledge. Its north-west end is free on purpose: people walk round it.",
+   "applies_to": {
+    "box": [
+     998,
+     906,
+     1022,
+     922
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "961f567239996126ada65f161b61f03c596d28ac",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "drawing.svg": "a7163833d115a627cee2709a06fe941f30689115"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "961f567239996126ada65f161b61f03c596d28ac",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "drawing.svg": "45f9491aa004de6b869a3a1e2f41b1aeb4923208"
+   }
+  }
+ ]
+}
