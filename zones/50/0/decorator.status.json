@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "fd5edf0224431c4e679be296e9733f4247d5fe9b",
+    "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ferry-destinations",
+   "text": "Nashmau and Mhaura are not on the game's map: note ferry-labels asks for them. Which port gets which comes from the ferry markers in features.geojson: the north one (Port Ephramad) leads to zone 53, the south one (Port Al Zahbi) to zone 249. Their arrows start at the ferry, over water, not at a road.",
+   "applies_to": {
+    "box": [
+     665,
+     540,
+     1545,
+     1636
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "colosseum-label",
+   "text": "The Colosseum is not drawn (note colosseum-own-map). Its name stays, as on the game's map, with a leader to the east gate of Gladiator's Alley where the way there starts. The leaders of The Colosseum and The Pit cross several walls because the game's map points at those same gates.",
+   "applies_to": {
+    "box": [
+     1334,
+     1330,
+     1900,
+     1590
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pit-or-colosseum-way",
+   "text": "The brief and the handoff ways-to-the-pit make the east way (door _1e7) the way to map 50/1, and the group pit-hall is named for the Pit. The game's map points The Colosseum at that east gate and The Pit at the south gate (door _1e9). The labels follow the game's map. Please check which way leads where.",
+   "applies_to": {
+    "box": [
+     1328,
+     1328,
+     1546,
+     1546
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "serpentking-label-outside",
+   "text": "The game's map prints Serpentking Square across the walls and the fountain. The name is wider than the clear floor of the square, so it stands north-east of it with a leader that crosses the square's two walls.",
+   "applies_to": {
+    "box": [
+     1140,
+     745,
+     1360,
+     1040
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "low-passage-zone-markers",
+   "text": "Zone markers for zones 52 and 51 stand at (971,913) and (969,1265), at the closed ends of the two low passages. The brief lists no exit there and the game's map names none, so there is no exit label. Please check whether these are exits.",
+   "applies_to": {
+    "box": [
+     949,
+     862,
+     1011,
+     1314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corner-buildings",
+   "text": "The two gold corner buildings are rooms 564 and 563. They are drawn on the rooms' measured outlines, a little smaller than the squares of the game's map.",
+   "applies_to": {
+    "box": [
+     1146,
+     892,
+     1217,
+     1286
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "fd5edf0224431c4e679be296e9733f4247d5fe9b",
+    "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+   },
+   "outputs": {
+    "decor.svg": "1c0d5c6120bac6198844ab0447960f26197a7818",
+    "labels.json": "07674fccf404807532f55cd03187d22f8f9c7789"
+   }
+  }
+ ]
+}
