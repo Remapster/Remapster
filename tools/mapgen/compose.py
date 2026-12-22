@@ -903,10 +903,17 @@ def nearest_at(known, need):
 
 
 def grow(mask, r):
-    """The mask and every pixel within `r` pixels of it."""
-    n = int(r)
-    y, x = np.ogrid[-n:n + 1, -n:n + 1]
-    return ndimage.binary_dilation(mask, y * y + x * x <= r * r)
+    """The mask and every pixel within `r` pixels of it. By distance, a part of the raster at a time: a dilation by a
+    disc costs its whole area at every pixel, 40 s for 111's shores."""
+    out, pad = np.zeros(mask.shape, bool), int(r) + 1
+
+    def part(b):
+        win = tuple(slice(max(s.start - pad, 0), min(s.stop + pad, n)) for s, n in zip(b, mask.shape))
+        if mask[win].any():
+            d = ndimage.distance_transform_edt(~mask[win])
+            out[b] = d[tuple(slice(s.start - w.start, s.stop - w.start) for s, w in zip(b, win))] <= r
+    each(part, blocks(np.ones(mask.shape, bool)))
+    return out
 
 
 RIM = 8                                      # px an image reaches past what shows of it, so no edge of it shows
