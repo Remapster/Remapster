@@ -57,6 +57,19 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(rgba[0, :, 0].tolist()[:3], [0, 128, 255])
         self.assertEqual(rgba[0, 3, 3], 0)
 
+    def test_depth_picture_in_row_blocks_is_the_whole_picture(self):
+        """Drawn in blocks of rows, the picture is what one pass over the whole height map gives, across a border."""
+        rng = np.random.default_rng(1)
+        h = rng.uniform(-5, 20, (1030, 40)).astype(np.float32)
+        h[rng.random(h.shape) < 0.3] = np.nan
+        for lo, hi in ((None, None), (0.0, 10.0)):
+            got, lo2, hi2 = X.depth_picture(h, lo, hi)
+            t = np.clip((np.nan_to_num(h, nan=lo2) - lo2) / max(hi2 - lo2, 1e-6), 0, 1)[..., None]
+            want = (np.array([20, 30, 90]) + np.array([235, 210, 80]) * t).astype(np.uint8)
+            yy, xx = np.indices(h.shape)
+            want[np.isnan(h)] = np.where((((yy // 8) + (xx // 8)) % 2 == 0)[np.isnan(h), None], 205, 230)
+            np.testing.assert_array_equal(got, want)
+
 
 class TrimTests(unittest.TestCase):
     def test_drop_by_id_box_and_keep_wins(self):

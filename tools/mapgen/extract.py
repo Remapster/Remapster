@@ -634,11 +634,16 @@ def depth_picture(h, lo=None, hi=None):
     ok = np.isfinite(h)
     lo = float(np.nanmin(h)) if lo is None and ok.any() else (lo or 0.0)
     hi = float(np.nanmax(h)) if hi is None and ok.any() else (hi or 1.0)
-    t = np.clip((np.nan_to_num(h, nan=lo) - lo) / max(hi - lo, 1e-6), 0, 1)[..., None]
     a, b = np.array([20, 30, 90]), np.array([255, 240, 170])
-    rgb = (a + (b - a) * t).astype(np.uint8)
-    yy, xx = np.indices(h.shape)
-    rgb[~ok] = np.where((((yy // 8) + (xx // 8)) % 2 == 0)[~ok, None], 205, 230)
+    rgb = np.empty(h.shape + (3,), np.uint8)
+    cols = np.arange(h.shape[1]) // 8
+    for y in range(0, h.shape[0], 512):              # in rows: whole, its float64 colours took 3.4 GB at 8192 px
+        hs, oks = h[y:y + 512], ok[y:y + 512]
+        t = np.clip((np.nan_to_num(hs, nan=lo) - lo) / max(hi - lo, 1e-6), 0, 1)[..., None]
+        part = (a + (b - a) * t).astype(np.uint8)
+        check = (np.arange(y, y + len(hs))[:, None] // 8 + cols) % 2 == 0
+        part[~oks] = np.where(check[~oks, None], 205, 230)
+        rgb[y:y + 512] = part
     return rgb, lo, hi
 
 
