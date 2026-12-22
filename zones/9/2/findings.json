@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/2",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -60,6 +60,73 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    903,
+    967,
+    1145,
+    1081
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "The two drop holes have no one-way mark",
+   "text": "The holes at (928, 992) and (1120, 1056) drop from the upper rooms (0) to the lower ones (-16). They are the same small square holes as on 9/5, 9/6, 9/12, 9/13 and 9/14, and all of those mark them as one-way drops in red. Here they are plain squares and look like a post. Right: a red one-way arrow beside each hole, as 9/5 and 9/12 draw it (rm-s-decoration rm-c-one_way line and rm-f-one_way tip, pointing into the hole).",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "I-7",
+   "box": [
+    1090,
+    900,
+    1160,
+    945
+   ],
+   "ids": [
+    "shaft.lift"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Lift is lettered in another style than on the other maps",
+   "text": "Here the name is bold and dark (type callout). 9/4, 9/13 and 9/15 set Lift in light italics (type door). Use type door, so that the same thing has one style in the zone. Also: the small filled triangle lift-down is on no other map's lift; take it out or leave the circle alone.",
+   "status": "open"
   }
  ]
 }
