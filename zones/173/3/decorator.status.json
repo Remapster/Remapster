@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c23bcfe44d7736b017f96c726ba034782da0142f",
+    "edges.geojson": "c92ff2aa6f0fc5cd53e9155a88a7ac41370cc6c8",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "458efd0fba235411b210d1f2de91f7e20ee2a2d3",
+    "trim.json": "1b24953c293e9713204b0f4fa77e7babb9b3b9de",
+    "walkable.geojson": "47496cc1ce509c34315064bbb0246c3f0e0b8c44"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "pits-dark-fill",
-   "text": "The four dark shapes near x 1280 are deep pits, not water and not rocks. The game's map draws them as grey shapes; the solid dark fill is on purpose.",
+   "text": "The four dark shapes near x 1280 are deep pits, not water and not rocks. The game's map draws them as grey shapes; the solid dark fill is on purpose. Each fill reaches the middle of its ledge and wall lines and has an outline in the wall's colour, so no floor shows between them. decor-check reports these fills as lying on the wall: that is on purpose (F002).",
    "applies_to": {
     "box": [
      1252,
@@ -93,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "78eeac8610e853b2318c92bfdba236644887720e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "c23bcfe44d7736b017f96c726ba034782da0142f",
+    "edges.geojson": "c92ff2aa6f0fc5cd53e9155a88a7ac41370cc6c8",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "458efd0fba235411b210d1f2de91f7e20ee2a2d3",
+    "trim.json": "1b24953c293e9713204b0f4fa77e7babb9b3b9de",
+    "walkable.geojson": "47496cc1ce509c34315064bbb0246c3f0e0b8c44"
+   },
+   "outputs": {
+    "decor.svg": "4b26c10e941a9fb411403a2aa32ab0479eaa9e76",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

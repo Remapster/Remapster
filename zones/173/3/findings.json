@@ -114,6 +114,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The four fills now use the points of ledge-1 to ledge-4 and the tunnel wall, so they reach the middle of the lines. The fill alone still left slivers at pit-2 and pit-4 and covered the inner half of the wall line, so each pit also has a landmark outline (rm-s-building) on the same points, in the wall's colour. No sliver shows in the preview at zoom 6. decor-check now lists the four pits as lying on the wall: that follows from this fix.",
+     "changed": [
+      "pit-1",
+      "pit-2",
+      "pit-3",
+      "pit-4"
+     ]
     }
    ]
   }
