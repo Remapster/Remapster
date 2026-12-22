@@ -1,0 +1,272 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "405c02b59b510303f6eddf5191772ebdb16f60be",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-bars",
+   "text": "Where a covered street passes under the raised walk, the walk's two edges run solid across the way and the street's walls go on dashed below. That is a bar over an open street, not a shut gate. All these ways are open: `svgq reach` finds both exits and every block joined.",
+   "applies_to": {
+    "box": [
+     909,
+     822,
+     1011,
+     842
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "arch-tops-left-off",
+   "text": "The game's map bows the outer wall a little at each gate and at the middle of some walls. The walls run straight there and the arch tops stay off (note cartographer:arch-tops).",
+   "applies_to": {
+    "box": [
+     736,
+     736,
+     928,
+     928
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "blind-gates",
+   "text": "The small dashed boxes under the walk at (832,745), (745,832), (1172,832) and (832,1428) are blind gate niches: they lead nowhere.",
+   "applies_to": {
+    "box": [
+     822,
+     736,
+     842,
+     755
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ways-to-the-pit",
+   "text": "Two covered ways leave Gladiator's Alley under its east and south halls and are dashed there. The east one is the way to map 50/1; both dashed ends are open on purpose. Exit or landmark signs help here.",
+   "applies_to": {
+    "box": [
+     1421,
+     1334,
+     1510,
+     1354
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "low-passage-dead-ends",
+   "text": "The passages below the west walk of both ports go down a few steps to a closed end at (949,908) and (949,1268). They are in the data; no exit is there.",
+   "applies_to": {
+    "box": [
+     949,
+     862,
+     1011,
+     917
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "port-fences",
+   "text": "The game's map draws thin fence lines beside each port office. They are low rails with a gate in them (doors _1ec, _1ed, _1ea, _1eb), under the height that gets a line, so the floorplan leaves those ways open. The office blocks at (1120,768) and (1056,1408) need their building.",
+   "applies_to": {
+    "box": [
+     1075,
+     752,
+     1165,
+     784
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "building-holes",
+   "text": "The square holes in the inner blocks are shop buildings the game's map fills with gold. No floor is drawn in them: they need the building. Small shop-front nooks in their sides are squared off.",
+   "applies_to": {
+    "box": [
+     787,
+     808,
+     877,
+     858
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "chamber-under-walk",
+   "text": "The lobby of the Chamber of Passage (560) and the Commissions Agency (561) reach under the wall walk, so their outlines cross its lines. This is so in the data; the game's map leaves the crossing part off.",
+   "applies_to": {
+    "box": [
+     1433,
+     978,
+     1581,
+     1009
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "wall-top-islands",
+   "text": "The wall tops along Way of the Devout past its three gate fronts are drawn as the game's map has them, but nobody reaches them. `svgq reach` lists them as islands, with the corners outside the rooms' outlines.",
+   "applies_to": {
+    "box": [
+     1376,
+     992,
+     1581,
+     1011
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "halls-as-rooms",
+   "text": "The outlines of the halls 565, 567 and 568 are heavy wall lines on `interiors`, with floor, as the game's map draws the halls as streets. The east hall is the same shape and no sub-area of the brief.",
+   "applies_to": {
+    "box": [
+     781,
+     630,
+     883,
+     700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "fountain-floor",
+   "text": "Floor runs on under the fountain and its plinth in Serpentking Square; nothing is drawn round it.",
+   "applies_to": {
+    "box": [
+     1058,
+     1058,
+     1118,
+     1118
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ferries",
+   "text": "The ferry cabins (569, 570) and their gangways are drawn from the data. The game's map has no ships.",
+   "applies_to": {
+    "box": [
+     983,
+     1549,
+     1058,
+     1607
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "405c02b59b510303f6eddf5191772ebdb16f60be",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+   },
+   "outputs": {
+    "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213"
+   }
+  }
+ ]
+}
