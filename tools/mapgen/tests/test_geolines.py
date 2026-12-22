@@ -579,6 +579,32 @@ class SurfaceBlocks(unittest.TestCase):
         self.assertFalse(empty.near(self.q, self.h, 1, 1).any())
 
 
+class WallSamples(unittest.TestCase):
+    """The walls are sampled only where a question reaches; the answers are those of all samples in one tree."""
+
+    def test_the_answers_are_those_of_every_sample(self):
+        from scipy.spatial import cKDTree
+        r = np.random.default_rng(5)
+        tri = r.uniform(-20, 20, (120, 1, 3)) + r.uniform(-6, 6, (120, 3, 3))
+        xy, h = r.uniform(-24, 24, (3000, 2)), r.uniform(-8, 8, 3000)
+        every, = D.surface_samples(tri)
+        walls = D.Walls(tri, np.ones(120, bool))
+        want = {}
+        for dh in (0.75, 1.5, -1.0):
+            reach = D.COLUMN_SLACK + abs(dh) / np.tan(np.radians(D.WALL_MIN_DEG))
+            k = reach / D.BAND
+            d, _ = cKDTree(every * [1, 1, k]).query(np.c_[xy, (h + dh) * k], distance_upper_bound=reach)
+            want[dh] = np.isfinite(d)
+            self.assertTrue(50 < want[dh].sum() < 2950)
+        for strip in (100, 10 ** 6):
+            with mock.patch.object(D, 'STRIP', strip):
+                for dh, w in want.items():
+                    np.testing.assert_array_equal(walls.reaches(xy, h, dh), w)
+                np.testing.assert_array_equal(D.standing(walls, xy, h, 1.5), want[0.75] & want[1.5])
+        self.assertFalse(D.Walls(tri, np.zeros(120, bool)).reaches(xy, h, 1.0).any())
+        self.assertEqual(len(walls.reaches(xy[:0], h[:0], 1.0)), 0)
+
+
 class WallsSvg(unittest.TestCase):
     def test_one_group_per_layer_with_heights(self):
         text = W.svg([('ground', [line((0, 0), (10, 0), h=2.0), line((0, 0), (5, 0), (5, 5), closed=True)]),

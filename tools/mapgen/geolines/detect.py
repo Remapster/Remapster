@@ -20,6 +20,7 @@ coincide within CONTACT count as meeting.
 import dataclasses
 
 import numpy as np
+import shapely
 
 from .settings import Tracing, of as settings_of
 
@@ -30,8 +31,9 @@ VARIED = 3.0              # degrees: ... and varies: the slopes of its faces spr
                           # moulding leans at one slope all along and is built
 CONTACT = 0.02            # yalm: touching faces sit within 0.001 (float noise); past that, gaps are just nearby faces
 EPS = 1e-4                # yalm: a vertex this close to the level is on it
-CELL = 4.0                # yalm: pairing grid
-PAIR_BLOCK = 500_000      # candidate pairs (boxes, or a point and a triangle, in one grid cell) held at once: 0.1 GB
+CELL = 4.0                # yalm: a triangle is not seen from another cell of this grid than those its box is in, though
+                          # a point there may be a hair outside it (the lines traced so far were found with this rule)
+PAIR_BLOCK = 500_000      # candidate pairs of a point and a triangle held at once: 0.1 GB
 
 
 @dataclasses.dataclass
@@ -142,15 +144,12 @@ def classify(tri):
 
 # ---- pairing -------------------------------------------------------------------------------------------------------
 
-def _bins(lo, hi):
-    i0, i1 = np.floor(lo / CELL).astype(np.int64), np.floor(hi / CELL).astype(np.int64)
-    nx, ny = i1[:, 0] - i0[:, 0] + 1, i1[:, 1] - i0[:, 1] + 1
-    cnt = nx * ny
-    idx = np.repeat(np.arange(len(lo)), cnt)
-    k = np.arange(cnt.sum()) - np.repeat(np.cumsum(cnt) - cnt, cnt)
-    cx = i0[idx, 0] + k // ny[idx]
-    cy = i0[idx, 1] + k % ny[idx]
-    return (cx + (1 << 20)) * (1 << 21) + (cy + (1 << 20)), idx
+QUERY = 20_000            # boxes or points looked up in a search tree at once
+
+
+def _tree(lo, hi):
+    """A search tree of plan boxes (their corners (N, 2+))."""
+    return shapely.STRtree(shapely.box(lo[:, 0], lo[:, 1], hi[:, 0], hi[:, 1]))
 
 
 def _runs(cnt):
@@ -164,27 +163,17 @@ def _runs(cnt):
         i = j
 
 
-def _spread(start, cnt):
-    """start[k], start[k] + 1, ... (cnt[k] of them) for each k, end to end."""
-    return np.repeat(start, cnt) + np.arange(cnt.sum()) - np.repeat(np.cumsum(cnt) - cnt, cnt)
-
-
 def pairs(boxA, boxB):
-    """(a, b) index pairs whose 3D boxes (lo (N,3), hi (N,3)) overlap, sorted. Boxes sharing a grid cell are compared in
-    blocks, and only the overlapping pairs are kept (once, whatever cells they share)."""
-    ka, ia = _bins(boxA[0][:, :2], boxA[1][:, :2])
-    kb, ib = _bins(boxB[0][:, :2], boxB[1][:, :2])
-    o = np.argsort(kb, kind='stable')
-    kb, ib = kb[o], ib[o]
-    lo, hi = np.searchsorted(kb, ka, 'left'), np.searchsorted(kb, ka, 'right')
-    cnt = hi - lo
+    """(a, b) index pairs whose 3D boxes (lo (N,3), hi (N,3)) overlap, sorted."""
+    tree, n = _tree(*boxA), len(boxB[0])
     keys = [np.zeros(0, np.int64)]
-    for i, j in _runs(cnt):
-        a, b = np.repeat(ia[i:j], cnt[i:j]), ib[_spread(lo[i:j], cnt[i:j])]
-        ok = np.all((boxA[0][a] <= boxB[1][b]) & (boxB[0][b] <= boxA[1][a]), axis=1)
-        keys.append(a[ok].astype(np.int64) * len(boxB[0]) + b[ok])
-    key = np.unique(np.concatenate(keys))
-    return key // len(boxB[0]), key % len(boxB[0])
+    for s in range(0, n, QUERY):
+        lo, hi = boxB[0][s:s + QUERY], boxB[1][s:s + QUERY]
+        b, a = tree.query(shapely.box(lo[:, 0], lo[:, 1], hi[:, 0], hi[:, 1]))
+        ok = (boxA[0][a, 2] <= hi[b, 2]) & (lo[b, 2] <= boxA[1][a, 2])
+        keys.append(a[ok].astype(np.int64) * n + b[ok] + s)
+    key = np.sort(np.concatenate(keys))
+    return key // max(n, 1), key % max(n, 1)
 
 
 def boxes(tri, pad):
@@ -246,6 +235,15 @@ def _meet(F, W):
     return ok, q0, q1, gmin, gmax
 
 
+def _touches(F, W):
+    """Mask of the pairs whose wall comes within CONTACT of the floor's plane (_meet's first test): one in three."""
+    n, _ = normals(F)
+    v0 = F[:, 0]
+    g = W[:, :, 2] - (v0[:, None, 2] - (n[:, None, 0] * (W[:, :, 0] - v0[:, None, 0])
+                                        + n[:, None, 1] * (W[:, :, 1] - v0[:, None, 1])) / n[:, None, 2])
+    return (g.min(axis=1) <= CONTACT) & (g.max(axis=1) >= -CONTACT)
+
+
 @dataclasses.dataclass
 class Meetings:
     p0: np.ndarray        # (M, 3)
@@ -265,6 +263,8 @@ def meetings(tri, floor, wall, chunk=100_000):
     out = []
     for s in range(0, len(a), chunk):
         F, W = fi[a[s:s + chunk]], wi[b[s:s + chunk]]
+        near = _touches(tri[F], tri[W])
+        F, W = F[near], W[near]
         ok, q0, q1, gmin, gmax = _meet(tri[F], tri[W])
         out.append((q0[ok], q1[ok], F[ok], W[ok], gmin[ok], gmax[ok]))
     return Meetings(*[np.concatenate(x) for x in zip(*out)])
@@ -296,72 +296,140 @@ def to_px(frame, pts, grid=2048):
 # ---- how tall, how deep -----------------------------------------------------------------------------------------
 
 SAMPLE = 0.25             # yalm between wall sample points
+STRIP = 20_000            # points asked about at once ...
+STRIP_PAD = 3.0           # yalm: ... and the walls this near them (more than any reach)
+SAMPLE_BLOCK = 100_000    # sample points made at once
 COLUMN_SLACK = 0.3        # yalm: walls are built of pieces set a little in or out (trim, pilasters, a facade over a base)
 BAND = 0.25               # yalm: half the height band a probe looks in
 BEYOND = 0.5              # yalm out from a meeting where the ledge test looks for floor
 
 
-def surface_samples(tri, spacing=SAMPLE):
-    """Points spread over triangles, at most `spacing` apart along each edge."""
+def _lattices(tri, spacing):
+    """(points a side, the triangles of that size) of surface_samples, few enough at a time for SAMPLE_BLOCK points."""
     L = np.linalg.norm(tri[:, [1, 2, 0]] - tri, axis=2).max(1)
     n = np.maximum(np.ceil(L / spacing).astype(int), 1)
-    out = []
-    for k in np.unique(n):
-        T = tri[n == k]
+    o = np.argsort(n, kind='stable')
+    sizes, first = np.unique(n[o], return_index=True)
+    for k, i, j in zip(sizes, first, np.r_[first[1:], len(o)]):
+        step = max(1, SAMPLE_BLOCK // ((k + 1) * (k + 2) // 2))
+        for s in range(i, j, step):
+            yield k, tri[o[s:min(s + step, j)]]
+
+
+def surface_samples(tri, spacing=SAMPLE, wanted=(None,)):
+    """Points spread over triangles, at most `spacing` apart along each edge: one array for each of `wanted`, a mask
+    function of points (None: all of them)."""
+    out = [[np.zeros((0, 3))] for _ in wanted]
+    for k, T in _lattices(tri, spacing):
         i, j = np.meshgrid(np.arange(k + 1), np.arange(k + 1), indexing='ij')
         m = i + j <= k
         a, b = (i[m] / k), (j[m] / k)
         w = np.stack([1 - a - b, a, b], 1)                  # (S, 3) barycentric
-        out.append(np.einsum('sk,tkd->tsd', w, T).reshape(-1, 3))
-    return np.concatenate(out) if out else np.zeros((0, 3))
+        p = np.matmul(w, T).reshape(-1, 3)
+        for got, want in zip(out, wanted):
+            got.append(p if want is None else p[want(p)])
+    return [np.concatenate(got) for got in out]
+
+
+class _Near:
+    """Which places can matter to questions at points (x, n, z): those within r across and dz up or down of one, and a
+    little more (a grid of cells r wide, each with the heights asked for in and around it)."""
+
+    def __init__(self, q, r, dz):
+        self.r, self.at = r, np.floor(q[:, :2].min(0) / r) - 2
+        c = (np.floor(q[:, :2] / r) - self.at).astype(np.int64)
+        shape = tuple(c.max(0) + 3)
+        lo, hi = np.full(shape, np.inf, np.float32), np.full(shape, -np.inf, np.float32)
+        np.minimum.at(lo, (c[:, 0], c[:, 1]), q[:, 2].astype(np.float32))
+        np.maximum.at(hi, (c[:, 0], c[:, 1]), q[:, 2].astype(np.float32))
+        from scipy import ndimage
+        dz = dz + 1e-3                                      # the heights are kept as float32
+        self.lo, self.hi = ndimage.minimum_filter(lo, 3) - dz, ndimage.maximum_filter(hi, 3) + dz
+        self.n = np.zeros((shape[0] + 1, shape[1] + 1), np.int32)       # marked cells up to each corner
+        self.n[1:, 1:] = (self.lo <= self.hi).cumsum(0).cumsum(1)
+
+    def _cells(self, xy):
+        c = np.floor(xy / self.r) - self.at
+        return np.clip(c, 0, np.array(self.lo.shape) - 1).astype(np.int64)     # the outermost cells hold nothing
+
+    def points(self, p):
+        """Mask: the points that matter."""
+        c = self._cells(p[:, :2])
+        return (p[:, 2] >= self.lo[c[:, 0], c[:, 1]]) & (p[:, 2] <= self.hi[c[:, 0], c[:, 1]])
+
+    def boxes(self, lo, hi):
+        """Mask: the plan boxes that may hold such points."""
+        a, b = self._cells(lo), self._cells(hi) + 1
+        n = self.n
+        return (n[b[:, 0], b[:, 1]] - n[a[:, 0], b[:, 1]] - n[b[:, 0], a[:, 1]] + n[a[:, 0], a[:, 1]]) > 0
 
 
 class Walls:
-    """Wall surface sample points, to ask whether a wall stands over (or drops under) a point."""
+    """The wall surfaces, to ask whether a wall stands over (or drops under) a point. They are sampled only where a
+    question can reach: a big map's walls have 20 million sample points, and all of them in search trees took 3 GB."""
 
     def __init__(self, tri, wall):
-        self.pts = surface_samples(tri[wall])
-        self.trees = {}
+        self.tri = tri[wall]
+        a, b, c = (self.tri[:, k, :2] for k in range(3))         # faster than min(1) of three
+        self.lo, self.hi = np.minimum(np.minimum(a, b), c), np.maximum(np.maximum(a, b), c)
 
-    def reaches(self, xy, h, dh):
-        """Mask: wall surface at height h + dh (within BAND) within reach of xy (an ellipsoid: reach across, BAND up
-        and down); reach grows with |dh| so a 60-degree cliff face, which leans back as it rises, still counts."""
+    def reaches(self, xy, h, *dhs):
+        """Mask: for each dh, wall surface at height h + dh (within BAND) within reach of xy (an ellipsoid: reach across,
+        BAND up and down); reach grows with |dh| so a 60-degree cliff face, which leans back as it rises, still counts."""
+        out = np.zeros(len(xy), bool)
+        o = np.argsort(xy[:, 0], kind='stable')                  # in strips of the map, so the samples stay few
+        for s in range(0, len(o) if len(self.tri) else 0, STRIP):
+            q = o[s:s + STRIP]
+            by = np.flatnonzero((self.hi[:, 0] >= xy[q[0], 0] - STRIP_PAD) & (self.lo[:, 0] <= xy[q[-1], 0] + STRIP_PAD))
+            out[q] = self._strip(by, xy[q], h[q], dhs)
+        return out
+
+    def _strip(self, by, xy, h, dhs):
+        """`reaches`, of the triangles `by` alone."""
         from scipy.spatial import cKDTree
-        r = COLUMN_SLACK + abs(dh) / np.tan(np.radians(WALL_MIN_DEG))
-        k = r / BAND
-        if k not in self.trees:
-            self.trees[k] = cKDTree(self.pts * [1, 1, k])
-        d, _ = self.trees[k].query(np.c_[xy, (h + dh) * k], distance_upper_bound=r)
-        return np.isfinite(d)
+        out = np.ones(len(xy), bool)
+        rs = [COLUMN_SLACK + abs(dh) / np.tan(np.radians(WALL_MIN_DEG)) for dh in dhs]
+        near = [_Near(np.c_[xy, h + dh], r, BAND) for dh, r in zip(dhs, rs)]
+        some = by[np.any([n.boxes(self.lo[by], self.hi[by]) for n in near], axis=0)]
+        for dh, r, pts in zip(dhs, rs, surface_samples(self.tri[some], wanted=[n.points for n in near])):
+            if not len(pts):
+                return np.zeros(len(xy), bool)
+            k = r / BAND
+            q = np.flatnonzero(out)
+            tree = cKDTree(pts * [1, 1, k], balanced_tree=False, compact_nodes=False)
+            d, _ = tree.query(np.c_[xy[q], (h[q] + dh) * k], distance_upper_bound=r)
+            out[q] = np.isfinite(d)
+        return out
 
 
 def standing(walls, xy, h, tall):
     """Mask: a wall rises at least `tall` over (xy, h), with no gap at half of it either."""
-    return walls.reaches(xy, h, tall / 2) & walls.reaches(xy, h, tall)
+    return walls.reaches(xy, h, tall / 2, tall)
 
 
 class Surfaces:
-    """Triangles binned once on the pairing grid, to ask what surface lies under a plan point."""
+    """Triangles in a search tree, to ask what surface lies under a plan point."""
 
     def __init__(self, tri, mask):
         self.T = tri[mask]
         lo, hi = self.T.min(axis=1), self.T.max(axis=1)
-        key, idx = _bins(lo[:, :2], hi[:, :2])
-        o = np.argsort(key, kind='stable')
-        self.key, self.idx = key[o], idx[o]
+        pad = 1e-6 + 1e-5 * (hi - lo)                            # _heights takes a point a hair outside a triangle too
+        self.tree = _tree(lo - pad, hi + pad)
+        self.cells = np.floor(lo[:, :2] / CELL), np.floor(hi[:, :2] / CELL)
         self.hlo, self.hhi = lo[:, 2], hi[:, 2]
 
     def _blocks(self, q):
-        """(point index, triangle index) of every triangle in each plan point's grid cell, in blocks of whole points,
-        in order, with at most PAIR_BLOCK pairs each (more only where one point alone has more). A big map has tens of
-        millions of these pairs, at some 0.2 KB each: never hold them all."""
-        c = np.floor(q / CELL).astype(np.int64)
-        k = (c[:, 0] + (1 << 20)) * (1 << 21) + (c[:, 1] + (1 << 20))
-        s0, s1 = np.searchsorted(self.key, k, 'left'), np.searchsorted(self.key, k, 'right')
-        cnt = s1 - s0
-        for i, j in _runs(cnt):
-            n = cnt[i:j]
-            yield np.repeat(np.arange(i, j), n), self.idx[_spread(s0[i:j], n)]
+        """(point index, triangle index) of every triangle whose box holds each plan point, in blocks of whole points,
+        in order, with at most PAIR_BLOCK pairs each (more only where one point alone has more)."""
+        for s in range(0, len(q), QUERY):
+            a, b = self.tree.query(shapely.points(q[s:s + QUERY]))
+            c = np.floor(q[s:s + QUERY] / CELL)[a]
+            ok = np.all((c >= self.cells[0][b]) & (c <= self.cells[1][b]), axis=1)
+            a, b = a[ok], b[ok]
+            end = np.r_[0, np.cumsum(np.bincount(a, minlength=1))]
+            for i, j in _runs(np.diff(end)):
+                if end[j] > end[i]:
+                    yield a[end[i]:end[j]] + s, b[end[i]:end[j]]
 
     def _heights(self, q, a, b):
         """(mask, height) per pair: whether triangle b lies over or under plan point a, and its height there."""
@@ -441,10 +509,14 @@ def open_edges(tri, floor, solids, drop, climb):
     from scipy.spatial import cKDTree
     fi = np.flatnonzero(floor)
     V = tri[fi].reshape(-1, 3)
-    pr = cKDTree(V).query_pairs(CONTACT, output_type='ndarray')
-    _, vid = connected_components(coo_matrix((np.ones(len(pr)), (pr[:, 0], pr[:, 1])), shape=(len(V),) * 2),
+    # corners at the very same place are one before the search: n of them would make n * n / 2 pairs
+    _, first, at = np.unique(np.ascontiguousarray(V).view(f'V{V.itemsize * 3}').ravel(), return_index=True,
+                             return_inverse=True)
+    U = V[first]
+    pr = cKDTree(U).query_pairs(CONTACT, output_type='ndarray')
+    _, vid = connected_components(coo_matrix((np.ones(len(pr)), (pr[:, 0], pr[:, 1])), shape=(len(U),) * 2),
                                   directed=False)
-    vid = vid.reshape(-1, 3)
+    vid = vid[at].reshape(-1, 3)
     e = np.concatenate([vid[:, [0, 1]], vid[:, [1, 2]], vid[:, [2, 0]]])
     ends = np.concatenate([np.stack([tri[fi][:, i], tri[fi][:, j]], 1) for i, j in ((0, 1), (1, 2), (2, 0))])
     key = np.sort(e, 1)
