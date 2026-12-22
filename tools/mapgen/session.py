@@ -283,7 +283,7 @@ def set_state(bundle, state, **kw):
     if doc.get('state') != state or kw:
         doc['state'] = state
         doc.update(kw)
-        if state not in ('ended', 'debrief') and (doc.get('debrief') or {}).get('state') == 'due':
+        if state not in ('ended', 'debrief') and (doc.get('debrief') or {}).get('state') in ('due', 'running'):
             del doc['debrief']                    # the zone review sent the map back: it is at work again
         save(bundle, doc)
 

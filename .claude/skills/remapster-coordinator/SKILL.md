@@ -56,7 +56,7 @@ The zone reviewer looks at all finished maps together and can send some back, fo
 mg does this by itself after the last review (for a zone, after the zone review), in this order:
 
 1. **The picture**: `zones/<zone>/<id>/renders/map.webp`, the map as the pull request shows it. In a zone each map gets it at its own end.
-2. **The debrief**: mg asks a copy of every role's session what it did and what got in its way. It takes about a minute, changes nothing on the map, and holds nothing up. The issues, with those mg saw itself (crashes, waits, refused outputs), go into `zones/<zone>/debrief.json`; what each role did goes into its `<role>.history.json`, for the roles of the next run. A run that failed has its debrief when it stops.
+2. **The debrief**: mg asks a copy of every role's session what it did and what got in its way. It takes about a minute, or longer while other agents have all places, changes nothing on the map, and holds nothing up. The issues, with those mg saw itself (crashes, waits, refused outputs), go into `zones/<zone>/debrief.json`; what each role did goes into its `<role>.history.json`, for the roles of the next run. A run that failed has its debrief when it stops.
 3. **The text**, `pr/body.md` in the run folder: the pictures of the maps that changed, the open findings, what you let through or decided, the failures (the issues, the worst first), the history (a sentence per role), the time and the cost.
 
 mg commits the picture and the debrief's files. You then:
@@ -70,6 +70,8 @@ What to know of it:
 - Set `owner` (and `bot`, your own name) in `local.settings.json`, or the history says null for who ran it. No email address.
 - After its debrief a run that ended is over: nothing goes on in its sessions. `./mg run` on the map later, for a note, a review or changes asked for, archives its folder and begins a new run: setup, new sessions, a full first review.
 - A run that failed stays open, and your answers below go on in the same sessions. If it will not go on, `./mg debrief <map>` (or the zone) closes it.
+- When the output says that the debrief failed or was not committed, `./mg debrief <map>` (or the zone) does it again with the answers it has. Do it before you open the pull request.
+- A merge conflict in `debrief.json` or a `<role>.history.json`: keep both lines (SPEC 34).
 
 ## When it stops
 

@@ -36,7 +36,7 @@ def _model(v):
 
 
 def _name(v):
-    return v is None or isinstance(v, str) and bool(v.strip()) and '@' not in v
+    return v is None or isinstance(v, str) and '@' not in v
 
 
 # {key: (whether a value is one, what it must be, what it sets)}
@@ -117,6 +117,11 @@ def values(repo='.'):
 
 def value(repo, key):
     return values(repo)[key][0]
+
+
+def name(repo, key):
+    """The `owner` or `bot`; an empty one is not set: None."""
+    return (value(repo, key) or '').strip() or None
 
 
 def _ago(s):

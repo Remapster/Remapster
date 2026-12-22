@@ -592,9 +592,9 @@ class ClaudeP(Session):
     def completed(self, bundle, role, e):
         PL.limit_over(bundle.repo, L.account(), self.model(bundle, role, bundle.repo), e.get('try_s') or SN.began(e))
 
-    def fork(self, bundle, role, text):
+    def fork(self, bundle, role, text, look=lambda: None):
         from . import debrief
-        return debrief.fork(self, bundle, role, text)
+        return debrief.fork(self, bundle, role, text, look)
 
     def leave_place(self):
         """Let go of the place here; a session that was started with it has it still."""
@@ -705,7 +705,7 @@ class Fake(Session):
         atomic_write(SN.done_path(bundle, role), f'{code}\n')
         out.append(f'launched: the {role}, round {SN.last_run(bundle, role)["round"]} (fake)')
 
-    def fork(self, bundle, role, text):
+    def fork(self, bundle, role, text, look=lambda: None):
         from .debrief import Bad
         src = os.path.join(SN.load(bundle).get('fake') or '', f'{role}-debrief')
         texts = {}

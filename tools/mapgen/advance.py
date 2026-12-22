@@ -239,7 +239,7 @@ class ByHand:
     def result(self, bundle, role):
         return {}
 
-    def fork(self, bundle, role, text):
+    def fork(self, bundle, role, text, look=None):
         from .debrief import Lost
         raise Lost('its agent was started by hand')
 
@@ -415,7 +415,8 @@ def looked_enough(bundle, launcher, out, repo='.'):
             os.makedirs(os.path.dirname(SN.done_path(bundle, S.REVIEWER)), exist_ok=True)
             atomic_write(SN.done_path(bundle, S.REVIEWER), '0\n')
         if by.name != ByHand.name:                # by hand without a transcript this is how every review ends
-            SN.put(bundle, failed=L.why_stopped(bundle))
+            why = L.why_stopped(bundle)
+            SN.put(bundle, failed=why, decision=why)
         raise Stop(f'{L.why_stopped(bundle)}: the coordinator decides\n  ' + '\n  '.join(L.commands(bundle)))
     send_back(bundle, got, launcher, out, repo)
     return False
@@ -574,7 +575,8 @@ def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, h
         while True:                               # compose, then an agent or a stop
             n = next_step(bundle)
             if n['step'] == 'coordinator':
-                SN.put(bundle, failed='; '.join([n['why'], *n.get('errors', [])[:3]]))
+                why = '; '.join([n['why'], *n.get('errors', [])[:3]])
+                SN.put(bundle, failed=why, decision=None if n.get('errors') else why)      # with no error it is only asked
                 out.append(f'stop: {n["why"]}')
                 out += [f'  errors: {e}' for e in n.get('errors', [])[:10]] + [f'  {c}' for c in n['commands']]
                 trace = SN.crash(bundle)

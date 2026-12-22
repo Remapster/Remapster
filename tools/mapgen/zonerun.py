@@ -243,13 +243,19 @@ class ZoneRun:
         self.put(state='debrief')
         SN.put(z, failed=why)
         start, out = SN.now(), []
-        got = DB.debrief(z, [*DB.units_of(self.maps), (z, how)], out, how, why, self.doc['started'])
-        if got:
-            self.put(debrief=_told(start, got))
+        self.ask(start, DB.units_of(self.maps), out, how, why)
         if how == DB.ENDED:
             SN.set_state(z, 'ended', end={'at': SN.now(), 'how': (self.doc.get('review') or {}).get('end') or 'done'})
         for line in out:
             self.say(f'zone {z.map}: {line}')
+
+    def ask(self, start, units, out, how, why):
+        """debrief.debrief for the zone; zone-run.json's `debrief` counts the answers of all its sessions as they come."""
+        had = self.doc.get('debrief')
+        got = DB.debrief(self.z, [*units, (self.z, how)], out, how, why, self.doc['started'],
+                         lambda asked, answered: self.put(debrief={'start': start, 'asked': asked, 'answered': answered}))
+        error = (SN.load(self.z).get('debrief') or {}).get('error')
+        self.put(debrief=_told(start, got) if got else {'start': start, 'error': error} if error else had)
 
     def go(self):
         """The whole run. Returns the exit code: 0 when every map is finished and the zone review has ended."""
@@ -268,7 +274,10 @@ class ZoneRun:
         left = [b.map for b in self.maps if self.doc['maps'].get(b.map, {}).get('state') != FINISHED]
         state = STOPPED if self.stopped() else 'ended' if why is None else FAILED
         if state != STOPPED and not (idle and not why):
-            self.debrief(why, left)
+            try:
+                self.debrief(why, left)
+            except A.Stop as e:                   # `mapgen stop` while it waited for a place: the next run goes on with it
+                state, why = STOPPED, str(e)
         at = SN.now()
         self.put(state=state, why=why, pid=None, ended=at, **({'ends': [*self.doc.get('ends', []), at]} if state == 'ended' else {}))
         if state != STOPPED:
@@ -327,7 +336,8 @@ class ZoneRun:
 
 def _told(start, got):
     """zone-run.json's `debrief`."""
-    return {'start': start, 's': got['seconds'], **{k: v for k, v in got.items() if k != 'seconds'}}
+    return {'start': start, 's': got['seconds'], **{k: v for k, v in got.items() if k != 'seconds'},
+            'asked': got['sessions'], 'answered': got['sessions'] - got['from_notes']}
 
 
 def _renew(zone, repo):
@@ -348,22 +358,32 @@ def close(zone, repo='.'):
     z, out, start = ZoneBundle(zone, repo), [], SN.now()
     if not os.path.exists(os.path.join(z.root, FILE)):
         raise SystemExit(f'zone {zone} has no run')
-    r = ZoneRun(zone, repo)
+    lock = lambda b: U._flock(os.path.join(b.root, 'run.lock'), wait=False)
     try:
-        with contextlib.ExitStack() as held:
-            for b in [z, *(b for b in r.maps if os.path.exists(SN.path(b)))]:
-                held.enter_context(U._flock(os.path.join(b.root, 'run.lock'), wait=False))
-            left = [b.map for b in r.maps if not finished(b)]
-            busy = [b.map for b in [*r.maps, z] if os.path.exists(SN.path(b)) and U.working(b)]
+        with lock(z):                             # of the maps' runs only for a moment: the answers take minutes
+            r = ZoneRun(zone, repo)
+            runs = [b for b in r.maps if os.path.exists(SN.path(b))]
+            for b in runs:
+                with lock(b):                     # a step of a map at work: not now
+                    pass
+            busy = [b.map for b in [*runs, z] if os.path.exists(SN.path(b)) and U.working(b)]
             if busy:
                 raise SystemExit(f'zone {zone}: agents are at work on {", ".join(busy)}; `mapgen stop {zone}` ends them')
-            how = DB.FAILED if left or r.doc.get('state') != 'ended' else DB.ENDED
-            units = DB.units_of(r.maps, close=True)
             SN.ensure(z, repo)
-            got = DB.debrief(z, [*units, (z, how)], out, how, r.doc.get('why'), r.doc['started'])
-            for b in [*(b for b in r.maps if os.path.exists(SN.path(b))), z]:
-                DB.end_of(b)
-            r.put(state='ended', ended=SN.now(), closed=True, **({'debrief': _told(start, got)} if got else {}))
+            DB._commit_ready(z, out)
+            was, left = r.doc.get('state'), [b.map for b in r.maps if not finished(b)]
+            how = DB.FAILED if left or was != 'ended' else DB.ENDED
+            had = {b.map: DB.marks(b) for b in runs}
+            r.put(state='debrief')
+            try:
+                r.ask(start, DB.units_of(r.maps, close=True), out, how, r.doc.get('why'))
+            except BaseException:
+                r.put(state=was)
+                raise
+            for b in runs:
+                DB.end_unit(b, z, had[b.map], out)
+            DB.end_of(z)
+            r.put(state='ended', ended=SN.now(), closed=True)
     except A.Stop as e:
         raise SystemExit(str(e)) from None
     return out + [f'zone {zone}: its run is closed; `mapgen run {zone}` begins a new one']
@@ -374,9 +394,9 @@ def run(zone, repo='.', person=True, **kw):
     (`person`), as `mapgen run <map>` does."""
     z = ZoneBundle(zone, repo)
     try:
-        said = _renew(zone, repo)
-        if said:
-            print(said, flush=True)
+        for said in (DB.commit_left(z), _renew(zone, repo)):
+            if said:
+                print(said, flush=True)
         os.makedirs(z.root, exist_ok=True)
         with U._flock(os.path.join(z.root, 'run.lock'), wait=False):
             return ZoneRun(zone, repo, **kw).go()
