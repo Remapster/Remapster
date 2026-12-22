@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cf95b6f8673f6ecc2791f641919fd1faad7bea98",
+    "edges.geojson": "c3c61bb1dfa226531b6554b9f7da7630e149c7f5",
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
+    "trim.json": "a9fedb9f84c22f74f919bc86fddf31b021cf9e98",
+    "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "artisan-bridge-label",
+   "text": "The Artisan Bridge label is type door and stands about 60 px up the street from where the game's map prints it: two piers of the drawing stand in the printed place. No turned label of this length fits between two vertical grid lines, so it crosses x=832, as the game's own crosses a grid line.",
+   "applies_to": {
+    "box": [
+     815,
+     870,
+     930,
+     1030
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gold-on-rooms",
+   "text": "The gold fill follows each room's drawn outline, so it is a little smaller than the game map's blocks, and the narrow strips between a room and the street wall stay floor. The stables (room 443) have no gold: the game's map draws none, the room lies under the street.",
+   "applies_to": {
+    "box": [
+     715,
+     756,
+     1207,
+     1281
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rings-cut-at-roads",
+   "text": "The tower rings are cut where the drawn roads and the residential corridor pass over them, so nothing looks like a barrier on a road.",
+   "applies_to": {
+    "box": [
+     990,
+     1200,
+     1715,
+     1860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "viette-leader",
+   "text": "The game's leader to Viette's runs over two closed blocks. Ours leaves the shop beside its door and crosses the east court, and the label is about 80 px lower than printed.",
+   "applies_to": {
+    "box": [
+     980,
+     880,
+     1520,
+     1030
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "cf95b6f8673f6ecc2791f641919fd1faad7bea98",
+    "edges.geojson": "c3c61bb1dfa226531b6554b9f7da7630e149c7f5",
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
+    "trim.json": "a9fedb9f84c22f74f919bc86fddf31b021cf9e98",
+    "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
+   },
+   "outputs": {
+    "decor.svg": "5152f7b44d2433ad2db912639b667373c3a146c9",
+    "labels.json": "e4e84b93fb408c4af604a58251ab037008aa2875"
+   }
+  }
+ ]
+}
