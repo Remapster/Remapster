@@ -298,6 +298,7 @@ class Placement:
     pos: tuple
     rot: tuple
     scale: tuple
+    room: int = 0            # its entry in the zone's table of rooms, which the collision objects point into too; 0: none
 
 
 def _printable(d, off, mask):
@@ -342,7 +343,8 @@ def parse_placements(d, count):
         dist = struct.unpack_from('<f', d, b + 0x40)[0] if stride >= STRIDE_MODERN and b + 0x44 <= len(d) else 0.0
         if abs(dist - 1.0) < 0.001:
             continue                      # collision-only proxy, never drawn
-        out.append(Placement(name, (px, py, pz), (rx, ry, rz), (sx, sy, sz)))
+        room = struct.unpack_from('<I', d, b + 0x48)[0] if stride >= 0x4C and b + 0x4C <= len(d) else 0
+        out.append(Placement(name, (px, py, pz), (rx, ry, rz), (sx, sy, sz), room))
     return out
 
 

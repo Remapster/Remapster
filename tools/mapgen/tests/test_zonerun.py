@@ -314,9 +314,7 @@ class Texts(Zone):
         with mock.patch('subprocess.run', return_value=mock.Mock(returncode=0, stdout=said)):
             self.assertRegex(ZR.cut('900', self.root), r'^zone 900: cut in 0 s; 4 objects for a person to look at')
 
-    def test_a_checkout_without_the_cut(self):
-        with mock.patch('subprocess.run', return_value=mock.Mock(returncode=2, stderr="error: invalid choice: 'cut' (")):
-            self.assertIn('no `cut`', ZR.cut('900', self.root))
+    def test_a_cut_that_fails_says_why(self):
         with mock.patch('subprocess.run', return_value=mock.Mock(returncode=2, stderr='no such zone')), \
                 self.assertRaisesRegex(A.Stop, 'no such zone'):
             ZR.cut('900', self.root)

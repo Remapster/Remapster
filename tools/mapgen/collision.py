@@ -120,8 +120,9 @@ def _empty():
     return {k: [] for k in KEYS}
 
 
-def decode_triangles(payload, source=0):
-    """World triangles of a decrypted ZoneDef payload: dict of arrays (see KEYS) plus 'pairs' (placements)."""
+def decode_triangles(payload, source=0, pieces=None):
+    """World triangles of a decrypted ZoneDef payload: dict of arrays (see KEYS) plus 'pairs' (placements). `pieces`, a
+    list, gets (transform offset, mesh offset, number of triangles) of each placement, in the triangles' order."""
     u32 = lambda o: struct.unpack_from('<I', payload, o)[0]
     block = u32(0x08)
     group_count, groups = u32(block + 0x08), u32(block + 0x0C)
@@ -136,7 +137,10 @@ def decode_triangles(payload, source=0):
             p += 8
             if pair not in seen:
                 seen.add(pair)
+                before = len(out['a'])
                 _append_object(payload, *pair, out, source)
+                if pieces is not None:
+                    pieces.append((*pair, len(out['a'][-1]) if len(out['a']) > before else 0))
         p += 4  # zero terminator
     res = _arrays(out)
     res['pairs'] = len(seen)
@@ -237,3 +241,10 @@ def load(path):
         res = {k: z[k] for k in KEYS}
         res['pairs'] = int(z['pairs'])
     return res
+
+
+def own(tris, frame):
+    """The triangles of the frame's own map, as a mask: all of them unless its zone was cut into several (SPEC 32)."""
+    if (frame.get('cut') or {'whole': True})['whole']:
+        return np.ones(len(tris['a']), bool)
+    return tris['map_id'] == frame['map_id']

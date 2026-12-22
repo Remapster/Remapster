@@ -33,6 +33,9 @@ def _inputs(bundle, stage):
         marks = NF.digest(NF.ops(bundle, None))
         if marks:
             out[EXCLUDES] = marks
+        cut = bundle.frame().get('cut') if bundle.exists('frame.json') else None
+        if cut and not cut['whole']:              # another cut of the zone may have given the map other objects
+            out['cut'] = cut['input']
     return out
 
 

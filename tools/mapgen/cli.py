@@ -22,7 +22,8 @@ review.md and the pull request's section into the run's review/, and `findings m
 data stages, the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
 stops; on a zone with several maps `run <zone>` runs them all, then the zone review (SPEC 33); `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the owner. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
-geometry (`view -h`). `tone <map>` shows or sets the three heights its floor colours run between (`tone -h`). `filters [<map> ...]` lists the picture filters the agents used. `zones [<zone> ...]`
+geometry (`view -h`). `cut <zone>` gives each object of a zone to one of its maps and finds where the maps meet (SPEC 32,
+`cut -h`); the stages of a map do it themselves when it is missing. `tone <map>` shows or sets the three heights its floor colours run between (`tone -h`). `filters [<map> ...]` lists the picture filters the agents used. `zones [<zone> ...]`
 writes zones/<zone>/zone.json, the list of a zone's maps, again from the client and metadata/ (SPEC 32), and `move-names
 [--go]` gives this computer's own runs, caches and archives the map names of 2026-12-22 (`move-names -h`). `workdir` prints
 the work root
@@ -284,6 +285,9 @@ def main(argv=None):
     if argv[:1] == ['trim']:
         from .extract_tools import trim_main
         return trim_main(argv[1:])
+    if argv[:1] == ['cut']:
+        from . import zonecut
+        return zonecut.main(argv[1:])
     if argv[:1] == ['view']:
         from . import view
         return view.main(argv[1:])
@@ -304,7 +308,7 @@ def main(argv=None):
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
-                                                'trim', 'zones', 'move-names'],
+                                                'trim', 'zones', 'cut', 'move-names'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> (its one map) or <zone>/<game map id>; <zone>_<n> is Remapster\'s map n (regress: '
@@ -462,6 +466,7 @@ def main(argv=None):
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'up to date'))
+            print(f'{m}: data: {notes.stale_data(Bundle(m))}')
             for line in pending_lines(Bundle(m)):
                 print(f'{m}: {line}')
             print(f'{m}: reviewer: {review.summary(Bundle(m)) or "never reviewed"}')

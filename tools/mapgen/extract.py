@@ -112,35 +112,34 @@ def mesh_id(p):
     return f'{p.source}:{p.placement}'
 
 
-def scene(bundle, client=None):
-    """Every placed submesh of the zone and its sub-areas, cached in the map's cache folder as scene.pkl."""
-    # A zone with several maps: the whole zone, for each of its maps. The cut (SPEC 32) goes in here (walkable.decode has
-    # the collision's).
+def scene(bundle, client=None, of=None):
+    """Every placed submesh of the map (zonecut.py, SPEC 32), cached in the map's cache folder as scene.pkl. `of`: of another
+    map of the zone, by its number, or of the whole zone (`zone`), in this map's frame."""
     path = bundle.path('scene.pkl')
     frame = bundle.frame()
-    key = (frame['client'].get('zone_dat'), sorted(frame['client'].get('sub_area_dats', {})))
-    if os.path.exists(path):
+    cut = frame.get('cut') or {'whole': True}        # no cut: a map from before it, drawn from the whole zone
+    if of is not None and cut['whole'] and str(of) in ('zone', str(frame['map_id'])):
+        of = None                                    # the same thing
+    key = (frame['client'].get('zone_dat'), sorted(frame['client'].get('sub_area_dats', {})),
+           *([] if cut['whole'] else [cut['input']]))
+    if of is None and os.path.exists(path):
         with open(path, 'rb') as fh:
             cached = pickle.load(fh)
         if cached['key'] == key:
             sc = cached['scene']
             sc.frame = frame                    # not pickled: extract_tools needs it for corner positions
             return sc
-    if client is None:
-        from tools.gatherers.dat import Client
-        client = Client()
-    from . import mmb
-    from .texture import gather
-    subs = [int(k) for k in frame['client'].get('sub_area_dats', {})]
-    placed, lookup, _ = gather(mmb.load_zone(client, frame['zone'], subs))
+    from . import zonecut
+    placed, lookup = zonecut.scene(bundle, client, of)
     cent = []
     for p in placed:
         c = p.xnh[p.tri].mean(axis=1)
         u, v = project(frame, c[:, 0], c[:, 1])
         cent.append(np.stack([u, v, c[:, 2]], axis=1).astype(np.float32))
     sc = Scene(placed, lookup, [mesh_id(p) for p in placed], cent)
-    with open(path, 'wb') as fh:
-        pickle.dump({'key': key, 'scene': sc}, fh, protocol=pickle.HIGHEST_PROTOCOL)
+    if of is None:
+        with open(path, 'wb') as fh:
+            pickle.dump({'key': key, 'scene': sc}, fh, protocol=pickle.HIGHEST_PROTOCOL)
     sc.frame = frame
     return sc
 
@@ -611,7 +610,7 @@ def write_floor(bundle, sp, per, trim):
 # ---- water ---------------------------------------------------------------------------------------------------------
 
 def water_surface(bundle, g):
-    """The collision's water (terrain `water_terrain`) on a g grid: the highest water per pixel, NaN where none. The
+    """The water of the map's collision (terrain `water_terrain`) on a g grid: the highest water per pixel, NaN where none. The
     zone's water is its collision: some zones have no water mesh at all (246's docks), and the blended (0x8000)
     surfaces are decals as often as water."""
     from . import collision
@@ -619,7 +618,7 @@ def water_surface(bundle, g):
     from .walkable import in_frame, projected
     frame = bundle.frame()
     tris = collision.load(bundle.path('collision.npz'))
-    sel = np.flatnonzero((tris['terrain'] == frame['params']['water_terrain']) & ~tris['wall'])
+    sel = np.flatnonzero((tris['terrain'] == frame['params']['water_terrain']) & ~tris['wall'] & collision.own(tris, frame))
     tri2d = projected(tris, frame, sel)
     ok = in_frame(tri2d)
     if not ok.any():
@@ -795,12 +794,12 @@ def filter_line(img, filt):
     return XI.sourced(img, f'{filt.text}, not the real colours') if filt else img
 
 
-def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=None, views=None, filt=None):
+def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=None, views=None, filt=None, of=None):
     """Writes a view PNG to `views` (default the run's extract/views/) and returns (path, text). `filt`: the
-    ximap.Filter on the texture (kinds tex and cover), under cover's marks."""
+    ximap.Filter on the texture (kinds tex and cover), under cover's marks. `of`: scene's."""
     from .texture import context
     frame = bundle.frame()
-    sc = scene(bundle, client)
+    sc = scene(bundle, client, of)
     trim = read_trim(bundle, trim_path)
     layer = None if layer_name in (None, 'none') else layer_named(trim, layer_name)
     sp = floor_spans(bundle, trim) if kind == 'cover' else None
@@ -837,10 +836,10 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
     return path, text
 
 
-def meshes(bundle, layer_name=None, box=None, at=None, client=None, trim_path=None):
+def meshes(bundle, layer_name=None, box=None, at=None, client=None, trim_path=None, of=None):
     """Text table of the meshes with triangles in a box (or within 0.5 map units of a point), highest first."""
     frame = bundle.frame()
-    sc = scene(bundle, client)
+    sc = scene(bundle, client, of)
     trim = read_trim(bundle, trim_path)
     layer = None if layer_name in (None, 'none') else layer_named(trim, layer_name)
     if at is not None:
@@ -1195,6 +1194,8 @@ def parse(argv):
                    '(U V U V ...): a line for each, and the whole text of all in a file')
     p.add_argument('--r', type=float, default=1.0, help='probe: floor spans within this many map units')
     p.add_argument('--px', type=int, default=VIEW_PX, help='view: picture size in pixels')
+    p.add_argument('--of', metavar='MAP|zone', help='view (not compare and gamemap), meshes: the geometry of another map of '
+                   'the zone, by its number, or of the whole zone (default: this map\'s own)')
     p.add_argument('--trim', help='the trim to read: out (the surveyor\'s out/trim.json), zones, or a path '
                    '(default: out/trim.json when there is one, else zones\')')
     p.add_argument('--json', action='store_true', help='cover, rooms: the report as JSON')
@@ -1225,6 +1226,8 @@ def parse(argv):
         p.error(str(e))
     if a.action != 'view' and any(getattr(a, k) is not None for k in ('filter', *XI.FILTERS)):
         p.error('--filter and its single values are for `extract view`')
+    if a.of and (a.action not in ('view', 'meshes') or a.kind in ('compare', 'gamemap')):
+        p.error('--of is for `extract view` (--kind tex, depth or cover) and `extract meshes`')
     if a.diff is not None and not walls:
         if not a.map and a.diff != 'prev':
             a.map, a.diff = a.diff, 'prev'
@@ -1266,7 +1269,7 @@ def main(argv=None):
             path, text = XT.compare_view(b, a.layer, a.kind, a.box, min(a.px, 800), trim_path=work, views=views,
                                          filt=filt)
         else:
-            path, text = view(b, a.layer, a.kind, a.box, a.px, trim_path=work, views=views, filt=filt)
+            path, text = view(b, a.layer, a.kind, a.box, a.px, trim_path=work, views=views, filt=filt, of=a.of)
         print(path)
         if text:
             print(text)
@@ -1283,17 +1286,17 @@ def main(argv=None):
                                      / max(box[2] - box[0], box[3] - box[1]) / 4, 2))
     elif a.action == 'meshes':
         if a.name:
-            rows = XT.mesh_ids(scene(b), a.name, a.box)
+            rows = XT.mesh_ids(scene(b, of=a.of), a.name, a.box)
             if a.ids:
                 print(json.dumps([r[0] for r in rows]))
             else:
                 print('id | mesh | tris | mesh box u0 v0 u1 v1')
                 print('\n'.join(f'{r[0]} | {r[1]} | {r[2]} | {r[3]}' for r in rows) or 'no mesh matches')
         else:
-            print(meshes(b, a.layer, a.box, a.at, trim_path=work))
+            print(meshes(b, a.layer, a.box, a.at, trim_path=work, of=a.of))
             box = a.box or ([a.at[0] - 0.5, a.at[1] - 0.5, a.at[0] + 0.5, a.at[1] + 0.5] if a.at else None)
             if box:
-                miss = XT.overlap_only(scene(b), box)
+                miss = XT.overlap_only(scene(b, of=a.of), box)
                 if miss:
                     print(f'also over the box by footprint, centred outside it (an op needs "overlap": true or a '
                           f'bigger box for these): {", ".join(miss)}')

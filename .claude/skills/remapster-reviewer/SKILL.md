@@ -54,6 +54,8 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 
 Use `mg view` when the pictures disagree: is it a cart, a roof or a kerb, and how do the levels join? A report's line is a place to look, not a finding.
 
+In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` shows the whole zone, `--of 3` map 3.
+
 `--filter dark` on `xi crop` (texture and game map) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./xi crop -h`). Use them where they help; the colours are then not the real ones.
 
 ## What to look for

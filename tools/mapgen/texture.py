@@ -23,7 +23,7 @@ import time
 import numpy as np
 from PIL import Image
 
-from . import imgio, mmb
+from . import imgio, mmb, zonecut
 from .bundle import union
 from .frame import grids
 
@@ -287,6 +287,8 @@ def probe(bundle, client):
     subs = [int(k) for k in frame['client'].get('sub_area_dats', {})]
     models = mmb.load_zone(client, frame['zone'], subs)
     placed, lookup, counts = gather(models)
+    if not (frame.get('cut') or {'whole': True})['whole']:
+        placed, lookup = zonecut.scene(bundle, client)
     g = grids(frame['s'])['height']
     cut = np.load(bundle.path('render', 'cut_L0.npy'))
     t1 = time.time()
@@ -361,6 +363,7 @@ def made_from(bundle, client, levels):
     from . import bundle as B, check, collision, frame as F
     code = [__file__, mmb.__file__, imgio.__file__, B.__file__, check.__file__, collision.__file__, F.__file__]
     return {'frame': [frame['s'], frame['record'], frame['params']['cut_above'], frame['tiers']], 'pillow': pillow,
+            'cut': (frame.get('cut') or {}).get('input'),
             'levels': levels, 'files': [_sha(p) for p in dats + cuts + [bundle.path('geometry', 'walkable.geojson')] + code]}
 
 
@@ -394,8 +397,7 @@ def build(bundle, client):
         bundle.log('texture', t0, unchanged=True)
         return was['out']
     MADE.forget(bundle, 'texture')
-    subs = [int(k) for k in frame['client'].get('sub_area_dats', {})]
-    placed, lookup, counts = gather(mmb.load_zone(client, frame['zone'], subs))
+    placed, lookup = zonecut.scene(bundle, client)
     walk = bundle.read_features('geometry', 'walkable.geojson')
     ctx = context()
     out = {'grid': g, 'instances': len(placed)}

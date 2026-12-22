@@ -99,8 +99,6 @@ def cut(zone, repo='.', heavy=contextlib.nullcontext):
         t0 = time.time()
         r = subprocess.run([sys.executable, '-m', 'tools.mapgen', 'cut', str(zone)], cwd=repo, capture_output=True, text=True,
                            stdin=subprocess.DEVNULL)
-    if r.returncode == 2 and "invalid choice: 'cut'" in r.stderr:      # until the cut has landed
-        return f'zone {zone}: no `cut` in this checkout, each map uses the whole zone\'s geometry'
     if r.returncode:
         raise A.Stop(f'the cut of zone {zone} failed:\n  ' + '\n  '.join((r.stderr or r.stdout).strip().splitlines()[-12:]))
     look = re.search(r'^for a person to look at \((\d+)\)', r.stdout, re.M)

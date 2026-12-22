@@ -39,6 +39,7 @@ Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). N
   collision, nav, heights, and made/: the blobs each stage last ran from), and shading/, the shading of the drawings
   composed last (compose.py). Delete it whenever you like; `mapgen all <map>` and `mapgen extract build <map>` rebuild
   it, and compose works the shading out again.
+- cache/<zone>/: what the maps of a zone share (`mapgen cut <zone>`): geometry.json, connections.json, the decoded zone.
 - cache/gallery/: the gallery's texture-map crops (`mapgen gallery`).
 """
 PUBLISHED = {('frame.json',): 'frame.json',
