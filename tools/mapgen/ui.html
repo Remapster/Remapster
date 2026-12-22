@@ -216,7 +216,7 @@ function where(r) {
   if (r.queue && r.queue.behind) return 'waits for the zone\'s maps to finish';
   if (r.queue) return `waits for the ${label(r.queue.role)}${r.queue.retry ? `, retry ${r.queue.retry.n} of ${r.queue.retry.of}` : ''}`;
   if (zoned(r) && r.lane === 'idle') return `zone run ${r.state === 'stopped' || r.state === 'failed' ? r.state : 'not at work'}`;
-  if (r.role === 'data') return 'data stages';
+  if (r.role === 'setup') return 'setup';
   return r.end ? `ended: ${r.end.how}` : (r.lane === 'idle' && r.state !== 'no run.json' ? 'not at work' : (r.state || ''));
 }
 

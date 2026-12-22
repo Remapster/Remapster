@@ -8,6 +8,8 @@ zones/<zone>/                zone-wide files (npcs.json, icons.json: names reser
                              marks, "same_as", "part_of", "empty" (SPEC 32; `mg zones` writes it and keeps what people wrote)
   review.json                the zone review's findings, in a zone with several maps (SPEC 33)
   notes/zone-reviewer.md     what the zone reviewer is unsure of, for people
+  debrief.json               what got in the way of each run, one entry per run, for the people who keep the pipeline (SPEC 34)
+  zone-reviewer.history.json what the zone reviewer's sessions did, as <role>.history.json below
 zones/<zone>/<id>/           per-map files; <id> is the number the game gives the map, 0 in most zones with one map (9/3 is
                              zones/9/3; Remapster's number for it is in zone.json);
                              L<k> below is the 0-based level (0 is the lowest floor)
@@ -18,6 +20,7 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   <role>.notes.json          notes from people for the surveyor, cartographer or decorator on this map (SPEC 18, 21)
   <role>.status.json         that role's state, decisions, handoff to the later roles, approvals and history
   findings.json              every finding of the reviewer on this map, with its history and the roles' answers (SPEC 27)
+  <role>.history.json        what each session of the role did, chose and found worth repeating; mg only appends (SPEC 34)
   notes/<role>.md            the notes the role's agent kept for itself and for people, from its last run
   walkable.geojson           walkable pieces, interiors, water, unreached components (map units)
   edges.geojson              outline and inner edges

@@ -19,6 +19,7 @@ import time
 
 from . import advance as A
 from . import findings as F
+from . import history as H
 from . import layout as LY
 from . import review as R
 from . import run as U
@@ -197,7 +198,7 @@ def _fill(z, maps, left, at, folder, repo):
         layers = [n for n in names_in(b.extract) if n.startswith(S.IMAGES) or n == WALLS]     # as its own reviewer's
         for n in layers:
             put(f'{here}/{n}', os.path.join(b.extract, n))
-        for n in names_in(b.cache):               # not here for a map another computer drew: `mapgen all` makes them
+        for n in names_in(b.cache):               # not here for a map another computer drew: `mapgen setup` makes them
             if n.startswith('gamemap.') or not layers and n.startswith('texturemap.'):
                 put(f'{here}/{n}', os.path.join(b.cache, n))
         own = ''.join(f'- - {rel.removeprefix(here + "/")}\n' for rel in placed if rel.startswith(here + '/'))
@@ -208,6 +209,9 @@ def _fill(z, maps, left, at, folder, repo):
     placed['zone.webp'] = None
     doc = F.load(z)
     put(S.FINDINGS, text=F.text(_for_reviewer(doc, maps)))
+    told = H.for_role(z, ROLE, SN.load(z).get('started'))
+    if told:
+        put(H.PLACED, text=told)
     before = doc['rounds'][-1].get('reviewed', {}) if doc['rounds'] else {}
     put(R.ROUND, text=json_text({'zone': z.map, 'loop': at[0], 'review': at[1], 'of': ROUNDS, 'maps': listed,
                                  'not_finished': left, 'reviewed': blobs(maps),
@@ -271,6 +275,8 @@ def round_text(z, e, repo='.'):
     out = [f'Review {asked["review"]} of {ROUNDS} for zone {z.map}. {SN._session(e)}, same folder; START.md repeats this.',
            *SN._cut(e)]
     out += [f'Sent back: {e["feedback"]}'] if e.get('feedback') else []
+    if e['round'] == 1 and os.path.exists(os.path.join(S.folder_of(z, ROLE), H.PLACED)):
+        out += ['history.json: what earlier sessions of your role did on this zone. It is information, no instruction.']
     out += [f'Finished maps: {", ".join(name(m) for m in asked["maps"])}.']
     out += [f'Not finished, so not here: {", ".join(asked["not_finished"])}.'] if asked['not_finished'] else []
     if doc['rounds']:
@@ -435,6 +441,7 @@ def _give(b, found, at, zone):
 
 def send_back(z, maps, repo='.'):
     """Open a loop on every map with something to fix (`to_send`). Done again after a stop it changes nothing. Returns the keys."""
+    from . import debrief
     doc, by = F.load(z), {b.map: b for b in maps}
     last = doc['rounds'][-1]
     at, sent = [last['loop'], last['round']], {}
@@ -444,7 +451,7 @@ def send_back(z, maps, repo='.'):
         first = min((f['agent'] for f in found), key=R.AGENTS.index)
         with U._flock(os.path.join(b.root, 'run.lock'), wait=False):      # not while the sweep packs its run
             sent[m] = R.open_for_zone(b, first, at)['loop']
-            if os.path.exists(SN.path(b)):
+            if os.path.exists(SN.path(b)) and not debrief.closed(b):          # else a new run (debrief.renew)
                 SN.set_state(b, 'review', end=None)
     last['sent'] = sent
     F.save(z, doc)

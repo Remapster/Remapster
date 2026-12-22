@@ -189,8 +189,6 @@ class OldArchives(Base):
         self.archive('2026-12-15-238-1.tar.xz', '238/1')
         for name in ('2026-12-16-238-map1.tar.xz', '2026-12-16-238-1.tar.xz'):       # as it was, then moved
             self.assertEqual((A.map_of(name, self.repo), os.path.basename(A.last_archive(b))), ('238/1', name))
-            self.assertEqual(A.seed_scratch(b, 'decor-in', os.path.join(self.work, name)), 1)
-            shutil.rmtree(os.path.join(b.root), ignore_errors=True)
             self.assertEqual(ui.extract(self.repo, name), b.root)
             self.assertEqual(sorted(tree(b.root)), ['decor-in/scratch/a.py', 'run.json'])
             shutil.rmtree(b.root)

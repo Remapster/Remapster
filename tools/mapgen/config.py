@@ -35,6 +35,10 @@ def _model(v):
     return v is None or v is False or isinstance(v, str) and bool(v.strip())
 
 
+def _name(v):
+    return v is None or isinstance(v, str) and bool(v.strip()) and '@' not in v
+
+
 # {key: (whether a value is one, what it must be, what it sets)}
 SETTINGS = {
     'maxAgents': (_whole, 'a whole number, 1 or more', 'role agents at once on this PC'),
@@ -43,6 +47,8 @@ SETTINGS = {
     'maxLightJobs': (_whole, 'a whole number, 1 or more', 'light steps of mg (compose, cells, pictures) at once on this PC'),
     'progressEvery': (_seconds, 'a number of seconds, 0 for no notes', 'seconds between two progress notes'),
     'progressModel': (_model, 'the name of a model, or false for none', 'the model that writes them'),
+    'owner': (_name, 'a name, no email address, or null', 'who runs the pipeline here, for the history in git'),
+    'bot': (_name, 'a name, no email address, or null', 'the agent that runs it for them, for the same'),
 }
 
 

@@ -10,10 +10,11 @@ reviewer's, as a map's are its roles'. `zone-run.json` is the zone run's own rec
 
     {"format": "remapster-zone-run/1", "zone": 9, "repo": "...", "pid": 123, "state": "maps",
      "started": "...", "ended": null, "cut": {"at": "...", "s": 61.0, "ok": true},
+     "debrief": {"part": 1, "start": "...", "s": 38.0, "cost_usd": 1.48, "sessions": 29, "from_notes": 0},
      "maps": {"9/1": {"state": "running", "since": "...", "why": null}}, "review": {"loop": 1, "round": 2, "of": 8}}
 
-`state` of the zone: cut, maps, review, then ended (with or without failed maps), stopped or failed (`why`). `state` of a map: waiting (its
-data stages come later), running, finished, failed, stopped, or `no run` (zone.json's marks), with `why`. `review`: the
+`state` of the zone: cut, maps, review, debrief (debrief.py), then ended (with or without failed maps), stopped or failed (`why`). `state` of a map: waiting (its
+setup comes later), running, finished, failed, stopped, or `no run` (zone.json's marks), with `why`. `review`: the
 round at work or the last one, and `end`, why no other follows. `ends`: when it had ended, each time. What a running map waits for is where it is for every map:
 its ticket and its run.json.
 """
@@ -29,6 +30,7 @@ import time
 
 from . import advance as A
 from . import config as C
+from . import debrief as DB
 from . import findings as F
 from . import places as PL
 from . import run as U
@@ -89,6 +91,13 @@ def load(z):
         return {'format': FORMAT, 'zone': int(z.map), 'state': None, 'started': None, 'ended': None, 'maps': {}}
 
 
+def over(doc):
+    """Whether the zone run is over: it ended, with every map finished. Else the next `mapgen run <zone>` goes on with it, and
+    its maps keep their sessions."""
+    return bool(doc.get('closed')) or doc.get('state') in (None, 'ended') and \
+        all(x.get('state') in (FINISHED, NONE) for x in doc.get('maps', {}).values())
+
+
 # ---- the cut ------------------------------------------------------------------------------------------------------------
 
 def cut(zone, repo='.', heavy=contextlib.nullcontext):
@@ -114,7 +123,7 @@ class ZoneRun:
         self.step, self.launcher = step or self._process, launcher
         self.maps = maps_of(zone, repo)
         self.lock = threading.Lock()
-        self.data = threading.Semaphore(C.value(repo, 'maxHeavyJobs'))     # the data stages: no more processes than may work
+        self.data = threading.Semaphore(C.value(repo, 'maxHeavyJobs'))     # setup: no more processes than may work
         self.say = lambda text: say(text, flush=True)
         self.doc = load(self.z)
         self.out = set()                          # the maps that failed or were stopped: this run leaves them alone
@@ -224,17 +233,57 @@ class ZoneRun:
             for line in out:
                 self.say(f'zone {self.z.map}: {line}')
 
+    def work(self):
+        """Whether there is anything to do: a map that is not finished, or a zone review."""
+        return bool(self.due()) or Z.next_step(F.load(self.z), [b for b in self.maps if finished(b)])[0] != 'done'
+
+    def debrief(self, why, left):
+        """The debrief of the zone run: every map of it that is over, and the zone reviewer (debrief.py)."""
+        z, how = self.z, DB.FAILED if why or left else DB.ENDED
+        self.put(state='debrief')
+        SN.put(z, failed=why)
+        start, out = SN.now(), []
+        got = DB.debrief(z, [*DB.units_of(self.maps), (z, how)], out, how, why, self.doc['started'])
+        if got:
+            self.put(debrief=_told(start, got))
+        if how == DB.ENDED:
+            SN.set_state(z, 'ended', end={'at': SN.now(), 'how': (self.doc.get('review') or {}).get('end') or 'done'})
+        for line in out:
+            self.say(f'zone {z.map}: {line}')
+
     def go(self):
         """The whole run. Returns the exit code: 0 when every map is finished and the zone review has ended."""
-        z, going = self.z, any(x['state'] not in (FINISHED, NONE) for x in self.doc['maps'].values())     # else a new run
+        z = self.z
+        idle = bool(self.doc.get('started')) and over(self.doc) and not self.work()           # only the text again
+        going = idle or bool(self.doc.get('started')) and not over(self.doc)                  # else a new run
         SN.ensure(z, self.repo)
         U.go_on(z)
         marked = {f'{z.map}/{m["id"]}': {'state': NONE, 'since': None, 'why': zonefile._mark(m)}
                   for m in z.doc['maps'] if not any(b.map == f'{z.map}/{m["id"]}' for b in self.maps)}
         self.put(repo=os.path.abspath(self.repo), pid=os.getpid(), state='maps', ended=None, why=None,
                  maps={**{b.map: self.doc['maps'].get(b.map, {'state': WAITING}) for b in self.maps}, **marked},
-                 **({} if going else {'started': SN.now(), 'cut': None, 'review': None}))
-        why = None
+                 **({} if going else {'started': SN.now(), 'cut': None, 'review': None, 'ends': []}))
+        with DB.Early([*self.maps, z], say=lambda text: self.say(f'zone {z.map}: {text}')):
+            why = self.reviews()
+        left = [b.map for b in self.maps if self.doc['maps'].get(b.map, {}).get('state') != FINISHED]
+        state = STOPPED if self.stopped() else 'ended' if why is None else FAILED
+        if state != STOPPED and not (idle and not why):
+            self.debrief(why, left)
+        at = SN.now()
+        self.put(state=state, why=why, pid=None, ended=at, **({'ends': [*self.doc.get('ends', []), at]} if state == 'ended' else {}))
+        if state != STOPPED:
+            self.say(f'zone {z.map}: the PR\'s text: {write_pr(z, self.maps, self.doc)}')
+        if why:
+            self.say(f'zone {z.map}: stop: {why}')
+        if left:
+            self.say(f'zone {z.map}: not finished: {", ".join(left)}')
+        if why or left:
+            self.say(f'`mapgen run {z.map}` goes on')
+        return 1 if why or left else 0
+
+    def reviews(self):
+        """The maps and the zone reviews, round after round. Returns why it stopped, or None."""
+        z = self.z
         try:
             while True:
                 todo = self.due()
@@ -270,30 +319,65 @@ class ZoneRun:
                 else:
                     self._review(how, done)
         except A.Stop as e:
-            why = str(e)
+            return str(e)
         except (SystemExit, Exception) as e:      # the maps are done; what they are goes in the pull request all the same
-            why = SN.crashed(z, e) if isinstance(e, Exception) else str(e)
-        left = [b.map for b in self.maps if self.doc['maps'].get(b.map, {}).get('state') != FINISHED]
-        state = STOPPED if self.stopped() else 'ended' if why is None else FAILED
-        at = SN.now()
-        self.put(state=state, why=why, pid=None, ended=at, **({'ends': [*self.doc.get('ends', []), at]} if state == 'ended' else {}))
-        if state != STOPPED:
-            self.say(f'zone {z.map}: the PR\'s text: {write_pr(z, self.maps, self.doc)}')
-        if why:
-            self.say(f'zone {z.map}: stop: {why}')
-        if left:
-            self.say(f'zone {z.map}: not finished: {", ".join(left)}')
-        if why or left:
-            self.say(f'`mapgen run {z.map}` goes on')
-        return 1 if why or left else 0
+            return SN.crashed(z, e) if isinstance(e, Exception) else str(e)
+        return None
+
+
+def _told(start, got):
+    """zone-run.json's `debrief`."""
+    return {'start': start, 's': got['seconds'], **{k: v for k, v in got.items() if k != 'seconds'}}
+
+
+def _renew(zone, repo):
+    """A zone run that is over, and something to do in the zone: its folder is archived and a new one begins."""
+    z = ZoneBundle(zone, repo)
+    doc = load(z)
+    if not doc.get('started') or not over(doc) or not os.path.exists(SN.path(z)) or \
+            (SN.load(z).get('debrief') or {}).get('state') == DB.RUNNING:
+        return None
+    if SN.load(z).get('state') != 'ended':        # one of before 2026-12-22 does not say so in its run.json
+        SN.set_state(z, 'ended')
+    return DB.renew(z, lambda: over(load(z)) and ZoneRun(zone, repo).work())
+
+
+def close(zone, repo='.'):
+    """`mapgen debrief <zone>`: debrief a zone run that stopped and will not go on, and close it and its maps' runs. Returns
+    the lines."""
+    z, out, start = ZoneBundle(zone, repo), [], SN.now()
+    if not os.path.exists(os.path.join(z.root, FILE)):
+        raise SystemExit(f'zone {zone} has no run')
+    r = ZoneRun(zone, repo)
+    try:
+        with contextlib.ExitStack() as held:
+            for b in [z, *(b for b in r.maps if os.path.exists(SN.path(b)))]:
+                held.enter_context(U._flock(os.path.join(b.root, 'run.lock'), wait=False))
+            left = [b.map for b in r.maps if not finished(b)]
+            busy = [b.map for b in [*r.maps, z] if os.path.exists(SN.path(b)) and U.working(b)]
+            if busy:
+                raise SystemExit(f'zone {zone}: agents are at work on {", ".join(busy)}; `mapgen stop {zone}` ends them')
+            how = DB.FAILED if left or r.doc.get('state') != 'ended' else DB.ENDED
+            units = DB.units_of(r.maps, close=True)
+            SN.ensure(z, repo)
+            got = DB.debrief(z, [*units, (z, how)], out, how, r.doc.get('why'), r.doc['started'])
+            for b in [*(b for b in r.maps if os.path.exists(SN.path(b))), z]:
+                DB.end_of(b)
+            r.put(state='ended', ended=SN.now(), closed=True, **({'debrief': _told(start, got)} if got else {}))
+    except A.Stop as e:
+        raise SystemExit(str(e)) from None
+    return out + [f'zone {zone}: its run is closed; `mapgen run {zone}` begins a new one']
 
 
 def run(zone, repo='.', person=True, **kw):
     """`mapgen run <zone>` and `mapgen wait <zone>`. One at a time: a second one only hurries a wait for a usage limit
     (`person`), as `mapgen run <map>` does."""
     z = ZoneBundle(zone, repo)
-    os.makedirs(z.root, exist_ok=True)
     try:
+        said = _renew(zone, repo)
+        if said:
+            print(said, flush=True)
+        os.makedirs(z.root, exist_ok=True)
         with U._flock(os.path.join(z.root, 'run.lock'), wait=False):
             return ZoneRun(zone, repo, **kw).go()
     except A.Stop as e:                           # held: every stop of the run itself ends in go

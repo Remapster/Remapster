@@ -83,7 +83,7 @@ CAMERA = 96                                 # px around a camera view's place, t
 NEVER = re.compile(r'(^|/)(img/maps|ref)(/|$)|(^|/)art\.[^/]*$', re.I)
 HEADER = 'X-Remapster'                      # a POST needs it: a page of another site cannot send it without asking
 ZONE_KEY = re.compile(r'(\d+)/' + ZR.FOLDER)   # the page's key of a zone run's zone review: its folder runs/<zone>/zone/
-AT_WORK = ('cut', 'maps', 'review')         # the states of a zone run that has not ended
+AT_WORK = ('cut', 'maps', 'review', 'debrief')   # the states of a zone run that has not ended
 
 
 # ---- the guard ----------------------------------------------------------------------------------------------------------
@@ -246,13 +246,14 @@ def _runs(doc, role):
 
 
 def current(b, doc):
-    """(role or 'data' or None, round, when it began in seconds) of what the run is in now."""
+    """(role or 'setup' or None, round, when it began in seconds) of what the run is in now."""
     flight = A.in_flight(b)
     if flight:
         runs = _runs(doc, flight[0]) or [{}]
         return flight[0], runs[-1].get('round'), SN.began(runs[-1]) if runs[-1].get('start') else flight[1]
-    if doc.get('state') == 'data':
-        return 'data', None, os.path.getmtime(SN.path(b))       # set when the data stages began
+    if doc.get('state') in SN.SETUP:
+        at = (doc.get('setup') or {}).get('start')
+        return SN.SETUP[0], None, SN.began({'start': at}) if at else os.path.getmtime(SN.path(b))     # set when it began
     return None, None, None
 
 
@@ -303,7 +304,7 @@ def queued(b, doc, role, ticket, zone):
     `role`: the one it waits for; the ticket's, else the role in flight that has not finished (a retry, a usage limit),
     else the one mg gets ready next. `order` sorts the queue as places.py does: the tickets' names, a retry or a run cut
     off by a usage limit first (0-), then first come, first served (1-); a run with no ticket yet (mg composing, cutting
-    cells, or the data stages) comes after them all (2-), as its ticket will. `rev`, `retry` ({n, of}), `until` (when a
+    cells, or setup) comes after them all (2-), as its ticket will. `rev`, `retry` ({n, of}), `until` (when a
     usage limit ends) and `usage` (it in words) are None where nothing says. A zone's map not in line yet has its place
     from the start of the zone run (`queued` in run.json), as its first ticket will."""
     pending = role in S.ORDER and not SN.is_done(b, role)
@@ -311,7 +312,7 @@ def queued(b, doc, role, ticket, zone):
         waits = ticket['role']
     elif pending:
         waits = role
-    elif role == 'data':
+    elif role in SN.SETUP:
         waits = S.ORDER[0]
     else:                                         # after the role in flight, which has finished, or the last to start
         last = role if role in S.ORDER else max(((SN.began(e), r) for r in S.ORDER for e in _runs(doc, r)

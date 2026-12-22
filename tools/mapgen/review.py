@@ -169,11 +169,11 @@ def open_for_notes(bundle, role, by):
 
 
 def begin(bundle, by, why):
-    """`mapgen review`: a new loop on a finished map. Its run, if it is still there, goes on: not ended, so the sweep
-    (archive.py) leaves it. Returns the loop."""
-    from . import advance, run
+    """`mapgen review`: a new loop on a finished map. A run that is over stays so, the next `mapgen run` begins a new one
+    (debrief.renew). One of a zone run that still goes on is at work again. Returns the loop."""
+    from . import advance, debrief, run
     from . import session as SN
-    if not os.path.exists(SN.path(bundle)):
+    if not os.path.exists(SN.path(bundle)) or debrief.closed(bundle):
         return start(bundle, by, why)
     try:
         with run._flock(os.path.join(bundle.root, 'run.lock'), wait=False):      # not while the sweep packs it
