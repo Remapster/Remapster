@@ -59,6 +59,21 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The lines that met are now two paths with mitred corners: wall-te3520 runs from the corridor's east wall round the hall, wall-t3cbc9 from its west wall along the landing, the bridge's west side, round the ring and up the bridge's east side. They take in wall-1, wall-t4bb20, wall-t91b61 and wall-tb4885, which are gone as separate lines. The hall wall stops 1 px short at (983, 984), so that its end does not show through the landing's edge. Shapes and places are otherwise kept.",
+     "changed": [
+      "wall-te3520",
+      "wall-t3cbc9",
+      "wall-1",
+      "wall-t4bb20",
+      "wall-t91b61",
+      "wall-tb4885"
+     ]
     }
    ]
   },
@@ -77,6 +92,17 @@
      "zone": [
       1,
       1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The parapet now ends at y 980 and the gallery is open to the stairs from y 966 to 980. A piece of the stairs' floor lies west of it in context, x 1108 to 1133, with the stair's own parapet as its south edge (the same line, turned west at (1133, 980)). Its west end is open. Checked in 3D: the south and west pits have no such stair, their parapets run through.",
+     "changed": [
+      "wall-te849f",
+      "floor-16"
      ]
     }
    ],

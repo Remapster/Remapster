@@ -17,3 +17,9 @@ Reports
 Unsure
 - Whether the shaft of the lift hall should be filled as on the game's map.
 - Whether the two stair stands are worth their lines at this scale.
+
+# Round 2
+
+- F002: the head of the stairs from 9/6 is open on the east gallery, with a piece of their floor in `context`. Round 1 took this way for a seam; that was wrong, and the handoff is corrected.
+- F001: the round hall's lines are two paths with clean corners. Four line ids went into them.
+- Looked at the south and west pits in 3D for a stair like the east one: there is none.

@@ -19,6 +19,23 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -176,13 +193,32 @@
   },
   {
    "id": "corridor-cut",
-   "text": "The corridor goes on west into map 9/6 at the foot of a stair, so its end is open and fades. It is the only way the game's map shows as leaving; the brief's other ways to 9/6 and 9/7 are seams inside drawn floor, or wall tops.",
+   "text": "The corridor goes on west into map 9/6 at the foot of a stair, so its end is open and fades.",
    "applies_to": {
     "box": [
      866,
      848,
      900,
      880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gallery-stair",
+   "text": "The stairs from map 9/6 climb along the north wall of the east pit and arrive on the gallery at (1133, 973). The parapet is open there, and the short piece of floor west of it, with a line on its south side, is the head of these stairs. The rest of the pit has no floor. The game's map does not show this way.",
+   "applies_to": {
+    "box": [
+     1105,
+     964,
+     1136,
+     983
     ]
    },
    "for": [
@@ -226,6 +262,21 @@
    },
    "outputs": {
     "drawing.svg": "2eb22327706bf6bb449ef3d22da9605b2d0f0dac"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   },
+   "outputs": {
+    "drawing.svg": "6c6ce18f5df467fcc799efb309318c2caf4b47ed"
    }
   }
  ]
