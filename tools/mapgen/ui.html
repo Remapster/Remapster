@@ -12,6 +12,7 @@
   --surveyor: #7a9cc6; --cartographer: #c9a55a; --decorator: #8fb07a; --reviewer: #c98a9a; --mg: #9aa0a8;
   --surveyor-d: #2f4d73; --cartographer-d: #6b4f16; --decorator-d: #3c5a2c; --reviewer-d: #73394a;
   --zone-reviewer: var(--reviewer); --zone-reviewer-d: var(--reviewer-d);
+  --setup: #6dbaa5; --setup-d: #1f5a4c; --debrief: #a98ad6; --debrief-d: #573a7a;   /* the phases: apart from the roles and the retry */
   --add: #4fe08a; --del: #ff5a4f; --grid: #a77fe0;
 }
 * { box-sizing: border-box; }
@@ -66,6 +67,7 @@ section { margin-bottom: 22px; }
 .a { flex: 0 0 66px; height: 50px; border-radius: 6px; background: color-mix(in srgb, var(--d) 72%, var(--bg)); color: var(--on);
      display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 12px; box-shadow: 2px 2px 5px #0008; transition: flex .4s; }
 .a small { color: var(--on2); }
+.a small.err { color: #e08a7e; }
 .a[hidden] { display: none; }
 .a.no { background: color-mix(in srgb, var(--d) 30%, #1b1d20); color: #aaa79f; }
 .a.on { flex: 1 1 0; min-width: 0; background: var(--d); display: block; padding: 6px 10px; border: 1px solid var(--c); animation: glow 2s ease-in-out infinite; }
@@ -136,7 +138,8 @@ td.r, th.r { text-align: right; }
 .err { color: #e08a7e; }
 details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 @media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } .mapcol { max-width: none; } }
-@media (max-width: 560px) { #ui-app { padding: 12px 10px 30px; } .nm { flex-basis: 48px; font-size: 13px; } .a { flex-basis: 46px; font-size: 11px; } }
+@media (max-width: 560px) { #ui-app { padding: 12px 10px 30px; } .nm { flex-basis: 44px; font-size: 13px; } .a { flex: 1 1 40px; min-width: 0; font-size: 11px; }
+  .row { flex-wrap: wrap; } .a.on { order: 1; flex-basis: 100%; } }   /* six cards: the one at work on a line of its own */
 @media (prefers-reduced-motion: reduce) {
   .a.on { animation: none; box-shadow: 0 0 12px 2px var(--c); }
   .mini, .a { transition: none; }
@@ -159,6 +162,7 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 'use strict';
 const ROLES = ['surveyor', 'cartographer', 'decorator', 'reviewer'];   // a map's
 const ZR = 'zone-reviewer', ALL = [...ROLES, ZR];                       // a zone run's zone review has its reviewer alone
+const PHASES = ['setup', 'debrief'], CARDS = ['setup', ...ALL, 'debrief'];   // a row: the setup (a zone's cut), its roles, the debrief
 const SLOTS = { walls: ['walls.svg', 'surveyor'], drawing: ['drawing.svg', 'cartographer'], 'decor-drawing': ['drawing.svg', 'decorator'],
                 decor: ['decor.svg', 'decorator'], map: ['map.svg', 'mg'] };
 const GROUP = { walls: ['walls'], drawing: ['drawing'], 'decor-drawing': ['decor-drawing', 'decor'], decor: ['decor-drawing', 'decor'], map: ['map'] };
@@ -194,7 +198,7 @@ function goesOn(t) {          // when a usage limit ends: the time, with the wee
 const kib = (n) => n < 1024 * 1024 ? `${Math.ceil(n / 1024)} KiB` : `${(n / 1048576).toFixed(1)} MiB`;
 const cost = (v) => v == null || v === '' ? '' : `$${Number(v).toFixed(2)}`;
 const roleColor = (r) => `var(--${r})`;
-const colors = (r) => ALL.includes(r) ? `--c:var(--${r});--d:var(--${r}-d)` : '';
+const colors = (r) => CARDS.includes(r) ? `--c:var(--${r});--d:var(--${r}-d)` : '';
 const label = (r) => String(r ?? '').replace('-', ' ');
 const zoned = (r) => r.kind === 'zone';
 const plural = (n, what) => `${n} ${what}${n === 1 ? '' : 's'}`;
@@ -209,14 +213,22 @@ async function api(path, body) {
   return j;
 }
 
+const livePhase = (r) => PHASES.find((p) => r.phases?.[p]?.live);
+function phaseSay(x, p) {      // what a phase at work is at: the setup's step, the sessions that answered the debrief
+  if (p === 'setup') return x.at || '';
+  return x.asked != null ? `${x.answered ?? 0} of ${plural(x.asked, 'session')} answered` : 'asking the sessions';
+}
+
 function where(r) {
+  const p = livePhase(r);
+  if (p) return `${p}: ${phaseSay(r.phases[p], p)}`;
   if (r.waiting && r.waiting.usage) return `${label(r.role)} r${r.rev ?? ''}: ${r.waiting.usage}`;
   if (r.waiting) return `${label(r.role)} r${r.rev ?? ''} waits for a place${r.retry ? ` for ${r.retry}` : ''} (at work: ${r.waiting.working} of ${r.waiting.limit})`;
   if (r.session) return `${label(r.session)} r${r.rev ?? ''}${r.retry ? ', ' + r.retry : ''}`;
   if (r.queue && r.queue.behind) return 'waits for the zone\'s maps to finish';
   if (r.queue) return `waits for the ${label(r.queue.role)}${r.queue.retry ? `, retry ${r.queue.retry.n} of ${r.queue.retry.of}` : ''}`;
   if (zoned(r) && r.lane === 'idle') return `zone run ${r.state === 'stopped' || r.state === 'failed' ? r.state : 'not at work'}`;
-  if (r.role === 'data') return 'data stages';
+  if (r.role === 'setup') return 'setup';
   return r.end ? `ended: ${r.end.how}` : (r.lane === 'idle' && r.state !== 'no run.json' ? 'not at work' : (r.state || ''));
 }
 
@@ -244,7 +256,7 @@ function cardOf(r) {          // [class, style, top right, second line, title] o
     return [q.retry ? 'retry' : '', colors(q.role), q.rev != null ? `r${q.rev}` : '', line,
       [r.map, name, q.behind ? where(r) : `waits for the ${label(q.role)}${retry}`, q.usage].filter(Boolean).join('\n')];
   }
-  const total = r.roles ? Object.values(r.roles).reduce((a, x) => a + x.s, 0) : null;
+  const total = r.roles ? [...Object.values(r.roles), ...Object.values(r.phases || {})].reduce((a, x) => a + (x?.s || 0), 0) : null;
   const line = r.lane === 'idle' ? where(r) : zoned(r) ? (r.reviews ? plural(r.reviews, 'zone review') : 'no zone review')
     : r.reviews != null ? plural(r.reviews, 'review') : '';
   return [r.lane === 'idle' ? 'idle' : '', '', total ? dur(total) : '', line,
@@ -268,7 +280,7 @@ function newCard() { const e = document.createElement('button'); e.className = '
 function newRow(tag = 'button') {
   const e = document.createElement(tag);
   e.className = 'row';
-  e.innerHTML = '<span class="nm"></span>' + ALL.map((r) => `<span class="a" style="${colors(r)}"></span>`).join('');
+  e.innerHTML = '<span class="nm"></span>' + CARDS.map((r) => `<span class="a" style="${colors(r)}"></span>`).join('');
   e.addEventListener('mouseenter', () => motion(e, 'pause'));
   e.addEventListener('mouseleave', () => motion(e, 'play'));
   return e;
@@ -284,11 +296,49 @@ function paintRow(e, r) {
     e.classList.toggle('sel', on);
     e.setAttribute('aria-pressed', on);
   }
-  ALL.forEach((role, i) => {            // the roles its run has: all four for a map, the zone reviewer alone for a zone's review
+  CARDS.forEach((card, i) => {          // the phases, and the roles its run has: all four for a map, the zone reviewer alone for a zone's review
     const el = e.children[i + 1];
-    el.hidden = r.roles ? !(role in r.roles) : !ROLES.includes(role);
-    if (!el.hidden) paintRect(el, r, role);
+    el.hidden = !PHASES.includes(card) && (r.roles ? !(card in r.roles) : !ROLES.includes(card));
+    if (el.hidden) return;
+    if (PHASES.includes(card)) paintPhase(el, r, card); else paintRect(el, r, card);
   });
+}
+
+function lit(el, name, say) {   // a card at work: its name, time and revision, and what it says below, scrolling when long
+  if (el.dataset.sig !== 'on' + say) {
+    el.dataset.sig = 'on' + say;
+    el.className = 'a on';
+    el.title = '';
+    el.innerHTML = `<span class="top"><b>${esc(name)}</b><span class="t num"></span><span class="t"></span></span><span class="say" title="${esc(say)}"><span>${esc(say)}</span></span>`;
+    slide(el.querySelector('.say > span'));
+  }
+  return el.querySelectorAll('.t');
+}
+
+function off(el, sig, title, html, no) {
+  if (el.dataset.sig === sig) return;
+  el.dataset.sig = sig;
+  el.className = `a${no ? ' no' : ''}`;
+  el.title = title;
+  el.innerHTML = html;
+}
+
+function paintPhase(el, r, p) {
+  const x = (r.phases || {})[p], part = x && x.part > 1 ? `part ${x.part}` : '';
+  if (x && x.live) {
+    const [t, v] = lit(el, p, phaseSay(x, p));
+    t.textContent = dur(x.s);
+    v.textContent = part;
+    return;
+  }
+  const over = x && (p === 'setup' || x.state === 'done'), time = over ? dur(x.s) || 'done' : '';
+  const bad = over && (x.error || x.ok === false) ? 'failed' : '';
+  const more = !x ? ['not yet'] : !over ? [x.state] : p === 'setup'
+    ? [time, bad, ...Object.entries(x.parts || {}).map(([k, s]) => `${k} ${dur(s)}`)]
+    : [time, part, x.sessions != null ? plural(x.sessions, 'session') : '', x.from_notes ? `${x.from_notes} from the notes` : '',
+       cost(x.cost), x.error ? `failed: ${x.error}` : ''];
+  off(el, `off${p}${more}`, `${p}: ${more.filter(Boolean).join(', ')}`,
+      over ? `<span class="num">${esc(time)}</span><small${bad ? ' class="err"' : ''}>${esc(bad || part)}</small>` : '&ndash;', !over);
 }
 
 function paintRect(el, r, role) {
@@ -297,24 +347,14 @@ function paintRect(el, r, role) {
   if (r.lane === 'work' && r.session === role) {
     const live = x.runs.find((y) => y.live) || last;
     const say = (r.retry ? r.retry[0].toUpperCase() + r.retry.slice(1) + '. ' : '') + (r.status ? r.status.text : '');
-    if (el.dataset.sig !== 'on' + say) {
-      el.dataset.sig = 'on' + say;
-      el.className = 'a on';
-      el.title = '';
-      el.innerHTML = `<span class="top"><b>${label(role)}</b><span class="t num"></span><span class="t"></span></span><span class="say" title="${esc(say)}"><span>${esc(say)}</span></span>`;
-      slide(el.querySelector('.say > span'));
-    }
-    const [t, v] = el.querySelectorAll('.t');
+    const [t, v] = lit(el, label(role), say);
     t.textContent = dur(live && live.s);
     v.textContent = rev(live);
     return;
   }
-  const sig = `off${ran.length}${dur(x.s)}${rev(last)}`;
-  if (el.dataset.sig === sig) return;
-  el.dataset.sig = sig;
-  el.className = `a${ran.length ? '' : ' no'}`;
-  el.title = ran.length ? `${label(role)}: ` + ran.map((y) => [rev(y), y.why, dur(y.s), y.turns ? y.turns + ' turns' : '', cost(y.cost)].filter(Boolean).join(', ')).join('; ') : `${label(role)}: not yet`;
-  el.innerHTML = ran.length ? `<span class="num">${esc(dur(x.s))}</span><small>${esc(rev(last))}</small>` : '&ndash;';
+  off(el, `off${ran.length}${dur(x.s)}${rev(last)}`,
+      ran.length ? `${label(role)}: ` + ran.map((y) => [rev(y), y.why, dur(y.s), y.turns ? y.turns + ' turns' : '', cost(y.cost)].filter(Boolean).join(', ')).join('; ') : `${label(role)}: not yet`,
+      ran.length ? `<span class="num">${esc(dur(x.s))}</span><small>${esc(rev(last))}</small>` : '&ndash;', !ran.length);
 }
 
 function slide(s) {           // a status too long for its line scrolls to its end, waits, and starts again
@@ -348,7 +388,7 @@ function drawBoard() {
   const p = runs.places;
   $('tot').textContent = p.limit ? `${p.working} of ${p.limit} places in use` : '';
   once('legend', 'x', () => {
-    $('leg').innerHTML = ROLES.map((r) => `<span style="${colors(r)}"><i></i>${r}</span>`).join('') + '<span class="retry"><i></i>a crashed agent\'s retry</span>';
+    $('leg').innerHTML = ['setup', ...ROLES, 'debrief'].map((r) => `<span style="${colors(r)}"><i></i>${r}</span>`).join('') + '<span class="retry"><i></i>a crashed agent\'s retry</span>';
   });
   const maps = (list) => list.filter((r) => !zoned(r)), reviews = (list) => list.length - maps(list).length;
   const ended = maps(done).filter((r) => r.lane === 'done').length, idle = maps(done).length - ended, queued = maps(next).length;
@@ -721,14 +761,15 @@ function drawRun() {
   }
   const waits = run.lock_waits, waited = waits.reduce((a, x) => a + x.s, 0);
   const status = Object.entries(run.status).map(([k, v]) => `${k} ${v}`).join(', ');
-  const live = s.session && s.roles[s.session].runs.find((y) => y.live);
-  const at = s.session ? `<span class="now-role">${esc(s.session + ' r' + (s.rev ?? ''))}</span>${live ? ` for ${esc(dur(live.s))}` : ''}`
+  const live = s.session && s.roles[s.session].runs.find((y) => y.live), p = livePhase(s);
+  const at = p ? `<span class="now-role">${esc(where(s))}</span> for ${esc(dur(s.phases[p].s))}`
+    : s.session ? `<span class="now-role">${esc(s.session + ' r' + (s.rev ?? ''))}</span>${live ? ` for ${esc(dur(live.s))}` : ''}`
     : s.lane === 'queue' || s.waiting ? `<span class="now-role">${esc(where(s))}</span>` : s.lane === 'idle' ? '<span class="now-role">not at work</span>' : '';
   $('head').innerHTML = `<h1>${esc(s.key)}</h1>${names ? `<span class="muted">${esc(names)}</span>` : ''}<span class="state">${esc(s.state)}${s.working ? ', at work' : ''}</span>${at}
     ${s.end ? `<span class="muted">ended ${esc(s.end.at.replace('T', ' '))}: ${esc(s.end.how)}</span>` : ''}
     <span class="muted">${waits.length ? `waits for the lock, a place or a usage limit: ${waits.length}, ${esc(dur(waited))}` : 'no waits'}</span>
     ${status ? `<span class="muted">status: ${esc(status)}</span>` : ''}
-    ${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
+    ${broke(s)}${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
   stillRow(s);
   drawNotes();
   once('gallery', JSON.stringify(run.gallery) + pinned, () => { $('gallery').innerHTML = galleryHtml(run.gallery); });
@@ -739,6 +780,8 @@ function drawRun() {
   drawTicks();
   showMap();
 }
+
+const broke = (s) => s.phases?.debrief?.error ? `<span class="err">the debrief failed: ${esc(s.phases.debrief.error)}</span>` : '';
 
 function stillRow(s) {          // the run's roles, when the board above has no row of it
   const box = $('selrow');
@@ -756,15 +799,16 @@ function drawZone() {           // a zone run's zone review: its reviewer, its r
       <div class="cols"><section><h2>Findings of the zone review</h2><div id="ui-findings"></div></section>
         <section><h2>The zone's maps</h2><div id="ui-zmaps"></div></section></div><section id="ui-log"></section>`;
   }
-  const live = s.session && s.roles[s.session].runs.find((y) => y.live);
-  const at = s.session ? `<span class="now-role">${esc(where(s))}</span>${live ? ` for ${esc(dur(live.s))}` : ''}`
+  const live = s.session && s.roles[s.session].runs.find((y) => y.live), p = livePhase(s);
+  const at = p ? `<span class="now-role">${esc(where(s))}</span> for ${esc(dur(s.phases[p].s))}`
+    : s.session ? `<span class="now-role">${esc(where(s))}</span>${live ? ` for ${esc(dur(live.s))}` : ''}`
     : s.lane === 'queue' || s.lane === 'idle' ? `<span class="now-role">${esc(where(s))}</span>` : '';
   $('head').innerHTML = `<h1>${esc(s.key)}</h1><span class="muted">${esc(['zone review', s.zone_name].filter(Boolean).join(', '))}</span>
     <span class="state">zone run: ${esc(s.state || 'not started')}${s.working ? ', at work' : ''}</span>${at}
     ${rv.loop ? `<span class="muted">review ${esc(rv.loop > 1 ? rv.loop + '.' : '')}${esc(rv.round)} of at most ${esc(rv.of ?? run.of)}</span>` : ''}
     ${s.left ? `<span class="muted">${esc(s.left)}</span>` : ''}
     ${s.end ? `<span class="muted">ended ${esc(s.end.at.replace('T', ' '))}</span>` : ''}
-    ${run.why ? `<span class="err">${esc(run.why)}</span>` : ''}${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
+    ${run.why ? `<span class="err">${esc(run.why)}</span>` : ''}${broke(s)}${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
   stillRow(s);
   drawNotes();
   once('findings', JSON.stringify(run.findings), () => { $('findings').innerHTML = findingsHtml(run.findings, true); });
